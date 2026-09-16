@@ -314,9 +314,33 @@ mover `sent → pending` ou entrar em `processing` sem `lease_token`.
 apenas em `→ processing`.
 
 **Checklist de conclusão.**
-- [ ] Matriz de transições em pgTAP (todas as 36 combinações, aceitas ou rejeitadas).
-- [ ] Funções existentes continuam passando nos testes de `notification_outbox.test.sql`.
-- [ ] Tentativa de update direto inválido registra erro claro.
+- [x] Matriz de transições em pgTAP (todas as 36 combinações, aceitas ou rejeitadas) —
+      `notification_delivery_status_machine.test.sql`, 40 testes (36 da matriz + 4
+      verificando os valores exatos de `lease_token`/`attempts`, não só aceitar/rejeitar).
+- [x] Funções existentes continuam passando nos testes de `notification_outbox.test.sql`
+      — 3 fixtures que reescrevem status/attempts diretamente (simulação de job preso,
+      reaproveitamento de linha para 2 cenários, redistribuição de volume em
+      `query_plans.test.sql`) precisaram de `alter table ... disable/enable trigger`
+      ao redor do setup, exatamente o padrão que a etapa já previa em "Rollback/risco".
+- [x] Tentativa de update direto inválido registra erro claro — mensagens específicas
+      por tipo de violação (`invalid_status_transition`, `invalid_notification_delivery_transition`).
+
+**Nota de auditoria (16/09/2026):** esta etapa **foi implementada nesta sessão**, depois
+de uma auditoria detectar que só existia uma CHECK constraint declarativa
+(`notification_deliveries_lease_matches_status`, migration `20260916110000`) cobrindo
+parte do requisito (`lease_token` obrigatório entrando em `processing`) — não a matriz
+completa de transições nem a regra de `attempts`. Essa constraint **já tinha uma decisão
+registrada** no cabeçalho da própria migration ("Etapa 9 revisada durante a
+implementação"), argumentando que um trigger completo quebraria fixtures de teste
+legítimas sem ganho real de segurança contra um admin no Studio. Essa parte do
+argumento (fixtures) se confirmou — 3 fixtures precisaram de `disable trigger` — mas o
+argumento não cobria o risco original do diagnóstico (`sent → pending` continuava
+possível por update direto). Reforçado com o trigger completo: `site_private.
+enforce_status_transition()` (reaproveitado da Etapa 8, mesma tabela
+`status_transitions`) mais um segundo trigger dedicado,
+`site_private.enforce_notification_delivery_lease_and_attempts()`, para a regra de
+`attempts`/lease que a tabela genérica não cobre sozinha. A constraint declarativa
+permanece como defesa em profundidade.
 
 **Rollback/risco.** Se um caso legítimo for bloqueado, `alter table … disable trigger`
 é reversão imediata; corrigir a matriz e reabilitar.
