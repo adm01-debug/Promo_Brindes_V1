@@ -68,5 +68,9 @@ Ambiente local observado: Node `v24.19.0`, npm `11.17.0`; `.nvmrc` declara Node 
 
 ### Validação pós-commit e PR
 
-Pendente; será preenchida após o commit documental, a repetição integral de `npm run check`, a abertura do PR e a validação dos checks remotos.
+- Commit documental inicial: `f5ef8b3` (`docs(ci): registra baseline e resultado da auditoria`).
+- Repetição integral imediatamente após esse commit: `npm run check` **PASSOU (exit 0)**.
+- Comparação baseline × pós-commit: lint, typecheck, 459 testes Vitest, 60 testes Node, build, orçamento e E2E (123 aprovados / 5 skips previstos) sem queda nem erro novo.
+- Os 11 workflows cujo último run na `main` estava verde permaneceram verdes na amostra consultada; dois seguem sem run na `main` e não foram classificados como falha.
+- PR e nova validação após o commit final desta documentação: pendentes.
 
