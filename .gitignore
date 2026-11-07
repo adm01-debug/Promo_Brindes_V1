@@ -1,0 +1,17 @@
+node_modules
+dist
+api/_lib/app-shell.generated.html
+.env*
+!.env.example
+.DS_Store
+coverage
+playwright-report
+test-results
+*.log
+*.tsbuildinfo
+graphify-out/
+.graphify-work/
+.vercel/
+supabase/.temp/
+site-supabase/supabase/.temp/
+site-supabase/supabase/.branches/

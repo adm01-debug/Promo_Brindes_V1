@@ -1,0 +1,176 @@
+import { matchesDeclaredFileSignature, readSignaturePrefix } from './_lib/fileSignatures.js';
+import { getSiteDatabaseConfig } from './_lib/siteDatabase.js';
+import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
+import { allowedSiteOrigins } from './_lib/siteOrigin.js';
+
+export const REQUEST_TIMEOUT_MS = 10_000;
+const MAX_BODY_BYTES = 4 * 1024;
+const MAX_ASSET_BYTES = 10 * 1024 * 1024;
+const BUCKET = 'customer-briefing-assets';
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// Mantém pdf neste reconhecimento exclusivamente para poder limpar, de modo
+// server-side, uma reserva legada que tenha escapado de uma versão anterior.
+// A validação abaixo continua recusando PDF antes de qualquer leitura.
+const SAFE_PATH = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(?:png|jpg|webp|pdf)$/i;
+
+interface VerificationCandidate {
+  id?: unknown;
+  bucket?: unknown;
+  path?: unknown;
+  mimeType?: unknown;
+  sizeBytes?: unknown;
+  verifiedAt?: unknown;
+}
+
+function header(request: ApiRequest, name: string): string {
+  const value = request.headers[name] ?? request.headers[name.toLowerCase()];
+  return Array.isArray(value) ? value[0] || '' : value || '';
+}
+
+function assetIdFrom(request: ApiRequest): string | null {
+  if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') return null;
+  try {
+    const serialized = JSON.stringify(request.body ?? null);
+    if (!serialized || Buffer.byteLength(serialized) > MAX_BODY_BYTES) return null;
+    const parsed = JSON.parse(serialized) as { assetId?: unknown };
+    const assetId = typeof parsed?.assetId === 'string' ? parsed.assetId : '';
+    return UUID_PATTERN.test(assetId) ? assetId : null;
+  } catch {
+    return null;
+  }
+}
+
+function serviceHeaders(credential: string): Record<string, string> {
+  return { apikey: credential, Authorization: `Bearer ${credential}`, 'Content-Type': 'application/json', Accept: 'application/json' };
+}
+
+function userHeaders(apiKey: string, authorization: string): Record<string, string> {
+  return { apikey: apiKey, Authorization: authorization, 'Content-Type': 'application/json', Accept: 'application/json' };
+}
+
+async function removeRejectedAsset(baseUrl: string, secret: string, path: string, assetId: string, signal: AbortSignal) {
+  // A remoção do metadado vem primeiro: o trigger transacional enfileira o blob
+  // para retenção caso o DELETE no Storage falhe. Isso também funciona depois
+  // que a segunda leitura detecta mudança em um objeto já bloqueado.
+  const rejected = await fetch(`${baseUrl}/rest/v1/rpc/reject_site_briefing_asset_verification`, {
+    method: 'POST', headers: serviceHeaders(secret), body: JSON.stringify({ p_id: assetId, p_storage_path: path }), signal,
+  });
+  const removed = await rejected.json().catch(() => false);
+  if (!rejected.ok || removed !== true) throw new Error('briefing_asset_rejection_failed');
+  await fetch(`${baseUrl}/storage/v1/object/${encodeURIComponent(BUCKET)}`, {
+    method: 'DELETE', headers: serviceHeaders(secret), body: JSON.stringify({ prefixes: [path] }), signal,
+  }).catch(() => undefined);
+}
+
+async function readStoredSignature(baseUrl: string, credential: string, path: string, signal: AbortSignal): Promise<Uint8Array | null> {
+  const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+  const object = await fetch(`${baseUrl}/storage/v1/object/authenticated/${encodeURIComponent(BUCKET)}/${encodedPath}`, {
+    headers: { apikey: credential, Authorization: `Bearer ${credential}`, Range: 'bytes=0-1023' },
+    signal,
+  });
+  return object.ok ? readSignaturePrefix(object) : null;
+}
+
+type StoredAssetValidation = 'valid' | 'invalid' | 'missing';
+
+async function validateStoredAsset(baseUrl: string, credential: string, candidate: { path: string; mimeType: string; sizeBytes: number }, signal: AbortSignal): Promise<StoredAssetValidation> {
+  // PDFs ficam em quarentena até existir parser estrutural/CDR isolado. Não
+  // aceite uma blacklist textual como prova de que um documento é inerte.
+  if (candidate.mimeType === 'application/pdf') {
+    return 'invalid';
+  }
+  const prefix = await readStoredSignature(baseUrl, credential, candidate.path, signal);
+  if (!prefix) return 'missing';
+  return matchesDeclaredFileSignature(candidate.mimeType, prefix) ? 'valid' : 'invalid';
+}
+
+export default async function handler(request: ApiRequest, response: ApiResponse) {
+  response.setHeader('Cache-Control', 'no-store');
+  response.setHeader('Content-Type', 'application/json; charset=utf-8');
+  response.setHeader('X-Content-Type-Options', 'nosniff');
+  if (request.method !== 'POST') {
+    response.setHeader('Allow', 'POST');
+    response.status(405).json({ error: 'method_not_allowed', message: 'Método não permitido.' });
+    return;
+  }
+  if (!allowedSiteOrigins().has(header(request, 'origin'))) {
+    response.status(403).json({ error: 'origin_not_allowed', message: 'Origem não autorizada.' });
+    return;
+  }
+  const authorization = header(request, 'authorization');
+  if (!/^Bearer [A-Za-z0-9._-]{20,4000}$/.test(authorization)) {
+    response.status(401).json({ error: 'authentication_required', message: 'Sua sessão expirou. Entre novamente.' });
+    return;
+  }
+  const assetId = assetIdFrom(request);
+  if (!assetId) {
+    response.status(400).json({ error: 'invalid_briefing_asset', message: 'Arquivo inválido.' });
+    return;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const config = getSiteDatabaseConfig();
+    if (!config.storageDeleteCredential) throw new Error('storage_credential_missing');
+    const lookup = await fetch(`${config.url}/rest/v1/rpc/get_my_briefing_asset_verification`, {
+      method: 'POST', headers: userHeaders(config.serviceCredential, authorization), body: JSON.stringify({ p_id: assetId }), signal: controller.signal,
+    });
+    const candidate = await lookup.json().catch(() => null) as VerificationCandidate | null;
+    if (lookup.status === 401 || lookup.status === 403) {
+      response.status(401).json({ error: 'authentication_required', message: 'Sua sessão expirou. Entre novamente.' });
+      return;
+    }
+    if (!lookup.ok || candidate?.id !== assetId || candidate.bucket !== BUCKET
+      || typeof candidate.path !== 'string' || !SAFE_PATH.test(candidate.path)
+      || typeof candidate.mimeType !== 'string' || typeof candidate.sizeBytes !== 'number' || !Number.isInteger(candidate.sizeBytes)
+      || candidate.sizeBytes < 1 || candidate.sizeBytes > MAX_ASSET_BYTES) {
+      response.status(404).json({ error: 'briefing_asset_not_found', message: 'Arquivo não encontrado.' });
+      return;
+    }
+    if (typeof candidate.verifiedAt === 'string' && !Number.isNaN(Date.parse(candidate.verifiedAt))) {
+      response.status(200).json({ verifiedAt: candidate.verifiedAt });
+      return;
+    }
+
+    const validBeforeLock = await validateStoredAsset(config.url, config.storageDeleteCredential, {
+      path: candidate.path, mimeType: candidate.mimeType, sizeBytes: candidate.sizeBytes,
+    }, controller.signal);
+    if (validBeforeLock === 'missing') {
+      response.status(409).json({ error: 'briefing_asset_upload_incomplete', message: 'A transferência ainda não foi confirmada. Tente enviar novamente.' });
+      return;
+    }
+    if (validBeforeLock === 'invalid') {
+      await removeRejectedAsset(config.url, config.storageDeleteCredential, candidate.path, assetId, controller.signal);
+      response.status(422).json({ error: 'briefing_asset_signature_mismatch', message: 'O conteúdo do arquivo não corresponde ao formato informado.' });
+      return;
+    }
+
+    const confirmed = await fetch(`${config.url}/rest/v1/rpc/confirm_site_briefing_asset_verification`, {
+      method: 'POST', headers: serviceHeaders(config.serviceCredential), body: JSON.stringify({
+        p_id: assetId,
+        p_storage_path: candidate.path,
+        p_mime_type: candidate.mimeType,
+        p_size_bytes: candidate.sizeBytes,
+      }), signal: controller.signal,
+    });
+    const verifiedAt = await confirmed.json().catch(() => null) as string | null;
+    if (!confirmed.ok || typeof verifiedAt !== 'string' || Number.isNaN(Date.parse(verifiedAt))) throw new Error('verification_confirmation_failed');
+
+    // A confirmação torna o objeto imutável para o titular. Uma segunda leitura
+    // fecha a janela entre a primeira inspeção e esse bloqueio (TOCTOU).
+    const lockedValid = await validateStoredAsset(config.url, config.storageDeleteCredential, {
+      path: candidate.path, mimeType: candidate.mimeType, sizeBytes: candidate.sizeBytes,
+    }, controller.signal);
+    if (lockedValid !== 'valid') {
+      await removeRejectedAsset(config.url, config.storageDeleteCredential, candidate.path, assetId, controller.signal);
+      response.status(422).json({ error: 'briefing_asset_signature_mismatch', message: 'O arquivo mudou durante a verificação e foi descartado.' });
+      return;
+    }
+    response.status(200).json({ verifiedAt });
+  } catch {
+    response.status(503).json({ error: 'briefing_asset_verification_unavailable', message: 'Não conseguimos verificar o arquivo agora. Ele não foi anexado.' });
+  } finally {
+    clearTimeout(timeout);
+  }
+}

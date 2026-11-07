@@ -1,0 +1,137 @@
+import { StrictMode, type ReactNode, lazy, Suspense, useEffect, useRef } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { AppErrorBoundary } from './components/AppErrorBoundary';
+import { QuoteCartProvider } from './context/QuoteCartContext';
+import { CustomerAuthProvider } from './context/CustomerAuthContext';
+import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
+import { browserScrollRestorationAdapter, restoreScrollPosition } from './lib/scrollRestoration';
+
+// Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
+// estática (import direto), arrastando QuoteDrawer/ConversationForm/
+// CampaignFinder/lógica de catálogo para o chunk de entrada e estourando o
+// orçamento de performance. Alinhada ao padrão lazy() de todas as outras rotas.
+const HomePage = lazy(() => import('./pages/HomePage'));
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const CatalogsPage = lazy(() => import('./pages/CatalogsPage'));
+const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage'));
+const ProductPage = lazy(() => import('./pages/ProductPage'));
+const QuotePage = lazy(() => import('./pages/QuotePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const CustomerLoginPage = lazy(() => import('./pages/CustomerLoginPage'));
+const CustomerAccountPage = lazy(() => import('./pages/CustomerAccountPage'));
+const CustomerQuotePage = lazy(() => import('./pages/CustomerQuotePage'));
+const AuthConfirmPage = lazy(() => import('./pages/AuthConfirmPage'));
+const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
+const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
+const IdeaLandingPage = lazy(() => import('./pages/IdeaLandingPage'));
+const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
+
+function ScrollManager() {
+  const { key, pathname } = useLocation();
+  const initialRender = useRef(true);
+  const previousPathname = useRef<string | null>(null);
+  const positions = useRef(new Map<string, number>());
+  useEffect(() => {
+    // positions.current nunca é reatribuído (só mutado com set/delete), então
+    // capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra,
+    // que não distingue esse Map estável de um ref de nó DOM reatribuível.
+    const positionsMap = positions.current;
+    const savedPosition = positionsMap.get(key);
+    const pathChanged = previousPathname.current !== null && previousPathname.current !== pathname;
+    // Atualizações locais de busca/filtro mudam a URL, mas não devem roubar foco
+    // nem devolver a pessoa ao topo da mesma página.
+    let cancelRestoration: (() => void) | undefined;
+    if (previousPathname.current === null || pathChanged) {
+      if (savedPosition === undefined) window.scrollTo({ top: 0, behavior: 'auto' });
+      else cancelRestoration = restoreScrollPosition(savedPosition, browserScrollRestorationAdapter());
+    }
+    const cancelOnIntent = () => cancelRestoration?.();
+    if (cancelRestoration) {
+      window.addEventListener('wheel', cancelOnIntent, { passive: true, once: true });
+      window.addEventListener('touchstart', cancelOnIntent, { passive: true, once: true });
+      window.addEventListener('pointerdown', cancelOnIntent, { passive: true, once: true });
+      window.addEventListener('keydown', cancelOnIntent, { once: true });
+    }
+    let frame: number | undefined;
+    if (initialRender.current) {
+      initialRender.current = false;
+    } else if (pathChanged) {
+      frame = window.requestAnimationFrame(() => {
+        document.getElementById('conteudo')?.focus({ preventScroll: true });
+      });
+    }
+    previousPathname.current = pathname;
+    return () => {
+      cancelRestoration?.();
+      window.removeEventListener('wheel', cancelOnIntent);
+      window.removeEventListener('touchstart', cancelOnIntent);
+      window.removeEventListener('pointerdown', cancelOnIntent);
+      window.removeEventListener('keydown', cancelOnIntent);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+      positionsMap.set(key, window.scrollY);
+      // Mantém a memória de navegação curta sem crescer durante longas sessões.
+      if (positionsMap.size > 40) positionsMap.delete(positionsMap.keys().next().value as string);
+    };
+  }, [key, pathname]);
+  return null;
+}
+
+function RouteFallback() {
+  return <div className="route-fallback" role="status" aria-label="Carregando página"><span /><span /><span /></div>;
+}
+
+// Reseta o error boundary a cada troca de rota: se um lazy chunk falhar ao
+// carregar, navegar para outra rota mostra a nova página em vez de manter
+// a tela de erro global.
+function RouteBoundary({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return <AppErrorBoundary key={pathname}>{children}</AppErrorBoundary>;
+}
+
+export default function App() {
+  return (
+    <StrictMode>
+      <BrowserRouter>
+        <QuoteCartProvider>
+          <CustomerAuthProvider>
+            <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
+            <SpeedInsights beforeSend={redactTelemetryUrl} />
+            <ScrollManager />
+            <RouteBoundary>
+              <Layout>
+                <Suspense fallback={<RouteFallback />}>
+                  <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/catalogo" element={<CatalogPage />} />
+                  <Route path="/catalogos" element={<CatalogsPage />} />
+                  <Route path="/montar-kit" element={<KitBuilderPage />} />
+                  <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
+                  <Route path="/produto/:identifier" element={<ProductPage />} />
+                  <Route path="/orcamento" element={<QuotePage />} />
+                  <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                  <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
+                  <Route path="/sobre" element={<AboutPage />} />
+                  <Route path="/contato" element={<ContactPage />} />
+                  <Route path="/privacidade" element={<PrivacyPage />} />
+                  <Route path="/entrar" element={<CustomerLoginPage />} />
+                  <Route path="/auth/confirm" element={<AuthConfirmPage />} />
+                  <Route path="/definir-senha" element={<SetPasswordPage />} />
+                  <Route path="/minha-conta" element={<CustomerAccountPage />} />
+                  <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </Layout>
+            </RouteBoundary>
+          </CustomerAuthProvider>
+        </QuoteCartProvider>
+      </BrowserRouter>
+    </StrictMode>
+  );
+}
