@@ -159,7 +159,7 @@ Cada item junta todas as origens que pedem a mesma coisa. "Origens" usa: **MZ** 
 | PF-52 | Sincronização automática do carrinho entre dispositivos | BLOQUEADO (decisão de produto) | Hoje só por seleções salvas explícitas | `QuoteCartContext.tsx` sem sync remoto | MZ UX02, UX59 | DONO |
 | PF-53 | Favoritos: e2e multi-aba, offline, promoção no limite de 100 | PARCIAL | Lógica com 24 testes do hook; sem e2e Playwright de favoritos; sem tratamento offline | 0 ocorrências de `favorit` em `e2e/`; 0 de `navigator.onLine` em `src/` | FE 014; P23:07,10; P24:11–12 | ENG |
 | PF-54 | Feedback opcional de clareza; eventos das hipóteses Carnegie; indicadores e linha de base | NÃO INICIADO | Sem evento `feedback_`/`summary_edited`/`campaign_conflict`; sem baseline | `src/lib/analytics.ts:4-36` | CA 010, 090, 095 | ENG + DONO |
-| PF-55 | Inventário de afirmações comerciais e limites de persuasão | NÃO INICIADO | "proposta real", "materiais de menor impacto", "curadoria humana", "recomendação sob medida" (PR #94) sem fonte/dono | `HomePage.tsx:211,220`; `campaignPresets.ts:50`; `CatalogPage.tsx:30` | CA 007, 009 | DONO |
+| PF-55 | Inventário de afirmações comerciais e limites de persuasão | IMPLEMENTADO | "proposta real", "materiais de menor impacto", "curadoria humana", "recomendação sob medida" (PR #94) sem fonte/dono | `HomePage.tsx:211,220`; `campaignPresets.ts:50`; `CatalogPage.tsx:30` | CA 007, 009 | DONO |
 | PF-56 | Registro rastreável de aprovação visual | IMPLEMENTADO | Cada PNG tem dono, data, PR, mergeCommit e SHA-256 em `docs/aprovacoes-visuais/registro.json`; `npm run approvals:visual:check` reprova imagem fora do registro | `docs/aprovacoes-visuais/REGISTRO.md` | CA 020, 094 | ENG |
 
 ### 2.7 Conteúdo, marca e SEO
