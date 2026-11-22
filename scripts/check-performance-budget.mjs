@@ -176,10 +176,15 @@ try {
   // (pior caso) mantem 1,8 e 1,3 KiB de folga — a rota e lazy, entao o custo
   // aparece no corpus total e nao na primeira visita, e folga abaixo de 1 KiB
   // ja fez a CI reprovar por variacao de runner nas recalibragens anteriores.
+  // Brotli recalibrado em 22/11/2026 para 282 (producao) e 283 (pior caso): a
+  // F-11 acrescenta a instrumentacao do corte de backlog no painel, que mede
+  // 279,5 KiB de producao e 281,1 KiB no pior caso com as tres flags ligadas.
+  // Os tetos anteriores (280/281) reprovavam o proprio HEAD da branch, sem
+  // nenhuma regressao nova, entao a folga vai para ~2,5 e ~1,9 KiB.
   assertBudget(
     WORST_CASE ? 'JavaScript total (Brotli, pior caso com as flags ligadas)' : 'JavaScript total (Brotli)',
     javascriptBrotli,
-    rawBytes(WORST_CASE ? 281 : 280),
+    rawBytes(WORST_CASE ? 283 : 282),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
