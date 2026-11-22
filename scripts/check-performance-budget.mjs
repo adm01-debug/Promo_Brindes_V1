@@ -192,6 +192,8 @@ try {
   // previa 278,4 e 279,4 KiB e por isso a CI reprovou ao rebasear em main. A
   // folga fica em ~1,6 e ~2,0 KiB, acima da variacao de runner (~0,2 KiB) e
   // abaixo do custo de uma feature nova, entao regressao real continua reprovando.
+  // A F-11 mediu 281,1 KiB de pior caso depois de rebasear sobre a F-12; esse
+  // total ja cabe no teto de 284 abaixo, entao nao ha recalibragem nova aqui.
   assertBudget(
     WORST_CASE ? 'JavaScript total (Brotli, pior caso com as flags ligadas)' : 'JavaScript total (Brotli)',
     javascriptBrotli,
