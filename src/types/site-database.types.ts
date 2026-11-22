@@ -34,6 +34,10 @@ export type Database = {
         Args: { p_path: string }
         Returns: boolean
       }
+      cancel_site_notification_backlog: {
+        Args: { p_reason: string }
+        Returns: Json
+      }
       claim_my_quote_requests: { Args: never; Returns: Json }
       claim_site_commercial_team_alert: {
         Args: { p_request_id: string }
@@ -261,10 +265,6 @@ export type Database = {
       }
       set_my_selection_archived: {
         Args: { p_archived: boolean; p_expected_version: number; p_id: string }
-        Returns: Json
-      }
-      cancel_site_notification_backlog: {
-        Args: { p_reason: string }
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
@@ -1217,6 +1217,16 @@ export type Database = {
         }
       }
       audit_actor: { Args: never; Returns: string }
+      cancel_ineligible_notification_backlog: {
+        Args: {
+          p_actor_label: string
+          p_max_age: string
+          p_reason: string
+          p_request_id: string
+          p_request_kind: string
+        }
+        Returns: Json
+      }
       commercial_team_alert_payload: {
         Args: { p_delivery_id: string }
         Returns: Json
@@ -1270,35 +1280,25 @@ export type Database = {
       }
       normalize_email: { Args: { p_email: string }; Returns: string }
       normalize_selection_references: { Args: { p_items: Json }; Returns: Json }
+      notification_delivery_is_eligible: {
+        Args: {
+          p_created_at: string
+          p_max_age: string
+          p_request_id: string
+          p_request_kind: string
+        }
+        Returns: boolean
+      }
       notification_policy: {
         Args: never
         Returns: {
           batch_max: number
           lease_timeout: string
-          max_attempts: number
           max_age: string
+          max_attempts: number
           retry_base_seconds: number
           retry_cap_seconds: number
         }[]
-      }
-      cancel_ineligible_notification_backlog: {
-        Args: {
-          p_request_kind: string
-          p_request_id: string
-          p_actor_label: string
-          p_reason: string
-          p_max_age: string
-        }
-        Returns: Json
-      }
-      notification_delivery_is_eligible: {
-        Args: {
-          p_request_kind: string
-          p_request_id: string
-          p_created_at: string
-          p_max_age: string
-        }
-        Returns: boolean
       }
       quote_notification_payload: {
         Args: { p_delivery_id: string }
