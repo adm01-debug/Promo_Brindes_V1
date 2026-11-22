@@ -137,7 +137,14 @@ try {
   // neste worktree com as tres flags: 986,2 KiB; sem as flags, 980,6 KiB. A
   // margem nova e de 1,8 KiB, porque o raw ja vinha justo — o teto Brotli
   // abaixo e quem barra regressao de transferencia.
-  assertBudget('JavaScript total', javascript, rawBytes(988));
+  // Teto recalibrado em 22/11/2026 de 988 para 997 KiB quando a F-12
+  // (supressao de bounce e reprocessamento auditado na fila de notificacoes)
+  // adicionou ao back-office a aba de reprocessamento e a leitura de supressao.
+  // Medicao do pior caso com as tres flags neste worktree: 994,5 KiB sobre a
+  // base de 986,2 KiB da main no mesmo comando (+8,3 KiB, quase tudo icone e
+  // markup da aba nova). A folga nova e de ~2,5 KiB, o mesmo criterio das
+  // recalibragens anteriores; o teto Brotli segue barrando transferencia.
+  assertBudget('JavaScript total', javascript, rawBytes(997));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
@@ -167,10 +174,15 @@ try {
   // (pior caso) mantem 1,8 e 1,3 KiB de folga — a rota e lazy, entao o custo
   // aparece no corpus total e nao na primeira visita, e folga abaixo de 1 KiB
   // ja fez a CI reprovar por variacao de runner nas recalibragens anteriores.
+  // Brotli recalibrado em 22/11/2026 de 279/278 para 281/280 KiB pelo mesmo
+  // motivo do teto raw acima (F-12): producao medida em 278,4 KiB e pior caso
+  // com as tres flags em 279,4 KiB. A folga fica em 1,6 KiB dos dois lados,
+  // acima da variacao de runner (~0,2 KiB) e abaixo do custo de uma feature
+  // nova, entao uma regressao real continua reprovando.
   assertBudget(
     WORST_CASE ? 'JavaScript total (Brotli, pior caso com as flags ligadas)' : 'JavaScript total (Brotli)',
     javascriptBrotli,
-    rawBytes(WORST_CASE ? 279 : 278),
+    rawBytes(WORST_CASE ? 281 : 280),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
