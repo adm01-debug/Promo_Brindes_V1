@@ -34,6 +34,20 @@ export type Database = {
         Args: { p_path: string }
         Returns: boolean
       }
+      check_cron_heartbeats: {
+        Args: never
+        Returns: {
+          consecutive_failures: number
+          expected_interval_seconds: number
+          is_late: boolean
+          last_failed_at: string
+          last_failure_detail: string
+          last_ok_at: string
+          name: string
+          seconds_since_activity: number
+          status: string
+        }[]
+      }
       claim_my_quote_requests: { Args: never; Returns: Json }
       claim_site_commercial_team_alert: {
         Args: { p_request_id: string }
@@ -155,6 +169,14 @@ export type Database = {
         Args: { p_batch_size?: number }
         Returns: Json
       }
+      get_site_notification_delivery_report: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
+      get_site_notification_suppression: {
+        Args: { p_email_hash: string }
+        Returns: Json
+      }
       get_site_quote_request: { Args: { p_request_id: string }; Returns: Json }
       get_site_shared_selection: {
         Args: { p_identifier_hash: string; p_token: string }
@@ -208,6 +230,18 @@ export type Database = {
         Args: { p_batch_size?: number; p_retention_days?: number }
         Returns: Json
       }
+      purge_site_notification_provider_events: {
+        Args: { p_batch_size?: number; p_retention_days?: number }
+        Returns: Json
+      }
+      reconcile_site_notification_provider_events: {
+        Args: { p_batch_size?: number }
+        Returns: Json
+      }
+      record_cron_heartbeat: {
+        Args: { p_detail?: string; p_name: string; p_ok: boolean }
+        Returns: undefined
+      }
       record_site_notification_dispatch_started: {
         Args: { p_delivery_id: string; p_lease_token: string }
         Returns: boolean
@@ -227,6 +261,10 @@ export type Database = {
       }
       reply_site_quote_adjustment: {
         Args: { p_adjustment_id: string; p_response: string; p_status?: string }
+        Returns: Json
+      }
+      reprocess_site_notification_deliveries: {
+        Args: { p_delivery_ids: string[]; p_reason: string }
         Returns: Json
       }
       request_my_quote_adjustment: {
@@ -505,6 +543,36 @@ export type Database = {
         }
         Relationships: []
       }
+      cron_heartbeats: {
+        Row: {
+          consecutive_failures: number
+          installed_at: string
+          last_failed_at: string | null
+          last_failure_detail: string | null
+          last_ok_at: string | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          consecutive_failures?: number
+          installed_at?: string
+          last_failed_at?: string | null
+          last_failure_detail?: string | null
+          last_ok_at?: string | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          consecutive_failures?: number
+          installed_at?: string
+          last_failed_at?: string | null
+          last_failure_detail?: string | null
+          last_ok_at?: string | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       customer_briefing_assets: {
         Row: {
           created_at: string
@@ -748,27 +816,33 @@ export type Database = {
       }
       notification_provider_events: {
         Row: {
+          bounce_reason: string | null
           delivery_id: string | null
           event_type: string
           id: string
           provider: string
           provider_event_id: string
+          provider_message_id: string | null
           received_at: string
         }
         Insert: {
+          bounce_reason?: string | null
           delivery_id?: string | null
           event_type: string
           id?: string
           provider: string
           provider_event_id: string
+          provider_message_id?: string | null
           received_at?: string
         }
         Update: {
+          bounce_reason?: string | null
           delivery_id?: string | null
           event_type?: string
           id?: string
           provider?: string
           provider_event_id?: string
+          provider_message_id?: string | null
           received_at?: string
         }
         Relationships: [
@@ -1235,6 +1309,7 @@ export type Database = {
         Returns: undefined
       }
       current_titular_verified_email: { Args: never; Returns: string }
+      email_hash: { Args: { p_email: string }; Returns: string }
       erase_titular_request_metadata: {
         Args: { p_metadata: Json }
         Returns: Json
@@ -1278,6 +1353,14 @@ export type Database = {
       }
       quote_notification_payload: {
         Args: { p_delivery_id: string }
+        Returns: Json
+      }
+      reprocess_notification_deliveries_core: {
+        Args: {
+          p_actor_label: string
+          p_delivery_ids: string[]
+          p_reason: string
+        }
         Returns: Json
       }
     }
