@@ -157,8 +157,8 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-52 | Sync do carrinho entre dispositivos | BLOQUEADO | Decisão | `QuoteCartContext.tsx:57,77` | não | DONO |
 | PF-53 | Favoritos: e2e multi-aba, offline, limite 100 | PARCIAL | e2e do limite de 100 e tratamento offline | `e2e/favorites.spec.ts:14,30`; `grep navigator.onLine` = 0 | sim (#193) | ENG |
 | PF-54 | Feedback de clareza; eventos Carnegie; baseline | NÃO INICIADO | `feedback_*`, `summary_edited`, `campaign_conflict` | `analytics.ts:1-40` | não | ENG + DONO |
-| PF-55 | Inventário de afirmações comerciais | NÃO INICIADO | Documento com fonte/dono | `HomePage.tsx:211`; `CatalogPage.tsx:30`; `QuotePage.tsx:385` | não | DONO |
 | PF-56 | Registro rastreável de aprovação visual | PARCIAL | Mockups versionados (#103) sem registro quem/quando/versão | `docs/mockups-*` 16 PNG; `aprovacao-visual-design.md:8-13` | sim (#103) | DONO + ENG |
+| PF-55 | Inventário de afirmações comerciais | IMPLEMENTADO | Documento com fonte/dono | `HomePage.tsx:211`; `CatalogPage.tsx:30`; `QuotePage.tsx:385` | não | DONO |
 
 ### 2.3 Conteúdo, SEO, segurança do repositório, banco e contratos (anexo 03)
 

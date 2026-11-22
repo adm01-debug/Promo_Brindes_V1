@@ -32,7 +32,7 @@
 | PF-52 | Sync automático do carrinho entre dispositivos | BLOQUEADO (decisão) | Decisão | `QuoteCartContext.tsx:57,77` (só StorageEvent) | não | DONO |
 | PF-53 | Favoritos: e2e multi-aba, offline, limite 100 | PARCIAL | Falta e2e do limite de 100 na promoção e tratamento offline | `e2e/favorites.spec.ts:14,30`; `grep navigator.onLine src/` = 0; `useOccasionFavorites.ts:400`; `customerOccasionFavorites.ts:20` | sim parcial: #193 | ENG |
 | PF-54 | Feedback de clareza; eventos Carnegie; baseline | NÃO INICIADO | `feedback_*`, `summary_edited`, `campaign_conflict`, baseline | `analytics.ts:1-40` (33 eventos); grep = 0 | parcial-não (#168/#172/#175 só landings) | ENG + DONO |
-| PF-55 | Inventário de afirmações comerciais | NÃO INICIADO | Documento com fonte/dono | `HomePage.tsx:211`; `campaignPresets.ts:50`; `CatalogPage.tsx:30`; `ProductCard.tsx:64`; `ProductPage.tsx:155`; `QuotePage.tsx:385` | não | DONO |
+| PF-55 | Inventário de afirmações comerciais | IMPLEMENTADO | Documento com fonte/dono | `HomePage.tsx:211`; `campaignPresets.ts:50`; `CatalogPage.tsx:30`; `ProductCard.tsx:64`; `ProductPage.tsx:155`; `QuotePage.tsx:385` | não | DONO |
 | PF-56 | Registro rastreável de aprovação visual | PARCIAL | Mockups versionados (#103, 16 PNGs) sem registro de aprovação (quem/quando/versão) nem referência em docs | `docs/mockups-carnegie-20261005/` (11), `docs/mockups-gift-lovers-20261005/` (5); `grep -rln mockups-carnegie docs/*.md` = 0; `aprovacao-visual-design.md:8-13` | sim: #103 | DONO + ENG |
 
 Divergências: PF-56 "nenhum mockup após 09/09" desatualizado; PF-37 PR #94 mergeada; PF-49/PF-53 docs desatualizados; PrivacyPage §9 sem fluxo; PF-31 lacunas fechadas por #161; matriz LK44 WhatsApp.
