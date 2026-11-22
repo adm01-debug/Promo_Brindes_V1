@@ -17,7 +17,7 @@ const security = {
   'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'",
 };
 const shell = '<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root"></div></body></html>';
-const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
+const approved = (origin) => `Smoke aprovado em ${origin}: configuração do banco saudável, páginas HTML (CSP+X-Frame em todas as rotas), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401.`;
 
 const reply = (status, headers = security, body = '') => (request, response) => {
   response.writeHead(status, headers);
@@ -140,6 +140,19 @@ test('o 503 do health entra na mensagem com o código do problema', async () => 
   assert.equal(outcome.hits['/api/health'], 3);
 });
 
+test('o health roda antes das paginas para nomear a causa de um 503 geral', async () => {
+  // Banco mal apontado derruba todas as paginas. Sem o health na frente, o smoke
+  // gastaria 3 tentativas de cada rota HTML para dizer "/: HTTP 503" e nunca o motivo.
+  const outcome = await smoke({
+    '/': reply(503),
+    '/api/health': reply(503, { ...security, 'content-type': 'application/json' }, '{"ok":false,"code":"unsafe_database_target"}'),
+  });
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.message, '/api/health: HTTP 503 {"ok":false,"code":"unsafe_database_target"} (após 3 tentativas)');
+  assert.equal(outcome.hits['/api/health'], 3);
+  assert.equal(outcome.hits['/'], undefined, 'nenhuma pagina deveria ter sido buscada');
+});
+
 test('o 5xx de uma página HTML nao despeja o corpo no log', async () => {
   // /api/site-page devolve a página inteira em 503: ler esse corpo e cortar em
   // 200 caracteres enchia o log de "<!doctype html>" sem dizer qual falha era.
@@ -240,7 +253,8 @@ test('conexão derrubada e porta fechada reprovam com o caminho e a causa de red
 
   const closed = await deployment();
   await closed.close();
-  await assert.rejects(runSmoke(closed.origin, fast), /^Error: \/: fetch failed.* \(após 3 tentativas\)$/);
+    // O health e a primeira rota: com o servidor fora, a falha de rede sai nele.
+  await assert.rejects(runSmoke(closed.origin, fast), /^Error: \/api\/health: fetch failed.* \(após 3 tentativas\)$/);
 });
 
 test('segue redirecionamento e registra aviso quando outra origem responde', async () => {
