@@ -434,5 +434,6 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `save_my_selection` | `p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer` | — |
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |
-| `site_notification_queue_health` | `` | Idade do job elegível mais antigo e contagem de exhausted por canal (Etapa 29); devolve só contagens e canais, sem conteúdo pessoal. |
+| `cancel_site_notification_backlog` | `p_reason text` | Porta do back-office (F-11) que corta o backlog inelegível da fila: pedido em spam, e-mail anonimizado por direito ao esquecimento e entrega acima da janela de `notification_policy().max_age`. Exige operador ativo e motivo de 3 a 200 caracteres, gravado em `admin_audit_log` com o nome do operador. Devolve `cancelled`, `cancelledIds` e `scanned`. |
+| `site_notification_queue_health` | `` | Idade do job elegível mais antigo, contagem de exhausted e de `outOfWindowCount` (acima da janela, à espera do próximo claim — F-11) por canal; devolve só contagens e canais, sem conteúdo pessoal. |
 | `update_site_quote_status` | `p_request_id uuid, p_status text` | Muda o status de um orçamento respeitando site_private.status_transitions e registra a trilha (F-03). O update é condicionado ao status lido, então duas abas abertas não sobrescrevem uma à outra. |
