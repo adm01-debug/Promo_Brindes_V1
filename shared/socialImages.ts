@@ -20,3 +20,47 @@ export const catalogSocialImages: Record<CatalogEditorialId, string> = {
 export function catalogSocialImage(id: CatalogEditorialId | null | undefined): string | undefined {
   return id ? catalogSocialImages[id] : undefined;
 }
+// Capa social (1200x630) de cada data da agenda aberta em
+// /datas-comemorativas?data=<id>. A fonte dos ids e api/_lib/curatedPagePreviews.ts,
+// que tambem alimenta o HTML inicial de api/site-page.ts; o teste
+// tests/api/site-page.test.ts falha se um id publicado ficar sem card ou sem arquivo.
+// Os arquivos saem de scripts/generate-social-cards.mjs.
+export const occasionSocialImages: Record<string, string> = {
+  'ano-novo': '/images/og/data-ano-novo.png',
+  'volta-ao-trabalho': '/images/og/data-volta-ao-trabalho.png',
+  'carnaval': '/images/og/data-carnaval.png',
+  'dia-da-mulher': '/images/og/data-dia-da-mulher.png',
+  'dia-do-consumidor': '/images/og/data-dia-do-consumidor.png',
+  'dia-da-felicidade': '/images/og/data-dia-da-felicidade.png',
+  'pascoa': '/images/og/data-pascoa.png',
+  'dia-da-terra': '/images/og/data-dia-da-terra.png',
+  'dia-do-trabalho': '/images/og/data-dia-do-trabalho.png',
+  'dia-do-marketing': '/images/og/data-dia-do-marketing.png',
+  'dia-das-maes': '/images/og/data-dia-das-maes.png',
+  'dia-da-industria': '/images/og/data-dia-da-industria.png',
+  'dia-do-meio-ambiente': '/images/og/data-dia-do-meio-ambiente.png',
+  'dia-dos-namorados': '/images/og/data-dia-dos-namorados.png',
+  'festas-juninas': '/images/og/data-festas-juninas.png',
+  'dia-do-amigo': '/images/og/data-dia-do-amigo.png',
+  'dia-da-amizade': '/images/og/data-dia-da-amizade.png',
+  'dia-dos-pais': '/images/og/data-dia-dos-pais.png',
+  'dia-do-estudante': '/images/og/data-dia-do-estudante.png',
+  'dia-do-estagiario': '/images/og/data-dia-do-estagiario.png',
+  'dia-do-cliente': '/images/og/data-dia-do-cliente.png',
+  'dia-da-arvore': '/images/og/data-dia-da-arvore.png',
+  'dia-da-secretaria': '/images/og/data-dia-da-secretaria.png',
+  'dia-do-vendedor': '/images/og/data-dia-do-vendedor.png',
+  'dia-das-criancas': '/images/og/data-dia-das-criancas.png',
+  'dia-do-professor': '/images/og/data-dia-do-professor.png',
+  'halloween': '/images/og/data-halloween.png',
+  'empreendedorismo-feminino': '/images/og/data-empreendedorismo-feminino.png',
+  'consciencia-negra': '/images/og/data-consciencia-negra.png',
+  'black-friday': '/images/og/data-black-friday.png',
+  'dia-da-pessoa-com-deficiencia': '/images/og/data-dia-da-pessoa-com-deficiencia.png',
+  'natal': '/images/og/data-natal.png',
+  'confraternizacao': '/images/og/data-confraternizacao.png',
+};
+
+export function occasionSocialImage(id: string | null | undefined): string | undefined {
+  return id ? occasionSocialImages[id] : undefined;
+}
