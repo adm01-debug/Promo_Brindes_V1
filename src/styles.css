@@ -4010,7 +4010,8 @@ p {
 }
 
 .app-error {
-  min-height: 100svh;
+.app-error__incident { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; letter-spacing: .06em; }
+.app-error__actions { display: flex; flex-wrap: wrap; gap: 10px; }  min-height: 100svh;
   display: grid;
   place-content: center;
   justify-items: start;
