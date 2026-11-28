@@ -290,7 +290,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-UX-01 | Confirmação pós-envio com resumo da seleção, imprimir e prazo (PLANO_UX UX67; Gen Z) | PARCIAL | Sucesso não lista itens nem imprime; prazo = PF-02 | `QuotePage.tsx:370-403,435` | ENG + mockup |
 | NOVO-UX-02 | Breadcrumb nomeado em todas as páginas internas (UX_STRATEGY) | PARCIAL | Só produto tem trilha | `ProductPage.tsx:140-141` | ENG + mockup |
 | NOVO-UX-03 | E2E troca de conta A→B na mesma aba (plano-50 #13; PORTAL 30) | PARCIAL | — | `smoke.spec.ts:790-850` | ENG |
-| NOVO-UX-04 | Catches silenciosos instrumentados (plano-50 #39) | PARCIAL | `reportClientError` e `operationalAlerts` engolem motivo | `clientObservability.ts:16-18`; `operationalAlerts.ts:35-36` | ENG |
+| NOVO-UX-04 | Catches silenciosos instrumentados (plano-50 #39) | RESOLVIDO | `clientObservability.ts:16-18`; `operationalAlerts.ts:35-36` | ENG |
 | NOVO-UX-05 | Comparador 2–4 itens no moodboard; ausências como "consultar" (Freeshop 5.7) | PARCIAL (desvio) | Limite 3; na bandeja do catálogo | `catalogComparison.ts:4` | DONO ou ENG |
 | NOVO-UX-06 | Editorial com vínculo mensurável a buscas/saves (Freeshop P2) | PARCIAL | Eventos sem `source`/`collection_id` | `analytics.ts:8-9,14-15,35-36` | ENG |
 | NOVO-WF-02 | `SITE_SUPABASE_DB_URL` (credencial de DDL, #165) fora de lembrete, runbooks e preflight | PARCIAL | Incluir | `release.yml:79-103`; `secrets-rotation-reminder.yml:37-40` | ENG |
