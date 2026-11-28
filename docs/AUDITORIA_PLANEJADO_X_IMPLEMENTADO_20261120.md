@@ -273,8 +273,8 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-34 | Pr?-preencher e-mail da conta no or?amento (CA 071) | RESOLVIDO | Efeito preenche `contact.email` quando a conta est? logada e o campo est? vazio; e-mail digitado ou do rascunho vence. Testes em `QuotePage.context.test.tsx:149` | `QuotePage.tsx:75-79` | ENG |
 | NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | PARCIAL | Só no submit | `QuotePage.tsx:241` | ENG |
 | NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | RESOLVIDO | `SUBMISSION_TIMEOUT_MESSAGE` admite a d?vida e manda conferir a linha do tempo antes de reenviar; teste garante que n?o h? "tente novamente" | `src/lib/http.ts:7`; `src/lib/http.test.ts` | ENG |
-| NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | PARCIAL | Ação visível | `personalDataReset.ts` | ENG |
-| NOVO-CA-23 | Limite de comparação acessível: explicar o 4º item (CA 048) [AV] | PARCIAL | Só `title` | `ProductCard.tsx:72-76` | ENG |
+| NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | RESOLVIDO | "Remover contexto" fica na superf?cie vis?vel, sem exigir abrir o editor; teste garante o clique direto | `QuotePage.tsx:582-590`; `QuotePage.context.test.tsx` | ENG |
+| NOVO-CA-23 | Limite de compara??o acess?vel: explicar o 4? item (CA 048) [AV] | RESOLVIDO | `title` trocado por texto `sr-only` ligado por `aria-describedby`; cobre teclado e leitor de tela | `ProductCard.tsx:76-84`; `ProductCard.compare.test.tsx` | ENG |
 | NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | PARCIAL | Aviso geral só | `ProductPage.tsx:157` | ENG + CONTEÚDO |
 | NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | PARCIAL | Orientar correção | `catalog.ts:497-498`; `ProductPage.tsx:50-51,69,80` | ENG + DONO |
 | NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |

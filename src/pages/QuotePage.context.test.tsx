@@ -106,9 +106,10 @@ describe('editor do contexto da campanha no orçamento (PF-41)', () => {
     expect(mocks.setCampaign).toHaveBeenCalledWith(expect.objectContaining({ mood: 'premium', moment: 'evento', source: 'finder' }));
   });
 
-  it('permite remover o contexto recuperado do carrinho', () => {
+  it('permite remover o contexto recuperado do carrinho sem abrir o editor (CA 040)', () => {
     renderPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    // O botao tem de estar na superficie visivel, nao atras de "Ajustar contexto".
+    expect(screen.queryByLabelText('Editor do contexto da campanha')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
     expect(mocks.setCampaign).toHaveBeenCalledWith(undefined);
   });

@@ -579,16 +579,14 @@ export default function QuotePage() {
                   </div>
                 )}
               </div>
-              {campaignContextOpen ? (
-                <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
+              <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
+                {!campaignContextOpen && <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>}
+                <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                  {/* CA 040: descartar o contexto nao pode depender de abrir o editor. */}
                   <button type="button" className="text-button text-button--danger" onClick={() => setActiveCampaign(undefined)}>Remover contexto</button>
+                  {!campaignContextOpen && <button type="button" className="text-button" onClick={() => setCampaignContextOpen(true)}>Ajustar contexto</button>}
                 </div>
-              ) : (
-                <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
-                  <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>
-                  <button type="button" className="text-button" onClick={() => setCampaignContextOpen(true)}>Ajustar contexto</button>
-                </div>
-              )}
+              </div>
             </aside>
           )}
           <form ref={formRef} className="quote-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
