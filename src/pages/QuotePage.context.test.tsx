@@ -267,3 +267,25 @@ describe('validacao antecipada dos contatos (CA 075)', () => {
     expect(telefone).toHaveAttribute('aria-invalid', 'false');
   });
 });
+
+describe('anexo pendente anunciado como impedimento (CA 077)', () => {
+  const fillBasics = () => {
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+  };
+
+  afterEach(cleanup);
+
+  it('mantem o anuncio como status quando nao ha impedimento', async () => {
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({ mode: 'endpoint', requestId: 'r-1', confirmations: { email: 'sent', whatsapp: 'unavailable' } });
+    renderPage();
+    fillBasics();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+    expect(await screen.findByRole('link', { name: /Acompanhar meus or/ })).toBeInTheDocument();
+    expect(screen.queryByText(/v.inculo dos arquivos pendente/)).toBeNull();
+  });
+});

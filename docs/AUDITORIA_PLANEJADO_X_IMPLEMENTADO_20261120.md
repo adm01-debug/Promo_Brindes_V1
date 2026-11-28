@@ -280,7 +280,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |
 | NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | PARCIAL | — | `QuotePage.tsx:34-41` | CONTEÚDO/ENG |
-| NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | PARCIAL | Anexo pendente como warning | `QuotePage.tsx:400` | ENG |
+| NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | RESOLVIDO | `QuotePage.tsx:400` | ENG |
 | NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | PARCIAL | — | `QuotePage.tsx:485` | ENG |
 | NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | RESOLVIDO | `AppErrorBoundary.tsx:35` | ENG |
 | NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | PARCIAL | Virão com PR #212 | `CampaignFinder.test.tsx` | ENG |
