@@ -268,7 +268,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-FE-13 | Estado offline explícito (FE 065) | RESOLVIDO | — | `src/lib/connection.ts` + `useConnectionStatus` + `OfflineBanner` no `App.tsx`: avisa antes do envio, anuncia a volta por 4s, `aria-live=polite`; 4 asserções em `OfflineBanner.test.tsx` | ENG |
 | NOVO-FE-14 | Contrato Vercel testado: rewrites, headers, `crons`, auth de cron (FE 089) | RESOLVIDO | `tests/api/maxDuration.test.ts:48-90` | ENG |
 | NOVO-FE-15 | Bateria final de regressão sobre o **candidato final** (FE 093) | PARCIAL | `prod-readiness.md` avaliou `8a810bd`, não `40f6420` | `docs/prod-readiness.md:3-5,63` | ENG |
-| NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | PARCIAL | `grep sku src/lib/search.ts` = 0 | `CatalogFeedback.tsx:32-41` | ENG |
+| NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | RESOLVIDO | Estado vazio oferece revisar o briefing quando ha busca ativa; teste em `CatalogFeedback.test.tsx` | PR #259
 | NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | PARCIAL | Drawer sem campanha | `QuoteDrawer.tsx:206-216` | ENG + mockup |
 | NOVO-CA-34 | Pr?-preencher e-mail da conta no or?amento (CA 071) | RESOLVIDO | Efeito preenche `contact.email` quando a conta est? logada e o campo est? vazio; e-mail digitado ou do rascunho vence. Testes em `QuotePage.context.test.tsx:149` | `QuotePage.tsx:75-79` | ENG |
 | NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | RESOLVIDO | `QuotePage.tsx:241` | ENG |

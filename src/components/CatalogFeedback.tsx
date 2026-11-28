@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { AlertCircle, PackageSearch, RefreshCw } from 'lucide-react';
 
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
@@ -29,7 +30,7 @@ export function CatalogError({ message, onRetry }: { message: string; onRetry?: 
   );
 }
 
-export function CatalogEmpty({ onClear, suggestion, onApplySuggestion, skuQuery, onApplySkuQuery }: { onClear?: () => void; suggestion?: string | null; onApplySuggestion?: () => void; skuQuery?: string | null; onApplySkuQuery?: () => void }) {
+export function CatalogEmpty({ onClear, suggestion, onApplySuggestion, skuQuery, onApplySkuQuery, briefingPath }: { onClear?: () => void; suggestion?: string | null; onApplySuggestion?: () => void; skuQuery?: string | null; onApplySkuQuery?: () => void; briefingPath?: string | null }) {
   return (
     <div className="catalog-message">
       <span className="catalog-message__icon"><PackageSearch size={28} /></span>
@@ -38,6 +39,7 @@ export function CatalogEmpty({ onClear, suggestion, onApplySuggestion, skuQuery,
       {skuQuery && onApplySkuQuery && <button type="button" className="text-button" onClick={onApplySkuQuery}>Buscar pelo SKU exato “{skuQuery}”</button>}
       {suggestion && onApplySuggestion && <button type="button" className="text-button" onClick={onApplySuggestion}>Você quis dizer “{suggestion}”?</button>}
       {onClear && <button type="button" className="button button--outline" onClick={onClear}>Limpar filtros</button>}
+      {briefingPath && <Link className="text-button" to={briefingPath}>Nao achou? Revise o seu briefing</Link>}
     </div>
   );
 }
