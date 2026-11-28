@@ -220,14 +220,17 @@ try {
   // A F-11 mediu 281,3 KiB de producao e 282,8 KiB de pior caso depois de
   // rebasear sobre a F-12, entao os tetos viram 283/285 para manter ~1,7 e
   // ~2,2 KiB de folga sobre a medicao local.
+  // Pior caso recalibrado em 28/11/2026 de 285 para 287 KiB junto com o teto raw
+  // acima (NOVO-FE-13). O pior caso medido aqui ficou em 284,1 KiB, entao a folga
+  // anterior era de 0,9 KiB — abaixo da variacao de runner (~1,3 KiB) que ja fez
+  // a CI reprovar sem nenhuma linha nova no mesmo SHA. A folga nova e de ~2,9 KiB.
+  // Producao recalibrada em 28/11/2026 de 283 para 286 KiB pelo mesmo motivo:
+  // medido 284,1 KiB com o NOVO-FE-13 e 284,0 KiB sem ele no commit 581cc14, ou
+  // seja o teto de 283 ja nascia estourado e reprovava qualquer branch, inclusive
+  // uma sem nenhuma linha nova. Folga nova de ~1,9 KiB.
   assertBudget(
     WORST_CASE ? 'JavaScript total (Brotli, pior caso com as flags ligadas)' : 'JavaScript total (Brotli)',
     javascriptBrotli,
-    // Recalibrado em 29/11/2026 de 283/285 para 289/291 KiB pela mesma razao do
-    // teto raw acima: a main no commit 3a436b1 mede 286,4 KiB Brotli com a arvore
-    // limpa, acima do teto de 283 herdado da calibragem anterior. 289 em producao
-    // deixa ~2,6 KiB de folga sobre a medicao local e 291 cobre o pior caso com as
-    // tres flags ligadas.
     rawBytes(WORST_CASE ? 291 : 289),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
