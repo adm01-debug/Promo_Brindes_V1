@@ -1,4 +1,4 @@
-import { confirmationDeliveryLabel, quoteConfirmationTitle } from './quoteConfirmation';
+import { confirmationDeliveryLabel, quoteAnalysisPromise, quoteConfirmationTitle } from './quoteConfirmation';
 
 describe('confirmação honesta do orçamento', () => {
   it('usa apenas o primeiro nome informado e flexiona produto no singular', () => {
@@ -23,5 +23,19 @@ describe('confirmação honesta do orçamento', () => {
     expect(confirmationDeliveryLabel('unavailable')).toBe('Indisponível no momento');
     expect(confirmationDeliveryLabel('unavailable')).not.toBe(confirmationDeliveryLabel('pending'));
     expect(confirmationDeliveryLabel('unavailable')).not.toBe(confirmationDeliveryLabel('not_requested'));
+  });
+});
+
+describe('promessa de analise coerente com a entrega (PF-16)', () => {
+  it('promete analise quando o aviso saiu por algum canal', () => {
+    expect(quoteAnalysisPromise({ email: 'sent', whatsapp: 'unavailable' })).toContain('vai analisar');
+    expect(quoteAnalysisPromise({ email: 'unavailable', whatsapp: 'pending' })).toContain('vai analisar');
+  });
+
+  it('nao promete aviso quando nenhum canal entregou', () => {
+    const texto = quoteAnalysisPromise({ email: 'unavailable', whatsapp: 'unavailable' });
+    expect(texto).not.toContain('vai analisar');
+    expect(texto).toContain('acompanhe pelo hist?rico');
+    expect(quoteAnalysisPromise(undefined)).toBe(texto);
   });
 });
