@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
+import { ClearSelectionConfirm } from '../components/ClearSelectionConfirm';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
@@ -95,6 +96,8 @@ export default function QuotePage() {
   const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
   const [success, setSuccess] = useState<{ mode: 'endpoint' | 'email'; href?: string; requestId?: string; contactName?: string; itemCount?: number; confirmations?: { email: 'sent' | 'pending' | 'unavailable'; whatsapp: ConfirmationDeliveryStatus }; assets?: { status: 'attached' | 'pending'; count: number } } | null>(null);
   const [website, setWebsite] = useState('');
+  const [confirmClearSelection, setConfirmClearSelection] = useState(false);
+  const clearSelection = () => { if (cart.itemCount > 0) setConfirmClearSelection(true); };
   const formRef = useRef<HTMLFormElement>(null);
   const availabilityNoticeRef = useRef<HTMLDivElement>(null);
   // Ao responder ou recusar, os quatro botões deixam de existir. Sem mover o
@@ -545,7 +548,7 @@ export default function QuotePage() {
 
       <div className="container quote-layout">
         <fieldset className="quote-items submission-lock" aria-labelledby="selection-title" disabled={sending}>
-          <div className="quote-section-heading"><div><span>01</span><div><h2 id="selection-title">Produtos selecionados</h2><p>{cart.itemCount} {cart.itemCount === 1 ? 'item' : 'itens'} · {totalUnits.toLocaleString('pt-BR')} unidades estimadas</p></div></div><button type="button" onClick={cart.clear}>Limpar seleção</button></div>
+          <div className="quote-section-heading"><div><span>01</span><div><h2 id="selection-title">Produtos selecionados</h2><p>{cart.itemCount} {cart.itemCount === 1 ? 'item' : 'itens'} · {totalUnits.toLocaleString('pt-BR')} unidades estimadas</p></div></div><button type="button" onClick={clearSelection}>Limpar seleção</button></div>
           {cart.items.some((item) => item.productUnavailable || item.variantUnavailable) && <div ref={availabilityNoticeRef} className="quote-availability-alert" role="alert" tabIndex={-1}><strong>Esta seleção precisa de revisão.</strong><span>Um produto ou uma cor de uma solicitação anterior mudou no catálogo. Remova a referência sinalizada ou escolha uma opção atual.</span></div>}
           <div className="quote-items__list">
             {cart.items.map((item) => (
@@ -619,6 +622,7 @@ export default function QuotePage() {
         </section>
       </div>
       <div className="container quote-faq-wrap"><ContextualFaq scope="quote" /></div>
+      <ClearSelectionConfirm open={confirmClearSelection} itemCount={cart.itemCount} idSuffix="quote-page" onCancel={() => setConfirmClearSelection(false)} onConfirm={() => { cart.clear(); setConfirmClearSelection(false); }} />
     </>
   );
 }

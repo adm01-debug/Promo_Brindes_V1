@@ -6342,6 +6342,7 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .customer-timeline time { margin-top: 5px; color: var(--muted); font-size: .67rem; }
 .customer-timeline p { color: var(--muted); font-size: .73rem; line-height: 1.5; }
 .customer-timeline__empty { color: var(--muted); line-height: 1.6; }
+.customer-timeline__next { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--green-dark); background: #f4f8ef; color: var(--ink) !important; font-weight: 700; }
 .customer-proposals { display: grid; gap: 12px; }
 .customer-proposals article { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 18px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--white); }
 .customer-proposals article.is-current { border-color: var(--green-dark); box-shadow: 4px 4px 0 var(--acid); }
