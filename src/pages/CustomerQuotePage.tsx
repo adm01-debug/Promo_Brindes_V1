@@ -14,7 +14,7 @@ import { saveQuoteRepeat } from '../lib/quoteRepeat';
 import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { customerAdjustmentsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { fetchProductsByIds } from '../lib/catalog';
-import { reconcileHistoricalQuoteItems } from '../lib/quoteItems';
+import { describeRepeatQuantityChanges, reconcileHistoricalQuoteItems } from '../lib/quoteItems';
 
 function dateLabel(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(value));
@@ -133,12 +133,16 @@ function QuoteContent() {
       const products = await fetchProductsByIds(sourceQuote.items.map((item) => item.productId), controller.signal, 50);
       if (controller.signal.aborted || currentContextRef.current !== operationContext) return;
       const reconciledItems = reconcileHistoricalQuoteItems(sourceQuote.items, products);
+      const quantityChanges = describeRepeatQuantityChanges(
+        sourceQuote.items.map((item) => ({ ...item, key: `${item.productId}::${item.colorName?.toLocaleLowerCase('pt-BR') || 'sem-cor'}` })),
+        reconciledItems,
+      );
       const campaign = normalizeCampaignBrief(sourceQuote.campaign);
       const briefing = normalizeQuoteBriefing(sourceQuote.briefing);
       cart.replaceItems(reconciledItems);
       cart.setCampaign(campaign);
       cart.setSelectionTitle(briefing?.actionName);
-      saveQuoteRepeat({ quoteId: sourceQuote.id, campaign, briefing });
+      saveQuoteRepeat({ quoteId: sourceQuote.id, campaign, briefing, quantityChanges });
       trackFunnelEvent('customer_quote_repeated', { item_count: reconciledItems.length });
       void navigate(`/orcamento?repetir=${encodeURIComponent(sourceQuote.id)}`);
     } catch {

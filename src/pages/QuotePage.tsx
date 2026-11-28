@@ -82,6 +82,7 @@ export default function QuotePage() {
   const [params] = useSearchParams();
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
+  const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
   const [contact, setContact] = useState(savedDraft.contact);
   const [briefing, setBriefing] = useState(() => {
     const restored = repeatContext?.briefing ? { ...EMPTY_QUOTE_BRIEFING, ...repeatContext.briefing } : savedDraft.briefing;
@@ -566,6 +567,17 @@ export default function QuotePage() {
 
         <section className="quote-form-section" aria-labelledby="briefing-title">
           <div className="quote-section-heading"><div><span>02</span><div><h2 id="briefing-title">Seu briefing</h2><p>Campos com * são obrigatórios</p></div></div><button type="button" className="text-button" disabled={sending} onClick={discardDraft}>Apagar rascunho</button></div>
+          {repeatQuantityChanges.length > 0 && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o orçamento">
+              <strong>O catálogo mudou desde o orçamento original.</strong>
+              <ul>
+                {repeatQuantityChanges.map((change) => (
+                  <li key={change.name}>{change.name}: {change.from.toLocaleString('pt-BR')} → {change.to.toLocaleString('pt-BR')} unidades (mínimo atual)</li>
+                ))}
+              </ul>
+              <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
+            </aside>
+          )}
           <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.</p>
           {(campaignLabels.length > 0 || campaignContextOpen) && (
             <aside className="quote-campaign-context" aria-label="Contexto recuperado da sua campanha">

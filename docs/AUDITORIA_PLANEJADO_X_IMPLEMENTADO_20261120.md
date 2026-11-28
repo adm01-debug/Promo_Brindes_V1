@@ -43,7 +43,7 @@ Quem destrava: **ENG** = engenharia pode fazer agora · **DONO** = decisão/cred
 | Estado hoje | Itens | IDs |
 | --- | ---: | --- |
 | IMPLEMENTADO | 16 | PF-04 (mensagem acionável; liberar o limite segue dependendo da triagem), PF-10, 27, 31 (código; aplicação remota a confirmar), 49, 66, 67 (com divergência: `allowed_actions: selected`), 77, 80, 85, 102, 103, 109, 112, 117, 128 |
-| PARCIAL | 46 | PF-01, 11, 14, 15, 16, 17, 18, 23, 24, 25, 28, 32, 35, 37, 40, 42, 43, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
+| PARCIAL | 45 | PF-01, 11, 14, 15, 16, 17, 18, 23, 24, 25, 28, 32, 35, 37, 40, 42, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
 | PARCIAL-VALIDAÇÃO | 5 | PF-06, 26, 51, 65, 92 |
 | NÃO INICIADO | 28 | PF-03, 05, 12, 30, 34, 38 (PR #211), 39 (PR #212), 41 (PR #213), 45, 47, 54, 55, 68, 82, 84, 87, 90, 93, 95, 98, 99, 107, 110, 113, 120, 121, 124, 125 — **sete destes (03, 05, 12, 30, 47, 87, 125) já estão IMPLEMENTADOS; ver a reverificação de 28/11 no fim do documento** |
 | BLOQUEADO (externo) | 23 | PF-02, 07, 08, 09, 13, 22, 33, 36, 46, 52, 57, 58, 59, 64, 69, 76, 83, 86, 89, 104, 105, 126, 127 |
@@ -145,7 +145,7 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-40 | Separar intenção de filtros; explicar seleção/ordenação | PARCIAL | Mostrar qual resposta virou filtro; descrever "Curadoria Promo" | `CatalogPage.tsx:44,62-67`; `useCatalogPageState.ts:80-102,115` | não | DONO + ENG |
 | PF-41 | Contexto editável no orçamento; ordem da conversa | NÃO INICIADO | Formulário começa por dados pessoais (PR #213 aberta) | `QuotePage.tsx:469-488` | não | ENG + mockup |
 | PF-42 | Telefone coerente orçamento × contato | PARCIAL | Decisão de regra | `QuotePage.tsx:39,477`; `ConversationForm.tsx:110` | não | DONO |
-| PF-43 | Repetir orçamento sem esconder mudanças | PARCIAL | Aviso ao ajustar quantidade ao mínimo | `quoteItems.ts:174` | não | ENG |
+| PF-43 | Repetir orçamento sem esconder mudanças | RESOLVIDO | `quoteItems.ts:174` | não | ENG |
 | PF-44 | Retorno ao adicionar; confirmação ao limpar | RESOLVIDO | `QuotePage.tsx:449,466`; `QuoteDrawer.tsx:209,274-278` | não | ENG |
 | PF-45 | "Por que este produto"; ideias de uso | IMPLEMENTADO (aprovação visual do painel pendente com o DONO) | Regra determinística sobre atributos declarados + sugestões editoriais rotuladas; as duas primeiras ideias ecoam momento e público do briefing, quando declarados | `src/lib/productApplications.ts`; `src/components/ProductApplications.tsx`; `ProductPage.tsx` (seção após `product-overview`) | sim: #236 | ENG + CONTEÚDO |
 | PF-46 | Personalização por família; múltiplo de compra | BLOQUEADO | Contrato só `allows_personalization`/`min_quantity` | `catalog.ts:76,81,226` | não | CONTEÚDO |

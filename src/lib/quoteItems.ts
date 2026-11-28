@@ -149,6 +149,22 @@ export function normalizeQuoteItemsForTransmission(values: QuoteItem[]): QuoteIt
  * Revalida uma seleção histórica sem apagar silenciosamente o que mudou.
  * Referências indisponíveis permanecem visíveis e bloqueiam o novo envio até revisão.
  */
+/**
+ * PF-43: ao repetir um orçamento, quantidades abaixo do mínimo atual são
+ * elevadas silenciosamente pelo catálogo. Esta função lista o que mudou para a
+ * pessoa ver antes de reenviar, em vez de descobrir na proposta.
+ */
+export function describeRepeatQuantityChanges(before: QuoteItem[], after: QuoteItem[]): Array<{ name: string; from: number; to: number }> {
+  const afterByKey = new Map(after.map((item) => [item.key, item]));
+  const changes: Array<{ name: string; from: number; to: number }> = [];
+  for (const item of before) {
+    const updated = afterByKey.get(item.key) || after.find((candidate) => candidate.productId === item.productId);
+    if (!updated || updated.quantity === item.quantity) continue;
+    changes.push({ name: updated.name || item.name, from: item.quantity, to: updated.quantity });
+  }
+  return changes;
+}
+
 export function reconcileHistoricalQuoteItems(items: QuoteItem[], products: CatalogProduct[]): QuoteItem[] {
   const productsById = new Map(products.map((product) => [product.id, product]));
   return normalizeQuoteItems(items.map((item) => {
