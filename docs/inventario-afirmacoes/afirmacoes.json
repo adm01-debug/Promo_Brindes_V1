@@ -173,7 +173,7 @@
       "where": [
         {
           "file": "src/components/ContextualFaq.tsx",
-          "line": 18,
+          "line": 20,
           "snippet": "O contato continua pelo e-mail ou WhatsApp informado no briefing"
         }
       ],
@@ -192,7 +192,7 @@
       "where": [
         {
           "file": "src/components/ContextualFaq.tsx",
-          "line": 15,
+          "line": 16,
           "snippet": "Amostra, variantes, apresentação individual e prazo dependem do produto"
         }
       ],
