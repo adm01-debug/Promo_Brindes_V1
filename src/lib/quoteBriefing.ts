@@ -130,6 +130,14 @@ export function quoteBriefingForm(value: unknown): QuoteBriefingForm {
   };
 }
 
+export function quoteBriefingChannelNotice(value: unknown): string {
+  const normalized = normalizeQuoteBriefing(value);
+  if (!normalized?.responseChannel) return 'Sem prefer?ncia de canal: a equipe responde pelo contato que voc? informou.';
+  const label = quoteBriefingLabels.responseChannel[normalized.responseChannel];
+  if (normalized.responseChannel === 'sem-preferencia') return 'Sem prefer?ncia de canal: a equipe responde pelo contato que voc? informou.';
+  return `A equipe combina os detalhes por ${label} e registra essa prefer?ncia no seu or?amento.`;
+}
+
 export function quoteBriefingSummary(briefing?: QuoteBriefingDetails): string[] {
   if (!briefing) return [];
   return [
