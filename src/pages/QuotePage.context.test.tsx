@@ -293,3 +293,23 @@ describe('anexo pendente anunciado como impedimento (CA 077)', () => {
     expect(screen.queryByText(/v.inculo dos arquivos pendente/)).toBeNull();
   });
 });
+
+describe('conta como beneficio opcional no formulario (PF-28)', () => {
+  afterEach(() => {
+    cleanup();
+    mocks.user = null;
+  });
+
+  it('explica o beneficio e deixa claro que a conta e opcional', () => {
+    renderPage();
+    const aviso = screen.getByText(/n.o exige conta/);
+    expect(aviso).toHaveTextContent('hist?rico');
+    expect(screen.getByRole('link', { name: 'Entrar ou criar conta' })).toHaveAttribute('href', '/entrar?next=/orcamento');
+  });
+
+  it('nao convida a entrar quem ja esta logado', () => {
+    mocks.user = { id: 'u-1', email: 'ana@empresa.test' } as { id: string };
+    renderPage();
+    expect(screen.queryByText(/n.o exige conta/)).toBeNull();
+  });
+});

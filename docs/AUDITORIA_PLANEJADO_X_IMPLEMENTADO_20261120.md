@@ -130,7 +130,7 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-25 | Pedidos de ajuste | PARCIAL | Flag `false` por padrão; sem roteamento; bloqueio após 3; sem e2e | `siteFeatureFlags.ts:6`; `.env.example:30`; `CustomerQuotePage.tsx:246` | não | ENG + DONO |
 | PF-26 | Ciclo real de autenticação | PARCIAL-VALIDAÇÃO | Ensaio humano com e-mail real | `CustomerLoginPage.tsx:52,59,89`; e2e mocka `/auth/v1/user` | não | PESSOAS |
 | PF-27 | Rate limit de propostas/anexos → 429 | IMPLEMENTADO | — | `customer-proposals.ts:119`; `briefing-assets.ts:129` | sim (#183) | — |
-| PF-28 | Conta como benefício opcional explicado | PARCIAL | Explicar antes/durante o formulário | `QuotePage.tsx:403` | não | ENG + mockup |
+| PF-28 | Conta como benefício opcional explicado | RESOLVIDO | `QuotePage.tsx:403` | não | ENG + mockup |
 | PF-29 | Linha do tempo com próximo passo por status | RESOLVIDO | `customerAccount.ts:27-37` | não | ENG |
 | PF-30 | Direitos do titular (exportação, correção, autoexclusão) | NÃO INICIADO | RPCs, UI, registro | greps = 0; `PrivacyPage.tsx:17` | não | ENG + jurídico |
 | PF-31 | Apagamento completo | IMPLEMENTADO (código) | Confirmar aplicação remota (snapshot 19/11 mostra `20261117030000/030100` aplicadas) | `20261117030000:83-118,205-234` | sim (#161) | DONO (reparo retroativo) |

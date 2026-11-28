@@ -2863,6 +2863,9 @@ p {
 
 .quote-draft-notice {
 .quote-repeat-notice { display: grid; gap: 6px; margin: 0 0 18px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fff8e6; }
+.quote-form__account-hint { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 0 0 16px; padding: 12px 14px; border: 1px solid #d8e3ec; border-radius: 10px; background: #f6fafd; font-size: .88rem; color: #33485c; }
+.quote-form__account-hint a { font-weight: 600; }
+
 .quote-repeat-notice strong { font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
 .quote-repeat-notice ul { margin: 0; padding-left: 18px; }
 .quote-repeat-notice li, .quote-repeat-notice span { font-size: .8rem; line-height: 1.5; color: var(--muted); }  max-width: 760px;
