@@ -2200,6 +2200,13 @@ p {
 }
 
 .product-quantity .quantity-control { width: 100%; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.product-quantity__adjustment {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-text-muted, #5b5b5b);
+}
+
 .product-info > .button { min-height: 52px; margin-top: auto; padding-inline: 10px; font-size: 0.82rem; }
 
 .product-quantity label,

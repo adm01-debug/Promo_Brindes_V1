@@ -276,7 +276,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | RESOLVIDO | "Remover contexto" fica na superf?cie vis?vel, sem exigir abrir o editor; teste garante o clique direto | `QuotePage.tsx:582-590`; `QuotePage.context.test.tsx` | ENG |
 | NOVO-CA-23 | Limite de compara??o acess?vel: explicar o 4? item (CA 048) [AV] | RESOLVIDO | `title` trocado por texto `sr-only` ligado por `aria-describedby`; cobre teclado e leitor de tela | `ProductCard.tsx:76-84`; `ProductCard.compare.test.tsx` | ENG |
 | NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | PARCIAL | Aviso geral só | `ProductPage.tsx:157` | ENG + CONTEÚDO |
-| NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | PARCIAL | Orientar correção | `catalog.ts:497-498`; `ProductPage.tsx:50-51,69,80` | ENG + DONO |
+| NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | RESOLVIDO | Quantidade fora do minimo/maximo ou nao inteira mostra o valor usado e o motivo (`product-quantity-adjustment`); testes em `ProductPage.quantity.test.tsx` | PR #259
 | NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |
 | NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | PARCIAL | — | `QuotePage.tsx:34-41` | CONTEÚDO/ENG |
