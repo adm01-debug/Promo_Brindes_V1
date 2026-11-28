@@ -43,7 +43,7 @@ Quem destrava: **ENG** = engenharia pode fazer agora · **DONO** = decisão/cred
 | Estado hoje | Itens | IDs |
 | --- | ---: | --- |
 | IMPLEMENTADO | 16 | PF-04 (mensagem acionável; liberar o limite segue dependendo da triagem), PF-10, 27, 31 (código; aplicação remota a confirmar), 49, 66, 67 (com divergência: `allowed_actions: selected`), 77, 80, 85, 102, 103, 109, 112, 117, 128 |
-| PARCIAL | 44 | PF-01, 11, 15, 16, 17, 18, 23, 24, 25, 28, 32, 35, 37, 40, 42, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
+| PARCIAL | 61 | PF-01, PF-11, PF-15, PF-23, PF-24, PF-25, PF-32, PF-35, PF-40, PF-42, PF-48, PF-50, PF-53, PF-54, PF-60, PF-62, PF-63, PF-70, PF-71, PF-72, PF-73, PF-74, PF-78, PF-79, PF-90, PF-94, PF-96, PF-97, PF-100, PF-101, PF-106, PF-108, PF-111, PF-114, PF-116, PF-118, PF-122, PF-123, NOVO-FE-12, NOVO-FE-15, NOVO-CA-22, NOVO-CA-30, NOVO-CA-27, NOVO-CA-28, NOVO-CA-32, NOVO-CA-36, NOVO-CA-41, NOVO-CA-18, NOVO-CA-24, NOVO-UX-01, NOVO-UX-02, NOVO-UX-03, NOVO-UX-06, NOVO-WF-02, NOVO-WF-04, NOVO-PC-03, NOVO-GR-02, NOVO-FE-01/NOVO-CA-01, NOVO-FE-02, NOVO-FE-06, NOVO-CA-02/04/05 |
 | PARCIAL-VALIDAÇÃO | 5 | PF-06, 26, 51, 65, 92 |
 | NÃO INICIADO | 28 | PF-03, 05, 12, 30, 34, 38 (PR #211), 39 (PR #212), 41 (PR #213), 45, 47, 54, 55, 68, 82, 84, 87, 90, 93, 95, 98, 99, 107, 110, 113, 120, 121, 124, 125 — **sete destes (03, 05, 12, 30, 47, 87, 125) já estão IMPLEMENTADOS; ver a reverificação de 28/11 no fim do documento** |
 | BLOQUEADO (externo) | 23 | PF-02, 07, 08, 09, 13, 22, 33, 36, 46, 52, 57, 58, 59, 64, 69, 76, 83, 86, 89, 104, 105, 126, 127 |
