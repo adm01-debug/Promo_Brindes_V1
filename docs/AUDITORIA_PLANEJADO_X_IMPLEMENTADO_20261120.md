@@ -279,7 +279,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | RESOLVIDO | Quantidade fora do minimo/maximo ou nao inteira mostra o valor usado e o motivo (`product-quantity-adjustment`); testes em `ProductPage.quantity.test.tsx` | PR #259
 | NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |
-| NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | PARCIAL | — | `QuotePage.tsx:34-41` | CONTEÚDO/ENG |
+| NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | RESOLVIDO | As 6 mensagens do briefing dizem o que fazer e por que, em vez de acusar o campo; testes de contato atualizados em `QuotePage.context.test.tsx` | PR #259
 | NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | RESOLVIDO | `QuotePage.tsx:400` | ENG |
 | NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | RESOLVIDO | `QuotePage.tsx:485` | ENG |
 | NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | RESOLVIDO | `AppErrorBoundary.tsx:35` | ENG |

@@ -40,12 +40,12 @@ function formatPhone(value: string): string {
 
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
-  if (contact.name.trim().length < 2) errors.name = 'Informe seu nome.';
-  if (contact.company.trim().length < 2) errors.company = 'Informe o nome da empresa.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Informe um e-mail válido.';
-  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Informe um telefone com DDD.';
-  if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data a partir de hoje.';
-  if (!contact.privacyAccepted) errors.privacyAccepted = 'Confirme que leu o aviso de privacidade.';
+  if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
+  if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: e por ele que enviamos a proposta e o protocolo.';
+  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD: e por WhatsApp ou telefone que alinhamos os detalhes.';
+  if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
+  if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
   return errors;
 }
 

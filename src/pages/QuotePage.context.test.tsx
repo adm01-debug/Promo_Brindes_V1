@@ -251,9 +251,9 @@ describe('validacao antecipada dos contatos (CA 075)', () => {
     renderPage();
     const email = screen.getByLabelText(/Seu e-mail/);
     fireEvent.change(email, { target: { value: 'ana@empresa' } });
-    expect(screen.queryByText('Informe um e-mail válido.')).toBeNull();
+    expect(screen.queryByText(/Confira o e-mail/)).toBeNull();
     fireEvent.blur(email);
-    expect(screen.getByText('Informe um e-mail válido.')).toBeTruthy();
+    expect(screen.getByText(/Confira o e-mail/)).toBeTruthy();
     expect(email).toHaveAttribute('aria-invalid', 'true');
   });
 
@@ -262,10 +262,10 @@ describe('validacao antecipada dos contatos (CA 075)', () => {
     const telefone = screen.getByLabelText(/Telefone/);
     fireEvent.change(telefone, { target: { value: '1199' } });
     fireEvent.blur(telefone);
-    expect(screen.getByText('Informe um telefone com DDD.')).toBeTruthy();
+    expect(screen.getByText(/Inclua o DDD/)).toBeTruthy();
     fireEvent.change(telefone, { target: { value: '(11) 99999-9999' } });
     fireEvent.blur(telefone);
-    expect(screen.queryByText('Informe um telefone com DDD.')).toBeNull();
+    expect(screen.queryByText(/Inclua o DDD/)).toBeNull();
     expect(telefone).toHaveAttribute('aria-invalid', 'false');
   });
 });
