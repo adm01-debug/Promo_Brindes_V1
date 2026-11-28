@@ -216,3 +216,27 @@ describe('feedback de clareza do envio (PF-54)', () => {
     expect(mocks.track).toHaveBeenCalledWith('campaign_context_adjusted', { resolution: 'removida', fields: 4 });
   });
 });
+
+describe('e-mail da conta no orcamento (CA 071)', () => {
+  afterEach(() => {
+    cleanup();
+    mocks.user = null;
+  });
+
+  it('preenche o e-mail de quem esta logado quando o campo esta vazio', async () => {
+    mocks.user = { id: 'u-1', email: 'Comprador@Empresa.com.br' } as { id: string };
+    renderPage();
+    const campo = screen.getByLabelText(/Seu e-mail/) as HTMLInputElement;
+    await waitFor(() => expect(campo.value).toBe('comprador@empresa.com.br'));
+  });
+
+  it('nao sobrescreve um e-mail diferente ja informado', async () => {
+    mocks.user = { id: 'u-1', email: 'comprador@empresa.com.br' } as { id: string };
+    renderPage();
+    const campo = screen.getByLabelText(/Seu e-mail/) as HTMLInputElement;
+    fireEvent.change(campo, { target: { value: 'outro@parceiro.com' } });
+    // Espera o ciclo do efeito: o valor digitado tem de vencer o da conta.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(campo.value).toBe('outro@parceiro.com');
+  });
+});

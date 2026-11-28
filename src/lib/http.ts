@@ -1,6 +1,10 @@
 // O servidor encerra o fluxo de orçamento em 24 s; o navegador guarda uma
 // margem para receber o protocolo e não abandonar uma persistência concluída.
 export const REQUEST_TIMEOUT_MS = 28_000;
+
+// Um envio que estourou o prazo pode ter sido gravado do outro lado. Pedir
+// "tente novamente" convida a duplicata; o texto tem de admitir a duvida.
+export const SUBMISSION_TIMEOUT_MESSAGE = 'O envio demorou mais que o esperado e não sabemos se ele foi recebido. Confira a linha do tempo do seu orçamento antes de reenviar.';
 const SITE_API_ROUTES = new Set(['/api/contact-requests', '/api/quote-requests']);
 
 export interface SubmissionAttempt {
@@ -84,7 +88,7 @@ export async function postJson(endpoint: string, payload: unknown, label: string
     });
     const body = await response.json().catch(() => {
       if (externalSignal?.aborted) throw new Error('O envio foi cancelado.');
-      if (controller.signal.aborted) throw new Error('O envio demorou além do esperado. Tente novamente.');
+      if (controller.signal.aborted) throw new Error(SUBMISSION_TIMEOUT_MESSAGE);
       return {};
     }) as { id?: string; requestId?: string; error?: string; message?: string; confirmations?: unknown };
     if (!response.ok) {
@@ -103,8 +107,8 @@ export async function postJson(endpoint: string, payload: unknown, label: string
   } catch (error) {
     if (error instanceof ClientRequestError) throw error;
     if (externalSignal?.aborted) throw new Error('O envio foi cancelado.', { cause: error });
-    if (controller.signal.aborted) throw new Error('O envio demorou além do esperado. Tente novamente.', { cause: error });
-    if (error instanceof Error && (error.message === 'O envio foi cancelado.' || error.message === 'O envio demorou além do esperado. Tente novamente.')) throw error;
+    if (controller.signal.aborted) throw new Error(SUBMISSION_TIMEOUT_MESSAGE, { cause: error });
+    if (error instanceof Error && (error.message === 'O envio foi cancelado.' || error.message === SUBMISSION_TIMEOUT_MESSAGE)) throw error;
     throw new Error('Não conseguimos conectar ao serviço de envio. Verifique sua conexão e tente novamente.', { cause: error });
   } finally {
     window.clearTimeout(timeout);

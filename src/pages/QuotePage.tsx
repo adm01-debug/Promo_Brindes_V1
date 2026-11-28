@@ -71,6 +71,13 @@ export default function QuotePage() {
   const cart = useQuoteCart();
   const auth = useCustomerAuth();
   const identityKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}`;
+  // CA 071: quem esta logado nao deveria redigitar o que a conta ja sabe. So
+  // preenche campo vazio — um e-mail digitado a mao (ou salvo no rascunho) manda.
+  const accountEmail = auth.user?.email?.trim().toLowerCase() || '';
+  useEffect(() => {
+    if (!accountEmail) return;
+    setContact((current) => (current.email.trim() ? current : { ...current, email: accountEmail }));
+  }, [accountEmail]);
   const [params] = useSearchParams();
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
