@@ -36,13 +36,34 @@ export function commercialAlertEmailDestination(): string {
   return process.env.COMMERCIAL_TEAM_ALERT_EMAIL?.trim() || DEFAULT_COMMERCIAL_ALERT_EMAIL;
 }
 
-/** Alerta comercial real só em produção; preview/dev não notificam o time.
- * Mesmo critério do guard de preview das confirmações (api/notifications.ts
+let missingChannelReported = false;
+
+/** Loga uma vez por inst?ncia que a rodada seguiu sem destino comercial --
+ * o lead continua na fila e ningu?m foi avisado. Sem este aviso operacional,
+ * o sil?ncio do cron parecia sa?de. Exportado para o teste que zera o flag. */
+export function resetCommercialAlertWarnings(): void {
+  missingChannelReported = false;
+}
+
+function reportMissingChannel(surface: 'sync' | 'cron'): void {
+  if (missingChannelReported) return;
+  missingChannelReported = true;
+  logServerWarning('commercial_alert_channel_missing', {
+    surface,
+    reason: 'commercial_team_webhook_url_or_email_provider_not_configured',
+    preview: process.env.VERCEL_ENV === 'preview',
+  });
+}
+
+/** Alerta comercial real s? em produ??o; preview/dev n?o notificam o time.
+ * Mesmo crit?rio do guard de preview das confirma??es (api/notifications.ts
  * configuredChannels). Sem esta trava, um deploy preview reivindicaria job e
  * dispararia alerta comercial real com payload de teste. Avaliada em runtime
  * (RPC/entrega) para ler o env do momento. */
-export function commercialAlertsEnabled(): boolean {
-  return process.env.VERCEL_ENV !== 'preview' && commercialAlertChannel() !== null;
+export function commercialAlertsEnabled(surface: 'sync' | 'cron' = 'sync'): boolean {
+  const enabled = process.env.VERCEL_ENV !== 'preview' && commercialAlertChannel() !== null;
+  if (!enabled) reportMissingChannel(surface);
+  return enabled;
 }
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

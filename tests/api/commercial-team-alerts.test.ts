@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   COMMERCIAL_ALERT_TIMEOUT_MS,
+  commercialAlertsEnabled,
   deliverCommercialAlertJob,
   deliverCommercialTeamAlertNow,
   parseCommercialAlertJob,
+  resetCommercialAlertWarnings,
   type CommercialAlertJob,
 } from '../../api/_lib/commercialTeamAlerts.js';
 
@@ -87,6 +89,36 @@ function commercialFetchMock(job?: unknown, webhookStatus = 202) {
 
 describe('alerta comercial de orçamento (PF-01)', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  describe('rodada sem destino configurado nao passa em silencio', () => {
+    it('registra a falta de canal uma vez e mantem o lead na fila', async () => {
+      configureSiteDatabase();
+      resetCommercialAlertWarnings();
+      vi.stubEnv('VERCEL_ENV', 'production');
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+      const fetchMock = commercialFetchMock(validJob());
+      vi.stubGlobal('fetch', fetchMock);
+
+      // Caminho sincrono do lead: sem destino, nao reivindica o job e avisa.
+      await expect(deliverCommercialTeamAlertNow(REQUEST_ID)).resolves.toBe('pending');
+      expect(commercialAlertsEnabled('sync')).toBe(false);
+      const calls = [...warn.mock.calls, ...info.mock.calls]
+        .map((entry) => JSON.stringify(entry))
+        .filter((entry) => entry.includes('commercial_alert_channel_missing'));
+      // Um aviso por instancia: a rodada seguinte nao repete o alarme.
+      const first = calls[0];
+      expect(first).toContain('webhook_url_or_email_provider_not_configured');
+      expect(first).toContain('"surface":"sync"');
+      const warnedOnce = warn.mock.calls.length;
+      await expect(deliverCommercialTeamAlertNow(REQUEST_ID)).resolves.toBe('pending');
+      expect(warn.mock.calls).toHaveLength(warnedOnce);
+      expect(fetchMock).not.toHaveBeenCalled();
+      warn.mockRestore();
+      info.mockRestore();
+      resetCommercialAlertWarnings();
+    });
+  });
 
   describe('parseCommercialAlertJob', () => {
     it('rejeita payload sem a forma mínima do job', () => {

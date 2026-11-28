@@ -295,7 +295,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-UX-06 | Editorial com vínculo mensurável a buscas/saves (Freeshop P2) | PARCIAL | Eventos sem `source`/`collection_id` | `analytics.ts:8-9,14-15,35-36` | ENG |
 | NOVO-WF-02 | `SITE_SUPABASE_DB_URL` (credencial de DDL, #165) fora de lembrete, runbooks e preflight | PARCIAL | Incluir | `release.yml:79-103`; `secrets-rotation-reminder.yml:37-40` | ENG |
 | NOVO-WF-04 | Release espera 4 gates fixos; `Contratos da automação local` e CodeQL fora da espera e da proteção | PARCIAL | Decidir e alinhar | `release.yml:53`; `automation-local.yml:23-24` | ENG + DONO |
-| NOVO-PC-03 | Alerta comercial silencioso sem `COMMERCIAL_TEAM_WEBHOOK_URL` (mesmo padrão de PF-88) | PARCIAL | Alerta/medição quando a URL está ausente | `commercialTeamAlerts.ts:20-22` | ENG + DONO |
+| NOVO-PC-03 | Alerta comercial silencioso sem `COMMERCIAL_TEAM_WEBHOOK_URL` (mesmo padrão de PF-88) | RESOLVIDO | Rodada sem webhook nem provedor de e-mail loga `commercial_alert_channel_missing` (uma vez por instancia, com `surface` sync/cron) e mantem o lead na fila; coberto em `commercial-team-alerts.test.ts` | `commercialTeamAlerts.ts:20-22` | ENG + DONO |
 | NOVO-GR-02 | `doctor` do Graphify não checa `tree_sitter_sql` localmente | PARCIAL | — | `graphify.mjs:890-902` | ENG |
 
 ### 3.2 Divergências entre documentos, workflows e código (itens novos)
