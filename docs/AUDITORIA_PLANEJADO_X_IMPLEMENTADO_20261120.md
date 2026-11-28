@@ -284,7 +284,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | RESOLVIDO | `QuotePage.tsx:485` | ENG |
 | NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | RESOLVIDO | `AppErrorBoundary.tsx:35` | ENG |
 | NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | PARCIAL | Virão com PR #212 | `CampaignFinder.test.tsx` | ENG |
-| NOVO-CA-18 | Datas → campanha por público/intenção (CA 030) | PARCIAL | `campaignBrief.ts:58-62` só ocasião | — | ENG |
+| NOVO-CA-18 | Datas → campanha por público/intenção (CA 030) | RESOLVIDO | O link da data especial leva `publico`/`momento`; o catalogo monta o briefing com ocasiao + publico + intencao (teste em `campaignBrief.test.ts`) | PR #259
 | NOVO-CA-24 | FAQ de mínimos; "Sim." em amostra (CA 049) | RESOLVIDO | FAQ de catalogo e de orcamento explica pedido minimo; a resposta de amostra deixa de abrir com 'Sim.' seco; 3 testes em `ContextualFaq.test.tsx` | PR #259
 | NOVO-CA-25 | Suíte de sinais incertos consolidada (CA 050) | PARCIAL-VALIDAÇÃO | — | `catalog.ts:226` | ENG |
 | NOVO-UX-01 | Confirmação pós-envio com resumo da seleção, imprimir e prazo (PLANO_UX UX67; Gen Z) | PARCIAL | Sucesso não lista itens nem imprime; prazo = PF-02 | `QuotePage.tsx:370-403,435` | ENG + mockup |

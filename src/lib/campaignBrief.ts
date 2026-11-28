@@ -55,6 +55,43 @@ export function campaignBriefLabels(brief?: CampaignBrief): string[] {
   ].filter((value): value is string => Boolean(value));
 }
 
+const occasionAudienceMap: Array<[string, CampaignAudience]> = [
+  ['clientes', 'clientes'],
+  ['colaboradores', 'colaboradores'],
+  ['eventos', 'publico-evento'],
+];
+
+const occasionMomentMap: Array<[string, CampaignMoment]> = [
+  ['relacionamento', 'relacionamento'],
+  ['reconhecimento', 'reconhecimento'],
+  ['sazonal', 'sazonal'],
+  ['evento', 'evento'],
+];
+
+function lookup<Value extends string>(pairs: Array<[string, Value]>, key: string): Value | undefined {
+  return (pairs.find(([name]) => name === key) ?? [undefined, undefined])[1];
+}
+
+const MOMENT_BY_OCCASION: Record<string, CampaignMoment> = {
+  relacionamento: 'relacionamento',
+  reconhecimento: 'reconhecimento',
+  sazonal: 'sazonal',
+  evento: 'evento',
+};
+
+/** CA 030 (NOVO-CA-18): quando a data especial chega ao catalogo, o contexto do
+ * briefing precisa carregar publico e intencao — antes so a ocasiao viajava, e o
+ * orcamento perdia a direcao da campanha montada em /datas-comemorativas. */
+export function occasionAudienceContext(values: string[]): Pick<CampaignBrief, 'audience' | 'moment'> {
+  const key = (values[0] ?? '').trim();
+  const audience = lookup(occasionAudienceMap, key);
+  const moment = values.length === 1 ? lookup(occasionMomentMap, key) : undefined;
+  return {
+    audience,
+    moment: values.length > 1 ? 'sazonal' : moment ?? 'sazonal',
+  };
+}
+
 export function occasionCatalogUrl(occasion: NonNullable<CampaignBrief['occasion']>, query = ''): string {
   const params = new URLSearchParams({ ocasiao: occasion.id, ocasiao_nome: occasion.name, ocasiao_data: occasion.date });
   if (query.trim()) params.set('q', query.trim());
