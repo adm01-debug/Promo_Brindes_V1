@@ -241,3 +241,29 @@ describe('e-mail da conta no orcamento (CA 071)', () => {
     expect(campo.value).toBe('outro@parceiro.com');
   });
 });
+
+describe('validacao antecipada dos contatos (CA 075)', () => {
+  afterEach(cleanup);
+
+  it('aponta o e-mail invalido ao sair do campo, sem esperar o envio', () => {
+    renderPage();
+    const email = screen.getByLabelText(/Seu e-mail/);
+    fireEvent.change(email, { target: { value: 'ana@empresa' } });
+    expect(screen.queryByText('Informe um e-mail válido.')).toBeNull();
+    fireEvent.blur(email);
+    expect(screen.getByText('Informe um e-mail válido.')).toBeTruthy();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('limpa o aviso quando o campo volta a ser valido', () => {
+    renderPage();
+    const telefone = screen.getByLabelText(/Telefone/);
+    fireEvent.change(telefone, { target: { value: '1199' } });
+    fireEvent.blur(telefone);
+    expect(screen.getByText('Informe um telefone com DDD.')).toBeTruthy();
+    fireEvent.change(telefone, { target: { value: '(11) 99999-9999' } });
+    fireEvent.blur(telefone);
+    expect(screen.queryByText('Informe um telefone com DDD.')).toBeNull();
+    expect(telefone).toHaveAttribute('aria-invalid', 'false');
+  });
+});

@@ -271,7 +271,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | PARCIAL | `grep sku src/lib/search.ts` = 0 | `CatalogFeedback.tsx:32-41` | ENG |
 | NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | PARCIAL | Drawer sem campanha | `QuoteDrawer.tsx:206-216` | ENG + mockup |
 | NOVO-CA-34 | Pr?-preencher e-mail da conta no or?amento (CA 071) | RESOLVIDO | Efeito preenche `contact.email` quando a conta est? logada e o campo est? vazio; e-mail digitado ou do rascunho vence. Testes em `QuotePage.context.test.tsx:149` | `QuotePage.tsx:75-79` | ENG |
-| NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | PARCIAL | Só no submit | `QuotePage.tsx:241` | ENG |
+| NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | RESOLVIDO | `QuotePage.tsx:241` | ENG |
 | NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | RESOLVIDO | `SUBMISSION_TIMEOUT_MESSAGE` admite a d?vida e manda conferir a linha do tempo antes de reenviar; teste garante que n?o h? "tente novamente" | `src/lib/http.ts:7`; `src/lib/http.test.ts` | ENG |
 | NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | RESOLVIDO | "Remover contexto" fica na superf?cie vis?vel, sem exigir abrir o editor; teste garante o clique direto | `QuotePage.tsx:582-590`; `QuotePage.context.test.tsx` | ENG |
 | NOVO-CA-23 | Limite de compara??o acess?vel: explicar o 4? item (CA 048) [AV] | RESOLVIDO | `title` trocado por texto `sr-only` ligado por `aria-describedby`; cobre teclado e leitor de tela | `ProductCard.tsx:76-84`; `ProductCard.compare.test.tsx` | ENG |
