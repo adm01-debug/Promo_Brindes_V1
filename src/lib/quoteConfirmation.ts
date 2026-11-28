@@ -17,9 +17,11 @@ export function confirmationDeliveryLabel(status: ConfirmationDeliveryStatus): s
 }
 
 export function quoteAnalysisPromise(confirmations?: { email?: ConfirmationDeliveryStatus; whatsapp?: ConfirmationDeliveryStatus }): string {
+  // A promessa so existe se algo saiu: e-mail 'sent'/'pending' ou WhatsApp idem.
   const entregue = confirmations?.email === 'sent' || confirmations?.email === 'pending'
     || confirmations?.whatsapp === 'sent' || confirmations?.whatsapp === 'pending';
-  return entregue
-    ? 'Nosso time de especialistas vai analisar suas refer?ncias e confirmar as possibilidades de personaliza??o e prazo. Voc? recebe o pr?ximo passo no e-mail informado.'
-    : 'Sua solicita??o foi registrada aqui. O aviso autom?tico por e-mail ou WhatsApp est? temporariamente indispon?vel; acompanhe pelo hist?rico da conta ou fale com a equipe se precisar de resposta r?pida.';
+  if (entregue) {
+    return 'Nosso time de especialistas vai analisar suas refer?ncias e confirmar as possibilidades de personaliza??o e prazo. Voc? recebe o pr?ximo passo no e-mail informado.';
+  }
+  return 'Sua solicita??o foi registrada aqui. O aviso autom?tico por e-mail ou WhatsApp est? temporariamente indispon?vel; acompanhe pelo hist?rico da conta ou fale com a equipe se precisar de resposta r?pida.';
 }

@@ -71,6 +71,7 @@ vi.mock('../lib/quoteRepeat', () => ({ loadQuoteRepeat: () => undefined, clearQu
 vi.mock('../lib/personalDataReset', () => ({ clearPersonalQuoteStorage: vi.fn() }));
 vi.mock('../lib/quoteConfirmation', () => ({
   confirmationDeliveryLabel: () => '', quoteConfirmationTitle: () => '',
+  quoteAnalysisPromise: () => 'Nosso time vai analisar a sua solicitacao.',
 }));
 vi.mock('../lib/useInitialSuccessScroll', () => ({ useInitialSuccessScroll: vi.fn() }));
 import QuotePage from './QuotePage';
@@ -169,6 +170,7 @@ describe('feedback de clareza do envio (PF-54)', () => {
     fillContact();
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
 
+    await waitFor(() => expect(mocks.submitQuoteRequest).toHaveBeenCalled());
     const choice = await screen.findByRole('button', { name: 'Ficou claro' });
     mocks.track.mockClear();
     fireEvent.click(choice);
@@ -277,11 +279,13 @@ describe('anexo pendente anunciado como impedimento (CA 077)', () => {
     fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
   };
 
+  beforeEach(() => {
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({ mode: 'endpoint', requestId: 'r-1', confirmations: { email: 'sent', whatsapp: 'unavailable' } });
+  });
   afterEach(cleanup);
 
   it('mantem o anuncio como status quando nao ha impedimento', async () => {
-    mocks.submitQuoteRequest.mockReset();
-    mocks.submitQuoteRequest.mockResolvedValue({ mode: 'endpoint', requestId: 'r-1', confirmations: { email: 'sent', whatsapp: 'unavailable' } });
     renderPage();
     fillBasics();
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
