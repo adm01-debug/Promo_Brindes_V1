@@ -68,6 +68,10 @@ function configureSiteDatabase() {
   vi.stubEnv('SITE_REQUEST_HASH_SALT', 'salt-de-testes-com-mais-de-32-caracteres');
   vi.stubEnv('SITE_PUBLIC_ORIGIN', 'https://www.promobrindes.com.br');
   vi.stubEnv('CATALOG_SUPABASE_PUBLISHABLE_KEY', `sb_publishable_${'x'.repeat(40)}`);
+  // PF-14: ambiente com provedor de e-mail, como produ??o. Sem ele o atalho
+  // idempotente reporta 'unavailable' em vez de prometer envio.
+  vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
+  vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@example.test>');
 }
 
 function catalogResponse() {
@@ -499,7 +503,8 @@ describe('APIs de leads isoladas', () => {
     }), response);
 
     expect(result.statusCode).toBe(201);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const leadCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('/preflight_site_lead_request') || String(url).includes('/create_site_contact_request'));
+    expect(leadCalls).toHaveLength(2);
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/preflight_site_lead_request'))).toBe(true);
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/create_site_contact_request'))).toBe(true);
   });

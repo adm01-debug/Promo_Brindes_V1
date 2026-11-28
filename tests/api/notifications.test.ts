@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import handler, { deliverQuoteConfirmationsNow, QUEUE_AGE_ALERT_SECONDS } from '../../api/notifications.js';
+import handler, { deliverQuoteConfirmationsNow, emailChannelConfigured, QUEUE_AGE_ALERT_SECONDS } from '../../api/notifications.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/leadHandler.js';
 
 function responseDouble() {
@@ -654,5 +654,19 @@ describe('Etapa 29: sinal de saúde da fila (reportQueueHealth, via handler)', (
     expect(result.statusCode).toBe(200);
     expect(result.body).toEqual({ ok: true, claimed: 0, delivered: 0, failed: 0, inconclusive: 0 });
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('nao anuncia e-mail registrado para envio quando nao existe provedor (PF-14)', async () => {
+    const previous = { key: process.env.RESEND_API_KEY, from: process.env.SITE_EMAIL_FROM };
+    delete process.env.RESEND_API_KEY;
+    delete process.env.SITE_EMAIL_FROM;
+    try {
+      expect(emailChannelConfigured()).toBe(false);
+      const result = await deliverQuoteConfirmationsNow(emailJob.requestId, false);
+      expect(result.email).toBe('unavailable');
+    } finally {
+      if (previous.key !== undefined) process.env.RESEND_API_KEY = previous.key;
+      if (previous.from !== undefined) process.env.SITE_EMAIL_FROM = previous.from;
+    }
   });
 });

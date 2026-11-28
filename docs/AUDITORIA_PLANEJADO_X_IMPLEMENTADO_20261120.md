@@ -43,7 +43,7 @@ Quem destrava: **ENG** = engenharia pode fazer agora · **DONO** = decisão/cred
 | Estado hoje | Itens | IDs |
 | --- | ---: | --- |
 | IMPLEMENTADO | 16 | PF-04 (mensagem acionável; liberar o limite segue dependendo da triagem), PF-10, 27, 31 (código; aplicação remota a confirmar), 49, 66, 67 (com divergência: `allowed_actions: selected`), 77, 80, 85, 102, 103, 109, 112, 117, 128 |
-| PARCIAL | 45 | PF-01, 11, 14, 15, 16, 17, 18, 23, 24, 25, 28, 32, 35, 37, 40, 42, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
+| PARCIAL | 44 | PF-01, 11, 15, 16, 17, 18, 23, 24, 25, 28, 32, 35, 37, 40, 42, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
 | PARCIAL-VALIDAÇÃO | 5 | PF-06, 26, 51, 65, 92 |
 | NÃO INICIADO | 28 | PF-03, 05, 12, 30, 34, 38 (PR #211), 39 (PR #212), 41 (PR #213), 45, 47, 54, 55, 68, 82, 84, 87, 90, 93, 95, 98, 99, 107, 110, 113, 120, 121, 124, 125 — **sete destes (03, 05, 12, 30, 47, 87, 125) já estão IMPLEMENTADOS; ver a reverificação de 28/11 no fim do documento** |
 | BLOQUEADO (externo) | 23 | PF-02, 07, 08, 09, 13, 22, 33, 36, 46, 52, 57, 58, 59, 64, 69, 76, 83, 86, 89, 104, 105, 126, 127 |
@@ -111,7 +111,7 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-11 | Corte de idade/cancelamento do backlog; não enviar a `spam` | PARCIAL | Claim sem filtro de idade nem `spam`; sem RPC de cancelamento; titular apagado já cancelado | `20260923200000:94-116`; `20261117030000:59-60,205-209` | sim (#161) | ENG |
 | PF-12 | Supressão, reprocessamento, re-vínculo, purga de órfãos | NÃO INICIADO | Os 4 | greps = 0; `20260916140000:51-62` | não | ENG |
 | PF-13 | "Resumo" × "cópia integral" nas confirmações | BLOQUEADO | Decisão D6 | `api/notifications.ts:262-279,300-310,356-358` | parcial (#160, #181) | DONO |
-| PF-14 | "Confirmação por e-mail registrada para envio" sem provedor | PARCIAL | E-mail sempre `pending` → "Registrado para envio"; falta estado `unavailable` como o do WhatsApp | `api/notifications.ts:603,608,611`; `quoteConfirmation.ts:12,15` | sim (#181 só WhatsApp) | ENG + DONO |
+| PF-14 | "Confirmação por e-mail registrada para envio" sem provedor | RESOLVIDO | `api/notifications.ts:603,608,611`; `quoteConfirmation.ts:12,15` | sim (#181 só WhatsApp) | ENG + DONO |
 | PF-15 | Checkbox de WhatsApp | PARCIAL | Aparece sempre (`QuotePage.tsx:492`); `PrivacyPage.tsx:16` ainda diz "cópia" | `QuotePage.tsx:492`; sem `VITE_*` de canal | sim (#160) | ENG + DONO |
 | PF-16 | "Nosso time vai analisar… entrar em contato" / "aparecerá na linha do tempo" | PARCIAL | Promessa só tem base com webhook ligado; ajuste sem roteamento e sem quem responda | `QuotePage.tsx:376,469,480,494`; `CustomerQuotePage.tsx:246` | sim (#158) | DONO + ENG |
 | PF-17 | Política de Privacidade: confirmação transacional, exclusão, acesso/correção | IMPLEMENTADO | Divergência fechada: seção 8 nomeia os 3 estados reais de entrega (inclusive "Indisponível no momento"); seção 9 reflete as 4 RPCs do titular (#220, em produção) | `PrivacyPage.tsx:20`; `api/notifications.ts:611`; `PrivacyPage.test.tsx` | sim (#220, #243) | ENG |
