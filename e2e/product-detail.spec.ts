@@ -104,6 +104,7 @@ test('cor e quantidade seguem para o orçamento, sem preço ou bloqueio por esto
   await page.getByLabel('Quantidade estimada').blur();
   await expect(page.getByLabel('Quantidade estimada')).toHaveValue('50');
   await page.getByLabel('Quantidade estimada').fill('250');
+  await page.getByLabel('Quantidade estimada').blur();
   await page.getByRole('button', { name: 'Adicionar à minha seleção' }).click();
   await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
   const selection = await page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{}'));

@@ -50,7 +50,7 @@ export default function ProductPage() {
   const [selectedColor, setSelectedColor] = useState<ProductColor | undefined>();
   const [quantity, setQuantity] = useState(100);
   const [quantityDraft, setQuantityDraft] = useState('100');
-  const [quantityAdjustment, setQuantityAdjustment] = useState('');
+  const [requestedQuantity, setRequestedQuantity] = useState<number | null>(null);
   const [shareStatus, setShareStatus] = useState('');
   const trackedProductRef = useRef('');
 
@@ -61,6 +61,7 @@ export default function ProductPage() {
       const initialQuantity = defaultQuoteQuantity(product);
       setQuantity(initialQuantity);
       setQuantityDraft(String(initialQuantity));
+      setRequestedQuantity(null);
     }
   }, [product]);
 
@@ -70,11 +71,15 @@ export default function ProductPage() {
     const minimum = product.minQuantity;
     const requested = Number.isFinite(parsed) && quantityDraft ? Math.round(parsed) : minimum;
     const nextQuantity = Math.min(999999, Math.max(minimum, requested));
-    setQuantityAdjustment(requested < minimum ? `Ajustamos para o minimo deste item: ${minimum}.` : '');
+    setRequestedQuantity(requested);
     setQuantity(nextQuantity);
     setQuantityDraft(String(nextQuantity));
     return nextQuantity;
   }
+
+  const quantityAdjustment = product && requestedQuantity !== null && requestedQuantity < product.minQuantity
+    ? `Ajustamos para o minimo deste item: ${product.minQuantity}.`
+    : '';
 
   function adjustQuantity(delta: number) {
     if (!product) return;

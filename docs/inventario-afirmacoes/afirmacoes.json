@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 160,
+          "line": 165,
           "snippet": "Você não paga nada pelo site."
         }
       ],
