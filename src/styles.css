@@ -2493,6 +2493,39 @@ p {
   border-bottom: 1px solid var(--line);
 }
 
+.quote-drawer__campaign-context {
+  display: grid;
+  gap: 6px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.quote-drawer__campaign-context strong {
+  color: var(--ink);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.quote-drawer__campaign-context ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quote-drawer__campaign-context li {
+  padding: 3px 9px;
+  color: var(--ink);
+  background: #eef4ea;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+.quote-drawer__campaign-context small { color: var(--muted); font-size: 0.6rem; line-height: 1.4; }
+.quote-drawer__campaign-context a { color: var(--green-dark, #2f6b34); font-weight: 700; text-decoration: underline; }
+
 .quote-drawer__campaign > span {
   color: var(--ink);
   font-size: 0.64rem;

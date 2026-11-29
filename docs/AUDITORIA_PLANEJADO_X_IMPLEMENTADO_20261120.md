@@ -269,7 +269,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-FE-14 | Contrato Vercel testado: rewrites, headers, `crons`, auth de cron (FE 089) | PARCIAL | `crons` e `headers` sem teste de contrato | `tests/api/maxDuration.test.ts:48-90` | ENG |
 | NOVO-FE-15 | Bateria final de regressão sobre o **candidato final** (FE 093) | PARCIAL | `prod-readiness.md` avaliou `8a810bd`, não `40f6420` | `docs/prod-readiness.md:3-5,63` | ENG |
 | NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | PARCIAL | `grep sku src/lib/search.ts` = 0 | `CatalogFeedback.tsx:32-41` | ENG |
-| NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | PARCIAL | Drawer sem campanha | `QuoteDrawer.tsx:206-216` | ENG + mockup |
+| NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | RESOLVIDO | Drawer lista as respostas do briefing (ocasião, momento, público, escala, clima) quando a seleção veio de campanha, com link de volta ao descobridor | `QuoteDrawer.tsx`, `QuoteDrawer.test.tsx` | ENG + mockup |
 | NOVO-CA-34 | Pré-preencher e-mail da conta no orçamento (CA 071) | PARCIAL | `auth.user` só usado para anexos | `QuotePage.tsx:249,283` | ENG |
 | NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | PARCIAL | Só no submit | `QuotePage.tsx:241` | ENG |
 | NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | PARCIAL | Mensagem de incerteza | `src/lib/http.ts:87,106` | ENG |
