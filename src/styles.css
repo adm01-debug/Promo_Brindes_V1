@@ -6876,6 +6876,13 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .kit-builder__config { grid-column: 1; grid-row: 1; }
 .kit-builder__catalog { grid-column: 1 / -1; grid-row: 2; }
 .kit-builder .section-heading { margin-bottom: 25px; }
+/* N-146: a troca de estrutura nomeia o que sai antes de descartar escolhas. */
+.kit-template-warning {
+  grid-column: 1 / -1; display: grid; gap: 10px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--danger) 6%, transparent); font-size: .78rem; }
+.kit-template-warning p { margin: 0; }
+.kit-template-warning__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kit-template-warning__actions button:not(.button) { min-height: 34px; padding: 0 4px; border: 0; background: transparent; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
 .kit-template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .kit-template-grid button { position: relative; display: grid; min-height: 180px; align-content: end; gap: 6px; padding: 20px; border: 1.5px solid var(--ink); border-radius: 16px; text-align: left; background: var(--white); cursor: pointer; }
 .kit-template-grid button:hover, .kit-template-grid button.is-active { color: var(--white); background: var(--blue); box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
