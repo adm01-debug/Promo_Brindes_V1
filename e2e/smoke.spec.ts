@@ -1285,6 +1285,8 @@ test('seleção salva explicitamente reaparece em outro navegador da mesma conta
     }
 
     await page.goto('/minha-conta');
+    await page.waitForTimeout(500);
+    console.log('PRE', await page.evaluate(() => JSON.stringify({ act: (window as unknown as Record<string, unknown>).__act, rend: (window as unknown as Record<string, unknown>).__rend, ac: (window as unknown as Record<string, unknown>).__acrend, save: document.querySelectorAll('.saved-selections__save').length, sec: document.querySelectorAll('.saved-selections').length })));
     await page.getByRole('button', { name: 'Salvar na minha conta' }).click();
     await expect(page.getByText('Seleção salva na sua conta. Ela poderá ser aberta em outro dispositivo.')).toBeVisible();
     expect(saved).toHaveLength(1);

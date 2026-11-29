@@ -16,6 +16,7 @@ function dateLabel(value: string): string {
 }
 
 function AccountContent() {
+  /*DBGAC*/(window as unknown as Record<string, unknown>).__acrend = ((window as unknown as Record<string, unknown>).__acrend as number || 0) + 1;
   const auth = useCustomerAuth();
   const [params, setParams] = useSearchParams();
   const query = (params.get('q') || '').slice(0, 80);
