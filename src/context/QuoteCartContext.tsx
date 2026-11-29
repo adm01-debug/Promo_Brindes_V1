@@ -115,6 +115,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
     [state.items],
   );
 
+  /*DBGCTX*/(window as unknown as Record<string, unknown>).__cartrend = ((window as unknown as Record<string, unknown>).__cartrend as number || 0) + 1;
   const value = useMemo<QuoteCartValue>(
     () => ({
       items: state.items,

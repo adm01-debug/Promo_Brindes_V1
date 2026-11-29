@@ -69,6 +69,7 @@ export function CustomerAuthProvider({ children }: { children: ReactNode }) {
     };
   }, [configured, initializationAttempt]);
 
+  /*DBGCTX*/(window as unknown as Record<string, unknown>).__ctxrend = ((window as unknown as Record<string, unknown>).__ctxrend as number || 0) + 1;
   const value = useMemo<CustomerAuthValue>(() => ({
     configured,
     loading,

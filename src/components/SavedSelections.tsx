@@ -74,6 +74,7 @@ export function SavedSelections() {
   }
 
   async function act(action: () => Promise<void>, success: string) {
+    /*DBG*/(window as unknown as Record<string, unknown>).__act = ((window as unknown as Record<string, unknown>).__act as number || 0) + 1;
     setBusy(true);
     setError('');
     setNotice('');
@@ -171,6 +172,7 @@ export function SavedSelections() {
     await restoreSelection(pending.selection);
   }
 
+  /*DBG*/(window as unknown as Record<string, unknown>).__rend = ((window as unknown as Record<string, unknown>).__rend as number || 0) + 1;
   return (
     <section className="saved-selections section" aria-labelledby="saved-selections-title">
       <div className="container">

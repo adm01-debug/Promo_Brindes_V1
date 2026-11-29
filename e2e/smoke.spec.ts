@@ -1260,6 +1260,21 @@ test('área do cliente protege histórico e oferece autenticação acessível', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test('DBGCONTEXTX conta', async ({ browser, page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, number>).__ctxrend = 0;
+    (window as unknown as Record<string, number>).__cartrend = 0;
+    (window as unknown as Record<string, number>).__routerend = 0;
+  });
+  await mockCatalog(page);
+  await page.goto('/minha-conta');
+  await page.waitForTimeout(1200);
+  for (let k = 0; k < 3; k++) {
+    await page.waitForTimeout(500);
+    console.log('DBGX', await page.evaluate(() => JSON.stringify({ ctx: (window as unknown as Record<string, number>).__ctxrend, cart: (window as unknown as Record<string, number>).__cartrend, route: (window as unknown as Record<string, number>).__routerend })));
+  }
+});
+
 test('seleção salva explicitamente reaparece em outro navegador da mesma conta', async ({ page, browser }) => {
   const user = { id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd', aud: 'authenticated', role: 'authenticated', email: 'selecao@empresa.com', email_confirmed_at: '2026-09-09T12:00:00Z', user_metadata: {}, app_metadata: {}, created_at: '2026-09-09T12:00:00Z' };
   const savedId = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
