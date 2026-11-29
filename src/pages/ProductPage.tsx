@@ -50,6 +50,7 @@ export default function ProductPage() {
   const [selectedColor, setSelectedColor] = useState<ProductColor | undefined>();
   const [quantity, setQuantity] = useState(100);
   const [quantityDraft, setQuantityDraft] = useState('100');
+  const [quantityAdjustment, setQuantityAdjustment] = useState('');
   const [shareStatus, setShareStatus] = useState('');
   const trackedProductRef = useRef('');
 
@@ -66,9 +67,10 @@ export default function ProductPage() {
   function commitQuantityDraft() {
     if (!product) return quantity;
     const parsed = Number(quantityDraft);
-    const nextQuantity = Number.isFinite(parsed) && quantityDraft
-      ? Math.min(999999, Math.max(product.minQuantity, Math.round(parsed)))
-      : product.minQuantity;
+    const minimum = product.minQuantity;
+    const requested = Number.isFinite(parsed) && quantityDraft ? Math.round(parsed) : minimum;
+    const nextQuantity = Math.min(999999, Math.max(minimum, requested));
+    setQuantityAdjustment(requested < minimum ? `Ajustamos para o minimo deste item: ${minimum}.` : '');
     setQuantity(nextQuantity);
     setQuantityDraft(String(nextQuantity));
     return nextQuantity;
@@ -176,12 +178,13 @@ export default function ProductPage() {
               <div><label htmlFor="product-quantity">Quantidade estimada</label><span id="product-minimum-hint">{product.minQuantity > 1 ? `Mínimo deste item: ${product.minQuantity.toLocaleString('pt-BR')}` : 'Quantidade mínima a confirmar com nosso time de especialistas'}</span></div>
               <div className="quantity-control">
                 <button type="button" onClick={() => adjustQuantity(-10)} aria-label="Diminuir quantidade"><Minus size={17} /></button>
-                <input id="product-quantity" type="number" min={product.minQuantity} max="999999" inputMode="numeric" aria-describedby="product-minimum-hint" value={quantityDraft} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setQuantityDraft(event.target.value.replace(/\D/g, ''))} onBlur={commitQuantityDraft} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} />
+                <input id="product-quantity" type="number" min={product.minQuantity} max="999999" inputMode="numeric" aria-describedby="product-minimum-hint product-quantity-adjustment" value={quantityDraft} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setQuantityDraft(event.target.value.replace(/\D/g, ''))} onBlur={commitQuantityDraft} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} />
                 <button type="button" onClick={() => adjustQuantity(10)} aria-label="Aumentar quantidade"><Plus size={17} /></button>
               </div>
+              {quantityAdjustment && <p className="product-quantity__adjustment" id="product-quantity-adjustment" role="status">{quantityAdjustment}</p>}
             </div>
 
-            <button className="button button--green button--wide button--large" type="button" onClick={() => cart.addProduct(product, commitQuantityDraft(), selectedColor)}><Plus size={19} /> Adicionar à minha seleção</button>
+            <button className="button button--green button--wide button--large" type="button" onClick={() => { console.log('DBCLICK', selectedColor); cart.addProduct(product, commitQuantityDraft(), selectedColor); }}><Plus size={19} /> Adicionar à minha seleção</button>
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}
