@@ -283,7 +283,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | PARCIAL | Anexo pendente como warning | `QuotePage.tsx:400` | ENG |
 | NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | PARCIAL | — | `QuotePage.tsx:485` | ENG |
 | NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | PARCIAL | "manutenção" = 0 | `AppErrorBoundary.tsx:35` | ENG |
-| NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | PARCIAL | Virão com PR #212 | `CampaignFinder.test.tsx` | ENG |
+| NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | RESOLVIDO | Respostas do briefing são independentes (trocar ocasião preserva público/escala/clima e remover uma não derruba as outras) e `analytics` cobre redação do payload | `CampaignFinder.test.tsx`, `analytics.test.ts` | ENG |
 | NOVO-CA-18 | Datas → campanha por público/intenção (CA 030) | PARCIAL | `campaignBrief.ts:58-62` só ocasião | — | ENG |
 | NOVO-CA-24 | FAQ de mínimos; "Sim." em amostra (CA 049) | PARCIAL | — | `ContextualFaq.tsx:15` | CONTEÚDO |
 | NOVO-CA-25 | Suíte de sinais incertos consolidada (CA 050) | PARCIAL-VALIDAÇÃO | — | `catalog.ts:226` | ENG |

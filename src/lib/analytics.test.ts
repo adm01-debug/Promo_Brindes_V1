@@ -101,3 +101,25 @@ describe('faixa de tamanho do anexo', () => {
     expect(briefingAssetSizeBand(5 * 1024 * 1024 + 1)).toBe('acima-5mb');
   });
 });
+
+describe('redacao cobre o que sai da conta sem virar identificador', () => {
+  it('rota privada com slug de produto nao vaza o nome do produto', () => {
+    const out = redactTelemetryUrl({ url: 'https://promo.test/produto/garrafa-inox-cliente-x?utm_source=email' });
+    expect(out?.url).toBe('https://promo.test/produto/:identifier');
+    expect(out?.url).not.toContain('garrafa');
+  });
+
+  it('id de orcamento de outra conta some, mas a rota continua contavel', () => {
+    const a = redactTelemetryUrl({ url: 'https://promo.test/minha-conta/orcamentos/aaaaaaaa-1111-4111-8111-111111111111' });
+    const b = redactTelemetryUrl({ url: 'https://promo.test/minha-conta/orcamentos/bbbbbbbb-2222-4222-8222-222222222222' });
+    expect(a?.url).toBe(b?.url);
+  });
+
+  it('rota desconhecida nao atravessa a redacao', () => {
+    expect(redactTelemetryUrl({ url: 'https://promo.test/checkout/segredo-do-cliente' })?.url).toBe('https://promo.test/rota-nao-listada');
+  });
+
+  it('URL relativa usa a origem da janela e preserva o caminho publico', () => {
+    expect(redactTelemetryUrl({ url: '/catalogo?q=caneca' })?.url).toBe(`${window.location.origin}/catalogo`);
+  });
+});

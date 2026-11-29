@@ -132,6 +132,8 @@ describe('resumo antes das quatro respostas e cancelamento da edicao', () => {
     render(<MemoryRouter><CampaignFinder /></MemoryRouter>);
     completeBriefing();
 
+    expect(screen.getByText('51\u2013200')).toBeVisible();
+
     fireEvent.click(screen.getByRole('button', { name: 'Remover Colaboradores e editar pessoas' }));
     fireEvent.click(screen.getByText('Clientes'));
 
@@ -265,5 +267,44 @@ describe('caminho sem briefing ("ainda não sei")', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ainda não sei o que escolher' }));
 
     expect(screen.getByText('Catálogo desbloqueado')).toBeInTheDocument();
+  });
+});
+
+describe('conflito entre campanhas: uma escolha nao apaga a outra', () => {
+  afterEach(cleanup);
+
+  it('trocar a ocasiao mantem publico, tamanho e sensacao ja escolhidos', () => {
+    render(<MemoryRouter><CampaignFinder /></MemoryRouter>);
+    completeBriefing();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar respostas' }));
+    fireEvent.click(screen.getByText('Onboarding'));
+
+    expect(screen.getByRole('heading', { name: 'Quem precisa ser encantado?' })).toBeVisible();
+    fireEvent.click(screen.getByText('Clientes'));
+    expect(screen.getByRole('heading', { name: 'Quantas pessoas, aproximadamente?' })).toBeVisible();
+    fireEvent.click(screen.getByText('At\u00e9 50'));
+    expect(screen.getByRole('heading', { name: 'Que sensa\u00e7\u00e3o a escolha deve passar?' })).toBeVisible();
+    fireEvent.click(screen.getByText('Premium'));
+
+    expect(screen.getByRole('heading', { name: 'O que entendemos da sua campanha' })).toBeVisible();
+    expect(screen.getByText('Onboarding')).toBeVisible();
+    expect(screen.getByText('Clientes')).toBeVisible();
+    expect(screen.getByText('At\u00e9 50')).toBeVisible();
+    expect(screen.getByText('Premium')).toBeVisible();
+    expect(screen.queryByText('Evento')).not.toBeInTheDocument();
+    expect(screen.queryByText('Colaboradores')).not.toBeInTheDocument();
+  });
+
+  it('remover uma so resposta nao derruba as outras tres', () => {
+    render(<MemoryRouter><CampaignFinder /></MemoryRouter>);
+    completeBriefing();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remover Colaboradores e editar pessoas' }));
+    fireEvent.click(screen.getByText('Clientes'));
+
+    expect(screen.getByRole('heading', { name: 'O que entendemos da sua campanha' })).toBeVisible();
+    expect(screen.getByText('Evento')).toBeVisible();
+    expect(screen.queryByText('51\u2013200')).toBeVisible();
   });
 });
