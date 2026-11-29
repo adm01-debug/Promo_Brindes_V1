@@ -72,13 +72,6 @@ function lookup<Value extends string>(pairs: Array<[string, Value]>, key: string
   return (pairs.find(([name]) => name === key) ?? [undefined, undefined])[1];
 }
 
-const MOMENT_BY_OCCASION: Record<string, CampaignMoment> = {
-  relacionamento: 'relacionamento',
-  reconhecimento: 'reconhecimento',
-  sazonal: 'sazonal',
-  evento: 'evento',
-};
-
 /** CA 030 (NOVO-CA-18): quando a data especial chega ao catalogo, o contexto do
  * briefing precisa carregar publico e intencao — antes so a ocasiao viajava, e o
  * orcamento perdia a direcao da campanha montada em /datas-comemorativas. */
