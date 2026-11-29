@@ -1131,7 +1131,9 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Referência:** NN/g, salvamento automático.
 - Equivalente a N-048; executar uma das duas.
 
-### N-151 · [médio · M] · Bloquear o envio durante o anexo e mostrar progresso por arquivo
+### N-151 · [médio · M] · Bloquear o envio durante o anexo e mostrar progresso por arquivo ✔ feito em 2026-11-29
+- **Entrega:** `BriefingAssetUploader` avisa o formulário por `onBusyChange`; o botão "Enviar briefing" fica desabilitado com o rótulo "Aguardando o anexo…" enquanto houver arquivo subindo ou sendo removido, e mostra progresso nomeado por arquivo (com a ressalva de que o avanço é indicativo até a resposta) mais a confirmação "Arquivo anexado" antes de reabilitar.
+- **Testes:** `src/components/BriefingAssetUploader.test.tsx` (+1).
 - **O que é:** o envio do briefing não espera o anexo em andamento, e o progresso não é mostrado por arquivo.
 - **Como fazer:** o componente de anexo informa seu estado de ocupado ao formulário (`src/components/BriefingAssetUploader.tsx:119, 126`), e o botão de envio de `src/pages/QuotePage.tsx:549` respeita esse estado; exibir progresso por arquivo.
 - **Benefício:** evita o pedido enviado sem o anexo que o visitante acabou de escolher.

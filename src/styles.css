@@ -3265,6 +3265,12 @@ p {
 .briefing-assets__list li > button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; color: var(--danger); background: transparent; cursor: pointer; }
 .briefing-assets__list li > button:hover { background: #f8dcd9; }
 .briefing-assets:disabled { opacity: .82; }
+.briefing-assets__progress { margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--green-dark, #0f5132); background: #f4faf6; border-radius: 6px; }
+.briefing-assets__progress > div { display: flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 700; }
+.briefing-assets__progress-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.briefing-assets__progress progress { width: 100%; height: 6px; margin-top: 6px; }
+.briefing-assets__progress small { display: flex; align-items: center; gap: 5px; margin-top: 6px; color: #153c26; font-size: .7rem; }
+.briefing-assets__removing { margin: 6px 0; color: var(--muted); font-size: .72rem; }
 .is-spinning { animation: briefing-asset-spin 900ms linear infinite; }
 @keyframes briefing-asset-spin { to { transform: rotate(360deg); } }
 
