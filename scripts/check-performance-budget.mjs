@@ -164,13 +164,17 @@ try {
   // jsx-runtime para o chunk lazy e o index-*.js salta de 296 para 334 KiB,
   // piorando o total (1008,6 KiB). A folga nova e de ~2,2 KiB, o mesmo criterio
   // das recalibracoes anteriores, e ainda reprova regressoes acima disso.
-  // Recalibrado de 1010 para 1014 KiB em 29/11/2026 pela PR #259 (alerta
-  // comercial de orcamento, PF-01). Medicao com o mesmo ambiente do workflow:
-  // pior caso 1012,2 KiB e producao 1009,2 KiB contra 1005,1 KiB da main, ou
-  // seja a PR custa ~8,4 KiB raw — 0,3%. O teto antigo deixava 0,8 KiB de folga
-  // na producao; a folga nova fica em ~4,8 KiB, o mesmo criterio das
-  // recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(1014));
+  // Recalibrado de 1010 para 1018 KiB em 29/11/2026 pela PR #259 (alerta
+  // comercial de orcamento, PF-01). Medido com `npm ci` numa arvore limpa, que
+  // e o unico ambiente que reproduz o runner byte a byte: a CI media 1015,4
+  // KiB enquanto a maquina de desenvolvimento media 1013,5 KiB, porque um
+  // node_modules antigo tinha @vitejs/plugin-react 6.2.1 e rolldown 1.2.16 em
+  // vez dos 6.3.0/1.2.19 do lockfile — o minificador novo aloca outros nomes
+  // e rende ~1,9 KiB a mais. Com a arvore do lockfile: main 1007,0 KiB e PR
+  // 1015,4 KiB, ou seja ~8,4 KiB de custo. A folga nova e de ~2,6 KiB sobre a
+  // medicao real do runner, o mesmo criterio das recalibracoes anteriores e
+  // ainda reprova uma feature nova (~8 KiB).
+  assertBudget('JavaScript total', javascript, rawBytes(1018));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
@@ -218,11 +222,12 @@ try {
   // seja o teto de 283 ja nascia estourado e reprovava qualquer branch, inclusive
   // uma sem nenhuma linha nova. Folga nova de ~1,9 KiB.
   // Brotli recalibrado em 29/11/2026 de 286/287 para 289/290 KiB pela PR #259
-  // (alerta comercial de orcamento, PF-01): producao medida em 284,9 KiB e pior
-  // caso em 286,0 KiB contra 283,3 KiB da main no mesmo ambiente, ou seja a PR
-  // custa ~2,7 KiB Brotli. Os tetos antigos nasciam com 1,1 e 1,0 KiB de folga,
-  // abaixo da variacao de runner (~1,3 KiB) que ja fez esta CI reprovar sem
-  // nenhuma linha nova; a folga nova fica em ~4,1 e ~4,0 KiB.
+  // (alerta comercial de orcamento, PF-01). Medido com `npm ci` (arvore do
+  // lockfile, a que reproduz o runner): producao 284,0 KiB na main e pior caso
+  // 286,4 KiB na PR, ou seja ~2,4 KiB de custo. Os tetos antigos nasciam com
+  // 1,1 e 1,0 KiB de folga, abaixo da variacao de runner (~1,3 KiB) que ja fez
+  // esta CI reprovar sem nenhuma linha nova; a folga nova fica em ~4,6 e
+  // ~4,4 KiB.
   assertBudget(
     WORST_CASE ? 'JavaScript total (Brotli, pior caso com as flags ligadas)' : 'JavaScript total (Brotli)',
     javascriptBrotli,
