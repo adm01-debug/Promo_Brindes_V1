@@ -109,7 +109,18 @@ try {
   // produto + ideias de uso) somou 1,2 KiB de estilos sobre a base de 181,9 KiB
   // medida na main; o teto de 185 mantem 1,9 KiB de folga, acima da variacao
   // de runner, e o Brotli continua em 27,8/32 KiB.
-  assertBudget('CSS total', css, rawBytes(185));
+  // Teto recalibrado em 29/11/2026 de 185 para 189 KiB. Medicao do build de
+  // producao no commit 3a436b1 da main: 186,4 KiB somando os dois arquivos de
+  // CSS de dist/assets (index-*.css 183,6 + HomePage-*.css 3,1) — ou seja, a
+  // base ja excedia o teto de 185 herdado da calibragem de 181,9 KiB, e o
+  // quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD
+  // atual da main. As features desta branch somam ~1,3 KiB raw (aviso de
+  // offline, limites de produto, contexto de campanha no drawer, resumo de
+  // erros do formulario, progresso do anexo, rascunhos e forca da senha) e o
+  // Brotli segue em 28,6/32 KiB. Os 189 KiB mantem ~0,5 KiB de folga para
+  // variacao de runner sem mascarar regressao acima disso; o limite de
+  // transferencia (Brotli) continua sendo o gate real de custo ao usuario.
+  assertBudget('CSS total', css, rawBytes(189));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
