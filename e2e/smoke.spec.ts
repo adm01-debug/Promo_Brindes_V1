@@ -414,7 +414,7 @@ test('link persistente revogado para de expor a sele??o para quem abre depois', 
     // Contrato real de `api/shared-selections.ts`: `read` de um token revogado
     // responde 404 com mensagem, nao 200 com corpo vazio.
     if (revogado) {
-      await route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'shared_selection_not_found', message: 'Esta sele\u00e7\u00e3o n\u00e3o est\u00e1 dispon\u00edvel.' }) });
+      await route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'shared_selection_not_found', message: 'Esta seleção não está disponível.' }) });
       return;
     }
     await route.fulfill({

@@ -13,9 +13,9 @@ describe('confirmacao ao limpar a selecao (PF-44)', () => {
     const dialog = screen.getByRole('alertdialog', { name: 'Limpar todos os produtos?' });
     expect(dialog).toBeInTheDocument();
     expect(dialog).toHaveTextContent('os 3 produtos selecionados');
-    expect(screen.getByRole('button', { name: 'Manter sele\u00e7\u00e3o' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Manter seleção' })).toHaveFocus();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Manter sele\u00e7\u00e3o' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Manter seleção' }));
     expect(onCancel).toHaveBeenCalledTimes(1);
     expect(onConfirm).not.toHaveBeenCalled();
 
@@ -27,7 +27,7 @@ describe('confirmacao ao limpar a selecao (PF-44)', () => {
     const onCancel = vi.fn();
     render(<ClearSelectionConfirm open itemCount={1} onCancel={onCancel} onConfirm={vi.fn()} idSuffix="u" />);
 
-    expect(screen.getByRole('alertdialog')).toHaveTextContent('o \u00fanico produto selecionado');
+    expect(screen.getByRole('alertdialog')).toHaveTextContent('o único produto selecionado');
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(onCancel).toHaveBeenCalledTimes(1);
   });

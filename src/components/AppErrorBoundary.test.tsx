@@ -13,8 +13,8 @@ describe('padrao de manutencao do erro de interface (CA 089)', () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     render(<AppErrorBoundary><Explode /></AppErrorBoundary>);
 
-    expect(screen.getByRole('alert')).toHaveTextContent('manuten\u00e7\u00e3o programada');
-    const incident = screen.getByText(/C\u00f3digo do incidente/).textContent || '';
+    expect(screen.getByRole('alert')).toHaveTextContent('manutenção programada');
+    const incident = screen.getByText(/Código do incidente/).textContent || '';
     const code = incident.split(':')[1]?.trim() || '';
     expect(code).toMatch(/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/);
 

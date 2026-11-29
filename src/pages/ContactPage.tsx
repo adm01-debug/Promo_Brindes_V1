@@ -23,7 +23,7 @@ export default function ContactPage() {
           <div className="contact-card"><span><Phone /></span><small>WhatsApp</small><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'contact' })}>Chamar no WhatsApp</a><p>Inicie a conversa pelo aplicativo no seu celular.</p></div>
           <div className="contact-card"><span><Mail /></span><small>E-mail</small><a href="mailto:adm01@promobrindes.com.br">adm01@promobrindes.com.br</a><p>Envie seu briefing ou uma seleção de referências.</p></div>
           <div className="contact-card"><span><MapPin /></span><small>Localização</small><strong>São Paulo · SP</strong><p>Atendimento comercial a partir de São Paulo.</p></div>
-          <div className="contact-card"><span><Clock3 /></span><small>Comece quando quiser</small><strong>Cat\u00e1logo sempre disponível</strong><p>Monte sua seleção no seu tempo e envie tudo junto.</p></div>
+          <div className="contact-card"><span><Clock3 /></span><small>Comece quando quiser</small><strong>Catálogo sempre disponível</strong><p>Monte sua seleção no seu tempo e envie tudo junto.</p></div>
         </div>
       </section>
       <ConversationForm />

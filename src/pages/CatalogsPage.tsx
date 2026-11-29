@@ -204,7 +204,7 @@ export default function CatalogsPage() {
         <div className="container catalogs-hero__grid">
           <div className="catalogs-hero__copy">
             <span className="section-kicker">Biblioteca Promo · inspiração aplicada</span>
-            <h1 id="catalogs-title">Cat\u00e1logos para tirar seu briefing <em>do branco.</em></h1>
+            <h1 id="catalogs-title">Catálogos para tirar seu briefing <em>do branco.</em></h1>
             <p>Escolha uma ocasião, encontre uma direção e abra uma curadoria de produtos reais. Sem cadastro, sem preço genérico e sem cinquenta abas abertas.</p>
             <a className="button button--green button--large" href="#biblioteca">Explorar catálogos <ArrowRight size={19} aria-hidden="true" /></a>
           </div>
@@ -258,7 +258,7 @@ export default function CatalogsPage() {
           <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
 
           {featured && (
-            <div className="catalog-featured" aria-label="Cat\u00e1logo em destaque">
+            <div className="catalog-featured" aria-label="Catálogo em destaque">
               <CatalogCard collection={featured} index={0} featured onShare={(item) => void shareCollection(item)} shareState={shareStates[featured.id] || 'idle'} />
             </div>
           )}
