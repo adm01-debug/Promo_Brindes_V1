@@ -1,12 +1,13 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { type FormEvent, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackFunnelEvent } from '../lib/analytics';
+import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft } from '../lib/contactDraft';
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
 import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import type { ContactLead, QuoteResponseChannel } from '../types';
 
-const initialLead: ContactLead = { name: '', email: '', phone: '', message: '', responseChannel: '', privacyAccepted: false };
+const initialLead: ContactLead = EMPTY_CONTACT_LEAD;
 
 const channelOptions: Array<{ value: QuoteResponseChannel; label: string }> = [
   { value: 'email', label: 'Por e-mail' },
@@ -39,9 +40,39 @@ export function ConversationForm() {
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [success, setSuccess] = useState('');
+  const [draftNotice, setDraftNotice] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
+
+  useEffect(() => {
+    // Recupera somente o que o visitante estava digitando; a autorização de
+    // contato e a preferência de canal são pedidas de novo a cada visita.
+    const stored = loadContactDraft();
+    if (!stored.name && !stored.email && !stored.phone && !stored.message) return;
+    setLead({ ...EMPTY_CONTACT_LEAD, name: stored.name, email: stored.email, phone: stored.phone, message: stored.message });
+    setDraftNotice('Recuperamos o que você estava escrevendo antes de sair. Revise e envie quando quiser.');
+  }, []);
+
+  useEffect(() => {
+    if (success) {
+      clearContactDraft();
+      return;
+    }
+    const saved = saveContactDraft(lead);
+    if (saved) {
+      setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
+    } else {
+      setDraftNotice('Não foi possível salvar o rascunho nesta aba. Os campos continuam visíveis até você sair da página.');
+    }
+  }, [lead, success]);
+
+  function discardDraft() {
+    clearContactDraft();
+    setLead(initialLead);
+    setErrors({});
+    setDraftNotice('O rascunho foi apagado deste navegador.');
+  }
 
   function updateField<Key extends keyof ContactLead>(key: Key, value: ContactLead[Key]) {
     setLead((current) => ({ ...current, [key]: value }));
@@ -99,6 +130,7 @@ export function ConversationForm() {
         <p className="conversation-section__lead">Traga a intenção da campanha. A gente ajuda a transformar contexto, prazo e verba em uma curadoria com personalidade.</p>
 
         <form ref={formRef} className="conversation-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
+          <p className="conversation-form__draft" role="status">{draftNotice || `O que você escrever fica salvo por ${CONTACT_DRAFT_RETENTION_LABEL} para evitar perda de trabalho. Não use este campo para dados sensíveis.`}</p>
           <fieldset className="submission-lock" disabled={sending}>
           <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
           <div className="conversation-form__fields">
@@ -139,6 +171,7 @@ export function ConversationForm() {
           {errors.privacyAccepted && <span id="conversation-privacy-error" className="conversation-field__error conversation-consent__error">{errors.privacyAccepted}</span>}
           {submitError && <div className="conversation-form__message is-error" role="alert">{submitError}</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
+          <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
           <button className="conversation-form__submit" type="submit">
             {sending ? 'Enviando…' : <>Falar com a Promo <ArrowRight size={17} /></>}
           </button>

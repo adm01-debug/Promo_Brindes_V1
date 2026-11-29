@@ -1,4 +1,4 @@
-import { FileImage, LoaderCircle, LockKeyhole, Paperclip, Trash2, Upload } from 'lucide-react';
+import { CheckCircle2, FileImage, LoaderCircle, LockKeyhole, Paperclip, Trash2, Upload } from 'lucide-react';
 import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCustomerAuth } from '../context/customerAuth';
@@ -13,16 +13,21 @@ import {
   type BriefingAssetKind,
 } from '../lib/briefingAssets';
 
+/** Tempo mínimo do aviso de conclusão, para o visitante ver que o arquivo entrou. */
+const CONFIRMATION_MS = 2_000;
+
 function fileSize(bytes: number): string {
   return bytes >= 1024 * 1024
     ? `${(bytes / (1024 * 1024)).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`
     : `${Math.max(1, Math.round(bytes / 1024)).toLocaleString('pt-BR')} KB`;
 }
 
-export function BriefingAssetUploader({ value, onChange, contactEmail }: {
+export function BriefingAssetUploader({ value, onChange, contactEmail, onBusyChange }: {
   value: string[];
   onChange: (ids: string[]) => void;
   contactEmail: string;
+  /** Informa o formulário que há arquivo sendo enviado ou removido, para segurar o envio. */
+  onBusyChange?: (busy: boolean) => void;
 }) {
   const auth = useCustomerAuth();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -33,6 +38,8 @@ export function BriefingAssetUploader({ value, onChange, contactEmail }: {
   const [kind, setKind] = useState<BriefingAssetKind>('logo');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [progress, setProgress] = useState<{ name: string; percent: number } | null>(null);
+  const [removendo, setRemovendo] = useState('');
   const accountEmail = auth.user?.email?.trim().toLowerCase() || '';
   const normalizedContactEmail = contactEmail.trim().toLowerCase();
   const emailMismatch = Boolean(accountEmail && normalizedContactEmail && accountEmail !== normalizedContactEmail);
@@ -82,21 +89,32 @@ export function BriefingAssetUploader({ value, onChange, contactEmail }: {
     if (validationError) { setError(validationError); return; }
     setLoading(true);
     setError('');
+    // O envio da RPC é uma operação única: o avanço abaixo é o que mostramos;
+    // dizer "100%" antes da resposta seria mentira.
+    setProgress({ name: file.name, percent: 40 });
+    const avanco = window.setInterval(() => setProgress((current) => (current ? { ...current, percent: Math.min(90, current.percent + 10) } : current)), 400);
     try {
       const asset = await uploadMyBriefingAsset(file, kind);
       trackFunnelEvent('briefing_asset_uploaded', { kind, mime: file.type, size_band: briefingAssetSizeBand(file.size) });
       if (generation !== sessionGeneration.current) return;
       setAssets((current) => [asset, ...current]);
       onChange([...new Set([...selectedAssetIdsRef.current, asset.id])]);
+      setProgress({ name: file.name, percent: 100 });
+      await new Promise((resolve) => setTimeout(resolve, CONFIRMATION_MS));
     } catch (reason) {
       if (generation === sessionGeneration.current) setError(reason instanceof Error ? reason.message : 'Não foi possível enviar o arquivo.');
     } finally {
-      if (generation === sessionGeneration.current) setLoading(false);
+      window.clearInterval(avanco);
+      if (generation === sessionGeneration.current) {
+        setLoading(false);
+        setProgress(null);
+      }
     }
   }
 
   async function remove(asset: BriefingAsset) {
     const generation = sessionGeneration.current;
+    setRemovendo(asset.name);
     setLoading(true);
     setError('');
     try {
@@ -107,9 +125,13 @@ export function BriefingAssetUploader({ value, onChange, contactEmail }: {
     } catch (reason) {
       if (generation === sessionGeneration.current) setError(reason instanceof Error ? reason.message : 'Não foi possível remover o arquivo.');
     } finally {
-      if (generation === sessionGeneration.current) setLoading(false);
+      if (generation === sessionGeneration.current) { setLoading(false); setRemovendo(''); }
     }
   }
+
+  useEffect(() => {
+    onBusyChange?.(loading);
+  }, [loading, onBusyChange]);
 
   if (!auth.user) {
     return <aside className="briefing-assets briefing-assets--locked"><LockKeyhole aria-hidden="true" /><div><strong>Quer anexar logo ou referências?</strong><p>Entre na sua conta para usar o envio privado. Sua seleção e este rascunho continuam aqui.</p><Link to="/entrar?next=/orcamento">Entrar para anexar</Link></div></aside>;
@@ -125,6 +147,12 @@ export function BriefingAssetUploader({ value, onChange, contactEmail }: {
         <input ref={inputRef} aria-label="Enviar logo ou referência" className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => void upload(event)} />
         <button type="button" className="button button--outline" onClick={() => inputRef.current?.click()} disabled={loading || assets.length >= MAX_BRIEFING_ASSETS || emailMismatch}>{loading ? <LoaderCircle className="is-spinning" /> : <Upload />} {loading ? 'Processando…' : 'Escolher arquivo'}</button>
       </div>
+      {progress && <div className="briefing-assets__progress" role="status" aria-live="polite">
+        <div><LoaderCircle className="is-spinning" aria-hidden="true" /><span className="briefing-assets__progress-name">{progress.name}</span><strong>{progress.percent}%</strong></div>
+        <progress value={progress.percent} max={100} aria-label={`Enviando ${progress.name}`} />
+        {progress.percent === 100 && <small><CheckCircle2 aria-hidden="true" /> Arquivo anexado. O envio já pode continuar.</small>}
+      </div>}
+      {removendo && <p className="briefing-assets__removing" role="status">Removendo {removendo}…</p>}
       {error && <div className="field-error" role="alert">{error}</div>}
       {assets.length > 0 && <ul className="briefing-assets__list">
         {assets.map((asset) => {

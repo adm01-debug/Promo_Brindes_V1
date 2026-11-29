@@ -46,6 +46,32 @@ describe('QuoteDrawer', () => {
     expect(trackMock).toHaveBeenCalledWith('selection_item_removed', { item_count: 0, via: 'clear' });
   });
 
+  it('mostra o briefing da campanha junto da selecao', () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      items: [{
+        key: '11111111-1111-4111-8111-111111111111::sem-cor',
+        productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
+        imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
+      }],
+      campaign: { moment: 'onboarding', audience: 'colaboradores', scale: '51-200', mood: 'util', source: 'finder' },
+    }));
+
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+
+    const contexto = screen.getByRole('group', { name: 'Briefing da campanha' });
+    expect(contexto).toBeVisible();
+    expect(contexto).toHaveTextContent('Onboarding');
+    expect(contexto).toHaveTextContent('Colaboradores');
+    expect(contexto).toHaveTextContent('51\u2013200 pessoas');
+    expect(Array.from(contexto.querySelectorAll('li')).map((item) => item.textContent)).toHaveLength(4);
+    expect(screen.getByRole('link', { name: 'descobridor de campanhas' })).toHaveAttribute('href', '/#ache-pelo-briefing');
+  });
+
+  it('nao mostra briefing quando a selecao nao veio de uma campanha', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+    expect(screen.queryByRole('group', { name: 'Briefing da campanha' })).not.toBeInTheDocument();
+  });
+
   it('deixa substituir a quantidade inteira antes de aplicar o mínimo no blur', () => {
     render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
     const input = screen.getByRole('spinbutton', { name: 'Quantidade desejada de Mochila' });

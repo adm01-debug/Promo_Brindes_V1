@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { loadContactDraft, saveContactDraft, EMPTY_CONTACT_LEAD } from '../lib/contactDraft';
 import { ConversationForm } from './ConversationForm';
 
 const mocks = vi.hoisted(() => ({ submit: vi.fn(), build: vi.fn(() => ({})), track: vi.fn() }));
@@ -17,6 +18,7 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
 
 describe('formulário de conversa', () => {
   beforeEach(() => {
+    window.sessionStorage.clear();
     mocks.submit.mockReset().mockImplementation(() => new Promise(() => undefined));
     mocks.build.mockClear();
     mocks.track.mockClear();
@@ -74,5 +76,26 @@ describe('formulário de conversa', () => {
 
     await waitFor(() => expect(screen.getByText('falhou')).toBeInTheDocument());
     expect(mocks.track).not.toHaveBeenCalled();
+  });
+  it('retoma o que foi escrito antes e avisa que recuperou', () => {
+    saveContactDraft({ ...EMPTY_CONTACT_LEAD, name: 'Ana Souza', message: 'Kit para 200 pessoas' });
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+
+    expect(screen.getByLabelText('Seu nome *')).toHaveValue('Ana Souza');
+    expect(screen.getByLabelText(/O que você quer fazer acontecer/)).toHaveValue('Kit para 200 pessoas');
+    expect(screen.getByRole('status')).toHaveTextContent('Recuperamos o que você estava escrevendo');
+    expect(screen.getByLabelText(/Li o aviso de privacidade/)).not.toBeChecked();
+  });
+
+  it('apaga o rascunho a pedido', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    expect(loadContactDraft().name).toBe('Ana Souza');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Apagar rascunho' }));
+
+    expect(screen.getByLabelText('Seu nome *')).toHaveValue('');
+    expect(loadContactDraft().name).toBe('');
+    expect(screen.getByRole('status')).toHaveTextContent('O rascunho foi apagado deste navegador.');
   });
 });

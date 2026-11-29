@@ -84,7 +84,7 @@ export async function postJson(endpoint: string, payload: unknown, label: string
     });
     const body = await response.json().catch(() => {
       if (externalSignal?.aborted) throw new Error('O envio foi cancelado.');
-      if (controller.signal.aborted) throw new Error('O envio demorou além do esperado. Tente novamente.');
+      if (controller.signal.aborted) throw new Error('O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.');
       return {};
     }) as { id?: string; requestId?: string; error?: string; message?: string; confirmations?: unknown };
     if (!response.ok) {
@@ -103,8 +103,8 @@ export async function postJson(endpoint: string, payload: unknown, label: string
   } catch (error) {
     if (error instanceof ClientRequestError) throw error;
     if (externalSignal?.aborted) throw new Error('O envio foi cancelado.', { cause: error });
-    if (controller.signal.aborted) throw new Error('O envio demorou além do esperado. Tente novamente.', { cause: error });
-    if (error instanceof Error && (error.message === 'O envio foi cancelado.' || error.message === 'O envio demorou além do esperado. Tente novamente.')) throw error;
+    if (controller.signal.aborted) throw new Error('O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.', { cause: error });
+    if (error instanceof Error && (error.message === 'O envio foi cancelado.' || error.message === 'O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.')) throw error;
     throw new Error('Não conseguimos conectar ao serviço de envio. Verifique sua conexão e tente novamente.', { cause: error });
   } finally {
     window.clearTimeout(timeout);

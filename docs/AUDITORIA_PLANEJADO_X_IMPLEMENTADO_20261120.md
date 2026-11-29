@@ -264,26 +264,26 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-FE-03 | Limite de corpo e timeout em **todas** as rotas (FE 012) | PARCIAL | 413 só em 6/14 rotas; abort/timeout em 8/14 arquivos `api/*.ts` | `leadHandler.ts:107`; `briefing-assets.ts:8,35` | ENG |
 | NOVO-FE-05 | Compartilhamento/PDF sem cortar itens (50 itens/kits) + e2e após revogação (FE 018) | PARCIAL | Teste com 50 itens; e2e de acesso após revogação | `e2e/smoke.spec.ts:1545` | ENG |
 | NOVO-FE-10 | Integridade do kit na jornada: e2e em conta/histórico/confirmação (FE 049) | PARCIAL | E2E ponta a ponta do kit | `kit_composition.test.sql`; `smoke.spec.ts` | ENG |
-| NOVO-FE-12 | Datas/ICS sem deslocamento: teste bissexto/escape; importação em 2 clientes (FE 060) | PARCIAL | Casos bissexto/escape | `commemorativeDates.test.ts:6-10` | ENG |
-| NOVO-FE-13 | Estado offline explícito (FE 065) | PARCIAL | `navigator.onLine` = 0 em `src/` | `e2e/journey.spec.ts:144` cobre só storage bloqueado | ENG |
+| NOVO-FE-12 | Datas/ICS sem deslocamento: teste bissexto/escape; importação em 2 clientes (FE 060) | RESOLVIDO | 29/02 e Páscoa de 2024/2028 sem deslocamento; `escapeIcs` verificado para vírgula, ponto e vírgula e barra invertida; CRLF estrito no arquivo | `commemorativeDates.test.ts` | ENG |
+| NOVO-FE-13 | Estado offline explícito (FE 065) | RESOLVIDO | `useOnlineStatus` + faixa fixa no topo do site avisando que seleção e rascunho seguem salvos; texto e reação a `online`/`offline` testados | `useOnlineStatus.ts`, `Layout.tsx` | ENG |
 | NOVO-FE-14 | Contrato Vercel testado: rewrites, headers, `crons`, auth de cron (FE 089) | PARCIAL | `crons` e `headers` sem teste de contrato | `tests/api/maxDuration.test.ts:48-90` | ENG |
 | NOVO-FE-15 | Bateria final de regressão sobre o **candidato final** (FE 093) | PARCIAL | `prod-readiness.md` avaliou `8a810bd`, não `40f6420` | `docs/prod-readiness.md:3-5,63` | ENG |
 | NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | PARCIAL | `grep sku src/lib/search.ts` = 0 | `CatalogFeedback.tsx:32-41` | ENG |
-| NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | PARCIAL | Drawer sem campanha | `QuoteDrawer.tsx:206-216` | ENG + mockup |
-| NOVO-CA-34 | Pré-preencher e-mail da conta no orçamento (CA 071) | PARCIAL | `auth.user` só usado para anexos | `QuotePage.tsx:249,283` | ENG |
-| NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | PARCIAL | Só no submit | `QuotePage.tsx:241` | ENG |
-| NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | PARCIAL | Mensagem de incerteza | `src/lib/http.ts:87,106` | ENG |
+| NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | RESOLVIDO | Drawer lista as respostas do briefing (ocasião, momento, público, escala, clima) quando a seleção veio de campanha, com link de volta ao descobridor | `QuoteDrawer.tsx`, `QuoteDrawer.test.tsx` | ENG + mockup |
+| NOVO-CA-34 | Pré-preencher e-mail da conta no orçamento (CA 071) | RESOLVIDO | Campo vazio recebe o e-mail da conta logada; e-mail já digitado nunca é sobrescrito | `QuotePage.tsx`, `QuotePage.context.test.tsx` | ENG |
+| NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | RESOLVIDO | Por campo no `blur` + resumo de erros com âncoras no topo do formulário | `QuotePage.tsx` (`validateField`, `.quote-form-errors`) | ENG |
+| NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | RESOLVIDO | Mensagem diz que não sabemos se chegou, link para Minha conta antes de reenviar, motivo 	imeout no funil | http.ts, QuotePage.tsx, QuotePage.context.test.tsx | ENG |
 | NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | PARCIAL | Ação visível | `personalDataReset.ts` | ENG |
 | NOVO-CA-23 | Limite de comparação acessível: explicar o 4º item (CA 048) [AV] | PARCIAL | Só `title` | `ProductCard.tsx:72-76` | ENG |
-| NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | PARCIAL | Aviso geral só | `ProductPage.tsx:157` | ENG + CONTEÚDO |
+| NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | RESOLVIDO | `ProductLimits.tsx` + `productLimits.ts`; campos reais do catálogo (`engraving_type` 3.755/8.418, `engraving_description` 3.783, `description_packaging_info` 7.527, `lead_time_days` 8.418) | `ProductPage.tsx:162` | ENG |
 | NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | PARCIAL | Orientar correção | `catalog.ts:497-498`; `ProductPage.tsx:50-51,69,80` | ENG + DONO |
-| NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
+| NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | RESOLVIDO | `kitPackagingAdvice` em `kitBuilder.ts`; aviso no resumo do builder (1 embalagem por kit, peças totais, quem tem embalagem própria) | `KitBuilderPage.tsx:124` | ENG |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |
 | NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | PARCIAL | — | `QuotePage.tsx:34-41` | CONTEÚDO/ENG |
 | NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | PARCIAL | Anexo pendente como warning | `QuotePage.tsx:400` | ENG |
 | NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | PARCIAL | — | `QuotePage.tsx:485` | ENG |
 | NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | PARCIAL | "manutenção" = 0 | `AppErrorBoundary.tsx:35` | ENG |
-| NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | PARCIAL | Virão com PR #212 | `CampaignFinder.test.tsx` | ENG |
+| NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | RESOLVIDO | Respostas do briefing são independentes (trocar ocasião preserva público/escala/clima e remover uma não derruba as outras) e `analytics` cobre redação do payload | `CampaignFinder.test.tsx`, `analytics.test.ts` | ENG |
 | NOVO-CA-18 | Datas → campanha por público/intenção (CA 030) | PARCIAL | `campaignBrief.ts:58-62` só ocasião | — | ENG |
 | NOVO-CA-24 | FAQ de mínimos; "Sim." em amostra (CA 049) | PARCIAL | — | `ContextualFaq.tsx:15` | CONTEÚDO |
 | NOVO-CA-25 | Suíte de sinais incertos consolidada (CA 050) | PARCIAL-VALIDAÇÃO | — | `catalog.ts:226` | ENG |
@@ -412,6 +412,12 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 ## 6. Itens fechados desde 11/10 (não reabrir)
 
 PF-10 (#190) · PF-27 (#183) · PF-31 código (#161) · PF-49 (#166/#170/#177/#182) · PF-66 e PF-67 (Settings, 16–17/11) · PF-77 (#165) · PF-80 (#185) · PF-85 (#184/#189) · PF-102 (#199) · PF-103 (#200/#201/#205) · PF-112 (#186/#191) · PF-117 (#88, 27/10) · PF-128 (#103) · FE 032/033 (#116) · GR09 (#198) · GR42 (#194) · WF25 (#188) · correção `retryOnAuth401` (#202) · diagnóstico da sonda no CI (#139).
+
+
+### 6.1 Fechados depois de 20/11 (por esta sessão)
+
+- NOVO-CA-41 · NOVO-CA-30 · NOVO-CA-34 · NOVO-CA-38 · NOVO-CA-35 · NOVO-FE-12 · NOVO-FE-13 — ver tabelas de 3.1.
+- N-147 (validação por campo + resumo de erros) e N-148/N-149 (erros separados por campo, força da senha e recibo da troca) do `PLANO_UX_NAVEGACAO_200_ETAPAS`: implementados em `QuotePage.tsx`, `SetPasswordPage.tsx` e `CustomerAccountPage.tsx`, com testes `QuotePage.context.test.tsx` (CA 075) e `SetPasswordPage.test.tsx`.
 
 ---
 

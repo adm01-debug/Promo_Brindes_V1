@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => {
     resetCampaign: () => { campaign = { source: 'finder', moment: 'evento', audience: 'clientes', scale: '51-200', mood: 'util' }; emit(); },
     clearSubmissionAttempt: vi.fn(),
     setSelectionTitle: vi.fn(),
-    user: null as { id: string } | null,
+    user: null as { id: string; email?: string } | null,
     track: vi.fn(),
     submitQuoteRequest: vi.fn(),
   };
@@ -214,5 +214,95 @@ describe('feedback de clareza do envio (PF-54)', () => {
     mocks.track.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
     expect(mocks.track).toHaveBeenCalledWith('campaign_context_adjusted', { resolution: 'removida', fields: 4 });
+  });
+});
+
+describe('e-mail da conta no formulario', () => {
+  afterEach(() => { mocks.user = null; });
+
+  it('preenche o e-mail da conta quando o campo ainda esta vazio', async () => {
+    mocks.user = { id: 'u1', email: 'ana@empresa.com.br' };
+    renderPage();
+    await waitFor(() => expect(screen.getByLabelText(/Seu e-mail/)).toHaveValue('ana@empresa.com.br'));
+  });
+
+  it('nao sobrescreve o e-mail que a pessoa ja digitou', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText(/Seu e-mail/), { target: { value: 'outro@empresa.com.br' } });
+    mocks.user = { id: 'u1', email: 'ana@empresa.com.br' };
+    renderPage();
+    expect(screen.getAllByLabelText(/Seu e-mail/).pop()).toHaveValue('outro@empresa.com.br');
+  });
+});
+
+describe('validacao antecipada por campo (CA 075)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+  });
+  afterEach(() => cleanup());
+
+  it('avisa o e-mail invalido ao sair do campo, sem esperar o envio', async () => {
+    renderPage();
+    const email = screen.getByLabelText('Seu e-mail *');
+    fireEvent.change(email, { target: { value: 'ana@' } });
+    expect(screen.queryByText('Informe um e-mail válido.')).toBeNull();
+    fireEvent.blur(email);
+
+    expect(await screen.findByText('Informe um e-mail válido.')).toBeInTheDocument();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+
+  it('limpa o aviso assim que o valor fica valido', async () => {
+    renderPage();
+    const phone = screen.getByLabelText('Telefone / WhatsApp *');
+    fireEvent.change(phone, { target: { value: '11' } });
+    fireEvent.blur(phone);
+    expect(await screen.findByText('Informe um telefone com DDD.')).toBeInTheDocument();
+
+    fireEvent.change(phone, { target: { value: '11999999999' } });
+    await waitFor(() => expect(screen.queryByText('Informe um telefone com DDD.')).toBeNull());
+    expect(phone).toHaveAttribute('aria-invalid', 'false');
+  });
+
+  it('mostra o resumo dos campos pendentes com atalho para cada um', async () => {
+
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const resumo = await screen.findByText('Revise os 5 campos abaixo para enviar:');
+    const bloco = resumo.closest('.quote-form-errors') as HTMLElement;
+    expect(bloco.querySelectorAll('li')).toHaveLength(5);
+    expect(resumo).toHaveTextContent('Revise os 5 campos abaixo para enviar:');
+    expect(screen.getByRole('link', { name: 'Seu e-mail' })).toHaveAttribute('href', '#email');
+    expect(screen.getByRole('link', { name: 'Telefone / WhatsApp' })).toHaveAttribute('href', '#phone');
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+});
+
+describe('envio que estoura o tempo (CA 079)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(new Error('O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.'));
+  });
+  afterEach(() => cleanup());
+
+  it('diz que o recebimento e incerto e leva a conferir os pedidos antes de reenviar', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('Não sabemos se a solicitação chegou');
+    expect(screen.getByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toHaveAttribute('href', '/entrar?next=/minha-conta');
+    expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'timeout' });
   });
 });

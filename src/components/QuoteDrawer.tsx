@@ -2,6 +2,7 @@ import { ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2, X } 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
+import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -9,6 +10,7 @@ import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '.
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
+  const campaignLabels = campaignBriefLabels(cart.campaign);
   const location = useLocation();
   const closeRef = useRef<HTMLButtonElement>(null);
   const clearTriggerRef = useRef<HTMLButtonElement>(null);
@@ -208,6 +210,13 @@ export function QuoteDrawer() {
               <p>{cart.itemCount} {cart.itemCount === 1 ? 'produto selecionado' : 'produtos selecionados'}</p>
               <button ref={clearTriggerRef} className="text-button text-button--danger" type="button" onClick={() => setConfirmClear(true)}>Limpar seleção</button>
             </div>
+            {campaignLabels.length > 0 && (
+              <div className="quote-drawer__campaign-context" role="group" aria-label="Briefing da campanha">
+                <strong>Briefing da campanha</strong>
+                <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>
+                <small>Ajuste as respostas no <Link to="/#ache-pelo-briefing">descobridor de campanhas</Link>, se o briefing mudou.</small>
+              </div>
+            )}
             <label className="quote-drawer__campaign">
               <span>Nome da campanha <em>opcional</em></span>
               <input value={cart.selectionTitle || ''} maxLength={100} placeholder="Ex.: Boas-vindas do time 2026" onChange={(event) => cart.setSelectionTitle(event.target.value)} />
