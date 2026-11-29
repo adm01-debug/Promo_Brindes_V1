@@ -1,4 +1,4 @@
-# Reverificação cética — docs/prod-readiness.md (itens #1, #4, #9, #10, #11, #14, #25, #26)
+# Reverificação cética — docs/prod-readiness.md (itens #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #16, #18, #21, #22, #25, #26)
 
 Base: HEAD `3a436b1` (origin/main, 28/11/2026), 46 commits desde `a9dab6d` (20/11). Tenta refutar
 as conclusões de outro agente para os itens abaixo do doc `docs/prod-readiness.md`
@@ -221,7 +221,212 @@ Tentativa de refutação por quatro ângulos, nenhum derruba IMPLEMENTADO:
   execução local de `npx vitest run tests/scripts/release-workflow.test.ts` (5 passed); MCP GitHub
   `github_get_pull_request(owner=adm01-debug, repo=Promo_Brindes_V1, pull_number=251)`.
 
+## Terceiro lote — itens #2, #3, #5, #6, #7, #8, #12, #13, #16, #18, #21, #22
+
+Todos os doze chegaram como **IMPLEMENTADO**. Nenhuma refutação: todas as doze conclusões se
+confirmam, caractere por caractere, nas linhas citadas. Veredito de todos: **MANTIDO**.
+
+### #2 — 16 funções serverless Vercel registradas em `vercel.json:functions`
+
+**Veredito: MANTIDO.**
+
+```
+$ ls api/*.ts | wc -l           → 16
+$ grep -c "export default" api/*.ts   → 1 em cada um dos 16 arquivos (nunca 0 nem 2+)
+$ node -e "console.log(Object.keys(require('./vercel.json').functions).length)"  → 16, mesmos nomes
+```
+Terminologia do item ("edge functions") é inexata — `AGENTS.md` deixa explícito que são funções
+serverless Vercel, não Supabase Edge Functions — mas a lista e a contagem batem.
+
+- Falta: nada no código; só renomear "edge functions" para "funções serverless" se o doc for revisado.
+- Quem: — (achado cosmético, não bloqueia nada).
+
+### #3 — `/api/health` (PF-75) devolve 200/503 só com o código
+
+**Veredito: MANTIDO.**
+
+`api/health.ts:17-31` chama `getSiteDatabaseConfig()` dentro de um `try`; sucesso → `status(200).json({ ok: true })`;
+falha → `status(503).json({ ok: false, code })`, `code` vindo de `SiteDatabaseError.code`. Os três
+códigos citados existem em `api/_lib/siteDatabase.ts:63,69,84` (`backend_not_configured`,
+`backend_misconfigured`, `unsafe_database_target`); há um quarto (`backend_misconfigured` de novo,
+linha 89, credenciais inválidas) não citado no doc mas do mesmo tipo. `tests/api/health.test.ts`
+existe. `scripts/smoke-deployment.mjs:84-92` chama `/api/health`, exige HTTP 200 e
+`JSON.parse(body).ok === true` antes de testar as páginas HTML.
+Resposta ao vivo continua NÃO VERIFICADA nesta sessão (mesmo bloqueio de rede do container,
+regra 5 do brief) — isso já era o veredito do outro agente, não uma lacuna nova.
+
+- Falta: nada no código.
+- Quem: —.
+
+### #5 — Crons Vercel (retention diário, notifications/15, commercial-alerts/5, cron-watchdog/30)
+
+**Veredito: MANTIDO.**
+
+`vercel.json` tem exatamente as 4 entradas de `crons` citadas, com os mesmos `schedule`.
+`api/cron-watchdog.ts` lê `site_private.cron_heartbeats` via `readCronHeartbeats` e decide
+`isUnhealthy` por atraso/falha consecutiva; `tests/api/cron-watchdog.test.ts` existe.
+`site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql:38-40` semeia
+3 linhas (`retention`, `notifications`, `commercial-alerts` — não `cron-watchdog`, que é quem lê as
+outras três, não heartbeia a si mesmo). O snapshot `origin/contexto:docs/contexto/supabase/stats.md`
+mostra `site_private.cron_heartbeats` com 3 linhas — bate exatamente com as 3 semeadas, não com as 4
+do `vercel.json`, o que é esperado e não é inconsistência.
+Execução real na Vercel continua **NÃO VERIFICADA** (sem MCP de gestão da Vercel nesta sessão,
+regra 5) — mesmo caveat do outro agente, não uma lacuna nova.
+
+- Falta: nada no código.
+- Quem: —.
+
+### #6 — 15 workflows em `.github/workflows`
+
+**Veredito: MANTIDO.**
+
+```
+$ ls .github/workflows | sort
+automation-local.yml catalog-contract.yml ci-health.yml codeql.yml contexto.yml database.yml
+dependency-review.yml graphify.yml inventario-estado-semanal.yml production-drift.yml quality.yml
+release.yml secrets-rotation-reminder.yml stale-branches.yml workflows-lint.yml
+```
+15 arquivos, nomes idênticos aos do doc (`docs/prod-readiness.md:41-42`).
+
+- Falta: nada.
+- Quem: —.
+
+### #7 — Auditoria item 4: os 6 workflows de push verdes no `main`
+
+**Veredito: MANTIDO.**
+
+`github_list_workflow_runs(head_sha=3a436b1b2f159300d6d07242b1627e42dec16ef1)` confirma os 6 runs
+de evento `push` no `3a436b1` — todos `conclusion: success`, todos criados em
+`2026-11-28T16:58:40Z`:
+
+| Workflow | run id |
+|---|---|
+| Quality gate | 46167981500 |
+| Release isolated database then Vercel | 46167981573 |
+| CodeQL security | 46167981474 |
+| Isolated site database | 46167981433 |
+| Graphify structural map | 46167981498 |
+| Automação local | 46167981481 |
+
+Os IDs citados pelo outro agente (incluindo o que ele marcou com "?") estão todos corretos — a
+dúvida dele era só sobre qual nome correspondia a `46167981433`, e é "Isolated site database",
+exatamente como ele apontou entre parênteses. A observação dele ("atualizar SHA no doc de `8a810bd`
+para `3a436b1`") é o `o_que_falta` correto; não há nada além disso para corrigir.
+
+- Falta: atualizar o SHA de referência de `8a810bd` para `3a436b1` na tabela do doc (já identificado
+  pelo outro agente).
+- Quem: ENG.
+
+### #8 — "Canonical catalog public contract" (schedule) verde
+
+**Veredito: MANTIDO.**
+
+`.github/workflows/catalog-contract.yml:4-5`: `on.schedule.cron: '30 7 * * *'`. Runs reais via
+`github_list_runs_for_workflow(workflow_id=catalog-contract.yml, event=schedule)`:
+`2026-11-27T07:31:32Z` e `2026-11-28T07:31:08Z`, ambos `success` — exatamente os dois horários
+citados pelo outro agente. Ainda verde hoje: `2026-11-29T07:31:05Z`, `success`, já no `head_sha`
+`3a436b1`.
+
+- Falta: nada.
+- Quem: —.
+
+### #12 — Zero grants diretos de tabela a `anon`/`authenticated`
+
+**Veredito: MANTIDO.**
+
+```
+$ grep -rniE "grant .* on table .* to (anon|authenticated)" site-supabase/supabase/migrations/*.sql
+(vazio)
+```
+As únicas concessões a `anon`/`authenticated` nas migrations são `grant execute on function`, nas
+linhas exatas citadas: `20261122030000_add_commercial_backoffice_rpcs.sql:502` e
+`20261122110000_add_pii_read_audit.sql:71`. `site-supabase/supabase/tests/database/site_api_privileges.test.sql`
+e `default_privileges.test.sql` existem.
+
+- Falta: nada para tabelas do site (grants em `storage.*` são padrão da plataforma, fora do escopo
+  do site).
+- Quem: —.
+
+### #13 — Preflight de lead (rate limit 8/15min) + `create_site_quote_request` (dedupe/conflict)
+
+**Veredito: MANTIDO.**
+
+`site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql:71-72`:
+`case when p_request_kind = 'quote' then 8 else 12 end, interval '15 minutes'` — 8 para `quote`,
+15 minutos, como citado. `client_request_id_conflict` aparece em 5 migrations, incluindo
+`20260922160000_preserve_kit_composition.sql:55,74` (citada pelo outro agente — confirmado depois
+de reconferir sem truncar a busca). As duas funções citadas existem **aplicadas** no banco isolado,
+segundo o snapshot da branch `contexto`:
+`docs/contexto/supabase/functions/public/preflight_site_lead_request__80cad2fbb77275d5.sql` e
+`docs/contexto/supabase/functions/public/create_site_quote_request__05ce5114054261c8.sql` — os
+mesmos sufixos de hash citados (`80cad2…`, `05ce51…`). `lead_preflight_rate_limit.test.sql` existe.
+
+- Falta: validação "ao vivo" (requisição real) não foi reexecutada nesta sessão — mesmo caveat do
+  outro agente, correto.
+- Quem: —.
+
+### #16 — Zero TODO/FIXME/WIP; só dois `return {}` legítimos
+
+**Veredito: MANTIDO.**
+
+```
+$ grep -rnwE "TODO|FIXME|WIP" src api   → vazio
+$ grep -rn "export default \{\}" src api → vazio
+$ grep -rn "return \{\}" src api
+src/lib/http.ts:88:      return {};
+api/notification-events-whatsapp.ts:36:  if (entry === undefined) return {};
+```
+Exatamente as mesmas duas linhas citadas, nenhuma outra.
+
+- Falta: nada.
+- Quem: —.
+
+### #18 — `/api/quote-requests` rejeita origin inválida com 403
+
+**Veredito: MANTIDO.**
+
+`api/quote-requests.ts:3-5` delega para `handleLeadRequest('quote', request, response)` em
+`api/_lib/leadHandler.ts`; linha 80: `throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed')`;
+linha 77: `503` com `origin_not_configured` quando a origem permitida não está configurada. Resposta
+ao vivo não verificada nesta sessão (rede do container bloqueada) — mesmo caveat do outro agente.
+
+- Falta: nada no código.
+- Quem: —.
+
+### #21 — Pipeline banco do orçamento (cria `quote_requests`, enfileira `commercial_team`, protocolo PB)
+
+**Veredito: MANTIDO.**
+
+`site-supabase/supabase/migrations/20260916130000_add_persisted_quote_protocol.sql:68`:
+`new.protocol := 'PB' || v_base || site_private.mod11_check_digit(v_base)`, com `check` de formato
+na linha 102 (`^PB[0-9]{9}$`). Enfileiramento para `commercial_team` existe em
+`20261106150448_add_commercial_team_quote_alert.sql`, `20261117010000_add_commercial_team_contact_alert.sql`
+e nas duas migrations posteriores citadas (`20261122050000`, `20261122060000`). As funções
+`site_private.assign_quote_protocol`, `site_private.enqueue_contact_commercial_alert` e
+`public.claim_site_commercial_team_alert(s)` aparecem aplicadas no snapshot da branch `contexto`.
+`quote_protocol.test.sql` e `contact_commercial_alert.test.sql` existem.
+
+- Falta: a prova "ao vivo" (orçamento de teste real criando a linha e o protocolo) é de 14/11, não
+  reexecutada hoje — mesmo caveat do outro agente, correto.
+- Quem: —.
+
+### #22 — PR #137 squash-merged em `8a810bd`
+
+**Veredito: MANTIDO.**
+
+`eslint.config.js:21`: `'**/.tools/**'` no array `ignores`. GraphQL confirma via MCP
+`GITHUB - MCP - FOREVER`:
+```
+pullRequest(number:137) → state: MERGED, merged: true,
+mergeCommit.oid: 8a810bdfc1f21cf6222c067b79e509db518431c1,
+mergedAt: 2026-11-13T22:33:09Z,
+title: "fix(lint): ignora o runtime local .tools/ no eslint"
+```
+
+- Falta: nada.
+- Quem: —.
+
 ---
-Itens não cobertos nesta reverificação (fora do lote recebido): #2, #3, #5, #6, #7, #8, #12, #13 e
-demais de `docs/prod-readiness.md`, exceto #1, #4, #9, #10, #11, #14 (lote anterior) e #25, #26
-(este lote).
+Itens não cobertos nesta reverificação (fora dos lotes recebidos): #15, #17, #19, #20 e qualquer
+item de `docs/prod-readiness.md` acima de #26. Cobertos nos três lotes: #1, #2, #3, #4, #5, #6, #7,
+#8, #9, #10, #11, #12, #13, #14, #16, #18, #21, #22, #25, #26.
