@@ -304,7 +304,10 @@ describe('conflito entre campanhas: uma escolha nao apaga a outra', () => {
     fireEvent.click(screen.getByText('Clientes'));
 
     expect(screen.getByRole('heading', { name: 'O que entendemos da sua campanha' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Remover Clientes e editar pessoas' })).toBeVisible();
+    expect(screen.getByRole('button', { name: /^Remover 51/ })).toBeVisible();
     expect(screen.getByText('Evento')).toBeVisible();
-    expect(screen.queryByText('51\u2013200')).toBeVisible();
+    expect(screen.getByText('51\u2013200')).toBeVisible();
+    expect(screen.getByRole('button', { name: /^Remover .+ e editar clima$/ })).toBeVisible();
   });
 });
