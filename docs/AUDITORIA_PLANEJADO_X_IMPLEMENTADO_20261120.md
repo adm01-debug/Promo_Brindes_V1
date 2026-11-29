@@ -38,18 +38,20 @@ Quem destrava: **ENG** = engenharia pode fazer agora · **DONO** = decisão/cred
 
 **O site vende a vitrine e coleta o briefing; o ciclo comercial depois do envio continua manual.** Desde 11/10 a engenharia fechou 16 dos 128 itens e avançou outros 30, mas as três coisas que mais custam continuam iguais: (1) nenhuma proposta jamais foi publicada no portal porque não existe ferramenta para publicar, mudar status ou responder ajuste (PF-03/04/05/23); (2) e-mail e WhatsApp de confirmação dependem de credenciais na Vercel que esta auditoria **não conseguiu ler** (PF-07/08/09 — estado inferido da decisão registrada em `EXECUCAO_PLANO_FECHAMENTO_20261001.md:65-66` e de `notification_deliveries` com 4 linhas no snapshot de 19/11; NÃO VERIFICADO em produção), e a tela ainda diz ao cliente que o e-mail foi "registrado para envio" mesmo quando não há provedor (PF-14); (3) o aviso ao time comercial agora existe no código para orçamento e contato (#116, #158), mas só funciona se `COMMERCIAL_TEAM_WEBHOOK_URL` estiver configurada na Vercel, o que não pôde ser confirmado, e o pedido de ajuste não gera aviso nenhum (PF-01).
 
-### Placar dos 128 itens da auditoria de 11/10, reverificados hoje
+### Placar dos 128 itens da auditoria de 11/10 — atualizado em 29/11/2026 contra o HEAD `3a436b1`
+
+**Esta tabela substitui a de 20/11 e a nota avulsa de 28/11** (ambas defasadas): 90 dos 112 itens então pendentes foram relidos de novo no código, cada um com uma segunda passada cética tentando refutar a conclusão. Os outros 22 (PF-1, 2, 3, 5, 6, 7, 8, 9, 14 a 19, 106 a 108, 110, 111, 124, 125, 127 — exceto os três já corrigidos pela PR #258) não entraram nesta rodada por falha pontual de agente não retentada a tempo e mantêm o estado de 20/11; ver `[anexo 10](audits/planejado-x-implementado-20261120/10-reverificacao-29-11-pf-novo.md)` seção C para a lista exata. Detalhe item a item de toda mudança no anexo 10, seção A.
 
 | Estado hoje | Itens | IDs |
 | --- | ---: | --- |
-| IMPLEMENTADO | 16 | PF-04 (mensagem acionável; liberar o limite segue dependendo da triagem), PF-10, 27, 31 (código; aplicação remota a confirmar), 49, 66, 67 (com divergência: `allowed_actions: selected`), 77, 80, 85, 102, 103, 109, 112, 117, 128 |
-| PARCIAL | 48 | PF-01, 11, 14, 15, 16, 17, 18, 23, 24, 25, 28, 29, 32, 35, 37, 40, 42, 43, 44, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
-| PARCIAL-VALIDAÇÃO | 5 | PF-06, 26, 51, 65, 92 |
-| NÃO INICIADO | 28 | PF-03, 05, 12, 30, 34, 38 (PR #211), 39 (PR #212), 41 (PR #213), 45, 47, 54, 55, 68, 82, 84, 87, 90, 93, 95, 98, 99, 107, 110, 113, 120, 121, 124, 125 — **sete destes (03, 05, 12, 30, 47, 87, 125) já estão IMPLEMENTADOS; ver a reverificação de 28/11 no fim do documento** |
-| BLOQUEADO (externo) | 23 | PF-02, 07, 08, 09, 13, 22, 33, 36, 46, 52, 57, 58, 59, 64, 69, 76, 83, 86, 89, 104, 105, 126, 127 |
-| DIVERGÊNCIA | 8 | PF-19, 20, 21, 61, 75, 81, 91, 115 |
+| IMPLEMENTADO | 25 | PF-3, 4, 5, 10, 11, 20, 21, 24, 27, 31, 49, 66, 67, 75, 77, 80, 82, 85, 102, 103, 109, 112, 117, 125, 128 |
+| PARCIAL | 49 | PF-1, 14, 15, 16, 17, 18, 23, 25, 28, 29, 32, 34, 35, 39, 41, 43, 44, 48, 50, 53, 62, 63, 70, 71, 72, 73, 74, 78, 79, 87, 88, 90, 92, 94, 95, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 120, 122, 123 |
+| PARCIAL-VALIDAÇÃO | 16 | PF-6, 12, 26, 30, 37, 38, 40, 45, 47, 51, 54, 55, 56, 60, 65, 93 |
+| NÃO INICIADO | 10 | PF-68, 81, 84, 98, 99, 107, 110, 113, 121, 124 |
+| BLOQUEADO (externo) | 24 | PF-2, 7, 8, 9, 13, 22, 33, 36, 42, 46, 52, 57, 58, 59, 64, 69, 76, 83, 86, 89, 104, 105, 126, 127 |
+| DIVERGÊNCIA | 4 | PF-19, 61, 91, 115 |
 
-**112 dos 128 itens continuam pendentes.** Somam-se **108 itens novos** (não mapeados pela auditoria de 11/10) encontrados na releitura etapa a etapa dos planos e dos runbooks, dos quais 2 já estão implementados (seção 3).
+**103 dos 128 itens continuam pendentes** (atualizado em 29/11; 22 ainda não reverificados nesta rodada). Somam-se **108 itens novos** de 20/11 (não mapeados pela auditoria de 11/10), dos quais 93 foram reverificados em 29/11 e 3 já estão implementados ou obsoletos (anexo 10, seção D) — mais **329 achados de 14 varreduras de código** e **centenas de etapas dos dois planos novos de 190 e 200 passos**, nunca auditados antes de 29/11 (ver "Reverificação de 29/11/2026" no fim deste documento e os anexos 10 a 13).
 
 ### Placar por plano (etapas, estado de hoje contado linha a linha nos anexos)
 
@@ -469,3 +471,43 @@ O método de 20/11 aceitava busca negativa (`grep ... = 0`) como prova de ausên
 ### O que está pronto e só depende de credencial ou conteúdío
 
 PF-01/07/08/09/14 (entrega de e-mail e WhatsApp), UX68, UX69 e LK45 — código, outbox, callbacks e recuperação prontos; falta `RESEND_API_KEY`, `SITE_EMAIL_FROM`, `WHATSAPP_*` e `COMMERCIAL_TEAM_WEBHOOK_URL`/`_TOKEN` nos ambientes da Vercel.
+
+## Reverificação de 29/11/2026 — leva completa contra HEAD `3a436b1`
+
+Releitura de tudo que a leva de 20/11 (e a varredura complementar que a sucedeu) tinha catalogado como pendente, divergente ou não verificado, mais os dois planos novos de 190 e 200 etapas criados em 22/11 (nunca auditados) e 14 varreduras transversais de código. Cada conclusão passou por um segundo agente tentando refutá-la. **Esta seção e os anexos 10 a 13 substituem a seção "Reverificação de 28/11/2026" acima como fonte do estado atual.**
+
+### a) PF-xx: 31 itens mudaram de estado
+
+A tabela do §1 já reflete o resultado. Resumo das mudanças mais relevantes (evidência completa no [anexo 10](audits/planejado-x-implementado-20261120/10-reverificacao-29-11-pf-novo.md), seção A):
+- **Fecharam (NÃO INICIADO/PARCIAL/DIVERGÊNCIA → IMPLEMENTADO):** PF-3, 5, 11, 20, 21, 24, 75, 82, 125.
+- **Avançaram (NÃO INICIADO → PARCIAL ou PARCIAL-VALIDAÇÃO):** PF-12, 30, 34, 37, 38, 39, 40, 41, 45, 47, 54, 55, 56, 60, 87, 90, 95, 120.
+- **Pioraram ou precisam de decisão nova (PARCIAL → BLOQUEADO, DIVERGÊNCIA → NÃO INICIADO):** PF-42 (telefone obrigatório vira decisão do dono, não só código), PF-81 (migration de revogação em produção, regra 8).
+
+### b) Itens NOVO-xx, divergências e não-verificados de 20/11
+
+- Dos **93 itens `NOVO-xx`** reverificados (de 108 catalogados), **3 resolveram** (IMPLEMENTADO ou OBSOLETO); os demais confirmam o estado de 20/11. `NOVO-PC-02` continua referenciado mas ausente das tabelas do §3.
+- Das **389 divergências** documento×código catalogadas, **74 resolveram** (45 corrigidas, 29 obsoletas porque o documento-fonte foi superado) e **299 continuam confirmadas**.
+- Dos **319 itens "NÃO VERIFICADO"**, **204 foram reprocessados** (lotes `nv-001` a `nv-017`): **86 deixaram de ser NÃO VERIFICADO** (78 resolvidos, 8 obsoletos) usando GitHub, o grafo e o snapshot do banco isolado; **64 continuam sem acesso** (painel da Vercel, Analytics, Search Console). Os lotes `nv-018` a `nv-027` (~115 itens) não foram reprocessados por limite de uso.
+- Os **26 achados dos críticos de completude** da verificação adversarial de 20/11 foram reverificados: 8 confirmam divergência, 8 confirmam não iniciado, os demais avançaram. Detalhe completo no anexo 10, seções D a G.
+- **29 etapas de planos antigos (50/100 passos)** citadas só por código bruto (`CA`/`FE`/`GR`/`WF`+número, nunca convertidas em `NOVO-xx`) foram reverificadas — 24 continuam PARCIAL. O dono decide se formaliza cada uma ou arquiva os planos de origem, hoje superados pelos dois planos novos abaixo.
+
+### c) Dois planos novos (22/11/2026), nunca auditados antes desta rodada
+
+| Plano | Etapas | Cobertas nesta rodada | Placar das cobertas | Anexo |
+| --- | ---: | ---: | --- | --- |
+| Correções de contratos de API, 190 etapas (`PLANO_CORRECOES_190_ETAPAS_20261122.md`) | 190 | 133 (E-001 a E-019, E-077 a E-190) | 127 NÃO INICIADO, 2 DIVERGÊNCIA, 2 IMPLEMENTADO, 1 BLOQUEADO, 1 PARCIAL | [11](audits/planejado-x-implementado-20261120/11-plano-correcoes-190-etapas.md) |
+| Navegação e fluidez, 200 etapas (`PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md`) | 200 | 80 (N-001 a N-080) | quase todas NÃO INICIADO (ver anexo) | [12](audits/planejado-x-implementado-20261120/12-plano-navegacao-200-etapas.md) |
+
+**Nenhum dos dois planos foi executado de fato**: praticamente todas as etapas cobertas estão NÃO INICIADO. **57 etapas do plano de 190 (E-020 a E-076) e 120 etapas do plano de 200 (N-081 a N-200) não foram cobertas nesta rodada** por limite de uso — precisam de uma nova passada antes de qualquer decisão sobre os dois planos.
+
+### d) 14 varreduras transversais de código e documentos antigos
+
+329 achados nas 14 modalidades de código (flags/env, analytics, API/rotas, banco, testes, scripts, workflows, promessas de UI, TODOs, contratos/tipos, SEO, segurança, refs git, design/motion — todas cobertas) e 2.327 afirmações verificadas em 34 documentos antigos (REVISAO_*, RUNBOOK_*, anexos de pending-features-20261011, SQLs pendentes do canônico, `AGENTS.md`, inventários). Detalhe completo no [anexo 13](audits/planejado-x-implementado-20261120/13-varreduras-codigo-29-11.md). Sete documentos não foram cobertos nesta rodada (lista no topo do anexo 13).
+
+Achados mais relevantes para o dono:
+1. **Três workflows agendados desligados manualmente desde 16/11 sem registro** (`ci-health.yml`, `inventario-estado-semanal.yml`, `stale-branches.yml`) — os YAMLs continuam prometendo os crons; é mudança de workflow, regra 8.
+2. **`contexto.yml` promete regerar o contexto a cada 10 min, mas o `cron:` roda de hora em hora** desde o commit `713ebe4` — `AGENTS.md` e `docs/agentes/contexto-agentes.md` não foram corrigidos.
+3. **`README.md` truncado em 25 linhas desde o commit `a8000ad`** (27/09) — apagou ~90 linhas de comandos de verificação, política de `npm audit`, mapa Graphify e estrutura do repo.
+4. **PF-42 (telefone obrigatório) e PF-81 (revogar funções com `service_role`/`site_api` em produção) virando BLOQUEADO/NÃO INICIADO** — os dois exigem decisão do dono (o segundo é DDL em produção, regra 8).
+5. **Três dos quatro SQLs de `docs/sql/canonical-principal/` dados como "pendentes"** (revogação de `mcp_kv_get`, consolidação de policy, índices de FK) já estavam aplicados no canônico quando checados diretamente via MCP — só a remoção da extensão `pg_graphql` continua de fato pendente, bloqueada por decisão do dono. A pasta e o runbook do banco principal precisam ser atualizados para não tratar como aberto o que já foi corrigido (detalhe no anexo 13).
+6. **Dois planos novos de 190 e 200 etapas, criados em 22/11, estão praticamente 100% não iniciados** nas partes cobertas — se o dono já investiu em criá-los, vale decidir prioridade antes que fiquem obsoletos como os planos de 50/100 etapas anteriores.
