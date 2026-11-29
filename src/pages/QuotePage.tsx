@@ -48,6 +48,28 @@ function validate(contact: QuoteContact) {
   return errors;
 }
 
+const QUOTE_BRIEFING_LABELS: Partial<Record<keyof QuoteBriefingForm, string>> = {
+  actionName: 'Como você chama esta ação',
+  eventDate: 'Quando é o evento',
+  deadlineFlexibility: 'Recebimento',
+  budgetScope: 'Investimento considerado',
+  budgetRange: 'Faixa de investimento',
+  responseChannel: 'Canal de resposta',
+  brandAssetStatus: 'Materiais da marca',
+};
+
+const QUOTE_CONTACT_LABELS: Record<keyof QuoteContact, string> = {
+  name: 'Seu nome',
+  company: 'Empresa',
+  email: 'Seu e-mail',
+  phone: 'Telefone / WhatsApp',
+  city: 'Cidade / UF',
+  deadline: 'Quando você precisa receber',
+  notes: 'Observações',
+  privacyAccepted: 'Aviso de privacidade',
+  whatsappCopyAccepted: 'Cópia no WhatsApp',
+};
+
 function browserLocationKey(): string {
   // submit só roda no navegador, mas este fallback mantém o módulo seguro em
   // ambientes de renderização e testes que ainda não expõem `window`.
@@ -81,6 +103,8 @@ export default function QuotePage() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteContact, string>>>({});
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
+  // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
+  const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [uncertainSubmission, setUncertainSubmission] = useState(false);
@@ -216,6 +240,13 @@ export default function QuotePage() {
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
   }
 
+  // N-147: valida uma única chave ao sair do campo, reaproveitando `validate`.
+  function validateField<Key extends keyof QuoteContact>(key: Key, nextContact: QuoteContact) {
+    setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
+    const message = validate(nextContact)[key];
+    setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
+  }
+
   function updateBriefing<Key extends keyof QuoteBriefingForm>(key: Key, value: QuoteBriefingForm[Key]) {
     setBriefing((current) => ({ ...current, [key]: value }));
     if (briefingErrors[key]) setBriefingErrors((current) => ({ ...current, [key]: undefined }));
@@ -265,6 +296,7 @@ export default function QuotePage() {
     setBriefing(EMPTY_QUOTE_BRIEFING);
     setErrors({});
     setBriefingErrors({});
+    setTouchedFields({});
     setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
   }
 
@@ -293,6 +325,11 @@ export default function QuotePage() {
     }
     const nextErrors = validate(contact);
     setErrors(nextErrors);
+    setTouchedFields(
+      Object.fromEntries(Object.keys(QUOTE_CONTACT_LABELS).map((field) => [field, true])) as Partial<
+        Record<keyof QuoteContact, boolean>
+      >,
+    );
     const firstError = Object.keys(nextErrors)[0] as keyof QuoteContact | undefined;
     if (firstError) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
@@ -597,13 +634,42 @@ export default function QuotePage() {
           <form ref={formRef} className="quote-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
             <fieldset className="submission-lock" disabled={sending}>
             <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
+            {(() => {
+              const summary = [
+                ...(Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>)
+                  .filter((field) => errors[field])
+                  .map((field) => ({ id: field, label: QUOTE_CONTACT_LABELS[field], message: errors[field] as string })),
+                ...(Object.keys(briefingErrors) as Array<keyof QuoteBriefingForm>)
+                  .filter((field) => briefingErrors[field])
+                  .map((field) => ({
+                    id: field,
+                    label: QUOTE_BRIEFING_LABELS[field] ?? 'Briefing',
+                    message: briefingErrors[field] as string,
+                  })),
+              ];
+              if (!summary.length) return null;
+              return (
+                <div className="quote-form-errors" role="group" aria-labelledby="quote-form-errors-title">
+                  <p id="quote-form-errors-title">
+                    Revise {summary.length === 1 ? 'o campo abaixo' : `os ${summary.length} campos abaixo`} para enviar:
+                  </p>
+                  <ul>
+                    {summary.map((entry) => (
+                      <li key={entry.id}>
+                        <a href={`#${entry.id}`}>{entry.label}</a> — {entry.message}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()}
             <div className="form-grid">
-              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />{errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
-              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} aria-invalid={Boolean(errors.company)} aria-describedby={errors.company ? 'company-error' : undefined} />{errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
-              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />{errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
-              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />{errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
+              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name', contact)} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
+              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company', contact)} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
+              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email', contact)} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
+              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone', contact)} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
               <div className="form-field"><label htmlFor="city">Cidade / UF <span>opcional</span></label><input id="city" name="city" autoComplete="address-level2" maxLength={100} placeholder="Ex.: São Paulo / SP" value={contact.city} onChange={(event) => updateField('city', event.target.value)} /></div>
-              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} aria-invalid={Boolean(errors.deadline)} aria-describedby={errors.deadline ? 'deadline-error' : undefined} />{errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}</div>
+              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} onBlur={() => validateField('deadline', contact)} aria-invalid={Boolean(touchedFields.deadline && errors.deadline)} aria-describedby={touchedFields.deadline && errors.deadline ? 'deadline-error' : undefined} />{touchedFields.deadline && errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}</div>
               <div className="form-field form-field--wide"><label htmlFor="actionName">Como você chama esta ação? <span>opcional</span></label><input id="actionName" name="actionName" maxLength={100} placeholder="Ex.: Kit de boas-vindas do time 2026" value={briefing.actionName} onChange={(event) => updateBriefing('actionName', event.target.value)} /><small>Um nome ajuda nosso time de especialistas a reconhecer este briefing.</small></div>
               <div className="form-field"><label htmlFor="eventDate">Quando é o evento? <span>opcional</span></label><input id="eventDate" name="eventDate" type="date" min={minimumDeadline} value={briefing.eventDate} onChange={(event) => updateBriefing('eventDate', event.target.value)} aria-invalid={Boolean(briefingErrors.eventDate)} aria-describedby={briefingErrors.eventDate ? 'event-date-error' : 'event-date-help'} />{briefingErrors.eventDate ? <span id="event-date-error" className="field-error">{briefingErrors.eventDate}</span> : <small id="event-date-help">Se for diferente da data de recebimento.</small>}</div>
               <div className="form-field"><label htmlFor="deadlineFlexibility">Recebimento <span>opcional</span></label><select id="deadlineFlexibility" name="deadlineFlexibility" value={briefing.deadlineFlexibility} onChange={(event) => updateBriefing('deadlineFlexibility', event.target.value as QuoteBriefingForm['deadlineFlexibility'])}><option value="">Ainda vou confirmar</option>{Object.entries(quoteBriefingLabels.deadlineFlexibility).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>

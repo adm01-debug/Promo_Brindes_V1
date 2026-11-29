@@ -3111,6 +3111,35 @@ p {
   overflow: hidden;
 }
 
+/* N-147: resumo de erros no topo do formulário, com âncoras para cada campo. */
+.quote-form-errors {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  font-size: 0.76rem;
+}
+
+.quote-form-errors p {
+  margin: 0;
+  font-weight: 650;
+}
+
+.quote-form-errors ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.quote-form-errors a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

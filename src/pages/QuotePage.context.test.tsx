@@ -235,6 +235,53 @@ describe('e-mail da conta no formulario', () => {
   });
 });
 
+describe('validacao antecipada por campo (CA 075)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+  });
+  afterEach(() => cleanup());
+
+  it('avisa o e-mail invalido ao sair do campo, sem esperar o envio', async () => {
+    renderPage();
+    const email = screen.getByLabelText('Seu e-mail *');
+    fireEvent.change(email, { target: { value: 'ana@' } });
+    expect(screen.queryByText('Informe um e-mail válido.')).toBeNull();
+    fireEvent.blur(email);
+
+    expect(await screen.findByText('Informe um e-mail válido.')).toBeInTheDocument();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+
+  it('limpa o aviso assim que o valor fica valido', async () => {
+    renderPage();
+    const phone = screen.getByLabelText('Telefone / WhatsApp *');
+    fireEvent.change(phone, { target: { value: '11' } });
+    fireEvent.blur(phone);
+    expect(await screen.findByText('Informe um telefone com DDD.')).toBeInTheDocument();
+
+    fireEvent.change(phone, { target: { value: '11999999999' } });
+    await waitFor(() => expect(screen.queryByText('Informe um telefone com DDD.')).toBeNull());
+    expect(phone).toHaveAttribute('aria-invalid', 'false');
+  });
+
+  it('mostra o resumo dos campos pendentes com atalho para cada um', async () => {
+
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const resumo = await screen.findByText('Revise os 5 campos abaixo para enviar:');
+    const bloco = resumo.closest('.quote-form-errors') as HTMLElement;
+    expect(bloco.querySelectorAll('li')).toHaveLength(5);
+    expect(resumo).toHaveTextContent('Revise os 5 campos abaixo para enviar:');
+    expect(screen.getByRole('link', { name: 'Seu e-mail' })).toHaveAttribute('href', '#email');
+    expect(screen.getByRole('link', { name: 'Telefone / WhatsApp' })).toHaveAttribute('href', '#phone');
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+});
+
 describe('envio que estoura o tempo (CA 079)', () => {
   beforeEach(() => {
     mocks.resetCampaign();
