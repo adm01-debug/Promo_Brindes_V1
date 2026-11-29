@@ -2954,6 +2954,18 @@ p {
   line-height: 1.55;
 }
 
+.conversation-form__draft {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.55;
+}
+
+.conversation-form__discard {
+  margin-top: 10px;
+  font-size: .72rem;
+}
+
 .quote-draft-notice--success {
   padding: 11px 13px;
   border-left: 3px solid var(--green-dark);

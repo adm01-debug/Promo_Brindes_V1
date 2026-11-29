@@ -1122,7 +1122,9 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** fecha o ciclo da ação mais sensível da conta.
 - **Referência:** NN/g, confirmação de ação.
 
-### N-150 · [médio · S] · Rascunho do formulário de contato
+### N-150 · [médio · S] · Rascunho do formulário de contato ✔ feito em 2026-11-29
+- **Entrega:** `src/lib/contactDraft.ts` guarda nome, e-mail, telefone, mensagem e canal por 24 horas na aba; o formulário recupera ao abrir, avisa que recuperou, tem "Apagar rascunho" e limpa o rascunho depois do envio bem-sucedido. A autorização de privacidade nunca é retomada — é pedida de novo a cada visita.
+- **Testes:** `src/lib/contactDraft.test.ts` (6) e `src/components/ConversationForm.test.tsx` (+2).
 - **O que é:** o formulário de contato não salva nada, ao contrário do briefing.
 - **Como fazer:** novo `src/lib/contactDraft.ts` no mesmo padrão do rascunho do briefing, consumido por `src/components/ConversationForm.tsx:36, 130`, com aviso de recuperação.
 - **Benefício:** quem fecha a aba sem enviar volta e continua.
