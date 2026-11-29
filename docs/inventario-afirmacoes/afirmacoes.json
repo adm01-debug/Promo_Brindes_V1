@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 158,
+          "line": 159,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -116,7 +116,7 @@
         },
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 158,
+          "line": 159,
           "snippet": "Nosso time de especialistas confirma"
         }
       ],

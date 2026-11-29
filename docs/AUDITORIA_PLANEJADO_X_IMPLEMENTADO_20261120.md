@@ -275,7 +275,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | PARCIAL | Mensagem de incerteza | `src/lib/http.ts:87,106` | ENG |
 | NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | PARCIAL | Ação visível | `personalDataReset.ts` | ENG |
 | NOVO-CA-23 | Limite de comparação acessível: explicar o 4º item (CA 048) [AV] | PARCIAL | Só `title` | `ProductCard.tsx:72-76` | ENG |
-| NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | PARCIAL | Aviso geral só | `ProductPage.tsx:157` | ENG + CONTEÚDO |
+| NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | RESOLVIDO | `ProductLimits.tsx` + `productLimits.ts`; campos reais do catálogo (`engraving_type` 3.755/8.418, `engraving_description` 3.783, `description_packaging_info` 7.527, `lead_time_days` 8.418) | `ProductPage.tsx:162` | ENG |
 | NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | PARCIAL | Orientar correção | `catalog.ts:497-498`; `ProductPage.tsx:50-51,69,80` | ENG + DONO |
 | NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |

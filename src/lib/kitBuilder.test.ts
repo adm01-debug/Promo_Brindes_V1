@@ -3,7 +3,7 @@ import type { CatalogProduct } from '../types';
 import { buildKitQuoteItems, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from './kitBuilder';
 
 function product(id: string, name: string, minimum: number): CatalogProduct {
-  return { id, name, sku: name, slug: name.toLowerCase(), description: '', shortDescription: '', imageUrl: '/x.png', images: [], categoryId: null, mainCategoryId: null, brand: null, minQuantity: minimum, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: true, hasCommercialPackaging: false, colors: [], materials: [], dimensions: {} };
+  return { id, name, sku: name, slug: name.toLowerCase(), description: '', shortDescription: '', imageUrl: '/x.png', images: [], categoryId: null, mainCategoryId: null, brand: null, minQuantity: minimum, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: true, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {} };
 }
 
 const components: KitComponent[] = [

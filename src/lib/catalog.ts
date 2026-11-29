@@ -80,6 +80,10 @@ const PRODUCT_FIELDS = [
   'is_kit',
   'allows_personalization',
   'has_commercial_packaging',
+  'engraving_type',
+  'engraving_description',
+  'description_packaging_info',
+  'lead_time_days',
   'color_swatches',
   'materials',
   'dimensions',
@@ -115,6 +119,10 @@ export interface ProductRow {
   is_bestseller: boolean | null;
   is_kit: boolean | null;
   allows_personalization: boolean | null;
+  engraving_type: string | null;
+  engraving_description: string | null;
+  description_packaging_info: string | null;
+  lead_time_days: number | null;
   has_commercial_packaging: boolean | null;
   color_swatches: unknown;
   materials: unknown;
@@ -160,6 +168,11 @@ export interface CatalogResult {
   total: number;
   page: number;
   pageSize: number;
+}
+
+function textOrNull(value: unknown): string | null {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text ? text : null;
 }
 
 function safeNumber(value: unknown, fallback = 0): number {
@@ -231,6 +244,10 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
     isKit: Boolean(row.is_kit),
     allowsPersonalization: Boolean(row.allows_personalization),
     hasCommercialPackaging: Boolean(row.has_commercial_packaging),
+    engravingType: textOrNull(row.engraving_type),
+    engravingDescription: textOrNull(row.engraving_description),
+    packagingInfo: textOrNull(row.description_packaging_info),
+    leadTimeDays: safeNumber(row.lead_time_days, 0) > 0 ? safeNumber(row.lead_time_days) : null,
     colors: normalizeColors(row.color_swatches),
     materials: stringArray(row.materials),
     dimensions: {

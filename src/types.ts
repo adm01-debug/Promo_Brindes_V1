@@ -24,6 +24,10 @@ export interface CatalogProduct {
   isKit: boolean;
   allowsPersonalization: boolean;
   hasCommercialPackaging: boolean;
+  engravingType: string | null;
+  engravingDescription: string | null;
+  packagingInfo: string | null;
+  leadTimeDays: number | null;
   colors: ProductColor[];
   materials: string[];
   dimensions: {
