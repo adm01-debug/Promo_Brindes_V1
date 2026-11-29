@@ -1,13 +1,14 @@
-# Reverificação cética — docs/prod-readiness.md (itens #1, #4, #9, #10, #11, #14)
+# Reverificação cética — docs/prod-readiness.md (itens #1, #4, #9, #10, #11, #14, #25, #26)
 
 Base: HEAD `3a436b1` (origin/main, 28/11/2026), 46 commits desde `a9dab6d` (20/11). Tenta refutar
-as conclusões de outro agente para os seis itens abaixo do doc `docs/prod-readiness.md`
-(executado em 13-14/11, verificado contra `8a810bd`/PR #137).
+as conclusões de outro agente para os itens abaixo do doc `docs/prod-readiness.md`
+(executado em 13-14/11, verificado contra `8a810bd`/PR #137; #25 e #26 cobrem o release de 24/11,
+PRs #234/#251).
 
-Resultado: nenhuma refutação de fundo. Cinco das seis conclusões se confirmam exatamente como
-descritas (MANTIDO); a sexta (#14) tinha uma lacuna que a evidência de hoje fecha — a contagem de
-testes atual é verificável sem rodar a suíte, lendo o log já produzido pelo Quality gate do próprio
-`3a436b1` (CORRIGIDO: de "não verificado" para número exato).
+Resultado: nenhuma refutação de fundo. Das oito conclusões revisadas, sete se confirmam exatamente
+como descritas (MANTIDO); a oitava (#14) tinha uma lacuna que a evidência de hoje fecha — a
+contagem de testes atual é verificável sem rodar a suíte, lendo o log já produzido pelo Quality
+gate do próprio `3a436b1` (CORRIGIDO: de "não verificado" para número exato).
 
 ## #1 — Inventário de rotas (`src/App.tsx:110-127`, "18 rotas")
 
@@ -144,6 +145,83 @@ fecharam (LGPD, back-office, watchdog, notificação etc.).
   ser 657+153/7 em vez de "não verificado".
 - Quem: — (já verificado).
 
+## #25 — Release 24/11: migrations 20261122050000/20261122060000 aplicadas e no ledger; `site_notification_queue_health` com `suppressedCount`/`outOfWindowCount`/`expiredExhaustedCount`
+
+**Veredito: MANTIDO.**
+
+Tentativa de refutação por quatro ângulos, nenhum derruba IMPLEMENTADO:
+
+1. **Migrations no repo e no ledger remoto.** Os dois arquivos existem em
+   `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql`
+   (1044 linhas) e `…20261122060000_add_notification_backlog_age_cutoff.sql` (1135 linhas). O
+   ledger do snapshot `origin/contexto` (`docs/contexto/supabase/migrations.md:79-80`) lista as
+   duas versões. Ponto de atenção que poderia sugerir "não aplicada": a coluna `statements` mostra
+   `0` para ambas, enquanto toda vizinha mostra um número > 0 — mas isso **corrobora**, não refuta,
+   a narrativa do próprio doc (`docs/prod-readiness.md:86`): elas foram inseridas no ledger pela
+   Management API (reparo pós-incidente), não por um `db push` comum que o coletor de estatísticas
+   do snapshot sabe contar.
+2. **Função ao vivo no banco real.** O snapshot de funções (`docs/contexto/supabase/functions.md:82`)
+   tem `public.site_notification_queue_health` com a descrição completa de `eligibleCount`,
+   `exhaustedCount`, `expiredExhaustedCount`, `suppressedCount`, `outOfWindowCount`, fonte declarada
+   = exatamente a migration `20261122060000`. O arquivo do corpo da função no snapshot
+   (`docs/contexto/supabase/functions/public/site_notification_queue_health__12ae32cb1ec02d01.sql`)
+   devolve as três chaves citadas via `jsonb_build_object`, lendo `site_private.notification_delivery_is_reopenable`
+   e `site_private.notification_request_suppressed` — ambas também presentes no snapshot com a
+   mesma migration como fonte.
+3. **Caminho de ponta a ponta no código.** Cron `/api/notifications` (`*/15`, `vercel.json`) →
+   `reportQueueHealth()` (`api/notifications.ts:580-589`) → `rpc('site_notification_queue_health')`
+   → `parseQueueHealth()` (`api/notifications.ts:536-569`) valida e repassa `suppressedCount`,
+   `outOfWindowCount`, `expiredExhaustedCount` → usados no alerta operacional
+   (`api/notifications.ts:598-609`, `sendOperationalAlert('notification_queue_alert', …)`). Não é
+   campo morto: alimenta log (`console.info`/`console.error`) e webhook.
+4. **Testes.** `site-supabase/supabase/tests/database/notification_suppression.test.sql` e
+   `notification_backlog_cutoff.test.sql` existem e cobrem exatamente as duas migrations.
+
+- `mudou desde 20/11`: sim — as migrations e a função são de 22/11 (PR da F-11/F-12), dentro da
+  janela `a9dab6d..3a436b1`; o reparo de ledger via Management API e a PR #251 são de 24/11.
+- Falta: nada que derrube o estado — o único resíduo é histórico (run `45290616100` e o SHA
+  `9900f5a` do deploy de 24/11 não são reverificáveis por API do GitHub/Vercel hoje, mas o próprio
+  doc já os marca como tal). O release mais recente de `main` (`3a436b1`, run `46167981573`,
+  28/11) está `completed`/`success`, confirmado agora via `github_list_runs_for_workflow`.
+- Quem: — (nada pendente).
+- Evidência: `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql`;
+  `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql`;
+  `docs/contexto/supabase/migrations.md:79-80`; `docs/contexto/supabase/functions.md:82`;
+  `docs/contexto/supabase/functions/public/site_notification_queue_health__12ae32cb1ec02d01.sql`;
+  `api/notifications.ts:516-609`; `site-supabase/supabase/tests/database/notification_suppression.test.sql`;
+  `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql`;
+  `github_list_runs_for_workflow(release.yml, branch=main)` → run `46167981573` success em `3a436b1`.
+
+## #26 — Blindagem PR #251: `--include-all` no dry-run e no push do `release.yml` + contrato de workflow
+
+**Veredito: MANTIDO.**
+
+- `.github/workflows/release.yml:102-107` tem os dois `supabase db push --workdir site-supabase
+  --db-url "$SITE_SUPABASE_DB_URL" --skip-vault --include-all …`, um com `--dry-run` (linha 106) e
+  outro com `--yes` (linha 107); o passo seguinte, "Wait for the isolated Supabase migration
+  ledger", está na linha 108.
+- `tests/scripts/release-workflow.test.ts:39-52` ("aplica migration fora de ordem no banco de
+  produção em vez de derrubar o deploy") lê o `release.yml` do disco e falha se qualquer
+  `supabase db push` perder `--include-all`, ou se não houver exatamente um `--dry-run` e um
+  `--yes`. Reexecutado agora: `npx vitest run tests/scripts/release-workflow.test.ts` → **5/5
+  passed**, contra o `release.yml` como está hoje em `3a436b1` — não é só um teste que existiu em
+  algum commit, é um contrato que passa contra o arquivo atual.
+- PR #251 (`fix(release): aplica migration fora de ordem em vez de derrubar o deploy`): confirmado
+  via MCP GitHub `github_get_pull_request` — `merged: true`, `merged_at: 2026-11-24T10:21:42Z`,
+  `merge_commit_sha: aff8698893594914d99606518fa65693b5e2fd52`, branch de origem
+  `claude/infra-release-include-all-261124-0645`, base `main`. Não é PR aberta.
+- Tentativa de refutar: nenhum outro passo do `release.yml` reintroduz `db push` sem a flag; não há
+  um segundo workflow de release paralelo que ignore o teste; o teste lê o arquivo real (não um
+  fixture desatualizado).
+
+- `mudou desde 20/11`: sim — PR #251 é de 24/11/2026, dentro de `a9dab6d..3a436b1`.
+- Falta: nada.
+- Quem: — (nada pendente).
+- Evidência: `.github/workflows/release.yml:102-108`; `tests/scripts/release-workflow.test.ts:39-52`;
+  execução local de `npx vitest run tests/scripts/release-workflow.test.ts` (5 passed); MCP GitHub
+  `github_get_pull_request(owner=adm01-debug, repo=Promo_Brindes_V1, pull_number=251)`.
+
 ---
 Itens não cobertos nesta reverificação (fora do lote recebido): #2, #3, #5, #6, #7, #8, #12, #13 e
-demais de `docs/prod-readiness.md`.
+demais de `docs/prod-readiness.md`, exceto #1, #4, #9, #10, #11, #14 (lote anterior) e #25, #26
+(este lote).
