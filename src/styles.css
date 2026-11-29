@@ -3278,6 +3278,10 @@ p {
   font-size: 0.74rem;
 }
 
+.submit-error p { margin: 0; }
+.submit-error__recovery { margin-top: 8px !important; font-size: 0.7rem; line-height: 1.45; }
+.submit-error__recovery a { color: inherit; font-weight: 800; text-decoration: underline; }
+
 .quote-submit {
   display: flex;
   align-items: center;

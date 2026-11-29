@@ -53,7 +53,7 @@ describe('transporte dos formulários', () => {
     }));
     vi.stubGlobal('fetch', fetchMock);
     const request = postJson('/api/contact-requests', {}, 'contato');
-    const assertion = expect(request).rejects.toThrow('demorou além do esperado');
+    const assertion = expect(request).rejects.toThrow('Não sabemos se a solicitação chegou');
     await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
     await assertion;
   });

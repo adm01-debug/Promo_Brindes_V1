@@ -83,6 +83,7 @@ export default function QuotePage() {
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
@@ -219,6 +220,7 @@ export default function QuotePage() {
     setBriefing((current) => ({ ...current, [key]: value }));
     if (briefingErrors[key]) setBriefingErrors((current) => ({ ...current, [key]: undefined }));
     if (submitError) setSubmitError('');
+    if (uncertainSubmission) setUncertainSubmission(false);
     if (key === 'actionName') cart.setSelectionTitle(value as string);
     // PF-54: registra quais dimensões do resumo foram ajustadas, nunca o texto.
     trackFunnelEvent('summary_edited', { field: key, filled: Boolean(String(value ?? '').trim()) });
@@ -395,9 +397,11 @@ export default function QuotePage() {
       // mostrar um erro genérico agora exibiria uma mensagem sem relação com o
       // formulário recém-resetado, referente a uma submissão de outra pessoa.
       if (operationIsStale()) return;
+      const timedOut = error instanceof Error && error.message.includes('Não sabemos se a solicitação chegou');
       const reason = error instanceof ClientRequestError
         ? error.status === 429 ? 'rate_limited' : error.status === 409 ? 'conflict' : error.status && error.status < 500 ? 'validation' : 'network'
-        : 'unknown';
+        : timedOut ? 'timeout' : 'unknown';
+      if (timedOut) setUncertainSubmission(true);
       trackFunnelEvent('quote_submission_failed', { item_count: cart.items.length, reason });
       setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.');
     } finally {
@@ -613,7 +617,7 @@ export default function QuotePage() {
             <label className={`privacy-check ${errors.privacyAccepted ? 'has-error' : ''}`}><input name="privacyAccepted" type="checkbox" checked={contact.privacyAccepted} onChange={(event) => updateField('privacyAccepted', event.target.checked)} aria-invalid={Boolean(errors.privacyAccepted)} aria-describedby={errors.privacyAccepted ? 'privacy-error' : undefined} /><span><ShieldCheck size={20} /></span><span>Li o <Link to="/privacidade" target="_blank">aviso de privacidade</Link> e autorizo o contato da Promo Brindes sobre esta solicitação. *</span></label>
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
             <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste orçamento.</span></label>
-            {submitError && <div className="submit-error" role="alert">{submitError}</div>}
+            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{uncertainSubmission && <p className="submit-error__recovery">Já enviamos um protocolo para esta seleção. <Link to="/entrar?next=/minha-conta">Confira seus pedidos em Minha conta</Link> antes de enviar de novo — se o briefing já estiver lá, não reenvie.</p>}</div>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit">{sending ? 'Enviando…' : <><Send size={18} /> Enviar briefing</>}</button></div>
             </fieldset>
           </form>

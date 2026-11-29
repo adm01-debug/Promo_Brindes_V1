@@ -234,3 +234,28 @@ describe('e-mail da conta no formulario', () => {
     expect(screen.getAllByLabelText(/Seu e-mail/).pop()).toHaveValue('outro@empresa.com.br');
   });
 });
+
+describe('envio que estoura o tempo (CA 079)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(new Error('O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.'));
+  });
+  afterEach(() => cleanup());
+
+  it('diz que o recebimento e incerto e leva a conferir os pedidos antes de reenviar', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('Não sabemos se a solicitação chegou');
+    expect(screen.getByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toHaveAttribute('href', '/entrar?next=/minha-conta');
+    expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'timeout' });
+  });
+});

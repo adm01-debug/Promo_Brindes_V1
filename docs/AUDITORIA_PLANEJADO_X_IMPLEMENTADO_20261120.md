@@ -272,7 +272,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | RESOLVIDO | Drawer lista as respostas do briefing (ocasião, momento, público, escala, clima) quando a seleção veio de campanha, com link de volta ao descobridor | `QuoteDrawer.tsx`, `QuoteDrawer.test.tsx` | ENG + mockup |
 | NOVO-CA-34 | Pré-preencher e-mail da conta no orçamento (CA 071) | RESOLVIDO | Campo vazio recebe o e-mail da conta logada; e-mail já digitado nunca é sobrescrito | `QuotePage.tsx`, `QuotePage.context.test.tsx` | ENG |
 | NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | PARCIAL | Só no submit | `QuotePage.tsx:241` | ENG |
-| NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | PARCIAL | Mensagem de incerteza | `src/lib/http.ts:87,106` | ENG |
+| NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | RESOLVIDO | Mensagem diz que não sabemos se chegou, link para Minha conta antes de reenviar, motivo 	imeout no funil | http.ts, QuotePage.tsx, QuotePage.context.test.tsx | ENG |
 | NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | PARCIAL | Ação visível | `personalDataReset.ts` | ENG |
 | NOVO-CA-23 | Limite de comparação acessível: explicar o 4º item (CA 048) [AV] | PARCIAL | Só `title` | `ProductCard.tsx:72-76` | ENG |
 | NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | RESOLVIDO | `ProductLimits.tsx` + `productLimits.ts`; campos reais do catálogo (`engraving_type` 3.755/8.418, `engraving_description` 3.783, `description_packaging_info` 7.527, `lead_time_days` 8.418) | `ProductPage.tsx:162` | ENG |
