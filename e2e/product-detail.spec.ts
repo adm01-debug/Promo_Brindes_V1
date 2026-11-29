@@ -104,7 +104,13 @@ test('cor e quantidade seguem para o orçamento, sem preço ou bloqueio por esto
   await page.getByLabel('Quantidade estimada').blur();
   await expect(page.getByLabel('Quantidade estimada')).toHaveValue('50');
   await page.getByLabel('Quantidade estimada').fill('250');
+  console.log('DBDIAG', await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((e) => e.textContent?.includes('Adicionar'))!; const r = b.getBoundingClientRect(); return { scrollY, bodyOverflow: getComputedStyle(document.body).overflow, docOverflow: getComputedStyle(document.documentElement).overflow, canScroll: document.scrollingElement!.scrollHeight > innerHeight, btnTop: Math.round(r.top), vh: innerHeight, hit: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.tagName, hitCls: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.className }; }));
+  await page.getByRole('button', { name: 'Adicionar à minha seleção' }).evaluate((el: HTMLElement) => el.click());
+  await page.waitForTimeout(400);
+  console.log('DBLS', await page.evaluate(() => [localStorage.getItem('promo-brindes:quote-selection:v1'), document.querySelectorAll('[role=dialog]').length]));
   await page.getByRole('button', { name: 'Adicionar à minha seleção' }).click();
+  await page.waitForTimeout(700);
+  console.log('DBSTATE', await page.evaluate(() => JSON.stringify({ ls: localStorage.getItem('promo-brindes:quote-selection:v1'), adj: document.getElementById('product-quantity-adjustment')?.textContent ?? null, val: (document.getElementById('product-quantity') as HTMLInputElement).value, dialogs: document.querySelectorAll('[role=dialog]').length })));
   await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
   const selection = await page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{}'));
   expect(selection.items[0]).toMatchObject({ productId: product.id, quantity: 250, variantId: 'variant-wood', colorName: 'Madeira' });
