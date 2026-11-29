@@ -1090,7 +1090,9 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** quem não recebe o e-mail tem saída dentro da tela, em vez de abandonar o acesso.
 - **Referência:** NN/g, autenticação sem senha.
 
-### N-145 · [alto · M] · Diagnóstico correto do link expirado
+### N-145 · [alto · M] · Diagnóstico correto do link expirado ✔ feito em 2026-11-29
+- **Entrega:** `AuthConfirmPage` lê `error_code`/`error_description` da URL (query ou hash) e mostra três desfechos com ação própria: link expirado, link já usado (leva a entrar com a senha) e link inválido — todos com "Falar com o time" como saída.
+- **Testes:** `src/pages/AuthConfirmPage.test.tsx` (+3).
 - **O que é:** um link de acesso vencido recebe hoje o diagnóstico errado e nenhum caminho de recuperação.
 - **Como fazer:** ler o código de erro devolvido na URL em `src/pages/AuthConfirmPage.tsx:18-21, 35` e ramificar a mensagem (vencido, já usado, inválido), cada uma com a ação correspondente.
 - **Benefício:** transforma um beco sem saída no fluxo de login em um novo pedido de acesso.

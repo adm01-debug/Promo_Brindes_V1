@@ -6358,6 +6358,7 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .customer-state > span { margin-bottom: 12px; font-size: .67rem; font-weight: 900; letter-spacing: .11em; }
 .customer-state h1 { max-width: 900px; margin: 0 0 16px; font-size: clamp(3.2rem, 7vw, 7rem); letter-spacing: -.08em; line-height: .88; }
 .customer-state p { max-width: 650px; margin: 0 0 28px; color: var(--muted); line-height: 1.65; }
+.customer-state__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .customer-password form { display: grid; gap: 18px; width: min(480px, 100%); }
 .customer-password .button { justify-self: start; }
 
