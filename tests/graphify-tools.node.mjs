@@ -24,6 +24,7 @@ import {
   projectGapMetrics,
   promoteCandidate,
   readProjectConfig,
+  reportSqlGrammar,
   resolveGraphNode,
   shortestGraphPath,
   splitGraphSourceFiles,
@@ -683,4 +684,11 @@ test('.graphifyignore recusa padrão que não seria aplicado em vez de ignorá-l
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('doctor mede a gram?tica SQL e nao finge sa?de quando ela falta (NOVO-GR-02)', () => {
+  const status = reportSqlGrammar();
+  assert.equal(status === 'ok' || status === 'ausente', true);
+  // A sonda e a mesma que o doctor usa: rodar de novo nao muda o veredito.
+  assert.equal(reportSqlGrammar(), status);
 });

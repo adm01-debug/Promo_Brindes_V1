@@ -887,10 +887,33 @@ function tree({ database = false } = {}) {
   run(graphifyCommand(), ['tree', '--graph', graphPath, '--output', output, '--root', '.', '--label', database ? 'Promo Brindes V1 — banco' : 'Promo Brindes V1']);
 }
 
+/** Sonda a gram?tica SQL sem escrever nada: confirma que o m?dulo da linguagem
+ * carrega. O grafo do banco depende dela para ligar tabela a fun??o. */
+const SQL_GRAMMAR_PROBE = [
+  'import importlib.util',
+  'mods = ["tree_sitter_sql", "tree_sitter_languages"]',
+  'print("ok" if any(importlib.util.find_spec(m) for m in mods) else "ausente")',
+].join(String.fromCharCode(10));
+
+/** Mede a gram?tica SQL antes de qualquer outra checagem: sem ela o grafo do
+ * banco sai sem as rela??es de tabela e o build continua "verde". N?o
+ * interrompe o doctor -- apenas denuncia o que falta instalar. */
+export function reportSqlGrammar() {
+  let status = 'ausente';
+  try {
+    if (run('python3', ['-c', SQL_GRAMMAR_PROBE], { quiet: true }).trim() === 'ok') status = 'ok';
+  } catch {
+    status = 'ausente';
+  }
+  console.log(`Gram?tica SQL (tree_sitter_sql): ${status}${status === 'ok' ? '' : ' - o grafo do banco perde rela??es de tabela; instale com `pip install -r requirements-graphify.txt`.'}`);
+  return status;
+}
+
 function doctor() {
   const root = assertSafeRoot();
   const config = readProjectConfig(root);
   const version = run(graphifyCommand(), ['--version'], { quiet: true }).trim();
+  reportSqlGrammar();
   if (version !== `graphify ${config.graphifyVersion}`) throw new Error(`Versão incompatível: esperado graphify ${config.graphifyVersion}, recebido ${version}.`);
   const pythonSidecar = path.join(graphDirectory(config), '.graphify_python');
   const hookStatus = run(graphifyCommand(), ['hook', 'status'], { quiet: true }).trim().replace(/\n/g, '; ');
