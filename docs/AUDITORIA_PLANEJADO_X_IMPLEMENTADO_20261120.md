@@ -413,6 +413,12 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 
 PF-10 (#190) · PF-27 (#183) · PF-31 código (#161) · PF-49 (#166/#170/#177/#182) · PF-66 e PF-67 (Settings, 16–17/11) · PF-77 (#165) · PF-80 (#185) · PF-85 (#184/#189) · PF-102 (#199) · PF-103 (#200/#201/#205) · PF-112 (#186/#191) · PF-117 (#88, 27/10) · PF-128 (#103) · FE 032/033 (#116) · GR09 (#198) · GR42 (#194) · WF25 (#188) · correção `retryOnAuth401` (#202) · diagnóstico da sonda no CI (#139).
 
+
+### 6.1 Fechados depois de 20/11 (por esta sessão)
+
+- NOVO-CA-41 · NOVO-CA-30 · NOVO-CA-34 · NOVO-CA-38 · NOVO-CA-35 · NOVO-FE-12 · NOVO-FE-13 — ver tabelas de 3.1.
+- N-147 (validação por campo + resumo de erros) e N-148/N-149 (erros separados por campo, força da senha e recibo da troca) do `PLANO_UX_NAVEGACAO_200_ETAPAS`: implementados em `QuotePage.tsx`, `SetPasswordPage.tsx` e `CustomerAccountPage.tsx`, com testes `QuotePage.context.test.tsx` (CA 075) e `SetPasswordPage.test.tsx`.
+
 ---
 
 ## 7. Não verificado nesta auditoria

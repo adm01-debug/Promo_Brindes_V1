@@ -77,6 +77,11 @@ function AccountContent() {
   return (
     <>
       <Seo title="Meus orçamentos" description="Consulte e reaproveite suas solicitações de orçamento na Área do Cliente Promo Brindes." path="/minha-conta" noIndex />
+      {params.get('senha') === 'alterada' && (
+        <div className="container">
+          <p className="customer-data-note customer-password-receipt" role="status">Senha alterada. Da próxima vez, entre com a senha nova.</p>
+        </div>
+      )}
       <header className="customer-dashboard-hero">
         <div className="container customer-dashboard-hero__inner"><div><span className="section-kicker">Área do Cliente</span><h1>Suas campanhas<br /><em>continuam daqui.</em></h1><p>Consulte briefings enviados, acompanhe o que já está disponível e reutilize boas escolhas.</p></div><div className="customer-dashboard-hero__account"><span>ACESSO VERIFICADO</span><strong>{auth.user?.email}</strong><button type="button" onClick={() => void auth.signOut()}><LogOut size={16} /> Sair</button></div></div>
       </header>

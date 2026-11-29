@@ -6317,6 +6317,15 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .customer-auth-card .submission-lock { display: grid; gap: 18px; }
 .submission-lock:disabled { opacity: 1; }
 .customer-auth-card .form-field input, .customer-password .form-field input { width: 100%; height: 52px; padding: 0 15px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--white); font: inherit; }
+/* N-148: força da senha como orientação local, separada das regras obrigatórias. */
+.password-strength { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.password-strength__bar { display: inline-flex; gap: 4px; }
+.password-strength__bar i { width: 22px; height: 5px; border-radius: 999px; background: #dfe6dd; }
+.password-strength__bar i.is-filled { background: var(--ink); }
+.password-strength[data-score='0'] i.is-filled, .password-strength[data-score='1'] i.is-filled { background: var(--danger); }
+.password-strength[data-score='2'] i.is-filled, .password-strength[data-score='3'] i.is-filled { background: #b98900; }
+.customer-password-receipt { margin: 22px auto -8px; }
+
 .password-field { position: relative; }
 .password-field input { padding-right: 54px !important; }
 .password-field button { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); background: transparent; border: 0; border-radius: 9px; cursor: pointer; }
