@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 264,
+          "line": 273,
           "snippet": "transforma tudo em uma proposta real"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 263,
+          "line": 272,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 158,
+          "line": 159,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -116,7 +116,7 @@
         },
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 158,
+          "line": 159,
           "snippet": "Nosso time de especialistas confirma"
         }
       ],
@@ -235,7 +235,7 @@
       "where": [
         {
           "file": "src/pages/QuotePage.tsx",
-          "line": 455,
+          "line": 505,
           "snippet": "recomendação sob medida"
         },
         {

@@ -82,6 +82,11 @@ function AccountContent() {
       </header>
       <SavedSelections key={`${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerDataSection key={`${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      {params.get('senha') === 'alterada' && (
+        <div className="container">
+          <p className="customer-data-note customer-password-receipt" role="status">Senha alterada. Da próxima vez, entre com a senha nova.</p>
+        </div>
+      )}
       <section className="customer-dashboard section" aria-labelledby="my-quotes-title">
         <div className="container">
           <div className="customer-dashboard__heading"><div><span className="section-kicker">Histórico</span><h2 id="my-quotes-title">Meus orçamentos</h2></div><Link className="button button--green" to="/catalogo">Criar novo briefing <ArrowRight size={17} /></Link></div>

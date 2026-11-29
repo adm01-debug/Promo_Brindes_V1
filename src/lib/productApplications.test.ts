@@ -8,7 +8,7 @@ function product(overrides: Partial<CatalogProduct> = {}): CatalogProduct {
     description: '', shortDescription: '', imageUrl: '', images: [],
     categoryId: 'categoria-a', mainCategoryId: 'categoria-a', brand: null, minQuantity: 100,
     isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false,
-    hasCommercialPackaging: false, colors: [], materials: [], dimensions: {},
+    hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {},
     ...overrides,
   };
 }
@@ -50,7 +50,7 @@ describe('product applications', () => {
 
   it('limita a quantidade de razões e ideias para não dominar a ficha', () => {
     const heavy = product({
-      isKit: true, allowsPersonalization: true, hasCommercialPackaging: true, isBestseller: true, isNew: true,
+      isKit: true, allowsPersonalization: true, hasCommercialPackaging: true, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, isBestseller: true, isNew: true,
       materials: ['Aço', 'Vidro'], minQuantity: 500, colors: [{ name: 'A', hex: '#000' }, { name: 'B', hex: '#fff' }],
       dimensions: { capacityMl: 750, weightG: 300, heightCm: 20 },
     });

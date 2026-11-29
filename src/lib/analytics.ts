@@ -18,7 +18,7 @@ export interface FunnelEventMap {
   kit_composition_added: { component_count: number; kit_quantity: number };
   briefing_started: { item_count: number };
   quote_submitted: { item_count: number; has_deadline: boolean };
-  quote_submission_failed: { item_count: number; reason: 'network' | 'rate_limited' | 'conflict' | 'validation' | 'unknown' };
+  quote_submission_failed: { item_count: number; reason: 'network' | 'rate_limited' | 'conflict' | 'validation' | 'timeout' | 'unknown' };
   selection_printed: { item_count: number };
   selection_shared: { item_count: number; mode: 'native' | 'copy' };
   faq_opened: { scope: 'catalog' | 'product' | 'quote'; question: string };
