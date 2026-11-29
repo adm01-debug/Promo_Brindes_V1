@@ -1260,6 +1260,13 @@ test('área do cliente protege histórico e oferece autenticação acessível', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test('DBGMAIN seleção salva', async ({ browser, page }) => {
+  await mockCatalog(page);
+  await page.goto('/minha-conta');
+  await page.waitForTimeout(1500);
+  for (let k = 0; k < 2; k++) { await page.waitForTimeout(600); console.log('DBG', await page.evaluate(() => JSON.stringify({ act: (window as unknown as Record<string, unknown>).__act, rend: (window as unknown as Record<string, unknown>).__rend })), 'SECT', await page.locator('.saved-selections').count()); }
+});
+
 test('seleção salva explicitamente reaparece em outro navegador da mesma conta', async ({ page, browser }) => {
   const user = { id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd', aud: 'authenticated', role: 'authenticated', email: 'selecao@empresa.com', email_confirmed_at: '2026-09-09T12:00:00Z', user_metadata: {}, app_metadata: {}, created_at: '2026-09-09T12:00:00Z' };
   const savedId = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
