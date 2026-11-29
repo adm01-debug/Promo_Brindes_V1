@@ -277,7 +277,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-23 | Limite de comparação acessível: explicar o 4º item (CA 048) [AV] | PARCIAL | Só `title` | `ProductCard.tsx:72-76` | ENG |
 | NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | RESOLVIDO | `ProductLimits.tsx` + `productLimits.ts`; campos reais do catálogo (`engraving_type` 3.755/8.418, `engraving_description` 3.783, `description_packaging_info` 7.527, `lead_time_days` 8.418) | `ProductPage.tsx:162` | ENG |
 | NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | PARCIAL | Orientar correção | `catalog.ts:497-498`; `ProductPage.tsx:50-51,69,80` | ENG + DONO |
-| NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
+| NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | RESOLVIDO | `kitPackagingAdvice` em `kitBuilder.ts`; aviso no resumo do builder (1 embalagem por kit, peças totais, quem tem embalagem própria) | `KitBuilderPage.tsx:124` | ENG |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |
 | NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | PARCIAL | — | `QuotePage.tsx:34-41` | CONTEÚDO/ENG |
 | NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | PARCIAL | Anexo pendente como warning | `QuotePage.tsx:400` | ENG |

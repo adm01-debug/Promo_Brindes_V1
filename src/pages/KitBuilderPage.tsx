@@ -6,7 +6,7 @@ import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
-import { buildKitQuoteItems, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from '../lib/kitBuilder';
+import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from '../lib/kitBuilder';
 import type { CatalogProduct } from '../types';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
@@ -34,6 +34,7 @@ export default function KitBuilderPage() {
   const missingSlots = missingRequiredKitSlots(template, components);
   const complete = components.length >= 2 && missingSlots.length === 0;
   const usedProducts = new Set(components.map((item) => item.product.id));
+  const packaging = kitPackagingAdvice(kitQuantity, components);
 
   useEffect(() => {
     setKitQuantity((current) => Math.max(minimum, Math.min(maximum, Math.round(current) || minimum)));
@@ -121,6 +122,15 @@ export default function KitBuilderPage() {
           <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${missingSlots.length} espaços obrigatórios para completar`}</strong><small>{components.length} componentes · mínimo calculado: {minimum.toLocaleString('pt-BR')} kits</small></span></div>
           <dl><div><dt>Kits</dt><dd>{kitQuantity.toLocaleString('pt-BR')}</dd></div><div><dt>Unidades totais</dt><dd>{kitTotalUnits(kitQuantity, components).toLocaleString('pt-BR')}</dd></div></dl>
           {kitQuantity < minimum && <p>Aumente para pelo menos {minimum.toLocaleString('pt-BR')} kits para respeitar todos os mínimos.</p>}
+          {components.length > 0 && (
+            <div className="kit-packaging-note">
+              <strong>Como isso chega na mão</strong>
+              <p>Cada kit é uma embalagem: {packaging.individualPackages.toLocaleString('pt-BR')} embalagens para {packaging.piecesNeeded.toLocaleString('pt-BR')} peças no total, não uma caixa por item.</p>
+              {packaging.packagedComponents.length > 0 && <p>Com embalagem própria: {packaging.packagedComponents.join(', ')}.</p>}
+              {packaging.unpackagedComponents.length > 0 && <p>Embalagem a confirmar com nosso time: {packaging.unpackagedComponents.join(', ')}.</p>}
+              <p>O mínimo de cada componente dobra a conta: por isso os kits começam em {minimum.toLocaleString('pt-BR')}.</p>
+            </div>
+          )}
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}
           <button className="button button--green button--large" type="button" onClick={addKitToBriefing} disabled={!complete || kitQuantity < minimum}><ShoppingBag /> Levar para o briefing <ArrowRight /></button>
         </aside>

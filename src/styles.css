@@ -6836,6 +6836,9 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .kit-builder-summary dt { font-size: .58rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
 .kit-builder-summary dd { margin: 5px 0 0; font-size: 1.55rem; font-weight: 900; }
 .kit-builder-summary p { margin: 0; color: #5a4300; font-size: .68rem; line-height: 1.5; }
+.kit-packaging-note { display: grid; gap: 4px; padding-top: 8px; border-top: 1px dashed currentColor; }
+.kit-packaging-note strong { font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; }
+.kit-packaging-note p { color: inherit; }
 .kit-builder-summary .kit-builder-summary__error { color: #721f19; }
 .kit-builder-summary .button { width: 100%; }
 
