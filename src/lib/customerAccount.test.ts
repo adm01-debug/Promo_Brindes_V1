@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { customerStatusLabel, customerStatusTone, isProposalExpired, normalizeCustomerHistoryPage, sanitizeCustomerNextPath } from './customerAccount';
+import { customerNextStep, customerStatusLabel, customerStatusTone, isProposalExpired, normalizeCustomerHistoryPage, sanitizeCustomerNextPath } from './customerAccount';
 
 describe('contrato da Área do Cliente', () => {
   it('traduz somente estados operacionais reais', () => {
@@ -7,6 +7,17 @@ describe('contrato da Área do Cliente', () => {
     expect(customerStatusLabel('quoted')).toBe('Proposta disponível');
     expect(customerStatusTone('in_progress')).toBe('progress');
     expect(customerStatusTone('closed')).toBe('closed');
+  });
+
+  it('explica o proximo passo de cada status da solicitacao (PF-29)', () => {
+    expect(customerNextStep('new')).toContain('leitura do briefing');
+    expect(customerNextStep('triaged')).toContain('análise');
+    expect(customerNextStep('in_progress')).toContain('proposta fica disponível');
+    expect(customerNextStep('quoted')).toContain('pedido de ajuste');
+    expect(customerNextStep('closed')).toContain('encerrada');
+    for (const status of ['new', 'triaged', 'in_progress', 'quoted', 'closed'] as const) {
+      expect(customerNextStep(status).length).toBeGreaterThan(30);
+    }
   });
 
   it('aceita retorno apenas para dentro da Área do Cliente', () => {

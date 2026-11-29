@@ -5,14 +5,37 @@ import { normalizeQuoteBriefing } from './quoteBriefing';
 const STORAGE_KEY = 'promo-brindes:quote-repeat:v1';
 const MAX_AGE_MS = 30 * 60 * 1_000;
 
+export interface QuoteRepeatQuantityChange {
+  name: string;
+  from: number;
+  to: number;
+}
+
 export interface QuoteRepeatContext {
   quoteId: string;
   campaign?: CampaignBrief;
   briefing?: QuoteBriefingDetails;
+  /** Quantidades que o catálogo atual elevou ao repetir (PF-43). */
+  quantityChanges?: QuoteRepeatQuantityChange[];
 }
 
 interface StoredQuoteRepeat extends QuoteRepeatContext {
   savedAt: string;
+}
+
+function normalizeQuantityChanges(value: unknown): QuoteRepeatQuantityChange[] {
+  if (!Array.isArray(value)) return [];
+  const changes: QuoteRepeatQuantityChange[] = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== 'object') continue;
+    const candidate = entry as Record<string, unknown>;
+    const from = candidate.from;
+    const to = candidate.to;
+    if (typeof candidate.name !== 'string' || !candidate.name.trim()) continue;
+    if (!Number.isInteger(from) || !Number.isInteger(to) || Number(from) < 0 || Number(to) < 0 || from === to) continue;
+    changes.push({ name: candidate.name, from: Number(from), to: Number(to) });
+  }
+  return changes;
 }
 
 export function saveQuoteRepeat(context: QuoteRepeatContext): void {
@@ -22,6 +45,7 @@ export function saveQuoteRepeat(context: QuoteRepeatContext): void {
       quoteId: context.quoteId,
       campaign: normalizeCampaignBrief(context.campaign),
       briefing: normalizeQuoteBriefing(context.briefing),
+      ...(normalizeQuantityChanges(context.quantityChanges).length ? { quantityChanges: normalizeQuantityChanges(context.quantityChanges) } : {}),
       savedAt: new Date().toISOString(),
     } satisfies StoredQuoteRepeat));
   } catch {
@@ -39,6 +63,7 @@ export function loadQuoteRepeat(quoteId: string | null): QuoteRepeatContext | nu
       quoteId: stored.quoteId,
       campaign: normalizeCampaignBrief(stored.campaign),
       briefing: normalizeQuoteBriefing(stored.briefing),
+      ...(normalizeQuantityChanges(stored.quantityChanges).length ? { quantityChanges: normalizeQuantityChanges(stored.quantityChanges) } : {}),
     };
   } catch {
     return null;

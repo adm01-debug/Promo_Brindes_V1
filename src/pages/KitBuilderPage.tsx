@@ -8,6 +8,7 @@ import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from '../lib/kitBuilder';
 import type { CatalogProduct } from '../types';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -85,6 +86,7 @@ export default function KitBuilderPage() {
   return (
     <>
       <Seo title="Monte seu kit" description="Combine produtos reais do catálogo, calcule quantidades por kit e envie a composição em um briefing." path="/montar-kit" />
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Montar kit" }]} /></div>
       <header className="kit-builder-hero"><div className="container"><span className="section-kicker">Mix & match · do seu jeito</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
       <div className="container kit-builder">
         <section className="kit-builder__config" aria-labelledby="kit-config-title">

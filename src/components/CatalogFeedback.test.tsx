@@ -1,13 +1,16 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { ProductGridSkeleton } from './CatalogFeedback';
+import { CatalogEmpty } from './CatalogFeedback';
 
-describe('ProductGridSkeleton', () => {
-  it('anuncia o carregamento com um papel ARIA compatível', () => {
-    render(<ProductGridSkeleton count={2} />);
+describe('estado vazio do catalogo (NOVO-CA-22)', () => {
+  it('oferece revisar o briefing quando a busca nao devolveu nada', () => {
+    render(<MemoryRouter><CatalogEmpty briefingPath="/orcamento" /></MemoryRouter>);
+    expect(screen.getByRole('link', { name: /revise o seu briefing/i })).toHaveAttribute('href', '/orcamento');
+  });
 
-    const loading = screen.getByRole('status', { name: 'Carregando produtos' });
-    expect(loading).toHaveAttribute('aria-busy', 'true');
-    expect(loading.querySelectorAll('.product-skeleton')).toHaveLength(2);
+  it('nao oferece revisar o briefing sem busca ativa', () => {
+    render(<MemoryRouter><CatalogEmpty briefingPath={null} /></MemoryRouter>);
+    expect(screen.queryByRole('link', { name: /briefing/i })).toBeNull();
   });
 });

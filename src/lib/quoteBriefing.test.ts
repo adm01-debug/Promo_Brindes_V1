@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary } from './quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice } from './quoteBriefing';
 
 describe('contexto opcional do briefing', () => {
   it('preserva apenas escolhas reconhecidas e texto limitado', () => {
@@ -52,5 +52,23 @@ describe('contexto opcional do briefing', () => {
   it('impede evento passado antes de transmitir dados ao servidor', () => {
     expect(getQuoteBriefingValidationError({ ...EMPTY_QUOTE_BRIEFING, eventDate: '2026-09-11' }, '', '2026-09-12')).toEqual({ field: 'eventDate', message: expect.stringMatching(/a partir de hoje/i) });
     expect(getQuoteBriefingValidationError({ ...EMPTY_QUOTE_BRIEFING, eventDate: '2026-09-12' }, '', '2026-09-12')).toBeNull();
+  });
+});
+
+describe('explicacao do canal preferido (CA 081)', () => {
+  it('nomeia o canal escolhido e o registra no orcamento', () => {
+    expect(quoteBriefingChannelNotice({ responseChannel: 'email' })).toBe(
+      'A equipe combina os detalhes por E-mail e registra essa prefer?ncia no seu or?amento.',
+    );
+  });
+
+  it('explica o padrao quando nada foi escolhido', () => {
+    const esperado = 'Sem prefer?ncia de canal: a equipe responde pelo contato que voc? informou.';
+    expect(quoteBriefingChannelNotice({})).toBe(esperado);
+    expect(quoteBriefingChannelNotice({ responseChannel: 'sem-preferencia' })).toBe(esperado);
+  });
+
+  it('ignora canal fora da lista aceita', () => {
+    expect(quoteBriefingChannelNotice({ responseChannel: 'telegram' })).toContain('Sem prefer?ncia');
   });
 });

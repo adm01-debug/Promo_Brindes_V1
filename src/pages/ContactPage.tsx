@@ -4,11 +4,13 @@ import { ConversationForm } from '../components/ConversationForm';
 import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 export default function ContactPage() {
   return (
     <>
       <Seo title="Contato" description="Fale com a Promo Brindes sobre sua próxima ação de brindes corporativos." path="/contato" />
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Contato" }]} /></div>
       <header className="content-hero">
         <div className="container content-hero__grid">
           <div><span className="section-kicker">Vamos conversar</span><h1>Uma boa ideia começa com um bom briefing.</h1></div>

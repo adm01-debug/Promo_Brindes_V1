@@ -61,10 +61,18 @@ export function useCatalogPageState() {
   const campaignSelection = parseCampaignSelection(params);
   const campaignCount = campaignSelectionCount(campaignSelection);
   const campaignKey = `${campaignSelection.moment || ''}|${campaignSelection.audience || ''}|${campaignSelection.scale || ''}|${campaignSelection.mood || ''}`;
-  const occasionCampaign = useMemo(() => normalizeCampaignBrief({
-    source: 'commemorative_date',
-    occasion: { id: params.get('ocasiao'), name: params.get('ocasiao_nome'), date: params.get('ocasiao_data') },
-  }), [params]);
+  // CA 030: a data especial tambem carrega publico e intencao da campanha.
+  const occasionCampaign = useMemo(() => {
+    const parsed = normalizeCampaignBrief({
+      source: 'commemorative_date',
+      occasion: { id: params.get('ocasiao'), name: params.get('ocasiao_nome'), date: params.get('ocasiao_data') },
+      moment: params.get('momento'),
+      audience: params.get('publico'),
+    });
+    if (!parsed) return undefined;
+    if (!parsed.occasion) return normalizeCampaignBrief({ source: 'finder', moment: parsed.moment, audience: parsed.audience });
+    return parsed;
+  }, [params]);
   const [searchInput, setSearchInput] = useState(query);
   const [retryKey, setRetryKey] = useState(0);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);

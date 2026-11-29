@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock('@vercel/analytics', () => ({ track }));
 
-import { reportClientError } from './clientObservability';
+import { describeErrorReason, reportClientError } from './clientObservability';
 
 describe('telemetria de erro da interface', () => {
   afterEach(() => track.mockReset());
@@ -33,5 +33,27 @@ describe('telemetria de erro da interface', () => {
       error_class: 'Error',
       route: '/rota-nao-listada',
     });
+  });
+});
+
+describe('motivo tecnico do erro (NOVO-UX-04)', () => {
+  afterEach(() => track.mockReset());
+
+  it('correlaciona o codigo tecnico sem expor mensagem livre', () => {
+    window.history.replaceState({}, '', '/minha-conta');
+    const failure = Object.assign(new Error('cliente@empresa.test falhou'), { code: 'customer_area_unavailable' });
+    reportClientError(failure);
+    expect(track).toHaveBeenCalledWith('frontend_error', {
+      error_class: 'Error',
+      route: '/minha-conta',
+      error_reason: 'customer_area_unavailable',
+    });
+  });
+
+  it('recusa motivo que contenha dado pessoal', () => {
+    expect(describeErrorReason(new Error('cliente@empresa.test nao respondeu'))).toBeUndefined();
+    expect(describeErrorReason(new Error('Falha ao salvar o orcamento agora'))).toBeUndefined();
+    expect(describeErrorReason(new Error('storage_quota'))).toBe('storage_quota');
+    expect(describeErrorReason(null)).toBeUndefined();
   });
 });

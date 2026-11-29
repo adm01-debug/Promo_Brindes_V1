@@ -2200,6 +2200,13 @@ p {
 }
 
 .product-quantity .quantity-control { width: 100%; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.product-quantity__adjustment {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-text-muted, #5b5b5b);
+}
+
 .product-info > .button { min-height: 52px; margin-top: auto; padding-inline: 10px; font-size: 0.82rem; }
 
 .product-quantity label,
@@ -2862,7 +2869,13 @@ p {
 }
 
 .quote-draft-notice {
-  max-width: 760px;
+.quote-repeat-notice { display: grid; gap: 6px; margin: 0 0 18px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fff8e6; }
+.quote-form__account-hint { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 0 0 16px; padding: 12px 14px; border: 1px solid #d8e3ec; border-radius: 10px; background: #f6fafd; font-size: .88rem; color: #33485c; }
+.quote-form__account-hint a { font-weight: 600; }
+
+.quote-repeat-notice strong { font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.quote-repeat-notice ul { margin: 0; padding-left: 18px; }
+.quote-repeat-notice li, .quote-repeat-notice span { font-size: .8rem; line-height: 1.5; color: var(--muted); }  max-width: 760px;
   margin: -7px 0 22px;
   color: var(--muted);
   font-size: .72rem;
@@ -4007,7 +4020,8 @@ p {
 }
 
 .app-error {
-  min-height: 100svh;
+.app-error__incident { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; letter-spacing: .06em; }
+.app-error__actions { display: flex; flex-wrap: wrap; gap: 10px; }  min-height: 100svh;
   display: grid;
   place-content: center;
   justify-items: start;
@@ -6342,6 +6356,7 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .customer-timeline time { margin-top: 5px; color: var(--muted); font-size: .67rem; }
 .customer-timeline p { color: var(--muted); font-size: .73rem; line-height: 1.5; }
 .customer-timeline__empty { color: var(--muted); line-height: 1.6; }
+.customer-timeline__next { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--green-dark); background: #f4f8ef; color: var(--ink) !important; font-weight: 700; }
 .customer-proposals { display: grid; gap: 12px; }
 .customer-proposals article { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 18px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--white); }
 .customer-proposals article.is-current { border-color: var(--green-dark); box-shadow: 4px 4px 0 var(--acid); }

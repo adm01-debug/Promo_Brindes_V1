@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 264,
+          "line": 245,
           "snippet": "transforma tudo em uma proposta real"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 263,
+          "line": 244,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -42,7 +42,7 @@
         },
         {
           "file": "src/pages/AboutPage.tsx",
-          "line": 18,
+          "line": 20,
           "snippet": "Este site não é uma loja virtual"
         }
       ],
@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 158,
+          "line": 165,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -111,19 +111,19 @@
         },
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 15,
+          "line": 17,
           "snippet": "time de especialistas"
         },
         {
-          "file": "src/pages/ProductPage.tsx",
-          "line": 158,
-          "snippet": "Nosso time de especialistas confirma"
+          "file": "src/pages/ContactPage.tsx",
+          "line": 17,
+          "snippet": "time de especialistas"
         }
       ],
       "owner": "adm01-debug (dono do negocio)",
       "status": "ajustar-texto",
       "evidence": {
-        "file": "src/pages/QuotePage.tsx",
+        "file": "src/lib/quoteConfirmation.ts",
         "pattern": "Nosso time de especialistas vai analisar"
       },
       "checkedAt": "2026-11-22",
@@ -173,7 +173,7 @@
       "where": [
         {
           "file": "src/components/ContextualFaq.tsx",
-          "line": 18,
+          "line": 20,
           "snippet": "O contato continua pelo e-mail ou WhatsApp informado no briefing"
         }
       ],
@@ -192,7 +192,7 @@
       "where": [
         {
           "file": "src/components/ContextualFaq.tsx",
-          "line": 15,
+          "line": 16,
           "snippet": "Amostra, variantes, apresentação individual e prazo dependem do produto"
         }
       ],
@@ -235,7 +235,7 @@
       "where": [
         {
           "file": "src/pages/QuotePage.tsx",
-          "line": 455,
+          "line": 472,
           "snippet": "recomendação sob medida"
         },
         {

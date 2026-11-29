@@ -73,10 +73,13 @@ export function ProductCard({ product, categoryName, priority = false, compariso
                 onClick={() => comparison.onToggle(product)}
                 aria-pressed={comparison.selected}
                 aria-label={`${comparison.selected ? 'Remover' : 'Comparar'} ${product.name}`}
-                title={comparison.disabled && !comparison.selected ? 'A comparação comporta até três produtos.' : undefined}
+                aria-describedby={comparison.disabled && !comparison.selected ? `${comparison.controlId}-limit` : undefined}
               >
                 <GitCompareArrows size={16} />
               </button>
+            )}
+            {comparison?.disabled && !comparison.selected && (
+              <span id={`${comparison?.controlId}-limit`} className="sr-only">A comparação comporta até três produtos.</span>
             )}
             <button
               className={`button button--compact ${selected ? 'button--selected' : 'button--dark'}`}

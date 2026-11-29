@@ -383,6 +383,11 @@ export function whatsappChannelConfigured(): boolean {
   return configuredChannels().includes('whatsapp');
 }
 
+/** PF-14: mesma pergunta do WhatsApp, para o e-mail não prometer envio sem provedor. */
+export function emailChannelConfigured(): boolean {
+  return configuredChannels().includes('email');
+}
+
 function configuredChannels(): Array<'email' | 'whatsapp'> {
   // Deploys de Preview nunca disparam mensagens reais, mesmo que herdem
   // acidentalmente credenciais de produção na Vercel.

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { clearSubmissionAttempt, getOrCreateSubmissionAttempt, postJson, REQUEST_TIMEOUT_MS } from './http';
+import { clearSubmissionAttempt, getOrCreateSubmissionAttempt, postJson, REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE } from './http';
 
 describe('transporte dos formulários', () => {
   afterEach(() => {
@@ -53,10 +53,19 @@ describe('transporte dos formulários', () => {
     }));
     vi.stubGlobal('fetch', fetchMock);
     const request = postJson('/api/contact-requests', {}, 'contato');
-    const assertion = expect(request).rejects.toThrow('demorou além do esperado');
+    const assertion = expect(request).rejects.toThrow('não sabemos se ele foi recebido');
     await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
     await assertion;
   });
+
+  it('admite que o recebimento ficou incerto em vez de pedir reenvio as cegas', () => {
+    // Um timeout nao prova que o servidor nao gravou. Se o texto mandasse
+    // "tente novamente", o cliente poderia gerar um briefing duplicado.
+    expect(SUBMISSION_TIMEOUT_MESSAGE).toContain('não sabemos se ele foi recebido');
+    expect(SUBMISSION_TIMEOUT_MESSAGE).toContain('antes de reenviar');
+    expect(SUBMISSION_TIMEOUT_MESSAGE.toLowerCase()).not.toContain('tente novamente');
+  });
+
 
   it('mantém margem no navegador para a resposta do orçamento no servidor', () => {
     expect(REQUEST_TIMEOUT_MS).toBeGreaterThan(24_000);

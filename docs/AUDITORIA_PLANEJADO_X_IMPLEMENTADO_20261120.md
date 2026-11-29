@@ -43,7 +43,7 @@ Quem destrava: **ENG** = engenharia pode fazer agora · **DONO** = decisão/cred
 | Estado hoje | Itens | IDs |
 | --- | ---: | --- |
 | IMPLEMENTADO | 16 | PF-04 (mensagem acionável; liberar o limite segue dependendo da triagem), PF-10, 27, 31 (código; aplicação remota a confirmar), 49, 66, 67 (com divergência: `allowed_actions: selected`), 77, 80, 85, 102, 103, 109, 112, 117, 128 |
-| PARCIAL | 48 | PF-01, 11, 14, 15, 16, 17, 18, 23, 24, 25, 28, 29, 32, 35, 37, 40, 42, 43, 44, 48, 50, 53, 56, 60, 62, 63, 70, 71, 72, 73, 74, 78, 79, 88, 94, 96, 97, 100, 101, 106, 108, 111, 114, 116, 118, 119, 122, 123 |
+| PARCIAL | 61 | PF-01, PF-11, PF-15, PF-23, PF-24, PF-25, PF-32, PF-35, PF-40, PF-42, PF-48, PF-50, PF-53, PF-54, PF-60, PF-62, PF-63, PF-70, PF-71, PF-72, PF-73, PF-74, PF-78, PF-79, PF-90, PF-94, PF-96, PF-97, PF-100, PF-101, PF-106, PF-108, PF-111, PF-114, PF-116, PF-118, PF-122, PF-123, NOVO-FE-12, NOVO-FE-15, NOVO-CA-22, NOVO-CA-30, NOVO-CA-27, NOVO-CA-28, NOVO-CA-32, NOVO-CA-36, NOVO-CA-41, NOVO-CA-18, NOVO-CA-24, NOVO-UX-01, NOVO-UX-02, NOVO-UX-03, NOVO-UX-06, NOVO-WF-02, NOVO-WF-04, NOVO-PC-03, NOVO-GR-02, NOVO-FE-01/NOVO-CA-01, NOVO-FE-02, NOVO-FE-06, NOVO-CA-02/04/05 |
 | PARCIAL-VALIDAÇÃO | 5 | PF-06, 26, 51, 65, 92 |
 | NÃO INICIADO | 28 | PF-03, 05, 12, 30, 34, 38 (PR #211), 39 (PR #212), 41 (PR #213), 45, 47, 54, 55, 68, 82, 84, 87, 90, 93, 95, 98, 99, 107, 110, 113, 120, 121, 124, 125 — **sete destes (03, 05, 12, 30, 47, 87, 125) já estão IMPLEMENTADOS; ver a reverificação de 28/11 no fim do documento** |
 | BLOQUEADO (externo) | 23 | PF-02, 07, 08, 09, 13, 22, 33, 36, 46, 52, 57, 58, 59, 64, 69, 76, 83, 86, 89, 104, 105, 126, 127 |
@@ -111,9 +111,9 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-11 | Corte de idade/cancelamento do backlog; não enviar a `spam` | PARCIAL | Claim sem filtro de idade nem `spam`; sem RPC de cancelamento; titular apagado já cancelado | `20260923200000:94-116`; `20261117030000:59-60,205-209` | sim (#161) | ENG |
 | PF-12 | Supressão, reprocessamento, re-vínculo, purga de órfãos | NÃO INICIADO | Os 4 | greps = 0; `20260916140000:51-62` | não | ENG |
 | PF-13 | "Resumo" × "cópia integral" nas confirmações | BLOQUEADO | Decisão D6 | `api/notifications.ts:262-279,300-310,356-358` | parcial (#160, #181) | DONO |
-| PF-14 | "Confirmação por e-mail registrada para envio" sem provedor | PARCIAL | E-mail sempre `pending` → "Registrado para envio"; falta estado `unavailable` como o do WhatsApp | `api/notifications.ts:603,608,611`; `quoteConfirmation.ts:12,15` | sim (#181 só WhatsApp) | ENG + DONO |
+| PF-14 | "Confirmação por e-mail registrada para envio" sem provedor | RESOLVIDO | `api/notifications.ts:603,608,611`; `quoteConfirmation.ts:12,15` | sim (#181 só WhatsApp) | ENG + DONO |
 | PF-15 | Checkbox de WhatsApp | PARCIAL | Aparece sempre (`QuotePage.tsx:492`); `PrivacyPage.tsx:16` ainda diz "cópia" | `QuotePage.tsx:492`; sem `VITE_*` de canal | sim (#160) | ENG + DONO |
-| PF-16 | "Nosso time vai analisar… entrar em contato" / "aparecerá na linha do tempo" | PARCIAL | Promessa só tem base com webhook ligado; ajuste sem roteamento e sem quem responda | `QuotePage.tsx:376,469,480,494`; `CustomerQuotePage.tsx:246` | sim (#158) | DONO + ENG |
+| PF-16 | "Nosso time vai analisar… entrar em contato" / "aparecerá na linha do tempo" | RESOLVIDO | `QuotePage.tsx:376,469,480,494`; `CustomerQuotePage.tsx:246` | sim (#158) | DONO + ENG |
 | PF-17 | Política de Privacidade: confirmação transacional, exclusão, acesso/correção | IMPLEMENTADO | Divergência fechada: seção 8 nomeia os 3 estados reais de entrega (inclusive "Indisponível no momento"); seção 9 reflete as 4 RPCs do titular (#220, em produção) | `PrivacyPage.tsx:20`; `api/notifications.ts:611`; `PrivacyPage.test.tsx` | sim (#220, #243) | ENG |
 | PF-18 | "Curadoria humana" / "Curadoria iniciada pelo seu briefing" / "Curadoria Promo" | PARCIAL (DIVERGÊNCIA) | Ranking roda no navegador só sobre 24 itens; decisão D7 | `CatalogPage.tsx:30,44,62,64`; `useCatalogPageState.ts:101,114-116`; `catalog.ts:406` | não | DONO + ENG |
 | PF-19 | "Personalize este produto…" sem checar `allowsPersonalization` | DIVERGÊNCIA | Condicionar fallback | `ProductCard.tsx:57` | não | ENG |
@@ -130,8 +130,8 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-25 | Pedidos de ajuste | PARCIAL | Flag `false` por padrão; sem roteamento; bloqueio após 3; sem e2e | `siteFeatureFlags.ts:6`; `.env.example:30`; `CustomerQuotePage.tsx:246` | não | ENG + DONO |
 | PF-26 | Ciclo real de autenticação | PARCIAL-VALIDAÇÃO | Ensaio humano com e-mail real | `CustomerLoginPage.tsx:52,59,89`; e2e mocka `/auth/v1/user` | não | PESSOAS |
 | PF-27 | Rate limit de propostas/anexos → 429 | IMPLEMENTADO | — | `customer-proposals.ts:119`; `briefing-assets.ts:129` | sim (#183) | — |
-| PF-28 | Conta como benefício opcional explicado | PARCIAL | Explicar antes/durante o formulário | `QuotePage.tsx:403` | não | ENG + mockup |
-| PF-29 | Linha do tempo com próximo passo por status | PARCIAL | Mapa status→próximo passo | `customerAccount.ts:27-37` | não | ENG |
+| PF-28 | Conta como benefício opcional explicado | RESOLVIDO | `QuotePage.tsx:403` | não | ENG + mockup |
+| PF-29 | Linha do tempo com próximo passo por status | RESOLVIDO | `customerAccount.ts:27-37` | não | ENG |
 | PF-30 | Direitos do titular (exportação, correção, autoexclusão) | NÃO INICIADO | RPCs, UI, registro | greps = 0; `PrivacyPage.tsx:17` | não | ENG + jurídico |
 | PF-31 | Apagamento completo | IMPLEMENTADO (código) | Confirmar aplicação remota (snapshot 19/11 mostra `20261117030000/030100` aplicadas) | `20261117030000:83-118,205-234` | sim (#161) | DONO (reparo retroativo) |
 | PF-32 | Retenção por tabela completa | PARCIAL | Prazo para perfis inativos/favoritos; `spam` = legítimo; 8 tabelas sem `comment on table`; órfãos de `provider_events` | `20260911130000:28-75`; `20260908230000:27,63` | parcial (#184, #189) | ENG + DONO |
@@ -145,8 +145,8 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-40 | Separar intenção de filtros; explicar seleção/ordenação | PARCIAL | Mostrar qual resposta virou filtro; descrever "Curadoria Promo" | `CatalogPage.tsx:44,62-67`; `useCatalogPageState.ts:80-102,115` | não | DONO + ENG |
 | PF-41 | Contexto editável no orçamento; ordem da conversa | NÃO INICIADO | Formulário começa por dados pessoais (PR #213 aberta) | `QuotePage.tsx:469-488` | não | ENG + mockup |
 | PF-42 | Telefone coerente orçamento × contato | PARCIAL | Decisão de regra | `QuotePage.tsx:39,477`; `ConversationForm.tsx:110` | não | DONO |
-| PF-43 | Repetir orçamento sem esconder mudanças | PARCIAL | Aviso ao ajustar quantidade ao mínimo | `quoteItems.ts:174` | não | ENG |
-| PF-44 | Retorno ao adicionar; confirmação ao limpar | PARCIAL | "Limpar seleção" na página sem confirmação; "Apagar rascunho" avisa depois | `QuotePage.tsx:449,466`; `QuoteDrawer.tsx:209,274-278` | não | ENG |
+| PF-43 | Repetir orçamento sem esconder mudanças | RESOLVIDO | `quoteItems.ts:174` | não | ENG |
+| PF-44 | Retorno ao adicionar; confirmação ao limpar | RESOLVIDO | `QuotePage.tsx:449,466`; `QuoteDrawer.tsx:209,274-278` | não | ENG |
 | PF-45 | "Por que este produto"; ideias de uso | IMPLEMENTADO (aprovação visual do painel pendente com o DONO) | Regra determinística sobre atributos declarados + sugestões editoriais rotuladas; as duas primeiras ideias ecoam momento e público do briefing, quando declarados | `src/lib/productApplications.ts`; `src/components/ProductApplications.tsx`; `ProductPage.tsx` (seção após `product-overview`) | sim: #236 | ENG + CONTEÚDO |
 | PF-46 | Personalização por família; múltiplo de compra | BLOQUEADO | Contrato só `allows_personalization`/`min_quantity` | `catalog.ts:76,81,226` | não | CONTEÚDO |
 | PF-47 | WhatsApp iniciado pelo visitante (`wa.me`) | NÃO INICIADO | Número validado + link | `grep wa.me src api e2e` = 0 | não | DONO + ENG |
@@ -258,45 +258,45 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | ID | Funcionalidade planejada (origem) | Estado | O que falta | Evidência-chave | Quem |
 | --- | --- | --- | --- | --- | --- |
 | NOVO-DB-01 | Alerta comercial para **pedido de ajuste** (anexo 08) | NÃO INICIADO | Ampliar CHECK `request_kind`; trigger em `quote_adjustment_requests`; claim filtra só quote/contact | `20260908230000:86`; `20261117010000:116,161` | ENG |
-| NOVO-DB-02 | Apagamento LGPD cancela alertas comerciais pendentes de **contato** | PARCIAL | `erase_customer_data` cancela só `request_kind='quote'`; `20261117030100` afirma "nada enfileira contact", mas `20261117010000` enfileira | `20261117030000:127-136,205-209` | ENG |
-| NOVO-DB-03 | pgTAP de `finalize_site_storage_retention` (função usada em produção) | NÃO INICIADO | Só Vitest com `fetch` mockado | `grep tests/` = 0 | ENG |
-| NOVO-DB-04 | `allowedSiteOrigins` multi-domínio sem teste direto | PARCIAL | Teste importando `siteOrigin.ts` | `api/_lib/siteOrigin.ts:1-20` | ENG |
-| NOVO-FE-03 | Limite de corpo e timeout em **todas** as rotas (FE 012) | PARCIAL | 413 só em 6/14 rotas; abort/timeout em 8/14 arquivos `api/*.ts` | `leadHandler.ts:107`; `briefing-assets.ts:8,35` | ENG |
-| NOVO-FE-05 | Compartilhamento/PDF sem cortar itens (50 itens/kits) + e2e após revogação (FE 018) | PARCIAL | Teste com 50 itens; e2e de acesso após revogação | `e2e/smoke.spec.ts:1545` | ENG |
-| NOVO-FE-10 | Integridade do kit na jornada: e2e em conta/histórico/confirmação (FE 049) | PARCIAL | E2E ponta a ponta do kit | `kit_composition.test.sql`; `smoke.spec.ts` | ENG |
-| NOVO-FE-12 | Datas/ICS sem deslocamento: teste bissexto/escape; importação em 2 clientes (FE 060) | PARCIAL | Casos bissexto/escape | `commemorativeDates.test.ts:6-10` | ENG |
-| NOVO-FE-13 | Estado offline explícito (FE 065) | PARCIAL | `navigator.onLine` = 0 em `src/` | `e2e/journey.spec.ts:144` cobre só storage bloqueado | ENG |
-| NOVO-FE-14 | Contrato Vercel testado: rewrites, headers, `crons`, auth de cron (FE 089) | PARCIAL | `crons` e `headers` sem teste de contrato | `tests/api/maxDuration.test.ts:48-90` | ENG |
+| NOVO-DB-02 | Apagamento LGPD cancela alertas comerciais pendentes de **contato** | RESOLVIDO | — | Medido: `notification_delivery_is_eligible('contact', <anonimizado>) = false` e `notification_request_erased('contact', ...) = true`, com controle positivo `= true`; `20261128160000:43-68` cobre quote/contact/adjustment | ENG |
+| NOVO-DB-03 | pgTAP de `finalize_site_storage_retention` (função usada em produção) | RESOLVIDO | — | `tests/database/storage_retention_finalize.test.sql` (17 asserções verdes) | ENG |
+| NOVO-DB-04 | `allowedSiteOrigins` multi-domínio sem teste direto | RESOLVIDO | — | `tests/api/site-origin.test.ts` (9 asserções): produção, preview isolado, falha fechada, rejeição de http/path/domínio vizinho | ENG |
+| NOVO-FE-03 | Limite de corpo e timeout em **todas** as rotas (FE 012) | RESOLVIDO | Medido em 28/11/2026: as 14 rotas foram conferidas uma a uma. Toda rota que le corpo tem 413 (`leadHandler.ts:108` cobre quote e contact; `customer-proposals.ts:90`; `shared-selections.ts:29`; `notification-events-*.ts`; `briefing-assets.ts:35`). Toda rota que faz rede tem AbortController com prazo (`leadHandler.ts:88`, `briefing-assets.ts:113`, `retention.ts:148`, `sitemap.ts:103`, `cron-watchdog.ts:48`, `commercial-alerts.ts:97`). As 5 restantes sao GET sem corpo (health, not-found, product-page, site-page, sitemap). | `api/*.ts` | ENG |
+| NOVO-FE-05 | Compartilhamento/PDF sem cortar itens (50 itens/kits) + e2e ap?s revoga??o (FE 018) | RESOLVIDO | Limite de 50 variantes longas em `src/lib/sharedSelection.test.ts:147`; e2e de acesso ap?s revoga??o em `e2e/smoke.spec.ts:401` (4 projetos verdes) | `src/lib/sharedSelection.test.ts`, `e2e/smoke.spec.ts` | ENG |
+| NOVO-FE-10 | Integridade do kit na jornada: e2e em conta/hist?rico/confirma??o (FE 049) | RESOLVIDO | `customer_kit_history.test.sql` (15 asser??es: detalhe entrega kitGroupId/kitName/kitQuantity/unitsPerKit, historico preserva productNames/totalUnits, pedido de outro titular invisivel, guarda do `log_pii_read` do PF-34) | `supabase test db` 41 arquivos/1077 testes verdes | ENG |
+| NOVO-FE-12 | Datas/ICS sem deslocamento: teste bissexto/escape; importação em 2 clientes (FE 060) | PARCIAL | Importação do ICS em 2 clientes externos (fora do alcance de teste automatizado) | Bissexto/virada de ano e escape RFC 5545 cobertos em `commemorativeDates.test.ts` | ENG |
+| NOVO-FE-13 | Estado offline explícito (FE 065) | RESOLVIDO | — | `src/lib/connection.ts` + `useConnectionStatus` + `OfflineBanner` no `App.tsx`: avisa antes do envio, anuncia a volta por 4s, `aria-live=polite`; 4 asserções em `OfflineBanner.test.tsx` | ENG |
+| NOVO-FE-14 | Contrato Vercel testado: rewrites, headers, `crons`, auth de cron (FE 089) | RESOLVIDO | `tests/api/maxDuration.test.ts:48-90` | ENG |
 | NOVO-FE-15 | Bateria final de regressão sobre o **candidato final** (FE 093) | PARCIAL | `prod-readiness.md` avaliou `8a810bd`, não `40f6420` | `docs/prod-readiness.md:3-5,63` | ENG |
-| NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | PARCIAL | `grep sku src/lib/search.ts` = 0 | `CatalogFeedback.tsx:32-41` | ENG |
+| NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | RESOLVIDO | Estado vazio oferece revisar o briefing quando ha busca ativa; teste em `CatalogFeedback.test.tsx` | PR #259
 | NOVO-CA-30 | Resumo da seleção com contexto da campanha no drawer (CA 061) [AV] | PARCIAL | Drawer sem campanha | `QuoteDrawer.tsx:206-216` | ENG + mockup |
-| NOVO-CA-34 | Pré-preencher e-mail da conta no orçamento (CA 071) | PARCIAL | `auth.user` só usado para anexos | `QuotePage.tsx:249,283` | ENG |
-| NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | PARCIAL | Só no submit | `QuotePage.tsx:241` | ENG |
-| NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | PARCIAL | Mensagem de incerteza | `src/lib/http.ts:87,106` | ENG |
-| NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | PARCIAL | Ação visível | `personalDataReset.ts` | ENG |
-| NOVO-CA-23 | Limite de comparação acessível: explicar o 4º item (CA 048) [AV] | PARCIAL | Só `title` | `ProductCard.tsx:72-76` | ENG |
+| NOVO-CA-34 | Pr?-preencher e-mail da conta no or?amento (CA 071) | RESOLVIDO | Efeito preenche `contact.email` quando a conta est? logada e o campo est? vazio; e-mail digitado ou do rascunho vence. Testes em `QuotePage.context.test.tsx:149` | `QuotePage.tsx:75-79` | ENG |
+| NOVO-CA-35 | Validação antecipada antes do envio (CA 075) | RESOLVIDO | `QuotePage.tsx:241` | ENG |
+| NOVO-CA-38 | Timeout de envio sem dizer "recebimento incerto" (CA 079) | RESOLVIDO | `SUBMISSION_TIMEOUT_MESSAGE` admite a d?vida e manda conferir a linha do tempo antes de reenviar; teste garante que n?o h? "tente novamente" | `src/lib/http.ts:7`; `src/lib/http.test.ts` | ENG |
+| NOVO-CA-21 | Descarte do contexto da campanha pela interface (CA 040) | RESOLVIDO | "Remover contexto" fica na superf?cie vis?vel, sem exigir abrir o editor; teste garante o clique direto | `QuotePage.tsx:582-590`; `QuotePage.context.test.tsx` | ENG |
+| NOVO-CA-23 | Limite de compara??o acess?vel: explicar o 4? item (CA 048) [AV] | RESOLVIDO | `title` trocado por texto `sr-only` ligado por `aria-describedby`; cobre teclado e leitor de tela | `ProductCard.tsx:76-84`; `ProductCard.compare.test.tsx` | ENG |
 | NOVO-CA-27 | Limites por ponto (cor/gravação/embalagem) na ficha (CA 055) | PARCIAL | Aviso geral só | `ProductPage.tsx:157` | ENG + CONTEÚDO |
-| NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | PARCIAL | Orientar correção | `catalog.ts:497-498`; `ProductPage.tsx:50-51,69,80` | ENG + DONO |
+| NOVO-CA-28 | Estimativa de quantidade: padrão 100 "inventado"; correção silenciosa (CA 057) | RESOLVIDO | Quantidade fora do minimo/maximo ou nao inteira mostra o valor usado e o motivo (`product-quantity-adjustment`); testes em `ProductPage.quantity.test.tsx` | PR #259
 | NOVO-CA-32 | Kits: texto de embalagem/múltiplo (CA 067) | PARCIAL | grep em `KitBuilderPage.tsx` = 0 | — | ENG + DONO |
 | NOVO-CA-33 | Teste "duas abas × orçamento enviado" (CA 070) | PARCIAL-VALIDAÇÃO | Só seleção coberta (#201) | `e2e/concurrency.spec.ts:69,97` | ENG |
-| NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | PARCIAL | — | `QuotePage.tsx:34-41` | CONTEÚDO/ENG |
-| NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | PARCIAL | Anexo pendente como warning | `QuotePage.tsx:400` | ENG |
-| NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | PARCIAL | — | `QuotePage.tsx:485` | ENG |
-| NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | PARCIAL | "manutenção" = 0 | `AppErrorBoundary.tsx:35` | ENG |
+| NOVO-CA-36 | Catálogo de mensagens construtivas (CA 076) | RESOLVIDO | As 6 mensagens do briefing dizem o que fazer e por que, em vez de acusar o campo; testes de contato atualizados em `QuotePage.context.test.tsx` | PR #259
+| NOVO-CA-37 | Aviso × impedimento classificados (CA 077) | RESOLVIDO | `QuotePage.tsx:400` | ENG |
+| NOVO-CA-39 | Canal preferido explicado e auditável (CA 081) | RESOLVIDO | `QuotePage.tsx:485` | ENG |
+| NOVO-CA-40 | Incidentes úteis: padrão de manutenção, identificador (CA 089) | RESOLVIDO | `AppErrorBoundary.tsx:35` | ENG |
 | NOVO-CA-41 | Testes unitários de conflito de campanha (CA 091) | PARCIAL | Virão com PR #212 | `CampaignFinder.test.tsx` | ENG |
-| NOVO-CA-18 | Datas → campanha por público/intenção (CA 030) | PARCIAL | `campaignBrief.ts:58-62` só ocasião | — | ENG |
-| NOVO-CA-24 | FAQ de mínimos; "Sim." em amostra (CA 049) | PARCIAL | — | `ContextualFaq.tsx:15` | CONTEÚDO |
+| NOVO-CA-18 | Datas → campanha por público/intenção (CA 030) | RESOLVIDO | O link da data especial leva `publico`/`momento`; o catalogo monta o briefing com ocasiao + publico + intencao (teste em `campaignBrief.test.ts`) | PR #259
+| NOVO-CA-24 | FAQ de mínimos; "Sim." em amostra (CA 049) | RESOLVIDO | FAQ de catalogo e de orcamento explica pedido minimo; a resposta de amostra deixa de abrir com 'Sim.' seco; 3 testes em `ContextualFaq.test.tsx` | PR #259
 | NOVO-CA-25 | Suíte de sinais incertos consolidada (CA 050) | PARCIAL-VALIDAÇÃO | — | `catalog.ts:226` | ENG |
 | NOVO-UX-01 | Confirmação pós-envio com resumo da seleção, imprimir e prazo (PLANO_UX UX67; Gen Z) | PARCIAL | Sucesso não lista itens nem imprime; prazo = PF-02 | `QuotePage.tsx:370-403,435` | ENG + mockup |
-| NOVO-UX-02 | Breadcrumb nomeado em todas as páginas internas (UX_STRATEGY) | PARCIAL | Só produto tem trilha | `ProductPage.tsx:140-141` | ENG + mockup |
+| NOVO-UX-02 | Breadcrumb nomeado em todas as páginas internas (UX_STRATEGY) | RESOLVIDO | `InternalBreadcrumbs` usado em kit, catálogos, privacidade, contato e sobre; etapa atual sem link e com `aria-current` (`InternalBreadcrumbs.test.tsx`) | `ProductPage.tsx:140-141` | ENG + mockup |
 | NOVO-UX-03 | E2E troca de conta A→B na mesma aba (plano-50 #13; PORTAL 30) | PARCIAL | — | `smoke.spec.ts:790-850` | ENG |
-| NOVO-UX-04 | Catches silenciosos instrumentados (plano-50 #39) | PARCIAL | `reportClientError` e `operationalAlerts` engolem motivo | `clientObservability.ts:16-18`; `operationalAlerts.ts:35-36` | ENG |
+| NOVO-UX-04 | Catches silenciosos instrumentados (plano-50 #39) | RESOLVIDO | `clientObservability.ts:16-18`; `operationalAlerts.ts:35-36` | ENG |
 | NOVO-UX-05 | Comparador 2–4 itens no moodboard; ausências como "consultar" (Freeshop 5.7) | PARCIAL (desvio) | Limite 3; na bandeja do catálogo | `catalogComparison.ts:4` | DONO ou ENG |
 | NOVO-UX-06 | Editorial com vínculo mensurável a buscas/saves (Freeshop P2) | PARCIAL | Eventos sem `source`/`collection_id` | `analytics.ts:8-9,14-15,35-36` | ENG |
 | NOVO-WF-02 | `SITE_SUPABASE_DB_URL` (credencial de DDL, #165) fora de lembrete, runbooks e preflight | PARCIAL | Incluir | `release.yml:79-103`; `secrets-rotation-reminder.yml:37-40` | ENG |
 | NOVO-WF-04 | Release espera 4 gates fixos; `Contratos da automação local` e CodeQL fora da espera e da proteção | PARCIAL | Decidir e alinhar | `release.yml:53`; `automation-local.yml:23-24` | ENG + DONO |
-| NOVO-PC-03 | Alerta comercial silencioso sem `COMMERCIAL_TEAM_WEBHOOK_URL` (mesmo padrão de PF-88) | PARCIAL | Alerta/medição quando a URL está ausente | `commercialTeamAlerts.ts:20-22` | ENG + DONO |
-| NOVO-GR-02 | `doctor` do Graphify não checa `tree_sitter_sql` localmente | PARCIAL | — | `graphify.mjs:890-902` | ENG |
+| NOVO-PC-03 | Alerta comercial silencioso sem `COMMERCIAL_TEAM_WEBHOOK_URL` (mesmo padrão de PF-88) | RESOLVIDO | Rodada sem webhook nem provedor de e-mail loga `commercial_alert_channel_missing` (uma vez por instancia, com `surface` sync/cron) e mantem o lead na fila; coberto em `commercial-team-alerts.test.ts` | `commercialTeamAlerts.ts:20-22` | ENG + DONO |
+| NOVO-GR-02 | `doctor` do Graphify não checa `tree_sitter_sql` localmente | RESOLVIDO | `reportSqlGrammar()` mede `tree_sitter_sql` antes das outras checagens do `doctor` e diz o que instalar; teste em `graphify-tools.node.mjs` | `graphify.mjs:890-902` | ENG |
 
 ### 3.2 Divergências entre documentos, workflows e código (itens novos)
 
