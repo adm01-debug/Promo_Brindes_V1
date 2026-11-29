@@ -288,7 +288,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-CA-24 | FAQ de mínimos; "Sim." em amostra (CA 049) | RESOLVIDO | FAQ de catalogo e de orcamento explica pedido minimo; a resposta de amostra deixa de abrir com 'Sim.' seco; 3 testes em `ContextualFaq.test.tsx` | PR #259
 | NOVO-CA-25 | Suíte de sinais incertos consolidada (CA 050) | PARCIAL-VALIDAÇÃO | — | `catalog.ts:226` | ENG |
 | NOVO-UX-01 | Confirmação pós-envio com resumo da seleção, imprimir e prazo (PLANO_UX UX67; Gen Z) | PARCIAL | Sucesso não lista itens nem imprime; prazo = PF-02 | `QuotePage.tsx:370-403,435` | ENG + mockup |
-| NOVO-UX-02 | Breadcrumb nomeado em todas as páginas internas (UX_STRATEGY) | PARCIAL | Só produto tem trilha | `ProductPage.tsx:140-141` | ENG + mockup |
+| NOVO-UX-02 | Breadcrumb nomeado em todas as páginas internas (UX_STRATEGY) | RESOLVIDO | `InternalBreadcrumbs` usado em kit, catálogos, privacidade, contato e sobre; etapa atual sem link e com `aria-current` (`InternalBreadcrumbs.test.tsx`) | `ProductPage.tsx:140-141` | ENG + mockup |
 | NOVO-UX-03 | E2E troca de conta A→B na mesma aba (plano-50 #13; PORTAL 30) | PARCIAL | — | `smoke.spec.ts:790-850` | ENG |
 | NOVO-UX-04 | Catches silenciosos instrumentados (plano-50 #39) | RESOLVIDO | `clientObservability.ts:16-18`; `operationalAlerts.ts:35-36` | ENG |
 | NOVO-UX-05 | Comparador 2–4 itens no moodboard; ausências como "consultar" (Freeshop 5.7) | PARCIAL (desvio) | Limite 3; na bandeja do catálogo | `catalogComparison.ts:4` | DONO ou ENG |

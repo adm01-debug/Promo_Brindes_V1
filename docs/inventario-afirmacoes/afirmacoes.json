@@ -42,7 +42,7 @@
         },
         {
           "file": "src/pages/AboutPage.tsx",
-          "line": 18,
+          "line": 20,
           "snippet": "Este site não é uma loja virtual"
         }
       ],
@@ -111,12 +111,12 @@
         },
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 15,
+          "line": 17,
           "snippet": "time de especialistas"
         },
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 15,
+          "line": 17,
           "snippet": "time de especialistas"
         }
       ],

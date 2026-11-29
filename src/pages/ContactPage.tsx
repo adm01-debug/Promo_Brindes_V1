@@ -4,11 +4,13 @@ import { ConversationForm } from '../components/ConversationForm';
 import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 export default function ContactPage() {
   return (
     <>
       <Seo title="Contato" description="Fale com a Promo Brindes sobre sua próxima ação de brindes corporativos." path="/contato" />
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Contato" }]} /></div>
       <header className="content-hero">
         <div className="container content-hero__grid">
           <div><span className="section-kicker">Vamos conversar</span><h1>Uma boa ideia começa com um bom briefing.</h1></div>
@@ -21,7 +23,7 @@ export default function ContactPage() {
           <div className="contact-card"><span><Phone /></span><small>WhatsApp</small><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'contact' })}>Chamar no WhatsApp</a><p>Inicie a conversa pelo aplicativo no seu celular.</p></div>
           <div className="contact-card"><span><Mail /></span><small>E-mail</small><a href="mailto:adm01@promobrindes.com.br">adm01@promobrindes.com.br</a><p>Envie seu briefing ou uma seleção de referências.</p></div>
           <div className="contact-card"><span><MapPin /></span><small>Localização</small><strong>São Paulo · SP</strong><p>Atendimento comercial a partir de São Paulo.</p></div>
-          <div className="contact-card"><span><Clock3 /></span><small>Comece quando quiser</small><strong>Catálogo sempre disponível</strong><p>Monte sua seleção no seu tempo e envie tudo junto.</p></div>
+          <div className="contact-card"><span><Clock3 /></span><small>Comece quando quiser</small><strong>Cat\u00e1logo sempre disponível</strong><p>Monte sua seleção no seu tempo e envie tudo junto.</p></div>
         </div>
       </section>
       <ConversationForm />
