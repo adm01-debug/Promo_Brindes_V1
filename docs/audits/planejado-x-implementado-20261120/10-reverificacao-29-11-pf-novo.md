@@ -6,8 +6,14 @@ Reverificação item a item de tudo que a leva de 20/11 (e a varredura complemen
 
 | PF | Estado em 20/11 | Estado em 29/11 | Mudou desde 20/11 (resumo) |
 | --- | --- | --- | --- |
-| PF-3 | NÃO INICIADO | **IMPLEMENTADO** | (corrigido pela PR de 28/11, #258) |
-| PF-5 | NÃO INICIADO | **IMPLEMENTADO** | (corrigido pela PR de 28/11, #258) |
+| PF-2 | BLOQUEADO | **PARCIAL** | **CORREÇÃO DE RÓTULO (não houve mudança de código):** o estado BLOQUEADO atribuído em 11/10/20/11 estava errado — já existia status operacional parcial (`new/triaged/in_progress/quoted/closed/spam`), então o estado correto sempre foi PARCIAL, não BLOQUEADO. |
+| PF-3 | NÃO INICIADO | **PARCIAL-VALIDAÇÃO** | **CORREÇÃO (fatia 14 de 29/11, contradiz a seção "Reverificação de 28/11/2026" abaixo, linha PF-03 → IMPLEMENTADO):** as RPCs existem e estão aplicadas no banco isolado, mas `site_private.commercial_operators` está vazia em produção (confirmado no snapshot da branch `contexto`) e toda RPC comercial exige um operador cadastrado nessa tabela — nenhuma funciona de fato até o dono indicar quem é o operador. Estado correto: PARCIAL-VALIDAÇÃO, não IMPLEMENTADO. Dupla verificação (primeira passada e contraprova) confirmaram o mesmo achado de forma independente. |
+| PF-4 | COMPLETO | **BLOQUEADO** | sim: fc29771(#225) criou commercial_operators e o back-office; e249b52(#230) é a correção da mensagem de limite de 3 ajustes (F-04); a6cd533(#235), 53252ed(#242) e 971d8d1 são docs/reconciliação posteriores. Mesmo bloqueio do PF-03 (allowlist vazia): o rótulo correto é BLOQUEADO (decisão/pessoas), não PARCIAL-VALIDAÇÃO. |
+| PF-5 | NÃO INICIADO | **PARCIAL-VALIDAÇÃO** | **CORREÇÃO (fatia 14 de 29/11, contradiz a seção "Reverificação de 28/11/2026" abaixo, linha PF-05 → IMPLEMENTADO):** o produtor do evento `proposal_published`/"Proposta disponível" existe, mas está atrás da mesma allowlist vazia do PF-03 — nenhuma mensagem real foi publicada ainda. Estado correto: PARCIAL-VALIDAÇÃO, não IMPLEMENTADO. |
+| PF-6 | PARCIAL-VALIDAÇÃO | **NÃO VERIFICADO** | sim: api/_lib/commercialTeamAlerts.ts ganhou o canal de e-mail (commercialAlertChannel, deliverCommercialAlertByEmail) após a9dab6d; tests/api/commercial-team-alerts.test.ts cresceu com o bloco 'canal de e-mail (sem webhook do time)' (linha 205). O levantamento de código está correto, mas o rótulo depende de env var só lida na Vercel (inacessível) — correto é NÃO VERIFICADO, não PARCIAL-VALIDAÇÃO. |
+| PF-19 | DIVERGÊNCIA | **IMPLEMENTADO** | sim: commit 804efbc (PR #215, "promessas honestas…") já condicionou o fallback por `allowsPersonalization` em `ProductCard.tsx:57` antes de 20/11, mas o item nunca tinha sido reverificado — fecha agora. |
+| PF-109 | COMPLETO | **PARCIAL** | **CORREÇÃO DE RÓTULO (não houve mudança de código entre 22/11 e 29/11):** a tabela de 20/11 marcava este item como COMPLETO após a reconciliação de 17 das 230 linhas em 22/11 (#231), mas restam 213 linhas da matriz sem reconciliação linha a linha — o estado correto é PARCIAL, não COMPLETO. |
+| PF-125 | NÃO INICIADO | **PARCIAL** | **CORREÇÃO (fatia 14 de 29/11, contradiz a seção "Reverificação de 28/11/2026" abaixo, linha PF-125 → IMPLEMENTADO):** perfil, exportação e exclusão de conta estão prontos, mas "preferências" (canal de contato, opt-in/opt-out, frequência) continua sem UI, RPC ou coluna dedicada — estado correto: PARCIAL, não IMPLEMENTADO. |
 | PF-11 | PARCIAL | **IMPLEMENTADO** | sim: c93830f (#234, 'corte de backlog da fila de notificações (F-11)'), migration 20261122060000_add_notification_backlog_age_cutoff.sql (nova; ausente em a9dab |
 | PF-12 | NÃO INICIADO | **PARCIAL-VALIDAÇÃO** | sim: 883ff95 (#233, 'supressão de bounce e reprocessamento auditado da fila (F-12)'), migration 20261122050000_add_notification_suppression_and_reprocessing.sql |
 | PF-20 | DIVERGÊNCIA | **IMPLEMENTADO** | sim: 804efbc (PR #215, 'promessas honestas… PF-20') trocou o sufixo do chip; arquivos depois tocados por 5ad589f (#213), 64e1dcc (#223) e 50e5cf4 (#238), sem re |
@@ -36,7 +42,6 @@ Reverificação item a item de tudo que a leva de 20/11 (e a varredura complemen
 | PF-93 | NÃO INICIADO | **PARCIAL-VALIDAÇÃO** | não no bloco de rollback. Mexeram no release.yml e no runbook sem tocar nele: aff8698 (#251) só acrescentou --include-all ao supabase db push (release.yml:106-1 |
 | PF-95 | NÃO INICIADO | **PARCIAL** | sim: 71d41c6 (#241, 'chore: CI mais barata e rapida (F-95)'), que adicionou o composite e o cache de navegadores no quality.yml. git diff --stat a9dab6d HEAD -- |
 | PF-120 | NÃO INICIADO | **PARCIAL** | sim: ec7e478 (#228, selection_item_removed, shared_selection_opened, has_query em catalog_result_viewed, contact_*, briefing_asset_uploaded) e 957fa44 (#222, wh |
-| PF-125 | NÃO INICIADO | **IMPLEMENTADO** | (corrigido pela PR de 28/11, #258) |
 
 Evidência completa de cada mudança:
 
@@ -241,10 +246,82 @@ Evidência completa de cada mudança:
 - **O que falta:** (1) Evento de abandono por campo no formulário de orçamento ou de contato. Hoje só existe summary_edited (QuotePage.tsx:224), que mede edição e não abandono. Não há listener de pagehide, visibilitychange, beforeunload nem sendBeacon. (2) Tempo até a primeira seleção: product_saved (analytics.ts:10, QuoteCartContext.tsx:108) não carrega tempo nem faixa de tempo. (3) whatsapp_opened declara placement 'catalog' (analytics.ts:31), mas o catálogo não tem nenhum link de WhatsApp. buildDefaultWhatsAppHref só é usado em Layout.tsx:147/241 e ContactPage.tsx:21, então ou o catálogo ganha o botão, ou o valor sai do contrato. (4) Dashboards de funil: não há nada no código. Configurar o Vercel Analytics é NÃO VERIFICADO, porque o estado remoto da Vercel está inacessível.
 - **Evidência:** Contrato em src/lib/analytics.ts:4-54 (FunnelEventMap). Pontos que disparam: QuoteCartContext.tsx:131 e :145 (selection_item_removed), SharedSelectionPage.tsx:114, useCatalogPageState.ts:238 (has_query), Layout.tsx:147/241 e ContactPage.tsx:21 (whatsapp_opened). Termos buscados sem achar a parte que falta, em src, api e shared: abandon, desist, first_selection, primeira_sele, time_to, elapsed, duration_ms, ms_since, tempo_ate, dwell, pagehide, visibilitychange, beforeunload, sendBeacon, field_left. Os únicos 'blur' encontrados são commits de quantidade (QuoteDrawer.tsx:248, QuotePage.tsx:548, ProductPage.tsx:179), e 'elapsed' aparece só em productBadges.ts:14. Termos funnel, funil, dashboard, métricas, conversão, kpi e relatório em api, scripts, .github, vercel.json e package.json: só aparece o smoke do script de Analytics (scripts/smoke-deployment.mjs:114). Migrations do banco isolado: nenhuma tabela de evento de funil. `grep buildDefaultWhatsAppHref|wa.me src` → só Layout, ContactPage e whatsappContact.ts. `git log -S'trackFunnelEvent' a9dab6d..HEAD` = 01b873c, 5ad589f, a3e9e21, 957fa44, ec7e478, 50e5cf4, 9ff35a3, e nenhum deles trata de abandono ou de tempo.
 
+### PF-2 — Responsável, estados operacionais e prazo (SLA) por pedido
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** **CORREÇÃO DE RÓTULO (não houve mudança de código):** o estado BLOQUEADO atribuído em 11/10/20/11 estava errado — já existia status operacional parcial (`new/triaged/in_progress/quoted/closed/spam`), então o estado correto sempre foi PARCIAL, não BLOQUEADO. não: `grep -rnEi "assigned_to|assignee|\bsla\b|due_at|deadline_at" site-supabase/supabase/migrations/*.sql api/ shared/ src/` continua 0 linhas (único hit encontrado foi dentro do próprio commit de documentação 971d8d1, que cita os termos em prosa, não em código); `git log --oneline a9dab6d..HEAD -S'assigned_to'` e `-S'due_at'` só retornam esse commit de docs. src/pages/QuotePage.tsx mudou 127 linhas desde a9dab6d (PR não identificada a partir do diff isolado, mas o conteúdo é PF-54: edição de contexto de campanha, formulário de feedback de clareza, tratamento de erro ao salvar rascunho) — nada relacionado a responsável/SLA. A frase 'Nosso time de especialistas vai analisar suas referências e confirmar as possibilidades de personalização e prazo.' só mudou de linha (376→446), texto idêntico.
+- **Quem destrava:** DONO
+- **O que falta:** (1) coluna de responsável/atribuição do pedido (assigned_to) em site_private.quote_requests; (2) coluna e cálculo de SLA/prazo operacional (due_at, primeira resposta) — hoje só existe desired_deadline, que é o prazo desejado pelo cliente, não um SLA interno; (3) exibir esse prazo ao cliente e na tela de sucesso do orçamento. Decisão de dono: quem é responsável e qual o SLA.
+- **Evidência:** `grep -rnEi "assigned_to|assignee|\bsla\b|due_at|deadline_at" site-supabase/supabase/migrations/*.sql api/ shared/ src/` = 0; src/pages/QuotePage.tsx:446 (antes :376, texto 'confirmar as possibilidades de personalização e prazo' sem prazo real); src/types/site-database.types.ts:1123 (desired_deadline, prazo do cliente, não SLA); site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql:16,56 (status operacional já existe: new/triaged/in_progress/quoted/closed/spam, mas nenhuma coluna de responsável/prazo); git diff --stat a9dab6d HEAD -- src/pages/QuotePage.tsx (127 inserções, nenhuma tocando responsável/SLA).
+
+### PF-3 — Back-office mínimo: mudar status, triar ajustes, publicar proposta (PF-03/F-23)
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** **CORREÇÃO (contradiz a seção 'Reverificação de 28/11/2026' deste documento, linha PF-03 → IMPLEMENTADO):** as RPCs existem e estão aplicadas no banco isolado, mas `site_private.commercial_operators` está vazia em produção (confirmado no snapshot da branch `contexto`) e toda RPC comercial exige um operador cadastrado nessa tabela — nenhuma funciona de fato até o dono indicar quem é o operador. O estado correto é PARCIAL-VALIDAÇÃO, não IMPLEMENTADO. sim: site-supabase/supabase/migrations/20261122030000_add_commercial_backoffice_rpcs.sql (fora do intervalo a9dab6d..HEAD na auditoria de 20/11; fecha o item só depois do baseline)
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado: falta (1) DONO indicar o(s) e-mail(s) do operador comercial; (2) ENG inserir a linha em site_private.commercial_operators via service_role (não há script/RPC/tela que faça isso — grep em package.json, scripts/ e .env.example = 0); (3) ensaiar o ciclo real (mudar status, publicar proposta) e conferir commercial_audit_log. Nenhuma correção necessária.
+- **Evidência:** Refutação tentada e falhou. Lido site-supabase/supabase/migrations/20261122030000_add_commercial_backoffice_rpcs.sql: linhas 137,250,355,427,518 confirmadas como 'v_operator site_private.commercial_operators := site_private.assert_site_operator();' em TODAS as 5 RPCs de escrita (list/get/update_status/reply_adjustment/publish_proposal). Termos buscados por outro caminho de bootstrap de operador: 'commercial_operators', 'assert_site_operator', 'is_site_operator', 'COMMERCIAL_OPERATOR' em scripts/ e .env.example = 0 ocorrências; package.json não tem script db:site:* que insira operador. git show origin/contexto:docs/contexto/supabase/stats.md (fetch 29/11) confirma site_private.commercial_operators=0 linhas, quote_request_events=0, proposal_documents=0, commercial_audit_log=0, quote_requests=4 — mesmos valores citados pelo outro agente. git show origin/contexto:docs/contexto/supabase/functions.md linhas 55,60,64,74,84 confirma as 5 RPCs e assert_site_operator aplicados no banco real (não só no repo). Conclusão do outro agente se sustenta integralmente.
+
+### PF-4 — Cliente bloqueado após 3 ajustes pendentes (bug latente)
+- **Estado:** BLOQUEADO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** sim: fc29771(#225) criou commercial_operators e o back-office; e249b52(#230) é a correção da mensagem de limite de 3 ajustes (F-04); a6cd533(#235), 53252ed(#242) e 971d8d1 são docs/reconciliação posteriores.
+- **Quem destrava:** DONO
+- **O que falta:** Toda a parte técnica do outro agente está correta e eu não consegui refutá-la: `site_private.commercial_operators` nasce vazia (grant só para service_role em 20261122030000:50; nenhum insert fora de pgTAP — confirmei 7 ocorrências de 'insert into site_private.commercial_operators', todas em site-supabase/supabase/tests/database/*.test.sql: commercial_backoffice_flow, pii_read_audit, customer_message_events, notification_backlog_cutoff, notification_suppression); `assert_site_operator()` (20261122030000:89-112) recusa com 42501/'not_a_site_operator' quando o user não está na allowlist ativa; BackofficePage.tsx:821-830 mostra exatamente a tela de bloqueio citada ('Peça a um administrador para incluir seu usuário em commercial_operators'), sem nenhum formulário de autoatendimento. Confirmei também no snapshot do banco isolado (origin/contexto:docs/contexto/supabase/stats.md, regerado a cada 10 min): site_private.commercial_operators = 0 linhas em produção agora. Onde eu corrijo: o rótulo. 'Decidir quem é o operador comercial' é uma decisão de pessoas que só o dono pode tomar (não é 'falta homologar/ensaiar' — é falta de uma decisão/pessoa, sem a qual nenhuma RPC comercial funciona, nem para ensaio). Isso bate com a definição de BLOQUEADO do brief ('decisão/pessoas — diga de quem'), não com PARCIAL-VALIDAÇÃO ('código pronto; falta homologar/aplicar/ensaiar/aceite'), que pressupõe que só falta testar algo já operável. Aqui nada é operável até o dono indicar o usuário. Depois que o dono decidir e a engenharia inserir a linha (1 insert via service_role, trivial), aí sim o estado correto passa a PARCIAL-VALIDAÇÃO (falta ensaiar o fluxo real). Nota: os próprios documentos já commitados neste branch (docs/audits/.../10-reverificacao-29-11-pf-novo.md:1442 e 13-varreduras-codigo-29-11.md:497,935,2039,2705) oscilam entre os dois rótulos para o mesmo fato — reforça que a classificação, não a evidência, era o ponto fraco.
+- **Evidência:** site-supabase/supabase/migrations/20261122030000_add_commercial_backoffice_rpcs.sql:35-58 (tabela sem seed, grant só service_role), :89-112 (assert_site_operator, 42501/not_a_site_operator); src/pages/BackofficePage.tsx:762 (replySiteQuoteAdjustment) e :821-830 (tela de bloqueio); src/App.tsx:128 (/admin/orcamentos ativo); grep -rn 'commercial_operators' no repo inteiro (exceto node_modules): só migrations/tipos/docs/tests, 0 script de seed de produção; grep -rn 'insert into site_private.commercial_operators' site-supabase/ = 5 arquivos de teste pgTAP, 0 em produção; origin/contexto:docs/contexto/supabase/stats.md linha 'site_private.commercial_operators | 0' (snapshot de produção, 10 min); docs/audits/planejado-x-implementado-20261120/10-reverificacao-29-11-pf-novo.md:1442 e 13-varreduras-codigo-29-11.md:497,2039,2705 (mesmos fatos, rótulo BLOQUEADO em paralelo).
+
+### PF-5 — Mensagens da equipe ao cliente e evento 'proposta publicada' na linha do tempo
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** **CORREÇÃO (contradiz a seção 'Reverificação de 28/11/2026' deste documento, linha PF-05 → IMPLEMENTADO):** o produtor do evento existe, mas está atrás da mesma allowlist vazia do PF-03 — nenhuma mensagem real foi publicada ainda. O estado correto é PARCIAL-VALIDAÇÃO, não IMPLEMENTADO. sim: site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql e 20261122030000_add_commercial_backoffice_rpcs.sql (ambas após a9dab6d)
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado, com uma precisão a mais que não muda o veredito: o evento 'proposta publicada' visível ao CLIENTE não é o 'proposal_published' interno (audience 'internal', linha 575-585 de 20261122030000) — é o evento 'Proposta disponível' do trigger quote_requests_record_customer_event, já existente desde 20260909180000:104,122, que dispara quando publish_site_quote_proposal move o pedido para 'quoted'. Isso não resolve o bloqueio: ambas as RPCs (reply_site_quote_adjustment e publish_site_quote_proposal) continuam atrás da mesma allowlist vazia do PF-03, então nenhuma mensagem real nem proposta real foi publicada ainda. Falta: (1) cadastrar operador (mesmo bloqueio do PF-03); (2) responder um ajuste real e publicar uma proposta real.
+- **Evidência:** Lido site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql linhas 1-20 (comentário de origem), 83-90 (insert do evento 'message'/audience 'customer' dentro de reply_site_quote_adjustment); 20261122030000_add_commercial_backoffice_rpcs.sql linhas 567 (comentário citando o trigger existente), 575-585 (insert de 'proposal_published', audience 'internal'); 20260909180000_create_customer_quote_portal.sql linhas 104,122 (trigger quote_requests_record_customer_event, 'Proposta disponível', anterior a 20/11). git show origin/contexto:docs/contexto/supabase/stats.md (fetch 29/11): quote_request_events=0, commercial_operators=0. functions.md linha 74 confirma reply_site_quote_adjustment aplicada no banco real citando as duas migrations de origem. A allowlist vazia bloqueia os dois produtores igualmente; conclusão do outro agente correta.
+
+### PF-6 — "Fale conosco" com destino real do alerta comercial
+- **Estado:** NÃO VERIFICADO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** sim: api/_lib/commercialTeamAlerts.ts ganhou o canal de e-mail (commercialAlertChannel, deliverCommercialAlertByEmail) após a9dab6d; tests/api/commercial-team-alerts.test.ts cresceu com o bloco 'canal de e-mail (sem webhook do time)' (linha 205)
+- **Quem destrava:** ENG
+- **O que falta:** O levantamento de código do outro agente está certo em cada detalhe (dois canais, cron de 5 min, env vars envolvidas), mas o rótulo está errado: isto não é PARCIAL-VALIDAÇÃO, é NÃO VERIFICADO. Diferença chave com PF-03/PF-05: ali o bloqueio foi comprovado por uma fonte legível (snapshot do banco isolado mostrando commercial_operators=0) — rule 4 do brief. Aqui o fator decisivo é se COMMERCIAL_TEAM_WEBHOOK_URL OU (RESEND_API_KEY+SITE_EMAIL_FROM) estão configuradas na Vercel, e isso é estado remoto que este agente não pode ler (rule 5 do brief: 'Vercel... não está acessível → NÃO VERIFICADO'). Não há nenhum arquivo no repo ou na branch contexto que reflita variáveis de ambiente da Vercel — .env.example só tem placeholders, não valores reais. Então não se pode nem confirmar que falta configuração, nem que já está configurada e funcionando hoje; é desconhecido, não 'parcialmente pronto confirmado'. Falta: ENG ler o painel de env vars da Vercel (ou MCP de Vercel, fora desta sessão de leitura) para saber se o canal já está ativo.
+- **Evidência:** Lido api/_lib/commercialTeamAlerts.ts linhas 1-46 (commercialAlertChannel, commercialAlertEmailDestination, commercialAlertsEnabled — confirmados exatamente como descritos) e 205-270 (deliverCommercialAlertByEmail faz POST real a https://api.resend.com/emails com Idempotency-Key; deliverCommercialAlertJob escolhe o canal). vercel.json linha 9: cron '/api/commercial-alerts' com '*/5 * * * *' confirmado. .env.example linhas 62-63 (RESEND_API_KEY, SITE_EMAIL_FROM), 93-94 (COMMERCIAL_TEAM_WEBHOOK_URL/_TOKEN), 99 (COMMERCIAL_TEAM_ALERT_EMAIL) — todos só placeholder, nenhum valor real. tests/api/commercial-team-alerts.test.ts: wc -l = 380 linhas confirmado; describe 'alerta comercial de orçamento (PF-01)' linha 72, bloco 'canal de e-mail (sem webhook do time)' linha 205 — ambos confirmados. git ls-tree origin/contexto docs/contexto não traz nenhum arquivo com variáveis da Vercel — não há como ler o estado remoto desta sessão, exatamente a situação que a rule 5 do brief resolve com o rótulo NÃO VERIFICADO em vez de PARCIAL-VALIDAÇÃO.
+
+### PF-19 — Descrição padrão "Personalize este produto…" sem checar allowsPersonalization
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim: commit 804efbc (PR #215) introduziu a condição
+- **Quem destrava:** —
+- **Evidência:** src/components/ProductCard.tsx:57 — `{product.shortDescription || (product.allowsPersonalization ? 'Personalize este produto...' : 'Consulte nosso time de especialistas...')}`: fallback já condicionado, confirmado lendo a linha diretamente. src/lib/catalog.ts:232 `allowsPersonalization: Boolean(row.allows_personalization)`. src/lib/catalog.test.ts:66-67 testa `allows_personalization: null` → `allowsPersonalization` false. `git log --oneline --all | grep 804efbc` confirma o commit 'fix: promessas honestas em orçamento e catálogo (PF-14, PF-19, PF-20, PF-21) (#215)' presente no histórico. Nenhum indício de regressão no HEAD atual.
+
+### PF-109 — Matriz dos 230 requisitos reconciliada linha a linha
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** **CORREÇÃO DE RÓTULO (não houve mudança de código entre 22/11 e 29/11):** a tabela de 20/11 marcava este item como COMPLETO após a reconciliação de 17 linhas em 22/11 (#231), mas restam 213 das 230 linhas da matriz sem reconciliação linha a linha — o estado correto é PARCIAL, não COMPLETO. não (caf7e42/#231, 22/11, é anterior à base de 20/11 do lote anterior mas a conclusão da rodada anterior já estava desatualizada; nada mudou entre 22/11 e HEAD 3a436b1)
+- **Quem destrava:** ENG
+- **O que falta:** Reconciliação linha a linha das 213 linhas restantes do CSV (230-17); não há script que automatize isso (verificado: nenhum arquivo em scripts/ trata de MATRIZ_FECHAMENTO além do validador de ledger, que não faz reconciliação de conteúdo).
+- **Evidência:** git log --oneline -- docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv → topo caf7e42 (22/11), confirmado, não dafd3d9. python3 -I + csv.DictReader(utf-8-sig): 230 linhas, Counter(I:119,P:100,E:11) — bate exatamente com docs/MATRIZ_INDEX.md:19. docs/MATRIZ_INDEX.md:15,19,21-34 confirmados linha por linha (tabela 'Reconciliação de 22/11/2026' tem exatamente 17 ids: LK10,UX35,UX49,UX88 + UX12,UX14,UX19,UX83,LK15 + GR03,GR06,GR11,GR38 + GR25,GR31,GR34,GR37). Busca negativa (regra 2): grep -rliE 'reconcili' scripts/ só acha scripts/inventario/gerar-banco.mjs e README (não reconciliam a matriz); grep -rln MATRIZ_FECHAMENTO scripts/ package.json só acha validate-closure-ledger.mjs (valida estrutura, não conteúdo).
+
+### PF-125 — Preferências e exclusão dentro da conta
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** **CORREÇÃO (contradiz a seção 'Reverificação de 28/11/2026' deste documento, linha com PF-125 → IMPLEMENTADO):** perfil, exportação e exclusão de conta estão prontos, mas 'preferências' (canal de contato, opt-in/opt-out, frequência) continua sem UI, RPC ou coluna dedicada — o estado correto é PARCIAL, não IMPLEMENTADO. não
+- **Quem destrava:** ENG
+- **O que falta:** Exclusão (delete_my_data) e correção de perfil (correct_my_data) estão prontas e integradas em src/pages/CustomerAccountPage.tsx:197-220 → src/lib/customerAccount.ts:159-226. 'Preferências' no sentido de canal de contato / opt-in-opt-out / frequência continua ausente da Área do Cliente: não há UI nem RPC para isso em CustomerAccountPage.tsx ou customerAccount.ts, nem coluna/RPC dedicada nas migrations do site-supabase. Os campos preferredChannel/responseChannel/notificationPreferences que existem no repo (api/_lib/contracts.ts:57-105, api/_lib/commercialTeamAlerts.ts:67-118, migrations 20260910120000 e 20261106150448) pertencem ao payload de envio de orçamento/contato, não a uma preferência editável depois pelo titular. Quem destrava: ENG (front + RPC/migration aditiva); decisão de quais preferências oferecer pode envolver o DONO.
+- **Evidência:** Tentei refutar com busca negativa ampliada (regra 2 do brief), rodada em src/ api/ shared/ site-supabase/ (migrations e tests): termos 'prefer|contact_preference|opt_out|opt-out|opt_in|opt-in' (só hits em preferredChannel/responseChannel/notificationPreferences do fluxo de orçamento/contato, nenhum em CustomerAccountPage.tsx ou customerAccount.ts); 'notification.*settings|unsubscribe|descadastr|frequência' (zero, exceto unsubscribe de subscription do Supabase Auth, sem relação); 'update_my_|my_preference|set_contact|contact_channel|canal_de_contato' em site-supabase (zero). ls src/pages/ não mostra nenhuma página de settings/preferências. Confirmei também a parte 'pronta' lendo src/pages/CustomerAccountPage.tsx:103-226 (CustomerDataSection com acesso/export/corrigir perfil/excluir conta) e src/lib/customerAccount.ts:99-226 (lista completa de RPCs chamadas: claim_my_quote_requests, get_my_quote_requests, get_my_quote_request, request_my_quote_adjustment, get_my_data_access, export_my_data, correct_my_data, delete_my_data — nenhuma de preferências). HEAD real no momento da verificação é 971d8d1 (um commit docs-only acima do 3a436b1 citado no brief); git show --stat 971d8d1 confirma que é só o próprio documento de reverificação, sem tocar código.
+
 ## B. Itens PF-xx reverificados e CONFIRMADOS sem mudança de estado
 
 | PF | Estado | Quem destrava | Nota |
 | --- | --- | --- | --- |
+| PF-1 | PARCIAL | DONO | Pedido de ajuste ainda não enfileira alerta (PR #259 aberta resolveria, aguarda aval do dono); destino do alerta de orçamento/contato agora tem 2 caminhos possíveis (webhook ou e-mail via Resend), ambos dependentes de env var em produção — NÃO VERIFICADO (sem acesso à Vercel). |
+| PF-7 | BLOQUEADO | DONO | Caminho ponta a ponta já existe; falta `RESEND_API_KEY` e `SITE_EMAIL_FROM` com domínio remetente verificado em Production na Vercel — estado remoto, não verificável por leitura de repositório. |
+| PF-8 | BLOQUEADO | DONO | 4 vars `WHATSAPP_*` e template Meta — mesma situação do PF-07, estado remoto. |
+| PF-9 | BLOQUEADO | DONO + ENG | Secrets/URLs remotos dos webhooks de entrega continuam pendentes; o residual de 20/11 (erro 22023 virando 500 em vez de 400 no handler) também continua: nenhum commit desde a9dab6d tocou `api/notification-events-resend.ts`/`-whatsapp.ts`. |
+| PF-14 | PARCIAL | ENG + DONO | E-mail sempre fica `pending` → "Registrado para envio"; falta o estado `unavailable` como já existe para WhatsApp desde #181. Nenhum commit desde a9dab6d mudou esse comportamento. |
+| PF-15 | PARCIAL | ENG + DONO | Checkbox de WhatsApp continua aparecendo sempre, independente de o canal estar configurado. |
+| PF-16 | PARCIAL | DONO + ENG | O back-office comercial (migration 20261122030000, `BackofficePage.tsx`) é código novo desde a9dab6d, mas resolve a lacuna só parcialmente — é caminho passivo de resposta, não um alerta automático: `deliverCommercialTeamAlertNow` só é chamado no envio do orçamento/lead, nunca no pedido de ajuste. |
+| PF-17 | IMPLEMENTADO | — | Confirmado sem regressão: Política de Privacidade continua alinhada aos 3 estados reais de entrega e às 4 RPCs do titular (#220, #243). |
+| PF-18 | DIVERGÊNCIA | DONO + ENG | O ranking "Curadoria Promo"/"curadoria humana" continua rodando no navegador só sobre os 24 itens da página carregada, sem qualquer sinal de curadoria humana por briefing no código — decisão D7 do dono (manter o texto e instituir curadoria operacional, ou suavizar a redação) continua pendente. |
+| PF-106 | PARCIAL | ENG | `doctor` continua sem Python/`tree_sitter_sql`; hashes não aplicados (decisão). Sem commits relevantes desde a9dab6d. |
+| PF-107 | NÃO INICIADO | ENG + DONO | Conhecimento técnico no grafo (`code-only`) continua ausente — depende de decisão de escopo do dono. |
+| PF-108 | PARCIAL | ENG | Benchmark continua só de acerto; comunidades sem nome. |
+| PF-109 | PARCIAL | ENG | Reconciliação linha a linha das 213 linhas restantes do CSV (230-17); não há script que automatize isso. Nenhuma mudança entre 22/11 (#231) e HEAD 3a436b1 — ver correção de rótulo na seção A (o estado anterior "COMPLETO" estava errado). |
+| PF-110 | NÃO INICIADO | DONO + ENG | Validador continua só UX/LK/GR/AC; planos novos (190 e 200 etapas) não têm donos nomeados nem entraram no validador. |
+| PF-111 | PARCIAL | ENG (se o dono pedir) | 5 frases obsoletas persistem em planos datados por decisão deliberada ("histórico não se reescreve"); confirmadas byte a byte contra o código atual — nenhuma é uma divergência real, só texto histórico desatualizado. |
+| PF-124 | NÃO INICIADO | ENG-REGRA8 | Anexos no detalhe do orçamento no portal exigem DDL em produção — regra 8. |
+| PF-127 | BLOQUEADO | CONTEÚDO | Hero fotográfico real continua bloqueado por falta de conteúdo (fotos próprias). |
 | PF-13 | BLOQUEADO | DONO | O dono precisa registrar a decisão D6 (manter 'resumo + protocolo', que é o que o código já faz, ou exigir cópia integral). Hoje não há regi |
 | PF-22 | BLOQUEADO | CONTEÚDO | Conteúdo: arquivos PDF ou links de revista digital reais por coleção. Depois, a engenharia troca `format: 'online'` por 'pdf'/'digital' e pr |
 | PF-23 | PARCIAL | ENG | (1) Upload do PDF pelo operador. Hoje o formulário só aceita um caminho de um arquivo que já esteja no bucket customer-proposals (Backoffice |
@@ -310,7 +387,7 @@ Evidência completa de cada mudança:
 
 ## C. Itens PF-xx NÃO reverificados nesta rodada (falha de agente não retentada a tempo)
 
-Mantêm o estado de 20/11 (ou, para PF-03/05/125, o estado já corrigido pela PR #258 de 28/11): PF-1, PF-2, PF-3, PF-5, PF-6, PF-7, PF-8, PF-9, PF-14, PF-15, PF-16, PF-17, PF-18, PF-19, PF-106, PF-107, PF-108, PF-110, PF-111, PF-124, PF-125, PF-127. Precisam de uma nova passada antes de fechar qualquer decisão sobre eles.
+**Vazia.** Todos os 22 itens antes listados aqui (PF-1, PF-2, PF-3, PF-5, PF-6, PF-7, PF-8, PF-9, PF-14, PF-15, PF-16, PF-17, PF-18, PF-19, PF-106, PF-107, PF-108, PF-110, PF-111, PF-124, PF-125, PF-127) foram reverificados na fatia 14 de 29/11/2026 (mais PF-02, PF-04 e PF-109, que vieram no mesmo lote). Ver seção A (8 itens que mudaram de estado, 3 deles corrigindo a seção "Reverificação de 28/11/2026" abaixo) e seção B (16 itens confirmados sem mudança). Nenhum PF-xx catalogado em 11/10 continua sem reverificação nesta data.
 
 ## D. Itens NOVO-xx (catalogados em 20/11) reverificados
 
@@ -1451,7 +1528,7 @@ São achados que os lotes normais de auditoria tinham deixado escapar; aqui com 
 | DV-385 | PARCIAL | Já corrigido no CSV: UX88 cita a sync por conta, LK10 está I com HomePage:73-88, UX35/UX49 citam catalogRanking.ts e explicam o aceite que falta. Ainda falta: U | ENG |
 | DV-389 | PARCIAL | Documento: corrigir 'Fila é audience=customer'. Código: o alerta comercial de ajuste só entra com a PR #259 (aberta). Responsável por orçamento e acompanhamento | ENG |
 
-## H. Itens NÃO VERIFICADO de 20/11, reverificados (204 de 319; resto sem cobertura nesta rodada, ver nota no topo do documento)
+## H. Itens NÃO VERIFICADO de 20/11, reverificados (319 de 319 — cobertura completa a partir de 29/11/2026, fatia 14)
 
 **86 resolvidos** (deixaram de ser NÃO VERIFICADO):
 
@@ -2120,5 +2197,800 @@ São achados que os lotes normais de auditoria tinham deixado escapar; aqui com 
 | NV-194 | BLOQUEADO | Dono definir a regra comercial de múltiplo de compra por produto; sem isso não há o que modelar no contrato/código. | DONO |
 | NV-195 | PARCIAL | Releitura linha a linha dos 16 subitens contra scripts/graphify.mjs — volume fora do orçamento deste lote; risco de desvio já é zero porque nenhum arq | ENG |
 
-Lotes `nv-018` a `nv-027` (aproximadamente 115 dos 319 itens NÃO VERIFICADO de 20/11) não foram reprocessados nesta rodada por limite de uso — continuam no estado registrado em 20/11 até nova passada.
+## H.2 — Lotes `nv-018` a `nv-027` (NV-205 a NV-319, 115 itens), reprocessados na fatia 14 de 29/11/2026
+
+Estes 115 itens não tinham sido reprocessados nas rodadas anteriores por limite de uso (ver nota antiga acima). Reprocessados agora com contraprova cética completa (115 de 115, 0 falhas de contraprova) — fecha a cobertura dos 319 itens "NÃO VERIFICADO" catalogados em 20/11. Resumo: a maioria continua NÃO VERIFICADO de fato (estado remoto da Vercel/Analytics/Search Console, ou decisão/conteúdo/pessoas fora do alcance de leitura de repositório); uma minoria resolveu via GitHub MCP (leitura), grafo ou snapshot do banco isolado.
+
+### NV-205 — UX79/UX98/LK50/UX100 — ledger remoto, dry-run e check Supabase Preview (estado remoto Supabase/GitHub)
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Confirmado: as 77 migrations locais (`ls site-supabase/supabase/migrations | wc -l`) e as 77 versões do ledger remoto (`git show origin/contexto:docs/contexto/supabase/migrations.md`) coincidem exatamente — diff de versões vazio. Confirmado via MCP GITHUB-FOREVER que o check 'Supabase Preview' (id 141381076197, ref 971d8d17..., PR #272) está conclusion=skipped com summary 'No changes detected in `supabase` directory' — igual ao citado. Dry-run não executado nesta sessão: não há CLI `supabase` instalado nem credencial Supabase no ambiente (confirmado: `which supabase` vazio, nenhuma env SUPABASE_*). Falta: ENG rodar o dry-run com credencial própria; não há execução do check tocando os caminhos exatos de UX79/UX98/UX100/LK50.
+- **Evidência:** ls site-supabase/supabase/migrations | wc -l = 77; git show origin/contexto:docs/contexto/supabase/migrations.md | grep -c '^| [0-9]' = 77; diff de versões normalizadas = vazio (0 divergências); which supabase (vazio) e env sem SUPABASE_* confirmam ausência de CLI/credencial; MCP github_list_check_runs(ref=971d8d174238f60f108717b0ab0a703a92b72044) → check 141381076197 'Supabase Preview' conclusion=skipped, output.summary='No changes detected in `supabase` directory...'
+
+### NV-206 — UX73/AC04/AC06/AC07 — configuração de e-mail de autenticação e allowlist de redirect no Supabase isolado (estado remoto)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Continua impossível verificar o valor remoto real: `git show origin/contexto:docs/contexto/supabase/project-config.md` e `.../auth.md` (snapshot de 28/11) dizem explicitamente 'Configuração indisponível (Management API desabilitada)' e 'Configuração indisponível (Management API desabilitada)' para auth — ou seja, nem o snapshot automatizado consegue ler isso. O repo só tem a versão pretendida em site-supabase/supabase/config.toml (site_url e additional_redirect_urls versionados, linhas 33/36), que é código, não prova do que está ativo no projeto remoto xlzmclcjdncjfdrjxclt. Falta: DONO habilitar a Management API do projeto no painel Supabase (ou abrir o painel Authentication → URL Configuration / Email Templates) e confirmar se o allowlist e o template de e-mail batem com config.toml.
+- **Evidência:** git show origin/contexto:docs/contexto/supabase/project-config.md → 'Management API desabilitada'; git show origin/contexto:docs/contexto/supabase/auth.md → 'Configuração indisponível (Management API desabilitada)'; site-supabase/supabase/config.toml:33,36 (site_url/additional_redirect_urls versionados). Nenhum MCP Supabase disponível é do projeto xlzmclcjdncjfdrjxclt (os 3 listados são de outros projetos/contas).
+
+### NV-207 — UX92/LK49 — chegada real dos eventos no Vercel Analytics e deduplicação (painel remoto)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Nenhum MCP de Vercel Analytics está disponível nesta sessão (só GitHub leitura e os MCPs Supabase/Whaticket). O painel de Analytics da Vercel (Project → Analytics) é a única fonte que mostra se os eventos tipados de src/lib/analytics.ts realmente chegam e se há deduplicação — isso não é verificável por git/código. Falta: DONO abrir https://vercel.com/juca1/promo-brindes-v1/analytics e confirmar volume/eventos distintos de um dia real, ou conceder um MCP/token de leitura da Vercel.
+- **Evidência:** Busca por MCP Vercel nesta sessão: nenhum presente (ferramentas disponíveis listadas no início da tarefa não incluem Vercel). docs/contexto não cobre Analytics (é dado de produto Vercel, fora do Supabase isolado e do GitHub).
+
+### NV-208 — Itens de conteúdo/pesquisa UX11/12/20/26/28/91, LK02/03/05/31-35 sem artefato em código
+- **Estado:** NÃO INICIADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Busca negativa feita com os termos: 'case comercial', 'depoimento', 'testemunho', 'prova social', 'estudo de caso', 'time e bastidores', 'protótipo' (case-insensitive) em src/ — os 22 arquivos encontrados são todos sobre 'aplicação de produto' (productApplications.ts, 'por que este produto e ideias de uso' PF-45/#236), não sobre pesquisa com compradores reais, acervo de prova social autorizada ou fotos de equipe. Revisei as 46 mensagens de commit de a9dab6d..HEAD (git log --oneline): nenhuma cita pesquisa com usuários, recrutamento de compradores, cases publicados ou fotos/consentimento de imagem da equipe — só back-office, LGPD, notificação, WhatsApp, cron, PII, capas sociais (que são artes de calendário, não 'prova social' no sentido de depoimento). Continua exigindo trabalho humano (pesquisa, fotos autorizadas, cases reais) que não é código. Falta: CONTEÚDO/PESSOAS recrutar compradores, fotografar com consentimento e publicar 3 cases reais; DONO decidir se isso entra no roadmap.
+- **Evidência:** grep -ril 'case|depoimento|testemunho|prova social|estudo de caso|time e bastidores|protótipo' src/ → 22 arquivos, nenhum sobre pesquisa/prova social real; git log --oneline a9dab6d..origin/main (46 commits, nenhum menciona pesquisa com compradores/cases/fotos de equipe); docs/MATRIZ_REVISAO_ATUAL_20260912.csv linhas 12,13,21,27,29,92,103,104,106,132-136 (reasoning ESCOPO_HERDADO_NAO_RETESTADO_INTEGRALMENTE, inalterado).
+
+### NV-209 — Contagem de 29 pgTAP/69 migrations feita por ls/wc; testes não executados nesta verificação
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Recontei: `find site-supabase/supabase/tests/database -iname '*.sql' | wc -l` = 38 (era 29 em 12/09); `ls site-supabase/supabase/migrations | wc -l` = 77 (era 69) — confirma exatamente os números citados. Suíte pgTAP não foi executada nesta sessão (regra do brief veda rodar suíte completa em auditoria read-only, e não há CLI supabase no ambiente). PR #259 (confirmado aberta, merged=false) traz no próprio corpo "supabase test db: 39 arquivos / 1045 testes — PASS" — texto encontrado literalmente no body da PR via MCP, mas é prova da PR, não desta sessão, e 39≠38 porque #259 ainda não foi mesclada (ela adiciona 1 arquivo pgTAP novo, `adjustment_commercial_alert.test.sql`). Falta: ENG rodar `supabase test db` localmente e registrar resultado desta sessão.
+- **Evidência:** find site-supabase/supabase/tests/database -iname '*.sql' | wc -l → 38; ls site-supabase/supabase/migrations | wc -l → 77; MCP github_get_pull_request(259): state=open, merged=false, body contém literalmente 'supabase test db: 39 arquivos / 1045 testes — PASS'.
+
+### NV-210 — OPERATIONS_ALERT_WEBHOOK_URL e COMMERCIAL_TEAM_WEBHOOK_URL na Vercel de produção (estado remoto)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Sem MCP de Vercel nesta sessão, não há como ler as env vars de produção. O código em api/_lib (webhookSignature.ts e afins) e .env.example declaram os nomes, mas não o valor/presença real na Vercel. Falta: DONO abrir Vercel → Project Settings → Environment Variables (Production) e confirmar se OPERATIONS_ALERT_WEBHOOK_URL e COMMERCIAL_TEAM_WEBHOOK_URL estão definidas, ou conceder acesso de leitura via MCP Vercel.
+- **Evidência:** grep -r 'OPERATIONS_ALERT_WEBHOOK_URL\|COMMERCIAL_TEAM_WEBHOOK_URL' .env.example api/ (nomes existem no código/template); nenhum MCP Vercel disponível nesta sessão para ler o ambiente de produção.
+
+### NV-211 — Fragilidade atual do check cross-browser (histórico de runs no GitHub) — estado remoto
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Confirmado via MCP: os 10 runs mais recentes de quality.yml em main vão de 46167981500 (sha 3a436b1, 28/11) a 45290615885 (sha c93830f, 23/11), todos completed/success — exatamente a faixa citada. Check 'cross-browser' (id 141382395405, ref 971d8d17..., PR #272) conclusion=success com annotations_count=2, também confirmado via github_list_check_runs. Não li o conteúdo das 2 annotations (github_list_check_run_annotations) nesta rodada — a ressalva permanece válida: não é possível dizer se são flakiness real ou aviso cosmético sem essa leitura adicional.
+- **Evidência:** MCP github_list_runs_for_workflow(owner=adm01-debug, repo=Promo_Brindes_V1, workflow_id=quality.yml, branch=main, per_page=10): 10/10 completed+success, do run 46167981500 (sha 3a436b1, 2026-11-28) ao run 45290615885 (sha c93830f, 2026-11-23); github_list_check_runs(ref=971d8d174238f60f108717b0ab0a703a92b72044) → check 'cross-browser' id 141382395405 conclusion=success, output.annotations_count=2.
+
+### NV-212 — Afirmação de que o contêiner de agente só tem Chromium (ambiente, não código)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** PESSOAS
+- **O que falta:** Confirma-se que isso é mesmo uma limitação de ambiente, não decidível por leitura de código: playwright.config.ts define 4 projects (desktop-chromium, mobile-chromium, desktop-firefox, desktop-webkit — linhas 28-31), ou seja, o código cobre cross-browser; mas nesta sessão não há cache `~/.cache/ms-playwright` nem qualquer diretório playwright instalado (`find / -iname '*playwright*' -type d` só achou pastas de perfil/artefato temporário, nenhum binário de browser) — então nem eu, nem necessariamente o agente da rodada anterior, teria firefox/webkit instalados localmente para rodar e2e sem CI. Isso é uma característica do contêiner de cada sessão, não do repositório, e pode variar entre agentes/execuções. Falta: PESSOAS/ENG decidir se agentes de auditoria devem ter os 3 browsers pré-instalados na imagem do ambiente de nuvem.
+- **Evidência:** grep 'chromium|webkit|firefox' playwright.config.ts → linhas 28-31 (4 projects definidos no código); find / -maxdepth 4 -iname '*playwright*' -type d nesta sessão → nenhum diretório de browsers instalado, só perfis temporários de execução anterior do chromium em /tmp.
+
+### NV-213 — Nenhuma suíte executada nesta verificação — existência de testes confirmada, resultado verde não
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** A ressalva permanece válida também para esta rodada: a tarefa é somente leitura (regra do brief veda rodar suíte completa), então confirmei existência de arquivos de teste (38 pgTAP, suites vitest em src/) mas não executei `npm run test`, `test:e2e` nem `supabase test db` aqui. A única evidência de execução real e recente é a reportada pela PR #259 (ainda aberta, não mesclada: 'supabase test db: 39 arquivos/1045 testes PASS', 'vitest 22/22', 'CI: todos os jobs verdes') e os runs verdes de quality.yml/database.yml no GitHub (NV-211). Isso cobre CI e uma PR específica, não uma execução integral feita por mim. Falta: ENG rodar a suíte completa localmente e reportar, se quiser confirmação independente da CI.
+- **Evidência:** Nenhum comando de suíte completa executado nesta sessão (rule do brief: 'Não rode a suíte inteira'); PR #259 (corpo, não verificado por execução própria) cita 1045 testes pgTAP e CI verde; MCP github_list_check_runs confirma 'Migrations and pgTAP' e 'validate' com conclusion=success no run mais recente.
+
+### NV-214 — CA001/CA002/CA004/CA005/CA100 (Plano Carnegie) — entregável é documento/processo, sem artefato em código
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Confirmei linha a linha no documento: linha 5 tem exatamente 'Estado: planejamento para aprovação... O pedido atual autoriza somente elaborar e versionar este documento. Não autoriza implementar telas, gerar migrations, ativar serviços, mesclar PRs ou publicar mudanças no site.' Etapa 001 está na linha 74, Etapa 002 na linha 81, Etapa 004 na linha 95, Etapa 005 na linha 102, Etapa 100 na linha 785, e a frase 'nenhuma etapa é concluída somente por existir código, mockup ou CI verde' está na linha 790 — todas as linhas citadas confirmadas exatamente. A conclusão de que estas 5 etapas são produto/pesquisa/processo por desenho, sem artefato de código esperado, está correta e sustentada pelo próprio texto do plano.
+- **Evidência:** grep -n '^### Etapa 00[1245]' e '^### Etapa 100' em docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md confirmam linhas 74, 81, 95, 102, 785; sed -n '1,10p' confirma linha 5 com o texto de autorização citado; grep da frase da linha 790 confirma texto exato.
+
+### NV-215 — Estado das PRs #211, #212 e #213 (CA023/032, CA037/038, CA039/072) — GitHub remoto
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada — confirmado via MCP GitHub (github_get_pull_request) nas 3 PRs: #211 merged=true, merged_at=2026-11-20T11:21:19Z, merge_commit_sha=01b873c17d37fb4069938113efa1a9dd3d3541f7; #212 merged=true, merged_at=2026-11-20T13:55:13Z, merge_commit_sha=1bb2a9051887fe56d8082d6559d551ac251c7f5b; #213 merged=true, merged_at=2026-11-20T16:34:13Z, merge_commit_sha=5ad589f89225b99622f5f3d707190fcd02e49e72. Os 3 SHAs aparecem em `git log --oneline a9dab6d..HEAD` (01b873c, 1bb2a90, 5ad589f) e nenhuma delas aparece na lista de PRs abertas atual (que é #272, #260, #259).
+- **Evidência:** MCP github_get_pull_request(211): merged=true, merged_at=2026-11-20T11:21:19Z, merge_commit_sha=01b873c17d37fb4069938113efa1a9dd3d3541f7; (212): merged=true, merged_at=2026-11-20T13:55:13Z, merge_commit_sha=1bb2a9051887fe56d8082d6559d551ac251c7f5b; (213): merged=true, merged_at=2026-11-20T16:34:13Z, merge_commit_sha=5ad589f89225b99622f5f3d707190fcd02e49e72; git log --oneline a9dab6d..HEAD mostra 01b873c, 1bb2a90, 5ad589f entre os 46 commits; MCP github_list_pull_requests(state=open) lista apenas #272, #260, #259.
+
+### NV-216 — Valores em produção das flags VITE_QUOTE_DECISION_GROUPS_ENABLED, VITE_CUSTOMER_ADJUSTMENTS_ENABLED, VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED — Vercel remota
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado: nenhum MCP Vercel disponível nesta sessão, valor real em Production continua inacessível. Confirmei as 3 migrations-gate citadas em .env.example (linhas 32,34,37: 20260910130000, 20260910140000, 20260911170000) existem localmente em site-supabase/supabase/migrations E aparecem nas 77 linhas do ledger remoto (docs/contexto/supabase/migrations.md) — a parte 'aplicada' da condição está satisfeita. src/lib/siteFeatureFlags.ts linhas 5-7 confirmadas lendo import.meta.env.VITE_QUOTE_DECISION_GROUPS_ENABLED / VITE_CUSTOMER_ADJUSTMENTS_ENABLED / VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED com comparação === 'true'. A parte 'auditada e com valor em produção' continua sem prova nesta sessão.
+- **Evidência:** .env.example linhas 32-38 citam as 3 migrations-gate; git show origin/contexto:docs/contexto/supabase/migrations.md confirma as 3 versões (20260910130000, 20260910140000, 20260911170000) entre as 77 linhas; ls site-supabase/supabase/migrations confirma os 3 arquivos locais; src/lib/siteFeatureFlags.ts linhas 5-7 leem as 3 env vars VITE_*; nenhum MCP Vercel disponível nesta sessão para ler Production.
+
+### NV-217 — Registros de aprovação visual rastreável (CA016 home por intenções, CA017 briefing, CA018 catálogo/comparação, CA019 estados falha/espera/teclado, CA094 rastreabilidade byte a byte)
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Produzir e aprovar mockups desktop+mobile para 'home por intenções' (CA016), 'catálogo/comparação' (CA018) e 'estados de falha/espera/teclado' (CA019); versionar em docs/mockups-*-20261005/ e registrar em registro.json com approvedBy/approvedAt/pr/mergeCommit.
+- **Evidência:** Refutação tentada e falhou: `python3 -I` sobre docs/aprovacoes-visuais/registro.json confirma exatamente 4 approvals (AV-2026-10-06-assinatura-gift-lovers, AV-2026-10-06-ficha-produto, AV-2026-10-27-briefing-confirmacao, AV-2026-10-20-importacao-ativos); `find docs -maxdepth 1 -iname 'mockups-*'` → só mockups-carnegie-20261005/ e mockups-gift-lovers-20261005/; grep por 'CA016|CA018|CA019|CA094|CA020' em docs/aprovacoes-visuais/ → 0; busca com termos alternativos ('home.por.intenc', 'catalogo.*comparac', 'estado.*falha|espera|teclado', 'keyboard.*state') em docs/ e src/ → só aparece em docs/audits/.../13-varreduras-codigo-29-11.md (o próprio relatório da auditoria, não evidência de implementação); `git log --oneline a9dab6d..3a436b1 -- docs/aprovacoes-visuais/ docs/mockups-*` → só a771c02 (#239, que só formalizou o registro já existente, sem novo mockup).
+
+### NV-218 — CA050 (catálogo com sinais incertos: estoque zero, imagem quebrada, metadados contraditórios) e CA091 (testes de conflito de campanha)
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Criar teste para o fallback de imagem quebrada (replaceBrokenProductImage em src/lib/images.ts:5, usado em ProductCard.tsx:41, QuoteDrawer.tsx:221, CatalogComparisonTray.tsx:39, ProductGallery.tsx, QuotePage.tsx:546, CatalogsPage.tsx:54, KitBuilderPage.tsx — hoje sem nenhum teste) e para metadados contraditórios do catálogo (nenhum cenário desse tipo encontrado em nenhum teste).
+- **Evidência:** Refutação tentada e falhou: `Grep 'replaceBrokenProductImage' --glob '*.test.*'` em todo o repo → 0 resultados (confirma a busca negativa do outro agente, agora com glob correto em vez do `src/**/*.test.*` que o shell não expande); `Grep 'CA050|estoque zero|imagem quebrada|metadados contradit|broken.*image|stale.*stock|sinais incertos'` em src/ → 0 arquivos; `Grep 'CA091|conflito de campanha|campaign.*conflict'` em todo o repo → só aparece em docs (planos/auditorias), nunca em código ou teste.
+
+### NV-219 — CA098 — piloto operacional controlado (solicitações sintéticas autorizadas ponta a ponta)
+- **Estado:** NÃO INICIADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** PESSOAS
+- **O que falta:** Atendimento + Produto + QA definirem e executarem o roteiro de solicitações sintéticas autorizadas (horário sem atendimento, anexo pendente, canal indisponível, ajuste posterior), com logs sanitizados e removidos conforme política; depende de decisão/autorização do dono para contatar canais reais de forma controlada.
+- **Evidência:** `git grep -lni 'piloto|sintetic|synthetic|piloto controlado'` em scripts/, e2e/, tests/ → 0 resultados relevantes (só docs/ citando o próprio plano); `ls scripts/` (lista completa, 50 arquivos) não tem nenhum script de piloto
+
+### NV-220 — CA096 — orçamento de desempenho (package.json:19) nunca executado
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** Reexecutei eu mesmo, independentemente: `npm run build` (sucesso, gera dist/) seguido de `npm run check:performance-budget` → 'Orçamento de assets aprovado: CSS 183.6 KiB / 28.0 KiB Brotli; JS 999.5 KiB / 282.0 KiB Brotli; entrada 287.3 KiB / 77.8 KiB Brotli; inicial 95.6 KiB Brotli; maior chunk assíncrono 45.8 KiB Brotli' — número idêntico ao relatado pelo outro agente, confirmando que o script roda e aprova de fato (package.json:19, scripts/check-performance-budget.mjs).
+
+### NV-221 — E46 — resolver o check 'Supabase Preview' (integração Supabase↔GitHub)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** Chamei eu mesmo `mcp__GITHUB_-_MCP_-_FOREVER__github_list_check_runs` (leitura): ref=3a436b1 (HEAD/main) → check 'Supabase Preview' conclusion:'skipped', output.summary 'This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch.' (comportamento normal de push direto na main, não uma falha); ref=d41c1a27516aba382b95f8bb6c66f10d60907ca7 (head da PR #242, confirmada via github_get_pull_request como a PR que tocou site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql) → 'Supabase Preview' conclusion:'success'. Confirma a conclusão do outro agente.
+
+### NV-222 — E24 — maxDuration realmente aplicado no painel da Vercel
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Dono (ou agente com MCP Vercel) confirmar em Project Settings → Functions que o maxDuration efetivamente aplicado bate com vercel.json e qual o teto do plano contratado.
+- **Evidência:** Li vercel.json (bloco `functions`, linhas 13-27: 30s para quote-requests/notifications/contact-requests, 15s para 10 rotas, 10s para health.ts) e tests/api/maxDuration.test.ts (confere timeout interno de cada rota < maxDuration declarado via imports diretos das constantes de timeout). `ToolSearch 'vercel'` → nenhum MCP Vercel disponível nesta sessão, confirmando que não há como ler o painel remoto.
+
+### NV-223 — E33 (bundle de entrada) / E34 (medir em bytes comprimidos) / E36 (tree-shaking do lucide-react) — build e check:performance-budget nunca executados
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** Reexecutei eu mesmo `npm run build && npm run check:performance-budget` (mesma rodada do NV-220): entrada 287.3 KiB raw / 77.8 KiB Brotli (teto 300 KiB, Etapa 33); script mede raw e Brotli separadamente (Etapa 34); `grep '"lucide-react"' package.json:118` → `^1.76.0` (não mais pin exato); `grep -rn "from 'lucide-react'" src | wc -l` = 33, todas com import nomeado (`} from 'lucide-react';` em HomePage.tsx:22, ProductPage.tsx:14 etc.); `ls dist/assets | grep -iE 'chevron|lucide|createLucideIcon'` → chevron-right-828cc9d3.js e createLucideIcon-dfba0fd7.js como chunks separados, confirmando tree-shaking (Etapa 36).
+
+### NV-224 — E37 (Core Web Vitals reais) e E42 (relato de erros do frontend) — painel da Vercel nunca lido
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Dono abrir o painel Vercel (Analytics/Speed Insights) e confirmar que a série histórica de Web Vitals e os eventos 'frontend_error' estão de fato chegando.
+- **Evidência:** Li src/App.tsx:3 (`import { SpeedInsights } from '@vercel/speed-insights/react'`) e linha 105 (`<SpeedInsights beforeSend={redactTelemetryUrl} />`); src/components/AppErrorBoundary.tsx:2,24 (`reportClientError(error)`); src/lib/clientObservability.ts:12 (`track('frontend_error', ...)`); package.json:115-116 (`@vercel/analytics: ^2.0.1`, `@vercel/speed-insights: ^2.1.0`). Nenhum MCP Vercel disponível (mesma verificação do NV-222) — não há como ler o painel remoto desta sessão.
+
+### NV-225 — E30 — configuração dos webhooks e dos secrets RESEND_WEBHOOK_SECRET/WHATSAPP_APP_SECRET nos painéis dos provedores
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — a lacuna já era reconhecida explicitamente no texto da Etapa 30 desde 15/09 ('passo operacional de deploy, não algo que a suíte de testes deste ambiente possa satisfazer')
+- **Quem destrava:** DONO
+- **O que falta:** Dono confirmar nos painéis do Resend e da Meta (WhatsApp Cloud API) que os webhooks apontam para a URL de callback pública correta e que os secrets configurados batem com os salvos na Vercel. Não verificável por código, GitHub ou snapshot do banco.
+- **Evidência:** .env.example:76 (RESEND_WEBHOOK_SECRET) e :79 (WHATSAPP_APP_SECRET); api/_lib/webhookSignature.ts (verificação de assinatura, com testes citados: 234/234 Vitest, 167/167 pgTAP); texto da Etapa 30 em docs/PLANO_CORRECOES_50_ETAPAS_20260913.md
+
+### NV-226 — E44 (ciclo real do Dependabot) e E45 (checks obrigatórios do main)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** Chamei eu mesmo `mcp__GITHUB_-_MCP_-_FOREVER__github_get_branch_protection(main)` → required_status_checks.contexts = ['Build structural Graphify map','Migrations and pgTAP','validate','cross-browser'], strict:true, enforce_admins:true, required_approving_review_count:0 — bate exatamente com AGENTS.md. `github_search_issues 'repo:adm01-debug/Promo_Brindes_V1 is:pr author:app/dependabot'` → total_count:51 confirmado via regex no arquivo de resultado salvo; títulos retornados mostram agrupamento correto ('bump the npm-minor-and-patch group with 7 updates') e major isolado ('bump @testing-library/jest-dom from 7.0.1 to 8.0.0').
+
+### NV-227 — E50 — item de matriz (atualização do ledger no PR) no .github/pull_request_template.md
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada funcionalmente. Opcional: item textual explícito no PR template, mas a exigência técnica já é cumprida por um gate automático.
+- **Evidência:** Li .github/pull_request_template.md linha a linha — checklist não cita matriz/ledger, só 'Documentação atualizada (se aplicável)'. Confirmei em .github/workflows/quality.yml que a linha 54 (`run: npm run ledger:check`) está dentro do job `validate` (linha 20, `jobs: validate:`), que é um dos 4 contexts obrigatórios confirmados no NV-226 via github_get_branch_protection — ou seja, o ledger:check é parte do gate que bloqueia merge, mais forte que um checkbox manual no template.
+
+### NV-228 — E25 — teste com 'transporte lento' confirmando orçamento de tempo por job (não por lote)
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Criar teste com fetch mock lento simulando um job que quase esgota o orçamento da invocação, confirmando que o próximo job não é reivindicado/tentado em vez de ser abortado sem chance de execução (comportamento já implementado em código, só falta o teste).
+- **Evidência:** api/notifications.ts:702-735 implementa o orçamento por job com comentário explícito '(Etapa 25)' na linha ~712: `const batchSize = Math.max(1, Math.min(BATCH_SIZE, Math.floor(remainingMs / MIN_TIME_PER_JOB_MS)))`, `jobController` por job com timeout derivado de `deadline - Date.now()`, e `if (Date.now() >= deadline - MIN_TIME_PER_JOB_MS) break;` antes de reivindicar; busquei 'deadline', 'remainingMs', 'OVERALL_TIME_BUDGET_MS', 'MIN_TIME_PER_JOB_MS', 'lento', 'transporte', 'cascata' em tests/ → 0 resultados em tests/api/notifications.test.ts; só existem testes rotulados 'Etapa 26' (linha 244, timeout por canal) e 'Etapa 28' (linha 363, drenagem de lote), que é exatamente o que o auditor de 20/11 já tinha encontrado
+
+### NV-229 — Etapa 1 do plano de 50 etapas: ledger remoto de migrations reconciliado (20260908230000/20260909103000 sem o formato antigo)
+- **Estado:** IMPLEMENTADO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** não — evidência é de 16/09/2026 (commit 5ff75e2, ancestral de a9dab6d), inalterada desde então
+- **Quem destrava:** —
+- **Evidência:** O outro agente errou o 'o_que_falta': docs/SITE_SUPABASE_SETUP.md:28 JÁ cita data e resultado ('Reconciliação confirmada em 16/09/2026 por... migration list: naquela data as 18 versões então existentes batiam entre local e remoto, nenhuma com formato antigo') desde o commit 5ff75e2 (16/09/2026), que é ancestral de a9dab6d (`git merge-base --is-ancestor 5ff75e2 a9dab6d` = true) — ou seja, já estava publicado antes mesmo da auditoria de 20/11. A quarta caixa do checklist de docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:134 segue com '[ ]' apenas porque o documento do plano nunca foi atualizado (docs/ não tem checkbox tocado), não porque a evidência esteja ausente do SITE_SUPABASE_SETUP.md. Quanto ao ledger em si, confirmei de forma independente: `git show origin/contexto:docs/contexto/supabase/migrations.md` lista as duas versões em formato de 14 dígitos sem sublinhado, `grep -c '^| 2'` = 77 linhas, `ls site-supabase/supabase/migrations | wc -l` = 77 arquivos, e nenhuma linha do snapshot casa com o padrão `NNNNNNNN_NNNNNN` (regex testada, zero ocorrências). Logo IMPLEMENTADO está correto, mas 'o_que_falta' deveria ser vazio, não 'publicar evidência' — ela já existe.
+
+### NV-230 — Etapa 5: tags backup/* publicadas em origin + estado do main local de outra máquina
+- **Estado:** DIVERGÊNCIA (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — ausência das tags já valia em 20/11 e continua valendo hoje
+- **Quem destrava:** DONO
+- **O que falta:** o dono decidir se recria/publica `backup/recovered-eslint-20260914` e `backup/recovered-wip-20260915` em origin ou documenta que foram descartadas; o `main` local de outra máquina física continua fora de alcance de qualquer MCP.
+- **Evidência:** Confirmei de forma independente, com uma ferramenta diferente da citada pelo outro agente: `mcp__GITHUB_-_MCP_-_FOREVER__github_list_tags` (owner=adm01-debug, repo=Promo_Brindes_V1, per_page=100) devolveu `[]` — zero tags no repositório remoto, confirmando `git ls-remote --tags origin` (também vazio) e `git tag -l 'backup/*'` local (vazio). Isso contradiz o checklist de docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:211-236 (Etapa 5), que marca `[x]` 'tags já existiam localmente... publicadas em origin' em 16/09/2026.
+
+### NV-231 — Etapa 6/25/41: escopo do SUPABASE_ACCESS_TOKEN, SITE_SUPABASE_SERVICE_JWT na Vercel e rotação da service_role
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não quanto ao que falta verificar; o código/banco em volta já estava assim antes de 20/11 (role site_api e migration 20260916160000 são de setembro)
+- **Quem destrava:** DONO
+- **O que falta:** (1) escopo real do token `SUPABASE_ACCESS_TOKEN` — só existe como secret do GitHub Actions (usado em release.yml:110 e inventario-estado-semanal.yml:67), e a API de secrets só devolve nome/data, nunca o escopo; exige abrir Supabase → Account → Access Tokens (DONO). (2) se `SITE_SUPABASE_SERVICE_JWT` está de fato configurada na Vercel (o código em api/_lib/siteDatabase.ts:59 já prioriza essa variável e cai para SITE_SUPABASE_SECRET_KEY se ausente — ou seja, o código está pronto para os dois casos, mas qual dos dois está ativo em produção só a Vercel sabe). (3) se a `service_role` já foi rotacionada depois da troca — histórico de rotação só existe no painel Supabase.
+- **Evidência:** api/_lib/siteDatabase.ts:21 e :59 (fallback SERVICE_JWT→SECRET_KEY); .env.example:50-54; git show origin/contexto:docs/contexto/supabase/roles.md confirma que a role `site_api` existe hoje no banco com `statement_timeout=8s, lock_timeout=2s, idle_in_transaction_session_timeout=10s` (exatamente os valores da Etapa 41) — ou seja, o lado do banco está pronto, mas isso não prova qual credencial a Vercel está realmente enviando. .github/workflows/release.yml:110-124 e secrets-rotation-reminder.yml:38 confirmam que o token é um GitHub secret, não dão o escopo.
+
+### NV-232 — Etapa 18: resultado real de pg_stat_statements e idx_scan em produção
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim — a execução real do runbook (22/11/2026) é posterior à base a9dab6d (20/11); é o item que mudou nesta janela
+- **Quem destrava:** ENG
+- **O que falta:** lembrete recorrente institucionalizado (checklist [ ] explícito em docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:573-575 — o projeto não tem sistema de tarefas) e reexecutar a revisão depois de 30 dias contínuos de tráfego real sem reset parcial (stats_reset de 15/07/2026 é anterior ao lançamento e invalida a leitura de 'nunca usado' para os 29 índices zerados).
+- **Evidência:** docs/RUNBOOK_REVISAO_MENSAL_BANCO.md:160 (linha de 22/11/2026 na seção 'Histórico'): 'Primeira execução real (F-90)... pg_stat_statements instalado e ativo (2.461 entradas), stats_reset em 15/07/2026... site_private tem 69 índices, dos quais 29 com idx_scan=0 e 40 com uso registrado... Nenhuma consulta de runtime no top 10' e decisão 'Nenhum índice removido... stats_reset... é anterior ao lançamento'. Cross-check independente: `git show origin/contexto:docs/contexto/supabase/stats.md` (gerado 28/11) — seção 'Índices nunca usados' = '_nenhum_', coerente com a decisão de manter todos. Checklist em docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:572-575 confirmado '[x][x][ ]'.
+
+### NV-233 — Etapa 31: execução do Security Advisor no painel Supabase (remoto)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** abrir Supabase Dashboard → projeto xlzmclcjdncjfdrjxclt → Advisors → Security, de fato, e anexar a captura/relatório ao PR — isso não é alcançável por nenhuma leitura de código, GitHub ou pelo snapshot da branch contexto, que roda apenas SQL direto (pg_catalog), não a API de Advisors do painel.
+- **Evidência:** docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:871-895 (Etapa 31) já registrava isso como '[~] não verificável nesta sessão'. Indício indireto (não substitui o Advisor): git show origin/contexto:docs/contexto/supabase/lints.md mostra apenas 2 achados, ambos severidade BAIXA ('policy_auth_fn_not_wrapped' em storage.objects), gerado por SQL próprio (scripts/supabase_snapshot/snapshot.py:917-918 `get_lints`, consulta direta ao catálogo), não pelo Security Advisor da Supabase. AGENTS.md confirma que não há MCP para o projeto xlzmclcjdncjfdrjxclt.
+
+### NV-234 — Etapa 39: existência de PITR e plano de backup do projeto xlzmclcjdncjfdrjxclt
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** ler Supabase Dashboard → Settings → Database → Backups do projeto xlzmclcjdncjfdrjxclt (plano/retenção/PITR) — informação de billing/Management API, inacessível mesmo à pipeline do contexto. `docs/RUNBOOK_BACKUP_RESTORE.md` continua inexistente (busquei o nome exato, sem resultado), confirmando que a Etapa 39 nunca foi iniciada, não só não verificada.
+- **Evidência:** git show origin/contexto:docs/contexto/supabase/project-config.md retorna apenas '# Configuração do projeto\n\n_Management API desabilitada._' — confirmação explícita, datada de hoje, de que nem o snapshot tem esse dado. `find . -iname 'RUNBOOK_BACKUP_RESTORE.md'` sem resultado. docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:1068-1083 (Etapa 39, checklist todo [ ]).
+
+### NV-235 — Etapa 40: n_dead_tup estável em produção (notification_deliveries / rate_limit_buckets)
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (são apenas duas leituras pontuais de estado, não um commit)
+- **Quem destrava:** ENG
+- **O que falta:** monitoramento contínuo (alerta se dead_pct subir) nunca foi implementado — só há dois pontos manuais no tempo; falta decidir e automatizar o limiar antes de considerar 'estável' demonstrado de forma contínua.
+- **Evidência:** Dois pontos no tempo, ambos de volume baixo (dezenas de linhas, por isso % é ruidoso, como o próprio runbook já observa): (1) docs/RUNBOOK_REVISAO_MENSAL_BANCO.md, Histórico 22/11/2026 — notification_deliveries 80% (32 mortas/8 vivas), quote_requests 80% (16/4); (2) git show origin/contexto:docs/contexto/supabase/stats.md (28/11) — notification_deliveries ~50 mortas/8 linhas (~86%), quote_requests ~20 mortas/4 linhas (~83%). Faixa estável (80-86%) nos 6 dias entre as duas leituras, sem crescimento explosivo, mas são só 2 amostras manuais, não monitoramento. docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:1084-1111 (Etapa 40, item [ ] 'n_dead_tup estável após uma semana' já marcado como 'inerentemente não verificável numa sessão').
+
+### NV-236 — Etapa 42: recebimento do alerta operacional no canal real (OPERATIONS_ALERT_WEBHOOK_URL de produção)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** confirmar que `OPERATIONS_ALERT_WEBHOOK_URL` está configurada na Vercel (produção) e que o canal real (PagerDuty/e-mail de oncall) recebeu um alerta de teste — a chamada HTTP só é exercitada hoje por mock (`vi.stubEnv`) em tests/api/notifications.test.ts:79-96 e :577-591, nunca contra o endpoint real.
+- **Evidência:** grep confirma OPERATIONS_ALERT_WEBHOOK_URL só em api/_lib/operationalAlerts.ts, api/retention.ts, api/product-page.ts, api/commercial-alerts.ts, api/cron-watchdog.ts, api/notifications.ts e .env.example:87 — é variável de ambiente da Vercel, não secret de GitHub Actions (não aparece em nenhum .github/workflows/*.yml), então nem a listagem de secrets do GitHub ajuda. docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:1127-1150 (Etapa 42) já registrava isso como item [ ] 'não ensaiado nesta sessão'.
+
+### NV-237 — Etapa 44: TTFB antes/depois do cache de borda (catálogo, página de produto, sitemap)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** consultar o Vercel Web Analytics (ou similar) do projeto para TTFB histórico — não é uma medição recuperável pelo repositório, porque os cabeçalhos de cache já estavam em produção antes de qualquer sessão de auditoria registrada (não existe um 'antes' local).
+- **Evidência:** docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:1182-1205 (Etapa 44) já documentava isso como item [~] 'não recuperável retroativamente... não verificado nesta sessão por não ser uma ação de banco de dados'. Confirmei que os cabeçalhos (`s-maxage=300`/`s-maxage=3600`/`no-store`) e os testes citados (tests/api/sitemap.test.ts, tests/api/site-page.test.ts, tests/api/product-page.test.ts) seguem presentes no HEAD atual, sem mudança relevante nesse ponto desde 20/11.
+
+### NV-238 — Etapa 49/50: revisão por segundo humano e ensaio ponta a ponta de cada runbook de incidente
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** PESSOAS
+- **O que falta:** um segundo humano revisar os runbooks (RUNBOOK_INCIDENTES.md, RUNBOOK_ROTACAO_SEGREDOS.md, RUNBOOK_RECONCILIACAO_LEDGER.md, RUNBOOK_PEDIDO_TITULAR.md) e ensaiar 'fila travada'/'provedor fora'/'rotação de segredo' como cenário completo de incidente (hoje só os comandos foram usados em outros contextos, não como simulação de incidente real). O runbook de restore (Etapa 39) continua sem existir, bloqueado pela mesma falta de acesso ao painel Supabase.
+- **Evidência:** docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:1294-1319 (Etapa 49, ambos os itens marcados [~] com a ressalva explícita 'não verificável/ensaiado nesta sessão, exige revisor humano'); Etapa 50 (linha 1320) tem o item 'Revisão por pares do documento final' em [ ]. Nenhum dos quatro runbooks citados tem assinatura de segunda pessoa no corpo do arquivo (li os quatro; nenhum tem campo de aprovação preenchido).
+
+### NV-239 — Princípios do plano: explain (analyze, buffers) anexado ao PR para índice/reescrita de consulta, e teste pgTAP/vitest por mudança de banco
+- **Estado:** DIVERGÊNCIA (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim — as PRs que violam o princípio 3 (#234, #242 e outras) foram mergeadas em 22-23/11/2026, depois de a9dab6d
+- **Quem destrava:** DONO
+- **O que falta:** decidir se o princípio 3 (docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:26-27, 'explain (analyze, buffers) gravado no PR para qualquer índice ou reescrita de consulta') continua valendo ou deve ser revisto/removido do documento, já que não é seguido nas PRs reais.
+- **Evidência:** Li o corpo completo das PRs #234 e #242 via `mcp__GITHUB_-_MCP_-_FOREVER__github_get_pull_request` (owner=adm01-debug, repo=Promo_Brindes_V1): nenhuma das duas descrições contém a palavra 'explain' nem 'analyze, buffers' — citam apenas pgTAP, vitest, tsc, eslint, supabase db lint. #234 (merge c93830f, 22-23/11) cria `add_notification_backlog_age_cutoff` com índices implícitos de política; #242 (merge 53252ed, 22-23/11) cria `add_pii_read_audit` com índice `(subject, occurred_at desc, id)`. Princípio 2 (pgTAP/vitest por mudança) por outro lado está confirmado nas mesmas PRs — ambas trazem arquivo `.test.sql` novo no mesmo commit.
+
+### NV-240 — Orçamento de bundle atual (build + check:performance-budget)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim — o bundle e o próprio script de orçamento mudaram várias vezes desde a9dab6d (ex. commits c93830f, 883ff95, fc29771, 66ed450 tocam scripts/check-performance-budget.mjs), refletindo as novas features; o resultado aprovado é de hoje
+- **Quem destrava:** —
+- **Evidência:** Reexecutei de forma independente: `npm run build` (460ms, maior chunk `dist/assets/index-3770f79a.js` 294.24 kB, confirmado em `git status --short` limpo depois — build não suja o repo) seguido de `npm run check:performance-budget`, saída idêntica à citada: 'Orçamento de assets aprovado: CSS 183.6 KiB / 28.0 KiB Brotli; JS 999.5 KiB / 282.0 KiB Brotli; entrada 287.3 KiB / 77.8 KiB Brotli; inicial 95.6 KiB Brotli; maior chunk assíncrono 45.8 KiB Brotli.' `git log --oneline a9dab6d..3a436b1 -- scripts/check-performance-budget.mjs` mostra 9 commits que tocaram o script desde a base de 20/11.
+
+### NV-241 — Nota de alcance do plano 16/09: HEAD a9dab6d é filho de 40f6420 só com mudanças em docs/
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — é uma nota de alcance sobre commits antigos (40f6420→a9dab6d), não um item de código
+- **Quem destrava:** —
+- **O que falta:** Nada. Reverificado hoje (HEAD real = 971d8d1 em git, 3a436b1 citado na tarefa; ambos muito depois de a9dab6d).
+- **Evidência:** git diff --stat 40f6420 a9dab6d = 10 arquivos, 963 inserções, 0 remoções, todos em docs/agentes-planos|docs/ (confirmado byte a byte igual ao relatado); git log --oneline a9dab6d..3a436b1 = 45 commits (relatado como 46, diferença de 1 por contagem inclusive/exclusive, sem impacto na conclusão); git diff --stat a9dab6d 3a436b1 -- api/ src/ site-supabase/ tests/ = 99 arquivos, 13830 inserções — confirma que o HEAD atual toca extensivamente código, não só docs. git log --oneline 3a436b1..HEAD mostra 1 commit adicional (971d8d1, também só docs) depois do HEAD citado na tarefa.
+
+### NV-242 — Plano 17/09, Etapas 3/4/25/35/50: ledger remoto do site, token do GitHub, corte Vercel p/ role site_api, webhook de alerta operacional e dependency graph do GitHub
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — ledger/token já existiam antes de 20/11 (SUPABASE_ACCESS_TOKEN criado 2026-09-23, confirmado hoje via MCP); dependency graph é configuração de painel GitHub, sem commit associado
+- **Quem destrava:** ENG
+- **O que falta:** Confirmado hoje, sem divergência: Etapa 3 (77/77 migrations locais = 77/77 no ledger do snapshot origin/contexto, zero divergência). Etapa 4 (SUPABASE_ACCESS_TOKEN existe como secret desde 2026-09-23, listado no secret scanning do repo, usado em release.yml:110 e inventario-estado-semanal.yml:67 — confirmados por grep). Etapa 50 (dependency graph) — get_vulnerability_alerts_status retorna {status:204}, ou seja habilitado, confirmando o relato. Etapas 25 e 35 continuam NÃO VERIFICÁVEIS por este agente: são env vars da Vercel (painel), sem MCP de escrita/leitura do Vercel disponível; o código (api/_lib/siteDatabase.ts:59, .env.example:54-58) já suporta o fallback SITE_SUPABASE_SERVICE_JWT||SITE_SUPABASE_SECRET_KEY, pronto para a troca, mas o valor configurado em produção não é lido por este agente.
+- **Evidência:** diff entre `ls site-supabase/supabase/migrations/` (77 arquivos) e IDs extraídos de `git show origin/contexto:docs/contexto/supabase/migrations.md` = idênticos (comando diff executado agora, saída vazia); github_list_actions_secrets(adm01-debug/Promo_Brindes_V1) retorna SUPABASE_ACCESS_TOKEN created_at 2026-09-23T10:50:18Z; grep 'SUPABASE_ACCESS_TOKEN' .github/workflows/release.yml:110,113,120,124 e inventario-estado-semanal.yml:67,69,70; github_get_vulnerability_alerts_status(adm01-debug/Promo_Brindes_V1) = {"ok":true,"status":204}; api/_lib/siteDatabase.ts:21-23,59 (comentário 'Etapa 25 do plano' + fallback), .env.example:54-58.
+
+### NV-243 — Plano 17/09, Fase 8 (Etapas 36/39/40/41/42/43/44): governança do banco canônico doufsxqlfjyuvxuezpln — mcp_kv_get, pg_graphql, FKs sem índice, policy redundante, inventário e CI
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não via commit neste repo — são mudanças aplicadas diretamente no banco canônico via MCP (que não usa migrations deste repositório, conforme AGENTS.md); docs/sql/canonical-principal/ tem mtime 20/11 e ainda rotula como 'pendente_*'/'URGENTE_*', ou seja os docs ficaram desatualizados em relação ao banco real
+- **Quem destrava:** ENG
+- **O que falta:** Confirmado agora, consulta SQL ao vivo no projeto canônico (confirmei via get_project_url que este MCP aponta para doufsxqlfjyuvxuezpln): Etapa 39 — has_function_privilege para mcp_kv_get/set/try_lock: anon=false, authenticated=false, service_role=true nas 9 combinações, exatamente como relatado. Etapa 41 — pg_indexes em kit_quote_requests/kit_save_requests mostra exatamente idx_kit_quote_requests_quote_id, idx_kit_quote_requests_user_id, idx_kit_save_requests_kit_id, idx_kit_save_requests_user_id (+ pkeys). Etapa 42 — pg_policies para system_settings = 5 policies (system_settings_admin_insert/update/delete para authenticated, system_settings_anon_select, system_settings_authenticated_select), sem ALL redundante. Etapa 40 — list_extensions mostra pg_graphql instalado 1.5.11, confirmando decisão de manter. RESSALVA confirmada: docs/sql/canonical-principal/ ainda tem os 4 arquivos pendente_*/URGENTE_* com mtime 20 nov 02:59, e git merge-base --is-ancestor tanto para 756dd0f quanto 0e52c08 em HEAD = NÃO (ambos só existem em origin/claude/feat-pf01-alerta-ajuste-261128-1320, que é a branch da PR #259, confirmada aberta agora via github_list_pull_requests).
+- **Evidência:** execute_sql (MCP SUPABASE-GESTÃO DE PRODUTOS-PROMO GIFTS V4, project_url confirmado = doufsxqlfjyuvxuezpln.supabase.co) has_function_privilege: 9 linhas, só service_role=true; pg_indexes: 6 linhas (4 idx_ + 2 pkey) batendo exatamente; pg_policies tablename='system_settings': 5 policies batendo exatamente; list_extensions: pg_graphql installed_version 1.5.11; ls -la docs/sql/canonical-principal/ = 4 arquivos, mtime 'Nov 20 02:59'; git merge-base --is-ancestor 756dd0f HEAD e 0e52c08 HEAD = ambos 'NOT ancestor'; github_list_pull_requests(open) = PRs #259, #260, #272 abertas (confirma #259 ainda aberta).
+
+### NV-244 — Plano 17/09, Etapa 6: revisar o changelog do react-router-dom antes de mergear o bump de dependências menores
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Continua impossível confirmar pelo código: ler um changelog externo não deixa artefato no repositório. react-router-dom já foi atualizado de novo desde então (7.18.4 → 7.18.6 hoje) sem qualquer menção a revisão de changelog nos commits que fizeram o bump. Precisa: ENG anotar no corpo do próximo PR de bump desta dependência que o changelog foi lido e não há mudança de comportamento de rota relevante.
+- **Evidência:** package.json:121 (react-router-dom ^7.18.6); git log --oneline a9dab6d..HEAD -- package.json (vários bumps de dependência, nenhuma mensagem menciona 'changelog' ou 'react-router').
+
+### NV-245 — Plano 17/09, Etapa 9: testar o gate `npm audit --audit-level=high` com uma vulnerabilidade simulada
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Continua não executado, e esta tarefa é somente leitura — não é possível instalar uma devDependency vulnerável de teste para forçar o gate sem alterar package.json/lockfile. O gate em si existe e é obrigatório no CI. Falta: ENG rodar manualmente, uma vez, em branch descartável, instalando um pacote antigo com CVE alta conhecida, e confirmar que o job `validate` falha como esperado.
+- **Evidência:** .github/workflows/quality.yml:42-53 (job validate: `npm audit --audit-level=high --omit=dev`, `npm audit --audit-level=high`, `npm audit signatures`, inalterado desde 17/09); tarefa atual restrita a leitura, sem permissão para instalar pacote de teste.
+
+### NV-246 — Plano 17/09, Etapas 33/49: PITR habilitado no plano do Supabase isolado + drill trimestral de restore + runbook de restore
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável — configuração de plano/backup só existe no painel de gestão do Supabase (Settings → Database → Backups) do projeto xlzmclcjdncjfdrjxclt; nenhum MCP desta sessão expõe billing/backup desse projeto
+- **Quem destrava:** DONO
+- **O que falta:** Confirmar no Supabase Dashboard do projeto xlzmclcjdncjfdrjxclt se PITR está habilitado no plano contratado; agendar e executar (com registro) um drill de restore trimestral; só depois escrever o runbook de restore — hoje existem 5 dos 6 runbooks planejados (fila travada, chave vazada, reconciliação de ledger, pedido de titular) e falta exatamente o de restore.
+- **Evidência:** docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260917.md:749-751 e :1230-1250 (diagnóstico original, sem artefato que o contradiga); `ls docs/RUNBOOK_*` não lista runbook de restore; não há MCP de Supabase Management/billing disponível nesta sessão.
+
+### NV-247 — Plano 17/09, Etapa 4: atualizar docs/RUNBOOK_VERIFICACAO_DB.md e docs/SITE_SUPABASE_SETUP.md com a data da execução real contra produção
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — os dois arquivos continuam com o registro de 16/09/2026, sem nova data
+- **Quem destrava:** ENG
+- **O que falta:** O fato que o doc deveria registrar já foi reconfirmado hoje por outra via (o snapshot `origin/contexto`, regenerado a cada 10min, não os 5 comandos manuais do RUNBOOK): as mesmas migrations locais batem com o ledger remoto, sem divergência (ver NV-242/Etapa 3). Falta só atualizar os dois arquivos de doc com essa data e esse resultado — edição de texto, não investigação nova.
+- **Evidência:** docs/SITE_SUPABASE_SETUP.md:28 ('Reconciliação confirmada em 16/09/2026... para conferir hoje, rode npm run db:site:dry-run'); docs/RUNBOOK_VERIFICACAO_DB.md:114 ('Passo documentado, não executado'); comparação de IDs site-supabase/supabase/migrations/ vs origin/contexto:docs/contexto/supabase/migrations.md = idêntico (77/77), feita hoje.
+
+### NV-248 — Nota de alcance do plano 24/09: HEAD a9dab6d é filho de 40f6420 só com mudanças em docs/
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — mesma nota de alcance da NV-241, sobre commits antigos
+- **Quem destrava:** —
+- **O que falta:** Nada — mesma evidência e mesma ressalva da NV-241, reconfirmada agora.
+- **Evidência:** Idêntico à NV-241: git diff --stat 40f6420 a9dab6d = só docs/ (963 inserções, 0 remoções); git log --oneline a9dab6d..3a436b1 = 45 commits tocando api/ src/ site-supabase/ tests/ (confirmado via git diff --stat a9dab6d 3a436b1 -- api/ src/ site-supabase/ tests/ = 99 arquivos, 13830 inserções).
+
+### NV-249 — Plano 24/09, Etapas 01/02/05/50: baseline reproduzível, reconciliação do ledger semântico dos planos, definição de lotes/responsáveis e encerramento por requisito
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim: caf7e42 (PR #231, 22/11/2026) — a reconciliação da matriz de 230 requisitos foi mergeada depois de 20/11, dentro da janela coberta por este lote de reverificação
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado agora: `node scripts/validate-closure-ledger.mjs` roda e imprime 'Ledger válido: 230 referências, IDs completos, fontes existentes e commits registrados.' seguido da ressalva explícita de que isso não certifica aceite funcional/operacional — exatamente como relatado. Etapa 05 (designar responsáveis) e a parte de aceite humano da Etapa 50 (docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260924.md:446: 'assinatura de encerramento pelo responsável') seguem sendo atos humanos sem artefato de código possível.
+- **Evidência:** `node scripts/validate-closure-ledger.mjs` executado agora, saída idêntica à citada; git log --oneline a9dab6d..HEAD -- docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv = caf7e42 (mensagem confirmada: 'docs: reconcilia a matriz de 230 requisitos contra a main (F-97/PF-109) (#231)'); docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260924.md:80-86 (Etapa 05, texto confirmado) e :440-446 (Etapa 50, 'assinatura de encerramento pelo responsável' confirmado linha a linha).
+
+### NV-250 — Plano 24/09, Etapas 13/22/23/36/38/48/49: homologação de auth, preview isolado real, demo de restore, encaminhamento comercial idempotente, canais liberados, publicação com reversão e observação de produção
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim, para a parte de teste: 05855d6 (PR #254) modificou tests/api/commercial-team-alerts.test.ts (+128 linhas) e b68f5cc (PR #255) criou tests/api/commercial-alerts-cron.test.ts — ambos depois de a9dab6d. A migration 20261117010000 em si já existia ANTES de 20/11 (de f48af64, PR #158) — pequena imprecisão no relato original, que chamou os dois arquivos de teste de 'novos': commercial-team-alerts.test.ts já existia (252 linhas) e foi estendido para 380; só commercial-alerts-cron.test.ts é de fato novo. A conclusão em si (idempotência via unique constraint + on conflict do nothing) não é afetada.
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado: a migration 20261117010000_add_commercial_team_contact_alert.sql:28-43 usa `on conflict (request_kind, request_id, channel, audience) do nothing`, reaproveitando a unicidade e o backoff já existentes desde 20260916110000. Etapas 13/22/23/38/48 seguem dependentes de ambiente (billing para Supabase Branching), pessoas (homologação com usuários reais, decisão do dono sobre canais) — confirmado em docs/EXECUCAO_LOTE_FAVORITOS_20260924.md, que lista exatamente 'Deliberadamente não executado... encaminhamento comercial... banco de preview, restore/PITR, operação monitorada' como fora do escopo do lote de favoritos.
+- **Evidência:** site-supabase/supabase/migrations/20261117010000_add_commercial_team_contact_alert.sql:34-42 (insert ... on conflict do nothing, lido agora); git log --follow -- esse arquivo = f48af64 (PR #158), ou seja já existia antes de a9dab6d; git diff --stat a9dab6d HEAD -- tests/api/commercial-team-alerts.test.ts tests/api/commercial-alerts-cron.test.ts = 128+202 inserções, 0 remoções; git show a9dab6d:tests/api/commercial-team-alerts.test.ts | wc -l = 252 (arquivo já existia, não é 'novo', foi estendido); docs/EXECUCAO_LOTE_FAVORITOS_20260924.md (grep confirmou a frase citada).
+
+### NV-251 — Plano 24/09, Etapa 20: confirmar em produção que os grants extras de service_role nas RPCs de favoritos foram removidos (migration 20260927103000_harden_occasion_favorites_rpc_acl.sql)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — confirmado hoje pelo mesmo snapshot regenerado a cada 10min (origin/contexto, acabei de fazer git fetch e o branch avançou de 0d83de4 para e0d1993, mas o conteúdo de functions.md para essas duas funções é o mesmo relatado)
+- **Quem destrava:** —
+- **O que falta:** Nada. Reconfirmado agora: git show origin/contexto:docs/contexto/supabase/functions.md mostra public.list_my_occasion_favorites e public.set_my_occasion_favorite com grantee = 'authenticated' apenas (coluna de permissões), sem service_role nem site_api — igual ao texto da migration (revoke all ... grant execute ... to authenticated).
+- **Evidência:** git fetch origin contexto (0d83de4..e0d1993) + git show origin/contexto:docs/contexto/supabase/functions.md | grep occasion_favorite → duas linhas, coluna de permissão = 'authenticated' para list_my_occasion_favorites e set_my_occasion_favorite; site-supabase/supabase/migrations/20260927103000_harden_occasion_favorites_rpc_acl.sql:6-10 (revoke all on function ... from public, anon, authenticated, service_role, site_api; grant execute ... to authenticated) — lido agora, bate linha a linha.
+
+### NV-252 — Plano 24/09, Etapa 39: confirmar no painel do @vercel/analytics que os eventos de instrumentação do funil estão chegando
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável — painel de analytics da Vercel, sem MCP de leitura nesta sessão
+- **Quem destrava:** DONO
+- **O que falta:** Só é visível no painel Vercel Analytics do projeto (Dashboard → Analytics). A instrumentação existe no código (chamadas de evento em src/lib/analytics.ts, src/lib/clientObservability.ts, src/App.tsx), mas nenhuma ferramenta desta sessão lê o painel. Precisa: DONO (ou ENG com acesso ao painel Vercel) abrir Analytics do projeto promo-brindes-v1 e confirmar que os eventos configurados estão realmente chegando.
+- **Evidência:** grep '@vercel/analytics' → src/App.tsx, src/lib/analytics.ts, src/lib/clientObservability.ts (e seus .test.ts) confirmam a instrumentação no código; nenhum MCP desta sessão acessa o painel de Analytics da Vercel.
+
+### NV-253 — 430 testes Vitest aprovados, smoke nos dois domínios e release 36758683827 aprovado (linha-base pré-plano de 100 etapas)
+- **Estado:** IMPLEMENTADO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** não (verificação de evento histórico de 2026-09-30; código/estado remoto consultado hoje via MCP)
+- **Quem destrava:** —
+- **O que falta:** Nada. A única lacuna que o outro agente deixou aberta ('não recontei a contagem exata de 430 testes Vitest') foi fechada hoje: baixei o log do job 'validate' do mesmo run (job_id 110035352001) e ele imprime literalmente duas vezes 'Tests 430 passed (430)' (um para cada domínio/projeto Vitest da suíte, consistente com 'smoke nos dois domínios'). Também confirmei que o único check não-obrigatório no mesmo SHA, 'SonarCloud Code Analysis', está com conclusion=failure (Quality Gate: 3.8% de duplicação > limite de 3%) — mas esse check NÃO está na lista de contexts da branch protection (só validate/cross-browser/Migrations and pgTAP/Build structural Graphify map), então não invalida 'release aprovado'.
+- **Evidência:** github_get_job_logs(job_id=110035352001, grep='Tests') → duas linhas '430 passed (430)'. github_get_workflow_run(run_id=36758683827): status=completed, conclusion=success, head_sha=cfb33e4d.... github_list_check_runs(ref=cfb33e4d...): validate/cross-browser/Migrations and pgTAP/Build structural Graphify map/Authorize production release from main/Build and deploy to Vercel production = success; SonarCloud Code Analysis = failure (não obrigatório). docs/PLANO_FECHAMENTO_100_ETAPAS_20261001.md:9,11.
+
+### NV-254 — Etapas 006/007/008 do plano de 100: secret scanning, push protection, ruleset, allowed_actions, revisores no GitHub remoto
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada. Reconferi hoje via GitHub MCP (leitura) todos os pontos citados e todos batem exatamente: github_get_repo.security_and_analysis.secret_scanning.status=enabled e secret_scanning_push_protection.status=enabled; github_get_actions_permissions → enabled=true, allowed_actions=all, sha_pinning_required=true; github_list_rulesets=[] (vazio, confirma que a proteção é só via branch protection clássica); github_get_branch_protection(main) → required_status_checks.contexts=[Build structural Graphify map, Migrations and pgTAP, validate, cross-browser], strict=true, enforce_admins.enabled=true; required_pull_request_reviews.required_approving_review_count=0, require_code_owner_reviews=false. .github/CODEOWNERS tem exatamente '* @adm01-debug' com comentário dizendo que o review é solicitado automaticamente mas o merge não exige aprovação — confirma a leitura do outro agente.
+- **Evidência:** github_get_repo(adm01-debug/Promo_Brindes_V1).security_and_analysis; github_get_actions_permissions; github_list_rulesets=[]; github_get_branch_protection(main).required_status_checks.contexts e required_pull_request_reviews; .github/CODEOWNERS:1-3 (lido localmente).
+
+### NV-255 — Etapas 031/033/037/038: presença de COMMERCIAL_TEAM_WEBHOOK_URL, RESEND_API_KEY e WHATSAPP_* na Vercel de produção
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Continua impossível a partir deste ambiente: não há MCP da Vercel disponível (só GitHub e Supabase de catálogo/clientes), e os nomes das variáveis só existem documentados em .env.example (linhas 62, 66-69, 79, 82, 93) com placeholders — não há forma de ler o valor/presença real em Vercel → Settings → Environment Variables (Production) a partir daqui. Quem destrava: o DONO precisa abrir o painel da Vercel e confirmar se as chaves estão de fato preenchidas em Production (ou um agente com MCP da Vercel, que este ambiente não tem).
+- **Evidência:** .env.example:62 (RESEND_API_KEY), :66-69,79,82 (WHATSAPP_*), :93 (COMMERCIAL_TEAM_WEBHOOK_URL) — só nomes/placeholders no repo. Nenhuma ferramenta MCP de Vercel disponível nesta sessão (apenas GITHUB - MCP - FOREVER e Supabase de catálogo/clientes).
+
+### NV-256 — Etapa 021/092: igualdade entre schema remoto e migrations do repo, e ledger aplicado (banco isolado)
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** não (mesmo estado do snapshot contexto de hoje; corrijo apenas a contagem relatada pelo outro agente)
+- **Quem destrava:** ENG
+- **O que falta:** A conclusão de fundo do outro agente está certa, mas a contagem que ele deu está errada e o texto ficou truncado ('só a metadata do ledger ('). Reconferi com números exatos: docs/contexto/supabase/migrations.md (origin/contexto) tem 77 linhas de dados (não 76), e site-supabase/supabase/migrations/ tem 77 arquivos locais — um diff dos 77 números de versão de ambos os lados não mostra NENHUMA diferença de conjunto (todas as 77 versões existem nos dois lados). A única anomalia real é de conteúdo, não de contagem: a linha do ledger para 20261106150448 vem com nome vazio e 0 statements ('| 20261106150448 | [](migrations/20261106150448.sql) | 0 |'), enquanto o arquivo local 20261106150448_add_commercial_team_quote_alert.sql tem 198 linhas e redefine site_private.enqueue_quote_confirmations para enfileirar o alerta 'commercial_team'. Confirmei que o efeito já está em produção: docs/contexto/supabase/functions.md linha 98 descreve a função viva como 'Enefileira confirmacoes do cliente (customer) e o alerta comercial (commercial_team)' — ou seja, o conteúdo da migration 20261106150448 está aplicado, só a entrada de metadata desse um ledger (nome/contagem de statements) está quebrada, o que é um bug de geração do ledger, não uma migration pendente de aplicar. Falta: nada bloqueante em produção; só caberia um ajuste cosmético na geração do ledger/metadata para essa versão (e, por cautela, confirmar isso com npm run db:site:dry-run ou o runbook de reconciliação antes do próximo release, já que release.yml exige ledger remoto idêntico às migrations do repo).
+- **Evidência:** git show origin/contexto:docs/contexto/supabase/migrations.md → 77 linhas de dados (grep -E '^\| [0-9]{14}' | wc -l = 77); ls site-supabase/supabase/migrations | wc -l = 77; diff de versões extraídas de ambos os lados = vazio (nenhuma divergência de conjunto). Linha da anomalia: '| 20261106150448 | [](migrations/20261106150448.sql) | 0 |'. site-supabase/supabase/migrations/20261106150448_add_commercial_team_quote_alert.sql:1-40 (cria o alerta commercial_team). git show origin/contexto:docs/contexto/supabase/functions.md:98 (descrição da função viva menciona commercial_team).
+
+### NV-257 — Etapa 067/069: recepção real de eventos no Vercel Analytics e Speed Insights
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** A integração de código está pronta e confirmada hoje: src/App.tsx:2-3 monta <Analytics/> e <SpeedInsights/>; src/lib/analytics.ts e src/lib/clientObservability.ts chamam track() de @vercel/analytics; package.json:115-116 fixa @vercel/analytics@^2.0.1 e @vercel/speed-insights@^2.1.0. O que falta é exatamente o que o item diz: confirmar no painel da Vercel (Analytics/Speed Insights do projeto juca1/promo-brindes-v1) que eventos reais estão chegando — isso não é legível por este ambiente (sem MCP de Vercel). Quem destrava: DONO, abrindo o dashboard da Vercel.
+- **Evidência:** src/App.tsx:2-3; src/lib/analytics.ts:1-2; src/lib/clientObservability.ts:1; package.json:115-116. Nenhum MCP de Vercel disponível nesta sessão.
+
+### NV-258 — Confirmar que HEAD local a9dab6d (#214, só docs) não difere em código de 40f6420
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada. Reexecutei hoje: `git log --oneline 40f6420..a9dab6d` → só a9dab6d (PR #214); `git diff --stat 40f6420..a9dab6d` → 10 arquivos, todos sob docs/ (963 inserções, 0 em código). Confere exatamente com o relatado. Nota lateral (não afeta este item): o HEAD atual do repo local é 971d8d1, um commit a mais que 3a436b1 citado no brief, mas `git diff --stat 3a436b1..HEAD` mostra que esse commit extra também é só docs/ (arquivos de auditoria), então não altera nenhuma conclusão de código deste lote.
+- **Evidência:** git log --oneline 40f6420..a9dab6d → 1 commit (a9dab6d). git diff --stat 40f6420..a9dab6d → 10 arquivos, todos em docs/ (963 inserções, 0 em src/api/shared/site-supabase/scripts). git log --oneline 3a436b1..HEAD → 971d8d1 (docs, reverificação 29/11); git diff --stat 3a436b1..HEAD → só docs/.
+
+### NV-259 — GR39 — Filtro por comunidade e busca no graph.html/GRAPH_TREE.html
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** O HTML não é gerado por código deste repo — é produzido pelo pacote Python fixado graphifyy[sql]==0.9.105 (requirements-graphify.txt, instalado por .github/workflows/graphify.yml:43 e pelo hook de sessão), então li o próprio pacote instalado (acesso local, não remoto): /usr/local/lib/python3.13/site-packages/graphify/exporters/html.py implementa, de fato, busca por texto (searchInput, linhas ~372-399: filtra RAW_NODES por label.toLowerCase().includes(q)) e filtro por comunidade (clique em .legend-item filtra por n.community === c.cid, linha ~446). A lógica existe e é sã pelo código-fonte, mas eu não abri o HTML gerado num navegador real — não há teste automatizado de acessibilidade/usabilidade desse filtro/busca no repo nem no pacote. Falta: abrir graphify-out/graph.html num navegador (ou escrever um teste de UI) e homologar filtro+busca+acessibilidade de fato — item de homologação visual, não de leitura de código.
+- **Evidência:** requirements-graphify.txt (graphifyy[sql]==0.9.105, pin igual ao instalado); /usr/local/lib/python3.13/site-packages/graphify/exporters/html.py:48-53 (#search, #search-results), :372-399 (listener de busca), :446 (filtro por community). docs/MATRIZ_REVISAO_ATUAL_20260911.csv:190 (GR39).
+
+### NV-260 — GR45 — Escape de texto hostil na visualização HTML do Graphify
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Mesma fonte (pacote graphifyy==0.9.105 pinado, lido localmente, não é código deste repo): graphify/exporters/html.py importa sanitize_label de graphify/security.py e usa html.escape() explicitamente em título/cabeçalho (:692-693,709,725); labels de nó são inseridas via textContent (não innerHTML) justamente para não serem interpretadas como HTML — há um comentário no próprio código (:290-296) descrevendo um bug histórico corrigido (#1838, injeção de onclick via id com aspas). Isso é evidência real de defesa contra conteúdo hostil, mas segue sem uma matriz de fixtures completa (label com <script>, comentário com instrução, symlink) rodada contra o HTML nativo — os testes do repo (tests/graphify-tools.node.mjs) cobrem symlink no CLI e path traversal no staging, não o HTML em si. Falta: fixtures de hostilidade apontadas especificamente ao HTML gerado (label/comentário/symlink) — ENG pode escrever isso sem depender de nada remoto.
+- **Evidência:** /usr/local/lib/python3.13/site-packages/graphify/security.py:1-10 (import html, sanitize); graphify/exporters/html.py:11 (import sanitize_label), :290-296 (comentário sobre XSS #1838 corrigido), :692-725 (_html.escape em título/cabeçalho). tests/graphify-tools.node.mjs (symlink no CLI, path traversal no staging — não cobre HTML). docs/MATRIZ_REVISAO_ATUAL_20260911.csv:196 (GR45).
+
+### NV-261 — Estado remoto GitHub: obrigatoriedade do check 'Build structural Graphify map' na branch protection e retenção real dos artefatos
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada essencial. Reconferi hoje via MCP: github_get_branch_protection(main).required_status_checks.contexts inclui 'Build structural Graphify map' entre os 4 obrigatórios, com strict=true e enforce_admins.enabled=true. .github/workflows/graphify.yml:80 define retention-days: 14 no step de upload do artefato 'graphify-structural-map-${{ github.sha }}'. Confirmei adicionalmente, lendo o check run real do release 36758683827 (check_run_id 110035354279, run 36758684284), que o job 'Build structural Graphify map' nesse SHA está completed/success — ou seja, o check não só está marcado como obrigatório na configuração, como de fato rodou e passou nesse release. Segue valendo que não há tool de leitura do MCP para confirmar o teto de retenção do repositório/organização (não é um dado exposto por get_repo/get_actions_permissions); isso é mesmo um detalhe secundário, o requisito central está 100% confirmado.
+- **Evidência:** github_get_branch_protection(main).required_status_checks.contexts (inclui 'Build structural Graphify map', strict=true). .github/workflows/graphify.yml:77-80 (retention-days: 14). github_list_check_runs(ref=cfb33e4d...) → check_run id 110035354279 'Build structural Graphify map' status=completed conclusion=success (run 36758684284).
+
+### NV-262 — GR12 — Comportamento sem rede da extração estrutural do Graphify
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada. Reli hoje scripts/graphify.mjs: linha 101-102 recusa rodar se .graphify.project.json tiver mode !== 'code-only'; linha ~503 fixa safety.usesNetwork:false e usesAiProvider:false; linhas ~567 e ~582 chamam sempre `graphifyCommand() ['extract', ..., '--code-only', ...]`. Ampliei a busca negativa para os 4 scripts do Graphify (graphify.mjs, graphify-local.mjs, graphify-quality.mjs, graphify-local.unit.mjs): grep por fetch(/axios/http.request/https.request/ANTHROPIC_API_KEY/OPENAI_API_KEY = 0 ocorrências em todos. .github/workflows/graphify.yml não referencia nenhum `secrets.*`. A garantia é estrutural (o código recusa rodar fora de code-only e não existe nenhum caminho de código que chame rede), então dispensa mesmo um teste dinâmico com rede cortada.
+- **Evidência:** scripts/graphify.mjs:101-102 (guard mode==='code-only'), linha com usesNetwork:false/usesAiProvider:false no project-meta.json, chamadas 'extract ... --code-only' (2x). grep -niE 'fetch\(|axios|http\.request|https\.request|ANTHROPIC_API_KEY|OPENAI_API_KEY' scripts/graphify.mjs scripts/graphify-local.mjs scripts/graphify-quality.mjs scripts/graphify-local.unit.mjs = 0 ocorrências. .github/workflows/graphify.yml sem `secrets.`.
+
+### NV-263 — Confirmar que o último commit de código do Graphify antes de a9dab6d é 6d13174 (#198), validando evidências citadas para 40f6420
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Nada. Reexecutei `git log --oneline a9dab6d -- '*graphify*' '*graph*'`: primeira linha a9dab6d (só docs, confirmado em NV-258), segunda 6d13174 '#198' — exatamente o citado. Como a9dab6d não toca código (NV-258), as evidências de código levantadas sobre 40f6420 continuam válidas identicamente em a9dab6d/HEAD atual (971d8d1) para tudo relacionado a Graphify.
+- **Evidência:** git log --oneline a9dab6d -- '*graphify*' '*graph*' → a9dab6d, 6d13174 (#198), ab6ea69 (#197), dbc6479 (#196), b06b1e5 (#194)…
+
+### NV-264 — Etapas 19, 31, 32 e 38 do plano de melhorias (prazo/responsabilidade comercial; acessibilidade com usuários reais; teste com compradores reais; ensaio de backup/restauração)
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Lido o conteúdo completo das 4 etapas em docs/PLANO_MELHORIAS_CORRECOES_50_ETAPAS_20260923.md e confirmado que a afirmação do item está correta, item por item: Etapa 19 (linha 254) pede aprovação de negócio para estados/prazo de atendimento publicado — decisão do DONO/Operação, não código. Etapa 31 (linha 368) exige auditoria manual de acessibilidade por Design/QA com pessoas reais (leitor de tela, zoom, teclado) — PESSOAS. Etapa 32 (linha 377) exige rodada formativa com 5-8 compradores reais, incluindo dispositivos físicos iOS/Android — PESSOAS, com custo/recrutamento que passa pelo DONO. Etapa 38 (linha 433) exige restaurar backup real em ambiente descartável autorizado, nunca sobre produção, com RPO/RTO definidos por responsável — depende de acesso de infraestrutura ao Supabase isolado que este ambiente não tem (sem MCP do projeto xlzmclcjdncjfdrjxclt) e de autorização do DONO para criar o ambiente descartável. Nenhuma das 4 é fechável por leitura/escrita de código.
+- **Evidência:** docs/PLANO_MELHORIAS_CORRECOES_50_ETAPAS_20260923.md:254-262 (Etapa 19), :368-375 (Etapa 31), :377-385 (Etapa 32), :433-441 (Etapa 38).
+
+### NV-265 — Vercel Analytics recebe os eventos de funil e existe painel (Etapa 34 do plano de 50)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Abrir o painel da Vercel (projeto juca1/promo-brindes-v1) em Analytics → Custom Events e confirmar que os nomes definidos em src/lib/analytics.ts (FunnelEventMap) chegam de fato, e tirar baseline de CWV p75 no Speed Insights. Sem MCP/token de management da Vercel nesta sessão (nenhuma ferramenta Vercel disponível).
+- **Evidência:** Sem ferramenta MCP Vercel disponível nesta sessão (só GitHub/Supabase/Whaticket). docs/audits/planejado-x-implementado-20261120/13-varreduras-codigo-29-11.md:220 (rodada de ontem, 29/11) registra a mesma lacuna: 'Homologar a recepção dos eventos novos no painel da Vercel Analytics ... Isso é estado remoto, NÃO VERIFICADO (sem acesso à Vercel)'.
+
+### NV-266 — VITE_SITE_PREVIEW_PROJECT_REF configurado na Vercel (Etapa 37 do plano de 50)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Ler Settings → Environment Variables do projeto juca1/promo-brindes-v1 na Vercel (ambiente Preview) e confirmar VITE_SITE_PREVIEW_PROJECT_REF. Confirmado hoje que NÃO está espelhada no GitHub (único lugar acessível nesta sessão).
+- **Evidência:** .env.example:31 só documenta a variável (comentada, exemplo). github_list_actions_variables (adm01-debug/Promo_Brindes_V1) retorna só VERCEL_PROJECT_ID, VERCEL_SCOPE, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL — sem VITE_SITE_PREVIEW_PROJECT_REF. github_list_environment_variables(environment_name=Production) retorna total_count:0. Sem acesso à Vercel management API/MCP nesta sessão.
+
+### NV-267 — COMMERCIAL_TEAM_WEBHOOK_URL configurada em produção (Etapa 18 do plano de 50)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Ler Settings → Environment Variables (Production) do projeto na Vercel e confirmar COMMERCIAL_TEAM_WEBHOOK_URL/_TOKEN. Confirmado hoje que não está no GitHub (repo secrets/vars nem nos 3 Environments do GitHub, que estão vazios e não referenciados por nenhum job).
+- **Evidência:** .env.example:93 documenta a variável só como placeholder. github_list_actions_secrets e github_list_actions_variables (adm01-debug/Promo_Brindes_V1) não a listam. github_list_environment_variables(Production)=total_count:0. grep -rn 'environment:' .github/workflows não encontra nenhum job usando os 3 GitHub Environments. Vercel management inacessível nesta sessão.
+
+### NV-268 — Execução real da consulta de inventário contra o banco remoto (Etapa 36 do plano de 50)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — git log a9dab6d..HEAD -- .github/workflows/inventario-estado-semanal.yml não retorna nenhum commit
+- **Quem destrava:** ENG
+- **O que falta:** Nada quanto à pergunta original. Confirmado hoje: github_list_runs_for_workflow('inventario-estado-semanal.yml') ainda retorna total_count:1 (só o run 42600808513 de 09/11/2026, schedule, success) — não há execução nova em 16/11, 23/11 nem 30/11 (quarta semana sem disparo). O achado novo do outro agente sobre o cron parado se confirma e permanece aberto.
+- **Evidência:** github_list_runs_for_workflow(owner=adm01-debug, repo=Promo_Brindes_V1, workflow_id='inventario-estado-semanal.yml', per_page=50) → total_count:1, único run id 42600808513, event=schedule, created_at=2026-11-09T10:25:47Z, conclusion=success. .github/workflows/inventario-estado-semanal.yml:22 'cron: 23 10 * * 1' (segunda-feira); scripts/inventario/gerar-banco.mjs:8-14,42 confirma leitura real via Management API do projeto xlzmclcjdncjfdrjxclt. Tentei refutar buscando runs de 16/11, 23/11 e 30/11 — nenhum existe.
+
+### NV-269 — Confirmar que a suíte de testes roda de verdade (não só existência dos arquivos)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim: 71d41c6 (#241, 'CI mais barata e rapida') tocou .github/workflows/quality.yml desde a9dab6d, mas o job 'validate' continua chamando npm run check
+- **Quem destrava:** —
+- **O que falta:** Nada. Confirmado hoje: run 46167981500 no head_sha 3a436b1 (HEAD citado no brief), event=push, branch=main, conclusion=success, criado em 2026-11-28T16:58:40Z. package.json:29 'check' encadeia lint, typecheck, 'npm run test' (vitest run, package.json:24) e 'npm run test:inventario' (node --test tests/inventario-estado.node.mjs, package.json:93), entre dezenas de outros checks, antes do build e do e2e — é execução real, não leitura de arquivo.
+- **Evidência:** github_list_runs_for_workflow('quality.yml') filtrado por head_sha 3a436b1: run_number 1154, id 46167981500, event=push, status=completed, conclusion=success. package.json:29 (script 'check') e :24 ('test': 'vitest run'), :93 ('test:inventario'). .github/workflows/quality.yml:88-90 roda 'npm run check' no job validate.
+
+### NV-270 — Matriz de cobertura UX (rotas/componentes × 28 achados) do item 01 do plano de 100 etapas de UX
+- **Estado:** PARCIAL (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** não — docs/PLANO_UX_100_ETAPAS_20260909.md não foi tocado desde a9dab6d (git log vazio)
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** A matriz relacionando CADA ROTA/componente compartilhado/estado ('navegação direta, retorno, vazio, erro, anônimo e autenticado') às evidências da auditoria, com observação real/simulação/hipótese por célula, continua inexistente como artefato — isso sustenta a parte 'NÃO INICIADO' do outro agente. Mas a metade do critério de aceite referente aos achados já existe: docs/PLANO_UX_100_ETAPAS_20260909.md:706-737 ('Rastreabilidade dos 28 achados da auditoria') já dá destino no backlog (etapas do próprio plano) a cada um dos 28 achados UX-01..UX-28, e docs/RELATORIO_EXPERIENCIA_MARKETING_GEN_Z_20260909.md:424-453 já prioriza (P1/P2/P3) e descreve cada achado. Falta: (1) a dimensão 'rota' (os 15 tipos citados em RELATORIO...:30 nunca são listados nem ligados a achados/backlog em lugar nenhum do repo — git grep confirma zero ocorrência de uma tabela desse tipo); (2) marcar explicitamente observação real/simulação/hipótese por achado ou por rota (a classificação Observado/Simulado/Código/Percepção existe só como definição narrativa em RELATORIO...:24, não aplicada em tabela). Por isso o estado correto é PARCIAL (achados→backlog prontos; rotas→backlog e a rotulagem real/simulação/hipótese ainda faltam), não NÃO INICIADO.
+- **Evidência:** docs/PLANO_UX_100_ETAPAS_20260909.md:39-43 (item 01, critério de aceite) e :706-737 (tabela achado→etapas, já existente). docs/RELATORIO_EXPERIENCIA_MARKETING_GEN_Z_20260909.md:30 (menção aos '15 tipos de rota', nunca listados em tabela), :24 (definição de Observado/Simulado/Código/Percepção) e :424-453 (tabela de achados com prioridade). Termos tentados para refutar a ausência: 'matriz de cobertura', 'cobertura de rotas', 'mapa de rotas', 'backlog UX', 'coverage matrix', '15 tipos de rota', 'tipo de rota', 'componente compartilhado', 'estado importante' (grep -i em docs/ e src/) — nenhum produz uma tabela rota×componente×evidência; a única estrutura tabular de 'destino no backlog' encontrada é a de achados, não a de rotas.
+
+### NV-271 — Flags VITE_*_ENABLED configuradas em produção na Vercel (plano de UX)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Ler Settings → Environment Variables (Production) do projeto na Vercel para VITE_CUSTOMER_ADJUSTMENTS_ENABLED, VITE_QUOTE_DECISION_GROUPS_ENABLED, VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED (e outras *_ENABLED de .env.example).
+- **Evidência:** .env.example:33,35,38 lista as flags com default 'false'. github_list_actions_variables e github_list_environment_variables(Production) do GitHub não as contêm — só existem (se configuradas) na Vercel, inacessível nesta sessão.
+
+### NV-272 — Provedores e webhook de e-mail/WhatsApp realmente entregando (etapas 68-70 do plano de UX)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Enviar e verificar e-mail/WhatsApp de teste autorizado de ponta a ponta (Resend e WhatsApp Cloud API) e confirmar aceitação/entrega nos painéis dos provedores; confirmar RESEND_API_KEY e variáveis WHATSAPP_* ativas em produção na Vercel.
+- **Evidência:** docs/PLANO_UX_100_ETAPAS_20260909.md:465-482 (etapas 68 'Comprovar e completar a cópia por e-mail', 69 'Disponibilizar WhatsApp como canal opcional', 70 'Fechar a passagem para o atendimento humano'); critérios de aceite exigem evidência de aceitação pelo provedor e teste operacional real, que dependem do painel Resend/WhatsApp Cloud API e das env vars de produção na Vercel — nenhum dos dois acessível nesta sessão (sem MCP Vercel; RESEND_API_KEY existe como secret do GitHub mas github_list_actions_secrets não expõe valor nem comprova uso em produção).
+
+### NV-273 — Etapas do plano de workflows que dependiam de estado remoto (VERCEL_TOKEN, SHA de produção, Actions/segurança, Environments, branch protection/rulesets, Node da Vercel)
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável via git para as configurações remotas (Actions permissions, security_and_analysis, environments, branch protection e rulesets não são versionadas no repo); nada no histórico de código entre a9dab6d e HEAD altera esses ajustes
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado hoje item por item, reproduzindo as mesmas chamadas: etapa 31 (allowed_actions:all, sha_pinning_required:true) IMPLEMENTADO; etapas 33/34 (secret_scanning, secret_scanning_push_protection, dependabot_security_updates todos 'enabled') IMPLEMENTADAS; etapa 39 (environments copilot/Preview/Production com deployment_branch_policy:null) NÃO INICIADO; etapa 74 (required_pull_request_reviews presente, enforce_admins:true) IMPLEMENTADO; etapa 75 (required_linear_history:false e allow_squash_merge=allow_merge_commit=allow_rebase_merge=true, não é squash-only) NÃO INICIADO; etapa 76 (delete_branch_on_merge:true) IMPLEMENTADO; etapa 77 (allow_update_branch:true) IMPLEMENTADO; etapa 78 (rulesets=[]) NÃO INICIADO. Para a etapa 9, confirmei que o deployment mais recente do Production é sha 66ed450 em 2026-11-21T20:41:11Z, e que o deployment anterior a esse é de 2026-09-28T11:29:35Z — ou seja, há de fato um buraco de ~54 dias (quase 2 meses) sem nenhum deployment registrado antes do de 21/11, e git log --oneline 66ed450..3a436b1 dá exatamente 37 linhas. Etapas 1 (validade do VERCEL_TOKEN) e 64 (Node version na Vercel) seguem bloqueadas por falta de acesso à Vercel API, como o próprio agente afirmou.
+- **Evidência:** github_get_actions_permissions → {enabled:true,allowed_actions:'all',sha_pinning_required:true}. github_get_repo.security_and_analysis → secret_scanning/secret_scanning_push_protection/dependabot_security_updates = enabled. github_list_environments → 3 ambientes (copilot, Preview, Production), todos deployment_branch_policy:null. github_get_branch_protection(main) → required_pull_request_reviews presente, enforce_admins.enabled:true, required_linear_history.enabled:false, allow_force_pushes/allow_deletions:false, delete_branch_on_merge e allow_update_branch:true (do github_get_repo). github_list_rulesets → []. github_list_deployments(environment=Production, per_page=30): entrada mais recente sha=66ed450835b, created_at=2026-11-21T20:41:11Z; entrada seguinte sha=a7f843e823, created_at=2026-09-28T11:29:35Z (gap de 54 dias). git log --oneline 66ed450..3a436b1 | wc -l = 37.
+
+### NV-274 — Confirmar que o diff entre a9dab6d (checkout local da rodada anterior) e 40f6420 (base citada no plano de workflows) é só documentação
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — é uma verificação sobre o próprio histórico git, que não muda
+- **Quem destrava:** —
+- **O que falta:** Nada — confirmado de novo de forma independente.
+- **Evidência:** git merge-base --is-ancestor 40f6420 a9dab6d → confirma ancestralidade. git diff --stat a9dab6d 40f6420 → exatamente 10 arquivos, todos sob docs/ (AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md + 9 arquivos em docs/audits/planejado-x-implementado-20261120/), '10 files changed, 963 deletions(-)', 0 inserções.
+
+### NV-275 — catalog-contract.yml:50 usa '| tee' sem confirmar se o passo tem pipefail
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — git log a9dab6d..HEAD -- .github/workflows/catalog-contract.yml não retorna nenhum commit
+- **Quem destrava:** —
+- **O que falta:** Nada — o passo tem pipefail, então uma falha em check-catalog-public-contract.mjs não é mascarada pelo tee. Pequena correção de citação: o 'continue-on-error: true' está na linha 44 do arquivo lido agora, não na 41 citada pelo outro agente (deslocamento de 3 linhas, sem efeito na conclusão).
+- **Evidência:** .github/workflows/catalog-contract.yml:42-50: step 'Verify the live read-only contract' (linha 42), 'continue-on-error: true' na linha 44, 'run: |' na linha 48, 'set -euo pipefail' na linha 49, 'node scripts/check-catalog-public-contract.mjs 2>&1 | tee catalog-contract.log' na linha 50. Com pipefail ativo o exit code do node se propaga; o job só não falha por causa do continue-on-error (comportamento deliberado, separado da dúvida sobre pipefail).
+
+### NV-276 — Efetividade do paths-ignore do CodeQL (alertas em docs/ deixarem de abrir) — Etapa 29 do plano de workflows
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — git log a9dab6d..HEAD -- .github/workflows/codeql.yml não retorna nenhum commit; o fix c0f2aeb é anterior a a9dab6d e a 20/11
+- **Quem destrava:** ENG
+- **O que falta:** Confirmado: dispensar (dismiss) o alerta residual #1 (docs/audits/closure-review-20260912/notifications.mjs:54), que o GitHub não fecha retroativamente só porque paths-ignore excluiu o caminho. github_list_code_scanning_alerts(state=open) retorna hoje exatamente 1 alerta aberto no repositório inteiro (number:1), created_at=updated_at='2026-09-21T04:39:23Z' (nunca atualizado, isto é, nenhuma nova detecção depois do fix). Tentei refutar olhando a listagem completa (state=all, ~17-34 alertas históricos): só 2 ocorrências de "state":"open" no payload inteiro, ambas referentes ao mesmo alerta #1 (campo state de nível superior + most_recent_instance.state) — não há outro alerta aberto escondido.
+- **Evidência:** github_list_code_scanning_alerts(state=open) → [{number:1, rule:js/incomplete-url-substring-sanitization, location docs/audits/closure-review-20260912/notifications.mjs:54, created_at=updated_at=2026-09-21T04:39:23Z, state=open}]. github_list_code_scanning_alerts(state=all) → grep '"state":"open"' = 2 ocorrências (mesmo alerta, campo duplicado), grep '"state":"closed"' = 0 (os demais estão como 'fixed'/'dismissed', não contados aqui). .github/workflows/codeql.yml:50-53 'paths-ignore: docs/** / **/*.md / graphify-out/**' sem aspas, sintaxe correta. git log --oneline -1 c0f2aeb → fix(seg) de 16/11/2026, e git merge-base --is-ancestor c0f2aeb a9dab6d confirma que é anterior à base de 20/11.
+
+### NV-277 — Etapa 83 (REVISAO_WORKFLOWS_100_20260928.md/WF83): labels ci/release/priority:high/ci-health/security/maintenance cadastradas no repositório GitHub
+- **Estado:** DIVERGÊNCIA (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável com certeza (labels do GitHub não são versionadas em git, API não expõe created_at); é o mesmo achado do doc de 28/09 (WF41/WF83), sem commit de código entre a9dab6d..HEAD que altere os templates/workflows citados.
+- **Quem destrava:** ENG
+- **O que falta:** Nada do lado de código — item resolvido hoje por leitura direta do GitHub (MCP leitura, antes classificado como 'estado remoto'). Falta só a ação operacional: cadastrar as labels 'ci', 'release', 'priority:high' e 'ci-health' no repo (Settings → Labels) para que .github/ISSUE_TEMPLATE/ci-broken.yml, release-blocked.yml e o workflow ci-health.yml de fato apliquem essas labels às issues que abrem (issue forms do GitHub ignoram silenciosamente labels inexistentes).
+- **Evidência:** github_list_labels (MCP 'GITHUB - MCP - FOREVER', leitura) no repo adm01-debug/Promo_Brindes_V1 retorna 15 labels: accessibility, bug, dependencies, documentation, duplicate, enhancement, github_actions, good first issue, help wanted, invalid, javascript, maintenance, question, security, wontfix. Ausentes: ci, release, priority:high, ci-health. .github/ISSUE_TEMPLATE/ci-broken.yml:3-5 usa [bug, ci]; release-blocked.yml:3-6 usa [bug, release, priority:high]; .github/workflows/ci-health.yml:105,113 usa 'ci-health' e [bug, ci-health, priority:high]; .github/workflows/secrets-rotation-reminder.yml:44 usa [security, maintenance] (esses dois já existem). docs/REVISAO_WORKFLOWS_100_20260928.md linha 93 (WF83) já apontava isso em 28/09.
+
+### NV-278 — REACT_BITS_MOTION_AUDIT: nome acessível/leitura por screen reader do <h2 id=featured-title> com GlitchText (risco de leitura 3x por ::before/::after)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (nenhum commit a9dab6d..HEAD toca src/components/GlitchText.tsx ou GlitchText.css)
+- **Quem destrava:** PESSOAS
+- **O que falta:** Inspecionar a árvore de acessibilidade/testar com leitor de tela real (VoiceOver+Safari, NVDA+Chrome/Firefox) no <h2 id=featured-title> em produção — não decidível por leitura de código, pois depende de como cada combinação navegador+AT expõe (ou não) o texto gerado por CSS content:attr().
+- **Evidência:** src/components/GlitchText.tsx:62-69: <span data-text={children}>{children}</span> — o texto real existe uma vez no DOM como nó de texto. src/components/GlitchText.css:10-21: .glitch-text::before/::after têm content: attr(data-text), sem aria-hidden (atributos aria não se aplicam a pseudo-elementos) e sem nenhuma outra mitigação. src/pages/HomePage.tsx:221: <h2 id="featured-title"><GlitchText>Tendências da vez.</GlitchText></h2>. O código não impede a leitura tripla SE o par navegador/AT expuser conteúdo gerado por CSS, mas isso não é testável sem o navegador real.
+
+### NV-279 — REACT_BITS_MOTION_AUDIT: duração percebida do Fold com GSAP em produção (estimativa de 1,04s/1,00s pelas props, sem medição no navegador)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificado se o componente do Fold mudou — fora do escopo deste item (duração real só se mede renderizando)
+- **Quem destrava:** ENG
+- **O que falta:** Medir com DevTools Performance/Lighthouse no navegador real contra a build de produção (tempo de animação percebido pode diferir da prop por easing, GPU, throttling). Não há execução de navegador disponível nesta sessão de auditoria somente leitura.
+- **Evidência:** Nenhuma nova evidência de código obtida — item depende exclusivamente de medição em navegador real, que esta sessão (somente leitura, sem Playwright/browser ligado) não executa.
+
+### NV-280 — REACT_BITS_MOTION_AUDIT: teste moderado com usuários reais das animações
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (é procedimento humano, não código; nada no repo indica que esse teste tenha ocorrido)
+- **Quem destrava:** PESSOAS
+- **O que falta:** Recrutar e conduzir sessões de teste moderado com usuários reais — procedimento humano fora do código, não verificável por leitura de repositório nem por nenhuma ferramenta MCP disponível.
+- **Evidência:** Busca em docs/ e tests/e2e/ por 'teste moderado', 'user testing', 'usability test' não retorna procedimento automatizado equivalente; a natureza da tarefa (sessão moderada com pessoas reais) é inerentemente não verificável por código ou API.
+
+### NV-281 — RELATORIO_EXPERIENCIA_MARKETING_GEN_Z: alturas de página medidas visualmente (home 13.361px mobile, catálogo 18.765px, agenda 22.570px, biblioteca 13.380px)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável sem renderizar; as páginas citadas receberam commits entre a9dab6d..HEAD (ex.: ca4937e capa social na agenda, 1435f51 plano de navegação em 200 etapas) que plausivelmente alteram a altura real, mas o valor em px só se obtém renderizando.
+- **Quem destrava:** ENG
+- **O que falta:** Renderizar cada página (Playwright com viewport mobile) e ler scrollHeight real — medição visual, não decidível por grep.
+- **Evidência:** git log --oneline a9dab6d..HEAD -- src/pages/HomePage.tsx src/pages/CommemorativeDatesPage.tsx mostra commits recentes tocando essas páginas (ca4937e, 1435f51, entre outros), mas nenhum deles registra altura em px; medição exige renderização real, indisponível nesta sessão somente leitura.
+
+### NV-282 — RELATORIO_EXPERIENCIA_MARKETING_GEN_Z: largura do calendário móvel (358 de 760px) e se a 'lista compacta' virou padrão no celular
+- **Estado:** NÃO INICIADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (git log --oneline a9dab6d..HEAD -- src/pages/CommemorativeDatesPage.tsx mostra só ca4937e, que soma 2 linhas de capa social, não relacionadas a view/layout; a lógica de view é idêntica à de a9dab6d)
+- **Quem destrava:** ENG
+- **O que falta:** Parte 'largura do calendário móvel 358/760px': só se confirma renderizando (Playwright/viewport mobile) — continua NÃO VERIFICADO. Parte 'lista compacta tornou-se padrão no mobile': resolvida por leitura de código — NÃO existe nenhuma visualização 'compacta' nem lógica responsiva por matchMedia/innerWidth em CommemorativeDatesPage.tsx; existe só um toggle genérico 'Lista'/'Calendário' (view='list' por padrão) que já era o padrão em a9dab6d e vale para qualquer tamanho de tela, não uma resposta à recomendação de UX de 09/09.
+- **Evidência:** src/pages/CommemorativeDatesPage.tsx:25,136-137: type CalendarView='list'|'calendar'; const view = params.get('visualizacao')==='calendario' ? 'calendar' : 'list' (padrão 'list', idêntico em a9dab6d:visto via git show a9dab6d:src/pages/CommemorativeDatesPage.tsx). Linha 317: botões 'Lista'/'Calendário', sem terceira opção 'compacta'. Busca negativa (regra 2 do brief) em src/pages/ e src/components/ pelos termos 'compact', 'compacta', 'viewMode', 'modoLista', 'list-view', 'toggleView': nenhum resultado.
+
+### NV-283 — RELATORIO_EXPERIENCIA_MARKETING_GEN_Z: estado de produção das flags VITE_*_ENABLED, RESEND_API_KEY, WHATSAPP_* e COMMERCIAL_TEAM_WEBHOOK_URL na Vercel
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável (estado da Vercel, não versionado em git)
+- **Quem destrava:** ENG
+- **O que falta:** Ler o painel/Management API da Vercel (projeto juca1/promo-brindes-v1, env Production) para confirmar se RESEND_API_KEY, WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_APP_SECRET, WHATSAPP_WEBHOOK_VERIFY_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL e as flags VITE_CUSTOMER_ADJUSTMENTS_ENABLED/VITE_QUOTE_DECISION_GROUPS_ENABLED/VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED estão de fato definidas e com que valor — nenhuma dessas ferramentas está acessível nesta sessão.
+- **Evidência:** .env.example:33,35,38,62,66-69,79,82,93 lista exatamente esses nomes como variáveis 'colar só na Vercel'. github_list_actions_secrets (MCP leitura) no repositório retorna apenas: E2E_PADRAO_EMAIL, E2E_PADRAO_PASSWORD, RESEND_API_KEY (criado 2026-11-11), SITE_SUPABASE_DB_URL, SUPABASE_ACCESS_TOKEN, VERCEL_TOKEN — ou seja, RESEND_API_KEY existe como Actions secret (uso em CI/e2e, não prova o valor na Vercel Production); WHATSAPP_*, COMMERCIAL_TEAM_WEBHOOK_URL e as flags VITE_*_ENABLED não aparecem nem como Actions secret nem como Environment secret dos Environments Production/Preview (github_list_environment_secrets retornou 0 para ambos).
+
+### NV-284 — RELATORIO_EXPERIENCIA_MARKETING_GEN_Z: incoerência de dados do produto 02469 (material PU × 'Cartão', cores)
+- **Estado:** DIVERGÊNCIA (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (dado de catálogo, não versionado em git; consultado agora e o mesmo texto contraditório ainda está lá)
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Nada para reler — resolvido hoje via SELECT de leitura na view pública do banco canônico (MCP 'SUPABASE - GESTÃO DE PRODUTOS', projeto doufsxqlfjyuvxuezpln, confirmado via get_project_url). Falta a correção de conteúdo: o campo estruturado materials ainda diz ["Cartão"] enquanto description e ai_description seguem descrevendo 'capa dura em poliuretano (PU)' para o mesmo SKU. Cores: colors=["PRETO"] com um único color_swatch PRETO, consistentes entre si — nenhuma incoerência de cor encontrada hoje.
+- **Evidência:** mcp SUPABASE - GESTÃO DE PRODUTOS (doufsxqlfjyuvxuezpln, confirmado via get_project_url) execute_sql: select sku,name,materials,colors,color_swatches,description,ai_description from v_site_products_public where sku='02469' → materials=["Cartão"], colors=["PRETO"], description='Agenda 2026 com capa dura em poliuretano (pu), marcador de páginas em cetim...', ai_description repete 'capa dura em poliuretano (PU)'.
+
+### NV-285 — RELATORIO_EXPERIENCIA_MARKETING_GEN_Z: renderização real do OG image no WhatsApp/LinkedIn (cache de cada plataforma)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável (depende de cache externo das plataformas, não de código do repo)
+- **Quem destrava:** PESSOAS
+- **O que falta:** Compartilhar links reais no WhatsApp/LinkedIn (ou usar Facebook Sharing Debugger / LinkedIn Post Inspector) e observar a prévia renderizada — depende do cache de cada plataforma, fora do repositório e de qualquer MCP disponível.
+- **Evidência:** Nenhuma evidência de código aplicável; a questão é inteiramente sobre cache/renderização de plataformas de terceiros, não sobre o código que gera as meta tags OG (esse já foi avaliado em itens separados da auditoria).
+
+### NV-286 — RELATORIO_EXPERIENCIA_MARKETING_GEN_Z: encurtamento editorial da home e repetição do discurso
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificado — é julgamento de conteúdo/copy, não uma condição checável por grep ou diff estrutural
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Julgamento editorial sobre repetição de discurso/tamanho de texto — decisão humana de conteúdo, não decidível por leitura de código.
+- **Evidência:** src/pages/HomePage.tsx contém o texto da home, mas julgar se está 'repetitivo' ou precisa de 'encurtamento editorial' é critério subjetivo de conteúdo, fora do que evidência de arquivo:linha pode resolver.
+
+### NV-287 — RELATORIO_SOAK_TEST_FILA_20260916: valores medidos (p50 129,7s, p95 243,3s, máx 1194s, 1000 enviados; rodada anterior 119,2s/223,2s/405s)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (nenhum commit a9dab6d..HEAD toca scripts/soak-test-notification-queue.mjs nem tests/soak-test-notification-queue.node.mjs)
+- **Quem destrava:** ENG
+- **O que falta:** Reexecutar scripts/soak-test-notification-queue.mjs contra o stack Supabase local (npm run db:site:reset + psql) para obter números novos — não há artefato versionado dos números antigos. Nesta sessão não há docker ativo ('failed to connect to the docker API... no such file or directory'), logo a reexecução empírica é impossível aqui.
+- **Evidência:** docker ps nesta sessão retorna 'failed to connect to the docker API at unix:///var/run/docker.sock ... no such file or directory', confirmando ausência de stack local. Achado relevante novo em NV-288: pela leitura da migration 20261106150448 (posterior ao relatório de 16/09), a pré-condição do próprio script provavelmente aborta hoje antes de medir nada, o que sugere que os números de 16/09 não são reprodutíveis como estão contra o trigger atual.
+
+### NV-288 — RELATORIO_SOAK_TEST_FILA_20260916: confirmação de que o script aborta na pré-condição (conclusão só por leitura de SQL/script, nunca executado)
+- **Estado:** DIVERGÊNCIA (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (nem a migration 20261106150448_add_commercial_team_quote_alert.sql nem scripts/soak-test-notification-queue.mjs foram tocados entre a9dab6d..HEAD; a migration já é anterior a 20/11)
+- **Quem destrava:** ENG
+- **O que falta:** Execução empírica continua impossível nesta sessão (sem docker/stack Supabase local). A leitura cruzada do SQL e do script hoje vai além do que o doc original fez e CONFIRMA a lógica do abort, com a causa exata.
+- **Evidência:** site_private.enqueue_quote_confirmations() (migration 20261106150448_add_commercial_team_quote_alert.sql:13-39) insere, para cada quote_request, uma linha channel='email'/audience='customer' E outra channel='email'/audience='commercial_team' (duas linhas distintas, sem conflito entre si pois a chave de unicidade inclui audience). scripts/soak-test-notification-queue.mjs:103-108 conta 'where channel='email'' sem filtrar por audience e exige seeded===JOB_COUNT; com a lógica atual isso dá 2×JOB_COUNT, logo o `if (seeded !== JOB_COUNT) throw` dispara sempre — confirma por análise lógica, sem execução, que a pré-condição aborta hoje. Ledger remoto confirma a migration aplicada no projeto isolado: git show origin/contexto:docs/contexto/supabase/migrations.md linha 72 lista 20261106150448 aplicada. Como essa migration (06/11) é posterior ao relatório original (16/09), os números históricos do soak test (NV-287) não refletem o trigger atual.
+
+### NV-289 — Cron */15 de /api/notifications ativo na Vercel de produção
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Confirmar no painel Vercel (Project > Cron Jobs, ou `vercel crons ls` autenticado) que o cron roda e não falha, ou ler last_ok_at/consecutive_failures em site_private.cron_heartbeats (name='notifications') via SQL no projeto isolado xlzmclcjdncjfdrjxclt. Nenhum dos dois é acessível por este agente: não há MCP Vercel disponível, e o snapshot origin/contexto só traz schema (estrutura de tabela), não linhas de dados.
+- **Evidência:** vercel.json:6 define { path: '/api/notifications', schedule: '*/15 * * * *' } — código pronto. origin/contexto:docs/contexto/supabase/tables/site_private/cron_heartbeats.md mostra a tabela de heartbeat com CHECK incluindo 'notifications', mas só estrutura, sem dados. origin/contexto:docs/contexto/supabase/cron-runs.md está vazio ('extensão pg_cron não instalada' — os crons reais são do Vercel, não pg_cron).
+
+### NV-290 — Versão de Node do projeto Vercel (22.x) e habilitação do Web Analytics
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Ler Project Settings > General > Node.js Version e Settings > Analytics no painel Vercel (ou CLI `vercel` autenticado). É configuração de projeto no dashboard, não no repositório — package.json engines não é o mesmo campo que o runtime de Functions escolhido no painel.
+- **Evidência:** package.json:7-9 define engines node>=24.15<25 (ambiente local/CI). src/App.tsx:2 importa Analytics de @vercel/analytics; src/lib/analytics.ts e clientObservability.ts chamam track(); PrivacyPage.tsx:17 descreve o uso do Vercel Web Analytics. Tudo isso é código pronto, mas não prova qual Node.js Version está selecionada no painel nem se o toggle de Web Analytics está ligado no projeto.
+
+### NV-291 — Branch protection/segundo revisor em main (T24-05)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** mcp__GITHUB_-_MCP_-_FOREVER__github_get_branch_protection(owner=adm01-debug, repo=Promo_Brindes_V1, branch=main) em 29/11/2026 confirma: required_pull_request_reviews.required_approving_review_count=0, require_code_owner_reviews=false; required_status_checks.strict=true contexts=['Build structural Graphify map','Migrations and pgTAP','validate','cross-browser']; required_conversation_resolution.enabled=true; enforce_admins.enabled=true; allow_force_pushes=false; allow_deletions=false. Não há segundo revisor obrigatório bloqueando merge, exatamente como AGENTS.md (Fluxo Git item 7 + nota CODEOWNERS) descreve. Conclusão do outro agente confere.
+
+### NV-292 — Ledger do banco isolado alinhado às migrations do repo (T24-20/48)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** `git show origin/contexto:docs/contexto/supabase/migrations.md` tem exatamente 77 linhas de tabela (`grep -c '^| 202'`), última `20261122110000_add_pii_read_audit`. `ls site-supabase/supabase/migrations | wc -l` no repo (HEAD atual 971d8d1, que já incorpora 3a436b1) também dá 77 arquivos, o último `20261122110000_add_pii_read_audit.sql`. Contagem e versão mais recente idênticas entre ledger remoto (snapshot branch contexto) e repo. Conclusão do outro agente confere.
+
+### NV-293 — Inventário de direitos/localização de acervo (T24-31) e cases reais (T24-33) — varredura agora incluindo public/
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Acervo fotográfico aprovado com rastreio de direitos por ativo, e pelo menos três cases reais verificáveis com autorização de uso de imagem de produção — é material que só o dono/time de conteúdo pode fornecer; nenhum agente pode inventar isso.
+- **Evidência:** Busca ampliada agora cobrindo public/ (antes só src/ e scripts/): `find public -type f` lista 52 arquivos — todos imagens (webp/png/svg), hero-preload.js, favicon.svg, robots.txt; nenhum inventário/planilha/JSON de direitos. Grep (case-insensitive) por 'inventário.*direito|acervo', 'direitos de uso', 'case real', 'fotografia de produção', 'licença de imagem' em todo o repo só bate em docs de auditoria (docs/REVISAO_*, docs/audits/*), nunca em src/ api/ public/ scripts/ site-supabase/ tests/ e2e/. `git log --oneline a9dab6d..HEAD -- public/` mostra só os commits ca4937e/eca586e (capas sociais geradas automaticamente, UX58), sem novo material de acervo/cases desde 20/11.
+
+### NV-294 — T24-32: PDFs/revistas publicadas em public/ — busca reexecutada nesta sessão
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Depende do dono/conteúdo fornecer um PDF/revista real para publicar; sem o material-fonte não há o que materializar em código.
+- **Evidência:** Reexecutado agora: `find public -iname '*.pdf'` → 0 resultados (saída vazia, exit 0). `find public -type f` (52 arquivos) confirma nenhum PDF em public/. `git log --oneline a9dab6d..HEAD -- public/` não trouxe nenhum PDF nos 46 commits desde 20/11 (só imagens de capa social).
+
+### NV-295 — 230 linhas de docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv não reverificadas linha a linha
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Uma passada item a item das 230 linhas do CSV comparando com o código atual, uma a uma — fora do escopo deste lote (12 itens remotos), que só cobriu os agregados que o próprio REVISAO_FECHAMENTO_PLANOS_20260912.md enumera (R01–R08, B01–B07, 12 ausentes, 14 módulos, Graphify, dependências externas, ordem 1–9).
+- **Evidência:** docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv existe com 230 linhas de requisito; não foi aberto linha a linha nesta sessão. É uma limitação de escopo herdada do próprio documento de origem, não um fato remoto novo a verificar.
+
+### NV-296 — Supabase Preview, env vars RESEND/WHATSAPP/OPERATIONS_ALERT na Vercel, ledger remoto de migrations e histórico de execução dos crons
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Supabase Preview (projeto isolado de preview) — exige painel Supabase. Variáveis RESEND_*/WHATSAPP_*/OPERATIONS_ALERT_* — exigem `vercel env ls` autenticado ou painel Vercel. Histórico de execução dos crons (Vercel) — exige painel Vercel > Cron Jobs > Logs. O sub-item 'ledger remoto de migrations' já foi confirmado nesta sessão (ver NV-292): 77 migrations no ledger == 77 no repo, a última 20261122110000.
+- **Evidência:** Nenhuma das três pendências restantes tem MCP ou leitura local disponível nesta sessão: não há MCP Vercel; o projeto Supabase isolado xlzmclcjdncjfdrjxclt não tem MCP (AGENTS.md confirma), só o snapshot de schema em origin/contexto, que não traz dados de execução de cron nem segredos de env var.
+
+### NV-297 — GR26: graph:update faz reconstrução atômica completa (não incremental)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** scripts/graphify.mjs:917 `case 'update': return build();` mapeia update direto para build(). build() (linha 545) sempre: fs.mkdtempSync em diretório temporário fora do repo (linha ~552), stageCorpusFiles, run 'extract'/'cluster-only'/'tree' para o grafo principal e para o de banco, monta graph.json novo, roda validateGraph/validateSeparatedCorpora e só então promoteCandidate() faz o rename atômico (staging dir + renameSync) para o destino final. Em nenhum ponto de build() há leitura do graph.json anterior para diff incremental — só promoteCandidate() cuida de arquivos sidecar de sessão ao trocar o diretório antigo pelo novo. Confirma reconstrução completa, não incremental, batendo com a premissa de docs/GOVERNANCA_FECHAMENTO.md (GR26). Conclusão do outro agente confere.
+
+### NV-298 — Impressão longa com imagens ausentes/paginação — antes só CSS inspecionado, sem execução
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** ENG
+- **O que falta:** Executar de fato e2e/smoke.spec.ts:1602-1632 ('impressão mantém a seleção legível e gera PDF paginado') — exige Playwright com browsers instalados (sem cache em ~/.cache/ms-playwright nesta sessão, download depende de rede liberada) mais build+preview do site. O teste também não cobre o cenário específico de 'imagem ausente' citado no documento (usa sempre product.primary_image_url válido, nunca uma URL quebrada) — falta esse caso novo.
+- **Evidência:** e2e/smoke.spec.ts:1602-1632 já NÃO é só CSS: emula mídia print, lê getComputedStyle (breakInside/gridTemplateColumns, linhas 1622-1627) e gera um PDF real via page.pdf() com 8 itens, conferindo pageObjects.length>=2 (paginação real, linha 1631) — contradiz a premissa de que só o CSS foi inspecionado. Teste introduzido no commit 909b1ef (22/09/2026), antes da baseline de 20/11. Não o executei agora (`npx playwright --version` respondeu 1.65.1, porém sem cache de browsers instalado) — não confirmei se passa no HEAD atual nem encontrei cobertura de imagem ausente.
+
+### NV-299 — Recepção/deduplicação efetiva de eventos no Vercel Analytics
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Olhar o painel Vercel Analytics (Project > Analytics) para confirmar que eventos custom (ex.: funil) chegam deduplicados no backend. Não há API/MCP local para isso.
+- **Evidência:** src/lib/analytics.ts e src/lib/clientObservability.ts chamam track() do @vercel/analytics; src/lib/analytics.test.ts mocka track() e testa só a chamada local (vi.mock), não a recepção/dedup no backend da Vercel — impossível confirmar sem o painel.
+
+### NV-300 — Estado remoto geral: migrations 20260911180000/190000 aplicadas, Auth redirects, env vars Vercel, domínio/HSTS, recepção de métricas
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Configuração remota do Supabase Auth (redirect URLs) — painel Supabase. Env vars VITE_*/RESEND/WHATSAPP na Vercel — painel/CLI Vercel. Domínio e HSTS efetivos — checar headers HTTP reais do domínio de produção. Recebimento de métricas — painel Vercel Analytics. O sub-item 'aplicação das migrations 20260911180000/190000 no projeto isolado' já está confirmado (ver NV-292).
+- **Evidência:** origin/contexto:docs/contexto/supabase/migrations.md lista '20260911180000 | expand_shared_selection_retention' e '20260911190000 | harden_retention_metadata' como aplicadas (presentes no ledger de 77 entradas). Os demais quatro sub-itens (Auth, env vars, domínio/HSTS, métricas) não têm MCP nem leitura local disponível nesta sessão.
+
+### NV-301 — Percorrer linha a linha a matriz CSV de 230 referências (MATRIZ_REVISAO_ATUAL_20260911.csv)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **O que falta:** Percorrer as 230 referências (231 linhas com header) de docs/MATRIZ_REVISAO_ATUAL_20260911.csv linha a linha contra o código atual. É tarefa de auditoria/processo (comparar CSV x realidade), não um estado de produto isolado verificável por grep único — exigiria um lote dedicado só para isso.
+- **Evidência:** docs/MATRIZ_REVISAO_ATUAL_20260911.csv existe hoje (231 linhas); docs/REVISAO_IMPLEMENTACAO_ATUAL_20260911.md:24,29-31 (230 referências citadas, 77 reavaliadas nesta rodada / 153 herdadas da base anterior); nenhum arquivo entre a9dab6d..HEAD percorre as 230 linhas do CSV.
+
+### NV-302 — 'graph:update' (Graphify) reconstrói só o delta, incrementalmente?
+- **Estado:** OBSOLETO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** não — `git log --oneline a9dab6d..HEAD -- scripts/graphify.mjs` não retorna nada; o arquivo não mudou nesta janela. `case 'update'` já existia em b71d810 (anterior a a9dab6d).
+- **Quem destrava:** —
+- **O que falta:** Nada a fazer: a etapa 26 do plano de 11/09 ('Adicionar atualização incremental... Comparar atualização incremental com reconstrução limpa') foi explicitamente substituída pela decisão GR26, registrada e implementada como está — reconstrução atômica completa, não incremental.
+- **Evidência:** O outro agente leu o código certo mas respondeu a pergunta errada. scripts/graphify.mjs:917 `case 'update': return build();` e scripts/graphify.mjs:545-584 `function build()` sempre faz `extract` do corpus inteiro num diretório temporário novo — confirmado por leitura direta nesta rodada, sem nenhuma lógica de hash/diff/seleção de arquivos alterados. A pergunta do título ('reconstrói só o delta, incrementalmente?') tem resposta NÃO, e isso não é uma lacuna: docs/PLANO_GRAPHIFY_50_ETAPAS_20260911.md:135-137 (etapa 26) pedia exatamente a atualização incremental; docs/GOVERNANCA_FECHAMENTO.md:31 registra a decisão GR26 que a descartou em favor da reconstrução atômica completa ('corpus pequeno, processo reproduzível, evita corrupção incremental silenciosa'). Rotular isso 'IMPLEMENTADO' confunde 'graph:update funciona' com 'graph:update é incremental' — a etapa do plano original foi abandonada por decisão registrada, não cumprida. docs/agentes/graphify-regras-agentes.md:10 e docs/agentes/mapa-repo.md:61 (as referências que valem hoje, por AGENTS.md) já descrevem graph:update como reconstrução atômica, nunca como incremental.
+
+### NV-303 — Qualidade de especificações/variantes/FAQ por família de produto (R09)
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Avaliação de conteúdo por família de produto (specs, variantes, FAQ) com o time comercial/conteúdo — é julgamento editorial sobre dados do catálogo, não código; nenhuma leitura de arquivo resolve isso. O exemplo citado no doc (curadoria enviesada para 'kits') ainda existe hoje.
+- **Evidência:** docs/REVISAO_IMPLEMENTACAO_ATUAL_20260911.md:214-218 (seção R09); src/lib/catalogLibrary.ts:141 `coverQuery: { profile: 'kits', pageSize: 1, sort: 'curated' }` ainda presente; sem commits em catalogLibrary.ts entre a9dab6d..HEAD que alterem esse julgamento de qualidade.
+
+### NV-304 — Check 'Supabase Preview' falhando e dry-run administrativo 403 no banco isolado
+- **Estado:** PARCIAL-VALIDAÇÃO (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** não (é estado do app GitHub×Supabase, não código do repo) — mas mudou desde a varredura de 12/09: o check deixou de ser 'reprovado' e passou a 'skipped', com uma causa diferente da antiga.
+- **Quem destrava:** DONO
+- **O que falta:** A causa já está totalmente confirmada (ver evidência) e não exige nada do lado do código: o recurso de branching do app Supabase nunca foi associado a este repositório, nem em main nem em PR aberta real — por isso o check sempre 'skipped', e isso não bloqueia merge porque 'Supabase Preview' não está em required_status_checks de main. Só falta, se o dono quiser o recurso: habilitar/vincular o branching no painel do Supabase (projeto isolado xlzmclcjdncjfdrjxclt) — ação e acesso do dono, não de engenharia. O 403 do dry-run administrativo local não foi reexecutado nesta rodada (mesma cautela de somente leitura do brief), então esse ponto específico segue sem reteste direto; mas a reconciliação do ledger (ledger aplicado até 20261122110000) e o job 'Apply versioned migrations to the isolated database' = success no release.yml tornam o 403 histórico de 12/09 ('Remote migration versions not found') obsoleto.
+- **Evidência:** REFUTAÇÃO DIRETA da frase 'não são auditáveis por API read-only nem pelo repo': chamei github_list_check_runs (leitura) e o próprio payload do check run #141372167701 (ref=3a436b1) traz output.summary = 'This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch.' — causa exata, lida via MCP em uma chamada. Repeti para o head da PR aberta #259 (sha 50d37e13..., check run #141404347928): status completed/conclusion skipped, MESMA mensagem, apesar de a PR aparecer corretamente associada no campo pull_requests do check — ou seja, mesmo numa PR de verdade o app 'supabase' (id 330661, descrição: 'launches preview databases for new pull requests') não cria uma branch de preview. Isso mostra que o branching nunca foi configurado/vinculado a este repo, em nenhum ref — não é um mistério de causa obscura. Contraste: docs/REVISAO_IMPLEMENTACAO_ATUAL_20260912.md:25,135 registra que em 12/09 o mesmo check era 'reprovado' com mensagem 'Remote migration versions not found in local migrations directory' — sintoma diferente do atual 'skipped'.
+
+### NV-305 — A01 em produção hoje: rotas /entrar, /minha-conta e /produto/<slug> servindo a aplicação
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não sabido — sem acesso de rede ao host para comparar com o estado de 20/11
+- **Quem destrava:** ENG
+- **O que falta:** GET real a https://promo-brindes-v1.vercel.app/entrar, /minha-conta e /produto/<slug>. Esta sessão bloqueia o host (WebFetch retornou ENOTFOUND — fora da allowlist de rede da sessão). O smoke do release.yml só cobre '/', '/catalogo', '/catalogos', '/datas-comemorativas' — não essas três rotas. Precisa de uma sessão/máquina com esse host liberado na rede, ou o dono abrindo as rotas direto no navegador.
+- **Evidência:** scripts/smoke-deployment.mjs:94 `const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas'];` (não inclui /entrar, /minha-conta, /produto/<slug>); tentativa de WebFetch a promo-brindes-v1.vercel.app = 'getaddrinfo ENOTFOUND' (host fora da rede permitida desta sessão); GitHub Actions run 46167981573, job 141053214501, passo 'Smoke the public production domain after promotion' = success (28/11), mas cobre só as rotas do script citado.
+
+### NV-306 — Ciclo anual dos favoritos de datas comemorativas (A09)
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (sem commits em a9dab6d..HEAD nos arquivos envolvidos)
+- **Quem destrava:** ENG
+- **O que falta:** Teste automatizado que simule a virada de ano (favoritar uma ocasião com `knownOccasionIdsKey` de `occasionsForYear(2026)`, trocar para `occasionsForYear(2027)` e confirmar que o favorito permanece com a data recalculada); hoje só há testes de add/remove com IDs sintéticos, sem cruzar anos. Aceite operacional com usuário real também não foi feito, como o próprio doc de 12/09 já registrava.
+- **Evidência:** src/lib/commemorativeDates.ts:66+ (IDs de ocasião são atemporais, ex. 'dia-das-maes', com data recalculada por `resolveOccasionDate(rule, year)`/`occasionsForYear(year)`, linhas 250-268); src/lib/useOccasionFavorites.ts:90-98,244,257,409-411 (favoritos filtrados por `knownOccasionIdsKey` do ano exibido — o mecanismo sustenta o ciclo por construção, mas não é testado assim); src/lib/useOccasionFavorites.test.tsx:342-367 (só testa add/remove de IDs, nunca troca de `knownOccasionIdsKey` entre anos diferentes); buscas por 'favorit', 'ciclo anual|occasion_favorites', 'year|ano|anual|recur|cycle|ciclo' em src/lib/*occasion*.ts e *.test.ts sem achar teste de virada de ano.
+
+### NV-307 — Credenciais RESEND_/WHATSAPP_/COMMERCIAL_TEAM_WEBHOOK_* configuradas na Vercel (produção)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável nesta sessão
+- **Quem destrava:** DONO
+- **O que falta:** Painel de environment variables da Vercel (produção) — nenhum MCP desta sessão acessa a Vercel. No GitHub (que não é onde a função serverless lê essas chaves em produção, mas foi o único ponto checável): existe o secret de repo RESEND_API_KEY (criado 11/11, provavelmente para CI/e2e); não há WHATSAPP_*, COMMERCIAL_TEAM_WEBHOOK_URL, OPERATIONS_ALERT_WEBHOOK_URL nem SITE_SUPABASE_SERVICE_JWT em repo secrets, nem nos GitHub Environments 'Production'/'Preview' (0 secrets em ambos). Isso não prova nem desmente o estado na Vercel.
+- **Evidência:** github_list_actions_secrets: RESEND_API_KEY, SITE_SUPABASE_DB_URL, SUPABASE_ACCESS_TOKEN, VERCEL_TOKEN, E2E_PADRAO_EMAIL, E2E_PADRAO_PASSWORD — sem WHATSAPP_*/COMMERCIAL_TEAM_WEBHOOK_URL/OPERATIONS_ALERT_WEBHOOK_URL/SITE_SUPABASE_SERVICE_JWT; github_list_environment_secrets(environment_name='Production') = 0 secrets; .env.example:62-99 lista os nomes esperados; docs/audits/planejado-x-implementado-20261120/13-varreduras-codigo-29-11.md:424 (PF-01, lote de 29/11) também registra 'faltam credenciais Resend/WhatsApp' como bloqueio ainda aberto.
+
+### NV-308 — README.md:67 'confirmações automáticas desabilitadas' já não existe no texto atual
+- **Estado:** OBSOLETO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** —
+- **Evidência:** `grep -i 'confirma' README.md` hoje = 0 ocorrências (exit 1); README.md tem 25 linhas hoje (truncado); sem commits em README.md entre a9dab6d..HEAD — o próprio texto do item já reconhece isso e corretamente não trata README como evidência de código, então não há nada a reclassificar.
+
+### NV-309 — Estado remoto agregado: SHA de produção, envs Vercel, ledger de migrations, PITR/backups, branches Supabase, Dependency graph, enforce_admins
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim — enforce_admins e Dependency Graph foram ligados nesta janela (nenhum commit de código associado, é configuração de repositório/app, fora do histórico de a9dab6d..HEAD); ledger avançou via migrations já contidas nos 46 commits.
+- **Quem destrava:** DONO
+- **O que falta:** Confirmado nesta rodada que permanece igual: envs da Vercel, PITR/backups e branches do projeto Supabase isolado (xlzmclcjdncjfdrjxclt) seguem NÃO VERIFICADO — nenhum dos dois MCPs Supabase desta sessão aponta para esse projeto (ver evidência), então é inacessível por esta via, exatamente como o AGENTS.md declara ('Não há MCP deste projeto'). Resolve-se abrindo o painel Vercel (envs) e o painel Supabase do projeto isolado (PITR/backups/branches) — ação do dono.
+- **Evidência:** Reconferido por leitura direta nesta rodada: github_get_branch_protection(main) → enforce_admins.enabled=true; required_status_checks.contexts=["Build structural Graphify map","Migrations and pgTAP","validate","cross-browser"] (idêntico ao citado). github_get_repo → visibility=public, security_and_analysis.dependabot_security_updates.status=enabled (confere). github_list_runs_for_workflow(release.yml, branch=main) → run mais recente: head_sha=3a436b1, conclusion=success, created_at=2026-11-28T16:58:40Z (bate exatamente). origin/contexto:docs/contexto/supabase/migrations.md → última linha 20261122110000 add_pii_read_audit (bate). Testei os dois MCPs Supabase disponíveis nesta sessão via get_project_url: 'SUPABASE - GESTÃO DE CLIENTES' → pgxfvjmuubtbowutlide.supabase.co; 'SUPABASE - GESTÃO DE PRODUTOS - PROMO GIFTS V4' → doufsxqlfjyuvxuezpln.supabase.co (o canônico). Nenhum é xlzmclcjdncjfdrjxclt (o isolado do site) — confirma que PITR/backups/branches do isolado realmente não são alcançáveis por MCP nesta sessão.
+
+### NV-310 — Banco canônico/Promo_Gifts_V4 — A01 mcp_kv_get, etapas 39-44 de REVISAO_INDEPENDENTE_PLANOS_20260922.md
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não verificável a partir deste repositório
+- **Quem destrava:** DONO
+- **O que falta:** Essas etapas (SECURITY DEFINER/mcp_kv_get, pg_graphql, FKs do módulo de kits interno, policies de system_settings, inventário e advisor de CI) pertencem ao projeto interno Promo Gifts V4, fora deste repositório e vedado pela política deste site. Precisa ser lido no repositório/projeto Promo_Gifts_V4 pela equipe responsável por ele, não por este agente de auditoria do site.
+- **Evidência:** docs/REVISAO_INDEPENDENTE_PLANOS_20260922.md:339-343 (linhas 39-44, todas citam explicitamente o banco/projeto Promo Gifts); AGENTS.md, seção Banco: canônico só leitura via views (v_site_products_public/v_products_public), sem MCP de escrita aqui, 'Não altere o projeto interno Promo Gifts (Promo_Gifts_V4) por este site'.
+
+### NV-311 — Etapa 2 (sincronização de branches) e etapa 6 (changelog) do plano de 22/09
+- **Estado:** OBSOLETO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não (plano de 22/09, fora da janela a9dab6d..HEAD) — mas reconfirmado que o processo seguiu normalmente: bumps de dependência via Dependabot continuam acontecendo como rotina (0d78534, 81ab3f8, f54efb6, d41c1a2, todos dentro de a9dab6d..HEAD), substituindo de fato a necessidade do PR específico de changelog da etapa 6.
+- **Quem destrava:** —
+- **O que falta:** Nada — ambas as etapas eram amarradas a um momento específico (uma branch de trabalho e um PR de bump pontual de 22/09) que não existem mais como conceito; o fluxo de dependências seguiu via Dependabot normal, sem relação com aquele PR específico.
+- **Evidência:** docs/REVISAO_INDEPENDENTE_PLANOS_20260922.md:300 (etapa 2, 'Sincronização de branches', estado P, fala de 'branch atual' e 'main local' específicos de 22/09) e :304 (etapa 6, 'Dependências menores', P, 'changelog/aceite documental e publicação do PR pendentes' — de um PR daquela data). Reconfirmado: github_list_pull_requests(state=open) hoje = só #259, #260, #272, nenhuma relacionada a esse PR antigo; `git log --oneline a9dab6d..HEAD` = 46 commits, incluindo bumps de dependência de rotina via Dependabot (0d78534, 81ab3f8, f54efb6, d41c1a2) que tornam o item de changelog pontual da etapa 6 irrelevante.
+
+### NV-312 — Lista exata de rotas do smoke de produção (tests/smoke-deployment.node.mjs)
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — `git log --oneline a9dab6d..HEAD -- scripts/smoke-deployment.mjs` = 87bf876, 20f6600, ambos já citados pelo outro agente.
+- **Quem destrava:** —
+- **Evidência:** Reconferido lendo o arquivo nesta rodada: scripts/smoke-deployment.mjs:84 `/api/health` primeiro (com comentário explicando a ordem — é a checagem mais barata e cujo erro traz o motivo em código); :94 `htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas']`; :103-107 `/sitemap.xml`; :114 `/_vercel/insights/script.js`; :118 `/api/retention` e `/api/notifications` esperando 401. tests/smoke-deployment.node.mjs:27-41 (`healthyRoutes()`) replica exatamente a mesma lista e ordem no mock. Nenhuma divergência encontrada.
+
+### NV-313 — Produto UX41/43/47/49 (múltiplos/técnicas comprovadas por família, relacionados por intenção) — revisão de 22/09 não releu linha a linha além do pf_ref PF-46
+- **Estado:** BLOQUEADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** CONTEÚDO
+- **O que falta:** Dado comercial do catálogo canônico (doufsxqlfjyuvxuezpln): técnica/área de personalização e múltiplo de compra por família. O contrato público só expõe allows_personalization/min_quantity; não há campo nem lógica de 'revisão por família', 'múltiplos' comerciais (distintos de min_quantity) ou 'relacionados por intenção' em nenhum lugar do código.
+- **Evidência:** Releitura hoje (não apenas herdada do doc de 22/09): grep -rni 'família|familia|multiplo|múltiplo|tecnica|técnica' em src/ api/ shared/ — nenhum resultado implementa revisão editorial por família, aritmética de múltiplo comercial ou relacionados-por-intenção (catalogRanking.ts:69,115 só diversifica cards por família na exibição, não é 'revisão'). api/_lib/catalogValidation.ts e src/lib/catalog.ts (linhas 76,81,112,117,226,231,396,400) só carregam allows_personalization/min_quantity. git log --oneline a9dab6d..HEAD -S'família' -S'multiplo' sobre src/ api/ shared/: 0 commits. Consistente com PF-46 em docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md:153 (BLOQUEADO, CONTEÚDO) e com docs/audits/planejado-x-implementado-20261120/13-varreduras-codigo-29-11.md (UX47/LK22/LK23, mesmas linhas de catalog.ts e ProductPage.tsx:187) — documento auxiliar usado só como ponteiro, não como prova; a conclusão veio da releitura de código acima.
+
+### NV-314 — Diagnóstico docs/audits/plan-review-20260922/reproduce.mjs não executado
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — git log --oneline a9dab6d..HEAD -- src/lib/quoteRepeat.ts src/lib/personalDataReset.ts src/lib/clientObservability.ts tests/queue-concurrency.node.mjs = 0 commits (reconfirmado agora)
+- **Quem destrava:** —
+- **Evidência:** Reexecutei eu mesmo: `node docs/audits/plan-review-20260922/reproduce.mjs` → exit 0, saída idêntica à citada: {quoteRepeatClearedByPersonalReset:true, privateIdentifierRedactedInErrorTelemetry:true, realQueueConcurrencyTestVersioned:true, networkRequests:0, databaseWrites:0}. Script lido linha a linha (docs/audits/plan-review-20260922/reproduce.mjs:54-75): só transpila/roda em VM em memória src/lib/quoteRepeat.ts, src/lib/personalDataReset.ts, src/lib/clientObservability.ts e faz asserts de regex sobre tests/queue-concurrency.node.mjs — nenhum fetch, nenhuma conexão de banco. Reconfirmei `git log --oneline a9dab6d..HEAD -- <os 4 arquivos>` = vazio. Conclusão do outro agente se sustenta sem ressalvas.
+
+### NV-315 — Estado remoto de envs Vercel (RESEND_API_KEY, WHATSAPP_*, COMMERCIAL_TEAM_WEBHOOK_URL, SITE_SUPABASE_SERVICE_JWT, alertas)
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Confirmar no painel da Vercel (Project Settings → Environment Variables do projeto juca1/promo-brindes-v1) se cada variável está de fato preenchida com valor real em Production (não só declarada em .env.example). Não há MCP de Vercel management nesta sessão nem nas ferramentas disponíveis — só o dono (ou quem tem acesso ao painel Vercel) pode ler isso.
+- **Evidência:** Confirmado hoje que os nomes ainda são os usados pelo código/exemplo: SITE_SUPABASE_SERVICE_JWT (.env.example:54), RESEND_API_KEY (.env.example:62), WHATSAPP_ACCESS_TOKEN/PHONE_NUMBER_ID/QUOTE_TEMPLATE/GRAPH_API_VERSION/APP_SECRET/WEBHOOK_VERIFY_TOKEN (.env.example:66-82), COMMERCIAL_TEAM_WEBHOOK_URL (.env.example:93). Nenhuma ferramenta MCP nesta sessão lê painel de env vars da Vercel (só GitHub e Supabase); valor real em produção continua inacessível a este agente.
+
+### NV-316 — Números de §2 da REVISAO_PLANOS_20260923 (348 testes Vitest, 533 asserções pgTAP, 1.825 nós Graphify, dry-run upToDate) históricos de 23/09, não reexecutados
+- **Estado:** PARCIAL (veredito: MANTIDO)
+- **Mudou desde 20/11:** sim, mas não resolve o item — grafo e suíte cresceram com os 46 commits (#211-#258), continuam sem reexecução formal registrada
+- **Quem destrava:** ENG
+- **O que falta:** Mesma lacuna apontada: reexecução formal de `npm run test`, `npm run test:db` (pgTAP) e `npm run graph:db:*` para números exatos de hoje; esta passada (como a anterior) não roda a suíte inteira, por regra do brief (item 6).
+- **Evidência:** Reexecutei `npm run graph:status` agora: 'ATUAL — 2483 nós, 7324 relações; commit de origem 3a436b1' — bate exatamente com o citado. Reexecutei `find site-supabase/supabase/tests/database -name '*.sql' | wc -l` = 38, bate exatamente. Reexecutei a aproximação por grep `grep -rE '^\s*(it|test)\(' src tests e2e | wc -l` e obtive 1106, não 712 como o outro agente registrou — divergência real na contagem por grep (possível diferença de ambiente/versão do grep ou erro de digitação ao registrar o número), mas o próprio item já rotulava esse número como 'não é o número de testes reportado pelo runner, só uma aproximação' e a conclusão (continua maior que os 348 de 23/09, sem reexecução formal) permanece correta com qualquer um dos dois números. Não encontrei nenhuma reexecução formal registrada em docs/ ou CI recente que mude isso.
+
+### NV-317 — Contagem exata de fetch diretos e RPCs com Json genérico (PF-79) não reverificada nesta passada
+- **Estado:** PARCIAL (veredito: CORRIGIDO)
+- **Mudou desde 20/11:** sim — 6 commits tocaram src/types/site-database.types.ts desde a9dab6d (`git log --oneline a9dab6d..HEAD -- src/types/site-database.types.ts` = 6 commits), adicionando RPCs novas ao arquivo gerado, como o item já dizia
+- **Quem destrava:** ENG
+- **O que falta:** Nada bloqueante, confirmado — tipar os retornos Json genéricos das RPCs continua trabalho de ENG sem dependência externa. Só a contagem exata do bloco Functions estava errada; corrigida abaixo.
+- **Evidência:** fetch diretos: reconfirmei `grep -rn 'fetch(' api shared src | wc -l` = 33 — bate exatamente com o citado (28 em api/, 5 em src/, 0 em shared/). RPCs com Json genérico: refiz a contagem programaticamente (parser por casamento de chaves nos dois blocos `Functions: {` de src/types/site-database.types.ts, linhas 17-316 do schema public e 1319-1462 do schema site_private) e encontrei 90 entradas de função no total (62 em public + 28 em site_private), das quais 55 retornam `Json` genérico (grep direto `Returns: Json` nas mesmas faixas de linha confirma 55) — não 74/45 como o outro agente registrou. Listei as 90 entradas uma a uma (sem duplicatas, sem falso-positivo de linha aninhada) para validar o parser. A proporção real é ~61% (55/90), muito próxima da proporção que o outro agente citou (~61%, 45/74), então a conclusão qualitativa ('a base cresceu, proporção semelhante à de 20/11') continua válida — só os totais absolutos estavam subcontados em 16 (total) e 10 (genéricas). Também recontei a base histórica em a9dab6d pelo mesmo método: 59 entradas totais / 37 genéricas (não 58/30 como citado no PF-79 original) — mesmo padrão de subcontagem na comparação histórica.
+
+### NV-318 — Indexação real, CWV p75 de campo e prévias em redes sociais — dependem de serviços externos
+- **Estado:** NÃO VERIFICADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não
+- **Quem destrava:** DONO
+- **O que falta:** Indexação real: Google Search Console (ou similar) do domínio promo-brindes-v1.vercel.app. CWV p75 de campo: Vercel Speed Insights / CrUX do domínio. Prévias de redes sociais: abrir os links reais em um depurador de Open Graph/Twitter Card (Facebook Sharing Debugger, etc.) com a URL pública. Nenhum desses é acessível por código do repo, MCP de GitHub ou snapshot da branch contexto — são serviços de terceiros que só quem tem acesso às contas (Search Console, Vercel Analytics) consegue ler.
+- **Evidência:** Repetida a varredura de ferramentas disponíveis nesta sessão: GitHub MCP (leitura) e snapshot origin/contexto não expõem dados de Search Console, CrUX ou depuradores de Open Graph. Nenhuma credencial/MCP de Google Search Console, CrUX ou Facebook/LinkedIn debugger está configurada aqui.
+
+### NV-319 — Execução real do workflow catalog-contract (vars VITE_SUPABASE_* no GitHub) não consultada
+- **Estado:** IMPLEMENTADO (veredito: MANTIDO)
+- **Mudou desde 20/11:** não — workflow .github/workflows/catalog-contract.yml não mudou nesta verificação; só rodou mais 1 vez (run #65 hoje) desde a consulta do outro agente
+- **Quem destrava:** —
+- **Evidência:** Reconsultei via MCP 'GITHUB - MCP - FOREVER' → github_list_runs_for_workflow(owner=adm01-debug, repo=Promo_Brindes_V1, workflow_id='catalog-contract.yml') → total_count=65, bate exatamente. As 10 runs mais recentes (run_number 65 a 56) têm status=completed, conclusion=success, event=schedule, em 2026-11-20 a 2026-11-29 (07:31 UTC todo dia), incluindo a run #65 de hoje (2026-11-29T07:31:05Z) — tudo bate exatamente com o citado. Reli .github/workflows/catalog-contract.yml: linhas 3-6 confirmam `on: schedule: cron '30 7 * * *'` + `workflow_dispatch`; linhas 46-47 confirmam `VITE_SUPABASE_URL: \${{ vars.VITE_SUPABASE_URL }}` e `VITE_SUPABASE_PUBLISHABLE_KEY: \${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}` — exatamente as linhas citadas. A sequência diária de sucessos confirma que as vars do GitHub estão configuradas e corretas, sem precisar listar valores. Conclusão do outro agente se sustenta sem ressalvas.
+
 
