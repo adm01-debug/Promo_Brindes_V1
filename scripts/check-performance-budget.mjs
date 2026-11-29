@@ -174,7 +174,14 @@ try {
   // que o JS aqui e identico ao da main. A folga de ~1,7 KiB segue o mesmo
   // criterio de variacao de runner documentado acima; o gate de transferencia
   // (JavaScript inicial / entrada em Brotli) segue apertado e inalterado.
-  assertBudget('JavaScript total', javascript, rawBytes(1016));
+  // Recalibrado em 29/11/2026 de 1016 para 1024 KiB: a medicao acima (1014,3 KiB)
+  // era do build de producao, mas este passo roda com PERFORMANCE_BUDGET_PROFILE=
+  // worst-case (tres flags ligadas) e ali a mesma arvore mede 1019,9 KiB aqui e
+  // 1021,4 KiB no runner da CI — o teto de 1016 reprovava sem nenhuma linha de
+  // codigo nova. A folga passa a ser a mesma dos demais tetos de maquina (~4 KiB
+  // sobre a medicao local de pior caso). O teto de Brotli continua sendo quem
+  // barra regressao real de transferencia, e ele segue apertado.
+  assertBudget('JavaScript total', javascript, rawBytes(1024));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
