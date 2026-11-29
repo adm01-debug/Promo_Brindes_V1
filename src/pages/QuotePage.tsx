@@ -266,6 +266,12 @@ export default function QuotePage() {
     setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
   }
 
+  const accountEmail = auth.user?.email?.trim() || '';
+  useEffect(() => {
+    if (!accountEmail) return;
+    setContact((current) => (current.email.trim() ? current : { ...current, email: accountEmail }));
+  }, [accountEmail]);
+
   useEffect(() => {
     if (!cartInitializedRef.current) {
       cartInitializedRef.current = true;

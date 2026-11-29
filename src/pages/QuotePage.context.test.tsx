@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => {
     resetCampaign: () => { campaign = { source: 'finder', moment: 'evento', audience: 'clientes', scale: '51-200', mood: 'util' }; emit(); },
     clearSubmissionAttempt: vi.fn(),
     setSelectionTitle: vi.fn(),
-    user: null as { id: string } | null,
+    user: null as { id: string; email?: string } | null,
     track: vi.fn(),
     submitQuoteRequest: vi.fn(),
   };
@@ -214,5 +214,23 @@ describe('feedback de clareza do envio (PF-54)', () => {
     mocks.track.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
     expect(mocks.track).toHaveBeenCalledWith('campaign_context_adjusted', { resolution: 'removida', fields: 4 });
+  });
+});
+
+describe('e-mail da conta no formulario', () => {
+  afterEach(() => { mocks.user = null; });
+
+  it('preenche o e-mail da conta quando o campo ainda esta vazio', async () => {
+    mocks.user = { id: 'u1', email: 'ana@empresa.com.br' };
+    renderPage();
+    await waitFor(() => expect(screen.getByLabelText(/Seu e-mail/)).toHaveValue('ana@empresa.com.br'));
+  });
+
+  it('nao sobrescreve o e-mail que a pessoa ja digitou', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText(/Seu e-mail/), { target: { value: 'outro@empresa.com.br' } });
+    mocks.user = { id: 'u1', email: 'ana@empresa.com.br' };
+    renderPage();
+    expect(screen.getAllByLabelText(/Seu e-mail/).pop()).toHaveValue('outro@empresa.com.br');
   });
 });
