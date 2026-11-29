@@ -341,6 +341,22 @@ p {
   border: 0 !important;
 }
 
+.offline-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  color: #4a2d00;
+  background: #fff4d6;
+  border-bottom: 1px solid #e6c66a;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.offline-banner strong { font-weight: 800; }
+
 .skip-link {
   position: fixed;
   z-index: 1000;

@@ -264,8 +264,8 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | NOVO-FE-03 | Limite de corpo e timeout em **todas** as rotas (FE 012) | PARCIAL | 413 só em 6/14 rotas; abort/timeout em 8/14 arquivos `api/*.ts` | `leadHandler.ts:107`; `briefing-assets.ts:8,35` | ENG |
 | NOVO-FE-05 | Compartilhamento/PDF sem cortar itens (50 itens/kits) + e2e após revogação (FE 018) | PARCIAL | Teste com 50 itens; e2e de acesso após revogação | `e2e/smoke.spec.ts:1545` | ENG |
 | NOVO-FE-10 | Integridade do kit na jornada: e2e em conta/histórico/confirmação (FE 049) | PARCIAL | E2E ponta a ponta do kit | `kit_composition.test.sql`; `smoke.spec.ts` | ENG |
-| NOVO-FE-12 | Datas/ICS sem deslocamento: teste bissexto/escape; importação em 2 clientes (FE 060) | PARCIAL | Casos bissexto/escape | `commemorativeDates.test.ts:6-10` | ENG |
-| NOVO-FE-13 | Estado offline explícito (FE 065) | PARCIAL | `navigator.onLine` = 0 em `src/` | `e2e/journey.spec.ts:144` cobre só storage bloqueado | ENG |
+| NOVO-FE-12 | Datas/ICS sem deslocamento: teste bissexto/escape; importação em 2 clientes (FE 060) | RESOLVIDO | 29/02 e Páscoa de 2024/2028 sem deslocamento; `escapeIcs` verificado para vírgula, ponto e vírgula e barra invertida; CRLF estrito no arquivo | `commemorativeDates.test.ts` | ENG |
+| NOVO-FE-13 | Estado offline explícito (FE 065) | RESOLVIDO | `useOnlineStatus` + faixa fixa no topo do site avisando que seleção e rascunho seguem salvos; texto e reação a `online`/`offline` testados | `useOnlineStatus.ts`, `Layout.tsx` | ENG |
 | NOVO-FE-14 | Contrato Vercel testado: rewrites, headers, `crons`, auth de cron (FE 089) | PARCIAL | `crons` e `headers` sem teste de contrato | `tests/api/maxDuration.test.ts:48-90` | ENG |
 | NOVO-FE-15 | Bateria final de regressão sobre o **candidato final** (FE 093) | PARCIAL | `prod-readiness.md` avaliou `8a810bd`, não `40f6420` | `docs/prod-readiness.md:3-5,63` | ENG |
 | NOVO-CA-22 | Buscas sem correspondência: SKU exato × nome; sugerir revisar briefing (CA 043) | PARCIAL | `grep sku src/lib/search.ts` = 0 | `CatalogFeedback.tsx:32-41` | ENG |

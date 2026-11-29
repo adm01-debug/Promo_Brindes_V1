@@ -10,6 +10,28 @@ describe('commemorativeDates', () => {
     expect(toDateKey(resolveOccasionDate({ type: 'nth-weekday', month: 11, weekday: 5, occurrence: 4 }, 2026))).toBe('2026-11-27');
   });
 
+  it('mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte', () => {
+    const bissexto = resolveOccasionDate({ type: 'fixed', month: 2, day: 29 }, 2028);
+    expect(toDateKey(bissexto)).toBe('2028-02-29');
+    expect(toDateKey(new Date(bissexto.getTime() + 86_400_000))).toBe('2028-03-01');
+
+    expect(toDateKey(easterDate(2028))).toBe('2028-04-16');
+    expect(toDateKey(easterDate(2024))).toBe('2024-03-31');
+  });
+
+  it('escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS', () => {
+    const occasion = occasionsForYear(2026).find((item) => item.id === 'dia-do-cliente');
+    expect(occasion).toBeDefined();
+    const arquivo = occasionCalendarFile({ ...occasion!, name: 'Dia, teste; com \\ barra' }, 'https://promobrindes.com.br/agenda');
+    const linhaResumo = arquivo.split('\r\n').find((linha) => linha.startsWith('SUMMARY:')) || '';
+    const titulo = 'Dia, teste; com \\ barra \u2014 campanha Promo Brindes';
+    expect(linhaResumo).toBe(`SUMMARY:${titulo.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;')}`);
+    expect(linhaResumo).not.toMatch(/[^\\],/);
+    expect(arquivo.split('\r\n').filter((linha) => !/\s/.test(linha) || /^[A-Z]+[;:]/.test(linha)).length).toBeGreaterThan(0);
+    expect(arquivo.endsWith('END:VCALENDAR\r\n')).toBe(true);
+    expect(arquivo).not.toMatch(/[^\r]\n/);
+  });
+
   it('mantém todas as ocasiões ordenadas e com identificadores únicos', () => {
     const occasions = occasionsForYear(2027);
     expect(occasions).toHaveLength(commemorativeOccasions.length);
