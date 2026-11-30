@@ -82,7 +82,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   // sem destino configurado (webhook do time ou e-mail interno) ou em preview, reivindicar o job so consome attempts do lead sem
   // chance de entrega, levando a fila a exhausted sem nenhuma tentativa real. O cron roda a
   // cada 5 min (vercel.json), entao a perda era continua.
-  if (!commercialAlertsEnabled()) {
+  if (!commercialAlertsEnabled('cron')) {
     console.info('commercial_alerts_cron_skipped', { reason: 'not_configured' });
     // F-87: o cron rodou, so nao havia destino. Sem este heartbeat o vigia
     // confundiria "sem provedor" com "agendador parado" e alertaria sem motivo.

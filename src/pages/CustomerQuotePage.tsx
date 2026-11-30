@@ -5,7 +5,7 @@ import { CustomerRoute } from '../components/CustomerRoute';
 import { Seo } from '../components/Seo';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
-import { ADJUSTMENT_PENDING_LIMIT_MESSAGE, customerStatusLabel, customerStatusTone, fetchMyQuoteRequest, isProposalExpired, requestMyQuoteAdjustment, type CustomerProposal, type CustomerQuoteDetail } from '../lib/customerAccount';
+import { ADJUSTMENT_PENDING_LIMIT_MESSAGE, customerNextStep, customerStatusLabel, customerStatusTone, fetchMyQuoteRequest, isProposalExpired, requestMyQuoteAdjustment, type CustomerProposal, type CustomerQuoteDetail } from '../lib/customerAccount';
 import { siteSupabase } from '../lib/siteSupabase';
 import { trackFunnelEvent } from '../lib/analytics';
 import { campaignBriefLabels, normalizeCampaignBrief } from '../lib/campaignBrief';
@@ -14,7 +14,7 @@ import { saveQuoteRepeat } from '../lib/quoteRepeat';
 import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { customerAdjustmentsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { fetchProductsByIds } from '../lib/catalog';
-import { reconcileHistoricalQuoteItems } from '../lib/quoteItems';
+import { describeRepeatQuantityChanges, reconcileHistoricalQuoteItems } from '../lib/quoteItems';
 
 function dateLabel(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(value));
@@ -133,12 +133,16 @@ function QuoteContent() {
       const products = await fetchProductsByIds(sourceQuote.items.map((item) => item.productId), controller.signal, 50);
       if (controller.signal.aborted || currentContextRef.current !== operationContext) return;
       const reconciledItems = reconcileHistoricalQuoteItems(sourceQuote.items, products);
+      const quantityChanges = describeRepeatQuantityChanges(
+        sourceQuote.items.map((item) => ({ ...item, key: `${item.productId}::${item.colorName?.toLocaleLowerCase('pt-BR') || 'sem-cor'}` })),
+        reconciledItems,
+      );
       const campaign = normalizeCampaignBrief(sourceQuote.campaign);
       const briefing = normalizeQuoteBriefing(sourceQuote.briefing);
       cart.replaceItems(reconciledItems);
       cart.setCampaign(campaign);
       cart.setSelectionTitle(briefing?.actionName);
-      saveQuoteRepeat({ quoteId: sourceQuote.id, campaign, briefing });
+      saveQuoteRepeat({ quoteId: sourceQuote.id, campaign, briefing, quantityChanges });
       trackFunnelEvent('customer_quote_repeated', { item_count: reconciledItems.length });
       void navigate(`/orcamento?repetir=${encodeURIComponent(sourceQuote.id)}`);
     } catch {
@@ -245,7 +249,7 @@ function QuoteContent() {
         {quote.proposals.length > 0 && <section className="customer-detail-section" aria-labelledby="quote-proposals-title"><div className="customer-detail-section__heading"><span>03</span><div><h2 id="quote-proposals-title">Propostas</h2><p>Versões disponibilizadas pelo nosso time de especialistas.</p></div></div><div className="customer-proposals">{quote.proposals.map((proposal) => { const expired = isProposalExpired(proposal); return <article key={proposal.id} className={`${proposal.isCurrent && !expired ? 'is-current' : ''}${expired ? ' is-expired' : ''}`.trim()}><Download /><div><strong>{proposal.title}</strong><span>{proposal.isCurrent ? expired ? 'Versão mais recente' : 'Versão atual' : 'Versão anterior'} · v{proposal.version} · publicada em {dateLabel(proposal.publishedAt)}</span>{proposal.validUntil && <small className={expired ? 'customer-proposal-expired' : undefined}>{expired ? 'Validade encerrada em' : 'Válida até'} {new Intl.DateTimeFormat('pt-BR').format(new Date(`${proposal.validUntil}T12:00:00`))}</small>}{expired && <small>Você ainda pode consultar o arquivo e pedir uma versão atualizada.</small>}</div><button type="button" disabled={downloading === proposal.id} onClick={() => void downloadProposal(proposal)}>{downloading === proposal.id ? 'Abrindo…' : 'Abrir proposta'}</button></article>; })}</div>{proposalError && <p className="customer-proposal-error" role="alert">{proposalError}</p>}</section>}
         {customerAdjustmentsEnabled && <section className="customer-detail-section customer-adjustment" aria-labelledby="quote-adjustment-title"><div className="customer-detail-section__heading"><span>04</span><div><h2 id="quote-adjustment-title">Precisa ajustar algo?</h2><p>Conte o que mudou. O pedido fica vinculado a esta solicitação e entra no acompanhamento.</p></div></div><form onSubmit={(event) => void submitAdjustment(event)}><label htmlFor="customer-adjustment-message">O que você gostaria de revisar?</label><textarea id="customer-adjustment-message" disabled={adjustmentState === 'sending'} maxLength={800} rows={4} value={adjustmentMessage} onChange={(event) => { setAdjustmentMessage(event.target.value); adjustmentAttemptRef.current = null; clearSubmissionAttempt(`promo-brindes:quote-adjustment:${quote.id}`); if (adjustmentState !== 'idle') setAdjustmentState('idle'); setAdjustmentError(''); }} placeholder="Ex.: a quantidade mudou, preciso de outra opção de cor ou quero considerar uma embalagem diferente." /><div><span>{adjustmentMessage.length}/800</span><button type="submit" className="button button--dark" disabled={adjustmentState === 'sending'}><Send size={16} /> {adjustmentState === 'sending' ? 'Enviando…' : 'Enviar pedido de ajuste'}</button></div>{adjustmentState === 'success' && <p className="customer-adjustment__message is-success" role="status"><Check size={16} /> Pedido de ajuste enviado. Ele aparecerá na linha do tempo.</p>}{adjustmentState === 'error' && <p className="customer-adjustment__message is-error" role="alert"><MessageCircleMore size={16} /> <span>{adjustmentError || 'Não conseguimos enviar o pedido de ajuste agora. Tente novamente em alguns instantes.'}{adjustmentError === ADJUSTMENT_PENDING_LIMIT_MESSAGE && <> <Link className="text-link" to="/contato" target="_blank" rel="noreferrer">Falar com a equipe</Link></>}</span></p>}</form></section>}
       </div>
-      <aside className="customer-timeline" aria-labelledby="quote-timeline-title"><span>ACOMPANHAMENTO</span><h2 id="quote-timeline-title">Linha do tempo</h2>{quote.events.length ? <ol>{quote.events.map((event, index) => <li key={event.id} className={index === 0 ? 'is-current' : ''}><i>{index === 0 ? <Check size={14} /> : null}</i><div><strong>{event.title}</strong><time dateTime={event.createdAt}>{dateLabel(event.createdAt)}</time>{event.description && <p>{event.description}</p>}</div></li>)}</ol> : <div className="customer-timeline__empty"><PackageOpen /><p>Recebemos a solicitação. O próximo andamento aparecerá aqui.</p></div>}</aside>
+      <aside className="customer-timeline" aria-labelledby="quote-timeline-title"><span>ACOMPANHAMENTO</span><h2 id="quote-timeline-title">Linha do tempo</h2><p className="customer-timeline__next">Próximo passo: {customerNextStep(quote.status)}</p>{quote.events.length ? <ol>{quote.events.map((event, index) => <li key={event.id} className={index === 0 ? 'is-current' : ''}><i>{index === 0 ? <Check size={14} /> : null}</i><div><strong>{event.title}</strong><time dateTime={event.createdAt}>{dateLabel(event.createdAt)}</time>{event.description && <p>{event.description}</p>}</div></li>)}</ol> : <div className="customer-timeline__empty"><PackageOpen /><p>Recebemos a solicitação. O próximo andamento aparecerá aqui.</p></div>}</aside>
     </div>
     <section className="customer-repeat-cta"><div className="container"><div><span className="section-kicker">Uma boa escolha pode evoluir</span><h2>Use este briefing como ponto de partida.</h2><p>Itens, quantidades e direção de campanha voltam para sua seleção para você revisar antes de enviar uma nova solicitação.</p></div><button className="button button--light button--large" type="button" onClick={repeatQuote}><RefreshCw size={18} /> Solicitar novamente</button></div></section>
     {repeatError && !repeatConfirmationOpen && <p className="customer-repeat-error" role="alert">{repeatError}</p>}

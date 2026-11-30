@@ -181,7 +181,13 @@ try {
   // codigo nova. A folga passa a ser a mesma dos demais tetos de maquina (~4 KiB
   // sobre a medicao local de pior caso). O teto de Brotli continua sendo quem
   // barra regressao real de transferencia, e ele segue apertado.
-  assertBudget('JavaScript total', javascript, rawBytes(1024));
+  // Recalibrado em 30/11/2026 de 1024 para 1033 KiB no merge da main na PR #259
+  // (alerta comercial PF-01 + CA 076/077/081/089 e demais itens da branch). A
+  // main sozinha media 1019,9 KiB no pior caso; com a branch integrada a mesma
+  // medicao local (npm ci, tres flags ligadas) deu 1028,8 KiB, ~9 KiB de custo
+  // real das features. A folga nova e de ~4 KiB sobre a medicao local, o mesmo
+  // criterio das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(1033));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
@@ -228,7 +234,11 @@ try {
     // limpa, acima do teto de 283 herdado da calibragem anterior. 289 em producao
     // deixa ~2,6 KiB de folga sobre a medicao local e 291 cobre o pior caso com as
     // tres flags ligadas.
-    rawBytes(WORST_CASE ? 291 : 289),
+    // Recalibrado em 30/11/2026 de 289/291 para 291/293 KiB no mesmo merge: com a
+    // branch integrada a medicao local deu 289,0 KiB em producao e 290,4 KiB no
+    // pior caso, ou seja os tetos anteriores reprovavam sem folga. Mantem ~2 KiB
+    // sobre a medicao e o pior caso continua 2 KiB acima do de producao.
+    rawBytes(WORST_CASE ? 293 : 291),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));

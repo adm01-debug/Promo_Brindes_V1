@@ -1,11 +1,13 @@
 import { ArrowRight, CheckCircle2, Headphones, PackageSearch, Palette, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 export default function AboutPage() {
   return (
     <>
       <Seo title="Como trabalhamos" description="Conheça a jornada consultiva da Promo Brindes, da escolha dos produtos à proposta personalizada." path="/sobre" />
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Sobre" }]} /></div>
       <header className="content-hero content-hero--green">
         <div className="container content-hero__grid">
           <div><span className="section-kicker">Como trabalhamos</span><h1>Sua ideia vem primeiro. O produto vem depois.</h1></div>

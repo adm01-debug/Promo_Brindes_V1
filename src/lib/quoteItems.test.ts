@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeQuoteItems, normalizeQuoteItemsForTransmission, reconcileHistoricalQuoteItems } from './quoteItems';
+import { describeRepeatQuantityChanges, normalizeQuoteItems, normalizeQuoteItemsForTransmission, reconcileHistoricalQuoteItems } from './quoteItems';
 import type { CatalogProduct, QuoteItem } from '../types';
 
 const item: QuoteItem = {
@@ -53,5 +53,18 @@ describe('revalidação de itens históricos', () => {
   it('falha fechado quando a transmissão precisaria arredondar ou limitar quantidade', () => {
     expect(() => normalizeQuoteItemsForTransmission([{ ...item, quantity: 10.5 }])).toThrow('itens inválidos');
     expect(() => normalizeQuoteItemsForTransmission([{ ...item, quantity: 2_000_000 }])).toThrow('itens inválidos');
+  });
+});
+
+describe('quantidades ajustadas ao repetir (PF-43)', () => {
+  it('mostra o que o catalogo atual mudou em vez de esconder o ajuste', () => {
+    const reconciled = reconcileHistoricalQuoteItems([item], [product]);
+    const changes = describeRepeatQuantityChanges([item], reconciled);
+    expect(changes).toEqual([{ name: 'Produto atual', from: 40, to: 50 }]);
+  });
+
+  it('nao gera aviso quando a quantidade se mantem', () => {
+    const reconciled = reconcileHistoricalQuoteItems([item], [product]);
+    expect(describeRepeatQuantityChanges(reconciled, reconciled)).toEqual([]);
   });
 });

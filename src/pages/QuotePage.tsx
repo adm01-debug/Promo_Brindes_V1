@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
+import { ClearSelectionConfirm } from '../components/ClearSelectionConfirm';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
@@ -19,13 +20,13 @@ import {
   CAMPAIGN_MOODS,
   CAMPAIGN_SCALES,
 } from '../lib/campaignPresets';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingLabels } from '../lib/quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels } from '../lib/quoteBriefing';
 import { clearQuoteRepeat, loadQuoteRepeat } from '../lib/quoteRepeat';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
 import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
-import { confirmationDeliveryLabel, quoteConfirmationTitle, type ConfirmationDeliveryStatus } from '../lib/quoteConfirmation';
+import { confirmationDeliveryLabel, quoteAnalysisPromise, quoteConfirmationTitle, type ConfirmationDeliveryStatus } from '../lib/quoteConfirmation';
 import { useInitialSuccessScroll } from '../lib/useInitialSuccessScroll';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 
@@ -39,12 +40,12 @@ function formatPhone(value: string): string {
 
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
-  if (contact.name.trim().length < 2) errors.name = 'Informe seu nome.';
-  if (contact.company.trim().length < 2) errors.company = 'Informe o nome da empresa.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Informe um e-mail válido.';
-  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Informe um telefone com DDD.';
-  if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data a partir de hoje.';
-  if (!contact.privacyAccepted) errors.privacyAccepted = 'Confirme que leu o aviso de privacidade.';
+  if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
+  if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.';
+  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
+  if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
+  if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
   return errors;
 }
 
@@ -96,6 +97,7 @@ export default function QuotePage() {
   const [params] = useSearchParams();
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
+  const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
   const [contact, setContact] = useState(savedDraft.contact);
   const [briefing, setBriefing] = useState(() => {
     const restored = repeatContext?.briefing ? { ...EMPTY_QUOTE_BRIEFING, ...repeatContext.briefing } : savedDraft.briefing;
@@ -116,6 +118,8 @@ export default function QuotePage() {
   const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
   const [success, setSuccess] = useState<{ mode: 'endpoint' | 'email'; href?: string; requestId?: string; contactName?: string; itemCount?: number; confirmations?: { email: 'sent' | 'pending' | 'unavailable'; whatsapp: ConfirmationDeliveryStatus }; assets?: { status: 'attached' | 'pending'; count: number } } | null>(null);
   const [website, setWebsite] = useState('');
+  const [confirmClearSelection, setConfirmClearSelection] = useState(false);
+  const clearSelection = () => { if (cart.itemCount > 0) setConfirmClearSelection(true); };
   const formRef = useRef<HTMLFormElement>(null);
   const availabilityNoticeRef = useRef<HTMLDivElement>(null);
   // Ao responder ou recusar, os quatro botões deixam de existir. Sem mover o
@@ -245,6 +249,7 @@ export default function QuotePage() {
 
   // N-147: valida uma única chave ao sair do campo, reaproveitando `validate`.
   function validateField<Key extends keyof QuoteContact>(key: Key, nextContact: QuoteContact) {
+    if (submittingRef.current) return;
     setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
     const message = validate(nextContact)[key];
     setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
@@ -493,7 +498,7 @@ export default function QuotePage() {
           <span className="success-page__icon"><CheckCircle2 size={42} /></span>
           <span className="section-kicker">{endpointSuccess ? 'Solicitação recebida' : 'Briefing em movimento'}</span>
           <h1>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
-          <p>{endpointSuccess ? 'Nosso time de especialistas vai analisar suas referências e confirmar as possibilidades de personalização e prazo.' : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
+          <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
           {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
 
           {endpointSuccess && (
@@ -517,7 +522,7 @@ export default function QuotePage() {
             </section>
           )}
 
-          {success.assets && <div className={`sp-asset ${success.assets.status === 'pending' ? 'sp-asset--warning' : ''}`} role="status"><strong>{success.assets.status === 'attached' ? 'Arquivos protegidos vinculados' : 'Orçamento recebido; vínculo dos arquivos pendente'}</strong><span>{success.assets.status === 'attached' ? `${success.assets.count} ${success.assets.count === 1 ? 'arquivo acompanha' : 'arquivos acompanham'} este briefing.` : 'Os arquivos continuam privados na sua conta. Tente vinculá-los novamente sem reenviar o orçamento.'}</span>{success.assets.status === 'pending' && <button type="button" className="text-button" onClick={() => void retryAssetAttachment()}>Tentar vincular novamente</button>}</div>}
+          {success.assets && <div className={`sp-asset ${success.assets.status === 'pending' ? 'sp-asset--warning' : ''}`} role={success.assets.status === 'pending' ? 'alert' : 'status'}><strong>{success.assets.status === 'attached' ? 'Arquivos protegidos vinculados' : 'Orçamento recebido; vínculo dos arquivos pendente'}</strong><span>{success.assets.status === 'attached' ? `${success.assets.count} ${success.assets.count === 1 ? 'arquivo acompanha' : 'arquivos acompanham'} este briefing.` : 'Os arquivos continuam privados na sua conta. Tente vinculá-los novamente sem reenviar o orçamento.'}</span>{success.assets.status === 'pending' && <button type="button" className="text-button" onClick={() => void retryAssetAttachment()}>Tentar vincular novamente</button>}</div>}
           <div className="success-page__actions">
             {success.href && <a className="button button--green" href={success.href}><Mail size={18} /> Abrir e-mail novamente</a>}
             {endpointSuccess && <Link className="button button--green" to="/entrar?next=/minha-conta">Acompanhar meus orçamentos</Link>}
@@ -588,7 +593,7 @@ export default function QuotePage() {
 
       <div className="container quote-layout">
         <fieldset className="quote-items submission-lock" aria-labelledby="selection-title" disabled={sending}>
-          <div className="quote-section-heading"><div><span>01</span><div><h2 id="selection-title">Produtos selecionados</h2><p>{cart.itemCount} {cart.itemCount === 1 ? 'item' : 'itens'} · {totalUnits.toLocaleString('pt-BR')} unidades estimadas</p></div></div><button type="button" onClick={cart.clear}>Limpar seleção</button></div>
+          <div className="quote-section-heading"><div><span>01</span><div><h2 id="selection-title">Produtos selecionados</h2><p>{cart.itemCount} {cart.itemCount === 1 ? 'item' : 'itens'} · {totalUnits.toLocaleString('pt-BR')} unidades estimadas</p></div></div><button type="button" onClick={clearSelection}>Limpar seleção</button></div>
           {cart.items.some((item) => item.productUnavailable || item.variantUnavailable) && <div ref={availabilityNoticeRef} className="quote-availability-alert" role="alert" tabIndex={-1}><strong>Esta seleção precisa de revisão.</strong><span>Um produto ou uma cor de uma solicitação anterior mudou no catálogo. Remova a referência sinalizada ou escolha uma opção atual.</span></div>}
           <div className="quote-items__list">
             {cart.items.map((item) => (
@@ -606,6 +611,17 @@ export default function QuotePage() {
 
         <section className="quote-form-section" aria-labelledby="briefing-title">
           <div className="quote-section-heading"><div><span>02</span><div><h2 id="briefing-title">Seu briefing</h2><p>Campos com * são obrigatórios</p></div></div><button type="button" className="text-button" disabled={sending} onClick={discardDraft}>Apagar rascunho</button></div>
+          {repeatQuantityChanges.length > 0 && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o orçamento">
+              <strong>O catálogo mudou desde o orçamento original.</strong>
+              <ul>
+                {repeatQuantityChanges.map((change) => (
+                  <li key={change.name}>{change.name}: {change.from.toLocaleString('pt-BR')} → {change.to.toLocaleString('pt-BR')} unidades (mínimo atual)</li>
+                ))}
+              </ul>
+              <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
+            </aside>
+          )}
           <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.</p>
           {(campaignLabels.length > 0 || campaignContextOpen) && (
             <aside className="quote-campaign-context" aria-label="Contexto recuperado da sua campanha">
@@ -622,21 +638,20 @@ export default function QuotePage() {
                   </div>
                 )}
               </div>
-              {campaignContextOpen ? (
-                <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
+              <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
+                {!campaignContextOpen && <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>}
+                <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                  {/* CA 040: descartar o contexto nao pode depender de abrir o editor. */}
                   <button type="button" className="text-button text-button--danger" onClick={() => setActiveCampaign(undefined)}>Remover contexto</button>
+                  {!campaignContextOpen && <button type="button" className="text-button" onClick={() => setCampaignContextOpen(true)}>Ajustar contexto</button>}
                 </div>
-              ) : (
-                <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
-                  <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>
-                  <button type="button" className="text-button" onClick={() => setCampaignContextOpen(true)}>Ajustar contexto</button>
-                </div>
-              )}
+              </div>
             </aside>
           )}
           <form ref={formRef} className="quote-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
             <fieldset className="submission-lock" disabled={sending}>
             <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
+            {!auth.user && <p className="quote-form__account-hint" id="quote-account-hint">Preencher o briefing não exige conta. Criar uma conta (opcional) guarda este orçamento no seu histórico, permite anexar referências com segurança e acompanhar cada etapa. <Link to="/entrar?next=/orcamento">Entrar ou criar conta</Link></p>}
             {(() => {
               const summary = [
                 ...(Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>)
@@ -678,7 +693,7 @@ export default function QuotePage() {
               <div className="form-field"><label htmlFor="deadlineFlexibility">Recebimento <span>opcional</span></label><select id="deadlineFlexibility" name="deadlineFlexibility" value={briefing.deadlineFlexibility} onChange={(event) => updateBriefing('deadlineFlexibility', event.target.value as QuoteBriefingForm['deadlineFlexibility'])}><option value="">Ainda vou confirmar</option>{Object.entries(quoteBriefingLabels.deadlineFlexibility).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
               <div className="form-field"><label htmlFor="budgetScope">Investimento considerado <span>opcional</span></label><select id="budgetScope" name="budgetScope" value={briefing.budgetScope} onChange={(event) => updateBriefing('budgetScope', event.target.value as QuoteBriefingForm['budgetScope'])} aria-invalid={Boolean(briefingErrors.budgetScope)} aria-describedby={briefingErrors.budgetScope ? 'budget-scope-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetScope).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetScope && <span id="budget-scope-error" className="field-error">{briefingErrors.budgetScope}</span>}</div>
               <div className="form-field"><label htmlFor="budgetRange">Faixa de investimento <span>opcional</span></label><select id="budgetRange" name="budgetRange" value={briefing.budgetRange} onChange={(event) => updateBriefing('budgetRange', event.target.value as QuoteBriefingForm['budgetRange'])} aria-invalid={Boolean(briefingErrors.budgetRange)} aria-describedby={briefingErrors.budgetRange ? 'budget-range-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetRange).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetRange && <span id="budget-range-error" className="field-error">{briefingErrors.budgetRange}</span>}</div>
-              <div className="form-field"><label htmlFor="responseChannel">Como prefere continuar a conversa? <span>opcional</span></label><select id="responseChannel" name="responseChannel" value={briefing.responseChannel} onChange={(event) => updateBriefing('responseChannel', event.target.value as QuoteBriefingForm['responseChannel'])}><option value="">Sem preferência</option>{Object.entries(quoteBriefingLabels.responseChannel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
+              <div className="form-field"><label htmlFor="responseChannel">Como prefere continuar a conversa? <span>opcional</span></label><select id="responseChannel" name="responseChannel" value={briefing.responseChannel} aria-describedby="response-channel-hint" onChange={(event) => updateBriefing('responseChannel', event.target.value as QuoteBriefingForm['responseChannel'])}><option value="">Sem preferência</option>{Object.entries(quoteBriefingLabels.responseChannel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small id="response-channel-hint">{quoteBriefingChannelNotice(briefing)}</small></div>
               <div className="form-field form-field--wide"><label htmlFor="brandAssetStatus">Identidade visual <span>opcional</span></label><select id="brandAssetStatus" name="brandAssetStatus" value={briefing.brandAssetStatus} onChange={(event) => updateBriefing('brandAssetStatus', event.target.value as QuoteBriefingForm['brandAssetStatus'])}><option value="">Conte para a gente em que ponto está</option>{Object.entries(quoteBriefingLabels.brandAssetStatus).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small>Se estiver conectado à sua conta, você pode anexar logo e referências no espaço privado abaixo.</small></div>
               <div className="form-field form-field--wide"><BriefingAssetUploader value={briefingAssetIds} onChange={setBriefingAssetIds} contactEmail={contact.email} onBusyChange={setAssetBusy} /></div>
               <div className="form-field form-field--wide"><label htmlFor="notes">Qual é a ideia da ação? <span>opcional</span></label><textarea id="notes" name="notes" rows={5} maxLength={800} placeholder="Ex.: onboarding para 300 pessoas, visual mais street, preferência por materiais reciclados, logo em uma cor…" value={contact.notes} onChange={(event) => updateField('notes', event.target.value)} /><small className="char-count">{contact.notes.length}/800</small></div>
@@ -693,6 +708,7 @@ export default function QuotePage() {
         </section>
       </div>
       <div className="container quote-faq-wrap"><ContextualFaq scope="quote" /></div>
+      <ClearSelectionConfirm open={confirmClearSelection} itemCount={cart.itemCount} idSuffix="quote-page" onCancel={() => setConfirmClearSelection(false)} onConfirm={() => { cart.clear(); setConfirmClearSelection(false); }} />
     </>
   );
 }

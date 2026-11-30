@@ -2,6 +2,7 @@ import { ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2, X } 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
+import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
@@ -15,8 +16,6 @@ export function QuoteDrawer() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const clearTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const clearCancelRef = useRef<HTMLButtonElement>(null);
-  const clearDialogRef = useRef<HTMLElement>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
@@ -81,24 +80,6 @@ export function QuoteDrawer() {
     // cart.drawerOpen e cart.setDrawerOpen já cobrem o que o efeito de fato lê.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cart.drawerOpen, cart.setDrawerOpen, confirmClear]);
-
-  useEffect(() => {
-    if (!confirmClear) return;
-    clearCancelRef.current?.focus();
-    const keepFocus = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { closeClearConfirmation(); return; }
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(clearDialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])') || []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    window.addEventListener('keydown', keepFocus);
-    return () => window.removeEventListener('keydown', keepFocus);
-  }, [closeClearConfirmation, confirmClear]);
 
   useEffect(() => {
     if (cart.drawerOpen && cart.itemCount === 0) closeRef.current?.focus();
@@ -280,16 +261,7 @@ export function QuoteDrawer() {
           </>
         )}
       </div>
-      {confirmClear && (
-        <div className="quote-clear-backdrop" role="presentation" onMouseDown={(event) => { if (event.currentTarget === event.target) closeClearConfirmation(); }}>
-          <section ref={clearDialogRef} className="quote-clear-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="quote-clear-title" aria-describedby="quote-clear-description">
-            <span className="section-kicker">MINHA SELEÇÃO</span>
-            <h3 id="quote-clear-title">Limpar todos os produtos?</h3>
-            <p id="quote-clear-description">Você poderá desfazer esta ação nos próximos segundos. A direção de campanha continua disponível para um novo começo.</p>
-            <div><button ref={clearCancelRef} className="button button--outline" type="button" onClick={closeClearConfirmation}>Manter seleção</button><button className="button button--dark" type="button" onClick={() => { cart.clear(); setConfirmClear(false); }}>Limpar produtos</button></div>
-          </section>
-        </div>
-      )}
+      <ClearSelectionConfirm open={confirmClear} itemCount={cart.itemCount} idSuffix="quote-drawer" onCancel={closeClearConfirmation} onConfirm={() => { cart.clear(); setConfirmClear(false); }} />
     </div>
   );
 }

@@ -75,6 +75,18 @@ export function customerStatusLabel(status: CustomerQuoteStatus): string {
   return customerStatusOptions.find((option) => option.value === status)?.label || 'Em acompanhamento';
 }
 
+const NEXT_STEP_BY_STATUS: Record<CustomerQuoteStatus, string> = {
+  new: 'Recebemos sua solicitação. O próximo passo é a leitura do briefing pelo nosso time de especialistas.',
+  triaged: 'Seu briefing está em análise. Em seguida montamos a curadoria das opções.',
+  in_progress: 'Estamos selecionando produtos e quantidades. Depois disso a proposta fica disponível aqui.',
+  quoted: 'Sua proposta está disponível acima. Abra o arquivo, confira as versões e envie um pedido de ajuste se precisar.',
+  closed: 'Esta solicitação foi encerrada. Você pode usar o briefing como ponto de partida para uma nova solicitação.',
+};
+
+export function customerNextStep(status: CustomerQuoteStatus): string {
+  return NEXT_STEP_BY_STATUS[status] || NEXT_STEP_BY_STATUS.new;
+}
+
 export function customerStatusTone(status: CustomerQuoteStatus): 'new' | 'progress' | 'ready' | 'closed' {
   if (status === 'quoted') return 'ready';
   if (status === 'closed') return 'closed';

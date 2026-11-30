@@ -90,6 +90,7 @@ test('seleção feita num dispositivo aparece no outro, e limpar num deles esvaz
   await dispositivoA.goto('/orcamento');
   await expect(dispositivoA.getByRole('heading', { name: BRIEFING })).toBeVisible();
   await dispositivoA.getByRole('button', { name: 'Limpar seleção' }).click();
+  await dispositivoA.getByRole('alertdialog', { name: 'Limpar todos os produtos?' }).getByRole('button', { name: 'Limpar produtos' }).click();
   await expect(dispositivoB.getByRole('heading', { name: VAZIA })).toBeVisible({ timeout: 10_000 });
   await expect(dispositivoB.getByText(product.name)).toHaveCount(0);
 });

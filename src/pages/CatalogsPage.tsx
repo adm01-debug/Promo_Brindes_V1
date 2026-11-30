@@ -16,6 +16,7 @@ import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitl
 import { catalogSocialImage } from '../../shared/socialImages';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveCatalogEditorialId } from '../../shared/catalogEditorial';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -198,6 +199,7 @@ export default function CatalogsPage() {
         image={sharedCollection ? catalogSocialImage(sharedCollection.id) : undefined}
       />
 
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogos" }]} /></div>
       <header className="catalogs-hero" aria-labelledby="catalogs-title">
         <div className="container catalogs-hero__grid">
           <div className="catalogs-hero__copy">

@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   COMMERCIAL_ALERT_TIMEOUT_MS,
+  commercialAlertsEnabled,
   deliverCommercialAlertJob,
   deliverCommercialTeamAlertNow,
   parseCommercialAlertJob,
+  resetCommercialAlertWarnings,
   type CommercialAlertJob,
 } from '../../api/_lib/commercialTeamAlerts.js';
 
@@ -17,6 +19,8 @@ function validJob(overrides: Partial<CommercialAlertJob> = {}): CommercialAlertJ
     existingProvider: null,
     existingProviderMessageId: null,
     requestId: REQUEST_ID,
+    quoteRequestId: '',
+    pendingAdjustments: 0,
     attempt: 1,
     protocol: 'PB-2026-0001',
     recipientEmail: 'ana@empresa.com.br',
@@ -46,6 +50,20 @@ function validContactJob(overrides: Partial<CommercialAlertJob> = {}): Commercia
   });
 }
 
+/** Ajuste pedido pelo titular: aponta para o orcamento dono e informa quantos
+ * ajustes seguem em aberto. O texto livre do ajuste nunca entra no envelope. */
+function validAdjustmentJob(overrides: Partial<CommercialAlertJob> = {}): CommercialAlertJob {
+  return validJob({
+    requestKind: 'adjustment',
+    items: [],
+    preferredChannel: '',
+    pageUrl: '',
+    quoteRequestId: REQUEST_ID,
+    pendingAdjustments: 2,
+    ...overrides,
+  });
+}
+
 function configureSiteDatabase() {
   vi.stubEnv('SITE_SUPABASE_URL', 'https://xlzmclcjdncjfdrjxclt.supabase.co');
   vi.stubEnv('SITE_SUPABASE_SECRET_KEY', `sb_secret_${'x'.repeat(40)}`);
@@ -71,6 +89,36 @@ function commercialFetchMock(job?: unknown, webhookStatus = 202) {
 
 describe('alerta comercial de orçamento (PF-01)', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  describe('rodada sem destino configurado nao passa em silencio', () => {
+    it('registra a falta de canal uma vez e mantem o lead na fila', async () => {
+      configureSiteDatabase();
+      resetCommercialAlertWarnings();
+      vi.stubEnv('VERCEL_ENV', 'production');
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+      const fetchMock = commercialFetchMock(validJob());
+      vi.stubGlobal('fetch', fetchMock);
+
+      // Caminho sincrono do lead: sem destino, nao reivindica o job e avisa.
+      await expect(deliverCommercialTeamAlertNow(REQUEST_ID)).resolves.toBe('pending');
+      expect(commercialAlertsEnabled('sync')).toBe(false);
+      const calls = [...warn.mock.calls, ...info.mock.calls]
+        .map((entry) => JSON.stringify(entry))
+        .filter((entry) => entry.includes('commercial_alert_channel_missing'));
+      // Um aviso por instancia: a rodada seguinte nao repete o alarme.
+      const first = calls[0];
+      expect(first).toContain('webhook_url_or_email_provider_not_configured');
+      expect(first).toContain('"surface":"sync"');
+      const warnedOnce = warn.mock.calls.length;
+      await expect(deliverCommercialTeamAlertNow(REQUEST_ID)).resolves.toBe('pending');
+      expect(warn.mock.calls).toHaveLength(warnedOnce);
+      expect(fetchMock).not.toHaveBeenCalled();
+      warn.mockRestore();
+      info.mockRestore();
+      resetCommercialAlertWarnings();
+    });
+  });
 
   describe('parseCommercialAlertJob', () => {
     it('rejeita payload sem a forma mínima do job', () => {
@@ -170,6 +218,27 @@ describe('alerta comercial de orçamento (PF-01)', () => {
       expect(envelope.protocol).toBe('PB-2026-0001');
       expect(envelope.contact).toMatchObject({ name: 'Ana Silva', email: 'ana@empresa.com.br', company: 'Empresa Exemplo' });
       expect(envelope.items).toEqual([{ name: 'Mochila', sku: 'MO-42', quantity: 100, colorName: 'Verde' }]);
+    });
+
+    it('envia o envelope do ajuste apontando para o orcamento dono', async () => {
+      configureSiteDatabase();
+      vi.stubEnv('COMMERCIAL_TEAM_WEBHOOK_URL', WEBHOOK_URL);
+      const job = validAdjustmentJob();
+      const fetchMock = commercialFetchMock(job);
+      vi.stubGlobal('fetch', fetchMock);
+
+      const controller = new AbortController();
+      await expect(deliverCommercialAlertJob(job, controller.signal)).resolves.toBe('sent');
+
+      const webhookCall = fetchMock.mock.calls.find(([url]) => String(url) === WEBHOOK_URL);
+      expect(webhookCall).toBeDefined();
+      const [, init] = webhookCall as [unknown, RequestInit];
+      const envelope = JSON.parse(String(init.body)) as Record<string, unknown>;
+      expect(envelope.event).toBe('adjustment_requested');
+      expect(envelope.requestId).toBe(REQUEST_ID);
+      expect(envelope.quoteRequestId).toBe(REQUEST_ID);
+      expect(envelope.pendingAdjustments).toBe(2);
+      expect(envelope).not.toHaveProperty('message');
     });
 
     it('envia o envelope do contato, sem campo de orçamento e sem o texto livre do lead', async () => {

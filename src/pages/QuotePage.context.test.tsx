@@ -71,6 +71,7 @@ vi.mock('../lib/quoteRepeat', () => ({ loadQuoteRepeat: () => undefined, clearQu
 vi.mock('../lib/personalDataReset', () => ({ clearPersonalQuoteStorage: vi.fn() }));
 vi.mock('../lib/quoteConfirmation', () => ({
   confirmationDeliveryLabel: () => '', quoteConfirmationTitle: () => '',
+  quoteAnalysisPromise: () => 'Nosso time vai analisar a sua solicitacao.',
 }));
 vi.mock('../lib/useInitialSuccessScroll', () => ({ useInitialSuccessScroll: vi.fn() }));
 import QuotePage from './QuotePage';
@@ -106,9 +107,10 @@ describe('editor do contexto da campanha no orçamento (PF-41)', () => {
     expect(mocks.setCampaign).toHaveBeenCalledWith(expect.objectContaining({ mood: 'premium', moment: 'evento', source: 'finder' }));
   });
 
-  it('permite remover o contexto recuperado do carrinho', () => {
+  it('permite remover o contexto recuperado do carrinho sem abrir o editor (CA 040)', () => {
     renderPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    // O botao tem de estar na superficie visivel, nao atras de "Ajustar contexto".
+    expect(screen.queryByLabelText('Editor do contexto da campanha')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
     expect(mocks.setCampaign).toHaveBeenCalledWith(undefined);
   });
@@ -168,6 +170,7 @@ describe('feedback de clareza do envio (PF-54)', () => {
     fillContact();
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
 
+    await waitFor(() => expect(mocks.submitQuoteRequest).toHaveBeenCalled());
     const choice = await screen.findByRole('button', { name: 'Ficou claro' });
     mocks.track.mockClear();
     fireEvent.click(choice);
@@ -247,10 +250,10 @@ describe('validacao antecipada por campo (CA 075)', () => {
     renderPage();
     const email = screen.getByLabelText('Seu e-mail *');
     fireEvent.change(email, { target: { value: 'ana@' } });
-    expect(screen.queryByText('Informe um e-mail válido.')).toBeNull();
+    expect(screen.queryByText(/Confira o e-mail/, { selector: '.field-error' })).toBeNull();
     fireEvent.blur(email);
 
-    expect(await screen.findByText('Informe um e-mail válido.')).toBeInTheDocument();
+    expect(await screen.findByText(/Confira o e-mail/, { selector: '.field-error' })).toBeInTheDocument();
     expect(email).toHaveAttribute('aria-invalid', 'true');
     expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
   });
@@ -260,10 +263,10 @@ describe('validacao antecipada por campo (CA 075)', () => {
     const phone = screen.getByLabelText('Telefone / WhatsApp *');
     fireEvent.change(phone, { target: { value: '11' } });
     fireEvent.blur(phone);
-    expect(await screen.findByText('Informe um telefone com DDD.')).toBeInTheDocument();
+    expect(await screen.findByText(/Inclua o DDD/, { selector: '.field-error' })).toBeInTheDocument();
 
     fireEvent.change(phone, { target: { value: '11999999999' } });
-    await waitFor(() => expect(screen.queryByText('Informe um telefone com DDD.')).toBeNull());
+    await waitFor(() => expect(screen.queryByText(/Inclua o DDD/, { selector: '.field-error' })).toBeNull());
     expect(phone).toHaveAttribute('aria-invalid', 'false');
   });
 
@@ -304,5 +307,49 @@ describe('envio que estoura o tempo (CA 079)', () => {
     expect(alerta).toHaveTextContent('Não sabemos se a solicitação chegou');
     expect(screen.getByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toHaveAttribute('href', '/entrar?next=/minha-conta');
     expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'timeout' });
+  });
+});
+
+describe('anexo pendente anunciado como impedimento (CA 077)', () => {
+  const fillBasics = () => {
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+  };
+
+  beforeEach(() => {
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({ mode: 'endpoint', requestId: 'r-1', confirmations: { email: 'sent', whatsapp: 'unavailable' } });
+  });
+  afterEach(cleanup);
+
+  it('mantem o anuncio como status quando nao ha impedimento', async () => {
+    renderPage();
+    fillBasics();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+    expect(await screen.findByRole('link', { name: /Acompanhar meus or/ })).toBeInTheDocument();
+    expect(screen.queryByText(/v.inculo dos arquivos pendente/)).toBeNull();
+  });
+});
+
+describe('conta como beneficio opcional no formulario (PF-28)', () => {
+  afterEach(() => {
+    cleanup();
+    mocks.user = null;
+  });
+
+  it('explica o beneficio e deixa claro que a conta e opcional', () => {
+    renderPage();
+    const aviso = screen.getByText(/n.o exige conta/);
+    expect(aviso).toHaveTextContent('histórico');
+    expect(screen.getByRole('link', { name: 'Entrar ou criar conta' })).toHaveAttribute('href', '/entrar?next=/orcamento');
+  });
+
+  it('nao convida a entrar quem ja esta logado', () => {
+    mocks.user = { id: 'u-1', email: 'ana@empresa.test' } as { id: string };
+    renderPage();
+    expect(screen.queryByText(/n.o exige conta/)).toBeNull();
   });
 });

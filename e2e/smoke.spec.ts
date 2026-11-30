@@ -398,6 +398,59 @@ test('link persistente espera a consulta e confirma antes de substituir a seleç
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{}').selectionTitle)).toBeUndefined();
 });
 
+test('link persistente revogado para de expor a seleção para quem abre depois', async ({ page }) => {
+  // O que o dono do link revoga tem de valer para o proximo visitante: o servico
+  // responde sem itens, e a pagina nao pode mostrar produto, contagem nem o
+  // botao de duplicar — so a saida pelo catalogo.
+  const token = '22222222-2222-4222-8222-222222222222';
+  let revogado = false;
+  await page.route('**/api/shared-selections', async (route) => {
+    const body = JSON.parse(route.request().postData() || '{}') as { action?: string };
+    if (body.action === 'revoke') {
+      revogado = true;
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ revoked: true }) });
+      return;
+    }
+    // Contrato real de `api/shared-selections.ts`: `read` de um token revogado
+    // responde 404 com mensagem, nao 200 com corpo vazio.
+    if (revogado) {
+      await route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'shared_selection_not_found', message: 'Esta seleção não está disponível.' }) });
+      return;
+    }
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({ items: [{ id: product.id, q: 100 }], expiresAt: '2030-01-01T12:00:00.000Z' }),
+    });
+  });
+
+  await page.goto(`/selecoes/compartilhada?s=${token}`);
+  await expect(page.getByText(product.name).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Duplicar e ajustar' })).toBeEnabled();
+
+  // Chamada feita do proprio navegador: page.request nao passa pelo route,
+  // entao o estado do servico simulado nunca viraria "revogado".
+  const revokeStatus = await page.evaluate(async (linkToken) => {
+    const response = await fetch('/api/shared-selections', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'revoke', token: linkToken, managementToken: '33333333-3333-4333-8333-333333333333' }),
+    });
+    return response.status;
+  }, token);
+  expect(revokeStatus).toBe(200);
+  expect(revogado).toBe(true);
+
+  // Nova visita, como faria outra pessoa: nada da selecao pode reaparecer.
+  await page.goto(`/selecoes/compartilhada?s=${token}`);
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText('Este link expirou ou foi revogado.')).toBeVisible();
+  await expect(page.getByText(product.name)).toHaveCount(0);
+  // O botao existe no cabecalho, mas nao serve para nada: fica desabilitado.
+  await expect(page.getByRole('button', { name: 'Duplicar e ajustar' })).toBeDisabled();
+  // A saida continua existindo: o catalogo segue acessivel pela navegacao.
+  await expect(page.getByRole('link', { name: /Cat.logos/i }).first()).toBeVisible();
+});
+
 test('soluções editoriais levam a uma curadoria explícita, não a uma promessa de estoque', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: /Onboarding sem kit genérico/i }).click();
