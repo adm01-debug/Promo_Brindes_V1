@@ -42,12 +42,34 @@ function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
   if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
   if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: e por ele que enviamos a proposta e o protocolo.';
-  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD: e por WhatsApp ou telefone que alinhamos os detalhes.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.';
+  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
   if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
   if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
   return errors;
 }
+
+const QUOTE_BRIEFING_LABELS: Partial<Record<keyof QuoteBriefingForm, string>> = {
+  actionName: 'Como você chama esta ação',
+  eventDate: 'Quando é o evento',
+  deadlineFlexibility: 'Recebimento',
+  budgetScope: 'Investimento considerado',
+  budgetRange: 'Faixa de investimento',
+  responseChannel: 'Canal de resposta',
+  brandAssetStatus: 'Materiais da marca',
+};
+
+const QUOTE_CONTACT_LABELS: Record<keyof QuoteContact, string> = {
+  name: 'Seu nome',
+  company: 'Empresa',
+  email: 'Seu e-mail',
+  phone: 'Telefone / WhatsApp',
+  city: 'Cidade / UF',
+  deadline: 'Quando você precisa receber',
+  notes: 'Observações',
+  privacyAccepted: 'Aviso de privacidade',
+  whatsappCopyAccepted: 'Cópia no WhatsApp',
+};
 
 function browserLocationKey(): string {
   // submit só roda no navegador, mas este fallback mantém o módulo seguro em
@@ -72,13 +94,6 @@ export default function QuotePage() {
   const cart = useQuoteCart();
   const auth = useCustomerAuth();
   const identityKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}`;
-  // CA 071: quem esta logado nao deveria redigitar o que a conta ja sabe. So
-  // preenche campo vazio — um e-mail digitado a mao (ou salvo no rascunho) manda.
-  const accountEmail = auth.user?.email?.trim().toLowerCase() || '';
-  useEffect(() => {
-    if (!accountEmail) return;
-    setContact((current) => (current.email.trim() ? current : { ...current, email: accountEmail }));
-  }, [accountEmail]);
   const [params] = useSearchParams();
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
@@ -90,9 +105,15 @@ export default function QuotePage() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteContact, string>>>({});
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
+  // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
+  const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
+  // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
+  // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
+  const [assetBusy, setAssetBusy] = useState(false);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
   const [success, setSuccess] = useState<{ mode: 'endpoint' | 'email'; href?: string; requestId?: string; contactName?: string; itemCount?: number; confirmations?: { email: 'sent' | 'pending' | 'unavailable'; whatsapp: ConfirmationDeliveryStatus }; assets?: { status: 'attached' | 'pending'; count: number } } | null>(null);
@@ -226,9 +247,11 @@ export default function QuotePage() {
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
   }
 
-  function validateField(key: keyof QuoteContact) {
+  // N-147: valida uma única chave ao sair do campo, reaproveitando `validate`.
+  function validateField<Key extends keyof QuoteContact>(key: Key, nextContact: QuoteContact) {
     if (submittingRef.current) return;
-    const message = validate(contact)[key];
+    setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
+    const message = validate(nextContact)[key];
     setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
   }
 
@@ -236,6 +259,7 @@ export default function QuotePage() {
     setBriefing((current) => ({ ...current, [key]: value }));
     if (briefingErrors[key]) setBriefingErrors((current) => ({ ...current, [key]: undefined }));
     if (submitError) setSubmitError('');
+    if (uncertainSubmission) setUncertainSubmission(false);
     if (key === 'actionName') cart.setSelectionTitle(value as string);
     // PF-54: registra quais dimensões do resumo foram ajustadas, nunca o texto.
     trackFunnelEvent('summary_edited', { field: key, filled: Boolean(String(value ?? '').trim()) });
@@ -280,8 +304,15 @@ export default function QuotePage() {
     setBriefing(EMPTY_QUOTE_BRIEFING);
     setErrors({});
     setBriefingErrors({});
+    setTouchedFields({});
     setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
   }
+
+  const accountEmail = auth.user?.email?.trim() || '';
+  useEffect(() => {
+    if (!accountEmail) return;
+    setContact((current) => (current.email.trim() ? current : { ...current, email: accountEmail }));
+  }, [accountEmail]);
 
   useEffect(() => {
     if (!cartInitializedRef.current) {
@@ -302,6 +333,11 @@ export default function QuotePage() {
     }
     const nextErrors = validate(contact);
     setErrors(nextErrors);
+    setTouchedFields(
+      Object.fromEntries(Object.keys(QUOTE_CONTACT_LABELS).map((field) => [field, true])) as Partial<
+        Record<keyof QuoteContact, boolean>
+      >,
+    );
     const firstError = Object.keys(nextErrors)[0] as keyof QuoteContact | undefined;
     if (firstError) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
@@ -406,9 +442,11 @@ export default function QuotePage() {
       // mostrar um erro genérico agora exibiria uma mensagem sem relação com o
       // formulário recém-resetado, referente a uma submissão de outra pessoa.
       if (operationIsStale()) return;
+      const timedOut = error instanceof Error && error.message.includes('Não sabemos se a solicitação chegou');
       const reason = error instanceof ClientRequestError
         ? error.status === 429 ? 'rate_limited' : error.status === 409 ? 'conflict' : error.status && error.status < 500 ? 'validation' : 'network'
-        : 'unknown';
+        : timedOut ? 'timeout' : 'unknown';
+      if (timedOut) setUncertainSubmission(true);
       trackFunnelEvent('quote_submission_failed', { item_count: cart.items.length, reason });
       setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.');
     } finally {
@@ -460,7 +498,7 @@ export default function QuotePage() {
           <span className="success-page__icon"><CheckCircle2 size={42} /></span>
           <span className="section-kicker">{endpointSuccess ? 'Solicitação recebida' : 'Briefing em movimento'}</span>
           <h1>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
-          <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a sele??o preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
+          <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
           {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
 
           {endpointSuccess && (
@@ -613,14 +651,43 @@ export default function QuotePage() {
           <form ref={formRef} className="quote-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
             <fieldset className="submission-lock" disabled={sending}>
             <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
-            {!auth.user && <p className="quote-form__account-hint" id="quote-account-hint">Preencher o briefing n?o exige conta. Criar uma conta (opcional) guarda este or?amento no seu hist?rico, permite anexar refer?ncias com seguran?a e acompanhar cada etapa. <Link to="/entrar?next=/orcamento">Entrar ou criar conta</Link></p>}
+            {!auth.user && <p className="quote-form__account-hint" id="quote-account-hint">Preencher o briefing não exige conta. Criar uma conta (opcional) guarda este orçamento no seu histórico, permite anexar referências com segurança e acompanhar cada etapa. <Link to="/entrar?next=/orcamento">Entrar ou criar conta</Link></p>}
+            {(() => {
+              const summary = [
+                ...(Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>)
+                  .filter((field) => errors[field])
+                  .map((field) => ({ id: field, label: QUOTE_CONTACT_LABELS[field], message: errors[field] as string })),
+                ...(Object.keys(briefingErrors) as Array<keyof QuoteBriefingForm>)
+                  .filter((field) => briefingErrors[field])
+                  .map((field) => ({
+                    id: field,
+                    label: QUOTE_BRIEFING_LABELS[field] ?? 'Briefing',
+                    message: briefingErrors[field] as string,
+                  })),
+              ];
+              if (!summary.length) return null;
+              return (
+                <div className="quote-form-errors" role="group" aria-labelledby="quote-form-errors-title">
+                  <p id="quote-form-errors-title">
+                    Revise {summary.length === 1 ? 'o campo abaixo' : `os ${summary.length} campos abaixo`} para enviar:
+                  </p>
+                  <ul>
+                    {summary.map((entry) => (
+                      <li key={entry.id}>
+                        <a href={`#${entry.id}`}>{entry.label}</a> — {entry.message}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()}
             <div className="form-grid">
-              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />{errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
-              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} aria-invalid={Boolean(errors.company)} aria-describedby={errors.company ? 'company-error' : undefined} />{errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
-              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined}  onBlur={() => validateField('email')}/>{errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
-              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined}  onBlur={() => validateField('phone')}/>{errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
+              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name', contact)} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
+              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company', contact)} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
+              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email', contact)} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
+              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone', contact)} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
               <div className="form-field"><label htmlFor="city">Cidade / UF <span>opcional</span></label><input id="city" name="city" autoComplete="address-level2" maxLength={100} placeholder="Ex.: São Paulo / SP" value={contact.city} onChange={(event) => updateField('city', event.target.value)} /></div>
-              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} aria-invalid={Boolean(errors.deadline)} aria-describedby={errors.deadline ? 'deadline-error' : undefined} />{errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}</div>
+              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} onBlur={() => validateField('deadline', contact)} aria-invalid={Boolean(touchedFields.deadline && errors.deadline)} aria-describedby={touchedFields.deadline && errors.deadline ? 'deadline-error' : undefined} />{touchedFields.deadline && errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}</div>
               <div className="form-field form-field--wide"><label htmlFor="actionName">Como você chama esta ação? <span>opcional</span></label><input id="actionName" name="actionName" maxLength={100} placeholder="Ex.: Kit de boas-vindas do time 2026" value={briefing.actionName} onChange={(event) => updateBriefing('actionName', event.target.value)} /><small>Um nome ajuda nosso time de especialistas a reconhecer este briefing.</small></div>
               <div className="form-field"><label htmlFor="eventDate">Quando é o evento? <span>opcional</span></label><input id="eventDate" name="eventDate" type="date" min={minimumDeadline} value={briefing.eventDate} onChange={(event) => updateBriefing('eventDate', event.target.value)} aria-invalid={Boolean(briefingErrors.eventDate)} aria-describedby={briefingErrors.eventDate ? 'event-date-error' : 'event-date-help'} />{briefingErrors.eventDate ? <span id="event-date-error" className="field-error">{briefingErrors.eventDate}</span> : <small id="event-date-help">Se for diferente da data de recebimento.</small>}</div>
               <div className="form-field"><label htmlFor="deadlineFlexibility">Recebimento <span>opcional</span></label><select id="deadlineFlexibility" name="deadlineFlexibility" value={briefing.deadlineFlexibility} onChange={(event) => updateBriefing('deadlineFlexibility', event.target.value as QuoteBriefingForm['deadlineFlexibility'])}><option value="">Ainda vou confirmar</option>{Object.entries(quoteBriefingLabels.deadlineFlexibility).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
@@ -628,14 +695,14 @@ export default function QuotePage() {
               <div className="form-field"><label htmlFor="budgetRange">Faixa de investimento <span>opcional</span></label><select id="budgetRange" name="budgetRange" value={briefing.budgetRange} onChange={(event) => updateBriefing('budgetRange', event.target.value as QuoteBriefingForm['budgetRange'])} aria-invalid={Boolean(briefingErrors.budgetRange)} aria-describedby={briefingErrors.budgetRange ? 'budget-range-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetRange).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetRange && <span id="budget-range-error" className="field-error">{briefingErrors.budgetRange}</span>}</div>
               <div className="form-field"><label htmlFor="responseChannel">Como prefere continuar a conversa? <span>opcional</span></label><select id="responseChannel" name="responseChannel" value={briefing.responseChannel} aria-describedby="response-channel-hint" onChange={(event) => updateBriefing('responseChannel', event.target.value as QuoteBriefingForm['responseChannel'])}><option value="">Sem preferência</option>{Object.entries(quoteBriefingLabels.responseChannel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small id="response-channel-hint">{quoteBriefingChannelNotice(briefing)}</small></div>
               <div className="form-field form-field--wide"><label htmlFor="brandAssetStatus">Identidade visual <span>opcional</span></label><select id="brandAssetStatus" name="brandAssetStatus" value={briefing.brandAssetStatus} onChange={(event) => updateBriefing('brandAssetStatus', event.target.value as QuoteBriefingForm['brandAssetStatus'])}><option value="">Conte para a gente em que ponto está</option>{Object.entries(quoteBriefingLabels.brandAssetStatus).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small>Se estiver conectado à sua conta, você pode anexar logo e referências no espaço privado abaixo.</small></div>
-              <div className="form-field form-field--wide"><BriefingAssetUploader value={briefingAssetIds} onChange={setBriefingAssetIds} contactEmail={contact.email} /></div>
+              <div className="form-field form-field--wide"><BriefingAssetUploader value={briefingAssetIds} onChange={setBriefingAssetIds} contactEmail={contact.email} onBusyChange={setAssetBusy} /></div>
               <div className="form-field form-field--wide"><label htmlFor="notes">Qual é a ideia da ação? <span>opcional</span></label><textarea id="notes" name="notes" rows={5} maxLength={800} placeholder="Ex.: onboarding para 300 pessoas, visual mais street, preferência por materiais reciclados, logo em uma cor…" value={contact.notes} onChange={(event) => updateField('notes', event.target.value)} /><small className="char-count">{contact.notes.length}/800</small></div>
             </div>
             <label className={`privacy-check ${errors.privacyAccepted ? 'has-error' : ''}`}><input name="privacyAccepted" type="checkbox" checked={contact.privacyAccepted} onChange={(event) => updateField('privacyAccepted', event.target.checked)} aria-invalid={Boolean(errors.privacyAccepted)} aria-describedby={errors.privacyAccepted ? 'privacy-error' : undefined} /><span><ShieldCheck size={20} /></span><span>Li o <Link to="/privacidade" target="_blank">aviso de privacidade</Link> e autorizo o contato da Promo Brindes sobre esta solicitação. *</span></label>
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
             <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste orçamento.</span></label>
-            {submitError && <div className="submit-error" role="alert">{submitError}</div>}
-            <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit">{sending ? 'Enviando…' : <><Send size={18} /> Enviar briefing</>}</button></div>
+            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{uncertainSubmission && <p className="submit-error__recovery">Já enviamos um protocolo para esta seleção. <Link to="/entrar?next=/minha-conta">Confira seus pedidos em Minha conta</Link> antes de enviar de novo — se o briefing já estiver lá, não reenvie.</p>}</div>}
+            <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy}>{sending ? 'Enviando…' : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
             </fieldset>
           </form>
         </section>

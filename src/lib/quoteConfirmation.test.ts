@@ -35,7 +35,7 @@ describe('promessa de analise coerente com a entrega (PF-16)', () => {
   it('nao promete aviso quando nenhum canal entregou', () => {
     const texto = quoteAnalysisPromise({ email: 'unavailable', whatsapp: 'unavailable' });
     expect(texto).not.toContain('vai analisar');
-    expect(texto).toContain('acompanhe pelo hist?rico');
+    expect(texto).toContain('acompanhe pelo histórico');
     expect(quoteAnalysisPromise(undefined)).toBe(texto);
   });
 });

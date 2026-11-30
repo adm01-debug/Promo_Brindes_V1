@@ -887,16 +887,16 @@ function tree({ database = false } = {}) {
   run(graphifyCommand(), ['tree', '--graph', graphPath, '--output', output, '--root', '.', '--label', database ? 'Promo Brindes V1 — banco' : 'Promo Brindes V1']);
 }
 
-/** Sonda a gram?tica SQL sem escrever nada: confirma que o m?dulo da linguagem
- * carrega. O grafo do banco depende dela para ligar tabela a fun??o. */
+/** Sonda a gramática SQL sem escrever nada: confirma que o módulo da linguagem
+ * carrega. O grafo do banco depende dela para ligar tabela a função. */
 const SQL_GRAMMAR_PROBE = [
   'import importlib.util',
   'mods = ["tree_sitter_sql", "tree_sitter_languages"]',
   'print("ok" if any(importlib.util.find_spec(m) for m in mods) else "ausente")',
 ].join(String.fromCharCode(10));
 
-/** Mede a gram?tica SQL antes de qualquer outra checagem: sem ela o grafo do
- * banco sai sem as rela??es de tabela e o build continua "verde". N?o
+/** Mede a gramática SQL antes de qualquer outra checagem: sem ela o grafo do
+ * banco sai sem as relações de tabela e o build continua "verde". Não
  * interrompe o doctor -- apenas denuncia o que falta instalar. */
 export function reportSqlGrammar() {
   let status = 'ausente';
@@ -905,7 +905,7 @@ export function reportSqlGrammar() {
   } catch {
     status = 'ausente';
   }
-  console.log(`Gram?tica SQL (tree_sitter_sql): ${status}${status === 'ok' ? '' : ' - o grafo do banco perde rela??es de tabela; instale com `pip install -r requirements-graphify.txt`.'}`);
+  console.log(`Gramática SQL (tree_sitter_sql): ${status}${status === 'ok' ? '' : ' - o grafo do banco perde relações de tabela; instale com `pip install -r requirements-graphify.txt`.'}`);
   return status;
 }
 

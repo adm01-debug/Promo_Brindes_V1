@@ -4,7 +4,7 @@ export const REQUEST_TIMEOUT_MS = 28_000;
 
 // Um envio que estourou o prazo pode ter sido gravado do outro lado. Pedir
 // "tente novamente" convida a duplicata; o texto tem de admitir a duvida.
-export const SUBMISSION_TIMEOUT_MESSAGE = 'O envio demorou mais que o esperado e não sabemos se ele foi recebido. Confira a linha do tempo do seu orçamento antes de reenviar.';
+export const SUBMISSION_TIMEOUT_MESSAGE = 'O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.';
 const SITE_API_ROUTES = new Set(['/api/contact-requests', '/api/quote-requests']);
 
 export interface SubmissionAttempt {

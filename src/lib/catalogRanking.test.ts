@@ -7,7 +7,7 @@ function product(id: string, overrides: Partial<CatalogProduct> = {}): CatalogPr
     id, name: `Produto ${id}`, sku: id, slug: `produto-${id}`, description: '', shortDescription: '', imageUrl: '', images: [],
     categoryId: 'categoria-a', mainCategoryId: 'categoria-a', brand: null, minQuantity: 100,
     isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false,
-    hasCommercialPackaging: false, colors: [], materials: ['Metal'], dimensions: {}, ...overrides,
+    hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: ['Metal'], dimensions: {}, ...overrides,
   };
 }
 

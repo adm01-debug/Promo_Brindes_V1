@@ -1,0 +1,88 @@
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('../components/Seo', () => ({ Seo: () => null }));
+vi.mock('../context/quoteCart', () => ({
+  useQuoteCart: () => ({
+    items: [], addKit: vi.fn(), setDrawerOpen: vi.fn(), setSelectionTitle: vi.fn(), replaceItems: vi.fn(),
+  }),
+}));
+vi.mock('../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));
+vi.mock('../lib/hooks', () => ({
+  useCatalog: () => ({
+    data: {
+      products: [{
+        id: 'p1', slug: 'mochila', name: 'Mochila Aurora', sku: 'MO-42', imageUrl: '/x.svg', minQuantity: 10,
+        category: 'mochila', priceFrom: null, tags: [], colors: [], personalizable: false,
+      }, {
+        id: 'p2', slug: 'caneca', name: 'Caneca Lume', sku: 'CA-11', imageUrl: '/y.svg', minQuantity: 10,
+        category: 'caneca', priceFrom: null, tags: [], colors: [], personalizable: false,
+      }],
+      total: 2, page: 1, pageSize: 12,
+    },
+    loading: false, error: null, stale: false,
+  }),
+}));
+
+import KitBuilderPage from './KitBuilderPage';
+
+
+const renderPage = () => render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
+
+describe('aviso ao trocar a estrutura do kit (N-146)', () => {
+  afterEach(() => cleanup());
+
+  // Cada clique so vale no commit seguinte: `act` garante que o proximo passo leia o estado novo.
+  async function clique(acao: () => void) {
+    await act(async () => { acao(); await new Promise((resolve) => setTimeout(resolve, 0)); });
+  }
+
+  const produto = (nome: RegExp) => screen.getAllByRole('button', { name: nome }).find((botao) => botao.closest('.kit-product-grid'))!;
+  const slotDoIndice = (indice: number) => document.querySelectorAll<HTMLButtonElement>('.kit-slots > article > button')[indice]!;
+  const botao = (nome: RegExp | string) => screen.getByRole('button', { name: nome });
+
+  async function montarTrioComSurpresa() {
+    cleanup();
+    renderPage();
+    await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+    await clique(() => fireEvent.click(produto(/Mochila Aurora/)));
+    await clique(() => fireEvent.click(slotDoIndice(2)));
+    await clique(() => fireEvent.click(produto(/Caneca Lume/)));
+    expect(document.querySelectorAll('.kit-slots article[class*="is-filled"]').length).toBe(2);
+  }
+
+  it('avisa quais componentes saem antes de aplicar a nova estrutura', async () => {
+    await montarTrioComSurpresa();
+    expect(produto(/Mochila Aurora/)).toBeDisabled();
+
+    // A flexivel mantem surpresa: nada sai, entao troca direto e sem aviso.
+    await clique(() => fireEvent.click(botao(/Composi\u00e7\u00e3o flex\u00edvel/)));
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(botao(/Composi\u00e7\u00e3o flex\u00edvel/)).toHaveAttribute('aria-pressed', 'true');
+
+    // A dupla nao tem surpresa: o aviso nomeia o que sai antes de trocar.
+    await clique(() => fireEvent.click(botao(/Dupla essencial/)));
+    const aviso = await screen.findByRole('alert');
+    expect(aviso).toHaveTextContent('Caneca Lume');
+    // O aviso aparece, mas a estrutura nao troca ate a decisao.
+    expect(document.querySelectorAll('.kit-slots article').length).toBe(4);
+
+    // Manter nao descarta o que a pessoa escolheu.
+    await clique(() => fireEvent.click(botao('Manter a estrutura atual')));
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(slotDoIndice(3).textContent).toContain('Caneca Lume');
+    expect(botao(/Composi\u00e7\u00e3o flex\u00edvel/)).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('aplica a troca depois da confirmacao', async () => {
+    await montarTrioComSurpresa();
+    await clique(() => fireEvent.click(botao(/Dupla essencial/)));
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeNull());
+    await clique(() => fireEvent.click(botao('Trocar e remover')));
+
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+    expect(botao(/Dupla essencial/)).toHaveAttribute('aria-pressed', 'true');
+    await waitFor(() => expect(document.querySelector('.kit-slots')!.textContent).not.toContain('Caneca Lume'));
+  });
+});

@@ -23,7 +23,7 @@ function product(id: string, name: string, featured: boolean): CatalogProduct {
     id, name, sku: id, slug: id, description: '', shortDescription: '', imageUrl: '', images: [],
     categoryId: 'categoria', mainCategoryId: 'categoria', brand: null, minQuantity: 10,
     isNew: false, isFeatured: featured, isBestseller: false, isKit: false, allowsPersonalization: false,
-    hasCommercialPackaging: false, colors: [], materials: [], dimensions: {},
+    hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {},
   };
 }
 

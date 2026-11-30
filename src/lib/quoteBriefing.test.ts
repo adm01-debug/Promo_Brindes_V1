@@ -58,17 +58,17 @@ describe('contexto opcional do briefing', () => {
 describe('explicacao do canal preferido (CA 081)', () => {
   it('nomeia o canal escolhido e o registra no orcamento', () => {
     expect(quoteBriefingChannelNotice({ responseChannel: 'email' })).toBe(
-      'A equipe combina os detalhes por E-mail e registra essa prefer?ncia no seu or?amento.',
+      'A equipe combina os detalhes por E-mail e registra essa preferência no seu orçamento.',
     );
   });
 
   it('explica o padrao quando nada foi escolhido', () => {
-    const esperado = 'Sem prefer?ncia de canal: a equipe responde pelo contato que voc? informou.';
+    const esperado = 'Sem preferência de canal: a equipe responde pelo contato que você informou.';
     expect(quoteBriefingChannelNotice({})).toBe(esperado);
     expect(quoteBriefingChannelNotice({ responseChannel: 'sem-preferencia' })).toBe(esperado);
   });
 
   it('ignora canal fora da lista aceita', () => {
-    expect(quoteBriefingChannelNotice({ responseChannel: 'telegram' })).toContain('Sem prefer?ncia');
+    expect(quoteBriefingChannelNotice({ responseChannel: 'telegram' })).toContain('Sem preferência');
   });
 });

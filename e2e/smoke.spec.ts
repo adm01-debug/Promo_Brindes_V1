@@ -398,7 +398,7 @@ test('link persistente espera a consulta e confirma antes de substituir a seleç
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{}').selectionTitle)).toBeUndefined();
 });
 
-test('link persistente revogado para de expor a sele??o para quem abre depois', async ({ page }) => {
+test('link persistente revogado para de expor a seleção para quem abre depois', async ({ page }) => {
   // O que o dono do link revoga tem de valer para o proximo visitante: o servico
   // responde sem itens, e a pagina nao pode mostrar produto, contagem nem o
   // botao de duplicar — so a saida pelo catalogo.

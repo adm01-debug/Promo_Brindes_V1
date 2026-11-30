@@ -1090,7 +1090,9 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** quem não recebe o e-mail tem saída dentro da tela, em vez de abandonar o acesso.
 - **Referência:** NN/g, autenticação sem senha.
 
-### N-145 · [alto · M] · Diagnóstico correto do link expirado
+### N-145 · [alto · M] · Diagnóstico correto do link expirado ✔ feito em 2026-11-29
+- **Entrega:** `AuthConfirmPage` lê `error_code`/`error_description` da URL (query ou hash) e mostra três desfechos com ação própria: link expirado, link já usado (leva a entrar com a senha) e link inválido — todos com "Falar com o time" como saída.
+- **Testes:** `src/pages/AuthConfirmPage.test.tsx` (+3).
 - **O que é:** um link de acesso vencido recebe hoje o diagnóstico errado e nenhum caminho de recuperação.
 - **Como fazer:** ler o código de erro devolvido na URL em `src/pages/AuthConfirmPage.tsx:18-21, 35` e ramificar a mensagem (vencido, já usado, inválido), cada uma com a ação correspondente.
 - **Benefício:** transforma um beco sem saída no fluxo de login em um novo pedido de acesso.
@@ -1122,14 +1124,18 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** fecha o ciclo da ação mais sensível da conta.
 - **Referência:** NN/g, confirmação de ação.
 
-### N-150 · [médio · S] · Rascunho do formulário de contato
+### N-150 · [médio · S] · Rascunho do formulário de contato ✔ feito em 2026-11-29
+- **Entrega:** `src/lib/contactDraft.ts` guarda nome, e-mail, telefone, mensagem e canal por 24 horas na aba; o formulário recupera ao abrir, avisa que recuperou, tem "Apagar rascunho" e limpa o rascunho depois do envio bem-sucedido. A autorização de privacidade nunca é retomada — é pedida de novo a cada visita.
+- **Testes:** `src/lib/contactDraft.test.ts` (6) e `src/components/ConversationForm.test.tsx` (+2).
 - **O que é:** o formulário de contato não salva nada, ao contrário do briefing.
 - **Como fazer:** novo `src/lib/contactDraft.ts` no mesmo padrão do rascunho do briefing, consumido por `src/components/ConversationForm.tsx:36, 130`, com aviso de recuperação.
 - **Benefício:** quem fecha a aba sem enviar volta e continua.
 - **Referência:** NN/g, salvamento automático.
 - Equivalente a N-048; executar uma das duas.
 
-### N-151 · [médio · M] · Bloquear o envio durante o anexo e mostrar progresso por arquivo
+### N-151 · [médio · M] · Bloquear o envio durante o anexo e mostrar progresso por arquivo ✔ feito em 2026-11-29
+- **Entrega:** `BriefingAssetUploader` avisa o formulário por `onBusyChange`; o botão "Enviar briefing" fica desabilitado com o rótulo "Aguardando o anexo…" enquanto houver arquivo subindo ou sendo removido, e mostra progresso nomeado por arquivo (com a ressalva de que o avanço é indicativo até a resposta) mais a confirmação "Arquivo anexado" antes de reabilitar.
+- **Testes:** `src/components/BriefingAssetUploader.test.tsx` (+1).
 - **O que é:** o envio do briefing não espera o anexo em andamento, e o progresso não é mostrado por arquivo.
 - **Como fazer:** o componente de anexo informa seu estado de ocupado ao formulário (`src/components/BriefingAssetUploader.tsx:119, 126`), e o botão de envio de `src/pages/QuotePage.tsx:549` respeita esse estado; exibir progresso por arquivo.
 - **Benefício:** evita o pedido enviado sem o anexo que o visitante acabou de escolher.

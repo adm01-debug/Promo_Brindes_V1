@@ -9,6 +9,7 @@ import { GiftLoversSignature } from './GiftLoversSignature';
 import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { useOnlineStatus } from '../lib/useOnlineStatus';
 
 const navItems = [
   { to: '/catalogo', label: 'Radar de produtos' },
@@ -45,6 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
   const categories = useCategories();
   const customerAreaEnabled = hasSiteAuthConfiguration();
+  const online = useOnlineStatus();
   const catalogParams = new URLSearchParams(location.search);
 
   function isNavItemActive(item: typeof navItems[number]) {
@@ -141,6 +143,11 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+      {!online && (
+        <div className="offline-banner" role="status" aria-live="polite">
+          <strong>Você está sem conexão.</strong> A seleção e o rascunho do orçamento continuam salvos neste navegador; envie quando a internet voltar.
+        </div>
+      )}
       <aside className="utility-bar" aria-label="Atendimento rápido">
         <div className="container utility-bar__inner">
           <span><i aria-hidden="true" /> Estratégia de marca em forma de presente</span>

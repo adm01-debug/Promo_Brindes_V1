@@ -38,9 +38,9 @@ export function commercialAlertEmailDestination(): string {
 
 let missingChannelReported = false;
 
-/** Loga uma vez por inst?ncia que a rodada seguiu sem destino comercial --
- * o lead continua na fila e ningu?m foi avisado. Sem este aviso operacional,
- * o sil?ncio do cron parecia sa?de. Exportado para o teste que zera o flag. */
+/** Loga uma vez por instância que a rodada seguiu sem destino comercial --
+ * o lead continua na fila e ninguém foi avisado. Sem este aviso operacional,
+ * o silêncio do cron parecia saúde. Exportado para o teste que zera o flag. */
 export function resetCommercialAlertWarnings(): void {
   missingChannelReported = false;
 }
@@ -55,8 +55,8 @@ function reportMissingChannel(surface: 'sync' | 'cron'): void {
   });
 }
 
-/** Alerta comercial real s? em produ??o; preview/dev n?o notificam o time.
- * Mesmo crit?rio do guard de preview das confirma??es (api/notifications.ts
+/** Alerta comercial real só em produção; preview/dev não notificam o time.
+ * Mesmo critério do guard de preview das confirmações (api/notifications.ts
  * configuredChannels). Sem esta trava, um deploy preview reivindicaria job e
  * dispararia alerta comercial real com payload de teste. Avaliada em runtime
  * (RPC/entrega) para ler o env do momento. */

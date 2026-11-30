@@ -149,9 +149,9 @@ for each row execute function site_private.enqueue_adjustment_commercial_alert()
 
 -- 2) Elegibilidade: `notification_delivery_is_eligible`
 --    (20261122060000:13-45) decide o que entra na fila e tem `else false` ?
---    sem este trecho toda entrega de ajuste seria cancelada como ineleg?vel
---    pelo pr?prio claim em lote, e o alerta nunca sairia. Mesma regra dos
---    outros tipos: pedido existente, n?o spam e e-mail n?o anonimizado.
+--    sem este trecho toda entrega de ajuste seria cancelada como inelegível
+--    pelo próprio claim em lote, e o alerta nunca sairia. Mesma regra dos
+--    outros tipos: pedido existente, não spam e e-mail não anonimizado.
 create or replace function site_private.notification_delivery_is_eligible(
   p_request_kind text,
   p_request_id uuid,

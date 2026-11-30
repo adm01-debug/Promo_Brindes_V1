@@ -103,4 +103,25 @@ describe('privacidade de anexos durante troca de sessão', () => {
     await waitFor(() => expect(deleteMyBriefingAsset).toHaveBeenCalledWith(pending));
     await waitFor(() => expect(screen.queryByText(pending.name)).not.toBeInTheDocument());
   });
+  it('avisa o formulario enquanto o arquivo esta subindo e mostra o progresso do arquivo', async () => {
+    let finishUpload!: (value: BriefingAsset) => void;
+    vi.mocked(uploadMyBriefingAsset).mockReturnValue(new Promise((resolve) => { finishUpload = resolve; }));
+    const onBusyChange = vi.fn();
+    render(<MemoryRouter><BriefingAssetUploader value={[]} onChange={vi.fn()} contactEmail="" onBusyChange={onBusyChange} /></MemoryRouter>);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Escolher arquivo' })).toBeEnabled());
+
+    fireEvent.change(screen.getByLabelText('Enviar logo ou referência'), { target: { files: [new File(['test'], 'foto-evento.png', { type: 'image/png' })] } });
+
+    expect(onBusyChange).toHaveBeenLastCalledWith(true);
+    expect(screen.getByRole('progressbar', { name: 'Enviando foto-evento.png' })).toBeInTheDocument();
+    expect(screen.getByText('foto-evento.png')).toBeInTheDocument();
+
+    await act(async () => { finishUpload(asset); });
+
+    expect(await screen.findByText(/Arquivo anexado/)).toBeInTheDocument();
+    // O botao volta a ficar habilitado so depois do aviso de conclusao (2 s).
+    // O aviso de conclusao (2 s) so some no render seguinte ao timeout; sob carga
+    // da CI a espera do botao pode terminar antes desse commit.
+    await waitFor(() => expect(onBusyChange).toHaveBeenLastCalledWith(false), { timeout: 3000 });
+  });
 });

@@ -73,9 +73,9 @@ describe('sharedSelection', () => {
       { id: secondKitItem.productId, q: 50, k: kitItem.kitGroupId, kn: 'Kit Cultura', kq: 50, ku: 1 },
     ]);
     expect(hydrateSharedSelectionDetails(decodeSharedSelection(encoded), [{
-      id: item.productId, name: 'Garrafa atual', sku: 'PB-1', slug: 'garrafa-atual', description: '', shortDescription: '', imageUrl: '/a.webp', images: ['/a.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, colors: [{ variantId: 'azul', name: 'Azul', hex: '#0033aa' }], materials: [], dimensions: {},
+      id: item.productId, name: 'Garrafa atual', sku: 'PB-1', slug: 'garrafa-atual', description: '', shortDescription: '', imageUrl: '/a.webp', images: ['/a.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [{ variantId: 'azul', name: 'Azul', hex: '#0033aa' }], materials: [], dimensions: {},
     }, {
-      id: secondKitItem.productId, name: 'Caderno atual', sku: 'PB-2', slug: 'caderno-atual', description: '', shortDescription: '', imageUrl: '/b.webp', images: ['/b.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, colors: [], materials: [], dimensions: {},
+      id: secondKitItem.productId, name: 'Caderno atual', sku: 'PB-2', slug: 'caderno-atual', description: '', shortDescription: '', imageUrl: '/b.webp', images: ['/b.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {},
     }]).items[0]).toMatchObject({ kitName: 'Kit Cultura', kitQuantity: 50, unitsPerKit: 2, quantity: 100 });
   });
 
@@ -84,7 +84,7 @@ describe('sharedSelection', () => {
     const partiallyInvalid = btoa(JSON.stringify({ v: 1, i: [{ id: item.productId, q: 25 }, { id: '22222222-2222-4222-8222-222222222222', q: 25, v: '../../bad' }] }));
     expect(decodeSharedSelection(partiallyInvalid)).toEqual([]);
     expect(hydrateSharedSelectionDetails([{ id: item.productId, q: 1, v: 'azul' }], [{
-      id: item.productId, name: 'Garrafa atual', sku: 'PB-1', slug: 'garrafa-atual', description: '', shortDescription: '', imageUrl: '/a.webp', images: ['/a.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, colors: [{ variantId: 'azul', name: 'Azul', hex: '#0033aa' }], materials: [], dimensions: {},
+      id: item.productId, name: 'Garrafa atual', sku: 'PB-1', slug: 'garrafa-atual', description: '', shortDescription: '', imageUrl: '/a.webp', images: ['/a.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [{ variantId: 'azul', name: 'Azul', hex: '#0033aa' }], materials: [], dimensions: {},
     }]).items).toMatchObject([{ name: 'Garrafa atual', quantity: 10, variantId: 'azul' }]);
   });
 
@@ -95,7 +95,7 @@ describe('sharedSelection', () => {
       { id: item.productId, q: 200, v: 'verde' },
       { id: removedProduct, q: 300, v: 'preto' },
     ], [{
-      id: item.productId, name: 'Garrafa atual', sku: 'PB-1', slug: 'garrafa-atual', description: '', shortDescription: '', imageUrl: '/a.webp', images: ['/a.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, colors: [], materials: [], dimensions: {},
+      id: item.productId, name: 'Garrafa atual', sku: 'PB-1', slug: 'garrafa-atual', description: '', shortDescription: '', imageUrl: '/a.webp', images: ['/a.webp'], categoryId: null, mainCategoryId: null, brand: null, minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {},
     }]);
 
     expect(hydration.items).toEqual(expect.arrayContaining([

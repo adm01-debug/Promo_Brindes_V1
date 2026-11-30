@@ -18,6 +18,7 @@ import { CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
+import { ProductLimits } from '../components/ProductLimits';
 import { ProductGallery } from '../components/ProductGallery';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { Seo } from '../components/Seo';
@@ -164,6 +165,8 @@ export default function ProductPage() {
               <h2 id="product-selection-title">Sua marca pode morar aqui.</h2>
               <p>Escolha cor e quantidade. Nosso time de especialistas confirma personalização e prazo. Você não paga nada pelo site.</p>
             </div>
+
+            <ProductLimits product={product} />
 
             {product.colors.length > 0 && (
               <fieldset className="color-picker">

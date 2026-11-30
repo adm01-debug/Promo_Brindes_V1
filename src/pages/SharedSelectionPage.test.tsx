@@ -16,7 +16,7 @@ const product = {
   id: '11111111-1111-4111-8111-111111111111', name: 'Mochila', sku: 'MO-42', slug: 'mochila',
   description: '', shortDescription: '', imageUrl: '/m.webp', images: [], categoryId: null, mainCategoryId: null,
   brand: null, minQuantity: 50, isNew: false, isFeatured: false, isBestseller: false, isKit: false,
-  allowsPersonalization: false, hasCommercialPackaging: false,
+  allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null,
   colors: [{ name: 'Azul', hex: '#00f', variantId: 'var-1' }],
   materials: [], dimensions: {},
 };

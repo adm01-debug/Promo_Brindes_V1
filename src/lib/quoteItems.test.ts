@@ -14,7 +14,7 @@ const product: CatalogProduct = {
   description: '', shortDescription: '', imageUrl: '/atual.webp', images: ['/atual.webp'],
   categoryId: null, mainCategoryId: null, brand: null, minQuantity: 50,
   isNew: false, isFeatured: false, isBestseller: false, isKit: false,
-  allowsPersonalization: true, hasCommercialPackaging: false,
+  allowsPersonalization: true, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null,
   colors: [{ variantId: 'azul-atual', name: 'Azul', hex: '#0047ab' }], materials: [], dimensions: {},
 };
 

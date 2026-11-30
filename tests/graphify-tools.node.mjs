@@ -686,7 +686,7 @@ test('.graphifyignore recusa padrão que não seria aplicado em vez de ignorá-l
   }
 });
 
-test('doctor mede a gram?tica SQL e nao finge sa?de quando ela falta (NOVO-GR-02)', () => {
+test('doctor mede a gramática SQL e nao finge saúde quando ela falta (NOVO-GR-02)', () => {
   const status = reportSqlGrammar();
   assert.equal(status === 'ok' || status === 'ausente', true);
   // A sonda e a mesma que o doctor usa: rodar de novo nao muda o veredito.

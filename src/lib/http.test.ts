@@ -53,7 +53,7 @@ describe('transporte dos formulários', () => {
     }));
     vi.stubGlobal('fetch', fetchMock);
     const request = postJson('/api/contact-requests', {}, 'contato');
-    const assertion = expect(request).rejects.toThrow('não sabemos se ele foi recebido');
+    const assertion = expect(request).rejects.toThrow('Não sabemos se a solicitação chegou');
     await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
     await assertion;
   });
@@ -61,7 +61,7 @@ describe('transporte dos formulários', () => {
   it('admite que o recebimento ficou incerto em vez de pedir reenvio as cegas', () => {
     // Um timeout nao prova que o servidor nao gravou. Se o texto mandasse
     // "tente novamente", o cliente poderia gerar um briefing duplicado.
-    expect(SUBMISSION_TIMEOUT_MESSAGE).toContain('não sabemos se ele foi recebido');
+    expect(SUBMISSION_TIMEOUT_MESSAGE).toContain('Não sabemos se a solicitação chegou');
     expect(SUBMISSION_TIMEOUT_MESSAGE).toContain('antes de reenviar');
     expect(SUBMISSION_TIMEOUT_MESSAGE.toLowerCase()).not.toContain('tente novamente');
   });
