@@ -1,0 +1,40 @@
+npm notice run site-promo-brindes@1.0.0 check
+npm notice run npm run lint && npm run typecheck && npm run test && npm run agents:instructions:check && npm run test:agent-instructions && npm run test:migration-names && npm run test:error-catalog && npm run test:site-api-jwt && npm run test:timing-safe-secrets && npm run test:supabase-db-query && npm run test:ci-health && npm run test:release-url && npm run test:smoke-deployment && npm run test:stage-app-shell && npm run test:performance-budget && npm run test:site-guard && npm run test:database-docs && npm run test:soak-queue && npm run test:shared-selection-sql && npm run test:catalog-contract && npm run test:inventario && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e
+npm notice run site-promo-brindes@1.0.0 lint
+npm notice run eslint .
+npm notice run site-promo-brindes@1.0.0 typecheck
+npm notice run tsc -b --pretty false
+npm notice run site-promo-brindes@1.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.0 C:/Users/Joaquim Ataides/.copilot/session-state/0eefbb7e-9fba-4066-a7c8-f10d878a8ac9/files/brindes-qa
+
+ ❯ tests/scripts/verify-vercel-artifact.test.ts (13 tests | 1 failed) 3242ms
+   ❯ verificador do artefato Vercel (13)
+     × conta e valida função de página emitida pela Vercel como symlink 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/verify-vercel-artifact.test.ts > verificador do artefato Vercel > conta e valida função de página emitida pela Vercel como symlink
+Error: EPERM: operation not permitted, symlink 'C:\Users\JOAQUI~1\AppData\Local\Temp\promo-vercel-artifact-fC97nW\.vercel\output\functions\api\site-page.func' -> 'C:\Users\JOAQUI~1\AppData\Local\Temp\promo-vercel-artifact-fC97nW\.vercel\output\functions\api\product-page.func'
+ ❯ fixture tests/scripts/verify-vercel-artifact.test.ts:47:5
+     45|   if (options.symlinkedFunction) {
+     46|     const functionsDir = join(root, '.vercel', 'output', 'functions', …
+     47|     symlinkSync(join(functionsDir, 'site-page.func'), join(functionsDi…
+       |     ^
+     48|   }
+     49|
+ ❯ tests/scripts/verify-vercel-artifact.test.ts:123:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 70 passed (71)
+      Tests  1 failed | 489 passed (490)
+   Start at  12:28:45
+   Duration  9.60s (environment 72%, setup 12%, transform 7%, tests 5%, import 3%, worker 1%)
+
+Environment  jsdom was created 71 times · 172.47s total, 72% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
