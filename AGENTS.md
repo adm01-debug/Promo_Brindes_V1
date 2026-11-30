@@ -4,6 +4,18 @@ Regras do dono para qualquer agente de IA. Se `docs/` contradisser, este arquivo
 Versão enxuta do texto-mestre adm01-debug (2026-11-02); íntegra em `docs/agentes/texto-mestre-adm01-debug.md`.
 Referência longa fica em `docs/agentes/<tema>.md`, citada aqui como "ler quando <situação>"; divergiu da realidade → corrija no mesmo PR do fix.
 
+## Onde fica o código nesta máquina (regra do dono)
+
+- Clone oficial: `~/projetos/Promo_Brindes_V1`. **Não trabalhe nele**: pode ser espelho da `main`, sobrescrito por rotina automática.
+- Trabalho local: **worktree em `~/projetos/_worktrees/Promo_Brindes_V1/<nome-curto>`**:
+  `git -C ~/projetos/Promo_Brindes_V1 worktree add ~/projetos/_worktrees/Promo_Brindes_V1/<nome> -b <branch> origin/main`
+- **Proibido** criar clone ou worktree em `/tmp` (some no reboot), `~/` solto, `~/work`, `~/tmp`,
+  `~/hermes-workspaces`, `C:\`, `C:\Temp`, `D:\` ou dentro de pastas de app (`.copilot`, `.codex`).
+  Pasta fora do lugar se perde ou faz outro agente refazer o trabalho. No Claude Code um hook recusa
+  esses comandos; um vigia diário resgata para o repo oficial o que ficar fora do lugar.
+- Ao terminar: push da branch, PR e `git worktree remove <pasta>`. Não deixe commit só local.
+- Sessão de nuvem (cada sessão com o próprio clone) não usa esta máquina: branch nova basta.
+
 ## Postura
 
 - Execução ponta a ponta via MCP (GitHub, Supabase, Vercel). O dono não é dev: descreve, o agente resolve inteiro. Nunca "roda aí".
