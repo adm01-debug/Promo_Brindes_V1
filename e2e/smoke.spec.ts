@@ -1155,6 +1155,30 @@ test('menu e busca permanecem utilizáveis em tela móvel', async ({ page }, tes
   await expect(page).toHaveURL(/\/catalogo\?q=mochila/);
 });
 
+test('ficha de produto devolve à mesma lista filtrada (N-001/N-002/N-020)', async ({ page }) => {
+  await page.goto('/catalogo?q=mochila');
+  await page.getByRole('link', { name: 'Mochila Executiva Sustentável' }).first().click();
+  await expect(page).toHaveURL(/\/produto\//);
+  const crumbs = page.getByRole('navigation', { name: 'Navegação estrutural' });
+  await expect(crumbs.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('href', '/catalogo?q=mochila');
+  await crumbs.getByRole('link', { name: 'Voltar aos resultados' }).click();
+  await expect(page).toHaveURL(/\/catalogo\?q=mochila$/);
+
+  // Entrada direta na ficha, na mesma aba e sem state do link: só a memória da última lista mantém o retorno.
+  await page.goto(`/produto/${product.slug}`);
+  expect(await page.evaluate(() => (window.history.state as { usr?: unknown } | null)?.usr ?? null)).toBeNull();
+  await expect(page.getByRole('navigation', { name: 'Navegação estrutural' }).getByRole('link', { name: 'Voltar aos resultados' })).toHaveAttribute('href', '/catalogo?q=mochila');
+
+  // Entrada direta numa aba nova, sem histórico nem memória: retorno de reserva para o catálogo.
+  const fresh = await page.context().newPage();
+  await mockCatalog(fresh);
+  await fresh.goto(`/produto/${product.slug}`);
+  const freshCrumbs = fresh.getByRole('navigation', { name: 'Navegação estrutural' });
+  await expect(freshCrumbs.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('href', '/catalogo');
+  await expect(freshCrumbs.getByRole('link', { name: /Voltar aos resultados/ })).toHaveCount(0);
+  await fresh.close();
+});
+
 test('menu móvel rola em tela baixa e o último link continua alcançável', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
   await page.setViewportSize({ width: 360, height: 500 });
@@ -1167,6 +1191,82 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   const href = await lastLink.getAttribute('href');
   await lastLink.click();
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test('painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'Gesto de arrastar com mouse.');
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
+  const drawer = page.getByRole('dialog', { name: 'Minha seleção' });
+  await expect(drawer).toBeVisible();
+  // Espera o painel terminar de deslizar antes de medir a posição.
+  await page.waitForTimeout(400);
+  const box = await drawer.boundingBox();
+  if (!box) throw new Error('painel sem caixa');
+  const outside = { x: 20, y: box.y + 200 };
+  // Arrasta de dentro do painel até o fundo, como quem seleciona texto: não fecha.
+  await page.mouse.move(box.x + box.width / 2, box.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(outside.x, outside.y, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawer).toBeVisible();
+  // O contrário: aperta no fundo e solta dentro do painel. Também não fecha.
+  await page.mouse.move(outside.x, outside.y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawer).toBeVisible();
+  // Clique completo no fundo: fecha.
+  await page.mouse.click(outside.x, outside.y);
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('.selection-button')).toHaveAttribute('aria-haspopup', 'dialog');
+});
+
+async function expectNoHorizontalOverflow(page: Page, label: string) {
+  const { scrollWidth, clientWidth, culprits } = await page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    const culprits = Array.from(document.querySelectorAll<HTMLElement>('body *'))
+      .filter((element) => {
+        if (element.getBoundingClientRect().right <= width + 0.5 || getComputedStyle(element).position === 'fixed') return false;
+        // Itens de carrossel/tabela com rolagem própria não empurram a página.
+        for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+          if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(parent).overflowX)) return false;
+        }
+        return true;
+      })
+      .slice(0, 6)
+      .map((element) => `${element.tagName.toLowerCase()}.${String(element.className).split(' ').join('.')} → ${Math.round(element.getBoundingClientRect().right)}px`);
+    return { scrollWidth: document.documentElement.scrollWidth, clientWidth: width, culprits };
+  });
+  expect(scrollWidth, `${label}: a página rola na horizontal (${scrollWidth}px > ${clientWidth}px): ${culprits.join(' | ')}`).toBeLessThanOrEqual(clientWidth);
+}
+
+test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ page }) => {
+  await page.unroute(/\/rest\/v1\/v_(?:site_)?products_public\?/);
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'content-range': '0-2/3' },
+    body: JSON.stringify([
+      product,
+      { ...product, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CO-43', slug: 'copo-43', name: 'Copo térmico', min_quantity: 100, materials: ['Aço inox'] },
+      { ...product, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CA-44', slug: 'caderno-44', name: 'Caderno de campanha', min_quantity: 25, materials: ['Papel reciclado'] },
+    ]),
+  }));
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto('/catalogo');
+  for (const name of ['Mochila Executiva Sustentável', 'Copo térmico', 'Caderno de campanha']) {
+    await page.getByRole('button', { name: `Comparar ${name}` }).click();
+  }
+  await expectNoHorizontalOverflow(page, 'catálogo com comparação fechada');
+  const toggle = page.getByRole('button', { name: 'Ver comparação' });
+  if (await toggle.isVisible()) await toggle.click();
+  await expectNoHorizontalOverflow(page, 'catálogo com comparação aberta');
+  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'painel de seleção aberto');
+  await page.goto('/orcamento');
+  await expect(page.getByRole('heading', { name: 'Produtos selecionados' })).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'orçamento com itens');
 });
 
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {

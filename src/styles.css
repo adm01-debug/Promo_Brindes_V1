@@ -640,7 +640,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .compare-tray { position: sticky; z-index: 35; bottom: 0; padding-block: 14px 18px; color: #fff; background: rgb(23 26 24 / 0.97); border-top: 2px solid var(--green); box-shadow: 0 -14px 38px rgb(23 26 24 / 0.16); }
 
 
-.compare-tray__inner { display: grid; gap: 13px; }
+/* E-161: minmax(0, 1fr) impede a tabela (min-width 620px) de esticar a grade e a página no celular. */
+.compare-tray__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
 .compare-tray__header { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .compare-tray__header span { color: #8df6b8; font-size: 0.61rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .compare-tray__header h2 { margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.03em; }
@@ -946,6 +947,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 
 .breadcrumbs a:hover { color: var(--green-dark); }
+.breadcrumbs__return { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 750; }
 
 
 .product-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
@@ -1955,7 +1957,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .catalog-search input { min-height: 56px; }
   .catalog-search__submit { width: 100%; min-height: 48px; border-radius: 0 0 12px 12px; }
   .catalog-toolbar { align-items: flex-start; flex-direction: column; }
-  .sort-control { width: 100%; justify-content: space-between; }
+  /* E-161: a dica da ordenação desce para a linha de baixo em vez de empurrar a página para o lado. */
+  .sort-control { width: 100%; flex-wrap: wrap; justify-content: space-between; }
+  .sort-control__hint { max-width: none; flex-basis: 100%; }
   .sort-control select { flex: 1; }
   .pagination { gap: 8px; }
   .pagination button { font-size: 0; }
