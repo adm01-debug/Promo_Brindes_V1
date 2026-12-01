@@ -42,7 +42,13 @@ Não se aplica.
 
 ## 7. Integrações: o que entra, o que sai, o que acontece se falhar
 
-- O registro de cada release fica no deployment do Environment `Production` (R2), sem tag.
+- **Hoje:** o registro de cada release é o resumo da run do `release.yml` (SHA e URL do candidato,
+  passo final do job) e o metadado `githubCommitSha` gravado no deployment da Vercel
+  (`vercel deploy ... --meta "githubCommitSha=$GITHUB_SHA"`). Sem tag.
+- **Decidido, ainda não implementado (R2, lote `L34-ci-environments-r2`, regra 8):** registrar cada
+  release também como deployment do Environment `Production` do GitHub, sem tag. O `release.yml`
+  atual não declara `environment:` nem `deployments: write`; até esse lote entrar, não procure o
+  registro na aba Environments.
 
 ## 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê)
 

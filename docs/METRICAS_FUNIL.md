@@ -18,7 +18,7 @@ Eventos de uso citados no roadmap (`docs/contexto/regras/manual/roadmap-produto-
 
 ## Linha de base e revisão
 
-- **Linha de base:** os primeiros **28 dias completos** depois do deploy do lote L20 (guarda de "não rastrear": Global Privacy Control e Do Not Track). Antes disso, nenhum número é linha de base.
+- **Linha de base:** os primeiros **28 dias completos** depois do deploy da guarda de "não rastrear" (Global Privacy Control e Do Not Track, decisão D18, lote de decisão `L20-analytics-gpc`). Essa guarda **ainda não existe** no código e depende da PR #316 (contrato de analytics). Atenção: a PR #326, cujo título termina em "(L20)", é outro lote (contratos dos POST públicos) e **não** inicia a contagem. Antes de a guarda estar em produção, nenhum número é linha de base.
 - **Meta inicial:** não piorar a linha de base. Sem meta numérica até a linha de base existir.
 - **Revisão manual mensal.** Não há alerta automático (não existe job nem acesso programático aos dados). Na revisão, anotar aqui toda queda **acima de 20%** sobre a linha de base, com período, indicador e valor.
 
@@ -32,4 +32,4 @@ Eventos de uso citados no roadmap (`docs/contexto/regras/manual/roadmap-produto-
 
 - **Plano da Vercel:** Team/Pro, conforme `docs/PLANO_CORRECOES_50_ETAPAS_20260913.md` (Etapas 24 e 27, `vercel project inspect`) e os crons sub-diários de `vercel.json` (`*/15`, `*/5`, `*/30`), que o plano Hobby não aceita.
 - **Web Analytics (e eventos customizados) ligado no projeto:** NÃO VERIFICADO. Depende do acesso à Vercel (C5: o token atual é recusado). Sem isso, os indicadores ficam sem dado.
-- Com GPC ou Do Not Track, a visita não envia eventos (lote L20). Os indicadores medem só quem não enviou esses sinais.
+- **GPC e Do Not Track: ainda NÃO respeitados.** Hoje a visita com esses sinais envia eventos normalmente (não há `globalPrivacyControl` nem `doNotTrack` em `src/`, `api/` ou `shared/`). Quando a guarda do lote `L20-analytics-gpc` (D18) entrar em produção, os indicadores passam a medir só quem não enviou esses sinais; números de antes e de depois não se comparam.

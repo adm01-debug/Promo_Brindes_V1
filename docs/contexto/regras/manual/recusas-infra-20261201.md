@@ -32,7 +32,7 @@ Recusado → reaberto só com fato novo citado.
 
 | Item | Id(s) | Decisão | Motivo |
 |---|---|---|---|
-| Transformação de imagem do Supabase | E-120 | Recusado | Cerca de 90% das imagens principais não estão no Supabase (medido no canônico: 7.202 de 7.990 em imagedelivery.net, 556 em cdn.xbzbrindes.com.br, 75 em azureedge). O render/image do Supabase não alcança esses hosts; pagar por ele não melhora o catálogo |
+| Transformação de imagem do Supabase | E-120 | Recusado | Nenhuma imagem principal está no Supabase (medido em 01/12/2026 no canônico, `v_site_products_public.primary_image_url` por host, 7.990 produtos: 7.202 em imagedelivery.net, 556 em cdn.xbzbrindes.com.br, 75 em cdndeprodutos.azureedge.net, 7 em www.xbzbrindes.com.br, 6 em media.asiaimport.com.br, 1 em .xbzbrindes.com.br, 143 sem imagem; 0 em host do Supabase). O render/image do Supabase não alcança esses hosts; pagar por ele não melhora o catálogo |
 | Criptografia de coluna da PII | PF-36 = PC-34/PC-A5-A7 | Recusado | O Supabase já criptografa em repouso; já há RLS, minimização e retenção. Criptografar coluna quebraria busca e dedupe por e-mail e dependeria de pgsodium, que está descontinuado |
 | Telefone em E.164 | PF-36 | Já atendido, sem mudança | `api/notifications.ts` (`whatsappRecipient`) converte 10/11 dígitos em 55+DDD no envio |
 | Rate limit na borda (Vercel WAF) | PF-36 | Recusado | Já existe limite por IP no banco que devolve 429 nos endpoints de lead (`api/_lib/siteDatabase.ts`, `rate_limit_exceeded`) |
@@ -44,15 +44,19 @@ Recusado → reaberto só com fato novo citado.
 1. **Fila:** 50 pedidos, 2 workers concorrentes, conjuntos reivindicados disjuntos, **0 duplicidade**
    (`tests/queue-concurrency.node.mjs`, `QUOTE_COUNT = 50`).
 2. **Soak:** 1.000 jobs com 10% de falha simulada, **drenados em ≤ 20 min**, **0 envio duplicado**,
-   nenhum job com **mais de 5 tentativas** (`scripts/soak-test-notification-queue.mjs`:
-   `DEFAULT_JOB_COUNT = 1000`, `DEFAULT_FAILURE_RATE = 0.1`, `MAX_ATTEMPTS = 5`, `HARD_CAP_MS` = 20 min).
+   nenhum job com **mais de 5 tentativas**. Parâmetros já no script
+   (`scripts/soak-test-notification-queue.mjs`: `DEFAULT_JOB_COUNT = 1000`, `DEFAULT_FAILURE_RATE = 0.1`,
+   `MAX_ATTEMPTS = 5`). **O script ainda não reprova fora das metas:** `HARD_CAP_MS` (20 min) só corta a
+   execução, não mede envio duplicado e a saída só é diferente de zero em exceção. Até a PR #337
+   ("Soak da fila de notificação reprova fora das metas da D19") entrar, confira as três metas lendo o
+   relatório; exit 0 não prova que passaram.
 3. **Crons:** cada execução termina dentro do `maxDuration` do `vercel.json`
    (`api/notifications.ts` 30 s; `api/commercial-alerts.ts` 15 s; `api/retention.ts` 15 s;
    `api/cron-watchdog.ts` 15 s).
 
 ## 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano)
 
-- Máximo de 5 tentativas por job; soak com teto de 20 min; `maxDuration` conforme item 5.
+- Máximo de 5 tentativas por job; soak com corte de segurança de 20 min (meta, não reprovação automática, até a #337); `maxDuration` conforme item 5.
 
 ## 7. Integrações: o que entra, o que sai, o que acontece se falhar
 

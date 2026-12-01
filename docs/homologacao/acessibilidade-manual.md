@@ -6,7 +6,7 @@ Roteiro pronto (decisão D21, 01/12/2026, `docs/decisoes/2026-12-01-decisoes-del
 
 ## Preparação
 
-- Ambiente: produção (https://promo-brindes-v1.vercel.app) só para **navegar e ler**. Não enviar orçamento nem contato reais (D20: piloto em produção recusado). Para as etapas de envio, usar ambiente local ou Preview isolado.
+- Ambiente: produção (https://promo-brindes-v1.vercel.app) só para **navegar e ler**. Não enviar orçamento nem contato reais (D20: piloto em produção recusado). Para as etapas de envio, usar só o stack local (`npm run db:site:reset` e `npm run dev`); Preview isolado não, porque exige projeto Supabase cobrado e foi recusado por custo (PF-89, `docs/contexto/regras/manual/recusas-infra-20261201.md`).
 - Leitores de tela: NVDA + Firefox ou Chrome (Windows); VoiceOver + Safari (macOS e iPhone); TalkBack + Chrome (Android).
 - Aparelhos físicos: pelo menos 1 celular Android e 1 iPhone. Registrar modelo e versão do sistema, sem número de série.
 - Configurações extras a testar: zoom do navegador em 200%, texto do sistema ampliado, modo escuro e redução de movimento.

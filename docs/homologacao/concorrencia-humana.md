@@ -6,7 +6,7 @@ Roteiro pronto (decisão D21, 01/12/2026, `docs/decisoes/2026-12-01-decisoes-del
 
 ## Onde rodar
 
-**Nunca em produção.** Enviar pedidos de teste em produção suja a base de leads, dispara alerta comercial e e-mail (D20: piloto sintético em produção recusado). Rodar no stack local (`npm run db:site:reset` e `npm run dev`) ou num Preview isolado (`docs/RUNBOOK_PREVIEW_ISOLADO.md`), com contas sintéticas e sem provedor de e-mail/WhatsApp real.
+**Nunca em produção.** Enviar pedidos de teste em produção suja a base de leads, dispara alerta comercial e e-mail (D20: piloto sintético em produção recusado). Rodar **só no stack local** (`npm run db:site:reset` e `npm run dev`), com contas sintéticas e sem provedor de e-mail/WhatsApp real. O Preview isolado (`docs/RUNBOOK_PREVIEW_ISOLADO.md`) **não** é opção: exige branch/projeto Supabase próprio, cobrado por hora, e o projeto de preview foi recusado por custo (PF-89, `docs/contexto/regras/manual/recusas-infra-20261201.md`; trava "sem custo novo").
 
 ## Cenário 1 — 2 contas × campanhas
 
