@@ -33,11 +33,14 @@ export function backdropDismissProps(onDismiss: () => void) {
  * N-040: devolve o foco ao gatilho só se ele ainda estiver na página. Se o gatilho
  * saiu da tela (lista refeita, rota trocada), o foco vai para o conteúdo principal
  * em vez de cair no `body`, onde o leitor de tela perde o lugar.
+ * `preventScroll`: devolver o foco nunca mexe na rolagem. Na troca de rota, um
+ * focus que rola interrompe a ida ao topo do ScrollManager e o cliente chega à
+ * página nova rolado (no Firefox, com o título fora da tela).
  */
 export function restoreFocus(target: HTMLElement | null | undefined): void {
   if (target?.isConnected) {
-    target.focus();
+    target.focus({ preventScroll: true });
     return;
   }
-  document.getElementById('conteudo')?.focus();
+  document.getElementById('conteudo')?.focus({ preventScroll: true });
 }
