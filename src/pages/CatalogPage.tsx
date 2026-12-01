@@ -9,11 +9,17 @@ import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
+import { rememberListLocation } from '../lib/catalogReturn';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
 export default function CatalogPage() {
   const state = useCatalogPageState();
+  const location = useLocation();
+  // N-006: memória da última lista vista, para o retorno de quem chega à ficha sem estado.
+  useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
     activeFilterCount, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
