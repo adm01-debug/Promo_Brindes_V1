@@ -28,6 +28,8 @@ export interface QuoteCartValue {
   canUndoRemoval: boolean;
   restoreLastRemoval: () => void;
   dismissLastRemoval: () => void;
+  /** Pausa a expiração dos avisos enquanto o ponteiro ou o foco estão neles (N-039). */
+  setNoticesPaused: (paused: boolean) => void;
 }
 
 export const QuoteCartContext = createContext<QuoteCartValue | null>(null);
