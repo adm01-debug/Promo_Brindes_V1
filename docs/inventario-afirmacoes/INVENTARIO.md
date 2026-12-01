@@ -31,7 +31,7 @@ Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `Quote
 | AC-01 | "Receba uma proposta real" | `HomePage.tsx:211`, `QuoteDrawer.tsx:293` | negócio | confirmada |
 | AC-02 | "Zero checkout. Zero compromisso." / "não é uma loja virtual" | `QuoteDrawer.tsx:292`, `ContextualFaq.tsx:8`, `AboutPage.tsx:18` | negócio | confirmada |
 | AC-03 | "Você não paga nada pelo site" | `ProductPage.tsx:157` | negócio | confirmada |
-| AC-04 | "Explore sem login" | `HomePage.tsx:369`, `CatalogPage.tsx:32` | negócio | confirmada |
+| AC-04 | "Explore sem login" | `HomePage.tsx:370`, `CatalogPage.tsx:32` | negócio | confirmada |
 | AC-05 | "curadoria humana" / "time de especialistas" | `CatalogPage.tsx:30`, `ContactPage.tsx:15`, `ProductPage.tsx:157` | negócio | ajustar-texto |
 | AC-06 | "Estas referências não representam preço, estoque ou prazo" | `IdeaLandingPage.tsx:42` | negócio | confirmada |
 | AC-07 | Disponibilidade, cor e prazo confirmados na proposta | `ContextualFaq.tsx:9` | negócio | confirmada |

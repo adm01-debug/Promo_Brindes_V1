@@ -21,13 +21,23 @@ qualquer outro canal) é atendido manualmente, seguindo este runbook.
 select public.erase_customer_data('email-do-titular@exemplo.com');
 ```
 
-A função, endurecida pela migration
-`20260923120000_audit_security_reliability_hardening.sql`:
+A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
+último em `20261122070000_add_customer_message_events.sql` (passando por
+`20260923120000_audit_security_reliability_hardening.sql`,
+`20261117030000_complete_customer_data_erasure.sql` e
+`20261121110000_add_titular_lgpd_rights_rpcs.sql`):
 
 - É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
   garantir maiúsculas/minúsculas ou espaços antes de chamar.
-- Anonimiza `quote_requests` e `contact_requests`, inclusive notas e texto livre.
+- Anonimiza `quote_requests` e `contact_requests`, inclusive notas e texto livre —
+  em `quote_requests`, também o texto livre de `request_metadata` (nome da ação do
+  briefing e ocasião da campanha).
+- Anonimiza o nome de kit digitado pelo cliente (`quote_items.kit_name_snapshot`), as
+  mensagens de ajuste (`quote_adjustment_requests`) e as mensagens que a equipe escreveu
+  ao cliente na linha do tempo (`quote_request_events` do tipo `message`).
+- Cancela as entregas de notificação ainda reivindicáveis do pedido (`pending`,
+  `failed`, `processing`), para nenhum e-mail/WhatsApp sair depois do apagamento.
 - Remove a conta de `auth.users`; sessões, perfil, seleções, anexos e pedidos de ajuste
   ligados à conta desaparecem pelas FKs. O protocolo não identificável do pedido é
   preservado como evidência operacional.
@@ -81,6 +91,10 @@ o ticket jurídico/operacional. Guarde, fora do banco, como evidência de atendi
 
 ## Ensaiado em
 
-Banco local, 23/09/2026 — `customer_data_erasure.test.sql` cobre 28 contratos:
-idempotência, texto livre, Auth/perfil, tombstone, dois buckets e bloqueio de nova
-reivindicação. O conjunto completo soma 513 contratos pgTAP.
+Banco local, 23/09/2026, com 28 contratos na época. Hoje
+`site-supabase/supabase/tests/database/customer_data_erasure.test.sql` declara
+`plan(46)`: idempotência, texto livre (inclusive metadados e kit), Auth/perfil,
+tombstone, entregas canceladas, dois buckets e bloqueio de nova reivindicação; o
+apagamento das mensagens da linha do tempo fica em `customer_message_events.test.sql`.
+Os dois rodam em toda PR no check obrigatório `Migrations and pgTAP` (`database.yml`),
+junto com o resto da suíte pgTAP.

@@ -170,6 +170,23 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));
 });
 
+const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+// E-108: a regra de tamanho de alvo vem desligada por padrão no axe, e o
+// atributo de nome proibido só aparece como "indeterminado"; os dois contam aqui.
+async function expectNoA11yViolations(page: Page, label: string, include?: string) {
+  // Cor medida no meio de uma transição gera falso alarme de contraste.
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+    .map((animation) => animation.finished.catch(() => undefined))));
+  let builder = new AxeBuilder({ page }).withTags(A11Y_TAGS).options({ rules: { 'target-size': { enabled: true } } });
+  if (include) builder = builder.include(include);
+  const result = await builder.analyze();
+  expect(result.violations.map((item) => `${item.id}: ${item.nodes.map((node) => `${node.target.join(' ')} (${node.any[0]?.message || node.failureSummary || ''})`).join(' | ')}`), `Violações em ${label}`).toEqual([]);
+  const prohibited = result.incomplete.filter((item) => item.id === 'aria-prohibited-attr');
+  expect(prohibited.map((item) => item.nodes.map((node) => node.target.join(' ')).join(' | ')), `Nome proibido em ${label}`).toEqual([]);
+}
+
 test('rotas públicas essenciais não introduzem violações automáticas de acessibilidade', async ({ page }) => {
   const routes = [
     ['/', 'Sua campanha merece um brinde que ninguém esquece.'],
@@ -184,8 +201,7 @@ test('rotas públicas essenciais não introduzem violações automáticas de ace
   for (const [path, heading] of routes) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(result.violations, `Violações em ${path}`).toEqual([]);
+    await expectNoA11yViolations(page, path);
   }
 });
 
@@ -318,7 +334,7 @@ test('biblioteca de catálogos transforma contexto em coleções compartilhávei
 
 test('seleção compartilhada copia o link e anuncia o resultado', async ({ page }, testInfo) => {
   await enableClipboardForTest(page, testInfo.project.name);
-  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, v: 'variant-blue' }] })).toString('base64url');
+  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, c: 'Azul' }] })).toString('base64url');
   await page.goto(`/selecoes/compartilhada?s=${selection}`);
   await expect(page.getByRole('heading', { name: /Uma direção para começar a conversa/i })).toBeVisible();
   await expect(page.getByText(product.name).first()).toBeVisible();
@@ -371,7 +387,7 @@ test('link persistente espera a consulta e confirma antes de substituir a seleç
   });
   await page.route('**/api/shared-selections', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
-    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, v: 'variant-blue' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, c: 'Azul' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
   });
 
   await page.goto(`/selecoes/compartilhada?s=${token}`);
@@ -652,7 +668,9 @@ test('briefing tech falha fechado quando a taxonomia está indisponível', async
   });
 
   await page.goto('/catalogo?clima=tech');
-  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Taxonomia temporariamente indisponível');
+  // E-185: o texto cru do banco não chega à tela; aparece a mensagem do site.
+  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não foi possível carregar o catálogo (503).');
+  await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('Taxonomia temporariamente indisponível');
   expect(productRequests).toHaveLength(0);
 });
 
@@ -664,6 +682,21 @@ test('busca sugere linguagem do comprador e aceita teclado', async ({ page }) =>
   await search.press('ArrowDown');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/catalogo\?q=kit(?:\+|%20)boas-vindas/);
+});
+
+test('sugestões da busca anunciam a contagem e ficam fora da tabulação (N-121/N-122)', async ({ page }) => {
+  await page.goto('/');
+  const form = page.getByRole('search', { name: 'Busca principal da página inicial' });
+  const search = page.locator('#hero-search');
+  await search.fill('onbo');
+  await expect(form.getByRole('option').first()).toBeVisible();
+  await expect(form.getByRole('status')).toHaveText(/^\d+ sugest(ão disponível|ões disponíveis)\. Use as setas para escolher\.$/);
+
+  await search.press('Tab');
+  await expect(form.getByRole('button', { name: 'Explorar produtos' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement?.getAttribute('role'))).not.toBe('option');
+  await expect(form.getByRole('status')).toHaveText('');
 });
 
 test('mostra produto sem estoque confiável e leva o cliente ao briefing sem checkout', async ({ page }) => {
@@ -1212,6 +1245,11 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
+test('convites de login levam o caminho de volta (N-004/N-005)', async ({ page }) => {
+  await page.goto('/datas-comemorativas?ano=2026');
+  await expect(page.getByRole('link', { name: 'Entre para sincronizar.' })).toHaveAttribute('href', '/entrar?next=%2Fdatas-comemorativas%3Fano%3D2026');
+});
+
 test('painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('mobile'), 'Gesto de arrastar com mouse.');
   await page.goto('/catalogo');
@@ -1426,14 +1464,56 @@ test('superfiltro móvel combina critérios, preserva a URL e devolve o foco', a
   await expect(trigger).toBeFocused();
 });
 
+test('sobreposições abertas e rotas secundárias passam na varredura de acessibilidade (E-109)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('chromium'), 'Axe é executado uma vez no Chromium; a matriz cobre os fluxos nos demais motores.');
+  const mobile = testInfo.project.name.includes('mobile');
+  await mockThreeProducts(page);
+  await page.goto('/catalogo');
+  await waitForRoute(page);
+
+  const search = page.locator('main').getByRole('combobox').first();
+  await search.fill('mo');
+  await expect(page.getByRole('listbox', { name: 'Sugestões de busca' }).first()).toBeVisible();
+  await expectNoA11yViolations(page, 'catálogo com sugestões de busca');
+  await search.press('Escape');
+
+  await page.getByRole('button', { name: 'Comparar Mochila Executiva Sustentável' }).click();
+  await page.getByRole('button', { name: 'Comparar Copo térmico' }).click();
+  await expect(page.getByRole('complementary', { name: /referências lado a lado/i })).toBeVisible();
+  await expectNoA11yViolations(page, 'catálogo com a comparação aberta');
+
+  await page.getByRole('button', { name: 'Adicionar Mochila Executiva Sustentável à seleção' }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await expectNoA11yViolations(page, 'seleção aberta');
+  await page.getByRole('button', { name: 'Fechar seleção' }).click();
+
+  if (mobile) {
+    await page.getByRole('button', { name: 'Afinar o radar' }).click();
+    await expect(page.getByRole('dialog', { name: 'Afine seu radar' })).toBeVisible();
+    await expectNoA11yViolations(page, 'painel de filtros aberto');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Abrir menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Navegação móvel' })).toBeVisible();
+    await expectNoA11yViolations(page, 'menu móvel aberto');
+    await page.keyboard.press('Escape');
+  }
+
+  // Rotas protegidas sem sessão redirecionam; a varredura espera o título da página final.
+  for (const path of ['/ideias/onboarding', '/selecoes/compartilhada', '/minha-conta', '/admin/orcamentos', '/definir-senha', '/auth/confirm', '/rota-que-nao-existe']) {
+    await page.goto(path);
+    await waitForRoute(page);
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expectNoA11yViolations(page, `${path} → ${new URL(page.url()).pathname}`);
+  }
+});
+
 test('templates principais não apresentam violações automáticas WCAG A/AA', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('chromium'), 'Axe é executado uma vez no Chromium; a matriz cobre os fluxos nos demais motores.');
   for (const path of ['/', '/catalogo', '/catalogos', '/datas-comemorativas', `/produto/${product.slug}`, '/sobre', '/contato', '/privacidade', '/orcamento', '/entrar']) {
     await page.goto(path);
     await expect(page.locator('main')).toBeVisible();
     await waitForRoute(page);
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(result.violations, `Violações em ${path}`).toEqual([]);
+    await expectNoA11yViolations(page, path);
   }
 });
 

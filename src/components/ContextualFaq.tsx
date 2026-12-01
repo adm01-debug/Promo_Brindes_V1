@@ -7,7 +7,7 @@ const FAQS: Record<FaqScope, Array<{ id: string; question: string; answer: strin
   catalog: [
     { id: 'price', question: 'Por que os produtos não mostram preço?', answer: 'O valor muda conforme quantidade, técnica de personalização, acabamento, embalagem, frete e prazo. Você salva as referências e recebe uma proposta feita para o seu cenário, sem checkout e sem compromisso.' },
     { id: 'availability', question: 'Tudo o que aparece pode entrar no orçamento?', answer: 'Todos os produtos ativos podem ser consultados. Como estoques de fornecedores mudam e não são publicados como promessa, disponibilidade, cor e prazo são confirmados pelo nosso time de especialistas durante a proposta.' },
-    { id: 'minimum', question: 'Existe pedido minimo para cada produto?', answer: 'Sim. Cada item tem uma quantidade minima de producao, que aparece na ficha do produto. Se a sua necessidade for menor, conte no briefing: o nosso time avalia alternativas e apresenta o caminho possivel antes de qualquer decisao.' },
+    { id: 'minimum', question: 'Existe pedido mínimo para cada produto?', answer: 'Sim. Cada item tem uma quantidade mínima de produção, que aparece na ficha do produto. Se a sua necessidade for menor, conte no briefing: o nosso time avalia alternativas e apresenta o caminho possível antes de qualquer decisão.' },
     { id: 'selection', question: 'Posso misturar categorias e ideias?', answer: 'Sim. Sua seleção pode reunir produtos diferentes. Depois você ajusta quantidade e contexto em um único briefing para a curadoria entender o conceito completo.' },
   ],
   product: [
@@ -16,7 +16,7 @@ const FAQS: Record<FaqScope, Array<{ id: string; question: string; answer: strin
     { id: 'sample', question: 'Posso consultar amostra, outras cores ou embalagem?', answer: 'Sim, e vale saber o que esperar. Informe essa necessidade no briefing. Amostra, variantes, apresentação individual e prazo dependem do produto e são confirmados pelo nosso time de especialistas.' },
   ],
   quote: [
-    { id: 'minimum', question: 'O que acontece se a minha quantidade ficar abaixo do minimo?', answer: 'Nada e bloqueado. Nosso time compara o minimo de producao com a sua necessidade e responde com o ajuste mais viavel, seja quantidade, seja um item equivalente, antes de qualquer compromisso.' },
+    { id: 'minimum', question: 'O que acontece se a minha quantidade ficar abaixo do mínimo?', answer: 'Nada é bloqueado. Nosso time compara o mínimo de produção com a sua necessidade e responde com o ajuste mais viável, seja quantidade, seja um item equivalente, antes de qualquer compromisso.' },
     { id: 'next', question: 'O que acontece depois que eu enviar?', answer: 'A solicitação recebe um protocolo e nosso time de especialistas analisa produtos, quantidades, personalização e prazo. O contato continua pelo e-mail ou WhatsApp informado no briefing.' },
     { id: 'commitment', question: 'Enviar o briefing cria algum compromisso?', answer: 'Não. Esta etapa não tem pagamento nem fecha pedido. Ela organiza sua seleção para que a Promo Brindes prepare uma proposta adequada.' },
     { id: 'changes', question: 'Posso mudar produtos e quantidades depois?', answer: 'Sim. A seleção é um ponto de partida. Alternativas, quantidades, cores e acabamentos podem ser ajustados com nosso time de especialistas durante a curadoria.' },
