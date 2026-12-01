@@ -223,7 +223,7 @@ export default function HomePage() {
             <Link className="text-link" to="/catalogo?perfil=destaques">Abrir a seleção completa <ArrowRight size={17} /></Link>
           </div>
           {featured.loading && <ProductGridSkeleton />}
-          {featured.error && <CatalogError message={featured.error} onRetry={() => setFeaturedRetryKey((key) => key + 1)} />}
+          {featured.error && <CatalogError surface="featured" message={featured.error} onRetry={() => setFeaturedRetryKey((key) => key + 1)} />}
           {!featured.loading && !featured.error && !featured.data.products.length && (
             <div className="catalog-empty">
               <h3>A curadoria de destaques está sendo atualizada.</h3>
@@ -314,7 +314,7 @@ export default function HomePage() {
           </div>
           <div className="category-grid">
             {categories.error
-              ? <CatalogError message={categories.error} onRetry={() => setCategoryRetryKey((key) => key + 1)} />
+              ? <CatalogError surface="categories" message={categories.error} onRetry={() => setCategoryRetryKey((key) => key + 1)} />
               : categories.loading
               ? Array.from({ length: 8 }, (_, index) => <div key={index} className="category-card category-card--loading" />)
               : homepageCategories.length

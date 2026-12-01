@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { AlertCircle, PackageSearch, RefreshCw } from 'lucide-react';
 import { trackFunnelEvent, type LoadSurface } from '../lib/analytics';
 
-// Sem `surface` explícita, a rota já diz qual bloco falhou; a página pode
-// refinar (destaques, categorias, relacionados) passando a própria superfície.
+// Sem `surface` explícita, deduz pela rota. Página com mais de um bloco que
+// pode falhar (a home: destaques e categorias) precisa passar `surface`.
 function loadSurfaceFor(pathname: string): LoadSurface {
   if (/^\/produto\//i.test(pathname)) return 'product';
   if (/^\/ideias\//i.test(pathname)) return 'idea';
