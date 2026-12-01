@@ -10,12 +10,21 @@ updates:
       - dependencies
     commit-message:
       prefix: "chore(deps)"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+      npm-major:
+        update-types: [major]
 
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
       day: monday
@@ -24,6 +33,11 @@ updates:
       - dependencies
     commit-message:
       prefix: "chore(deps)"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
     groups:
       actions-minor-and-patch:
         update-types: [minor, patch]
@@ -38,3 +52,15 @@ updates:
       - dependencies
     commit-message:
       prefix: "chore(deps)"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      pip-major:
+        update-types: [major]
+    ignore:
+      # Pin homologado: só sobe com avaliação documentada e precisa casar com
+      # graphifyVersion em .graphify.project.json (docs/GRAPHIFY.md).
+      - dependency-name: graphifyy
