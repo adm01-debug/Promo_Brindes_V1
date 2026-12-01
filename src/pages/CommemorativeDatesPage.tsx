@@ -22,6 +22,7 @@ import {
   type OccasionKind,
 } from '../lib/commemorativeDates';
 import { occasionSocialImage } from '../../shared/socialImages.js';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -184,8 +185,7 @@ export default function CommemorativeDatesPage() {
 
   useEffect(() => {
     if (!selected) return;
-    const priorOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     closeRef.current?.focus();
     function handleKeyboard(event: KeyboardEvent) {
       if (event.key === 'Escape') closeDetail();
@@ -200,7 +200,7 @@ export default function CommemorativeDatesPage() {
     }
     window.addEventListener('keydown', handleKeyboard);
     return () => {
-      document.body.style.overflow = priorOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', handleKeyboard);
       returnFocusRef.current?.focus();
     };

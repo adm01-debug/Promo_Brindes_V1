@@ -8,6 +8,7 @@ import { fetchProductsByIds } from '../lib/catalog';
 import { decodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken, type SharedSelectionItem } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import type { QuoteItem } from '../types';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 function totalUnits(items: QuoteItem[]): number {
   return items.reduce((total, item) => total + item.quantity, 0);
@@ -134,8 +135,7 @@ export default function SharedSelectionPage() {
 
   useEffect(() => {
     if (!duplicateConfirmationOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     duplicateCancelRef.current?.focus();
     const restoreTriggerFocus = () => window.requestAnimationFrame(() => duplicateTriggerRef.current?.focus());
     const close = () => {
@@ -164,7 +164,7 @@ export default function SharedSelectionPage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [duplicateConfirmationOpen]);

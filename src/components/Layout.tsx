@@ -10,6 +10,7 @@ import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 const navItems = [
   { to: '/catalogo', label: 'Radar de produtos' },
@@ -101,8 +102,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     const focusFrame = window.requestAnimationFrame(() => mobileNavRef.current?.querySelector<HTMLInputElement>('input')?.focus());
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -128,7 +128,7 @@ export function Layout({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', closeOnEscape);
     return () => {
       window.cancelAnimationFrame(focusFrame);
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', closeOnEscape);
     };
   }, [menuOpen]);

@@ -8,6 +8,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -43,8 +44,7 @@ export function QuoteDrawer() {
   useEffect(() => {
     if (!cart.drawerOpen) return;
     const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     if (!confirmClear) closeRef.current?.focus();
 
     const handleKey = (event: KeyboardEvent) => {
@@ -68,7 +68,7 @@ export function QuoteDrawer() {
     };
     window.addEventListener('keydown', handleKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', handleKey);
       previousFocus?.focus();
     };
