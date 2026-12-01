@@ -1,6 +1,6 @@
 import { ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
@@ -125,6 +125,7 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
 }
 
 export default function CommemorativeDatesPage() {
+  const location = useLocation();
   const auth = useCustomerAuth();
   const now = new Date();
   // Chave estável de granularidade diária: prioritizeUpcomingOccasions e
@@ -339,7 +340,7 @@ export default function CommemorativeDatesPage() {
 
       <section className="saved-dates section" aria-labelledby="saved-dates-title">
         <div className="container saved-dates__grid">
-          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to="/entrar">Entre para sincronizar.</Link></>}</p></div>
+          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to={`/entrar?next=${encodeURIComponent(`${location.pathname}${location.search}`)}`}>Entre para sincronizar.</Link></>}</p></div>
           <div className="saved-dates__content">
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
             {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><button type="button" aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)}><X size={15} /></button></div>}

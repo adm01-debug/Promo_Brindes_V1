@@ -1169,6 +1169,11 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
+test('convites de login levam o caminho de volta (N-004/N-005)', async ({ page }) => {
+  await page.goto('/datas-comemorativas?ano=2026');
+  await expect(page.getByRole('link', { name: 'Entre para sincronizar.' })).toHaveAttribute('href', '/entrar?next=%2Fdatas-comemorativas%3Fano%3D2026');
+});
+
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText('Para conversar diretamente com nosso time de especialistas.')).toBeVisible();
