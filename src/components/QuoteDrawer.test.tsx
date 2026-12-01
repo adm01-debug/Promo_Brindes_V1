@@ -20,6 +20,17 @@ function DrawerHarness() {
   return <QuoteDrawer />;
 }
 
+function DrawerWithOutsideField() {
+  const cart = useQuoteCart();
+  return (
+    <>
+      <button type="button" onClick={() => cart.setDrawerOpen(true)}>Abrir seleção</button>
+      <input aria-label="Campo fora do painel" />
+      <QuoteDrawer />
+    </>
+  );
+}
+
 describe('QuoteDrawer', () => {
   beforeEach(() => {
     trackMock.mockClear();
@@ -116,5 +127,28 @@ describe('QuoteDrawer', () => {
     fireEvent.change(input, { target: { value: '120' } });
     fireEvent.blur(input);
     expect(screen.queryByText(/Ajustamos para o mínimo/)).not.toBeInTheDocument();
+  });
+
+  it('ao fechar, devolve o foco ao gatilho quando ele ainda está no painel', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerWithOutsideField /></QuoteCartProvider></MemoryRouter>);
+    const trigger = screen.getByRole('button', { name: 'Abrir seleção' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    expect(screen.getByRole('button', { name: 'Fechar seleção' })).toHaveFocus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('ao fechar, não tira o foco de um campo em que a pessoa já entrou fora do painel', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerWithOutsideField /></QuoteCartProvider></MemoryRouter>);
+    const trigger = screen.getByRole('button', { name: 'Abrir seleção' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    const field = screen.getByRole('textbox', { name: 'Campo fora do painel' });
+    field.focus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(field).toHaveFocus();
   });
 });
