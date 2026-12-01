@@ -84,7 +84,7 @@ export const PRODUCT_FIELDS = [
   // NÃO existem em v_site_products_public (só parte delas em v_products_public). Pedi-las
   // derrubou o catálogo inteiro em produção (PostgREST 400) entre 29/11 e 01/12/2026.
   // Antes de acrescentar coluna aqui, ela precisa existir na view do site:
-  // tests/fixtures/catalog/v_site_products_public.columns.json + tests/catalog-select.test.ts.
+  // EXPECTED_CATALOG_COLUMNS em scripts/check-catalog-public-contract.mjs (trava: tests/catalog-select.test.ts).
   'color_swatches',
   'materials',
   'dimensions',

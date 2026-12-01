@@ -35,6 +35,8 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     configureEnv();
     const response = await handler.fetch(new Request('https://example.test/api/notification-events-resend', { method: 'GET' }));
     expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('POST');
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 
   it('responde 503 quando o segredo do webhook não está configurado', async () => {

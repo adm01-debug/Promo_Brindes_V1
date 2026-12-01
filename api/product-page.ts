@@ -75,7 +75,10 @@ export default async function handler(request: VercelRequest, response: VercelRe
   }
 
   const identifier = identifierFrom(request);
-  const canonicalUrl = `${configuredSiteOrigin()}/produto/${encodeURIComponent(identifier || 'produto')}`;
+  // E-062: identificador inválido não entra no canonical do 404 (era refletido como veio).
+  const canonicalUrl = validProductIdentifier(identifier)
+    ? `${configuredSiteOrigin()}/produto/${encodeURIComponent(identifier)}`
+    : `${configuredSiteOrigin()}/produto`;
   if (!validProductIdentifier(identifier)) {
     const shell = await loadAppShell().catch(() => null);
     const html = shell

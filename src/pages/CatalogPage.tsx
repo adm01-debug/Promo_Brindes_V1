@@ -6,14 +6,22 @@ import { ContextualFaq } from '../components/ContextualFaq';
 import { ProductCard } from '../components/ProductCard';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
+import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
+import { backdropDismissProps } from '../lib/overlayDismiss';
+import { rememberListLocation } from '../lib/catalogReturn';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
 export default function CatalogPage() {
   const state = useCatalogPageState();
+  const location = useLocation();
+  // N-006: memória da última lista vista, para o retorno de quem chega à ficha sem estado.
+  useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
     activeFilterCount, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
@@ -25,7 +33,7 @@ export default function CatalogPage() {
 
   return (
     <>
-      <Seo title="Radar de brindes corporativos" description="Descubra produtos, kits e ideias com potencial para sua próxima campanha e monte um briefing visual." path="/catalogo" />
+      <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
       <header className="catalog-hero"><div className="container">
         <span className="section-kicker">Busca visual · curadoria humana</span>
         <h1>Sua seleção começa aqui.</h1>
@@ -40,7 +48,7 @@ export default function CatalogPage() {
             else { setSearchInput(suggestion.value); updateParams({ q: suggestion.value, sku: null }, true); }
           }}
         />
-        <div className="catalog-quick-searches" aria-label="Sugestões rápidas"><span>Sugestões rápidas:</span>{quickSearches.map((term) => <button key={term} type="button" onClick={() => { setSearchInput(term); submitSearch(term); }}>{term}</button>)}</div>
+        <div className="catalog-quick-searches" role="group" aria-label="Sugestões rápidas"><span>Sugestões rápidas:</span>{quickSearches.map((term) => <button key={term} type="button" onClick={() => { setSearchInput(term); submitSearch(term); }}>{term}</button>)}</div>
         {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelo seu briefing.</strong> O radar aplicou apenas sinais confiáveis. Você pode remover ou combinar qualquer filtro abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
       </div></header>
 
@@ -51,7 +59,7 @@ export default function CatalogPage() {
         </aside>
         <section className="catalog-results" aria-labelledby="catalog-results-title">
           <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Afinar o radar{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
-          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileFiltersOpen(false); }}>
+          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
               <header className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Afine seu radar</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></header>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>
@@ -62,14 +70,14 @@ export default function CatalogPage() {
             <h2 id="catalog-results-title">{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
             <p aria-live="polite" aria-atomic="true">{catalogLoading ? 'Buscando produtos…' : catalogError ? 'Não foi possível concluir a busca.' : `${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`}</p>
           </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página carregada, sem usar preço ou estoque.</span></div></div>
-          {activeFilterCount > 0 && <div className="active-filters" aria-label="Filtros aplicados">
-            <span>Filtros:</span>{query && <button type="button" onClick={() => { setSearchInput(''); updateParams({ q: null }); }}>Busca: {query} <X size={14} /></button>}
-            {selectedCampaignLabels.map((item) => <button key={item.key} type="button" onClick={() => removeCampaignFilter(item.key)}>{item.label} <X size={14} /></button>)}
-            {selectedCategoryIds.map((id) => <button key={id} type="button" onClick={() => toggleCategory(id)}>{categoryNameById.get(id) || 'Categoria'} <X size={14} /></button>)}
-            {profileWasExplicitlySet && profile !== 'todos' && <button type="button" onClick={() => updateParams({ perfil: null })}>{PROFILE_OPTIONS.find((item) => item.value === profile)?.label} <X size={14} /></button>}
-            {selectedColors.map((id) => <button key={id} type="button" onClick={() => toggleParamValue('cores', selectedColors, id)}>Cor: {filterLabel('color', id)} <X size={14} /></button>)}
-            {selectedMaterials.map((id) => <button key={id} type="button" onClick={() => toggleParamValue('materiais', selectedMaterials, id)}>Material: {filterLabel('material', id)} <X size={14} /></button>)}
-            {personalizable && <button type="button" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar todos</button>
+          {activeFilterCount > 0 && <div className="active-filters" role="group" aria-label="Filtros aplicados">
+            <span>Filtros:</span>{query && <button type="button" aria-label={`Remover filtro Busca: ${query}`} onClick={() => { setSearchInput(''); updateParams({ q: null }); }}>Busca: {query} <X size={14} /></button>}
+            {selectedCampaignLabels.map((item) => <button key={item.key} type="button" aria-label={`Remover filtro ${item.label}`} onClick={() => removeCampaignFilter(item.key)}>{item.label} <X size={14} /></button>)}
+            {selectedCategoryIds.map((id) => <button key={id} type="button" aria-label={`Remover filtro ${categoryNameById.get(id) || 'Categoria'}`} onClick={() => toggleCategory(id)}>{categoryNameById.get(id) || 'Categoria'} <X size={14} /></button>)}
+            {profileWasExplicitlySet && profile !== 'todos' && <button type="button" aria-label={`Remover filtro ${PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil'}`} onClick={() => updateParams({ perfil: null })}>{PROFILE_OPTIONS.find((item) => item.value === profile)?.label} <X size={14} /></button>}
+            {selectedColors.map((id) => <button key={id} type="button" aria-label={`Remover filtro Cor: ${filterLabel('color', id)}`} onClick={() => toggleParamValue('cores', selectedColors, id)}>Cor: {filterLabel('color', id)} <X size={14} /></button>)}
+            {selectedMaterials.map((id) => <button key={id} type="button" aria-label={`Remover filtro Material: ${filterLabel('material', id)}`} onClick={() => toggleParamValue('materiais', selectedMaterials, id)}>Material: {filterLabel('material', id)} <X size={14} /></button>)}
+            {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar todos</button>
           </div>}
           {catalogLoading && <ProductGridSkeleton count={12} />}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
