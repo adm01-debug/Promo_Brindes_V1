@@ -36,9 +36,6 @@ import { categoryQueryIds } from '../lib/catalogFilters';
 import { useAllCategories, useCatalog, useCategories } from '../lib/hooks';
 import type { Category } from '../types';
 
-const PUBLIC_SITE_URL =
-  import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || 'https://promo-brindes-v1.vercel.app';
-
 const categoryIcons: Array<{ match: RegExp; icon: ReactNode; label: string }> = [
   { match: /tecnologia/i, icon: <Laptop />, label: 'Tecnologia' },
   { match: /bar|cozinha/i, icon: <Martini />, label: 'Bar & cozinha' },
@@ -116,17 +113,8 @@ export default function HomePage() {
 
   return (
     <>
-      <Seo
-        path="/"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: 'Promo Brindes',
-          url: PUBLIC_SITE_URL,
-          telephone: '+55 11 4637-5517',
-          address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
-        }}
-      />
+      {/* E-139: o dado da organização é estático no documento (index.html), servido em toda rota. */}
+      <Seo path="/" />
 
       <section className="hero" aria-labelledby="hero-title">
         <picture className="hero__media">

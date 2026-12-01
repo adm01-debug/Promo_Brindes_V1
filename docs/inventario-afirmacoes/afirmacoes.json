@@ -8,7 +8,7 @@
       "where": [
         {
           "file": "src/pages/HomePage.tsx",
-          "line": 211,
+          "line": 199,
           "snippet": "Receba uma proposta real"
         },
         {
@@ -85,7 +85,7 @@
       "where": [
         {
           "file": "src/pages/HomePage.tsx",
-          "line": 369,
+          "line": 357,
           "snippet": "Explore sem login"
         },
         {

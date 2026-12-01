@@ -70,7 +70,8 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
     expect(result.headers.get('Cache-Control')).toBe('no-store');
     expect(result.body).toContain('noindex,nofollow');
-    expect(result.body).toContain('https://promo-brindes-v1.vercel.app/admin/orcamentos');
+    // E-141: rota não indexável não publica canonical nem og:url para si mesma.
+    expect(result.body).not.toContain('https://promo-brindes-v1.vercel.app/admin/orcamentos');
   });
 
   it('preserva 404 real para uma landing editorial desconhecida', async () => {
