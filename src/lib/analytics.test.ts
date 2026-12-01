@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { trackMock } = vi.hoisted(() => ({ trackMock: vi.fn() }));
 vi.mock('@vercel/analytics', () => ({ track: trackMock }));
 
-import { briefingAssetSizeBand, redactAnalyticsUrl, redactTelemetryUrl, trackFunnelEvent } from './analytics';
+import appSource from '../App.tsx?raw';
+import { briefingAssetSizeBand, draftAgeBand, firstSelectionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactTelemetryUrl, trackFunnelEvent } from './analytics';
 
 describe('instrumentação segura', () => {
   beforeEach(() => trackMock.mockClear());
@@ -27,7 +28,7 @@ describe('instrumentação segura', () => {
       url: 'https://promo.test/produto/:identifier',
     });
     expect(redactAnalyticsUrl({ type: 'pageview', url: 'https://promo.test/interno/cliente@empresa.test' })).toMatchObject({
-      url: 'https://promo.test/rota-nao-listada',
+      url: 'https://promo.test/pagina-nao-encontrada',
     });
   });
 
@@ -116,10 +117,108 @@ describe('redacao cobre o que sai da conta sem virar identificador', () => {
   });
 
   it('rota desconhecida nao atravessa a redacao', () => {
-    expect(redactTelemetryUrl({ url: 'https://promo.test/checkout/segredo-do-cliente' })?.url).toBe('https://promo.test/rota-nao-listada');
+    expect(redactTelemetryUrl({ url: 'https://promo.test/checkout/segredo-do-cliente' })?.url).toBe('https://promo.test/pagina-nao-encontrada');
   });
 
   it('URL relativa usa a origem da janela e preserva o caminho publico', () => {
     expect(redactTelemetryUrl({ url: '/catalogo?q=caneca' })?.url).toBe(`${window.location.origin}/catalogo`);
+  });
+});
+
+describe('página não encontrada separada de rota não listada (N-196)', () => {
+  it('a 404 tem nome próprio e a rota interna conhecida continua fora do painel', () => {
+    expect(redactAnalyticsPathname('/link-quebrado')).toBe('/pagina-nao-encontrada');
+    expect(redactAnalyticsPathname('/produto/a/b')).toBe('/pagina-nao-encontrada');
+    expect(redactAnalyticsPathname('/admin/orcamentos')).toBe('/rota-nao-listada');
+  });
+
+  it('segue o roteador em caixa e barra final, sem contar rota válida como 404', () => {
+    expect(redactAnalyticsPathname('/catalogo/')).toBe('/catalogo');
+    expect(redactAnalyticsPathname('/Catalogo')).toBe('/catalogo');
+    expect(redactAnalyticsPathname('/admin/orcamentos/')).toBe('/rota-nao-listada');
+  });
+
+  it('toda rota declarada no App.tsx é reconhecida, nunca vira 404', () => {
+    const paths = [...appSource.matchAll(/<Route path="([^"]+)"/g)].map((match) => match[1] ?? '').filter((path) => path && path !== '*');
+    expect(paths.length).toBeGreaterThan(10);
+    for (const path of paths) {
+      expect(redactAnalyticsPathname(path.replace(/:[^/]+/g, 'valor-qualquer')), path).not.toBe('/pagina-nao-encontrada');
+    }
+  });
+});
+
+describe('contrato dos eventos do lote L02', () => {
+  beforeEach(() => trackMock.mockClear());
+
+  it('origem e destino de navegação saem redigidos, sem query nem identificador', () => {
+    trackFunnelEvent('navigation_used', {
+      surface: 'breadcrumb',
+      destination: '/produto/caneca-cliente-x?utm_source=email#topo',
+      origin: '/minha-conta/orcamentos/11111111-1111-4111-8111-111111111111?email=cliente%40empresa.test',
+      label: 'Caneca da Empresa X',
+    } as never);
+    expect(trackMock).toHaveBeenCalledWith('navigation_used', {
+      surface: 'breadcrumb',
+      destination: '/produto/:identifier',
+      origin: '/minha-conta/orcamentos/:id',
+    });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toMatch(/caneca|cliente|utm|Empresa X/i);
+  });
+
+  it('abertura da seleção e das sobreposições leva o gatilho, não o conteúdo', () => {
+    trackFunnelEvent('selection_opened', { trigger: 'header', item_count: 2, items: ['segredo'] } as never);
+    expect(trackMock).toHaveBeenCalledWith('selection_opened', { trigger: 'header', item_count: 2 });
+    trackFunnelEvent('overlay_opened', { overlay: 'filters', trigger: 'button' });
+    expect(trackMock).toHaveBeenCalledWith('overlay_opened', { overlay: 'filters', trigger: 'button' });
+    trackFunnelEvent('overlay_closed', { overlay: 'selection', via: 'escape' });
+    expect(trackMock).toHaveBeenCalledWith('overlay_closed', { overlay: 'selection', via: 'escape' });
+  });
+
+  it('falha de carregamento e nova tentativa levam superfície, rota redigida e motivo', () => {
+    trackFunnelEvent('load_failed', { surface: 'product', route: '/produto/mochila-cliente', reason: 'network', message: 'falhou para cliente@empresa.test' } as never);
+    expect(trackMock).toHaveBeenCalledWith('load_failed', { surface: 'product', route: '/produto/:identifier', reason: 'network' });
+    trackFunnelEvent('load_retried', { surface: 'catalog', route: '/catalogo?q=segredo' });
+    expect(trackMock).toHaveBeenCalledWith('load_retried', { surface: 'catalog', route: '/catalogo' });
+  });
+
+  it('filtro aplicado leva dimensão e contagem, nunca o valor escolhido', () => {
+    trackFunnelEvent('filter_changed', { dimension: 'cor', action: 'applied', active_filters: 2, value: 'azul-da-marca-x' } as never);
+    expect(trackMock).toHaveBeenCalledWith('filter_changed', { dimension: 'cor', action: 'applied', active_filters: 2 });
+  });
+
+  it('briefing mede campo, rascunho e e-mail de reserva sem o que foi digitado', () => {
+    trackFunnelEvent('quote_validation_failed', { field: 'email', value: 'cliente@empresa' } as never);
+    expect(trackMock).toHaveBeenCalledWith('quote_validation_failed', { field: 'email' });
+    trackFunnelEvent('quote_email_draft_opened', { item_count: 3, href: 'mailto:vendas@promo.test?body=Pessoa' } as never);
+    expect(trackMock).toHaveBeenCalledWith('quote_email_draft_opened', { item_count: 3 });
+    trackFunnelEvent('quote_draft_resumed', { age_band: draftAgeBand(3 * 60 * 60 * 1000), item_count: 1 });
+    expect(trackMock).toHaveBeenCalledWith('quote_draft_resumed', { age_band: 'ate-1d', item_count: 1 });
+    trackFunnelEvent('quote_draft_discarded', { age_band: 'ate-1h' });
+    trackFunnelEvent('briefing_abandoned', { last_field: 'phone', filled_fields: 3, phone: '11999999999' } as never);
+    expect(trackMock).toHaveBeenCalledWith('briefing_abandoned', { last_field: 'phone', filled_fields: 3 });
+    trackFunnelEvent('kit_composition_started', { component_count: 1 });
+    trackFunnelEvent('first_selection_made', { elapsed_band: firstSelectionBand(45_000) });
+    expect(trackMock).toHaveBeenCalledWith('first_selection_made', { elapsed_band: 'ate-2min' });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toMatch(/cliente@|11999999999|mailto|Pessoa/);
+  });
+
+  it('origem editorial acompanha visita e seleção quando informada (NOVO-UX-06)', () => {
+    trackFunnelEvent('product_saved', { product_id: 'p1', category_id: 'c1', has_color: false, source: 'idea', collection_id: 'onboarding' });
+    expect(trackMock).toHaveBeenCalledWith('product_saved', { product_id: 'p1', category_id: 'c1', has_color: false, source: 'idea', collection_id: 'onboarding' });
+    trackFunnelEvent('product_viewed', { product_id: 'p1', category_id: 'c1' });
+    expect(trackMock).toHaveBeenLastCalledWith('product_viewed', { product_id: 'p1', category_id: 'c1' });
+  });
+});
+
+describe('faixas de idade do rascunho e de tempo até a primeira seleção', () => {
+  it('agrupa a duração em faixas fechadas nas bordas', () => {
+    const hour = 60 * 60 * 1000;
+    expect(draftAgeBand(hour)).toBe('ate-1h');
+    expect(draftAgeBand(hour + 1)).toBe('ate-1d');
+    expect(draftAgeBand(24 * hour + 1)).toBe('ate-7d');
+    expect(draftAgeBand(7 * 24 * hour + 1)).toBe('acima-7d');
+    expect(firstSelectionBand(30_000)).toBe('ate-30s');
+    expect(firstSelectionBand(120_001)).toBe('ate-10min');
+    expect(firstSelectionBand(600_001)).toBe('acima-10min');
   });
 });

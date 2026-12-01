@@ -31,8 +31,21 @@ describe('telemetria de erro da interface', () => {
     reportClientError(new Error('erro em rota desconhecida'));
     expect(track).toHaveBeenLastCalledWith('frontend_error', {
       error_class: 'Error',
-      route: '/rota-nao-listada',
+      route: '/pagina-nao-encontrada',
     });
+  });
+
+  it('passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92)', () => {
+    window.history.replaceState({}, '', '/catalogo?q=segredo');
+    const seen: unknown[] = [];
+    const listener = (event: Event) => seen.push((event as CustomEvent).detail);
+    window.addEventListener('promo:analytics', listener);
+    reportClientError(new RangeError('x'));
+    window.removeEventListener('promo:analytics', listener);
+    expect(seen).toEqual([{ name: 'frontend_error', properties: { error_class: 'RangeError', route: '/catalogo' } }]);
+
+    track.mockImplementationOnce(() => { throw new Error('provedor fora'); });
+    expect(() => reportClientError(new Error('falha'))).not.toThrow();
   });
 });
 

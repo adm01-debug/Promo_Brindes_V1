@@ -1,5 +1,15 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, PackageSearch, RefreshCw } from 'lucide-react';
+import { trackFunnelEvent, type LoadSurface } from '../lib/analytics';
+
+// Sem `surface` explícita, a rota já diz qual bloco falhou; a página pode
+// refinar (destaques, categorias, relacionados) passando a própria superfície.
+function loadSurfaceFor(pathname: string): LoadSurface {
+  if (/^\/produto\//i.test(pathname)) return 'product';
+  if (/^\/ideias\//i.test(pathname)) return 'idea';
+  return 'catalog';
+}
 
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
@@ -19,13 +29,26 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   );
 }
 
-export function CatalogError({ message, onRetry }: { message: string; onRetry?: () => void }) {
+export function CatalogError({ message, onRetry, surface }: { message: string; onRetry?: () => void; surface?: LoadSurface }) {
+  // N-096/N-196: só falha recuperável (com nova tentativa) conta como falha de
+  // carregamento; "produto não encontrado" usa o mesmo bloco sem `onRetry`.
+  const recoverable = Boolean(onRetry);
+  useEffect(() => {
+    if (!recoverable) return;
+    const route = window.location.pathname;
+    trackFunnelEvent('load_failed', { surface: surface ?? loadSurfaceFor(route), route });
+  }, [recoverable, surface]);
+  function retry() {
+    const route = window.location.pathname;
+    trackFunnelEvent('load_retried', { surface: surface ?? loadSurfaceFor(route), route });
+    onRetry?.();
+  }
   return (
     <div className="catalog-message" role="alert">
       <span className="catalog-message__icon"><AlertCircle size={26} /></span>
       <h2>O catálogo fez uma pausa.</h2>
       <p>{message}</p>
-      {onRetry && <button type="button" className="button button--outline" onClick={onRetry}><RefreshCw size={17} /> Tentar novamente</button>}
+      {onRetry && <button type="button" className="button button--outline" onClick={retry}><RefreshCw size={17} /> Tentar novamente</button>}
     </div>
   );
 }
