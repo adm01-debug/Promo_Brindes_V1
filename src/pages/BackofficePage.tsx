@@ -409,25 +409,28 @@ function BackofficeDetail({
 
   // E-073: os rascunhos só zeram quando muda o pedido aberto, não a cada recarga do
   // mesmo pedido (que acontecia depois de qualquer ação e apagava o que estava sendo digitado).
+  // Uma versão nova publicada também consome o rascunho: sem isso, ao voltar para curadoria
+  // o formulário reaparecia com o caminho e a validade da versão anterior.
+  // O reset acontece durante a renderização, e não num useEffect: o efeito rodava depois que
+  // o formulário já estava na tela e apagava o que a pessoa tinha começado a digitar.
   const detailId = detail?.id;
   const detailProtocol = detail?.protocol;
-  useEffect(() => {
-    if (!detailId) return;
-    setProposalTitle(`Proposta ${detailProtocol}`);
-    setProposalPath('');
-    setProposalValidUntil('');
-    setReplyDrafts({});
-  }, [detailId, detailProtocol]);
-
-  // Uma versão nova publicada consome o rascunho: sem isso, ao voltar para curadoria
-  // o formulário reaparecia com o caminho e a validade da versão anterior.
   const proposalCount = detail?.proposals.length ?? 0;
-  useEffect(() => {
-    if (!detailId || proposalCount === 0) return;
-    setProposalTitle(`Proposta ${detailProtocol}`);
-    setProposalPath('');
-    setProposalValidUntil('');
-  }, [detailId, detailProtocol, proposalCount]);
+  const draftKey = detailId ? `${detailId}|${detailProtocol}` : '';
+  const proposalKey = draftKey ? `${draftKey}|${proposalCount}` : '';
+  const [seenDraftKey, setSeenDraftKey] = useState('');
+  const [seenProposalKey, setSeenProposalKey] = useState('');
+  if (proposalKey !== seenProposalKey) {
+    const requestChanged = draftKey !== seenDraftKey;
+    setSeenProposalKey(proposalKey);
+    setSeenDraftKey(draftKey);
+    if (draftKey && (requestChanged || proposalCount > 0)) {
+      setProposalTitle(`Proposta ${detailProtocol}`);
+      setProposalPath('');
+      setProposalValidUntil('');
+    }
+    if (draftKey && requestChanged) setReplyDrafts({});
+  }
 
   if (loading) return <p className="customer-data-note" role="status">Carregando o pedido…</p>;
 
