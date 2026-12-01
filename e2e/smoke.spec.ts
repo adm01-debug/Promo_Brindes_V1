@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './support/axe';
 
 const rootCategoryId = '11111111-1111-4111-8111-111111111111';
 const childCategoryId = '22222222-2222-4222-8222-222222222222';
@@ -318,7 +318,7 @@ test('biblioteca de catálogos transforma contexto em coleções compartilhávei
 
 test('seleção compartilhada copia o link e anuncia o resultado', async ({ page }, testInfo) => {
   await enableClipboardForTest(page, testInfo.project.name);
-  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, v: 'variant-blue' }] })).toString('base64url');
+  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, c: 'Azul' }] })).toString('base64url');
   await page.goto(`/selecoes/compartilhada?s=${selection}`);
   await expect(page.getByRole('heading', { name: /Uma direção para começar a conversa/i })).toBeVisible();
   await expect(page.getByText(product.name).first()).toBeVisible();
@@ -371,7 +371,7 @@ test('link persistente espera a consulta e confirma antes de substituir a seleç
   });
   await page.route('**/api/shared-selections', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
-    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, v: 'variant-blue' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, c: 'Azul' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
   });
 
   await page.goto(`/selecoes/compartilhada?s=${token}`);
@@ -652,7 +652,9 @@ test('briefing tech falha fechado quando a taxonomia está indisponível', async
   });
 
   await page.goto('/catalogo?clima=tech');
-  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Taxonomia temporariamente indisponível');
+  // E-185: o texto cru do banco não chega à tela; aparece a mensagem do site.
+  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não foi possível carregar o catálogo (503).');
+  await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('Taxonomia temporariamente indisponível');
   expect(productRequests).toHaveLength(0);
 });
 
@@ -721,6 +723,9 @@ test('mostra produto sem estoque confiável e leva o cliente ao briefing sem che
   // podem rolar a tela naturalmente; não é correto exigir que o título siga
   // visível após a pessoa já estar trabalhando na seleção.
   await expect(briefingHeading).toBeInViewport();
+  // Devolver o foco ao fechar "Minha seleção" na troca de rota não pode
+  // interromper a ida ao topo: a página precisa terminar exatamente em 0.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   const briefingQuantity = page.locator('input[id^="quantity-"]').first();
   await briefingQuantity.fill('');
   await briefingQuantity.pressSequentially('250');
@@ -1143,6 +1148,22 @@ test('comparação mantém no máximo três referências e não sugere preço ou
   await expect(comparison).toContainText('Quantidade mínima');
   await expect(comparison).not.toContainText(/R\$|em estoque|indisponível/i);
   await expect(page.getByRole('button', { name: 'Remover Mochila Executiva Sustentável', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // E-095: a diferença entre referências não depende só da cor de fundo.
+  await expect(comparison.locator('td.is-different').first()).toContainText('(difere)');
+});
+
+test('filtros aplicados dizem que removem e o login marca o e-mail inválido (E-096, E-101)', async ({ page }) => {
+  await page.goto('/catalogo?q=mochila');
+  await expect(page.getByRole('group', { name: 'Filtros aplicados' }).getByRole('button', { name: 'Remover filtro Busca: mochila' })).toBeVisible();
+
+  await page.goto('/entrar');
+  const email = page.getByLabel('E-mail', { exact: true });
+  await email.fill('nao-e-email');
+  await email.press('Enter');
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAttribute('aria-invalid', 'true');
+  await expect(email).toHaveAttribute('aria-describedby', 'customer-login-error');
+  await expect(page.locator('#customer-login-error')).toHaveText('Informe um e-mail válido para continuar.');
 });
 
 test('FAQ contextual esclarece limites sem inventar preço ou estoque', async ({ page }) => {
@@ -1206,6 +1227,35 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   const href = await lastLink.getAttribute('href');
   await lastLink.click();
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test('painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'Gesto de arrastar com mouse.');
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
+  const drawer = page.getByRole('dialog', { name: 'Minha seleção' });
+  await expect(drawer).toBeVisible();
+  // Espera o painel terminar de deslizar antes de medir a posição.
+  await page.waitForTimeout(400);
+  const box = await drawer.boundingBox();
+  if (!box) throw new Error('painel sem caixa');
+  const outside = { x: 20, y: box.y + 200 };
+  // Arrasta de dentro do painel até o fundo, como quem seleciona texto: não fecha.
+  await page.mouse.move(box.x + box.width / 2, box.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(outside.x, outside.y, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawer).toBeVisible();
+  // O contrário: aperta no fundo e solta dentro do painel. Também não fecha.
+  await page.mouse.move(outside.x, outside.y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawer).toBeVisible();
+  // Clique completo no fundo: fecha.
+  await page.mouse.click(outside.x, outside.y);
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('.selection-button')).toHaveAttribute('aria-haspopup', 'dialog');
 });
 
 async function expectNoHorizontalOverflow(page: Page, label: string) {
@@ -1353,7 +1403,9 @@ test('seleção com cinquenta produtos bloqueia a próxima inclusão de forma vi
 
   const drawer = page.getByRole('dialog', { name: 'Minha seleção' });
   await expect(drawer).toBeVisible();
-  await expect(drawer.locator('.quote-drawer__notice[role="status"]')).toContainText('limite de 50 produtos');
+  await expect(drawer.locator('.quote-drawer__notice')).toContainText('limite de 50 produtos');
+  // E-097: o anúncio sai pela região de status que já estava montada.
+  await expect(drawer.getByRole('status').filter({ hasText: 'limite de 50 produtos' })).toHaveCount(1);
   await expect(drawer.locator('.drawer-item')).toHaveCount(50);
 });
 
