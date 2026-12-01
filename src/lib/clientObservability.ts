@@ -1,5 +1,4 @@
-import { track } from '@vercel/analytics';
-import { redactAnalyticsPathname } from './analytics';
+import { trackFunnelEvent } from './analytics';
 
 function errorClass(error: unknown): string {
   return error instanceof Error && error.name ? error.name.slice(0, 80) : 'UnknownError';
@@ -28,13 +27,11 @@ export function describeErrorReason(error: unknown): string | undefined {
 export function reportClientError(error: unknown): void {
   if (typeof window === 'undefined') return;
   const reason = describeErrorReason(error);
-  try {
-    track('frontend_error', {
-      error_class: errorClass(error),
-      route: redactAnalyticsPathname(window.location.pathname),
-      ...(reason ? { error_reason: reason } : {}),
-    });
-  } catch {
-    // Telemetria nunca pode produzir uma segunda falha na interface.
-  }
+  // PF-92/PC-13: passa pelo contrato tipado, que redige a rota, aplica a lista
+  // branca de propriedades e engole falha da telemetria.
+  trackFunnelEvent('frontend_error', {
+    error_class: errorClass(error),
+    route: window.location.pathname,
+    ...(reason ? { error_reason: reason } : {}),
+  });
 }

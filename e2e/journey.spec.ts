@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from './support/axe';
+import { captureAnalytics, expectFunnelSequence } from './helpers/analytics';
 
 // PF-102: a suíte já cobria rota por rota, mas nenhum caso percorria a jornada
 // inteira do visitante nem exercitava os dois modificadores que mais quebram
@@ -105,6 +106,7 @@ async function walkDiscoveryToSelection(page: Page) {
 }
 
 test('jornada completa: home, catálogos, catálogo, produto, briefing enviado', async ({ page }) => {
+  await captureAnalytics(page);
   await mockCatalog(page);
   const submission = await mockQuoteSubmission(page);
 
@@ -119,6 +121,39 @@ test('jornada completa: home, catálogos, catálogo, produto, briefing enviado',
   expect(submission.payload).toMatchObject({ items: [{ productId: product.id }] });
   // Enviado, o rascunho e a seleção saem do navegador — nada de reenvio duplo.
   await expect.poll(() => page.evaluate(() => localStorage.getItem('promo-brindes:quote-selection:v1'))).toBeNull();
+
+  // N-197: a jornada exige o funil em ordem; uma refatoração que apague um
+  // destes eventos derruba este caso em vez de matar o funil em silêncio.
+  const events = await expectFunnelSequence(page, ['catalog_result_viewed', 'product_viewed', 'product_saved', 'briefing_started', 'quote_submitted']);
+  expect(events.find((event) => event.name === 'product_viewed')?.properties).toMatchObject({ product_id: product.id });
+  expect(events.find((event) => event.name === 'quote_submitted')?.properties).toEqual({ item_count: 1, has_deadline: false });
+  // Nada do que a pessoa digitou no briefing sai na telemetria.
+  expect(JSON.stringify(events)).not.toMatch(/Pessoa de teste|Empresa de teste|pessoa@example\.invalid|11999999999/);
+});
+
+test('falha do catálogo e nova tentativa entram no funil com a rota redigida', async ({ page }) => {
+  await captureAnalytics(page);
+  // O catálogo tenta mais de uma consulta antes de desistir: a falha vale até a
+  // tela de erro aparecer, e a nova tentativa já encontra o serviço de volta.
+  let failing = true;
+  await page.route('**/rest/v1/categories?**', (route) => route.fulfill({ contentType: 'application/json', headers: { 'content-range': '0-1/2' }, body: JSON.stringify(categories) }));
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => {
+    if (failing) return route.fulfill({ status: 503, contentType: 'application/json', body: '{"message":"temporary_failure"}' });
+    return route.fulfill({ contentType: 'application/json', headers: { 'content-range': '0-0/1' }, body: JSON.stringify([product]) });
+  });
+
+  await page.goto('/catalogo?q=mochila');
+  const retry = page.getByRole('button', { name: 'Tentar novamente' });
+  await expect(retry).toBeVisible();
+  failing = false;
+  await retry.click();
+  await expect(page.getByText('1 produto encontrado')).toBeVisible();
+
+  const events = await expectFunnelSequence(page, ['load_failed', 'load_retried', 'catalog_result_viewed']);
+  expect(events.filter((event) => event.name.startsWith('load_')).map((event) => event.properties)).toEqual([
+    { surface: 'catalog', route: '/catalogo' },
+    { surface: 'catalog', route: '/catalogo' },
+  ]);
 });
 
 test('jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing', async ({ page }) => {

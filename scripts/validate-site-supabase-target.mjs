@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 const CANONICAL_CATALOG_PROJECT = 'doufsxqlfjyuvxuezpln';
 const SITE_DATABASE_PROJECT = 'xlzmclcjdncjfdrjxclt';
 const projectRefFile = new URL('../site-supabase/supabase/.temp/project-ref', import.meta.url);
-const RELINK_HINT = `Refaça o vínculo: SUPABASE_WORKDIR=site-supabase npx supabase@latest link --project-ref ${SITE_DATABASE_PROJECT}`;
+const RELINK_HINT = `Refaça o vínculo: SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 link --project-ref ${SITE_DATABASE_PROJECT}`;
 
 function block(reason) {
   console.error(`BLOQUEADO: migrations do site só podem ser aplicadas no projeto isolado ${SITE_DATABASE_PROJECT}.`);

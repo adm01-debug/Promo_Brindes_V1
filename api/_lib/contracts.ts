@@ -1,5 +1,6 @@
 import { ApiError, type FieldIssue, type FieldIssueCode } from './apiError.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
+import type { PrivacyNoticeVersion } from '../../shared/privacyNotice.js';
 
 export type LeadKind = 'quote' | 'contact';
 
@@ -24,7 +25,7 @@ export interface NormalizedQuoteItem {
 
 interface NormalizedConsent {
   accepted: true;
-  noticeVersion: '2026-09-08';
+  noticeVersion: PrivacyNoticeVersion;
   acceptedAt: string;
 }
 

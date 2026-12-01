@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { commemorativeOccasions, easterDate, filterOccasions, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, prioritizeUpcomingOccasions, resolveOccasionDate, toDateKey } from './commemorativeDates';
+import { describe, expect, it, vi } from 'vitest';
+import { commemorativeOccasions, easterDate, filterOccasions, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
 
 describe('commemorativeDates', () => {
   it('calcula datas móveis brasileiras sem depender do fuso do navegador', () => {
@@ -105,5 +105,36 @@ describe('commemorativeDates', () => {
     // O texto nao pode quebrar o envelope do arquivo.
     expect(ics.split('\r\n').filter((line: string) => line === 'BEGIN:VEVENT')).toHaveLength(1);
     expect(ics.split('\r\n').filter((line: string) => line === 'END:VEVENT')).toHaveLength(1);
+  });
+
+  it('E-190: o dia de referência da agenda vem de São Paulo, igual em qualquer fuso do dispositivo', () => {
+    // 01:00 UTC de 16/09 ainda é 15/09 (Dia do Cliente) em São Paulo.
+    const instant = new Date('2026-09-16T01:00:00.000Z');
+    try {
+      const resultados = ['UTC', 'Asia/Tokyo', 'America/Los_Angeles', 'Pacific/Kiritimati'].map((tz) => {
+        vi.stubEnv('TZ', tz);
+        return {
+          hoje: toDateKey(saoPauloToday(instant)),
+          proxima: nextOccasion(instant).dateKey,
+          primeira: prioritizeUpcomingOccasions(occasionsForYear(2026), instant)[0]?.dateKey,
+        };
+      });
+      for (const resultado of resultados) {
+        expect(resultado).toEqual({ hoje: '2026-09-15', proxima: '2026-09-15', primeira: '2026-09-15' });
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('E-190: o ICS traz DTSTAMP em UTC e as propriedades obrigatórias do VEVENT', () => {
+    const clientDay = occasionsForYear(2026).find((item) => item.id === 'dia-do-cliente');
+    const linhas = occasionCalendarFile(clientDay!, 'https://example.com/datas', false, new Date('2026-12-01T12:34:56.789Z')).split('\r\n');
+    const evento = linhas.slice(linhas.indexOf('BEGIN:VEVENT'), linhas.indexOf('END:VEVENT') + 1);
+    expect(evento).toContain('DTSTAMP:20261201T123456Z');
+    for (const propriedade of ['UID:', 'DTSTAMP:', 'DTSTART;VALUE=DATE:']) {
+      expect(evento.filter((linha) => linha.startsWith(propriedade))).toHaveLength(1);
+    }
+    expect(linhas.filter((linha) => linha.startsWith('DTSTAMP:')).every((linha) => /^DTSTAMP:\d{8}T\d{6}Z$/.test(linha))).toBe(true);
   });
 });

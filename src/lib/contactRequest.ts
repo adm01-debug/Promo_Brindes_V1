@@ -1,6 +1,7 @@
 import type { ContactLead, ContactRequestPayload } from '../types';
 import { createClientRequestId, postJson } from './http';
 import { sanitizeLeadPageUrl } from './quoteRequest';
+import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
 
 const DEFAULT_CONTACT_EMAIL = 'adm01@promobrindes.com.br';
 
@@ -13,7 +14,7 @@ export function buildContactPayload(
   const { privacyAccepted: _privacyAccepted, ...contact } = lead;
   return {
     contact,
-    consent: { accepted: lead.privacyAccepted, noticeVersion: '2026-09-08', acceptedAt: submittedAt },
+    consent: { accepted: lead.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION, acceptedAt: submittedAt },
     source: 'site-promo-brindes-contact',
     submittedAt,
     pageUrl: sanitizeLeadPageUrl(pageUrl),

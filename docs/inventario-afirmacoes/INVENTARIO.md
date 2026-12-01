@@ -28,17 +28,17 @@ Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `Quote
 
 | ID | Afirmação | Onde vive | Dono | Status |
 | --- | --- | --- | --- | --- |
-| AC-01 | "Receba uma proposta real" | `HomePage.tsx:211`, `QuoteDrawer.tsx:286` | negócio | confirmada |
-| AC-02 | "Zero checkout. Zero compromisso." / "não é uma loja virtual" | `QuoteDrawer.tsx:285`, `ContextualFaq.tsx:8`, `AboutPage.tsx:18` | negócio | confirmada |
+| AC-01 | "Receba uma proposta real" | `HomePage.tsx:211`, `QuoteDrawer.tsx:293` | negócio | confirmada |
+| AC-02 | "Zero checkout. Zero compromisso." / "não é uma loja virtual" | `QuoteDrawer.tsx:292`, `ContextualFaq.tsx:8`, `AboutPage.tsx:18` | negócio | confirmada |
 | AC-03 | "Você não paga nada pelo site" | `ProductPage.tsx:157` | negócio | confirmada |
-| AC-04 | "Explore sem login" | `HomePage.tsx:369`, `CatalogPage.tsx:32` | negócio | confirmada |
+| AC-04 | "Explore sem login" | `HomePage.tsx:370`, `CatalogPage.tsx:32` | negócio | confirmada |
 | AC-05 | "curadoria humana" / "time de especialistas" | `CatalogPage.tsx:30`, `ContactPage.tsx:15`, `ProductPage.tsx:157` | negócio | ajustar-texto |
 | AC-06 | "Estas referências não representam preço, estoque ou prazo" | `IdeaLandingPage.tsx:42` | negócio | confirmada |
 | AC-07 | Disponibilidade, cor e prazo confirmados na proposta | `ContextualFaq.tsx:9` | negócio | confirmada |
 | AC-08 | Contato continua pelo e-mail ou WhatsApp informado | `ContextualFaq.tsx:18` | negócio | confirmada |
 | AC-09 | Amostra, variantes e prazo dependem do produto | `ContextualFaq.tsx:15` | negócio | confirmada |
 | AC-10 | "Materiais de menor impacto" | `campaignPresets.ts:50`, `commemorativeDates.ts:103` | negócio | confirmada |
-| AC-11 | "Proposta sob medida" / "recomendação sob medida" | `QuotePage.tsx:553`, `ProductCard.tsx:64` | negócio | confirmada |
+| AC-11 | "Proposta sob medida" / "recomendação sob medida" | `QuotePage.tsx:569`, `ProductCard.tsx:64` | negócio | confirmada |
 
 ## Por que cada uma tem lastro
 

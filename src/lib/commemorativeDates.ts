@@ -1,3 +1,4 @@
+import { localDateInputValue } from './quoteCalendar';
 import { normalizeSearchText } from './search';
 
 export type OccasionAudience = 'clientes' | 'colaboradores' | 'eventos' | 'comunidade';
@@ -285,9 +286,18 @@ export function filterOccasions(occasions: DatedOccasion[], filters: { month: nu
   });
 }
 
+/**
+ * Dia de referência da agenda no fuso de São Paulo, à meia-noite UTC como as
+ * datas da agenda (E-190). O fuso do dispositivo deslocava o dia nas horas de
+ * borda e fora do Brasil.
+ */
+export function saoPauloToday(now = new Date()): Date {
+  return new Date(`${localDateInputValue(now)}T00:00:00.000Z`);
+}
+
 /** Mantém o ano inteiro acessível, mas evita começar a agenda atual por datas já passadas. */
 export function prioritizeUpcomingOccasions(occasions: DatedOccasion[], now = new Date()): DatedOccasion[] {
-  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).getTime();
+  const today = saoPauloToday(now).getTime();
   return [...occasions].sort((left, right) => {
     const leftUpcoming = left.date.getTime() >= today;
     const rightUpcoming = right.date.getTime() >= today;
@@ -297,7 +307,7 @@ export function prioritizeUpcomingOccasions(occasions: DatedOccasion[], now = ne
 }
 
 export function nextOccasion(now = new Date()): DatedOccasion {
-  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  const today = saoPauloToday(now);
   const thisYear = occasionsForYear(today.getUTCFullYear());
   const next = thisYear.find((occasion) => occasion.date >= today) || occasionsForYear(today.getUTCFullYear() + 1)[0];
   if (!next) throw new Error('Agenda de datas comemorativas indisponível.');
@@ -320,7 +330,12 @@ function nextDateKey(date: Date): string {
   return toDateKey(next).replaceAll('-', '');
 }
 
-export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, planning = false): string {
+// RFC 5545 exige DTSTAMP (instante de geração, em UTC) em todo VEVENT.
+function icsTimestamp(date: Date): string {
+  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+
+export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, planning = false, now = new Date()): string {
   const start = planning ? planningDate(occasion) : occasion.date;
   const startKey = toDateKey(start).replaceAll('-', '');
   const title = planning ? `Começar planejamento — ${occasion.name}` : `${occasion.name} — campanha Promo Brindes`;
@@ -329,7 +344,7 @@ export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, p
     : `${occasion.concept} Veja ideias e prepare o briefing em ${pageUrl}`;
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Promo Brindes//Agenda de conexoes//PT-BR', 'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT', `UID:${occasion.id}-${startKey}@promobrindes.com.br`, `DTSTART;VALUE=DATE:${startKey}`, `DTEND;VALUE=DATE:${nextDateKey(start)}`,
+    'BEGIN:VEVENT', `UID:${occasion.id}-${startKey}@promobrindes.com.br`, `DTSTAMP:${icsTimestamp(now)}`, `DTSTART;VALUE=DATE:${startKey}`, `DTEND;VALUE=DATE:${nextDateKey(start)}`,
     `SUMMARY:${escapeIcs(title)}`, `DESCRIPTION:${escapeIcs(description)}`, `URL:${pageUrl}`, 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');
 }
