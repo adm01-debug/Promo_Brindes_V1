@@ -222,7 +222,7 @@ function CustomerDataSection() {
           <article className="customer-data-card">
             <h3><ShieldCheck size={20} aria-hidden="true" /> Acesso aos dados</h3>
             <p>Resumo do que sua conta registra para atendimento do seu pedido.</p>
-            {access ? <dl className="customer-data-counts"><div><dt>Orçamentos</dt><dd>{access.counts.quotes}</dd></div><div><dt>Seleções salvas</dt><dd>{access.counts.selections}</dd></div><div><dt>Favoritos</dt><dd>{access.counts.favorites}</dd></div><div><dt>Contatos</dt><dd>{access.counts.contacts}</dd></div></dl> : accessLoading ? <p role="status">Carregando…</p> : accessError ? <div role="alert"><p>Não conseguimos carregar seus dados agora.</p><button type="button" className="text-button" onClick={() => setLoadKey((key) => key + 1)}>Carregar meus dados de novo</button></div> : null}
+            {access && !accessError ? <dl className="customer-data-counts"><div><dt>Orçamentos</dt><dd>{access.counts.quotes}</dd></div><div><dt>Seleções salvas</dt><dd>{access.counts.selections}</dd></div><div><dt>Favoritos</dt><dd>{access.counts.favorites}</dd></div><div><dt>Contatos</dt><dd>{access.counts.contacts}</dd></div></dl> : accessLoading ? <p role="status">Carregando…</p> : accessError ? <div role="alert"><p>Não conseguimos carregar seus dados agora.</p><button type="button" className="text-button" onClick={() => setLoadKey((key) => key + 1)}>Carregar meus dados de novo</button></div> : null}
           </article>
 
           <article className="customer-data-card">
