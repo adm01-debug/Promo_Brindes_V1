@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { isTerminalDelivery, parseSoakConfig, percentile } from '../scripts/soak-test-notification-queue.mjs';
+import { evaluateSoakGoals, isTerminalDelivery, parseSoakConfig, percentile } from '../scripts/soak-test-notification-queue.mjs';
 
 // db:site:soak-test precisa do Postgres local do Supabase. Aqui o script real roda numa
 // árvore temporária (o relatório não sobrescreve docs/) contra um `psql` falso no PATH que
@@ -28,15 +28,22 @@ if (state.mode === 'refused') {
   process.exit(2);
 }
 const now = () => Date.now() / 1000;
+// O claim real só devolve audience = 'customer'; as consultas por rodada filtram o mesmo.
+const scoped = () => (/delivery\\.audience = 'customer'/.test(sql) ? state.jobs.filter((job) => job.audience === 'customer') : state.jobs);
 let out = '';
 if (/insert into site_private\\.quote_requests/.test(sql)) {
   const count = Number(/generate_series\\(1, (\\S+)\\)/.exec(sql)[1]);
   const run = /'(soak-[a-z0-9]+-)'/.exec(sql)[1];
-  for (let g = 1; g <= count; g += 1) state.jobs.push({ id: '00000000-0000-4000-8000-' + String(g).padStart(12, '0'), clientRequestId: run + g, status: 'pending', attempts: 0, created: now(), updated: now() });
+  // fanOut 2 imita o trigger real: um delivery de e-mail por audiência (cliente, time comercial).
+  for (let g = 1; g <= count; g += 1) for (let a = 0; a < state.fanOut; a += 1) state.jobs.push({ id: '00000000-0000-4000-8000-' + String(g * 10 + a).padStart(12, '0'), clientRequestId: run + g, audience: a === 0 ? 'customer' : 'commercial_team', status: 'pending', attempts: 0, created: now(), updated: now() });
 } else if (/claim_site_notification_deliveries\\(array\\['email'\\], (\\d+)\\)/.test(sql)) {
   const batch = Number(/claim_site_notification_deliveries\\(array\\['email'\\], (\\d+)\\)/.exec(sql)[1]);
-  for (const job of state.jobs) if (job.status === 'failed' && job.attempts >= 5) { job.status = 'exhausted'; job.updated = now(); }
-  const claimed = state.jobs.filter((job) => (job.status === 'pending' || job.status === 'failed') && job.attempts < 5).slice(0, batch);
+  // 'over-attempts' imita uma fila que deixa passar uma 6ª tentativa; 'duplicate', uma que
+  // devolve de novo um delivery já enviado.
+  const cap = state.mode === 'over-attempts' ? 6 : 5;
+  for (const job of state.jobs) if (job.status === 'failed' && job.attempts >= cap) { job.status = 'exhausted'; job.updated = now(); }
+  const claimed = state.jobs.filter((job) => job.audience === 'customer' && (((job.status === 'pending' || job.status === 'failed') && job.attempts < cap) || (state.mode === 'duplicate' && job.status === 'sent' && !job.resent))).slice(0, batch);
+  for (const job of claimed) if (job.status === 'sent') job.resent = true;
   for (const job of claimed) { job.status = 'processing'; job.attempts += 1; job.updated = now(); }
   out = JSON.stringify(claimed.map((job) => ({ id: job.id, requestId: job.id, attempt: job.attempts })));
 } else if (/finalize_site_notification_delivery/.test(sql)) {
@@ -45,11 +52,11 @@ if (/insert into site_private\\.quote_requests/.test(sql)) {
   job.updated = now();
   out = 't';
 } else if (/delivery\\.status in \\('pending', 'processing', 'failed'\\) and delivery\\.attempts < 5/.test(sql)) {
-  out = String(state.jobs.filter((job) => ['pending', 'processing', 'failed'].includes(job.status) && job.attempts < 5).length);
+  out = String(scoped().filter((job) => ['pending', 'processing', 'failed'].includes(job.status) && job.attempts < 5).length);
 } else if (/select count\\(\\*\\)/.test(sql)) {
-  out = String(state.jobs.length);
+  out = String(scoped().length);
 } else if (/extract\\(epoch from delivery\\.created_at\\)/.test(sql)) {
-  out = state.jobs.map((job) => [job.clientRequestId, job.created, job.updated, job.status, job.attempts].join('|')).join('\\n');
+  out = scoped().map((job) => [job.clientRequestId, job.created, job.updated, job.status, job.attempts].join('|')).join('\\n');
 } else {
   save();
   process.stderr.write('ERROR: consulta inesperada\\n');
@@ -59,14 +66,14 @@ save();
 process.stdout.write(out + '\\n');
 `;
 
-function soak(t, env, { mode = 'ok', withPsql = true } = {}) {
+function soak(t, env, { mode = 'ok', withPsql = true, fanOut = 1 } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'soak fila é-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const dir of ['scripts', 'docs', 'bin']) fs.mkdirSync(path.join(root, dir));
   fs.copyFileSync(SCRIPT, path.join(root, 'scripts', 'soak-test-notification-queue.mjs'));
   if (withPsql) fs.writeFileSync(path.join(root, 'bin', 'psql'), FAKE_PSQL, { mode: 0o755 });
   const stateFile = path.join(root, 'state.json');
-  fs.writeFileSync(stateFile, JSON.stringify({ mode, jobs: [], calls: [] }));
+  fs.writeFileSync(stateFile, JSON.stringify({ mode, fanOut, jobs: [], calls: [] }));
   const cleanEnv = { ...process.env };
   delete cleanEnv.SOAK_JOB_COUNT;
   delete cleanEnv.SOAK_FAILURE_RATE;
@@ -123,6 +130,17 @@ test('isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgot
   assert.equal(isTerminalDelivery({ status: 'processing', attempts: 5 }), false);
 });
 
+test('evaluateSoakGoals aponta cada meta da D19 violada e nada quando a rodada está dentro', () => {
+  const ok = { drainElapsedMs: 20 * 60 * 1000, inconclusiveTotal: 0, duplicateSends: 0, maxAttemptsObserved: 5 };
+  assert.deepEqual(evaluateSoakGoals(ok), []);
+  assert.deepEqual(evaluateSoakGoals({ ...ok, drainElapsedMs: 20 * 60 * 1000 + 1 }), ['drenagem levou 1200s, acima do limite de 1200s.']);
+  assert.deepEqual(evaluateSoakGoals({ ...ok, drainElapsedMs: 1_300_000 }), ['drenagem levou 1300s, acima do limite de 1200s.']);
+  assert.deepEqual(evaluateSoakGoals({ ...ok, inconclusiveTotal: 3 }), ['drenagem não terminou em 1200s: 3 job(s) ainda sem estado final.']);
+  assert.deepEqual(evaluateSoakGoals({ ...ok, duplicateSends: 2 }), ['2 envio(s) duplicado(s): delivery já enviado voltou a ser reivindicado e enviado.']);
+  assert.deepEqual(evaluateSoakGoals({ ...ok, maxAttemptsObserved: 6 }), ['job com 6 tentativas, acima do limite de 5.']);
+  assert.equal(evaluateSoakGoals({ drainElapsedMs: 1_300_000, inconclusiveTotal: 1, duplicateSends: 1, maxAttemptsObserved: 7 }).length, 3);
+});
+
 test('drena a fila sem falhas, só fala com o banco local e escreve o relatório com os padrões reais', (t) => {
   const { result, state, summary, report } = soak(t, { SOAK_JOB_COUNT: '3', SOAK_FAILURE_RATE: '0' });
   assert.equal(result.status, 0, result.stderr);
@@ -138,6 +156,35 @@ test('drena a fila sem falhas, só fala com o banco local e escreve o relatório
   assert.match(text, /Jobs sintéticos enfileirados: \*\*3\*\*/);
   assert.match(text, /\| Entregues \(`sent`\) \| 3 \|/);
   assert.match(text, /`SOAK_JOB_COUNT` \(padrão 1000\), `SOAK_FAILURE_RATE` \(padrão 0\.1\)/, 'o relatório cita o padrão, não o valor usado nesta rodada');
+  assert.deepEqual({ duplicateSends: data.duplicateSends, maxAttemptsObserved: data.maxAttemptsObserved, goalViolations: data.goalViolations }, { duplicateSends: 0, maxAttemptsObserved: 1, goalViolations: [] });
+  assert.match(text, /\*\*Resultado: dentro das metas\.\*\*/);
+  assert.match(result.stdout, /Dentro das metas de carga \(D19\)/);
+});
+
+test('alerta do time comercial (outro claim) fica fora da contagem e do drain', (t) => {
+  const { result, state, summary } = soak(t, { SOAK_JOB_COUNT: '2', SOAK_FAILURE_RATE: '0' }, { fanOut: 2 });
+  assert.equal(result.status, 0, result.stderr);
+  const data = summary();
+  assert.deepEqual({ jobCount: data.jobCount, deliveredTotal: data.deliveredTotal, inconclusiveTotal: data.inconclusiveTotal, goalViolations: data.goalViolations }, { jobCount: 2, deliveredTotal: 2, inconclusiveTotal: 0, goalViolations: [] });
+  assert.ok(state.jobs.filter((job) => job.audience === 'customer').every((job) => job.status === 'sent'));
+  assert.ok(state.jobs.filter((job) => job.audience === 'commercial_team').every((job) => job.status === 'pending'));
+});
+
+test('envio duplicado reprova o soak com código 1, mensagem clara e relatório escrito', (t) => {
+  const { result, summary, report } = soak(t, { SOAK_JOB_COUNT: '2', SOAK_FAILURE_RATE: '0' }, { mode: 'duplicate' });
+  assert.equal(result.status, 1);
+  assert.equal(summary().duplicateSends, 2);
+  assert.match(result.stderr, /Meta de carga violada: 2 envio\(s\) duplicado\(s\)/);
+  assert.match(report(), /\*\*Resultado: fora das metas\.\*\* 2 envio\(s\) duplicado\(s\)/);
+});
+
+test('job além de 5 tentativas reprova o soak com código 1', (t) => {
+  const { result, state, summary } = soak(t, { SOAK_JOB_COUNT: '1', SOAK_FAILURE_RATE: '1' }, { mode: 'over-attempts' });
+  assert.equal(result.status, 1);
+  assert.ok(state.jobs.every((job) => job.attempts === 6));
+  assert.equal(summary().maxAttemptsObserved, 6);
+  assert.match(result.stderr, /Meta de carga violada: job com 6 tentativas, acima do limite de 5\./);
+  assert.doesNotMatch(result.stderr, /envio\(s\) duplicado/);
 });
 
 test('jobs que esgotam as tentativas viram exhausted e contam como concluídos, com tempo de fila medido', (t) => {
