@@ -125,15 +125,15 @@ test('falha fechado quando o manifest aponta chunk que não foi medido', () => {
 });
 
 test('o perfil de pior caso só existe se diferenciar um bundle que a produção reprova', () => {
-  // 292,0 KiB de Brotli: acima do teto de produção (291) e abaixo do de pior caso
-  // (293). Sem este cenário, subir o teto de pior caso passaria despercebido por
+  // 296,0 KiB de Brotli: acima do teto de produção (295) e abaixo do de pior caso
+  // (297). Sem este cenário, subir o teto de pior caso passaria despercebido por
   // qualquer teste — os dois perfis devolveriam o mesmo veredito.
   const scenario = {
     files: { ...{ 'index-0a1b2c3d.js': compressible(1) },
-      ...Object.fromEntries(Array.from({ length: 6 }, (_, index) => [`lazy-${index}.js`, incompressible(48.67)])) },
+      ...Object.fromEntries(Array.from({ length: 6 }, (_, index) => [`lazy-${index}.js`, incompressible(49.33)])) },
     manifest: entryOnly('index-0a1b2c3d.js'),
   };
-  assertRejected(check(scenario), /^JavaScript total \(Brotli\): 292\.\d KiB excede o limite de 291 KiB\.\n$/);
+  assertRejected(check(scenario), /^JavaScript total \(Brotli\): 296\.\d KiB excede o limite de 295 KiB\.\n$/);
   assertApproved(check({ ...scenario, env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' } }));
 });
 
@@ -146,8 +146,8 @@ test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
     [{ files: { 'index-0a1b2c3d.js': compressible(301) }, manifest }, /^Bundle de entrada: 301\.0 KiB excede o limite de 300 KiB\.\n$/],
     [{ files: { ...entry, 'a.css': incompressible(33) }, manifest }, /^CSS total \(Brotli\): 33\.0 KiB excede o limite de 32 KiB\.\n$/],
     [
-      { files: { ...entry, ...Object.fromEntries(Array.from({ length: 6 }, (_, index) => [`lazy-${index}.js`, incompressible(49)])) }, manifest },
-      /^JavaScript total \(Brotli\): 294\.\d KiB excede o limite de 291 KiB\.\n$/,
+      { files: { ...entry, ...Object.fromEntries(Array.from({ length: 6 }, (_, index) => [`lazy-${index}.js`, incompressible(49.5)])) }, manifest },
+      /^JavaScript total \(Brotli\): 297\.\d KiB excede o limite de 295 KiB\.\n$/,
     ],
     [{ files: { 'index-0a1b2c3d.js': incompressible(91) }, manifest }, /^Bundle de entrada \(Brotli\): 91\.0 KiB excede o limite de 90 KiB\.\n$/],
     [
