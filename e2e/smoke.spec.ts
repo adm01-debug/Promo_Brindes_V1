@@ -1179,6 +1179,20 @@ test('ficha de produto devolve à mesma lista filtrada (N-001/N-002/N-020)', asy
   await fresh.close();
 });
 
+test('menu móvel rola em tela baixa e o último link continua alcançável', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
+  await page.setViewportSize({ width: 360, height: 500 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  const nav = page.getByRole('navigation', { name: 'Navegação móvel' });
+  const lastLink = nav.getByRole('link').last();
+  await lastLink.scrollIntoViewIfNeeded();
+  await expect(lastLink).toBeInViewport();
+  const href = await lastLink.getAttribute('href');
+  await lastLink.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText('Para conversar diretamente com nosso time de especialistas.')).toBeVisible();
