@@ -76,7 +76,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
           <span role="status" aria-live="polite" aria-atomic="true">Foto {index + 1} de {Math.max(1, images.length)}</span>
           {images.length > 1 && <button type="button" onClick={() => moveImage(1)} aria-label="Próxima foto"><ChevronRight size={19} /></button>}
         </div>
-        <button className="product-gallery__zoom" type="button" onClick={() => setZoomOpen(true)} aria-label={`Ampliar foto de ${name}`}><Maximize2 size={17} /><span>Ampliar</span></button>
+        <button className="product-gallery__zoom" type="button" aria-haspopup="dialog" onClick={() => setZoomOpen(true)} aria-label={`Ampliar foto de ${name}`}><Maximize2 size={17} /><span>Ampliar</span></button>
       </div>
       {images.length > 1 && <div ref={thumbsRef} className="product-gallery__thumbs" role="group" aria-label="Escolher foto">
         {images.map((image, imageIndex) => <button key={image} type="button" className={index === imageIndex ? 'is-active' : ''} onClick={() => setActiveImage(imageIndex)} aria-label={`Ver foto ${imageIndex + 1}`} aria-pressed={index === imageIndex}>

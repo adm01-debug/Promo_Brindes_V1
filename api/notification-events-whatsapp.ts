@@ -15,11 +15,20 @@ export const MAX_STATUSES_PER_WEBHOOK = 100;
 
 type WhatsAppEventType = 'delivered' | 'bounced';
 
+/** Campos vêm de fora: tipos são conferidos em `applyStatus`, nunca presumidos (E-012). */
 interface WhatsAppStatus {
-  id?: string;
-  status?: string;
-  timestamp?: string;
-  errors?: Array<{ title?: string }>;
+  id?: unknown;
+  status?: unknown;
+  timestamp?: unknown;
+  errors?: unknown;
+}
+
+/** Motivo da devolução só quando a Meta manda texto; qualquer outro tipo vira ausência de motivo. */
+function bounceReason(errors: unknown): string | undefined {
+  if (!Array.isArray(errors)) return undefined;
+  const first: unknown = errors[0];
+  const title = first && typeof first === 'object' ? (first as { title?: unknown }).title : undefined;
+  return typeof title === 'string' && title ? title.slice(0, 200) : undefined;
 }
 
 interface WhatsAppWebhookPayload {
@@ -55,7 +64,8 @@ function parsePayload(value: unknown): WhatsAppWebhookPayload | null {
 }
 
 function json(status: number, body: unknown, extraHeaders?: Record<string, string>): Response {
-  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...extraHeaders } });
+  // E-056: resposta de webhook nunca deve ser guardada em cache intermediário.
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extraHeaders } });
 }
 
 function timingSafeStringEqual(expected: string, received: string): boolean {
@@ -91,7 +101,11 @@ function handleVerification(request: Request): Response {
 }
 
 async function applyStatus(status: WhatsAppStatus): Promise<'ignored' | 'applied' | 'failed'> {
-  const eventType = status.status ? eventTypeFor(status.status) : null;
+  // E-012: status com tipo inesperado é ignorado (200), em vez de virar
+  // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem.
+  if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored';
+  if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored';
+  const eventType = eventTypeFor(status.status);
   if (!eventType || !status.id) return 'ignored';
 
   let occurredAt = new Date().toISOString();
@@ -112,7 +126,7 @@ async function applyStatus(status: WhatsAppStatus): Promise<'ignored' | 'applied
       p_event_type: eventType,
       p_provider_event_id: `${status.id}:${status.status}`,
       p_occurred_at: occurredAt,
-      p_bounce_reason: eventType === 'bounced' ? ((status.errors?.[0]?.title || '').slice(0, 200) || undefined) : undefined,
+      p_bounce_reason: eventType === 'bounced' ? bounceReason(status.errors) : undefined,
     }, controller.signal);
     const result = parseProviderEventApplyResponse(rawResult);
     console.info('site_notification_event_applied', { provider: 'meta-whatsapp-cloud', eventType, applied: result.applied, reason: result.reason });
@@ -164,6 +178,6 @@ export default {
   async fetch(request: Request): Promise<Response> {
     if (request.method === 'GET') return handleVerification(request);
     if (request.method === 'POST') return handlePost(request);
-    return json(405, { error: 'method_not_allowed' });
+    return json(405, { error: 'method_not_allowed' }, { Allow: 'GET, POST' });
   },
 };

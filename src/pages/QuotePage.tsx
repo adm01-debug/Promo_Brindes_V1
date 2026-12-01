@@ -12,6 +12,7 @@ import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
 import { trackFunnelEvent } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
@@ -31,6 +32,9 @@ import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
 import { confirmationDeliveryLabel, quoteAnalysisPromise, quoteConfirmationTitle, type ConfirmationDeliveryStatus } from '../lib/quoteConfirmation';
 import { useInitialSuccessScroll } from '../lib/useInitialSuccessScroll';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
+
+/** Atraso da gravação do rascunho depois da última edição (E-085). */
+const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 
 function formatPhone(value: string): string {
   const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -229,19 +233,40 @@ export default function QuotePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityKey]);
 
+  // E-085: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
+  // próprio aviso de rascunho não dispara nova gravação.
   useEffect(() => {
     if (success) {
       clearQuoteDraft();
       return;
     }
-    const saved = saveQuoteDraft({ contact, briefing });
-    if (saved) {
-      // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
-      setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
-    } else {
-      setDraftNotice('Não foi possível salvar o rascunho nesta aba. Os campos continuam visíveis até você sair da página.');
-    }
-  }, [briefing, contact, draftNotice, success]);
+    const timeout = window.setTimeout(() => {
+      const saved = saveQuoteDraft({ contact, briefing });
+      if (saved) {
+        // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
+        setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
+      } else {
+        setDraftNotice('Não foi possível salvar o rascunho nesta aba. Os campos continuam visíveis até você sair da página.');
+      }
+    }, QUOTE_DRAFT_SAVE_DELAY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [briefing, contact, success]);
+
+  // O atraso acima não pode perder a última edição: sair da página, recarregar ou
+  // trocar de rota grava na hora o que ainda estava esperando.
+  const latestDraftRef = useRef({ contact, briefing, success });
+  latestDraftRef.current = { contact, briefing, success };
+  useEffect(() => {
+    const flush = () => {
+      const latest = latestDraftRef.current;
+      if (!latest.success) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing });
+    };
+    window.addEventListener('pagehide', flush);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, []);
 
   function updateField<Key extends keyof QuoteContact>(key: Key, value: QuoteContact[Key]) {
     setContact((current) => ({ ...current, [key]: value }));
@@ -455,6 +480,16 @@ export default function QuotePage() {
         ? error.status === 429 ? 'rate_limited' : error.status === 409 ? 'conflict' : error.status && error.status < 500 ? 'validation' : 'network'
         : timedOut ? 'timeout' : 'unknown';
       if (timedOut) setUncertainSubmission(true);
+      if (error instanceof ClientRequestError && error.fields.length) {
+        // E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.
+        const serverErrors = contactFieldErrors(error.fields, Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>);
+        const firstServerField = Object.keys(serverErrors)[0];
+        if (firstServerField) {
+          setErrors((current) => ({ ...current, ...serverErrors }));
+          setTouchedFields((current) => ({ ...current, ...Object.fromEntries(Object.keys(serverErrors).map((field) => [field, true])) }));
+          requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[name="${firstServerField}"]`)?.focus());
+        }
+      }
       trackFunnelEvent('quote_submission_failed', { item_count: cart.items.length, reason });
       setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.');
     } finally {
@@ -638,7 +673,7 @@ export default function QuotePage() {
                 <strong>Esta seleção já tem uma direção.</strong>
                 <p>Você pode complementar no briefing; essas referências acompanham a análise do nosso time de especialistas. Se a direção mudou, ajuste o contexto antes de enviar.</p>
                 {campaignContextOpen && (
-                  <div className="quote-campaign-context__editor" style={{ display: 'grid', gap: 14, marginTop: 12 }} aria-label="Editor do contexto da campanha">
+                  <div className="quote-campaign-context__editor" style={{ display: 'grid', gap: 14, marginTop: 12 }} role="group" aria-label="Editor do contexto da campanha">
                     {([{ key: 'moment', id: 'campaignMoment', label: 'Momento', empty: 'Sem momento definido', options: CAMPAIGN_MOMENTS }, { key: 'audience', id: 'campaignAudience', label: 'Público', empty: 'Sem público definido', options: CAMPAIGN_AUDIENCES }, { key: 'scale', id: 'campaignScale', label: 'Escala', empty: 'Sem escala definida', options: CAMPAIGN_SCALES }, { key: 'mood', id: 'campaignMood', label: 'Clima', empty: 'Sem clima definido', options: CAMPAIGN_MOODS }] as const).map((field) => (
                       <div className="form-field form-field--wide" key={field.id}><label htmlFor={field.id}>{field.label}</label><select id={field.id} value={activeCampaign?.[field.key] ?? ''} onChange={(event) => updateActiveCampaign(field.key, event.target.value as CampaignBrief[typeof field.key])}><option value="">{field.empty}</option>{field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div>
                     ))}

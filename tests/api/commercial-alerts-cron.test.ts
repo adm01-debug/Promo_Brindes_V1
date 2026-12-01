@@ -199,4 +199,51 @@ describe('cron do alerta comercial (PF-01)', () => {
 
     expect(result.body).toMatchObject({ claimed: 3, delivered: 2, failed: 1, pending: 0 });
   });
+
+  it('POST responde 405 com Allow GET e sem cache (E-027)', async () => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler({ method: 'POST', headers: { authorization: `Bearer ${CRON_SECRET}` } }, response);
+    expect(result.statusCode).toBe(405);
+    expect(result.headers.get('Allow')).toBe('GET');
+    expect(result.headers.get('Cache-Control')).toBe('no-store');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('sem destino configurado não reivindica a fila e registra só o batimento (E-027)', async () => {
+    configure();
+    vi.stubEnv('COMMERCIAL_TEAM_WEBHOOK_URL', '');
+    vi.stubEnv('RESEND_API_KEY', '');
+    const { fetchMock } = cronFetchMock([job(1)], () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(), response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toMatchObject({ ok: true, skipped: 'not_configured', claimed: 0 });
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('claim_site_commercial_team_alerts'))).toBe(false);
+  });
+
+  it('em preview também não reivindica a fila (E-027)', async () => {
+    configure();
+    vi.stubEnv('VERCEL_ENV', 'preview');
+    const { fetchMock } = cronFetchMock([job(1)], () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(), response);
+    expect(result.body).toMatchObject({ skipped: 'not_configured' });
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === WEBHOOK_URL)).toBe(false);
+  });
+
+  it('lote vazio responde 200 sem nenhuma chamada ao webhook do time (E-027)', async () => {
+    configure();
+    const { fetchMock } = cronFetchMock([], () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(), response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toMatchObject({ claimed: 0, delivered: 0, failed: 0, pending: 0 });
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === WEBHOOK_URL)).toBe(false);
+  });
 });

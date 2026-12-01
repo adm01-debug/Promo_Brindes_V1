@@ -1,7 +1,8 @@
 import { ArrowUpRight, Check, GitCompareArrows, Layers3, Plus, Sparkles } from 'lucide-react';
 import { type RefCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
+import { productLinkState } from '../lib/catalogReturn';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveProductBadge } from '../lib/productBadges';
 import type { CatalogProduct } from '../types';
@@ -21,12 +22,15 @@ interface ProductCardProps {
 
 export function ProductCard({ product, categoryName, priority = false, comparison }: ProductCardProps) {
   const cart = useQuoteCart();
+  const location = useLocation();
+  // N-001: a ficha recebe a lista de origem (busca, filtros, página) para o retorno.
+  const linkState = productLinkState(location.pathname, location.search);
   const selected = cart.items.some((item) => item.productId === product.id);
   const badge = resolveProductBadge(product, categoryName);
 
   return (
     <article className="product-card">
-      <Link className="product-card__image-link" to={`/produto/${product.slug}`} aria-label={`Ver ${product.name}`}>
+      <Link className="product-card__image-link" to={`/produto/${product.slug}`} state={linkState} aria-label={`Ver ${product.name}`}>
         <div className="product-card__image-wrap">
           <img
             src={product.imageUrl}
@@ -44,7 +48,7 @@ export function ProductCard({ product, categoryName, priority = false, compariso
         </div>
       </Link>
       {badge && (
-        <div className="product-card__badges" aria-label="Característica em destaque">
+        <div className="product-card__badges" role="group" aria-label="Característica em destaque">
           {badge === 'personalizable' && <span className="badge badge--green"><Sparkles size={13} aria-hidden="true" /> Sua marca aqui</span>}
           {badge === 'new' && <span className="badge badge--new">Novidade</span>}
           {badge === 'kit' && <span className="badge badge--kit"><Layers3 size={13} aria-hidden="true" /> Kit</span>}
@@ -52,7 +56,7 @@ export function ProductCard({ product, categoryName, priority = false, compariso
       )}
       <div className="product-card__body">
         <p className="product-card__eyebrow">{categoryName || 'Brindes corporativos'} · Cód. {product.sku}</p>
-        <Link className="product-card__title" to={`/produto/${product.slug}`}>{product.name}</Link>
+        <Link className="product-card__title" to={`/produto/${product.slug}`} state={linkState}>{product.name}</Link>
         <p className="product-card__description">
           {product.shortDescription || (product.allowsPersonalization ? 'Personalize este produto para sua próxima ação de marca.' : 'Consulte nosso time de especialistas para escolher este produto.')}
         </p>
