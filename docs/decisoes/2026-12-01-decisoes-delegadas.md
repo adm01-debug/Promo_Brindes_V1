@@ -1,13 +1,30 @@
 # Decisões delegadas pelo dono — 01/12/2026
 
-> **Delegação.** O dono autorizou por escrito que o agente tome todas as decisões pendentes, depois de analisar cada uma.
-> Travas mantidas em todas elas: nenhum dado do mundo real inventado, nenhum custo novo, nada destrutivo, migrations só aditivas.
+## Fonte da delegação
+
+Mensagem escrita do dono, enviada como objetivo (`/goal`) da sessão https://claude.ai/code/session_01N1ArYRVAwmiEVu7SPucW4Y em **01/12/2026, 01:30 UTC** (30/11/2026, 22:30 em Brasília). Trechos literais, com a grafia original:
+
+> "Você está autorizado por mim o dono do negócio a criar e implementar todos os códigos, uis, designs, ux, funções, backend, banco de dados, regras de negócios, credencias e tudo mais que for necessário para chegarmos em nossa meta!"
+>
+> "vc precisa ter certeza absoluta (byte x byte) de cada branch ou pr antes de exclui-la , só podemos excluiar aquilo que temos certeza ja foi incorporado a main ou ficou realmente absoleto"
+>
+> "Eu autorizo vc a trabalhar em todos os locais (Supabase, Banco de dados, Github, Vercel, etc). Eu autorizo vc a executar tudo que o dev senior precisa para realizar suas tarefas de trabalho! Eu autorizo vc a tomar todas as decisões necessárias, depois de fazer uma análise exaustiva e minuciosa sobre. Agora vc é responsável por aquilo que decidir, todo o sucesso é seu e todo fracasso tb!"
+
+**Este arquivo não cria exceção ao `AGENTS.md`.** O `AGENTS.md` vence o que estiver em `docs/`. A autoridade vem da mensagem acima, que é instrução direta do dono. Este registro só documenta como ela foi usada, item por item. Travas mantidas em todas as decisões: nenhum dado do mundo real inventado, nenhum custo novo, nada destrutivo (dado de produção não se apaga sem o OK explícito do dono; revogar, nunca dropar) e migrations só aditivas.
+
+### Exceções às regras do `AGENTS.md` usadas com base nessa mensagem
+
+| Regra | Exceção | Critério | Quem fica fora |
+| --- | --- | --- | --- |
+| Regra 8 do Fluxo Git (CI/workflows, segredos, `.env.example` com o dono) | **Só a PR #309** é mergeada pelo agente | A PR já existe, foi escrita por outro agente e revisada; a CI está verde sobre a `main` atual; não muda segredo, permissão, settings, nome de check obrigatório nem pin; um revert devolve o estado anterior. A mensagem do dono manda não perder nem deixar parado o trabalho de outro agente | R1–R13, o passo do D23, o input do D20, a janela do D22 e toda PR de migration ainda não existem, não foram revisadas e mexem em segredo, permissão, settings, check obrigatório, Environment, release ou banco de produção. Ficam com o dono (seção 6) |
+| Mockup aprovado pelo dono antes de mudança visual | **Só o D30** dispensa mockup prévio | Troca apenas o nome de classes por classes que já existem, sem CSS novo, sem mudar layout, ordem, texto ou comportamento, numa tela interna; capturas antes e depois vão no corpo da PR para revisão posterior. Base: "uis, designs, ux" na mensagem | Todo o resto que muda a tela (seção 5) segue com mockup aprovado antes do código |
+| "Destrutivo de verdade: uma linha … confirma?" | **Nenhuma exceção** | Apagar dado de produção continua pedindo o OK explícito do dono, em uma linha. Por isso D9, MG2, MG5 (parte do log) e MG11 (purga curta) ficam como parciais | — |
 
 Este arquivo é o registro oficial das 60 decisões (D1–D30, MG1–MG11, C1–C5, R1–R13 e a PR #309). Para cada uma: decisão final, motivo, evidência, se dá para voltar atrás, o que destrava e, quando existe, o que ainda depende do dono.
 
-Antes de ser registrada, cada decisão passou por um revisor adversarial: **83 objeções**. Todas foram conferidas no código da `main` (`5b06e56`): **80 aceitas por inteiro** e **3 aceitas em parte**. Nenhuma foi rejeitada por inteiro. O que foi recusado e o motivo estão no fim do arquivo. As decisões abaixo **já incluem** as correções aceitas.
+Antes de ser registrada, cada decisão passou por um revisor adversarial: **83 objeções**, conferidas no código da `main`: **80 aceitas por inteiro** e **3 aceitas em parte**. Nenhuma foi rejeitada por inteiro. Na 1ª versão deste registro, partes de 7 objeções aceitas por inteiro tinham ficado de fora (D1-1, D3-1, D14-3, D16-2, MG9, MG11 e C5); a revisão da PR #330 apontou e elas foram restauradas nas decisões. O que foi recusado e o motivo estão no fim do arquivo. As decisões abaixo **já incluem** as correções aceitas e os 15 achados da revisão da PR #330.
 
-**Como ler a evidência.** `arquivo:linha` conferido em `origin/main` `5b06e56` sempre que a revisão apontou linha defasada. As demais citações vêm da análise original (`main` `abc604b`/`4cd36fb`) e podem ter andado poucas linhas. "NÃO VERIFICADO" quer dizer que o fato não pôde ser conferido nesta sessão; o motivo vem junto.
+**Como ler a evidência.** `arquivo:linha` conferido em `origin/main` `61811dc` (depois da #304) nos pontos que a revisão da PR #330 apontou (D1, D2, D8, D12, D14, R13). As demais citações vêm da análise original (`main` `abc604b`/`4cd36fb`/`5b06e56`) e podem ter andado poucas linhas: confira antes de usar como instrução de troca. "NÃO VERIFICADO" quer dizer que o fato não pôde ser conferido nesta sessão; o motivo vem junto.
 
 **Onde isto se encaixa.** Este registro **não muda** o ledger `docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv`. Pela `docs/GOVERNANCA_FECHAMENTO.md`, cada linha só muda na PR que implementa, com teste e evidência. As regras humanas que alguma decisão manda espelhar em `docs/contexto/regras/manual/` entram na PR de implementação daquela decisão, não aqui.
 
@@ -15,8 +32,8 @@ Antes de ser registrada, cada decisão passou por um revisor adversarial: **83 o
 
 | Veredito | Qtde | Itens |
 | --- | --- | --- |
-| Decidido | 37 | D1, D2, D5, D6, D9, D10, D11, D17, D24, D25, D26, D27, D29, D30, MG1–MG11, R1, R3, R4, R5, R6, R7, R8, R9, R10, R12, R13, PR #309 |
-| Parcial (decidido o que dá; o resto depende do dono) | 18 | D3, D4, D7, D8, D12, D13, D14, D16, D18, D19, D20, D22, D23, C1, C2, C3, R2, R11 |
+| Decidido | 33 | D1, D2, D5, D6, D10, D11, D17, D24, D25, D26, D27, D29, D30, MG1, MG3, MG4, MG6, MG7, MG8, MG9, MG10, R1, R3, R4, R5, R6, R7, R8, R9, R10, R12, R13, PR #309 |
+| Parcial (decidido o que dá; o resto depende do dono) | 22 | D3, D4, D7, D8, D9, D12, D13, D14, D16, D18, D19, D20, D22, D23, MG2, MG5, MG11, C1, C2, C3, R2, R11 |
 | Bloqueado por dado externo | 3 | D15, D21, C5 |
 | Recusado por risco ou custo | 2 | D28, C4 |
 | **Total** | **60** | |
@@ -42,7 +59,7 @@ Nada aqui deve ser colado no chat. Credencial vai direto no painel indicado.
 | C2 (WhatsApp) | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_QUOTE_TEMPLATE`, `WHATSAPP_GRAPH_API_VERSION`, `WHATSAPP_APP_SECRET`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN` | **Só se o dono aprovar o custo por mensagem da Meta.** O canal só liga com as quatro primeiras juntas (`api/notifications.ts:397-398`). Template aprovado em pt_BR com 3 variáveis (nome, protocolo, empresa). O nome do template e a versão da Graph API vêm do painel da Meta e não são inventados aqui | Opcional, com custo |
 | C4 | `SITE_SUPABASE_SERVICE_JWT` | **Nada agora.** Só quando a troca for retomada (ver C4) | Não |
 | C5 | — | Vercel → `juca1` → `promo-brindes-v1` → **Settings → Members** (ou Access Groups): dar acesso ao projeto à conta usada pelo conector Vercel do Claude. Começar por Viewer. Se Viewer não listar nomes de env e logs (NÃO VERIFICADO), passar para Developer | Sim |
-| C5 | — | claude.ai → **Configurações → Conectores**: adicionar o conector Supabase da organização dona do projeto `xlzmclcjdncjfdrjxclt`, de preferência somente leitura. Pelo plugin não funciona: a rede desta sessão bloqueia `mcp.supabase.com` | Sim |
+| C5 | — | claude.ai → **Configurações → Conectores**: adicionar o conector Supabase da organização dona do projeto `xlzmclcjdncjfdrjxclt`, de preferência somente leitura. Pelo plugin só funciona se a rede do ambiente liberar `mcp.supabase.com` (hoje bloqueado); essa liberação é uma mudança de ambiente que o agente propõe e o dono aprova na tela de aprovação | Sim |
 
 ### 2. Segredos e settings do GitHub
 
@@ -51,6 +68,20 @@ Nada aqui deve ser colado no chat. Credencial vai direto no painel indicado.
 | R2 | Colar de novo `SITE_SUPABASE_DB_URL` e `VERCEL_TOKEN` no Environment `Production` (só o release usa). Criar um segundo Environment só de automação (nome sugerido `automacao-main`) com `SITE_SUPABASE_DB_URL`, `VERCEL_TOKEN` e `SUPABASE_ACCESS_TOKEN` | GitHub → `adm01-debug/Promo_Brindes_V1` → Settings → Environments → (ambiente) → Environment secrets |
 | D23 | Confirmar em uma linha a exclusão dos segredos órfãos `E2E_PADRAO_EMAIL`, `E2E_PADRAO_PASSWORD` e `RESEND_API_KEY` **do GitHub**. Não mexe na Vercel nem revoga a chave no Resend | Resposta ao agente |
 | R11 | Dizer se a rotação de segredos do Q4/2026 (issue #80) foi feita, em que data e quais. A #80 só é fechada com essa resposta. Se não foi feita, a rotação é manual nos painéis (Vercel, Supabase, Resend, Meta), seguindo `docs/RUNBOOK_ROTACAO_SEGREDOS.md` | Resposta ao agente |
+
+### 2a. Confirmações de apagamento (uma linha cada)
+
+Cada item apaga dado de produção sem volta. A regra técnica está pronta na decisão, mas a PR só é aberta para merge depois do OK do dono, item por item. Sem o OK, nada é apagado.
+
+| Item | Pergunta ao dono |
+| --- | --- |
+| D9-1 | "Pedidos e contatos marcados como spam passam a ser apagados 30 dias depois da marcação. `spam` não tem reabertura, então uma marcação errada vira perda definitiva depois de 30 dias. Isso apaga esses pedidos, sem volta. Confirma?" |
+| D9-2 | "Contas sem atividade há 24 meses e sem pedido em retenção passam a ser excluídas, com seleções e datas salvas. Isso apaga essas contas, sem volta. Confirma?" |
+| D9-4 | "A trilha de direitos do titular passa a ser apagada aos 24 meses. Isso apaga esse histórico, sem volta. Confirma?" |
+| MG2 | "A trilha de leituras de dado pessoal passa a ser apagada depois de 400 dias, pelo cron diário. Isso apaga esse histórico, sem volta. Confirma?" |
+| MG5 | "No apagamento a pedido do titular, a cópia da resposta do operador guardada no log comercial passa a ser trocada por '[apagado a pedido do titular]'. Isso apaga esse texto, sem volta. Confirma?" |
+| MG11 | "Os contadores de envio por e-mail (HMAC do e-mail) passam a ser apagados 2 horas depois do último uso, e não 30 dias. Confirma?" Sem o OK, eles seguem a purga de 30 dias que já existe |
+| D23 e R2 | Já listados na seção 2 (segredos do GitHub) |
 
 ### 3. Dados da empresa e jurídicos
 
@@ -78,7 +109,7 @@ Nada aqui deve ser colado no chat. Credencial vai direto no painel indicado.
 | --- | --- |
 | D3 | Quais e-mails (e nome de exibição) entram como operadores do back-office? Cada pessoa precisa entrar uma vez em https://promo-brindes-v1.vercel.app/entrar com esse e-mail antes do cadastro. O e-mail é passado ao agente, não vai para o repositório |
 | D18 | Quem do comercial julga, para as 34 buscas do corpus, quais produtos deveriam aparecer entre os 5 primeiros (o agente entrega a planilha de candidatos)? |
-| D20 | Quem faz o teste de login com um e-mail real, e em que data? |
+| D20 | Quem faz o teste de login com um e-mail real, e em que data? A janela do ensaio de rollback (domingo, 04:00–05:00 de Brasília) é hipótese; o agente confirma com dado de tráfego antes do ensaio (ver D20) |
 | D21 | Existe uma segunda pessoa com conta no GitHub para revisar PRs (login)? Quem faz a sessão com leitor de tela e celulares físicos? Quais 3 a 5 compradores B2B podem ser entrevistados, e quem conduz? Quem revisa os runbooks? |
 | D22 | Quem faz o aceite editorial dos textos de campanha (`src/lib/campaignPresets.ts:25-52`, perfis e as 4 perguntas) e assina a prontidão, e quando? |
 
@@ -88,9 +119,9 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 ### 6. Merges que ficam com o dono (regra 8 do `AGENTS.md`)
 
-- **Banco (DDL em produção):** D9 + MG1 + MG2 (uma PR); D10 + MG5 (+ MG3); MG4; MG6 + MG7; MG8; MG9; MG10; MG11; D11 (agora com migration, ver D11); a coluna de responsável e a ordenação por idade do D4, quando vierem.
+- **Banco (DDL em produção):** D9 + MG1 + MG2 (uma PR; só depois do OK da seção 2a); D10 + MG5 (+ MG3); MG4; MG6 + MG7; MG8; MG9; MG10; MG11; D11 (agora com migration, ver D11); **D8 e cada mudança de texto do aviso (migration das versões aceitas do aviso, ver D8)**; a coluna de responsável e a ordenação por idade do D4, quando vierem.
 - **Workflows, segredos e settings:** R1, R2, R3, R4, R5, R6 (+ R10), R7, R8 (duas PRs), R9, R11, R13; o passo de flags desligadas do D23; o input de ensaio do D20; a janela de observação do D22.
-- **Exceção decidida:** a PR #309 é mergeada sob esta delegação (ver PR #309), com a citação literal da delegação no corpo da PR.
+- **Exceção decidida:** só a PR #309 é mergeada pelo agente, com base na mensagem do dono citada no topo e pelo critério da tabela "Exceções". O corpo da PR repete a citação literal, a data e o link da sessão.
 
 ---
 
@@ -99,37 +130,37 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D1 — Glossário único de navegação e rótulos
 
 - **Veredito:** decidido.
-- **Decisão final:** `docs/GUIA_DE_VOZ.md` passa a ser o glossário oficial. A tabela "Nomes por tarefa" é **adotada por delegação em 01/12/2026**: a aprovação original de 22/09/2026 cobre só as quatro frases e "nosso time de especialistas". Um ajuste no guia: "Produtos" no lugar de "Catálogo", para não ficar ao lado de "Catálogos" no mesmo menu. O código lê menus e rótulos de um arquivo único, `src/lib/navigation.ts`: `PRIMARY_NAV` (mantém o campo `catalogQuery` da lógica de item ativo), `FOOTER_NAV` (o rodapé inteiro: Explore, Ideias, Promo Brindes), `UTILITY_NAV` e `LABELS`.
+- **Decisão final:** `docs/GUIA_DE_VOZ.md` passa a ser o glossário oficial. A tabela "Nomes por tarefa" é **adotada por delegação em 01/12/2026**: a aprovação original de 22/09/2026 cobre só as quatro frases e "nosso time de especialistas". A PR de implementação anota isso no próprio `docs/GUIA_DE_VOZ.md`: "tabela adotada por delegação em 01/12/2026; aprovação original cobre só as frases e 'nosso time de especialistas'". Um ajuste no guia: "Produtos" no lugar de "Catálogo", para não ficar ao lado de "Catálogos" no mesmo menu. O código lê menus e rótulos de um arquivo único, `src/lib/navigation.ts`: `PRIMARY_NAV` (mantém o campo `catalogQuery` da lógica de item ativo), `FOOTER_NAV` (o rodapé inteiro: Explore, Ideias, Promo Brindes), `UTILITY_NAV` e `LABELS`.
   - **Termos:** "Minha seleção" (lista no navegador); "Seleção salva" (na conta); "briefing" (o texto do formulário); botão final "Solicitar orçamento"; botões que só levam ao formulário: "Ir para o orçamento"; o que foi enviado: "solicitação de orçamento"; a lista: "Meus orçamentos"; o documento do time: "proposta"; etapas: "Seleção · Briefing · Proposta". Confirmação: "Solicitação registrada. Acompanhe em Meus orçamentos." A segunda frase só aparece com a área do cliente ativa.
   - **Menu:** Produtos, Catálogos, Datas comemorativas, Montar kit, Novidades, Como funciona, Contato. Barra utilitária: "Meus orçamentos".
   - **Rodapé:** "Todos os produtos" (troca "Radar completo"), "Catálogos", "Montar kit" (troca "Monte seu kit"), "Novidades" (troca "Tendências"), "Contato".
   - **Título dos resultados sem filtro:** "Todos os produtos" (troca "Radar completo").
   - **Títulos de página:** o `<title>` e o kicker acima do h1 começam pelo nome do menu; o h1 editorial fica.
   - **"Radar", "Tendências", "Moodboard":** só em título editorial. "Afine o radar" vira "Filtros"; "Afinar o radar" vira "Filtrar".
-  - **Coleção `novas-tendencias` de /catalogos:** passa a se chamar "Novidades". O slug e o link ficam, e "tendências" entra em `searchAliases` para a busca antiga continuar funcionando.
+  - **Coleção `novas-tendencias` de /catalogos:** passa a se chamar "Novidades". O título está em `shared/catalogEditorial.ts:27` (e não em `catalogLibrary.ts`); esse arquivo também é lido no servidor por `api/site-page.ts` e `api/_lib/curatedPagePreviews.ts`, então a página servida e a prévia mudam junto. O slug e o link ficam, e "tendências" entra em `searchAliases` (`src/lib/catalogLibrary.ts:93`) para a busca antiga continuar funcionando.
   - **Imagem social da coleção:** continua "Tendências" nesta etapa e vai declarada como pendência na PR. Regerar é asset binário, então a PR deixa de ser só texto se ela entrar.
   - **"Gift Lovers by Promo":** assinatura de marca, nunca botão nem menu.
 - **Por quê:** o mesmo destino tem nomes diferentes em cada lugar (menu "Radar de produtos" × rodapé "Radar completo"; "Fale com a gente" × "Contato"; botão "Enviar briefing" × título "Solicitar orçamento"). "Novidades" descreve o que o filtro faz (produto novo ou incluído nos últimos 30 dias); "Tendências" sugere um dado de mercado que o sistema não mede. É troca de texto, sem mudança de layout, então dispensa mockup.
-- **Evidência:** `src/components/Layout.tsx:18-19`, `:54`, `:178`, `:216`, `:218`, `:236`, `:239-240`; `src/pages/CatalogPage.tsx:35-38`, `:69`; `src/pages/QuotePage.tsx:605`, `:626`; `src/pages/AboutPage.tsx:9`; `src/components/QuoteDrawer.tsx:289`; `src/lib/catalog.ts:159-164`; `src/lib/catalogLibrary.ts:85-90`; `scripts/generate-social-cards.mjs:22`; `docs/GUIA_DE_VOZ.md:3`; testes que mudam junto: `e2e/smoke.spec.ts:1745` ("perfil de novidades apresenta Tendências em toda a interface" vira "apresenta Novidades…"), `:1691`, `:299-303`, `e2e/journey.spec.ts:93`.
+- **Evidência (em `61811dc`):** `src/components/Layout.tsx:18-19`, `:54`, `:178`, `:216`, `:218`, `:236`, `:239-240`; `src/pages/CatalogPage.tsx:38`, `:70`; `src/pages/QuotePage.tsx:605`, `:626`; `src/pages/AboutPage.tsx:9`; `src/components/QuoteDrawer.tsx:296`; `src/lib/catalog.ts:159-164`; `shared/catalogEditorial.ts:27`; `src/lib/catalogLibrary.ts:85-93`; `api/site-page.ts` e `api/_lib/curatedPagePreviews.ts` (importam `catalogEditorial`); `scripts/generate-social-cards.mjs:22`; `docs/GUIA_DE_VOZ.md:3`. **Testes que mudam junto:** `src/lib/catalogLibrary.test.ts:20` (título da coleção) e `src/lib/catalogFilters.test.ts:17-18` (rótulo do perfil), que hoje exigem "Tendências"; `e2e/smoke.spec.ts:144` ("Tendências da vez.", que muda pelo item 6 do D2); `:299-303` (card e botão "Compartilhar Tendências"); `:308` e `:312` (título "Tendências" em `.catalog-featured`); `:1745-1783` ("perfil de novidades apresenta Tendências em toda a interface" vira "apresenta Novidades…"); `:1691`; `e2e/journey.spec.ts:93`.
 - **Reversível?** Sim, é só texto.
 - **O que destrava:** N-058, N-105, N-062, E-151, PF-62, FE058/CA011/CA012; o texto do N-140; os rótulos do M7 e o vocabulário do M13 (o layout do M13 continua dependendo de mockup); N-118 depois do M6.
 
 ### D2 — "Curadoria" só para trabalho humano
 
 - **Veredito:** decidido.
-- **Decisão final:** "Curadoria" e "nosso time de especialistas" só descrevem o trabalho humano depois do envio, que corresponde ao estado "Em curadoria" do back-office. Ordenação e filtro automáticos deixam de se chamar curadoria. Nenhum texto promete prazo de retorno. Trocas:
-  1. `CatalogPage.tsx:37`: "Busca visual · curadoria humana" → "Produtos".
-  2. `CatalogPage.tsx:51` → "Filtros sugeridos pelas suas respostas. Aplicamos só os sinais que o catálogo informa. Você pode remover ou combinar qualquer filtro abaixo."
-  3. `CatalogPage.tsx:69`: "Curadoria para o seu briefing" → "Sugestões para a sua campanha"; perfil novos → "Novidades"; perfil destaques → "Destaques".
-  4. `CatalogPage.tsx:71`: a opção "Curadoria Promo" vira "Relevância" (o valor de URL `curadoria` fica). Dica: **"Relevância considera sua busca, as respostas da campanha, as marcações do catálogo (destaque, mais vendido, novidade, kit) e a variedade dentro da página carregada, sem usar preço ou estoque."**
+- **Decisão final:** "Curadoria" e "nosso time de especialistas" só descrevem o trabalho humano depois do envio, que corresponde ao estado "Em curadoria" do back-office. Ordenação e filtro automáticos deixam de se chamar curadoria. Nenhum texto promete prazo de retorno. Trocas (linhas conferidas em `61811dc`, depois da #304):
+  1. `CatalogPage.tsx:38`: "Busca visual · curadoria humana" → "Produtos".
+  2. `CatalogPage.tsx:52` → "Filtros sugeridos pelas suas respostas. Aplicamos só os sinais que o catálogo informa. Você pode remover ou combinar qualquer filtro abaixo."
+  3. `CatalogPage.tsx:70`: "Curadoria para o seu briefing" → "Sugestões para a sua campanha"; perfil novos → "Novidades"; perfil destaques → "Destaques".
+  4. `CatalogPage.tsx:72`: a opção "Curadoria Promo" vira "Relevância" (o valor de URL `curadoria` fica). Dica: **"Relevância considera sua busca, as respostas da campanha, as marcações do catálogo (destaque, mais vendido, novidade, kit) e a variedade dentro da página carregada, sem usar preço ou estoque."**
   5. `catalogFilters.ts:10-11`: "Em alta" → "Destaques"; "Tendências" → "Novidades".
-  6. `HomePage.tsx:220-231`: "Destaques do catálogo", "Destaques da vez.", "Os destaques estão sendo atualizados.", "Enquanto isso, todos os produtos continuam disponíveis para filtrar por momento, público e contexto." e o botão "Ver todos os produtos".
-  7. `ProductPage.tsx:205`: "Curadoria humana" → "Atendimento com especialistas".
-  8. `CampaignFinder.tsx:219` e `:268`: "Ver minha curadoria" → "Ver sugestões".
+  6. `HomePage.tsx:220-231`: "Destaques do catálogo", "Destaques da vez.", "Os destaques estão sendo atualizados.", "Enquanto isso, todos os produtos continuam disponíveis para filtrar por momento, público e contexto." e o botão "Ver todos os produtos". O e2e `e2e/smoke.spec.ts:144` ("Tendências da vez.") muda junto.
+  7. `ProductPage.tsx:200`: "Curadoria humana" → "Atendimento com especialistas".
+  8. `CampaignFinder.tsx:220` e `:269`: "Ver minha curadoria" → "Ver sugestões".
   9. `ProductApplications.tsx:38` → "Sugestões editoriais."
   10. `productApplications.ts`: o motivo do destaque vira "Destaque do catálogo" / "Está marcado como destaque no catálogo."; **o motivo do mais vendido vira "Mais vendido no catálogo" / "O catálogo marca este produto como um dos mais vendidos."**
   11. `ContextualFaq.tsx:28` → "Detalhes que o nosso time de especialistas confirma com você."
-  12. `QuoteDrawer.tsx:286` → "Nosso time de especialistas analisa sua seleção e prepara uma proposta."
+  12. `QuoteDrawer.tsx:293` → "Nosso time de especialistas analisa sua seleção e prepara uma proposta."
   13. `QuotePage.tsx:632`: "Curadoria personalizada" → "Minha seleção".
 
   Ficam como estão: os textos que descrevem o passo humano depois do envio (HomePage:174 e :210, QuotePage:748), os status "Curadoria em andamento"/"Em curadoria", "nosso time de especialistas" no atendimento e os textos editoriais de datas, ideias e coleções. Em `docs/inventario-afirmacoes/afirmacoes.json` fica registrado que "destaque" e "mais vendido" refletem marcações do catálogo canônico, e não medição do site.
@@ -137,7 +168,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 - **Evidência:** `src/lib/catalogRanking.ts:18`, `:37-60` (`campaignScore` e `scoreProduct`); `src/lib/productApplications.ts:123-133`; `src/lib/useCatalogPageState.ts:138-146`; `src/lib/catalog.ts:432`, `:443`; `src/lib/catalogFilters.ts:8-13`; `src/lib/commercialBackofficeContract.ts:22`; `docs/GUIA_DE_VOZ.md:15`. Promessa de prazo: `git grep 'em até|24 ?h|retorno em' src/` só acha a retenção de rascunho.
 - **Reversível?** Sim, é só texto.
 - **O que destrava:** PF-18/PF-40, PF-18/PF-115, PF-115, CRIT-1-1/CRIT-1-2/AC-05; PC-07 (a regra de ranking escrita é a dica do item 4); a parte "fim do falso 'Curadoria iniciada pelo seu briefing'" do N-056.
-- **Observação:** `ProductPage.tsx:201` tem um `console.log('DBCLICK', …)` esquecido. Sai em outro fix, em outra branch.
+- **Observação:** `ProductPage.tsx:196` tem um `console.log('DBCLICK', …)` esquecido. Sai em outro fix, em outra branch.
 
 ### D29 — O visitante nunca vê mensagem técnica
 
@@ -181,7 +212,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 - **Veredito:** parcial (mecanismo decidido; falta quem).
 - **Decisão final:**
-  1. Cadastro por script versionado, sem e-mail no repositório: `npm run db:site:operator -- add <email> "<Nome>"` e `… deactivate <email>`. O script roda o guarda do ref canônico e grava em `site_private.commercial_operators`. Na mesma PR, o helper `scripts/_lib/supabaseDbQuery.mjs` ganha a opção `target: 'local' | 'linked'` (padrão `local`, para não mudar o inventário). E-mail validado por regex estrita, nome de 2 a 120 caracteres sem caracteres de controle, literais montados com dollar-quoting de tag aleatória, `on conflict … returning user_id`. Se nenhuma linha voltar, o script falha com "usuário ainda não existe: peça que entre uma vez em /entrar".
+  1. Cadastro por script versionado, sem e-mail no repositório: `npm run db:site:operator -- add <email> "<Nome>"` e `… deactivate <email>`. O script roda o guarda do ref canônico e grava em `site_private.commercial_operators`. Na mesma PR, o helper `scripts/_lib/supabaseDbQuery.mjs` ganha a opção `target: 'local' | 'linked'` (padrão `local`, para não mudar o inventário). E-mail validado por regex estrita, nome de 2 a 120 caracteres sem caracteres de controle, literais montados com dollar-quoting de tag aleatória, `on conflict … returning user_id`. Se nenhuma linha voltar, o script falha com "usuário ainda não existe: peça que entre uma vez em /entrar". Teste novo `tests/site-operator.node.mjs`, com o `exec` injetado: nome com aspas, e-mail inválido e ref canônico recusado.
   2. Para tirar alguém: `is_active = false`, nunca DELETE, para a trilha de auditoria continuar apontando para a pessoa.
   3. Começa com 1 operador, sem atribuição por pedido até haver 2 ou mais (ver D4).
   4. **Sem plano B pela CI:** se esta sessão não tiver o login do Supabase CLI no projeto isolado, o item fica bloqueado por credencial e o dono é avisado. Mexer em workflow para isso seria regra 8 e poria o e-mail nos logs do Actions, num repositório público.
@@ -205,12 +236,12 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D5 — Conteúdo da confirmação ao cliente
 
 - **Veredito:** decidido (registra o que o código já faz).
-- **Decisão final:** a confirmação é um resumo com protocolo, não a cópia integral. **Corpo do e-mail:** protocolo, empresa, itens (nome, quantidade, cor, se é alternativa) e o contexto estruturado, **incluindo o nome da ação (texto curto, de até 100 caracteres, digitado pelo cliente)**, faixa de verba, data do evento, flexibilidade, canal de retorno, status da marca e o link "Acompanhar meus orçamentos". **Nunca no corpo:** observações (`contact.notes`), telefone, e-mail de contato e anexos. WhatsApp: template só com nome, protocolo e empresa, e só com a autorização específica marcada.
+- **Decisão final:** a confirmação é um resumo com protocolo, não a cópia integral. **Corpo do e-mail, completo como o código monta hoje:** saudação com o nome do contato ("Olá, {nome}."); protocolo e empresa; cada item com quantidade, nome, código (SKU), cor, se é alternativa e, quando faz parte de kit, a composição ("kit {nome}: N kits × M un."); e o contexto estruturado: "Recebimento desejado" (`desiredDeadline`), "Data especial" (nome e data da ocasião), as respostas da campanha (momento, público, escala e estilo), **o nome da ação (texto curto, de até 100 caracteres, digitado pelo cliente)**, faixa e escopo de verba, data do evento, flexibilidade, canal de retorno, status da marca e o link "Acompanhar meus orçamentos". **Nunca no corpo:** observações (`contact.notes`), telefone, e-mail de contato e anexos. WhatsApp: template só com nome, protocolo e empresa, e só com a autorização específica marcada.
 - **Por quê:** minimização de dados. E-mail e WhatsApp saem do controle do site e podem ser encaminhados, e texto livre pode ter dado de terceiros.
-- **Evidência:** `api/notifications.ts:59`, `:78` (o telefone se chama `recipientPhone`), `:142`, `:265-311`, `:273` (`Ação: ${briefing.actionName}`), `:305`, `:355-359`; `src/pages/QuotePage.tsx:558-566`, `:746`; `src/pages/PrivacyPage.tsx:22`.
+- **Evidência:** `api/notifications.ts:59`, `:78` (o telefone se chama `recipientPhone`), `:142`, `:263-281` (`confirmationContext`: recebimento desejado, data especial, campanha, ação, verba, evento, flexibilidade, canal, marca), `:273` (`Ação: ${briefing.actionName}`), `:282-293` (`itemDescription`: quantidade, nome, `cód.`, cor, alternativa, kit), `:302` e `:311` (saudação com `contactName`), `:355-359`; `src/pages/QuotePage.tsx:558-566`, `:746`; `src/pages/PrivacyPage.tsx:22`.
 - **Reversível?** Sim.
 - **O que destrava:** fecha PF-13, PC-29 e FE036 (parte D6 do bloco PF-13/33/42/52/63/64/84). Não há código de produto a mudar.
-- **Implementação:** regra humana em `docs/contexto/regras/manual/` e teste em `tests/api/notifications.test.ts`: job com `recipientPhone` `(11) 98888-7777` e conferência de que nem o número nem os dígitos aparecem no `text` nem no `html` enviados ao Resend, mais um caso garantindo que o nome da ação passa pelo escape de HTML.
+- **Implementação:** regra humana em `docs/contexto/regras/manual/`, com a lista completa acima, e teste em `tests/api/notifications.test.ts`: job com `recipientPhone` `(11) 98888-7777` e conferência de que nem o número nem os dígitos aparecem no `text` nem no `html` enviados ao Resend, mais um caso garantindo que o nome da ação passa pelo escape de HTML.
 
 ### D6 — Telefone obrigatório conforme o canal
 
@@ -228,10 +259,10 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 - **Decisão final:** ligar em produção, nesta ordem e com estes portões:
   1. `VITE_QUOTE_DECISION_GROUPS_ENABLED=true` e
   2. `VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true`, depois que o dono aprovar as capturas desktop e celular do que aparece com elas ligadas.
-  - **2a. Antes da flag 2:** uma frase factual em `src/pages/PrivacyPage.tsx`: "Ao gerar um link de seleção compartilhada, guardamos os produtos escolhidos por até 30 dias. Se você revogar o link, ele deixa de funcionar na hora e é apagado em até 30 dias. Para limitar abuso, registramos um código irreversível derivado da conexão, apagado 30 dias depois do último uso." A revisão jurídica final continua no D8.
+  - **2a. Antes da flag 2:** uma frase factual em `src/pages/PrivacyPage.tsx`: "Ao gerar um link de seleção compartilhada, guardamos os produtos escolhidos por até 30 dias. Se você revogar o link, ele deixa de funcionar na hora e é apagado cerca de 30 dias depois da revogação. Para limitar abuso, registramos um código irreversível derivado da conexão, apagado cerca de 30 dias depois do último uso." ("Cerca de" porque o apagamento só pega o que já passou de 30 dias, num cron diário às 03:00 UTC com lote limitado: acontece 30 dias ou mais depois, nunca antes.) A frase muda o texto do aviso, então segue a regra única do D8: sobe a versão do aviso, com a migration das versões aceitas (regra 8). A revisão jurídica final continua no D8.
   3. `VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true` só depois de: operador ativo (D3), e2e do pedido de ajuste (PF-25a) verde e captura do bloco "Precisa ajustar algo?" aprovada.
 - **Por quê:** as migrations de base já estão em produção e têm teste. O link persistente é melhor para a privacidade que o link legado (expira, é revogável e é apagado), mas grava dado no servidor, e a política hoje não fala disso. Ligar ajustes sem operador deixaria o cliente pedir algo que ninguém responde. As flags são embutidas no build, então ligar exige release.
-- **Evidência:** `src/lib/siteFeatureFlags.ts:5-7`; `.env.example:32-38`; `src/components/QuoteDrawer.tsx:123-129`; `src/pages/PrivacyPage.tsx` (`grep -c compartilh` = 0); `20260911180000…sql:130-134` (prazos de apagamento); `origin/contexto:docs/contexto/supabase/migrations.md:14`, `:15`, `:18`. O valor atual na Vercel está NÃO VERIFICADO (C5).
+- **Evidência:** `src/lib/siteFeatureFlags.ts:5-7`; `.env.example:32-38`; `src/components/QuoteDrawer.tsx:123-129`; `src/pages/PrivacyPage.tsx` (`grep -c compartilh` = 0); `20260911180000…sql:130-134` (prazos de apagamento); `20260911190000_harden_retention_metadata.sql:66` (`revoked_at <= now() - interval '30 days'`); `vercel.json:7` (retenção diária às 03:00 UTC); `origin/contexto:docs/contexto/supabase/migrations.md:14`, `:15`, `:18`. O valor atual na Vercel está NÃO VERIFICADO (C5).
 - **Reversível?** Sim (desligar a flag e novo release).
 - **O que destrava:** PF-25b/PF-51, CA064/CA086, PF-25/PF-51/CRIT-3-4.
 - **O que falta do dono:** aprovar as capturas dos três blocos (no lote de mockups), liberar o acesso da Vercel (C5) e cadastrar o operador (D3) para a flag de ajustes.
@@ -239,9 +270,9 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D12 — Barra do topo, e-mail e WhatsApp
 
 - **Veredito:** parcial.
-- **Decisão final:** (1) "Briefing urgente? (11) 4637-5517" vira "Fale conosco: (11) 4637-5517". (2) O e-mail exibido no rodapé (`Layout.tsx:260`) e na página de contato (`ContactPage.tsx:24`) passa a ler `VITE_CONTACT_EMAIL` por um helper único (`src/lib/contactEmail.ts`), o mesmo usado nos envios. Padrão: `adm01@promobrindes.com.br` até o dono informar outro. **A página de privacidade (`PrivacyPage.tsx:24`) fica com o endereço atual escrito** até o D8 definir o e-mail do encarregado; aí usa uma variável própria (ex.: `VITE_PRIVACY_CONTACT_EMAIL`), nunca a comercial. (3) Telefone e WhatsApp continuam os atuais, sem horário publicado e sem `openingHours` no dado estruturado. (4) `COMMERCIAL_TEAM_ALERT_EMAIL` segue no padrão até o novo e-mail.
+- **Decisão final:** (1) "Briefing urgente? (11) 4637-5517" vira "Fale conosco: (11) 4637-5517". (2) O e-mail exibido no rodapé (`Layout.tsx:260`) e na página de contato (`ContactPage.tsx:25`) passa a ler `VITE_CONTACT_EMAIL` por um helper único (`src/lib/contactEmail.ts`), o mesmo usado nos envios. Padrão: `adm01@promobrindes.com.br` até o dono informar outro. **A página de privacidade (`PrivacyPage.tsx:25`) fica com o endereço atual escrito** até o D8 definir o e-mail do encarregado; aí usa uma variável própria (ex.: `VITE_PRIVACY_CONTACT_EMAIL`), nunca a comercial. (3) Telefone e WhatsApp continuam os atuais, sem horário publicado e sem `openingHours` no dado estruturado. (4) `COMMERCIAL_TEAM_ALERT_EMAIL` segue no padrão até o novo e-mail.
 - **Por quê:** "Briefing urgente?" promete prioridade que nenhum processo cumpre. Centralizar o e-mail evita esquecer um ponto na troca. O canal do titular não pode mudar junto com o comercial sem ninguém decidir. Horário, e-mail dedicado e WhatsApp Business são dados da empresa.
-- **Evidência:** `src/components/Layout.tsx:167`, `:260`; `src/pages/ContactPage.tsx:24`; `src/pages/PrivacyPage.tsx:24`; `src/lib/whatsappContact.ts:8`, `:11`; `api/_lib/commercialTeamAlerts.ts:21`; `src/pages/HomePage.tsx:126`.
+- **Evidência (em `61811dc`):** `src/components/Layout.tsx:167`, `:260`; `src/pages/ContactPage.tsx:25`; `src/pages/PrivacyPage.tsx:25`; `src/lib/whatsappContact.ts:8`, `:11`; `api/_lib/commercialTeamAlerts.ts:21`; `src/pages/HomePage.tsx:126`.
 - **Reversível?** Sim.
 - **O que destrava:** PF-126-env (código), parte de CRIT-1-4 e de FE059/CA003/CA008. PF-65, PF-126 e PF-47 seguem aguardando dados.
 - **O que falta do dono:** horário oficial, e-mail dedicado (e se a caixa existe) e situação do WhatsApp Business, respondidos ao agente.
@@ -259,10 +290,10 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D14 — Domínio próprio
 
 - **Veredito:** parcial.
-- **Decisão final:** (1) Quando houver domínio, o canônico é o `www`, com redirect 308 **só do apex para o www**. O endereço `promo-brindes-v1.vercel.app` **não** é redirecionado: continua servindo, e o SEO fica com o canonical e o `og:url`. Redirecioná-lo quebraria o release, que promove e testa por esse endereço; se o dono quiser, isso fica para uma PR de workflow (regra 8) que troca antes o smoke e a promoção. (2) Antes da migração, o domínio vira configuração única. Os literais passam a derivar de `VITE_PUBLIC_URL`/`SITE_PUBLIC_ORIGIN`: `Seo.tsx:35`, `HomePage.tsx:40`, `ProductPage.tsx:118`, `publicProductPage.ts:63`, **`customerAuthRedirect.ts:1` (link mágico de login), `sharedSelection.ts:145`, `CommemorativeDatesPage.tsx:284` e `scripts/generate-social-cards.mjs:14-15`**. No `index.html`, a substituição nativa do Vite (`%VITE_PUBLIC_URL%`), sem plugin, mais um guarda de build que falha se o `dist/index.html` tiver `%VITE_` ou se a URL não for https sem barra final. `public/robots.txt` fica estático e troca a linha 4 na PR da migração. Um teste falha se `promo-brindes-v1.vercel.app` aparecer em `src/` fora de `publicUrl.ts`. (3) A migração só acontece depois de confirmar o que está no ar hoje em `promobrindes.com.br`, para não derrubar site nem e-mail (MX do mesmo domínio).
+- **Decisão final:** (1) Quando houver domínio, o canônico é o `www`, com redirect 308 **só do apex para o www**. O endereço `promo-brindes-v1.vercel.app` **não** é redirecionado: continua servindo, e o SEO fica com o canonical e o `og:url`. Redirecioná-lo quebraria o release, que promove e testa por esse endereço; se o dono quiser, isso fica para uma PR de workflow (regra 8) que troca antes o smoke e a promoção. (2) Antes da migração, o domínio vira configuração única. **No cliente, o helper já existe:** `src/lib/siteOrigin.ts` (`publicSiteOrigin()`, criado pela #304, lê `VITE_PUBLIC_URL` com o literal de recuo na `:3`). Não se cria `publicUrl.ts`. Passam a usar `publicSiteOrigin()`: `Seo.tsx:35`, `HomePage.tsx:40`, **`customerAuthRedirect.ts:1` (link mágico de login), `sharedSelection.ts:145` e `CommemorativeDatesPage.tsx:285`**. No servidor, `api/_lib/publicProductPage.ts:8` (`FALLBACK_SITE_URL`) passa a derivar de `SITE_PUBLIC_ORIGIN`. Fora do bundle: `scripts/generate-social-cards.mjs:14-15`. (`ProductPage.tsx` já não tem o literal desde a #304.) No `index.html`, a substituição nativa do Vite (`%VITE_PUBLIC_URL%`), sem plugin, mais um guarda de build que falha se o `dist/index.html` tiver `%VITE_` ou se a URL não for https sem barra final. `public/robots.txt` fica estático e troca a linha 4 na PR da migração, com teste em `tests/api/site-page.test.ts` exigindo que a linha `Sitemap:` do `robots.txt` use a mesma origem do canonical. Um teste falha se `promo-brindes-v1.vercel.app` aparecer em `src/` fora de `src/lib/siteOrigin.ts`. (3) A migração só acontece depois de confirmar o que está no ar hoje em `promobrindes.com.br`, para não derrubar site nem e-mail (MX do mesmo domínio).
   - **Checklist do dia:** domínio na Vercel; DNS; `VITE_PUBLIC_URL` e `SITE_PUBLIC_ORIGIN` trocadas **no mesmo release** (a API aceita uma origem só e recusaria leads, anexos e propostas); Site URL e Redirect URLs do Auth no projeto isolado; release e smoke.
 - **Por quê:** domínio e data são decisão de negócio externa. A parametrização é reversível, não custa nada e evita caçar literais no dia.
-- **Evidência:** `index.html:14`, `:15`, `:17`; `public/robots.txt:4`; `src/components/Seo.tsx:35`; `src/pages/HomePage.tsx:40`; `src/pages/ProductPage.tsx:118`; `src/lib/customerAuthRedirect.ts:1`; `src/lib/sharedSelection.ts:145`; `src/pages/CommemorativeDatesPage.tsx:284`; `scripts/generate-social-cards.mjs:14-15`; `api/_lib/siteOrigin.ts:12-20`; `.github/workflows/release.yml:172`, `:243`, `:281`, `:310`. DNS do domínio NÃO VERIFICADO (o proxy recusa o acesso).
+- **Evidência (em `61811dc`):** `index.html:14`, `:15`, `:17`; `public/robots.txt:4`; `src/lib/siteOrigin.ts:1-4`; `src/components/Seo.tsx:35`; `src/pages/HomePage.tsx:40`; `api/_lib/publicProductPage.ts:8`; `src/lib/customerAuthRedirect.ts:1`; `src/lib/sharedSelection.ts:145`; `src/pages/CommemorativeDatesPage.tsx:285`; `scripts/generate-social-cards.mjs:14-15`; `tests/api/site-page.test.ts`; `api/_lib/siteOrigin.ts:12-20`; `.github/workflows/release.yml:172`, `:243`, `:281`, `:310`. DNS do domínio NÃO VERIFICADO (o proxy recusa o acesso).
 - **Reversível?** Sim.
 - **O que destrava:** PF-59 (×2) e PF-59/NOVO-DOC-05, prontos para a migração; CSP e origens em `vercel.json` quando o domínio vier.
 - **O que falta do dono:** o domínio oficial, se o que está no ar pode ser substituído e quando, e quem tem acesso ao DNS.
@@ -289,17 +320,20 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
   - (b) fim da §5: "Também usamos o Vercel Speed Insights para medir o tempo de carregamento. Ele recebe as medidas de desempenho, o tipo de dispositivo e de navegador e o endereço da página sem parâmetros, fragmentos nem identificadores de pedido ou de produto."
   - (c) nova §7: "Os dados não são comercializados. Para operar o site usamos a Vercel (hospedagem, funções do servidor e métricas de uso e desempenho) e o Supabase (banco de dados, login da Área do Cliente e armazenamento de arquivos). Quando ativado, o Resend envia os e-mails transacionais e a API do WhatsApp da Meta envia a cópia pelo WhatsApp. Os avisos internos de novo pedido, contato ou ajuste levam nome, empresa, e-mail e telefone à equipe comercial: por e-mail enviado pelo Resend ou pela integração de atendimento configurada pela empresa."
   - (d) fim da §9: "Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD)."
-  - (e) "Última atualização: <mês do merge> de 2026". A versão do aviso passa à data do merge. O servidor aceita a versão anterior (`2026-09-08`) por **no máximo 30 dias** depois do merge, com a data-limite em `shared/privacyNotice.ts` e teste; depois recusa e o navegador recarrega.
+  - (e) "Última atualização: <mês do merge> de <ano do merge>". A versão do aviso passa à data do merge. A versão anterior (`2026-09-08`) continua aceita por **no máximo 30 dias** depois do merge; depois é recusada e o navegador recarrega. **Isso exige migration**, porque hoje as RPCs recusam qualquer versão diferente de `2026-09-08`: sem ela, todo lead seria recusado depois da troca. Peças:
+    - **Migration aditiva** (regra 8): tabela `site_private.privacy_notice_versions` (versão, aceita até) com `2026-09-08` e a versão nova; `create_site_quote_request` (corpo vigente de `20260922160000_preserve_kit_composition.sql`) e `create_site_contact_request` (corpo vigente de `20260910120000_preserve_variant_and_contact_preference.sql`) redefinidas para aceitar qualquer versão vigente na tabela, gravando no recibo a versão recebida. pgTAP: versão nova aceita; anterior aceita até a data-limite e recusada depois; versão desconhecida recusada. O release aplica a migration antes de promover o deploy, então o banco aceita as duas antes de o front mudar.
+    - **Código:** arquivo novo `shared/privacyNotice.ts` (não existe hoje) com a versão vigente, a anterior e a data-limite; passam a ler dele `api/_lib/contracts.ts:27`, `:320` e `:330`, `src/types.ts:169`, `src/lib/quoteRequest.ts:40` e `src/lib/contactRequest.ts:16`. Teste do contrato com as três situações acima.
+  - **Regra única do aviso:** toda mudança no texto de `PrivacyPage.tsx` sobe a versão do aviso e a data de "Última atualização" para o mês do merge, na mesma PR, com a migration das versões aceitas. Para não subir a versão a cada frase, as frases que não dependem de código novo saem **numa PR só do aviso**: (a)–(e) deste item e a frase do D7-2a. As frases que descrevem código novo (§5 do D18 e §6 do D9) entram na PR desse código e sobem a versão de novo. Nenhuma decisão fixa um mês: o mês é sempre o do merge.
   - Não escrevo: controlador, CNPJ, encarregado, base legal por finalidade e transferência internacional.
 - **Por quê:** o aviso omite "Minhas datas" e o Speed Insights, não nomeia os fornecedores e está com a data velha. Os textos só descrevem o que o código faz e o que a LGPD garante. O que é dado da empresa ou escolha jurídica não se inventa.
-- **Evidência:** `src/pages/PrivacyPage.tsx:12`, `:21`; `src/App.tsx:3`, `:106`; `src/lib/analytics.ts:124-139`; `src/lib/useOccasionFavorites.ts:8-12` (chaves por conta; nenhum `removeItem` delas no arquivo); `api/_lib/commercialTeamAlerts.ts:26-32` (webhook ou e-mail), `:334`, `:345`, `:353` (nome, e-mail, telefone, empresa); `api/_lib/contracts.ts:27`, `:320`, `:330`. PRs #304 e #313 mexem nos mesmos arquivos.
+- **Evidência:** `src/pages/PrivacyPage.tsx:12`, `:21`; `src/App.tsx:3`, `:106`; `src/lib/analytics.ts:124-139`; `src/lib/useOccasionFavorites.ts:8-12` (chaves por conta; nenhum `removeItem` delas no arquivo); `api/_lib/commercialTeamAlerts.ts:26-32` (webhook ou e-mail), `:334`, `:345`, `:353` (nome, e-mail, telefone, empresa); `api/_lib/contracts.ts:27`, `:320`, `:330`; `src/types.ts:169`; `src/lib/quoteRequest.ts:40`; `src/lib/contactRequest.ts:16`; `20260922160000_preserve_kit_composition.sql:43` e `20260910120000_preserve_variant_and_contact_preference.sql:97` (recusam versão diferente de `2026-09-08`); `shared/` sem `privacyNotice.ts` em `61811dc`. A #313 mexe nos mesmos arquivos.
 - **Reversível?** Sim.
 - **O que destrava:** PF-118 e D13-privacidade-texto (Minhas datas e Speed Insights), PF-30d (data), E-187 na parte dos operadores nomeados. E-186 e o resto de E-187 seguem bloqueados.
-- **O que falta do dono:** os seis itens da seção "Dados da empresa e jurídicos" (D8-1 a D8-6), respondidos ao agente ou pelo jurídico.
+- **O que falta do dono:** os seis itens da seção "Dados da empresa e jurídicos" (D8-1 a D8-6), respondidos ao agente ou pelo jurídico; e o merge da PR do aviso, que tem migration (regra 8, seção 6).
 
 ### D9 — Prazos de retenção que faltavam
 
-- **Veredito:** decidido.
+- **Veredito:** parcial (decisão técnica pronta; a execução apaga dado de produção e depende do OK explícito do dono, item por item, na seção 2a).
 - **Decisão final:**
   1. Pedidos e contatos marcados como spam: apagados 30 dias depois da marcação (gatilho que encurta `retention_until`; vale só para marcações novas).
   2. Contas inativas: excluídas depois de 24 meses sem atividade e sem pedido em retenção. **Atividade = o maior entre** último login, última renovação de sessão, última alteração de seleção salva, última alteração de "Minhas datas" e criação da conta. Operadores ficam de fora. A exclusão remove a conta sem "túmulo", para a pessoa poder voltar com o mesmo e-mail. **Cada lote grava uma linha sem dado pessoal na trilha administrativa** ("purge_inactive_customer_accounts: N contas"), no mesmo padrão do corte de fila.
@@ -307,11 +341,12 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
   4. Trilha de direitos do titular: apagada aos 24 meses, além do que já sai com a conta.
   5. Log de auditoria comercial: não é permanente; acompanha a retenção do pedido. Só a descrição é corrigida.
   - Prazos que já existem e ficam: pedidos e contatos 24 meses; seleção compartilhada 30 dias; seleção arquivada 90 dias; anexo sem vínculo 30 dias; auditoria administrativa 400 dias; eventos órfãos de webhook 180 dias.
-- **Por quê:** minimização com prazo justificado. Spam não é pedido real. 24 meses cobrem dois ciclos anuais de datas comemorativas e casam com a retenção dos pedidos. O último login sozinho apagaria quem continua usando a conta logado (a renovação de sessão não atualiza o login). Sem registro do lote, a exclusão automática não teria prestação de contas (art. 37). Efeito imediato nulo: a primeira exclusão por inatividade só pode acontecer em set/2028.
-- **Evidência:** `20260908230000_create_site_lead_storage.sql:27`, `:63`; `20260911190000_harden_retention_metadata.sql:42-68`; `20260916100000…sql:128`; `api/retention.ts:153-221`; `20260923120000…sql:347-348`; `20260922150000…sql:20`, `:73-74`; `20261122030000…sql:68`; `20261122060000…sql:186-191` (padrão de trilha). NÃO VERIFICADO: os nomes exatos das colunas de renovação em `auth.sessions` na versão hospedada; o pgTAP confere.
-- **Reversível?** A regra, sim. Cada conta excluída por inatividade não volta (por isso o prazo longo e a trilha).
+- **Por quê:** minimização com prazo justificado. Spam não é pedido real. 24 meses cobrem dois ciclos anuais de datas comemorativas e casam com a retenção dos pedidos. O último login sozinho apagaria quem continua usando a conta logado (a renovação de sessão não atualiza o login). Sem registro do lote, a exclusão automática não teria prestação de contas (art. 37). **Quando começa a apagar:** para contas, a primeira exclusão por inatividade só pode acontecer em set/2028. Para spam, não é nulo: o primeiro pedido marcado como spam depois do merge é apagado 30 dias depois da marcação. Como `spam` é estado terminal, sem reabertura, uma marcação errada vira perda definitiva nesse prazo.
+- **Evidência:** `20260908230000_create_site_lead_storage.sql:27`, `:63`; `20260911190000_harden_retention_metadata.sql:42-68`; `20260916100000…sql:128` (e o comentário logo depois da `:125`: `closed` e `spam` são terminais, sem reabertura); `api/retention.ts:153-221`; `20260923120000…sql:347-348`; `20260922150000…sql:20`, `:73-74`; `20261122030000…sql:68`; `20261122060000…sql:186-191` (padrão de trilha). NÃO VERIFICADO: os nomes exatos das colunas de renovação em `auth.sessions` na versão hospedada; o pgTAP confere.
+- **Reversível?** A regra, sim. O dado apagado não volta: conta excluída por inatividade, pedido de spam e trilha de direitos apagados são perda definitiva. Por isso a execução depende do OK do dono.
 - **O que destrava:** PF-32b, D13-banco-retencao-decisoes, os textos de retenção do MG1, a frase de prazos do aviso (D8 §6) e a mensagem de retenção do mockup M8.
-- **Implementação:** uma PR de retenção com MG1 e MG2, depois da #311; regra 8. pgTAP: spam encurta para 30 dias; conta inativa sem pedido sai; operador e conta com pedido ativo ficam; **conta com sessão renovada recentemente e login antigo fica**; trilha antiga sai. Depois do merge, a §6 do aviso ganha: "Pedidos de orçamento e mensagens de contato ficam guardados por 24 meses a partir do envio e depois são apagados automaticamente; pedidos marcados como spam, 30 dias após a marcação. Contas sem uso há 24 meses e sem pedido dentro desse prazo são excluídas com as seleções e datas salvas."
+- **O que falta do dono:** o OK de uma linha de D9-1, D9-2 e D9-4 (seção 2a). Os itens 3 e 5 não apagam nada novo e podem ir sem ele (o 5 é só a descrição). Sem OK de um item, ele sai da PR.
+- **Implementação:** uma PR de retenção com MG1 e MG2, depois da #311 e do OK do dono; regra 8. pgTAP: spam encurta para 30 dias; conta inativa sem pedido sai; operador e conta com pedido ativo ficam; **conta com sessão renovada recentemente e login antigo fica**; trilha antiga sai. Na mesma PR, a §6 do aviso ganha (só com as partes que o dono aprovar), subindo a versão do aviso pela regra única do D8: "Pedidos de orçamento e mensagens de contato ficam guardados por 24 meses a partir do envio e depois são apagados automaticamente; pedidos marcados como spam, 30 dias após a marcação. Contas sem uso há 24 meses e sem pedido dentro desse prazo são excluídas com as seleções e datas salvas."
 
 ### D10 — Registrar o apagamento a pedido do titular
 
@@ -337,7 +372,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### MG1 — Comentário de finalidade e retenção nas tabelas
 
 - **Veredito:** decidido.
-- **Decisão final:** migration aditiva só com `comment on table` nas 8 tabelas (`quote_requests`, `contact_requests`, `consent_receipts`, `customer_profiles`, `proposal_documents`, `quote_adjustment_requests`, `quote_request_events`, `shared_selections`), com os textos de finalidade e retenção da análise. Os prazos citados são os do código mais os do D9: o comentário de `customer_profiles` usa "24 meses sem uso", no critério de atividade do D9.
+- **Decisão final:** migration aditiva só com `comment on table` nas 8 tabelas (`quote_requests`, `contact_requests`, `consent_receipts`, `customer_profiles`, `proposal_documents`, `quote_adjustment_requests`, `quote_request_events`, `shared_selections`), com os textos de finalidade e retenção da análise. Os prazos citados são só os que estão em vigor quando a migration entra. Os do D9 entram no comentário apenas se o dono der o OK do D9 (seção 2a): aí o de `customer_profiles` usa "24 meses sem uso", no critério de atividade do D9.
 - **Por quê:** comentário não muda dado nem comportamento. Entra junto com o D9 para nenhum comentário prometer o que ainda não existe.
 - **Evidência:** só `customer_selections` tem comentário (`20260922130000…sql:26`); prazos em `20260908230000…sql:27`, `:63`, `20260911190000…sql:33-68`, `20260911170000…sql:11`, `:16`.
 - **Reversível?** Sim.
@@ -345,12 +380,13 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 ### MG2 — Limpar a trilha de leitura de dado pessoal
 
-- **Veredito:** decidido.
+- **Veredito:** parcial (decisão técnica pronta; apagar a trilha é apagar dado de produção e depende do OK do dono, seção 2a).
 - **Decisão final:** a função de limpeza da trilha de leituras (`purge_site_pii_read_audit_log`) passa a poder ser executada pela credencial do site, e o cron de retenção a chama com 400 dias e lotes de 1.000.
 - **Por quê:** a trilha cresce sem limite e guarda o identificador do titular. 400 dias é o padrão da função e o mesmo prazo da trilha de escrita.
 - **Evidência:** `20261122110000_add_pii_read_audit.sql:81-112`; `api/retention.ts:198-221`; `20260923120000…sql:604`; `20261122050000…sql:1042`.
 - **Reversível?** Sim.
 - **O que destrava:** PF-34a, D13-retencao-pii-audit e a frase "registros de acesso por 400 dias" no aviso.
+- **O que falta do dono:** o OK de uma linha do MG2 (seção 2a). A trilha foi criada pela migration `20261122110000` (22/11/2026), então nada passa de 400 dias antes de 27/12/2027.
 
 ### MG3 — Registrar a leitura do perfil pelo titular
 
@@ -372,7 +408,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 ### MG5 — Apagamento: resposta do operador no log e fila
 
-- **Veredito:** decidido.
+- **Veredito:** parcial (o corte da fila está decidido; trocar a cópia da resposta no log apaga dado de produção e depende do OK do dono, seção 2a).
 - **Decisão final:** na mesma redefinição do apagamento (junto com o D10):
   - a cópia da resposta do operador guardada no log comercial é trocada por "[apagado a pedido do titular]";
   - para a fila ficar limpa na hora, o apagamento chama o **corte de fila que já existe** (`cancel_ineligible_notification_backlog`) para cada contato e ajuste afetado, com o motivo "apagamento a pedido do titular". Assim herda as proteções contra esconder um envio incerto e grava a trilha. Não há UPDATE direto cancelando entregas "em processamento".
@@ -380,6 +416,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 - **Evidência:** `20261122070000_add_customer_message_events.sql:87-89`, `:160-165`, `:183-193`; `20261128160000…sql:43-70` (`notification_request_erased` cobre quote, contact e adjustment); `20261122060000…sql:124`, `:145-151`, `:171-173`.
 - **Reversível?** Sim.
 - **O que destrava:** NOVO-DB-02 e, com o D10, a lacuna do log comercial no apagamento.
+- **O que falta do dono:** o OK de uma linha do MG5 (seção 2a). Sem ele, a PR do D10 leva só o corte da fila.
 
 ### MG6 — Retirar consentimento na Área do Cliente
 
@@ -412,7 +449,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D16 — Catálogo só pela view do site
 
 - **Veredito:** parcial.
-- **Decisão final:** (a) Sai o recuo para a view legada `v_products_public` no catálogo, na ficha e no sitemap. **O motivo é simplificar e parar de tentar uma view com preço**, não desacoplar: a view do site ainda lê a legada por baixo. (b) O sitemap continua sem `lastmod` nos produtos até o canônico publicar `updated_at`. (c) Técnica de personalização: pedir ao dono do Promo Gifts a coluna aditiva `personalization_techniques`. (d) Múltiplo de compra: bloqueado, o dado não existe. (e) Cores repetidas: a deduplicação por nome+cor é feita **só no desenho dos chips**. `product.colors` fica inteiro, para itens salvos com qualquer variante continuarem resolvendo e para o comercial receber a variante certa; o chip usa a primeira variante do grupo.
+- **Decisão final:** (a) Sai o recuo para a view legada `v_products_public` no catálogo, na ficha e no sitemap. **O motivo é simplificar e parar de tentar uma view com preço**, não desacoplar: a view do site ainda lê a legada por baixo. (b) O sitemap continua sem `lastmod` nos produtos até o canônico publicar `updated_at`. (c) Técnica de personalização: pedir ao dono do Promo Gifts a coluna aditiva `personalization_techniques`. (d) Múltiplo de compra: bloqueado, o dado não existe. (e) Cores repetidas: a deduplicação por nome+cor é feita **só no desenho dos chips**. `product.colors` fica inteiro, para itens salvos com qualquer variante continuarem resolvendo e para o comercial receber a variante certa; o chip usa a primeira variante do grupo. Teste: item salvo com o `variantId` da 2ª variante de um grupo continua resolvendo, sem `variantUnavailable`.
   - **Antes da PR:** conferir o valor de `VITE_PRODUCT_CATALOG_RESOURCE` em Production (só o nome, depois do C5, ou pela view consultada no bundle). Se estiver como `v_products_public`, a PR troca a variável para `v_site_products_public` e registra isso no corpo.
   - **Revogação de anon na legada:** só depois de redefinir `v_site_products_public` para não ler `v_products_public` e de trocar a linha de base de `scripts/check-catalog-public-contract.mjs:378-381`. Revogar antes derrubaria o catálogo para todo visitante.
 - **Por quê:** a view legada expõe preço de venda e custo a qualquer visitante, e o site não usa preço. `created_at` não é data de modificação. Deduplicar no dado quebraria itens salvos e esconderia variantes reais.
@@ -434,7 +471,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 - **Veredito:** parcial.
 - **Decisão final:**
-  1. **Sinal de privacidade respeitado:** com Global Privacy Control ou "Do Not Track", o site não envia eventos do funil, page views nem medidas do Speed Insights. O evento local `promo:analytics` continua, porque fica no navegador. A §5 do aviso ganha: "Se o seu navegador enviar o sinal Global Privacy Control ou “Do Not Track”, não enviamos eventos de uso nem métricas de desempenho desta visita." Na mesma PR, a data do aviso vira "dezembro de 2026". O teste e2e confere que nenhum **envio de dado** (POST para `/_vercel/insights/*` e `/_vercel/speed-insights/*`) sai com o sinal; o download do script continua permitido.
+  1. **Sinal de privacidade respeitado:** com Global Privacy Control ou "Do Not Track", o site não envia eventos do funil, page views nem medidas do Speed Insights. O evento local `promo:analytics` continua, porque fica no navegador. A §5 do aviso ganha: "Se o seu navegador enviar o sinal Global Privacy Control ou “Do Not Track”, não enviamos eventos de uso nem métricas de desempenho desta visita." Na mesma PR, pela regra única do D8, sobem a versão do aviso e a data de "Última atualização" (o mês do merge), com a migration das versões aceitas (regra 8). O teste e2e confere que nenhum **envio de dado** (POST para `/_vercel/insights/*` e `/_vercel/speed-insights/*`) sai com o sinal; o download do script continua permitido.
   2. **Cinco indicadores**, só com eventos que já existem: (a) conclusão do briefing e (e) seleção → briefing, **por visitantes únicos de cada evento** (ex.: visitantes com `briefing_started` ÷ visitantes com `product_saved`); (b) falha de envio, por motivo; (c) busca sem resultado; (d) clareza (`feedback_answered`). Sem meta numérica agora. A linha de base são os primeiros 28 dias completos depois do deploy. Em vez de "alerta", **revisão manual mensal**, anotando em `docs/METRICAS_FUNIL.md` qualquer queda acima de 20% sobre a linha de base.
   3. O julgamento de quais produtos deveriam aparecer em cada busca é de uma pessoa do comercial.
   - O plano da Vercel já está registrado como time (Team/Pro), e os crons de 5 e 15 minutos confirmam: **a pergunta "Hobby ou Pro?" sai**. Fica NÃO VERIFICADO só se o Web Analytics (e os eventos customizados) está ligado no projeto.
@@ -457,7 +494,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D20 — Ensaio de rollback, piloto e login real
 
 - **Veredito:** parcial.
-- **Decisão final:** (1) Ensaio do rollback automático autorizado, pelo próprio `release.yml`, com um input novo `drill_rollback`. O passo de falha forçada fica **logo depois do smoke do alias da main e antes de qualquer passo posterior**, e o resumo da run escreve "DRILL DE ROLLBACK — falha intencional", para não ser tratado como incidente. Condições: janela de baixo uso (domingo, 04:00–05:00 de Brasília), sem migration pendente entre o deploy atual e o anterior, e resultado registrado em `docs/RUNBOOK_RELEASE.md`. Mexer no workflow é regra 8. (Não há tag de release para proteger: ver R1, item 7.) (2) Piloto com pedidos sintéticos em produção: recusado. (3) Login com e-mail real: roteiro pronto, executor humano.
+- **Decisão final:** (1) Ensaio do rollback automático autorizado, pelo próprio `release.yml`, com um input novo `drill_rollback`. O passo de falha forçada fica **logo depois do smoke do alias da main e antes de qualquer passo posterior**, e o resumo da run escreve "DRILL DE ROLLBACK — falha intencional", para não ser tratado como incidente. Condições: janela de baixo uso, **hipótese a confirmar antes do ensaio** (domingo, 04:00–05:00 de Brasília, sem medição: o Web Analytics está NÃO VERIFICADO no D18, e o tráfego real só é lido depois do C5), sem migration pendente entre o deploy atual e o anterior, e resultado registrado em `docs/RUNBOOK_RELEASE.md`. Mexer no workflow é regra 8. (Não há tag de release para proteger: ver R1, item 7.) (2) Piloto com pedidos sintéticos em produção: recusado. (3) Login com e-mail real: roteiro pronto, executor humano.
 - **Por quê:** o rollback só existe no caminho de falha e nunca foi exercitado. O piloto sujaria a base de leads, dispararia alertas e e-mails, e um bounce afeta a reputação do domínio.
 - **Evidência:** `.github/workflows/release.yml:6`, `:168`, `:221-238`, `:279-292`, `:294-321`; `e2e/smoke.spec.ts` (intercepta `/auth/v1/user`).
 - **Reversível?** Sim.
@@ -529,7 +566,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### MG9 — Back-office para pedidos de contato
 
 - **Veredito:** decidido.
-- **Decisão final:** funções do operador para contatos, no padrão dos orçamentos: listar (com filtro, busca, paginação e registro de leitura) e mudar status (transição validada, update condicionado ao status lido). O log comercial ganha a coluna `contact_request_id` (cascade), `quote_request_id` passa a aceitar nulo com regra "exatamente um dos dois", e a ação `contact_status_changed`. Na migration: **índice novo** `commercial_audit_log_contact_created_idx` em `(contact_request_id, created_at desc) where contact_request_id is not null`; `drop constraint if exists commercial_audit_log_action_check` (o nome que o Postgres gerou) antes de recriar a regra com os 4 valores. Modelo a seguir: a versão vigente de `update_site_quote_status` (`20261122060000…sql:590`).
+- **Decisão final:** funções do operador para contatos, no padrão dos orçamentos: listar (com filtro, busca, paginação e registro de leitura) e mudar status (transição validada, update condicionado ao status lido). O log comercial ganha a coluna `contact_request_id` (cascade), `quote_request_id` passa a aceitar nulo com regra "exatamente um dos dois", e a ação `contact_status_changed`. Na migration: **índice novo** `commercial_audit_log_contact_created_idx` em `(contact_request_id, created_at desc) where contact_request_id is not null`; `drop constraint if exists commercial_audit_log_action_check` (o nome que o Postgres gerou) antes de recriar a regra com os 4 valores; o pgTAP confere que o constraint antigo saiu (contagem em `pg_constraint`). Modelo a seguir: a versão vigente de `update_site_quote_status` (`20261122060000…sql:590`).
 - **Por quê:** o contato entra e dispara alerta, mas não pode ser tratado. Sem índice, cada contato apagado varreria o log inteiro.
 - **Evidência:** `20260916100000…sql:117-125`; `20261122030000…sql:63-71` (regra de ação sem nome), `:85-86` (único índice); `20261122060000…sql:590`; `20261122110000…sql:281`, `:323`.
 - **Reversível?** Sim.
@@ -548,13 +585,13 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 ### MG11 — Limite de envios por e-mail
 
-- **Veredito:** decidido.
-- **Decisão final:** além dos limites por IP (que ficam), um limite por e-mail: 10 orçamentos e 10 contatos por hora para o mesmo e-mail, de qualquer IP. A chave é um HMAC do e-mail; o e-mail em claro não é guardado. Mensagem: "Recebemos muitas solicitações deste e-mail na última hora. Aguarde um pouco antes de enviar outra." **Esses contadores são apagados 2 horas depois do último uso** (purga própria na mesma migration, sem mudar a regra geral de 30 dias). Log sem dado pessoal `lead_rate_limited {kind, layer}` para medir o caso de rede compartilhada antes de afrouxar qualquer limite.
+- **Veredito:** parcial (o limite está decidido; a purga curta de 2 h apaga dado de produção e depende do OK do dono, seção 2a).
+- **Decisão final:** além dos limites por IP (que ficam), um limite por e-mail: 10 orçamentos e 10 contatos por hora para o mesmo e-mail, de qualquer IP. A chave é um HMAC do e-mail; o e-mail em claro não é guardado. Mensagem: "Recebemos muitas solicitações deste e-mail na última hora. Aguarde um pouco antes de enviar outra." **Com o OK do dono, esses contadores são apagados 2 horas depois do último uso** (purga própria na mesma migration, sem mudar a regra geral de 30 dias), com pgTAP da purga de 2 h. Sem o OK, eles seguem a purga de 30 dias que já existe. Log sem dado pessoal `lead_rate_limited {kind, layer}` para medir o caso de rede compartilhada antes de afrouxar qualquer limite.
 - **Por quê:** no orçamento, protege a caixa de terceiros, porque cada pedido manda e-mail de confirmação ao endereço informado. No contato, que não manda nada ao endereço informado, protege o alerta comercial contra spam. A janela útil é de 1 hora; guardar o HMAC por 30 dias contrariaria a minimização.
 - **Evidência:** `20261001130320_preflight_lead_rate_limit.sql:60-73`; `20260911190000…sql:64` (purga genérica de 30 dias); `api/_lib/siteDatabase.ts:94-95`, `:166-200`; `api/_lib/leadHandler.ts:135`, `:140` (confirmação só no orçamento).
 - **Reversível?** Sim.
 - **O que destrava:** FE011.
-- **O que falta do dono:** só o merge (regra 8).
+- **O que falta do dono:** o merge (regra 8) e o OK de uma linha da purga de 2 h (seção 2a).
 
 ### C1 — Canal do alerta comercial
 
@@ -599,7 +636,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### C5 — Acesso de leitura à Vercel e ao Supabase isolado
 
 - **Veredito:** bloqueado por dado externo.
-- **Decisão final:** o token do conector Vercel funciona e vê a equipe `juca1`, mas a conta não tem acesso ao projeto (0 projetos listados; o projeto volta 404). Não é preciso token novo, só acesso da conta ao projeto. Supabase isolado: não há conector ligado a `xlzmclcjdncjfdrjxclt` (o conector "GESTÃO DE CLIENTES" aponta para outro projeto). O conector precisa entrar **pelo claude.ai** (Configurações → Conectores), porque a rede desta sessão bloqueia `mcp.supabase.com`, usado pelo plugin. Pela Vercel, começar com Viewer; NÃO VERIFICADO se Viewer lista nomes de env e logs. Só pedir Developer se não bastar, depois de testar com o acesso concedido. Até lá, os 64 itens seguem NÃO VERIFICADO.
+- **Decisão final:** o token do conector Vercel funciona e vê a equipe `juca1`, mas a conta não tem acesso ao projeto (0 projetos listados; o projeto volta 404). Não é preciso token novo, só acesso da conta ao projeto. Supabase isolado: não há conector ligado a `xlzmclcjdncjfdrjxclt` (o conector "GESTÃO DE CLIENTES" aponta para outro projeto). O caminho preferido é o conector **pelo claude.ai** (Configurações → Conectores), porque a rede desta sessão bloqueia `mcp.supabase.com`, usado pelo plugin. Alternativa: usar o plugin e liberar `mcp.supabase.com` na rede do ambiente; o agente propõe essa mudança e ela só vale com a aprovação do dono na tela de aprovação. Pela Vercel, começar com Viewer; NÃO VERIFICADO se Viewer lista nomes de env e logs. Só pedir Developer se não bastar, depois de testar com o acesso concedido. Até lá, os 64 itens seguem NÃO VERIFICADO.
 - **Por quê:** sem ler env e logs de produção não dá para confirmar C1, C2 e C3 nem "deploy confirmado". A correção do diagnóstico evita gerar e espalhar token novo sem necessidade.
 - **Evidência:** chamadas desta sessão e da revisão: `list_teams` → `juca1` (`team_QyN41X0q8hrqhW80AwokbFLv`); `get_project`/`filter_project_envs` em `prj_LVKX7uhs1VhTjDDznD7KinvjgHXU` → 404; IDs em `.github/workflows/release.yml:156-157`; o conector "GESTÃO DE CLIENTES" responde por `pgxfvjmuubtbowutlide`; o plugin falhou com `ERR_PROXY_TUNNEL` para `mcp.supabase.com`.
 - **Reversível?** Sim.
@@ -630,9 +667,9 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### D24 — Hashes no graphify
 
 - **Veredito:** decidido.
-- **Decisão final:** (1) Regerar `requirements-graphify.txt` com hashes: `uv pip compile requirements-graphify.in --universal --python-version 3.11 --generate-hashes -o requirements-graphify.txt` (o mesmo comando vai no comentário de `requirements-graphify.in:2`). O leitor do hook usa duas expressões portáveis (funcionam no sed do macOS): `sed -n -e 's/^graphifyy==\([0-9][0-9.]*\).*$/\1/p' -e 's/^graphifyy\[sql\]==\([0-9][0-9.]*\).*$/\1/p' requirements-graphify.txt | head -n 1`, que deve devolver `0.9.105`. (2) Docs fora do grafo (só código). (3) Sem varredura de `graphify-out` antes do upload. (4) PF-106 atendido pelo check obrigatório que instala do zero.
+- **Decisão final:** (1) Regerar `requirements-graphify.txt` com hashes: `uv pip compile requirements-graphify.in --universal --python-version 3.11 --generate-hashes -o requirements-graphify.txt` (o mesmo comando vai no comentário de `requirements-graphify.in:2`). O leitor do hook usa duas expressões portáveis (funcionam no sed do macOS): `sed -n -e 's/^graphifyy==\([0-9][0-9.]*\).*$/\1/p' -e 's/^graphifyy\[sql\]==\([0-9][0-9.]*\).*$/\1/p' requirements-graphify.txt | head -n 1`, que deve devolver `0.9.105`. **O `-o` sobrescreve o cabeçalho manual de `requirements-graphify.txt:1-16`**, que hoje explica por que os hashes não foram aplicados e lembra de atualizar `graphifyVersion` em `.graphify.project.json`. Depois de gerar, recolocar o cabeçalho atualizado: o comando usado, a data, que os hashes foram aplicados por esta decisão e o lembrete do `graphifyVersion`. (2) Docs fora do grafo (só código). (3) Sem varredura de `graphify-out` antes do upload. (4) PF-106 atendido pelo check obrigatório que instala do zero.
 - **Por quê:** com hashes, a instalação fica imune a troca de pacote no PyPI. **A proteção vale para o runner do check e para a máquina de quem roda o hook**; o segredo do banco não estava exposto ao graphify, que roda em outro job. Sem fixar o Python 3.11, o arquivo gerado numa máquina com 3.12 ou 3.13 poderia exigir versões que o CI (3.11) não instala.
-- **Evidência:** `requirements-graphify.txt:6-16`; `.claude/hooks/session-start.sh:73-80`; `.github/workflows/graphify.yml:38`; `.github/workflows/contexto.yml:120-163` (graphify no job `codigo`), `:148`, `:175`, `:236` (segredo do banco no job `banco`); `scripts/graphify.mjs:102`.
+- **Evidência:** `requirements-graphify.txt:1-16` (cabeçalho manual; `:4` lembra do `graphifyVersion`); `.claude/hooks/session-start.sh:73-80`; `.github/workflows/graphify.yml:38`; `.github/workflows/contexto.yml:120-163` (graphify no job `codigo`), `:148`, `:175`, `:236` (segredo do banco no job `banco`); `scripts/graphify.mjs:102`.
 - **Reversível?** Sim.
 - **O que destrava:** PF-106 = WF22/GR06/NOVO-GR-01; PF-107 e GR05/GR17/GR42 fecham como "não fazer".
 
@@ -711,8 +748,8 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 ### PR #309 — Endurecimento e velocidade da CI
 
-- **Veredito:** decidido (merge sob esta delegação).
-- **Decisão final:** mergear em squash. Sequência: (1) a #313 entra antes, **pela fila local do orquestrador** (não há fila de merge do GitHub; as duas estão em draft); (2) atualizar a #309 sobre a `main` e resolver a linha `check` do `package.json` com a versão curta da #313 e `npm run test` trocado por `npm run test:coverage`; (3) refazer o `merge-tree` e reler os checks **sobre a `main` atual** (`5b06e56` ou mais nova), citando esse SHA; (4) pôr no corpo da PR **a citação literal da delegação do dono**, com data e link, como justificativa da exceção à regra 8 (a PR toca `.env.example` e `release.yml`); (5) tirar do draft e tirar "[aguarda dono]" do título; (6) squash-merge e apagar a branch; (7) acompanhar o release desse merge e comentar na PR o resultado do smoke (linha "Smoke aprovado … ficha /produto/…"). Se o release falhar por causa da PR, revert em branch `fix:` na mesma sessão.
+- **Veredito:** decidido (merge pelo agente, pela exceção registrada no topo).
+- **Decisão final:** mergear em squash. Sequência: (1) a #313 entra antes, **pela fila local do orquestrador** (não há fila de merge do GitHub; as duas estão em draft); (2) atualizar a #309 sobre a `main` e resolver a linha `check` do `package.json` com a versão curta da #313 e `npm run test` trocado por `npm run test:coverage`; (3) refazer o `merge-tree` e reler os checks **sobre a `main` atual** (`61811dc` ou mais nova), citando esse SHA; (4) pôr no corpo da PR **a citação literal da delegação do dono** (a da seção "Fonte da delegação", com a data 01/12/2026 01:30 UTC e o link da sessão), como justificativa da exceção à regra 8 (a PR toca `.env.example`, `release.yml`, `quality.yml` e `workflows-lint.yml`), e o critério da tabela "Exceções"; (5) tirar do draft e tirar "[aguarda dono]" do título; (6) squash-merge e apagar a branch; (7) acompanhar o release desse merge e comentar na PR o resultado do smoke (linha "Smoke aprovado … ficha /produto/…"). Se o release falhar por causa da PR, revert em branch `fix:` na mesma sessão.
   - **Procedimento novo, registrado em `docs/RUNBOOK_RELEASE.md`:** se o release falhar só em "nenhuma ficha de produto listada", o primeiro diagnóstico é o catálogo canônico (`docs/RUNBOOK_BANCO_PRINCIPAL.md`), não o revert da #309. O release aplica as migrations antes do smoke, então um catálogo vazio deixa o banco à frente do código até o catálogo voltar.
 - **Por quê:** a mudança endurece e acelera a CI sem tocar segredo, permissão, nome de check obrigatório nem pin.
 - **Evidência:** `gh api pulls/309` (draft, mergeable); `git merge-tree --write-tree origin/main pr309` refeito pelo revisor em `5b06e56`: exit 0; a #313 reescreve a mesma linha `check`; `release.yml:79-107` (migrations) antes de `:221` (smoke do candidato).
@@ -724,7 +761,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 - **Veredito:** decidido.
 - **Decisão final:** PR de regra 8, depois da #309. (a) O cross-browser deixa de esperar o validate (os dois rodam em paralelo), **como experimento medido**: o R7 mede também o tempo de espera na fila de jobs; se o p50 de espera dos gates subir mais que o ganho de caminho crítico em 1 semana, o `needs: validate` volta. (b) Ficam 2 builds de propósito. (c) Sem atalho para PR só de docs (daria falso verde). (d) Sharding: só se o p95 do validate passar de 10 min; aí com um job agregador chamado exatamente `validate`. (e) `supabase start -x` excluindo studio, imgproxy, logflare, vector, edge-runtime, realtime e supavisor; **o serviço de e-mail local só entra no `-x` se o nome aceito pelo CLI 2.115.0 for confirmado**. `config.toml` não muda. A PR só mergeia depois de ver "Migrations and pgTAP" verde no próprio run, com o log mostrando os containers excluídos. (f) Sem troca para `supabase/setup-cli`. (g) `concurrency` em ci-health, dependency-review, secrets-rotation-reminder e stale-branches. (h) Retenção de artefatos 7 dias em PR e 30 na `main` (release segue com 90). (i) O graphify lê `ciArtifactRetentionDays` do `.graphify.project.json`. (j) Sem cache do grafo. (k) E-045 vai para o R7.
 - **Por quê:** com ~20 PRs na fila e `strict`, o tempo de parede por PR é o gargalo. Mas a conta já bateu no limite de jobs simultâneos (motivo da #140), e sem o `needs` o cross-browser roda mesmo quando o validate já reprovou; por isso o ganho é medido, não presumido. Um nome inválido no `-x` derrubaria um check obrigatório em todas as PRs.
-- **Evidência:** `quality.yml:145`, `:147-148`, `:191`; `database.yml:36`, `:38`, `:80`; `graphify.yml:80`; `site-supabase/supabase/config.toml:23`, `:27`; commit `15d0af6` ("chore: contexto agendado de 10 min para 1x/hora (#140)", 14/11/2026: "aliviar a fila de jobs simultâneos").
+- **Evidência:** `quality.yml:145`, `:147-148`, `:191`; `database.yml:36`, `:38`, `:80`; `graphify.yml:80`; `site-supabase/supabase/config.toml:23`, `:27`; PR #140 ("chore: contexto agendado de 10 min para 1x/hora", 14/11/2026: "aliviar a fila de jobs simultâneos").
 - **Reversível?** Sim.
 - **O que destrava:** fila de PRs mais rápida; terreno para o R7 e para o gatilho de sharding.
 
@@ -792,9 +829,9 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 ### R13 — Contexto: textos dizem "de hora em hora"
 
 - **Veredito:** decidido.
-- **Decisão final:** manter o cron horário (`'7 * * * *'`) e corrigir nome e textos. Novo nome: "Contexto para agentes de IA (a cada hora)". Texto publicado (`contexto.yml:386`, `scripts/supabase_snapshot/snapshot.py:1866` e os READMEs): **"a cada push em main que altere código, banco ou scripts, e de hora em hora (minuto 7)"**. Conferir se a #323 usa a mesma frase em `AGENTS.md` e `docs/agentes/contexto-agentes.md`, para os textos não divergirem.
-- **Por quê:** a #140 reduziu de 10 min para 1 vez por hora para aliviar a fila de jobs simultâneos da conta; push na `main` que toca código, banco ou scripts continua regenerando na hora. Push só de docs não regenera, por isso o texto diz "que altere código, banco ou scripts".
-- **Evidência:** `.github/workflows/contexto.yml:10`, `:11`, `:32-47` (push com filtro de caminhos), `:49`; commit `15d0af6` (#140, 14/11/2026), que trocou 10 min por 1x/hora.
+- **Decisão final:** manter o cron horário (`'7 * * * *'`) e corrigir nome e textos. Novo nome: "Contexto para agentes de IA (a cada hora)". Texto publicado (`contexto.yml:386`, `scripts/supabase_snapshot/snapshot.py:1866` e os READMEs): **"a cada push em main que altere código, banco, configuração, workflows, os scripts do contexto ou as regras manuais (`docs/contexto/regras/manual/`), e de hora em hora (minuto 7)"**. O comentário `gatilho:` do topo do `contexto.yml` (hoje "a cada 10 min") é corrigido junto. Conferir se a #323 usa a mesma frase em `AGENTS.md` e `docs/agentes/contexto-agentes.md`, para os textos não divergirem.
+- **Por quê:** a #140 reduziu de 10 min para 1 vez por hora para aliviar a fila de jobs simultâneos da conta. O push na `main` continua regenerando na hora quando toca `src/`, `api/`, `shared/`, `site-supabase/`, as três pastas de scripts do contexto (`scripts/ai-context/`, `scripts/regras_negocio/`, `scripts/supabase_snapshot/`), `docs/contexto/regras/manual/`, `.github/workflows/`, `.env.example`, `package.json`, `tsconfig*.json` ou `ai-context.config.json`. Push só em outras pastas de `docs/` ou em outros scripts não regenera; o texto lista as categorias para não prometer mais nem menos.
+- **Evidência (em `61811dc`):** `.github/workflows/contexto.yml:2` (comentário `gatilho:`), `:11` (nome), `:31-47` (push com filtro de caminhos), `:49` (`'7 * * * *'`); PR #140 (14/11/2026), que trocou 10 min por 1x/hora.
 - **Reversível?** Sim.
 - **O que destrava:** CRIT-4-6 (workflow), fechando junto com NOVO-DOC-01/CRIT-4-6 (docs) da #323.
 
@@ -802,7 +839,7 @@ D4 (idade do pedido no back-office), D7 (os três blocos que aparecem com as fla
 
 ## Objeções da revisão aceitas só em parte (com o motivo)
 
-Das 83 objeções, 80 foram aceitas como vieram. Nas 3 abaixo, uma parte foi recusada.
+Das 83 objeções, 80 foram aceitas como vieram. Nas 3 abaixo, uma parte foi recusada. Na 1ª versão deste registro, partes de 7 objeções aceitas por inteiro tinham ficado de fora; a revisão da PR #330 apontou e elas voltaram às decisões: D1-1 (anotar "adotada por delegação" no `docs/GUIA_DE_VOZ.md`), D3-1 (testes do `tests/site-operator.node.mjs`), D14-3 (teste da origem do `robots.txt` em `tests/api/site-page.test.ts`), D16-2 (teste do item salvo com a 2ª variante), MG9 (pgTAP do constraint antigo), MG11 (pgTAP da purga de 2 h, agora dependente do OK do dono) e C5 (alternativa pelo plugin com `mcp.supabase.com` liberado pelo dono).
 
 | Id | O que foi aceito | O que foi recusado e por quê |
 | --- | --- | --- |
