@@ -1948,7 +1948,9 @@ p { text-wrap: pretty; }
   .catalog-search input { min-height: 56px; }
   .catalog-search__submit { width: 100%; min-height: 48px; border-radius: 0 0 12px 12px; }
   .catalog-toolbar { align-items: flex-start; flex-direction: column; }
-  .sort-control { width: 100%; justify-content: space-between; }
+  /* E-161: a dica da ordenação desce para a linha de baixo em vez de empurrar a página para o lado. */
+  .sort-control { width: 100%; flex-wrap: wrap; justify-content: space-between; }
+  .sort-control__hint { max-width: none; flex-basis: 100%; }
   .sort-control select { flex: 1; }
   .pagination { gap: 8px; }
   .pagination button { font-size: 0; }
