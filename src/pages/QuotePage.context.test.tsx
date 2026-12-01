@@ -310,6 +310,30 @@ describe('envio que estoura o tempo (CA 079)', () => {
   });
 });
 
+describe('falha de envio comum oferece canal alternativo (E-159)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(new Error('Não conseguimos enviar agora. Tente novamente em instantes.'));
+  });
+  afterEach(() => cleanup());
+
+  it('mostra o link do WhatsApp no bloco de erro e lembra que a seleção segue salva', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('sua seleção continua salva aqui');
+    expect(screen.getByRole('link', { name: 'fale com a gente pelo WhatsApp' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\//));
+  });
+});
+
 describe('anexo pendente anunciado como impedimento (CA 077)', () => {
   const fillBasics = () => {
     fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
