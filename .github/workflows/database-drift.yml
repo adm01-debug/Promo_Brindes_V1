@@ -1,13 +1,18 @@
 # docs:
 #   gatilho: diário às 05:37 UTC e workflow_dispatch, só na main; SEM gatilho de PR (decisão R8: segredo fora de job de PR)
-#   prova: resumo do run com o Security Advisor (segurança e performance) do banco do site e o diff de grants/policies
-#     entre o banco montado só com as migrations da main e produção (branch contexto); artefato database-drift-<run>
-#   falha: Supabase local que não sobe ou snapshot local que não roda deixam o job 2 vermelho; Advisor sem resposta não reprova
-#   avisa: issue 'Banco do site: alerta do Security Advisor' (ERROR/WARN de segurança); issue 'Banco do site: produção
-#     diverge das migrations' só quando scripts/database-drift-allowlist.json estiver em modo abre-issue
+#   prova: resumo do run com o Security Advisor (segurança e performance) do banco do site e o diff de grants, policies
+#     (public, site_private, storage.objects, realtime.messages) e EXECUTE/security definer de funções entre o banco
+#     montado só com as migrations da main e produção (branch contexto); artefato database-drift-<run>
+#   falha: SUPABASE_ACCESS_TOKEN ausente no Environment automacao-main ou recusado (HTTP 401/403) deixa o job 1 vermelho;
+#     Supabase local que não sobe ou snapshot local que não roda deixam o job 2 vermelho
+#   avisa: issue 'Banco do site: alerta do Security Advisor' (ERROR/WARN de segurança), fechada quando o Advisor zerar;
+#     issue 'Banco do site: produção diverge das migrations' só com scripts/database-drift-allowlist.json em modo
+#     abre-issue e retrato de produção confiável, fechada quando a diferença sumir
 # nao-e-bug:
-#   - advisor-indisponivel: endpoint /advisors sem resposta ou sem SUPABASE_ACCESS_TOKEN vira 'Advisor indisponível' no resumo, sem issue
+#   - advisor-indisponivel: endpoint /advisors fora do ar (5xx, timeout) vira 'Advisor indisponível' no resumo, sem issue
 #   - so-relatorio: no primeiro mês (allowlist em modo so-relatorio) o diff só vai para o resumo e o artefato, nunca para issue
+#   - retrato-nao-confiavel: retrato de produção com mais de 6 h, sem idade ou sem a última migration da main no ledger
+#     (release pendente) mostra o diff marcado e não abre issue
 #   - diff-da-plataforma: Supabase local (CLI) e hospedado diferem em grants padrão da plataforma; essas linhas entram na allowlist
 name: Database drift (Advisor + grants/policies)
 
@@ -48,6 +53,8 @@ jobs:
         run: |
           out="$RUNNER_TEMP/advisor"
           mkdir -p "$out"
+          # Token ausente ou recusado não é "endpoint fora do ar": vira credencial=falhou e o job termina vermelho.
+          credencial=ok
           for kind in security performance; do
             status=indisponivel
             if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ]; then
@@ -56,15 +63,20 @@ jobs:
                 "https://api.supabase.com/v1/projects/${SITE_PROJECT_REF}/advisors/${kind}" 2>/dev/null)" || code=000
               if [ "$code" = 200 ] && jq -e '.lints | type == "array"' "$out/$kind.json" >/dev/null 2>&1; then
                 status=ok
+              elif [ "$code" = 401 ] || [ "$code" = 403 ]; then
+                credencial=falhou
+                echo "::error::SUPABASE_ACCESS_TOKEN recusado pelo Advisor ${kind} (HTTP ${code}): token expirado, revogado ou sem escopo."
               else
                 echo "::warning::Advisor ${kind} indisponível (HTTP ${code})."
               fi
             else
-              echo "::warning::SUPABASE_ACCESS_TOKEN ausente: Advisor ${kind} indisponível."
+              credencial=falhou
+              echo "::error::SUPABASE_ACCESS_TOKEN ausente no Environment automacao-main: Advisor ${kind} não consultado."
             fi
             [ "$status" = ok ] || echo '{"lints":[]}' > "$out/$kind.json"
             echo "${kind}=${status}" >> "$GITHUB_OUTPUT"
           done
+          echo "credencial=${credencial}" >> "$GITHUB_OUTPUT"
           alertas="$(jq '[.lints[] | select(.level == "ERROR" or .level == "WARN")] | length' "$out/security.json")"
           echo "alertas_seguranca=${alertas}" >> "$GITHUB_OUTPUT"
 
@@ -72,6 +84,7 @@ jobs:
         env:
           SECURITY: ${{ steps.advisor.outputs.security }}
           PERFORMANCE: ${{ steps.advisor.outputs.performance }}
+          CREDENCIAL: ${{ steps.advisor.outputs.credencial }}
         run: |
           out="$RUNNER_TEMP/advisor"
           tabela() {
@@ -86,6 +99,10 @@ jobs:
           {
             echo "## Security Advisor — banco do site (${SITE_PROJECT_REF})"
             echo ""
+            if [ "$CREDENCIAL" != ok ]; then
+              echo "> ⚠️ **SUPABASE_ACCESS_TOKEN ausente ou recusado** — o Advisor não foi consultado e este job termina vermelho."
+              echo ""
+            fi
             for kind in security performance; do
               if [ "$kind" = security ]; then status="$SECURITY"; titulo="Segurança"; else status="$PERFORMANCE"; titulo="Performance"; fi
               echo "### ${titulo}"
@@ -134,6 +151,33 @@ jobs:
               await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['maintenance'] });
             }
 
+      - name: Fechar a issue do Security Advisor quando zerar
+        if: steps.advisor.outputs.security == 'ok' && steps.advisor.outputs.alertas_seguranca == '0'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = 'Banco do site: alerta do Security Advisor';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100,
+            });
+            const existing = open.find((issue) => !issue.pull_request && issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `Security Advisor sem ERROR/WARN de segurança em ${new Date().toISOString()}. Fechando. ${run}`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, state: 'closed', state_reason: 'completed',
+              });
+            }
+
+      - name: Falhar quando o token faltar ou for recusado
+        if: steps.advisor.outputs.credencial != 'ok'
+        run: |
+          echo "::error::SUPABASE_ACCESS_TOKEN ausente ou recusado no Environment automacao-main: o vigia do Security Advisor está cego. Recadastre o segredo."
+          exit 1
+
   drift:
     name: Grants e policies — migrations da main x produção
     if: github.ref == 'refs/heads/main'
@@ -178,7 +222,7 @@ jobs:
         run: |
           mkdir -p "$DRIFT_DIR/producao"
           if git fetch --quiet --depth 1 origin contexto 2>/dev/null; then
-            for f in grants.md policies.md manifest.json; do
+            for f in grants.md policies.md functions.md migrations.md manifest.json; do
               git show "FETCH_HEAD:docs/contexto/supabase/$f" > "$DRIFT_DIR/producao/$f" 2>/dev/null \
                 || { rm -f "$DRIFT_DIR/producao/$f"; echo "::warning::docs/contexto/supabase/$f ausente na branch contexto"; }
             done
@@ -186,12 +230,13 @@ jobs:
             echo "::warning::branch contexto inacessível: comparação indisponível"
           fi
 
-      - name: Comparar (public e site_private)
+      - name: Comparar (public, site_private, storage.objects e realtime.messages)
         id: compare
         run: |
           node scripts/database-drift-diff.mjs \
             --local "$DRIFT_DIR/local" --producao "$DRIFT_DIR/producao" \
-            --allowlist scripts/database-drift-allowlist.json --out "$DRIFT_DIR"
+            --allowlist scripts/database-drift-allowlist.json --out "$DRIFT_DIR" \
+            --migrations site-supabase/supabase/migrations
           cat "$DRIFT_DIR/drift.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Guardar o diff e os retratos
@@ -204,6 +249,7 @@ jobs:
             artifacts/database-drift/drift.json
             artifacts/database-drift/local/grants.md
             artifacts/database-drift/local/policies.md
+            artifacts/database-drift/local/functions.md
             artifacts/database-drift/local/errors.md
             artifacts/database-drift/producao/
           if-no-files-found: warn
@@ -238,4 +284,25 @@ jobs:
               });
             } else {
               await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['maintenance'] });
+            }
+
+      - name: Fechar a issue de drift quando a diferença sumir
+        if: steps.compare.outputs.fechar_issue == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = 'Banco do site: produção diverge das migrations';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100,
+            });
+            const existing = open.find((issue) => !issue.pull_request && issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `Sem diferença fora da lista de aceitas em ${new Date().toISOString()} (retrato de produção confiável). Fechando. ${run}`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, state: 'closed', state_reason: 'completed',
+              });
             }
