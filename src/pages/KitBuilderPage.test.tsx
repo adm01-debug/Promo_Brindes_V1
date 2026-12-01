@@ -86,3 +86,21 @@ describe('aviso ao trocar a estrutura do kit (N-146)', () => {
     await waitFor(() => expect(document.querySelector('.kit-slots')!.textContent).not.toContain('Caneca Lume'));
   });
 });
+
+describe('quantidade de kits aceita digitação livre (E-065)', () => {
+  afterEach(() => cleanup());
+
+  it('digitar 150 não vira o mínimo no primeiro dígito e o limite só vale ao sair do campo', () => {
+    renderPage();
+    const input = screen.getByLabelText('Quantidade de kits') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '1' } });
+    expect(input.value).toBe('1');
+    fireEvent.change(input, { target: { value: '150' } });
+    fireEvent.blur(input);
+    expect(input.value).toBe('150');
+    fireEvent.change(input, { target: { value: '' } });
+    expect(input.value).toBe('');
+    fireEvent.blur(input);
+    expect(Number(input.value)).toBeGreaterThanOrEqual(1);
+  });
+});

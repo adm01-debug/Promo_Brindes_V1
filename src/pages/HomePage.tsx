@@ -312,7 +312,8 @@ export default function HomePage() {
             </div>
             <p>Você pensa em público, contexto e impacto. Nós aproximamos isso de produtos que fazem sentido.</p>
           </div>
-          <div className="category-grid">
+          <p className="sr-only" role="status">{categories.loading ? 'Carregando categorias…' : ''}</p>
+          <div className="category-grid" aria-busy={categories.loading || undefined}>
             {categories.error
               ? <CatalogError surface="categories" message={categories.error} onRetry={() => setCategoryRetryKey((key) => key + 1)} />
               : categories.loading

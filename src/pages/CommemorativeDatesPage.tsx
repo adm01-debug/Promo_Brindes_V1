@@ -1,6 +1,6 @@
 import { ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
@@ -17,6 +17,7 @@ import {
   occasionsForYear,
   planningDate,
   prioritizeUpcomingOccasions,
+  saoPauloToday,
   toDateKey,
   type DatedOccasion,
   type OccasionAudience,
@@ -30,6 +31,9 @@ type ShareState = 'idle' | 'copied' | 'shared' | 'error';
 
 const kindLabels: Record<OccasionKind, string> = { relacionamento: 'Relacionamento', cultura: 'Pessoas & cultura', impacto: 'Causas & impacto', sazonal: 'Sazonal' };
 const audienceLabels: Record<OccasionAudience, string> = { clientes: 'Clientes & parceiros', colaboradores: 'Colaboradores', eventos: 'Eventos & comunidades', comunidade: 'Causas & impacto' };
+// E-100: a grade esconde o cabeçalho abreviado dos dias da semana do leitor de tela;
+// o dia da semana, o dia do mês e o tipo (que na tela é só cor) vão no nome do evento.
+const weekdayNames = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 function occasionAudienceQuery(audiences: string[]): string {
   const context = occasionAudienceContext(audiences);
@@ -40,7 +44,7 @@ function occasionAudienceQuery(audiences: string[]): string {
 }
 
 function utcToday(now = new Date()) {
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  return saoPauloToday(now);
 }
 
 function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'long' }) {
@@ -99,7 +103,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
           return (
             <div className={`dates-calendar__day ${dateKey === todayKey ? 'is-today' : ''} ${events.length ? 'has-events' : ''}`} key={dateKey}>
               <span className="dates-calendar__number">{day}</span>
-              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
+              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} aria-label={`${occasion.name}, ${weekdayNames[index % 7]}, dia ${day}, ${kindLabels[occasion.kind]}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
             </div>
           );
         })}
@@ -127,14 +131,14 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
 }
 
 export default function CommemorativeDatesPage() {
+  const location = useLocation();
   const auth = useCustomerAuth();
   const now = new Date();
-  // Chave estável de granularidade diária: prioritizeUpcomingOccasions e
-  // nextOccasion truncam `now` para o dia internamente, então esta chave capta
-  // exatamente a precisão de que precisam, sem recalcular a cada render (now
-  // é um objeto novo sempre) nem ficar presa por até um ano (currentYear sozinho
-  // não refletiria a virada do dia).
-  const today = now.toDateString();
+  // Chave estável de granularidade diária no MESMO fuso que prioritizeUpcomingOccasions,
+  // nextOccasion e proximityLabel usam (dia de São Paulo, E-190). Com o dia do
+  // dispositivo a chave podia não virar junto e o hero mostrava uma data já
+  // passada como "próxima" com o rótulo "Data realizada neste ano".
+  const today = saoPauloToday(now).toISOString().slice(0, 10);
   const availableYears = supportedCampaignYears(now);
   const currentYear = availableYears[0];
   const [params, setParams] = useSearchParams();
@@ -154,7 +158,7 @@ export default function CommemorativeDatesPage() {
 
   const allOccasions = useMemo(() => occasionsForYear(year), [year]);
   const results = useMemo(() => filterOccasions(allOccasions, { month, audience, query }), [allOccasions, audience, month, query]);
-  // today (toDateString) é a chave estável derivada de `now` na granularidade
+  // today (dia de São Paulo) é a chave estável derivada de `now` na granularidade
   // que prioritizeUpcomingOccasions/nextOccasion realmente usam (dia). `now` é
   // um Date novo a cada render; incluí-lo aqui anularia a memoização por
   // completo, recalculando em toda renderização.
@@ -342,7 +346,7 @@ export default function CommemorativeDatesPage() {
 
       <section className="saved-dates section" aria-labelledby="saved-dates-title">
         <div className="container saved-dates__grid">
-          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to="/entrar">Entre para sincronizar.</Link></>}</p></div>
+          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to={`/entrar?next=${encodeURIComponent(`${location.pathname}${location.search}`)}`}>Entre para sincronizar.</Link></>}</p></div>
           <div className="saved-dates__content">
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
             {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><button type="button" aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)}><X size={15} /></button></div>}

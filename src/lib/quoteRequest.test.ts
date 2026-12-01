@@ -58,6 +58,14 @@ describe('solicitação de orçamento', () => {
     expect(decodeURIComponent(href)).toContain('prioridade: alternativa');
   });
 
+  it('E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD', () => {
+    const body = decodeURIComponent(buildEmailHref(buildQuotePayload(contact, items), 'comercial@promo.test'));
+    expect(body).toContain('Prazo desejado: 1 de dezembro de 2026');
+    expect(body).not.toContain('2026-12-01');
+    const invalido = decodeURIComponent(buildEmailHref(buildQuotePayload({ ...contact, deadline: '2026-02-31' }, items), 'comercial@promo.test'));
+    expect(invalido).toContain('Prazo desejado: 2026-02-31');
+  });
+
   it('não transmite um complemento opcional vazio ou manipulado', () => {
     const payload = buildQuotePayload(contact, items, undefined, undefined, undefined, undefined, { budgetRange: 'forjado' as never });
     expect(payload.briefing).toBeUndefined();
@@ -71,12 +79,12 @@ describe('solicitação de orçamento', () => {
 
   it('bloqueia endpoint sem HTTPS antes de transmitir dados pessoais', async () => {
     vi.stubEnv('VITE_QUOTE_REQUEST_ENDPOINT', 'http://inseguro.test/lead');
-    await expect(submitQuoteRequest(buildQuotePayload(contact, items))).rejects.toThrow('HTTPS');
+    await expect(submitQuoteRequest(buildQuotePayload(contact, items))).rejects.toThrow('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
   });
 
   it('bloqueia uma URL HTTPS incompleta', async () => {
     vi.stubEnv('VITE_QUOTE_REQUEST_ENDPOINT', 'https://');
-    await expect(submitQuoteRequest(buildQuotePayload(contact, items))).rejects.toThrow('URL HTTPS válida');
+    await expect(submitQuoteRequest(buildQuotePayload(contact, items))).rejects.toThrow('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
   });
 
   it('preserva o canal indisponível em vez de rebaixá-lo para não solicitado', async () => {
