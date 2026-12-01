@@ -83,4 +83,13 @@ describe('useNearViewport', () => {
     expect(hook.result.current[1]).toBe(true);
     expect(disconnect).toHaveBeenCalled();
   });
+
+  it('não agenda atualização quando o elemento desmonta', () => {
+    let renders = 0;
+    const hook = renderHook(() => { renders += 1; return useNearViewport<HTMLDivElement>(); });
+    act(() => { hook.result.current[0](document.createElement('div')); });
+    const before = renders;
+    act(() => { hook.result.current[0](null); });
+    expect(renders).toBe(before);
+  });
 });

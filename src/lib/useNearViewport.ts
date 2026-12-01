@@ -1,4 +1,4 @@
-import { type RefCallback, useEffect, useState } from 'react';
+import { type RefCallback, useCallback, useEffect, useState } from 'react';
 
 /**
  * Marca quando o elemento chega perto da área visível e para de observar.
@@ -21,5 +21,10 @@ export function useNearViewport<T extends Element>(rootMargin = '180px 0px'): [R
     return () => observer.disconnect();
   }, [node, rootMargin, visible]);
 
-  return [setNode, visible];
+  // Ignora o null do desmonte: o cleanup do efeito já desconecta o observador, e
+  // um setState durante o commit do desmonte adiantava efeitos da rota seguinte
+  // (o painel de seleção fechava na mesma tarefa e o WebKit rolava a página).
+  const ref = useCallback((element: T | null) => { if (element) setNode(element); }, []);
+
+  return [ref, visible];
 }
