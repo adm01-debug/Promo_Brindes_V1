@@ -97,7 +97,15 @@ export function CustomerAuthProvider({ children }: { children: ReactNode }) {
       ]);
       clearPersonalQuoteStorage();
       setIdentityEpoch((epoch) => epoch + 1);
-      if (siteSupabase) await siteSupabase.auth.signOut();
+      if (!siteSupabase) return;
+      // E-069: sem rede, o encerramento global falha e a sessão ficava ativa neste
+      // navegador. O plano B encerra ao menos a sessão local, que não depende de rede.
+      try {
+        const { error } = await siteSupabase.auth.signOut();
+        if (error) throw error;
+      } catch {
+        await siteSupabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+      }
     },
   }), [configured, loading, initializationFailed, user, identityEpoch]);
 

@@ -115,6 +115,15 @@ export default function QuotePage() {
   // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
   const [assetBusy, setAssetBusy] = useState(false);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
+
+  // E-086: rascunho de quantidade de item removido (ou da seleção limpa) não fica pendurado.
+  useEffect(() => {
+    setQuantityDrafts((drafts) => {
+      const keys = new Set(cart.items.map((item) => item.key));
+      const kept = Object.entries(drafts).filter(([key]) => keys.has(key));
+      return kept.length === Object.keys(drafts).length ? drafts : Object.fromEntries(kept);
+    });
+  }, [cart.items]);
   const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
   const [success, setSuccess] = useState<{ mode: 'endpoint' | 'email'; href?: string; requestId?: string; contactName?: string; itemCount?: number; confirmations?: { email: 'sent' | 'pending' | 'unavailable'; whatsapp: ConfirmationDeliveryStatus }; assets?: { status: 'attached' | 'pending'; count: number } } | null>(null);
   const [website, setWebsite] = useState('');

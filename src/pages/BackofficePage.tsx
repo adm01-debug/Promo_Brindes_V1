@@ -404,13 +404,17 @@ function BackofficeDetail({
   const [proposalValidUntil, setProposalValidUntil] = useState('');
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
 
+  // E-073: os rascunhos só zeram quando muda o pedido aberto, não a cada recarga do
+  // mesmo pedido (que acontecia depois de qualquer ação e apagava o que estava sendo digitado).
+  const detailId = detail?.id;
+  const detailProtocol = detail?.protocol;
   useEffect(() => {
-    if (!detail) return;
-    setProposalTitle(`Proposta ${detail.protocol}`);
+    if (!detailId) return;
+    setProposalTitle(`Proposta ${detailProtocol}`);
     setProposalPath('');
     setProposalValidUntil('');
     setReplyDrafts({});
-  }, [detail]);
+  }, [detailId, detailProtocol]);
 
   if (loading) return <p className="customer-data-note" role="status">Carregando o pedido…</p>;
 

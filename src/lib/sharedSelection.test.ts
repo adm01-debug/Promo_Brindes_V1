@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogProduct } from '../types';
-import { createPersistentSharedSelection, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, revokePersistentSharedSelection, sharedSelectionUrl } from './sharedSelection';
+import { createPersistentSharedSelection, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, revokePersistentSharedSelection, SHARED_SELECTION_TIMEOUT_MS, sharedSelectionUrl } from './sharedSelection';
 
 const item = {
   key: '11111111-1111-4111-8111-111111111111::variante-azul',
@@ -191,5 +191,21 @@ describe('sharedSelection', () => {
     await createPersistentSharedSelection([item]);
     expect(managedSharedSelectionTokens(Date.parse('2026-01-01T00:00:00.000Z'))).not.toContain(token);
     expect(managedSharedSelectionToken(token, Date.parse('2026-01-01T00:00:00.000Z'))).toBeNull();
+  });
+
+  it('desiste do link depois do prazo em vez de ficar preparando para sempre (E-070)', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', vi.fn((_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    })));
+    try {
+      const pending = fetchPersistentSharedSelection('11111111-1111-4111-8111-111111111111');
+      const assertion = expect(pending).rejects.toThrow('O link demorou além do esperado. Tente novamente.');
+      await vi.advanceTimersByTimeAsync(SHARED_SELECTION_TIMEOUT_MS + 10);
+      await assertion;
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 });

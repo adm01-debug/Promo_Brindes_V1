@@ -165,6 +165,8 @@ function QuoteContent() {
 
   async function downloadProposal(proposal: CustomerProposal) {
     if (!siteSupabase) return;
+    const proposalWindow = window.open('', '_blank');
+    if (proposalWindow) proposalWindow.opener = null;
     const operationContext = contextKey;
     const controller = new AbortController();
     proposalAbortRef.current?.abort();
@@ -176,17 +178,21 @@ function QuoteContent() {
     let rateLimited = false;
     try {
       const { data } = await siteSupabase.auth.getSession();
-      if (controller.signal.aborted || currentContextRef.current !== operationContext) return;
+      if (controller.signal.aborted || currentContextRef.current !== operationContext) { proposalWindow?.close(); return; }
       const response = await fetch('/api/customer-proposals', { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` }, body: JSON.stringify({ proposalId: proposal.id }) });
       const result = await response.json() as { url?: string; message?: string };
       if (!response.ok || !result.url) {
         rateLimited = response.status === 429;
         throw new Error(result.message);
       }
-      if (controller.signal.aborted || currentContextRef.current !== operationContext) return;
+      if (controller.signal.aborted || currentContextRef.current !== operationContext) { proposalWindow?.close(); return; }
       trackFunnelEvent('customer_proposal_opened', { version: proposal.version });
-      window.location.assign(result.url);
+      // E-087: a proposta abre em outra aba e a Área do Cliente continua aqui.
+      // A aba é reservada no clique (antes da espera) para não ser bloqueada como pop-up.
+      if (proposalWindow && !proposalWindow.closed) proposalWindow.location.href = result.url;
+      else window.location.assign(result.url);
     } catch {
+      proposalWindow?.close();
       if (!controller.signal.aborted && currentContextRef.current === operationContext) {
         setProposalError(rateLimited
           ? 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e abra a proposta de novo.'
