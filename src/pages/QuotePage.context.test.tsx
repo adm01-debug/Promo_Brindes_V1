@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
@@ -58,7 +58,7 @@ vi.mock('../lib/quoteSubmission', () => ({
 }));
 vi.mock('../lib/briefingAssets', () => ({ attachMyBriefingAssetsToQuote: vi.fn() }));
 vi.mock('../lib/http', () => ({
-  ClientRequestError: class extends Error {}, getOrCreateSubmissionAttempt: () => ({ submittedAt: new Date(0).toISOString(), id: 'a1b2c3' }), clearSubmissionAttempt: mocks.clearSubmissionAttempt,
+  ClientRequestError: class extends Error { constructor(message: string, readonly status?: number, readonly code?: string, readonly fields: Array<{ field: string; code: string; message: string }> = []) { super(message); } }, getOrCreateSubmissionAttempt: () => ({ submittedAt: new Date(0).toISOString(), id: 'a1b2c3' }), clearSubmissionAttempt: mocks.clearSubmissionAttempt,
 }));
 vi.mock('../lib/analytics', () => ({ trackFunnelEvent: mocks.track }));
 vi.mock('../lib/quoteDraft', () => ({
@@ -310,6 +310,28 @@ describe('envio que estoura o tempo (CA 079)', () => {
   });
 });
 
+describe('gravação do rascunho com atraso (E-085)', () => {
+  afterEach(() => { cleanup(); vi.useRealTimers(); });
+
+  it('dez teclas rápidas gravam o rascunho uma vez, depois da pausa', async () => {
+    const { saveQuoteDraft } = await import('../lib/quoteDraft');
+    const save = vi.mocked(saveQuoteDraft);
+    vi.useFakeTimers();
+    renderPage();
+    act(() => { vi.advanceTimersByTime(1_000); });
+    save.mockClear();
+    const name = screen.getByLabelText('Seu nome *');
+    for (const value of ['A', 'An', 'Ana', 'Ana ', 'Ana S', 'Ana So', 'Ana Sou', 'Ana Souz', 'Ana Souza', 'Ana Souza!']) {
+      fireEvent.change(name, { target: { value } });
+      act(() => { vi.advanceTimersByTime(50); });
+    }
+    expect(save).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenLastCalledWith(expect.objectContaining({ contact: expect.objectContaining({ name: 'Ana Souza!' }) }));
+  });
+});
+
 describe('falha de envio comum oferece canal alternativo (E-159)', () => {
   beforeEach(() => {
     mocks.resetCampaign();
@@ -375,5 +397,34 @@ describe('conta como beneficio opcional no formulario (PF-28)', () => {
     mocks.user = { id: 'u-1', email: 'ana@empresa.test' } as { id: string };
     renderPage();
     expect(screen.queryByText(/n.o exige conta/)).toBeNull();
+  });
+});
+
+describe('campo recusado pelo servidor (E-034)', () => {
+  beforeEach(async () => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    const { ClientRequestError } = await import('../lib/http');
+    mocks.submitQuoteRequest.mockRejectedValue(new ClientRequestError('Informe um telefone com DDD válido.', 422, 'validation_failed', [
+      { field: 'contact.phone', code: 'invalid_format', message: 'Informe um telefone com DDD válido.' },
+      { field: 'items[0].quantity', code: 'out_of_range', message: 'O campo items[0].quantity é inválido.' },
+    ]));
+  });
+  afterEach(() => cleanup());
+
+  it('marca o telefone recusado com aria-invalid, descreve o motivo e leva o foco até ele', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const phone = screen.getByLabelText('Telefone / WhatsApp *');
+    await waitFor(() => expect(phone).toHaveAttribute('aria-invalid', 'true'));
+    expect(screen.getAllByText('Informe um telefone com DDD válido.').length).toBeGreaterThan(0);
+    await waitFor(() => expect(phone).toHaveFocus());
   });
 });
