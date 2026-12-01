@@ -1,0 +1,11 @@
+{
+  "source": "information_schema.columns do Supabase canônico doufsxqlfjyuvxuezpln, lido em 01/12/2026 via MCP SUPABASE - GESTÃO DE PRODUTOS",
+  "view": "public.v_site_products_public",
+  "columns": [
+    "ai_description", "ai_summary", "ai_title", "allows_personalization", "brand", "capacity_ml", "category_id",
+    "color_swatches", "colors", "created_at", "description", "dimensions", "has_commercial_packaging", "has_gift_box",
+    "height_cm", "id", "images", "is_active", "is_bestseller", "is_featured", "is_kit", "is_new", "length_cm",
+    "main_category_id", "materials", "min_quantity", "name", "og_image_url", "primary_image_fallback_url",
+    "primary_image_url", "set_image_url", "short_description", "sku", "slug", "weight_g", "width_cm"
+  ]
+}
