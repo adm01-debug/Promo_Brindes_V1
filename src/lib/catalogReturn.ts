@@ -61,6 +61,6 @@ export function listReturnLabel(path: string): string {
   if (path.startsWith('/datas-comemorativas')) return 'Voltar às datas';
   if (path.startsWith('/montar-kit')) return 'Voltar ao kit';
   if (path.startsWith('/ideias/')) return 'Voltar à ideia';
-  if (path === '/') return 'Voltar ao início';
+  if (path === '/' || path.startsWith('/?')) return 'Voltar ao início';
   return 'Voltar ao catálogo';
 }

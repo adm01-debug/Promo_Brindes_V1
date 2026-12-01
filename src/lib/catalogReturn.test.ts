@@ -36,5 +36,7 @@ describe('retorno à lista de origem (N-001/N-002/N-006)', () => {
     expect(listReturnLabel('/catalogo')).toBe('Voltar ao catálogo');
     expect(listReturnLabel('/datas-comemorativas?data=natal')).toBe('Voltar às datas');
     expect(listReturnLabel('/montar-kit')).toBe('Voltar ao kit');
+    expect(listReturnLabel('/')).toBe('Voltar ao início');
+    expect(listReturnLabel('/?utm_source=google')).toBe('Voltar ao início');
   });
 });
