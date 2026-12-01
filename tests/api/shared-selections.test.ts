@@ -210,20 +210,21 @@ describe('links persistentes de seleção', () => {
   });
 
   it.each([
-    ['q booleano', { ...item, q: true }],
-    ['q texto', { ...item, q: '5' }],
-    ['q zero', { ...item, q: 0 }],
-    ['q acima do teto', { ...item, q: 1_000_000 }],
-    ['id que não é uuid', { ...item, id: 'abc' }],
-    ['id numérico', { ...item, id: 123 }],
-    ['variante numérica', { ...item, v: 7 }],
-    ['kit com kq texto', { ...kitItem, kq: '60' }],
-  ])('recusa %s com 422 sem coerção nem consulta ao banco (E-008)', async (_label, reference) => {
+    ['q booleano', [{ ...item, q: true }]],
+    ['q texto', [{ ...item, q: '5' }]],
+    ['q zero', [{ ...item, q: 0 }]],
+    ['q acima do teto', [{ ...item, q: 1_000_000 }]],
+    ['id que não é uuid', [{ ...item, id: 'abc' }]],
+    ['id numérico', [{ ...item, id: 123 }]],
+    ['variante numérica', [{ ...item, v: 7 }]],
+    // Kit com dois componentes válidos: só a checagem de tipo de `kq` pode recusar este envio.
+    ['kit com kq texto', [{ ...kitItem, kq: '60' }, secondKitItem]],
+  ])('recusa %s com 422 sem coerção nem consulta ao banco (E-008)', async (_label, items) => {
     configure();
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     const { result, response } = responseDouble();
-    await handler(request({ action: 'create', items: [reference] }), response);
+    await handler(request({ action: 'create', items }), response);
     expect(result.statusCode).toBe(422);
     expect(result.body).toMatchObject({ error: 'invalid_shared_selection' });
     expect(fetchMock).not.toHaveBeenCalled();
