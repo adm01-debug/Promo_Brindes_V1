@@ -98,4 +98,11 @@ describe('formulário de conversa', () => {
     expect(loadContactDraft().name).toBe('');
     expect(screen.getByRole('status')).toHaveTextContent('O rascunho foi apagado deste navegador.');
   });
+
+  it('lista cada canal uma única vez, com a opção vazia como instrução (E-152)', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    const labels = Array.from((screen.getByLabelText(/Como prefere conversar/) as HTMLSelectElement).options).map((option) => option.textContent);
+    expect(labels).toEqual(['Selecione um canal', 'Por e-mail', 'Por telefone', 'Por WhatsApp', 'Sem preferência']);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
 });
