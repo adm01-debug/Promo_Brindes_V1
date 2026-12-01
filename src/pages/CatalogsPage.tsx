@@ -1,5 +1,5 @@
 import { ArrowRight, BookOpen, Check, Copy, FileText, Search, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
-import { type CSSProperties, type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -12,6 +12,7 @@ import {
   type CatalogCollectionTheme,
 } from '../lib/catalogLibrary';
 import { useCatalog } from '../lib/hooks';
+import { useNearViewport } from '../lib/useNearViewport';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../../shared/catalogMeta';
 import { catalogSocialImage } from '../../shared/socialImages';
 import { replaceBrokenProductImage } from '../lib/images';
@@ -33,22 +34,9 @@ function coverStyle(collection: CatalogCollection) {
 }
 
 function CatalogCover({ collection, index }: { collection: CatalogCollection; index: number }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const cover = useCatalog(collection.coverQuery, 0, visible);
+  const [rootRef, visible] = useNearViewport<HTMLDivElement>();
+  const cover = useCatalog({ ...collection.coverQuery, preview: true }, 0, visible);
   const product = cover.data.products[0];
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || !('IntersectionObserver' in window)) { setVisible(true); return; }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      setVisible(true);
-      observer.disconnect();
-    }, { rootMargin: '180px 0px' });
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div ref={rootRef} className="catalog-cover" style={coverStyle(collection)} aria-hidden="true">

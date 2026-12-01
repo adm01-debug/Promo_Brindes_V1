@@ -13,13 +13,30 @@ function errorMessage(error: unknown): string {
   return 'Não foi possível concluir esta consulta.';
 }
 
+// E-126: últimos resultados por chave de consulta. Voltar da ficha para o
+// catálogo mostra a lista guardada na hora (a rolagem tem onde se restaurar)
+// e revalida em segundo plano. Limitado para não crescer com a navegação.
+const CATALOG_CACHE_LIMIT = 30;
+const catalogCache = new Map<string, CatalogResult>();
+
+function rememberCatalog(queryKey: string, data: CatalogResult) {
+  catalogCache.delete(queryKey);
+  catalogCache.set(queryKey, data);
+  if (catalogCache.size > CATALOG_CACHE_LIMIT) catalogCache.delete(catalogCache.keys().next().value as string);
+}
+
+/** Só para testes: esquece os resultados guardados. */
+export function clearCatalogCache() {
+  catalogCache.clear();
+}
+
 export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true): AsyncState<CatalogResult> & { stale: boolean } {
   const queryKey = JSON.stringify(query);
-  const [state, setState] = useState<AsyncState<CatalogResult> & { queryKey: string }>({
-    data: { products: [], total: 0, page: query.page ?? 1, pageSize: query.pageSize ?? 24 },
-    loading: true,
-    error: null,
-    queryKey,
+  const [state, setState] = useState<AsyncState<CatalogResult> & { queryKey: string }>(() => {
+    const cached = enabled ? catalogCache.get(queryKey) : undefined;
+    return cached
+      ? { data: cached, loading: false, error: null, queryKey }
+      : { data: { products: [], total: 0, page: query.page ?? 1, pageSize: query.pageSize ?? 24 }, loading: true, error: null, queryKey };
   });
 
   useEffect(() => {
@@ -33,11 +50,19 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
       return;
     }
     const controller = new AbortController();
-    setState((current) => ({ ...current, loading: true, error: null }));
+    const cached = catalogCache.get(queryKey);
+    setState((current) => (cached
+      ? { data: cached, loading: false, error: null, queryKey }
+      : { ...current, loading: true, error: null }));
     void fetchCatalog(query, controller.signal)
-      .then((data) => setState({ data, loading: false, error: null, queryKey }))
+      .then((data) => {
+        rememberCatalog(queryKey, data);
+        setState({ data, loading: false, error: null, queryKey });
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
+        // Revalidação de algo já exibido não troca a lista por erro.
+        if (cached) return;
         setState((current) => ({ ...current, loading: false, error: errorMessage(error), queryKey }));
       });
     return () => controller.abort();

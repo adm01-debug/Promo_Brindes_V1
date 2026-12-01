@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import IdeaLandingPage from './IdeaLandingPage';
+import { clearCatalogCache } from '../lib/hooks';
 import type { CatalogQuery } from '../lib/catalog';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn(), falhar: false }));
@@ -40,7 +41,8 @@ const contagensDe = (topic: string) => mocks.track.mock.calls
   .map(([, props]) => (props as { result_count: number }).result_count);
 
 describe('telemetria da landing de ideias', () => {
-  beforeEach(() => { mocks.track.mockReset(); mocks.falhar = false; });
+  // useCatalog guarda resultados entre montagens (E-126); cada teste parte do zero.
+  beforeEach(() => { mocks.track.mockReset(); mocks.falhar = false; clearCatalogCache(); });
   afterEach(cleanup);
 
   it('conta as referências que a própria página mostrou, não o total do catalogQuery', async () => {
