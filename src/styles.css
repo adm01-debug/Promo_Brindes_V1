@@ -445,7 +445,7 @@ p { text-wrap: pretty; }
 .menu-button { width: 46px; height: 46px; display: none; place-items: center; border: 1px solid var(--line); background: transparent; border-radius: 50%; }
 
 
-.mobile-nav { padding: 18px 24px 28px; background: var(--white); border-top: 1px solid var(--line); }
+.mobile-nav { max-height: calc(100vh - var(--header-height)); max-height: calc(100dvh - var(--header-height)); padding: 18px 24px 28px; overflow-y: auto; overscroll-behavior: contain; background: var(--white); border-top: 1px solid var(--line); }
 
 
 .mobile-nav nav { display: grid; }
