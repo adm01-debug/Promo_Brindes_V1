@@ -26,14 +26,42 @@
 -- O resto da função é a definição viva de 20261122070000:105-224, sem mudança.
 
 -- === 1. Tipo de evento 'data_erased' ============================================
-alter table site_private.quote_request_events
-  drop constraint if exists quote_request_events_event_type_check;
+-- O check é AMPLIADO a partir dos valores que ele já aceita, nunca recriado com
+-- lista fixa. O release aplica com `db push --include-all` (release.yml:106-107):
+-- se uma migration de versão maior que também recria este check (ex.: a de MG6/MG7,
+-- que acrescenta 'titular_action') for liberada antes desta, uma lista fixa aqui
+-- apagaria o valor dela em produção — e o CI, que aplica em ordem de versão, não
+-- veria. Valores atuais + conjunto base + 'data_erased', sem repetição, na ordem.
+do $$
+declare
+  v_current text[];
+  v_values text[];
+begin
+  select coalesce(array_agg(value.match[1] order by value.ordinality), '{}'::text[]) into v_current
+  from pg_catalog.pg_constraint constraint_row
+  cross join lateral regexp_matches(pg_catalog.pg_get_constraintdef(constraint_row.oid), '''([^'']+)''', 'g')
+    with ordinality as value(match, ordinality)
+  where constraint_row.conrelid = 'site_private.quote_request_events'::regclass
+    and constraint_row.conname = 'quote_request_events_event_type_check';
 
-alter table site_private.quote_request_events
-  add constraint quote_request_events_event_type_check
-  check (event_type in (
-    'received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased'
-  ));
+  select array_agg(candidate.event_type order by candidate.first_position) into v_values
+  from (
+    select item.event_type, min(item.position) as first_position
+    from unnest(
+      array['received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased']
+        || v_current
+    ) with ordinality as item(event_type, position)
+    group by item.event_type
+  ) candidate;
+
+  alter table site_private.quote_request_events
+    drop constraint if exists quote_request_events_event_type_check;
+  execute format(
+    'alter table site_private.quote_request_events add constraint quote_request_events_event_type_check check (event_type in (%s))',
+    (select string_agg(quote_literal(value), ', ' order by position) from unnest(v_values) with ordinality as v(value, position))
+  );
+end;
+$$;
 
 -- === 2. erase_customer_data =====================================================
 create or replace function public.erase_customer_data(p_email text, p_user_id uuid default null)

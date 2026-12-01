@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(61);
+select plan(63);
 
 select ok(not pg_catalog.has_function_privilege('anon', 'public.erase_customer_data(text, uuid)', 'execute'), 'anon não apaga dados de titular');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.erase_customer_data(text, uuid)', 'execute'), 'authenticated não apaga dados de titular (operação administrativa)');
@@ -535,6 +535,38 @@ select is(
    where request.client_request_id = 'erasure-mg5-quote'),
   current_setting('pgtap.mg5_adjustment_id'),
   'MG5: as demais chaves do detail sao preservadas'
+);
+
+-- D10, regra de nao duplicar: a 2a chamada acima nao alcanca nenhum pedido (o
+-- e-mail ja virou titular-...@erased.invalid), entao nao exercita o filtro. Aqui a
+-- chamada ALCANCA um pedido ja anonimizado (customer_user_id ainda preenchido):
+-- ele entra em v_quote_ids, mas nao em v_erased_ids, e nao ganha evento.
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values (
+  '00000000-0000-0000-0000-000000000000', 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',
+  'authenticated', 'authenticated', 'repetido-d10@example.test', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()
+);
+insert into site_private.quote_requests (
+  client_request_id, request_hash, source, contact_name, company, email, phone, client_submitted_at,
+  customer_user_id
+) values (
+  'erasure-d10-already-erased', repeat('5', 64), 'site-promo-brindes',
+  '[apagado a pedido do titular]', '[apagado a pedido do titular]', 'titular-d10d10d10d10d10d@erased.invalid',
+  '00000000000', now(), 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd'
+);
+create temporary table erasure_result_d10 as select public.erase_customer_data('repetido-d10@example.test') as result;
+select is(
+  (select (result ->> 'quotesAnonymized')::integer from erasure_result_d10), 0,
+  'D10: pedido ja anonimizado alcancado pela chamada nao e reanonimizado'
+);
+select is(
+  (select count(*) from site_private.quote_request_events event
+   join site_private.quote_requests request on request.id = event.quote_request_id
+   where request.client_request_id = 'erasure-d10-already-erased' and event.event_type = 'data_erased'),
+  0::bigint,
+  'D10: pedido ja anonimizado alcancado pela chamada nao ganha evento data_erased'
 );
 
 -- Todos os tipos validos de evento continuam aceitos (pega regressao quando outra
