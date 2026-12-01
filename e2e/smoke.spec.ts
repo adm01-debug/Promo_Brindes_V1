@@ -170,6 +170,23 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));
 });
 
+const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+// E-108: a regra de tamanho de alvo vem desligada por padrão no axe, e o
+// atributo de nome proibido só aparece como "indeterminado"; os dois contam aqui.
+async function expectNoA11yViolations(page: Page, label: string, include?: string) {
+  // Cor medida no meio de uma transição gera falso alarme de contraste.
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+    .map((animation) => animation.finished.catch(() => undefined))));
+  let builder = new AxeBuilder({ page }).withTags(A11Y_TAGS).options({ rules: { 'target-size': { enabled: true } } });
+  if (include) builder = builder.include(include);
+  const result = await builder.analyze();
+  expect(result.violations.map((item) => `${item.id}: ${item.nodes.map((node) => `${node.target.join(' ')} (${node.any[0]?.message || node.failureSummary || ''})`).join(' | ')}`), `Violações em ${label}`).toEqual([]);
+  const prohibited = result.incomplete.filter((item) => item.id === 'aria-prohibited-attr');
+  expect(prohibited.map((item) => item.nodes.map((node) => node.target.join(' ')).join(' | ')), `Nome proibido em ${label}`).toEqual([]);
+}
+
 test('rotas públicas essenciais não introduzem violações automáticas de acessibilidade', async ({ page }) => {
   const routes = [
     ['/', 'Sua campanha merece um brinde que ninguém esquece.'],
@@ -184,8 +201,7 @@ test('rotas públicas essenciais não introduzem violações automáticas de ace
   for (const [path, heading] of routes) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(result.violations, `Violações em ${path}`).toEqual([]);
+    await expectNoA11yViolations(page, path);
   }
 });
 
@@ -1448,14 +1464,56 @@ test('superfiltro móvel combina critérios, preserva a URL e devolve o foco', a
   await expect(trigger).toBeFocused();
 });
 
+test('sobreposições abertas e rotas secundárias passam na varredura de acessibilidade (E-109)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('chromium'), 'Axe é executado uma vez no Chromium; a matriz cobre os fluxos nos demais motores.');
+  const mobile = testInfo.project.name.includes('mobile');
+  await mockThreeProducts(page);
+  await page.goto('/catalogo');
+  await waitForRoute(page);
+
+  const search = page.locator('main').getByRole('combobox').first();
+  await search.fill('mo');
+  await expect(page.getByRole('listbox', { name: 'Sugestões de busca' }).first()).toBeVisible();
+  await expectNoA11yViolations(page, 'catálogo com sugestões de busca');
+  await search.press('Escape');
+
+  await page.getByRole('button', { name: 'Comparar Mochila Executiva Sustentável' }).click();
+  await page.getByRole('button', { name: 'Comparar Copo térmico' }).click();
+  await expect(page.getByRole('complementary', { name: /referências lado a lado/i })).toBeVisible();
+  await expectNoA11yViolations(page, 'catálogo com a comparação aberta');
+
+  await page.getByRole('button', { name: 'Adicionar Mochila Executiva Sustentável à seleção' }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await expectNoA11yViolations(page, 'seleção aberta');
+  await page.getByRole('button', { name: 'Fechar seleção' }).click();
+
+  if (mobile) {
+    await page.getByRole('button', { name: 'Afinar o radar' }).click();
+    await expect(page.getByRole('dialog', { name: 'Afine seu radar' })).toBeVisible();
+    await expectNoA11yViolations(page, 'painel de filtros aberto');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Abrir menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Navegação móvel' })).toBeVisible();
+    await expectNoA11yViolations(page, 'menu móvel aberto');
+    await page.keyboard.press('Escape');
+  }
+
+  // Rotas protegidas sem sessão redirecionam; a varredura espera o título da página final.
+  for (const path of ['/ideias/onboarding', '/selecoes/compartilhada', '/minha-conta', '/admin/orcamentos', '/definir-senha', '/auth/confirm', '/rota-que-nao-existe']) {
+    await page.goto(path);
+    await waitForRoute(page);
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expectNoA11yViolations(page, `${path} → ${new URL(page.url()).pathname}`);
+  }
+});
+
 test('templates principais não apresentam violações automáticas WCAG A/AA', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('chromium'), 'Axe é executado uma vez no Chromium; a matriz cobre os fluxos nos demais motores.');
   for (const path of ['/', '/catalogo', '/catalogos', '/datas-comemorativas', `/produto/${product.slug}`, '/sobre', '/contato', '/privacidade', '/orcamento', '/entrar']) {
     await page.goto(path);
     await expect(page.locator('main')).toBeVisible();
     await waitForRoute(page);
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(result.violations, `Violações em ${path}`).toEqual([]);
+    await expectNoA11yViolations(page, path);
   }
 });
 
