@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { ClearSelectionConfirm } from './ClearSelectionConfirm';
+import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
@@ -20,6 +21,7 @@ export function QuoteDrawer() {
   const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
+  const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
 
   // E-086: rascunho de quantidade de item removido (ou da seleção limpa) não fica pendurado.
   useEffect(() => {
@@ -158,10 +160,17 @@ export function QuoteDrawer() {
   function commitQuantityDraft(item: typeof cart.items[number]) {
     const draft = quantityDrafts[item.key];
     if (draft === undefined) return;
-    const minimum = item.kitGroupId && item.unitsPerKit
-      ? Math.ceil(item.minQuantity / item.unitsPerKit)
+    const isKit = Boolean(item.kitGroupId && item.unitsPerKit);
+    const minimum = isKit
+      ? Math.ceil(item.minQuantity / (item.unitsPerKit || 1))
       : item.minQuantity;
-    updateItemQuantity(item, draft ? Number(draft) : minimum);
+    const requested = draft ? Number(draft) : minimum;
+    const notice = minimumQuantityNotice(requested, minimum, isKit ? 'kits' : 'un.');
+    setQuantityNotices((notices) => {
+      const { [item.key]: _notice, ...remaining } = notices;
+      return notice ? { ...remaining, [item.key]: notice } : remaining;
+    });
+    updateItemQuantity(item, requested);
   }
 
   if (!cart.drawerOpen) return null;
@@ -255,6 +264,8 @@ export function QuoteDrawer() {
                       <button type="button" onClick={() => updateItemQuantity(item, (item.kitQuantity || item.quantity) + 1)} aria-label={item.kitGroupId ? 'Aumentar quantidade de kits' : 'Aumentar quantidade'}><Plus size={15} /></button>
                     </div>
                     {item.kitGroupId && item.kitQuantity && item.unitsPerKit && <small>{item.kitQuantity.toLocaleString('pt-BR')} kits × {item.unitsPerKit} = {item.quantity.toLocaleString('pt-BR')} un.</small>}
+                    {!item.kitGroupId && item.minQuantity > 1 && <small>Mín. {item.minQuantity.toLocaleString('pt-BR')} un.</small>}
+                    {quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}
                   </div>
                   <button className="drawer-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}>
                     <Trash2 size={17} />
