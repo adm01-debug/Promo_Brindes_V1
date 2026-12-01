@@ -54,4 +54,20 @@ describe('devolução de foco (N-040)', () => {
     expect(document.activeElement).toBe(main);
     main.remove();
   });
+
+  it('não rola a página ao devolver o foco, nem no gatilho nem no conteúdo', () => {
+    const main = document.createElement('main');
+    main.id = 'conteudo';
+    main.tabIndex = -1;
+    const trigger = document.createElement('button');
+    document.body.append(main, trigger);
+    const triggerFocus = vi.spyOn(trigger, 'focus');
+    const mainFocus = vi.spyOn(main, 'focus');
+    restoreFocus(trigger);
+    expect(triggerFocus).toHaveBeenCalledWith({ preventScroll: true });
+    trigger.remove();
+    restoreFocus(trigger);
+    expect(mainFocus).toHaveBeenCalledWith({ preventScroll: true });
+    main.remove();
+  });
 });

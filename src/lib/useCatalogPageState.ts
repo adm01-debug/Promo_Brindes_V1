@@ -273,7 +273,8 @@ export function useCatalogPageState() {
     Object.entries(values).forEach(([key, value]) => value ? next.set(key, value) : next.delete(key));
     if (!('pagina' in values)) next.delete('pagina');
     setParams(next);
-    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    // E-098: respeita a preferência do sistema por menos movimento.
+    if (scroll) window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function submitSearch(value: string, suggestion = false) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion });
