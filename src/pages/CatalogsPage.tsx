@@ -17,6 +17,8 @@ import { catalogSocialImage } from '../../shared/socialImages';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveCatalogEditorialId } from '../../shared/catalogEditorial';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -119,6 +121,10 @@ export default function CatalogsPage() {
   const theme = validTheme(params.get('tema'));
   const sharedCollectionId = resolveCatalogEditorialId(params.get('colecao'));
   const sharedCollection = catalogCollections.find((collection) => collection.id === sharedCollectionId);
+  // E-133: mesma trilha estruturada que o shell do servidor publica para a coleção.
+  const sharedCollectionJsonLd = useMemo(() => sharedCollection
+    ? jsonLdGraph(breadcrumbJsonLd(publicSiteOrigin(), catalogCollectionBreadcrumbs(sharedCollection.id, sharedCollection.title)))
+    : undefined, [sharedCollection]);
   const [searchInput, setSearchInput] = useState(query);
   const [shareStates, setShareStates] = useState<Record<string, Exclude<ShareState, 'idle'>>>({});
   const [shareStatus, setShareStatus] = useState('');
@@ -197,6 +203,7 @@ export default function CatalogsPage() {
         description={sharedCollection?.description || CATALOGS_INDEX_DESCRIPTION}
         path={sharedCollection ? `/catalogos?colecao=${encodeURIComponent(sharedCollection.id)}` : '/catalogos'}
         image={sharedCollection ? catalogSocialImage(sharedCollection.id) : undefined}
+        jsonLd={sharedCollectionJsonLd}
       />
 
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogos" }]} /></div>

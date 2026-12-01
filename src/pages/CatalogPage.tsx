@@ -6,6 +6,7 @@ import { ContextualFaq } from '../components/ContextualFaq';
 import { ProductCard } from '../components/ProductCard';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
+import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
@@ -25,7 +26,7 @@ export default function CatalogPage() {
 
   return (
     <>
-      <Seo title="Radar de brindes corporativos" description="Descubra produtos, kits e ideias com potencial para sua próxima campanha e monte um briefing visual." path="/catalogo" />
+      <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
       <header className="catalog-hero"><div className="container">
         <span className="section-kicker">Busca visual · curadoria humana</span>
         <h1>Sua seleção começa aqui.</h1>

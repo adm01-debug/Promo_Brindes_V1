@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { useCustomerAuth } from '../context/customerAuth';
 import { trackFunnelEvent } from '../lib/analytics';
 import { occasionAudienceContext, occasionCatalogUrl } from '../lib/campaignBrief';
@@ -286,9 +287,10 @@ export default function CommemorativeDatesPage() {
   return (
     <>
       <Seo
-        title={selected ? `${selected.name} ${year}` : 'Datas comemorativas para campanhas'}
-        description={selected?.description || 'Planeje campanhas de brindes por data, público e objetivo. Explore ideias, salve ocasiões e comece seu briefing com antecedência.'}
-        path={selected ? `/datas-comemorativas?ano=${year}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
+        title={selected ? `${selected.name} ${year}` : publicPageMeta.datas.title}
+        description={selected?.description || publicPageMeta.datas.description}
+        // E-138: o canonical da data consolida no ano corrente, o único publicado no sitemap.
+        path={selected ? `/datas-comemorativas?ano=${currentYear}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
         image={selected ? occasionSocialImage(selected.id) : undefined}
         jsonLd={jsonLd}
       />
