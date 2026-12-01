@@ -7,8 +7,11 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   EXPECTED_CATALOG_COLUMNS,
+  EXPECTED_CATEGORY_COLUMNS,
+  checkCatalogCategoriesContract,
   checkCatalogPublicContract,
   validateCatalogPublicContract,
+  validateCategoriesContract,
 } from '../scripts/check-catalog-public-contract.mjs';
 
 function validRow(overrides = {}) {
@@ -495,6 +498,7 @@ globalThis.fetch = async (input) => {
   if (url.origin !== 'https://doufsxqlfjyuvxuezpln.supabase.co') throw new Error('origem inesperada: ' + url.origin);
   if (${JSON.stringify(mode)} === 'offline') throw new TypeError('fetch failed', { cause: Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }) });
   const select = url.searchParams.get('select');
+  if (url.pathname === '/rest/v1/categories') return json([{ id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc', name: 'Agro', parent_id: null }], 1);
   if (select === 'id') return json([{ id: row.id }], 1);
   if (select.startsWith('id,')) return new Response('{"code":"42703"}', { status: 400 });
   if (${JSON.stringify(mode)} === 'leak' && !url.searchParams.has('id')) return json([{ ...row, sale_price: 10 }], 1);
@@ -518,7 +522,7 @@ test('CLI: contrato íntegro sai com código 0, resultado e avisos em stdout', (
   for (const scriptPath of [SCRIPT, 'symlink']) {
     const result = runCli(t, { mode: 'ok', scriptPath });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout, 'Contrato público aprovado: 36 colunas, 1 produtos inspecionados, nenhuma coluna proibida.\nAvisos de qualidade da origem: 1 swatch(es) sem nome e 0 nome(s) duplicado(s).\n');
+    assert.equal(result.stdout, 'Contrato público aprovado: 36 colunas, 1 produtos inspecionados, nenhuma coluna proibida.\nAvisos de qualidade da origem: 1 swatch(es) sem nome e 0 nome(s) duplicado(s).\nContrato de categories aprovado: 1 categorias ativas (1 raízes), colunas id, name, parent_id.\n');
     assert.equal(result.stderr, '');
   }
 });
@@ -538,4 +542,53 @@ test('CLI: vazamento, origem fora do ar e configuração ausente saem com códig
     assert.equal(unconfigured.status, 1, 'por symlink a sonda também tem de rodar, não sair com 0 em silêncio');
     assert.equal(unconfigured.stderr, 'VITE_SUPABASE_URL ausente.\n');
   }
+});
+
+const ROOT_CATEGORY = { id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc', name: 'Agro', parent_id: null };
+const CHILD_CATEGORY = { id: '1042c55e-89d4-4e7d-9547-72c852508af0', name: 'Kit Churrasco', parent_id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc' };
+
+test('categories: aceita somente as colunas que o site lê e exige ao menos uma raiz', () => {
+  assert.deepEqual(EXPECTED_CATEGORY_COLUMNS, ['id', 'name', 'parent_id']);
+  assert.deepEqual(validateCategoriesContract([ROOT_CATEGORY, CHILD_CATEGORY]), { inspectedCategories: 2, rootCategories: 1 });
+  assert.throws(() => validateCategoriesContract([]), /não devolveu categoria ativa/);
+  assert.throws(() => validateCategoriesContract([CHILD_CATEGORY]), /não tem categoria raiz/);
+  assert.throws(() => validateCategoriesContract([{ ...ROOT_CATEGORY, slug: 'agro' }]), /Drift no contrato de categories/);
+  assert.throws(() => validateCategoriesContract([{ id: ROOT_CATEGORY.id, name: 'Agro' }]), /Drift no contrato de categories/);
+  assert.throws(() => validateCategoriesContract([{ ...ROOT_CATEGORY, name: '  ' }]), /sem nome/);
+  assert.throws(() => validateCategoriesContract([{ ...ROOT_CATEGORY, parent_id: 7 }]), /parent_id/);
+});
+
+test('categories: repete a consulta do site no canônico com chave pública e contagem exata', async (t) => {
+  canonicalEnv(t);
+  const requests = [];
+  const result = await checkCatalogCategoriesContract(async (url, init) => {
+    requests.push(url);
+    assert.equal(url.origin, 'https://doufsxqlfjyuvxuezpln.supabase.co');
+    assert.equal(url.pathname, '/rest/v1/categories');
+    assert.equal(url.searchParams.get('select'), 'id,name,parent_id');
+    assert.equal(url.searchParams.get('is_active'), 'eq.true');
+    assert.equal(url.searchParams.get('order'), 'name.asc');
+    assert.equal(url.searchParams.get('limit'), '1000');
+    assert.equal(init.headers.apikey, 'sb_publishable_fixture');
+    assert.equal(init.headers.Prefer, 'count=exact');
+    return catalogResponse([ROOT_CATEGORY, CHILD_CATEGORY]);
+  }, NO_DELAY);
+  assert.deepEqual(result, { inspectedCategories: 2, rootCategories: 1 });
+  assert.equal(requests.length, 1);
+});
+
+test('categories: reprova recusa do PostgREST, lista truncada e mais categorias que o site lê', async (t) => {
+  canonicalEnv(t);
+  await assert.rejects(
+    () => checkCatalogCategoriesContract(async () => new Response('{"message":"column categories.parent_id does not exist"}', { status: 400 }), NO_DELAY),
+    /categories respondeu HTTP 400/,
+  );
+  await assert.rejects(
+    () => checkCatalogCategoriesContract(async () => catalogResponse([ROOT_CATEGORY], 2), NO_DELAY),
+    /devolveu 1 de 2 categorias/,
+  );
+  await assert.rejects(
+    () => checkCatalogCategoriesContract(async () => catalogResponse([ROOT_CATEGORY], 1001), NO_DELAY),
+    /site lê no máximo 1000/,
+  );
 });

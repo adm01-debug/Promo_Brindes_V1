@@ -33,6 +33,9 @@ export function SearchAutocomplete({
   const [activeIndex, setActiveIndex] = useState(-1);
   const suggestions = useMemo(() => buildSearchSuggestions(value, categories), [categories, value]);
   const visible = open && suggestions.length > 0;
+  const statusMessage = visible
+    ? `${suggestions.length} ${suggestions.length === 1 ? 'sugestão disponível' : 'sugestões disponíveis'}. Use as setas para escolher.`
+    : '';
 
   useEffect(() => setActiveIndex(-1), [value]);
 
@@ -128,6 +131,7 @@ export function SearchAutocomplete({
             key={suggestion.id}
             type="button"
             role="option"
+            tabIndex={-1}
             aria-selected={activeIndex === index}
             className={activeIndex === index ? 'is-active' : ''}
             onMouseDown={(event) => event.preventDefault()}
@@ -139,6 +143,7 @@ export function SearchAutocomplete({
           </button>
         ))}
       </div>
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{statusMessage}</span>
     </form>
   );
 }

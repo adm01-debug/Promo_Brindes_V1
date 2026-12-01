@@ -73,7 +73,7 @@ function optionalDate(value: unknown): string | undefined {
   return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? undefined : value;
 }
 
-function localizedDate(value: string): string {
+export function localizedDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'long' }).format(new Date(`${value}T12:00:00.000Z`));
 }
 
