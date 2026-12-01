@@ -661,7 +661,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .compare-tray table { width: 100%; min-width: 620px; border-collapse: collapse; color: #eef2ee; font-size: 0.68rem; }
 .compare-tray caption { margin-bottom: 7px; color: #c8cec9; text-align: left; }
 .compare-tray th, .compare-tray td { padding: 7px 10px; border-top: 1px solid #3e4540; text-align: left; vertical-align: top; }
-.compare-tray td.is-different { background: rgb(217 255 63 / 13%); }
+/* O texto "(difere)" só para leitor de tela (E-095) fica preso à célula; sem isso ele escapava da rolagem da tabela e alargava a página no celular. */
+.compare-tray td.is-different { position: relative; background: rgb(217 255 63 / 13%); }
 .compare-tray__notice { margin: 0 0 12px; padding: 9px 11px; border-left: 3px solid var(--acid); color: #eef2ee; background: #292d2a; font-size: .68rem; line-height: 1.45; }
 .compare-tray th { width: 150px; color: #8df6b8; font-weight: 750; }
 .compare-tray thead th { width: auto; color: #fff; background: #292d2a; }
@@ -1426,7 +1427,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .quote-item__decision { margin-bottom: 0; }
 .quote-availability-alert { display: grid; gap: 4px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #d68462; border-left-width: 5px; border-radius: 10px; color: #6e2d14; background: #fff4ee; font-size: .78rem; line-height: 1.5; }
-.quote-availability-alert:focus { outline: 3px solid var(--purple); outline-offset: 3px; }
+.quote-availability-alert:focus { outline: 3px solid var(--blue); outline-offset: 3px; }
 .quote-item__unavailable { display: block; margin-top: 8px; color: #973b16; font-size: .7rem; font-weight: 800; line-height: 1.35; }
 
 .customer-item-priority { display: inline-flex; margin-top: 7px; padding: 3px 7px; color: #17613a; background: #dcf6e6; border-radius: 999px; font-size: .6rem; font-weight: 760; }

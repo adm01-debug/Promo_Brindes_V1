@@ -59,6 +59,8 @@ export interface CronHeartbeatStatus {
   isLate: boolean;
 }
 
+const HEARTBEAT_STATUSES = new Set<CronHeartbeatStatus['status']>(['ok', 'late', 'failing', 'never_ran']);
+
 /** Le public.check_cron_heartbeats() e normaliza o snake_case do PostgREST. */
 export async function readCronHeartbeats(signal?: AbortSignal): Promise<CronHeartbeatStatus[]> {
   const config = getSiteDatabaseConfig();
@@ -78,9 +80,13 @@ export async function readCronHeartbeats(signal?: AbortSignal): Promise<CronHear
   if (!Array.isArray(rows)) throw new Error('invalid_cron_heartbeats_response');
   return rows.map((row) => {
     const item = row as Record<string, unknown>;
+    // E-059: status fora do contrato não pode passar por saudável no vigia.
+    if (typeof item.name !== 'string' || !item.name || !HEARTBEAT_STATUSES.has(item.status as CronHeartbeatStatus['status'])) {
+      throw new Error('invalid_cron_heartbeat_status');
+    }
     return {
-      name: String(item.name),
-      status: String(item.status) as CronHeartbeatStatus['status'],
+      name: item.name,
+      status: item.status as CronHeartbeatStatus['status'],
       lastOkAt: (item.last_ok_at as string | null) ?? null,
       lastFailedAt: (item.last_failed_at as string | null) ?? null,
       lastFailureDetail: (item.last_failure_detail as string | null) ?? null,
