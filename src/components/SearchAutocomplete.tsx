@@ -97,6 +97,11 @@ export function SearchAutocomplete({
       <label className="sr-only" htmlFor={inputId}>{label}</label>
       <input
         id={inputId}
+        type="search"
+        enterKeyHint="search"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
         value={value}
         onChange={(event) => { onChange(event.target.value); setOpen(true); }}
         onKeyDown={handleKeyDown}
