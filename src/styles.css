@@ -636,7 +636,8 @@ p { text-wrap: pretty; }
 .compare-tray { position: sticky; z-index: 35; bottom: 0; padding-block: 14px 18px; color: #fff; background: rgb(23 26 24 / 0.97); border-top: 2px solid var(--green); box-shadow: 0 -14px 38px rgb(23 26 24 / 0.16); }
 
 
-.compare-tray__inner { display: grid; gap: 13px; }
+/* E-161: minmax(0, 1fr) impede a tabela (min-width 620px) de esticar a grade e a página no celular. */
+.compare-tray__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
 .compare-tray__header { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .compare-tray__header span { color: #8df6b8; font-size: 0.61rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .compare-tray__header h2 { margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.03em; }
