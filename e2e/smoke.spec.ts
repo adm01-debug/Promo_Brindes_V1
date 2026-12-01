@@ -1229,6 +1229,11 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
+test('convites de login levam o caminho de volta (N-004/N-005)', async ({ page }) => {
+  await page.goto('/datas-comemorativas?ano=2026');
+  await expect(page.getByRole('link', { name: 'Entre para sincronizar.' })).toHaveAttribute('href', '/entrar?next=%2Fdatas-comemorativas%3Fano%3D2026');
+});
+
 test('painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('mobile'), 'Gesto de arrastar com mouse.');
   await page.goto('/catalogo');
