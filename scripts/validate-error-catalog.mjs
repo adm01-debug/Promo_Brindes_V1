@@ -14,18 +14,23 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MIGRATIONS_DIR = path.join(ROOT, 'site-supabase', 'supabase', 'migrations');
 const CATALOG_FILE = path.join(ROOT, 'docs', 'DATABASE_FUNCTION_CONTRACTS.md');
 
-// Mesmos dois padrões documentados no cabeçalho do catálogo: mensagem literal
+// Padrões documentados no cabeçalho do catálogo: mensagem literal
 // (`message = 'token'`) e mensagem via format() com um prefixo fixo em snake_case
 // antes do primeiro `:`/espaço/vírgula interpolado (`message = format('token...`).
 // O token aceita dígitos: com `[a-z_]+` uma mensagem como `invalid_mod11_input` não
 // casava e ficava fora da conferência.
 const LITERAL_MESSAGE_PATTERN = /message\s*=\s*'([a-z0-9_]+)'/g;
 const FORMAT_MESSAGE_PATTERN = /message\s*=\s*format\('([a-z0-9_]+)/g;
+// Forma curta `raise exception 'token' using errcode = ...`: record_cron_heartbeat
+// (20261122040000) a usa para `unknown_cron_name` e `invalid_cron_outcome`, e as duas
+// ficaram fora do catálogo porque só os dois padrões acima eram conferidos.
+const RAISE_LITERAL_PATTERN = /raise\s+exception\s+'([a-z0-9_]+)'/g;
 
 export function extractErrorMessagesFromSql(sql) {
   const messages = new Set();
   for (const match of sql.matchAll(LITERAL_MESSAGE_PATTERN)) messages.add(match[1]);
   for (const match of sql.matchAll(FORMAT_MESSAGE_PATTERN)) messages.add(match[1]);
+  for (const match of sql.matchAll(RAISE_LITERAL_PATTERN)) messages.add(match[1]);
   return messages;
 }
 

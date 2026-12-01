@@ -55,7 +55,7 @@ automation-local, catalog-contract, ci-health, codeql, contexto, database, depen
 Observação: os demais workflows (ci-health, dependency-review, database, contexto, inventario-estado-semanal, production-drift, secrets-rotation-reminder, stale-branches, workflows-lint) são disparados por schedule/push de dependências/PR; o merge `8a810bd` só dispara os 6 de push acima (todos verdes). O `Canonical catalog public contract` (schedule) está verde nas execuções mais recentes (7/7 pós-rotação).
 
 ### Banco (item 6)
-- 66 migrations em `site-supabase/supabase/migrations`.
+- 66 migrations em `site-supabase/supabase/migrations` **no SHA `8a810bd` desta execução** (fotografia de 13-14/11/2026, não estado atual). Contagem de hoje: `ls site-supabase/supabase/migrations | wc -l`; o ledger remoto fica em `origin/contexto:docs/contexto/supabase/migrations.md`.
 - 21 tabelas `site_private` — **todas** com `enable row level security` (verificado arquivo a arquivo).
 - **Zero grants diretos a anon/authenticated** em tabelas (acesso só via RPC `security definer` + roles `site_api`/`service_role`).
 Status: **OK (estático)**. Auditoria ao vivo: **OK** — alerta `Canonical catalog public contract` (que reprovou no run schedule 43571471934 de 07:31, anterior à rotação) está verde desde a rotação da key `VITE_SUPABASE_PUBLISHABLE_KEY` das Actions em 14/11 13:21Z (7 execuções consecutivas SUCCESS); RPCs do site validadas ao vivo com secret key (preflight rejeita hash inválido e aplica rate limit de 8/15min; `create_site_quote_request` cria, deduplica e rejeita `client_request_id_conflict`).

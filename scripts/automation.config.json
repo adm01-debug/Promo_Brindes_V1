@@ -96,7 +96,7 @@
       "files": ["scripts/_lib/supabaseDbQuery.mjs"],
       "manual": ["node", "scripts/_lib/supabaseDbQuery.mjs"],
       "triggers": ["manual"],
-      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+      "reason": "Helper importado por scripts/generate-database-dictionary.mjs e scripts/generate-database-schema-doc.mjs (database.yml), com teste em tests/supabase-db-query.node.mjs; execução direta só manual, após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-cac78e0a4578fcbb",
