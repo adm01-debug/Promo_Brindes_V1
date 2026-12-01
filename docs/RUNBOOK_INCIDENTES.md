@@ -24,8 +24,10 @@ original já têm runbook dedicado:
    com a Vercel em paralelo aos passos abaixo.
 2. Confirme que pelo menos um provedor está configurado
    (`RESEND_API_KEY`+`SITE_EMAIL_FROM`, ou os quatro `WHATSAPP_*`) — sem nenhum dos
-   dois, `configuredChannels()` retorna vazio e o worker responde 503 sem processar
-   nada (`api/notifications.ts`).
+   dois, `configuredChannels()` retorna vazio e o worker responde 503
+   (`notification_provider_not_configured`) sem entregar nada — mas ainda mede a fila
+   (`reportQueueHealth`, que pode disparar o alerta da seção "SLA") e grava heartbeat de
+   sucesso, porque o cron rodou (`api/notifications.ts`).
 3. Rode manualmente como `service_role` (Studio > SQL Editor):
    ```sql
    select public.site_notification_queue_health();
@@ -189,11 +191,14 @@ morta depois de um bounce temporário.
 ## SLA de referência (Etapa 42)
 
 `oldestEligibleAgeSeconds` acima de 45 minutos (`QUEUE_AGE_ALERT_SECONDS` em
-`api/notifications.ts`) já dispara o alerta operacional configurado em
-`OPERATIONS_ALERT_WEBHOOK_URL` — calibrado como 3x a cadência do cron (15 min), para
-tolerar até duas invocações perdidas sem soar o alarme por um atraso isolado. Confirmado
-por soak test (Etapa 38, `docs/RELATORIO_SOAK_TEST_FILA_20260916.md`, duas rodadas):
-sob 1000 jobs sintéticos e 10% de falha injetada, o p95 real de tempo de fila
+`api/notifications.ts`), ou qualquer job esgotado (`exhaustedCount > 0`) ou incerto
+(`uncertainCount > 0`), grava `site_notifications_queue_alert` no log da função e dispara
+o alerta operacional **somente se** `OPERATIONS_ALERT_WEBHOOK_URL` estiver configurada
+na Vercel com uma URL HTTPS (`api/_lib/operationalAlerts.ts`); sem ela, o sinal fica só no
+log e ninguém é avisado. O limiar de idade é calibrado como 3x a cadência do cron
+(15 min), para tolerar até duas invocações perdidas sem soar o alarme por um atraso
+isolado. Confirmado por soak test (Etapa 38,
+`docs/RELATORIO_SOAK_TEST_FILA_20260916.md`, duas rodadas): sob 1000 jobs sintéticos e 10% de falha injetada, o p95 real de tempo de fila
 (223-243s conforme a rodada) fica ~11x abaixo deste limiar — o valor não é só uma
 tolerância de agendamento, também sobra margem larga sobre o tempo de processamento
 observado, mesmo no pior caso raro (~20 min, um job que encadeou 4 falhas seguidas). Os
