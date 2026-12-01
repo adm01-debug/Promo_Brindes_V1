@@ -339,10 +339,10 @@ export default function HomePage() {
             <Link className="button button--light" to="/contato">Trazer meu briefing <ArrowRight size={18} /></Link>
           </div>
           <div className="occasion-grid">
-            <Link className="occasion-card" to="/ideias/onboarding"><span><BriefcaseBusiness /></span><div><p>01 / PEOPLE</p><h3>Onboarding sem kit genérico</h3><small>Boas-vindas que já apresentam a cultura da empresa.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/ideias/eventos"><span><CalendarHeart /></span><div><p>02 / LIVE</p><h3>Evento que continua no feed</h3><small>Itens que rendem uso, conversa e memória depois do credenciamento.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium"><span><Trophy /></span><div><p>03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/ideias/clientes-vip"><span><HeartHandshake /></span><div><p>04 / COMMUNITY</p><h3>Merch que a comunidade quer usar</h3><small>Qualidade e estilo para a marca circular de verdade.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/ideias/onboarding"><span><BriefcaseBusiness /></span><div><p lang="en">01 / PEOPLE</p><h3>Onboarding sem kit genérico</h3><small>Boas-vindas que já apresentam a cultura da empresa.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/ideias/eventos"><span><CalendarHeart /></span><div><p lang="en">02 / LIVE</p><h3>Evento que continua no feed</h3><small>Itens que rendem uso, conversa e memória depois do credenciamento.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium"><span><Trophy /></span><div><p lang="en">03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/ideias/clientes-vip"><span><HeartHandshake /></span><div><p lang="en">04 / COMMUNITY</p><h3>Merch que a comunidade quer usar</h3><small>Qualidade e estilo para a marca circular de verdade.</small></div><ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -354,9 +354,9 @@ export default function HomePage() {
             <h2 id="process-title">Do insight à proposta em três movimentos.</h2>
           </div>
           <ol className="process-list">
-            <li><span>01 / DISCOVERY</span><div><MousePointer2 /><h3>Salve referências</h3><p>Explore sem login, compare produtos e monte uma seleção visual no seu ritmo.</p></div></li>
-            <li><span>02 / BRIEF</span><div><Sparkles /><h3>Dê o contexto</h3><p>Ajuste quantidades, prazo e objetivo da ação em um briefing curto.</p></div></li>
-            <li><span>03 / HUMAN TOUCH</span><div><MessageCircleMore /><h3>Converse com quem entende</h3><p>Receba uma proposta consultiva, clara e pronta para levar ao time.</p></div></li>
+            <li><span lang="en">01 / DISCOVERY</span><div><MousePointer2 /><h3>Salve referências</h3><p>Explore sem login, compare produtos e monte uma seleção visual no seu ritmo.</p></div></li>
+            <li><span lang="en">02 / BRIEF</span><div><Sparkles /><h3>Dê o contexto</h3><p>Ajuste quantidades, prazo e objetivo da ação em um briefing curto.</p></div></li>
+            <li><span lang="en">03 / HUMAN TOUCH</span><div><MessageCircleMore /><h3>Converse com quem entende</h3><p>Receba uma proposta consultiva, clara e pronta para levar ao time.</p></div></li>
           </ol>
         </div>
       </section>

@@ -1,10 +1,10 @@
 import { ideaLandingIds } from '../shared/ideaLandingPages.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
+import { configuredSiteOrigin } from './_lib/publicProductPage.js';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const SUPABASE_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
-const FALLBACK_SITE_URL = 'https://promo-brindes-v1.vercel.app';
 export const REQUEST_TIMEOUT_MS = 8_000;
 
 interface VercelRequest {
@@ -131,7 +131,8 @@ export default async function handler(request: VercelRequest, response: VercelRe
     return;
   }
 
-  const siteUrl = (process.env.VITE_PUBLIC_URL || FALLBACK_SITE_URL).replace(/\/$/, '');
+  // E-063: mesma origem validada (https, sem caminho) usada no canonical das páginas.
+  const siteUrl = configuredSiteOrigin();
   const currentCatalogPreviews = catalogPreviews();
   const maxProductUrls = MAX_SITEMAP_URLS - STATIC_PAGES.length - Object.keys(currentCatalogPreviews).length - Object.keys(occasionPreviews).length;
   const apiKey = publicApiKey(process.env.VITE_SUPABASE_PUBLISHABLE_KEY);
