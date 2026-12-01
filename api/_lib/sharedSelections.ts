@@ -135,7 +135,13 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
   if (!result) return null;
-  const items = normalizeSharedSelectionReferences(result.items);
+  // E-058: referência inválida vinda do banco é falha do serviço (503), não erro de quem pediu (4xx).
+  let items: SharedSelectionReference[];
+  try {
+    items = normalizeSharedSelectionReferences(result.items);
+  } catch {
+    throw new SiteDatabaseError('Este link não está disponível agora.', 'invalid_shared_selection_response');
+  }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
   return { items, expiresAt: result.expiresAt };
 }

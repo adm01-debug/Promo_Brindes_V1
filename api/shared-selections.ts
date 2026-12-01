@@ -1,5 +1,6 @@
 import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
 import { createSharedSelection, readSharedSelection, revokeSharedSelection } from './_lib/sharedSelections.js';
+import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 
@@ -81,6 +82,8 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       response.status(error.status).json({ error: error.code, message: error.message });
       return;
     }
+    // E-054: o 500 deixa rastro no log (classe do erro, sem dados do visitante).
+    logServerError('shared_selection_request_failed', { errorClass: errorClass(error) });
     response.status(500).json({ error: 'internal_error', message: 'Não conseguimos processar este link agora.' });
   }
 }
