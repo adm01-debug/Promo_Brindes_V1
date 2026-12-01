@@ -26,6 +26,13 @@ import {
   type SiteQuoteStatus,
   type SiteQuoteStatusChange,
 } from './commercialBackofficeContract';
+import {
+  parseSiteContactListPage,
+  parseSiteContactStatusChange,
+  type SiteContactListPage,
+  type SiteContactStatus,
+  type SiteContactStatusChange,
+} from './contactBackofficeContract';
 
 function siteClient() {
   if (!siteSupabase) throw new Error('commercial_backoffice_unavailable');
@@ -67,6 +74,38 @@ export async function updateSiteQuoteStatus(
   );
   if (error) throw error;
   return parseSiteQuoteStatusChange(data);
+}
+
+export interface SiteContactListQuery {
+  status?: SiteContactStatus | null;
+  search?: string | null;
+  limit?: number;
+  offset?: number;
+}
+
+/** MG9: fila dos pedidos de contato. A leitura de PII fica registrada no banco. */
+export async function listContactRequests(query: SiteContactListQuery = {}): Promise<SiteContactListPage> {
+  const { data, error } = await runSiteRpc(
+    siteClient().rpc('list_site_contact_requests', {
+      p_status: query.status ?? undefined,
+      p_search: query.search?.trim() ? query.search.trim() : undefined,
+      p_limit: query.limit ?? 25,
+      p_offset: query.offset ?? 0,
+    }),
+  );
+  if (error) throw error;
+  return parseSiteContactListPage(data);
+}
+
+export async function updateContactStatus(
+  requestId: string,
+  status: SiteContactStatus,
+): Promise<SiteContactStatusChange> {
+  const { data, error } = await runSiteRpc(
+    siteClient().rpc('update_site_contact_status', { p_request_id: requestId, p_status: status }),
+  );
+  if (error) throw error;
+  return parseSiteContactStatusChange(data);
 }
 
 export async function cancelNotificationBacklog(reason: string): Promise<SiteNotificationBacklogCut> {
