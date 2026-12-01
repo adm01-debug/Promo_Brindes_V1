@@ -328,7 +328,8 @@ async function rest<T>(resource: string, params: URLSearchParams, signal?: Abort
     if (!response.ok) {
       const detail = await response.json().catch(() => null) as { message?: string } | null;
       if (controller.signal.aborted && !signal?.aborted) throw new Error('O catálogo demorou além do esperado. Tente novamente.');
-      const error = new Error(detail?.message || `Não foi possível carregar o catálogo (${response.status}).`);
+      // E-185: a mensagem do banco (nome de coluna, sintaxe) não chega à tela; fica só na causa.
+      const error = new Error(`Não foi possível carregar o catálogo (${response.status}).`, { cause: detail });
       const rangeTotal = Number(response.headers.get('content-range')?.split('/')[1]);
       Object.assign(error, { status: response.status, total: Number.isFinite(rangeTotal) ? rangeTotal : undefined });
       throw error;

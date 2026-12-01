@@ -69,6 +69,19 @@ export function Layout({ children }: { children: ReactNode }) {
       : null;
   }
 
+  // N-034: nunca duas sobreposições modais ao mesmo tempo. Abrir o painel de
+  // seleção (por exemplo, ao adicionar um item) fecha o menu do celular.
+  // O fechamento acontece durante a renderização, e não num efeito, para cair
+  // no mesmo commit em que o painel abre: o React roda todas as limpezas antes
+  // dos efeitos novos, então a trava de rolagem do menu é desfeita antes de o
+  // painel guardar o overflow. Num efeito, o painel guardaria o 'hidden' do
+  // menu e a página ficaria sem rolagem depois de fechá-lo.
+  const [drawerWasOpen, setDrawerWasOpen] = useState(cart.drawerOpen);
+  if (cart.drawerOpen !== drawerWasOpen) {
+    setDrawerWasOpen(cart.drawerOpen);
+    if (cart.drawerOpen) setMenuOpen(false);
+  }
+
   useEffect(() => {
     setMenuOpen(false);
     setSearch(catalogParams.get('q') || '');
@@ -179,13 +192,13 @@ export function Layout({ children }: { children: ReactNode }) {
               void navigate(suggestion.kind === 'category' && suggestion.categoryId ? `/catalogo?categoria=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}` : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
             }}
           />
-          <button className="selection-button" type="button" onClick={() => cart.setDrawerOpen(true)}>
+          <button className="selection-button" type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true)}>
             <ShoppingBag size={20} />
             <span className="selection-button__label">Minha seleção</span>
             <span className="selection-button__count" aria-hidden="true">{cart.itemCount}</span>
             <span className="sr-only">{cart.itemCount} {cart.itemCount === 1 ? 'produto' : 'produtos'} · Abrir seleção</span>
           </button>
-          <button ref={menuButtonRef} className="menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>
+          <button ref={menuButtonRef} className="menu-button" type="button" aria-haspopup="dialog" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
         </div>
@@ -264,20 +277,22 @@ export function Layout({ children }: { children: ReactNode }) {
       </footer>
 
       {cart.itemCount > 0 && location.pathname !== '/orcamento' && (
-        <button className="mobile-selection-fab" type="button" onClick={() => cart.setDrawerOpen(true)}>
+        <button className="mobile-selection-fab" type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true)}>
           <ShoppingBag size={18} /> Minha seleção <span>{cart.itemCount}</span>
         </button>
       )}
       <QuoteDrawer />
+      {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar. */}
+      <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
       {cart.canUndoClear && (
-        <div className="selection-undo" role="status" aria-live="polite">
+        <div className="selection-undo">
           <span>Seleção limpa.</span>
           <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastClear}><X size={16} /></button>
         </div>
       )}
       {cart.canUndoRemoval && !cart.canUndoClear && (
-        <div className="selection-undo" role="status" aria-live="polite">
+        <div className="selection-undo">
           <span>Produto removido.</span>
           <button type="button" onClick={cart.restoreLastRemoval}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastRemoval}><X size={16} /></button>

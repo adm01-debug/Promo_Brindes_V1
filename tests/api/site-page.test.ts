@@ -7,6 +7,7 @@ import { ideaLandingIds, ideaLandingMeta } from '../../shared/ideaLandingPages.j
 import { catalogSocialImages, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
+import { currentCampaignYear } from '../../shared/campaignYears.js';
 
 function escapeHtml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -48,7 +49,7 @@ describe('HTML inicial das páginas estáticas', () => {
     const catalog = responseDouble();
     await handler({ method: 'GET', query: { page: 'catalogo', perfil: 'novos', q: 'ecobag' } }, catalog.response);
     expect(catalog.result.statusCode).toBe(200);
-    expect(catalog.result.body).toContain('<title>Catálogo de brindes | Promo Brindes</title>');
+    expect(catalog.result.body).toContain('<title>Radar de brindes corporativos | Promo Brindes</title>');
     expect(catalog.result.body).toContain('https://promo-brindes-v1.vercel.app/catalogo');
     expect(catalog.result.body).not.toContain('perfil=novos');
     expect(catalog.result.headers.get('Cache-Control')).toBe('public, s-maxage=300, stale-while-revalidate=3600');
@@ -140,7 +141,7 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'montarKit' } }, response);
     expect(result.statusCode).toBe(200);
     expect(result.headers.get('X-Robots-Tag')).toBeUndefined();
-    expect(result.body).toContain('<title>Monte seu kit de brindes | Promo Brindes</title>');
+    expect(result.body).toContain('<title>Monte seu kit | Promo Brindes</title>');
     expect(result.body).toContain('https://promo-brindes-v1.vercel.app/montar-kit');
   });
 
@@ -164,7 +165,8 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'datas', ano: '2027', data: 'dia-do-cliente' } }, occasion.response);
     expect(occasion.result.statusCode).toBe(200);
     expect(occasion.result.body).toContain('<title>Dia do Cliente 2027 | Promo Brindes</title>');
-    expect(occasion.result.body).toContain('/datas-comemorativas?ano=2027&amp;data=dia-do-cliente');
+    // E-138: o canonical consolida no ano corrente.
+    expect(occasion.result.body).toContain(`/datas-comemorativas?ano=${currentCampaignYear()}&amp;data=dia-do-cliente`);
     expect(occasion.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/data-dia-do-cliente.png"');
     expect(occasion.result.body).not.toContain('hero-gen-z-v2.webp');
   });
@@ -231,7 +233,7 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'catalogo' } }, response);
 
     expect(result.statusCode).toBe(200);
-    expect(result.body).toContain('Catálogo de brindes | Promo Brindes');
+    expect(result.body).toContain('Radar de brindes corporativos | Promo Brindes');
     expect(result.body).not.toContain('Log in to Vercel');
   });
 });

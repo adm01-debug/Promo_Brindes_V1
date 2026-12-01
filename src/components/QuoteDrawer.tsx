@@ -9,6 +9,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
+import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -22,9 +23,31 @@ export function QuoteDrawer() {
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
+  // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
+  // sumir quando o painel fecha por Esc, clique fora, botão ou troca de rota.
+  const quantityDraftsRef = useRef(quantityDrafts);
+  quantityDraftsRef.current = quantityDrafts;
+  const commitDraftsOnCloseRef = useRef<() => void>(() => undefined);
+  commitDraftsOnCloseRef.current = () => {
+    const drafts = quantityDraftsRef.current;
+    const keys = Object.keys(drafts);
+    if (!keys.length) return;
+    for (const key of keys) {
+      const item = cart.items.find((candidate) => candidate.key === key);
+      if (!item) continue;
+      const isKit = Boolean(item.kitGroupId && item.kitQuantity && item.unitsPerKit);
+      const minimum = isKit ? Math.ceil(item.minQuantity / (item.unitsPerKit || 1)) : item.minQuantity;
+      const draft = drafts[key];
+      const requested = draft ? Number(draft) : minimum;
+      if (isKit && item.kitGroupId) cart.updateKitQuantity(item.kitGroupId, requested);
+      else cart.updateQuantity(item.key, requested);
+    }
+    setQuantityDrafts({});
+  };
 
   useEffect(() => {
     if (cart.drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
+    else commitDraftsOnCloseRef.current();
   }, [cart.drawerOpen]);
 
   const closeClearConfirmation = useCallback(() => {
@@ -68,11 +91,17 @@ export function QuoteDrawer() {
         first.focus();
       }
     };
+    const dialog = dialogRef.current;
     window.addEventListener('keydown', handleKey);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKey);
-      previousFocus?.focus();
+      // Só devolve o foco se ele ainda está no painel ou caiu no body. Ao trocar de
+      // rota pelo painel, este cleanup pode rodar depois que a nova página já está
+      // na tela; sem a guarda, ele tirava o foco do campo em que a pessoa entrou
+      // (no Safari, o texto digitado em seguida se perdia).
+      const active = document.activeElement;
+      if (!active || active === document.body || dialog?.contains(active)) restoreFocus(previousFocus);
     };
     // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
     // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
@@ -165,9 +194,7 @@ export function QuoteDrawer() {
     <div
       className="drawer-backdrop"
       role="presentation"
-      onMouseDown={(event) => {
-        if (event.currentTarget === event.target) cart.setDrawerOpen(false);
-      }}
+      {...backdropDismissProps(() => cart.setDrawerOpen(false))}
     >
       <div
         ref={dialogRef}
@@ -195,7 +222,8 @@ export function QuoteDrawer() {
           </div>
         ) : (
           <>
-            {cart.selectionLimitReached && <div className="quote-drawer__notice" role="status" aria-live="polite"><span>Sua seleção chegou ao limite de {cart.itemCount} produtos. Remova uma referência para incluir outra.</span><button type="button" className="text-button" onClick={cart.dismissSelectionLimit}>Entendi</button></div>}
+            <p className="sr-only" role="status" aria-live="polite">{cart.selectionLimitReached ? `Sua seleção chegou ao limite de ${cart.itemCount} produtos. Remova uma referência para incluir outra.` : ''}</p>
+            {cart.selectionLimitReached && <div className="quote-drawer__notice"><span>Sua seleção chegou ao limite de {cart.itemCount} produtos. Remova uma referência para incluir outra.</span><button type="button" className="text-button" onClick={cart.dismissSelectionLimit}>Entendi</button></div>}
             <div className="quote-drawer__intro">
               <p>{cart.itemCount} {cart.itemCount === 1 ? 'produto selecionado' : 'produtos selecionados'}</p>
               <button ref={clearTriggerRef} className="text-button text-button--danger" type="button" onClick={() => setConfirmClear(true)}>Limpar seleção</button>
@@ -233,7 +261,7 @@ export function QuoteDrawer() {
                         <option value="alternative">Alternativa</option>
                       </select>
                     </label>}
-                    <div className="quantity-control quantity-control--small" aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade'} de ${item.name}`}>
+                    <div className="quantity-control quantity-control--small" role="group" aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade'} de ${item.name}`}>
                       <button type="button" onClick={() => updateItemQuantity(item, (item.kitQuantity || item.quantity) - 1)} aria-label={item.kitGroupId ? 'Diminuir quantidade de kits' : 'Diminuir quantidade'}><Minus size={15} /></button>
                       <input
                         aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade desejada'} de ${item.name}`}

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
@@ -307,6 +307,28 @@ describe('envio que estoura o tempo (CA 079)', () => {
     expect(alerta).toHaveTextContent('Não sabemos se a solicitação chegou');
     expect(screen.getByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toHaveAttribute('href', '/entrar?next=/minha-conta');
     expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'timeout' });
+  });
+});
+
+describe('gravação do rascunho com atraso (E-085)', () => {
+  afterEach(() => { cleanup(); vi.useRealTimers(); });
+
+  it('dez teclas rápidas gravam o rascunho uma vez, depois da pausa', async () => {
+    const { saveQuoteDraft } = await import('../lib/quoteDraft');
+    const save = vi.mocked(saveQuoteDraft);
+    vi.useFakeTimers();
+    renderPage();
+    act(() => { vi.advanceTimersByTime(1_000); });
+    save.mockClear();
+    const name = screen.getByLabelText('Seu nome *');
+    for (const value of ['A', 'An', 'Ana', 'Ana ', 'Ana S', 'Ana So', 'Ana Sou', 'Ana Souz', 'Ana Souza', 'Ana Souza!']) {
+      fireEvent.change(name, { target: { value } });
+      act(() => { vi.advanceTimersByTime(50); });
+    }
+    expect(save).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenLastCalledWith(expect.objectContaining({ contact: expect.objectContaining({ name: 'Ana Souza!' }) }));
   });
 });
 
