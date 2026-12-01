@@ -30,7 +30,9 @@ function proposalPayload(request: ApiRequest): { proposalId?: string; error?: 'u
     return { error: 'invalid_proposal' };
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { error: 'invalid_proposal' };
-  return { proposalId: String((parsed as { proposalId?: unknown }).proposalId || '') };
+  // E-010: sem coerção; `proposalId` precisa vir como texto.
+  const proposalId = (parsed as { proposalId?: unknown }).proposalId;
+  return typeof proposalId === 'string' ? { proposalId } : { error: 'invalid_proposal' };
 }
 
 function hasControlCharacter(value: string): boolean {
@@ -92,7 +94,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const proposalId = payload.proposalId || '';
   if (!UUID_PATTERN.test(proposalId)) {
-    response.status(400).json({ error: 'invalid_proposal', message: 'Proposta inválida.' });
+    response.status(422).json({ error: 'invalid_proposal', message: 'Proposta inválida.' });
     return;
   }
   let timeout: ReturnType<typeof setTimeout> | undefined;

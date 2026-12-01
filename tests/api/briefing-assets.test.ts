@@ -128,19 +128,21 @@ describe('inspeção server-side de anexos privados', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/storage/v1/object/authenticated/'))).toBe(false);
   });
 
-  it('rejeita origem, sessão e ID inválidos antes de acessar o banco', async () => {
+  it.each([
+    ['origem de fora', () => request({ headers: { origin: 'https://evil.test', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'application/json' } }), 403, 'origin_not_allowed'],
+    ['sem sessão', () => request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', 'content-type': 'application/json' } }), 401, 'authentication_required'],
+    ['ID com caminho', () => request({ body: { assetId: '../objeto' } }), 422, 'invalid_briefing_asset'],
+    ['ID numérico', () => request({ body: { assetId: 42 } }), 422, 'invalid_briefing_asset'],
+    ['conteúdo text/plain', () => request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'text/plain' } }), 415, 'unsupported_media_type'],
+    ['corpo acima do limite', () => request({ body: { assetId, padding: 'x'.repeat(20_000) } }), 413, 'payload_too_large'],
+  ] as const)('%s responde status e código exatos antes de acessar o banco (E-009/E-030)', async (_label, build, status, error) => {
     configure();
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    for (const invalid of [
-      request({ headers: { origin: 'https://evil.test', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'application/json' } }),
-      request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', 'content-type': 'application/json' } }),
-      request({ body: { assetId: '../objeto' } }),
-    ]) {
-      const current = responseDouble();
-      await handler(invalid, current.response);
-      expect(current.result.statusCode).toBeGreaterThanOrEqual(400);
-    }
+    const current = responseDouble();
+    await handler(build(), current.response);
+    expect(current.result.statusCode).toBe(status);
+    expect(current.result.body).toMatchObject({ error });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

@@ -729,4 +729,29 @@ describe('APIs de leads isoladas', () => {
     });
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain('ana@empresa.com.br');
   });
+
+  it('sem SITE_PUBLIC_ORIGIN responde 503 origin_not_configured antes de tocar no banco (E-031)', async () => {
+    configureSiteDatabase();
+    vi.stubEnv('SITE_PUBLIC_ORIGIN', '');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await quoteHandler(request(quotePayload), response);
+    expect(result.statusCode).toBe(503);
+    expect(result.body).toMatchObject({ error: 'origin_not_configured' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('banco que não responde vira 503 controlado, nunca 500 (E-031)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn((_url: string | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    })));
+    const { result, response } = responseDouble();
+    const pending = contactHandler(request(contactPayload), response);
+    await vi.advanceTimersByTimeAsync(30_000);
+    await pending;
+    expect(result.statusCode).toBe(503);
+    expect(['request_deadline_exceeded', 'database_unavailable']).toContain((result.body as { error: string }).error);
+  });
 });
