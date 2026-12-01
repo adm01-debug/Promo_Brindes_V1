@@ -161,6 +161,11 @@ export function CatalogFilterPanel({
           <span className="sr-only">Buscar categoria</span>
           <input
             id={`${instanceId}-category-search`}
+            type="search"
+            enterKeyHint="search"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
             value={categorySearch}
             onChange={(event) => setCategorySearch(event.target.value)}
             placeholder="Buscar categoria"
