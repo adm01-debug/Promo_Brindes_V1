@@ -71,9 +71,16 @@ export function Layout({ children }: { children: ReactNode }) {
 
   // N-034: nunca duas sobreposições modais ao mesmo tempo. Abrir o painel de
   // seleção (por exemplo, ao adicionar um item) fecha o menu do celular.
-  useEffect(() => {
+  // O fechamento acontece durante a renderização, e não num efeito, para cair
+  // no mesmo commit em que o painel abre: o React roda todas as limpezas antes
+  // dos efeitos novos, então a trava de rolagem do menu é desfeita antes de o
+  // painel guardar o overflow. Num efeito, o painel guardaria o 'hidden' do
+  // menu e a página ficaria sem rolagem depois de fechá-lo.
+  const [drawerWasOpen, setDrawerWasOpen] = useState(cart.drawerOpen);
+  if (cart.drawerOpen !== drawerWasOpen) {
+    setDrawerWasOpen(cart.drawerOpen);
     if (cart.drawerOpen) setMenuOpen(false);
-  }, [cart.drawerOpen]);
+  }
 
   useEffect(() => {
     setMenuOpen(false);
