@@ -89,7 +89,13 @@ describe('QuoteDrawer', () => {
 
   it.each([
     ['Esc', () => fireEvent.keyDown(window, { key: 'Escape' })],
-    ['clique fora', () => { const backdrop = document.querySelector('.drawer-backdrop'); if (backdrop) fireEvent.mouseDown(backdrop); }],
+    ['clique fora', () => {
+      const backdrop = document.querySelector('.drawer-backdrop');
+      if (!backdrop) return;
+      fireEvent.mouseDown(backdrop);
+      fireEvent.mouseUp(backdrop);
+      fireEvent.click(backdrop);
+    }],
     ['botão fechar', () => fireEvent.click(screen.getByRole('button', { name: 'Fechar seleção' }))],
   ])('fechar por %s grava a quantidade digitada sem blur (N-030)', (_label, close) => {
     render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
