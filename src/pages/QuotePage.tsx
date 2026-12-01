@@ -12,6 +12,7 @@ import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
 import { trackFunnelEvent } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
@@ -479,6 +480,16 @@ export default function QuotePage() {
         ? error.status === 429 ? 'rate_limited' : error.status === 409 ? 'conflict' : error.status && error.status < 500 ? 'validation' : 'network'
         : timedOut ? 'timeout' : 'unknown';
       if (timedOut) setUncertainSubmission(true);
+      if (error instanceof ClientRequestError && error.fields.length) {
+        // E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.
+        const serverErrors = contactFieldErrors(error.fields, Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>);
+        const firstServerField = Object.keys(serverErrors)[0];
+        if (firstServerField) {
+          setErrors((current) => ({ ...current, ...serverErrors }));
+          setTouchedFields((current) => ({ ...current, ...Object.fromEntries(Object.keys(serverErrors).map((field) => [field, true])) }));
+          requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[name="${firstServerField}"]`)?.focus());
+        }
+      }
       trackFunnelEvent('quote_submission_failed', { item_count: cart.items.length, reason });
       setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.');
     } finally {
