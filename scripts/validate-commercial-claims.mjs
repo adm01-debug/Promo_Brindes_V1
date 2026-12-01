@@ -193,9 +193,17 @@ function main() {
     const drift = findLineDrift(inventory);
     const jsonPath = path.resolve(ROOT, INVENTORY_PATH);
     const markdownPath = path.resolve(ROOT, MARKDOWN_PATH);
-    const { json, markdown } = fixLineDrift(drift, readFileSync(jsonPath, 'utf8'), existsSync(markdownPath) ? readFileSync(markdownPath, 'utf8') : '');
+    // Lê e escreve sem checar existência antes (evita corrida check-then-use).
+    const markdownText = (() => {
+      try {
+        return readFileSync(markdownPath, 'utf8');
+      } catch {
+        return null;
+      }
+    })();
+    const { json, markdown } = fixLineDrift(drift, readFileSync(jsonPath, 'utf8'), markdownText ?? '');
     writeFileSync(jsonPath, json);
-    if (existsSync(markdownPath)) writeFileSync(markdownPath, markdown);
+    if (markdownText !== null) writeFileSync(markdownPath, markdown);
     for (const item of drift) console.log(`${item.id}: ${item.file} ${item.from} -> ${item.to}`);
     console.log(`Linhas realinhadas: ${drift.length}.`);
     return;
