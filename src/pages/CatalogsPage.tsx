@@ -17,6 +17,8 @@ import { catalogSocialImage } from '../../shared/socialImages';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveCatalogEditorialId } from '../../shared/catalogEditorial';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -119,6 +121,10 @@ export default function CatalogsPage() {
   const theme = validTheme(params.get('tema'));
   const sharedCollectionId = resolveCatalogEditorialId(params.get('colecao'));
   const sharedCollection = catalogCollections.find((collection) => collection.id === sharedCollectionId);
+  // E-133: mesma trilha estruturada que o shell do servidor publica para a coleção.
+  const sharedCollectionJsonLd = useMemo(() => sharedCollection
+    ? jsonLdGraph(breadcrumbJsonLd(publicSiteOrigin(), catalogCollectionBreadcrumbs(sharedCollection.id, sharedCollection.title)))
+    : undefined, [sharedCollection]);
   const [searchInput, setSearchInput] = useState(query);
   const [shareStates, setShareStates] = useState<Record<string, Exclude<ShareState, 'idle'>>>({});
   const [shareStatus, setShareStatus] = useState('');
@@ -197,6 +203,7 @@ export default function CatalogsPage() {
         description={sharedCollection?.description || CATALOGS_INDEX_DESCRIPTION}
         path={sharedCollection ? `/catalogos?colecao=${encodeURIComponent(sharedCollection.id)}` : '/catalogos'}
         image={sharedCollection ? catalogSocialImage(sharedCollection.id) : undefined}
+        jsonLd={sharedCollectionJsonLd}
       />
 
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogos" }]} /></div>
@@ -214,7 +221,7 @@ export default function CatalogsPage() {
             <div className="catalogs-hero__book catalogs-hero__book--front"><span>PB—01</span><strong>People<br />first</strong><small>curadoria viva</small></div>
           </div>
         </div>
-        <div className="container catalogs-hero__facts" aria-label="Características dos catálogos">
+        <div className="container catalogs-hero__facts" role="group" aria-label="Características dos catálogos">
           <span><Sparkles size={17} aria-hidden="true" /> Curadorias por contexto</span>
           <span><Copy size={17} aria-hidden="true" /> Links fáceis de compartilhar</span>
           <span><FileText size={17} aria-hidden="true" /> Formato sempre identificado</span>
@@ -231,7 +238,7 @@ export default function CatalogsPage() {
             <p>Coleções online acompanham o catálogo vivo. Quando houver um material fechado, ele aparecerá claramente como PDF ou revista digital.</p>
           </div>
 
-          <div className="catalog-toolbar" aria-label="Filtrar catálogos">
+          <div className="catalog-toolbar" role="group" aria-label="Filtrar catálogos">
             <form className="catalog-search" role="search" onSubmit={submitSearch}>
               <label htmlFor="catalog-library-search">O que você está planejando?</label>
               <div>
@@ -258,7 +265,7 @@ export default function CatalogsPage() {
           <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
 
           {featured && (
-            <div className="catalog-featured" aria-label="Catálogo em destaque">
+            <div className="catalog-featured" role="group" aria-label="Catálogo em destaque">
               <CatalogCard collection={featured} index={0} featured onShare={(item) => void shareCollection(item)} shareState={shareStates[featured.id] || 'idle'} />
             </div>
           )}

@@ -6,7 +6,9 @@ import { LEAD_PREFLIGHT_TIMEOUT_MS, REQUEST_TIMEOUT_MS as SITE_DATABASE_TIMEOUT_
 import { REQUEST_TIMEOUT_MS as CATALOG_VALIDATION_TIMEOUT_MS } from '../../api/_lib/catalogValidation.js';
 import { TIMEOUT_MS as SHARED_SELECTIONS_TIMEOUT_MS } from '../../api/_lib/sharedSelections.js';
 import { NETWORK_TIMEOUT_MS as PUBLIC_PRODUCT_PAGE_TIMEOUT_MS } from '../../api/_lib/publicProductPage.js';
-import { REQUEST_TIMEOUT_MS as RETENTION_TIMEOUT_MS } from '../../api/retention.js';
+import { REQUEST_TIMEOUT_MS as RETENTION_TIMEOUT_MS, TOTAL_TIME_BUDGET_MS as RETENTION_BUDGET_MS } from '../../api/retention.js';
+import { CRON_HEARTBEAT_TIMEOUT_MS } from '../../api/_lib/cronHeartbeats.js';
+import { OPERATIONAL_ALERT_TIMEOUT_MS } from '../../api/_lib/operationalAlerts.js';
 import { REQUEST_TIMEOUT_MS as CUSTOMER_PROPOSALS_TIMEOUT_MS } from '../../api/customer-proposals.js';
 import { REQUEST_TIMEOUT_MS as BRIEFING_ASSETS_TIMEOUT_MS } from '../../api/briefing-assets.js';
 import { REQUEST_TIMEOUT_MS as SITEMAP_TIMEOUT_MS } from '../../api/sitemap.js';
@@ -80,16 +82,21 @@ describe('Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada ro
     expect(NOTIFICATIONS_BUDGET_MS).toBeLessThan(maxDurationMs('api/notifications.ts'));
   });
 
-  it('api/retention.ts', () => {
+  // E-053: os crons gravam batimento e podem disparar alerta operacional em série
+  // depois do trabalho principal; o pior caso é a soma, não só o tempo da rede.
+  const cronTail = CRON_HEARTBEAT_TIMEOUT_MS + OPERATIONAL_ALERT_TIMEOUT_MS;
+
+  it('api/retention.ts: orçamento + batimento + alerta cabem com folga (E-052/E-053)', () => {
     expect(RETENTION_TIMEOUT_MS).toBeLessThan(maxDurationMs('api/retention.ts'));
+    expect(RETENTION_BUDGET_MS + cronTail).toBeLessThan(maxDurationMs('api/retention.ts'));
   });
 
-  it('api/commercial-alerts.ts (PF-01)', () => {
-    expect(COMMERCIAL_ALERTS_BUDGET_MS).toBeLessThan(maxDurationMs('api/commercial-alerts.ts'));
+  it('api/commercial-alerts.ts (PF-01): pior caso com batimento e alerta (E-053)', () => {
+    expect(COMMERCIAL_ALERTS_BUDGET_MS + cronTail).toBeLessThan(maxDurationMs('api/commercial-alerts.ts'));
   });
 
-  it('api/cron-watchdog.ts (F-87): leitura do heartbeat cabe no maxDuration declarado', () => {
-    expect(CRON_WATCHDOG_TIMEOUT_MS).toBeLessThan(maxDurationMs('api/cron-watchdog.ts'));
+  it('api/cron-watchdog.ts (F-87): leitura + batimento + alerta cabem no maxDuration (E-053)', () => {
+    expect(CRON_WATCHDOG_TIMEOUT_MS + cronTail).toBeLessThan(maxDurationMs('api/cron-watchdog.ts'));
   });
 
   it('api/customer-proposals.ts', () => {

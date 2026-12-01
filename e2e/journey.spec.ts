@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './support/axe';
 import { captureAnalytics, expectFunnelSequence } from './helpers/analytics';
 
 // PF-102: a suíte já cobria rota por rota, mas nenhum caso percorria a jornada
