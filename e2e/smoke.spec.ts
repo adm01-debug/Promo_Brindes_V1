@@ -706,6 +706,9 @@ test('mostra produto sem estoque confiável e leva o cliente ao briefing sem che
   // podem rolar a tela naturalmente; não é correto exigir que o título siga
   // visível após a pessoa já estar trabalhando na seleção.
   await expect(briefingHeading).toBeInViewport();
+  // Devolver o foco ao fechar "Minha seleção" na troca de rota não pode
+  // interromper a ida ao topo: a página precisa terminar exatamente em 0.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   const briefingQuantity = page.locator('input[id^="quantity-"]').first();
   await briefingQuantity.fill('');
   await briefingQuantity.pressSequentially('250');
@@ -1171,6 +1174,30 @@ test('menu e busca permanecem utilizáveis em tela móvel', async ({ page }, tes
   await expect(page).toHaveURL(/\/catalogo\?q=mochila/);
 });
 
+test('ficha de produto devolve à mesma lista filtrada (N-001/N-002/N-020)', async ({ page }) => {
+  await page.goto('/catalogo?q=mochila');
+  await page.getByRole('link', { name: 'Mochila Executiva Sustentável' }).first().click();
+  await expect(page).toHaveURL(/\/produto\//);
+  const crumbs = page.getByRole('navigation', { name: 'Navegação estrutural' });
+  await expect(crumbs.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('href', '/catalogo?q=mochila');
+  await crumbs.getByRole('link', { name: 'Voltar aos resultados' }).click();
+  await expect(page).toHaveURL(/\/catalogo\?q=mochila$/);
+
+  // Entrada direta na ficha, na mesma aba e sem state do link: só a memória da última lista mantém o retorno.
+  await page.goto(`/produto/${product.slug}`);
+  expect(await page.evaluate(() => (window.history.state as { usr?: unknown } | null)?.usr ?? null)).toBeNull();
+  await expect(page.getByRole('navigation', { name: 'Navegação estrutural' }).getByRole('link', { name: 'Voltar aos resultados' })).toHaveAttribute('href', '/catalogo?q=mochila');
+
+  // Entrada direta numa aba nova, sem histórico nem memória: retorno de reserva para o catálogo.
+  const fresh = await page.context().newPage();
+  await mockCatalog(fresh);
+  await fresh.goto(`/produto/${product.slug}`);
+  const freshCrumbs = fresh.getByRole('navigation', { name: 'Navegação estrutural' });
+  await expect(freshCrumbs.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('href', '/catalogo');
+  await expect(freshCrumbs.getByRole('link', { name: /Voltar aos resultados/ })).toHaveCount(0);
+  await fresh.close();
+});
+
 test('menu móvel rola em tela baixa e o último link continua alcançável', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
   await page.setViewportSize({ width: 360, height: 500 });
@@ -1183,6 +1210,35 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   const href = await lastLink.getAttribute('href');
   await lastLink.click();
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test('painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'Gesto de arrastar com mouse.');
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
+  const drawer = page.getByRole('dialog', { name: 'Minha seleção' });
+  await expect(drawer).toBeVisible();
+  // Espera o painel terminar de deslizar antes de medir a posição.
+  await page.waitForTimeout(400);
+  const box = await drawer.boundingBox();
+  if (!box) throw new Error('painel sem caixa');
+  const outside = { x: 20, y: box.y + 200 };
+  // Arrasta de dentro do painel até o fundo, como quem seleciona texto: não fecha.
+  await page.mouse.move(box.x + box.width / 2, box.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(outside.x, outside.y, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawer).toBeVisible();
+  // O contrário: aperta no fundo e solta dentro do painel. Também não fecha.
+  await page.mouse.move(outside.x, outside.y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawer).toBeVisible();
+  // Clique completo no fundo: fecha.
+  await page.mouse.click(outside.x, outside.y);
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('.selection-button')).toHaveAttribute('aria-haspopup', 'dialog');
 });
 
 async function expectNoHorizontalOverflow(page: Page, label: string) {

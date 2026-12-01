@@ -15,6 +15,7 @@ import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/htt
 import { customerAdjustmentsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { fetchProductsByIds } from '../lib/catalog';
 import { describeRepeatQuantityChanges, reconcileHistoricalQuoteItems } from '../lib/quoteItems';
+import { backdropDismissProps } from '../lib/overlayDismiss';
 
 function dateLabel(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(value));
@@ -203,7 +204,9 @@ function QuoteContent() {
     event.preventDefault();
     if (!quote || adjustmentState === 'sending') return;
     if (adjustmentMessage.trim().length < 2) {
+      // E-068: erro de preenchimento tem frase própria (antes caía no texto de falha de conexão).
       setAdjustmentState('error');
+      setAdjustmentError('Escreva pelo menos 2 caracteres explicando o que você quer ajustar.');
       return;
     }
     setAdjustmentState('sending');
@@ -222,7 +225,11 @@ function QuoteContent() {
       setAdjustmentMessage('');
       setAdjustmentState('success');
       trackFunnelEvent('customer_adjustment_requested', { item_count: sourceQuote.items.length });
-      setRetryKey((current) => current + 1);
+      // E-066: recarrega só os dados do orçamento, sem o reset da página que apagava
+      // a confirmação de sucesso no mesmo instante em que ela aparecia.
+      void fetchMyQuoteRequest(sourceQuote.id).then((data) => {
+        if (data && currentContextRef.current === operationContext) setQuote(data);
+      }).catch(() => undefined);
     } catch (error) {
       if (currentContextRef.current !== operationContext) return;
       setAdjustmentState('error');
@@ -253,7 +260,7 @@ function QuoteContent() {
     </div>
     <section className="customer-repeat-cta"><div className="container"><div><span className="section-kicker">Uma boa escolha pode evoluir</span><h2>Use este briefing como ponto de partida.</h2><p>Itens, quantidades e direção de campanha voltam para sua seleção para você revisar antes de enviar uma nova solicitação.</p></div><button className="button button--light button--large" type="button" onClick={repeatQuote}><RefreshCw size={18} /> Solicitar novamente</button></div></section>
     {repeatError && !repeatConfirmationOpen && <p className="customer-repeat-error" role="alert">{repeatError}</p>}
-    {repeatConfirmationOpen && <div className="customer-confirmation-backdrop" role="presentation" onMouseDown={(event) => { if (!repeating && event.target === event.currentTarget) closeRepeatConfirmation(); }}><section ref={repeatConfirmationRef} className="customer-confirmation" role="dialog" aria-modal="true" aria-labelledby="replace-selection-title" aria-describedby="replace-selection-description"><span className="section-kicker">SELEÇÃO ATUAL</span><h2 id="replace-selection-title">Trocar sua seleção atual?</h2><p id="replace-selection-description">Você tem {cart.itemCount} {cart.itemCount === 1 ? 'produto' : 'produtos'} ainda não enviado{cart.itemCount === 1 ? '' : 's'}. Ao continuar, eles serão substituídos pelos {quote.items.length} itens deste orçamento para você revisar.</p>{repeatError && <p className="customer-proposal-error" role="alert">{repeatError}</p>}<div><button ref={cancelRepeatRef} className="button button--outline" type="button" disabled={repeating} onClick={closeRepeatConfirmation}>Manter minha seleção</button><button className="button button--green" type="button" disabled={repeating} onClick={() => void continueRepeatQuote()}>{repeating ? 'Conferindo produtos…' : 'Substituir e continuar'} <RefreshCw size={17} /></button></div></section></div>}
+    {repeatConfirmationOpen && <div className="customer-confirmation-backdrop" role="presentation" {...backdropDismissProps(() => { if (!repeating) closeRepeatConfirmation(); })}><section ref={repeatConfirmationRef} className="customer-confirmation" role="dialog" aria-modal="true" aria-labelledby="replace-selection-title" aria-describedby="replace-selection-description"><span className="section-kicker">SELEÇÃO ATUAL</span><h2 id="replace-selection-title">Trocar sua seleção atual?</h2><p id="replace-selection-description">Você tem {cart.itemCount} {cart.itemCount === 1 ? 'produto' : 'produtos'} ainda não enviado{cart.itemCount === 1 ? '' : 's'}. Ao continuar, eles serão substituídos pelos {quote.items.length} itens deste orçamento para você revisar.</p>{repeatError && <p className="customer-proposal-error" role="alert">{repeatError}</p>}<div><button ref={cancelRepeatRef} className="button button--outline" type="button" disabled={repeating} onClick={closeRepeatConfirmation}>Manter minha seleção</button><button className="button button--green" type="button" disabled={repeating} onClick={() => void continueRepeatQuote()}>{repeating ? 'Conferindo produtos…' : 'Substituir e continuar'} <RefreshCw size={17} /></button></div></section></div>}
   </>;
 }
 

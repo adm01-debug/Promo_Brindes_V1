@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { productLinkState } from '../lib/catalogReturn';
 import { replaceBrokenProductImage } from '../lib/images';
 import type { CatalogProduct } from '../types';
 
@@ -20,7 +21,9 @@ interface CatalogComparisonTrayProps {
 
 /** Painel local de decisão separado do radar para manter a página focada na busca. */
 export function CatalogComparisonTray({ comparison, expanded, notice, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
+  const location = useLocation();
   if (!comparison.length) return null;
+  const linkState = productLinkState(location.pathname, location.search);
   return (
     <aside className={`compare-tray ${expanded ? 'is-expanded' : ''}`} aria-labelledby="compare-tray-title">
       <div className="container compare-tray__inner">
@@ -37,7 +40,7 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
             {comparison.map((item) => (
               <article key={item.id} className="compare-tray__item">
                 <img src={item.imageUrl} alt="" width="72" height="72" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
-                <div><Link to={`/produto/${item.slug}`}>{item.name}</Link><p>Cód. {item.sku} · {item.minQuantity > 1 ? `mín. ${item.minQuantity.toLocaleString('pt-BR')} un.` : 'quantidade a confirmar'}</p></div>
+                <div><Link to={`/produto/${item.slug}`} state={linkState}>{item.name}</Link><p>Cód. {item.sku} · {item.minQuantity > 1 ? `mín. ${item.minQuantity.toLocaleString('pt-BR')} un.` : 'quantidade a confirmar'}</p></div>
                 <button type="button" onClick={() => onRemove(item)} aria-label={`Remover ${item.name} da comparação`}><X size={17} /></button>
               </article>
             ))}

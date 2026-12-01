@@ -1,15 +1,16 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { EXPECTED_CATALOG_COLUMNS } from '../scripts/check-catalog-public-contract.mjs';
 import { buildCatalogParams, PRODUCT_FIELDS } from '../src/lib/catalog';
 
 /**
  * Trava do incidente de 29/11–01/12/2026: a consulta do catálogo pediu colunas que
  * a view do site não expõe, e o PostgREST respondeu 400 para TODA listagem. Os testes
  * de ponta a ponta simulam o catálogo e não viram nada. Aqui a lista de colunas pedidas
- * é comparada com o esquema real da view, gravado em fixture a partir do banco canônico.
+ * é comparada com EXPECTED_CATALOG_COLUMNS, a lista oficial que o verificador de
+ * contrato (scripts/check-catalog-public-contract.mjs, workflow catalog-contract) confere
+ * coluna a coluna contra a view real. Cadeia fechada: consulta do site ⊆ lista oficial = view.
  */
-const view = JSON.parse(readFileSync(resolve(process.cwd(), 'tests/fixtures/catalog/v_site_products_public.columns.json'), 'utf8')) as { columns: string[] };
+const view = { columns: [...EXPECTED_CATALOG_COLUMNS] as string[] };
 
 describe('consulta do catálogo × colunas reais de v_site_products_public', () => {
   it('só pede colunas que existem na view do site', () => {
