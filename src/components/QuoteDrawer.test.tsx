@@ -104,4 +104,17 @@ describe('QuoteDrawer', () => {
     const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') as { items?: Array<{ quantity: number }> };
     expect(saved.items?.[0]?.quantity).toBe(240);
   });
+
+  it('mostra o mínimo e avisa quando a quantidade digitada sobe para ele (E-150)', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+    expect(screen.getByText('Mín. 50 un.')).toBeInTheDocument();
+    const input = screen.getByLabelText('Quantidade desejada de Mochila');
+    fireEvent.change(input, { target: { value: '5' } });
+    fireEvent.blur(input);
+    expect(input).toHaveValue(50);
+    expect(screen.getByText('Ajustamos para o mínimo de 50 un.')).toHaveAttribute('role', 'status');
+    fireEvent.change(input, { target: { value: '120' } });
+    fireEvent.blur(input);
+    expect(screen.queryByText(/Ajustamos para o mínimo/)).not.toBeInTheDocument();
+  });
 });

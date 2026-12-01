@@ -1,7 +1,35 @@
-import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowLeft, Search } from 'lucide-react';
+import { type FormEvent, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 
 export default function NotFoundPage() {
-  return <div className="not-found container"><Seo title="Página não encontrada" path="/404" noIndex /><span>404</span><h1>Esta ideia não está por aqui.</h1><p>O endereço pode ter mudado. Volte ao catálogo para continuar explorando.</p><Link className="button button--green" to="/catalogo"><ArrowLeft size={17} /> Ir para o catálogo</Link></div>;
+  const navigate = useNavigate();
+  const [search, setSearch] = useState('');
+
+  function submitSearch(event: FormEvent) {
+    event.preventDefault();
+    const term = search.trim();
+    void navigate(term ? `/catalogo?q=${encodeURIComponent(term)}` : '/catalogo');
+  }
+
+  return (
+    <div className="not-found container">
+      <Seo title="Página não encontrada" path="/404" noIndex />
+      <span>404</span>
+      <h1>Esta ideia não está por aqui.</h1>
+      <p>O endereço pode ter mudado. Busque o que procurava ou escolha um caminho abaixo.</p>
+      <form className="mobile-search not-found__search" role="search" onSubmit={submitSearch}>
+        <label className="sr-only" htmlFor="not-found-search">Buscar no catálogo</label>
+        <Search size={18} aria-hidden="true" />
+        <input id="not-found-search" type="search" enterKeyHint="search" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
+        <button type="submit">Buscar</button>
+      </form>
+      <nav className="not-found__actions" aria-label="Caminhos a partir daqui">
+        <Link className="button button--green" to="/catalogo"><ArrowLeft size={17} /> Ir para o catálogo</Link>
+        <Link to="/">Página inicial</Link>
+        <Link to="/contato">Falar com a Promo</Link>
+      </nav>
+    </div>
+  );
 }
