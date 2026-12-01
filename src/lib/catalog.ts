@@ -55,7 +55,7 @@ const API_KEY = resolvePublicApiKey(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KE
 const PREFERRED_PRODUCT_RESOURCE = resolveProductResource(import.meta.env.VITE_PRODUCT_CATALOG_RESOURCE);
 let activeProductResource = PREFERRED_PRODUCT_RESOURCE;
 
-const PRODUCT_FIELDS = [
+export const PRODUCT_FIELDS = [
   'id',
   'name',
   'sku',
@@ -80,10 +80,11 @@ const PRODUCT_FIELDS = [
   'is_kit',
   'allows_personalization',
   'has_commercial_packaging',
-  'engraving_type',
-  'engraving_description',
-  'description_packaging_info',
-  'lead_time_days',
+  // engraving_type, engraving_description, description_packaging_info e lead_time_days
+  // NÃO existem em v_site_products_public (só parte delas em v_products_public). Pedi-las
+  // derrubou o catálogo inteiro em produção (PostgREST 400) entre 29/11 e 01/12/2026.
+  // Antes de acrescentar coluna aqui, ela precisa existir na view do site:
+  // tests/fixtures/catalog/v_site_products_public.columns.json + tests/catalog-select.test.ts.
   'color_swatches',
   'materials',
   'dimensions',
