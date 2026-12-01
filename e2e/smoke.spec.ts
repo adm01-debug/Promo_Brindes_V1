@@ -334,7 +334,7 @@ test('biblioteca de catálogos transforma contexto em coleções compartilhávei
 
 test('seleção compartilhada copia o link e anuncia o resultado', async ({ page }, testInfo) => {
   await enableClipboardForTest(page, testInfo.project.name);
-  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, v: 'variant-blue' }] })).toString('base64url');
+  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, c: 'Azul' }] })).toString('base64url');
   await page.goto(`/selecoes/compartilhada?s=${selection}`);
   await expect(page.getByRole('heading', { name: /Uma direção para começar a conversa/i })).toBeVisible();
   await expect(page.getByText(product.name).first()).toBeVisible();
@@ -387,7 +387,7 @@ test('link persistente espera a consulta e confirma antes de substituir a seleç
   });
   await page.route('**/api/shared-selections', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
-    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, v: 'variant-blue' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, c: 'Azul' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
   });
 
   await page.goto(`/selecoes/compartilhada?s=${token}`);
@@ -668,7 +668,9 @@ test('briefing tech falha fechado quando a taxonomia está indisponível', async
   });
 
   await page.goto('/catalogo?clima=tech');
-  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Taxonomia temporariamente indisponível');
+  // E-185: o texto cru do banco não chega à tela; aparece a mensagem do site.
+  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não foi possível carregar o catálogo (503).');
+  await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('Taxonomia temporariamente indisponível');
   expect(productRequests).toHaveLength(0);
 });
 
@@ -680,6 +682,21 @@ test('busca sugere linguagem do comprador e aceita teclado', async ({ page }) =>
   await search.press('ArrowDown');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/catalogo\?q=kit(?:\+|%20)boas-vindas/);
+});
+
+test('sugestões da busca anunciam a contagem e ficam fora da tabulação (N-121/N-122)', async ({ page }) => {
+  await page.goto('/');
+  const form = page.getByRole('search', { name: 'Busca principal da página inicial' });
+  const search = page.locator('#hero-search');
+  await search.fill('onbo');
+  await expect(form.getByRole('option').first()).toBeVisible();
+  await expect(form.getByRole('status')).toHaveText(/^\d+ sugest(ão disponível|ões disponíveis)\. Use as setas para escolher\.$/);
+
+  await search.press('Tab');
+  await expect(form.getByRole('button', { name: 'Explorar produtos' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement?.getAttribute('role'))).not.toBe('option');
+  await expect(form.getByRole('status')).toHaveText('');
 });
 
 test('mostra produto sem estoque confiável e leva o cliente ao briefing sem checkout', async ({ page }) => {
@@ -1226,6 +1243,11 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   const href = await lastLink.getAttribute('href');
   await lastLink.click();
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test('convites de login levam o caminho de volta (N-004/N-005)', async ({ page }) => {
+  await page.goto('/datas-comemorativas?ano=2026');
+  await expect(page.getByRole('link', { name: 'Entre para sincronizar.' })).toHaveAttribute('href', '/entrar?next=%2Fdatas-comemorativas%3Fano%3D2026');
 });
 
 test('painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)', async ({ page }, testInfo) => {

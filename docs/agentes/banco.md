@@ -38,7 +38,7 @@ release (diagnóstico, reconciliação de ledger), nesta ordem:
 ```bash
 npm run db:site:guard      # scripts/validate-site-supabase-target.mjs
 npm run db:site:dry-run    # guard + supabase db push --dry-run
-SUPABASE_WORKDIR=site-supabase npx supabase@latest db push
+SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push   # mesma CLI fixada em database.yml e release.yml
 ```
 
 - O guard recusa qualquer alvo diferente de `xlzmclcjdncjfdrjxclt` ("BLOQUEADO: migrations do site só

@@ -29,6 +29,7 @@ import { rankRelatedProducts } from '../lib/catalogRanking';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
 import type { CatalogProduct, ProductColor } from '../types';
+import { productSeo } from '../lib/productSeo';
 
 function RelatedProducts({ product }: { product: CatalogProduct }) {
   const related = useCatalog({ pageSize: 24, categoryId: product.mainCategoryId || undefined, sort: 'curated' });
@@ -110,14 +111,8 @@ export default function ProductPage() {
     if (!product) return [];
     return [...new Set([selectedColor?.imageUrl, ...product.images].filter((url): url is string => Boolean(url)))];
   }, [product, selectedColor]);
-  const jsonLd = useMemo(() => product ? {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    sku: product.sku,
-    image: product.images.map((image) => image.startsWith('http') ? image : `${import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || 'https://promo-brindes-v1.vercel.app'}${image}`),
-    description: product.shortDescription || product.description,
-  } : undefined, [product]);
+  // E-131/E-132: mesma descrição e mesmo dado estruturado (com URL, marca e trilha) do shell do servidor.
+  const seo = useMemo(() => product ? productSeo(product) : undefined, [product]);
 
   async function shareProduct() {
     const shareData = { title: product?.name || 'Promo Brindes', url: window.location.href };
@@ -149,7 +144,7 @@ export default function ProductPage() {
 
   return (
     <>
-      <Seo title={product.name} description={product.shortDescription || product.description.slice(0, 155)} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={jsonLd} />
+      <Seo title={product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
         <nav className="breadcrumbs" aria-label="Navegação estrutural">
           {listReturn && listReturn !== '/catalogo' && <><Link to={listReturn} className="breadcrumbs__return"><ArrowLeft size={14} aria-hidden="true" /> {listReturnLabel(listReturn)}</Link><span className="breadcrumbs__divider" aria-hidden="true">·</span></>}
