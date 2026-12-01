@@ -78,8 +78,10 @@ describe('HTML inicial de fichas de produto', () => {
     expect(result.statusCode).toBe(404);
     expect(result.headers.get('Cache-Control')).toBe('no-store');
     expect(result.body).toContain('noindex,nofollow');
-    // E-062: o identificador inválido não é refletido no canonical.
-    expect(result.body).toContain('<link rel="canonical" href="https://www.promobrindes.com.br/produto"');
+    // E-062: o identificador inválido não é refletido na página. E-141: página
+    // não indexável não publica canonical nem og:url para si mesma.
+    expect(result.body).not.toContain('rel="canonical"');
+    expect(result.body).not.toContain('property="og:url"');
     expect(result.body).not.toContain('segredo');
     expect(fetchMock).not.toHaveBeenCalled();
   });
