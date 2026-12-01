@@ -29,7 +29,8 @@ export async function sendOperationalAlert(event: OperationalAlertEvent, details
         'Content-Type': 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify({ event, occurredAt: new Date().toISOString(), details }),
+      // E-041: versão do contrato do alerta operacional (campo novo e aditivo).
+      body: JSON.stringify({ version: 'v1', event, occurredAt: new Date().toISOString(), details }),
     });
     return response.ok;
   } catch {

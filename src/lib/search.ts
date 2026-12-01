@@ -66,6 +66,15 @@ export function normalizeSearchText(value: string): string {
     .trim();
 }
 
+// CA 024: o termo chega sem acento (normalizeSearchText) e o ILIKE do banco diferencia
+// "termico" de "térmico". Cada vogal/c vira a classe com as formas acentuadas do português,
+// para a busca casar o nome com ou sem acento (operador imatch, regex sem caixa).
+const ACCENT_CLASSES: Record<string, string> = { a: '[aáàâã]', e: '[eéê]', i: '[ií]', o: '[oóôõ]', u: '[uúü]', c: '[cç]' };
+
+export function accentInsensitivePattern(term: string): string {
+  return normalizeSearchText(term).replace(/[aeiouc]/g, (letter) => ACCENT_CLASSES[letter] ?? letter);
+}
+
 const SKU_CODE_PATTERN = /^[a-z]{0,5}-?\d{1,8}$/;
 const SKU_CODE_PATTERN_PUNCT = /^[a-z0-9]{1,14}[-@$][a-z0-9]{1,14}$/i;
 

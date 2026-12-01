@@ -20,6 +20,17 @@ function DrawerHarness() {
   return <QuoteDrawer />;
 }
 
+function DrawerWithOutsideField() {
+  const cart = useQuoteCart();
+  return (
+    <>
+      <button type="button" onClick={() => cart.setDrawerOpen(true)}>Abrir seleção</button>
+      <input aria-label="Campo fora do painel" />
+      <QuoteDrawer />
+    </>
+  );
+}
+
 describe('QuoteDrawer', () => {
   beforeEach(() => {
     trackMock.mockClear();
@@ -87,6 +98,24 @@ describe('QuoteDrawer', () => {
     expect(input).toHaveValue(50);
   });
 
+  it.each([
+    ['Esc', () => fireEvent.keyDown(window, { key: 'Escape' })],
+    ['clique fora', () => {
+      const backdrop = document.querySelector('.drawer-backdrop');
+      if (!backdrop) return;
+      fireEvent.mouseDown(backdrop);
+      fireEvent.mouseUp(backdrop);
+      fireEvent.click(backdrop);
+    }],
+    ['botão fechar', () => fireEvent.click(screen.getByRole('button', { name: 'Fechar seleção' }))],
+  ])('fechar por %s grava a quantidade digitada sem blur (N-030)', (_label, close) => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Quantidade desejada de Mochila'), { target: { value: '240' } });
+    close();
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') as { items?: Array<{ quantity: number }> };
+    expect(saved.items?.[0]?.quantity).toBe(240);
+  });
+
   it('mostra o mínimo e avisa quando a quantidade digitada sobe para ele (E-150)', () => {
     render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
     expect(screen.getByText('Mín. 50 un.')).toBeInTheDocument();
@@ -98,5 +127,28 @@ describe('QuoteDrawer', () => {
     fireEvent.change(input, { target: { value: '120' } });
     fireEvent.blur(input);
     expect(screen.queryByText(/Ajustamos para o mínimo/)).not.toBeInTheDocument();
+  });
+
+  it('ao fechar, devolve o foco ao gatilho quando ele ainda está no painel', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerWithOutsideField /></QuoteCartProvider></MemoryRouter>);
+    const trigger = screen.getByRole('button', { name: 'Abrir seleção' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    expect(screen.getByRole('button', { name: 'Fechar seleção' })).toHaveFocus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('ao fechar, não tira o foco de um campo em que a pessoa já entrou fora do painel', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerWithOutsideField /></QuoteCartProvider></MemoryRouter>);
+    const trigger = screen.getByRole('button', { name: 'Abrir seleção' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    const field = screen.getByRole('textbox', { name: 'Campo fora do painel' });
+    field.focus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(field).toHaveFocus();
   });
 });

@@ -38,14 +38,20 @@ function hasUnsafeDisplayControls(value: string): boolean {
 
 export function normalizeSharedSelectionReferences(value: unknown): SharedSelectionReference[] {
   if (!Array.isArray(value) || value.length < 1 || value.length > MAX_SHARED_SELECTION_ITEMS) {
-    throw new SiteDatabaseError(`Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar.`, 'invalid_shared_selection', 400);
+    throw new SiteDatabaseError(`Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar.`, 'invalid_shared_selection', 422);
   }
   const unique = new Map<string, SharedSelectionReference>();
   value.forEach((candidate) => {
     if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
-      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     }
     const record = candidate as Record<string, unknown>;
+    // E-008: sem coerção. `q: true` ou `q: '5'` eram aceitos como 1 e 5.
+    const wrongType = typeof record.id !== 'string' || typeof record.q !== 'number'
+      || (record.v != null && typeof record.v !== 'string') || (record.c != null && typeof record.c !== 'string')
+      || (record.k != null && typeof record.k !== 'string') || (record.kn != null && typeof record.kn !== 'string')
+      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number');
+    if (wrongType) throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     const id = String(record.id || '');
     const quantity = Number(record.q);
     const variant = record.v == null ? undefined : String(record.v);
@@ -59,17 +65,17 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
       || (colorName !== undefined && (!colorName || colorName.length > 100 || hasUnsafeDisplayControls(colorName)))
       || (variant !== undefined && colorName !== undefined)
       || (record.d !== undefined && record.d !== 'alternative')) {
-      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     }
     if (hasKit && (!kitGroupId || !UUID_PATTERN.test(kitGroupId) || !kitName || kitName.length > 100 || hasUnsafeDisplayControls(kitName)
       || !Number.isInteger(kitQuantity) || kitQuantity < 1 || kitQuantity > 999_999
       || !Number.isInteger(unitsPerKit) || unitsPerKit < 1 || unitsPerKit > 100
       || quantity !== kitQuantity * unitsPerKit)) {
-      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
     }
     const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}) };
     const key = `${normalized.id}:${normalized.v || normalized.c || ''}`;
-    if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 400);
+    if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 422);
     unique.set(key, normalized);
   });
   const references = Array.from(unique.values());
@@ -79,7 +85,7 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
   }
   for (const components of Array.from(kits.values())) {
     if (components.length < 2 || components.some((component) => component.kn !== components[0]!.kn || component.kq !== components[0]!.kq)) {
-      throw new SiteDatabaseError('Revise os componentes e as quantidades do kit antes de compartilhar.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('Revise os componentes e as quantidades do kit antes de compartilhar.', 'invalid_shared_selection', 422);
     }
   }
   return references;
@@ -135,7 +141,13 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
   if (!result) return null;
-  const items = normalizeSharedSelectionReferences(result.items);
+  // E-058: referência inválida vinda do banco é falha do serviço (503), não erro de quem pediu (4xx).
+  let items: SharedSelectionReference[];
+  try {
+    items = normalizeSharedSelectionReferences(result.items);
+  } catch {
+    throw new SiteDatabaseError('Este link não está disponível agora.', 'invalid_shared_selection_response');
+  }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
   return { items, expiresAt: result.expiresAt };
 }

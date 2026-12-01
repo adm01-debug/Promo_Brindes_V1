@@ -22,7 +22,7 @@ const WORKFLOWS_DIR = path.join(ROOT, '.github', 'workflows');
 
 // Injetadas pela plataforma em tempo de execução: documentá-las no exemplo sugeriria,
 // erradamente, que alguém precisa defini-las na Vercel.
-const PLATFORM_PROVIDED = new Set(['NODE_ENV', 'VERCEL_ENV', 'VERCEL_URL', 'CI']);
+const PLATFORM_PROVIDED = new Set(['NODE_ENV', 'VERCEL_ENV', 'VERCEL_URL', 'VERCEL_BRANCH_URL', 'CI']);
 // Chaves que só existem para teste. Não entram no exemplo porque defini-las em
 // produção mudaria o comportamento da rota.
 const TEST_ONLY = new Set(['SITE_TEST_APP_SHELL']);

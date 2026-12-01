@@ -55,7 +55,7 @@ const quotePayload = {
     key: '11111111-1111-4111-8111-111111111111::verde',
     productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila',
     sku: 'MO-42', imageUrl: 'https://cdn.example.test/mochila.webp', quantity: 100, minQuantity: 50,
-    variantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
+    colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
   }],
   campaign: { source: 'finder', moment: 'onboarding', audience: 'colaboradores', scale: '51-200', mood: 'sustentavel' },
   briefing: { actionName: 'Boas-vindas 2026', budgetRange: '51-100', budgetScope: 'por-pessoa', responseChannel: 'whatsapp', brandAssetStatus: 'logo-pronto' },
@@ -85,7 +85,6 @@ function catalogResponse() {
     min_quantity: quoteItem.minQuantity,
     primary_image_url: 'https://catalogo-canonico.test/mochila-validada.webp',
     color_swatches: [{
-      variant_id: quoteItem.variantId,
       color_name: quoteItem.colorName,
       color_hex: quoteItem.colorHex,
       image_url: 'https://catalogo-canonico.test/mochila-verde.webp',
@@ -190,7 +189,9 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_request_meta.briefing).toEqual(quotePayload.briefing);
     expect(sent.p_request_meta.notificationPreferences).toEqual({ emailCopy: true, whatsappCopy: true });
     expect(sent.p_request_meta).not.toHaveProperty('ip');
-    expect(sent.p_payload.items[0].variantId).toBe('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    // O catálogo público não publica ID de variante: a cor é conciliada só pelo nome.
+    expect(sent.p_payload.items[0]).not.toHaveProperty('variantId');
+    expect(sent.p_payload.items[0].colorName).toBe('Verde');
     expect(sent.p_payload.items[0].decisionGroup).toBe('alternative');
     expect(sent.p_payload.items[0].imageUrl).toBe('https://catalogo-canonico.test/mochila-verde.webp');
   });
@@ -728,5 +729,30 @@ describe('APIs de leads isoladas', () => {
       kind: 'contact', correlationId, errorClass: 'TypeError',
     });
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain('ana@empresa.com.br');
+  });
+
+  it('sem SITE_PUBLIC_ORIGIN responde 503 origin_not_configured antes de tocar no banco (E-031)', async () => {
+    configureSiteDatabase();
+    vi.stubEnv('SITE_PUBLIC_ORIGIN', '');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await quoteHandler(request(quotePayload), response);
+    expect(result.statusCode).toBe(503);
+    expect(result.body).toMatchObject({ error: 'origin_not_configured' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('banco que não responde vira 503 controlado, nunca 500 (E-031)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn((_url: string | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    })));
+    const { result, response } = responseDouble();
+    const pending = contactHandler(request(contactPayload), response);
+    await vi.advanceTimersByTimeAsync(30_000);
+    await pending;
+    expect(result.statusCode).toBe(503);
+    expect(['request_deadline_exceeded', 'database_unavailable']).toContain((result.body as { error: string }).error);
   });
 });
