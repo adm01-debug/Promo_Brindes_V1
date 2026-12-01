@@ -25,7 +25,18 @@ export default defineConfig({
   build: {
     target: 'es2022',
     modulePreload: { polyfill: false },
-    rollupOptions: { output: { hashCharacters: 'hex' } },
+    rollupOptions: {
+      output: {
+        hashCharacters: 'hex',
+        // Vite 8.4 (rolldown 1.3) passou a fundir na entrada os módulos que a
+        // entrada compartilha com rotas lazy (React, React Router), levando-a de
+        // ~290 para ~345 KiB. Este grupo devolve esses pacotes a um arquivo próprio,
+        // como no Vite 8.3, que fica em cache entre deploys.
+        codeSplitting: {
+          groups: [{ name: 'vendor-router', test: /node_modules[\\/](react|react-router|react-router-dom)[\\/]/ }],
+        },
+      },
+    },
     sourcemap: process.env.VITE_BUILD_SOURCEMAP === 'true',
     cssCodeSplit: true,
     // O manifest permite distinguir o JavaScript inicial dos chunks lazy no
