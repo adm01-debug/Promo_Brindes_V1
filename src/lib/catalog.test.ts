@@ -154,8 +154,8 @@ describe('catálogo público', () => {
     const and = params.get('and') || '';
 
     expect(and).toContain(`category_id.in.(${rootCategoryId},${childCategoryId})`);
-    expect(and).toContain('or(name.ilike.*squeeze*');
-    expect(and).toContain('or(name.ilike.*premium*');
+    expect(and).toContain('or(name.imatch.sq[uúü][eéê][eéê]z[eéê],sku.ilike.*squeeze*');
+    expect(and).toContain('or(name.imatch.pr[eéê]m[ií][uúü]m,sku.ilike.*premium*');
     expect(and).toContain('colors.cs."[\\"PRETO\\"]"');
     expect(and).toContain('materials.cs."[\\"Aço Inox\\"]"');
     expect(params.get('allows_personalization')).toBe('eq.true');
@@ -166,9 +166,24 @@ describe('catálogo público', () => {
 
   it('expande sinônimos dentro de OR sem transformar alternativas em exigências simultâneas', () => {
     const and = buildCatalogParams({ search: 'power bank' }).get('and') || '';
-    expect(and).toContain('name.ilike.*powerbank*');
-    expect(and).toContain('name.ilike.*carregador portatil*');
+    expect(and).toContain('name.imatch.p[oóôõ]w[eéê]rb[aáàâã]nk');
+    expect(and).toContain('name.imatch.[cç][aáàâã]rr[eéê]g[aáàâã]d[oóôõ]r p[oóôõ]rt[aáàâã]t[ií]l');
     expect(and.match(/or\(/g)).toHaveLength(1);
+  });
+
+  it('CA 024: busca sem acento casa nome, título e resumo acentuados; SKU segue literal', () => {
+    const and = buildCatalogParams({ search: 'termica' }).get('and') || '';
+    const pattern = /name\.imatch\.([^,)]+)/.exec(and)?.[1] ?? '';
+    // O imatch do PostgREST é regex sem caixa: a classe aceita a vogal com e sem acento.
+    const regex = new RegExp(pattern, 'iu');
+    expect(regex.test('Garrafa Térmica 500 ml')).toBe(true);
+    expect(regex.test('Garrafa termica')).toBe(true);
+    expect(regex.test('Caneca de porcelana')).toBe(false);
+    expect(and).toContain(`short_description.imatch.${pattern}`);
+    expect(and).toContain(`ai_title.imatch.${pattern}`);
+    expect(and).toContain('sku.ilike.*termica*');
+    expect(and).not.toContain('name.ilike');
+    expect(new RegExp(/name\.imatch\.([^,)]+)/.exec(buildCatalogParams({ search: 'ação' }).get('and') || '')?.[1] ?? '', 'iu').test('Kit Ação Social')).toBe(true);
   });
 
   it('descarta IDs de categoria capazes de alterar a expressão PostgREST', () => {
@@ -200,6 +215,23 @@ describe('catálogo público', () => {
     const now = Date.parse('2026-09-09T12:00:00.000Z');
     expect(buildNoveltyProfileFilter(now)).toBe('(is_new.eq.true,and(created_at.gte.2026-08-10T12:00:00.000Z,created_at.lte.2026-09-09T12:00:00.000Z))');
     expect(buildCatalogParams({ profile: 'new' }).get('or')).toMatch(/^\(is_new\.eq\.true,and\(created_at\.gte\./);
+  });
+
+  it('CA 053: descrição e resumo do fornecedor chegam sem tags HTML nem links markdown', () => {
+    const product = mapProductRow({
+      ...row,
+      ai_description: null,
+      ai_summary: null,
+      short_description: '<p>Garrafa <b>térmica</b>&nbsp;de 500 ml</p>',
+      description: '<p>Parede dupla.</p><br/><img src="x" onerror="alert(1)">Veja [ficha técnica](https://fornecedor.example/x) ![foto](https://fornecedor.example/y.jpg)<ul><li>Aço inox</li><li>Tampa &amp; alça</li></ul><script>alert(1)</script>Medida < 5 cm',
+    });
+    expect(product?.shortDescription).toBe('Garrafa térmica de 500 ml');
+    expect(product?.description).toBe('Parede dupla.\n\nVeja ficha técnica\n\n- Aço inox\n\n- Tampa & alça\n\nMedida < 5 cm');
+  });
+
+  it('não lê variant_id do swatch, coluna proibida pelo contrato público', () => {
+    const product = mapProductRow({ ...row, color_swatches: [{ variant_id: 'interno-1', color_name: 'Azul', color_hex: '#0000ff' }] });
+    expect(product?.colors).toEqual([{ name: 'Azul', hex: '#0000ff', imageUrl: undefined }]);
   });
 
   it('recusa registros sem identidade pública completa', () => {

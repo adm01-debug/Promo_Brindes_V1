@@ -55,7 +55,7 @@ const quotePayload = {
     key: '11111111-1111-4111-8111-111111111111::verde',
     productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila',
     sku: 'MO-42', imageUrl: 'https://cdn.example.test/mochila.webp', quantity: 100, minQuantity: 50,
-    variantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
+    colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
   }],
   campaign: { source: 'finder', moment: 'onboarding', audience: 'colaboradores', scale: '51-200', mood: 'sustentavel' },
   briefing: { actionName: 'Boas-vindas 2026', budgetRange: '51-100', budgetScope: 'por-pessoa', responseChannel: 'whatsapp', brandAssetStatus: 'logo-pronto' },
@@ -85,7 +85,6 @@ function catalogResponse() {
     min_quantity: quoteItem.minQuantity,
     primary_image_url: 'https://catalogo-canonico.test/mochila-validada.webp',
     color_swatches: [{
-      variant_id: quoteItem.variantId,
       color_name: quoteItem.colorName,
       color_hex: quoteItem.colorHex,
       image_url: 'https://catalogo-canonico.test/mochila-verde.webp',
@@ -190,7 +189,9 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_request_meta.briefing).toEqual(quotePayload.briefing);
     expect(sent.p_request_meta.notificationPreferences).toEqual({ emailCopy: true, whatsappCopy: true });
     expect(sent.p_request_meta).not.toHaveProperty('ip');
-    expect(sent.p_payload.items[0].variantId).toBe('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    // O catálogo público não publica ID de variante: a cor é conciliada só pelo nome.
+    expect(sent.p_payload.items[0]).not.toHaveProperty('variantId');
+    expect(sent.p_payload.items[0].colorName).toBe('Verde');
     expect(sent.p_payload.items[0].decisionGroup).toBe('alternative');
     expect(sent.p_payload.items[0].imageUrl).toBe('https://catalogo-canonico.test/mochila-verde.webp');
   });

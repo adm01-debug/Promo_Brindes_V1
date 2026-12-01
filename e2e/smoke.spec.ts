@@ -318,7 +318,7 @@ test('biblioteca de catálogos transforma contexto em coleções compartilhávei
 
 test('seleção compartilhada copia o link e anuncia o resultado', async ({ page }, testInfo) => {
   await enableClipboardForTest(page, testInfo.project.name);
-  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, v: 'variant-blue' }] })).toString('base64url');
+  const selection = Buffer.from(JSON.stringify({ v: 1, i: [{ id: product.id, q: 100, c: 'Azul' }] })).toString('base64url');
   await page.goto(`/selecoes/compartilhada?s=${selection}`);
   await expect(page.getByRole('heading', { name: /Uma direção para começar a conversa/i })).toBeVisible();
   await expect(page.getByText(product.name).first()).toBeVisible();
@@ -371,7 +371,7 @@ test('link persistente espera a consulta e confirma antes de substituir a seleç
   });
   await page.route('**/api/shared-selections', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
-    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, v: 'variant-blue' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [{ id: product.id, q: 100, c: 'Azul' }], expiresAt: '2026-10-11T12:00:00.000Z' }) });
   });
 
   await page.goto(`/selecoes/compartilhada?s=${token}`);

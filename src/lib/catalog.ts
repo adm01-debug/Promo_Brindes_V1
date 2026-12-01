@@ -1,7 +1,8 @@
 import type { CatalogProduct, Category, ProductColor } from '../types';
-import { buildCatalogSearchGroups, normalizeSku } from './search';
+import { accentInsensitivePattern, buildCatalogSearchGroups, normalizeSku } from './search';
 import { isCatalogCategoryId, parseCatalogPage, resolveColorValues, resolveMaterialValues } from './catalogFilters';
 import { isWithinNoveltyWindow, productBadgeConfig } from './productBadges';
+import { cleanSupplierText } from '../../shared/supplierText';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const CANONICAL_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
@@ -198,9 +199,10 @@ function normalizeColors(value: unknown): ProductColor[] {
     const item = raw as Record<string, unknown>;
     const name = typeof item.color_name === 'string' ? item.color_name.trim() : '';
     if (!name) return [];
+    // O contrato público só publica nome, cor e imagem do swatch: variant_id é coluna
+    // proibida (scripts/check-catalog-public-contract.mjs) e nunca é lido daqui.
     return [
       {
-        variantId: typeof item.variant_id === 'string' ? item.variant_id : undefined,
         name,
         hex: typeof item.color_hex === 'string' ? item.color_hex : '#d7d7d2',
         imageUrl: typeof item.image_url === 'string' ? item.image_url : undefined,
@@ -222,7 +224,7 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
   const dimensions = row.dimensions && typeof row.dimensions === 'object'
     ? (row.dimensions as Record<string, unknown>)
     : {};
-  const shortDescription = row.ai_summary?.trim() || row.short_description?.trim() || '';
+  const shortDescription = cleanSupplierText(row.ai_summary) || cleanSupplierText(row.short_description);
 
   return {
     id: row.id,
@@ -230,7 +232,7 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
     sku: row.sku.trim(),
     slug: row.slug?.trim() || row.id,
     description:
-      row.ai_description?.trim() || row.description?.trim() || shortDescription ||
+      cleanSupplierText(row.ai_description) || cleanSupplierText(row.description) || shortDescription ||
       'Um brinde pensado para valorizar a presença da sua marca.',
     shortDescription,
     imageUrl: images[0] || '/images/product-placeholder.svg',
@@ -402,12 +404,15 @@ export function buildCatalogParams(query: CatalogQuery = {}): URLSearchParams {
       andGroups.push(`category_id.in.(${list})`);
     }
     buildCatalogSearchGroups(search).forEach((alternatives) => {
-      const fields = alternatives.flatMap((term) => [
-        `name.ilike.*${term}*`,
-        `sku.ilike.*${term}*`,
-        `short_description.ilike.*${term}*`,
-        `ai_title.ilike.*${term}*`,
-      ]);
+      const fields = alternatives.flatMap((term) => {
+        const pattern = accentInsensitivePattern(term);
+        return [
+          `name.imatch.${pattern}`,
+          `sku.ilike.*${term}*`,
+          `short_description.imatch.${pattern}`,
+          `ai_title.imatch.${pattern}`,
+        ];
+      });
       andGroups.push(`or(${fields.join(',')})`);
     });
   }
