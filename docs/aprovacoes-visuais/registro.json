@@ -208,16 +208,16 @@
       "path": "docs/mockups-flags-d7-20261201/area-cliente-itens-decisao-celular-390.png",
       "kind": "base",
       "approvalId": null,
-      "sha256": "5590bdfa436b0c2e33f014d2e7013b942c50ea4623b696e5e581c25ce7f76f44",
+      "sha256": "c4d9e8a3013424424c4afdff8cc9f0ffa35fab6b3217c29bef2376cee9147652",
       "width": 724,
       "height": 824,
-      "bytes": 81288
+      "bytes": 94610
     },
     {
       "path": "docs/mockups-flags-d7-20261201/area-cliente-itens-decisao-desktop-1280.png",
       "kind": "base",
       "approvalId": null,
-      "sha256": "fa83e464265f28f5b5914dcf8812da6315a002533eef4c16c2bd5382f5e70bd6",
+      "sha256": "707d66b630a882dec55028c8b746fb53c5d319f8122351d9e4193f865dfcef90",
       "width": 803,
       "height": 368,
       "bytes": 37578
@@ -241,7 +241,25 @@
       "bytes": 31918
     },
     {
-      "path": "docs/mockups-flags-d7-20261201/drawer-link-revogar-celular-390.png",
+      "path": "docs/mockups-flags-d7-20261201/drawer-link-compartilhado-revogar-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "d1b4530f711fff886fb338c95ac4c6d691917ffad25be527bb096775758031d1",
+      "width": 780,
+      "height": 1688,
+      "bytes": 146278
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-link-compartilhado-revogar-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "0c21f55f5259bc6172dedc2e1bbf5d904921b8737ed19fa01dcbb71c2c45c036",
+      "width": 520,
+      "height": 900,
+      "bytes": 70174
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-link-copiado-revogar-celular-390.png",
       "kind": "base",
       "approvalId": null,
       "sha256": "b79752d60a7e4f13c10a11f8971e04def1cccec26bcacbc18e1ed24899a65f61",
@@ -250,13 +268,31 @@
       "bytes": 146172
     },
     {
-      "path": "docs/mockups-flags-d7-20261201/drawer-link-revogar-desktop-1280.png",
+      "path": "docs/mockups-flags-d7-20261201/drawer-link-copiado-revogar-desktop-1280.png",
       "kind": "base",
       "approvalId": null,
       "sha256": "0405256097327e602220bbdb634c002d2c0a494319211a0e512cee494996d987",
       "width": 520,
       "height": 900,
       "bytes": 69600
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-prioridade-fase1-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "b97f7d5560b6badaa1e01a5bccf23a1dfa1d8b0a59f791161f85f786eaf63571",
+      "width": 780,
+      "height": 1688,
+      "bytes": 144358
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-prioridade-fase1-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "5e0ea793225419d6cd5f3949cda8502d706f8ad73f6bcb7b716c500082e85573",
+      "width": 520,
+      "height": 900,
+      "bytes": 69043
     },
     {
       "path": "docs/mockups-flags-d7-20261201/drawer-prioridade-validade-celular-390.png",
@@ -293,6 +329,33 @@
       "width": 1146,
       "height": 295,
       "bytes": 36980
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/orcamento-impressao-a4.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "c58dac9fe67e9f9fb875dca33189f0bb965e8938dd43d294b9f6e1f29e4c8a94",
+      "width": 796,
+      "height": 2250,
+      "bytes": 84881
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/selecao-compartilhada-link-revogado-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "b0c4dba10036dc08c1327e3bc61f1bc51aad8279f7135bbb85526df128c12254",
+      "width": 780,
+      "height": 2564,
+      "bytes": 601046
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/selecao-compartilhada-link-revogado-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "f7c2037b510b52c5e27334775710318c1849c78e6459e2a9458c37bfbfaf7c64",
+      "width": 1280,
+      "height": 1409,
+      "bytes": 454754
     }
   ]
 }

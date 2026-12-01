@@ -82,6 +82,24 @@ test('proposta apontando para aprovacao inexistente ou nao aprovada é reprovada
   assert.ok(recusada.some((e) => /nao aprovada/.test(e)));
 });
 
+test('captura base com approvalId inexistente ou nao aprovado é reprovada', () => {
+  const png = { path: 'docs/m/base.png', sha256: 'c'.repeat(64), width: 1, height: 1, bytes: 10 };
+  const inexistente = validateRegistry(
+    { approvals: [approval], assets: [{ ...png, kind: 'base', approvalId: 'AV-NAO-EXISTE' }] },
+    [png],
+  );
+  assert.ok(inexistente.some((e) => /aprovacao inexistente AV-NAO-EXISTE/.test(e)), inexistente.join('; '));
+
+  const recusada = validateRegistry(
+    { approvals: [{ ...approval, decision: 'recusado' }], assets: [{ ...png, kind: 'base', approvalId: 'AV-test' }] },
+    [png],
+  );
+  assert.ok(recusada.some((e) => /nao aprovada/.test(e)), recusada.join('; '));
+
+  const semVinculo = validateRegistry({ approvals: [], assets: [{ ...png, kind: 'base', approvalId: null }] }, [png]);
+  assert.deepEqual(semVinculo, []);
+});
+
 test('aprovacao sem dono, data, PR ou merge commit completo é reprovada', () => {
   const incompleta = { ...approval, approvedBy: '', approvedAt: '01/10/2026', pr: '1', mergeCommit: 'abc' };
   const errors = validateRegistry({ approvals: [incompleta], assets: [] }, []);

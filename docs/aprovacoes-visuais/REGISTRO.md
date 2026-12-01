@@ -15,6 +15,7 @@ reprova a mudança quando:
 - um PNG versionado nas pastas de mockup **não** está no registro;
 - o hash ou as dimensões do arquivo em disco divergem do registro (a imagem aprovada foi trocada);
 - uma imagem marcada como `proposta` não aponta para uma aprovação `aprovado`;
+- qualquer imagem (inclusive `base`) com `approvalId` preenchido aponta para aprovação inexistente ou não `aprovado`;
 - uma aprovação não tem `approvedBy`, `approvedAt`, número de PR, `mergeCommit` de 40 caractéres ou evidência;
 - duas aprovações usam o mesmo `id`, ou o mesmo arquivo é registrado duas vezes;
 - existe pasta `docs/mockups-*` fora de `roots` no registro (mockup novo entra versionado sem dono nem data);
@@ -48,42 +49,65 @@ comparação antes/depois.
 ## Aguardando aprovação do dono: telas das três flags (D7)
 
 Decisão de origem: D7 (`docs/decisoes/2026-12-01-decisoes-delegadas.md`). As três flags abaixo já têm código
-e migration em produção, mas a interface que elas mostram nunca foi aprovada visualmente e hoje está invisível:
+e migration em produção, mas a interface que elas mostram nunca foi aprovada visualmente e hoje está invisível.
+Elas ligam uma por vez, então cada fase é capturada com **exatamente** as flags daquela fase ligadas:
 
-| Ordem | Flag | Liga quando |
+| Fase | Flags ligadas | Liga quando |
 | --- | --- | --- |
-| 1 | `VITE_QUOTE_DECISION_GROUPS_ENABLED` | o dono aprovar as capturas 1, 2 e 5 |
-| 2 | `VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED` | o dono aprovar as capturas 2 e 3 e o aviso de privacidade citar o link compartilhado (L19) |
-| 3 | `VITE_CUSTOMER_ADJUSTMENTS_ENABLED` | o dono aprovar a captura 4, houver operador comercial ativo (D3) e o e2e do pedido de ajuste (PF-25a) estiver verde |
+| 1 | `VITE_QUOTE_DECISION_GROUPS_ENABLED` | o dono aprovar as capturas 1, 2, 6 e 7 |
+| 2 | + `VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED` | o dono aprovar as capturas 3, 4, 5 e 8 e o aviso de privacidade citar o link compartilhado (L19) |
+| 3 | + `VITE_CUSTOMER_ADJUSTMENTS_ENABLED` | o dono aprovar a captura 9, houver operador comercial ativo (D3) e o e2e do pedido de ajuste (PF-25a) estiver verde |
 
-Capturas em `docs/mockups-flags-d7-20261201/`, cada uma em desktop (1280 px) e celular (390 px). São capturas
-reais do código da `main` (`9e8f643`), não propostas desenhadas; por isso entram com `kind: "base"` e
-`approvalId: null`. Quando o dono aprovar, criar uma entrada `AV-...` em `approvals` com a PR da aprovação.
+Capturas em `docs/mockups-flags-d7-20261201/`, em desktop (1280 px) e celular (390 px), salvo a impressão.
+São capturas reais do código, não propostas desenhadas; por isso entram com `kind: "base"` e `approvalId: null`.
 
-| # | Arquivos (`-desktop-1280.png` / `-celular-390.png`) | Flag | O que mostra |
+| # | Arquivos (`-desktop-1280.png` / `-celular-390.png`) | Fase | O que mostra |
 | --- | --- | --- | --- |
 | 1 | `orcamento-como-considerar` | 1 | Seletor "Como considerar" (Referência principal / Alternativa para comparar) em cada item de `/orcamento` |
-| 2 | `drawer-prioridade-validade` | 1 e 2 | Drawer "Minha seleção": seletor de decisão em cada item (no drawer o rótulo é "Prioridade") e o texto "Válido por 30 dias e revogável neste dispositivo." |
-| 3 | `drawer-link-revogar` | 2 | Drawer depois de gerar o link: "Link copiado" e o botão "Revogar link" |
-| 4 | `area-cliente-precisa-ajustar` | 3 | Bloco "Precisa ajustar algo?" no detalhe do orçamento da Área do Cliente |
-| 5 | `area-cliente-itens-decisao` | 1 | Selo "Alternativa para comparar" nos itens enviados, no mesmo detalhe |
+| 2 | `drawer-prioridade-fase1` | 1 | Drawer "Minha seleção" só com a flag 1: seletor "Prioridade" em cada item; o bloco de compartilhar continua o atual, sem validade nem "Revogar link" |
+| 3 | `drawer-prioridade-validade` | 2 | O mesmo drawer com o texto "Válido por 30 dias e revogável neste dispositivo." |
+| 4 | `drawer-link-compartilhado-revogar` | 2 | Depois de compartilhar em celular (iOS/Android) ou Safari/Chrome no Mac e no Windows, que têm a folha de compartilhamento nativa: botão "Compartilhado" e "Revogar link". **É o estado que a maioria vê** |
+| 5 | `drawer-link-copiado-revogar` | 2 | Depois de compartilhar em navegador sem folha nativa (Firefox no desktop, Chrome no Linux): "Link copiado" e "Revogar link" |
+| 6 | `area-cliente-itens-decisao` | 1 | Selo "Alternativa para comparar" nos itens enviados, no detalhe do orçamento da Área do Cliente |
+| 7 | `orcamento-impressao-a4.png` (arquivo único) | 1 | As duas páginas A4 do PDF que sai de "Imprimir" no `/orcamento`: cada item ganha a linha em negrito "Referência principal" ou "Alternativa para comparar" (`.quote-item__print-decision`). Não há versão celular: o PDF é A4 em qualquer aparelho |
+| 8 | `selecao-compartilhada-link-revogado` | 2 | O que vê quem abre um link revogado ou expirado: bloco "Não deu para abrir agora." com "Este link expirou ou foi revogado." e o botão "Tentar novamente" |
+| 9 | `area-cliente-precisa-ajustar` | 3 | Bloco "Precisa ajustar algo?" no detalhe do orçamento da Área do Cliente |
 
-Como foram geradas: `npm run build` com as três flags `true` (o mesmo comando do `webServer` do
-`playwright.config.ts`), `vite preview` local e Chromium do Playwright. Os produtos são dois itens reais do
-catálogo canônico (`v_site_products_public`, SKUs 53791 e PV-00843). O pedido e o cliente da Área do Cliente
-são fictícios (`cliente@example.invalid`, "Empresa de exemplo"), servidos por interceptação de rede, sem tocar
-o banco. A rede da sessão recusou `imagedelivery.net`, então a foto do produto aparece como o placeholder do
-próprio site (`/images/product-placeholder.svg`); o layout avaliado não muda. A criação do link compartilhado
-também foi interceptada, sem gravar nada em produção.
+Como foram geradas: três builds locais (`vite build`) com as mesmas variáveis do `webServer` do
+`playwright.config.ts`, cada um só com as flags da sua fase; `vite preview` local e Chromium do Playwright.
+O código das telas é o da `9e8f643`; `QuoteDrawer.tsx`, `QuotePage.tsx`, `SharedSelectionPage.tsx`,
+`CustomerQuotePage.tsx`, `sharedSelection.ts` e `styles.css` estão idênticos na `main` `7b724e1`.
+Os produtos são dois itens reais do catálogo canônico (`v_site_products_public`, SKUs 53791 e PV-00843).
+O pedido e o cliente da Área do Cliente são fictícios (`cliente@example.invalid`, "Empresa de exemplo"),
+servidos por interceptação de rede, sem tocar o banco. A criação e a leitura do link compartilhado também foram
+interceptadas (a leitura devolve o mesmo 404 que `api/shared-selections.ts` devolve para link revogado), sem
+gravar nada em produção. Na captura 4, a folha nativa foi simulada como concluída, porque o Chromium headless não
+tem Web Share API. A impressão saiu de `page.pdf` com mídia `print`, sem "gráficos de fundo" (o padrão da caixa
+de impressão do Chrome), convertida em PNG a 96 dpi. A rede da sessão recusou `imagedelivery.net`, então a foto
+do produto aparece como o placeholder do próprio site (`/images/product-placeholder.svg`); o layout avaliado
+não muda. Na captura 8 (página inteira, cortada no rodapé), o botão flutuante "Minha seleção" do celular aparece
+no meio da imagem porque fica fixo na tela; no aparelho ele fica no rodapé da tela.
 
 O que as capturas revelam e o dono decide junto com a aprovação:
 
 - No celular (390 px), o seletor "Como considerar" do `/orcamento` corta o texto da opção ("Referência princip",
   "Alternativa para c").
 - O mesmo seletor tem dois rótulos: "Como considerar" no orçamento e "Prioridade" no drawer.
-- No drawer em desktop, "Link copiado" quebra em duas linhas ao lado do ícone.
+- Só no caminho sem folha nativa (captura 5), "Link copiado" quebra em duas linhas ao lado do ícone no desktop.
+- Link revogado ou expirado (captura 8): "Tentar novamente" só recarrega a página e nunca resolve, e
+  no topo "Duplicar e ajustar" fica desabilitado e "Copiar link" segue ativo, copiando o link revogado. Corrigir isso é mudança de tela e precisa de proposta
+  própria; com a captura aprovada como está, a fase 2 sobe com esse comportamento.
+- Na impressão (captura 7), o atalho "Pular para o conteúdo" sai impresso no fim da página 1 e "Continuar
+  escolhendo" encosta no selo do topo. Nada disso vem da flag 1 (o único elemento da flag no PDF é a linha de
+  prioridade), mas aparece no mesmo PDF.
 - As frases do drawer "Transformar em briefing" e "A curadoria analisa sua seleção..." vão mudar com o lote de
   textos (L21); não fazem parte desta aprovação.
+
+Quando o dono aprovar uma fase: criar a entrada `AV-...` em `approvals` (com a PR da aprovação, `mergeCommit`,
+`approvedBy`, `approvedAt` e evidência) e preencher `approvalId` das capturas daquela fase com esse id. O
+validador confere `approvalId` de qualquer `kind`, inclusive `base`: id com erro de digitação ou sem entrada em
+`approvals` reprova o `npm run approvals:visual:check`. A flag só liga com todas as capturas da sua fase
+apontando para uma aprovação `aprovado`.
 
 ## Lacunas conhecidas
 
