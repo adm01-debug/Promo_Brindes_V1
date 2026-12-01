@@ -49,4 +49,16 @@ describe('SearchAutocomplete', () => {
     expect(input).toHaveAttribute('aria-expanded', 'false');
     expect(input).not.toHaveAttribute('aria-activedescendant');
   });
+
+  it('abre o teclado de busca sem correção automática (E-155)', () => {
+    render(
+      <SearchAutocomplete variant="header" inputId="header-search" label="Buscar produtos" value="" placeholder="Buscar" categories={[]} onChange={vi.fn()} onSubmit={vi.fn()} onSelect={vi.fn()} />,
+    );
+    const input = screen.getByRole('combobox', { name: 'Buscar produtos' });
+    expect(input).toHaveAttribute('type', 'search');
+    expect(input).toHaveAttribute('enterkeyhint', 'search');
+    expect(input).toHaveAttribute('autocorrect', 'off');
+    expect(input).toHaveAttribute('autocapitalize', 'off');
+    expect(input).toHaveAttribute('spellcheck', 'false');
+  });
 });

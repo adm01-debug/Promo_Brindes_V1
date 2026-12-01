@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { validateClaims } from '../scripts/validate-commercial-claims.mjs';
+import { findLineDrift, fixLineDrift, validateClaims } from '../scripts/validate-commercial-claims.mjs';
 
 const FILES = {
   'src/a.tsx': ['linha um', 'Receba uma proposta real', 'outra linha'],
@@ -83,7 +83,22 @@ test('linha fora do arquivo reprova', () => {
   assert.ok(errors.some((error) => error.includes('linha fora do arquivo')));
 });
 
-test('snippet que nao esta naquela linha reprova (afirmacao mudou de lugar)', () => {
+test('trecho que só mudou de linha no mesmo arquivo não reprova e aparece como deslocamento', () => {
+  const inventory = base();
+  inventory.claims[0].where[0].line = 1;
+  assert.deepEqual(validateClaims(inventory, read), []);
+  assert.deepEqual(findLineDrift(inventory, read), [{ id: 'AC-01', file: 'src/a.tsx', snippet: 'proposta real', from: 1, to: 2 }]);
+});
+
+test('fixLineDrift reescreve a linha no JSON e na tabela do inventário', () => {
+  const json = '{\n  "file": "src/a.tsx",\n  "line": 1,\n  "snippet": "proposta real"\n}';
+  const markdown = '| AC-01 | `a.tsx:1` |';
+  const fixed = fixLineDrift([{ id: 'AC-01', file: 'src/a.tsx', snippet: 'proposta real', from: 1, to: 2 }], json, markdown);
+  assert.match(fixed.json, /"line": 2,/);
+  assert.equal(fixed.markdown, '| AC-01 | `a.tsx:2` |');
+});
+
+test('snippet que saiu do arquivo reprova (afirmacao mudou de lugar)', () => {
   const inventory = base();
   inventory.claims[0].where[0].snippet = 'texto que saiu do site';
   const errors = validateClaims(inventory, read);
