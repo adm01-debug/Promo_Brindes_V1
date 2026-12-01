@@ -82,6 +82,10 @@ export type Database = {
         Args: { p_company: string; p_display_name: string }
         Returns: Json
       }
+      correct_my_quote_phone: {
+        Args: { p_phone: string; p_request_id: string }
+        Returns: Json
+      }
       create_my_briefing_asset: {
         Args: {
           p_kind?: string
@@ -312,6 +316,14 @@ export type Database = {
       site_notification_queue_health: { Args: never; Returns: Json }
       update_site_quote_status: {
         Args: { p_request_id: string; p_status: string }
+        Returns: Json
+      }
+      withdraw_my_quote_contact_consent: {
+        Args: { p_request_id: string }
+        Returns: Json
+      }
+      withdraw_my_whatsapp_consent: {
+        Args: { p_request_id?: string }
         Returns: Json
       }
     }
@@ -1343,6 +1355,14 @@ export type Database = {
           p_request_kind: string
         }
         Returns: Json
+      }
+      cancel_titular_withdrawn_notifications: {
+        Args: {
+          p_quote_ids: string[]
+          p_reason: string
+          p_whatsapp_only: boolean
+        }
+        Returns: number
       }
       commercial_team_adjustment_alert_payload: {
         Args: { p_delivery_id: string }
