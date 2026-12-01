@@ -28,6 +28,7 @@ import { useAllCategories, useCatalog } from './hooks';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
+import { restoreFocus } from './overlayDismiss';
 
 function validProfile(value: string | null): ProfileParam {
   return value === 'destaques' || value === 'novos' || value === 'kits' ? value : 'todos';
@@ -264,7 +265,7 @@ export function useCatalogPageState() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
     document.addEventListener('keydown', handleKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', handleKeyDown); triggerButton?.focus(); };
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
   }, [mobileFiltersOpen]);
 
   function updateParams(values: Record<string, string | null>, scroll = false) {
@@ -272,7 +273,8 @@ export function useCatalogPageState() {
     Object.entries(values).forEach(([key, value]) => value ? next.set(key, value) : next.delete(key));
     if (!('pagina' in values)) next.delete('pagina');
     setParams(next);
-    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    // E-098: respeita a preferência do sistema por menos movimento.
+    if (scroll) window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function submitSearch(value: string, suggestion = false) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion });

@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 export default function PrivacyPage() {
@@ -7,7 +8,7 @@ export default function PrivacyPage() {
   const accountClosed = (location.state as { lgpdAccountClosed?: boolean } | null)?.lgpdAccountClosed === true;
   return (
     <>
-      <Seo title="Aviso de privacidade" path="/privacidade" />
+      <Seo title={publicPageMeta.privacidade.title} description={publicPageMeta.privacidade.description} path="/privacidade" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Privacidade" }]} /></div>
       <header className="legal-hero"><div className="container"><span className="section-kicker">Transparência</span><h1>Aviso de privacidade</h1><p>Última atualização: setembro de 2026</p></div></header>
       {accountClosed && <div className="container"><div className="customer-data-note" role="status"><strong>Conta encerrada.</strong> Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.</div></div>}

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { backdropDismissProps } from '../lib/overlayDismiss';
 
 export interface ClearSelectionConfirmProps {
   open: boolean;
@@ -40,7 +41,7 @@ export function ClearSelectionConfirm({ open, itemCount, onCancel, onConfirm, id
   const descriptionId = `${idSuffix}-clear-description`;
 
   return (
-    <div className="quote-clear-backdrop" role="presentation" onMouseDown={(event) => { if (event.currentTarget === event.target) onCancel(); }}>
+    <div className="quote-clear-backdrop" role="presentation" {...backdropDismissProps(onCancel)}>
       <section ref={dialogRef} className="quote-clear-confirmation" role="alertdialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descriptionId}>
         <span className="section-kicker">MINHA SELEÇÃO</span>
         <h3 id={titleId}>Limpar todos os produtos?</h3>

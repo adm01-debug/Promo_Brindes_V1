@@ -1,12 +1,14 @@
 import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './_lib/pageShell.js';
 import { configuredSiteOrigin, loadAppShell } from './_lib/publicProductPage.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
-import { normalizeCampaignYear } from '../shared/campaignYears.js';
+import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYears.js';
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingIds, ideaLandingMeta } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
 import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
+import { catalogCanonicalPath, publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
 
 interface VercelRequest {
   method?: string;
@@ -28,16 +30,23 @@ interface StaticPage {
   noIndex?: boolean;
   /** Caminho absoluto na raiz do site (ex.: /images/og/colecao-...png). */
   image?: string;
+  /** Trilha publicada como dado estruturado (E-133). */
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+// E-128: título e descrição vêm da mesma fonte que a página React grava.
+function publicPage(path: string, meta: PageMeta): StaticPage {
+  return { path, title: `${meta.title} | ${SITE_NAME}`, description: meta.description };
 }
 
 const pages: Record<string, StaticPage> = {
-  catalogo: { path: '/catalogo', title: 'Catálogo de brindes | Promo Brindes', description: 'Encontre brindes corporativos para campanhas, eventos, relacionamento e reconhecimento.' },
+  catalogo: publicPage(catalogCanonicalPath(), publicPageMeta.catalogo),
   catalogos: { path: '/catalogos', title: `${CATALOGS_INDEX_TITLE} | ${SITE_NAME}`, description: CATALOGS_INDEX_DESCRIPTION },
-  montarKit: { path: '/montar-kit', title: 'Monte seu kit de brindes | Promo Brindes', description: 'Combine produtos reais do catálogo em um kit corporativo e envie a composição no seu briefing.' },
-  datas: { path: '/datas-comemorativas', title: 'Datas comemorativas para campanhas | Promo Brindes', description: 'Planeje brindes corporativos a partir das próximas datas e ocasiões da sua marca.' },
-  sobre: { path: '/sobre', title: 'Sobre a Promo Brindes | Promo Brindes', description: 'Entender para atender: conheça a forma da Promo Brindes conectar marcas e pessoas.' },
-  contato: { path: '/contato', title: 'Fale com nosso time de especialistas | Promo Brindes', description: 'Conte sua ideia e receba orientação do nosso time de especialistas para a sua campanha.' },
-  privacidade: { path: '/privacidade', title: 'Privacidade | Promo Brindes', description: 'Entenda como a Promo Brindes trata os dados usados em solicitações e na Área do Cliente.' },
+  montarKit: publicPage('/montar-kit', publicPageMeta.montarKit),
+  datas: publicPage('/datas-comemorativas', publicPageMeta.datas),
+  sobre: publicPage('/sobre', publicPageMeta.sobre),
+  contato: publicPage('/contato', publicPageMeta.contato),
+  privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
   orcamento: { path: '/orcamento', title: 'Solicitar orçamento | Promo Brindes', description: 'Revise sua seleção e envie seu briefing para receber uma proposta personalizada.', noIndex: true },
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
   entrar: { path: '/entrar', title: 'Acessar meus orçamentos | Promo Brindes', description: 'Acesse sua Área do Cliente para acompanhar seus briefings.', noIndex: true },
@@ -59,6 +68,7 @@ const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map(
   path: `/ideias/${id}`,
   title: `${ideaLandingMeta[id].title} | ${SITE_NAME}`,
   description: ideaLandingMeta[id].description,
+  breadcrumbs: ideaLandingBreadcrumbs(id, ideaLandingMeta[id].title),
 }]));
 
 function queryValue(request: VercelRequest, key: string): string {
@@ -87,6 +97,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
       title: `${catalogCollectionTitle(collection.title)} | ${SITE_NAME}`,
       description: collection.description,
       image: catalogSocialImage(collectionId),
+      breadcrumbs: catalogCollectionBreadcrumbs(collectionId, collection.title),
     };
   }
   if (page === 'datas') {
@@ -94,8 +105,9 @@ function pageFrom(request: VercelRequest): StaticPage | null {
     const occasionId = queryValue(request, 'data');
     const occasion = own(occasionPreviews, occasionId);
     if (occasion) return {
-      path: `/datas-comemorativas?ano=${year}&data=${encodeURIComponent(occasionId)}`,
-      title: `${occasion.title} ${year} | Promo Brindes`,
+      // E-138: qualquer ano pedido consolida no ano corrente, o único publicado no sitemap.
+      path: `/datas-comemorativas?ano=${currentCampaignYear()}&data=${encodeURIComponent(occasionId)}`,
+      title: `${occasion.title} ${year} | ${SITE_NAME}`,
       description: occasion.description,
       image: occasionSocialImage(occasionId),
     };
@@ -110,6 +122,7 @@ function metadata(page: StaticPage): PublicPageMetadata {
     canonicalUrl: `${configuredSiteOrigin()}${page.path}`,
     imageUrl: page.image ? `${configuredSiteOrigin()}${page.image}` : heroImage(),
     noIndex: page.noIndex,
+    jsonLd: page.breadcrumbs ? jsonLdGraph(breadcrumbJsonLd(configuredSiteOrigin(), page.breadcrumbs)) : undefined,
   };
 }
 

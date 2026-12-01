@@ -1,3 +1,5 @@
+import type { PrivacyNoticeVersion } from '../shared/privacyNotice';
+
 export interface ProductColor {
   variantId?: string;
   name: string;
@@ -166,6 +168,6 @@ export interface ContactRequestPayload {
 
 export interface PrivacyConsentReceipt {
   accepted: boolean;
-  noticeVersion: '2026-09-08';
+  noticeVersion: PrivacyNoticeVersion;
   acceptedAt: string;
 }

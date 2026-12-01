@@ -1,10 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../types/site-database.types';
-import { resolveSitePublishableKey, resolveSiteSupabaseUrl } from './siteSupabaseConfig';
+import { resolveSiteSupabaseRuntimeConfig } from './siteSupabaseConfig';
 
-const configuredUrl = resolveSiteSupabaseUrl(import.meta.env.VITE_SITE_SUPABASE_URL);
-const configuredRef = configuredUrl ? new URL(configuredUrl).hostname.split('.')[0] : '';
-const configuredKey = configuredRef ? resolveSitePublishableKey(import.meta.env.VITE_SITE_SUPABASE_PUBLISHABLE_KEY, configuredRef) : '';
+const { url: configuredUrl, publishableKey: configuredKey } = resolveSiteSupabaseRuntimeConfig();
 
 export const siteSupabase: SupabaseClient<Database> | null = configuredUrl && configuredKey
   ? createClient<Database>(configuredUrl, configuredKey, {
