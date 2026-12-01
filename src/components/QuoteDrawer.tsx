@@ -9,6 +9,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
+import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -94,7 +95,7 @@ export function QuoteDrawer() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKey);
-      previousFocus?.focus();
+      restoreFocus(previousFocus);
     };
     // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
     // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
@@ -187,9 +188,7 @@ export function QuoteDrawer() {
     <div
       className="drawer-backdrop"
       role="presentation"
-      onMouseDown={(event) => {
-        if (event.currentTarget === event.target) cart.setDrawerOpen(false);
-      }}
+      {...backdropDismissProps(() => cart.setDrawerOpen(false))}
     >
       <div
         ref={dialogRef}
