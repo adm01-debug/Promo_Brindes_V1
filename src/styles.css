@@ -459,6 +459,10 @@ p { text-wrap: pretty; }
 
 .mobile-search input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; }
 
+/* E-155: type="search" sem a aparência nativa nem o "x" do navegador; os campos já têm o próprio botão de limpar. */
+input[type="search"] { appearance: none; -webkit-appearance: none; }
+input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
 
 .mobile-search button { height: 100%; padding-inline: 17px; border: 0; color: #fff; background: var(--ink); border-radius: 0 12px 12px 0; font-size: 0.8rem; font-weight: 700; }
 
@@ -1433,6 +1437,7 @@ p { text-wrap: pretty; }
 
 
 .quote-item__quantity small { display: block; margin-top: 5px; color: var(--muted); text-align: center; font-size: 0.58rem; }
+.quantity-adjustment-notice { display: block; margin-top: 5px; color: var(--green-dark) !important; font-weight: 700; }
 
 
 .quote-item__remove { width: 44px; height: 44px; display: grid; place-items: center; color: var(--danger); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
@@ -1600,6 +1605,9 @@ p { text-wrap: pretty; }
 
 .empty-quote > p,
 .not-found > p { max-width: 590px; margin-bottom: 28px; color: var(--muted); line-height: 1.7; }
+.not-found__search { width: min(100%, 460px); padding-right: 6px; }
+.not-found__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
+.not-found__actions > a:not(.button) { min-height: 44px; display: inline-flex; align-items: center; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
 
 
 .success-page__icon { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 20px; color: #07391c; background: #a8f3c5; border: 1.5px solid #78c997; border-radius: 50%; }
@@ -1964,6 +1972,12 @@ p { text-wrap: pretty; }
   .product-panel { height: auto; padding: 20px; }
   .product-loading { grid-template-columns: 1fr; gap: 30px; }
   .mobile-selection-fab { display: flex; }
+  /* E-146/E-147: o botão flutuante aparece a partir daqui; o aviso de desfazer e a bandeja de comparação sobem acima dele. */
+  .selection-undo { right: 12px; bottom: 76px; }
+  body:has(.mobile-selection-fab) .compare-tray { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
+  /* E-145: campos abaixo de 16px fazem o Safari do iPhone ampliar a página ao receber foco. */
+  .header-search input, .mobile-search input, .sort-control select, .quantity-control input, .quote-drawer__campaign input,
+  .drawer-item__decision select, .quote-item__decision select, .filter-search input { font-size: 16px; }
   .footer-social__inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 20px; }
   .quote-page__header { padding-block: 35px 48px; }
   .quote-page__header .back-link { margin-bottom: 30px; }
@@ -2025,7 +2039,6 @@ p { text-wrap: pretty; }
   .drawer-item .quantity-control { grid-template-columns: 30px 62px 30px; }
   .quote-items,
   .quote-form-section { padding: 18px 14px; border-radius: 14px; }
-  .selection-undo { right: 12px; bottom: 76px; }
   .quote-section-heading { align-items: flex-start; }
   .quote-section-heading > button { align-self: center; }
   .footer-grid { grid-template-columns: 1fr; }

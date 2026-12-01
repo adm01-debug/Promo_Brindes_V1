@@ -200,7 +200,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <form className="mobile-search" role="search" onSubmit={submitSearch}>
               <label className="sr-only" htmlFor="mobile-search">Buscar no catálogo</label>
               <Search size={18} />
-              <input id="mobile-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
+              <input id="mobile-search" type="search" enterKeyHint="search" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
               <button type="submit">Buscar</button>
             </form>
             <nav aria-label="Navegação móvel">
