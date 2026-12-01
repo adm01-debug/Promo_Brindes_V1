@@ -80,8 +80,9 @@ function AccountContent() {
       <header className="customer-dashboard-hero">
         <div className="container customer-dashboard-hero__inner"><div><span className="section-kicker">Área do Cliente</span><h1>Suas campanhas<br /><em>continuam daqui.</em></h1><p>Consulte briefings enviados, acompanhe o que já está disponível e reutilize boas escolhas.</p></div><div className="customer-dashboard-hero__account"><span>ACESSO VERIFICADO</span><strong>{auth.user?.email}</strong><button type="button" onClick={() => void auth.signOut()}><LogOut size={16} /> Sair</button></div></div>
       </header>
-      <SavedSelections key={`${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      <CustomerDataSection key={`${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      {/* Chaves distintas entre irmãos: repetidas, a troca de titular deixava a seção de A montada ao lado da de B (NOVO-UX-03). */}
+      <SavedSelections key={`selections:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      <CustomerDataSection key={`data:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       {params.get('senha') === 'alterada' && (
         <div className="container">
           <p className="customer-data-note customer-password-receipt" role="status">Senha alterada. Da próxima vez, entre com a senha nova.</p>

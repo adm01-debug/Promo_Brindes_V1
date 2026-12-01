@@ -222,7 +222,11 @@ function QuoteContent() {
       setAdjustmentMessage('');
       setAdjustmentState('success');
       trackFunnelEvent('customer_adjustment_requested', { item_count: sourceQuote.items.length });
-      setRetryKey((current) => current + 1);
+      // PF-25: a releitura da linha do tempo não passa pelo efeito de carga,
+      // que zera o formulário e apagava a confirmação recém-exibida.
+      void fetchMyQuoteRequest(sourceQuote.id)
+        .then((data) => { if (data && currentContextRef.current === operationContext) setQuote(data); })
+        .catch(() => undefined);
     } catch (error) {
       if (currentContextRef.current !== operationContext) return;
       setAdjustmentState('error');

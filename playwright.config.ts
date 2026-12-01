@@ -29,5 +29,9 @@ export default defineConfig({
     { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
     { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } },
     { name: 'desktop-webkit', use: { ...devices['Desktop Safari'] } },
+    // N-190: tablet na vertical e celular na horizontal. Cada perfil roda só
+    // e2e/viewports.spec.ts (largura e navegação), para não dobrar o tempo de CI.
+    { name: 'tablet-chromium', testMatch: /viewports\.spec\.ts$/, use: { ...devices['Galaxy Tab S4'] } },
+    { name: 'mobile-landscape-chromium', testMatch: /viewports\.spec\.ts$/, use: { ...devices['Pixel 7 landscape'] } },
   ],
 });
