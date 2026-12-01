@@ -87,13 +87,17 @@ SUPABASE_WORKDIR=site-supabase supabase db query --linked "
 
 Contagem aproximada (via `pg_stat_user_tables`, sem `count(*)` completo em todas as
 tabelas — mais barato e suficiente para detectar uma tabela vazia que deveria ter dados,
-ou um crescimento muito fora do esperado). Após aplicar a migration de seleções,
-o total esperado será 17 tabelas (`site-supabase/supabase/migrations/`):
-`admin_audit_log`, `admin_ddl_log`, `consent_receipts`, `contact_requests`,
-`customer_profiles`, `customer_selections`, `notification_deliveries`, `notification_provider_events`,
-`proposal_documents`, `quote_adjustment_requests`, `quote_items`,
-`quote_request_events`, `quote_requests`, `rate_limit_buckets`,
-`shared_selection_rate_limits`, `shared_selections`, `status_transitions`.
+ou um crescimento muito fora do esperado). A lista esperada é a de
+`docs/DATABASE_DICTIONARY.md` (gerado das migrations): 26 tabelas em `site_private` na
+versão de 29/11/2026 — `admin_audit_log`, `admin_ddl_log`, `commercial_audit_log`,
+`commercial_operators`, `consent_receipts`, `contact_requests`, `cron_heartbeats`,
+`customer_briefing_assets`, `customer_occasion_favorites`, `customer_profiles`,
+`customer_selections`, `erased_customer_identities`, `notification_deliveries`,
+`notification_provider_events`, `pii_read_audit_log`, `proposal_documents`,
+`quote_adjustment_requests`, `quote_items`, `quote_request_events`, `quote_requests`,
+`rate_limit_buckets`, `shared_selection_rate_limits`, `shared_selections`,
+`status_transitions`, `storage_deletion_queue`, `subject_right_requests`. Se o dicionário
+mudar, vale ele.
 
 ## Security Advisor (após todo deploy de migration, Etapa 31)
 

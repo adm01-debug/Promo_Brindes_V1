@@ -24,7 +24,7 @@ Referência longa fica em `docs/agentes/<tema>.md`, citada aqui como "ler quando
 - Diff mínimo, zero churn: causa raiz, não reescrita. Não refatore, renomeie, "melhore" nem comente o que não foi pedido. Dependência nova ou bump major só se indispensável — avise na PR.
 - `APROVADO` = execute o plano exatamente como descrito, sem reconfirmar.
 - Uma tarefa por vez, cada uma com sua branch/PR. Outro bug? Anote em "Próximos passos", não conserte. Travou → reporte o erro exato e pare; não contorne regra. Antes de concluir, releia o pedido.
-- Antes de qualquer tarefa: `git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md` — estado real do banco, do código e das regras, regerado a cada 10 min. Detalhe em `docs/agentes/contexto-agentes.md`.
+- Antes de qualquer tarefa: `git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md` — estado real do banco, do código e das regras, regerado a cada push em `main` e de hora em hora (minuto 7). Detalhe em `docs/agentes/contexto-agentes.md`.
 - Tokens: leia só o trecho necessário; grafo antes de busca textual; exploração ampla → subagente. Sem tool "por garantia" nem código não aplicado. Princípio: qualidade + velocidade.
 - Segredos só em env/secret do serviço (nomes em `.env.example`). Nunca secret em `VITE_*`; nunca commite `.env.local`, chaves de API ou service_role; nunca imprima token, secret ou variável sensível em output ou commit. Preview usa projeto Supabase próprio.
 - Nunca: narrar o que faz; perguntar "quer que eu faça?" após o pedido; sugerir passo manual do dono quando há MCP; plano de 12 fases para fix de 20 linhas; ler o repo inteiro para achar 1 função.
@@ -65,7 +65,7 @@ Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`** (o padrão dá 403 em write;
 - Supabase **canônico** `doufsxqlfjyuvxuezpln` (catálogo): somente leitura via views `v_site_products_public`/`v_products_public`; sem migrations daqui; MCP `SUPABASE - GESTÃO DE PRODUTOS`; contrato quebrou → `docs/RUNBOOK_BANCO_PRINCIPAL.md`.
 - Supabase **isolado do site** `xlzmclcjdncjfdrjxclt` (leads, área do cliente): migrations em `site-supabase/supabase/migrations`, pgTAP em `site-supabase/supabase/tests/database`. Não há MCP deste projeto — use os comandos `npm run db:site:*`.
 - Não altere o projeto interno Promo Gifts (`Promo_Gifts_V4`) por este site.
-- Aplicar migration: o merge em `main` dispara `release.yml`, que aplica no projeto isolado antes de promover o deploy. Fora do release: `npm run db:site:guard` (bloqueia o ref canônico) → `npm run db:site:dry-run` → `SUPABASE_WORKDIR=site-supabase npx supabase@latest db push`. Nunca `db reset --linked`.
+- Aplicar migration: o merge em `main` dispara `release.yml`, que aplica no projeto isolado antes de promover o deploy. Fora do release: `npm run db:site:guard` (bloqueia o ref canônico) → `npm run db:site:dry-run` → `SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push` (mesma CLI fixada no CI). Nunca `db reset --linked`.
 - Migration `YYYYMMDDHHMMSS_descricao.sql`, aditiva; nunca reverta schema destrutivamente em produção. `release.yml` exige ledger remoto idêntico às migrations do repo; divergiu → `docs/RUNBOOK_RECONCILIACAO_LEDGER.md`.
 - Mudou estado de requisito do ledger de fechamento? `docs/GOVERNANCA_FECHAMENTO.md` + `npm run ledger:check`.
 
@@ -83,7 +83,7 @@ Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`** (o padrão dá 403 em write;
 - Pastas: `src/`, `api/`, `shared/`, `site-supabase/`, `scripts/`, `tests/`, `e2e/`; `vercel.json`; `.env.example`; `docs/RUNBOOK_*`, `docs/DATABASE_*`; `graphify-out/` ignorado. Onde fica o quê: `docs/agentes/mapa-repo.md`.
 - Convenções de código e commit: `.claude/skills/promo-brindes-v1/SKILL.md` (cópia idêntica em `.agents/skills/promo-brindes-v1/SKILL.md` para o Codex). Hooks de sessão e guardas do grafo: `.claude/settings.json` + `.claude/hooks/session-start.sh`; baseline do Codex em `.codex/`.
 - `npm run dev` · `lint` · `typecheck` · `test` · `test:e2e` · `build` · `check` (gate completo, o mesmo do check `validate`).
-- Contexto para agentes: `npm run contexto:ia` · `contexto:regras` · `inventario:banco` · `contexto:test` · `test:inventario`. Publicação automática na branch `contexto` (`contexto.yml`, 10 min) e no PR `automation/inventario-estado` (semanal); regras humanas em `docs/contexto/regras/manual/`. Nunca abra PR da branch `contexto`.
+- Contexto para agentes: `npm run contexto:ia` · `contexto:regras` · `inventario:banco` · `contexto:test` · `test:inventario`. Publicação automática na branch `contexto` (`contexto.yml`, a cada push em `main` e de hora em hora) e no PR `automation/inventario-estado` (semanal); regras humanas em `docs/contexto/regras/manual/`. Nunca abra PR da branch `contexto`.
 
 ## Grafo de código (graphify)
 

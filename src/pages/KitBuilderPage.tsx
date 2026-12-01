@@ -2,6 +2,7 @@ import { ArrowRight, Check, PackagePlus, Plus, Search, ShoppingBag, Sparkles, Tr
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
@@ -58,6 +59,8 @@ export default function KitBuilderPage() {
   };
   const [kitName, setKitName] = useState('Minha composição');
   const [kitQuantity, setKitQuantity] = useState(100);
+  // E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.
+  const [kitQuantityDraft, setKitQuantityDraft] = useState<string | null>(null);
   const [searchInput, setSearchInput] = useState('');
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
@@ -152,7 +155,7 @@ export default function KitBuilderPage() {
 
   return (
     <>
-      <Seo title="Monte seu kit" description="Combine produtos reais do catálogo, calcule quantidades por kit e envie a composição em um briefing." path="/montar-kit" />
+      <Seo title={publicPageMeta.montarKit.title} description={publicPageMeta.montarKit.description} path="/montar-kit" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Montar kit" }]} /></div>
       <header className="kit-builder-hero"><div className="container"><span className="section-kicker">Mix & match · do seu jeito</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
       <div className="container kit-builder">
@@ -183,7 +186,7 @@ export default function KitBuilderPage() {
               return <button key={item.id} type="button" className={destacada ? 'is-active' : ''} onClick={() => selectTemplate(item.id)} aria-pressed={destacada}><span>{item.slots.some((slot) => slot.optional) ? `${item.slots.filter((slot) => !slot.optional).length} a ${item.slots.length}` : item.slots.length} itens</span><strong>{item.name}</strong><small>{item.description}</small>{item.id === template.id && <Check aria-hidden="true" />}</button>;
             })}
           </div>
-          <div className="kit-builder__identity"><label>Nome da composição<input value={kitName} maxLength={100} onChange={(event) => { setKitName(event.target.value); setError(''); }} /></label><label>Quantidade de kits<input type="number" step="1" min={minimum} max={maximum} value={kitQuantity} onChange={(event) => setKitQuantity(Math.max(minimum, Math.min(maximum, Math.round(Number(event.target.value)) || minimum)))} /></label></div>
+          <div className="kit-builder__identity"><label>Nome da composição<input value={kitName} maxLength={100} onChange={(event) => { setKitName(event.target.value); setError(''); }} /></label><label>Quantidade de kits<input type="number" step="1" min={minimum} max={maximum} value={kitQuantityDraft ?? kitQuantity} onChange={(event) => setKitQuantityDraft(event.target.value.replace(/\D/g, ''))} onBlur={() => { if (kitQuantityDraft === null) return; setKitQuantity(Math.max(minimum, Math.min(maximum, Math.round(Number(kitQuantityDraft)) || minimum))); setKitQuantityDraft(null); }} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /></label></div>
           <div className="kit-slots">
             {template.slots.map((slot, index) => {
               const choice = selected[slot.id];
