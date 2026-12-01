@@ -30,6 +30,9 @@ import { confirmationDeliveryLabel, quoteAnalysisPromise, quoteConfirmationTitle
 import { useInitialSuccessScroll } from '../lib/useInitialSuccessScroll';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 
+/** Atraso da gravação do rascunho depois da última edição (E-085). */
+const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
+
 function formatPhone(value: string): string {
   const digits = value.replace(/\D/g, '').slice(0, 11);
   if (digits.length <= 2) return digits;
@@ -226,19 +229,40 @@ export default function QuotePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityKey]);
 
+  // E-085: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
+  // próprio aviso de rascunho não dispara nova gravação.
   useEffect(() => {
     if (success) {
       clearQuoteDraft();
       return;
     }
-    const saved = saveQuoteDraft({ contact, briefing });
-    if (saved) {
-      // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
-      setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
-    } else {
-      setDraftNotice('Não foi possível salvar o rascunho nesta aba. Os campos continuam visíveis até você sair da página.');
-    }
-  }, [briefing, contact, draftNotice, success]);
+    const timeout = window.setTimeout(() => {
+      const saved = saveQuoteDraft({ contact, briefing });
+      if (saved) {
+        // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
+        setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
+      } else {
+        setDraftNotice('Não foi possível salvar o rascunho nesta aba. Os campos continuam visíveis até você sair da página.');
+      }
+    }, QUOTE_DRAFT_SAVE_DELAY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [briefing, contact, success]);
+
+  // O atraso acima não pode perder a última edição: sair da página, recarregar ou
+  // trocar de rota grava na hora o que ainda estava esperando.
+  const latestDraftRef = useRef({ contact, briefing, success });
+  latestDraftRef.current = { contact, briefing, success };
+  useEffect(() => {
+    const flush = () => {
+      const latest = latestDraftRef.current;
+      if (!latest.success) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing });
+    };
+    window.addEventListener('pagehide', flush);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, []);
 
   function updateField<Key extends keyof QuoteContact>(key: Key, value: QuoteContact[Key]) {
     setContact((current) => ({ ...current, [key]: value }));
