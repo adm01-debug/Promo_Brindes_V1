@@ -205,19 +205,61 @@ const OTHER_ENDPOINT_CASES: MatrixCase[] = [
   ['customer-proposals', 'campo extra é ignorado', { proposalId: PROPOSAL_ID, path: '../outro.pdf' }, 200, null],
 ];
 
-/** Banco de mentira que só atende o caminho feliz; recusa não pode chegar aqui. */
+const SITE_URL = 'https://xlzmclcjdncjfdrjxclt.supabase.co';
+const PNG_SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+/**
+ * Banco de mentira que só atende o caminho feliz; recusa não pode chegar aqui.
+ * O anexo volta sem `verifiedAt` para o sucesso atravessar a conferência de
+ * assinatura, a única etapa que usaria um `mimeType` vindo do cliente.
+ */
 function happyDatabase() {
-  return vi.fn(async (url: string | URL) => {
+  return vi.fn(async (url: string | URL, _init?: RequestInit) => {
     const target = String(url);
     if (target.includes('/create_site_shared_selection')) return Response.json({ token: SELECTION_TOKEN, expiresAt: '2026-10-08T12:00:00.000Z' });
     if (target.includes('/get_my_briefing_asset_verification')) {
-      return Response.json({ id: ASSET_ID, bucket: 'customer-briefing-assets', path: `22222222-2222-4222-8222-222222222222/${ASSET_ID}.png`, mimeType: 'image/png', sizeBytes: 2048, verifiedAt: FROZEN_NOW });
+      return Response.json({ id: ASSET_ID, bucket: 'customer-briefing-assets', path: `22222222-2222-4222-8222-222222222222/${ASSET_ID}.png`, mimeType: 'image/png', sizeBytes: 2048 });
     }
+    if (target.includes('/storage/v1/object/authenticated/customer-briefing-assets/')) return new Response(PNG_SIGNATURE, { status: 206 });
+    if (target.includes('/rpc/confirm_site_briefing_asset_verification')) return Response.json(FROZEN_NOW);
     if (target.includes('/rpc/get_my_proposal_document')) return Response.json({ bucket: 'customer-proposals', path: 'cliente/proposta.pdf' });
     if (target.includes('/storage/v1/object/sign/')) return Response.json({ signedURL: '/object/sign/customer-proposals/cliente/proposta.pdf?token=ok' });
     throw new Error(`fetch inesperado: ${target}`);
   });
 }
+
+type DatabaseCall = { url: string; body: Record<string, unknown> | undefined };
+
+function databaseCalls(fetchMock: ReturnType<typeof happyDatabase>): DatabaseCall[] {
+  return fetchMock.mock.calls.map(([url, init]) => ({
+    url: String(url),
+    body: typeof init?.body === 'string' ? JSON.parse(init.body) as Record<string, unknown> : undefined,
+  }));
+}
+
+/** Sucesso com campo extra: o banco, o Storage e a resposta só veem o que veio do servidor. */
+const SUCCESS_CONTRACT: Record<string, (calls: DatabaseCall[], body: unknown) => void> = {
+  'shared-selections': (calls, body) => {
+    const create = calls.filter((call) => call.url === `${SITE_URL}/rest/v1/rpc/create_site_shared_selection`);
+    expect(create).toHaveLength(1);
+    expect(Object.keys(create[0]!.body ?? {}).sort()).toEqual(['p_identifier_hash', 'p_items', 'p_management_token_hash']);
+    expect(create[0]!.body?.p_items).toEqual([SELECTION_ITEM]);
+    expect(body).toMatchObject({ token: SELECTION_TOKEN });
+  },
+  'briefing-assets': (calls, body) => {
+    const confirm = calls.filter((call) => call.url === `${SITE_URL}/rest/v1/rpc/confirm_site_briefing_asset_verification`);
+    expect(confirm).toHaveLength(1);
+    expect(confirm[0]!.body).toMatchObject({ p_id: ASSET_ID, p_mime_type: 'image/png' });
+    expect(body).toEqual({ verifiedAt: FROZEN_NOW });
+  },
+  'customer-proposals': (calls, body) => {
+    expect(calls.map((call) => call.url)).toEqual([
+      `${SITE_URL}/rest/v1/rpc/get_my_proposal_document`,
+      `${SITE_URL}/storage/v1/object/sign/customer-proposals/cliente/proposta.pdf`,
+    ]);
+    expect(body).toEqual({ url: `${SITE_URL}/storage/v1/object/sign/customer-proposals/cliente/proposta.pdf?token=ok` });
+  },
+};
 
 describe('matriz de validação dos demais POST públicos (E-014)', () => {
   beforeEach(() => {
@@ -241,7 +283,10 @@ describe('matriz de validação dos demais POST públicos (E-014)', () => {
     await target.handler(postRequest(target, body), response);
     expect(result.statusCode).toBe(status);
     expect(result.headers.get('Cache-Control')).toBe('no-store');
-    if (error === null) return;
+    if (error === null) {
+      SUCCESS_CONTRACT[name]!(databaseCalls(fetchMock), result.body);
+      return;
+    }
     expect(result.body).toEqual({ error, message: expect.any(String) });
     expect(fetchMock).not.toHaveBeenCalled();
   });
