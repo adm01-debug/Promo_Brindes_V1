@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { trackFunnelEvent } from '../lib/analytics';
 import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft } from '../lib/contactDraft';
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
-import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { contactFieldErrors } from '../lib/serverFieldErrors';
 import type { ContactLead, QuoteResponseChannel } from '../types';
 
 const initialLead: ContactLead = EMPTY_CONTACT_LEAD;
@@ -116,6 +117,15 @@ export function ConversationForm() {
       }
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar agora.');
+      if (error instanceof ClientRequestError && error.fields.length) {
+        // E-035: o campo recusado pelo servidor é marcado no próprio formulário.
+        const serverErrors = contactFieldErrors(error.fields, ['name', 'email', 'phone'] as const);
+        const firstServerField = Object.keys(serverErrors)[0];
+        if (firstServerField) {
+          setErrors((current) => ({ ...current, ...serverErrors }));
+          requestAnimationFrame(() => document.getElementById(`conversation-${firstServerField}`)?.focus());
+        }
+      }
     } finally {
       submittingRef.current = false;
       setSending(false);

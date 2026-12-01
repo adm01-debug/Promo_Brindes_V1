@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadContactDraft, saveContactDraft, EMPTY_CONTACT_LEAD } from '../lib/contactDraft';
 import { ConversationForm } from './ConversationForm';
+import { ClientRequestError } from '../lib/http';
 
 const mocks = vi.hoisted(() => ({ submit: vi.fn(), build: vi.fn(() => ({})), track: vi.fn() }));
 
@@ -97,5 +98,19 @@ describe('formulário de conversa', () => {
     expect(screen.getByLabelText('Seu nome *')).toHaveValue('');
     expect(loadContactDraft().name).toBe('');
     expect(screen.getByRole('status')).toHaveTextContent('O rascunho foi apagado deste navegador.');
+  });
+
+  it('marca no próprio campo o erro que o servidor devolveu em fields (E-035)', async () => {
+    mocks.submit.mockRejectedValueOnce(new ClientRequestError('Informe um e-mail válido.', 422, 'validation_failed', [
+      { field: 'contact.email', code: 'invalid_format', message: 'Informe um e-mail válido.' },
+    ]));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    await waitFor(() => expect(screen.getByLabelText('E-mail *')).toHaveAttribute('aria-invalid', 'true'));
+    expect(screen.getByLabelText('E-mail *')).toHaveAccessibleDescription('Informe um e-mail válido.');
+    await waitFor(() => expect(screen.getByLabelText('E-mail *')).toHaveFocus());
   });
 });

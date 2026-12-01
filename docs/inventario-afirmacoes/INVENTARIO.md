@@ -33,7 +33,7 @@ promessa reprova o build em vez de passar silencioso.
 | AC-08 | Contato continua pelo e-mail ou WhatsApp informado | `ContextualFaq.tsx:18` | negócio | confirmada |
 | AC-09 | Amostra, variantes e prazo dependem do produto | `ContextualFaq.tsx:15` | negócio | confirmada |
 | AC-10 | "Materiais de menor impacto" | `campaignPresets.ts:50`, `commemorativeDates.ts:103` | negócio | confirmada |
-| AC-11 | "Proposta sob medida" / "recomendação sob medida" | `QuotePage.tsx:415`, `ProductCard.tsx:64` | negócio | confirmada |
+| AC-11 | "Proposta sob medida" / "recomendação sob medida" | `QuotePage.tsx:521`, `ProductCard.tsx:64` | negócio | confirmada |
 
 ## Por que cada uma tem lastro
 
