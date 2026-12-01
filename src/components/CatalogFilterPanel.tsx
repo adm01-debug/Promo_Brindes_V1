@@ -202,7 +202,7 @@ export function CatalogFilterPanel({
                 type="button"
                 className={selected ? 'is-active' : ''}
                 aria-pressed={selected}
-                aria-label={`Cor ${color.label}${selected ? ', selecionada' : ''}`}
+                aria-label={`Cor ${color.label}`}
                 onClick={() => onToggleColor(color.id)}
               >
                 <span className="color-filter__swatch" style={{ background: color.hex }} />

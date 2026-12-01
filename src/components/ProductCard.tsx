@@ -48,7 +48,7 @@ export function ProductCard({ product, categoryName, priority = false, compariso
         </div>
       </Link>
       {badge && (
-        <div className="product-card__badges" aria-label="Característica em destaque">
+        <div className="product-card__badges" role="group" aria-label="Característica em destaque">
           {badge === 'personalizable' && <span className="badge badge--green"><Sparkles size={13} aria-hidden="true" /> Sua marca aqui</span>}
           {badge === 'new' && <span className="badge badge--new">Novidade</span>}
           {badge === 'kit' && <span className="badge badge--kit"><Layers3 size={13} aria-hidden="true" /> Kit</span>}

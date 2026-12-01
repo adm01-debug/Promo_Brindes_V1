@@ -61,7 +61,9 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
                     ['Embalagem', comparison.map((item) => item.hasCommercialPackaging ? 'Individual publicada' : 'A confirmar')],
                   ] as Array<[string, string[]]>).map(([label, values]) => <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => {
                     const compared = comparison[index];
-                    return compared ? <td key={compared.id} className={new Set(values).size > 1 ? 'is-different' : undefined}>{value}</td> : null;
+                    const different = new Set(values).size > 1;
+                    // E-095: a diferença não fica só na cor de fundo.
+                    return compared ? <td key={compared.id} className={different ? 'is-different' : undefined}>{value}{different && <span className="sr-only"> (difere)</span>}</td> : null;
                   })}</tr>)}
                 </tbody>
               </table>
