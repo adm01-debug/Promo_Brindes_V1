@@ -152,7 +152,7 @@ export function ConversationForm() {
             <div className="conversation-field">
               <label htmlFor="conversation-channel">Como prefere conversar? <span>opcional</span></label>
               <select id="conversation-channel" name="responseChannel" value={lead.responseChannel} onChange={(event) => updateField('responseChannel', event.target.value as ContactLead['responseChannel'])}>
-                <option value="">Sem preferência</option>
+                <option value="">Selecione um canal</option>
                 {channelOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
               <small>Esta escolha orienta o retorno; ela não envia mensagens automáticas.</small>
