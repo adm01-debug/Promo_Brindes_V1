@@ -221,7 +221,7 @@ export default function CatalogsPage() {
             <div className="catalogs-hero__book catalogs-hero__book--front"><span>PB—01</span><strong>People<br />first</strong><small>curadoria viva</small></div>
           </div>
         </div>
-        <div className="container catalogs-hero__facts" aria-label="Características dos catálogos">
+        <div className="container catalogs-hero__facts" role="group" aria-label="Características dos catálogos">
           <span><Sparkles size={17} aria-hidden="true" /> Curadorias por contexto</span>
           <span><Copy size={17} aria-hidden="true" /> Links fáceis de compartilhar</span>
           <span><FileText size={17} aria-hidden="true" /> Formato sempre identificado</span>
@@ -238,7 +238,7 @@ export default function CatalogsPage() {
             <p>Coleções online acompanham o catálogo vivo. Quando houver um material fechado, ele aparecerá claramente como PDF ou revista digital.</p>
           </div>
 
-          <div className="catalog-toolbar" aria-label="Filtrar catálogos">
+          <div className="catalog-toolbar" role="group" aria-label="Filtrar catálogos">
             <form className="catalog-search" role="search" onSubmit={submitSearch}>
               <label htmlFor="catalog-library-search">O que você está planejando?</label>
               <div>
@@ -265,7 +265,7 @@ export default function CatalogsPage() {
           <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
 
           {featured && (
-            <div className="catalog-featured" aria-label="Catálogo em destaque">
+            <div className="catalog-featured" role="group" aria-label="Catálogo em destaque">
               <CatalogCard collection={featured} index={0} featured onShare={(item) => void shareCollection(item)} shareState={shareStates[featured.id] || 'idle'} />
             </div>
           )}

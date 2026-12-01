@@ -1,5 +1,6 @@
 import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
 import { createSharedSelection, readSharedSelection, revokeSharedSelection } from './_lib/sharedSelections.js';
+import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 
@@ -72,15 +73,18 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     }
     if (action === 'revoke') {
       const revoked = await revokeSharedSelection(String(payload.token || ''), String(payload.managementToken || ''), { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
-      response.status(revoked ? 200 : 404).json({ revoked });
+      // E-029: 404 com o mesmo envelope de erro dos demais endpoints (mantém `revoked` por compatibilidade).
+      response.status(revoked ? 200 : 404).json(revoked ? { revoked } : { error: 'shared_selection_not_found', message: 'Este link já foi revogado ou expirou.', revoked });
       return;
     }
-    throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 400);
+    throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 422);
   } catch (error) {
     if (error instanceof SiteDatabaseError) {
       response.status(error.status).json({ error: error.code, message: error.message });
       return;
     }
+    // E-054: o 500 deixa rastro no log (classe do erro, sem dados do visitante).
+    logServerError('shared_selection_request_failed', { errorClass: errorClass(error) });
     response.status(500).json({ error: 'internal_error', message: 'Não conseguimos processar este link agora.' });
   }
 }

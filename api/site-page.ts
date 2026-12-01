@@ -73,12 +73,22 @@ const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map(
 
 function queryValue(request: VercelRequest, key: string): string {
   const value = request.query?.[key];
-  return typeof value === 'string' ? value : '';
+  // E-013: parâmetros de rota são identificadores curtos; acima disso não existe página.
+  return typeof value === 'string' && value.length <= 120 ? value : '';
+}
+
+/**
+ * E-013: só chaves próprias do mapa viram página. Sem isto, `page=constructor`
+ * ou `topic=__proto__` encontravam membros herdados de Object e respondiam 200
+ * com canonical quebrado em vez de 404.
+ */
+function own<Value>(record: Record<string, Value>, key: string): Value | undefined {
+  return key && Object.hasOwn(record, key) ? record[key] : undefined;
 }
 
 function pageFrom(request: VercelRequest): StaticPage | null {
   const page = queryValue(request, 'page');
-  if (page === 'ideia') return ideas[queryValue(request, 'topic')] || null;
+  if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
   if (page === 'catalogos') {
     const collectionId = resolveCatalogEditorialId(queryValue(request, 'colecao'));
     const collection = collectionId ? catalogPreviews()[collectionId] : undefined;
@@ -93,7 +103,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
   if (page === 'datas') {
     const year = normalizeCampaignYear(queryValue(request, 'ano'));
     const occasionId = queryValue(request, 'data');
-    const occasion = occasionPreviews[occasionId];
+    const occasion = own(occasionPreviews, occasionId);
     if (occasion) return {
       // E-138: qualquer ano pedido consolida no ano corrente, o único publicado no sitemap.
       path: `/datas-comemorativas?ano=${currentCampaignYear()}&data=${encodeURIComponent(occasionId)}`,
@@ -102,7 +112,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
       image: occasionSocialImage(occasionId),
     };
   }
-  return pages[page] || null;
+  return own(pages, page) || null;
 }
 
 function metadata(page: StaticPage): PublicPageMetadata {

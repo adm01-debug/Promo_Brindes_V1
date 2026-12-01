@@ -62,19 +62,20 @@ describe('download autenticado de propostas', () => {
     expect((fetchMock.mock.calls[1]?.[1] as RequestInit).headers).toMatchObject({ apikey: `sb_secret_${'x'.repeat(40)}` });
   });
 
-  it('rejeita origem, sessão e identificador inválidos antes do banco', async () => {
+  it.each([
+    ['origem de fora', () => request({ headers: { origin: 'https://evil.test', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'application/json' } }), 403],
+    ['sem sessão', () => request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', 'content-type': 'application/json' } }), 401],
+    ['ID com caminho', () => request({ body: { proposalId: '../segredo' } }), 422],
+    ['quoteId no lugar de proposalId', () => request({ body: { quoteId: '11111111-1111-4111-8111-111111111111' } }), 422],
+    ['proposalId numérico', () => request({ body: { proposalId: 42 } }), 422],
+    ['conteúdo text/plain', () => request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'text/plain' } }), 415],
+  ] as const)('%s responde status exato antes de acessar o banco (E-010/E-030)', async (_label, build, status) => {
     configure();
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    for (const invalid of [
-      request({ headers: { origin: 'https://evil.test', authorization: `Bearer ${'a'.repeat(40)}` } }),
-      request({ headers: { origin: 'https://promo-brindes-v1.vercel.app' } }),
-      request({ body: { proposalId: '../segredo' } }),
-    ]) {
-      const current = responseDouble();
-      await proposalHandler(invalid, current.response);
-      expect(current.result.statusCode).toBeGreaterThanOrEqual(400);
-    }
+    const current = responseDouble();
+    await proposalHandler(build(), current.response);
+    expect(current.result.statusCode).toBe(status);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
