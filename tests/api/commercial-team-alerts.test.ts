@@ -213,6 +213,7 @@ describe('alerta comercial de orçamento (PF-01)', () => {
       expect(init.headers).toMatchObject({ Authorization: 'Bearer token-comercial-de-teste' });
       expect(init.headers).toMatchObject({ 'Idempotency-Key': `commercial-${REQUEST_ID}` });
       const envelope = JSON.parse(String(init.body)) as Record<string, unknown>;
+      expect(envelope.version).toBe('v1');
       expect(envelope.event).toBe('quote_request_submitted');
       expect(envelope.requestId).toBe(REQUEST_ID);
       expect(envelope.protocol).toBe('PB-2026-0001');

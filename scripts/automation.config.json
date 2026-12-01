@@ -139,6 +139,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-cf80f818b2664e04",
+      "kind": "legacy",
+      "files": ["scripts/run-node-tests.mjs"],
+      "manual": ["node", "scripts/run-node-tests.mjs"],
+      "triggers": ["manual"],
+      "reason": "Alvo único das suítes tests/*.node.mjs no gate (E-173); referências literais: package.json:scripts (test:node, check). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-949ceb3d72477f63",
       "kind": "legacy",
       "files": ["scripts/ci-health-metrics.mjs"],
