@@ -666,6 +666,21 @@ test('busca sugere linguagem do comprador e aceita teclado', async ({ page }) =>
   await expect(page).toHaveURL(/\/catalogo\?q=kit(?:\+|%20)boas-vindas/);
 });
 
+test('sugestões da busca anunciam a contagem e ficam fora da tabulação (N-121/N-122)', async ({ page }) => {
+  await page.goto('/');
+  const form = page.getByRole('search', { name: 'Busca principal da página inicial' });
+  const search = page.locator('#hero-search');
+  await search.fill('onbo');
+  await expect(form.getByRole('option').first()).toBeVisible();
+  await expect(form.getByRole('status')).toHaveText(/^\d+ sugest(ão disponível|ões disponíveis)\. Use as setas para escolher\.$/);
+
+  await search.press('Tab');
+  await expect(form.getByRole('button', { name: 'Explorar produtos' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement?.getAttribute('role'))).not.toBe('option');
+  await expect(form.getByRole('status')).toHaveText('');
+});
+
 test('mostra produto sem estoque confiável e leva o cliente ao briefing sem checkout', async ({ page }) => {
   await page.goto('/catalogo');
   await expect(page.getByRole('heading', { name: 'Sua seleção começa aqui.' })).toBeVisible();
@@ -1269,7 +1284,7 @@ test('limpeza da seleção oferece uma recuperação reversível', async ({ page
   await expect(confirmation).toBeVisible();
   await expect(confirmation.getByRole('button', { name: 'Manter seleção' })).toBeFocused();
   await confirmation.getByRole('button', { name: 'Limpar produtos' }).click();
-  await expect(page.getByRole('status')).toContainText('Seleção limpa.');
+  await expect(page.getByRole('status').filter({ hasText: 'Seleção limpa.' })).toBeVisible();
   await page.getByRole('button', { name: 'Desfazer' }).click();
   await expect(page.getByText('Mochila Executiva Sustentável').last()).toBeVisible();
   await expect(page.getByLabel(/Nome da campanha/)).toHaveValue('Boas-vindas 2026');
