@@ -20,9 +20,31 @@ export function QuoteDrawer() {
   const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
+  // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
+  // sumir quando o painel fecha por Esc, clique fora, botão ou troca de rota.
+  const quantityDraftsRef = useRef(quantityDrafts);
+  quantityDraftsRef.current = quantityDrafts;
+  const commitDraftsOnCloseRef = useRef<() => void>(() => undefined);
+  commitDraftsOnCloseRef.current = () => {
+    const drafts = quantityDraftsRef.current;
+    const keys = Object.keys(drafts);
+    if (!keys.length) return;
+    for (const key of keys) {
+      const item = cart.items.find((candidate) => candidate.key === key);
+      if (!item) continue;
+      const isKit = Boolean(item.kitGroupId && item.kitQuantity && item.unitsPerKit);
+      const minimum = isKit ? Math.ceil(item.minQuantity / (item.unitsPerKit || 1)) : item.minQuantity;
+      const draft = drafts[key];
+      const requested = draft ? Number(draft) : minimum;
+      if (isKit && item.kitGroupId) cart.updateKitQuantity(item.kitGroupId, requested);
+      else cart.updateQuantity(item.key, requested);
+    }
+    setQuantityDrafts({});
+  };
 
   useEffect(() => {
     if (cart.drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
+    else commitDraftsOnCloseRef.current();
   }, [cart.drawerOpen]);
 
   const closeClearConfirmation = useCallback(() => {

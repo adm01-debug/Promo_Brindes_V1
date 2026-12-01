@@ -86,4 +86,16 @@ describe('QuoteDrawer', () => {
     fireEvent.blur(input);
     expect(input).toHaveValue(50);
   });
+
+  it.each([
+    ['Esc', () => fireEvent.keyDown(window, { key: 'Escape' })],
+    ['clique fora', () => { const backdrop = document.querySelector('.drawer-backdrop'); if (backdrop) fireEvent.mouseDown(backdrop); }],
+    ['botão fechar', () => fireEvent.click(screen.getByRole('button', { name: 'Fechar seleção' }))],
+  ])('fechar por %s grava a quantidade digitada sem blur (N-030)', (_label, close) => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Quantidade desejada de Mochila'), { target: { value: '240' } });
+    close();
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') as { items?: Array<{ quantity: number }> };
+    expect(saved.items?.[0]?.quantity).toBe(240);
+  });
 });
