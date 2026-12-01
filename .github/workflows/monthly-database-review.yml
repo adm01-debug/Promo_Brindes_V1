@@ -3,7 +3,7 @@ name: Lembrete da revisão mensal do banco
 # R9 (b) / PF-90 / NOVO-RB-06: dia 1 de cada mês, 09:23 de Brasília, abre a issue
 # 'Revisão mensal do banco — MM/AAAA' com o checklist do
 # docs/RUNBOOK_REVISAO_MENSAL_BANCO.md. Dedupe por título: se a issue do mês já
-# existe (aberta ou fechada), não cria outra.
+# existe (aberta ou fechada, com ou sem label), não cria outra.
 
 on:
   schedule:
@@ -37,11 +37,15 @@ jobs:
                 .map((part) => [part.type, part.value]),
             );
             const title = `Revisão mensal do banco — ${parts.month}/${parts.year}`;
+            // Sem filtro de label: a issue do mês conta mesmo se o label foi tirado ou renomeado.
+            // `since` só limita a lista: a issue do mês nasceu neste mês, então foi atualizada
+            // há menos de 40 dias.
+            const since = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString();
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'all',
-              labels: 'maintenance',
+              since,
               per_page: 100,
             });
             const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
