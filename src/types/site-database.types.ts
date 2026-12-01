@@ -1432,6 +1432,15 @@ export type Database = {
       }
       normalize_email: { Args: { p_email: string }; Returns: string }
       normalize_selection_references: { Args: { p_items: Json }; Returns: Json }
+      notification_consent_withdrawn: {
+        Args: {
+          p_audience: string
+          p_channel: string
+          p_request_id: string
+          p_request_kind: string
+        }
+        Returns: boolean
+      }
       notification_delivery_is_claimable: {
         Args: { p_delivery_id: string }
         Returns: boolean
