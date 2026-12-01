@@ -1,6 +1,6 @@
 import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { siteSupabase } from '../lib/siteSupabase';
@@ -12,6 +12,16 @@ function passwordRules(password: string, confirmation: string) {
   const length = password.length >= PASSWORD_MIN_LENGTH ? null : `Use pelo menos ${PASSWORD_MIN_LENGTH} caracteres.`;
   const match = confirmation.length > 0 && password !== confirmation ? 'Repita a mesma senha nos dois campos.' : null;
   return { length, match };
+}
+
+const LINK_ERROR = 'link';
+
+/** E-157: o erro do provedor vira causa nomeada; só o link vencido manda pedir novo acesso. */
+function providerPasswordError(error: { code?: string; message?: string } | null | undefined): string {
+  const code = error?.code || '';
+  if (code === 'same_password') return 'Esta já é a sua senha atual. Escolha uma senha diferente.';
+  if (code === 'weak_password') return 'Esta senha é fácil de adivinhar. Misture letras, números e símbolos.';
+  return LINK_ERROR;
 }
 
 const PASSWORD_STRENGTH_LABELS = ['Muito fraca', 'Fraca', 'Razoável', 'Boa', 'Forte'] as const;
@@ -53,17 +63,17 @@ export default function SetPasswordPage() {
       setError(rules.length || rules.match || '');
       return;
     }
-    if (!siteSupabase) { setError('Não conseguimos atualizar a senha. Solicite um novo link.'); return; }
+    if (!siteSupabase) { setError(LINK_ERROR); return; }
     const ownerAtStart = auth.user?.id;
     submittingRef.current = true;
     setPending(true);
     setError('');
     try {
       const result = await siteSupabase.auth.updateUser({ password });
-      if (result.error) setError('Não conseguimos atualizar a senha. Solicite um novo link.');
+      if (result.error) setError(providerPasswordError(result.error));
       else if (ownerAtStart && currentUserIdRef.current === ownerAtStart) setDone(true);
     } catch {
-      setError('Não conseguimos atualizar a senha. Solicite um novo link.');
+      setError(LINK_ERROR);
     } finally {
       submittingRef.current = false;
       setPending(false);
@@ -126,7 +136,9 @@ export default function SetPasswordPage() {
           </div>
           {confirmationError && <span id="confirmation-error" className="field-error">{confirmationError}</span>}
         </div>
-        {error && <div className="submit-error" role="alert">{error}</div>}
+        {error && <div className="submit-error" role="alert">{error === LINK_ERROR
+          ? <>Seu link de acesso venceu ou já foi usado. <Link to="/entrar">Peça um novo link de acesso</Link>.</>
+          : error}</div>}
         <button className="button button--green" type="submit" disabled={pending || auth.loading}>{pending ? 'Salvando nova senha…' : 'Salvar nova senha'}</button>
       </form>
     </div>
