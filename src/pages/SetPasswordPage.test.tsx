@@ -68,4 +68,34 @@ describe('nova senha com erro por campo (N-148)', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Use pelo menos 8 caracteres.');
     expect(mocks.updateUser).not.toHaveBeenCalled();
   });
+
+  async function submitWith(error: { code?: string; message?: string } | null, rejects = false) {
+    if (rejects) mocks.updateUser.mockRejectedValue(new Error('rede'));
+    else mocks.updateUser.mockResolvedValue({ error });
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Nova senha'), { target: { value: 'senhaSegura1!' } });
+    fireEvent.change(screen.getByLabelText('Repita a senha'), { target: { value: 'senhaSegura1!' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar nova senha' }));
+    return screen.findByRole('alert');
+  }
+
+  it('link vencido explica a causa e oferece o link para pedir novo acesso (E-157)', async () => {
+    const alert = await submitWith({ code: 'session_not_found', message: 'Auth session missing!' });
+    expect(alert).toHaveTextContent('Seu link de acesso venceu ou já foi usado.');
+    expect(screen.getByRole('link', { name: 'Peça um novo link de acesso' })).toHaveAttribute('href', '/entrar');
+  });
+
+  it('senha igual à atual e senha fraca têm frases próprias, sem mandar pedir novo link (E-157)', async () => {
+    const same = await submitWith({ code: 'same_password' });
+    expect(same).toHaveTextContent('Esta já é a sua senha atual.');
+    expect(screen.queryByRole('link', { name: /novo link/ })).toBeNull();
+    cleanup();
+    const weak = await submitWith({ code: 'weak_password' });
+    expect(weak).toHaveTextContent('fácil de adivinhar');
+  });
+
+  it('falha de rede também cai no caminho de novo link (E-157)', async () => {
+    await submitWith(null, true);
+    expect(screen.getByRole('link', { name: 'Peça um novo link de acesso' })).toBeInTheDocument();
+  });
 });
