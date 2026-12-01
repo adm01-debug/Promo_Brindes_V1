@@ -13,11 +13,16 @@ Para cada afirmação do JSON, `scripts/validate-commercial-claims.mjs` confere:
 
 1. os campos obrigatórios existem (`id`, `claim`, `where`, `owner`, `status`, `evidence`, `checkedAt`);
 2. cada `where.file` existe e `where.line` está dentro do arquivo;
-3. o `snippet` citado **aparece naquela linha** — se alguém reescreveu a frase, o guard acusa;
+3. o `snippet` citado **aparece no arquivo** — se alguém reescreveu a frase ou a tirou do arquivo, o guard acusa;
 4. a `evidence` aponta arquivo existente e, quando há `pattern`, o padrão aparece no arquivo.
 
-O passo 3 é o que protege de verdade: mover a frase de lugar ou trocá-la por outra
-promessa reprova o build em vez de passar silencioso.
+O passo 3 é o que protege de verdade: trocar a frase por outra promessa ou levá-la para
+outro arquivo reprova o build em vez de passar silencioso.
+
+Quando o trecho só **mudou de linha** dentro do mesmo arquivo (outra PR inseriu código acima),
+o guard aprova e avisa; `npm run claims:fix-lines` reescreve as linhas no JSON e na tabela abaixo.
+Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `QuotePage.tsx`,
+`ProductPage.tsx` ou `CatalogPage.tsx` reprovava o `validate` sem nenhuma promessa ter mudado.
 
 ## Afirmações registradas
 
