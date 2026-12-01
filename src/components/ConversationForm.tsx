@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -29,6 +30,9 @@ function validate(lead: ContactLead) {
   if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.';
   if (lead.phone && lead.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.';
+  else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) {
+    errors.phone = `Informe um telefone com DDD para conversarmos ${lead.responseChannel === 'whatsapp' ? 'pelo WhatsApp' : 'por telefone'}, ou escolha outro canal.`;
+  }
   if (!lead.privacyAccepted) errors.privacyAccepted = 'Autorize o contato para continuar.';
   return errors;
 }
@@ -152,7 +156,7 @@ export function ConversationForm() {
             <div className="conversation-field">
               <label htmlFor="conversation-channel">Como prefere conversar? <span>opcional</span></label>
               <select id="conversation-channel" name="responseChannel" value={lead.responseChannel} onChange={(event) => updateField('responseChannel', event.target.value as ContactLead['responseChannel'])}>
-                <option value="">Sem preferência</option>
+                <option value="">Selecione um canal</option>
                 {channelOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
               <small>Esta escolha orienta o retorno; ela não envia mensagens automáticas.</small>
@@ -169,7 +173,7 @@ export function ConversationForm() {
             <span>Li o <Link to="/privacidade" target="_blank" rel="noreferrer">aviso de privacidade</Link> e autorizo o contato da Promo Brindes. *</span>
           </label>
           {errors.privacyAccepted && <span id="conversation-privacy-error" className="conversation-field__error conversation-consent__error">{errors.privacyAccepted}</span>}
-          {submitError && <div className="conversation-form__message is-error" role="alert">{submitError}</div>}
+          {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
           <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
           <button className="conversation-form__submit" type="submit">
