@@ -1,3 +1,4 @@
+import { localDateInputValue } from './quoteCalendar';
 import { siteSupabase } from './siteSupabase';
 import {
   parseCustomerQuoteDetail,
@@ -51,14 +52,8 @@ function parseCustomerPayload<T>(data: unknown): T {
   return data as unknown as T;
 }
 
-function localCalendarDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-export function isProposalExpired(proposal: Pick<CustomerProposal, 'validUntil'>, today = localCalendarDate(new Date())): boolean {
+// E-077: validade comercial é o dia em São Paulo, não o fuso do aparelho de quem consulta.
+export function isProposalExpired(proposal: Pick<CustomerProposal, 'validUntil'>, today = localDateInputValue(new Date())): boolean {
   return Boolean(proposal.validUntil && proposal.validUntil < today);
 }
 

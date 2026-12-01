@@ -5,7 +5,10 @@ import { useQuoteCart } from '../context/quoteCart';
 import { deleteMySelection, hydrateMySelection, listMySelections, saveMySelection, setMySelectionArchived, type SavedSelection } from '../lib/customerSelections';
 
 function dateLabel(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(value));
+  // E-080: data inválida mostra "—" em vez de derrubar a lista (RangeError).
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(date);
 }
 
 function errorLabel(error: unknown): string {

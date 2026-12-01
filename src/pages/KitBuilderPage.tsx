@@ -9,6 +9,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { randomUuid } from '../lib/browserCompat';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -140,7 +141,7 @@ export default function KitBuilderPage() {
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
     if (!kitName.trim()) { setError('Dê um nome para reconhecer esta composição.'); return; }
     if (kitQuantity < minimum) { setError(`A composição precisa de pelo menos ${minimum.toLocaleString('pt-BR')} kits para respeitar os mínimos dos componentes.`); return; }
-    const items = buildKitQuoteItems({ id: crypto.randomUUID(), name: kitName, quantity: kitQuantity, components });
+    const items = buildKitQuoteItems({ id: randomUuid(), name: kitName, quantity: kitQuantity, components });
     const merged = mergeKitIntoSelection(cart.items, items);
     if (!items.length || !merged) { setError('Confira as quantidades e os produtos: cada componente aceita até 999.999 unidades e não pode repetir um produto já salvo na seleção.'); return; }
     cart.replaceItems(merged);
