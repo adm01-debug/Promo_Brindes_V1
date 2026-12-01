@@ -11,7 +11,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(52);
+select plan(53);
 
 -- === Fixtures ====================================================================
 
@@ -53,6 +53,14 @@ insert into site_private.quote_items (
   'cccccccc-cccc-4ccc-8ccc-cccccccccccc::sem-cor', 'garrafa-termica', 'Garrafa termica',
   'PB-100', 100, 50
 );
+
+-- Publicar exige o PDF no bucket (MG10): os PDFs das tres versoes publicadas
+-- abaixo existem no Storage; 'ccc/inexistente.pdf' fica de fora de proposito.
+insert into storage.objects (id, bucket_id, name, owner_id, metadata)
+values
+  (gen_random_uuid(), 'customer-proposals', 'ccc/proposta-v1.pdf', null, '{"size":1024,"mimetype":"application/pdf"}'::jsonb),
+  (gen_random_uuid(), 'customer-proposals', 'ccc/proposta-v2.pdf', null, '{"size":1024,"mimetype":"application/pdf"}'::jsonb),
+  (gen_random_uuid(), 'customer-proposals', 'ccc/proposta-v3.pdf', null, '{"size":1024,"mimetype":"application/pdf"}'::jsonb);
 
 -- O detalhe precisa devolver o protocolo persistido (Etapa 19), nao derivado do UUID.
 select matches(
@@ -279,6 +287,14 @@ select throws_ok(
   $$select public.publish_site_quote_proposal('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Proposta', 'ccc/../outro.pdf', null)$$,
   '22023', 'invalid_storage_path',
   'publicar recusa caminho com ..'
+);
+
+-- Caminho valido, mas o PDF nunca foi enviado: publicar faria o cliente ver
+-- "Proposta disponivel" e falhar no download.
+select throws_ok(
+  $$select public.publish_site_quote_proposal('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Proposta', 'ccc/inexistente.pdf', null)$$,
+  'P0002', 'proposal_file_not_found',
+  'publicar recusa caminho sem o PDF no Storage'
 );
 
 select lives_ok(
