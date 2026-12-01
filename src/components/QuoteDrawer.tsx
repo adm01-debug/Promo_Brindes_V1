@@ -91,11 +91,17 @@ export function QuoteDrawer() {
         first.focus();
       }
     };
+    const dialog = dialogRef.current;
     window.addEventListener('keydown', handleKey);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKey);
-      restoreFocus(previousFocus);
+      // Só devolve o foco se ele ainda está no painel ou caiu no body. Ao trocar de
+      // rota pelo painel, este cleanup pode rodar depois que a nova página já está
+      // na tela; sem a guarda, ele tirava o foco do campo em que a pessoa entrou
+      // (no Safari, o texto digitado em seguida se perdia).
+      const active = document.activeElement;
+      if (!active || active === document.body || dialog?.contains(active)) restoreFocus(previousFocus);
     };
     // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
     // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
