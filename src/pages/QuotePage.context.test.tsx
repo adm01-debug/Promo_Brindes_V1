@@ -310,20 +310,16 @@ describe('envio que estoura o tempo (CA 079)', () => {
   });
 });
 
-describe('campo recusado pelo servidor (E-034)', () => {
-  beforeEach(async () => {
+describe('falha de envio comum oferece canal alternativo (E-159)', () => {
+  beforeEach(() => {
     mocks.resetCampaign();
     mocks.track.mockClear();
     mocks.submitQuoteRequest.mockReset();
-    const { ClientRequestError } = await import('../lib/http');
-    mocks.submitQuoteRequest.mockRejectedValue(new ClientRequestError('Informe um telefone com DDD válido.', 422, 'validation_failed', [
-      { field: 'contact.phone', code: 'invalid_format', message: 'Informe um telefone com DDD válido.' },
-      { field: 'items[0].quantity', code: 'out_of_range', message: 'O campo items[0].quantity é inválido.' },
-    ]));
+    mocks.submitQuoteRequest.mockRejectedValue(new Error('Não conseguimos enviar agora. Tente novamente em instantes.'));
   });
   afterEach(() => cleanup());
 
-  it('marca o telefone recusado com aria-invalid, descreve o motivo e leva o foco até ele', async () => {
+  it('mostra o link do WhatsApp no bloco de erro e lembra que a seleção segue salva', async () => {
     renderPage();
     fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
     fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
@@ -332,10 +328,9 @@ describe('campo recusado pelo servidor (E-034)', () => {
     fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
 
-    const phone = screen.getByLabelText('Telefone / WhatsApp *');
-    await waitFor(() => expect(phone).toHaveAttribute('aria-invalid', 'true'));
-    expect(screen.getAllByText('Informe um telefone com DDD válido.').length).toBeGreaterThan(0);
-    await waitFor(() => expect(phone).toHaveFocus());
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('sua seleção continua salva aqui');
+    expect(screen.getByRole('link', { name: 'fale com a gente pelo WhatsApp' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\//));
   });
 });
 
@@ -380,5 +375,34 @@ describe('conta como beneficio opcional no formulario (PF-28)', () => {
     mocks.user = { id: 'u-1', email: 'ana@empresa.test' } as { id: string };
     renderPage();
     expect(screen.queryByText(/n.o exige conta/)).toBeNull();
+  });
+});
+
+describe('campo recusado pelo servidor (E-034)', () => {
+  beforeEach(async () => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    const { ClientRequestError } = await import('../lib/http');
+    mocks.submitQuoteRequest.mockRejectedValue(new ClientRequestError('Informe um telefone com DDD válido.', 422, 'validation_failed', [
+      { field: 'contact.phone', code: 'invalid_format', message: 'Informe um telefone com DDD válido.' },
+      { field: 'items[0].quantity', code: 'out_of_range', message: 'O campo items[0].quantity é inválido.' },
+    ]));
+  });
+  afterEach(() => cleanup());
+
+  it('marca o telefone recusado com aria-invalid, descreve o motivo e leva o foco até ele', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const phone = screen.getByLabelText('Telefone / WhatsApp *');
+    await waitFor(() => expect(phone).toHaveAttribute('aria-invalid', 'true'));
+    expect(screen.getAllByText('Informe um telefone com DDD válido.').length).toBeGreaterThan(0);
+    await waitFor(() => expect(phone).toHaveFocus());
   });
 });

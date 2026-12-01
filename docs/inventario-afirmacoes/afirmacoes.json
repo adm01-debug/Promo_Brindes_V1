@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 254,
+          "line": 265,
           "snippet": "transforma tudo em uma proposta real"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 253,
+          "line": 264,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -238,7 +238,7 @@
       "where": [
         {
           "file": "src/pages/QuotePage.tsx",
-          "line": 521,
+          "line": 529,
           "snippet": "recomendação sob medida"
         },
         {

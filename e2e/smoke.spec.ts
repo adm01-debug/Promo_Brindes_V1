@@ -1155,6 +1155,20 @@ test('menu e busca permanecem utilizáveis em tela móvel', async ({ page }, tes
   await expect(page).toHaveURL(/\/catalogo\?q=mochila/);
 });
 
+test('menu móvel rola em tela baixa e o último link continua alcançável', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
+  await page.setViewportSize({ width: 360, height: 500 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  const nav = page.getByRole('navigation', { name: 'Navegação móvel' });
+  const lastLink = nav.getByRole('link').last();
+  await lastLink.scrollIntoViewIfNeeded();
+  await expect(lastLink).toBeInViewport();
+  const href = await lastLink.getAttribute('href');
+  await lastLink.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText('Para conversar diretamente com nosso time de especialistas.')).toBeVisible();
@@ -1188,6 +1202,53 @@ test('limpeza da seleção oferece uma recuperação reversível', async ({ page
   await page.getByRole('button', { name: 'Desfazer' }).click();
   await expect(page.getByText('Mochila Executiva Sustentável').last()).toBeVisible();
   await expect(page.getByLabel(/Nome da campanha/)).toHaveValue('Boas-vindas 2026');
+});
+
+async function mockThreeProducts(page: Page) {
+  await page.unroute(/\/rest\/v1\/v_(?:site_)?products_public\?/);
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'content-range': '0-2/3' },
+    body: JSON.stringify([
+      product,
+      { ...product, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CO-43', slug: 'copo-43', name: 'Copo térmico', min_quantity: 100, materials: ['Aço inox'] },
+      { ...product, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CA-44', slug: 'caderno-44', name: 'Caderno de campanha', min_quantity: 25, materials: ['Papel reciclado'] },
+    ]),
+  }));
+}
+
+async function addToSelectionAndClose(page: Page, name: string) {
+  await page.getByRole('button', { name: new RegExp(`Adicionar ${name} à seleção`) }).click();
+  const close = page.getByRole('button', { name: 'Fechar seleção' });
+  if (await close.isVisible()) await close.click();
+}
+
+test('aviso de desfazer e botão flutuante da seleção não se cobrem em 600 px (E-146)', async ({ page }) => {
+  await mockThreeProducts(page);
+  await page.setViewportSize({ width: 600, height: 800 });
+  await page.goto('/catalogo');
+  await addToSelectionAndClose(page, 'Mochila Executiva Sustentável');
+  await addToSelectionAndClose(page, 'Copo térmico');
+  await page.locator('.mobile-selection-fab').click();
+  await page.getByRole('button', { name: 'Remover Mochila Executiva Sustentável', exact: true }).click();
+  await page.getByRole('button', { name: 'Fechar seleção' }).click();
+  await expect(page.locator('.mobile-selection-fab')).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Produto removido.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Desfazer' }).click({ trial: true, timeout: 3_000 });
+  await page.locator('.mobile-selection-fab').click({ trial: true, timeout: 3_000 });
+});
+
+test('ações da bandeja de comparação ficam acima do botão flutuante em 390 px (E-147)', async ({ page }) => {
+  await mockThreeProducts(page);
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/catalogo');
+  await addToSelectionAndClose(page, 'Mochila Executiva Sustentável');
+  for (const name of ['Mochila Executiva Sustentável', 'Copo térmico', 'Caderno de campanha']) {
+    await page.getByRole('button', { name: `Comparar ${name}` }).click();
+  }
+  await expect(page.locator('.mobile-selection-fab')).toBeVisible();
+  await page.getByRole('button', { name: 'Ver comparação' }).click({ trial: true, timeout: 3_000 });
+  await page.getByRole('button', { name: 'Limpar comparação' }).click({ trial: true, timeout: 3_000 });
 });
 
 test('seleção com cinquenta produtos bloqueia a próxima inclusão de forma visível', async ({ page }) => {
