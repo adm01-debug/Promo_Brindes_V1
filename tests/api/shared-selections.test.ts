@@ -75,7 +75,7 @@ describe('links persistentes de seleção', () => {
 
     const invalid = responseDouble();
     await handler(request({ action: 'create', items: [{ ...kitItem, q: 119 }] }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -107,7 +107,7 @@ describe('links persistentes de seleção', () => {
     vi.stubGlobal('fetch', fetchMock);
     const invalid = responseDouble();
     await handler(request({ action: 'create', items }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -138,7 +138,7 @@ describe('links persistentes de seleção', () => {
 
     const invalid = responseDouble();
     await handler(request({ action: 'create', items: [{ ...item, id: 'not-a-uuid' }] }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
 
     const foreign = responseDouble();
     await handler(request({ action: 'read', token }, { headers: { origin: 'https://evil.test' } }), foreign.response);
@@ -207,5 +207,51 @@ describe('links persistentes de seleção', () => {
     expect(read.result.statusCode).toBe(200);
     const readPayload = JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body));
     expect(readPayload.p_identifier_hash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it.each([
+    ['q booleano', { ...item, q: true }],
+    ['q texto', { ...item, q: '5' }],
+    ['q zero', { ...item, q: 0 }],
+    ['q acima do teto', { ...item, q: 1_000_000 }],
+    ['id que não é uuid', { ...item, id: 'abc' }],
+    ['id numérico', { ...item, id: 123 }],
+    ['variante numérica', { ...item, v: 7 }],
+    ['kit com kq texto', { ...kitItem, kq: '60' }],
+  ])('recusa %s com 422 sem coerção nem consulta ao banco (E-008)', async (_label, reference) => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request({ action: 'create', items: [reference] }), response);
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ error: 'invalid_shared_selection' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('ação desconhecida responde 422 e GET responde 405 com Allow (E-029)', async () => {
+    configure();
+    vi.stubGlobal('fetch', vi.fn());
+    const action = responseDouble();
+    await handler(request({ action: 'delete', token }), action.response);
+    expect(action.result.statusCode).toBe(422);
+    expect(action.result.body).toMatchObject({ error: 'invalid_shared_selection_action' });
+    const get = responseDouble();
+    await handler(request(undefined, { method: 'GET' }), get.response);
+    expect(get.result.statusCode).toBe(405);
+    expect(get.result.headers.get('Allow')).toBe('POST');
+  });
+
+  it('corpo lista responde 400 de forma e falha de rede responde 503 sem vazar detalhe (E-029)', async () => {
+    configure();
+    const list = responseDouble();
+    vi.stubGlobal('fetch', vi.fn());
+    await handler(request([]), list.response);
+    expect(list.result.statusCode).toBe(400);
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('socket hang up')));
+    const crash = responseDouble();
+    await handler(request({ action: 'read', token }), crash.response);
+    expect(crash.result.statusCode).toBe(503);
+    expect(JSON.stringify(crash.result.body)).not.toContain('socket');
   });
 });
