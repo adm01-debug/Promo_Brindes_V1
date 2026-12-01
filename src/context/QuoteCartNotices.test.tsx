@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { QuoteCartProvider } from './QuoteCartContext';
 import { useQuoteCart } from './quoteCart';
+import type { CatalogProduct } from '../types';
 
 const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
 let api: ReturnType<typeof useQuoteCart> | null = null;
@@ -41,5 +42,50 @@ describe('avisos de desfazer com pausa e piso de 10 s (N-039)', () => {
     expect(screen.getByText('aviso visível')).toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(200); });
     expect(screen.getByText('sem aviso')).toBeInTheDocument();
+  });
+});
+
+describe('pausa dos avisos quando o aviso some sob o ponteiro', () => {
+  const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+  const item = (n: number) => ({
+    key: `${id(n)}::sem-cor`, productId: id(n), slug: `produto-${n}`, name: `Produto ${n}`, sku: `SKU-${n}`,
+    imageUrl: '/images/product-placeholder.svg', minQuantity: 1, quantity: 10,
+  });
+  const extraProduct = { id: id(99), slug: 'produto-99', name: 'Produto 99', sku: 'SKU-99', imageUrl: '/images/product-placeholder.svg', minQuantity: 1 } as unknown as CatalogProduct;
+
+  function LimitProbe() {
+    const cart = useQuoteCart();
+    useEffect(() => { api = cart; });
+    return <p>{cart.selectionLimitReached ? 'limite visível' : 'sem limite'} · {cart.canUndoRemoval ? 'aviso visível' : 'sem aviso'}</p>;
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: Array.from({ length: 50 }, (_, n) => item(n + 1)) }));
+    render(<QuoteCartProvider><LimitProbe /></QuoteCartProvider>);
+    // Seleção no limite: tentar incluir mais um abre o aviso de limite.
+    act(() => api!.addProduct(extraProduct));
+    act(() => api!.removeItem(item(1).key));
+    // Ponteiro entra no aviso "Produto removido".
+    act(() => api!.setNoticesPaused(true));
+  });
+  afterEach(() => { vi.useRealTimers(); window.localStorage.removeItem(STORAGE_KEY); api = null; });
+
+  it('"Desfazer" desmonta o aviso sem onMouseLeave e não deixa o limite nem os próximos avisos presos', () => {
+    act(() => api!.restoreLastRemoval());
+    expect(screen.getByText('limite visível · sem aviso')).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(10_100); });
+    expect(screen.getByText('sem limite · sem aviso')).toBeInTheDocument();
+
+    act(() => api!.removeItem(item(2).key));
+    expect(screen.getByText('sem limite · aviso visível')).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(10_100); });
+    expect(screen.getByText('sem limite · sem aviso')).toBeInTheDocument();
+  });
+
+  it('fechar no X com o ponteiro no aviso também libera a pausa', () => {
+    act(() => api!.dismissLastRemoval());
+    act(() => { vi.advanceTimersByTime(10_100); });
+    expect(screen.getByText('sem limite · sem aviso')).toBeInTheDocument();
   });
 });

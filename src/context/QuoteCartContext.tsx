@@ -32,10 +32,19 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
   const [noticesPaused, setNoticesPaused] = useState(false);
 
-  // Aviso que sai da tela (desfeito, fechado) não pode deixar os próximos pausados.
+  // Aviso que sai da tela (desfeito, fechado) desmonta sem onMouseLeave/onBlur: a pausa
+  // dele não pode prender os demais avisos, mesmo que outro (ex.: limite) siga ativo.
   useEffect(() => {
-    if (!lastCleared && !lastRemoved && !selectionLimitReached) setNoticesPaused(false);
-  }, [lastCleared, lastRemoved, selectionLimitReached]);
+    if (!lastCleared) setNoticesPaused(false);
+  }, [lastCleared]);
+
+  useEffect(() => {
+    if (!lastRemoved) setNoticesPaused(false);
+  }, [lastRemoved]);
+
+  useEffect(() => {
+    if (!selectionLimitReached) setNoticesPaused(false);
+  }, [selectionLimitReached]);
 
   useEffect(() => {
     if (!lastCleared || noticesPaused) return;
