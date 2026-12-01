@@ -20,9 +20,16 @@ describe('calendário de datas acessível (E-100)', () => {
       value: vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
     });
     window.localStorage.clear();
+    // A página só aceita o ano corrente e o seguinte (normalizeCampaignYear); sem
+    // congelar o relógio, a partir de 2027 ano=2026 vira 2027 e 15/09 cai numa quarta.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z'));
   });
 
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
 
   it('nomeia cada evento com dia da semana, dia do mês e tipo, sem depender da cor', () => {
     const view = render(
