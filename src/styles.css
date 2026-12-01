@@ -325,7 +325,7 @@ p { text-wrap: pretty; }
 .button:hover:not(:disabled) { transform: translateY(-2px); }
 
 
-.button:disabled { cursor: wait; opacity: 0.65; }
+.button:disabled, .button[aria-disabled='true'] { cursor: wait; opacity: 0.65; }
 
 
 .button--large { min-height: 54px; padding-inline: 26px; font-size: 0.93rem; }
@@ -644,9 +644,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .compare-tray__header { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .compare-tray__header span { color: #8df6b8; font-size: 0.61rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .compare-tray__header h2 { margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.03em; }
-.compare-tray__header > button,
+.compare-tray__header-actions > button,
 .compare-tray__item > button { color: #fff; background: transparent; border: 0; cursor: pointer; }
-.compare-tray__header > button { min-height: 38px; color: #d4d8d4; font-size: 0.7rem; font-weight: 750; text-decoration: underline; }
+.compare-tray__header-actions > button { min-height: 38px; color: #d4d8d4; font-size: 0.7rem; font-weight: 750; text-decoration: underline; }
 .compare-tray__header-actions { display: flex; align-items: center; gap: 14px; }
 .compare-tray__toggle { display: none; }
 .compare-tray__items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
@@ -1537,7 +1537,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .briefing-assets__list small { margin-top: 2px; color: var(--muted); font-size: .59rem; }
 .briefing-assets__list li > button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; color: var(--danger); background: transparent; cursor: pointer; }
 .briefing-assets__list li > button:hover { background: #f8dcd9; }
-.briefing-assets:disabled { opacity: .82; }
+.briefing-assets:disabled, .briefing-assets[aria-busy='true'] { opacity: .82; }
 .briefing-assets__progress { margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--green-dark, #0f5132); background: #f4faf6; border-radius: 6px; }
 .briefing-assets__progress > div { display: flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 700; }
 .briefing-assets__progress-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3916,4 +3916,17 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
   .quote-item__print-quantity { display: block; align-self: center; text-align: right; font-size: 10pt; }
   .quote-item a[href]::after { content: none !important; }
   a { color: #000; text-decoration: none; }
+}
+
+/* E-107: no modo de alto contraste o navegador descarta o preenchimento, então
+   o estado ativo/selecionado ganha contorno para continuar perceptível. Só vale
+   com cores forçadas; o visual padrão não muda. */
+@media (forced-colors: active) {
+  [aria-pressed='true'],
+  [aria-selected='true'],
+  [aria-current='page'],
+  [aria-current='step'],
+  .is-active,
+  .is-selected,
+  .is-different { outline: 2px solid Highlight; outline-offset: 2px; }
 }

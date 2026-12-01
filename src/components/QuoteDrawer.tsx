@@ -167,7 +167,7 @@ export function QuoteDrawer() {
         aria-modal="true"
         aria-labelledby="quote-drawer-title"
       >
-        <header className="quote-drawer__header">
+        <div className="quote-drawer__header">
           <div>
             <span className="section-kicker">Sua seleção de produtos</span>
             <h2 id="quote-drawer-title">Minha seleção</h2>
@@ -175,7 +175,7 @@ export function QuoteDrawer() {
           <button ref={closeRef} className="icon-button" onClick={() => cart.setDrawerOpen(false)} aria-label="Fechar seleção">
             <X size={22} />
           </button>
-        </header>
+        </div>
 
         {cart.items.length === 0 ? (
           <div className="quote-drawer__empty">
@@ -249,7 +249,7 @@ export function QuoteDrawer() {
                 </article>
               ))}
             </div>
-            <footer className="quote-drawer__footer">
+            <div className="quote-drawer__footer">
               <div className="drawer-note">
                 <strong>Zero checkout. Zero compromisso.</strong>
                 <span>A curadoria analisa sua seleção e transforma tudo em uma proposta real.</span>
@@ -258,7 +258,7 @@ export function QuoteDrawer() {
                 Transformar em briefing <ArrowRight size={18} />
               </Link>
               <button className="text-button" type="button" onClick={() => cart.setDrawerOpen(false)}>Continuar escolhendo</button>
-            </footer>
+            </div>
           </>
         )}
       </div>

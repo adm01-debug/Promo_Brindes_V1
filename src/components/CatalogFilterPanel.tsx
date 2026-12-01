@@ -172,7 +172,7 @@ export function CatalogFilterPanel({
           />
           {categorySearch && <button type="button" aria-label="Limpar busca de categoria" onClick={() => setCategorySearch('')}>×</button>}
         </label>
-        {categoriesLoading && <p className="filter-status">Carregando categorias…</p>}
+        {categoriesLoading && <p className="filter-status" role="status" aria-busy="true">Carregando categorias…</p>}
         {!categoriesLoading && categories.length === 0 && (
           <div className="filter-status" role={categoriesError ? 'alert' : undefined}>
             <p>Categorias indisponíveis.</p>
