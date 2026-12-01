@@ -91,7 +91,7 @@ function accessTokenFor(current: Pick<CustomerFixture, 'id' | 'email'>) {
   return `${header}.${payload}.assinatura-${current.id.slice(0, 8)}`;
 }
 
-export function customer(id: string, email: string): CustomerFixture {
+export function novoTitular(id: string, email: string): CustomerFixture {
   return { id, email, token: accessTokenFor({ id, email }) };
 }
 

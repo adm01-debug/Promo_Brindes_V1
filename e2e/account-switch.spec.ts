@@ -4,7 +4,7 @@ import {
   SELECTION_STORAGE_KEY,
   SESSION_STORAGE_KEY,
   catalogProduct,
-  customer,
+  novoTitular,
   json,
   mockCatalog,
   mockCustomerAuth,
@@ -19,8 +19,8 @@ import {
 // Supabase é escolhida pelo token do pedido, então um dado de A só aparece
 // para B se a aplicação reaproveitar estado ou credencial do titular anterior.
 
-const titularA = customer('a1a1a1a1-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'titular-a@empresa-a.com');
-const titularB = customer('b2b2b2b2-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'titular-b@empresa-b.com');
+const titularA = novoTitular('a1a1a1a1-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'titular-a@empresa-a.com');
+const titularB = novoTitular('b2b2b2b2-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'titular-b@empresa-b.com');
 const titulares = [titularA, titularB];
 
 function nameOf(owner: CustomerFixture) {
@@ -82,7 +82,7 @@ async function expectAccountOf(page: Page, owner: CustomerFixture) {
 }
 
 // A seleção pertence ao navegador (fica); o rascunho com contato pertence a A (sai).
-const selection = JSON.stringify({ items: [{ key: `${catalogProduct.id}::sem-cor`, productId: catalogProduct.id, slug: catalogProduct.slug, name: catalogProduct.name, sku: catalogProduct.sku, imageUrl: catalogProduct.primary_image_url, quantity: 100, minQuantity: 50 }] });
+const selecaoNoNavegador = JSON.stringify({ items: [{ key: `${catalogProduct.id}::sem-cor`, productId: catalogProduct.id, slug: catalogProduct.slug, name: catalogProduct.name, sku: catalogProduct.sku, imageUrl: catalogProduct.primary_image_url, quantity: 100, minQuantity: 50 }] });
 
 const draftOfA = JSON.stringify({
   contact: { name: 'Pessoa A', company: 'Empresa do titular A', email: titularA.email, phone: '11999990000', city: '', deadline: '', notes: '', privacyAccepted: true, whatsappCopyAccepted: false },
@@ -91,7 +91,7 @@ const draftOfA = JSON.stringify({
 
 test('troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03)', async ({ page }) => {
   await mockTwoAccounts(page);
-  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selection, [`session:${QUOTE_DRAFT_STORAGE_KEY}`]: draftOfA });
+  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selecaoNoNavegador, [`session:${QUOTE_DRAFT_STORAGE_KEY}`]: draftOfA });
 
   await page.goto('/minha-conta');
   await expectAccountOf(page, titularA);
@@ -122,7 +122,7 @@ test('troca de A para B na mesma aba: sair e entrar com senha não deixa nada de
 
 test('troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03)', async ({ page, context }) => {
   await mockTwoAccounts(page);
-  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selection, [`session:${QUOTE_DRAFT_STORAGE_KEY}`]: draftOfA });
+  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selecaoNoNavegador, [`session:${QUOTE_DRAFT_STORAGE_KEY}`]: draftOfA });
   await page.goto('/minha-conta');
   await expectAccountOf(page, titularA);
   await expect(page.getByRole('heading', { name: 'Seleção do titular A' })).toBeVisible();

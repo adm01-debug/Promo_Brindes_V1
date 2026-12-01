@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   SELECTION_STORAGE_KEY,
   catalogProduct,
-  customer,
+  novoTitular,
   json,
   mockCatalog,
   mockCustomerAuth,
@@ -18,7 +18,7 @@ const bottle = { ...catalogProduct, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e71', 
 const notebook = { ...catalogProduct, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e72', slug: 'caderno-capa-dura', sku: 'CA-20', name: 'Caderno capa dura', min_quantity: 30 };
 const kitProducts = [catalogProduct, bottle, notebook];
 
-const titular = customer('e5e5e5e5-eeee-4eee-8eee-eeeeeeeeeeee', 'kits@empresa.com');
+const titular = novoTitular('e5e5e5e5-eeee-4eee-8eee-eeeeeeeeeeee', 'kits@empresa.com');
 const kitQuoteId = '0e0e0e0e-eeee-4eee-8eee-0000000000b1';
 const kitGroupId = '7a7a7a7a-7a7a-4a7a-8a7a-7a7a7a7a7a7a';
 

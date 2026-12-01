@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SESSION_STORAGE_KEY, customer, json, mockCustomerAuth, rpcBody, sessionFor } from './helpers/customerAccount';
+import { SESSION_STORAGE_KEY, novoTitular, json, mockCustomerAuth, rpcBody, sessionFor } from './helpers/customerAccount';
 
 // PF-53: a logica de favoritos tinha 24 testes unitarios e nenhum e2e. O que o
 // unitario nao alcanca e justamente o que depende do navegador de verdade:
@@ -52,7 +52,7 @@ test('favorito salvo numa aba aparece na outra sem recarregar', async ({ context
 });
 
 test('data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53)', async ({ page }) => {
-  const titular = customer('d4d4d4d4-dddd-4ddd-8ddd-dddddddddddd', 'datas@empresa.com');
+  const titular = novoTitular('d4d4d4d4-dddd-4ddd-8ddd-dddddddddddd', 'datas@empresa.com');
   const promotionWrites: Array<Record<string, unknown>> = [];
   await mockCustomerAuth(page, [titular]);
   // A conta está no teto: as 100 datas são de outros anos e não aparecem na

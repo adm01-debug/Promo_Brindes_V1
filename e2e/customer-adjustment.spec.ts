@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   catalogProduct,
-  customer,
+  novoTitular,
   json,
   mockCatalog,
   mockCustomerAuth,
@@ -14,7 +14,7 @@ import {
 // a RPC é interceptada para provar o contrato que a página envia e o que ela
 // mostra em cada resposta.
 
-const titular = customer('c3c3c3c3-cccc-4ccc-8ccc-cccccccccccc', 'ajuste@empresa.com');
+const titular = novoTitular('c3c3c3c3-cccc-4ccc-8ccc-cccccccccccc', 'ajuste@empresa.com');
 const quoteId = '0c0c0c0c-cccc-4ccc-8ccc-0000000000aa';
 
 function quoteDetail(events: Array<Record<string, unknown>>) {
