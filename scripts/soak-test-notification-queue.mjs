@@ -23,6 +23,15 @@ import { fileURLToPath } from 'node:url';
 // Metas de carga aprovadas (decisão D19, FE026 — docs/decisoes/2026-12-01-decisoes-delegadas.md):
 // 1.000 jobs com 10% de falha simulada drenados em até 20 min, nenhum envio duplicado e
 // nenhum job além de 5 tentativas. Fora de qualquer meta o script sai com código 1.
+// Escopo: a fila de confirmação ao cliente (claim_site_notification_deliveries). O alerta
+// do time comercial tem worker e claim próprios e não entra em nenhuma meta da D19.
+//
+// Os 20 min valem para quem conclui antes da última tentativa. Quem chega à 5ª tentativa
+// passa, por política, pela escada inteira de backoff (site_private.next_retry_at:
+// 60·2^(n-1) s com até 20% de jitter = 900 a 1080 s só de espera). Com a 1ª passada de
+// 1.000 jobs levando uns 340 s, esse job terminaria depois dos 20 min por desenho, não por
+// regressão (≈9,5% das rodadas têm ao menos um). Para ele o limite é 20 min + o backoff
+// máximo que a política impõe, e o laço só para depois disso.
 const SOAK_MAX_DRAIN_MS = 20 * 60 * 1000;
 const SOAK_MAX_ATTEMPTS = 5;
 
@@ -33,9 +42,27 @@ const MAX_JOB_COUNT = 100_000;
 const PSQL_TIMEOUT_MS = 5 * 60 * 1000;
 const BATCH_SIZE = 25; // notification_policy().batch_max
 const MAX_ATTEMPTS = 5; // notification_policy().max_attempts
+const RETRY_BASE_SECONDS = 60; // notification_policy().retry_base_seconds
+const RETRY_CAP_SECONDS = 3600; // notification_policy().retry_cap_seconds
+const RETRY_JITTER_MAX = 0.2; // site_private.next_retry_at: delay * (1 + jitter * 0.2)
 const MIN_LATENCY_MS = 50;
 const MAX_LATENCY_MS = 300;
 const POLL_INTERVAL_MS = 3_000;
+
+// Maior espera de backoff que a política impõe a um job antes da tentativa `attempt`
+// (soma dos atrasos após as falhas 1..attempt-1, com o jitter máximo).
+export function maxBackoffBeforeAttemptMs(attempt) {
+  let totalSeconds = 0;
+  for (let failure = 1; failure < attempt; failure += 1) {
+    totalSeconds += Math.min(RETRY_BASE_SECONDS * 2 ** Math.min(failure - 1, 10), RETRY_CAP_SECONDS) * (1 + RETRY_JITTER_MAX);
+  }
+  return Math.round(totalSeconds * 1000);
+}
+
+const LAST_ATTEMPT_MAX_DRAIN_MS = SOAK_MAX_DRAIN_MS + maxBackoffBeforeAttemptMs(SOAK_MAX_ATTEMPTS);
+// O laço espera o job da última tentativa terminar (mais uma folga de 2 min para poll e
+// processamento); parar antes transformaria o corte do teste em reprovação.
+const SOAK_LOOP_CAP_MS = LAST_ATTEMPT_MAX_DRAIN_MS + 2 * 60 * 1000;
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUN_ID = Date.now().toString(36);
@@ -94,14 +121,76 @@ export function isTerminalDelivery(row) {
   return row.status === 'sent' || row.status === 'exhausted' || (row.status === 'failed' && row.attempts >= MAX_ATTEMPTS);
 }
 
+// Ainda elegível para o claim: o laço só para com zero destes (ou no teto).
+function isQueuedDelivery(row) {
+  return (row.status === 'pending' || row.status === 'processing' || row.status === 'failed') && row.attempts < MAX_ATTEMPTS;
+}
+
+// Separa as linhas finais por desfecho. O tempo de drenagem sai do relógio do banco: todos
+// os jobs são criados no mesmo insert, então o maior tempo de fila de um grupo é o tempo
+// que a fila levou para drenar esse grupo.
+export function summarizeFinalRows(rows) {
+  const terminalDurationsMs = [];
+  let drainElapsedMs = 0;
+  let lastAttemptDrainElapsedMs = 0;
+  let queuedTotal = 0;
+  let cancelledTotal = 0;
+  const stuckStatuses = {};
+  let maxAttemptsObserved = 0;
+  for (const row of rows) {
+    maxAttemptsObserved = Math.max(maxAttemptsObserved, row.attempts);
+    if (isTerminalDelivery(row)) {
+      const durationMs = (row.terminalEpoch - row.enqueuedEpoch) * 1000;
+      terminalDurationsMs.push(durationMs);
+      if (row.attempts >= MAX_ATTEMPTS) lastAttemptDrainElapsedMs = Math.max(lastAttemptDrainElapsedMs, durationMs);
+      else drainElapsedMs = Math.max(drainElapsedMs, durationMs);
+    } else if (isQueuedDelivery(row)) {
+      queuedTotal += 1;
+    } else if (row.status === 'cancelled') {
+      cancelledTotal += 1;
+    } else {
+      const key = `${row.status} com ${row.attempts} tentativas`;
+      stuckStatuses[key] = (stuckStatuses[key] ?? 0) + 1;
+    }
+  }
+  terminalDurationsMs.sort((a, b) => a - b);
+  return { terminalDurationsMs, drainElapsedMs, lastAttemptDrainElapsedMs, queuedTotal, cancelledTotal, stuckStatuses, maxAttemptsObserved };
+}
+
 // Compara a rodada com as metas da D19 e devolve uma mensagem por meta violada (vazio = dentro).
-export function evaluateSoakGoals({ drainElapsedMs, inconclusiveTotal, duplicateSends, maxAttemptsObserved }) {
+// Cada causa tem a sua mensagem: job cancelado ou parado fora da fila não é lentidão.
+export function evaluateSoakGoals({
+  drainElapsedMs,
+  lastAttemptDrainElapsedMs = 0,
+  queuedTotal = 0,
+  cancelledTotal = 0,
+  stuckStatuses = {},
+  finalizeRejected = 0,
+  duplicateSends,
+  maxAttemptsObserved,
+}) {
   const violations = [];
   const limitS = SOAK_MAX_DRAIN_MS / 1000;
-  if (inconclusiveTotal > 0) {
-    violations.push(`drenagem não terminou em ${limitS}s: ${inconclusiveTotal} job(s) ainda sem estado final.`);
-  } else if (drainElapsedMs > SOAK_MAX_DRAIN_MS) {
+  const lastAttemptLimitS = LAST_ATTEMPT_MAX_DRAIN_MS / 1000;
+  if (queuedTotal > 0) {
+    violations.push(`drenagem não terminou no teto de ${SOAK_LOOP_CAP_MS / 1000}s do teste: ${queuedTotal} job(s) ainda na fila.`);
+  }
+  if (drainElapsedMs > SOAK_MAX_DRAIN_MS) {
     violations.push(`drenagem levou ${Math.round(drainElapsedMs / 1000)}s, acima do limite de ${limitS}s.`);
+  }
+  if (lastAttemptDrainElapsedMs > LAST_ATTEMPT_MAX_DRAIN_MS) {
+    violations.push(`job que chegou à ${SOAK_MAX_ATTEMPTS}ª tentativa levou ${Math.round(lastAttemptDrainElapsedMs / 1000)}s, acima de ${lastAttemptLimitS}s (${limitS}s + backoff máximo da política).`);
+  }
+  if (cancelledTotal > 0) {
+    violations.push(`${cancelledTotal} job(s) cancelado(s) pela própria fila (pedido em spam, destinatário suprimido ou apagado, ou fora de max_age): a entrega deles não foi medida.`);
+  }
+  const stuck = Object.entries(stuckStatuses);
+  if (stuck.length > 0) {
+    const total = stuck.reduce((sum, [, count]) => sum + count, 0);
+    violations.push(`${total} job(s) sem estado final e fora do alcance do claim (${stuck.map(([key, count]) => `${count} ${key}`).join(', ')}).`);
+  }
+  if (finalizeRejected > 0) {
+    violations.push(`${finalizeRejected} finalização(ões) recusada(s) por finalize_site_notification_delivery (lease perdido ou status já alterado).`);
   }
   if (duplicateSends > 0) {
     violations.push(`${duplicateSends} envio(s) duplicado(s): delivery já enviado voltou a ser reivindicado e enviado.`);
@@ -138,13 +227,13 @@ async function main() {
   let claimedTotal = 0;
   let deliveredTotal = 0;
   let exhaustedTotal = 0;
-  const terminalDurationsMs = [];
   let consecutiveEmptyPolls = 0;
   const sentIds = new Set();
   let duplicateSends = 0;
-  let maxAttemptsObserved = 0;
+  let maxClaimedAttempt = 0;
+  let finalizeRejected = 0;
 
-  while (Date.now() - startedAt < SOAK_MAX_DRAIN_MS) {
+  while (Date.now() - startedAt < SOAK_LOOP_CAP_MS) {
     const claimedRaw = psql(`
       select coalesce(jsonb_agg(jsonb_build_object('id', payload ->> 'id', 'requestId', payload ->> 'requestId', 'attempt', (payload ->> 'attempt')::int)), '[]'::jsonb)::text
       from jsonb_array_elements(public.claim_site_notification_deliveries(array['email'], ${BATCH_SIZE})) as payload;
@@ -171,13 +260,13 @@ async function main() {
 
     for (const job of claimed) {
       if (sentIds.has(job.id)) duplicateSends += 1;
-      maxAttemptsObserved = Math.max(maxAttemptsObserved, job.attempt);
+      maxClaimedAttempt = Math.max(maxClaimedAttempt, job.attempt);
       const latencyMs = MIN_LATENCY_MS + Math.random() * (MAX_LATENCY_MS - MIN_LATENCY_MS);
       await sleep(latencyMs);
       const providerFails = Math.random() < FAILURE_RATE;
       const status = providerFails ? 'failed' : 'sent';
 
-      psql(`
+      const finalized = psql(`
         select public.finalize_site_notification_delivery(
           '${job.id}'::uuid,
           (select lease_token from site_private.notification_deliveries where id = '${job.id}'::uuid),
@@ -188,6 +277,10 @@ async function main() {
           null
         );
       `);
+      if (finalized !== 't') {
+        finalizeRejected += 1;
+        continue;
+      }
 
       if (status === 'sent') {
         deliveredTotal += 1;
@@ -217,22 +310,34 @@ async function main() {
       return { clientRequestId, enqueuedEpoch: Number(enqueuedEpoch), terminalEpoch: Number(terminalEpoch), status, attempts: Number(attempts) };
     });
 
-  let inconclusiveTotal = 0;
-  for (const row of finalRows) {
-    maxAttemptsObserved = Math.max(maxAttemptsObserved, row.attempts);
-    if (!isTerminalDelivery(row)) {
-      inconclusiveTotal += 1;
-      continue;
-    }
-    terminalDurationsMs.push((row.terminalEpoch - row.enqueuedEpoch) * 1000);
-  }
-  terminalDurationsMs.sort((a, b) => a - b);
+  const summary = summarizeFinalRows(finalRows);
+  const { terminalDurationsMs, queuedTotal, cancelledTotal, stuckStatuses } = summary;
+  const maxAttemptsObserved = Math.max(maxClaimedAttempt, summary.maxAttemptsObserved);
+  const stuckTotal = Object.values(stuckStatuses).reduce((sum, count) => sum + count, 0);
+  const inconclusiveTotal = queuedTotal + cancelledTotal + stuckTotal;
+
+  // Fora do escopo das metas, mas declarado: o mesmo insert criou os alertas do time
+  // comercial, que só o worker de commercial-alerts drena.
+  const commercialAlertsOutOfScope = Number(psql(`
+    select count(*) from site_private.notification_deliveries delivery
+    join site_private.quote_requests request on request.id = delivery.request_id
+    where request.client_request_id like 'soak-${RUN_ID}-%' and delivery.audience = 'commercial_team';
+  `));
 
   const totalElapsedS = Math.round(drainElapsedMs / 1000);
   const p50Ms = percentile(terminalDurationsMs, 50);
   const p95Ms = percentile(terminalDurationsMs, 95);
   const maxMs = terminalDurationsMs.length > 0 ? terminalDurationsMs[terminalDurationsMs.length - 1] : null;
-  const goalViolations = evaluateSoakGoals({ drainElapsedMs, inconclusiveTotal, duplicateSends, maxAttemptsObserved });
+  const goalViolations = evaluateSoakGoals({
+    drainElapsedMs: summary.drainElapsedMs,
+    lastAttemptDrainElapsedMs: summary.lastAttemptDrainElapsedMs,
+    queuedTotal,
+    cancelledTotal,
+    stuckStatuses,
+    finalizeRejected,
+    duplicateSends,
+    maxAttemptsObserved,
+  });
 
   const report = {
     runId: RUN_ID,
@@ -243,6 +348,13 @@ async function main() {
     deliveredTotal,
     exhaustedTotal,
     inconclusiveTotal,
+    queuedTotal,
+    cancelledTotal,
+    stuckTotal,
+    finalizeRejected,
+    drainSeconds: Math.round(summary.drainElapsedMs / 1000),
+    lastAttemptDrainSeconds: Math.round(summary.lastAttemptDrainElapsedMs / 1000),
+    commercialAlertsOutOfScope,
     duplicateSends,
     maxAttemptsObserved,
     p50Ms,
@@ -271,7 +383,12 @@ async function main() {
       '|---|---|',
       `| Entregues (\`sent\`) | ${deliveredTotal} |`,
       `| Esgotados (\`failed\`, ${MAX_ATTEMPTS} tentativas) | ${exhaustedTotal} |`,
-      `| Não concluídos até o fim do teste | ${inconclusiveTotal} |`,
+      `| Ainda na fila no teto do teste | ${queuedTotal} |`,
+      `| Cancelados pela própria fila | ${cancelledTotal} |`,
+      `| Sem estado final fora da fila | ${stuckTotal} |`,
+      `| Finalizações recusadas | ${finalizeRejected} |`,
+      `| Drenagem (concluídos em menos de ${MAX_ATTEMPTS} tentativas) | ${Math.round(summary.drainElapsedMs / 1000)}s |`,
+      `| Drenagem (quem chegou à ${MAX_ATTEMPTS}ª tentativa) | ${summary.lastAttemptDrainElapsedMs > 0 ? `${Math.round(summary.lastAttemptDrainElapsedMs / 1000)}s` : '—'} |`,
       `| Tempo de fila p50 | ${p50Ms !== null ? `${(p50Ms / 1000).toFixed(1)}s` : '—'} |`,
       `| Tempo de fila p95 | ${p95Ms !== null ? `${(p95Ms / 1000).toFixed(1)}s` : '—'} |`,
       `| Tempo de fila máximo observado | ${maxMs !== null ? `${(maxMs / 1000).toFixed(1)}s` : '—'} |`,
@@ -280,7 +397,9 @@ async function main() {
       '',
       '## Metas (D19, FE026)',
       '',
-      `Drenagem em até ${SOAK_MAX_DRAIN_MS / 1000}s, 0 envio duplicado, nenhum job além de ${SOAK_MAX_ATTEMPTS} tentativas.`,
+      `Escopo: fila de confirmação ao cliente (\`claim_site_notification_deliveries\`). Os ${commercialAlertsOutOfScope} alertas do time comercial criados pelo mesmo insert têm worker próprio (\`claim_site_commercial_team_alerts\`), ficam pendentes e não entram em nenhuma meta da D19.`,
+      '',
+      `Drenagem em até ${SOAK_MAX_DRAIN_MS / 1000}s para quem conclui antes da ${SOAK_MAX_ATTEMPTS}ª tentativa; quem chega à ${SOAK_MAX_ATTEMPTS}ª tem ${LAST_ATTEMPT_MAX_DRAIN_MS / 1000}s (${SOAK_MAX_DRAIN_MS / 1000}s + o backoff máximo de \`site_private.next_retry_at\`). 0 job cancelado ou parado fora da fila, 0 envio duplicado, nenhum job além de ${SOAK_MAX_ATTEMPTS} tentativas.`,
       goalViolations.length === 0 ? '**Resultado: dentro das metas.**' : `**Resultado: fora das metas.** ${goalViolations.join(' ')}`,
       '',
       '## Calibração de `QUEUE_AGE_ALERT_SECONDS` (`api/notifications.ts`)',
@@ -307,7 +426,7 @@ async function main() {
     for (const violation of goalViolations) console.error(`Meta de carga violada: ${violation}`);
     process.exitCode = 1;
   } else {
-    console.log('Dentro das metas de carga (D19): drenagem, duplicidade e tentativas.');
+    console.log(`Dentro das metas de carga (D19) da fila de confirmação ao cliente: drenagem, duplicidade e tentativas. Fora do escopo: ${commercialAlertsOutOfScope} alertas do time comercial (worker próprio).`);
   }
 }
 
