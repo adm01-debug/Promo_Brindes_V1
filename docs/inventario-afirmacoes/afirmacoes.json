@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 166,
+          "line": 172,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -90,7 +90,7 @@
         },
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 32,
+          "line": 38,
           "snippet": "Explore sem login"
         }
       ],
@@ -109,7 +109,7 @@
       "where": [
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 30,
+          "line": 36,
           "snippet": "curadoria humana"
         },
         {
@@ -119,7 +119,7 @@
         },
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 166,
+          "line": 172,
           "snippet": "Nosso time de especialistas confirma"
         }
       ],
@@ -243,7 +243,7 @@
         },
         {
           "file": "src/components/ProductCard.tsx",
-          "line": 64,
+          "line": 68,
           "snippet": "Proposta sob medida"
         }
       ],
