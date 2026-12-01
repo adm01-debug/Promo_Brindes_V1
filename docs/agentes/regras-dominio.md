@@ -12,6 +12,8 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
 ## Lead e orçamento
 
 - Entrada: `api/quote-requests.ts` e `api/contact-requests.ts`, com a regra em `api/_lib/leadHandler.ts`.
+- Contrato de erro versionado (`X-Contract-Version`): v1 congelada em `tests/fixtures/api/v1/`, v2 com
+  `fields[]` e 422. Política e envelope em `docs/CONTRATOS_API.md`; mudar resposta de erro = atualizar os dois testes de contrato.
 - Rate limit de preflight no banco: migration `20261001130320_preflight_lead_rate_limit.sql`, teste
   `site-supabase/supabase/tests/database/lead_preflight_rate_limit.test.sql`.
 - Protocolo e estados do orçamento são contrato de banco verificado por pgTAP (`quote_protocol`,
