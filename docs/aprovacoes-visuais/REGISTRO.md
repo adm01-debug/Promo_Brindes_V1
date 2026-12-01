@@ -45,6 +45,46 @@ Os arquivos `base-*.png` (7 no total) são capturas de estado atual, não propos
 registro com `kind: "base"` para que o hash também seja protegido, mas não exigem aprovação — servem de
 comparação antes/depois.
 
+## Aguardando aprovação do dono: telas das três flags (D7)
+
+Decisão de origem: D7 (`docs/decisoes/2026-12-01-decisoes-delegadas.md`). As três flags abaixo já têm código
+e migration em produção, mas a interface que elas mostram nunca foi aprovada visualmente e hoje está invisível:
+
+| Ordem | Flag | Liga quando |
+| --- | --- | --- |
+| 1 | `VITE_QUOTE_DECISION_GROUPS_ENABLED` | o dono aprovar as capturas 1, 2 e 5 |
+| 2 | `VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED` | o dono aprovar as capturas 2 e 3 e o aviso de privacidade citar o link compartilhado (L19) |
+| 3 | `VITE_CUSTOMER_ADJUSTMENTS_ENABLED` | o dono aprovar a captura 4, houver operador comercial ativo (D3) e o e2e do pedido de ajuste (PF-25a) estiver verde |
+
+Capturas em `docs/mockups-flags-d7-20261201/`, cada uma em desktop (1280 px) e celular (390 px). São capturas
+reais do código da `main` (`9e8f643`), não propostas desenhadas; por isso entram com `kind: "base"` e
+`approvalId: null`. Quando o dono aprovar, criar uma entrada `AV-...` em `approvals` com a PR da aprovação.
+
+| # | Arquivos (`-desktop-1280.png` / `-celular-390.png`) | Flag | O que mostra |
+| --- | --- | --- | --- |
+| 1 | `orcamento-como-considerar` | 1 | Seletor "Como considerar" (Referência principal / Alternativa para comparar) em cada item de `/orcamento` |
+| 2 | `drawer-prioridade-validade` | 1 e 2 | Drawer "Minha seleção": seletor de decisão em cada item (no drawer o rótulo é "Prioridade") e o texto "Válido por 30 dias e revogável neste dispositivo." |
+| 3 | `drawer-link-revogar` | 2 | Drawer depois de gerar o link: "Link copiado" e o botão "Revogar link" |
+| 4 | `area-cliente-precisa-ajustar` | 3 | Bloco "Precisa ajustar algo?" no detalhe do orçamento da Área do Cliente |
+| 5 | `area-cliente-itens-decisao` | 1 | Selo "Alternativa para comparar" nos itens enviados, no mesmo detalhe |
+
+Como foram geradas: `npm run build` com as três flags `true` (o mesmo comando do `webServer` do
+`playwright.config.ts`), `vite preview` local e Chromium do Playwright. Os produtos são dois itens reais do
+catálogo canônico (`v_site_products_public`, SKUs 53791 e PV-00843). O pedido e o cliente da Área do Cliente
+são fictícios (`cliente@example.invalid`, "Empresa de exemplo"), servidos por interceptação de rede, sem tocar
+o banco. A rede da sessão recusou `imagedelivery.net`, então a foto do produto aparece como o placeholder do
+próprio site (`/images/product-placeholder.svg`); o layout avaliado não muda. A criação do link compartilhado
+também foi interceptada, sem gravar nada em produção.
+
+O que as capturas revelam e o dono decide junto com a aprovação:
+
+- No celular (390 px), o seletor "Como considerar" do `/orcamento` corta o texto da opção ("Referência princip",
+  "Alternativa para c").
+- O mesmo seletor tem dois rótulos: "Como considerar" no orçamento e "Prioridade" no drawer.
+- No drawer em desktop, "Link copiado" quebra em duas linhas ao lado do ícone.
+- As frases do drawer "Transformar em briefing" e "A curadoria analisa sua seleção..." vão mudar com o lote de
+  textos (L21); não fazem parte desta aprovação.
+
 ## Lacunas conhecidas
 
 - O mockup da ficha de produto (PR #91) nunca foi versionado; só existe a evidência textual no corpo da PR.

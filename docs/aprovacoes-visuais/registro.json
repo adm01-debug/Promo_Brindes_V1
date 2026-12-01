@@ -2,7 +2,8 @@
   "version": 1,
   "roots": [
     "docs/mockups-carnegie-20261005",
-    "docs/mockups-gift-lovers-20261005"
+    "docs/mockups-gift-lovers-20261005",
+    "docs/mockups-flags-d7-20261201"
   ],
   "approvals": [
     {
@@ -202,6 +203,96 @@
       "width": 390,
       "height": 1253,
       "bytes": 69871
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/area-cliente-itens-decisao-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "5590bdfa436b0c2e33f014d2e7013b942c50ea4623b696e5e581c25ce7f76f44",
+      "width": 724,
+      "height": 824,
+      "bytes": 81288
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/area-cliente-itens-decisao-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "fa83e464265f28f5b5914dcf8812da6315a002533eef4c16c2bd5382f5e70bd6",
+      "width": 803,
+      "height": 368,
+      "bytes": 37578
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/area-cliente-precisa-ajustar-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "43b1da1f5732d673215aefb3c3d47624604a8c25f9652af4d88350c7d679c3c5",
+      "width": 724,
+      "height": 688,
+      "bytes": 69442
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/area-cliente-precisa-ajustar-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "f67b6dfb01b4a7828cd2686605b3959c9c6f46ad5458d838ba7e614cdc5f2b84",
+      "width": 803,
+      "height": 352,
+      "bytes": 31918
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-link-revogar-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "b79752d60a7e4f13c10a11f8971e04def1cccec26bcacbc18e1ed24899a65f61",
+      "width": 780,
+      "height": 1688,
+      "bytes": 146172
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-link-revogar-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "0405256097327e602220bbdb634c002d2c0a494319211a0e512cee494996d987",
+      "width": 520,
+      "height": 900,
+      "bytes": 69600
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-prioridade-validade-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "7eee9063fe3bec28c3810653ac557e5d56602ce483a207116520a2e348b98a40",
+      "width": 780,
+      "height": 1688,
+      "bytes": 149905
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/drawer-prioridade-validade-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "53871acd0c5d73fbb41f1cec6d00dd31bd23f4d9537de819c62b9d71389ca938",
+      "width": 520,
+      "height": 900,
+      "bytes": 70663
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/orcamento-como-considerar-celular-390.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "499883eae3fa618f02323584d48f6fb02134983466edf2d5950007f0026dead7",
+      "width": 664,
+      "height": 1050,
+      "bytes": 88809
+    },
+    {
+      "path": "docs/mockups-flags-d7-20261201/orcamento-como-considerar-desktop-1280.png",
+      "kind": "base",
+      "approvalId": null,
+      "sha256": "c802b328d40fedc02a5cbfc15eb53ddfd13a3169a8571de61475a526a163f6e3",
+      "width": 1146,
+      "height": 295,
+      "bytes": 36980
     }
   ]
 }
