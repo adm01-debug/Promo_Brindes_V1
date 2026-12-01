@@ -9,7 +9,7 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 | Alias da `main` | `promo-brindes-v1-git-main-juca1.vercel.app` (sincronizado pelo release) |
 | Framework / build / output | Vite + React 19 · `npm run build` (`tsc -b` + `vite build` + `scripts/stage-app-shell.mjs`) · `dist/` · Node 24 |
 | Back-end | funções serverless em `api/*.ts`, `maxDuration` declarado por rota em `vercel.json` (teste: `tests/api/maxDuration.test.ts`) |
-| Crons da Vercel | `/api/retention` `0 3 * * *` · `/api/notifications` `*/15 * * * *` (`vercel.json`) |
+| Crons da Vercel | `/api/retention` `0 3 * * *` · `/api/notifications` `*/15 * * * *` · `/api/commercial-alerts` `*/5 * * * *` · `/api/cron-watchdog` `*/30 * * * *` (`vercel.json`) |
 | MCP Vercel | ferramentas `mcp__Vercel__*` — escrita é ação de produção |
 
 ## Deploy: quem publica o quê

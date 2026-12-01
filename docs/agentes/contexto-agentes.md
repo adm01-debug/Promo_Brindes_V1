@@ -18,7 +18,7 @@ Ou, sem clone:
 
 O `00-INDEX.md` diz o estado de cada fonte (`ok`, `parcial`, `desatualizado`, `ainda não gerado`) e
 manda direto para o arquivo certo. **Nunca abra PR da branch `contexto`**: ela é gerada e reescrita a
-cada 10 minutos.
+cada push em `main` e de hora em hora.
 
 ## Um sistema, três fontes, um dono por fato
 
@@ -35,7 +35,7 @@ Se duas fontes discordarem, vale o dono do fato. Migration no repo é histórico
 
 | Workflow | Quando | O que faz |
 |---|---|---|
-| `.github/workflows/contexto.yml` | push em `main` que toque código/banco/automação, a cada 10 min (minuto 7) e dispatch | 3 produtores independentes (um job cada) + índice; publica na branch `contexto` com `[skip ci]`. Só comita quando algo mudou; métricas voláteis esperam 60 min |
+| `.github/workflows/contexto.yml` | push em `main` que toque código/banco/automação, de hora em hora (cron `7 * * * *`) e dispatch | 3 produtores independentes (um job cada) + índice; publica na branch `contexto` com `[skip ci]`. Só comita quando algo mudou; métricas voláteis esperam 60 min |
 | `.github/workflows/inventario-estado-semanal.yml` | segunda 10:23 UTC e dispatch | regera `inventario/estado/banco.json` e abre PR em `automation/inventario-estado` se o conteúdo mudou |
 
 O `contexto.yml` nunca faz push na `main` (branch protection) e nunca abre PR — publica numa branch
@@ -46,7 +46,7 @@ gerada, sem disparar CI nem deploy. O inventário nunca faz push na `main`: entr
 | Secret | Quem usa | Estado |
 |---|---|---|
 | `SUPABASE_ACCESS_TOKEN` | `inventario-estado-semanal.yml` (Management API, somente leitura) | **já existe** (o `release.yml` usa o mesmo) |
-| `SITE_SUPABASE_DB_URL` | job `banco` do `contexto.yml` (snapshot completo) | **falta**. Sem ele o job sai verde com aviso e `docs/contexto/supabase/` fica como está; `codigo/` e `regras/` continuam publicando. Como montar: `scripts/supabase_snapshot/README.md` |
+| `SITE_SUPABASE_DB_URL` | job `banco` do `contexto.yml` (snapshot completo) e `release.yml` (aplica as migrations no banco isolado) | **já existe**: o `release.yml` falha sem ele (`::error::SITE_SUPABASE_DB_URL ausente`) e o `docs/contexto/supabase/manifest.json` da branch `contexto` é regerado a cada hora. Se um dia sumir, o job `banco` sai verde com aviso e `docs/contexto/supabase/` fica como está, mas o release trava. Como montar: `scripts/supabase_snapshot/README.md` |
 
 Os dois apontam para o Supabase **isolado do site** (`xlzmclcjdncjfdrjxclt`). O catálogo canônico
 (`doufsxqlfjyuvxuezpln`) não é coletado: é externo e somente leitura
