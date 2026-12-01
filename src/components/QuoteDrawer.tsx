@@ -186,7 +186,8 @@ export function QuoteDrawer() {
           </div>
         ) : (
           <>
-            {cart.selectionLimitReached && <div className="quote-drawer__notice" role="status" aria-live="polite"><span>Sua seleção chegou ao limite de {cart.itemCount} produtos. Remova uma referência para incluir outra.</span><button type="button" className="text-button" onClick={cart.dismissSelectionLimit}>Entendi</button></div>}
+            <p className="sr-only" role="status" aria-live="polite">{cart.selectionLimitReached ? `Sua seleção chegou ao limite de ${cart.itemCount} produtos. Remova uma referência para incluir outra.` : ''}</p>
+            {cart.selectionLimitReached && <div className="quote-drawer__notice"><span>Sua seleção chegou ao limite de {cart.itemCount} produtos. Remova uma referência para incluir outra.</span><button type="button" className="text-button" onClick={cart.dismissSelectionLimit}>Entendi</button></div>}
             <div className="quote-drawer__intro">
               <p>{cart.itemCount} {cart.itemCount === 1 ? 'produto selecionado' : 'produtos selecionados'}</p>
               <button ref={clearTriggerRef} className="text-button text-button--danger" type="button" onClick={() => setConfirmClear(true)}>Limpar seleção</button>
@@ -224,7 +225,7 @@ export function QuoteDrawer() {
                         <option value="alternative">Alternativa</option>
                       </select>
                     </label>}
-                    <div className="quantity-control quantity-control--small" aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade'} de ${item.name}`}>
+                    <div className="quantity-control quantity-control--small" role="group" aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade'} de ${item.name}`}>
                       <button type="button" onClick={() => updateItemQuantity(item, (item.kitQuantity || item.quantity) - 1)} aria-label={item.kitGroupId ? 'Diminuir quantidade de kits' : 'Diminuir quantidade'}><Minus size={15} /></button>
                       <input
                         aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade desejada'} de ${item.name}`}
