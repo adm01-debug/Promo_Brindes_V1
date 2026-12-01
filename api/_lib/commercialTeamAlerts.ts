@@ -361,7 +361,8 @@ export async function deliverCommercialAlertJob(job: CommercialAlertJob, signal:
         'Idempotency-Key': `commercial-${job.requestId}`,
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify(envelope),
+      // E-040: versão do contrato do envelope; campo novo, os demais não mudam.
+      body: JSON.stringify({ version: 'v1', ...envelope }),
       signal,
     });
     if (!response.ok) {

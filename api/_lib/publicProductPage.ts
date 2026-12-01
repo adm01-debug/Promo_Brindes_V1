@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { UUID_PATTERN } from './identifiers.js';
 import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './pageShell.js';
+import { productJsonLd, productMetaDescription } from '../../shared/structuredData.js';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const CATALOG_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
@@ -128,8 +129,7 @@ export async function loadAppShell(): Promise<string> {
 export function productMetadata(row: PublicProductRow): PublicPageMetadata {
   const siteOrigin = configuredSiteOrigin();
   const slug = row.slug?.trim() || row.id;
-  const description = (row.ai_summary || row.short_description || row.ai_description || row.description || DEFAULT_PRODUCT_DESCRIPTION)
-    .replace(/\s+/g, ' ').trim().slice(0, 300);
+  const description = productMetaDescription([row.ai_summary, row.short_description, row.ai_description, row.description]);
   const images = imageCandidates(row);
   const imageUrl = images[0] || `${siteOrigin}/images/product-placeholder.svg`;
   return {
@@ -137,20 +137,9 @@ export function productMetadata(row: PublicProductRow): PublicPageMetadata {
     description,
     canonicalUrl: `${siteOrigin}/produto/${encodeURIComponent(slug)}`,
     imageUrl,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: row.name.trim(),
-      sku: row.sku.trim(),
-      description,
-      image: images.length ? images : [imageUrl],
-      url: `${siteOrigin}/produto/${encodeURIComponent(slug)}`,
-      brand: { '@type': 'Brand', name: 'Promo Brindes' },
-    },
+    jsonLd: productJsonLd({ origin: siteOrigin, slug, name: row.name.trim(), sku: row.sku.trim(), description, images: images.length ? images : [imageUrl] }),
   };
 }
-
-const DEFAULT_PRODUCT_DESCRIPTION = 'Brinde corporativo para personalizar a experiência da sua marca.';
 
 export function unavailableProductShell(shell: string, canonicalUrl: string, title: string, description: string): string {
   return renderPageShell(shell, {

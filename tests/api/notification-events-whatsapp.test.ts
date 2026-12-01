@@ -31,10 +31,12 @@ function statusPayload(statuses: Array<Record<string, unknown>>): unknown {
 describe('api/notification-events-whatsapp (Etapa 30)', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-  it('rejeita método diferente de GET/POST', async () => {
+  it('rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056)', async () => {
     configureEnv();
     const response = await handler.fetch(new Request('https://example.test/api/notification-events-whatsapp', { method: 'DELETE' }));
     expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('GET, POST');
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 
   describe('handshake GET', () => {
@@ -110,6 +112,31 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
 
       const bounced = calls.find((c) => c.p_provider_message_id === 'wamid.3');
       expect(bounced).toMatchObject({ p_event_type: 'bounced', p_provider_event_id: 'wamid.3:failed', p_bounce_reason: 'Recipient opted out' });
+    });
+
+    it('status com tipos inesperados não derruba o lote: aplica o válido e ignora o malformado (E-012)', async () => {
+      configureEnv();
+      const calls: Array<Record<string, unknown>> = [];
+      const fetchMock = vi.fn(async (_url: string | URL, init?: RequestInit) => {
+        calls.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+        return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const response = await handler.fetch(signedPostRequest(statusPayload([
+        { id: 'wamid.ok', status: 'failed', timestamp: '1700000003', errors: [{ title: 42 }] },
+        { id: 99, status: 'delivered', timestamp: '1700000004' },
+        { id: 'wamid.x', status: ['delivered'] },
+        { id: 'wamid.y', status: 'delivered', timestamp: 1700000005 },
+        { id: 'wamid.z', status: 'failed', errors: 'texto' },
+      ])));
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+      expect(calls.map((call) => call.p_provider_message_id)).toEqual(['wamid.ok', 'wamid.z']);
+      expect(calls[0]).toMatchObject({ p_event_type: 'bounced' });
+      expect(calls[0]?.p_bounce_reason).toBeUndefined();
+      expect(calls[1]?.p_bounce_reason).toBeUndefined();
     });
 
     it('solicita reentrega quando qualquer evento assinado não pôde ser persistido', async () => {

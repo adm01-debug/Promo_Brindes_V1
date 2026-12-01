@@ -28,17 +28,23 @@ function header(request: ApiRequest, name: string): string {
   return Array.isArray(value) ? value[0] || '' : value || '';
 }
 
-function assetIdFrom(request: ApiRequest): string | null {
-  if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') return null;
+/** E-009: separa as três falhas de entrada (415, 413, 422) que antes viravam 400 igual. */
+function assetIdFrom(request: ApiRequest): { assetId: string } | { status: 413 | 415 | 422; error: string; message: string } {
+  if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') {
+    return { status: 415, error: 'unsupported_media_type', message: 'Envie o conteúdo como application/json.' };
+  }
   try {
     const serialized = JSON.stringify(request.body ?? null);
-    if (!serialized || Buffer.byteLength(serialized) > MAX_BODY_BYTES) return null;
-    const parsed = JSON.parse(serialized) as { assetId?: unknown };
+    if (serialized && Buffer.byteLength(serialized) > MAX_BODY_BYTES) {
+      return { status: 413, error: 'payload_too_large', message: 'A solicitação ultrapassa o limite permitido.' };
+    }
+    const parsed = serialized ? JSON.parse(serialized) as { assetId?: unknown } | null : null;
     const assetId = typeof parsed?.assetId === 'string' ? parsed.assetId : '';
-    return UUID_PATTERN.test(assetId) ? assetId : null;
+    if (UUID_PATTERN.test(assetId)) return { assetId };
   } catch {
-    return null;
+    // corpo que não serializa cai no 422 abaixo
   }
+  return { status: 422, error: 'invalid_briefing_asset', message: 'Arquivo inválido.' };
 }
 
 function serviceHeaders(credential: string): Record<string, string> {
@@ -103,11 +109,12 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     response.status(401).json({ error: 'authentication_required', message: 'Sua sessão expirou. Entre novamente.' });
     return;
   }
-  const assetId = assetIdFrom(request);
-  if (!assetId) {
-    response.status(400).json({ error: 'invalid_briefing_asset', message: 'Arquivo inválido.' });
+  const parsedAsset = assetIdFrom(request);
+  if (!('assetId' in parsedAsset)) {
+    response.status(parsedAsset.status).json({ error: parsedAsset.error, message: parsedAsset.message });
     return;
   }
+  const { assetId } = parsedAsset;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);

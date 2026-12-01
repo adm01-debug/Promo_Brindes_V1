@@ -48,13 +48,14 @@ function parsePayload(value: unknown): ResendWebhookPayload | null {
   return value as ResendWebhookPayload;
 }
 
-function json(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+function json(status: number, body: unknown, extraHeaders?: Record<string, string>): Response {
+  // E-056: resposta de webhook nunca deve ser guardada em cache intermediário.
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extraHeaders } });
 }
 
 export default {
   async fetch(request: Request): Promise<Response> {
-    if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' });
+    if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' }, { Allow: 'POST' });
 
     const secret = process.env.RESEND_WEBHOOK_SECRET?.trim();
     if (!secret) return json(503, { error: 'webhook_not_configured' });
