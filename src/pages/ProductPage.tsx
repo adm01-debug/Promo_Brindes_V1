@@ -13,7 +13,7 @@ import {
   Weight,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
@@ -23,6 +23,7 @@ import { ProductGallery } from '../components/ProductGallery';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { Seo } from '../components/Seo';
 import { useQuoteCart } from '../context/quoteCart';
+import { listReturnLabel, resolveListReturn } from '../lib/catalogReturn';
 import { defaultQuoteQuantity } from '../lib/catalog';
 import { rankRelatedProducts } from '../lib/catalogRanking';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -43,6 +44,10 @@ function productColorKey(color: ProductColor): string {
 
 export default function ProductPage() {
   const { identifier = '' } = useParams();
+  const location = useLocation();
+  // N-002: volta para a mesma lista (busca, filtros, página) de onde a pessoa veio.
+  const listReturn = resolveListReturn(location.state);
+  const catalogTarget = listReturn?.startsWith('/catalogo') ? listReturn : '/catalogo';
   const [retryKey, setRetryKey] = useState(0);
   const productState = useProduct(identifier, retryKey);
   const categories = useCategories();
@@ -139,7 +144,7 @@ export default function ProductPage() {
     return <><Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
   }
   if (!product) {
-    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><Link className="button button--dark" to="/catalogo"><ArrowLeft size={17} /> Voltar ao catálogo</Link></div></>;
+    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><Link className="button button--dark" to={listReturn || '/catalogo'}><ArrowLeft size={17} /> {listReturn ? listReturnLabel(listReturn) : 'Voltar ao catálogo'}</Link></div></>;
   }
 
   return (
@@ -147,7 +152,8 @@ export default function ProductPage() {
       <Seo title={product.name} description={product.shortDescription || product.description.slice(0, 155)} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={jsonLd} />
       <div className="container product-page">
         <nav className="breadcrumbs" aria-label="Navegação estrutural">
-          <Link to="/">Início</Link><ChevronRight size={14} /><Link to="/catalogo">Catálogo</Link>{categoryName && <><ChevronRight size={14} /><Link to={`/catalogo?categoria=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}`}>{categoryName.replaceAll(' | ', ' & ')}</Link></>}
+          {listReturn && listReturn !== '/catalogo' && <><Link to={listReturn} className="breadcrumbs__return"><ArrowLeft size={14} aria-hidden="true" /> {listReturnLabel(listReturn)}</Link><span className="breadcrumbs__divider" aria-hidden="true">·</span></>}
+          <Link to="/">Início</Link><ChevronRight size={14} /><Link to={catalogTarget}>Catálogo</Link>{categoryName && <><ChevronRight size={14} /><Link to={`/catalogo?categoria=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}`}>{categoryName.replaceAll(' | ', ' & ')}</Link></>}
         </nav>
 
         <div className="product-detail">

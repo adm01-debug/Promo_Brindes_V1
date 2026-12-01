@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { deleteMySelection, hydrateMySelection, listMySelections, saveMySelection, setMySelectionArchived, type SavedSelection } from '../lib/customerSelections';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { restoreFocus } from '../lib/overlayDismiss';
 
 function dateLabel(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(value));
@@ -64,7 +65,7 @@ export function SavedSelections() {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       releaseScroll();
-      window.requestAnimationFrame(() => returnFocusRef.current?.focus());
+      window.requestAnimationFrame(() => restoreFocus(returnFocusRef.current));
     };
   }, [pendingAction, conflict]);
 
