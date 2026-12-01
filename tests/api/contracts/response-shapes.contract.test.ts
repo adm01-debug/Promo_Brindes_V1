@@ -20,7 +20,7 @@ function catalogRow() {
   return [{
     id: item.productId, slug: item.slug, name: item.name, sku: item.sku, min_quantity: item.minQuantity,
     primary_image_url: 'https://catalogo-canonico.test/mochila.webp',
-    color_swatches: [{ variant_id: item.variantId, color_name: item.colorName, color_hex: item.colorHex, image_url: 'https://catalogo-canonico.test/mochila-verde.webp' }],
+    color_swatches: [{ color_name: item.colorName, color_hex: item.colorHex, image_url: 'https://catalogo-canonico.test/mochila-verde.webp' }],
   }];
 }
 
