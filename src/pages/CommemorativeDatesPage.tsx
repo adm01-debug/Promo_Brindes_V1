@@ -16,6 +16,7 @@ import {
   occasionsForYear,
   planningDate,
   prioritizeUpcomingOccasions,
+  saoPauloToday,
   toDateKey,
   type DatedOccasion,
   type OccasionAudience,
@@ -38,7 +39,7 @@ function occasionAudienceQuery(audiences: string[]): string {
 }
 
 function utcToday(now = new Date()) {
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  return saoPauloToday(now);
 }
 
 function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'long' }) {
