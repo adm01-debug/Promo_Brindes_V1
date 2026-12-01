@@ -103,7 +103,7 @@ export default function QuotePage() {
   const [contact, setContact] = useState(savedDraft.contact);
   const [briefing, setBriefing] = useState(() => {
     const restored = repeatContext?.briefing ? { ...EMPTY_QUOTE_BRIEFING, ...repeatContext.briefing } : savedDraft.briefing;
-    return { ...restored, actionName: restored.actionName || cart.selectionTitle || '' };
+    return { ...restored, actionName: restored.actionName || cart.selectionTitle?.trim() || '' };
   });
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteContact, string>>>({});
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
@@ -211,7 +211,7 @@ export default function QuotePage() {
     }
     submitAbortControllerRef.current?.abort();
     setContact(EMPTY_QUOTE_CONTACT);
-    setBriefing({ ...EMPTY_QUOTE_BRIEFING, actionName: cart.selectionTitle || '' });
+    setBriefing({ ...EMPTY_QUOTE_BRIEFING, actionName: cart.selectionTitle?.trim() || '' });
     setErrors({});
     setBriefingErrors({});
     setWebsite('');
@@ -286,6 +286,19 @@ export default function QuotePage() {
     cart.updateQuantity(key, nextQuantity);
   }
 
+  // E-065: a quantidade de kits segue o mesmo rascunho dos itens avulsos — digitar
+  // "150" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo.
+  function commitKitQuantity(groupId: string, minimum: number) {
+    const key = `kit:${groupId}`;
+    const draft = quantityDrafts[key];
+    if (draft === undefined) return;
+    setQuantityDrafts((drafts) => {
+      const { [key]: _draft, ...remaining } = drafts;
+      return remaining;
+    });
+    cart.updateKitQuantity(groupId, draft ? Number(draft) : minimum);
+  }
+
   function adjustItemQuantity(key: string, currentQuantity: number, minimum: number, delta: number) {
     const draft = quantityDrafts[key];
     const parsed = Number(draft);
@@ -308,6 +321,9 @@ export default function QuotePage() {
 
   function discardDraft() {
     clearQuoteDraft();
+    // E-079: o campo "Como você chama esta ação" grava no nome da seleção; apagar o
+    // rascunho limpa os dois, senão o nome volta sozinho no título e ao recarregar.
+    cart.setSelectionTitle(undefined);
     setContact(EMPTY_QUOTE_CONTACT);
     setBriefing(EMPTY_QUOTE_BRIEFING);
     setErrors({});
@@ -608,7 +624,7 @@ export default function QuotePage() {
               <article className="quote-item" key={item.key}>
                 <Link className="quote-item__image" to={`/produto/${item.slug}`} aria-label={`Abrir ${item.name}`}><img src={item.imageUrl} alt="" width="130" height="130" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /></Link>
                 <div className="quote-item__main"><Link to={`/produto/${item.slug}`}>{item.name}</Link><p>Cód. {item.sku}</p>{item.kitGroupId && <span className="quote-item__kit">{item.kitName} · {item.kitQuantity?.toLocaleString('pt-BR')} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span className="quote-item__color"><i style={{ backgroundColor: item.colorHex }} /> {item.colorName}</span>}{item.productUnavailable && <span className="quote-item__unavailable">Produto não publicado. Escolha outra opção no catálogo.</span>}{item.variantUnavailable && !item.productUnavailable && <span className="quote-item__unavailable">Cor não publicada. Escolha uma opção atual.</span>}{quoteDecisionGroupsEnabled && <label className="quote-item__decision"><span>Como considerar</span><select aria-label={`Como considerar ${item.name}`} value={item.decisionGroup || 'primary'} onChange={(event) => cart.setItemDecisionGroup(item.key, event.target.value as 'primary' | 'alternative')}><option value="primary">Referência principal</option><option value="alternative">Alternativa para comparar</option></select></label>}{quoteDecisionGroupsEnabled && <span className="quote-item__print-decision">{item.decisionGroup === 'alternative' ? 'Alternativa para comparar' : 'Referência principal'}</span>}</div>
-                {item.kitGroupId && item.kitQuantity && item.unitsPerKit ? (() => { const bounds = kitQuantityBounds(item.kitGroupId); return <div className="quote-item__quantity"><label htmlFor={`kit-quantity-${item.key}`}>Kits</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! - 10)} aria-label="Diminuir quantidade de kits"><Minus size={15} /></button><input id={`kit-quantity-${item.key}`} type="number" min={bounds.minimum} max={bounds.maximum} inputMode="numeric" value={item.kitQuantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => cart.updateKitQuantity(item.kitGroupId!, Number(event.target.value))} /><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! + 10)} aria-label="Aumentar quantidade de kits"><Plus size={15} /></button></div><small>{item.kitQuantity.toLocaleString('pt-BR')} × {item.unitsPerKit} = {item.quantity.toLocaleString('pt-BR')} un.</small></div>; })() : <div className="quote-item__quantity"><label htmlFor={`quantity-${item.key}`}>Quantidade</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, -10)} aria-label="Diminuir quantidade"><Minus size={15} /></button><input id={`quantity-${item.key}`} type="number" min={item.minQuantity} max="999999" inputMode="numeric" value={quantityDrafts[item.key] ?? item.quantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setQuantityDrafts((drafts) => ({ ...drafts, [item.key]: event.target.value.replace(/\D/g, '') }))} onBlur={() => commitItemQuantity(item.key, item.minQuantity)} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, 10)} aria-label="Aumentar quantidade"><Plus size={15} /></button></div>{item.minQuantity > 1 && <small>Mín. {item.minQuantity}</small>}{quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}</div>}
+                {item.kitGroupId && item.kitQuantity && item.unitsPerKit ? (() => { const bounds = kitQuantityBounds(item.kitGroupId); return <div className="quote-item__quantity"><label htmlFor={`kit-quantity-${item.key}`}>Kits</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! - 10)} aria-label="Diminuir quantidade de kits"><Minus size={15} /></button><input id={`kit-quantity-${item.key}`} type="number" min={bounds.minimum} max={bounds.maximum} inputMode="numeric" value={quantityDrafts[`kit:${item.kitGroupId}`] ?? item.kitQuantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => { const value = event.target.value.replace(/\D/g, ''); setQuantityDrafts((drafts) => ({ ...drafts, [`kit:${item.kitGroupId}`]: value })); }} onBlur={() => commitKitQuantity(item.kitGroupId!, bounds.minimum)} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! + 10)} aria-label="Aumentar quantidade de kits"><Plus size={15} /></button></div><small>{item.kitQuantity.toLocaleString('pt-BR')} × {item.unitsPerKit} = {item.quantity.toLocaleString('pt-BR')} un.</small></div>; })() : <div className="quote-item__quantity"><label htmlFor={`quantity-${item.key}`}>Quantidade</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, -10)} aria-label="Diminuir quantidade"><Minus size={15} /></button><input id={`quantity-${item.key}`} type="number" min={item.minQuantity} max="999999" inputMode="numeric" value={quantityDrafts[item.key] ?? item.quantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setQuantityDrafts((drafts) => ({ ...drafts, [item.key]: event.target.value.replace(/\D/g, '') }))} onBlur={() => commitItemQuantity(item.key, item.minQuantity)} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, 10)} aria-label="Aumentar quantidade"><Plus size={15} /></button></div>{item.minQuantity > 1 && <small>Mín. {item.minQuantity}</small>}{quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}</div>}
                 <button className="quote-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}><Trash2 size={18} /></button>
                 <strong className="quote-item__print-quantity">{item.kitGroupId && item.kitQuantity ? `${item.kitQuantity.toLocaleString('pt-BR')} kits · ` : ''}{item.quantity.toLocaleString('pt-BR')} un.</strong>
               </article>
