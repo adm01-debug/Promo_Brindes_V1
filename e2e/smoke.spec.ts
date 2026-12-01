@@ -1185,6 +1185,53 @@ test('menu móvel rola em tela baixa e o último link continua alcançável', as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
+async function expectNoHorizontalOverflow(page: Page, label: string) {
+  const { scrollWidth, clientWidth, culprits } = await page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    const culprits = Array.from(document.querySelectorAll<HTMLElement>('body *'))
+      .filter((element) => {
+        if (element.getBoundingClientRect().right <= width + 0.5 || getComputedStyle(element).position === 'fixed') return false;
+        // Itens de carrossel/tabela com rolagem própria não empurram a página.
+        for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+          if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(parent).overflowX)) return false;
+        }
+        return true;
+      })
+      .slice(0, 6)
+      .map((element) => `${element.tagName.toLowerCase()}.${String(element.className).split(' ').join('.')} → ${Math.round(element.getBoundingClientRect().right)}px`);
+    return { scrollWidth: document.documentElement.scrollWidth, clientWidth: width, culprits };
+  });
+  expect(scrollWidth, `${label}: a página rola na horizontal (${scrollWidth}px > ${clientWidth}px): ${culprits.join(' | ')}`).toBeLessThanOrEqual(clientWidth);
+}
+
+test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ page }) => {
+  await page.unroute(/\/rest\/v1\/v_(?:site_)?products_public\?/);
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'content-range': '0-2/3' },
+    body: JSON.stringify([
+      product,
+      { ...product, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CO-43', slug: 'copo-43', name: 'Copo térmico', min_quantity: 100, materials: ['Aço inox'] },
+      { ...product, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CA-44', slug: 'caderno-44', name: 'Caderno de campanha', min_quantity: 25, materials: ['Papel reciclado'] },
+    ]),
+  }));
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto('/catalogo');
+  for (const name of ['Mochila Executiva Sustentável', 'Copo térmico', 'Caderno de campanha']) {
+    await page.getByRole('button', { name: `Comparar ${name}` }).click();
+  }
+  await expectNoHorizontalOverflow(page, 'catálogo com comparação fechada');
+  const toggle = page.getByRole('button', { name: 'Ver comparação' });
+  if (await toggle.isVisible()) await toggle.click();
+  await expectNoHorizontalOverflow(page, 'catálogo com comparação aberta');
+  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'painel de seleção aberto');
+  await page.goto('/orcamento');
+  await expect(page.getByRole('heading', { name: 'Produtos selecionados' })).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'orçamento com itens');
+});
+
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText('Para conversar diretamente com nosso time de especialistas.')).toBeVisible();
