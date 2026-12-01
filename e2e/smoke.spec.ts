@@ -1155,6 +1155,30 @@ test('menu e busca permanecem utilizáveis em tela móvel', async ({ page }, tes
   await expect(page).toHaveURL(/\/catalogo\?q=mochila/);
 });
 
+test('ficha de produto devolve à mesma lista filtrada (N-001/N-002/N-020)', async ({ page }) => {
+  await page.goto('/catalogo?q=mochila');
+  await page.getByRole('link', { name: 'Mochila Executiva Sustentável' }).first().click();
+  await expect(page).toHaveURL(/\/produto\//);
+  const crumbs = page.getByRole('navigation', { name: 'Navegação estrutural' });
+  await expect(crumbs.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('href', '/catalogo?q=mochila');
+  await crumbs.getByRole('link', { name: 'Voltar aos resultados' }).click();
+  await expect(page).toHaveURL(/\/catalogo\?q=mochila$/);
+
+  // Entrada direta na ficha, na mesma aba e sem state do link: só a memória da última lista mantém o retorno.
+  await page.goto(`/produto/${product.slug}`);
+  expect(await page.evaluate(() => (window.history.state as { usr?: unknown } | null)?.usr ?? null)).toBeNull();
+  await expect(page.getByRole('navigation', { name: 'Navegação estrutural' }).getByRole('link', { name: 'Voltar aos resultados' })).toHaveAttribute('href', '/catalogo?q=mochila');
+
+  // Entrada direta numa aba nova, sem histórico nem memória: retorno de reserva para o catálogo.
+  const fresh = await page.context().newPage();
+  await mockCatalog(fresh);
+  await fresh.goto(`/produto/${product.slug}`);
+  const freshCrumbs = fresh.getByRole('navigation', { name: 'Navegação estrutural' });
+  await expect(freshCrumbs.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('href', '/catalogo');
+  await expect(freshCrumbs.getByRole('link', { name: /Voltar aos resultados/ })).toHaveCount(0);
+  await fresh.close();
+});
+
 test('menu móvel rola em tela baixa e o último link continua alcançável', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
   await page.setViewportSize({ width: 360, height: 500 });
