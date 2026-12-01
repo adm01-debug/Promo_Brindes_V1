@@ -86,6 +86,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/regras_negocio/test_indice.py`       | `python3 scripts/regras_negocio/test_indice.py`      | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
 | `scripts/regras_negocio/test_publish.py`      | `python3 scripts/regras_negocio/test_publish.py`     | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
 | `scripts/smoke-deployment.mjs`                | `node scripts/smoke-deployment.mjs`                  | package.json:scripts                                                                 |
+| `scripts/run-node-tests.mjs`                  | `node scripts/run-node-tests.mjs`                    | package.json:scripts (`npm run test:node`)                                           |
 | `scripts/soak-test-notification-queue.mjs`    | `node scripts/soak-test-notification-queue.mjs`      | package.json:scripts                                                                 |
 | `scripts/stage-app-shell.mjs`                 | `node scripts/stage-app-shell.mjs`                   | package.json:scripts                                                                 |
 | `scripts/supabase_snapshot/snapshot.py`       | `python3 scripts/supabase_snapshot/snapshot.py`      | .github/workflows/contexto.yml                                                       |
