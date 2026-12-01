@@ -2,6 +2,7 @@ import { ArrowRight, Clock3, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ConversationForm } from '../components/ConversationForm';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -9,7 +10,7 @@ import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 export default function ContactPage() {
   return (
     <>
-      <Seo title="Contato" description="Fale com a Promo Brindes sobre sua próxima ação de brindes corporativos." path="/contato" />
+      <Seo title={publicPageMeta.contato.title} description={publicPageMeta.contato.description} path="/contato" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Contato" }]} /></div>
       <header className="content-hero">
         <div className="container content-hero__grid">
