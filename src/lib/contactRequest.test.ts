@@ -36,7 +36,7 @@ describe('contato rápido', () => {
 
   it('recusa endpoint inseguro', async () => {
     vi.stubEnv('VITE_CONTACT_REQUEST_ENDPOINT', 'http://inseguro.test/lead');
-    await expect(submitContactRequest(buildContactPayload(lead))).rejects.toThrow('HTTPS');
+    await expect(submitContactRequest(buildContactPayload(lead))).rejects.toThrow('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
   });
 
   it('converte falha de rede em mensagem útil', async () => {

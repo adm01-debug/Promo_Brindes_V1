@@ -24,18 +24,30 @@ function publishedProduct(colorSwatches: unknown) {
 describe('reconcileQuoteItems', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
-  it('reconcilia a cor legada pelo nome e a converte para o ID canônico publicado', async () => {
+  it('reconcilia a cor legada pelo nome publicado, sem inventar ID de variante', async () => {
     vi.stubEnv('CATALOG_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(publishedProduct([{ variant_id: 'azul-petroleo', color_name: ' AZUL PETRÓLEO ', color_hex: '#004466' }])));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(publishedProduct([{ color_name: ' AZUL PETRÓLEO ', color_hex: '#004466' }])));
 
-    await expect(reconcileQuoteItems(payload())).resolves.toMatchObject({
-      items: [expect.objectContaining({ variantId: 'azul-petroleo', colorName: 'AZUL PETRÓLEO', colorHex: '#004466', minQuantity: 30 })],
+    const result = await reconcileQuoteItems(payload());
+    expect(result.items[0]).toMatchObject({ key: `${productId}::cor-azul petróleo`, colorName: 'AZUL PETRÓLEO', colorHex: '#004466', minQuantity: 30 });
+    expect(result.items[0]).not.toHaveProperty('variantId');
+  });
+
+  it('ignora variant_id vazado no swatch: o contrato público proíbe a coluna', async () => {
+    vi.stubEnv('CATALOG_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
+    vi.stubGlobal('fetch', vi.fn(async () => publishedProduct([{ variant_id: 'azul-interno', color_name: 'Azul petróleo', color_hex: '#004466' }])));
+
+    const byName = await reconcileQuoteItems(payload());
+    expect(byName.items[0]).not.toHaveProperty('variantId');
+    expect(byName.items[0]?.key).toBe(`${productId}::cor-azul petróleo`);
+    await expect(reconcileQuoteItems(payload({ variantId: 'azul-interno' }))).rejects.toMatchObject({
+      status: 422, code: 'catalog_variant_unavailable',
     });
   });
 
   it('não aceita uma cor legada que não está mais publicada', async () => {
     vi.stubEnv('CATALOG_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(publishedProduct([{ variant_id: 'preto', color_name: 'Preto' }])));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(publishedProduct([{ color_name: 'Preto' }])));
 
     await expect(reconcileQuoteItems(payload())).rejects.toMatchObject({
       status: 422, code: 'catalog_variant_unavailable',
