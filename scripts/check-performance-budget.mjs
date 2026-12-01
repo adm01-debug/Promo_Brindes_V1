@@ -192,7 +192,11 @@ try {
   // medicao local (npm ci, tres flags ligadas) deu 1028,8 KiB, ~9 KiB de custo
   // real das features. A folga nova e de ~4 KiB sobre a medicao local, o mesmo
   // criterio das recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(1033));
+  // Recalibrado em 01/12/2026 de 1033 para 1037 KiB na PR #279 (formularios:
+  // ajuste de quantidade E-149/E-150/E-157..E-159). Medicao local de pior caso
+  // com a main integrada: 1033,2 KiB; runner da CI: 1033,3 KiB. Mesma folga de
+  // ~4 KiB das recalibracoes anteriores; o teto Brotli segue inalterado.
+  assertBudget('JavaScript total', javascript, rawBytes(1037));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
