@@ -641,7 +641,9 @@ function BackofficeContent() {
     for (const [key, value] of Object.entries(changes)) {
       if (value === null || value === '') next.delete(key); else next.set(key, value);
     }
-    setParams(next, { replace: true });
+    // N-017: abrir e fechar um pedido empilham no histórico, para que voltar feche o
+    // pedido em vez de sair da fila; filtro, busca e página continuam substituindo.
+    setParams(next, { replace: !('pedido' in changes) });
   }, [params, setParams]);
 
   useEffect(() => {
