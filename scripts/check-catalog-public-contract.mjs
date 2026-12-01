@@ -42,6 +42,13 @@ export const EXPECTED_CATALOG_COLUMNS = Object.freeze([
   'width_cm',
 ].sort((left, right) => left.localeCompare(right)));
 
+// O site também lê a tabela `categories` do canônico (src/lib/catalog.ts: fetchCategories e
+// fetchAllCategories, filtro is_active e parent_id, ordem por name, até 1000 linhas). Estas são
+// as únicas colunas que ele pede; a trava do lado do site fica em tests/catalog-select.test.ts.
+export const EXPECTED_CATEGORY_COLUMNS = Object.freeze(['id', 'name', 'parent_id']);
+const CATEGORY_PAGE_LIMIT = 1_000;
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const FORBIDDEN_COLUMN_PATTERNS = [
   /(^|_)cost($|_)/i,
   /(^|_)price($|_)/i,
@@ -212,6 +219,28 @@ export function validateCatalogPublicContract(rows, { seenProductIds = new Set()
     columns: EXPECTED_CATALOG_COLUMNS.length,
     warnings: { blankSwatchNames, duplicateSwatchNames },
   };
+}
+
+export function validateCategoriesContract(rows) {
+  assert(Array.isArray(rows), 'Contrato inválido: a resposta de categories não é uma lista.');
+  assert(rows.length > 0, 'Contrato inconclusivo: categories não devolveu categoria ativa alguma.');
+  for (const [index, value] of rows.entries()) {
+    assert(value !== null && typeof value === 'object' && !Array.isArray(value), `Contrato inválido: categoria ${index + 1} não é um objeto.`);
+    const columns = Object.keys(value).sort((left, right) => left.localeCompare(right));
+    assert(
+      sameValues(columns, EXPECTED_CATEGORY_COLUMNS),
+      `Drift no contrato de categories: categoria ${index + 1} devolveu [${columns.join(', ')}]; esperado [${EXPECTED_CATEGORY_COLUMNS.join(', ')}].`,
+    );
+    assert(typeof value.id === 'string' && UUID_PATTERN.test(value.id), `Contrato inválido: categoria ${index + 1} sem UUID.`);
+    assert(typeof value.name === 'string' && value.name.trim().length > 0, `Contrato inválido: categoria ${index + 1} sem nome.`);
+    assert(
+      value.parent_id === null || (typeof value.parent_id === 'string' && UUID_PATTERN.test(value.parent_id)),
+      `Contrato inválido: parent_id da categoria ${index + 1} não é UUID/null.`,
+    );
+  }
+  const rootCategories = rows.filter((row) => row.parent_id === null).length;
+  assert(rootCategories > 0, 'Contrato inválido: categories não tem categoria raiz ativa (parent_id nulo) para o menu do site.');
+  return { inspectedCategories: rows.length, rootCategories };
 }
 
 function isTransientStatus(status, { retryOnAuth401 = false } = {}) {
@@ -389,12 +418,39 @@ export async function checkCatalogPublicContract(fetchImplementation = fetch, { 
   throw new Error(`Contrato inconclusivo: catálogo mudou durante duas varreduras (${lastDrift}).`);
 }
 
+export async function checkCatalogCategoriesContract(fetchImplementation = fetch, { retryDelaysMs = DEFAULT_RETRY_DELAYS_MS } = {}) {
+  const { origin, key } = catalogConfig();
+  // A mesma consulta de fetchAllCategories no site: se a tabela perder uma coluna, o filtro
+  // is_active ou a ordenação, o PostgREST responde 4xx aqui antes de quebrar o menu.
+  const url = new URL('/rest/v1/categories', origin);
+  url.searchParams.set('select', EXPECTED_CATEGORY_COLUMNS.join(','));
+  url.searchParams.set('is_active', 'eq.true');
+  url.searchParams.set('order', 'name.asc');
+  url.searchParams.set('limit', String(CATEGORY_PAGE_LIMIT));
+  const response = await request(
+    fetchImplementation,
+    url,
+    { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json', Prefer: 'count=exact' },
+    'categories',
+    retryDelaysMs,
+    { retryOnAuth401: true },
+  );
+  if (!response.ok) throw new Error(`Contrato indisponível: categories respondeu HTTP ${response.status}.`);
+  const total = exactCount(response, 'categories');
+  assert(total <= CATEGORY_PAGE_LIMIT, `Contrato incompleto: categories tem ${total} categorias ativas e o site lê no máximo ${CATEGORY_PAGE_LIMIT}.`);
+  const result = validateCategoriesContract(await response.json().catch(() => null));
+  assert(result.inspectedCategories === total, `Contrato inválido: categories devolveu ${result.inspectedCategories} de ${total} categorias ativas.`);
+  return result;
+}
+
 async function runCli() {
   const result = await checkCatalogPublicContract();
   process.stdout.write(`Contrato público aprovado: ${result.columns} colunas, ${result.inspectedRows} produtos inspecionados, nenhuma coluna proibida.\n`);
   if (result.warnings.blankSwatchNames || result.warnings.duplicateSwatchNames) {
     process.stdout.write(`Avisos de qualidade da origem: ${result.warnings.blankSwatchNames} swatch(es) sem nome e ${result.warnings.duplicateSwatchNames} nome(s) duplicado(s).\n`);
   }
+  const categories = await checkCatalogCategoriesContract();
+  process.stdout.write(`Contrato de categories aprovado: ${categories.inspectedCategories} categorias ativas (${categories.rootCategories} raízes), colunas ${EXPECTED_CATEGORY_COLUMNS.join(', ')}.\n`);
 }
 
 function isMainModule() {

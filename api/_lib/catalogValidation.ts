@@ -6,7 +6,7 @@ export const REQUEST_TIMEOUT_MS = 5_000;
 interface CatalogRow {
   id?: string;
   slug?: string;
-  name?: string;
+  name: string;
   sku?: string;
   min_quantity?: number | null;
   color_swatches?: unknown;
@@ -17,9 +17,7 @@ interface CatalogRow {
 }
 
 interface CatalogVariant {
-  /** O contrato público pode expor apenas o swatch, sem um ID interno. */
-  variantId?: string;
-  name?: string;
+  name: string;
   hex?: string;
   imageUrl?: string;
 }
@@ -35,18 +33,15 @@ function catalogVariants(value: unknown): CatalogVariant[] {
   return value.flatMap((raw) => {
     if (!raw || typeof raw !== 'object') return [];
     const variant = raw as Record<string, unknown>;
-    const variantId = typeof variant.variant_id === 'string' && variant.variant_id.trim()
-      ? variant.variant_id.trim()
-      : undefined;
+    // O contrato público só publica nome, cor e imagem do swatch; variant_id é coluna
+    // proibida (scripts/check-catalog-public-contract.mjs) e nunca é lido daqui.
     const name = typeof variant.color_name === 'string' && variant.color_name.trim()
       ? variant.color_name.trim()
       : undefined;
-    // Um swatch sem identificador ainda é um contrato público válido quando
-    // tiver nome. Um objeto sem nenhum identificador não pode ser conciliado.
-    if (!variantId && !name) return [];
+    // Sem nome não há como conciliar o swatch.
+    if (!name) return [];
     return [{
-      ...(variantId ? { variantId } : {}),
-      ...(name ? { name } : {}),
+      name,
       ...(typeof variant.color_hex === 'string' && variant.color_hex.trim() ? { hex: variant.color_hex.trim() } : {}),
       ...(typeof variant.image_url === 'string' && variant.image_url.trim() ? { imageUrl: variant.image_url.trim() } : {}),
     }];
@@ -111,10 +106,11 @@ export async function reconcileQuoteItems(payload: NormalizedQuotePayload, exter
         const matchingNames = item.colorName
           ? variants.filter((candidate) => candidate.name && normalizedColorName(candidate.name) === normalizedColorName(item.colorName!))
           : [];
+        // O catálogo público não tem ID de variante: um variantId vindo do navegador não
+        // tem com o que ser conferido e é recusado. Sem ele, só há reconciliação se o
+        // nome for inequívoco; não se escolhe uma variante interna por suposição.
         const variant = item.variantId
-          ? variants.find((candidate) => candidate.variantId === item.variantId)
-          // Sem ID público, só há reconciliação se o nome for inequívoco. Isso
-          // não escolhe uma variante interna por suposição.
+          ? undefined
           : matchingNames.length === 1 ? matchingNames[0] : undefined;
         if ((item.variantId || item.colorName) && !variant) {
           throw new RequestValidationError(`A variante do produto ${index + 1} não está mais disponível. Revise a cor escolhida.`, 422, 'catalog_variant_unavailable');
@@ -124,15 +120,12 @@ export async function reconcileQuoteItems(payload: NormalizedQuotePayload, exter
           : undefined;
         return {
           ...item,
-          key: variant?.variantId
-            ? `${product.id!}::variante-${variant.variantId}`
-            : variant?.name ? `${product.id!}::cor-${normalizedColorName(variant.name)}` : item.key,
+          key: variant?.name ? `${product.id!}::cor-${normalizedColorName(variant.name)}` : item.key,
           slug: product.slug!,
           name: product.name!,
           sku: product.sku!,
           minQuantity: minimum,
           imageUrl: variantImage || canonicalImage(product),
-          ...(variant?.variantId ? { variantId: variant.variantId } : {}),
           ...(variant?.name ? { colorName: variant.name } : {}),
           ...(variant?.hex ? { colorHex: variant.hex } : {}),
         };

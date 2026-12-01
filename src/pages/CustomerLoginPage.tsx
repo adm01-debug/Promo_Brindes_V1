@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Eye, EyeOff, KeyRound, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
@@ -26,6 +26,8 @@ export default function CustomerLoginPage() {
   const next = sanitizeCustomerNextPath(params.get('next'));
   const [mode, setMode] = useState<AccessMode>('email');
   const [email, setEmail] = useState('');
+  const [emailInvalid, setEmailInvalid] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [code, setCode] = useState('');
@@ -40,7 +42,10 @@ export default function CustomerLoginPage() {
     event.preventDefault();
     if (!siteSupabase || sending) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      // E-101: campo marcado como inválido, ligado à mensagem e com o foco.
+      setEmailInvalid(true);
       setError('Informe um e-mail válido para continuar.');
+      emailRef.current?.focus();
       return;
     }
     setSending(true);
@@ -115,13 +120,13 @@ export default function CustomerLoginPage() {
         <div className="customer-auth-card__mark"><LockKeyhole aria-hidden="true" /><span>ACESSO SEGURO</span></div>
         <h2 id="customer-access-title">{mode === 'create' ? 'Criar meu acesso' : mode === 'recover' ? 'Recuperar minha senha' : 'Acessar meus orçamentos'}</h2>
         <p>{mode === 'email' ? 'Use o mesmo e-mail informado nas solicitações.' : mode === 'create' ? 'Você precisará confirmar o e-mail antes de ver o histórico.' : mode === 'recover' ? 'Enviaremos um link seguro para definir uma nova senha.' : 'Entre com o e-mail e a senha cadastrados.'}</p>
-        {(mode === 'email' || mode === 'password') && <div className="customer-auth-tabs" aria-label="Forma de acesso"><button type="button" disabled={sending} aria-pressed={mode === 'email'} onClick={() => { setMode('email'); setError(''); }}>Link ou código</button><button type="button" disabled={sending} aria-pressed={mode === 'password'} onClick={() => { setMode('password'); setError(''); }}>Senha</button></div>}
+        {(mode === 'email' || mode === 'password') && <div className="customer-auth-tabs" role="group" aria-label="Forma de acesso"><button type="button" disabled={sending} aria-pressed={mode === 'email'} onClick={() => { setMode('email'); setError(''); }}>Link ou código</button><button type="button" disabled={sending} aria-pressed={mode === 'password'} onClick={() => { setMode('password'); setError(''); }}>Senha</button></div>}
         <form onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
           <fieldset className="submission-lock" disabled={sending}>
-          <div className="form-field"><label htmlFor="customer-email">E-mail</label><input id="customer-email" name="email" type="email" inputMode="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></div>
+          <div className="form-field"><label htmlFor="customer-email">E-mail</label><input ref={emailRef} id="customer-email" name="email" type="email" inputMode="email" autoComplete="email" required aria-invalid={emailInvalid || undefined} aria-describedby={emailInvalid ? 'customer-login-error' : undefined} value={email} onChange={(event) => { setEmail(event.target.value); setEmailInvalid(false); }} /></div>
           {(mode === 'password' || mode === 'create') && <div className="form-field"><label htmlFor="customer-password">Senha</label><div className="password-field"><input id="customer-password" name="password" type={passwordVisible ? 'text' : 'password'} autoComplete={mode === 'create' ? 'new-password' : 'current-password'} minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Ocultar senha' : 'Mostrar senha'}>{passwordVisible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div><small>Mínimo de 8 caracteres.</small></div>}
           {mode === 'email' && codeSent && <div className="form-field"><label htmlFor="customer-code">Código recebido <span>opcional se usar o link</span></label><input id="customer-code" name="one-time-code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} /></div>}
-          {error && <div className="submit-error" role="alert">{error}</div>}
+          {error && <div id="customer-login-error" className="submit-error" role="alert">{error}</div>}
           {message && <div className="customer-auth-message" role="status"><Mail aria-hidden="true" /> {message}</div>}
           <button className="button button--green button--large button--wide" type="submit" disabled={!email.trim() || ((mode === 'password' || mode === 'create') && password.length < 8)}>{sending ? 'Aguarde…' : mode === 'email' && codeSent && code ? 'Validar código' : mode === 'email' ? 'Enviar acesso por e-mail' : mode === 'password' ? 'Entrar com senha' : mode === 'create' ? 'Criar acesso' : 'Enviar recuperação'} <ArrowRight size={18} /></button>
           </fieldset>

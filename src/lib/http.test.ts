@@ -1,6 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { clearSubmissionAttempt, getOrCreateSubmissionAttempt, postJson, REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE } from './http';
 
+// E-185: endpoint mal configurado aparece ao visitante como indisponibilidade;
+// o motivo técnico fica só na causa.
+async function expectMisconfiguredEndpoint(request: Promise<unknown>) {
+  const error = await request.then(() => null, (reason: unknown) => reason);
+  expect(error).toBeInstanceOf(Error);
+  expect((error as Error).message).toBe('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
+  expect(((error as Error).cause as Error | undefined)?.message).toContain('URL HTTPS válida');
+}
+
 describe('transporte dos formulários', () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -11,7 +20,7 @@ describe('transporte dos formulários', () => {
   it('recusa endpoint malformado antes de chamar fetch', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(postJson('https://', {}, 'contato')).rejects.toThrow('URL HTTPS válida');
+    await expectMisconfiguredEndpoint(postJson('https://', {}, 'contato'));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -35,14 +44,14 @@ describe('transporte dos formulários', () => {
   it('recusa URL relativa fora do namespace de API', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(postJson('/captura-dados', {}, 'contato')).rejects.toThrow('URL HTTPS válida');
+    await expectMisconfiguredEndpoint(postJson('/captura-dados', {}, 'contato'));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('recusa endpoint HTTPS de outro domínio antes de transmitir dados pessoais', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(postJson('https://api.example.test/lead', {}, 'contato')).rejects.toThrow('URL HTTPS válida');
+    await expectMisconfiguredEndpoint(postJson('https://api.example.test/lead', {}, 'contato'));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveSitePublishableKey, resolveSiteSupabaseUrl } from './siteSupabaseConfig';
+import { resolveSitePublishableKey, resolveSiteSupabaseRuntimeConfig, resolveSiteSupabaseUrl } from './siteSupabaseConfig';
 
 describe('configuração pública da Área do Cliente', () => {
   it('aceita somente o projeto Supabase isolado do site', () => {
@@ -25,5 +25,14 @@ describe('configuração pública da Área do Cliente', () => {
     expect(resolveSiteSupabaseUrl('https://xlzmclcjdncjfdrjxclt.supabase.co', 'preview', '')).toBe('');
     expect(resolveSiteSupabaseUrl('https://unkaeotwziynruktxizp.supabase.co', 'preview', previewRef))
       .toBe('https://unkaeotwziynruktxizp.supabase.co');
+  });
+
+  it('deriva URL, projeto e chave num só cálculo (E-168)', () => {
+    expect(resolveSiteSupabaseRuntimeConfig('https://xlzmclcjdncjfdrjxclt.supabase.co', 'sb_publishable_teste'))
+      .toEqual({ url: 'https://xlzmclcjdncjfdrjxclt.supabase.co', projectRef: 'xlzmclcjdncjfdrjxclt', publishableKey: 'sb_publishable_teste' });
+    const otherProject = btoa(JSON.stringify({ role: 'anon', ref: 'unkaeotwziynruktxizp' }));
+    expect(resolveSiteSupabaseRuntimeConfig('https://xlzmclcjdncjfdrjxclt.supabase.co', `header.${otherProject}.signature`).publishableKey).toBe('');
+    expect(resolveSiteSupabaseRuntimeConfig('https://doufsxqlfjyuvxuezpln.supabase.co', 'sb_publishable_teste'))
+      .toEqual({ url: '', projectRef: '', publishableKey: '' });
   });
 });
