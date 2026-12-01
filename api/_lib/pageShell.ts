@@ -8,6 +8,8 @@ export interface PublicPageMetadata {
   imageUrl: string;
   noIndex?: boolean;
   jsonLd?: Record<string, unknown>;
+  /** Imagem principal da rota, pré-carregada no HTML (E-116). Só https. */
+  preloadImageUrl?: string;
 }
 
 function escapeHtml(value: string): string {
@@ -51,6 +53,16 @@ export function renderPageShell(appShell: string, metadata: PublicPageMetadata):
   html = replaceTag(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?\s*>/i, `<meta property="og:image" content="${imageUrl}" />`);
   html = replaceTag(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?\s*>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
   html = html.replace(/<script id="page-json-ld" type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
+  // E-111: o pré-carregamento da imagem da home vive estático no index.html; as
+  // rotas servidas por este shell não são a home e não podem baixá-la.
+  html = html.replace(/[ \t]*<link\s+rel="preload"\s+as="image"[^>]*>\n?/gi, '');
+  // E-116: a ficha já conhece a foto principal antes de responder; o navegador
+  // começa a baixá-la junto com o documento, sem esperar script e consulta.
+  // no-referrer igual ao <img> da galeria, para o pré-carregamento ser reaproveitado.
+  if (metadata.preloadImageUrl && /^https:\/\//i.test(metadata.preloadImageUrl)) {
+    const preload = `<link rel="preload" as="image" href="${escapeHtml(metadata.preloadImageUrl)}" fetchpriority="high" referrerpolicy="no-referrer" />`;
+    html = html.replace('</head>', `  ${preload}\n  </head>`);
+  }
   if (metadata.jsonLd) {
     const script = `<script id="page-json-ld" type="application/ld+json">${jsonForScript(metadata.jsonLd)}</script>`;
     html = html.replace('</head>', `  ${script}\n  </head>`);

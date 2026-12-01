@@ -1,10 +1,12 @@
-/* WOFF2 único por peso e troca opcional: preserva os títulos sem deslocar o corpo do layout. */
+/* WOFF2 único por peso e troca opcional: preserva os títulos sem deslocar o corpo do layout.
+   E-112: arquivos com nome estável em public/fonts (cópia de @fontsource/space-grotesk 5.3.0,
+   licença OFL ao lado) para o index.html pré-carregar os pesos 500 e 700 dos títulos. */
 @font-face {
   font-family: 'Space Grotesk';
   font-style: normal;
   font-display: optional;
   font-weight: 500;
-  src: url('@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2') format('woff2');
+  src: url('/fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
 }
 
 /* Biblioteca de catálogos */
@@ -186,7 +188,7 @@
   font-style: normal;
   font-display: optional;
   font-weight: 600;
-  src: url('@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2') format('woff2');
+  src: url('/fonts/space-grotesk-latin-600-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -194,7 +196,7 @@
   font-style: normal;
   font-display: optional;
   font-weight: 700;
-  src: url('@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2') format('woff2');
+  src: url('/fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
 }
 
 :root {
