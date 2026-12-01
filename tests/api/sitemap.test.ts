@@ -83,6 +83,15 @@ describe('sitemap público', () => {
     expect(result.body).not.toContain('promobrindes.com.br//catalogo');
   });
 
+  it('usa só a origem validada: caminho ou http na variável não vazam para as URLs (E-063)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://campanhas.promobrindes.com.br/qualquer/caminho');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('[]', { status: 200 })));
+    const { response, result } = responseDouble();
+    await handler({ method: 'GET' }, response);
+    expect(result.body).toContain('<loc>https://campanhas.promobrindes.com.br/catalogo</loc>');
+    expect(result.body).not.toContain('qualquer/caminho');
+  });
+
   it('responde 503 sem publicar sitemap parcial quando o catálogo falha', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 403 })));
     const { response, result } = responseDouble();

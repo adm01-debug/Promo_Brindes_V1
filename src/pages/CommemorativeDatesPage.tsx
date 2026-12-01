@@ -1,8 +1,9 @@
 import { ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { useCustomerAuth } from '../context/customerAuth';
 import { trackFunnelEvent } from '../lib/analytics';
 import { occasionAudienceContext, occasionCatalogUrl } from '../lib/campaignBrief';
@@ -16,6 +17,7 @@ import {
   occasionsForYear,
   planningDate,
   prioritizeUpcomingOccasions,
+  saoPauloToday,
   toDateKey,
   type DatedOccasion,
   type OccasionAudience,
@@ -29,6 +31,9 @@ type ShareState = 'idle' | 'copied' | 'shared' | 'error';
 
 const kindLabels: Record<OccasionKind, string> = { relacionamento: 'Relacionamento', cultura: 'Pessoas & cultura', impacto: 'Causas & impacto', sazonal: 'Sazonal' };
 const audienceLabels: Record<OccasionAudience, string> = { clientes: 'Clientes & parceiros', colaboradores: 'Colaboradores', eventos: 'Eventos & comunidades', comunidade: 'Causas & impacto' };
+// E-100: a grade esconde o cabeçalho abreviado dos dias da semana do leitor de tela;
+// o dia da semana, o dia do mês e o tipo (que na tela é só cor) vão no nome do evento.
+const weekdayNames = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 function occasionAudienceQuery(audiences: string[]): string {
   const context = occasionAudienceContext(audiences);
@@ -39,7 +44,7 @@ function occasionAudienceQuery(audiences: string[]): string {
 }
 
 function utcToday(now = new Date()) {
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  return saoPauloToday(now);
 }
 
 function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'long' }) {
@@ -87,7 +92,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
   });
 
   return (
-    <div className="dates-calendar" aria-label={`${monthNames[month]} de ${year}`}>
+    <div className="dates-calendar" role="group" aria-label={`${monthNames[month]} de ${year}`}>
       <div className="dates-calendar__weekdays" aria-hidden="true">{['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => <span key={day}>{day}</span>)}</div>
       <div className="dates-calendar__days">
         {Array.from({ length: weeks }, (_, index) => {
@@ -98,7 +103,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
           return (
             <div className={`dates-calendar__day ${dateKey === todayKey ? 'is-today' : ''} ${events.length ? 'has-events' : ''}`} key={dateKey}>
               <span className="dates-calendar__number">{day}</span>
-              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
+              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} aria-label={`${occasion.name}, ${weekdayNames[index % 7]}, dia ${day}, ${kindLabels[occasion.kind]}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
             </div>
           );
         })}
@@ -126,14 +131,14 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
 }
 
 export default function CommemorativeDatesPage() {
+  const location = useLocation();
   const auth = useCustomerAuth();
   const now = new Date();
-  // Chave estável de granularidade diária: prioritizeUpcomingOccasions e
-  // nextOccasion truncam `now` para o dia internamente, então esta chave capta
-  // exatamente a precisão de que precisam, sem recalcular a cada render (now
-  // é um objeto novo sempre) nem ficar presa por até um ano (currentYear sozinho
-  // não refletiria a virada do dia).
-  const today = now.toDateString();
+  // Chave estável de granularidade diária no MESMO fuso que prioritizeUpcomingOccasions,
+  // nextOccasion e proximityLabel usam (dia de São Paulo, E-190). Com o dia do
+  // dispositivo a chave podia não virar junto e o hero mostrava uma data já
+  // passada como "próxima" com o rótulo "Data realizada neste ano".
+  const today = saoPauloToday(now).toISOString().slice(0, 10);
   const availableYears = supportedCampaignYears(now);
   const currentYear = availableYears[0];
   const [params, setParams] = useSearchParams();
@@ -153,7 +158,7 @@ export default function CommemorativeDatesPage() {
 
   const allOccasions = useMemo(() => occasionsForYear(year), [year]);
   const results = useMemo(() => filterOccasions(allOccasions, { month, audience, query }), [allOccasions, audience, month, query]);
-  // today (toDateString) é a chave estável derivada de `now` na granularidade
+  // today (dia de São Paulo) é a chave estável derivada de `now` na granularidade
   // que prioritizeUpcomingOccasions/nextOccasion realmente usam (dia). `now` é
   // um Date novo a cada render; incluí-lo aqui anularia a memoização por
   // completo, recalculando em toda renderização.
@@ -287,9 +292,10 @@ export default function CommemorativeDatesPage() {
   return (
     <>
       <Seo
-        title={selected ? `${selected.name} ${year}` : 'Datas comemorativas para campanhas'}
-        description={selected?.description || 'Planeje campanhas de brindes por data, público e objetivo. Explore ideias, salve ocasiões e comece seu briefing com antecedência.'}
-        path={selected ? `/datas-comemorativas?ano=${year}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
+        title={selected ? `${selected.name} ${year}` : publicPageMeta.datas.title}
+        description={selected?.description || publicPageMeta.datas.description}
+        // E-138: o canonical da data consolida no ano corrente, o único publicado no sitemap.
+        path={selected ? `/datas-comemorativas?ano=${currentYear}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
         image={selected ? occasionSocialImage(selected.id) : undefined}
         jsonLd={jsonLd}
       />
@@ -330,7 +336,7 @@ export default function CommemorativeDatesPage() {
 
           <div className="dates-audiences" role="group" aria-label="Filtrar por público">{occasionAudienceOptions.map((option) => { const active = option.id === (audience || 'todos'); return <button key={option.id} type="button" aria-pressed={active} className={active ? 'is-active' : ''} onClick={() => { updateParams({ publico: option.id === 'todos' ? null : option.id }); trackFunnelEvent('occasion_filtered', { has_query: Boolean(query), audience: option.id, month: month === null ? 0 : month + 1, result_count: filterOccasions(allOccasions, { month, audience: option.id === 'todos' ? null : option.id, query }).length }); }}>{option.label}</button>; })}</div>
 
-          <div className="dates-months" aria-label="Meses do ano"><button type="button" aria-pressed={month === null} className={month === null ? 'is-active' : ''} onClick={() => updateParams({ mes: null, visualizacao: view === 'calendar' ? null : params.get('visualizacao') })}><span>ANO</span><strong>{allOccasions.length}</strong></button>{monthNames.map((name, index) => <button type="button" key={name} aria-pressed={month === index} className={month === index ? 'is-active' : ''} onClick={() => updateParams({ mes: index + 1 })}><span>{name.slice(0, 3)}</span><strong>{monthCounts[index]}</strong></button>)}</div>
+          <div className="dates-months" role="group" aria-label="Meses do ano"><button type="button" aria-pressed={month === null} className={month === null ? 'is-active' : ''} onClick={() => updateParams({ mes: null, visualizacao: view === 'calendar' ? null : params.get('visualizacao') })}><span>ANO</span><strong>{allOccasions.length}</strong></button>{monthNames.map((name, index) => <button type="button" key={name} aria-pressed={month === index} className={month === index ? 'is-active' : ''} onClick={() => updateParams({ mes: index + 1 })}><span>{name.slice(0, 3)}</span><strong>{monthCounts[index]}</strong></button>)}</div>
 
           <div className="dates-results-meta" aria-live="polite"><p><strong>{results.length}</strong> {results.length === 1 ? 'oportunidade encontrada' : 'oportunidades encontradas'}{month !== null ? ` em ${monthNames[month]}` : ` em ${year}`}</p>{(query || audience || month !== null) && <button type="button" onClick={() => { setSearch(''); setParams({ ano: String(year) }, { replace: true }); }}>Limpar filtros</button>}</div>
 
@@ -340,7 +346,7 @@ export default function CommemorativeDatesPage() {
 
       <section className="saved-dates section" aria-labelledby="saved-dates-title">
         <div className="container saved-dates__grid">
-          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to="/entrar">Entre para sincronizar.</Link></>}</p></div>
+          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to={`/entrar?next=${encodeURIComponent(`${location.pathname}${location.search}`)}`}>Entre para sincronizar.</Link></>}</p></div>
           <div className="saved-dates__content">
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
             {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><button type="button" aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)}><X size={15} /></button></div>}

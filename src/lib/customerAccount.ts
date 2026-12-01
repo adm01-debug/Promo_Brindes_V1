@@ -234,6 +234,10 @@ export function sanitizeCustomerNextPath(value: string | null): string {
   // O back-office usa a mesma sessao de cliente, entao o login precisa devolver o
   // operador para /admin/orcamentos em vez de descarta-lo na Area do Cliente.
   if (value === '/admin/orcamentos' || /^\/admin\/orcamentos[?#]/.test(value)) return value;
+  // N-004: lista explícita de rotas internas de onde o login é oferecido, para
+  // devolver a pessoa ao que estava fazendo (ex.: anexar arquivo no briefing).
+  // Só caminho relativo próprio: nada de outro host, `..` ou barra invertida (acima).
+  if (/^\/(orcamento|datas-comemorativas|montar-kit)(?:[?#]|$)/.test(value)) return value;
   return value.startsWith('/minha-conta') ? value : '/minha-conta';
 }
 

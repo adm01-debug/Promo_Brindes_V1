@@ -208,7 +208,9 @@ function QuoteContent() {
     event.preventDefault();
     if (!quote || adjustmentState === 'sending') return;
     if (adjustmentMessage.trim().length < 2) {
+      // E-068: erro de preenchimento tem frase própria (antes caía no texto de falha de conexão).
       setAdjustmentState('error');
+      setAdjustmentError('Escreva pelo menos 2 caracteres explicando o que você quer ajustar.');
       return;
     }
     setAdjustmentState('sending');
@@ -227,7 +229,11 @@ function QuoteContent() {
       setAdjustmentMessage('');
       setAdjustmentState('success');
       trackFunnelEvent('customer_adjustment_requested', { item_count: sourceQuote.items.length });
-      setRetryKey((current) => current + 1);
+      // E-066: recarrega só os dados do orçamento, sem o reset da página que apagava
+      // a confirmação de sucesso no mesmo instante em que ela aparecia.
+      void fetchMyQuoteRequest(sourceQuote.id).then((data) => {
+        if (data && currentContextRef.current === operationContext) setQuote(data);
+      }).catch(() => undefined);
     } catch (error) {
       if (currentContextRef.current !== operationContext) return;
       setAdjustmentState('error');

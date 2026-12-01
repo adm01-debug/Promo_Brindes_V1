@@ -24,6 +24,13 @@ describe('contrato da Área do Cliente', () => {
     expect(sanitizeCustomerNextPath('/minha-conta/orcamentos/abc')).toBe('/minha-conta/orcamentos/abc');
     expect(sanitizeCustomerNextPath('//evil.test')).toBe('/minha-conta');
     expect(sanitizeCustomerNextPath('/catalogo')).toBe('/minha-conta');
+    // N-004: rotas de onde o login é oferecido voltam para onde a pessoa estava.
+    expect(sanitizeCustomerNextPath('/orcamento')).toBe('/orcamento');
+    expect(sanitizeCustomerNextPath('/datas-comemorativas?ano=2026&data=natal')).toBe('/datas-comemorativas?ano=2026&data=natal');
+    expect(sanitizeCustomerNextPath('/montar-kit')).toBe('/montar-kit');
+    expect(sanitizeCustomerNextPath('/orcamentos')).toBe('/minha-conta');
+    expect(sanitizeCustomerNextPath('/orcamento/../admin')).toBe('/minha-conta');
+    expect(sanitizeCustomerNextPath('https://evil.test/orcamento')).toBe('/minha-conta');
   });
 
   it('devolve o operador ao back-office depois do login', () => {

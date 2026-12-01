@@ -7,6 +7,7 @@ export const REQUEST_TIMEOUT_MS = 28_000;
 // "tente novamente" convida a duplicata; o texto tem de admitir a duvida.
 export const SUBMISSION_TIMEOUT_MESSAGE = 'O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.';
 const SITE_API_ROUTES = new Set(['/api/contact-requests', '/api/quote-requests']);
+const SERVICE_UNAVAILABLE_MESSAGE = 'Não conseguimos enviar agora. Tente novamente em alguns instantes.';
 
 export interface SubmissionAttempt {
   id: string;
@@ -27,7 +28,9 @@ function validHttpsEndpoint(endpoint: string, label: string): string {
     if (url.protocol !== 'https:' || !url.hostname || url.origin !== currentOrigin || !SITE_API_ROUTES.has(url.pathname)) throw new Error();
     return url.href;
   } catch {
-    throw new Error(`O endpoint de ${label} precisa ser uma URL HTTPS válida.`);
+    // E-185: configuração errada é indisponibilidade para o visitante; o detalhe
+    // técnico fica só na causa, para diagnóstico.
+    throw new Error(SERVICE_UNAVAILABLE_MESSAGE, { cause: new Error(`O endpoint de ${label} precisa ser uma URL HTTPS válida.`) });
   }
 }
 

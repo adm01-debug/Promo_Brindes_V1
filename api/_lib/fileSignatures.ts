@@ -20,7 +20,8 @@ function sliceEquals(bytes: Uint8Array, offset: number, expected: ArrayLike<numb
 }
 
 export function matchesDeclaredFileSignature(mimeType: string, bytes: Uint8Array): boolean {
-  return signatures[mimeType]?.(bytes) ?? false;
+  // E-047: só tipos declarados no próprio mapa; `constructor`/`__proto__` não viram assinatura.
+  return Object.hasOwn(signatures, mimeType) ? (signatures[mimeType]?.(bytes) ?? false) : false;
 }
 
 export async function readSignaturePrefix(response: Response, limit = 1024): Promise<Uint8Array> {
