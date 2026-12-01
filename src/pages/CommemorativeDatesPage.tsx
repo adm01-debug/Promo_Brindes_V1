@@ -128,12 +128,11 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
 export default function CommemorativeDatesPage() {
   const auth = useCustomerAuth();
   const now = new Date();
-  // Chave estável de granularidade diária: prioritizeUpcomingOccasions e
-  // nextOccasion truncam `now` para o dia internamente, então esta chave capta
-  // exatamente a precisão de que precisam, sem recalcular a cada render (now
-  // é um objeto novo sempre) nem ficar presa por até um ano (currentYear sozinho
-  // não refletiria a virada do dia).
-  const today = now.toDateString();
+  // Chave estável de granularidade diária no MESMO fuso que prioritizeUpcomingOccasions,
+  // nextOccasion e proximityLabel usam (dia de São Paulo, E-190). Com o dia do
+  // dispositivo a chave podia não virar junto e o hero mostrava uma data já
+  // passada como "próxima" com o rótulo "Data realizada neste ano".
+  const today = saoPauloToday(now).toISOString().slice(0, 10);
   const availableYears = supportedCampaignYears(now);
   const currentYear = availableYears[0];
   const [params, setParams] = useSearchParams();
@@ -153,7 +152,7 @@ export default function CommemorativeDatesPage() {
 
   const allOccasions = useMemo(() => occasionsForYear(year), [year]);
   const results = useMemo(() => filterOccasions(allOccasions, { month, audience, query }), [allOccasions, audience, month, query]);
-  // today (toDateString) é a chave estável derivada de `now` na granularidade
+  // today (dia de São Paulo) é a chave estável derivada de `now` na granularidade
   // que prioritizeUpcomingOccasions/nextOccasion realmente usam (dia). `now` é
   // um Date novo a cada render; incluí-lo aqui anularia a memoização por
   // completo, recalculando em toda renderização.
