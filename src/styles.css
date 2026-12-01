@@ -640,7 +640,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .compare-tray { position: sticky; z-index: 35; bottom: 0; padding-block: 14px 18px; color: #fff; background: rgb(23 26 24 / 0.97); border-top: 2px solid var(--green); box-shadow: 0 -14px 38px rgb(23 26 24 / 0.16); }
 
 
-.compare-tray__inner { display: grid; gap: 13px; }
+/* E-161: minmax(0, 1fr) impede a tabela (min-width 620px) de esticar a grade e a página no celular. */
+.compare-tray__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
 .compare-tray__header { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .compare-tray__header span { color: #8df6b8; font-size: 0.61rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .compare-tray__header h2 { margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.03em; }
@@ -660,7 +661,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .compare-tray table { width: 100%; min-width: 620px; border-collapse: collapse; color: #eef2ee; font-size: 0.68rem; }
 .compare-tray caption { margin-bottom: 7px; color: #c8cec9; text-align: left; }
 .compare-tray th, .compare-tray td { padding: 7px 10px; border-top: 1px solid #3e4540; text-align: left; vertical-align: top; }
-.compare-tray td.is-different { background: rgb(217 255 63 / 13%); }
+/* O texto "(difere)" só para leitor de tela (E-095) fica preso à célula; sem isso ele escapava da rolagem da tabela e alargava a página no celular. */
+.compare-tray td.is-different { position: relative; background: rgb(217 255 63 / 13%); }
 .compare-tray__notice { margin: 0 0 12px; padding: 9px 11px; border-left: 3px solid var(--acid); color: #eef2ee; background: #292d2a; font-size: .68rem; line-height: 1.45; }
 .compare-tray th { width: 150px; color: #8df6b8; font-weight: 750; }
 .compare-tray thead th { width: auto; color: #fff; background: #292d2a; }
@@ -1437,6 +1439,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 
 .quote-item__quantity small { display: block; margin-top: 5px; color: var(--muted); text-align: center; font-size: 0.58rem; }
+.quantity-adjustment-notice { display: block; margin-top: 5px; color: var(--green-dark) !important; font-weight: 700; }
 
 
 .quote-item__remove { width: 44px; height: 44px; display: grid; place-items: center; color: var(--danger); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
@@ -1954,7 +1957,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .catalog-search input { min-height: 56px; }
   .catalog-search__submit { width: 100%; min-height: 48px; border-radius: 0 0 12px 12px; }
   .catalog-toolbar { align-items: flex-start; flex-direction: column; }
-  .sort-control { width: 100%; justify-content: space-between; }
+  /* E-161: a dica da ordenação desce para a linha de baixo em vez de empurrar a página para o lado. */
+  .sort-control { width: 100%; flex-wrap: wrap; justify-content: space-between; }
+  .sort-control__hint { max-width: none; flex-basis: 100%; }
   .sort-control select { flex: 1; }
   .pagination { gap: 8px; }
   .pagination button { font-size: 0; }

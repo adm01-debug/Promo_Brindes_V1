@@ -1,10 +1,12 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackFunnelEvent } from '../lib/analytics';
 import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft } from '../lib/contactDraft';
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
-import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { contactFieldErrors } from '../lib/serverFieldErrors';
 import type { ContactLead, QuoteResponseChannel } from '../types';
 
 const initialLead: ContactLead = EMPTY_CONTACT_LEAD;
@@ -29,6 +31,9 @@ function validate(lead: ContactLead) {
   if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.';
   if (lead.phone && lead.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.';
+  else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) {
+    errors.phone = `Informe um telefone com DDD para conversarmos ${lead.responseChannel === 'whatsapp' ? 'pelo WhatsApp' : 'por telefone'}, ou escolha outro canal.`;
+  }
   if (!lead.privacyAccepted) errors.privacyAccepted = 'Autorize o contato para continuar.';
   return errors;
 }
@@ -116,6 +121,15 @@ export function ConversationForm() {
       }
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar agora.');
+      if (error instanceof ClientRequestError && error.fields.length) {
+        // E-035: o campo recusado pelo servidor é marcado no próprio formulário.
+        const serverErrors = contactFieldErrors(error.fields, ['name', 'email', 'phone'] as const);
+        const firstServerField = Object.keys(serverErrors)[0];
+        if (firstServerField) {
+          setErrors((current) => ({ ...current, ...serverErrors }));
+          requestAnimationFrame(() => document.getElementById(`conversation-${firstServerField}`)?.focus());
+        }
+      }
     } finally {
       submittingRef.current = false;
       setSending(false);
@@ -169,7 +183,7 @@ export function ConversationForm() {
             <span>Li o <Link to="/privacidade" target="_blank" rel="noreferrer">aviso de privacidade</Link> e autorizo o contato da Promo Brindes. *</span>
           </label>
           {errors.privacyAccepted && <span id="conversation-privacy-error" className="conversation-field__error conversation-consent__error">{errors.privacyAccepted}</span>}
-          {submitError && <div className="conversation-form__message is-error" role="alert">{submitError}</div>}
+          {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
           <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
           <button className="conversation-form__submit" type="submit">

@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadContactDraft, saveContactDraft, EMPTY_CONTACT_LEAD } from '../lib/contactDraft';
 import { ConversationForm } from './ConversationForm';
+import { ClientRequestError } from '../lib/http';
 
 const mocks = vi.hoisted(() => ({ submit: vi.fn(), build: vi.fn(() => ({})), track: vi.fn() }));
 
@@ -99,10 +100,49 @@ describe('formulário de conversa', () => {
     expect(screen.getByRole('status')).toHaveTextContent('O rascunho foi apagado deste navegador.');
   });
 
+  it('exige telefone quando o canal escolhido é WhatsApp ou telefone (E-158)', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.change(screen.getByLabelText(/Como prefere conversar/), { target: { value: 'whatsapp' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    expect(mocks.submit).not.toHaveBeenCalled();
+    const phone = screen.getByLabelText(/Telefone \/ WhatsApp/);
+    expect(phone).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText(/Informe um telefone com DDD para conversarmos pelo WhatsApp/)).toBeInTheDocument();
+  });
+
+  it('oferece o WhatsApp como saída quando o envio falha (E-159)', async () => {
+    mocks.submit.mockRejectedValueOnce(new Error('Não conseguimos enviar agora.'));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Não conseguimos enviar agora.');
+    expect(screen.getByRole('link', { name: /fale com a gente pelo WhatsApp/ })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/\d+\?text=/));
+  });
+
   it('lista cada canal uma única vez, com a opção vazia como instrução (E-152)', () => {
     render(<MemoryRouter><ConversationForm /></MemoryRouter>);
     const labels = Array.from((screen.getByLabelText(/Como prefere conversar/) as HTMLSelectElement).options).map((option) => option.textContent);
     expect(labels).toEqual(['Selecione um canal', 'Por e-mail', 'Por telefone', 'Por WhatsApp', 'Sem preferência']);
     expect(new Set(labels).size).toBe(labels.length);
+  });
+
+  it('marca no próprio campo o erro que o servidor devolveu em fields (E-035)', async () => {
+    mocks.submit.mockRejectedValueOnce(new ClientRequestError('Informe um e-mail válido.', 422, 'validation_failed', [
+      { field: 'contact.email', code: 'invalid_format', message: 'Informe um e-mail válido.' },
+    ]));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    await waitFor(() => expect(screen.getByLabelText('E-mail *')).toHaveAttribute('aria-invalid', 'true'));
+    expect(screen.getByLabelText('E-mail *')).toHaveAccessibleDescription('Informe um e-mail válido.');
+    await waitFor(() => expect(screen.getByLabelText('E-mail *')).toHaveFocus());
   });
 });

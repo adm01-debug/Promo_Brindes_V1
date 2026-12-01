@@ -5,6 +5,8 @@ import { deliverQuoteConfirmationsNow, emailChannelConfigured, whatsappChannelCo
 import { COMMERCIAL_ALERT_TIMEOUT_MS, deliverCommercialTeamAlertNow } from './commercialTeamAlerts.js';
 import { createCorrelationId, errorClass, logServerError } from './observability.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
+import { ApiError, sendApiError } from './apiError.js';
+import { resolveContractVersion, type ContractVersion } from './contractVersion.js';
 
 /** Orçamento ponta a ponta abaixo do maxDuration de 30 s da Vercel. */
 export const LEAD_TOTAL_TIME_BUDGET_MS = 24_000;
@@ -29,6 +31,10 @@ function header(request: ApiRequest, name: string): string {
   return Array.isArray(value) ? value[0] || '' : value || '';
 }
 
+function invalidJson(): RequestValidationError {
+  return new RequestValidationError('O corpo da solicitação não contém JSON válido.', 400, 'invalid_request', [], true);
+}
+
 function bodySize(body: unknown): number {
   if (typeof body === 'string') return Buffer.byteLength(body);
   if (Buffer.isBuffer(body)) return body.byteLength;
@@ -37,7 +43,7 @@ function bodySize(body: unknown): number {
     if (typeof serialized !== 'string') throw new Error('unserializable_body');
     return Buffer.byteLength(serialized);
   } catch {
-    throw new RequestValidationError('O corpo da solicitação não contém JSON válido.');
+    throw invalidJson();
   }
 }
 
@@ -47,7 +53,7 @@ function parseBody(body: unknown): unknown {
   try {
     return JSON.parse(body);
   } catch {
-    throw new RequestValidationError('O corpo da solicitação não contém JSON válido.');
+    throw invalidJson();
   }
 }
 
@@ -57,7 +63,7 @@ function readRequestBody(request: ApiRequest): unknown {
   } catch {
     // A Vercel expõe o corpo JSON por meio de um getter que pode lançar durante
     // o parsing. Convertemos essa falha de entrada em 400 antes que vire 500.
-    throw new RequestValidationError('O corpo da solicitação não contém JSON válido.');
+    throw invalidJson();
   }
 }
 
@@ -97,7 +103,10 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
     return;
   }
 
+  let version: ContractVersion = 'v1';
   try {
+    version = resolveContractVersion(request.headers);
+    if (version === 'v1') console.info('site_contract_version_used', { version, kind });
     const contentType = header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase();
     if (contentType !== 'application/json') {
       throw new RequestValidationError('Envie o conteúdo como application/json.', 415, 'unsupported_media_type');
@@ -154,7 +163,11 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
       ...(commercialAlert !== undefined ? { commercialAlert } : {}),
     });
   } catch (error) {
-    if (error instanceof RequestValidationError || error instanceof SiteDatabaseError) {
+    if (error instanceof ApiError) {
+      sendApiError(response, error, version);
+      return;
+    }
+    if (error instanceof SiteDatabaseError) {
       response.status(error.status).json({ error: error.code, message: error.message });
       return;
     }
