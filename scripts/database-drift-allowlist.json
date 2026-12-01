@@ -1,0 +1,6 @@
+{
+  "_leia": "Diferenças aceitas entre o banco montado só com as migrations da main e produção (branch contexto), em grants.md e policies.md de public e site_private. Usada por .github/workflows/database-drift.yml via scripts/database-drift-diff.mjs. Decisão R8 (docs/decisoes/2026-12-01-decisoes-delegadas.md): no primeiro mês o modo é so-relatorio e nenhuma issue é aberta. Depois dos 3 primeiros dispatches, copie do drift.json do artefato cada diferença que é da plataforma (e não drift real) para aceitas, com motivo, e troque modo para abre-issue. Formato de cada item: {arquivo: grants.md|policies.md, lado: so-migrations|so-producao, linha: exatamente como no drift.json, motivo}.",
+  "modo": "so-relatorio",
+  "so_relatorio_ate": "2027-01-01",
+  "aceitas": []
+}

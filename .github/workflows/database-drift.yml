@@ -1,0 +1,241 @@
+# docs:
+#   gatilho: diário às 05:37 UTC e workflow_dispatch, só na main; SEM gatilho de PR (decisão R8: segredo fora de job de PR)
+#   prova: resumo do run com o Security Advisor (segurança e performance) do banco do site e o diff de grants/policies
+#     entre o banco montado só com as migrations da main e produção (branch contexto); artefato database-drift-<run>
+#   falha: Supabase local que não sobe ou snapshot local que não roda deixam o job 2 vermelho; Advisor sem resposta não reprova
+#   avisa: issue 'Banco do site: alerta do Security Advisor' (ERROR/WARN de segurança); issue 'Banco do site: produção
+#     diverge das migrations' só quando scripts/database-drift-allowlist.json estiver em modo abre-issue
+# nao-e-bug:
+#   - advisor-indisponivel: endpoint /advisors sem resposta ou sem SUPABASE_ACCESS_TOKEN vira 'Advisor indisponível' no resumo, sem issue
+#   - so-relatorio: no primeiro mês (allowlist em modo so-relatorio) o diff só vai para o resumo e o artefato, nunca para issue
+#   - diff-da-plataforma: Supabase local (CLI) e hospedado diferem em grants padrão da plataforma; essas linhas entram na allowlist
+name: Database drift (Advisor + grants/policies)
+
+on:
+  schedule:
+    - cron: '37 5 * * *' # 05:37 UTC: fora do minuto 0 e dos outros crons do repo
+  workflow_dispatch:
+
+concurrency:
+  group: database-drift
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  # Projeto ISOLADO DO SITE. Nunca o catálogo canônico doufsxqlfjyuvxuezpln (externo e somente leitura).
+  SITE_PROJECT_REF: xlzmclcjdncjfdrjxclt
+
+jobs:
+  advisor:
+    name: Security Advisor do banco do site
+    # O dispatch não deve rodar com segredo a partir de uma ref arbitrária.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: automacao-main
+    timeout-minutes: 10
+    steps:
+      - name: Consultar /advisors/security e /advisors/performance
+        id: advisor
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          out="$RUNNER_TEMP/advisor"
+          mkdir -p "$out"
+          for kind in security performance; do
+            status=indisponivel
+            if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+              code="$(curl -sS --max-time 60 --retry 2 --retry-all-errors -o "$out/$kind.json" -w '%{http_code}' \
+                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+                "https://api.supabase.com/v1/projects/${SITE_PROJECT_REF}/advisors/${kind}" 2>/dev/null)" || code=000
+              if [ "$code" = 200 ] && jq -e '.lints | type == "array"' "$out/$kind.json" >/dev/null 2>&1; then
+                status=ok
+              else
+                echo "::warning::Advisor ${kind} indisponível (HTTP ${code})."
+              fi
+            else
+              echo "::warning::SUPABASE_ACCESS_TOKEN ausente: Advisor ${kind} indisponível."
+            fi
+            [ "$status" = ok ] || echo '{"lints":[]}' > "$out/$kind.json"
+            echo "${kind}=${status}" >> "$GITHUB_OUTPUT"
+          done
+          alertas="$(jq '[.lints[] | select(.level == "ERROR" or .level == "WARN")] | length' "$out/security.json")"
+          echo "alertas_seguranca=${alertas}" >> "$GITHUB_OUTPUT"
+
+      - name: Resumo do Advisor
+        env:
+          SECURITY: ${{ steps.advisor.outputs.security }}
+          PERFORMANCE: ${{ steps.advisor.outputs.performance }}
+        run: |
+          out="$RUNNER_TEMP/advisor"
+          tabela() {
+            jq -r '
+              def cell: tostring | gsub("[\r\n]+"; " ") | gsub("\\|"; "\\|") | .[0:300];
+              ([.lints[] | .level] | group_by(.) | map("\(.[0]): \(length)") | join(", ")) as $contagem
+              | if (.lints | length) == 0 then "_nenhum achado_"
+                else "Contagem: \($contagem)\n\n| nível | lint | título | detalhe |\n|---|---|---|---|\n"
+                  + ([.lints | sort_by(.level, .name)[] | "| \(.level | cell) | \(.name | cell) | \(.title | cell) | \(.detail // "" | cell) |"] | join("\n"))
+                end' "$out/$1.json"
+          }
+          {
+            echo "## Security Advisor — banco do site (${SITE_PROJECT_REF})"
+            echo ""
+            for kind in security performance; do
+              if [ "$kind" = security ]; then status="$SECURITY"; titulo="Segurança"; else status="$PERFORMANCE"; titulo="Performance"; fi
+              echo "### ${titulo}"
+              echo ""
+              if [ "$status" = ok ]; then tabela "$kind"; else echo "**Advisor indisponível** — o endpoint não respondeu; nenhuma issue é aberta."; fi
+              echo ""
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir ou atualizar a issue do Security Advisor
+        if: steps.advisor.outputs.security == 'ok' && steps.advisor.outputs.alertas_seguranca != '0'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ADVISOR_FILE: ${{ runner.temp }}/advisor/security.json
+        with:
+          script: |
+            const fs = require('node:fs');
+            const title = 'Banco do site: alerta do Security Advisor';
+            const cell = (v) => String(v ?? '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '\\|').slice(0, 300);
+            const lints = JSON.parse(fs.readFileSync(process.env.ADVISOR_FILE, 'utf8')).lints
+              .filter((l) => l.level === 'ERROR' || l.level === 'WARN')
+              .sort((a, b) => `${a.level}${a.name}`.localeCompare(`${b.level}${b.name}`));
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              `O Security Advisor do Supabase (projeto do site \`${process.env.SITE_PROJECT_REF}\`) aponta ${lints.length} achado(s) ERROR/WARN.`,
+              '',
+              '| nível | lint | título | detalhe |',
+              '|---|---|---|---|',
+              ...lints.map((l) => `| ${cell(l.level)} | ${cell(l.name)} | ${cell(l.title)} | ${cell(l.detail)} |`),
+              '',
+              `Run: ${run}`,
+              '',
+              'Correção: migration aditiva em `site-supabase/supabase/migrations` (ver `docs/agentes/banco.md`). Feche esta issue quando o Advisor zerar.',
+            ].join('\n');
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100,
+            });
+            const existing = open.find((issue) => !issue.pull_request && issue.title === title);
+            if (existing) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `Ainda presente em ${new Date().toISOString()}: ${lints.length} achado(s) ERROR/WARN. ${run}`,
+              });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['maintenance'] });
+            }
+
+  drift:
+    name: Grants e policies — migrations da main x produção
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: automacao-main
+    timeout-minutes: 25
+    env:
+      DRIFT_DIR: ${{ github.workspace }}/artifacts/database-drift
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.15.0
+
+      - name: Dependências Python do snapshot (runner ubuntu-24.04 já tem python3)
+        run: |
+          python3 -m pip install --quiet --break-system-packages --only-binary :all: -r scripts/supabase_snapshot/requirements.txt
+
+      - name: Install locked Supabase CLI
+        run: npm install --global supabase@2.115.0
+
+      - name: Subir o Supabase local com as migrations da main
+        run: SUPABASE_WORKDIR=site-supabase supabase start
+
+      - name: Snapshot do banco local (grants e policies)
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          PGDUMP: 'false'
+          GEN_TYPES: 'false'
+          REPO_ROOT: ''
+        run: |
+          mkdir -p "$DRIFT_DIR/local"
+          SNAPSHOT_DIR="$DRIFT_DIR/local" python3 scripts/supabase_snapshot/snapshot.py
+
+      - name: Retrato de produção da branch contexto
+        run: |
+          mkdir -p "$DRIFT_DIR/producao"
+          if git fetch --quiet --depth 1 origin contexto 2>/dev/null; then
+            for f in grants.md policies.md manifest.json; do
+              git show "FETCH_HEAD:docs/contexto/supabase/$f" > "$DRIFT_DIR/producao/$f" 2>/dev/null \
+                || { rm -f "$DRIFT_DIR/producao/$f"; echo "::warning::docs/contexto/supabase/$f ausente na branch contexto"; }
+            done
+          else
+            echo "::warning::branch contexto inacessível: comparação indisponível"
+          fi
+
+      - name: Comparar (public e site_private)
+        id: compare
+        run: |
+          node scripts/database-drift-diff.mjs \
+            --local "$DRIFT_DIR/local" --producao "$DRIFT_DIR/producao" \
+            --allowlist scripts/database-drift-allowlist.json --out "$DRIFT_DIR"
+          cat "$DRIFT_DIR/drift.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar o diff e os retratos
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: database-drift-${{ github.run_id }}
+          path: |
+            artifacts/database-drift/drift.md
+            artifacts/database-drift/drift.json
+            artifacts/database-drift/local/grants.md
+            artifacts/database-drift/local/policies.md
+            artifacts/database-drift/local/errors.md
+            artifacts/database-drift/producao/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Abrir ou atualizar a issue de drift (só fora do modo so-relatorio)
+        if: steps.compare.outputs.abrir_issue == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('node:fs');
+            const title = 'Banco do site: produção diverge das migrations';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const drift = fs.readFileSync(`${process.env.DRIFT_DIR}/drift.md`, 'utf8').slice(0, 60000);
+            const body = [
+              drift,
+              '',
+              `Run: ${run}`,
+              '',
+              'Diferença legítima da plataforma → registre em `scripts/database-drift-allowlist.json` com motivo.',
+              'Drift real → migration aditiva (ver `docs/agentes/banco.md` e `docs/RUNBOOK_RECONCILIACAO_LEDGER.md`).',
+            ].join('\n');
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100,
+            });
+            const existing = open.find((issue) => !issue.pull_request && issue.title === title);
+            if (existing) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `Ainda presente em ${new Date().toISOString()}. ${run}`,
+              });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['maintenance'] });
+            }
