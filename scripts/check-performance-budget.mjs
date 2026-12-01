@@ -120,7 +120,12 @@ try {
   // Brotli segue em 28,6/32 KiB. Os 189 KiB mantem ~0,5 KiB de folga para
   // variacao de runner sem mascarar regressao acima disso; o limite de
   // transferencia (Brotli) continua sendo o gate real de custo ao usuario.
-  assertBudget('CSS total', css, rawBytes(189));
+  // Recalibrado em 01/12/2026 de 189 para 191 KiB: as correcoes E-145/146/147/155/160
+  // do plano de 190 etapas (fonte de 16px nos campos no celular, botao flutuante
+  // sem cobrir desfazer/comparacao, type=search sem aparencia nativa e busca na 404)
+  // somam ~0,6 KiB raw sobre a main de 189,0 KiB; o lote seguinte (aviso de minimo,
+  // E-150) soma ~0,1 KiB. 191 KiB mantem ~1,3 KiB de folga; o Brotli segue < 32 KiB.
+  assertBudget('CSS total', css, rawBytes(191));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
