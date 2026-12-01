@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './support/axe';
 
 // PF-102: a suíte já cobria rota por rota, mas nenhum caso percorria a jornada
 // inteira do visitante nem exercitava os dois modificadores que mais quebram
