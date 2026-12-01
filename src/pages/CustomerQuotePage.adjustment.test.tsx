@@ -19,19 +19,19 @@ vi.mock('../lib/customerAccount', async (importOriginal) => ({
 
 import CustomerQuotePage from './CustomerQuotePage';
 
-const quote = {
+const pedidoCliente = {
   id: '11111111-1111-4111-8111-111111111111', protocol: 'PB-2026-0001', status: 'new', createdAt: '2026-11-20T12:00:00.000Z',
   submittedAt: '2026-11-20T12:00:00.000Z', company: 'Empresa Exemplo', contactName: 'Ana', email: 'ana@empresa.test', phone: '(11) 99999-9999',
   city: null, desiredDeadline: null, notes: null, campaign: null, briefing: null, items: [], events: [], proposals: [],
 };
 
 function renderPage() {
-  return render(<MemoryRouter initialEntries={[`/minha-conta/orcamentos/${quote.id}`]}><Routes><Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} /></Routes></MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[`/minha-conta/orcamentos/${pedidoCliente.id}`]}><Routes><Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} /></Routes></MemoryRouter>);
 }
 
 describe('pedido de ajuste na Área do Cliente', () => {
   beforeEach(() => {
-    mocks.fetchQuote.mockReset().mockResolvedValue(quote);
+    mocks.fetchQuote.mockReset().mockResolvedValue(pedidoCliente);
     mocks.requestAdjustment.mockReset().mockResolvedValue({ ok: true });
   });
 
