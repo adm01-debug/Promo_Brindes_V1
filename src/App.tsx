@@ -49,7 +49,8 @@ function ScrollManager() {
     // nem devolver a pessoa ao topo da mesma página.
     let cancelRestoration: (() => void) | undefined;
     if (previousPathname.current === null || pathChanged) {
-      if (savedPosition === undefined) window.scrollTo({ top: 0, behavior: 'auto' });
+      // 'instant': com html { scroll-behavior: smooth }, 'auto' anima, e qualquer focus() no meio interrompe a ida ao topo.
+      if (savedPosition === undefined) window.scrollTo({ top: 0, behavior: 'instant' });
       else cancelRestoration = restoreScrollPosition(savedPosition, browserScrollRestorationAdapter());
     }
     const cancelOnIntent = () => cancelRestoration?.();

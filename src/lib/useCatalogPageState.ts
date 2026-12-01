@@ -28,6 +28,7 @@ import { useAllCategories, useCatalog } from './hooks';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
+import { restoreFocus } from './overlayDismiss';
 
 function validProfile(value: string | null): ProfileParam {
   return value === 'destaques' || value === 'novos' || value === 'kits' ? value : 'todos';
@@ -264,7 +265,7 @@ export function useCatalogPageState() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
     document.addEventListener('keydown', handleKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', handleKeyDown); triggerButton?.focus(); };
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
   }, [mobileFiltersOpen]);
 
   function updateParams(values: Record<string, string | null>, scroll = false) {

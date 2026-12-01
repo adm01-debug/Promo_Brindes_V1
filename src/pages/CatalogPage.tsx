@@ -9,11 +9,18 @@ import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
+import { backdropDismissProps } from '../lib/overlayDismiss';
+import { rememberListLocation } from '../lib/catalogReturn';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
 export default function CatalogPage() {
   const state = useCatalogPageState();
+  const location = useLocation();
+  // N-006: memória da última lista vista, para o retorno de quem chega à ficha sem estado.
+  useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
     activeFilterCount, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
@@ -51,7 +58,7 @@ export default function CatalogPage() {
         </aside>
         <section className="catalog-results" aria-labelledby="catalog-results-title">
           <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Afinar o radar{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
-          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileFiltersOpen(false); }}>
+          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
               <header className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Afine seu radar</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></header>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>

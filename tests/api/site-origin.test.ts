@@ -14,6 +14,7 @@ describe('allowedSiteOrigins', () => {
   beforeEach(() => {
     delete process.env.VERCEL_ENV;
     delete process.env.VERCEL_URL;
+    delete process.env.VERCEL_BRANCH_URL;
     delete process.env.SITE_PUBLIC_ORIGIN;
   });
 
@@ -82,5 +83,17 @@ describe('allowedSiteOrigins', () => {
     expect(allowedSiteOrigins().size).toBe(0);
     process.env.SITE_PUBLIC_ORIGIN = 'https://brindes.example.com';
     expect([...allowedSiteOrigins()]).toEqual(['https://brindes.example.com']);
+  });
+
+  it('preview aceita também a URL da branch, com a mesma validação de host (E-061)', () => {
+    process.env.VERCEL_ENV = 'preview';
+    process.env.VERCEL_URL = 'promo-brindes-v1-abc123-juca1.vercel.app';
+    process.env.VERCEL_BRANCH_URL = 'promo-brindes-v1-git-feat-x-juca1.vercel.app';
+    expect([...allowedSiteOrigins()].sort()).toEqual([
+      'https://promo-brindes-v1-abc123-juca1.vercel.app',
+      'https://promo-brindes-v1-git-feat-x-juca1.vercel.app',
+    ]);
+    process.env.VERCEL_BRANCH_URL = 'evil.example.com';
+    expect([...allowedSiteOrigins()]).toEqual(['https://promo-brindes-v1-abc123-juca1.vercel.app']);
   });
 });
