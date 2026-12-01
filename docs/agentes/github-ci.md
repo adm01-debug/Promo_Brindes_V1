@@ -49,7 +49,7 @@ Fatos que custam retrabalho:
 - Revisão automática do Copilot já falhou com HTTP 402 (limite da conta), não com erro de código:
   `PENDENCIAS.md`.
 
-## Workflows (12 arquivos em `.github/workflows/`)
+## Workflows (18 arquivos em `.github/workflows/`)
 
 | Arquivo | Job / check | Quando roda |
 |---|---|---|
@@ -63,7 +63,10 @@ Fatos que custam retrabalho:
 | `catalog-contract.yml` | `Check read-only product contract` | `30 7 * * *` + dispatch |
 | `production-drift.yml` | `Compare Vercel production SHA with main` | `0 7 * * *` + dispatch |
 | `ci-health.yml` | `Summarize recent CI runs` | `0 6 * * *` + dispatch |
-| `stale-branches.yml` | `Label stale branches (>60 days sem commit)` | `0 8 * * 1` + dispatch |
+| `stale-branches.yml` | `Relatar branches paradas e refs órfãs` (só relata na issue `Branches e refs órfãs`; nunca apaga) | `17 11 * * 1` + dispatch |
+| `cron-external-check.yml` | `Conferir heartbeats dos crons no banco isolado` (environment `automacao-main`; issue `Crons do site atrasados`) | `41 * * * *` + dispatch, só `main` |
+| `monthly-database-review.yml` | `Abrir a issue da revisão mensal do banco` (`Revisão mensal do banco — MM/AAAA`) | `23 12 1 * *` + dispatch |
+| `release-observation.yml` | `Observar /api/health por 60 min` (issue `Observação pós-release falhou — <sha7>`, sem rollback) | `workflow_run` do release verde na `main` + dispatch |
 | `secrets-rotation-reminder.yml` | `Create rotation reminder issue` | `0 9 1 1,4,7,10 *` + dispatch |
 
 - Todas as actions são fixadas por SHA; `workflows-lint.yml` (actionlint) roda em toda PR.
