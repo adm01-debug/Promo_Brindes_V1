@@ -61,10 +61,26 @@ export function clearSubmissionAttempt(storageKey: string): void {
   try { safeSessionStorage()?.removeItem(storageKey); } catch { /* noop */ }
 }
 
+/** Campo recusado pelo servidor no contrato v2 (`fields[]`, ver docs/CONTRATOS_API.md). */
+export interface ServerFieldIssue {
+  field: string;
+  code: string;
+  message: string;
+}
+
 export class ClientRequestError extends Error {
-  constructor(message: string, readonly status?: number, readonly code?: string) {
+  constructor(message: string, readonly status?: number, readonly code?: string, readonly fields: ServerFieldIssue[] = []) {
     super(message);
   }
+}
+
+function serverFieldIssues(value: unknown): ServerFieldIssue[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((issue): issue is ServerFieldIssue => Boolean(issue)
+    && typeof issue === 'object'
+    && typeof (issue as ServerFieldIssue).field === 'string'
+    && typeof (issue as ServerFieldIssue).code === 'string'
+    && typeof (issue as ServerFieldIssue).message === 'string');
 }
 
 export async function postJson(endpoint: string, payload: unknown, label: string, idempotencyKey?: string, externalSignal?: AbortSignal): Promise<{ requestId: string; confirmations?: unknown }> {
@@ -81,6 +97,8 @@ export async function postJson(endpoint: string, payload: unknown, label: string
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        // E-039: pede o envelope v2, com todos os campos recusados em `fields`.
+        'X-Contract-Version': 'v2',
         ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
       },
       body: JSON.stringify(payload),
@@ -90,14 +108,14 @@ export async function postJson(endpoint: string, payload: unknown, label: string
       if (externalSignal?.aborted) throw new Error('O envio foi cancelado.');
       if (controller.signal.aborted) throw new Error(SUBMISSION_TIMEOUT_MESSAGE);
       return {};
-    }) as { id?: string; requestId?: string; error?: string; message?: string; confirmations?: unknown };
+    }) as { id?: string; requestId?: string; error?: string; message?: string; confirmations?: unknown; fields?: unknown };
     if (!response.ok) {
       const message = response.status === 429
         ? 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.'
         : response.status === 409
           ? 'Encontramos uma tentativa anterior. Atualize a página antes de reenviar.'
           : body.message || 'Não conseguimos enviar agora. Tente novamente em alguns instantes.';
-      throw new ClientRequestError(message, response.status, body.error);
+      throw new ClientRequestError(message, response.status, body.error, serverFieldIssues(body.fields));
     }
     const requestId = body.requestId || body.id;
     if (typeof requestId !== 'string' || !/^[a-zA-Z0-9-]{8,100}$/.test(requestId)) {

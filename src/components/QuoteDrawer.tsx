@@ -9,6 +9,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
+import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -22,6 +23,27 @@ export function QuoteDrawer() {
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
+  // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
+  // sumir quando o painel fecha por Esc, clique fora, botão ou troca de rota.
+  const quantityDraftsRef = useRef(quantityDrafts);
+  quantityDraftsRef.current = quantityDrafts;
+  const commitDraftsOnCloseRef = useRef<() => void>(() => undefined);
+  commitDraftsOnCloseRef.current = () => {
+    const drafts = quantityDraftsRef.current;
+    const keys = Object.keys(drafts);
+    if (!keys.length) return;
+    for (const key of keys) {
+      const item = cart.items.find((candidate) => candidate.key === key);
+      if (!item) continue;
+      const isKit = Boolean(item.kitGroupId && item.kitQuantity && item.unitsPerKit);
+      const minimum = isKit ? Math.ceil(item.minQuantity / (item.unitsPerKit || 1)) : item.minQuantity;
+      const draft = drafts[key];
+      const requested = draft ? Number(draft) : minimum;
+      if (isKit && item.kitGroupId) cart.updateKitQuantity(item.kitGroupId, requested);
+      else cart.updateQuantity(item.key, requested);
+    }
+    setQuantityDrafts({});
+  };
 
   // E-086: rascunho de quantidade de item removido (ou da seleção limpa) não fica pendurado.
   useEffect(() => {
@@ -39,6 +61,7 @@ export function QuoteDrawer() {
 
   useEffect(() => {
     if (cart.drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
+    else commitDraftsOnCloseRef.current();
   }, [cart.drawerOpen]);
 
   const closeClearConfirmation = useCallback(() => {
@@ -86,7 +109,7 @@ export function QuoteDrawer() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKey);
-      previousFocus?.focus();
+      restoreFocus(previousFocus);
     };
     // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
     // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
@@ -179,9 +202,7 @@ export function QuoteDrawer() {
     <div
       className="drawer-backdrop"
       role="presentation"
-      onMouseDown={(event) => {
-        if (event.currentTarget === event.target) cart.setDrawerOpen(false);
-      }}
+      {...backdropDismissProps(() => cart.setDrawerOpen(false))}
     >
       <div
         ref={dialogRef}
