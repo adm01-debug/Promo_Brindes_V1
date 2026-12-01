@@ -9,7 +9,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(39);
+select plan(43);
 
 -- === Estrutura ===================================================================
 
@@ -73,6 +73,8 @@ select ok(not pg_catalog.has_function_privilege('anon', 'public.update_site_cont
   'anon não muda status de contato');
 select ok(not pg_catalog.has_function_privilege('site_api', 'public.list_site_contact_requests(text,text,integer,integer)', 'execute'),
   'site_api não chama a fila de contatos');
+select ok(not pg_catalog.has_function_privilege('site_api', 'public.update_site_contact_status(uuid,text)', 'execute'),
+  'site_api não muda status de contato');
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.update_site_contact_status(uuid,text)', 'execute'),
   'authenticated chama a mudança de status (checagem de operador fica dentro)');
 select ok(pg_catalog.has_function_privilege('service_role', 'public.list_site_contact_requests(text,text,integer,integer)', 'execute'),
@@ -261,6 +263,44 @@ select throws_ok(
   $$select public.update_site_contact_status('d4d4d4d4-d4d4-4d4d-8d4d-d4d4d4d4d4d4'::uuid, 'triaged')$$,
   '22023', 'invalid_status_transition: spam -> triaged',
   'spam é terminal para contato'
+);
+
+-- === Concorrência (40001) ========================================================
+
+-- O update só vale se o status ainda for o que a função leu. Sem essa condição, uma
+-- mudança feita por outra sessão entre a leitura e a escrita seria sobrescrita.
+select ok(
+  (select p.prosrc ~ 'where request\.id = p_request_id and request\.status = v_previous'
+   from pg_catalog.pg_proc p
+   where p.oid = 'public.update_site_contact_status(uuid,text)'::regprocedure),
+  'o update do status é condicionado ao status lido'
+);
+
+-- pgTAP roda numa sessão só, então a outra sessão é simulada: um trigger temporário
+-- descarta o update, como se o status tivesse mudado antes da escrita. O que se
+-- testa é a resposta da função quando o update condicionado não acha mais a linha.
+create function pg_temp.contact_backoffice_simulate_lost_update() returns trigger
+language plpgsql as $$ begin return null; end; $$;
+
+create trigger zz_contact_backoffice_simulate_lost_update
+before update on site_private.contact_requests
+for each row execute function pg_temp.contact_backoffice_simulate_lost_update();
+
+select throws_ok(
+  $$select public.update_site_contact_status('c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3'::uuid, 'in_progress')$$,
+  '40001', 'contact_request_changed_concurrently',
+  'update condicionado que não acha mais o status lido devolve 40001'
+);
+
+drop trigger zz_contact_backoffice_simulate_lost_update on site_private.contact_requests;
+
+select is(
+  (select jsonb_build_object(
+     'status', (select status from site_private.contact_requests where id = 'c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3'),
+     'trail', (select count(*)::integer from site_private.commercial_audit_log
+               where contact_request_id = 'c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3'))),
+  '{"status":"triaged","trail":1}'::jsonb,
+  'o conflito não muda o status nem grava trilha'
 );
 
 -- === Check de alvo único =========================================================

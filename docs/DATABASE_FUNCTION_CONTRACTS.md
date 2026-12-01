@@ -88,8 +88,8 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `proposal_requires_in_progress` | `publish_site_quote_proposal` (só publica a partir de `in_progress`) | `siteOperatorErrorMessage` orienta mover o pedido para `in_progress` antes de publicar | genérico |
 | `quoted_requires_proposal_publication` | `update_site_quote_status` (o estágio `quoted` promete uma proposta no portal) | `allowedStatuses` já omite `quoted`; a RPC recusa como segunda linha de defesa | genérico |
 | `invalid_storage_path` | `publish_site_quote_proposal` (caminho fora do padrão `nome.pdf` do bucket `customer-proposals`) | `siteOperatorErrorMessage` explica que o caminho precisa ser `pasta/arquivo.pdf` | genérico |
-| `contact_request_not_found` (`errcode P0002`) | `update_site_contact_status` (MG9: id que não existe em `contact_requests`) | `src/lib/contactBackofficeContract.ts` — `siteContactErrorMessage` | genérico |
-| `contact_request_changed_concurrently` (`errcode 40001`) | `update_site_contact_status` (o update condicionado ao status lido não encontrou mais o contato nesse status) | `src/lib/contactBackofficeContract.ts` — `isSiteContactConflict`: a UI recarrega a fila e pede para repetir a ação | genérico |
+| `contact_request_not_found` (`errcode P0002`) | `update_site_contact_status` (MG9: id que não existe em `contact_requests`) | `src/lib/contactBackofficeContract.ts` — `siteContactErrorMessage`, helper pronto para a aba Contatos (L25); nenhuma tela o chama ainda | genérico |
+| `contact_request_changed_concurrently` (`errcode 40001`) | `update_site_contact_status` (o update condicionado ao status lido não encontrou mais o contato nesse status) | `src/lib/contactBackofficeContract.ts` — `isSiteContactConflict`, helper pronto para a aba Contatos (L25), que deve recarregar a fila e pedir para repetir a ação; nenhuma tela o chama ainda | genérico |
 
 **Leitura honesta desta tabela**: a maioria das mensagens `invalid_*` de `create_site_*`
 não tem tratamento HTTP específico porque **não deveriam ser alcançáveis** — a validação

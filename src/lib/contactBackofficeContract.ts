@@ -121,7 +121,7 @@ export function parseSiteContactStatusChange(data: unknown): SiteContactStatusCh
   };
 }
 
-/** O contato mudou em outra aba: a UI recarrega a fila em vez de só exibir erro. */
+/** Helper para a aba Contatos (L25, ainda sem tela): detecta o conflito para ela recarregar a fila em vez de só exibir erro. */
 export function isSiteContactConflict(error: unknown): boolean {
   return isRecord(error) && readString(error.message).includes('contact_request_changed_concurrently');
 }
