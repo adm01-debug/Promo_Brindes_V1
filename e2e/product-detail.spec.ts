@@ -108,7 +108,9 @@ test('cor e quantidade seguem para o orçamento, sem preço ou bloqueio por esto
   await page.getByRole('button', { name: 'Adicionar à minha seleção' }).click();
   await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
   const selection = await page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{}'));
-  expect(selection.items[0]).toMatchObject({ productId: product.id, quantity: 250, variantId: 'variant-wood', colorName: 'Madeira' });
+  expect(selection.items[0]).toMatchObject({ productId: product.id, quantity: 250, colorName: 'Madeira' });
+  // variant_id é coluna proibida no contrato público: mesmo vazado no swatch, não vira referência.
+  expect(selection.items[0]).not.toHaveProperty('variantId');
   await expect(page.locator('.product-detail')).not.toContainText(/R\$|Fora de estoque|Comprar agora/);
 });
 
