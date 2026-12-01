@@ -112,7 +112,11 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       if (JSON.stringify(state.campaign) === JSON.stringify(action.campaign)) return state;
       return { ...state, campaign: action.campaign };
     case 'selection-title': {
-      const title = action.title?.trim().slice(0, 100) || undefined;
+      // E-064: guarda o texto como digitado (com espaços) para o campo controlado
+      // não engolir o espaço entre palavras; a normalização acontece ao restaurar
+      // e ao usar o nome (pedido e briefing).
+      const raw = action.title?.slice(0, 100);
+      const title = raw?.trim() ? raw : undefined;
       return state.selectionTitle === title ? state : { ...state, selectionTitle: title };
     }
     case 'decision-group':

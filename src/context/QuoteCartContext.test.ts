@@ -63,6 +63,13 @@ describe('seleção para orçamento', () => {
     expect(cartReducer(named, { type: 'reset' })).toEqual({ items: [] });
   });
 
+  it('preserva o espaço digitado no nome da seleção e descarta nome só de espaços (E-064)', () => {
+    const typing = cartReducer({ items: [item] }, { type: 'selection-title', title: 'Kit de ' });
+    expect(typing.selectionTitle).toBe('Kit de ');
+    expect(cartReducer(typing, { type: 'selection-title', title: 'Kit de boas-vindas' }).selectionTitle).toBe('Kit de boas-vindas');
+    expect(cartReducer(typing, { type: 'selection-title', title: '   ' }).selectionTitle).toBeUndefined();
+  });
+
   it('separa referência principal de alternativa sem perder o item', () => {
     const alternative = cartReducer({ items: [item] }, { type: 'decision-group', key: item.key, group: 'alternative' });
     expect(alternative.items[0]).toMatchObject({ ...item, decisionGroup: 'alternative' });

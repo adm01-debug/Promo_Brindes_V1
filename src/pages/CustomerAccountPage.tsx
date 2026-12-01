@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays, FileDown, LogOut, PackageOpen, Search, ShieldCheck, Sparkles, UserPen, UserX } from 'lucide-react';
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { SavedSelections } from '../components/SavedSelections';
@@ -39,13 +39,33 @@ function AccountContent() {
     if (canonical) updated.set('page', canonical); else updated.delete('page');
     setParams(updated, { replace: true });
   }, [page, params, setParams]);
+  // E-076: a reivindicação do histórico (RPC de escrita) e o evento de analytics
+  // acontecem uma vez por identidade; filtro e página só refazem a listagem.
+  const claimRef = useRef<{ key: string; promise: Promise<unknown> } | null>(null);
+  const viewedKeyRef = useRef('');
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError('');
-    void auth.claimHistory()
+    const identityKey = `${auth.user?.id || ''}:${auth.identityEpoch}`;
+    if (claimRef.current?.key !== identityKey) {
+      const claim = { key: identityKey, promise: Promise.resolve() as Promise<unknown> };
+      claim.promise = auth.claimHistory().catch((reason: unknown) => {
+        if (claimRef.current === claim) claimRef.current = null;
+        throw reason;
+      });
+      claimRef.current = claim;
+    }
+    void claimRef.current.promise
       .then(() => fetchMyQuoteRequests({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, status, search: query }))
-      .then((data) => { if (active) { setResult(data); trackFunnelEvent('customer_history_viewed', { result_count: data.items.length, has_filter: Boolean(query || status) }); } })
+      .then((data) => {
+        if (!active) return;
+        setResult(data);
+        if (viewedKeyRef.current !== identityKey) {
+          viewedKeyRef.current = identityKey;
+          trackFunnelEvent('customer_history_viewed', { result_count: data.items.length, has_filter: Boolean(query || status) });
+        }
+      })
       .catch(() => { if (active) setError('Não conseguimos carregar seus orçamentos agora.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -118,10 +138,15 @@ function CustomerDataSection() {
   const [deleteEmail, setDeleteEmail] = useState('');
   const [deleted, setDeleted] = useState(false);
   const [loadKey, setLoadKey] = useState(0);
+  // E-075: carregamento e falha do resumo têm estado próprio, com nova tentativa.
+  const [accessLoading, setAccessLoading] = useState(true);
+  const [accessError, setAccessError] = useState(false);
 
   useEffect(() => {
     let active = true;
     setError('');
+    setAccessLoading(true);
+    setAccessError(false);
     void fetchMyDataAccess()
       .then((report) => {
         if (!active) return;
@@ -129,7 +154,8 @@ function CustomerDataSection() {
         setDisplayName(report.profile.displayName || '');
         setCompany(report.profile.company || '');
       })
-      .catch(() => { if (active) setError('Não conseguimos carregar seus dados agora.'); });
+      .catch(() => { if (active) setAccessError(true); })
+      .finally(() => { if (active) setAccessLoading(false); });
     return () => { active = false; };
   }, [loadKey, auth.user?.id]);
 
@@ -196,7 +222,7 @@ function CustomerDataSection() {
           <article className="customer-data-card">
             <h3><ShieldCheck size={20} aria-hidden="true" /> Acesso aos dados</h3>
             <p>Resumo do que sua conta registra para atendimento do seu pedido.</p>
-            {access ? <dl className="customer-data-counts"><div><dt>Orçamentos</dt><dd>{access.counts.quotes}</dd></div><div><dt>Seleções salvas</dt><dd>{access.counts.selections}</dd></div><div><dt>Favoritos</dt><dd>{access.counts.favorites}</dd></div><div><dt>Contatos</dt><dd>{access.counts.contacts}</dd></div></dl> : <p role="status">Carregando…</p>}
+            {access && !accessError ? <dl className="customer-data-counts"><div><dt>Orçamentos</dt><dd>{access.counts.quotes}</dd></div><div><dt>Seleções salvas</dt><dd>{access.counts.selections}</dd></div><div><dt>Favoritos</dt><dd>{access.counts.favorites}</dd></div><div><dt>Contatos</dt><dd>{access.counts.contacts}</dd></div></dl> : accessLoading ? <p role="status">Carregando…</p> : accessError ? <div role="alert"><p>Não conseguimos carregar seus dados agora.</p><button type="button" className="text-button" onClick={() => setLoadKey((key) => key + 1)}>Carregar meus dados de novo</button></div> : null}
           </article>
 
           <article className="customer-data-card">
