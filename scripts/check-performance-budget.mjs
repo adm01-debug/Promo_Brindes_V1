@@ -11,8 +11,9 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // teto, em vez de compartilharem um numero:
 //   - build de PRODUCAO (o que o visitante baixa hoje, com os tres recursos
 //     persistentes desligados), medido dentro de `npm run check`;
-//   - build de PIOR CASO (os tres recursos ligados), reconstruido de proposito
-//     pelo passo "Record the performance budget evidence" de quality.yml.
+//   - build de PIOR CASO (os tres recursos ligados), feito pelo servidor do e2e
+//     (playwright.config.ts) no fim de `npm run check` e medido pelo passo
+//     "Record the performance budget evidence" de quality.yml.
 // As flags custam +1,2 KiB Brotli, medido nos dois sentidos em 17/11/2026 no
 // mesmo SHA: 265,7 KiB desligadas contra 266,9 KiB ligadas. Enquanto os dois
 // compartilhavam o teto de 267 KiB, a medicao de producao ficava frouxa (sobra

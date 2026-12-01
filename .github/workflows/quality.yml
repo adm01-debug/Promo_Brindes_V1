@@ -85,28 +85,23 @@ jobs:
           done
           echo "Playwright install falhou após 3 tentativas."
           exit 1
+      # `npm run check` roda a suíte Vitest uma única vez, já com cobertura e
+      # limiares (`test:coverage`), e termina com `test:e2e`, cujo servidor
+      # (playwright.config.ts) reconstrói `dist/` com os três recursos ligados.
       - name: Run npm run check
         id: check
         run: npm run check
-      - name: Enforce unit and API coverage thresholds
-        id: coverage
-        run: npm run test:coverage
       - name: Record the performance budget evidence
         id: performance
         env:
-          VITE_SITE_SUPABASE_URL: https://xlzmclcjdncjfdrjxclt.supabase.co
-          VITE_SITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_playwright_test
-          VITE_CUSTOMER_ADJUSTMENTS_ENABLED: 'true'
-          VITE_QUOTE_DECISION_GROUPS_ENABLED: 'true'
-          VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED: 'true'
-          VITE_QUOTE_REQUEST_ENDPOINT: /api/quote-requests
-          # Este passo reconstroi com os tres recursos ligados, logo mede o pior
-          # caso e e conferido contra o teto de pior caso, nao contra o de producao.
+          # Mede o `dist/` deixado pelo servidor do e2e no fim de `npm run check`,
+          # construído com os três recursos ligados (webServer em
+          # playwright.config.ts): é o pior caso, conferido contra o teto de pior
+          # caso, sem um terceiro build só para medir (E-183).
           PERFORMANCE_BUDGET_PROFILE: worst-case
         run: |
           set -o pipefail
           mkdir -p artifacts
-          npm run build > artifacts/performance-build.log 2>&1
           npm run check:performance-budget 2>&1 | tee artifacts/performance-budget.log
       - name: Reject production sourcemaps
         run: test -z "$(find dist -type f -name '*.map' -print -quit)"
@@ -123,8 +118,7 @@ jobs:
             echo "| npm audit | ${{ steps.audit.outcome || 'skipped' }} |"
             echo "| npm audit (escopo completo, informativo) | ${{ steps.audit_dev.outcome || 'skipped' }} |"
             echo "| npm audit signatures | ${{ steps.audit_signatures.outcome || 'skipped' }} |"
-            echo "| Lint / type-check / testes (npm run check) | ${{ steps.check.outcome || 'skipped' }} |"
-            echo "| Unit + API coverage | ${{ steps.coverage.outcome || 'skipped' }} |"
+            echo "| Lint / type-check / testes com cobertura / e2e (npm run check) | ${{ steps.check.outcome || 'skipped' }} |"
             echo "| Performance budget | ${{ steps.performance.outcome || 'skipped' }} |"
             echo ""
             echo "Resultado do job: \`${{ job.status }}\`. Cada linha acima e o resultado do PROPRIO passo;"
@@ -140,7 +134,6 @@ jobs:
             playwright-report/
             test-results/
             artifacts/performance-budget.log
-            artifacts/performance-build.log
           if-no-files-found: warn
           retention-days: 30
 

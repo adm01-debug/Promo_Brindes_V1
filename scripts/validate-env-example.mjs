@@ -11,10 +11,14 @@ import path from 'node:path';
 // fechada e o operador recebe só "não está configurado", sem o nome que falta.
 // Este guard falha o build quando uma função em api/ passa a ler uma variável que o
 // .env.example não cita em nenhum lugar — nem como atribuição, nem em comentário.
+// E-179: o mesmo vale para os segredos que só existem no cofre do GitHub Actions
+// (`secrets.X` em .github/workflows/*.yml): sem inventário, quem recria o cofre
+// não sabe que eles existem.
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API_DIR = path.join(ROOT, 'api');
 const ENV_EXAMPLE_FILE = path.join(ROOT, '.env.example');
+const WORKFLOWS_DIR = path.join(ROOT, '.github', 'workflows');
 
 // Injetadas pela plataforma em tempo de execução: documentá-las no exemplo sugeriria,
 // erradamente, que alguém precisa defini-las na Vercel.
@@ -22,8 +26,11 @@ const PLATFORM_PROVIDED = new Set(['NODE_ENV', 'VERCEL_ENV', 'VERCEL_URL', 'CI']
 // Chaves que só existem para teste. Não entram no exemplo porque defini-las em
 // produção mudaria o comportamento da rota.
 const TEST_ONLY = new Set(['SITE_TEST_APP_SHELL']);
+// Criado pelo próprio GitHub em cada execução; não há o que guardar no cofre.
+const ACTIONS_PROVIDED = new Set(['GITHUB_TOKEN']);
 
 const ENV_REFERENCE_PATTERN = /process\.env\.([A-Z][A-Z0-9_]*)/g;
+const WORKFLOW_SECRET_PATTERN = /\bsecrets\.([A-Z][A-Z0-9_]*)/g;
 
 export function extractEnvNames(source) {
   const names = new Set();
@@ -39,6 +46,36 @@ function listTypeScriptFiles(directory, readDir = readdirSync) {
     else if (entry.name.endsWith('.ts')) files.push(full);
   }
   return files;
+}
+
+function isDocumented(name, envExample) {
+  return new RegExp(`(?<![A-Z0-9_])${name}(?![A-Z0-9_])`).test(envExample);
+}
+
+function listWorkflowFiles(directory, readDir = readdirSync) {
+  return readDir(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.ya?ml$/.test(entry.name))
+    .map((entry) => path.join(directory, entry.name));
+}
+
+export function findUndocumentedWorkflowSecrets(
+  workflowsDir = WORKFLOWS_DIR,
+  envExampleFile = ENV_EXAMPLE_FILE,
+  readFile = readFileSync,
+  listFiles = listWorkflowFiles,
+) {
+  const envExample = readFile(envExampleFile, 'utf8');
+  const files = listFiles(workflowsDir);
+  if (files.length === 0) {
+    throw new Error(`Nenhum workflow .yml encontrado em ${workflowsDir} — nada foi verificado.`);
+  }
+  const referenced = new Set();
+  for (const file of files) {
+    for (const match of readFile(file, 'utf8').matchAll(WORKFLOW_SECRET_PATTERN)) referenced.add(match[1]);
+  }
+  return [...referenced]
+    .filter((name) => !ACTIONS_PROVIDED.has(name) && !isDocumented(name, envExample))
+    .sort();
 }
 
 export function findUndocumentedEnvVars(
@@ -68,14 +105,16 @@ export function findUndocumentedEnvVars(
   // bloquear.
   return [...referenced]
     .filter((name) => !PLATFORM_PROVIDED.has(name) && !TEST_ONLY.has(name))
-    .filter((name) => !new RegExp(`(?<![A-Z0-9_])${name}(?![A-Z0-9_])`).test(envExample))
+    .filter((name) => !isDocumented(name, envExample))
     .sort();
 }
 
 function runCli() {
   let undocumented;
+  let undocumentedSecrets;
   try {
     undocumented = findUndocumentedEnvVars();
+    undocumentedSecrets = findUndocumentedWorkflowSecrets();
   } catch (error) {
     console.error(`.env.example não verificado: ${error instanceof Error ? error.message : String(error)}`);
     process.exit(1);
@@ -87,7 +126,13 @@ function runCli() {
     console.error('Se for injetada pela plataforma ou exclusiva de teste, acrescente-a à lista certa em scripts/validate-env-example.mjs, com o motivo.');
     process.exit(1);
   }
-  console.log('.env.example cita todas as variáveis de ambiente lidas por api/.');
+  if (undocumentedSecrets.length > 0) {
+    console.error('Segredos usados em .github/workflows/ e ausentes de .env.example:');
+    for (const name of undocumentedSecrets) console.error(`  - ${name}`);
+    console.error('\nCite cada um na seção de segredos do GitHub Actions do .env.example, sem valor real.');
+    process.exit(1);
+  }
+  console.log('.env.example cita todas as variáveis de ambiente lidas por api/ e todos os segredos dos workflows.');
 }
 
 function isMainModule() {

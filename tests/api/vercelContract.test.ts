@@ -77,3 +77,41 @@ describe('contrato de headers da Vercel (FE 089)', () => {
     expect(invalidos).toEqual([]);
   });
 });
+
+/**
+ * E-182: scripts/verify-vercel-artifact.mjs só roda no release, depois do merge.
+ * A parte do contrato que não depende do artefato de build fica aqui, no gate da
+ * PR: renomear uma função sem atualizar vercel.json reprova a PR, não o release.
+ */
+describe('contrato estático de funções da Vercel (E-182)', () => {
+  const full = config as VercelConfig & {
+    functions?: Record<string, { maxDuration?: number }>;
+    rewrites?: Array<{ source: string; destination: string }>;
+  };
+  const functions = full.functions ?? {};
+  // Rewrites e crons citam a função sem extensão: /api/site-page?page=x → api/site-page.ts.
+  const citedFunctions = [...new Set([
+    ...(full.rewrites ?? []).map((rewrite) => rewrite.destination),
+    ...(full.crons ?? []).map((cron) => cron.path),
+  ]
+    .filter((target) => target.startsWith('/api/'))
+    .map((target) => `${(target.split('?')[0] ?? target).replace(/^\//, '')}.ts`))];
+
+  it('cada caminho em functions corresponde a um arquivo existente em api/', () => {
+    const ausentes = Object.keys(functions).filter((source) => !existsSync(join(repoRoot, source)));
+    expect(ausentes).toEqual([]);
+  });
+
+  it('cada função declarada tem maxDuration numérico positivo', () => {
+    const semDuracao = Object.entries(functions)
+      .filter(([, entry]) => !(typeof entry.maxDuration === 'number' && entry.maxDuration > 0))
+      .map(([source]) => source);
+    expect(semDuracao).toEqual([]);
+  });
+
+  it('cada função citada por rewrite ou cron existe e tem maxDuration declarado', () => {
+    expect(citedFunctions.length).toBeGreaterThan(0);
+    expect(citedFunctions.filter((source) => !existsSync(join(repoRoot, source)))).toEqual([]);
+    expect(citedFunctions.filter((source) => typeof functions[source]?.maxDuration !== 'number')).toEqual([]);
+  });
+});
