@@ -144,7 +144,7 @@ export function BriefingAssetUploader({ value, onChange, contactEmail, onBusyCha
       {emailMismatch && <div className="briefing-assets__warning" role="alert">Use no formulário o mesmo e-mail da conta ({accountEmail}) para vincular estes arquivos com segurança.</div>}
       <div className="briefing-assets__toolbar">
         <label><span>Tipo do arquivo</span><select value={kind} onChange={(event) => setKind(event.target.value as BriefingAssetKind)}><option value="logo">Logo da marca</option><option value="reference">Referência visual</option></select></label>
-        <input ref={inputRef} aria-label="Enviar logo ou referência" className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => void upload(event)} />
+        <input ref={inputRef} aria-label="Enviar logo ou referência" className="sr-only" tabIndex={-1} aria-hidden="true" type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => void upload(event)} />
         <button type="button" className="button button--outline" onClick={() => inputRef.current?.click()} disabled={loading || assets.length >= MAX_BRIEFING_ASSETS || emailMismatch}>{loading ? <LoaderCircle className="is-spinning" /> : <Upload />} {loading ? 'Processando…' : 'Escolher arquivo'}</button>
       </div>
       {progress && <div className="briefing-assets__progress" role="status" aria-live="polite">

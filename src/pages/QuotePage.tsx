@@ -673,7 +673,7 @@ export default function QuotePage() {
                 <strong>Esta seleção já tem uma direção.</strong>
                 <p>Você pode complementar no briefing; essas referências acompanham a análise do nosso time de especialistas. Se a direção mudou, ajuste o contexto antes de enviar.</p>
                 {campaignContextOpen && (
-                  <div className="quote-campaign-context__editor" style={{ display: 'grid', gap: 14, marginTop: 12 }} aria-label="Editor do contexto da campanha">
+                  <div className="quote-campaign-context__editor" style={{ display: 'grid', gap: 14, marginTop: 12 }} role="group" aria-label="Editor do contexto da campanha">
                     {([{ key: 'moment', id: 'campaignMoment', label: 'Momento', empty: 'Sem momento definido', options: CAMPAIGN_MOMENTS }, { key: 'audience', id: 'campaignAudience', label: 'Público', empty: 'Sem público definido', options: CAMPAIGN_AUDIENCES }, { key: 'scale', id: 'campaignScale', label: 'Escala', empty: 'Sem escala definida', options: CAMPAIGN_SCALES }, { key: 'mood', id: 'campaignMood', label: 'Clima', empty: 'Sem clima definido', options: CAMPAIGN_MOODS }] as const).map((field) => (
                       <div className="form-field form-field--wide" key={field.id}><label htmlFor={field.id}>{field.label}</label><select id={field.id} value={activeCampaign?.[field.key] ?? ''} onChange={(event) => updateActiveCampaign(field.key, event.target.value as CampaignBrief[typeof field.key])}><option value="">{field.empty}</option>{field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div>
                     ))}
