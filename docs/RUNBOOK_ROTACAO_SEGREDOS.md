@@ -47,9 +47,17 @@ desligado, "faça redeploy" aqui significa disparar o `release.yml` na `main`
    a rotação como parte do próprio cutover da Etapa 25.
 7. **`COMMERCIAL_TEAM_WEBHOOK_URL` / `COMMERCIAL_TEAM_WEBHOOK_TOKEN`** (alerta de
    orçamento novo, `api/commercial-alerts.ts`) — gere o endpoint/token novo no destino
-   do time comercial, configure na Vercel, faça redeploy, confirme o próximo alerta
-   (cron de 5 min) sem `commercial_alerts_cron_failed` e **então** revogue o antigo no
-   destino.
+   do time comercial, configure na Vercel e faça redeploy. Valide com uma **entrega
+   confirmada**: envie um orçamento de teste pelo site e confira nos logs da Vercel
+   `commercial_alert_completed` com `outcome: 'sent'` (envio na hora) ou
+   `commercial_alerts_cron_completed` com `delivered` maior que zero (cron de 5 min), ou o
+   job `sent` na fila. Ausência de `commercial_alerts_cron_failed` **não** valida nada:
+   esse log só sai quando o claim/RPC falha. Se o destino recusar o valor novo (401/403,
+   URL inválida ou não HTTPS), o job fica `failed` (`commercial_webhook_401`, por
+   exemplo) ou só registra `commercial_alert_webhook_*`, e o cron ainda termina com
+   `commercial_alerts_cron_completed` e responde 200 — nesse caso corrija o valor, sem
+   revogar o antigo. Sem orçamento novo o cron reivindica 0 jobs e não testa nada. Só
+   **depois** da entrega confirmada revogue o antigo no destino.
 8. **`SITE_SUPABASE_DB_URL`** (secret do GitHub Actions, não da Vercel) — string de
    conexão Postgres do projeto isolado `xlzmclcjdncjfdrjxclt`, usada pelo `release.yml`
    para aplicar migrations e pelo job `banco` do `contexto.yml`. Trocar a senha do banco
@@ -59,6 +67,23 @@ desligado, "faça redeploy" aqui significa disparar o `release.yml` na `main`
    `contexto.yml` (`workflow_dispatch`) — o job `banco` precisa terminar sem o aviso
    "snapshot pulado". Merge feito com o secret desatualizado faz o release falhar antes
    do deploy, sem afetar a produção.
+9. **`VERCEL_TOKEN`** (secret do GitHub Actions) — token do time que controla o projeto
+   da Vercel; o `release.yml` o usa para capturar o deployment ativo, criar o candidato,
+   promover, conferir os aliases e fazer o rollback (o `production-drift.yml` também o
+   lê, mas com `continue-on-error`, então não serve de validação). Gere um token novo
+   em Vercel → Account Settings → Tokens, com escopo no mesmo time, atualize o secret e
+   valide disparando o `release.yml` na `main` (`workflow_dispatch`): o run precisa
+   terminar verde, smoke incluído. Só então apague o token antigo na Vercel. Token
+   inválido faz o release falhar em "Capture the currently active deployment for
+   rollback", antes de qualquer deploy — a produção continua servindo a versão atual.
+10. **`SUPABASE_ACCESS_TOKEN`** (secret do GitHub Actions) — PAT da conta do Supabase,
+    usado pelo `release.yml` no passo "Wait for the isolated Supabase migration ledger"
+    e pelo `inventario-estado-semanal.yml`. Gere um token novo em Supabase → Account →
+    Access Tokens, atualize o secret e valide disparando o `release.yml` na `main`
+    (`workflow_dispatch`): o passo do ledger precisa passar e o run terminar verde. Só
+    então revogue o token antigo. Token inválido faz o release falhar nesse passo,
+    antes do deploy, sem afetar a produção. Rotacionando `VERCEL_TOKEN` junto, um único
+    run verde do `release.yml` valida os dois.
 
 ## O que este runbook não cobre
 

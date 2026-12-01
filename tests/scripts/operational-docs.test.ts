@@ -85,6 +85,30 @@ describe('runbooks coerentes com o código', () => {
     expect(rotacao).toContain('**`COMMERCIAL_TEAM_WEBHOOK_URL` / `COMMERCIAL_TEAM_WEBHOOK_TOKEN`**');
   });
 
+  it('RUNBOOK_ROTACAO_SEGREDOS: webhook comercial só é validado por entrega confirmada, não pela ausência de cron_failed', () => {
+    const rotacao = read('docs/RUNBOOK_ROTACAO_SEGREDOS.md').replace(/\s+/g, ' ');
+    // Recusa do destino (401/403, URL inválida) vira job failed/pending e o cron ainda
+    // registra commercial_alerts_cron_completed; cron_failed só sai do catch de claim/RPC.
+    expect(read('api/_lib/commercialTeamAlerts.ts')).toContain("console.info('commercial_alert_completed'");
+    expect(read('api/commercial-alerts.ts')).toMatch(/console\.info\('commercial_alerts_cron_completed', \{[^}]*delivered,/);
+    const item = rotacao.slice(
+      rotacao.indexOf('**`COMMERCIAL_TEAM_WEBHOOK_URL` / `COMMERCIAL_TEAM_WEBHOOK_TOKEN`**'),
+      rotacao.indexOf('**`SITE_SUPABASE_DB_URL`**'),
+    );
+    expect(item).not.toMatch(/sem `commercial_alerts_cron_failed`/);
+    expect(item).toContain('`commercial_alert_completed` com `outcome: \'sent\'`');
+    expect(item).toContain('`delivered` maior que zero');
+    expect(item).toContain('`commercial_webhook_401`');
+  });
+
+  it('RUNBOOK_ROTACAO_SEGREDOS: tem procedimento para todo secret que o release.yml usa', () => {
+    const rotacao = read('docs/RUNBOOK_ROTACAO_SEGREDOS.md');
+    const secrets = [...new Set([...read('.github/workflows/release.yml').matchAll(/secrets\.([A-Z_]+)/g)].map((m) => m[1]))]
+      .filter((name) => name !== 'GITHUB_TOKEN');
+    expect(secrets).toEqual(expect.arrayContaining(['SITE_SUPABASE_DB_URL', 'SUPABASE_ACCESS_TOKEN', 'VERCEL_TOKEN']));
+    for (const name of secrets) expect(rotacao, name).toContain(`**\`${name}\`**`);
+  });
+
   it('RUNBOOK_VERIFICACAO_DB e RUNBOOK_RESTORE_SITE: mesmas tabelas do DATABASE_DICTIONARY.md', () => {
     const tables = [...read('docs/DATABASE_DICTIONARY.md').matchAll(/^### `site_private\.([a-z_]+)`/gm)].map((m) => m[1]);
     expect(tables.length).toBeGreaterThan(17);
