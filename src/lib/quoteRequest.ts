@@ -3,6 +3,7 @@ import { createClientRequestId, postJson } from './http';
 import { normalizeQuoteItemsForTransmission } from './quoteItems';
 import { normalizeQuoteBriefing, quoteBriefingSummary } from './quoteBriefing';
 import { campaignBriefLabels } from './campaignBrief';
+import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
 import type { ConfirmationDeliveryStatus } from './quoteConfirmation';
 
 const DEFAULT_CONTACT_EMAIL = 'adm01@promobrindes.com.br';
@@ -37,7 +38,7 @@ export function buildQuotePayload(
     items: normalizeQuoteItemsForTransmission(items),
     ...(campaign ? { campaign } : {}),
     ...(normalizedBriefing ? { briefing: normalizedBriefing } : {}),
-    consent: { accepted: contact.privacyAccepted, noticeVersion: '2026-09-08', acceptedAt: submittedAt },
+    consent: { accepted: contact.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION, acceptedAt: submittedAt },
     source: 'site-promo-brindes',
     submittedAt,
     pageUrl: sanitizeLeadPageUrl(pageUrl),
