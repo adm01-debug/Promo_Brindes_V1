@@ -159,7 +159,7 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
  */
 type MatrixCase = [endpoint: string, label: string, body: unknown, status: number, error: string | null];
 
-const selection = (extra: Record<string, unknown> = {}) => ({ action: 'create', items: [{ ...SELECTION_ITEM }], ...extra });
+const creating = (extra: Record<string, unknown> = {}) => ({ action: 'create', items: [{ ...SELECTION_ITEM }], ...extra });
 const reading = (extra: Record<string, unknown> = {}) => ({ action: 'read', token: SELECTION_TOKEN, ...extra });
 const revoking = (extra: Record<string, unknown> = {}) => ({ action: 'revoke', token: SELECTION_TOKEN, managementToken: MANAGEMENT_TOKEN, ...extra });
 const withoutKey = (body: Record<string, unknown>, key: string) => {
@@ -169,26 +169,26 @@ const withoutKey = (body: Record<string, unknown>, key: string) => {
 };
 
 const OTHER_ENDPOINT_CASES: MatrixCase[] = [
-  ['shared-selections', 'action ausente', withoutKey(selection(), 'action'), 422, 'invalid_shared_selection_action'],
-  ['shared-selections', 'action número', selection({ action: 1 }), 422, 'invalid_shared_selection_action'],
-  ['shared-selections', 'action vazia', selection({ action: '' }), 422, 'invalid_shared_selection_action'],
-  ['shared-selections', 'action desconhecida', selection({ action: 'delete' }), 422, 'invalid_shared_selection_action'],
-  ['shared-selections', 'items ausente', withoutKey(selection(), 'items'), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'items objeto', selection({ items: { ...SELECTION_ITEM } }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'items vazio', selection({ items: [] }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'items acima de 50', selection({ items: Array.from({ length: 51 }, () => ({ ...SELECTION_ITEM })) }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'item nulo', selection({ items: [null] }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'item sem id', selection({ items: [{ q: 1 }] }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'item com q texto', selection({ items: [{ ...SELECTION_ITEM, q: '100' }] }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'item com q acima do teto', selection({ items: [{ ...SELECTION_ITEM, q: 1_000_000 }] }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'item com cor só de espaços', selection({ items: [{ id: SELECTION_ITEM.id, q: 1, c: '   ' }] }), 422, 'invalid_shared_selection'],
-  ['shared-selections', 'item repetido', selection({ items: [{ ...SELECTION_ITEM }, { ...SELECTION_ITEM }] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'action ausente', withoutKey(creating(), 'action'), 422, 'invalid_shared_selection_action'],
+  ['shared-selections', 'action número', creating({ action: 1 }), 422, 'invalid_shared_selection_action'],
+  ['shared-selections', 'action vazia', creating({ action: '' }), 422, 'invalid_shared_selection_action'],
+  ['shared-selections', 'action desconhecida', creating({ action: 'delete' }), 422, 'invalid_shared_selection_action'],
+  ['shared-selections', 'items ausente', withoutKey(creating(), 'items'), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'items objeto', creating({ items: { ...SELECTION_ITEM } }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'items vazio', creating({ items: [] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'items acima de 50', creating({ items: Array.from({ length: 51 }, () => ({ ...SELECTION_ITEM })) }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'item nulo', creating({ items: [null] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'item sem id', creating({ items: [{ q: 1 }] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'item com q texto', creating({ items: [{ ...SELECTION_ITEM, q: '100' }] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'item com q acima do teto', creating({ items: [{ ...SELECTION_ITEM, q: 1_000_000 }] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'item com cor só de espaços', creating({ items: [{ id: SELECTION_ITEM.id, q: 1, c: '   ' }] }), 422, 'invalid_shared_selection'],
+  ['shared-selections', 'item repetido', creating({ items: [{ ...SELECTION_ITEM }, { ...SELECTION_ITEM }] }), 422, 'invalid_shared_selection'],
   ['shared-selections', 'token ausente na leitura', withoutKey(reading(), 'token'), 400, 'invalid_shared_selection'],
   ['shared-selections', 'token número na leitura', reading({ token: 42 }), 400, 'invalid_shared_selection'],
   ['shared-selections', 'managementToken ausente', withoutKey(revoking(), 'managementToken'), 400, 'invalid_shared_selection_management_token'],
   ['shared-selections', 'managementToken vazio', revoking({ managementToken: '' }), 400, 'invalid_shared_selection_management_token'],
-  ['shared-selections', 'campo extra no topo é ignorado', selection({ contact: 'privado@example.test' }), 201, null],
-  ['shared-selections', 'campo extra no item é descartado', selection({ items: [{ ...SELECTION_ITEM, contact: 'privado@example.test' }] }), 201, null],
+  ['shared-selections', 'campo extra no topo é ignorado', creating({ contact: 'privado@example.test' }), 201, null],
+  ['shared-selections', 'campo extra no item é descartado', creating({ items: [{ ...SELECTION_ITEM, contact: 'privado@example.test' }] }), 201, null],
   ['briefing-assets', 'assetId ausente', {}, 422, 'invalid_briefing_asset'],
   ['briefing-assets', 'assetId número', { assetId: 42 }, 422, 'invalid_briefing_asset'],
   ['briefing-assets', 'assetId vazio', { assetId: '' }, 422, 'invalid_briefing_asset'],
