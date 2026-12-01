@@ -28,6 +28,9 @@ type ShareState = 'idle' | 'copied' | 'shared' | 'error';
 
 const kindLabels: Record<OccasionKind, string> = { relacionamento: 'Relacionamento', cultura: 'Pessoas & cultura', impacto: 'Causas & impacto', sazonal: 'Sazonal' };
 const audienceLabels: Record<OccasionAudience, string> = { clientes: 'Clientes & parceiros', colaboradores: 'Colaboradores', eventos: 'Eventos & comunidades', comunidade: 'Causas & impacto' };
+// E-100: a grade esconde o cabeçalho abreviado dos dias da semana do leitor de tela;
+// o dia da semana, o dia do mês e o tipo (que na tela é só cor) vão no nome do evento.
+const weekdayNames = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 function occasionAudienceQuery(audiences: string[]): string {
   const context = occasionAudienceContext(audiences);
@@ -97,7 +100,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
           return (
             <div className={`dates-calendar__day ${dateKey === todayKey ? 'is-today' : ''} ${events.length ? 'has-events' : ''}`} key={dateKey}>
               <span className="dates-calendar__number">{day}</span>
-              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
+              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} aria-label={`${occasion.name}, ${weekdayNames[index % 7]}, dia ${day}, ${kindLabels[occasion.kind]}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
             </div>
           );
         })}
