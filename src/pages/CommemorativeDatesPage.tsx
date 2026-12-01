@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { useCustomerAuth } from '../context/customerAuth';
 import { trackFunnelEvent } from '../lib/analytics';
 import { occasionAudienceContext, occasionCatalogUrl } from '../lib/campaignBrief';
@@ -87,7 +88,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
   });
 
   return (
-    <div className="dates-calendar" aria-label={`${monthNames[month]} de ${year}`}>
+    <div className="dates-calendar" role="group" aria-label={`${monthNames[month]} de ${year}`}>
       <div className="dates-calendar__weekdays" aria-hidden="true">{['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => <span key={day}>{day}</span>)}</div>
       <div className="dates-calendar__days">
         {Array.from({ length: weeks }, (_, index) => {
@@ -287,9 +288,10 @@ export default function CommemorativeDatesPage() {
   return (
     <>
       <Seo
-        title={selected ? `${selected.name} ${year}` : 'Datas comemorativas para campanhas'}
-        description={selected?.description || 'Planeje campanhas de brindes por data, público e objetivo. Explore ideias, salve ocasiões e comece seu briefing com antecedência.'}
-        path={selected ? `/datas-comemorativas?ano=${year}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
+        title={selected ? `${selected.name} ${year}` : publicPageMeta.datas.title}
+        description={selected?.description || publicPageMeta.datas.description}
+        // E-138: o canonical da data consolida no ano corrente, o único publicado no sitemap.
+        path={selected ? `/datas-comemorativas?ano=${currentYear}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
         image={selected ? occasionSocialImage(selected.id) : undefined}
         jsonLd={jsonLd}
       />
@@ -330,7 +332,7 @@ export default function CommemorativeDatesPage() {
 
           <div className="dates-audiences" role="group" aria-label="Filtrar por público">{occasionAudienceOptions.map((option) => { const active = option.id === (audience || 'todos'); return <button key={option.id} type="button" aria-pressed={active} className={active ? 'is-active' : ''} onClick={() => { updateParams({ publico: option.id === 'todos' ? null : option.id }); trackFunnelEvent('occasion_filtered', { has_query: Boolean(query), audience: option.id, month: month === null ? 0 : month + 1, result_count: filterOccasions(allOccasions, { month, audience: option.id === 'todos' ? null : option.id, query }).length }); }}>{option.label}</button>; })}</div>
 
-          <div className="dates-months" aria-label="Meses do ano"><button type="button" aria-pressed={month === null} className={month === null ? 'is-active' : ''} onClick={() => updateParams({ mes: null, visualizacao: view === 'calendar' ? null : params.get('visualizacao') })}><span>ANO</span><strong>{allOccasions.length}</strong></button>{monthNames.map((name, index) => <button type="button" key={name} aria-pressed={month === index} className={month === index ? 'is-active' : ''} onClick={() => updateParams({ mes: index + 1 })}><span>{name.slice(0, 3)}</span><strong>{monthCounts[index]}</strong></button>)}</div>
+          <div className="dates-months" role="group" aria-label="Meses do ano"><button type="button" aria-pressed={month === null} className={month === null ? 'is-active' : ''} onClick={() => updateParams({ mes: null, visualizacao: view === 'calendar' ? null : params.get('visualizacao') })}><span>ANO</span><strong>{allOccasions.length}</strong></button>{monthNames.map((name, index) => <button type="button" key={name} aria-pressed={month === index} className={month === index ? 'is-active' : ''} onClick={() => updateParams({ mes: index + 1 })}><span>{name.slice(0, 3)}</span><strong>{monthCounts[index]}</strong></button>)}</div>
 
           <div className="dates-results-meta" aria-live="polite"><p><strong>{results.length}</strong> {results.length === 1 ? 'oportunidade encontrada' : 'oportunidades encontradas'}{month !== null ? ` em ${monthNames[month]}` : ` em ${year}`}</p>{(query || audience || month !== null) && <button type="button" onClick={() => { setSearch(''); setParams({ ano: String(year) }, { replace: true }); }}>Limpar filtros</button>}</div>
 

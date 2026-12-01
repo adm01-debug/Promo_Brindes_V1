@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 300,
+          "line": 307,
           "snippet": "transforma tudo em uma proposta real"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 299,
+          "line": 306,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -42,7 +42,7 @@
         },
         {
           "file": "src/pages/AboutPage.tsx",
-          "line": 20,
+          "line": 21,
           "snippet": "Este site não é uma loja virtual"
         }
       ],
@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 172,
+          "line": 167,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -90,7 +90,7 @@
         },
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 39,
+          "line": 40,
           "snippet": "Explore sem login"
         }
       ],
@@ -109,17 +109,17 @@
       "where": [
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 37,
+          "line": 38,
           "snippet": "curadoria humana"
         },
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 17,
+          "line": 18,
           "snippet": "time de especialistas"
         },
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 172,
+          "line": 167,
           "snippet": "Nosso time de especialistas confirma"
         }
       ],
@@ -138,7 +138,7 @@
       "where": [
         {
           "file": "src/pages/IdeaLandingPage.tsx",
-          "line": 42,
+          "line": 47,
           "snippet": "Estas referências não representam preço, estoque ou prazo"
         }
       ],
@@ -238,7 +238,7 @@
       "where": [
         {
           "file": "src/pages/QuotePage.tsx",
-          "line": 538,
+          "line": 562,
           "snippet": "recomendação sob medida"
         },
         {

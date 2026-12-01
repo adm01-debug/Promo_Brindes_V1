@@ -381,6 +381,7 @@ function BackofficeDetail({
   busy,
   notice,
   formError,
+  actionError = '',
   onBack,
   onStatus,
   onReply,
@@ -393,6 +394,8 @@ function BackofficeDetail({
   busy: boolean;
   notice: string;
   formError: string;
+  /** E-072: falha de uma ação (estágio, resposta) aparece como aviso, sem esconder o pedido. */
+  actionError?: string;
   onBack: () => void;
   onStatus: (value: SiteQuoteStatus) => void;
   onReply: (adjustmentId: string, response: string) => void;
@@ -453,6 +456,7 @@ function BackofficeDetail({
       </div>
 
       {notice ? <p className="customer-data-note" role="status">{notice}</p> : null}
+      {actionError ? <p className="customer-data-error" role="alert">{actionError}</p> : null}
 
       <section className="customer-detail-section" aria-labelledby="backoffice-status">
         <h2 id="backoffice-status">Estágio do atendimento</h2>
@@ -638,6 +642,7 @@ function BackofficeContent() {
   // um caminho recusado nao pode derrubar o pedido da tela e obrigar o operador
   // a redigitar titulo, caminho e validade.
   const [formError, setFormError] = useState('');
+  const [actionError, setActionError] = useState('');
   const [retryKey, setRetryKey] = useState(0);
   const [report, setReport] = useState<SiteNotificationDeliveryReport | null>(null);
   const [loadingReport, setLoadingReport] = useState(true);
@@ -664,7 +669,16 @@ function BackofficeContent() {
     setLoadingList(true);
     setListError('');
     listSiteQuoteRequests({ status, search, limit: PAGE_SIZE, offset })
-      .then((result) => { if (active) setPage(result); })
+      .then((result) => {
+        if (!active) return;
+        // E-084: endereço com página além do total volta para a última página válida.
+        if (offset > 0 && offset >= result.total) {
+          const lastOffset = result.total > 0 ? Math.floor((result.total - 1) / PAGE_SIZE) * PAGE_SIZE : 0;
+          patchParams({ pagina: lastOffset > 0 ? String(lastOffset) : null });
+          return;
+        }
+        setPage(result);
+      })
       .catch((cause) => {
         if (!active) return;
         if (isSiteOperatorError(cause)) setOperatorError(true);
@@ -672,11 +686,11 @@ function BackofficeContent() {
       })
       .finally(() => { if (active) setLoadingList(false); });
     return () => { active = false; };
-  }, [requestId, status, search, offset, retryKey]);
+  }, [requestId, status, search, offset, retryKey, patchParams]);
 
   // O rascunho de publicacao pertence a um orcamento especifico: trocar de pedido
   // nao pode herdar a recusa do anterior no formulario novo.
-  useEffect(() => { setFormError(''); }, [requestId]);
+  useEffect(() => { setFormError(''); setActionError(''); }, [requestId]);
 
   useEffect(() => {
     if (!requestId) { setDetail(null); setDetailError(''); return; }
@@ -753,13 +767,14 @@ function BackofficeContent() {
     if (!requestId) return;
     setBusy(true);
     setNotice('');
+    setActionError('');
     try {
       await updateSiteQuoteStatus(requestId, value);
       setNotice(`Estágio alterado para ${SITE_QUOTE_STATUS_LABELS[value]}.`);
       setRetryKey((key) => key + 1);
     } catch (cause) {
       if (isSiteOperatorError(cause)) setOperatorError(true);
-      else setDetailError(siteOperatorErrorMessage(cause));
+      else setActionError(siteOperatorErrorMessage(cause));
       // Conflito de concorrência: recarrega o estado real em vez de deixar a aba
       // mostrando um estagio que nao existe mais no banco.
       if (isSiteQuoteConflict(cause)) setRetryKey((key) => key + 1);
@@ -772,13 +787,14 @@ function BackofficeContent() {
     if (!requestId) return;
     setBusy(true);
     setNotice('');
+    setActionError('');
     try {
       await replySiteQuoteAdjustment(adjustmentId, response);
       setNotice('Resposta registrada no ajuste.');
       setRetryKey((key) => key + 1);
     } catch (cause) {
       if (isSiteOperatorError(cause)) setOperatorError(true);
-      else setDetailError(siteOperatorErrorMessage(cause));
+      else setActionError(siteOperatorErrorMessage(cause));
     } finally {
       setBusy(false);
     }
@@ -789,6 +805,7 @@ function BackofficeContent() {
     setBusy(true);
     setNotice('');
     setFormError('');
+    setActionError('');
     try {
       const publication = await publishSiteQuoteProposal({ requestId, ...input });
       setNotice(`Proposta v${publication.version} publicada. O pedido passou para ${SITE_QUOTE_STATUS_LABELS[publication.status].toLowerCase()}.`);
@@ -796,7 +813,7 @@ function BackofficeContent() {
     } catch (cause) {
       if (isSiteOperatorError(cause)) setOperatorError(true);
       else if (isSiteProposalRejected(cause)) setFormError(siteOperatorErrorMessage(cause));
-      else setDetailError(siteOperatorErrorMessage(cause));
+      else setActionError(siteOperatorErrorMessage(cause));
     } finally {
       setBusy(false);
     }
@@ -857,6 +874,7 @@ function BackofficeContent() {
           busy={busy}
           notice={notice}
           formError={formError}
+          actionError={actionError}
           onBack={() => patchParams({ pedido: null })}
           onStatus={(value) => { void handleStatus(value); }}
           onReply={(adjustmentId, response) => { void handleReply(adjustmentId, response); }}

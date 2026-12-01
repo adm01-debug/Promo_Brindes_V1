@@ -180,7 +180,8 @@ export function CampaignFinder() {
         </div>
 
         <div className="brief-finder__panel">
-          <div className="brief-finder__progress" aria-label={summaryVisible ? `Briefing concluído: ${selectedCount} de ${steps.length} escolhas` : `Etapa ${stepIndex + 1} de ${steps.length}`}>
+          <p className="sr-only" role="status" aria-live="polite">{summaryVisible ? `Briefing concluído com ${selectedCount === 1 ? '1 escolha' : `${selectedCount} escolhas`}.` : ''}</p>
+          <div className="brief-finder__progress" role="group" aria-label={summaryVisible ? `Briefing concluído: ${selectedCount} de ${steps.length} escolhas` : `Etapa ${stepIndex + 1} de ${steps.length}`}>
             {steps.map((item, index) => (
               <button
                 key={item.key}
@@ -196,7 +197,7 @@ export function CampaignFinder() {
           </div>
 
           {summaryVisible ? (
-            <div className="brief-finder__summary" aria-live="polite">
+            <div className="brief-finder__summary">
               <div className="bf-head">
                 <span>SEU BRIEFING</span>
                 <h3 ref={summaryHeadingRef} tabIndex={-1}>O que entendemos da sua campanha</h3>
@@ -222,7 +223,7 @@ export function CampaignFinder() {
             </div>
           ) : (
             <>
-              <div className="brief-finder__question" aria-live="polite">
+              <div className="brief-finder__question">
                 <span>{step.eyebrow}</span>
                 <h3 ref={questionHeadingRef} tabIndex={-1}>{step.title}</h3>
               </div>

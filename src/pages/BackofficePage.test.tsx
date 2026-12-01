@@ -1,9 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SiteQuoteDetail, SiteQuoteProposal, SiteQuoteStatus } from '../lib/commercialBackofficeContract';
 
 const mocks = vi.hoisted(() => ({
+  list: vi.fn(),
+  report: vi.fn(),
   fetchSiteQuoteDetail: vi.fn(),
   publishSiteQuoteProposal: vi.fn(),
   updateSiteQuoteStatus: vi.fn(),
@@ -13,12 +15,13 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../context/customerAuth', () => ({
   useCustomerAuth: () => ({ configured: true, loading: false, initializationFailed: false, user: { id: 'op1' } }),
 }));
+vi.mock('../components/CustomerRoute', () => ({ CustomerRoute: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
 vi.mock('../lib/commercialBackoffice', () => ({
   cancelNotificationBacklog: vi.fn(),
-  fetchSiteNotificationDeliveryReport: vi.fn(),
+  fetchSiteNotificationDeliveryReport: mocks.report,
   fetchSiteQuoteDetail: mocks.fetchSiteQuoteDetail,
-  listSiteQuoteRequests: vi.fn(),
+  listSiteQuoteRequests: mocks.list,
   publishSiteQuoteProposal: mocks.publishSiteQuoteProposal,
   replySiteQuoteAdjustment: mocks.replySiteQuoteAdjustment,
   reprocessSiteNotificationDeliveries: vi.fn(),
@@ -49,6 +52,8 @@ const renderPage = () => render(
 
 describe('formulário de publicação de proposta no back-office', () => {
   beforeEach(() => {
+    mocks.list.mockReset();
+    mocks.report.mockReset();
     mocks.fetchSiteQuoteDetail.mockReset();
     mocks.publishSiteQuoteProposal.mockReset();
     mocks.updateSiteQuoteStatus.mockReset();
@@ -93,5 +98,47 @@ describe('formulário de publicação de proposta no back-office', () => {
     await waitFor(() => expect(mocks.fetchSiteQuoteDetail).toHaveBeenCalledTimes(2));
     await waitFor(() => expect(screen.queryByLabelText('Resposta ao cliente')).toBeNull());
     expect(screen.getByLabelText('Caminho do PDF no bucket')).toHaveValue('0001/proposta-v2.pdf');
+  });
+});
+
+const REQUEST_ID = '11111111-1111-4111-8111-111111111111';
+const detail = {
+  operator: 'op', id: REQUEST_ID, protocol: 'PB-2026-0001', status: 'new', allowedStatuses: ['triaged'], createdAt: '2026-11-20T12:00:00.000Z',
+  submittedAt: '2026-11-20T12:00:00.000Z', contactName: 'Ana', company: 'Empresa Exemplo', email: 'ana@empresa.test', phone: '(11) 99999-9999',
+  city: null, desiredDeadline: null, notes: null, pageUrl: null, isClaimed: false, campaign: null, briefing: null,
+  items: [], events: [], proposals: [], adjustments: [], audit: [],
+};
+
+function Url() {
+  const location = useLocation();
+  return <output data-testid="url">{location.search}</output>;
+}
+
+function renderAt(search: string) {
+  return render(<MemoryRouter initialEntries={[`/admin/orcamentos${search}`]}><Routes><Route path="/admin/orcamentos" element={<><BackofficePage /><Url /></>} /></Routes></MemoryRouter>);
+}
+
+describe('back-office comercial', () => {
+  beforeEach(() => {
+    mocks.list.mockReset();
+    mocks.fetchSiteQuoteDetail.mockReset().mockResolvedValue(detail);
+    mocks.updateSiteQuoteStatus.mockReset();
+    mocks.report.mockReset().mockResolvedValue({ deliveries: [], summary: {} });
+  });
+
+  it('falha ao mudar o estágio vira aviso e o pedido continua na tela (E-072)', async () => {
+    mocks.updateSiteQuoteStatus.mockRejectedValue(new Error('site_quote_status_failed'));
+    renderAt(`?pedido=${REQUEST_ID}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Triada' }));
+    await waitFor(() => expect(mocks.updateSiteQuoteStatus).toHaveBeenCalledWith(REQUEST_ID, 'triaged'));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Empresa Exemplo' })).toBeInTheDocument();
+  });
+
+  it('página além do total volta para a última página válida (E-084)', async () => {
+    mocks.list.mockResolvedValue({ operator: 'op', total: 30, limit: 25, offset: 500, requests: [] });
+    renderAt('?pagina=500');
+    await waitFor(() => expect(screen.getByTestId('url')).toHaveTextContent('?pagina=25'));
+    mocks.list.mockResolvedValue({ operator: 'op', total: 0, limit: 25, offset: 25, requests: [] });
   });
 });
