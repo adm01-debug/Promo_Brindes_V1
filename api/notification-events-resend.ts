@@ -12,6 +12,7 @@
 
 import { verifySvixSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
+import { logServerError, logServerInfo } from './_lib/observability.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -84,7 +85,7 @@ export default {
     // email.clicked, email.delivery_delayed, ...) — não é erro, só não há
     // ação a tomar. Responder 200 evita reentregas desnecessárias.
     if (!eventType || !emailId) {
-      console.info('site_notification_event_ignored', { provider: 'resend', type: payload.type || null });
+      logServerInfo('site_notification_event_ignored', { provider: 'resend', type: payload.type || null });
       return json(200, { ok: true, applied: false });
     }
     let occurredAt = new Date().toISOString();
@@ -106,13 +107,13 @@ export default {
         p_bounce_reason: eventType === 'bounced' ? ((payload.data?.bounce?.type || '').slice(0, 200) || undefined) : undefined,
       }, controller.signal);
       const result = parseProviderEventApplyResponse(rawResult);
-      console.info('site_notification_event_applied', { provider: 'resend', eventType, applied: result.applied, reason: result.reason });
+      logServerInfo('site_notification_event_applied', { provider: 'resend', eventType, applied: result.applied, reason: result.reason });
       return json(200, { ok: true, applied: result.applied });
     } catch (error) {
       // Ao contrário do padrão best-effort da Etapa 29 (onde havia trabalho
       // já concluído a proteger), aqui persistir o evento É o trabalho — um
       // 500 propositalmente aciona a reentrega em backoff do Svix.
-      console.error('site_notification_event_failed', { provider: 'resend', eventType, error: error instanceof Error ? error.message : 'unknown' });
+      logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: error instanceof Error ? error.message : 'unknown' });
       return json(500, { error: 'apply_failed' });
     } finally {
       clearTimeout(timeout);

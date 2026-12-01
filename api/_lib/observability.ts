@@ -21,3 +21,8 @@ export function logServerError(event: string, details: Record<string, unknown>):
 export function logServerWarning(event: string, details: Record<string, unknown>): void {
   console.warn(event, details);
 }
+
+/** Registro informativo (E-174): mesma política dos demais — só identificadores e contagens. */
+export function logServerInfo(event: string, details: Record<string, unknown>): void {
+  console.info(event, details);
+}

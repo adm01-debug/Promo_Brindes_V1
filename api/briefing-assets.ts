@@ -1,14 +1,14 @@
 import { matchesDeclaredFileSignature, readSignaturePrefix } from './_lib/fileSignatures.js';
 import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { errorClass, logServerError } from './_lib/observability.js';
+import { UUID_PATTERN } from './_lib/identifiers.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 const MAX_BODY_BYTES = 4 * 1024;
 const MAX_ASSET_BYTES = 10 * 1024 * 1024;
 const BUCKET = 'customer-briefing-assets';
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 // Mantém pdf neste reconhecimento exclusivamente para poder limpar, de modo
 // server-side, uma reserva legada que tenha escapado de uma versão anterior.
 // A validação abaixo continua recusando PDF antes de qualquer leitura.

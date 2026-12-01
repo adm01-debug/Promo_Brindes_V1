@@ -1,4 +1,4 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Component, type ReactNode } from 'react';
 import { reportClientError } from '../lib/clientObservability';
 
 interface Props {
@@ -31,13 +31,12 @@ export class AppErrorBoundary extends Component<Props, State> {
     return { failed: true };
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo) {
+  componentDidCatch(error: Error) {
     const incidentId = this.state.incidentId || createIncidentId();
     if (!this.state.incidentId) this.setState({ incidentId });
-    // O stack completo pode conter texto de dados renderizados. No console e
-    // no coletor registramos apenas classe e rota; o detalhe fica no ambiente
-    // de desenvolvimento, onde o React já o apresenta ao desenvolvedor.
-    console.error('site_frontend_error', { incidentId, errorClass: error.name || 'Error', route: window.location.pathname, component: info.componentStack?.split('\n')[1]?.trim() || null });
+    // O stack completo pode conter texto de dados renderizados: o coletor
+    // recebe apenas classe e rota. Sem registro próprio no console (E-174): o
+    // React já registra o erro capturado, e o detalhe fica com ele.
     reportClientError(error);
   }
 

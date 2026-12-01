@@ -1,5 +1,7 @@
-import { getSiteDatabaseConfig } from './siteDatabase.js';
-import { errorClass, logServerError, logServerWarning } from './observability.js';
+import { requestSiteRpc } from './siteDatabase.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { errorClass, logServerError, logServerWarning, logServerInfo } from './observability.js';
+import { UUID_PATTERN } from './identifiers.js';
 
 /**
  * Alerta comercial (PF-01): quando um lead submete orçamento, o time vende
@@ -66,7 +68,6 @@ export function commercialAlertsEnabled(surface: 'sync' | 'cron' = 'sync'): bool
   return enabled;
 }
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export interface CommercialAlertJob {
   id: string;
@@ -148,16 +149,11 @@ export function parseCommercialAlertJob(value: unknown): CommercialAlertJob | nu
   };
 }
 
-async function rpc<T>(name: string, body: Record<string, unknown>, signal: AbortSignal): Promise<T> {
-  const config = getSiteDatabaseConfig();
-  const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
-    signal,
-  });
-  if (!response.ok) throw new Error(`commercial_alert_${name}_failed`);
-  return response.json() as Promise<T>;
+async function rpc<Name extends SiteRpcName, T = unknown>(name: Name, body: SiteRpcArgs<Name>, signal: AbortSignal): Promise<T> {
+  return requestSiteRpc(name, body, async (response) => {
+    if (!response.ok) throw new Error(`commercial_alert_${name}_failed`);
+    return response.json() as Promise<T>;
+  }, { signal });
 }
 
 function parseBooleanRpc(value: unknown, name: string): boolean {
@@ -171,7 +167,7 @@ function parseBooleanRpc(value: unknown, name: string): boolean {
  * reenviar. Evita duplicar o alerta quando a rede oscila. */
 async function recordProviderAcceptance(job: CommercialAlertJob, delivery: { provider: string; id: string }, signal: AbortSignal): Promise<void> {
   try {
-    const accepted = parseBooleanRpc(await rpc<unknown>('record_site_notification_provider_acceptance', {
+    const accepted = parseBooleanRpc(await rpc('record_site_notification_provider_acceptance', {
       p_delivery_id: job.id, p_lease_token: job.leaseToken, p_provider: delivery.provider, p_provider_message_id: delivery.id,
     }, signal), 'record_site_notification_provider_acceptance');
     if (!accepted) {
@@ -184,13 +180,15 @@ async function recordProviderAcceptance(job: CommercialAlertJob, delivery: { pro
 
 async function finalize(job: CommercialAlertJob, status: 'sent' | 'failed', signal: AbortSignal, delivery?: { provider: string; id: string }, errorCode?: string): Promise<boolean> {
   try {
-    const result = await rpc<unknown>('finalize_site_notification_delivery', {
+    const result = await rpc('finalize_site_notification_delivery', {
       p_delivery_id: job.id,
       p_lease_token: job.leaseToken,
       p_status: status,
-      p_provider: delivery?.provider || null,
-      p_provider_message_id: delivery?.id || null,
-      p_error_code: errorCode?.slice(0, 120) || null,
+      // Omitidos em vez de null, como em notifications.ts: os opcionais têm
+      // `default null` na função, então o efeito no banco é o mesmo (E-164).
+      p_provider: delivery?.provider || undefined,
+      p_provider_message_id: delivery?.id || undefined,
+      p_error_code: errorCode?.slice(0, 120) || undefined,
     }, signal);
     return parseBooleanRpc(result, 'finalize_site_notification_delivery');
   } catch {
@@ -410,7 +408,7 @@ export async function deliverCommercialTeamAlertNow(requestId: string, options: 
     externalSignal.addEventListener('abort', onExternalAbort, { once: true });
   }
   try {
-    const raw = await rpc<unknown>('claim_site_commercial_team_alert', { p_request_id: requestId }, controller.signal);
+    const raw = await rpc('claim_site_commercial_team_alert', { p_request_id: requestId }, controller.signal);
     if (!raw) return 'pending';
     const job = parseCommercialAlertJob(raw);
     if (!job) {
@@ -418,7 +416,7 @@ export async function deliverCommercialTeamAlertNow(requestId: string, options: 
       return 'pending';
     }
     const outcome = await deliverCommercialAlertJob(job, controller.signal);
-    console.info('commercial_alert_completed', { requestId, correlationId: options.correlationId || null, outcome });
+    logServerInfo('commercial_alert_completed', { requestId, correlationId: options.correlationId || null, outcome });
     return outcome;
   } catch (error) {
     logServerError('commercial_alert_failed', { requestId, correlationId: options.correlationId || null, errorClass: errorClass(error) });

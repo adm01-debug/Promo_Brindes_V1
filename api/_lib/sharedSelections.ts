@@ -1,13 +1,15 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto';
-import { getSiteDatabaseConfig, SiteDatabaseError, type RequestMetadata } from './siteDatabase.js';
+import { getSiteDatabaseConfig, requestSiteRpc, SiteDatabaseError, type RequestMetadata } from './siteDatabase.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { UUID_PATTERN } from './identifiers.js';
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const VARIANT_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$/;
 const UNSAFE_DISPLAY_CODE_POINTS = new Set([0x200b, 0x200e, 0x200f, 0x2060, 0xfeff]);
 export const TIMEOUT_MS = 10_000;
 const MAX_SHARED_SELECTION_ITEMS = 50;
 
-export interface SharedSelectionReference {
+// Alias (não interface) para caber em `Json` no contrato tipado da RPC (E-164).
+export type SharedSelectionReference = {
   id: string;
   q: number;
   v?: string;
@@ -17,7 +19,7 @@ export interface SharedSelectionReference {
   kn?: string;
   kq?: number;
   ku?: number;
-}
+};
 
 function hash(value: string) {
   return createHash('sha256').update(value).digest('hex');
@@ -85,30 +87,22 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
   return references;
 }
 
-async function rpc<T>(name: string, payload: Record<string, unknown>): Promise<T> {
+async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs<Name>, signal?: AbortSignal): Promise<T> {
   const config = getSiteDatabaseConfig();
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
-      method: 'POST',
-      headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    const result = await response.json().catch(() => null) as T | { message?: string } | null;
-    if (!response.ok) {
-      if ((result as { message?: string } | null)?.message?.includes('shared_selection_rate_limit_exceeded')) {
-        throw new SiteDatabaseError('Muitas tentativas em pouco tempo. Aguarde alguns minutos.', 'shared_selection_rate_limited', 429);
+    return await requestSiteRpc(name, payload, async (response) => {
+      const result = await response.json().catch(() => null) as T | { message?: string } | null;
+      if (!response.ok) {
+        if ((result as { message?: string } | null)?.message?.includes('shared_selection_rate_limit_exceeded')) {
+          throw new SiteDatabaseError('Muitas tentativas em pouco tempo. Aguarde alguns minutos.', 'shared_selection_rate_limited', 429);
+        }
+        throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
       }
-      throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
-    }
-    return result as T;
+      return result as T;
+    }, { config, signal, timeoutMs: TIMEOUT_MS });
   } catch (error) {
     if (error instanceof SiteDatabaseError) throw error;
     throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
-  } finally {
-    clearTimeout(timeout);
   }
 }
 
@@ -116,7 +110,7 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
   const references = normalizeSharedSelectionReferences(items);
   const managementToken = randomUUID();
   const config = getSiteDatabaseConfig();
-  const result = await rpc<{ token?: string; expiresAt?: string }>('create_site_shared_selection', {
+  const result = await rpc<'create_site_shared_selection', { token?: string; expiresAt?: string }>('create_site_shared_selection', {
     p_items: references,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(metadata.ip, config.requestHashSalt),
@@ -130,7 +124,7 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
 export async function readSharedSelection(token: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const config = getSiteDatabaseConfig();
-  const result = await rpc<{ items?: unknown; expiresAt?: string } | null>('get_site_shared_selection', {
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string } | null>('get_site_shared_selection', {
     p_token: token,
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
@@ -145,7 +139,7 @@ export async function revokeSharedSelection(token: string, managementToken: stri
     throw new SiteDatabaseError('Não foi possível confirmar a propriedade deste link.', 'invalid_shared_selection_management_token', 400);
   }
   const config = getSiteDatabaseConfig();
-  const result = await rpc<{ revoked?: boolean }>('revoke_site_shared_selection', {
+  const result = await rpc<'revoke_site_shared_selection', { revoked?: boolean }>('revoke_site_shared_selection', {
     p_token: token,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(`${metadata.ip}:revoke`, config.requestHashSalt),

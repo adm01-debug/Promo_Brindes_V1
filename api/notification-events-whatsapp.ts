@@ -8,6 +8,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { verifyMetaSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
+import { logServerError, logServerInfo } from './_lib/observability.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -115,13 +116,13 @@ async function applyStatus(status: WhatsAppStatus): Promise<'ignored' | 'applied
       p_bounce_reason: eventType === 'bounced' ? ((status.errors?.[0]?.title || '').slice(0, 200) || undefined) : undefined,
     }, controller.signal);
     const result = parseProviderEventApplyResponse(rawResult);
-    console.info('site_notification_event_applied', { provider: 'meta-whatsapp-cloud', eventType, applied: result.applied, reason: result.reason });
+    logServerInfo('site_notification_event_applied', { provider: 'meta-whatsapp-cloud', eventType, applied: result.applied, reason: result.reason });
     return 'applied';
   } catch (error) {
     // Persistir o evento é o trabalho deste endpoint. Não escondemos uma
     // falha do banco atrás de 200: provedores de webhook podem reentregar o
     // evento, e a deduplicação no banco torna a reentrega segura.
-    console.error('site_notification_event_failed', { provider: 'meta-whatsapp-cloud', eventType, error: error instanceof Error ? error.message : 'unknown' });
+    logServerError('site_notification_event_failed', { provider: 'meta-whatsapp-cloud', eventType, error: error instanceof Error ? error.message : 'unknown' });
     return 'failed';
   } finally {
     clearTimeout(timeout);
