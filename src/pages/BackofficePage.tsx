@@ -416,6 +416,16 @@ function BackofficeDetail({
     setReplyDrafts({});
   }, [detailId, detailProtocol]);
 
+  // Uma versão nova publicada consome o rascunho: sem isso, ao voltar para curadoria
+  // o formulário reaparecia com o caminho e a validade da versão anterior.
+  const proposalCount = detail?.proposals.length ?? 0;
+  useEffect(() => {
+    if (!detailId || proposalCount === 0) return;
+    setProposalTitle(`Proposta ${detailProtocol}`);
+    setProposalPath('');
+    setProposalValidUntil('');
+  }, [detailId, detailProtocol, proposalCount]);
+
   if (loading) return <p className="customer-data-note" role="status">Carregando o pedido…</p>;
 
   if (error) {

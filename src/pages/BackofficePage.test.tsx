@@ -1,0 +1,97 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SiteQuoteDetail, SiteQuoteProposal, SiteQuoteStatus } from '../lib/commercialBackofficeContract';
+
+const mocks = vi.hoisted(() => ({
+  fetchSiteQuoteDetail: vi.fn(),
+  publishSiteQuoteProposal: vi.fn(),
+  updateSiteQuoteStatus: vi.fn(),
+  replySiteQuoteAdjustment: vi.fn(),
+}));
+
+vi.mock('../context/customerAuth', () => ({
+  useCustomerAuth: () => ({ configured: true, loading: false, initializationFailed: false, user: { id: 'op1' } }),
+}));
+vi.mock('../components/Seo', () => ({ Seo: () => null }));
+vi.mock('../lib/commercialBackoffice', () => ({
+  cancelNotificationBacklog: vi.fn(),
+  fetchSiteNotificationDeliveryReport: vi.fn(),
+  fetchSiteQuoteDetail: mocks.fetchSiteQuoteDetail,
+  listSiteQuoteRequests: vi.fn(),
+  publishSiteQuoteProposal: mocks.publishSiteQuoteProposal,
+  replySiteQuoteAdjustment: mocks.replySiteQuoteAdjustment,
+  reprocessSiteNotificationDeliveries: vi.fn(),
+  updateSiteQuoteStatus: mocks.updateSiteQuoteStatus,
+}));
+
+import BackofficePage from './BackofficePage';
+
+const proposalV1: SiteQuoteProposal = {
+  id: 'p1', version: 1, title: 'Proposta 0001', validUntil: '2026-12-10',
+  publishedAt: '2026-12-01T12:00:00.000Z', supersededAt: null, isCurrent: true,
+};
+
+function detailWith(status: SiteQuoteStatus, allowedStatuses: SiteQuoteStatus[], overrides: Partial<SiteQuoteDetail> = {}): SiteQuoteDetail {
+  return {
+    operator: 'op1', id: 'req-1', protocol: '0001', status, allowedStatuses,
+    createdAt: '2026-11-30T12:00:00.000Z', submittedAt: '2026-11-30T12:00:00.000Z',
+    contactName: 'Ana', company: 'Empresa', email: 'ana@empresa.test', phone: '11999999999',
+    city: null, desiredDeadline: null, notes: null, pageUrl: null, isClaimed: true,
+    campaign: null, briefing: null, items: [], events: [], proposals: [], adjustments: [], audit: [],
+    ...overrides,
+  };
+}
+
+const renderPage = () => render(
+  <MemoryRouter initialEntries={['/admin/orcamentos?pedido=req-1']}><BackofficePage /></MemoryRouter>,
+);
+
+describe('formulário de publicação de proposta no back-office', () => {
+  beforeEach(() => {
+    mocks.fetchSiteQuoteDetail.mockReset();
+    mocks.publishSiteQuoteProposal.mockReset();
+    mocks.updateSiteQuoteStatus.mockReset();
+    mocks.replySiteQuoteAdjustment.mockReset();
+  });
+  afterEach(() => cleanup());
+
+  it('não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria', async () => {
+    mocks.fetchSiteQuoteDetail
+      .mockResolvedValueOnce(detailWith('in_progress', ['quoted']))
+      .mockResolvedValueOnce(detailWith('quoted', ['in_progress'], { proposals: [proposalV1] }))
+      .mockResolvedValueOnce(detailWith('in_progress', ['quoted'], { proposals: [proposalV1] }));
+    mocks.publishSiteQuoteProposal.mockResolvedValue({ version: 1, status: 'quoted' });
+    mocks.updateSiteQuoteStatus.mockResolvedValue({ id: 'req-1', previousStatus: 'quoted', status: 'in_progress' });
+
+    renderPage();
+    fireEvent.change(await screen.findByLabelText('Caminho do PDF no bucket'), { target: { value: '0001/proposta-v1.pdf' } });
+    fireEvent.change(screen.getByLabelText('Válida até (opcional)'), { target: { value: '2026-12-10' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Publicar proposta' }));
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Em curadoria' }));
+
+    const caminho = await screen.findByLabelText('Caminho do PDF no bucket');
+    expect(mocks.fetchSiteQuoteDetail).toHaveBeenCalledTimes(3);
+    expect(caminho).toHaveValue('');
+    expect(screen.getByLabelText('Válida até (opcional)')).toHaveValue('');
+    expect(screen.getByLabelText('Título da proposta')).toHaveValue('Proposta 0001');
+  });
+
+  it('mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073)', async () => {
+    const adjustment = { id: 'adj-1', status: 'new', message: 'Trocar a cor', createdAt: '2026-12-01T10:00:00.000Z', updatedAt: '2026-12-01T10:00:00.000Z' };
+    mocks.fetchSiteQuoteDetail
+      .mockResolvedValueOnce(detailWith('in_progress', ['quoted'], { adjustments: [adjustment] }))
+      .mockResolvedValueOnce(detailWith('in_progress', ['quoted'], { adjustments: [{ ...adjustment, status: 'answered' }] }));
+    mocks.replySiteQuoteAdjustment.mockResolvedValue(undefined);
+
+    renderPage();
+    fireEvent.change(await screen.findByLabelText('Caminho do PDF no bucket'), { target: { value: '0001/proposta-v2.pdf' } });
+    fireEvent.change(screen.getByLabelText('Resposta ao cliente'), { target: { value: 'Ajustado' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Registrar resposta' }));
+
+    await waitFor(() => expect(mocks.fetchSiteQuoteDetail).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByLabelText('Resposta ao cliente')).toBeNull());
+    expect(screen.getByLabelText('Caminho do PDF no bucket')).toHaveValue('0001/proposta-v2.pdf');
+  });
+});
