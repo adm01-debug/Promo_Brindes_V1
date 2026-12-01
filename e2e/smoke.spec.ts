@@ -652,7 +652,9 @@ test('briefing tech falha fechado quando a taxonomia está indisponível', async
   });
 
   await page.goto('/catalogo?clima=tech');
-  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Taxonomia temporariamente indisponível');
+  // E-185: o texto cru do banco não chega à tela; aparece a mensagem do site.
+  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não foi possível carregar o catálogo (503).');
+  await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('Taxonomia temporariamente indisponível');
   expect(productRequests).toHaveLength(0);
 });
 

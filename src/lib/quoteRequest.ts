@@ -1,7 +1,7 @@
 import type { CampaignBrief, QuoteBriefingDetails, QuoteContact, QuoteItem, QuoteRequestPayload } from '../types';
 import { createClientRequestId, postJson } from './http';
 import { normalizeQuoteItemsForTransmission } from './quoteItems';
-import { normalizeQuoteBriefing, quoteBriefingSummary } from './quoteBriefing';
+import { localizedDate, normalizeQuoteBriefing, quoteBriefingSummary } from './quoteBriefing';
 import { campaignBriefLabels } from './campaignBrief';
 import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
 import type { ConfirmationDeliveryStatus } from './quoteConfirmation';
@@ -47,6 +47,13 @@ export function buildQuotePayload(
   };
 }
 
+// E-190: o prazo sai do campo de data como AAAA-MM-DD; no e-mail vai por extenso.
+function deadlineLabel(value: string): string {
+  const date = new Date(`${value}T12:00:00.000Z`);
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+  return valid ? localizedDate(value) : value;
+}
+
 export function buildEmailHref(payload: QuoteRequestPayload, email = DEFAULT_CONTACT_EMAIL): string {
   const itemLines = payload.items.map(
     (item, index) =>
@@ -63,7 +70,7 @@ export function buildEmailHref(payload: QuoteRequestPayload, email = DEFAULT_CON
     `E-mail: ${payload.contact.email}`,
     `Telefone: ${payload.contact.phone}`,
     payload.contact.city ? `Cidade/UF: ${payload.contact.city}` : '',
-    payload.contact.deadline ? `Prazo desejado: ${payload.contact.deadline}` : '',
+    payload.contact.deadline ? `Prazo desejado: ${deadlineLabel(payload.contact.deadline)}` : '',
     ...campaignBriefLabels(payload.campaign).map((label) => `Direção da campanha: ${label}`),
     ...quoteBriefingSummary(payload.briefing),
     payload.contact.notes ? `Observações: ${payload.contact.notes}` : '',

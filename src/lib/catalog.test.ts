@@ -114,6 +114,16 @@ describe('catálogo público', () => {
     await assertion;
   });
 
+  it('não mostra a mensagem bruta do banco: o detalhe fica só na causa (E-185)', async () => {
+    const detail = { code: '42703', message: 'column v_site_products_public.foo does not exist' };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(detail), { status: 400 })));
+    const error = await fetchCatalog().then(() => null, (reason: unknown) => reason) as Error & { status?: number };
+    expect(error.message).toBe('Não foi possível carregar o catálogo (400).');
+    expect(error.message).not.toContain('column');
+    expect(error.cause).toEqual(detail);
+    expect(error.status).toBe(400);
+  });
+
   it('recupera uma página fora do intervalo sem deixar a tela em retry infinito', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({ message: 'Requested range not satisfiable' }), {
