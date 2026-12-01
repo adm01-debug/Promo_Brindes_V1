@@ -97,7 +97,7 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
   let version: ContractVersion = 'v1';
   try {
     version = resolveContractVersion(request.headers);
-    if (version === 'v1') console.info('site_contract_version_used', { version, kind });
+    if (version === 'v1') logServerInfo('site_contract_version_used', { version, kind });
     const contentType = header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase();
     if (contentType !== 'application/json') {
       throw new RequestValidationError('Envie o conteúdo como application/json.', 415, 'unsupported_media_type');
