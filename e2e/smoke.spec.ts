@@ -706,6 +706,9 @@ test('mostra produto sem estoque confiável e leva o cliente ao briefing sem che
   // podem rolar a tela naturalmente; não é correto exigir que o título siga
   // visível após a pessoa já estar trabalhando na seleção.
   await expect(briefingHeading).toBeInViewport();
+  // Devolver o foco ao fechar "Minha seleção" na troca de rota não pode
+  // interromper a ida ao topo: a página precisa terminar exatamente em 0.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   const briefingQuantity = page.locator('input[id^="quantity-"]').first();
   await briefingQuantity.fill('');
   await briefingQuantity.pressSequentially('250');
