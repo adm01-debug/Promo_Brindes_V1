@@ -1,10 +1,11 @@
 import { timingSafeEqual } from 'node:crypto';
-import { getSiteDatabaseConfig } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
-import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import { getSiteDatabaseConfig, requestSiteRpc } from './_lib/siteDatabase.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
+import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
 import { recordCronHeartbeat } from './_lib/cronHeartbeats.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 import type { SiteRpcArgs, SiteRpcName } from './_lib/siteRpcContract.js';
+import { UUID_PATTERN } from './_lib/identifiers.js';
 
 /** Teto de cada chamada ao banco. */
 export const REQUEST_TIMEOUT_MS = 10_000;
@@ -24,7 +25,6 @@ export const PASS_RESERVE_MS = 3_000;
 const RETENTION_BATCH_SIZE = 100;
 const PROPOSAL_BUCKET = 'customer-proposals';
 const BRIEFING_ASSET_BUCKET = 'customer-briefing-assets';
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function header(request: ApiRequest, name: string): string {
   const value = request.headers[name] ?? request.headers[name.toLowerCase()];
@@ -58,19 +58,10 @@ function safeStoragePath(path: string): boolean {
 }
 
 async function rpc<Name extends SiteRpcName, T = unknown>(baseUrl: string, secretKey: string, name: Name, body: SiteRpcArgs<Name>, signal: AbortSignal): Promise<T> {
-  const result = await fetch(`${baseUrl}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: {
-      apikey: secretKey,
-      Authorization: `Bearer ${secretKey}`,
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(body),
-    signal,
-  });
-  if (!result.ok) throw new Error(`rpc_${name}_failed`);
-  return result.json() as Promise<T>;
+  return requestSiteRpc(name, body, async (result) => {
+    if (!result.ok) throw new Error(`rpc_${name}_failed`);
+    return result.json() as Promise<T>;
+  }, { signal, config: { url: baseUrl, serviceCredential: secretKey } });
 }
 
 async function removeStorageObjects(baseUrl: string, secretKey: string, bucket: string, paths: string[], signal: AbortSignal): Promise<void> {
@@ -306,10 +297,10 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       if (passes >= MAX_RETENTION_PASSES) { stopReason = 'max_passes'; break; }
       if (Date.now() + PASS_RESERVE_MS >= deadlineAt) { stopReason = 'budget_exhausted'; break; }
     }
-    console.info('site_retention_completed', { ...total, passes, stopReason, backlogSaturated });
+    logServerInfo('site_retention_completed', { ...total, passes, stopReason, backlogSaturated });
     if (backlogSaturated.length) {
       const detalhe = { stages: backlogSaturated, passes, stopReason, batchSize: RETENTION_BATCH_SIZE, auditLogBatchSize: AUDIT_LOG_BATCH_SIZE };
-      console.error('site_retention_backlog_saturated', detalhe);
+      logServerError('site_retention_backlog_saturated', detalhe);
       const alerted = await sendOperationalAlert('retention_backlog_saturated', detalhe);
       if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !alerted) logServerWarning('site_retention_backlog_alert_delivery_failed', {});
     }

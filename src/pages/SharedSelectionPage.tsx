@@ -8,6 +8,8 @@ import { fetchProductsByIds } from '../lib/catalog';
 import { decodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken, type SharedSelectionItem } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import type { QuoteItem } from '../types';
+import { lockBodyScroll } from '../lib/scrollLock';
+import { replaceBrokenProductImage } from '../lib/images';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 
 function totalUnits(items: QuoteItem[]): number {
@@ -31,6 +33,8 @@ export default function SharedSelectionPage() {
   const [invalidKitReferences, setInvalidKitReferences] = useState<SharedSelectionItem[]>([]);
   const [loading, setLoading] = useState(Boolean(legacyPayload.length || persistentToken));
   const [error, setError] = useState('');
+  // E-088: "Tentar novamente" refaz só as consultas, sem recarregar a página inteira.
+  const [retryKey, setRetryKey] = useState(0);
   const [copyStatus, setCopyStatus] = useState('');
   const [duplicateConfirmationOpen, setDuplicateConfirmationOpen] = useState(false);
   const duplicateDialogRef = useRef<HTMLElement>(null);
@@ -82,7 +86,7 @@ export default function SharedSelectionPage() {
     setContentKey(selectionKey);
     setItemsKey(legacyPayload.length ? '' : selectionKey);
     setLoading(Boolean(legacyPayload.length));
-  }, [legacyPayload, persistentToken, selectionKey]);
+  }, [legacyPayload, persistentToken, selectionKey, retryKey]);
 
   useEffect(() => {
     // Um token persistente começa sem payload e ainda está sendo consultado pelo
@@ -122,7 +126,7 @@ export default function SharedSelectionPage() {
       .catch(() => { if (!controller.signal.aborted) setError('Não foi possível consultar esta seleção agora.'); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [contentKey, payload, persistentToken, selectionKey]);
+  }, [contentKey, payload, persistentToken, selectionKey, retryKey]);
 
   async function copyLink() {
     try {
@@ -135,8 +139,7 @@ export default function SharedSelectionPage() {
 
   useEffect(() => {
     if (!duplicateConfirmationOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     duplicateCancelRef.current?.focus();
     const restoreTriggerFocus = () => window.requestAnimationFrame(() => restoreFocus(duplicateTriggerRef.current));
     const close = () => {
@@ -165,7 +168,7 @@ export default function SharedSelectionPage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [duplicateConfirmationOpen]);
@@ -198,9 +201,9 @@ export default function SharedSelectionPage() {
         {!visibleLoading && !visibleError && visibleInvalidKitReferences.length > 0 && <aside className="shared-selection__privacy shared-selection__privacy--warning" role="alert"><PackageOpen size={19} /><p><strong>A composição do kit precisa de revisão.</strong> Produtos ou mínimos mudaram desde a criação do link. Peça uma seleção atualizada para preservar a composição e as quantidades.</p></aside>}
         {!visibleLoading && !visibleError && (visibleUnavailableProducts.length > 0 || visibleUnavailableVariants.length > 0) && <aside className="shared-selection__privacy shared-selection__privacy--warning" role="alert"><PackageOpen size={19} /><p><strong>Esta seleção precisa de revisão.</strong> {visibleUnavailableProducts.length > 0 && `${visibleUnavailableProducts.length} ${visibleUnavailableProducts.length === 1 ? 'produto não está mais publicado' : 'produtos não estão mais publicados'}. `}{visibleUnavailableVariants.length > 0 && `${visibleUnavailableVariants.length} ${visibleUnavailableVariants.length === 1 ? 'variante não está mais disponível' : 'variantes não estão mais disponíveis'}. `}A duplicação fica protegida até você escolher alternativas atuais no catálogo.</p></aside>}
         {visibleLoading && <div className="shared-selection-state" role="status">Carregando referências…</div>}
-        {visibleError && <div className="shared-selection-state" role="alert"><PackageOpen size={40} /><h2>Não deu para abrir agora.</h2><p>{visibleError}</p><button className="button button--dark" type="button" onClick={() => window.location.reload()}>Tentar novamente</button></div>}
+        {visibleError && <div className="shared-selection-state" role="alert"><PackageOpen size={40} /><h2>Não deu para abrir agora.</h2><p>{visibleError}</p><button className="button button--dark" type="button" onClick={() => setRetryKey((key) => key + 1)}>Tentar novamente</button></div>}
         {!visibleLoading && !visibleError && !visibleItems.length && <div className="shared-selection-state"><PackageOpen size={40} /><h2>Os produtos deste link não estão mais publicados.</h2><p>O catálogo muda; explore as alternativas disponíveis agora.</p><Link className="button button--dark" to="/catalogo">Ver alternativas</Link></div>}
-        {!visibleLoading && !visibleError && visibleItems.length > 0 && <><div className="shared-selection__heading"><div><span>{visibleItems.length} {visibleItems.length === 1 ? 'referência atual' : 'referências atuais'}</span><h2>{totalUnits(visibleItems).toLocaleString('pt-BR')} unidades estimadas</h2></div><p>{requiresSelectionReview ? 'Revise as referências sinalizadas e peça um link atualizado antes de duplicar esta seleção.' : 'Você pode duplicar esta base e ajustar quantidades antes de pedir uma proposta.'}</p></div><div className="shared-selection__grid">{visibleItems.map((item) => <article key={item.key}><img src={item.imageUrl} alt="" width="180" height="180" referrerPolicy="no-referrer" /><div><p>Cód. {item.sku}</p><h2>{item.name}</h2>{item.decisionGroup === 'alternative' && <span>Alternativa para comparar</span>}{item.kitGroupId && <span>{item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span>{item.colorName}</span>}{item.variantUnavailable && <span>Variante não publicada</span>}</div><strong>{item.quantity.toLocaleString('pt-BR')} un.</strong><Link to={`/produto/${item.slug}`}>Ver produto <ArrowRight size={16} /></Link></article>)}</div></>}
+        {!visibleLoading && !visibleError && visibleItems.length > 0 && <><div className="shared-selection__heading"><div><span>{visibleItems.length} {visibleItems.length === 1 ? 'referência atual' : 'referências atuais'}</span><h2>{totalUnits(visibleItems).toLocaleString('pt-BR')} unidades estimadas</h2></div><p>{requiresSelectionReview ? 'Revise as referências sinalizadas e peça um link atualizado antes de duplicar esta seleção.' : 'Você pode duplicar esta base e ajustar quantidades antes de pedir uma proposta.'}</p></div><div className="shared-selection__grid">{visibleItems.map((item) => <article key={item.key}><img src={item.imageUrl} alt="" width="180" height="180" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><div><p>Cód. {item.sku}</p><h2>{item.name}</h2>{item.decisionGroup === 'alternative' && <span>Alternativa para comparar</span>}{item.kitGroupId && <span>{item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span>{item.colorName}</span>}{item.variantUnavailable && <span>Variante não publicada</span>}</div><strong>{item.quantity.toLocaleString('pt-BR')} un.</strong><Link to={`/produto/${item.slug}`}>Ver produto <ArrowRight size={16} /></Link></article>)}</div></>}
       </div></section>
       {duplicateConfirmationOpen && <div className="customer-confirmation-backdrop" role="presentation" {...backdropDismissProps(() => { setDuplicateConfirmationOpen(false); window.requestAnimationFrame(() => restoreFocus(duplicateTriggerRef.current)); })}><section ref={duplicateDialogRef} className="customer-confirmation" role="dialog" aria-modal="true" aria-labelledby="shared-selection-replace-title" aria-describedby="shared-selection-replace-description"><span className="section-kicker">SUA SELEÇÃO ATUAL</span><h2 id="shared-selection-replace-title">Substituir sua seleção atual?</h2><p id="shared-selection-replace-description">Você tem {cart.itemCount} {cart.itemCount === 1 ? 'produto salvo' : 'produtos salvos'}. Ao continuar, eles serão substituídos pelas {visibleItems.length} referências deste link. O contexto anterior será removido para não misturar campanhas.</p><div><button ref={duplicateCancelRef} className="button button--outline" type="button" onClick={() => { setDuplicateConfirmationOpen(false); window.requestAnimationFrame(() => duplicateTriggerRef.current?.focus()); }}>Manter minha seleção</button><button className="button button--green" type="button" onClick={applyDuplicate}>Substituir e ajustar <ShoppingBag size={17} /></button></div></section></div>}
     </>

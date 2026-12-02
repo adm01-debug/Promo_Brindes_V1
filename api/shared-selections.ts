@@ -1,4 +1,4 @@
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { createSharedSelection, readSharedSelection, revokeSharedSelection } from './_lib/sharedSelections.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';

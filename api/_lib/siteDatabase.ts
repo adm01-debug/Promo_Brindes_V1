@@ -1,13 +1,13 @@
 import { createHash, createHmac } from 'node:crypto';
 import type { LeadKind, NormalizedLeadPayload } from './contracts.js';
 import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { UUID_PATTERN } from './identifiers.js';
 
 // Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site.
 const SITE_DATABASE_PROJECT = 'xlzmclcjdncjfdrjxclt';
 const INTERNAL_DATABASE_PROJECT = 'doufsxqlfjyuvxuezpln';
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const LEAD_PREFLIGHT_TIMEOUT_MS = 2_500;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export class SiteDatabaseError extends Error {
   constructor(message: string, readonly code = 'database_unavailable', readonly status = 503) {
@@ -265,15 +265,54 @@ export async function persistLead(kind: LeadKind, payload: NormalizedLeadPayload
   }
 }
 
+export interface SiteRpcRequestOptions {
+  /** Cancelamento vindo de quem chama (orçamento de tempo do cron ou da requisição). */
+  signal?: AbortSignal;
+  /** Tempo limite próprio da chamada; com `signal`, o que vencer primeiro cancela. */
+  timeoutMs?: number;
+  /** Destino e credencial já resolvidos; sem isso, lê getSiteDatabaseConfig(). */
+  config?: Pick<SiteDatabaseConfig, 'url' | 'serviceCredential'>;
+}
+
+/**
+ * E-163/E-164: única chamada HTTP de RPC ao banco isolado, tipada pelo contrato
+ * gerado (nome inexistente ou argumento errado não compila). `read` interpreta a
+ * resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio
+ * mapeamento de erro sem reimplementar fetch, cabeçalhos e cancelamento.
+ */
+export async function requestSiteRpc<Name extends SiteRpcName, T>(
+  name: Name,
+  body: SiteRpcArgs<Name>,
+  read: (response: Response) => Promise<T>,
+  options: SiteRpcRequestOptions = {},
+): Promise<T> {
+  const config = options.config ?? getSiteDatabaseConfig();
+  const { signal: externalSignal, timeoutMs } = options;
+  const controller = timeoutMs === undefined ? null : new AbortController();
+  const abort = () => controller?.abort();
+  const timeout = controller ? setTimeout(abort, timeoutMs) : undefined;
+  if (controller && externalSignal) {
+    if (externalSignal.aborted) abort();
+    else externalSignal.addEventListener('abort', abort, { once: true });
+  }
+  try {
+    const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
+      method: 'POST',
+      headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller?.signal ?? externalSignal,
+    });
+    return await read(response);
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
+    externalSignal?.removeEventListener('abort', abort);
+  }
+}
+
 /** Chamada de RPC genérica ao banco do site (Etapa 30: webhooks de provedor). */
 export async function callSiteRpc<Name extends SiteRpcName, T = unknown>(name: Name, body: SiteRpcArgs<Name>, signal: AbortSignal): Promise<T> {
-  const config = getSiteDatabaseConfig();
-  const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
-    signal,
-  });
-  if (!response.ok) throw new SiteDatabaseError(`site_rpc_${name}_failed`, 'database_unavailable', 502);
-  return response.json() as Promise<T>;
+  return requestSiteRpc(name, body, async (response) => {
+    if (!response.ok) throw new SiteDatabaseError(`site_rpc_${name}_failed`, 'database_unavailable', 502);
+    return response.json() as Promise<T>;
+  }, { signal });
 }
