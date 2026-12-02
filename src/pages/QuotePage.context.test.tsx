@@ -428,3 +428,59 @@ describe('campo recusado pelo servidor (E-034)', () => {
     await waitFor(() => expect(phone).toHaveFocus());
   });
 });
+
+// PF-120: `briefing_abandoned` estava declarado em src/lib/analytics.ts, com
+// teste de unidade do contrato, e sem nenhum chamador de produção. Sem ele,
+// briefing aberto e abandonado não se distingue de briefing nunca aberto: o
+// funil ficava sem o denominador do par `briefing_started`.
+describe('abandono do briefing (PF-120)', () => {
+  const abandonCalls = () => mocks.track.mock.calls.filter(([name]) => name === 'briefing_abandoned');
+
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({
+      mode: 'endpoint', requestId: 'aband-1', confirmations: { email: 'sent', whatsapp: 'unavailable' },
+    });
+  });
+  afterEach(() => { cleanup(); mocks.track.mockClear(); });
+
+  it('sai ao deixar a rota sem enviar, sem nenhum campo tocado', () => {
+    // `filled_fields` nasce em 1: o nome da ação vem do título da seleção
+    // salva no carrinho, não de digitação nesta tela.
+    const view = renderPage();
+    view.unmount();
+    expect(abandonCalls()).toEqual([['briefing_abandoned', { last_field: 'none', filled_fields: 1 }]]);
+  });
+
+  it('informa o último campo de contato tocado e quantos ficaram preenchidos', () => {
+    const view = renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    view.unmount();
+    expect(abandonCalls()).toEqual([['briefing_abandoned', { last_field: 'email', filled_fields: 3 }]]);
+  });
+
+  it('também reconhece campo do resumo, não só do contato', () => {
+    const view = renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana' } });
+    fireEvent.change(screen.getByLabelText(/Investimento considerado/), { target: { value: 'por-pessoa' } });
+    view.unmount();
+    expect(abandonCalls()).toEqual([['briefing_abandoned', { last_field: 'budgetScope', filled_fields: 3 }]]);
+  });
+
+  it('não sai quando o briefing foi enviado: envio confirmado não é abandono', async () => {
+    const view = renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '(11) 99999-9999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+    await waitFor(() => expect(mocks.submitQuoteRequest).toHaveBeenCalled());
+    await screen.findByRole('button', { name: 'Ficou claro' });
+    view.unmount();
+    expect(abandonCalls()).toEqual([]);
+  });
+});
