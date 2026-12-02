@@ -1,4 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
+import { useRef } from 'react';
 import { useInitialSuccessScroll } from './useInitialSuccessScroll';
 
 describe('rolagem inicial da confirmação', () => {
@@ -47,5 +48,53 @@ describe('rolagem inicial da confirmação', () => {
     requestAnimationFrame.mockRestore();
     cancelAnimationFrame.mockRestore();
     vi.useRealTimers();
+  });
+});
+
+// N-095: ao chegar à confirmação do orçamento, a rolagem ia para o topo mas o
+// foco ficava onde estava — no botão de enviar, que acabou de sair da tela.
+// Quem usa teclado perdia a posição e quem usa leitor de tela não ouvia a
+// confirmação. Os casos de rolagem acima são anteriores a esta etapa e seguem
+// como estavam; abaixo entra só o foco.
+function Confirmacao({ active, comRef = true }: { active: boolean; comRef?: boolean }) {
+  const titulo = useRef<HTMLHeadingElement>(null);
+  useInitialSuccessScroll(active, comRef ? titulo : undefined);
+  return (
+    <>
+      <h1 ref={titulo} tabIndex={-1}>Recebemos sua solicitação</h1>
+      <button type="button">outro elemento focável</button>
+    </>
+  );
+}
+
+describe('useInitialSuccessScroll (N-095)', () => {
+  let focusSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    focusSpy = vi.spyOn(HTMLHeadingElement.prototype, 'focus');
+  });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('põe o foco no título quando a confirmação aparece', () => {
+    const { getByRole } = render(<Confirmacao active />);
+    expect(getByRole('heading', { level: 1 })).toHaveFocus();
+  });
+
+  it('pede foco sem rolagem: o foco não pode disputar com o scrollToTop', () => {
+    render(<Confirmacao active />);
+    expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+  });
+
+  it('não mexe no foco antes de haver confirmação', () => {
+    const { getByRole } = render(<Confirmacao active={false} />);
+    expect(getByRole('heading', { level: 1 })).not.toHaveFocus();
+    expect(focusSpy).not.toHaveBeenCalled();
+  });
+
+  it('sem título, a rolagem continua funcionando e nada estoura', () => {
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    expect(() => render(<Confirmacao active comRef={false} />)).not.toThrow();
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'auto' });
+    expect(focusSpy).not.toHaveBeenCalled();
   });
 });
