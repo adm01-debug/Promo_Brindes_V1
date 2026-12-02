@@ -20,6 +20,16 @@ test('extrai o prefixo de mensagens via format() (message = format(\'token...)',
   assert.deepEqual(extractErrorMessagesFromSql(sql), new Set(['invalid_something_transition']));
 });
 
+test('extrai a forma curta raise exception \'token\' (regressão: unknown_cron_name e invalid_cron_outcome ficavam fora)', () => {
+  const sql = "if p_name not in ('retention') then\n    raise exception 'unknown_cron_name' using errcode = '22023';\n  end if;\n  raise   exception\n 'invalid_cron_outcome' using errcode = '22023';";
+  assert.deepEqual(extractErrorMessagesFromSql(sql), new Set(['unknown_cron_name', 'invalid_cron_outcome']));
+});
+
+test('raise exception com texto livre ou format string não vira token', () => {
+  const sql = "raise exception 'falhou: %', v_motivo;\nraise exception 'Valor invalido';\nraise notice 'invalid_notice_only';";
+  assert.deepEqual(extractErrorMessagesFromSql(sql), new Set());
+});
+
 test('ignora texto solto que não segue nenhum dos dois padrões (acentos/espaços quebram o casamento)', () => {
   const sql = "-- comentário mencionando message = 'não é isto' de propósito\nselect 1;";
   assert.deepEqual(extractErrorMessagesFromSql(sql), new Set());

@@ -17,7 +17,10 @@ const security = {
   'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'",
 };
 const shell = '<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root"></div></body></html>';
-const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
+// O sitemap real aponta para o domínio público mesmo num candidato: o smoke usa só o caminho.
+const productPath = '/produto/squeeze-azul';
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://promo-brindes-v1.vercel.app/catalogo</loc></url><url><loc>https://promo-brindes-v1.vercel.app${productPath}</loc></url></urlset>`;
+const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
 
 const reply = (status, headers = security, body = '') => (request, response) => {
   response.writeHead(status, headers);
@@ -32,7 +35,10 @@ function healthyRoutes() {
     '/catalogo': page,
     '/catalogos': page,
     '/datas-comemorativas': page,
-    '/sitemap.xml': reply(200, { ...security, 'content-type': 'application/xml' }, '<?xml version="1.0" encoding="UTF-8"?><urlset></urlset>'),
+    '/montar-kit': page,
+    '/orcamento': page,
+    [productPath]: page,
+    '/sitemap.xml': reply(200, { ...security, 'content-type': 'application/xml' }, sitemapXml),
     '/_vercel/insights/script.js': reply(200, { 'content-type': 'application/javascript; charset=utf-8' }, '/* analytics */'),
     '/api/retention': cron,
     '/api/notifications': cron,
@@ -102,7 +108,10 @@ test('aprova um deployment saudável consultando cada rota uma única vez', asyn
     '/catalogo': 1,
     '/catalogos': 1,
     '/datas-comemorativas': 1,
+    '/montar-kit': 1,
+    '/orcamento': 1,
     '/sitemap.xml': 1,
+    [productPath]: 1,
     '/rota-inexistente-smoke-20260923': 1,
     '/_vercel/insights/script.js': 1,
     '/api/retention': 1,
@@ -117,6 +126,9 @@ test('reprova status inesperado sem repetir a rota', async () => {
     [{ '/catalogo': reply(401) }, '/catalogo: esperado 200, recebido 401', '/catalogo'],
     [{ '/catalogos': reply(429) }, '/catalogos: esperado 200, recebido 429', '/catalogos'],
     [{ '/sitemap.xml': reply(404) }, '/sitemap.xml: esperado 200, recebido 404', '/sitemap.xml'],
+    [{ '/montar-kit': reply(404) }, '/montar-kit: esperado 200, recebido 404', '/montar-kit'],
+    [{ '/orcamento': reply(404) }, '/orcamento: esperado 200, recebido 404', '/orcamento'],
+    [{ [productPath]: reply(404, security, shell) }, `${productPath}: esperado 200, recebido 404`, productPath],
     [{ '/rota-inexistente-smoke-20260923': reply(200, security, shell) }, 'rota inexistente: esperado 404, recebido 200', '/rota-inexistente-smoke-20260923'],
     [{ '/_vercel/insights/script.js': reply(404) }, 'Web Analytics: esperado 200, recebido 404', '/_vercel/insights/script.js'],
     [{ '/api/retention': reply(200) }, '/api/retention: chamada sem segredo deveria retornar 401, recebeu 200', '/api/retention'],
@@ -177,6 +189,7 @@ test('reprova header de segurança ausente ou divergente em qualquer rota HTML',
     [{ '/catalogo': reply(200, { ...security, 'x-frame-options': 'SAMEORIGIN' }, shell) }, '/catalogo: X-Frame-Options divergente'],
     [{ '/catalogos': reply(200, without('x-frame-options'), shell) }, '/catalogos: X-Frame-Options divergente'],
     [{ '/datas-comemorativas': reply(200, without('content-security-policy'), shell) }, '/datas-comemorativas: CSP ausente ou divergente'],
+    [{ [productPath]: reply(200, without('content-security-policy'), shell) }, `${productPath}: CSP ausente ou divergente`],
     [{ '/': reply(200, { ...security, 'content-security-policy': 'default-src *' }, shell) }, '/: CSP ausente ou divergente'],
     [
       { '/': reply(200, { ...without('content-security-policy'), 'content-security-policy-report-only': "default-src 'self'" }, shell) },
@@ -195,6 +208,8 @@ test('reprova corpo errado no sitemap e content-type errado no Analytics', async
     [{ '/sitemap.xml': reply(200, security, shell) }, '/sitemap.xml: não inicia com declaração XML'],
     [{ '/sitemap.xml': reply(200, security, '') }, '/sitemap.xml: não inicia com declaração XML'],
     [{ '/sitemap.xml': reply(200, security, '<?xml version="1.0"?><sitemapindex></sitemapindex>') }, '/sitemap.xml: elemento <urlset> ausente'],
+    [{ '/sitemap.xml': reply(200, security, '<?xml version="1.0"?><urlset><url><loc>https://x.test/catalogo</loc></url></urlset>') }, '/sitemap.xml: nenhuma ficha de produto listada'],
+    [{ '/sitemap.xml': reply(200, security, '<?xml version="1.0"?><urlset><url><loc>sem-esquema/produto/x</loc></url></urlset>') }, '/sitemap.xml: endereço de ficha inválido: sem-esquema/produto/x'],
     [{ '/_vercel/insights/script.js': reply(200, { 'content-type': 'text/html' }, shell) }, 'Web Analytics: script JavaScript ausente'],
     [{ '/_vercel/insights/script.js': reply(200, {}, '1') }, 'Web Analytics: script JavaScript ausente'],
   ]) {

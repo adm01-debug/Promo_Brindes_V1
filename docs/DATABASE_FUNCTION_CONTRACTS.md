@@ -11,7 +11,14 @@ que antes só existiam espalhados em comentários de migration:
 Gerado a partir de uma varredura real das migrations em 16/09/2026
 (`grep -rhoE "message = '[a-z0-9_]+'" site-supabase/supabase/migrations/*.sql`), não de
 memória — mantenha assim: ao adicionar uma mensagem de erro nova, rode a mesma busca e
-atualize a tabela abaixo na mesma migration/PR.
+atualize a tabela abaixo na mesma migration/PR. `npm run db:site:error-catalog:check`
+(`scripts/validate-error-catalog.mjs`) faz a conferência e reprova o build; ele casa
+`message = '<token>'`, `message = format('<token>...` e a forma curta
+`raise exception '<token>'` (usada por `record_cron_heartbeat`).
+
+Linhas de código são citadas pelo símbolo (função, constante, código de erro), não por
+número de linha: o número envelhece a cada edição do arquivo e já apontou para o lugar
+errado aqui (a chamada de `finalize_site_storage_retention` mudou de linha em `api/retention.ts` e o documento seguiu apontando a antiga).
 
 ## Catálogo de erros
 
@@ -21,13 +28,17 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | Mensagem | Função(ões) | Tratamento no TypeScript | HTTP |
 |---|---|---|---|
 | `rate_limit_exceeded` | `site_private.consume_rate_limit` (via `create_site_quote_request`/`create_site_contact_request`) | `api/_lib/siteDatabase.ts` — `.includes('rate_limit_exceeded')` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `preflight_site_lead_request` | `api/_lib/siteDatabase.ts` (`enforceLeadPreflightRateLimit`) — `.includes('rate_limit_exceeded')` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `get_my_proposal_document` (30 downloads por 15 min) | `api/customer-proposals.ts` — vira `proposal_download_rate_limited` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `get_my_briefing_asset_verification` | `api/briefing-assets.ts` — vira `briefing_asset_rate_limited` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `request_my_quote_adjustment` (5 por hora) | Chamada direta por supabase-js em `src/lib/customerAccount.ts`; **não traduzida** — a mensagem crua chega à tela do pedido | erro no pedido (sem HTTP próprio) |
 | `client_request_id_conflict` | `create_site_quote_request`, `create_site_contact_request` | `api/_lib/siteDatabase.ts` — `.includes('client_request_id_conflict')` | 409 |
 | `shared_selection_rate_limit_exceeded` | `create_site_shared_selection` | `api/_lib/sharedSelections.ts` — `.includes(...)` | ver `sharedSelections.ts` |
-| `authentication_required` (`errcode 42501`) | `get_my_quote_request(s)`, `get_my_proposal_document`, `claim_my_quote_requests`, `request_my_quote_adjustment` e RPCs F-30 (`get_my_data_access`, `export_my_data`, `correct_my_data`, `delete_my_data`) | **Não mapeada explicitamente** — cai no catch genérico | genérico (503 via caminho padrão) |
+| `authentication_required` (`errcode 42501`) | `get_my_quote_request(s)`, `get_my_proposal_document`, `claim_my_quote_requests`, `request_my_quote_adjustment` e RPCs F-30 (`get_my_data_access`, `export_my_data`, `correct_my_data`, `delete_my_data`) | Nas Functions, 401 com `authentication_required` (`api/customer-proposals.ts`, `api/briefing-assets.ts`); no navegador, `src/lib/briefingAssets.ts` e `src/lib/commercialBackofficeContract.ts` (`siteOperatorErrorMessage`) traduzem. As demais RPCs do portal vão direto por supabase-js e não passam pelo 503 do site | 401 nas Functions; mensagem de sessão expirada no navegador |
 | `invalid_quote_payload`, `invalid_contact_payload` | `create_site_quote_request`, `create_site_contact_request` | **Não mapeada** — a validação de `api/_lib/contracts.ts` já deveria ter barrado isso antes da RPC; chegar aqui é defesa em profundidade, não caminho esperado do usuário | genérico |
 | `invalid_client_request_id` | `create_site_quote_request`, `create_site_contact_request` | **Não mapeada** — mesma razão acima | genérico |
 | `invalid_item_decision_group` | `create_site_quote_request` | **Não mapeada** | genérico |
-| `invalid_status_filter` | `get_my_quote_requests` | **Não mapeada** — filtro vem de UI própria, não de input livre do usuário | genérico |
+| `invalid_status_filter` | `get_my_quote_requests`, `list_site_quote_requests` (back-office) | **Não mapeada** — filtro vem de UI própria, não de input livre do usuário | genérico |
 | `adjustment_message_required` | `request_my_quote_adjustment` | **Não mapeada** | genérico |
 | `too_many_pending_adjustments` (`errcode P0001`) | `request_my_quote_adjustment` | Limite transacional de solicitações pendentes por pedido; a Área do Cliente apresenta o erro do pedido sem criar uma solicitação duplicada | erro no pedido |
 | `verified_email_required` (`errcode 42501`) | `claim_my_quote_requests` e RPCs F-30 (`get_my_data_access`, `export_my_data`, `correct_my_data`, `delete_my_data`) | **Não mapeada** — fluxo interno, não acionável pelo usuário diretamente | genérico |
@@ -36,21 +47,21 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `invalid_rate_limit_input` | `site_private.consume_rate_limit` | Interno — nunca deveria propagar a um chamador HTTP | n/a |
 | `invalid_lead_preflight_input` | `preflight_site_lead_request` | Interno — entrada é montada pelo backend após validação | n/a |
 | `invalid_mod11_input` | `site_private.mod11_check_digit` (via trigger `site_private.assign_quote_protocol` em `quote_requests`) | Interno — a base do protocolo é montada só com dígitos pela própria trigger; nunca deveria propagar a um chamador HTTP | n/a |
-| `invalid_notification_channel` | `claim_site_quote_notification` | Só chamada pelo backend (`api/notifications.ts`), tratada como falha de infraestrutura | 500 (log + retry pelo cron) |
-| `invalid_notification_claim_input` | `claim_site_notification_deliveries` | Idem | 500 |
+| `invalid_notification_channel` | `claim_site_quote_notification` | Só chamada pelo backend (`api/notifications.ts`, envio imediato do lead): a falha vira confirmação `pending` e o lead segue com 201; o cron tenta de novo | 201 no lead (canal `pending`) |
+| `invalid_notification_claim_input` | `claim_site_notification_deliveries` | Cron de `api/notifications.ts`: o catch registra o heartbeat com falha e responde 503 | 503 (`notification_delivery_unavailable`) |
 | `invalid_notification_backlog_input` | `cancel_site_notification_backlog` (F-11) | Motivo do corte fora de 3..200 caracteres; a UI do back-office envia texto do operador e mostra o erro no painel | 400 no painel; não alcançável por visitante |
-| `invalid_notification_finalize_input` | `finalize_site_notification_delivery` | Idem | 500 |
-| `invalid_notification_acceptance_input` | `record_site_notification_provider_acceptance` | Idem | 500 |
-| `invalid_notification_provider_event_input` | `apply_site_notification_provider_event` | `api/notification-events-resend.ts`/`-whatsapp.ts`; o erro vem da RPC, depois da assinatura já validada | 500 (`apply_failed`, para o provedor reentregar: `notification-events-resend.ts:116`, `notification-events-whatsapp.ts:158`). O 400 é outra coisa: payload malformado detectado antes da RPC (`invalid_json`, `invalid_payload`, `invalid_event_timestamp`) |
+| `invalid_notification_finalize_input` | `finalize_site_notification_delivery` | Cron de `api/notifications.ts` (mesmo catch); em `api/commercial-alerts.ts`, o equivalente responde `commercial_alerts_unavailable` | 503 (`notification_delivery_unavailable` / `commercial_alerts_unavailable`) |
+| `invalid_notification_acceptance_input` | `record_site_notification_provider_acceptance` | Idem | 503 (`notification_delivery_unavailable`) |
+| `invalid_notification_provider_event_input` | `apply_site_notification_provider_event` | `api/notification-events-resend.ts`/`-whatsapp.ts`; o erro vem da RPC, depois da assinatura já validada | 500 (`apply_failed`, para o provedor reentregar; mesmo tratamento nos dois handlers). O 400 é outra coisa: payload malformado detectado antes da RPC (`invalid_json`, `invalid_payload`, `invalid_event_timestamp`) |
 | `invalid_retry_attempts`, `invalid_retry_jitter` | `site_private.next_retry_at` | Interno — só chamado por `finalize_site_notification_delivery`, nunca com input de usuário | n/a |
 | `invalid_shared_selection_payload`, `invalid_shared_selection_item`, `duplicate_shared_selection_item` | `create_site_shared_selection` | `api/_lib/sharedSelections.ts` | ver arquivo |
 | `invalid_shared_selection_management_token` | `revoke_site_shared_selection` | `api/shared-selections.ts` | ver arquivo |
 | `invalid_selection_reference_set` | `normalize_selection_references` | fronteira interna; wrappers convertem para o erro público do fluxo | não exposto diretamente |
 | `invalid_shared_selection_rate_limit` | `consume_shared_selection_action_limit` | `api/_lib/sharedSelections.ts` | erro de configuração; não expor detalhe |
-| `invalid_retention_batch_size`, `invalid_retention_finalize_input` | `get_site_data_retention_candidates`, `finalize_site_data_retention` | Só chamado por `api/retention.ts` (cron), nunca por input de usuário | 503 (`retention_unavailable`, `api/retention.ts:286`) |
+| `invalid_retention_batch_size`, `invalid_retention_finalize_input` | `get_site_data_retention_candidates`, `finalize_site_data_retention` | Só chamado por `api/retention.ts` (cron), nunca por input de usuário | 503 (`retention_unavailable`, no catch do handler de `api/retention.ts`) |
 | `invalid_audit_retention_input` | `purge_site_admin_audit_logs` | Somente operação de retenção administrativa; valida lote e período mínimo antes de remover auditoria antiga | n/a |
 | `invalid_pii_read_retention_input` | `purge_site_pii_read_audit_log` | Somente operação de retenção da trilha de leitura de PII; valida janela (30..3650 dias) e tamanho do lote (1..5000) antes de remover auditoria antiga | n/a |
-| `invalid_site_storage_retention_input` | `finalize_site_storage_retention` | Somente `api/retention.ts:182`; valida bucket, lote, UUID e resultado do expurgo assíncrono de Storage | 503 (`retention_unavailable`, `api/retention.ts:286`; nova tentativa no cron seguinte) |
+| `invalid_site_storage_retention_input` | `finalize_site_storage_retention` | Somente `api/retention.ts` (`rpc('finalize_site_storage_retention')`); valida bucket, lote, UUID e resultado do expurgo assíncrono de Storage | 503 (`retention_unavailable`; nova tentativa no cron seguinte) |
 | `invalid_profile_fields` (`errcode 22023`) | correct_my_data — os dois campos em branco, ou display_name fora de 2–100 / company fora de 2–150 | Área do Cliente valida antes do envio; a RPC rejeita payload forjado (src/lib/customerAccount.ts + CustomerAccountPage) | erro no perfil |
 | `invalid_phone` (`errcode 22023`), `quote_request_not_open` (`errcode P0001`) | `correct_my_quote_phone` (telefone fora da regra de `api/_lib/contracts.ts`: trim, só `+` dígitos espaços `( ) . -`, 10–24 caracteres, 10–15 dígitos); `withdraw_my_quote_contact_consent` e `correct_my_quote_phone` (pedido fora de `new`/`triaged`/`in_progress`/`quoted`). Pedido inexistente ou de outra conta nessas duas e em `withdraw_my_whatsapp_consent` devolve `quote_request_not_found` (`errcode P0002`) (MG6/MG7) | **Sem chamador ainda** — a tela da Área do Cliente espera mockup aprovado; o cliente em `src/lib/customerAccount.ts` deve validar o telefone antes do envio e traduzir os três erros | erro no pedido |
 | `invalid_erasure_email` | `erase_customer_data` (Etapa 32) | Só `service_role`, executado manualmente via Studio (`docs/RUNBOOK_PEDIDO_TITULAR.md`) — nunca alcançável pela API pública | n/a |
@@ -67,15 +78,16 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `briefing_asset_not_verified` (`errcode P0001`) | `site_private.require_verified_briefing_asset_attachment` | O endpoint `api/briefing-assets.ts` precisa validar a assinatura binária antes do vínculo; a interface mantém arquivos não verificados indisponíveis | erro visível no anexo |
 | `briefing_asset_verification_conflict` (`errcode P0001`) | `confirm_site_briefing_asset_verification` | Somente `api/briefing-assets.ts`; indica objeto ausente, expirado, já vinculado ou metadado divergente após a inspeção | 503 sem expor detalhe interno |
 | `invalid_briefing_asset_verification` | `confirm_site_briefing_asset_verification` | Somente `api/briefing-assets.ts`; defesa para metadado de Storage malformado ou fora da faixa | 503 sem expor detalhe interno |
-| `invalid_briefing_asset_retention_input` | `finalize_briefing_asset_retention` | **Legada, sem chamador**: `api/retention.ts:182` usa `finalize_site_storage_retention`. A função continua no banco (`20260922150000_add_private_briefing_assets.sql:259`) e só seria alcançada por chamada manual | n/a enquanto não houver chamador |
-| `invalid_batch_size` | `get_briefing_asset_retention_candidates` | Somente `api/retention.ts:169`; valida o tamanho do lote antes de listar candidatos | 503 (`retention_unavailable`, `api/retention.ts:286`; nova tentativa no cron seguinte) |
+| `invalid_briefing_asset_retention_input` | `finalize_briefing_asset_retention` | **Legada, sem chamador**: `api/retention.ts` usa `finalize_site_storage_retention` (`rpc('finalize_site_storage_retention')`). A função continua no banco (`20260922150000_add_private_briefing_assets.sql:259`) e só seria alcançada por chamada manual | n/a enquanto não houver chamador |
+| `invalid_batch_size` | `get_briefing_asset_retention_candidates` | Somente `api/retention.ts` (`rpc('get_briefing_asset_retention_candidates')`); valida o tamanho do lote antes de listar candidatos | 503 (`retention_unavailable`; nova tentativa no cron seguinte) |
 | `invalid_occasion_id` | `set_my_occasion_favorite` | `src/lib/customerOccasionFavorites.ts` normaliza e rejeita IDs fora do formato editorial antes da RPC; resposta remota malformada vira indisponibilidade do recurso | erro na seleção de datas; sem gravar |
 | `invalid_favorite_state` | `set_my_occasion_favorite` | O contrato exige booleano explícito; `NULL` é rejeitado no banco em vez de ser interpretado como remoção | erro de contrato; sem gravar |
 | `occasion_favorite_limit_reached` (`errcode P0001`) | `set_my_occasion_favorite` | Limite transacional de 100 datas por conta; a interface mantém o estado anterior e informa que a sincronização não foi concluída | erro na seleção de datas |
-| `invalid_status_transition: <entity>.<de> -> <para> not allowed for <id>` (`format()`, prefixo fixo) | `site_private.enforce_status_transition` (Etapa 8, reaproveitada por `notification_deliveries` na Etapa 9) | Só dispara em update administrativo direto (Studio/SQL) — nunca alcançável pela API pública | n/a |
+| `invalid_status_transition: <entity>.<de> -> <para> not allowed for <id>` (`format()`, prefixo fixo) | `site_private.enforce_status_transition` (Etapa 8, reaproveitada por `notification_deliveries` na Etapa 9) e `update_site_quote_status` (back-office, `format('invalid_status_transition: %s -> %s')`) | Pela API pública, inalcançável. Pelo back-office, `src/lib/commercialBackofficeContract.ts` (`siteOperatorErrorMessage`) traduz para "Essa mudança de status não é permitida pela máquina de estados." | n/a na API pública; aviso na tela do back-office |
 | `invalid_notification_delivery_transition: ...` (`format()`, prefixo fixo) | `site_private.enforce_notification_delivery_lease_and_attempts` (Etapa 9) | Idem — só update administrativo direto | n/a |
 | `invariant_violated: ...` (`format()`, prefixo fixo, `errcode 23505`/`23514`) | Blocos `do $$ ... $$` de pré-checagem em migrations (Etapas 15, 24) | Só roda durante `db push`, nunca em runtime de request | n/a |
-| `invalid_notification_suppression_input` | `get_site_notification_suppression` (hash fora do formato sha256 hex) | `src/lib/notificationSuppression.ts` valida o hash antes do envio; a RPC repete a defesa | genérico |
+| `unknown_cron_name`, `invalid_cron_outcome` (`raise exception '<token>'`) | `record_cron_heartbeat` (nome fora de `retention`/`notifications`/`commercial-alerts`, ou `p_ok` nulo) | `api/_lib/cronHeartbeats.ts` (`recordCronHeartbeat`): resposta não-ok vira `cron_heartbeat_write_failed` no log e o cron segue; o tipo `CronName` impede nome fora da lista | n/a (o cron não muda a resposta) |
+| `invalid_notification_suppression_input` | `get_site_notification_suppression` (hash fora do formato sha256 hex) | **Sem chamador no código** (`src/`, `api/`, `shared/` não chamam a RPC; só o tipo gerado a cita) — concedida só a `site_api`/`service_role`; se ganha consumidor (back-office) é decisão pendente do PF-12. A RPC é a única defesa | n/a enquanto não houver chamador |
 | `invalid_notification_reprocessing_input` | `reprocess_site_notification_deliveries` (lote vazio/acima de 100, ou motivo fora de 3–200 caracteres) | A UI de back-office exige seleção e motivo antes de habilitar o botão; chegar aqui é defesa em profundidade | 400 na tela de back-office |
 | `invalid_notification_reconciliation_input` | `reconcile_site_notification_provider_events` (lote fora de 1–500) | Só `api/retention.ts` — o tamanho do lote é constante no código | 503 (`retention_unavailable`) |
 | `invalid_notification_report_input` | `get_site_notification_delivery_report` (limite fora de 1–200) | Só o back-office; o limite é fixo na chamada do cliente | genérico |
@@ -83,7 +95,7 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `not_a_site_operator` (`errcode 42501`) | Todas as 5 RPCs de back-office (`list_site_quote_requests`, `get_site_quote_request`, `update_site_quote_status`, `reply_site_quote_adjustment`, `publish_site_quote_proposal`) via `assert_site_operator()`, mais `get_site_notification_delivery_report` e `reprocess_site_notification_deliveries` (F-12) | `src/lib/commercialBackofficeContract.ts` — `isSiteOperatorError` + `siteOperatorErrorMessage` | 403 (renderizado como aviso na tela) |
 | `request_id_required`, `status_required`, `adjustment_id_required`, `response_required`, `title_required`, `storage_path_required` | RPCs de back-office (parâmetro obrigatório ausente) | Defesa em profundidade: a UI já envia tudo preenchido; se chegar aqui, o erro é exibido cru | genérico |
 | `quote_request_not_found`, `adjustment_not_found` | `get_site_quote_request`, `update_site_quote_status`, `reply_site_quote_adjustment`, `publish_site_quote_proposal` | `src/lib/commercialBackofficeContract.ts` — `siteOperatorErrorMessage` | genérico |
-| `quote_request_changed_concurrently` | `update_site_quote_status` (o `select ... for update` não encontrou mais o status esperado) | UI recarrega o detalhe e pede para repetir a ação | genérico |
+| `quote_request_changed_concurrently` (`errcode 40001`) | `update_site_quote_status` (o `select ... for update` não encontrou mais o status esperado), `publish_site_quote_proposal` | UI recarrega o detalhe e pede para repetir a ação (`siteOperatorErrorMessage`) | genérico |
 | `invalid_adjustment_status` | `reply_site_quote_adjustment` (status fora de `triaged`/`resolved`/`closed`) | Defesa em profundidade: o tipo `SiteAdjustmentReplyStatus` já restringe na UI | genérico |
 | `response_too_long` | `reply_site_quote_adjustment` (resposta acima de 500 caracteres, `errcode 22023`) | Defesa em profundidade: `BackofficePage.tsx` já limita com `maxLength={500}` e o `check` de `site_quote_adjustment_events` repete o limite. A RPC recusa em vez de cortar, porque `left()` escondia a condição comercial no fim do texto | genérico |
 | `proposal_requires_in_progress` | `publish_site_quote_proposal` (só publica a partir de `in_progress`) | `siteOperatorErrorMessage` orienta mover o pedido para `in_progress` antes de publicar | genérico |
@@ -252,6 +264,6 @@ um chute.
    termina a migration com `revoke all ... from public, anon, authenticated` seguido do
    `grant execute` explícito só para quem precisa — nunca depender do grant implícito de
    `create function`.
-5. Teste automatizado (`tests/database/status_state_machine.test.sql`, exemplo já
-   presente): `select proname, count(*) from pg_proc where pronamespace='public'::regnamespace group by proname having count(*) > 1` deve retornar zero linhas — nenhuma função
+5. Teste automatizado (`site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql`,
+   já presente): `select proname, count(*) from pg_proc where pronamespace='public'::regnamespace group by proname having count(*) > 1` deve retornar zero linhas — nenhuma função
    pública pode ter duas assinaturas simultâneas (indicaria um `drop` esquecido).

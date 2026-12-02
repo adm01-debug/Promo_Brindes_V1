@@ -96,7 +96,7 @@
       "files": ["scripts/_lib/supabaseDbQuery.mjs"],
       "manual": ["node", "scripts/_lib/supabaseDbQuery.mjs"],
       "triggers": ["manual"],
-      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+      "reason": "Helper importado por scripts/generate-database-dictionary.mjs e scripts/generate-database-schema-doc.mjs (database.yml), com teste em tests/supabase-db-query.node.mjs; execução direta só manual, após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-cac78e0a4578fcbb",
@@ -344,6 +344,14 @@
         "manual"
       ],
       "reason": "Guarda dos refs fora de refs/heads e refs/pull, no mesmo padrão de validate-env-example.mjs; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-database-drift-diff",
+      "kind": "legacy",
+      "files": ["scripts/database-drift-diff.mjs"],
+      "manual": ["node", "scripts/database-drift-diff.mjs"],
+      "triggers": ["manual"],
+      "reason": "Comparador do vigia diário de drift do banco (R8-b); referências literais: .github/workflows/database-drift.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-validate-env-example",

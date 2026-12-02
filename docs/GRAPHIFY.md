@@ -12,6 +12,19 @@ Graphify é uma ferramenta local de engenharia para navegar relações estrutura
 - O pin em uso é `graphifyy[sql]==0.9.105` com `tree_sitter_sql==0.3.13`, declarado em `requirements-graphify.txt` e espelhado em `graphifyVersion` no `.graphify.project.json`. Ele avançou por três bumps posteriores à homologação: [#123](https://github.com/adm01-debug/Promo_Brindes_V1/pull/123) (0.9.97), [#126](https://github.com/adm01-debug/Promo_Brindes_V1/pull/126) (0.9.103) e [#147](https://github.com/adm01-debug/Promo_Brindes_V1/pull/147) (0.9.105).
 - O pin em uso é também a versão homologada: a `0.9.105` foi avaliada na [comparação isolada com 0.9.94](GRAPHIFY_09105_EVALUATION_20261117.md), que fechou a lacuna dos três bumps sem laudo. As avaliações anteriores de [`0.9.94`](GRAPHIFY_0994_EVALUATION_20261027.md) e [`0.9.68`](GRAPHIFY_0968_EVALUATION_20261005.md) permanecem documentadas. Não existe laudo isolado para 0.9.97 nem 0.9.103, versões intermediárias que o pin atravessou.
 
+## Instalação do CLI
+
+O Graphify é um pacote Python (`graphifyy`), não uma dependência do `npm install`. Instale a versão fixada a partir da raiz do clone, com Python 3.11 ou mais novo (o CI usa 3.11):
+
+```bash
+python3 -m pip install --user -r requirements-graphify.txt
+python3 -c 'import tree_sitter_sql'   # o extra [sql] precisa estar presente
+graphify --version                    # deve imprimir a versão de graphifyVersion em .graphify.project.json
+npm run graph:doctor                  # confere ambiente, raiz e versão antes do primeiro build
+```
+
+Instale sempre por `requirements-graphify.txt`, nunca `pip install graphifyy` solto: o wrapper recusa binário de versão diferente da fixada. Se `graphify` não for encontrado depois da instalação, o diretório de scripts do `pip --user` (em geral `~/.local/bin`) está fora do `PATH`. Com `uv`, o equivalente é `uv pip install --system -r requirements-graphify.txt`. Nas sessões de nuvem do Claude Code o hook `.claude/hooks/session-start.sh` faz essa instalação e o primeiro build sozinho; no CI, quem instala é `.github/workflows/graphify.yml`.
+
 ## Dois mapas, dois propósitos
 
 O build produz corpora separados antes da extração, em vez de misturar toda a engenharia em um único mapa:

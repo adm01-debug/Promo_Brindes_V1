@@ -4,7 +4,7 @@ F-02,Responsavel estados e SLA por pedido,Colunas responsavel/prazo em quote_req
 F-03,Back-office minimo,Publicar proposta mudar status triar ajustes via UI,COMPLETA,100,#225,"Back-office entregue: migration 20261122030000_add_commercial_backoffice_rpcs.sql com allowlist site_private.commercial_operators, trilha append-only site_private.commercial_audit_log, helper assert_site_operator() e 5 RPCs (list_site_quote_requests, get_site_quote_request, update_site_quote_status, reply_site_quote_adjustment, publish_site_quote_proposal); UI /admin/orcamentos integrada (BackofficePage + commercialBackoffice.ts + contrato camelCase); 52 assertions pgTAP (28 estruturais + 30 funcionais, 737/737 PASS) e 11 testes vitest de contrato.",P1
 F-04,Bloqueio apos 3 ajustes pendentes,Quarto pedido recebe mensagem explicando o limite de 3 em analise e link para falar com a equipe; ADJUSTMENT_PENDING_LIMIT_MESSAGE traduz o P0001 e a pagina mantem as demais recusas cruas,COMPLETA,100,,PF-04,P2
 F-05,Mensagens da equipe ao cliente,"Evento 'message' (resposta da equipe) visivel ao cliente; aviso de proposta vem de 'status_changed' + 'Proposta disponivel', enquanto 'proposal_published' e trilha interna",COMPLETA,100,#235,PR F-05 (migration 20261122070000) + teste plan(22),P2
-F-06,Fale conosco com destino,contact_requests gravado sem consumidor,PARCIAL,50,,PF-06,P2
+F-06,Fale conosco com destino,"contact_requests enfileira alerta ao time comercial pelo trigger contact_requests_enqueue_commercial_alert (migration 20261117010000, aplicada no projeto isolado); a entrega depende do mesmo destino do F-01",BLOQUEADA,90,,"PF-06; falta somente COMMERCIAL_TEAM_WEBHOOK_URL/_TOKEN em producao, como no F-01",P2
 F-07,Confirmacao por e-mail Resend,RESEND_API_KEY + SITE_EMAIL_FROM em producao,BLOQUEADA,70,#82,PF-07,P1
 F-08,Confirmacao por WhatsApp Cloud API,4 variaveis WHATSAPP_* + template Meta aprovado,BLOQUEADA,70,#82,PF-08,P1
 F-09,Webhooks de entrega Resend/WhatsApp,Secrets + URLs; bug 500 em payload invalido,PARCIAL,60,,PF-09,P2
@@ -94,7 +94,7 @@ F-92,Funil analytics homologado erros CWV p75,Coleta instalada; recepcao e basel
 F-93,Catalogo publico monitorado,Sonda diaria 36 colunas verde 02-11/10,COMPLETA,100,#83,A-022,P2
 F-94,Release candidato smoke promote rollback,Fluxo automatico com detector de drift diario,COMPLETA,100,#52;#55;#63;#65;#67;#68;#77;#78;#79,A-001,P1
 F-95,CI mais barato e rapido,Matriz e cache sem otimizacao,PENDENTE,0,,PF-95,P3
-F-96,Graphify reproduzivel,Automacao nao le .graphifyignore; mapa banco sem RPCs,PARCIAL,60,#95,PF-106,P3
+F-96,Graphify reproduzivel,Leitura do .graphifyignore resolvida (scripts/graphify.mjs:178-181); resta 'mapa banco sem RPCs' (NAO VERIFICADO em 01/12/2026),PARCIAL,60,#95,PF-106,P3
 F-97,Matriz de fechamento reconciliada,"Matriz 230 relida contra abcd725 em 22/11: 119 I / 100 P / 0 N / 11 E, 17 linhas revisadas (so LK10 muda de estado) e tabela de evidencias no MATRIZ_INDEX",COMPLETA,100,,PF-109,P3
 F-98,Codigo morto removido,Graphify aponta nos de baixa conectividade sem verificacao,COMPLETA,100,#191,PF-112,P3
 F-99,Produto inexistente com mensagem adequada,Mensagem de falha temporaria em vez de 404 distinto,PARCIAL,70,,PF-114,P3

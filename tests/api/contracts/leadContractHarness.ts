@@ -55,7 +55,7 @@ export function quotePayload(): Record<string, unknown> {
       key: '11111111-1111-4111-8111-111111111111::verde',
       productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila',
       sku: 'MO-42', imageUrl: 'https://cdn.example.test/mochila.webp', quantity: 100, minQuantity: 50,
-      variantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
+      colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
     }],
     campaign: { source: 'finder', moment: 'onboarding', audience: 'colaboradores', scale: '51-200', mood: 'sustentavel' },
     briefing: { actionName: 'Boas-vindas 2026', budgetRange: '51-100', budgetScope: 'por-pessoa', responseChannel: 'whatsapp', brandAssetStatus: 'logo-pronto' },
