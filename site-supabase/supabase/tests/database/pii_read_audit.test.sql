@@ -8,7 +8,7 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 set local request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 
-select plan(45);
+select plan(48);
 
 -- A trilha é privada: só service_role lê; ninguém além do site grava.
 select ok(not pg_catalog.has_table_privilege('anon', 'site_private.pii_read_audit_log', 'select'), 'anon não lê a trilha de leitura de PII');
@@ -315,6 +315,42 @@ select is(
    where actor_kind = 'operador' and filter = current_setting('pgtap.test_request_id')),
   1::bigint,
   'detalhe do back-office registra a leitura com o id do orçamento'
+);
+
+-- === Confirmacao de tratamento (MG3) ===========================================
+-- get_my_data_access devolve display_name e company: a leitura do perfil entra
+-- na trilha, uma linha por chamada, com row_count 1 se o perfil existe e 0 se nao.
+insert into site_private.customer_profiles (user_id, verified_email, display_name, company)
+values ('11111111-1111-4111-8111-111111111111', 'titular@example.test', 'Cliente PII', 'Empresa PII');
+set local request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
+
+select is(
+  public.get_my_data_access() #>> '{profile,displayName}',
+  'Cliente PII',
+  'get_my_data_access continua devolvendo o perfil do titular'
+);
+
+select is(
+  (select count(*) from site_private.pii_read_audit_log
+   where table_name = 'customer_profiles'
+     and subject = '11111111-1111-4111-8111-111111111111'::uuid
+     and performed_by = '11111111-1111-4111-8111-111111111111'
+     and actor_kind = 'titular' and row_count = 1),
+  1::bigint,
+  'MG3: get_my_data_access grava 1 leitura de customer_profiles do titular'
+);
+
+-- Titular sem perfil: a leitura e registrada com row_count = 0.
+set local request.jwt.claim.sub = '22222222-2222-4222-8222-222222222222';
+select public.get_my_data_access();
+
+select is(
+  (select count(*) from site_private.pii_read_audit_log
+   where table_name = 'customer_profiles'
+     and subject = '22222222-2222-4222-8222-222222222222'::uuid
+     and actor_kind = 'titular' and row_count = 0),
+  1::bigint,
+  'MG3: sem perfil a leitura e registrada com row_count 0'
 );
 
 -- === Retenção ==================================================================

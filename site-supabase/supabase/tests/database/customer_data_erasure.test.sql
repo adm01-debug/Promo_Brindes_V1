@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(46);
+select plan(63);
 
 select ok(not pg_catalog.has_function_privilege('anon', 'public.erase_customer_data(text, uuid)', 'execute'), 'anon não apaga dados de titular');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.erase_customer_data(text, uuid)', 'execute'), 'authenticated não apaga dados de titular (operação administrativa)');
@@ -99,6 +99,12 @@ where delivery.request_kind = 'quote'
   and delivery.request_id = (
     select id from site_private.quote_requests where client_request_id = 'erasure-test-quote-1'
   );
+
+-- O ajuste some pelo cascade da conta Auth; o id fica guardado para conferir a
+-- entrega dele depois do apagamento.
+select set_config('pgtap.erasure_adjustment_id', (
+  select id::text from site_private.quote_adjustment_requests where client_request_id = 'erasure-adjustment-001'
+), true);
 
 create temporary table erasure_result as select public.erase_customer_data('  Fulano@Example.TEST  ') as result;
 
@@ -214,8 +220,37 @@ select is(
 );
 select is(
   (select (result ->> 'notificationsCancelled')::integer from erasure_result),
-  2,
-  'as 2 entregas enfileiradas pelo trigger sao canceladas'
+  4,
+  'as 2 entregas do pedido e os alertas de contato e de ajuste (MG5) entram em notificationsCancelled'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   join site_private.contact_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'contact' and request.client_request_id = 'erasure-test-contact-1'),
+  'cancelled',
+  'MG5: alerta de contato pendente sai da fila no ato do apagamento'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   where delivery.request_kind = 'adjustment'
+     and delivery.request_id = current_setting('pgtap.erasure_adjustment_id')::uuid),
+  'cancelled',
+  'MG5: alerta de ajuste pendente sai da fila mesmo com o ajuste apagado pelo cascade'
+);
+select is(
+  (select count(*) from site_private.quote_request_events event
+   join site_private.quote_requests request on request.id = event.quote_request_id
+   where request.client_request_id = 'erasure-test-quote-1' and event.event_type = 'data_erased'),
+  1::bigint,
+  'D10: um evento data_erased por pedido anonimizado'
+);
+select ok(
+  (select bool_and(event.audience = 'internal' and event.description is null
+     and event.title = 'Dados pessoais apagados a pedido do titular')
+   from site_private.quote_request_events event
+   join site_private.quote_requests request on request.id = event.quote_request_id
+   where request.client_request_id = 'erasure-test-quote-1' and event.event_type = 'data_erased'),
+  'D10: o evento e interno, com titulo fixo e sem descricao'
 );
 select is(
   (select delivery.status from site_private.notification_deliveries delivery
@@ -281,6 +316,35 @@ select is(
   (select (result ->> 'notificationsCancelled')::integer from erasure_result_2), 0,
   'segunda execucao: 0 entregas canceladas porque o conjunto de orcamentos alcancaveis pelo e-mail ja esta vazio (a primeira trocou email por titular-...@erased.invalid e zerou customer_user_id)'
 );
+
+select is(
+  (select count(*) from site_private.quote_request_events where event_type = 'data_erased'),
+  1::bigint,
+  'D10: segunda execucao nao duplica o evento data_erased'
+);
+
+-- O titular nao ve o evento: get_my_quote_request so devolve audience customer.
+-- O pedido apagado nao tem mais dono; um leitor e vinculado so para a leitura.
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values (
+  '00000000-0000-0000-0000-000000000000', 'abababab-abab-4bab-8bab-abababababab',
+  'authenticated', 'authenticated', 'leitor-d10@example.test', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()
+);
+update site_private.quote_requests set customer_user_id = 'abababab-abab-4bab-8bab-abababababab'
+where client_request_id = 'erasure-test-quote-1';
+set local request.jwt.claims = '{"sub":"abababab-abab-4bab-8bab-abababababab","role":"authenticated"}';
+select is(
+  (select count(*) from jsonb_array_elements(public.get_my_quote_request(
+     (select id from site_private.quote_requests where client_request_id = 'erasure-test-quote-1')
+   ) -> 'events') event where event ->> 'type' = 'data_erased'),
+  0::bigint,
+  'D10: get_my_quote_request nao mostra o evento data_erased ao cliente'
+);
+update site_private.quote_requests set customer_user_id = null
+where client_request_id = 'erasure-test-quote-1';
+set local request.jwt.claims = '';
 
 select throws_like(
   $$ select public.erase_customer_data('nao-e-email') $$,
@@ -351,6 +415,170 @@ select is(
   (select contact_name from site_private.quote_requests where client_request_id = 'erasure-test-quote-unbound'),
   '[apagado a pedido do titular]',
   'orçamento órfão é anonimizado na autoexclusão'
+);
+
+-- === MG5: limpeza imediata da fila e da trilha comercial =======================
+-- Os cancelamentos passam pelo nucleo cancel_ineligible_notification_backlog: a
+-- entrega ja enviada nao muda e a que esta em processing com lease vivo fica para
+-- a reconciliacao (o mesmo guarda do corte de backlog).
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values (
+  '00000000-0000-0000-0000-000000000000', 'ffffffff-ffff-4fff-8fff-ffffffffffff',
+  'authenticated', 'authenticated', 'beltrano@example.test', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()
+);
+insert into site_private.quote_requests (
+  client_request_id, request_hash, source, contact_name, company, email, phone, client_submitted_at,
+  customer_user_id
+) values (
+  'erasure-mg5-quote', repeat('4', 64), 'site-promo-brindes',
+  'Beltrano', 'Empresa Beltrano', 'beltrano@example.test', '11944443333', now(),
+  'ffffffff-ffff-4fff-8fff-ffffffffffff'
+);
+insert into site_private.quote_adjustment_requests (quote_request_id, requested_by, client_request_id, message)
+select id, 'ffffffff-ffff-4fff-8fff-ffffffffffff', 'erasure-mg5-adjustment', 'Trocar a cor do kit'
+from site_private.quote_requests where client_request_id = 'erasure-mg5-quote';
+select set_config('pgtap.mg5_adjustment_id', (
+  select id::text from site_private.quote_adjustment_requests where client_request_id = 'erasure-mg5-adjustment'
+), true);
+insert into site_private.commercial_audit_log (actor_label, action, quote_request_id, detail)
+select 'Operador MG5', 'adjustment_replied', id, jsonb_build_object(
+  'adjustmentId', current_setting('pgtap.mg5_adjustment_id'), 'status', 'in_progress',
+  'response', 'Beltrano, ajustamos a cor para a Empresa Beltrano')
+from site_private.quote_requests where client_request_id = 'erasure-mg5-quote';
+
+insert into site_private.contact_requests (
+  client_request_id, request_hash, source, contact_name, email, phone, message, client_submitted_at
+) values
+  ('erasure-mg5-contact-pending', repeat('3', 64), 'site-promo-brindes-contact',
+   'Beltrano', 'beltrano@example.test', '11944443333', 'Contato pendente', now()),
+  ('erasure-mg5-contact-sent', repeat('2', 64), 'site-promo-brindes-contact',
+   'Beltrano', 'beltrano@example.test', '11944443333', 'Contato enviado', now()),
+  ('erasure-mg5-contact-processing', repeat('1', 64), 'site-promo-brindes-contact',
+   'Beltrano', 'beltrano@example.test', '11944443333', 'Contato em envio', now());
+
+update site_private.notification_deliveries delivery set
+  status = 'processing', attempts = delivery.attempts + 1, claimed_at = now(),
+  lease_token = gen_random_uuid(), lease_expires_at = now() + interval '5 minutes', updated_at = now()
+from site_private.contact_requests request
+where delivery.request_kind = 'contact' and delivery.request_id = request.id
+  and request.client_request_id in ('erasure-mg5-contact-sent', 'erasure-mg5-contact-processing');
+update site_private.notification_deliveries delivery set
+  status = 'sent', lease_token = null, lease_expires_at = null, updated_at = now()
+from site_private.contact_requests request
+where delivery.request_kind = 'contact' and delivery.request_id = request.id
+  and request.client_request_id = 'erasure-mg5-contact-sent';
+
+create temporary table erasure_result_mg5 as select public.erase_customer_data('beltrano@example.test') as result;
+
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   join site_private.contact_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'contact' and request.client_request_id = 'erasure-mg5-contact-pending'),
+  'cancelled',
+  'MG5: alerta de contato pendente fica cancelled'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   join site_private.contact_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'contact' and request.client_request_id = 'erasure-mg5-contact-sent'),
+  'sent',
+  'MG5: entrega ja enviada nao muda'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   join site_private.contact_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'contact' and request.client_request_id = 'erasure-mg5-contact-processing'),
+  'processing',
+  'MG5: entrega em processing com lease vivo fica para a reconciliacao (guarda do nucleo)'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   where delivery.request_kind = 'adjustment'
+     and delivery.request_id = current_setting('pgtap.mg5_adjustment_id')::uuid),
+  'cancelled',
+  'MG5: alerta de ajuste pendente fica cancelled'
+);
+select is(
+  (select (result ->> 'notificationsCancelled')::integer from erasure_result_mg5),
+  (select count(*)::integer from site_private.notification_deliveries delivery
+   join site_private.quote_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'quote' and request.client_request_id = 'erasure-mg5-quote'
+     and delivery.status = 'cancelled') + 2,
+  'MG5: notificationsCancelled soma as entregas do pedido, o contato pendente e o ajuste'
+);
+select is(
+  (select count(*) from site_private.admin_audit_log
+   where table_name = 'notification_deliveries' and performed_by = 'erase_customer_data'
+     and application_name = 'cancel_ineligible_notification_backlog: apagamento a pedido do titular'
+     and row_id in (
+       select delivery.id::text from site_private.notification_deliveries delivery
+       where (delivery.request_kind = 'adjustment'
+              and delivery.request_id = current_setting('pgtap.mg5_adjustment_id')::uuid)
+          or (delivery.request_kind = 'contact' and delivery.request_id = (
+                select id from site_private.contact_requests
+                where client_request_id = 'erasure-mg5-contact-pending')))),
+  2::bigint,
+  'MG5: cada cancelamento de contato e de ajuste deixa trilha em admin_audit_log'
+);
+select is(
+  (select log.detail ->> 'response' from site_private.commercial_audit_log log
+   join site_private.quote_requests request on request.id = log.quote_request_id
+   where request.client_request_id = 'erasure-mg5-quote'),
+  '[apagado a pedido do titular]',
+  'MG5: a resposta do operador no log comercial vira o marcador'
+);
+select is(
+  (select log.detail ->> 'adjustmentId' from site_private.commercial_audit_log log
+   join site_private.quote_requests request on request.id = log.quote_request_id
+   where request.client_request_id = 'erasure-mg5-quote'),
+  current_setting('pgtap.mg5_adjustment_id'),
+  'MG5: as demais chaves do detail sao preservadas'
+);
+
+-- D10, regra de nao duplicar: a 2a chamada acima nao alcanca nenhum pedido (o
+-- e-mail ja virou titular-...@erased.invalid), entao nao exercita o filtro. Aqui a
+-- chamada ALCANCA um pedido ja anonimizado (customer_user_id ainda preenchido):
+-- ele entra em v_quote_ids, mas nao em v_erased_ids, e nao ganha evento.
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values (
+  '00000000-0000-0000-0000-000000000000', 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',
+  'authenticated', 'authenticated', 'repetido-d10@example.test', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()
+);
+insert into site_private.quote_requests (
+  client_request_id, request_hash, source, contact_name, company, email, phone, client_submitted_at,
+  customer_user_id
+) values (
+  'erasure-d10-already-erased', repeat('5', 64), 'site-promo-brindes',
+  '[apagado a pedido do titular]', '[apagado a pedido do titular]', 'titular-d10d10d10d10d10d@erased.invalid',
+  '00000000000', now(), 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd'
+);
+create temporary table erasure_result_d10 as select public.erase_customer_data('repetido-d10@example.test') as result;
+select is(
+  (select (result ->> 'quotesAnonymized')::integer from erasure_result_d10), 0,
+  'D10: pedido ja anonimizado alcancado pela chamada nao e reanonimizado'
+);
+select is(
+  (select count(*) from site_private.quote_request_events event
+   join site_private.quote_requests request on request.id = event.quote_request_id
+   where request.client_request_id = 'erasure-d10-already-erased' and event.event_type = 'data_erased'),
+  0::bigint,
+  'D10: pedido ja anonimizado alcancado pela chamada nao ganha evento data_erased'
+);
+
+-- Todos os tipos validos de evento continuam aceitos (pega regressao quando outra
+-- migration recriar o check sem um deles).
+select lives_ok(
+  $$ insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
+     select request.id, kind.event_type, 'Evento de teste ' || kind.event_type, 'internal'
+     from site_private.quote_requests request
+     cross join (values ('received'), ('status_changed'), ('message'), ('proposal_published'),
+                        ('adjustment_requested'), ('data_erased')) as kind(event_type)
+     where request.client_request_id = 'erasure-mg5-quote' $$,
+  'os 6 event_type validos sao aceitos pelo check'
 );
 
 select * from finish();
