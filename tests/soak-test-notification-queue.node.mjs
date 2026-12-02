@@ -93,7 +93,10 @@ function soak(t, env, { mode = 'ok', withPsql = true, fanOut = 1 } = {}) {
       ...env,
     },
   });
-  const reportFile = path.join(root, 'docs', 'RELATORIO_SOAK_TEST_FILA_20260916.md');
+  // NOVO-PC-01: o nome do relatorio leva a data da execucao, entao o teste procura
+  // o do dia em vez do nome fixo de 20260916 (que agora e historico preservado).
+  const stamp = new Date().toISOString().slice(0, 10).replaceAll('-', '');
+  const reportFile = path.join(root, 'docs', `RELATORIO_SOAK_TEST_FILA_${stamp}.md`);
   return {
     result,
     state: JSON.parse(fs.readFileSync(stateFile, 'utf8')),
