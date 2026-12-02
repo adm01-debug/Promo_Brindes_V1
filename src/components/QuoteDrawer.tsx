@@ -51,6 +51,20 @@ export function QuoteDrawer() {
     setQuantityDrafts({});
   };
 
+  // E-086: rascunho de quantidade de item removido (ou da seleção limpa) não fica pendurado.
+  useEffect(() => {
+    setQuantityDrafts((drafts) => {
+      const keys = new Set(cart.items.map((item) => item.key));
+      const kept = Object.entries(drafts).filter(([key]) => keys.has(key));
+      return kept.length === Object.keys(drafts).length ? drafts : Object.fromEntries(kept);
+    });
+  }, [cart.items]);
+
+  // E-074: "Link copiado" descreve a seleção de antes; qualquer mudança nela volta ao estado inicial.
+  useEffect(() => {
+    setShareState((state) => (state === 'copied' || state === 'shared' || state === 'limited' ? 'idle' : state));
+  }, [cart.items]);
+
   useEffect(() => {
     if (cart.drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
     else commitDraftsOnCloseRef.current();
