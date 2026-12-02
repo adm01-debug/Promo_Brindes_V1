@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-02 12:43 UTC · HEAD em `ae7ef42` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-02 13:20 UTC · HEAD em `2ee811e` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 124 | 66 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 126 | 64 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 34 | 166 |
-| **Total** | **390** | **158** | **232** |
+| **Total** | **390** | **160** | **230** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -49,7 +49,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:31`<br>`tests/api/briefing-assets.test.ts:138` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:72` |
-| `E-012` | Schema Zod do webhook do WhatsApp | `api/notification-events-whatsapp.ts:19`<br>`api/notification-events-whatsapp.ts:105`<br>`tests/api/notification-events-whatsapp.test.ts:117` |
+| `E-012` | Schema Zod do webhook do WhatsApp | `api/notification-events-whatsapp.ts:20`<br>`api/notification-events-whatsapp.ts:106`<br>`tests/api/notification-events-whatsapp.test.ts:117` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/site-page.ts:76`<br>`api/site-page.ts:81`<br>`tests/api/site-page.test.ts:95` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:152`<br>`tests/api/contracts/validation-matrix.contract.test.ts:264` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
@@ -58,6 +58,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-021` | Caso de JSON inválido em todos os POST | `tests/api/contracts/invalid-json.contract.test.ts:7`<br>`tests/api/contracts/invalid-json.contract.test.ts:45` |
 | `E-022` | Caso de método não permitido com header `Allow` | `tests/api/notification-events-whatsapp.test.ts:34` |
 | `E-023` | Caso de `content-type` incompatível (415) | `tests/api/contracts/media-type.contract.test.ts:6`<br>`tests/api/contracts/media-type.contract.test.ts:20` |
+| `E-024` | Caso de corpo acima do limite (413) com pré-checagem | `tests/api/contracts/payload-size.contract.test.ts:1`<br>`tests/api/contracts/payload-size.contract.test.ts:60` |
 | `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:203`<br>`tests/api/commercial-alerts-cron.test.ts:215`<br>`tests/api/commercial-alerts-cron.test.ts:228` |
 | `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:76`<br>`tests/api/shared-selections.test.ts:233`<br>`tests/api/shared-selections.test.ts:246` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:138`<br>`tests/api/customer-proposals.test.ts:72` |
@@ -73,10 +74,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
+| `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/notification-events-resend.ts:64`<br>`api/notification-events-whatsapp.ts:151` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:89` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:85`<br>`tests/api/maxDuration.test.ts:89`<br>`tests/api/maxDuration.test.ts:94` |
 | `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:86` |
-| `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:68`<br>`tests/api/notification-events-whatsapp.test.ts:34` |
+| `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:53`<br>`api/notification-events-whatsapp.ts:69`<br>`tests/api/notification-events-whatsapp.test.ts:34` |
 | `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:138`<br>`tests/api/serverless-hardening.test.ts:24` |
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
 | `E-061` | Preview por URL de branch recebe 403 nos formulários | `api/_lib/siteOrigin.ts:4`<br>`tests/api/site-origin.test.ts:88` |
