@@ -86,6 +86,64 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    // E-025: os caminhos de recusa de assinatura que faltavam no nível do
+    // handler. O caso acima cobre hex inválido; aqui entram outro segredo,
+    // corpo alterado depois de assinar, header ausente e assinatura de tamanho
+    // diferente — este último é o caminho da comparação em tempo constante, que
+    // estoura se o verificador não conferir o tamanho antes.
+    it('E-025: assinatura gerada com outro app secret é recusada sem chamar o banco', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const rawBody = JSON.stringify(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }]));
+      const response = await handler.fetch(signedPostRequest(null, {
+        rawBody,
+        signature: `sha256=${createHmac('sha256', 'outro-app-secret-qualquer').update(rawBody).digest('hex')}`,
+      }));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-025: corpo alterado depois de assinar é recusado sem chamar o banco', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const assinado = JSON.stringify(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }]));
+      const alterado = assinado.replace('delivered', 'failed');
+      const response = await handler.fetch(signedPostRequest(null, {
+        rawBody: alterado,
+        signature: `sha256=${createHmac('sha256', APP_SECRET).update(assinado).digest('hex')}`,
+      }));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-025: requisição sem o header de assinatura é recusada sem chamar o banco', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(new Request('https://example.test/api/notification-events-whatsapp', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }])),
+      }));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-025: assinatura hexadecimal de tamanho diferente é recusada sem estourar', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      // hex válido, mas 8 bytes contra os 32 do HMAC.
+      const response = await handler.fetch(signedPostRequest(
+        statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }]),
+        { signature: `sha256=${Buffer.alloc(8, 7).toString('hex')}` },
+      ));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
     it('chama a RPC apenas para status delivered/failed, ignorando sent/read', async () => {
       configureEnv();
       const calls: Array<Record<string, unknown>> = [];

@@ -1,9 +1,21 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 import handler from '../../api/notification-events-resend.js';
 
 const SECRET = `whsec_${Buffer.from('resend-webhook-test-secret-0001').toString('base64')}`;
 const DELIVERY_ID = 'a2d52926-96ef-4d72-a5e6-da3d8daed7b4';
+// E-026: o handler compara o svix-timestamp com o relógio do processo e não
+// expõe `now`. Sem instante fixo, o timestamp calculado na montagem da
+// requisição podia envelhecer durante uma execução lenta e virar 401 num teste
+// que deveria passar.
+const NOW_MS = Date.UTC(2026, 10, 22, 12, 0, 0);
+const NOW_SECONDS = Math.floor(NOW_MS / 1000);
+const OUTRO_SEGREDO = `whsec_${Buffer.from('outro-segredo-de-webhook-0002').toString('base64')}`;
+
+function svixDigest(id: string, timestamp: string, rawBody: string, secret: string): string {
+  const key = Buffer.from(secret.slice('whsec_'.length), 'base64');
+  return `v1,${createHmac('sha256', key).update(`${id}.${timestamp}.${rawBody}`).digest('base64')}`;
+}
 
 function configureEnv() {
   vi.stubEnv('SITE_SUPABASE_URL', 'https://xlzmclcjdncjfdrjxclt.supabase.co');
@@ -15,12 +27,8 @@ function configureEnv() {
 function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: string; signature?: string; rawBody?: string } = {}): Request {
   const rawBody = overrides.rawBody ?? JSON.stringify(payload);
   const id = overrides.id ?? 'msg_test_1';
-  const timestamp = overrides.timestamp ?? String(Math.floor(Date.now() / 1000));
-  const signature = overrides.signature ?? (() => {
-    const key = Buffer.from(SECRET.slice('whsec_'.length), 'base64');
-    const digest = createHmac('sha256', key).update(`${id}.${timestamp}.${rawBody}`).digest('base64');
-    return `v1,${digest}`;
-  })();
+  const timestamp = overrides.timestamp ?? String(NOW_SECONDS);
+  const signature = overrides.signature ?? svixDigest(id, timestamp, rawBody, SECRET);
   return new Request('https://example.test/api/notification-events-resend', {
     method: 'POST',
     headers: { 'svix-id': id, 'svix-timestamp': timestamp, 'svix-signature': signature, 'content-type': 'application/json' },
@@ -29,7 +37,9 @@ function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: s
 }
 
 describe('api/notification-events-resend (Etapa 30)', () => {
-  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+  // shouldAdvanceTime mantém os await do handler funcionando com o relógio preso.
+  beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true }); vi.setSystemTime(NOW_MS); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
   it('rejeita método diferente de POST', async () => {
     configureEnv();
@@ -58,7 +68,7 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     configureEnv();
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    const staleTimestamp = String(Math.floor(Date.now() / 1000) - 600);
+    const staleTimestamp = String(NOW_SECONDS - 600);
     const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_1' } }, { timestamp: staleTimestamp }));
     expect(response.status).toBe(401);
     expect(fetchMock).not.toHaveBeenCalled();
@@ -182,6 +192,94 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     expect(failure!.error).toBe('Error');
     expect(JSON.stringify(failure)).not.toContain('cliente@example.test');
     expect(failure).not.toHaveProperty('message');
+  });
+
+  // E-025: os cinco caminhos de recusa de assinatura, no nível do handler. Antes
+  // existiam só "assinatura inválida" e "timestamp fora da janela"; faltavam a
+  // assinatura de OUTRO segredo, o corpo alterado depois de assinar e a
+  // assinatura de tamanho diferente, que é o caminho da comparação em tempo
+  // constante — o que estoura ali vira 500 e faz o Svix reentregar para sempre.
+  it('E-025: assinatura gerada com outro segredo é recusada sem chamar o banco', async () => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const rawBody = JSON.stringify({ type: 'email.delivered', data: { email_id: 'em_1' } });
+    const response = await handler.fetch(signedRequest(null, {
+      rawBody,
+      signature: svixDigest('msg_test_1', String(NOW_SECONDS), rawBody, OUTRO_SEGREDO),
+    }));
+    expect(response.status).toBe(401);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('E-025: corpo alterado depois de assinar é recusado sem chamar o banco', async () => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const assinado = JSON.stringify({ type: 'email.delivered', data: { email_id: 'em_1' } });
+    const alterado = assinado.replace('email.delivered', 'email.bounced');
+    const response = await handler.fetch(signedRequest(null, {
+      rawBody: alterado,
+      signature: svixDigest('msg_test_1', String(NOW_SECONDS), assinado, SECRET),
+    }));
+    expect(response.status).toBe(401);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('E-025: assinatura de tamanho diferente é recusada sem estourar', async () => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    // base64 de 8 bytes contra os 32 do HMAC: timingSafeEqual recusa buffers de
+    // tamanhos diferentes com exceção, então o verificador tem de comparar o
+    // tamanho antes.
+    const curta = `v1,${Buffer.alloc(8, 7).toString('base64')}`;
+    const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_1' } }, { signature: curta }));
+    expect(response.status).toBe(401);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  // E-028: os casos que faltavam do contrato do webhook.
+  it('E-028: corpo assinado que não é JSON responde 400 invalid_json', async () => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await handler.fetch(signedRequest(null, { rawBody: '{"type":' }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'invalid_json' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('E-028: created_at válido é propagado como p_occurred_at', async () => {
+    configureEnv();
+    const corpos: Array<Record<string, unknown>> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: string | URL, init?: RequestInit) => {
+      corpos.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+      return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+    }));
+    const response = await handler.fetch(signedRequest({
+      type: 'email.delivered', created_at: '2026-11-20T12:34:56.000Z', data: { email_id: 'em_42' },
+    }));
+    expect(response.status).toBe(200);
+    expect(corpos[0]?.p_occurred_at).toBe('2026-11-20T12:34:56.000Z');
+  });
+
+  it.each([
+    ['type numérico', { type: 42, data: { email_id: 'em_1' } }],
+    ['data como texto', { type: 'email.delivered', data: 'não-é-objeto' }],
+    ['data como lista', { type: 'email.delivered', data: [] }],
+    ['email_id numérico', { type: 'email.delivered', data: { email_id: 7 } }],
+    ['bounce como texto', { type: 'email.bounced', data: { email_id: 'em_1', bounce: 'HardBounce' } }],
+    ['bounce.type numérico', { type: 'email.bounced', data: { email_id: 'em_1', bounce: { type: 9 } } }],
+    ['created_at numérico', { type: 'email.delivered', created_at: 1700000000, data: { email_id: 'em_1' } }],
+  ])('E-028: %s responde 400 invalid_payload sem chamar o banco', async (_rotulo, payload) => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await handler.fetch(signedRequest(payload));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'invalid_payload' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('recusa uma estrutura JSON assinada que não é um evento Resend', async () => {
