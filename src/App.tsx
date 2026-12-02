@@ -85,8 +85,22 @@ function ScrollManager() {
   return null;
 }
 
-function RouteFallback() {
-  return <div className="route-fallback" role="status" aria-label="Carregando página"><span /><span /><span /></div>;
+// Exportado para o teste do contrato de acessibilidade (N-088): a região viva
+// precisa ter texto, e isso se confere renderizando só este pedaço.
+export function RouteFallback() {
+  // N-088: a região tinha role="status" e três quadros vazios. `aria-label` em
+  // elemento não interativo não é anunciado de forma confiável como conteúdo da
+  // região viva, então o leitor de tela ouvia a troca de rota e não recebia
+  // texto nenhum. O texto passa a existir de verdade, invisível; os três
+  // quadros são decoração e saem da árvore de acessibilidade.
+  return (
+    <div className="route-fallback" role="status">
+      <span className="sr-only">Carregando página…</span>
+      <span aria-hidden="true" />
+      <span aria-hidden="true" />
+      <span aria-hidden="true" />
+    </div>
+  );
 }
 
 // Reseta o error boundary a cada troca de rota: se um lazy chunk falhar ao

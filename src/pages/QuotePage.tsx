@@ -146,6 +146,8 @@ export default function QuotePage() {
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
   const cartInitializedRef = useRef(false);
   const briefingTrackedRef = useRef(false);
+  // N-095: o título da confirmação recebe o foco ao chegar.
+  const successTitleRef = useRef<HTMLHeadingElement>(null);
   const identityInitializedRef = useRef(false);
   const submitAbortControllerRef = useRef<AbortController | null>(null);
   const currentIdentityRef = useRef(identityKey);
@@ -190,7 +192,7 @@ export default function QuotePage() {
   // acabou de ser confirmado; recusar não altera nada no atendimento.
   const [feedback, setFeedback] = useState<'sim' | 'parcial' | 'nao' | 'recusado' | null>(null);
   const [submittedHasCampaign, setSubmittedHasCampaign] = useState(false);
-  useInitialSuccessScroll(hasSuccess);
+  useInitialSuccessScroll(hasSuccess, successTitleRef);
 
   useEffect(() => () => {
     // A navegação não pode deixar uma solicitação antiga concluir em segundo
@@ -565,7 +567,7 @@ export default function QuotePage() {
         <div className="sp-panel">
           <span className="success-page__icon"><CheckCircle2 size={42} /></span>
           <span className="section-kicker">{endpointSuccess ? 'Solicitação recebida' : 'Briefing em movimento'}</span>
-          <h1>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
+          <h1 ref={successTitleRef} tabIndex={-1}>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
           <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
           {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
 

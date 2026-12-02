@@ -1,6 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, type RefObject } from 'react';
 
-export function useInitialSuccessScroll(active: boolean) {
+/**
+ * N-095: ao chegar à confirmação, a página ia para o topo mas o foco continuava
+ * onde estava — no botão de enviar, que acabou de desaparecer. Quem usa teclado
+ * ou leitor de tela perdia a posição e não ouvia a confirmação. Passando o
+ * título, ele recebe o foco junto com a rolagem, no mesmo efeito.
+ */
+export function useInitialSuccessScroll(active: boolean, titleRef?: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!active) return;
     const root = document.documentElement;
@@ -30,6 +36,8 @@ export function useInitialSuccessScroll(active: boolean) {
     window.addEventListener('pointerdown', stopRetries);
     window.addEventListener('keydown', stopRetries);
     scrollToTop();
+    // preventScroll: o foco não pode disputar a rolagem com scrollToTop.
+    titleRef?.current?.focus({ preventScroll: true });
     const firstFrame = window.requestAnimationFrame(() => {
       scrollToTop();
       secondFrame = window.requestAnimationFrame(scrollToTop);
@@ -42,5 +50,5 @@ export function useInitialSuccessScroll(active: boolean) {
     return () => {
       stopRetries();
     };
-  }, [active]);
+  }, [active, titleRef]);
 }
