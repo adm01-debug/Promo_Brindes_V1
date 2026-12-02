@@ -1,0 +1,79 @@
+name: Lembrete da revisão mensal do banco
+
+# R9 (b) / PF-90 / NOVO-RB-06: dia 1 de cada mês, 09:23 de Brasília, abre a issue
+# 'Revisão mensal do banco — MM/AAAA' com o checklist do
+# docs/RUNBOOK_REVISAO_MENSAL_BANCO.md. Dedupe por título: se a issue do mês já
+# existe (aberta ou fechada, com ou sem label), não cria outra.
+
+on:
+  schedule:
+    - cron: '23 12 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: monthly-database-review
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    name: Abrir a issue da revisão mensal do banco
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Abrir a issue do mês (sem duplicar)
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const parts = Object.fromEntries(
+              new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', month: '2-digit', year: 'numeric' })
+                .formatToParts(new Date())
+                .map((part) => [part.type, part.value]),
+            );
+            const title = `Revisão mensal do banco — ${parts.month}/${parts.year}`;
+            // Sem filtro de label: a issue do mês conta mesmo se o label foi tirado ou renomeado.
+            // `since` só limita a lista: a issue do mês nasceu neste mês, então foi atualizada
+            // há menos de 40 dias.
+            const since = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString();
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+              since,
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
+            if (existing) {
+              core.info(`Já existe: #${existing.number} (${existing.state}). Nada a fazer.`);
+              return;
+            }
+            const runbook = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/blob/main/docs/RUNBOOK_REVISAO_MENSAL_BANCO.md`;
+            const body = [
+              `Revisão mensal do banco isolado do site (\`xlzmclcjdncjfdrjxclt\`), conforme [docs/RUNBOOK_REVISAO_MENSAL_BANCO.md](${runbook}).`,
+              '',
+              '## Checklist',
+              '',
+              '- [ ] 1. Índices sem uso — seção 1 do runbook (panorama, `idx_scan = 0`, decisão por índice)',
+              '- [ ] 2. Consultas mais custosas — seção 2 (`pg_stat_statements`, top 10 por `total_exec_time`)',
+              '- [ ] 3. Bloat e autovacuum — seção 3',
+              '- [ ] 4. Saúde da fila — seção 4 (`site_notification_queue_health()` e a consulta direta da fila do time comercial)',
+              '- [ ] 5. Registrar achados e decisões em uma linha nova da tabela **Histórico** do runbook, via PR',
+              '',
+              'Nada destrutivo sem confirmação do dono: remover índice ou rodar `VACUUM` manual é decisão registrada no Histórico.',
+              '',
+              `_Lembrete gerado automaticamente por monthly-database-review.yml em ${new Date().toISOString()}_`,
+            ].join('\n');
+            const { data: created } = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              labels: ['maintenance'],
+            });
+            core.info(`Criada: #${created.number}`);
