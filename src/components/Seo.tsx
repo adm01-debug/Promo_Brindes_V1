@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { SITE_NAME } from '../../shared/siteName';
 import { ogTypeForPath, socialImageSize } from '../../shared/socialMeta';
 import { TITLE_APPLIED_EVENT } from '../lib/routeAnnouncement';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 
 const DEFAULT_DESCRIPTION =
   'Brindes corporativos personalizados para campanhas, eventos, reconhecimento e relacionamento.';
@@ -39,7 +40,8 @@ export function Seo({
   jsonLd,
 }: SeoProps) {
   useEffect(() => {
-    const baseUrl = import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || 'https://promo-brindes-v1.vercel.app';
+    // E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts.
+    const baseUrl = publicSiteOrigin();
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Brindes corporativos personalizados`;
     const canonicalUrl = `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`;
     const imageUrl = image.startsWith('http') ? image : `${baseUrl}${image}`;
