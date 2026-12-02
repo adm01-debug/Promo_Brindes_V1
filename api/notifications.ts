@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { requestSiteRpc } from './_lib/siteDatabase.js';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
-import { recordCronHeartbeat } from './_lib/cronHeartbeats.js';
+import { CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat } from './_lib/cronHeartbeats.js';
 import { OPERATIONAL_ALERT_TIMEOUT_MS, sendOperationalAlert } from './_lib/operationalAlerts.js';
 import type { SiteRpcArgs, SiteRpcName } from './_lib/siteRpcContract.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
@@ -16,15 +16,37 @@ const BATCH_SIZE = 10;
 // reivindicado.
 // Exportadas para que tests/api/maxDuration.test.ts confirme que cabem sob o
 // maxDuration declarado em vercel.json (Etapa 24) sem duplicar o número.
-export const OVERALL_TIME_BUDGET_MS = 25_000;
+// E-051: era 25_000. A cauda que roda DEPOIS da entrega (abaixo) custa 7 s no
+// pior caso, e 25 + 7 = 32 s passa do maxDuration de 30 s declarado em
+// vercel.json — a função era morta pela plataforma no meio do sinal de saúde da
+// fila, sem devolver 200 e sem publicar o alerta de fila atrasada.
+export const OVERALL_TIME_BUDGET_MS = 20_000;
 export const MIN_TIME_PER_JOB_MS = 8_000;
 // Etapa 29: orçamento à parte para o sinal de saúde da fila, que roda depois
 // da entrega e nunca deve competir pelo tempo reservado a ela.
 export const QUEUE_HEALTH_TIMEOUT_MS = 3_000;
-// Soma dos dois: o pior caso real da invocação, usado por
-// tests/api/maxDuration.test.ts (Etapa 24) contra o maxDuration declarado em
-// vercel.json — o sinal de saúde da fila também precisa caber.
-export const TOTAL_TIME_BUDGET_MS = OVERALL_TIME_BUDGET_MS + QUEUE_HEALTH_TIMEOUT_MS + OPERATIONAL_ALERT_TIMEOUT_MS;
+// E-051: canais que podem disparar alerta de fila na MESMA invocação, um por
+// vez, dentro de reportQueueHealth. Hoje são e-mail e WhatsApp.
+export const ALERTABLE_CHANNELS = 2;
+/**
+ * E-051: o pior caso real da invocação, usado por tests/api/maxDuration.test.ts
+ * (Etapa 24) contra o maxDuration de vercel.json.
+ *
+ * A fórmula anterior somava entrega + saúde da fila + um alerta e dava 29 s,
+ * mas misturava dois caminhos e esquecia o batimento, que acontece nos dois.
+ * O que de fato roda em série depois da entrega:
+ *
+ * - sucesso: batimento, depois a RPC de saúde da fila, depois um alerta
+ *   operacional por canal insalubre (reportQueueHealth);
+ * - falha: batimento, depois um alerta operacional.
+ *
+ * O pior caso é o maior dos dois ramos.
+ */
+export const CRON_TAIL_MS = CRON_HEARTBEAT_TIMEOUT_MS + Math.max(
+  QUEUE_HEALTH_TIMEOUT_MS + ALERTABLE_CHANNELS * OPERATIONAL_ALERT_TIMEOUT_MS,
+  OPERATIONAL_ALERT_TIMEOUT_MS,
+);
+export const TOTAL_TIME_BUDGET_MS = OVERALL_TIME_BUDGET_MS + CRON_TAIL_MS;
 // Etapa 29: idade tolerável para um job elegível ainda não entregue antes de
 // um alerta ativo. Calibrada em 3x a cadência do cron (Etapa 27, 15 em 15
 // minutos) para tolerar até duas invocações perdidas sem soar o alarme por

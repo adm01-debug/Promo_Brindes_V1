@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-02 17:41 UTC · HEAD em `ed663b6` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-02 17:41 UTC · HEAD em `8f31599` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 134 | 56 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 135 | 55 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 37 | 163 |
-| **Total** | **390** | **171** | **219** |
+| **Total** | **390** | **172** | **218** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -80,8 +80,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
 | `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:86`<br>`tests/api/notification-events-resend.test.ts:162` |
 | `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/notification-events-resend.ts:64`<br>`api/notification-events-whatsapp.ts:171` |
-| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:89` |
-| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:85`<br>`tests/api/maxDuration.test.ts:89`<br>`tests/api/maxDuration.test.ts:94` |
+| `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:19`<br>`api/notifications.ts:28`<br>`api/notifications.ts:32` |
+| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:105` |
+| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:101`<br>`tests/api/maxDuration.test.ts:105`<br>`tests/api/maxDuration.test.ts:110` |
 | `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:86` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:126`<br>`api/notification-events-whatsapp.ts:144`<br>`tests/api/notification-events-resend.test.ts:178` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:53`<br>`api/notification-events-whatsapp.ts:73`<br>`tests/api/notification-events-whatsapp.test.ts:34` |

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { TOTAL_TIME_BUDGET_MS as NOTIFICATIONS_BUDGET_MS } from '../../api/notifications.js';
+import { ALERTABLE_CHANNELS, OVERALL_TIME_BUDGET_MS as NOTIFICATIONS_DELIVERY_BUDGET_MS, QUEUE_HEALTH_TIMEOUT_MS, TOTAL_TIME_BUDGET_MS as NOTIFICATIONS_BUDGET_MS } from '../../api/notifications.js';
 import { LEAD_PREFLIGHT_TIMEOUT_MS, REQUEST_TIMEOUT_MS as SITE_DATABASE_TIMEOUT_MS } from '../../api/_lib/siteDatabase.js';
 import { REQUEST_TIMEOUT_MS as CATALOG_VALIDATION_TIMEOUT_MS } from '../../api/_lib/catalogValidation.js';
 import { TIMEOUT_MS as SHARED_SELECTIONS_TIMEOUT_MS } from '../../api/_lib/sharedSelections.js';
@@ -80,6 +80,22 @@ describe('Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada ro
 
   it('api/notifications.ts: orçamento total já inclui drenagem de múltiplos lotes (Etapa 28) e o sinal de saúde da fila (Etapa 29)', () => {
     expect(NOTIFICATIONS_BUDGET_MS).toBeLessThan(maxDurationMs('api/notifications.ts'));
+  });
+
+  it('api/notifications.ts (E-051): a cauda depois da entrega entra no orçamento, nos dois ramos', () => {
+    // O que roda em série DEPOIS da entrega, caminho de sucesso: batimento,
+    // RPC de saúde da fila e um alerta operacional por canal insalubre
+    // (api/notifications.ts, reportQueueHealth).
+    const piorSucesso = NOTIFICATIONS_DELIVERY_BUDGET_MS + CRON_HEARTBEAT_TIMEOUT_MS
+      + QUEUE_HEALTH_TIMEOUT_MS + ALERTABLE_CHANNELS * OPERATIONAL_ALERT_TIMEOUT_MS;
+    // Caminho de falha: batimento e o alerta de cron falhado.
+    const piorFalha = NOTIFICATIONS_DELIVERY_BUDGET_MS + CRON_HEARTBEAT_TIMEOUT_MS
+      + OPERATIONAL_ALERT_TIMEOUT_MS;
+    // A fórmula exportada tem de ser o pior dos dois: se alguém aumentar
+    // qualquer um destes timeouts sem reduzir a entrega, este caso reprova.
+    expect(NOTIFICATIONS_BUDGET_MS).toBe(Math.max(piorSucesso, piorFalha));
+    expect(piorSucesso).toBeLessThan(maxDurationMs('api/notifications.ts'));
+    expect(piorFalha).toBeLessThan(maxDurationMs('api/notifications.ts'));
   });
 
   // E-053: os crons gravam batimento e podem disparar alerta operacional em série
