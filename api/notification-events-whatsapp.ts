@@ -8,12 +8,16 @@
 import { timingSafeEqual } from 'node:crypto';
 import { verifyMetaSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
-import { logServerError, logServerInfo } from './_lib/observability.js';
+import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
 export const MAX_STATUSES_PER_WEBHOOK = 100;
+// E-057: um webhook legítimo da Meta chega com até MAX_STATUSES_PER_WEBHOOK
+// status, e cada um faz a sua própria RPC. Disparar todos de uma vez abria até
+// 100 chamadas simultâneas contra o banco isolado por requisição.
+export const MAX_CONCURRENT_STATUS_RPCS = 10;
 
 type WhatsAppEventType = 'delivered' | 'bounced';
 
@@ -137,11 +141,27 @@ async function applyStatus(status: WhatsAppStatus): Promise<'ignored' | 'applied
     // Persistir o evento é o trabalho deste endpoint. Não escondemos uma
     // falha do banco atrás de 200: provedores de webhook podem reentregar o
     // evento, e a deduplicação no banco torna a reentrega segura.
-    logServerError('site_notification_event_failed', { provider: 'meta-whatsapp-cloud', eventType, error: error instanceof Error ? error.message : 'unknown' });
+    // E-055: só a classe do erro. A mensagem da Meta pode trazer o telefone do
+    // destinatário (política em api/_lib/observability.ts:3-7).
+    logServerError('site_notification_event_failed', { provider: 'meta-whatsapp-cloud', eventType, error: errorClass(error) });
     return 'failed';
   } finally {
     clearTimeout(timeout);
   }
+}
+
+type StatusOutcome = Awaited<ReturnType<typeof applyStatus>>;
+
+// E-057: fatias de concorrência limitada. A ordem do resultado acompanha a
+// ordem dos status, e o orçamento de tempo por chamada (REQUEST_TIMEOUT_MS)
+// continua sendo de cada applyStatus, não do lote.
+async function applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number): Promise<StatusOutcome[]> {
+  const outcomes: StatusOutcome[] = [];
+  for (let start = 0; start < statuses.length; start += limit) {
+    const slice = statuses.slice(start, start + limit);
+    outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status))));
+  }
+  return outcomes;
 }
 
 async function handlePost(request: Request): Promise<Response> {
@@ -172,7 +192,7 @@ async function handlePost(request: Request): Promise<Response> {
     .flatMap((change) => change.value?.statuses || []);
   if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' });
 
-  const outcomes = await Promise.all(statuses.map((status) => applyStatus(status)));
+  const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS);
   if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' });
 
   return json(200, { ok: true });

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from './support/axe';
 import { captureAnalytics, expectFunnelSequence } from './helpers/analytics';
+import { mockCategories, mockCatalog as mockCatalogRoutes } from './support/catalog-mocks';
 
 // PF-102: a suíte já cobria rota por rota, mas nenhum caso percorria a jornada
 // inteira do visitante nem exercitava os dois modificadores que mais quebram
@@ -54,14 +55,7 @@ const categories = [
 ];
 
 async function mockCatalog(page: Page, delayMs = 0) {
-  await page.route('**/rest/v1/categories?**', async (route) => {
-    if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs));
-    await route.fulfill({ contentType: 'application/json', headers: { 'content-range': '0-1/2' }, body: JSON.stringify(categories) });
-  });
-  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, async (route) => {
-    if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs));
-    await route.fulfill({ contentType: 'application/json', headers: { 'content-range': '0-0/1' }, body: JSON.stringify([product]) });
-  });
+  await mockCatalogRoutes(page, { categories, products: [product], delayMs });
 }
 
 async function mockQuoteSubmission(page: Page) {
@@ -136,7 +130,7 @@ test('falha do catálogo e nova tentativa entram no funil com a rota redigida', 
   // O catálogo tenta mais de uma consulta antes de desistir: a falha vale até a
   // tela de erro aparecer, e a nova tentativa já encontra o serviço de volta.
   let failing = true;
-  await page.route('**/rest/v1/categories?**', (route) => route.fulfill({ contentType: 'application/json', headers: { 'content-range': '0-1/2' }, body: JSON.stringify(categories) }));
+  await mockCategories(page, categories);
   await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => {
     if (failing) return route.fulfill({ status: 503, contentType: 'application/json', body: '{"message":"temporary_failure"}' });
     return route.fulfill({ contentType: 'application/json', headers: { 'content-range': '0-0/1' }, body: JSON.stringify([product]) });

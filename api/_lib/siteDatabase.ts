@@ -27,6 +27,17 @@ interface SiteDatabaseConfig {
   serviceCredential: string;
   /** A Storage API exige uma credencial própria para exclusão de propostas. */
   storageDeleteCredential: string | null;
+  /**
+   * E-060: chave publicável do projeto isolado, usada como `apikey` nas chamadas
+   * feitas com o JWT do cliente. O papel do PostgREST vem do `Authorization`
+   * (os RPCs do titular são `grant ... to authenticated`), então a `apikey` só
+   * abre o portão do Supabase — não precisa ser a credencial de serviço, e
+   * mandar a de serviço junto do JWT do visitante é privilégio desnecessário na
+   * mesma requisição. Fica `null` onde a variável não está publicada (preview e
+   * ambiente local); nesse caso o chamador recua para a credencial de serviço,
+   * registrando o aviso, em vez de derrubar a Área do Cliente.
+   */
+  publishableKey: string | null;
   requestHashSalt: string;
 }
 
@@ -59,6 +70,9 @@ export function getSiteDatabaseConfig(): SiteDatabaseConfig {
   const serviceCredential = process.env.SITE_SUPABASE_SERVICE_JWT?.trim() || process.env.SITE_SUPABASE_SECRET_KEY?.trim();
   const storageDeleteCredential = process.env.SITE_SUPABASE_SECRET_KEY?.trim() || null;
   const requestHashSalt = process.env.SITE_REQUEST_HASH_SALT?.trim();
+  // Publicada na Vercel como VITE_SITE_SUPABASE_PUBLISHABLE_KEY (o front usa a
+  // mesma chave). Não é segredo: é a chave que o navegador já carrega.
+  const rawPublishableKey = process.env.VITE_SITE_SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!rawUrl || !serviceCredential || !requestHashSalt) {
     throw new SiteDatabaseError('O recebimento online ainda não está configurado.', 'backend_not_configured');
   }
@@ -88,7 +102,15 @@ export function getSiteDatabaseConfig(): SiteDatabaseConfig {
     || requestHashSalt.length < 32) {
     throw new SiteDatabaseError('Credenciais server-side do site inválidas.', 'backend_misconfigured');
   }
-  return { url: url.origin, serviceCredential, storageDeleteCredential, requestHashSalt };
+  // Formato conferido para uma variável trocada por engano não virar `apikey`
+  // inválida em toda chamada da Área do Cliente: aceita sb_publishable_ (chave
+  // nova) e o JWT anon legado, e descarta qualquer credencial de serviço.
+  const publishableKey = rawPublishableKey
+    && !rawPublishableKey.startsWith('sb_secret_')
+    && (rawPublishableKey.startsWith('sb_publishable_') || JWT_SHAPE.test(rawPublishableKey))
+    ? rawPublishableKey
+    : null;
+  return { url: url.origin, serviceCredential, storageDeleteCredential, requestHashSalt, publishableKey };
 }
 
 function identifierHash(ip: string, salt: string): string {

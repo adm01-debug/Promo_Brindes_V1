@@ -148,6 +148,42 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     expect(response.status).toBe(413);
   });
 
+  it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty'])(
+    'E-048: type %s não vira evento — 200 applied:false e nenhuma RPC',
+    async (type) => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      // Sem a guarda de Object.hasOwn, EVENT_TYPE_MAP['constructor'] devolvia a
+      // função herdada do prototype: ela passava o `if (!eventType)`, saía do
+      // corpo da RPC no JSON.stringify e o endpoint respondia 500 permanente,
+      // fazendo o Svix reentregar o mesmo evento para sempre.
+      const response = await handler.fetch(signedRequest({ type, data: { email_id: 'em_42' } }));
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ ok: true, applied: false });
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it('E-055: a falha do banco é registrada sem a mensagem do provedor', async () => {
+    configureEnv();
+    const logged: Array<Record<string, unknown>> = [];
+    vi.spyOn(console, 'error').mockImplementation((_event: unknown, details: unknown) => {
+      logged.push(details as Record<string, unknown>);
+    });
+    // A mensagem de erro de um provedor de e-mail costuma citar o destinatário.
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      throw new Error('smtp recusou destinatario cliente@example.test');
+    }));
+    const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_42' } }));
+    expect(response.status).toBe(500);
+    const failure = logged.find((entry) => entry.provider === 'resend' && 'error' in entry);
+    expect(failure).toBeDefined();
+    expect(failure!.error).toBe('Error');
+    expect(JSON.stringify(failure)).not.toContain('cliente@example.test');
+    expect(failure).not.toHaveProperty('message');
+  });
+
   it('recusa uma estrutura JSON assinada que não é um evento Resend', async () => {
     configureEnv();
     const fetchMock = vi.fn();
