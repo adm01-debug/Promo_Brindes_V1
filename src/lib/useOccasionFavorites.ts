@@ -11,6 +11,11 @@ const FAVORITES_PROMOTION_KEY = 'promo-brindes:occasion-favorites:account-promot
 const FAVORITES_OWNER_KEY = 'promo-brindes:occasion-favorites:local-owner';
 const FAVORITES_ACCOUNT_CACHE_PREFIX = 'promo-brindes:occasion-favorites:account:';
 const EMPTY_FAVORITES = new Set<string>();
+const FAVORITE_LIMIT_MESSAGE = 'Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.';
+
+function isFavoriteLimitError(error: unknown) {
+  return error instanceof Error && error.message === 'occasion_favorite_limit_reached';
+}
 
 function ownerFor(userId?: string): FavoriteOwner {
   return userId ? `account:${userId}` : 'anonymous';
@@ -288,14 +293,18 @@ export function useOccasionFavorites({ userId, authLoading, knownOccasionIdsKey 
             merged = new Set([...remoteFavorites, ...localOnly]);
             window.localStorage.setItem(promotionKey(userId), '1');
           }
-        } catch {
+        } catch (error: unknown) {
           if (active && readEpochRef.current === readEpoch && isCurrentScope(scope)) {
             reconcileConfirmedFavorites(scope, remoteFavorites, {
               intentsAtReadStart,
               confirmedRevisionAtReadStart,
               readKnownIds: knownIds,
             });
-            setStorageMessage('Não foi possível sincronizar todas as suas datas agora. Tente novamente mais tarde.');
+            // PF-53: a conta cheia não melhora com o tempo; "tente mais tarde"
+            // faria a pessoa repetir sem remover nenhuma data.
+            setStorageMessage(isFavoriteLimitError(error)
+              ? FAVORITE_LIMIT_MESSAGE
+              : 'Não foi possível sincronizar todas as suas datas agora. Tente novamente mais tarde.');
           }
           return;
         }
@@ -396,8 +405,8 @@ export function useOccasionFavorites({ userId, authLoading, knownOccasionIdsKey 
         if (intentsRef.current.get(occasionId)?.version === mutationEpoch) intentsRef.current.delete(occasionId);
         publishConfirmedAndIntents(scope);
         onRollback?.();
-        setStorageMessage(error instanceof Error && error.message === 'occasion_favorite_limit_reached'
-          ? 'Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.'
+        setStorageMessage(isFavoriteLimitError(error)
+          ? FAVORITE_LIMIT_MESSAGE
           : 'Não foi possível sincronizar esta alteração. Sua lista foi restaurada.');
       })
       .finally(() => undefined);

@@ -1,0 +1,160 @@
+name: Vigia externo dos crons (de hora em hora)
+
+# R9 (a) / PF-87: refaz de fora da Vercel a mesma checagem do /api/cron-watchdog,
+# lendo os heartbeats direto no banco isolado. Se a Vercel parar de disparar os
+# crons (inclusive o próprio watchdog), os heartbeats envelhecem e este vigia
+# acusa. Sem migration nova e sem copiar o CRON_SECRET para o GitHub.
+#
+# Atrasado = is_late OR status in ('late', 'failing'): um cron que roda e falha
+# toda vez atualiza last_failed_at, então is_late fica false e só o status acusa.
+# Mantém UMA issue 'Crons do site atrasados': comenta só quando o conjunto muda e
+# fecha com comentário quando tudo normaliza.
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: cron-external-check
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Conferir heartbeats dos crons no banco isolado
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: automacao-main
+    steps:
+      - name: Ler check_cron_heartbeats() no banco isolado
+        id: heartbeats
+        env:
+          SITE_SUPABASE_DB_URL: ${{ secrets.SITE_SUPABASE_DB_URL }}
+          SUPABASE_PROJECT_REF: xlzmclcjdncjfdrjxclt
+        run: |
+          set -euo pipefail
+          test -n "$SITE_SUPABASE_DB_URL" || {
+            echo '::error::SITE_SUPABASE_DB_URL ausente: sem ele o vigia externo não lê os heartbeats.'
+            exit 1
+          }
+          # Mesmo guard do release.yml: só o projeto ISOLADO DO SITE, nunca o catálogo canônico.
+          case "$SITE_SUPABASE_DB_URL" in
+            *doufsxqlfjyuvxuezpln*)
+              echo '::error::SITE_SUPABASE_DB_URL aponta para o catálogo canônico. Abortado.'
+              exit 1
+              ;;
+            *"$SUPABASE_PROJECT_REF"*) : ;;
+            *)
+              echo "::error::SITE_SUPABASE_DB_URL não contém o ref $SUPABASE_PROJECT_REF do projeto isolado."
+              exit 1
+              ;;
+          esac
+          # Somente leitura: a função é SELECT puro (security definer, sem escrita).
+          psql "$SITE_SUPABASE_DB_URL" -X -q -A -t -v ON_ERROR_STOP=1 \
+            -c 'select coalesce(json_agg(h), '"'"'[]'"'"'::json) from (select * from public.check_cron_heartbeats()) h' \
+            > heartbeats.json
+          jq -e 'type == "array"' heartbeats.json > /dev/null
+          jq -r '.[] | "\(.name)\t\(.status)\tis_late=\(.is_late)\t\(.seconds_since_activity)s"' heartbeats.json
+
+      - name: Abrir, atualizar ou fechar a issue 'Crons do site atrasados'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('node:fs');
+            const title = 'Crons do site atrasados';
+            const rows = JSON.parse(fs.readFileSync('heartbeats.json', 'utf8'));
+            const late = rows
+              .filter((row) => row.is_late === true || ['late', 'failing'].includes(row.status))
+              .sort((a, b) => a.name.localeCompare(b.name));
+            const signature = late.map((row) => `${row.name}=${row.status}${row.is_late ? '+atrasado' : ''}`).join(',');
+            const marker = (sig) => `<!-- conjunto-atrasado: ${sig} -->`;
+            const now = new Date().toISOString();
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            const table = [
+              '| Cron | status | is_late | segundos desde a última atividade | último OK | última falha | falhas seguidas | detalhe |',
+              '|---|---|---|---|---|---|---|---|',
+              ...rows.map((row) => `| \`${row.name}\` | **${row.status}** | ${row.is_late} | ${row.seconds_since_activity} | ${row.last_ok_at ?? '—'} | ${row.last_failed_at ?? '—'} | ${row.consecutive_failures} | ${(row.last_failure_detail ?? '—').replace(/[|\n]/g, ' ')} |`),
+            ].join('\n');
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
+
+            if (!late.length) {
+              core.summary.addRaw(`Todos os crons em dia (${now}).\n\n${table}\n`);
+              await core.summary.write();
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body: `Todos os crons voltaram ao normal em ${now}.\n\n${table}\n\nRodada: ${run}`,
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  state: 'closed',
+                  state_reason: 'completed',
+                });
+              }
+              return;
+            }
+
+            const lateList = late.map((row) => `- \`${row.name}\`: status **${row.status}**, is_late=${row.is_late}`).join('\n');
+            const body = [
+              marker(signature),
+              '## Crons do site atrasados ou falhando',
+              '',
+              'Leitura externa (GitHub Actions) de `public.check_cron_heartbeats()` no banco isolado.',
+              'Atrasado = `is_late` ou `status` em `late`/`failing`.',
+              '',
+              lateList,
+              '',
+              table,
+              '',
+              'Onde olhar: `docs/agentes/vercel-deploy.md` (crons) e os logs da função na Vercel.',
+              '',
+              `_Atualizado em ${now} — ${run}_`,
+            ].join('\n');
+
+            core.summary.addRaw(`Crons atrasados: ${signature}\n\n${table}\n`);
+            await core.summary.write();
+
+            if (!existing) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['maintenance'],
+              });
+              return;
+            }
+            if ((existing.body ?? '').includes(marker(signature))) return; // mesmo conjunto: sem ruído
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existing.number,
+              body,
+            });
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existing.number,
+              body: `O conjunto de crons atrasados mudou em ${now}:\n\n${lateList}\n\nRodada: ${run}`,
+            });

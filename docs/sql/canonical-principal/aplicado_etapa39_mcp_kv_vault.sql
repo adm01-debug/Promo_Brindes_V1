@@ -110,3 +110,43 @@ revoke all on function public.mcp_kv_try_lock(text, text, integer) from public, 
 grant execute on function public.mcp_kv_get(text, text) to service_role;
 grant execute on function public.mcp_kv_set(text, text, jsonb) to service_role;
 grant execute on function public.mcp_kv_try_lock(text, text, integer) to service_role;
+-- RECIBO 2026-12-01 (PF-76; decisao D27 de docs/decisoes/2026-12-01-decisoes-delegadas.md).
+-- Reexecutado em 2026-12-01 11:20:10 UTC, SOMENTE LEITURA, via MCP "SUPABASE - GESTAO DE
+-- PRODUTOS" (URL do projeto: https://doufsxqlfjyuvxuezpln.supabase.co). Nenhuma escrita no
+-- canonico. As consultas abaixo estao comentadas: este bloco e registro, nao para rodar.
+--
+-- 1) Funcoes: EXECUTE de anon/authenticated/PUBLIC e literal hexadecimal de 64 caracteres.
+--   select p.oid::regprocedure::text as funcao,
+--     has_function_privilege('anon', p.oid, 'EXECUTE') as anon_exec,
+--     has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_exec,
+--     coalesce(bool_or(a.grantee = 0 and a.privilege_type = 'EXECUTE'), false) as public_exec,
+--     pg_get_functiondef(p.oid) ~ '[0-9a-f]{64}' as literal_hex64
+--   from pg_proc p
+--   join pg_namespace n on n.oid = p.pronamespace
+--   left join lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a on true
+--   where n.nspname = 'public'
+--     and p.proname in ('mcp_kv_get','mcp_kv_set','mcp_kv_try_lock','mcp_kv_check_secret')
+--   group by p.oid order by 1;
+--
+--   funcao                              | anon_exec | authenticated_exec | public_exec | literal_hex64
+--   mcp_kv_check_secret(text)           | false     | false              | false       | false
+--   mcp_kv_get(text,text)               | false     | false              | false       | false
+--   mcp_kv_set(text,text,jsonb)         | false     | false              | false       | false
+--   mcp_kv_try_lock(text,text,integer)  | false     | false              | false       | false
+--
+-- 2) Tabela public.mcp_kv: RLS e leitura direta por anon/authenticated.
+--   select c.relrowsecurity,
+--     has_table_privilege('anon', 'public.mcp_kv', 'SELECT') as anon_select,
+--     has_table_privilege('authenticated', 'public.mcp_kv', 'SELECT') as authenticated_select,
+--     (select count(*) from pg_policies
+--       where schemaname = 'public' and tablename = 'mcp_kv') as policies
+--   from pg_class c join pg_namespace n on n.oid = c.relnamespace
+--   where n.nspname = 'public' and c.relname = 'mcp_kv';
+--
+--   relrowsecurity | anon_select | authenticated_select | policies
+--   true           | false       | false                | 1
+--
+-- CONCLUSAO: a revogacao de 2026-11-28 segue em producao; anon/authenticated nao executam as
+-- 4 funcoes nem leem public.mcp_kv direto. PENDENTE (acao humana fora deste repositorio): o
+-- dono do Promo Gifts rotaciona, ou confirma que nao sao sensiveis, os valores guardados em
+-- public.mcp_kv.

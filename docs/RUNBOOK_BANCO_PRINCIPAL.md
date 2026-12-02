@@ -87,3 +87,12 @@ Verificado no projeto após aplicar: zero funções `mcp_kv%` com literal hexade
 errado e para o literal antigo. **Pendente de ação humana**: rotacionar cada valor dentro
 da tabela `public.mcp_kv` — o segredo antigo pode ter sido lido desde a criação, e trocar
 o mecanismo não invalida o conteúdo já gravado.
+
+**PF-76 — verificado em 01/12/2026** (decisão D27): reexecutadas só leitura, via MCP, as
+consultas do bloco `RECIBO 2026-12-01` no fim de
+`docs/sql/canonical-principal/aplicado_etapa39_mcp_kv_vault.sql`. Resultado: anon,
+authenticated e PUBLIC sem EXECUTE em `mcp_kv_get`, `mcp_kv_set`, `mcp_kv_try_lock` e
+`mcp_kv_check_secret`; nenhuma com literal hexadecimal de 64 caracteres; `public.mcp_kv` com
+RLS ligado (1 policy) e anon/authenticated sem SELECT. Nenhuma escrita no canônico.
+**Continua pendente com o dono do Promo Gifts:** a rotação dos valores guardados em
+`public.mcp_kv`.

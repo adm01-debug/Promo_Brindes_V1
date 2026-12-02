@@ -164,6 +164,40 @@ describe('worker de comprovantes do orçamento', () => {
     expect(JSON.parse(String(finalizeCall?.[1]?.body))).toMatchObject({ p_delivery_id: emailJob.id, p_lease_token: emailJob.leaseToken, p_status: 'sent', p_provider: 'resend', p_provider_message_id: 'email-provider-1' });
   });
 
+  it('D5: confirmação por e-mail nunca leva o telefone do contato e escapa os textos livres', async () => {
+    configure();
+    vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
+    vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@example.test>');
+    const phoneJob = {
+      ...emailJob,
+      recipientPhone: '(11) 98888-7777',
+      briefing: { ...emailJob.briefing, actionName: '<b>x</b>' },
+      campaign: { ...emailJob.campaign, occasion: { name: '<i>y</i>', date: '2026-12-20' } },
+    };
+    const fetchMock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
+      if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([phoneJob]), { status: 200 });
+      if (String(url) === 'https://api.resend.com/emails') return new Response('{"id":"email-provider-1"}', { status: 200 });
+      if (String(url).includes('/record_site_notification_provider_acceptance')) return new Response('true', { status: 200 });
+      if (String(url).includes('/finalize_site_notification_delivery')) return new Response('true', { status: 200 });
+      return notMocked();
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+
+    expect(result.statusCode).toBe(200);
+    const resendCall = fetchMock.mock.calls.find(([url]) => String(url) === 'https://api.resend.com/emails');
+    const resendPayload = JSON.parse(String(resendCall?.[1]?.body)) as { text: string; html: string };
+    for (const body of [resendPayload.text, resendPayload.html]) {
+      expect(body).not.toContain('98888-7777');
+      expect(body).not.toContain('11988887777');
+    }
+    expect(resendPayload.html).toContain('Ação: &lt;b&gt;x&lt;/b&gt;');
+    expect(resendPayload.html).not.toContain('<b>x</b>');
+    expect(resendPayload.html).toContain('Data especial: &lt;i&gt;y&lt;/i&gt;');
+    expect(resendPayload.html).not.toContain('<i>y</i>');
+  });
+
   it('R01: boolean false da finalização não vira sucesso nem some silenciosamente', async () => {
     configure();
     vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');

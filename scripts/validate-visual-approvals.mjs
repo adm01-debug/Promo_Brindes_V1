@@ -81,9 +81,12 @@ export function validateRegistry(registry, files) {
       // de aprovacao: um typo em `kind` bastaria para publicar tela sem aval.
       errors.push(`tipo de asset invalido em ${asset.path}: ${asset.kind ?? '(ausente)'}`);
     }
-    if (asset.kind === 'proposta') {
-      if (!asset.approvalId) errors.push(`proposta sem aprovacao vinculada: ${asset.path}`);
-      else if (!approvals.has(asset.approvalId)) errors.push(`${asset.path} aponta aprovacao inexistente ${asset.approvalId}`);
+    if (asset.kind === 'proposta' && !asset.approvalId) errors.push(`proposta sem aprovacao vinculada: ${asset.path}`);
+    // approvalId preenchido vale para qualquer kind: uma captura `base` que passa a
+    // servir de portao (ex.: telas das flags, D7) com id digitado errado ou sem a
+    // entrada em `approvals` daria a tela por aprovada sem aprovacao conferida.
+    if (asset.approvalId) {
+      if (!approvals.has(asset.approvalId)) errors.push(`${asset.path} aponta aprovacao inexistente ${asset.approvalId}`);
       else if (approvals.get(asset.approvalId).decision !== 'aprovado') {
         errors.push(`${asset.path} vinculado a aprovacao nao aprovada (${asset.approvalId})`);
       }
