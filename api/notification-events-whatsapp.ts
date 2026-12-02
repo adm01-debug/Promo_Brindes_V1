@@ -9,6 +9,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { verifyMetaSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { logServerError, logServerInfo } from './_lib/observability.js';
+import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -147,10 +148,12 @@ async function handlePost(request: Request): Promise<Response> {
   const appSecret = process.env.WHATSAPP_APP_SECRET?.trim();
   if (!appSecret) return json(503, { error: 'webhook_not_configured' });
 
-  const rawBody = await request.text();
-  if (Buffer.byteLength(rawBody, 'utf8') > MAX_WEBHOOK_BODY_BYTES) {
-    return json(413, { error: 'payload_too_large' });
-  }
+  // E-049: o teto é conferido pelo content-length declarado ANTES de materializar
+  // os bytes; a medição real continua decidindo quando o cliente não declara ou
+  // declara menos do que manda.
+  const body = await readRawBodyWithLimit(request, MAX_WEBHOOK_BODY_BYTES);
+  if (body.oversized) return json(413, { error: 'payload_too_large' });
+  const rawBody = body.rawBody;
   const signatureHeader = request.headers.get('x-hub-signature-256') || '';
   if (!verifyMetaSignature({ rawBody, signatureHeader, appSecret })) {
     return json(401, { error: 'invalid_signature' });
