@@ -10,6 +10,7 @@ import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 const navItems = [
   { to: '/catalogo', label: 'Radar de produtos' },
@@ -114,8 +115,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     const focusFrame = window.requestAnimationFrame(() => mobileNavRef.current?.querySelector<HTMLInputElement>('input')?.focus());
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -141,7 +141,7 @@ export function Layout({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', closeOnEscape);
     return () => {
       window.cancelAnimationFrame(focusFrame);
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', closeOnEscape);
     };
   }, [menuOpen]);
@@ -285,14 +285,14 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar. */}
       <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
       {cart.canUndoClear && (
-        <div className="selection-undo">
+        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Seleção limpa.</span>
           <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastClear}><X size={16} /></button>
         </div>
       )}
       {cart.canUndoRemoval && !cart.canUndoClear && (
-        <div className="selection-undo">
+        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Produto removido.</span>
           <button type="button" onClick={cart.restoreLastRemoval}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastRemoval}><X size={16} /></button>

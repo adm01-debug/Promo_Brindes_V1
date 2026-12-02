@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { deleteMySelection, hydrateMySelection, listMySelections, saveMySelection, setMySelectionArchived, type SavedSelection } from '../lib/customerSelections';
+import { lockBodyScroll } from '../lib/scrollLock';
 import { restoreFocus } from '../lib/overlayDismiss';
 
 function dateLabel(value: string): string {
@@ -47,8 +48,7 @@ export function SavedSelections() {
 
   useEffect(() => {
     if (!pendingAction && !conflict) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     cancelRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); setPendingAction(null); setConflict(null); }
@@ -64,7 +64,7 @@ export function SavedSelections() {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.requestAnimationFrame(() => restoreFocus(returnFocusRef.current));
     };
   }, [pendingAction, conflict]);

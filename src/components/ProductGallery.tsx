@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 export function ProductGallery({ images, name }: { images: string[]; name: string }) {
   const [activeImage, setActiveImage] = useState(0);
@@ -31,7 +32,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
     if (!zoomOpen) return;
     const dialog = dialogRef.current;
     const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
+    const releaseScroll = lockBodyScroll();
     const handleBackdropClick = (event: MouseEvent) => {
       if (event.target === dialog) setZoomOpen(false);
     };
@@ -51,7 +52,6 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         first.focus();
       }
     };
-    document.body.style.overflow = 'hidden';
     dialog?.showModal();
     dialog?.addEventListener('click', handleBackdropClick);
     dialog?.addEventListener('keydown', handleDialogKeyboard);
@@ -60,7 +60,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
       dialog?.removeEventListener('click', handleBackdropClick);
       dialog?.removeEventListener('keydown', handleDialogKeyboard);
       dialog?.close();
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, [moveImage, zoomOpen]);

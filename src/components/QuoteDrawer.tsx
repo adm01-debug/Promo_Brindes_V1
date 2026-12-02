@@ -9,6 +9,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
+import { lockBodyScroll } from '../lib/scrollLock';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 
 export function QuoteDrawer() {
@@ -19,6 +20,11 @@ export function QuoteDrawer() {
   const clearTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  // N-041: o manipulador de teclado lê a confirmação por referência. Antes ela
+  // era dependência do efeito do painel, e abrir/fechar a confirmação refazia
+  // trava de rolagem e devolução de foco do painel inteiro.
+  const confirmClearRef = useRef(confirmClear);
+  confirmClearRef.current = confirmClear;
   const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
@@ -68,12 +74,11 @@ export function QuoteDrawer() {
   useEffect(() => {
     if (!cart.drawerOpen) return;
     const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    if (!confirmClear) closeRef.current?.focus();
+    const releaseScroll = lockBodyScroll();
+    if (!confirmClearRef.current) closeRef.current?.focus();
 
     const handleKey = (event: KeyboardEvent) => {
-      if (confirmClear) return;
+      if (confirmClearRef.current) return;
       if (event.key === 'Escape') cart.setDrawerOpen(false);
       if (event.key !== 'Tab' || !dialogRef.current) return;
       const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
@@ -94,7 +99,7 @@ export function QuoteDrawer() {
     const dialog = dialogRef.current;
     window.addEventListener('keydown', handleKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', handleKey);
       // Só devolve o foco se ele ainda está no painel ou caiu no body. Ao trocar de
       // rota pelo painel, este cleanup pode rodar depois que a nova página já está
@@ -110,7 +115,7 @@ export function QuoteDrawer() {
     // roubando o foco de volta para closeRef enquanto a pessoa ainda digita.
     // cart.drawerOpen e cart.setDrawerOpen já cobrem o que o efeito de fato lê.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cart.drawerOpen, cart.setDrawerOpen, confirmClear]);
+  }, [cart.drawerOpen, cart.setDrawerOpen]);
 
   useEffect(() => {
     if (cart.drawerOpen && cart.itemCount === 0) closeRef.current?.focus();
