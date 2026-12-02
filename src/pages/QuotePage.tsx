@@ -10,7 +10,7 @@ import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
-import { trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
+import { draftAgeBand, trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
@@ -154,10 +154,13 @@ export default function QuotePage() {
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
   const cartInitializedRef = useRef(false);
   const briefingTrackedRef = useRef(false);
+  const draftResumeTrackedRef = useRef(false);
   // PF-120: último campo tocado e retrato do preenchimento, para o evento de
   // abandono disparado na saída da rota.
   const lastQuoteFieldRef = useRef<QuoteFormField | 'none'>('none');
   const abandonSnapshotRef = useRef({ filledFields: 0, submitted: false });
+  // N-095: o título da confirmação recebe o foco ao chegar.
+  const successTitleRef = useRef<HTMLHeadingElement>(null);
   const identityInitializedRef = useRef(false);
   const submitAbortControllerRef = useRef<AbortController | null>(null);
   const currentIdentityRef = useRef(identityKey);
@@ -209,7 +212,7 @@ export default function QuotePage() {
   // acabou de ser confirmado; recusar não altera nada no atendimento.
   const [feedback, setFeedback] = useState<'sim' | 'parcial' | 'nao' | 'recusado' | null>(null);
   const [submittedHasCampaign, setSubmittedHasCampaign] = useState(false);
-  useInitialSuccessScroll(hasSuccess);
+  useInitialSuccessScroll(hasSuccess, successTitleRef);
 
   useEffect(() => () => {
     // A navegação não pode deixar uma solicitação antiga concluir em segundo
@@ -228,6 +231,17 @@ export default function QuotePage() {
     briefingTrackedRef.current = true;
     trackFunnelEvent('briefing_started', { item_count: cart.items.length });
   }, [cart.items.length]);
+
+  // N-160: rascunho recuperado era invisível ao funil. `ageMs` só existe quando
+  // loadQuoteDraft de fato restaurou algo, então a guarda é a própria idade.
+  useEffect(() => {
+    if (draftResumeTrackedRef.current || savedDraft.ageMs === undefined) return;
+    draftResumeTrackedRef.current = true;
+    trackFunnelEvent('quote_draft_resumed', {
+      age_band: draftAgeBand(savedDraft.ageMs),
+      item_count: cart.items.length,
+    });
+  }, [savedDraft.ageMs, cart.items.length]);
 
   // PF-120: fecha o par de `briefing_started`. Sem este evento, briefing aberto
   // e abandonado não se distingue de briefing nunca aberto, e o funil não tem
@@ -320,6 +334,9 @@ export default function QuotePage() {
     if (submittingRef.current) return;
     setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
     const message = validate(nextContact)[key];
+    // N-160: o funil não via em qual campo o visitante para. Só o nome do
+    // campo sai; nunca o valor digitado nem a mensagem.
+    if (message) trackFunnelEvent('quote_validation_failed', { field: key });
     setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
   }
 
@@ -386,6 +403,9 @@ export default function QuotePage() {
   }
 
   function discardDraft() {
+    // N-160: só este caminho é descarte do visitante. Os outros dois
+    // clearQuoteDraft() da tela são limpeza depois do envio confirmado.
+    trackFunnelEvent('quote_draft_discarded', { age_band: draftAgeBand(savedDraft.ageMs ?? 0) });
     clearQuoteDraft();
     // E-079: o campo "Como você chama esta ação" grava no nome da seleção; apagar o
     // rascunho limpa os dois, senão o nome volta sozinho no título e ao recarregar.
@@ -597,7 +617,7 @@ export default function QuotePage() {
         <div className="sp-panel">
           <span className="success-page__icon"><CheckCircle2 size={42} /></span>
           <span className="section-kicker">{endpointSuccess ? 'Solicitação recebida' : 'Briefing em movimento'}</span>
-          <h1>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
+          <h1 ref={successTitleRef} tabIndex={-1}>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
           <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
           {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
 

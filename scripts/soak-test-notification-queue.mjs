@@ -35,7 +35,12 @@ import { fileURLToPath } from 'node:url';
 const SOAK_MAX_DRAIN_MS = 20 * 60 * 1000;
 const SOAK_MAX_ATTEMPTS = 5;
 
-const DB_URL = 'postgresql://postgres:postgres@127.0.0.1:56322/postgres';
+// NOVO-PC-01: o endereco do banco era fixo no codigo. O padrao segue sendo o
+// Supabase local na porta do projeto; SITE_SOAK_DB_URL permite apontar para
+// outra instancia descartavel sem editar o script. Nao aceita credencial de
+// producao por acidente: quem define a variavel escolhe o alvo, e o guard
+// npm run db:site:guard continua sendo o que barra o ref canonico.
+const DB_URL = process.env.SITE_SOAK_DB_URL?.trim() || 'postgresql://postgres:postgres@127.0.0.1:56322/postgres';
 const DEFAULT_JOB_COUNT = 1000;
 const DEFAULT_FAILURE_RATE = 0.1;
 const MAX_JOB_COUNT = 100_000;
@@ -364,7 +369,13 @@ async function main() {
   };
   console.log(JSON.stringify(report, null, 2));
 
-  const reportPath = path.join(ROOT, 'docs', 'RELATORIO_SOAK_TEST_FILA_20260916.md');
+  // NOVO-PC-01 / DV-345: o nome era fixo em 20260916 e cada execucao sobrescrevia
+  // o relatorio anterior. Os numeros daquele arquivo sao citados como evidencia em
+  // docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md:1050,1407,
+  // api/notifications.ts:33 e em tres auditorias, entao sobrescreve-lo apagava a
+  // prova que aqueles textos apontam. O nome passa a levar a data da execucao.
+  const stamp = new Date().toISOString().slice(0, 10).replaceAll('-', '');
+  const reportPath = path.join(ROOT, 'docs', `RELATORIO_SOAK_TEST_FILA_${stamp}.md`);
   writeFileSync(
     reportPath,
     [

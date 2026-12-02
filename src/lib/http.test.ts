@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { clearSubmissionAttempt, getOrCreateSubmissionAttempt, postJson, REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE } from './http';
+import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt, postJson, REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE } from './http';
 
 // E-185: endpoint mal configurado aparece ao visitante como indisponibilidade;
 // o motivo técnico fica só na causa.
@@ -78,6 +78,69 @@ describe('transporte dos formulários', () => {
 
   it('mantém margem no navegador para a resposta do orçamento no servidor', () => {
     expect(REQUEST_TIMEOUT_MS).toBeGreaterThan(24_000);
+  });
+
+  // E-033: o arquivo só cobria o caminho felz. O envelope de erro v2 é o que
+  // decide a mensagem na tela e qual campo do formulário fica marcado, e nada
+  // aqui o verificava — `fields` podia parar de chegar sem nenhum teste cair.
+  async function erroDe(resposta: Response): Promise<ClientRequestError> {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(resposta));
+    const motivo = await postJson('/api/quote-requests', { name: 'Ana' }, 'orçamento').then(() => null, (reason: unknown) => reason);
+    expect(motivo).toBeInstanceOf(ClientRequestError);
+    return motivo as ClientRequestError;
+  }
+
+  it('carrega mensagem, código e campos recusados do envelope v2', async () => {
+    const erro = await erroDe(new Response(JSON.stringify({
+      error: 'validation_failed',
+      message: 'Revise os campos destacados.',
+      fields: [{ field: 'phone', code: 'invalid_phone', message: 'Informe um telefone com DDD válido.' }],
+    }), { status: 422 }));
+    expect(erro.message).toBe('Revise os campos destacados.');
+    expect(erro.status).toBe(422);
+    expect(erro.code).toBe('validation_failed');
+    expect(erro.fields).toEqual([{ field: 'phone', code: 'invalid_phone', message: 'Informe um telefone com DDD válido.' }]);
+  });
+
+  it('descarta entradas malformadas de fields em vez de propagar objeto quebrado', async () => {
+    const erro = await erroDe(new Response(JSON.stringify({
+      error: 'validation_failed',
+      fields: [
+        { field: 'email', code: 'invalid_email', message: 'E-mail inválido.' },
+        { field: 'company' },
+        null,
+        'phone',
+        { field: 1, code: 2, message: 3 },
+      ],
+    }), { status: 422 }));
+    expect(erro.fields).toEqual([{ field: 'email', code: 'invalid_email', message: 'E-mail inválido.' }]);
+  });
+
+  it('429 fala de espera, sem repetir a mensagem técnica do servidor', async () => {
+    const erro = await erroDe(new Response(JSON.stringify({ error: 'rate_limited', message: 'quota exceeded for ip bucket' }), { status: 429 }));
+    expect(erro.message).toBe('Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.');
+    expect(erro.message).not.toContain('bucket');
+    expect(erro.status).toBe(429);
+    expect(erro.code).toBe('rate_limited');
+  });
+
+  it('409 manda atualizar a página em vez de reenviar as cegas', async () => {
+    const erro = await erroDe(new Response(JSON.stringify({ error: 'conflict', message: 'idempotency key reuse' }), { status: 409 }));
+    expect(erro.message).toBe('Encontramos uma tentativa anterior. Atualize a página antes de reenviar.');
+    expect(erro.status).toBe(409);
+  });
+
+  it('erro sem mensagem cai no texto genérico, nunca em corpo vazio', async () => {
+    const erro = await erroDe(new Response('{}', { status: 500 }));
+    expect(erro.message).toBe('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
+    expect(erro.status).toBe(500);
+    expect(erro.fields).toEqual([]);
+  });
+
+  it('200 sem protocolo válido é erro, não sucesso silencioso', async () => {
+    const erro = await erroDe(new Response(JSON.stringify({ requestId: 'curto' }), { status: 200 }));
+    expect(erro.code).toBe('invalid_response');
+    expect(erro.message).toContain('Sua seleção foi preservada');
   });
 
   it('mantém somente identidade e instante da tentativa entre recargas', () => {

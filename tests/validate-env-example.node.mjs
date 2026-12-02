@@ -95,6 +95,42 @@ test('variáveis da plataforma e de teste não exigem entrada no exemplo', () =>
   assert.deepEqual(faltando, []);
 });
 
+test('ENG-ENV-01: extrai nomes lidos por import.meta.env, o caminho do front', () => {
+  const nomes = extractEnvNames("import.meta.env.VITE_SITE_DEPLOYMENT_ENV; import.meta.env.vite_x; process.env.A_B;");
+  assert.deepEqual([...nomes].sort(), ['A_B', 'VITE_SITE_DEPLOYMENT_ENV']);
+});
+
+test('ENG-ENV-01: acusa variável lida por src/ e ausente do exemplo', () => {
+  const faltando = findUndocumentedEnvVars(
+    ['/api', '/src'],
+    '/.env.example',
+    leitor({
+      '/.env.example': 'RESEND_API_KEY=x\n',
+      '/api/x.ts': 'process.env.RESEND_API_KEY;',
+      '/src/y.ts': 'import.meta.env.VITE_SITE_DEPLOYMENT_ENV;',
+    }),
+    (dir) => (dir === '/api' ? ['/api/x.ts'] : ['/src/y.ts']),
+  );
+  assert.deepEqual(faltando, ['VITE_SITE_DEPLOYMENT_ENV']);
+});
+
+test('ENG-ENV-01: uma pasta só continua valendo como argumento', () => {
+  const faltando = findUndocumentedEnvVars(
+    '/api',
+    '/.env.example',
+    leitor({ '/.env.example': '', '/api/x.ts': 'process.env.SEGREDO_UNICO;' }),
+    () => ['/api/x.ts'],
+  );
+  assert.deepEqual(faltando, ['SEGREDO_UNICO']);
+});
+
+test('ENG-ENV-01: lista de pastas toda vazia falha em vez de aprovar', () => {
+  assert.throws(
+    () => findUndocumentedEnvVars(['/api', '/src'], '/.env.example', leitor({ '/.env.example': '' }), () => []),
+    /Nenhum arquivo \.ts encontrado em \/api, \/src/,
+  );
+});
+
 test('pasta sem .ts falha em vez de aprovar silenciosamente', () => {
   assert.throws(
     () => findUndocumentedEnvVars('/api', '/.env.example', leitor({ '/.env.example': '' }), () => []),
@@ -145,7 +181,7 @@ test('CLI: código 0 e stdout quando está documentada; código 1 e nome em stde
   for (const scriptPath of [undefined, missing.link]) {
     const result = missing.run(scriptPath);
     assert.equal(result.status, 1, `symlink=${scriptPath === missing.link}: ${result.stdout}`);
-    assert.match(result.stderr, /Variáveis lidas por api\/ e ausentes de \.env\.example:[^\n]*\n {2}- SEGREDO_NOVO\n/);
+    assert.match(result.stderr, /Variáveis lidas por api\/, src\/ ou shared\/ e ausentes de \.env\.example:[^\n]*\n {2}- SEGREDO_NOVO\n/);
     assert.equal(result.stdout, '');
   }
 });

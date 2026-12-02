@@ -1,3 +1,4 @@
+import { FALLBACK_SITE_ORIGIN } from '../../shared/siteOrigin.js';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { UUID_PATTERN } from './identifiers.js';
@@ -6,7 +7,8 @@ import { productJsonLd, productMetaDescription } from '../../shared/structuredDa
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const CATALOG_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
-const FALLBACK_SITE_URL = 'https://promo-brindes-v1.vercel.app';
+// E-167: mesmo literal do cliente, em um lugar só.
+const FALLBACK_SITE_URL = FALLBACK_SITE_ORIGIN;
 const PRODUCT_FIELDS = 'id,name,sku,slug,short_description,description,ai_summary,ai_description,primary_image_url,primary_image_fallback_url,set_image_url,og_image_url,images';
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,198}[a-z0-9])?$/i;
 export const NETWORK_TIMEOUT_MS = 8_000;

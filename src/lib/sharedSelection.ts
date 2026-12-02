@@ -1,5 +1,6 @@
 import type { CatalogProduct, QuoteItem } from '../types';
 import { clampQuoteQuantity, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission } from './quoteItems';
+import { publicSiteOrigin } from './siteOrigin';
 
 const VERSION = 2;
 // O moodboard aceita até 50 referências; o link persistente deve representar a
@@ -142,7 +143,8 @@ export function decodeSharedSelection(value: string | null): SharedSelectionItem
   }
 }
 
-export function sharedSelectionUrl(items: QuoteItem[], origin = typeof window === 'undefined' ? 'https://promo-brindes-v1.vercel.app' : window.location.origin): string | null {
+// E-167: fora do navegador a reserva é a mesma origem configurada do site.
+export function sharedSelectionUrl(items: QuoteItem[], origin = typeof window === 'undefined' ? publicSiteOrigin() : window.location.origin): string | null {
   const payload = encodeSharedSelection(items);
   if (!payload || payload.length > MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH) return null;
   const url = new URL('/selecoes/compartilhada', origin);

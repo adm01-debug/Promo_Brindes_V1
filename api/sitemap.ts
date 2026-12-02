@@ -20,6 +20,27 @@ interface VercelResponse {
 interface ProductSitemapRow {
   id: string;
   slug: string | null;
+  /**
+   * E-134: data publicada como `lastmod`. A view canônica do site
+   * (`v_site_products_public`) expõe só `created_at` — conferido no banco: 36
+   * colunas, nenhuma de atualização. A view de reserva (`v_products_public`)
+   * expõe `updated_at`. Então `lastmod` sai com a melhor data que a fonte tem,
+   * e na view padrão isso é a publicação do produto, não a última edição.
+   * Acrescentar `updated_at` à view canônica é decisão do projeto canônico,
+   * não deste site (AGENTS.md: sem migrations daqui).
+   */
+  created_at?: string | null;
+  updated_at?: string | null;
+}
+
+/** E-134: a data que cada view oferece, sem pedir coluna que ela não tem. */
+function productDateColumns(resource: string): string {
+  return resource === 'v_products_public' ? 'created_at,updated_at' : 'created_at';
+}
+
+/** E-134: melhor data disponível da linha, para o `lastmod` da entrada. */
+export function productLastModified(product: ProductSitemapRow): string | null {
+  return product.updated_at?.trim() || product.created_at?.trim() || null;
 }
 
 const MAX_SITEMAP_URLS = 50_000;
@@ -91,7 +112,7 @@ async function fetchAllProducts(resource: string, apiKey: string, maxProductUrls
   for (let offset = 0; products.length < maxProductUrls; offset += pageSize) {
     const limit = Math.min(pageSize, maxProductUrls - products.length);
     const params = new URLSearchParams({
-      select: 'id,slug',
+      select: `id,slug,${productDateColumns(resource)}`,
       is_active: 'eq.true',
       slug: 'not.is.null',
       order: 'created_at.desc.nullslast,id.asc',
@@ -176,7 +197,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     const slug = product.slug?.trim();
     if (!slug || seenSlugs.has(slug)) return [];
     seenSlugs.add(slug);
-    return [urlEntry(`${siteUrl}/produto/${encodeURIComponent(slug)}`, 'weekly', '0.8')];
+    return [urlEntry(`${siteUrl}/produto/${encodeURIComponent(slug)}`, 'weekly', '0.8', productLastModified(product))];
   });
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
