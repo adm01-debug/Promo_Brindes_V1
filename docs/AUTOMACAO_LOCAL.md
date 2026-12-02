@@ -70,6 +70,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/check-orphan-refs.mjs`               | `node scripts/check-orphan-refs.mjs`                 | package.json:scripts (`npm run refs:orfaos`)                                         |
 | `scripts/check-performance-budget.mjs`        | `node scripts/check-performance-budget.mjs`          | package.json:scripts                                                                 |
 | `scripts/ci-health-metrics.mjs`               | `node scripts/ci-health-metrics.mjs`                 | .github/workflows/ci-health.yml                                                      |
+| `scripts/database-drift-diff.mjs`             | `node scripts/database-drift-diff.mjs`               | .github/workflows/database-drift.yml; teste em `tests/database-drift-diff.node.mjs`                 |
 | `scripts/generate-database-dictionary.mjs`    | `node scripts/generate-database-dictionary.mjs`      | package.json:scripts                                                                 |
 | `scripts/generate-database-schema-doc.mjs`    | `node scripts/generate-database-schema-doc.mjs`      | package.json:scripts                                                                 |
 | `scripts/generate-site-api-jwt.mjs`           | `node scripts/generate-site-api-jwt.mjs`             | package.json:scripts                                                                 |
