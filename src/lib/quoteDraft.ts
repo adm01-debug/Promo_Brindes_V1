@@ -14,6 +14,12 @@ export const EMPTY_QUOTE_CONTACT: QuoteContact = {
 export interface QuoteDraft {
   contact: QuoteContact;
   briefing: QuoteBriefingForm;
+  /**
+   * N-160: idade do rascunho recuperado, em milissegundos. Só existe quando
+   * `loadQuoteDraft` de fato restaurou algo — rascunho vazio não tem idade.
+   * O evento de funil publica a faixa (`draftAgeBand`), nunca o instante.
+   */
+  ageMs?: number;
 }
 
 interface StoredQuoteDraft {
@@ -53,7 +59,9 @@ export function loadQuoteDraft(now = Date.now()): QuoteDraft {
       window.sessionStorage.removeItem(STORAGE_KEY);
       return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
     }
-    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing) };
+    // N-160: a idade sai junto porque o evento de funil a reporta em faixa, e
+    // só aqui ela existe sem reabrir o sessionStorage.
+    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing), ageMs: now - updatedAt };
   } catch {
     return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
   }

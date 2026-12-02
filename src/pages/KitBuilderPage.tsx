@@ -60,6 +60,8 @@ export default function KitBuilderPage() {
   };
   const [kitName, setKitName] = useState('Minha composição');
   const [kitQuantity, setKitQuantity] = useState(100);
+  // N-160: o início da composição é anunciado uma vez por visita à tela.
+  const compositionStartedRef = useRef(false);
   // E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.
   const [kitQuantityDraft, setKitQuantityDraft] = useState<string | null>(null);
   const [searchInput, setSearchInput] = useState('');
@@ -123,6 +125,15 @@ export default function KitBuilderPage() {
     if (usedProducts.has(product.id) && selected[activeSlotId]?.product.id !== product.id) {
       setError('Este produto já ocupa outro espaço. Ajuste as unidades por kit ou escolha outra referência.');
       return;
+    }
+    // N-160: a composição de kit só aparecia no funil quando era CONCLUÍDA
+    // (kit_composition_added, abaixo). Sem o início, não havia como saber
+    // quantas pessoas começam a montar e desistem. `component_count` aqui é o
+    // tamanho da estrutura escolhida — quantos espaços ela pede —, que é o
+    // número que se compara com o de kit_composition_added no fim.
+    if (!compositionStartedRef.current) {
+      compositionStartedRef.current = true;
+      trackFunnelEvent('kit_composition_started', { component_count: template.slots.length });
     }
     updateSelected((current) => ({ ...current, [activeSlotId]: { product, unitsPerKit: current[activeSlotId]?.unitsPerKit || 1 } }));
     const currentIndex = templateRefSlots.current.findIndex((slot) => slot.id === activeSlotIdRef.current);

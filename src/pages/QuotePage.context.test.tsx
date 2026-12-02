@@ -24,6 +24,8 @@ const mocks = vi.hoisted(() => {
     user: null as { id: string; email?: string } | null,
     track: vi.fn(),
     submitQuoteRequest: vi.fn(),
+    // N-160: a idade do rascunho recuperado é o que decide o evento de retomada.
+    draftAgeMs: undefined as number | undefined,
   };
 });
 
@@ -60,11 +62,16 @@ vi.mock('../lib/briefingAssets', () => ({ attachMyBriefingAssetsToQuote: vi.fn()
 vi.mock('../lib/http', () => ({
   ClientRequestError: class extends Error { constructor(message: string, readonly status?: number, readonly code?: string, readonly fields: Array<{ field: string; code: string; message: string }> = []) { super(message); } }, getOrCreateSubmissionAttempt: () => ({ submittedAt: new Date(0).toISOString(), id: 'a1b2c3' }), clearSubmissionAttempt: mocks.clearSubmissionAttempt,
 }));
-vi.mock('../lib/analytics', () => ({ trackFunnelEvent: mocks.track }));
+// N-160: `draftAgeBand` vem do módulo real de propósito — quem traduz
+// milissegundos em faixa é a função de produção, não um substituto do teste.
+vi.mock('../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/analytics')>()),
+  trackFunnelEvent: mocks.track,
+}));
 vi.mock('../lib/quoteDraft', () => ({
   EMPTY_QUOTE_CONTACT: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false },
   QUOTE_DRAFT_RETENTION_LABEL: '24 horas nesta aba do navegador',
-  loadQuoteDraft: () => ({ contact: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false }, briefing: { actionName: '', budgetRange: '', budgetScope: '', eventDate: '', deadlineFlexibility: '', responseChannel: '', brandAssetStatus: '' } }),
+  loadQuoteDraft: () => ({ contact: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false }, briefing: { actionName: '', budgetRange: '', budgetScope: '', eventDate: '', deadlineFlexibility: '', responseChannel: '', brandAssetStatus: '' }, ageMs: mocks.draftAgeMs }),
   saveQuoteDraft: vi.fn(), clearQuoteDraft: vi.fn(),
 }));
 vi.mock('../lib/quoteRepeat', () => ({ loadQuoteRepeat: () => undefined, clearQuoteRepeat: vi.fn() }));
@@ -482,5 +489,54 @@ describe('abandono do briefing (PF-120)', () => {
     await screen.findByRole('button', { name: 'Ficou claro' });
     view.unmount();
     expect(abandonCalls()).toEqual([]);
+  });
+});
+
+// N-160: três eventos estavam declarados no contrato de src/lib/analytics.ts e
+// nunca eram disparados. O funil não via em qual campo o visitante para, nem
+// quantos retomam rascunho, nem quantos o descartam.
+describe('eventos de funil dentro do briefing (N-160)', () => {
+  const chamadas = (nome: string) => mocks.track.mock.calls.filter(([evento]) => evento === nome);
+
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.draftAgeMs = undefined;
+  });
+  afterEach(() => { cleanup(); mocks.track.mockClear(); mocks.draftAgeMs = undefined; });
+
+  it('valida\u00e7\u00e3o falhada nomeia o campo, nunca o valor digitado', () => {
+    renderPage();
+    const telefone = screen.getByLabelText('Telefone / WhatsApp *');
+    fireEvent.change(telefone, { target: { value: '119' } });
+    fireEvent.blur(telefone);
+    expect(chamadas('quote_validation_failed')).toEqual([['quote_validation_failed', { field: 'phone' }]]);
+    expect(JSON.stringify(chamadas('quote_validation_failed'))).not.toContain('119');
+  });
+
+  it('campo v\u00e1lido no blur n\u00e3o gera evento de falha', () => {
+    renderPage();
+    const nome = screen.getByLabelText('Seu nome *');
+    fireEvent.change(nome, { target: { value: 'Ana Souza' } });
+    fireEvent.blur(nome);
+    expect(chamadas('quote_validation_failed')).toEqual([]);
+  });
+
+  it('rascunho recuperado anuncia a faixa de idade, uma vez s\u00f3', () => {
+    mocks.draftAgeMs = 2 * 60 * 60 * 1000;
+    renderPage();
+    expect(chamadas('quote_draft_resumed')).toEqual([['quote_draft_resumed', { age_band: 'ate-1d', item_count: 1 }]]);
+  });
+
+  it('sem rascunho recuperado n\u00e3o h\u00e1 retomada: a aus\u00eancia de idade \u00e9 a guarda', () => {
+    renderPage();
+    expect(chamadas('quote_draft_resumed')).toEqual([]);
+  });
+
+  it('descartar o rascunho a pedido do visitante anuncia a faixa', () => {
+    mocks.draftAgeMs = 30 * 60 * 1000;
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: /Apagar rascunho/i }));
+    expect(chamadas('quote_draft_discarded')).toEqual([['quote_draft_discarded', { age_band: 'ate-1h' }]]);
   });
 });
