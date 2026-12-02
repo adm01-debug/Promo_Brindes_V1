@@ -486,6 +486,7 @@ export function isSiteProposalRejected(error: unknown): boolean {
   if (!isRecord(error)) return false;
   const message = readString(error.message);
   return message.includes('invalid_storage_path')
+    || message.includes('proposal_file_not_found')
     || message.includes('storage_path_required')
     || message.includes('title_required');
 }
@@ -504,6 +505,7 @@ export function siteOperatorErrorMessage(error: unknown): string {
   if (message.includes('proposal_requires_in_progress')) return 'Só é possível publicar proposta com o pedido em curadoria.';
   if (message.includes('quoted_requires_proposal_publication')) return 'Para marcar como "Proposta enviada", publique a proposta pelo formulário.';
   if (message.includes('invalid_storage_path')) return 'O caminho do PDF precisa ser pasta/arquivo.pdf dentro do bucket customer-proposals.';
+  if (message.includes('proposal_file_not_found')) return 'O arquivo da proposta não foi encontrado no armazenamento. Confira o caminho e envie o PDF antes de publicar.';
   if (message.includes('quote_request_changed_concurrently')) return 'Outra pessoa alterou este pedido. Recarregue antes de continuar.';
   if (message.includes('quote_request_not_found')) return 'Pedido não encontrado.';
   if (message.includes('adjustment_not_found')) return 'Ajuste não encontrado.';

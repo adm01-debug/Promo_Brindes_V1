@@ -171,11 +171,15 @@ describe('contrato do back-office comercial', () => {
     expect(siteOperatorErrorMessage({ message: 'quote_request_changed_concurrently' })).toContain('Recarregue');
     expect(siteOperatorErrorMessage({ message: 'quoted_requires_proposal_publication' })).toContain('publique a proposta');
     expect(siteOperatorErrorMessage({ message: 'invalid_storage_path' })).toContain('arquivo.pdf');
+    expect(siteOperatorErrorMessage({ message: 'proposal_file_not_found' })).toBe(
+      'O arquivo da proposta não foi encontrado no armazenamento. Confira o caminho e envie o PDF antes de publicar.',
+    );
     expect(siteOperatorErrorMessage({ message: 'algo novo' })).toBe('Não foi possível concluir a operação.');
   });
 
   it('separa recusa de formulario de falha de carregamento', () => {
     expect(isSiteProposalRejected({ message: 'invalid_storage_path' })).toBe(true);
+    expect(isSiteProposalRejected({ message: 'proposal_file_not_found' })).toBe(true);
     expect(isSiteProposalRejected({ message: 'storage_path_required' })).toBe(true);
     expect(isSiteProposalRejected({ message: 'title_required' })).toBe(true);
     expect(isSiteProposalRejected({ message: 'proposal_requires_in_progress' })).toBe(false);
