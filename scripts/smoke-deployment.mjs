@@ -4,8 +4,9 @@ import { fileURLToPath } from 'node:url';
 const USAGE = [
   'Uso: SMOKE_BASE_URL=https://<deployment> node scripts/smoke-deployment.mjs',
   '',
-  'Valida um deployment publicado: páginas HTML 200 com nosniff, X-Frame-Options e CSP;',
-  'sitemap XML; Web Analytics 200; rota desconhecida 404; crons sem credencial 401.',
+  'Valida um deployment publicado: páginas HTML 200 com nosniff, X-Frame-Options e CSP',
+  '(inclui montar kit, orçamento e a primeira ficha de produto do sitemap); sitemap XML;',
+  'Web Analytics 200; rota desconhecida 404; crons sem credencial 401.',
   'Respostas 5xx, timeouts e falhas de rede são repetidas até 6 vezes por rota.',
   'Sai com 0 quando tudo passa e com 1 na primeira divergência. Não recebe argumentos.',
 ].join('\n');
@@ -91,8 +92,7 @@ export async function runSmoke(baseUrl, options = {}) {
   }
   assert(healthPayload?.ok === true, `/api/health: esperado {"ok":true}, recebido ${String(health.body).slice(0, 160)}`);
 
-  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas'];
-  for (const path of htmlRoutes) {
+  async function assertHtmlPage(path) {
     const response = await fetchWithRetry(path);
     assert(response.status === 200, `${path}: esperado 200, recebido ${response.status}`);
     assert(response.headers.get('x-content-type-options') === 'nosniff', `${path}: header nosniff ausente`);
@@ -100,11 +100,29 @@ export async function runSmoke(baseUrl, options = {}) {
     assert(response.headers.get('content-security-policy')?.includes("default-src 'self'"), `${path}: CSP ausente ou divergente`);
   }
 
+  // E-178: montar kit e orçamento são rotas de conversão servidas por função.
+  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/montar-kit', '/orcamento'];
+  for (const path of htmlRoutes) await assertHtmlPage(path);
+
   const sitemap = await fetchWithRetry('/sitemap.xml', { readBody: true });
   assert(sitemap.status === 200, `/sitemap.xml: esperado 200, recebido ${sitemap.status}`);
   assert(sitemap.headers.get('x-content-type-options') === 'nosniff', '/sitemap.xml: header nosniff ausente');
   assert(sitemap.body.trimStart().startsWith('<?xml'), '/sitemap.xml: não inicia com declaração XML');
   assert(sitemap.body.includes('<urlset'), '/sitemap.xml: elemento <urlset> ausente');
+
+  // E-178: a ficha é a única rota HTML que depende do catálogo externo e do
+  // shell empacotado. O identificador vem do próprio sitemap (catálogo vivo),
+  // não de um código fixo que sairia de linha; só o caminho é usado, porque o
+  // sitemap aponta para o domínio público mesmo quando o alvo é um candidato.
+  const productLoc = sitemap.body.match(/<loc>([^<]*\/produto\/[^<]+)<\/loc>/)?.[1];
+  assert(productLoc, '/sitemap.xml: nenhuma ficha de produto listada');
+  let productPath;
+  try {
+    productPath = new URL(productLoc.trim()).pathname;
+  } catch {
+    throw new Error(`/sitemap.xml: endereço de ficha inválido: ${productLoc.slice(0, 160)}`);
+  }
+  await assertHtmlPage(productPath);
 
   const missing = await fetchWithRetry('/rota-inexistente-smoke-20260923');
   assert(missing.status === 404, `rota inexistente: esperado 404, recebido ${missing.status}`);
@@ -120,7 +138,7 @@ export async function runSmoke(baseUrl, options = {}) {
     assert(response.status === 401, `${path}: chamada sem segredo deveria retornar 401, recebeu ${response.status}`);
   }
 
-  return `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
+  return `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
 }
 
 function isDirectExecution() {

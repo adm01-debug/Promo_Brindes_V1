@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import test from 'node:test';
-import { extractEnvNames, findUndocumentedEnvVars } from '../scripts/validate-env-example.mjs';
+import { extractEnvNames, findUndocumentedEnvVars, findUndocumentedWorkflowSecrets } from '../scripts/validate-env-example.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'validate-env-example.mjs');
@@ -13,7 +13,7 @@ const SCRIPT = path.join(ROOT, 'scripts', 'validate-env-example.mjs');
 // Mesmo formato do fixture de validate-error-catalog.node.mjs: copia o script
 // para uma raiz temporaria com arvore falsa e executa a CLI de verdade, em vez
 // de chamar a funcao exportada e fingir que isso cobre o encerramento.
-function cliFixture(t, { apiSource, envExample }) {
+function cliFixture(t, { apiSource, envExample, workflow = 'jobs: {}\n' }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'env example é-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'scripts'));
@@ -21,6 +21,8 @@ function cliFixture(t, { apiSource, envExample }) {
   fs.copyFileSync(SCRIPT, path.join(root, 'scripts', 'validate-env-example.mjs'));
   if (apiSource !== null) fs.writeFileSync(path.join(root, 'api', '_lib', 'fake.ts'), apiSource);
   if (envExample !== null) fs.writeFileSync(path.join(root, '.env.example'), envExample);
+  fs.mkdirSync(path.join(root, '.github', 'workflows'), { recursive: true });
+  fs.writeFileSync(path.join(root, '.github', 'workflows', 'fake.yml'), workflow);
   const script = path.join(root, 'scripts', 'validate-env-example.mjs');
   const link = path.join(root, 'atalho.mjs');
   fs.symlinkSync(script, link);
@@ -100,6 +102,27 @@ test('pasta sem .ts falha em vez de aprovar silenciosamente', () => {
   );
 });
 
+test('E-179: acusa segredo de workflow ausente do exemplo e ignora o GITHUB_TOKEN', () => {
+  const faltando = findUndocumentedWorkflowSecrets(
+    '/wf',
+    '/.env.example',
+    leitor({
+      '/.env.example': '# VERCEL_TOKEN=cole_somente_no_github_actions\n',
+      '/wf/a.yml': 'env:\n  A: ${{ secrets.VERCEL_TOKEN }}\n  B: ${{ secrets.GITHUB_TOKEN }}\n',
+      '/wf/b.yml': 'env:\n  C: ${{ secrets.SEGREDO_NOVO }}\n  D: ${{ secrets.VERCEL_TOKEN_V2 }}\n',
+    }),
+    () => ['/wf/a.yml', '/wf/b.yml'],
+  );
+  assert.deepEqual(faltando, ['SEGREDO_NOVO', 'VERCEL_TOKEN_V2']);
+});
+
+test('E-179: pasta de workflows sem .yml falha em vez de aprovar silenciosamente', () => {
+  assert.throws(
+    () => findUndocumentedWorkflowSecrets('/wf', '/.env.example', leitor({ '/.env.example': '' }), () => []),
+    /Nenhum workflow \.yml encontrado/,
+  );
+});
+
 test('CLI: código 0 no repositório atual', () => {
   const atual = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
   assert.equal(atual.status, 0, atual.stderr);
@@ -112,6 +135,11 @@ test('CLI: código 0 e stdout quando está documentada; código 1 e nome em stde
   assert.equal(documented.status, 0, documented.stderr);
   assert.match(documented.stdout, /^\.env\.example cita todas as variáveis de ambiente lidas por api\//);
   assert.equal(documented.stderr, '');
+
+  const secretMissing = cliFixture(t, { apiSource, envExample: 'SEGREDO_NOVO=\n', workflow: 'env:\n  X: ${{ secrets.TOKEN_DO_CI }}\n' }).run();
+  assert.equal(secretMissing.status, 1, secretMissing.stdout);
+  assert.match(secretMissing.stderr, /Segredos usados em \.github\/workflows\/ e ausentes de \.env\.example:\n {2}- TOKEN_DO_CI\n/);
+  assert.equal(secretMissing.stdout, '');
 
   const missing = cliFixture(t, { apiSource, envExample: 'OUTRA_COISA=\n' });
   for (const scriptPath of [undefined, missing.link]) {
