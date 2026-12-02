@@ -22,10 +22,11 @@ select public.erase_customer_data('email-do-titular@exemplo.com');
 ```
 
 A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
-último em `20261122070000_add_customer_message_events.sql` (passando por
+último em `20261201113800_erasure_audit_cleanup_and_event.sql` (passando por
 `20260923120000_audit_security_reliability_hardening.sql`,
-`20261117030000_complete_customer_data_erasure.sql` e
-`20261121110000_add_titular_lgpd_rights_rpcs.sql`):
+`20261117030000_complete_customer_data_erasure.sql`,
+`20261121110000_add_titular_lgpd_rights_rpcs.sql` e
+`20261122070000_add_customer_message_events.sql`):
 
 - É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
@@ -89,12 +90,31 @@ o ticket jurídico/operacional. Guarde, fora do banco, como evidência de atendi
 - Confirmação de que a fila de Storage (passo 2) foi drenada.
 - Resposta enviada ao titular confirmando o atendimento.
 
+## O que a redefinição de 01/12/2026 acrescentou (MG5 e D10)
+
+- **Linha do tempo do pedido (D10):** cada pedido anonimizado nesta chamada ganha um
+  evento `data_erased`, `audience = 'internal'`, sem autor e sem descrição. Repetir a
+  chamada não duplica o evento. O titular não vê: `get_my_quote_request` só devolve
+  `audience = 'customer'`.
+- **Trilha comercial (MG5):** a resposta do operador ao ajuste já saía da linha do
+  tempo, mas a cópia integral sobrevivia em `commercial_audit_log.detail.response`.
+  Agora esse valor também vira o marcador; as demais chaves do `detail` continuam.
+- **Fila de notificação (MG5):** as entregas de contato e de ajuste saem da fila no
+  ato, por `site_private.cancel_ineligible_notification_backlog`. Entregas em
+  `processing` com lease vivo e `whatsapp_dispatch_started` ficam para a reconciliação,
+  como antes.
+- **Pedidos já anonimizados antes de 01/12:** a migration
+  `20261201142500_erase_past_commercial_audit_responses.sql` fez a limpeza retroativa
+  do `detail.response` uma única vez. Não precisa rodar nada à mão.
+
 ## Ensaiado em
 
 Banco local, 23/09/2026, com 28 contratos na época. Hoje
 `site-supabase/supabase/tests/database/customer_data_erasure.test.sql` declara
-`plan(46)`: idempotência, texto livre (inclusive metadados e kit), Auth/perfil,
-tombstone, entregas canceladas, dois buckets e bloqueio de nova reivindicação; o
+`plan(63)`: idempotência, texto livre (inclusive metadados e kit), Auth/perfil,
+tombstone, entregas canceladas, dois buckets, bloqueio de nova reivindicação,
+evento `data_erased` na linha do tempo e limpeza da resposta do operador na trilha
+comercial; o
 apagamento das mensagens da linha do tempo fica em `customer_message_events.test.sql`.
 Os dois rodam em toda PR no check obrigatório `Migrations and pgTAP` (`database.yml`),
 junto com o resto da suíte pgTAP.
