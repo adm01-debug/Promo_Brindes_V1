@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-11-29). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-01). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -44,6 +44,7 @@ Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o qu�
 | `quote_request_id` | `uuid` | — |
 | `detail` | `jsonb` | — |
 | `created_at` | `timestamp with time zone` | — |
+| `contact_request_id` | `uuid` | MG9: pedido de contato alvo da ação. Exatamente um entre quote_request_id e contact_request_id fica preenchido (commercial_audit_log_single_target_check). |
 
 ### `site_private.commercial_operators`
 
@@ -402,13 +403,13 @@ Fila mínima de objetos privados para remoção pela Storage API; não contém c
 
 ### `site_private.subject_right_requests`
 
-Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: access, export, correct e delete. Vinculada a conta e removida pelo cascade de auth.users; o registo persistente do apagamento e o tombstone irreversivel em erased_customer_identities.
+Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: access, export, correct, delete e revoke_consent. Vinculada a conta e removida pelo cascade de auth.users; o registo persistente do apagamento e o tombstone irreversivel em erased_customer_identities.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
 | `id` | `uuid` | — |
 | `subject_user_id` | `uuid` | — |
-| `right_type` | `text` | Direito exercido: access (confirmacao de tratamento), export (portabilidade), correct (correcao de perfil) ou delete (autoexclusao). |
+| `right_type` | `text` | Direito exercido: access (confirmacao de tratamento), export (portabilidade), correct (correcao de perfil ou do telefone de um pedido), delete (autoexclusao) ou revoke_consent (retirada da copia por WhatsApp ou do contato comercial sobre um pedido). |
 | `requested_at` | `timestamp with time zone` | — |
 
 ## Funções públicas (`public`)
@@ -427,6 +428,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `claim_site_quote_notification` | `p_request_id uuid, p_channel text` | F-11/F-12: claim pontual de uma confirmacao ao cliente. Devolve null quando o destinatario esta suprimido (bounce/complaint) ou o pedido foi apagado — cancela a entrega sem trilha em admin_audit_log (motivo fica em last_error_code). Quando o job e inelegivel por spam, anonimizacao ou idade acima de max_age, cancela COM trilha em admin_audit_log via cancel_ineligible_notification_backlog. A entrega nunca fica pending para sempre. |
 | `confirm_site_briefing_asset_verification` | `p_id uuid, p_storage_path text, p_mime_type text, p_size_bytes integer` | — |
 | `correct_my_data` | `p_display_name text, p_company text` | F-30: correcao — atualiza display_name (2 a 100) e/ou company (2 a 150) do perfil do titular autenticado; campos em branco preservam o valor anterior. Pelo menos um campo deve ser fornecido; entradas invalidas levantam invalid_profile_fields. Registra o exercicio do direito na trilha. |
+| `correct_my_quote_phone` | `p_request_id uuid, p_phone text` | MG7: o titular corrige o telefone de um pedido seu em aberto (new, triaged, in_progress ou quoted). Mesma validacao de api/_lib/contracts.ts: trim, so + digitos espacos ( ) . -, 10 a 24 caracteres e 10 a 15 digitos. Registra correct na trilha e um evento interno titular_action sem o numero. Erros: invalid_phone, quote_request_not_found, quote_request_not_open. E-mail nao se corrige por autoatendimento (vinculo e apagamento usam o e-mail). |
 | `create_my_briefing_asset` | `p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text` | — |
 | `create_site_contact_request` | `p_payload jsonb, p_request_meta jsonb` | — |
 | `create_site_quote_request` | `p_payload jsonb, p_request_meta jsonb` | — |
@@ -434,7 +436,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
-| `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05): anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo —, cancela entregas reivindicaveis, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
+| `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10): anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, cancela entregas reivindicaveis do pedido, faz a limpeza imediata da fila de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
 | `export_my_data` | `` | F-30: portabilidade — devolve ao titular autenticado um JSON completo dos registros que o site guarda sobre ele (perfil, orcamentos com itens/eventos/propostas, selecoes, favoritos, contatos, pedidos de ajuste e trilha de direitos). Desde a F-05 cada evento inclui description, o texto visivel na linha do tempo; eventos de audiencia internal continuam fora. O email retornado e o do proprio titular confirmado. |
 | `finalize_briefing_asset_retention` | `p_storage_paths text[], p_batch_size integer` | — |
 | `finalize_site_data_retention` | `p_quote_ids uuid[], p_storage_paths text[], p_batch_size integer` | — |
@@ -454,11 +456,12 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `list_my_briefing_assets` | `` | — |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
+| `list_site_contact_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | MG9: fila paginada dos pedidos de contato para o back-office. Só operador ativo (42501 nos demais); limite 1..100; filtro de status validado; busca por id, nome, e-mail ou telefone. Registra a leitura de PII em pii_read_audit_log. |
 | `list_site_quote_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | Fila paginada do back-office (F-03): filtro por status e busca por protocolo, empresa, contato, e-mail ou telefone. Só operador ativo. |
 | `matches_my_briefing_asset_upload` | `p_path text, p_metadata jsonb` | Autoriza apenas o primeiro upload de uma reserva ainda não verificada; conteúdo validado não pode ser substituído pelo titular. |
 | `owns_my_briefing_asset_path` | `p_path text` | — |
 | `preflight_site_lead_request` | `p_request_kind text, p_identifier_hash text, p_client_request_id text` | Primeira camada distribuída de rate limit para leads, executada antes da consulta ao catálogo. Repetições idempotentes também consomem o bucket para impedir bypass por client_request_id conhecido. |
-| `publish_site_quote_proposal` | `p_request_id uuid, p_title text, p_storage_path text, p_valid_until date` | Publica uma proposta versionada e move o pedido para quoted (F-03, produtor que faltava para F-23). Exige status in_progress; a versão anterior vira histórica por superseded_at. |
+| `publish_site_quote_proposal` | `p_request_id uuid, p_title text, p_storage_path text, p_valid_until date` | Publica uma proposta versionada e move o pedido para quoted (F-03, produtor que faltava para F-23). Exige status in_progress e o PDF no bucket customer-proposals; a versão anterior vira histórica por superseded_at. |
 | `purge_archived_customer_selections` | `p_batch_size integer` | — |
 | `purge_site_admin_audit_logs` | `p_retention_days integer, p_batch_size integer` | Remove em lotes trilhas administrativas além da janela configurada; padrão 400 dias. |
 | `purge_site_notification_provider_events` | `p_retention_days integer, p_batch_size integer` | F-12: expurga eventos de webhook órfãos (delivery_id NULL) mais antigos que a retenção, em lote. Chamada por api/retention.ts depois da reconciliação — órfão recente ainda pode ser religado. |
@@ -477,4 +480,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |
 | `site_notification_queue_health` | `` | F-11: saúde da fila por canal. eligibleCount usa o mesmo critério do claim (status pronto, dentro da janela, pedido não spam e não anonimizado); outOfWindowCount conta o pending/failed que o próximo claim vai cancelar; suppressedCount é o bloqueio ativo de supressão; exhaustedCount conta só a esgotada que o operador consegue reabrir (é o único que dispara alerta) e expiredExhaustedCount a esgotada que o painel desabilita (fora da janela, spam ou pedido apagado). |
+| `update_site_contact_status` | `p_request_id uuid, p_status text` | MG9: muda o status do pedido de contato respeitando status_transitions (entity contact_requests). Update condicionado ao status lido (40001 em concorrência), trilha contact_status_changed em commercial_audit_log; ao entrar em spam, cancela o alerta comercial pendente. |
 | `update_site_quote_status` | `p_request_id uuid, p_status text` | F-03/F-11: muda o status do orçamento respeitando status_transitions. Ao entrar em spam, cancela as entregas pendentes do pedido (o trigger de enfileiramento é AFTER INSERT, então sem isso o job ficaria órfão na fila). |
+| `withdraw_my_quote_contact_consent` | `p_request_id uuid` | MG6: o titular retira o consentimento de contato comercial sobre um pedido seu em aberto (new, triaged, in_progress ou quoted). O pedido vai para closed (o gatilho de status publica Solicitação encerrada ao cliente), entra um evento interno titular_action, a fila ainda nao enviada do pedido e dos ajustes dele e cancelada (sem esconder envio incerto), a fila passa a recusar nova tentativa ou reabertura dessas entregas (notification_consent_withdrawn) e revoke_consent vai para a trilha. Erros: quote_request_not_found, quote_request_not_open. A retencao do pedido nao muda; a eliminacao imediata continua em delete_my_data. |
+| `withdraw_my_whatsapp_consent` | `p_request_id uuid` | MG6: o titular retira a copia pelo WhatsApp de um pedido seu (p_request_id) ou de todos (null). Grava request_metadata.notificationPreferences.whatsappCopy = false, cancela as entregas whatsapp/customer ainda nao enviadas (sem esconder envio incerto), faz a fila recusar qualquer nova tentativa ou reabertura dessa copia (notification_consent_withdrawn) e registra revoke_consent na trilha. Pedido inexistente ou de outra conta: quote_request_not_found. |

@@ -82,6 +82,10 @@ export type Database = {
         Args: { p_company: string; p_display_name: string }
         Returns: Json
       }
+      correct_my_quote_phone: {
+        Args: { p_phone: string; p_request_id: string }
+        Returns: Json
+      }
       create_my_briefing_asset: {
         Args: {
           p_kind?: string
@@ -190,6 +194,15 @@ export type Database = {
       list_my_occasion_favorites: { Args: never; Returns: Json }
       list_my_selections: {
         Args: { p_include_archived?: boolean }
+        Returns: Json
+      }
+      list_site_contact_requests: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_status?: string
+        }
         Returns: Json
       }
       list_site_quote_requests: {
@@ -310,8 +323,20 @@ export type Database = {
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
+      update_site_contact_status: {
+        Args: { p_request_id: string; p_status: string }
+        Returns: Json
+      }
       update_site_quote_status: {
         Args: { p_request_id: string; p_status: string }
+        Returns: Json
+      }
+      withdraw_my_quote_contact_consent: {
+        Args: { p_request_id: string }
+        Returns: Json
+      }
+      withdraw_my_whatsapp_consent: {
+        Args: { p_request_id?: string }
         Returns: Json
       }
     }
@@ -386,30 +411,40 @@ export type Database = {
           action: string
           actor_label: string
           actor_user_id: string | null
+          contact_request_id: string | null
           created_at: string
           detail: Json
           id: number
-          quote_request_id: string
+          quote_request_id: string | null
         }
         Insert: {
           action: string
           actor_label: string
           actor_user_id?: string | null
+          contact_request_id?: string | null
           created_at?: string
           detail?: Json
           id?: never
-          quote_request_id: string
+          quote_request_id?: string | null
         }
         Update: {
           action?: string
           actor_label?: string
           actor_user_id?: string | null
+          contact_request_id?: string | null
           created_at?: string
           detail?: Json
           id?: never
-          quote_request_id?: string
+          quote_request_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "commercial_audit_log_contact_request_id_fkey"
+            columns: ["contact_request_id"]
+            isOneToOne: false
+            referencedRelation: "contact_requests"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "commercial_audit_log_quote_request_id_fkey"
             columns: ["quote_request_id"]
@@ -1344,6 +1379,14 @@ export type Database = {
         }
         Returns: Json
       }
+      cancel_titular_withdrawn_notifications: {
+        Args: {
+          p_quote_ids: string[]
+          p_reason: string
+          p_whatsapp_only: boolean
+        }
+        Returns: number
+      }
       commercial_team_adjustment_alert_payload: {
         Args: { p_delivery_id: string }
         Returns: Json
@@ -1412,6 +1455,15 @@ export type Database = {
       }
       normalize_email: { Args: { p_email: string }; Returns: string }
       normalize_selection_references: { Args: { p_items: Json }; Returns: Json }
+      notification_consent_withdrawn: {
+        Args: {
+          p_audience: string
+          p_channel: string
+          p_request_id: string
+          p_request_kind: string
+        }
+        Returns: boolean
+      }
       notification_delivery_is_claimable: {
         Args: { p_delivery_id: string }
         Returns: boolean

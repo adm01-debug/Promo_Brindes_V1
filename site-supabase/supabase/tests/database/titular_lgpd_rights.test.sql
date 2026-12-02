@@ -1,4 +1,6 @@
 -- F-30: direitos do titular LGPD — acesso, exportacao, correcao e autoexclusao.
+-- MG6/MG7: retirada de consentimento (WhatsApp e contato comercial) e correcao do
+-- telefone de um pedido em aberto.
 -- Espelha os fixtures de customer_portal.test.sql e customer_data_erasure.test.sql.
 
 begin;
@@ -6,7 +8,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(72);
+select plan(143);
 
 -- === Estrutura da trilha =========================================================
 select has_table('site_private', 'subject_right_requests', 'trilha de exercicio de direito existe');
@@ -18,8 +20,8 @@ select ok(
     join pg_catalog.pg_class r on r.oid = c.conrelid
     join pg_catalog.pg_namespace ns on ns.oid = r.relnamespace
     where ns.nspname = 'site_private' and r.relname = 'subject_right_requests' and c.contype = 'c')
-   ilike '%access%export%correct%delete%',
-  'right_type so permite access, export, correct e delete'
+   ilike '%access%export%correct%delete%revoke_consent%',
+  'right_type so permite access, export, correct, delete e revoke_consent'
 );
 
 -- === Grants e hardening ==========================================================
@@ -235,6 +237,478 @@ select is(
   3::bigint,
   'trilha registra os 3 exercicios de correcao'
 );
+
+-- === MG6/MG7: retirada de consentimento e correcao do telefone ===================
+--
+-- Titular proprio (d...) com quatro pedidos; o pedido 1111... do titular a... serve
+-- de outra conta. Estados da fila preparados como postgres, antes de trocar a
+-- identidade:
+--  * d1 (new):          whatsapp pendente -> cancela na retirada pontual
+--  * d2 (in_progress):  whatsapp em processing com lease ATIVO -> nao cancela
+--  * d3 (closed):       whatsapp em processing com lease expirado mas
+--                       whatsapp_dispatch_started sem provider_message_id -> nao cancela
+--  * d4 (triaged):      whatsapp em processing com lease expirado -> cancela
+
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.withdraw_my_whatsapp_consent(uuid)', 'execute'), 'authenticated retira a copia por WhatsApp');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.withdraw_my_quote_contact_consent(uuid)', 'execute'), 'authenticated retira o contato comercial');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.correct_my_quote_phone(uuid,text)', 'execute'), 'authenticated corrige o telefone do pedido');
+select ok(
+  not pg_catalog.has_function_privilege('anon', 'public.withdraw_my_whatsapp_consent(uuid)', 'execute')
+  and not pg_catalog.has_function_privilege('anon', 'public.withdraw_my_quote_contact_consent(uuid)', 'execute')
+  and not pg_catalog.has_function_privilege('anon', 'public.correct_my_quote_phone(uuid,text)', 'execute'),
+  'anon nao executa as RPCs de MG6/MG7'
+);
+select ok(
+  not pg_catalog.has_function_privilege('service_role', 'public.withdraw_my_whatsapp_consent(uuid)', 'execute')
+  and not pg_catalog.has_function_privilege('service_role', 'public.withdraw_my_quote_contact_consent(uuid)', 'execute')
+  and not pg_catalog.has_function_privilege('service_role', 'public.correct_my_quote_phone(uuid,text)', 'execute')
+  and not pg_catalog.has_function_privilege('site_api', 'public.correct_my_quote_phone(uuid,text)', 'execute'),
+  'grant das RPCs de MG6/MG7 e so de authenticated'
+);
+select ok(
+  not pg_catalog.has_function_privilege('authenticated', 'site_private.cancel_titular_withdrawn_notifications(uuid[],boolean,text)', 'execute'),
+  'nucleo de cancelamento do titular nao e chamavel pelo browser'
+);
+select is(
+  (select count(*) from pg_catalog.pg_proc p
+   join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public'
+     and p.proname in ('withdraw_my_whatsapp_consent', 'withdraw_my_quote_contact_consent', 'correct_my_quote_phone')
+     and p.prosecdef and array_to_string(p.proconfig, ',') = 'search_path=""'),
+  3::bigint,
+  'as 3 RPCs de MG6/MG7 sao security definer com search_path vazio'
+);
+
+-- Check de event_type com o conjunto completo (D10 + MG6).
+insert into site_private.quote_requests (
+  id, client_request_id, request_hash, source, contact_name, company, email, phone, city, client_submitted_at
+) values (
+  'd1000000-0000-4000-8000-000000000009', 'mg6-eventos', repeat('9', 64), 'site-promo-brindes',
+  'Pedido Eventos', 'Empresa Eventos', 'eventos-mg6@example.test', '11999990009', 'Sao Paulo', now()
+);
+select lives_ok(
+  $$ insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
+     select 'd1000000-0000-4000-8000-000000000009', event_type, 'Evento ' || event_type, 'internal'
+     from unnest(array['received', 'status_changed', 'message', 'proposal_published',
+                       'adjustment_requested', 'data_erased', 'titular_action']) as event_type $$,
+  'check de event_type aceita os 7 tipos'
+);
+select throws_ok(
+  $$ insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
+     values ('d1000000-0000-4000-8000-000000000009', 'tipo_inventado', 'Evento invalido', 'internal') $$,
+  '23514',
+  null,
+  'check de event_type recusa tipo fora do conjunto'
+);
+select ok(
+  (select pg_get_constraintdef(oid) like '%revoke_consent%'
+   from pg_constraint
+   where conrelid = 'site_private.subject_right_requests'::regclass
+     and conname = 'subject_right_requests_right_type_check'),
+  'right_type aceita revoke_consent'
+);
+
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values (
+  '00000000-0000-0000-0000-000000000000', 'dddddddd-dddd-4ddd-8ddd-dddddddddddd', 'authenticated', 'authenticated',
+  'titular-mg6@example.test', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()
+);
+
+insert into site_private.quote_requests (
+  id, client_request_id, request_hash, source, contact_name, company, email, phone, city,
+  client_submitted_at, request_metadata, customer_user_id, status
+)
+select
+  ('d1000000-0000-4000-8000-00000000000' || n)::uuid, 'mg6-quote-' || n, repeat(n::text, 64), 'site-promo-brindes',
+  'Titular MG6', 'Empresa MG6', 'titular-mg6@example.test', '1199999000' || n, 'Sao Paulo', now(),
+  '{"notificationPreferences":{"emailCopy":true,"whatsappCopy":true}}'::jsonb,
+  'dddddddd-dddd-4ddd-8ddd-dddddddddddd', status
+from (values (1, 'new'), (2, 'in_progress'), (3, 'closed'), (4, 'triaged'), (5, 'in_progress')) as fixture(n, status);
+
+insert into site_private.quote_adjustment_requests (id, quote_request_id, requested_by, client_request_id, message)
+values ('d2000000-0000-4000-8000-000000000001', 'd1000000-0000-4000-8000-000000000001',
+        'dddddddd-dddd-4ddd-8ddd-dddddddddddd', 'mg6-adjustment-001', 'Mudar a cor');
+insert into site_private.notification_deliveries (request_kind, request_id, channel, audience, status)
+values ('adjustment', 'd2000000-0000-4000-8000-000000000001', 'email', 'commercial_team', 'pending')
+on conflict do nothing;
+
+update site_private.notification_deliveries
+set status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
+    lease_expires_at = now() + interval '5 minutes'
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000002'
+  and channel = 'whatsapp' and audience = 'customer';
+update site_private.notification_deliveries
+set status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
+    lease_expires_at = now() - interval '1 minute', last_error_code = 'whatsapp_dispatch_started'
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000003'
+  and channel = 'whatsapp' and audience = 'customer';
+update site_private.notification_deliveries
+set status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
+    lease_expires_at = now() - interval '1 minute'
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000004'
+  and channel = 'whatsapp' and audience = 'customer';
+-- Revisao da PR #335: copia por WhatsApp ja esgotada antes da retirada.
+update site_private.notification_deliveries
+set status = 'exhausted', last_error_code = 'provider_error', last_error_at = now()
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000005'
+  and channel = 'whatsapp' and audience = 'customer';
+
+select is(
+  (select count(*) from site_private.notification_deliveries
+   where request_kind = 'quote' and channel = 'whatsapp' and audience = 'customer'
+     and request_id in ('d1000000-0000-4000-8000-000000000001', 'd1000000-0000-4000-8000-000000000002',
+                        'd1000000-0000-4000-8000-000000000003', 'd1000000-0000-4000-8000-000000000004')),
+  4::bigint,
+  'fixture: cada pedido do titular tem a copia por WhatsApp enfileirada'
+);
+
+-- --- Outra conta: o titular a... nao alcanca o pedido do titular d... -------------
+select throws_ok(
+  $$ select public.withdraw_my_whatsapp_consent('d1000000-0000-4000-8000-000000000001') $$,
+  'P0002', 'quote_request_not_found', 'outra conta nao retira o WhatsApp de pedido alheio'
+);
+select throws_ok(
+  $$ select public.withdraw_my_quote_contact_consent('d1000000-0000-4000-8000-000000000001') $$,
+  'P0002', 'quote_request_not_found', 'outra conta nao encerra pedido alheio'
+);
+select throws_ok(
+  $$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000001', '(11) 98888-7777') $$,
+  'P0002', 'quote_request_not_found', 'outra conta nao corrige telefone de pedido alheio'
+);
+select ok(
+  (select status = 'new' and phone = '11999990001'
+     and request_metadata #> '{notificationPreferences,whatsappCopy}' = 'true'::jsonb
+   from site_private.quote_requests where id = 'd1000000-0000-4000-8000-000000000001'),
+  'pedido alheio fica intacto depois das tentativas'
+);
+
+-- --- Dono: retirada da copia por WhatsApp -----------------------------------------
+set local request.jwt.claims = '{"sub":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","role":"authenticated"}';
+
+select throws_ok(
+  $$ select public.withdraw_my_whatsapp_consent('d1000000-0000-4000-8000-0000000000ff') $$,
+  'P0002', 'quote_request_not_found', 'pedido inexistente devolve quote_request_not_found'
+);
+select is(
+  (public.withdraw_my_whatsapp_consent('d1000000-0000-4000-8000-000000000001') ->> 'notificationsCancelled')::integer,
+  1,
+  'retirada pontual cancela a copia pendente do pedido'
+);
+select is(
+  (select request_metadata #> '{notificationPreferences,whatsappCopy}' from site_private.quote_requests
+   where id = 'd1000000-0000-4000-8000-000000000001'),
+  'false'::jsonb,
+  'retirada pontual grava whatsappCopy = false'
+);
+select is(
+  (select request_metadata #> '{notificationPreferences,whatsappCopy}' from site_private.quote_requests
+   where id = 'd1000000-0000-4000-8000-000000000002'),
+  'true'::jsonb,
+  'retirada pontual nao mexe nos outros pedidos'
+);
+select is(
+  (select status from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001'
+     and channel = 'email' and audience = 'customer'),
+  'pending',
+  'retirada do WhatsApp nao cancela a confirmacao por e-mail'
+);
+
+select is(
+  (public.withdraw_my_whatsapp_consent() ->> 'notificationsCancelled')::integer,
+  1,
+  'retirada geral cancela so a copia com lease expirado e sem envio incerto'
+);
+select is(
+  (select count(*) from site_private.quote_requests
+   where customer_user_id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+     and request_metadata #> '{notificationPreferences,whatsappCopy}' is distinct from 'false'::jsonb),
+  0::bigint,
+  'retirada geral grava whatsappCopy = false em todos os pedidos do titular'
+);
+select is(
+  (select status from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000002' and channel = 'whatsapp'),
+  'processing',
+  'entrega em processing com lease ativo nao e cancelada'
+);
+select is(
+  (select status from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000003' and channel = 'whatsapp'),
+  'processing',
+  'envio incerto (whatsapp_dispatch_started sem provider_message_id) fica para a reconciliacao'
+);
+select is(
+  (select status from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000004' and channel = 'whatsapp'),
+  'cancelled',
+  'entrega em processing com lease expirado e cancelada'
+);
+select is(
+  (select count(*) from site_private.admin_audit_log
+   where table_name = 'notification_deliveries'
+     and performed_by = 'titular dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+     and application_name like 'cancel_titular_withdrawn_notifications: retirada da copia por WhatsApp%'),
+  2::bigint,
+  'cada cancelamento do WhatsApp grava a trilha em admin_audit_log'
+);
+
+-- Revisao da PR #335: a retirada vale depois do cancelamento. A copia que estava em
+-- envio (lease ativo) falha no provedor e volta para a fila; a esgotada e reaberta
+-- pelo painel. Nenhuma das duas pode sair.
+select ok(
+  public.finalize_site_notification_delivery(
+    (select id from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000002' and channel = 'whatsapp'),
+    (select lease_token from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000002' and channel = 'whatsapp'),
+    'failed', null, null, 'whatsapp_provider_503', 0),
+  'fixture: o envio em curso falha no provedor depois da retirada'
+);
+update site_private.notification_deliveries
+set next_attempt_at = now() - interval '1 second'
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000002' and channel = 'whatsapp';
+select is(
+  (select count(*) from jsonb_array_elements(public.claim_site_notification_deliveries(array['whatsapp'], 10)) job
+   where job ->> 'requestId' in ('d1000000-0000-4000-8000-000000000002', 'd1000000-0000-4000-8000-000000000005')),
+  0::bigint,
+  'o cron nao reivindica a copia por WhatsApp de pedido com a copia retirada'
+);
+select is(
+  (select status || '/' || last_error_code from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000002' and channel = 'whatsapp'),
+  'cancelled/consent_withdrawn',
+  'a copia que falhou depois da retirada e cancelada com consent_withdrawn'
+);
+select is(
+  public.claim_site_quote_notification('d1000000-0000-4000-8000-000000000002', 'whatsapp'),
+  null,
+  'o claim pontual tambem nao devolve a copia retirada'
+);
+select ok(
+  not site_private.notification_delivery_is_reopenable(
+    (select id from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000005' and channel = 'whatsapp')),
+  'o painel nao marca como reabrivel a copia esgotada de quem retirou o WhatsApp'
+);
+select is(
+  site_private.reprocess_notification_deliveries_core(
+    array[(select id from site_private.notification_deliveries
+           where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000005' and channel = 'whatsapp')],
+    'reprocessar apos falha', 'teste MG6') #>> '{skipped,0,reason}',
+  'consent_withdrawn',
+  'o reprocessamento recusa a copia esgotada com consent_withdrawn'
+);
+select is(
+  (select status from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000005' and channel = 'whatsapp'),
+  'exhausted',
+  'a copia esgotada continua fora da fila'
+);
+select ok(
+  site_private.notification_delivery_is_claimable(
+    (select id from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000005' and channel = 'email'
+       and audience = 'customer')),
+  'retirar o WhatsApp nao bloqueia a confirmacao por e-mail do mesmo pedido'
+);
+
+-- --- Dono: retirada do contato comercial --------------------------------------------
+select throws_ok(
+  $$ select public.withdraw_my_quote_contact_consent('d1000000-0000-4000-8000-000000000003') $$,
+  'P0001', 'quote_request_not_open', 'pedido encerrado nao aceita retirada do contato'
+);
+
+-- Revisao da PR #335: no instante da retirada do contato, o alerta comercial do
+-- pedido esta em envio e a confirmacao por e-mail ao cliente ja esgotou.
+update site_private.notification_deliveries
+set status = 'processing', attempts = attempts + 1, lease_token = gen_random_uuid(),
+    lease_expires_at = now() + interval '5 minutes'
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001'
+  and channel = 'email' and audience = 'commercial_team';
+update site_private.notification_deliveries
+set status = 'exhausted', last_error_code = 'provider_error', last_error_at = now()
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001'
+  and channel = 'email' and audience = 'customer';
+
+create temporary table mg6_customer_events_before as
+select count(*) as total from site_private.quote_request_events
+where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'customer';
+
+select is(
+  public.withdraw_my_quote_contact_consent('d1000000-0000-4000-8000-000000000001') ->> 'status',
+  'closed',
+  'retirada do contato encerra o pedido em aberto'
+);
+select is(
+  (select status from site_private.quote_requests where id = 'd1000000-0000-4000-8000-000000000001'),
+  'closed',
+  'pedido persistido como closed'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'customer')
+    - (select total from mg6_customer_events_before),
+  1::bigint,
+  'o cliente ve exatamente um evento novo ao encerrar'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'customer'
+     and event_type = 'status_changed' and status = 'closed' and title = 'Solicitação encerrada'),
+  1::bigint,
+  'o evento do cliente e o Solicitação encerrada do gatilho de status'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'internal'
+     and event_type = 'titular_action' and title = 'Titular retirou o consentimento de contato'),
+  1::bigint,
+  'retirada do contato grava o evento interno titular_action'
+);
+select is(
+  (select count(*) from site_private.notification_deliveries
+   where ((request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001')
+       or (request_kind = 'adjustment' and request_id = 'd2000000-0000-4000-8000-000000000001'))
+     and status in ('pending', 'failed')),
+  0::bigint,
+  'retirada do contato cancela a fila pendente do pedido e dos ajustes dele (cliente e equipe)'
+);
+select is(
+  (select status from site_private.notification_deliveries
+   where request_kind = 'adjustment' and request_id = 'd2000000-0000-4000-8000-000000000001'),
+  'cancelled',
+  'alerta comercial do ajuste do pedido encerrado fica cancelado'
+);
+select throws_ok(
+  $$ select public.withdraw_my_quote_contact_consent('d1000000-0000-4000-8000-000000000001') $$,
+  'P0001', 'quote_request_not_open', 'repetir a retirada no pedido ja encerrado e recusado'
+);
+
+-- Revisao da PR #335: o alerta em envio falha e volta para a fila; o e-mail esgotado
+-- e reaberto pelo painel. Nenhum dos dois sai depois do encerramento.
+select ok(
+  public.finalize_site_notification_delivery(
+    (select id from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'commercial_team'),
+    (select lease_token from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'commercial_team'),
+    'failed', null, null, 'webhook_503', 0),
+  'fixture: o alerta comercial em curso falha depois da retirada do contato'
+);
+update site_private.notification_deliveries
+set next_attempt_at = now() - interval '1 second'
+where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'commercial_team';
+select is(
+  (select count(*) from jsonb_array_elements(public.claim_site_commercial_team_alerts(10)) job
+   where job ->> 'quoteRequestId' = 'd1000000-0000-4000-8000-000000000001'
+      or job ->> 'requestId' = 'd1000000-0000-4000-8000-000000000001'),
+  0::bigint,
+  'o cron comercial nao reivindica o alerta do pedido encerrado pelo titular'
+);
+select is(
+  (select status || '/' || last_error_code from site_private.notification_deliveries
+   where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'commercial_team'),
+  'cancelled/consent_withdrawn',
+  'o alerta que falhou depois da retirada do contato e cancelado com consent_withdrawn'
+);
+select is(
+  site_private.reprocess_notification_deliveries_core(
+    array[(select id from site_private.notification_deliveries
+           where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001'
+             and channel = 'email' and audience = 'customer')],
+    'reprocessar apos falha', 'teste MG6') #>> '{skipped,0,reason}',
+  'consent_withdrawn',
+  'o reprocessamento recusa o e-mail esgotado do pedido encerrado pelo titular'
+);
+select ok(
+  not site_private.notification_delivery_is_reopenable(
+    (select id from site_private.notification_deliveries
+     where request_kind = 'quote' and request_id = 'd1000000-0000-4000-8000-000000000001'
+       and channel = 'email' and audience = 'customer')),
+  'o painel nao marca como reabrivel o e-mail esgotado do pedido encerrado pelo titular'
+);
+select ok(
+  site_private.notification_consent_withdrawn('adjustment', 'd2000000-0000-4000-8000-000000000001', 'email', 'commercial_team'),
+  'a retirada do contato vale para o alerta dos ajustes do pedido'
+);
+select ok(
+  not site_private.notification_consent_withdrawn('quote', 'd1000000-0000-4000-8000-000000000002', 'email', 'commercial_team'),
+  'retirar so o WhatsApp nao bloqueia o alerta comercial do pedido'
+);
+select is(
+  (select count(*) from site_private.subject_right_requests
+   where subject_user_id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd' and right_type = 'revoke_consent'),
+  3::bigint,
+  'trilha registra as 3 retiradas bem-sucedidas como revoke_consent'
+);
+
+-- --- Dono: correcao do telefone, paridade com api/_lib/contracts.ts -----------------
+-- Validos: os de tests/api ('(11) 99999-9999' em contracts/leadContractHarness.ts:52 e
+-- '11955551111' em catalog-validation.test.ts:11) e as bordas da mesma regra.
+select lives_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '11955551111') $$, 'telefone so com digitos e aceito');
+select lives_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '11.9999.9999') $$, 'telefone com pontos e aceito');
+select lives_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', E'11\t9999-9999') $$, 'telefone com tab interno e aceito, como o \s da API');
+select lives_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '  +55 (11) 98888-7777  ') $$, 'telefone com espacos nas pontas e aceito depois do trim');
+select is(
+  (select phone from site_private.quote_requests where id = 'd1000000-0000-4000-8000-000000000002'),
+  '+55 (11) 98888-7777',
+  'telefone gravado sem os espacos das pontas'
+);
+select is(
+  public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '(11) 99999-9999') ->> 'phone',
+  '(11) 99999-9999',
+  'telefone formatado como no formulario e aceito e devolvido'
+);
+-- Invalidos: '1234' e o telefone-curto de contracts/leadContractHarness.ts:107.
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '1234') $$, '22023', 'invalid_phone', 'telefone curto e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '   ') $$, '22023', 'invalid_phone', 'telefone em branco e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', null) $$, '22023', 'invalid_phone', 'telefone nulo e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '11 9999-9999 r2') $$, '22023', 'invalid_phone', 'telefone com letra e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '++5511999999999') $$, '22023', 'invalid_phone', 'telefone com dois + e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '(11) 9999-999') $$, '22023', 'invalid_phone', 'telefone com 9 digitos e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '1234567890123456') $$, '22023', 'invalid_phone', 'telefone com 16 digitos e recusado');
+select throws_ok($$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000002', '11 . . . . . . . 99999999') $$, '22023', 'invalid_phone', 'telefone acima de 24 caracteres e recusado');
+select is(
+  (select phone from site_private.quote_requests where id = 'd1000000-0000-4000-8000-000000000002'),
+  '(11) 99999-9999',
+  'telefone invalido nao altera o ultimo valor valido'
+);
+select throws_ok(
+  $$ select public.correct_my_quote_phone('d1000000-0000-4000-8000-000000000003', '(11) 98888-7777') $$,
+  'P0001', 'quote_request_not_open', 'pedido encerrado nao aceita correcao de telefone'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000002' and audience = 'internal'
+     and event_type = 'titular_action' and title = 'Telefone corrigido pelo titular'),
+  5::bigint,
+  'cada correcao grava o evento interno titular_action'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000002'
+     and (coalesce(title, '') ~ '[0-9]{4}' or coalesce(description, '') ~ '[0-9]{4}')),
+  0::bigint,
+  'a linha do tempo nao guarda o numero corrigido'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000002' and audience = 'customer'
+     and event_type = 'titular_action'),
+  0::bigint,
+  'correcao de telefone nao aparece para o cliente'
+);
+select is(
+  (select count(*) from site_private.subject_right_requests
+   where subject_user_id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd' and right_type = 'correct'),
+  5::bigint,
+  'trilha registra as 5 correcoes de telefone aceitas'
+);
+
+set local request.jwt.claims = '{"sub":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa","role":"authenticated"}';
 
 -- === Autoexclusao ===============================================================
 select is((public.delete_my_data() ->> 'authUsersDeleted')::integer, 1, 'autoexclusao remove a conta Auth por cascade');
