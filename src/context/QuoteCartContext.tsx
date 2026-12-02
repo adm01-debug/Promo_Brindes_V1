@@ -4,10 +4,11 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   useState,
 } from 'react';
 import { defaultQuoteQuantity } from '../lib/catalog';
-import { trackFunnelEvent } from '../lib/analytics';
+import { firstSelectionBand, trackFunnelEvent } from '../lib/analytics';
 import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems } from '../lib/quoteItems';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
 import type { CatalogProduct, ProductColor } from '../types';
@@ -31,6 +32,11 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   // N-039 (WCAG 2.2.1): avisos com ação ficam pelo menos 10 s e não expiram
   // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
   const [noticesPaused, setNoticesPaused] = useState(false);
+  // PF-120: tempo até a primeira seleção desta visita. Carrinho restaurado do
+  // localStorage não conta — a primeira seleção aconteceu numa visita anterior,
+  // e medi-la de novo inflaria a faixa `ate-30s` com visitante recorrente.
+  const visitStartedAtRef = useRef(Date.now());
+  const firstSelectionTrackedRef = useRef(state.items.length > 0);
 
   // Aviso que sai da tela (desfeito, fechado) desmonta sem onMouseLeave/onBlur: a pausa
   // dele não pode prender os demais avisos, mesmo que outro (ex.: limite) siga ativo.
@@ -130,6 +136,12 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
         category_id: product.mainCategoryId || product.categoryId || 'nao-informada',
         has_color: Boolean(color),
       });
+      if (!firstSelectionTrackedRef.current) {
+        firstSelectionTrackedRef.current = true;
+        trackFunnelEvent('first_selection_made', {
+          elapsed_band: firstSelectionBand(Date.now() - visitStartedAtRef.current),
+        });
+      }
       setDrawerOpen(true);
     },
     [state.items],
