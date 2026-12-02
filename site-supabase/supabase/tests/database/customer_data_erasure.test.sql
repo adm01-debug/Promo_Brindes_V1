@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(63);
+select plan(67);
 
 select ok(not pg_catalog.has_function_privilege('anon', 'public.erase_customer_data(text, uuid)', 'execute'), 'anon não apaga dados de titular');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.erase_customer_data(text, uuid)', 'execute'), 'authenticated não apaga dados de titular (operação administrativa)');
@@ -215,13 +215,13 @@ select is(
    where delivery.request_kind = 'quote'
      and request.client_request_id = 'erasure-test-quote-1'
      and delivery.status in ('pending', 'failed', 'processing')),
-  0::bigint,
-  'nenhuma entrega reivindicavel (os tres estados dos CTEs de claim) sobrevive ao apagamento'
+  1::bigint,
+  'MG5: a unica reivindicavel que sobra e a processing com lease vivo (envio incerto, guarda do nucleo)'
 );
 select is(
   (select (result ->> 'notificationsCancelled')::integer from erasure_result),
-  4,
-  'as 2 entregas do pedido e os alertas de contato e de ajuste (MG5) entram em notificationsCancelled'
+  3,
+  'MG5: notificationsCancelled conta o alerta comercial do pedido, o contato e o ajuste; a de lease vivo nao entra'
 );
 select is(
   (select delivery.status from site_private.notification_deliveries delivery
@@ -257,8 +257,16 @@ select is(
    join site_private.quote_requests request on request.id = delivery.request_id
    where request.client_request_id = 'erasure-test-quote-1'
      and delivery.request_kind = 'quote' and delivery.audience = 'customer' and delivery.channel = 'email'),
+  'processing',
+  'MG5: entrega de orcamento em processing com lease vivo fica para a reconciliacao, nao e cancelada'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   join site_private.quote_requests request on request.id = delivery.request_id
+   where request.client_request_id = 'erasure-test-quote-1'
+     and delivery.request_kind = 'quote' and delivery.audience = 'commercial_team'),
   'cancelled',
-  'entrega em processing com lease vivo tambem e cancelada (e a que a fila re-reivindica quando o lease vence, 20260922120000:55)'
+  'MG5: alerta comercial pendente do pedido sai da fila no ato do apagamento'
 );
 select is(
   (select customer_user_id from site_private.quote_requests where client_request_id = 'erasure-test-quote-1'),
@@ -470,6 +478,19 @@ from site_private.contact_requests request
 where delivery.request_kind = 'contact' and delivery.request_id = request.id
   and request.client_request_id = 'erasure-mg5-contact-sent';
 
+-- MG5: envio incerto pelo outro guarda do nucleo — lease JA VENCIDO, mas
+-- last_error_code = 'whatsapp_dispatch_started' sem provider_message_id. O
+-- UPDATE direto que esta migration remove cancelava esta entrega, apagando o
+-- unico rastro de que a mensagem pode ter saido.
+insert into site_private.notification_deliveries (
+  request_kind, request_id, channel, audience, status, next_attempt_at,
+  claimed_at, lease_token, lease_expires_at, last_error_code
+)
+select 'quote', request.id, 'whatsapp', 'customer', 'processing', now(),
+       now() - interval '20 minutes', gen_random_uuid(), now() - interval '5 minutes',
+       'whatsapp_dispatch_started'
+from site_private.quote_requests request where request.client_request_id = 'erasure-mg5-quote';
+
 create temporary table erasure_result_mg5 as select public.erase_customer_data('beltrano@example.test') as result;
 
 select is(
@@ -499,6 +520,33 @@ select is(
      and delivery.request_id = current_setting('pgtap.mg5_adjustment_id')::uuid),
   'cancelled',
   'MG5: alerta de ajuste pendente fica cancelled'
+);
+select is(
+  (select delivery.status from site_private.notification_deliveries delivery
+   join site_private.quote_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'quote' and request.client_request_id = 'erasure-mg5-quote'
+     and delivery.channel = 'whatsapp'),
+  'processing',
+  'MG5: entrega de orcamento com whatsapp_dispatch_started e sem provider_message_id nao e cancelada, mesmo com lease vencido'
+);
+select is(
+  (select count(*) from site_private.notification_deliveries delivery
+   join site_private.quote_requests request on request.id = delivery.request_id
+   where delivery.request_kind = 'quote' and request.client_request_id = 'erasure-mg5-quote'
+     and delivery.channel = 'email' and delivery.status = 'cancelled'),
+  2::bigint,
+  'MG5: as duas entregas de e-mail pendentes do pedido sao canceladas pelo nucleo'
+);
+select is(
+  (select count(*) from site_private.admin_audit_log
+   where table_name = 'notification_deliveries' and performed_by = 'erase_customer_data'
+     and application_name = 'cancel_ineligible_notification_backlog: apagamento a pedido do titular'
+     and row_id in (
+       select delivery.id::text from site_private.notification_deliveries delivery
+       join site_private.quote_requests request on request.id = delivery.request_id
+       where delivery.request_kind = 'quote' and request.client_request_id = 'erasure-mg5-quote')),
+  2::bigint,
+  'MG5: o cancelamento de cada entrega de orcamento deixa trilha em admin_audit_log com o motivo'
 );
 select is(
   (select (result ->> 'notificationsCancelled')::integer from erasure_result_mg5),
