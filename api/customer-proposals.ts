@@ -1,7 +1,7 @@
 import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.js';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
-import { errorClass, logServerError } from './_lib/observability.js';
+import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
 
 const PROPOSAL_BUCKET = 'customer-proposals';
@@ -65,6 +65,15 @@ function signedStorageUrl(baseUrl: string, candidate: string): string {
   return url.toString();
 }
 
+// E-060: a chave publicável quando ela está publicada; onde não está (preview e
+// ambiente local) recua para a credencial de serviço e avisa, em vez de derrubar
+// o download da proposta com uma apikey vazia.
+function userApiKey(config: { publishableKey: string | null; serviceCredential: string }): string {
+  if (config.publishableKey) return config.publishableKey;
+  logServerWarning('site_user_call_without_publishable_key', { endpoint: 'customer-proposals' });
+  return config.serviceCredential;
+}
+
 export default async function handler(request: ApiRequest, response: ApiResponse) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -104,7 +113,9 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     const rpcResponse = await fetch(`${config.url}/rest/v1/rpc/get_my_proposal_document`, {
       method: 'POST',
-      headers: { apikey: config.serviceCredential, Authorization: authorization, 'Content-Type': 'application/json' },
+      // E-060: get_my_proposal_document e `grant ... to authenticated`; o papel
+      // vem do JWT do titular, e a `apikey` só abre o portão do Supabase.
+      headers: { apikey: userApiKey(config), Authorization: authorization, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_proposal_id: proposalId }),
       signal: controller.signal,
     });

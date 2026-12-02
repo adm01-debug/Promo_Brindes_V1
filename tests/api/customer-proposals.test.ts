@@ -62,6 +62,58 @@ describe('download autenticado de propostas', () => {
     expect((fetchMock.mock.calls[1]?.[1] as RequestInit).headers).toMatchObject({ apikey: `sb_secret_${'x'.repeat(40)}` });
   });
 
+  it('E-060: a chamada com o JWT do titular manda a chave publicavel como apikey, nao a credencial de servico', async () => {
+    configure();
+    const publishable = `sb_publishable_${'p'.repeat(40)}`;
+    vi.stubEnv('VITE_SITE_SUPABASE_PUBLISHABLE_KEY', publishable);
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ bucket: 'customer-proposals', path: 'cliente/proposta.pdf' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ signedURL: '/object/sign/customer-proposals/cliente/proposta.pdf?token=ok' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const current = responseDouble();
+    await proposalHandler(request(), current.response);
+    expect(current.result.statusCode).toBe(200);
+    const rpcHeaders = (fetchMock.mock.calls[0]?.[1] as RequestInit).headers as Record<string, string>;
+    expect(rpcHeaders.apikey).toBe(publishable);
+    expect(rpcHeaders.apikey).not.toContain('sb_secret_');
+    // O Authorization continua sendo o JWT do titular: e dele que o PostgREST
+    // tira o papel, e get_my_proposal_document e grant ... to authenticated.
+    expect(rpcHeaders.Authorization).toBe(`Bearer ${'a'.repeat(40)}`);
+    // A assinatura de URL no Storage continua com a credencial propria.
+    expect((fetchMock.mock.calls[1]?.[1] as RequestInit).headers).toMatchObject({ apikey: `sb_secret_${'x'.repeat(40)}` });
+  });
+
+  it('E-060: uma credencial de servico publicada por engano na variavel da chave publicavel e descartada', async () => {
+    configure();
+    vi.stubEnv('VITE_SITE_SUPABASE_PUBLISHABLE_KEY', `sb_secret_${'z'.repeat(40)}`);
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ bucket: 'customer-proposals', path: 'cliente/proposta.pdf' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ signedURL: '/object/sign/customer-proposals/cliente/proposta.pdf?token=ok' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const current = responseDouble();
+    await proposalHandler(request(), current.response);
+    expect(current.result.statusCode).toBe(200);
+    const rpcHeaders = (fetchMock.mock.calls[0]?.[1] as RequestInit).headers as Record<string, string>;
+    // Recua para a credencial de servico configurada, nunca para a chave errada.
+    expect(rpcHeaders.apikey).toBe(`sb_secret_${'x'.repeat(40)}`);
+    expect(rpcHeaders.apikey).not.toContain('z'.repeat(40));
+  });
+
+  it('E-060: sem a chave publicavel publicada, recua para a credencial de servico e avisa', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ bucket: 'customer-proposals', path: 'cliente/proposta.pdf' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ signedURL: '/object/sign/customer-proposals/cliente/proposta.pdf?token=ok' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const current = responseDouble();
+    await proposalHandler(request(), current.response);
+    expect(current.result.statusCode).toBe(200);
+    expect((fetchMock.mock.calls[0]?.[1] as RequestInit).headers).toMatchObject({ apikey: `sb_secret_${'x'.repeat(40)}` });
+    expect(warnSpy).toHaveBeenCalledWith('site_user_call_without_publishable_key', { endpoint: 'customer-proposals' });
+  });
+
   it.each([
     ['origem de fora', () => request({ headers: { origin: 'https://evil.test', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'application/json' } }), 403],
     ['sem sessão', () => request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', 'content-type': 'application/json' } }), 401],
