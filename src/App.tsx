@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
@@ -105,6 +106,7 @@ export default function App() {
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactTelemetryUrl} />
             <ScrollManager />
+            <RouteAnnouncer />
             <RouteBoundary>
               <Layout>
                 <Suspense fallback={<RouteFallback />}>
