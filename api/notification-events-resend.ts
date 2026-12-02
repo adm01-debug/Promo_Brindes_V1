@@ -13,7 +13,7 @@
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { verifySvixSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
-import { logServerError, logServerInfo } from './_lib/observability.js';
+import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -83,7 +83,13 @@ export default {
     }
     if (!payload) return json(400, { error: 'invalid_payload' });
 
-    const eventType = EVENT_TYPE_MAP[payload.type || ''];
+    // E-048: só tipo declarado no próprio mapa vira evento. Sem esta guarda,
+    // `type: 'constructor'` devolvia a função herdada do prototype: ela passa o
+    // `if (!eventType)` abaixo, JSON.stringify a descarta do corpo da RPC e o
+    // endpoint passa a responder 500 permanente para aquele evento — o Svix
+    // reentrega em backoff para sempre. Mesmo padrão de api/_lib/fileSignatures.ts:24.
+    const declaredType = payload.type || '';
+    const eventType = Object.hasOwn(EVENT_TYPE_MAP, declaredType) ? EVENT_TYPE_MAP[declaredType] : undefined;
     const emailId = payload.data?.email_id;
     // O Resend envia tipos que não acompanhamos (email.sent, email.opened,
     // email.clicked, email.delivery_delayed, ...) — não é erro, só não há
@@ -117,7 +123,10 @@ export default {
       // Ao contrário do padrão best-effort da Etapa 29 (onde havia trabalho
       // já concluído a proteger), aqui persistir o evento É o trabalho — um
       // 500 propositalmente aciona a reentrega em backoff do Svix.
-      logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: error instanceof Error ? error.message : 'unknown' });
+      // E-055: só a classe do erro. A mensagem do provedor pode trazer o e-mail
+      // do destinatário, e o log da Vercel não é lugar de dado pessoal
+      // (política em api/_lib/observability.ts:3-7).
+      logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error) });
       return json(500, { error: 'apply_failed' });
     } finally {
       clearTimeout(timeout);

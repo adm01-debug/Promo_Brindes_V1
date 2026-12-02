@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
-import handler from '../../api/notification-events-whatsapp.js';
+import handler, { MAX_CONCURRENT_STATUS_RPCS } from '../../api/notification-events-whatsapp.js';
 
 const APP_SECRET = 'whatsapp-webhook-test-app-secret';
 const VERIFY_TOKEN = 'verify-token-de-testes-0001';
@@ -217,6 +217,55 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       expect(response.status).toBe(413);
       expect(await response.json()).toEqual({ error: 'too_many_events' });
       expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-057: 40 status nunca abrem mais de 10 chamadas simultaneas ao banco', async () => {
+      configureEnv();
+      let inFlight = 0;
+      let peak = 0;
+      const fetchMock = vi.fn(async () => {
+        inFlight += 1;
+        peak = Math.max(peak, inFlight);
+        // Cede o controle: sem o await, cada chamada resolveria antes da
+        // proxima comecar e o contador nunca passaria de 1, mesmo com o
+        // Promise.all irrestrito de antes.
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        inFlight -= 1;
+        return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const response = await handler.fetch(signedPostRequest(statusPayload(
+        Array.from({ length: 40 }, (_, index) => ({ id: `wamid.${index}`, status: 'delivered', timestamp: '1700000000' })),
+      )));
+
+      expect(response.status).toBe(200);
+      expect(fetchMock).toHaveBeenCalledTimes(40);
+      expect(peak).toBeLessThanOrEqual(MAX_CONCURRENT_STATUS_RPCS);
+      expect(peak).toBeGreaterThan(1);
+    });
+
+    it('E-055: a falha e registrada sem a mensagem do provedor', async () => {
+      configureEnv();
+      const logged: Array<Record<string, unknown>> = [];
+      vi.spyOn(console, 'error').mockImplementation((_event: unknown, details: unknown) => {
+        logged.push(details as Record<string, unknown>);
+      });
+      // A mensagem de erro da Meta costuma citar o numero do destinatario.
+      vi.stubGlobal('fetch', vi.fn(async () => {
+        throw new Error('meta recusou o numero 5511999998888');
+      }));
+
+      const response = await handler.fetch(signedPostRequest(statusPayload([
+        { id: 'wamid.pii', status: 'delivered', timestamp: '1700000000' },
+      ])));
+
+      expect(response.status).toBe(500);
+      const failure = logged.find((entry) => entry.provider === 'meta-whatsapp-cloud' && 'error' in entry);
+      expect(failure).toBeDefined();
+      expect(failure!.error).toBe('Error');
+      expect(JSON.stringify(failure)).not.toContain('5511999998888');
+      expect(failure).not.toHaveProperty('message');
     });
 
     it('recusa corpo acima de 256 KiB antes de verificar assinatura ou parsear JSON', async () => {
