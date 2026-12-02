@@ -2,7 +2,7 @@ import { matchesDeclaredFileSignature, readSignaturePrefix } from './_lib/fileSi
 import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.js';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
-import { errorClass, logServerError } from './_lib/observability.js';
+import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
@@ -53,6 +53,15 @@ function serviceHeaders(credential: string): Record<string, string> {
 
 function userHeaders(apiKey: string, authorization: string): Record<string, string> {
   return { apikey: apiKey, Authorization: authorization, 'Content-Type': 'application/json', Accept: 'application/json' };
+}
+
+// E-060: a chave publicável quando ela está publicada; onde não está (preview e
+// ambiente local) recua para a credencial de serviço e avisa, em vez de derrubar
+// a Área do Cliente com uma apikey vazia.
+function userApiKey(config: { publishableKey: string | null; serviceCredential: string }): string {
+  if (config.publishableKey) return config.publishableKey;
+  logServerWarning('site_user_call_without_publishable_key', { endpoint: 'briefing-assets' });
+  return config.serviceCredential;
 }
 
 async function removeRejectedAsset(baseUrl: string, secret: string, path: string, assetId: string, signal: AbortSignal) {
@@ -122,7 +131,10 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     const config = getSiteDatabaseConfig();
     if (!config.storageDeleteCredential) throw new Error('storage_credential_missing');
     const lookup = await fetch(`${config.url}/rest/v1/rpc/get_my_briefing_asset_verification`, {
-      method: 'POST', headers: userHeaders(config.serviceCredential, authorization), body: JSON.stringify({ p_id: assetId }), signal: controller.signal,
+      // E-060: a leitura é do próprio titular (get_my_briefing_asset_verification
+      // é `grant ... to authenticated`), então o papel vem do JWT dele e a
+      // `apikey` não precisa ser a credencial de serviço.
+      method: 'POST', headers: userHeaders(userApiKey(config), authorization), body: JSON.stringify({ p_id: assetId }), signal: controller.signal,
     });
     const candidate = await lookup.json().catch(() => null) as VerificationCandidate | null;
     if (lookup.status === 401 || lookup.status === 403) {
