@@ -17,7 +17,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(13);
+select plan(14);
 
 -- 1. Os três gatilhos existem, na tabela e na coluna certas.
 select has_trigger('site_private', 'customer_profiles', 'customer_profile_selection_erasure',
