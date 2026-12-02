@@ -108,6 +108,8 @@
     "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
     "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
     "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
+    "planos:indice": "node scripts/gerar-indice-etapas.mjs",
+    "test:planos-indice": "node --test tests/planos-indice.node.mjs",
     "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs"
   },
   "dependencies": {
