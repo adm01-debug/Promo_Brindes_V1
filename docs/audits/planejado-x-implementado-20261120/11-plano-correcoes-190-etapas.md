@@ -2,6 +2,9 @@
 
 Plano criado em 22/11/2026 (depois da auditoria de 20/11), nunca auditado antes desta rodada. **190 de 190 etapas cobertas** — cobertura completa a partir de 29/11/2026. As etapas **E-020 a E-076** (57 etapas, blocos 2 e 3 do plano) tinham falhado por limite de uso na primeira passada; foram reverificadas na fatia 14 de 29/11, com contraprova cética completa (57 de 57, 0 falhas de contraprova).
 
+
+> **Leia isto antes do placar abaixo.** Este anexo é um **retrato congelado de 29/11/2026** e não foi atualizado depois. Boa parte do que ele lista como NÃO INICIADO entrou na `main` em 01 e 02/12/2026. Para o estado atual, use `docs/INDICE_EXECUCAO_PLANOS_20261122.md`, gerado por `npm run planos:indice` a partir dos marcadores no código e do histórico de commits. Exemplos de afirmações deste anexo que já eram falsas em 01/12: `docs/CONTRATOS_API.md` e `api/_lib/contractVersion.ts` existem (o anexo pede para criá-los) e `tests/api/contracts/` existe com vários arquivos (o anexo diz que não existe). O retrato fica aqui por valor histórico; decisão sobre uma etapa se toma lendo o código.
+
 **Placar:** NÃO INICIADO: 176, DIVERGÊNCIA: 2, IMPLEMENTADO: 3, BLOQUEADO: 2, PARCIAL: 7.
 
 **Nenhuma das 190 etapas foi executada de fato** — quase todas continuam NÃO INICIADO. O plano inteiro está praticamente 100% não iniciado nas partes que dependem de código novo (schemas Zod, matriz de validação de contrato, envelope de erro); o dono decide se prioriza este plano antes que fique obsoleto como os planos de 50/100 etapas anteriores.

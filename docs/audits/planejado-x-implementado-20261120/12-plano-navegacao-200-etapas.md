@@ -4,6 +4,9 @@
 
 **Correção (histórico):** uma versão anterior deste anexo dizia erroneamente ter coberto "N-001 a N-080 e N-101 a N-120" — na prática só as 80 linhas de N-001 a N-080 existiam na tabela; N-101 a N-120 nunca tinha sido reverificado, apesar do texto afirmar o contrário. Isso foi percebido ao conferir a tabela linha a linha na consolidação da fatia 14, e fechado de imediato pela fatia 15 — nenhuma etapa do plano de 200 ficou sem reverificação.
 
+
+> **Leia isto antes do placar abaixo.** Este anexo é um **retrato congelado de 29/11/2026** e não foi atualizado depois. Boa parte do que ele lista como NÃO INICIADO entrou na `main` em 01 e 02/12/2026. Para o estado atual, use `docs/INDICE_EXECUCAO_PLANOS_20261122.md`, gerado por `npm run planos:indice` a partir dos marcadores no código e do histórico de commits. Exemplos de afirmações deste anexo que já eram falsas em 01/12: `docs/CONTRATOS_API.md` e `api/_lib/contractVersion.ts` existem (o anexo pede para criá-los) e `tests/api/contracts/` existe com vários arquivos (o anexo diz que não existe). O retrato fica aqui por valor histórico; decisão sobre uma etapa se toma lendo o código.
+
 **Placar das etapas cobertas (200 de 200):** NÃO INICIADO: 186, PARCIAL: 10, DIVERGÊNCIA: 3, NÃO VERIFICADO: 1.
 
 | Etapa | Estado | O que falta | Evidência | Quem |

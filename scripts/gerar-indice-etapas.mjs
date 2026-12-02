@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200).
+//
+// Por que existe: os dois planos declaravam no cabeçalho "Nenhuma etapa deste
+// documento foi executada" meses depois de dezenas de etapas terem entrado na
+// main, e os anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11
+// que já estava falso no dia seguinte. Inventário escrito à mão apodrece; este
+// arquivo é derivado de duas fontes verificáveis e regerado por comando.
+//
+// Fonte 1 — marcador no código: o código e os testes citam o id da etapa que os
+//   produziu (ex. api/_lib/sharedSelections.ts:49 "E-008: sem coerção"). É a
+//   evidência mais forte: aponta o arquivo e a linha.
+// Fonte 2 — assunto de commit na main: "fix: lote D de bugs de front (E-064,
+//   E-065, ...) (#305)", inclusive faixas ("E-036 a E-044").
+//
+// Uma etapa com qualquer das duas fontes conta como ENTREGUE. Sem nenhuma, conta
+// como SEM EVIDÊNCIA — que não é o mesmo que "não feita": há etapas entregues sem
+// citar o id (o envelope de erro do bloco 1 é o caso conhecido). O arquivo diz
+// isso em vez de fingir precisão que não tem.
+import { execFileSync } from 'node:child_process';
+import { writeFileSync, readFileSync } from 'node:fs';
+
+const OUT = 'docs/INDICE_EXECUCAO_PLANOS_20261122.md';
+const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'site-supabase', 'docs/contexto/regras/manual'];
+const TOTAL = { E: 190, N: 200 };
+const PLANS = {
+  E: 'docs/PLANO_CORRECOES_190_ETAPAS_20261122.md',
+  N: 'docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md',
+};
+
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+
+/** Fonte 1: marcadores no código, com arquivo e linha. */
+function markersFromCode() {
+  const byCode = new Map();
+  let out;
+  try {
+    out = execFileSync('grep', ['-rnoP', '--include=*.ts', '--include=*.tsx', '--include=*.mjs',
+      '--include=*.sql', '--include=*.md', '--include=*.yml', '\\b[EN]-\\d{3}\\b', ...DIRS],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  } catch (error) {
+    if (error.status !== 1) throw error; // 1 = nenhuma ocorrência, não é falha
+    out = error.stdout || '';
+  }
+  for (const line of out.split('\n').filter(Boolean)) {
+    const match = line.match(/^(.+?):(\d+):([EN]-\d{3})$/);
+    if (!match) continue;
+    const [, file, lineNo, code] = match;
+    if (!byCode.has(code)) byCode.set(code, []);
+    const refs = byCode.get(code);
+    if (refs.length < 3) refs.push(`${file}:${lineNo}`);
+  }
+  return byCode;
+}
+
+/** Fonte 2: assunto dos commits de primeira linha da main, inclusive faixas. */
+function markersFromHistory() {
+  const byCode = new Map();
+  const log = git('log', '--first-parent', '--format=%h%x09%ad%x09%s', '--date=short', 'HEAD');
+  for (const line of log.split('\n').filter(Boolean).reverse()) {
+    const [sha, date, subject] = line.split('\t');
+    const pr = subject.match(/\(#(\d+)\)\s*$/)?.[1] ?? null;
+    const record = { date, pr, sha };
+    const add = (code) => { if (!byCode.has(code)) byCode.set(code, record); };
+    for (const m of subject.matchAll(/\b([EN])-(\d{3})\s*(?:a|\.\.|…)\s*(?:[EN]-)?(\d{3})\b/g)) {
+      const lo = Number(m[2]); const hi = Number(m[3]);
+      if (hi > lo && hi - lo <= 60) for (let i = lo; i <= hi; i += 1) add(`${m[1]}-${String(i).padStart(3, '0')}`);
+    }
+    for (const m of subject.matchAll(/\b([EN])-(\d{3})\b/g)) add(`${m[1]}-${m[2]}`);
+  }
+  return byCode;
+}
+
+/** Título da etapa, lido do próprio plano, para a linha não ser só um código. */
+function titlesFromPlans() {
+  const titles = new Map();
+  for (const [prefix, path] of Object.entries(PLANS)) {
+    let text;
+    try { text = readFileSync(path, 'utf8'); } catch { continue; }
+    for (const m of text.matchAll(/^### ([EN]-\d{3})[^\n]*?—\s*(.+)$/gm)) {
+      titles.set(m[1], m[2].trim().replace(/\s*\[mockup\]\s*/g, ' ').trim());
+    }
+    void prefix;
+  }
+  return titles;
+}
+
+const code = markersFromCode();
+const history = markersFromHistory();
+const titles = titlesFromPlans();
+const head = git('rev-parse', '--short', 'HEAD').trim();
+const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+
+const rows = [];
+const tally = { E: { done: 0, none: 0 }, N: { done: 0, none: 0 } };
+for (const prefix of ['E', 'N']) {
+  for (let i = 1; i <= TOTAL[prefix]; i += 1) {
+    const id = `${prefix}-${String(i).padStart(3, '0')}`;
+    const inCode = code.get(id);
+    const inHistory = history.get(id);
+    const delivered = Boolean(inCode || inHistory);
+    tally[prefix][delivered ? 'done' : 'none'] += 1;
+    if (!delivered) continue;
+    rows.push({
+      id,
+      titulo: titles.get(id) || '—',
+      commit: inHistory ? `${inHistory.date} · ${inHistory.pr ? `#${inHistory.pr}` : inHistory.sha}` : '—',
+      codigo: inCode ? inCode.map((r) => `\`${r}\``).join('<br>') : '—',
+    });
+  }
+}
+
+const lines = [
+  '# Índice de execução dos planos de 22/11/2026',
+  '',
+  `> Gerado por \`npm run planos:indice\` · ${now} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
+  '',
+  'Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única',
+  'pergunta — **quais delas já têm evidência de entrega** — e é regerado por',
+  'comando, porque inventário mantido à mão apodrece: os cabeçalhos dos dois planos',
+  'ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os anexos',
+  '11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.',
+  '',
+  '## Placar',
+  '',
+  '| Plano | Etapas | Com evidência de entrega | Sem evidência |',
+  '|---|---:|---:|---:|',
+  `| Correções (E) — \`${PLANS.E}\` | ${TOTAL.E} | ${tally.E.done} | ${tally.E.none} |`,
+  `| Navegação (N) — \`${PLANS.N}\` | ${TOTAL.N} | ${tally.N.done} | ${tally.N.none} |`,
+  `| **Total** | **390** | **${tally.E.done + tally.N.done}** | **${tally.E.none + tally.N.none}** |`,
+  '',
+  '## Como ler, e o que este arquivo NÃO afirma',
+  '',
+  '**Duas fontes, as duas verificáveis:**',
+  '',
+  '1. **Marcador no código** — o código ou o teste cita o id da etapa que o produziu',
+  '   (ex. `api/_lib/sharedSelections.ts:49`, `// E-008: sem coerção`). É a evidência',
+  '   forte: aponta arquivo e linha.',
+  '2. **Assunto de commit no histórico** — inclusive faixas, como `E-036 a E-044`.',
+  '',
+  '**"Sem evidência" não quer dizer "não feita".** Algumas etapas entraram sem citar o',
+  'id em nenhum dos dois lugares — o envelope único de erro do bloco 1 é o caso',
+  'conhecido: `api/_lib/apiError.ts` e `docs/CONTRATOS_API.md` existem e cobrem',
+  '`E-036` a `E-044`, mas várias etapas vizinhas não deixaram marcador próprio. Para',
+  'decidir sobre uma etapa listada como sem evidência, **leia o código**, não este',
+  'arquivo nem os anexos 11 e 12.',
+  '',
+  '**Este arquivo também não afirma que a etapa entregue está completa**: ele afirma que',
+  'existe evidência de que foi trabalhada. "Pronto" continua sendo o do `AGENTS.md` —',
+  'PR mergeada, deploy confirmado e comportamento verificado.',
+  '',
+  '## Etapas com evidência de entrega',
+  '',
+  '| Etapa | Assunto | Commit na main | Marcador no código |',
+  '|---|---|---|---|',
+  ...rows.map((r) => `| \`${r.id}\` | ${r.titulo} | ${r.commit} | ${r.codigo} |`),
+  '',
+];
+
+writeFileSync(OUT, `${lines.join('\n')}`);
+console.log(`${OUT}: ${rows.length} etapas com evidência (E ${tally.E.done}/${TOTAL.E}, N ${tally.N.done}/${TOTAL.N}) @ ${head}`);
