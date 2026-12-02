@@ -165,6 +165,8 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await page.goto('/');
   const category = page.locator('.category-card--photo').first();
   await expect(category).toBeVisible();
+  // E-110: a prévia só é consultada quando o cartão chega perto da tela.
+  await category.scrollIntoViewIfNeeded();
   await expect(category.locator('img.category-card__photo')).toHaveAttribute('src', product.primary_image_url);
   await expect(category.getByText('Ver produtos')).toBeVisible();
   await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));

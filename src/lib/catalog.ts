@@ -98,6 +98,10 @@ export const PRODUCT_FIELDS = [
   'created_at',
 ].join(',');
 
+// E-110: prévias que só exibem a foto (cartões de categoria, capas) pedem o mínimo
+// que mapProductRow exige — sempre um subconjunto de PRODUCT_FIELDS, nunca coluna nova.
+export const PREVIEW_PRODUCT_FIELDS = ['id', 'name', 'sku', 'slug', 'primary_image_url', 'primary_image_fallback_url', 'images'].join(',');
+
 export interface ProductRow {
   id: string | null;
   name: string | null;
@@ -152,6 +156,8 @@ export interface CatalogQuery {
   maxMinQuantity?: number;
   profile?: 'all' | 'featured' | 'new' | 'kits';
   sort?: 'curated' | 'newest' | 'name';
+  /** Prévia de foto: colunas mínimas e sem contagem exata (E-110/E-115). */
+  preview?: boolean;
 }
 
 /**
@@ -297,15 +303,17 @@ function waitForRetry(signal?: AbortSignal): Promise<void> {
 }
 
 async function fetchRestResponse(url: string, signal?: AbortSignal): Promise<Response> {
-  const options: RequestInit = {
-    signal,
-    headers: {
-      apikey: API_KEY,
-      Authorization: `Bearer ${API_KEY}`,
-      Accept: 'application/json',
-      Prefer: 'count=exact',
-    },
+  // E-115: a contagem exata é a parte mais cara da consulta e só a listagem
+  // paginada (a única que envia offset) usa o total. Ficha, busca por IDs,
+  // categorias e prévias de foto saem sem o cabeçalho.
+  const withTotal = new URL(url).searchParams.has('offset');
+  const headers: Record<string, string> = {
+    apikey: API_KEY,
+    Authorization: `Bearer ${API_KEY}`,
+    Accept: 'application/json',
   };
+  if (withTotal) headers.Prefer = 'count=exact';
+  const options: RequestInit = { signal, headers };
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
@@ -377,11 +385,12 @@ export function buildCatalogParams(query: CatalogQuery = {}): URLSearchParams {
   const pageSize = Math.min(48, Math.max(1, query.pageSize ?? 24));
   const page = parseCatalogPage(query.page);
   const params = new URLSearchParams({
-    select: PRODUCT_FIELDS,
+    select: query.preview ? PREVIEW_PRODUCT_FIELDS : PRODUCT_FIELDS,
     is_active: 'eq.true',
     limit: String(pageSize),
-    offset: String((page - 1) * pageSize),
   });
+  // Sem offset a consulta não pede contagem (fetchRestResponse): prévia é sempre a primeira página.
+  if (!query.preview) params.set('offset', String((page - 1) * pageSize));
   const andGroups: string[] = [];
   const search = sanitizeSearch(query.search ?? '');
   const exactSku = normalizeSku(query.exactSku ?? '');
@@ -496,39 +505,69 @@ export async function fetchProductsByIds(ids: string[], signal?: AbortSignal, ma
   return result.data.map(mapProductRow).filter((item): item is CatalogProduct => item !== null);
 }
 
+type CategoryRow = { id: string; name: string; parent_id: string | null };
+
+function mapCategories(rows: CategoryRow[]): Category[] {
+  return rows
+    .filter((category) => category.name !== 'Outros' && !category.name.startsWith('Brindes |'))
+    .map((category) => ({ id: category.id, name: category.name, parentId: category.parent_id }));
+}
+
+// E-114: cabeçalho, home, catálogo e ficha pediam a mesma tabela a cada montagem.
+// A promessa fica no módulo (uma consulta de cada tipo por sessão) e a lista de
+// pais sai da lista completa quando ela já foi pedida. A lista completa (~54 KB)
+// não substitui a de pais (~3 KB) nas rotas que só precisam dos pais.
+let allCategoriesRequest: Promise<Category[]> | null = null;
+let rootCategoriesRequest: Promise<Category[]> | null = null;
+
+function cachedCategories(params: URLSearchParams, forget: () => void): Promise<Category[]> {
+  // Sem o signal de quem chamou: a consulta é compartilhada e não pode ser
+  // cancelada por um componente que desmontou. Falha não fica guardada.
+  return rest<CategoryRow[]>('categories', params).then((result) => mapCategories(result.data), (error: unknown) => {
+    forget();
+    throw error;
+  });
+}
+
+function abortable<T>(request: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return request;
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener('abort', onAbort, { once: true });
+    request.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
+  });
+}
+
 export async function fetchCategories(signal?: AbortSignal): Promise<Category[]> {
-  const params = new URLSearchParams({
+  if (allCategoriesRequest) {
+    const all = await abortable(allCategoriesRequest, signal);
+    return all.filter((category) => category.parentId === null);
+  }
+  rootCategoriesRequest ??= cachedCategories(new URLSearchParams({
     select: 'id,name,parent_id',
     is_active: 'eq.true',
     parent_id: 'is.null',
     order: 'name.asc',
     limit: '100',
-  });
-  const result = await rest<Array<{ id: string; name: string; parent_id: string | null }>>(
-    'categories',
-    params,
-    signal,
-  );
-  return result.data
-    .filter((category) => category.name !== 'Outros' && !category.name.startsWith('Brindes |'))
-    .map((category) => ({ id: category.id, name: category.name, parentId: category.parent_id }));
+  }), () => { rootCategoriesRequest = null; });
+  return abortable(rootCategoriesRequest, signal);
 }
 
 export async function fetchAllCategories(signal?: AbortSignal): Promise<Category[]> {
-  const params = new URLSearchParams({
+  allCategoriesRequest ??= cachedCategories(new URLSearchParams({
     select: 'id,name,parent_id',
     is_active: 'eq.true',
     order: 'name.asc',
     limit: '1000',
-  });
-  const result = await rest<Array<{ id: string; name: string; parent_id: string | null }>>(
-    'categories',
-    params,
-    signal,
-  );
-  return result.data
-    .filter((category) => category.name !== 'Outros' && !category.name.startsWith('Brindes |'))
-    .map((category) => ({ id: category.id, name: category.name, parentId: category.parent_id }));
+  }), () => { allCategoriesRequest = null; });
+  return abortable(allCategoriesRequest, signal);
+}
+
+/** Só para testes: esquece as categorias guardadas no módulo. */
+export function resetCategoryCache(): void {
+  allCategoriesRequest = null;
+  rootCategoriesRequest = null;
 }
 
 export function defaultQuoteQuantity(product: Pick<CatalogProduct, 'minQuantity'>): number {
