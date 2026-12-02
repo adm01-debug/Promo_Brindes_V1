@@ -24,7 +24,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium",
+    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
     "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
     "check": "npm run lint && npm run typecheck && npm run test && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
     "db:migration-names:check": "node scripts/validate-migration-names.mjs",
