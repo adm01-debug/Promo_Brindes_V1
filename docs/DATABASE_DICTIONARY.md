@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-01). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-02). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -438,7 +438,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
 | `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10): anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, cancela entregas reivindicaveis do pedido, faz a limpeza imediata da fila de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
 | `export_my_data` | `` | F-30: portabilidade — devolve ao titular autenticado um JSON completo dos registros que o site guarda sobre ele (perfil, orcamentos com itens/eventos/propostas, selecoes, favoritos, contatos, pedidos de ajuste e trilha de direitos). Desde a F-05 cada evento inclui description, o texto visivel na linha do tempo; eventos de audiencia internal continuam fora. O email retornado e o do proprio titular confirmado. |
-| `finalize_briefing_asset_retention` | `p_storage_paths text[], p_batch_size integer` | — |
+| `finalize_briefing_asset_retention` | `p_storage_paths text[], p_batch_size integer` | LEGADA, SEM EXECUTE PARA NENHUM PAPEL (MG4/PF-81). Substituida por public.finalize_site_storage_retention(jsonb, integer), a unica que o cron de retencao chama (api/retention.ts). Mantida no catalogo porque dropar seria mudanca destrutiva de schema; reverter e um grant execute. Apagava a pendencia e a fila de exclusao sem garantir que o arquivo saiu do Storage. |
 | `finalize_site_data_retention` | `p_quote_ids uuid[], p_storage_paths text[], p_batch_size integer` | — |
 | `finalize_site_notification_delivery` | `p_delivery_id uuid, p_lease_token uuid, p_status text, p_provider text, p_provider_message_id text, p_error_code text, p_retry_after_seconds integer` | Finaliza uma tentativa previamente reivindicada; exige o lease_token da reivindicação ativa (R04). Backoff exponencial com jitter via site_private.next_retry_at (Etapa 11); p_retry_after_seconds é só um piso opcional do provedor. |
 | `finalize_site_storage_retention` | `p_objects jsonb, p_batch_size integer` | Finaliza metadados somente depois que a API removeu, por bucket, todos os objetos privados informados. |
