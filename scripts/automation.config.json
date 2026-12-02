@@ -346,6 +346,14 @@
       "reason": "Guarda dos refs fora de refs/heads e refs/pull, no mesmo padrão de validate-env-example.mjs; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-database-drift-diff",
+      "kind": "legacy",
+      "files": ["scripts/database-drift-diff.mjs"],
+      "manual": ["node", "scripts/database-drift-diff.mjs"],
+      "triggers": ["manual"],
+      "reason": "Comparador do vigia diário de drift do banco (R8-b); referências literais: .github/workflows/database-drift.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-validate-env-example",
       "kind": "legacy",
       "files": ["scripts/validate-env-example.mjs"],
