@@ -53,8 +53,15 @@ function markersFromCode() {
     if (!match) continue;
     const [, file, lineNo, code] = match;
     if (!byCode.has(code)) byCode.set(code, []);
-    const refs = byCode.get(code);
-    if (refs.length < 3) refs.push(`${file}:${lineNo}`);
+    byCode.get(code).push({ file, line: Number(lineNo) });
+  }
+  // `grep -rn` devolve os arquivos na ordem do sistema de arquivos, que muda de
+  // máquina: sem esta ordenação as três primeiras referências de uma etapa saem
+  // em ordem diferente no CI e o índice regerado não bate com o versionado.
+  // Ordena por caminho e, dentro do arquivo, por linha — e só então corta em três.
+  for (const [code, refs] of byCode) {
+    refs.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
+    byCode.set(code, refs.slice(0, 3).map((r) => `${r.file}:${r.line}`));
   }
   return byCode;
 }
