@@ -3,6 +3,7 @@
   "git": {
     "deploymentEnabled": false
   },
+  "trailingSlash": false,
   "crons": [
     { "path": "/api/retention", "schedule": "0 3 * * *" },
     { "path": "/api/notifications", "schedule": "*/15 * * * *" },
@@ -47,7 +48,7 @@
     { "source": "/minha-conta", "destination": "/api/site-page?page=conta" },
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
     { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
-    { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$).*)", "destination": "/api/not-found" }
+    { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$).*)", "destination": "/api/not-found" }
   ],
   "headers": [
     {
@@ -98,8 +99,8 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/hero-preload.js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/images/(.*)",

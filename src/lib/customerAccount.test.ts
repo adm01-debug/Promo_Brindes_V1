@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { customerNextStep, customerStatusLabel, customerStatusTone, isProposalExpired, normalizeCustomerHistoryPage, sanitizeCustomerNextPath } from './customerAccount';
 
 describe('contrato da Área do Cliente', () => {
@@ -54,5 +54,18 @@ describe('contrato da Área do Cliente', () => {
     expect(normalizeCustomerHistoryPage('2.5')).toBe(1);
     expect(normalizeCustomerHistoryPage('-2')).toBe(1);
     expect(normalizeCustomerHistoryPage('999')).toBe(834);
+  });
+
+  it('validade da proposta usa o dia em São Paulo, não o fuso do aparelho (E-077)', () => {
+    vi.useFakeTimers();
+    // 01/12 01:00 UTC ainda é 30/11 22:00 em São Paulo: proposta válida até 30/11 não venceu.
+    vi.setSystemTime(new Date('2026-12-01T01:00:00.000Z'));
+    try {
+      expect(isProposalExpired({ validUntil: '2026-11-30' })).toBe(false);
+      vi.setSystemTime(new Date('2026-12-01T03:30:00.000Z'));
+      expect(isProposalExpired({ validUntil: '2026-11-30' })).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

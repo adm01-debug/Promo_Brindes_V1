@@ -28,6 +28,7 @@ import { useAllCategories, useCatalog } from './hooks';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
+import { lockBodyScroll } from './scrollLock';
 import { restoreFocus } from './overlayDismiss';
 
 function validProfile(value: string | null): ProfileParam {
@@ -249,8 +250,7 @@ export function useCatalogPageState() {
   useEffect(() => {
     if (!mobileFiltersOpen) return;
     const triggerButton = mobileTriggerRef.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     mobileCloseRef.current?.focus();
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') { setMobileFiltersOpen(false); return; }
@@ -265,7 +265,7 @@ export function useCatalogPageState() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
     document.addEventListener('keydown', handleKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
+    return () => { releaseScroll(); document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
   }, [mobileFiltersOpen]);
 
   function updateParams(values: Record<string, string | null>, scroll = false) {

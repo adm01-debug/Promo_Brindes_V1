@@ -1,13 +1,13 @@
 import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { errorClass, logServerError } from './_lib/observability.js';
+import { UUID_PATTERN } from './_lib/identifiers.js';
 
 const PROPOSAL_BUCKET = 'customer-proposals';
 export const REQUEST_TIMEOUT_MS = 10_000;
 const MAX_PROPOSAL_BODY_BYTES = 4 * 1024;
 const MAX_PROPOSAL_PATH_LENGTH = 500;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function header(request: ApiRequest, name: string): string {
   const value = request.headers[name] ?? request.headers[name.toLowerCase()];

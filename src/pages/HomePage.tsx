@@ -34,10 +34,8 @@ import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { categoryQueryIds } from '../lib/catalogFilters';
 import { useAllCategories, useCatalog, useCategories } from '../lib/hooks';
+import { useNearViewport } from '../lib/useNearViewport';
 import type { Category } from '../types';
-
-const PUBLIC_SITE_URL =
-  import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || 'https://promo-brindes-v1.vercel.app';
 
 const categoryIcons: Array<{ match: RegExp; icon: ReactNode; label: string }> = [
   { match: /tecnologia/i, icon: <Laptop />, label: 'Tecnologia' },
@@ -72,15 +70,19 @@ function CategoryPhotoCard({
 }) {
   // A imagem vem de um produto publicado da própria categoria; não é um banco
   // genérico de fotos nem uma promessa de disponibilidade daquele item.
+  // E-110: só consulta quando o cartão chega perto da tela, com colunas mínimas.
+  const [cardRef, nearViewport] = useNearViewport<HTMLAnchorElement>();
   const preview = useCatalog({
     pageSize: 1,
     categoryIds: categoryQueryIds(allCategories, [category.id]),
     sort: 'curated',
-  }, 0, allCategories.length > 0);
+    preview: true,
+  }, 0, allCategories.length > 0 && nearViewport);
   const product = preview.data.products[0];
 
   return (
     <Link
+      ref={cardRef}
       className={`category-card category-card--photo category-card--${(index % 4) + 1}`}
       to={`/catalogo?categoria=${category.id}&nome=${encodeURIComponent(label)}`}
     >
@@ -116,17 +118,8 @@ export default function HomePage() {
 
   return (
     <>
-      <Seo
-        path="/"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: 'Promo Brindes',
-          url: PUBLIC_SITE_URL,
-          telephone: '+55 11 4637-5517',
-          address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
-        }}
-      />
+      {/* E-139: o dado da organização é estático no documento (index.html), servido em toda rota. */}
+      <Seo path="/" />
 
       <section className="hero" aria-labelledby="hero-title">
         <picture className="hero__media">

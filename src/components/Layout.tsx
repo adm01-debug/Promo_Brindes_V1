@@ -10,6 +10,7 @@ import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 const navItems = [
   { to: '/catalogo', label: 'Radar de produtos' },
@@ -114,8 +115,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     const focusFrame = window.requestAnimationFrame(() => mobileNavRef.current?.querySelector<HTMLInputElement>('input')?.focus());
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -141,7 +141,7 @@ export function Layout({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', closeOnEscape);
     return () => {
       window.cancelAnimationFrame(focusFrame);
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', closeOnEscape);
     };
   }, [menuOpen]);
@@ -170,7 +170,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="site-header">
         <div className="container site-header__inner">
           <Link to="/" className="brand" aria-label="Promo Brindes — início">
-            <img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" decoding="async" />
+            <img src="/brand/promo-brindes-logo-v2-800.webp" srcSet="/brand/promo-brindes-logo-v2-400.webp 400w, /brand/promo-brindes-logo-v2-800.webp 800w" sizes="132px" width="800" height="420" alt="Promo Brindes" decoding="async" />
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
             {navItems.map((item) => {
@@ -227,7 +227,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="container footer-grid">
           <div className="footer-brand">
-            <img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" loading="lazy" decoding="async" />
+            <img src="/brand/promo-brindes-logo-v2-800.webp" srcSet="/brand/promo-brindes-logo-v2-400.webp 400w, /brand/promo-brindes-logo-v2-800.webp 800w" sizes="180px" width="800" height="420" alt="Promo Brindes" loading="lazy" decoding="async" />
             <p>Brindes que viram parte da cultura — não mais um item esquecido na gaveta.</p>
             <GiftLoversSignature variant="footer" />
           </div>
@@ -285,14 +285,14 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar. */}
       <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
       {cart.canUndoClear && (
-        <div className="selection-undo">
+        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Seleção limpa.</span>
           <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastClear}><X size={16} /></button>
         </div>
       )}
       {cart.canUndoRemoval && !cart.canUndoClear && (
-        <div className="selection-undo">
+        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Produto removido.</span>
           <button type="button" onClick={cart.restoreLastRemoval}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastRemoval}><X size={16} /></button>

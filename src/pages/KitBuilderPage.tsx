@@ -10,6 +10,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { randomUuid } from '../lib/browserCompat';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -143,7 +144,7 @@ export default function KitBuilderPage() {
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
     if (!kitName.trim()) { setError('Dê um nome para reconhecer esta composição.'); return; }
     if (kitQuantity < minimum) { setError(`A composição precisa de pelo menos ${minimum.toLocaleString('pt-BR')} kits para respeitar os mínimos dos componentes.`); return; }
-    const items = buildKitQuoteItems({ id: crypto.randomUUID(), name: kitName, quantity: kitQuantity, components });
+    const items = buildKitQuoteItems({ id: randomUuid(), name: kitName, quantity: kitQuantity, components });
     const merged = mergeKitIntoSelection(cart.items, items);
     if (!items.length || !merged) { setError('Confira as quantidades e os produtos: cada componente aceita até 999.999 unidades e não pode repetir um produto já salvo na seleção.'); return; }
     cart.replaceItems(merged);
@@ -207,7 +208,7 @@ export default function KitBuilderPage() {
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
           {catalog.error && <div className="kit-builder-state" role="alert">{catalog.error}</div>}
-          {!catalog.loading && !catalog.error && <div className="kit-product-grid">{catalog.data.products.map((product) => <button key={product.id} type="button" disabled={usedProducts.has(product.id) && selected[activeSlotId]?.product.id !== product.id} onClick={() => chooseProduct(product)} aria-pressed={selected[activeSlotId]?.product.id === product.id}><img src={product.imageUrl} alt="" width="150" height="150" loading="lazy" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><span>Cód. {product.sku}</span><strong>{product.name}</strong><small>Mín. {product.minQuantity.toLocaleString('pt-BR')} un.</small><em><Plus /> Usar neste espaço</em><span className="sr-only">em {template.slots.find((slot) => slot.id === activeSlotId)?.label}</span></button>)}</div>}
+          {!catalog.loading && !catalog.error && <div className="kit-product-grid">{catalog.data.products.map((product) => <button key={product.id} type="button" disabled={usedProducts.has(product.id) && selected[activeSlotId]?.product.id !== product.id} onClick={() => chooseProduct(product)} aria-pressed={selected[activeSlotId]?.product.id === product.id}><img src={product.imageUrl} alt="" width="150" height="150" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><span>Cód. {product.sku}</span><strong>{product.name}</strong><small>Mín. {product.minQuantity.toLocaleString('pt-BR')} un.</small><em><Plus /> Usar neste espaço</em><span className="sr-only">em {template.slots.find((slot) => slot.id === activeSlotId)?.label}</span></button>)}</div>}
           {!catalog.loading && !catalog.error && !catalog.data.products.length && <div className="kit-builder-state"><strong>Nenhuma referência encontrada.</strong><span>Tente outro termo ou abra o catálogo completo.</span><Link to="/catalogo">Explorar catálogo</Link></div>}
         </section>
 

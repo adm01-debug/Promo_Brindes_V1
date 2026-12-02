@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 export function ProductGallery({ images, name }: { images: string[]; name: string }) {
   const [activeImage, setActiveImage] = useState(0);
@@ -31,7 +32,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
     if (!zoomOpen) return;
     const dialog = dialogRef.current;
     const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
+    const releaseScroll = lockBodyScroll();
     const handleBackdropClick = (event: MouseEvent) => {
       if (event.target === dialog) setZoomOpen(false);
     };
@@ -51,7 +52,6 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         first.focus();
       }
     };
-    document.body.style.overflow = 'hidden';
     dialog?.showModal();
     dialog?.addEventListener('click', handleBackdropClick);
     dialog?.addEventListener('keydown', handleDialogKeyboard);
@@ -60,7 +60,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
       dialog?.removeEventListener('click', handleBackdropClick);
       dialog?.removeEventListener('keydown', handleDialogKeyboard);
       dialog?.close();
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, [moveImage, zoomOpen]);
@@ -86,7 +86,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
       {zoomOpen && <dialog ref={dialogRef} className="product-image-dialog" aria-label={`Foto ampliada de ${name}`} onCancel={(event) => { event.preventDefault(); setZoomOpen(false); }}>
         <div className="product-image-dialog__content">
           <button ref={closeRef} className="product-image-dialog__close" type="button" onClick={() => setZoomOpen(false)} aria-label="Fechar foto ampliada"><X size={22} /></button>
-          <img src={currentImage} alt={name} referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
+          <img src={currentImage} alt={name} width="760" height="760" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
           <div className="product-image-dialog__navigation">
             {images.length > 1 && <button type="button" onClick={() => moveImage(-1)} aria-label="Foto anterior"><ChevronLeft /></button>}
             <span role="status" aria-live="polite" aria-atomic="true">Foto {index + 1} de {Math.max(1, images.length)}</span>
