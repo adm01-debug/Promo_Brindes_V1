@@ -10,7 +10,7 @@ import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
-import { trackFunnelEvent } from '../lib/analytics';
+import { trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
@@ -53,6 +53,14 @@ function validate(contact: QuoteContact) {
   if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
   if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
   return errors;
+}
+
+// PF-120: quantos campos do briefing ficaram preenchidos no momento em que o
+// visitante saiu. Conta só a quantidade — nunca o valor digitado.
+function countFilledQuoteFields(contact: QuoteContact, briefing: QuoteBriefingForm): number {
+  return [...Object.values(contact), ...Object.values(briefing)].filter((value) =>
+    typeof value === 'boolean' ? value : String(value ?? '').trim().length > 0,
+  ).length;
 }
 
 const QUOTE_BRIEFING_LABELS: Partial<Record<keyof QuoteBriefingForm, string>> = {
@@ -146,6 +154,10 @@ export default function QuotePage() {
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
   const cartInitializedRef = useRef(false);
   const briefingTrackedRef = useRef(false);
+  // PF-120: último campo tocado e retrato do preenchimento, para o evento de
+  // abandono disparado na saída da rota.
+  const lastQuoteFieldRef = useRef<QuoteFormField | 'none'>('none');
+  const abandonSnapshotRef = useRef({ filledFields: 0, submitted: false });
   // N-095: o título da confirmação recebe o foco ao chegar.
   const successTitleRef = useRef<HTMLHeadingElement>(null);
   const identityInitializedRef = useRef(false);
@@ -188,6 +200,13 @@ export default function QuotePage() {
   };
   const minimumDeadline = localDateInputValue();
   const hasSuccess = Boolean(success);
+  // Atualizado no render, como `currentIdentityRef` acima: a limpeza de efeito
+  // que dispara o abandono roda depois do último commit e precisa ler o estado
+  // daquele commit, não o da montagem.
+  abandonSnapshotRef.current = {
+    filledFields: countFilledQuoteFields(contact, briefing),
+    submitted: hasSuccess,
+  };
   // PF-54: a resposta sobre clareza é opcional e só aparece para o envio que
   // acabou de ser confirmado; recusar não altera nada no atendimento.
   const [feedback, setFeedback] = useState<'sim' | 'parcial' | 'nao' | 'recusado' | null>(null);
@@ -211,6 +230,17 @@ export default function QuotePage() {
     briefingTrackedRef.current = true;
     trackFunnelEvent('briefing_started', { item_count: cart.items.length });
   }, [cart.items.length]);
+
+  // PF-120: fecha o par de `briefing_started`. Sem este evento, briefing aberto
+  // e abandonado não se distingue de briefing nunca aberto, e o funil não tem
+  // denominador. Só sai quando o briefing começou e não houve envio confirmado.
+  useEffect(() => () => {
+    if (!briefingTrackedRef.current || abandonSnapshotRef.current.submitted) return;
+    trackFunnelEvent('briefing_abandoned', {
+      last_field: lastQuoteFieldRef.current,
+      filled_fields: abandonSnapshotRef.current.filledFields,
+    });
+  }, []);
 
   // R08: troca de titular (login → outro login, ou logout) em qualquer aba
   // deve invalidar os dados pessoais ativos deste formulário. Sem isto, o
@@ -281,6 +311,7 @@ export default function QuotePage() {
 
   function updateField<Key extends keyof QuoteContact>(key: Key, value: QuoteContact[Key]) {
     setContact((current) => ({ ...current, [key]: value }));
+    lastQuoteFieldRef.current = key;
     requestAttemptRef.current = null;
     clearSubmissionAttempt('promo-brindes:quote-attempt');
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
@@ -296,6 +327,7 @@ export default function QuotePage() {
 
   function updateBriefing<Key extends keyof QuoteBriefingForm>(key: Key, value: QuoteBriefingForm[Key]) {
     setBriefing((current) => ({ ...current, [key]: value }));
+    lastQuoteFieldRef.current = key;
     if (briefingErrors[key]) setBriefingErrors((current) => ({ ...current, [key]: undefined }));
     if (submitError) setSubmitError('');
     if (uncertainSubmission) setUncertainSubmission(false);
