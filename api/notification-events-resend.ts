@@ -10,6 +10,7 @@
 // estilo Web API dá os bytes brutos garantidos, sem afetar o resto do
 // diretório.
 
+import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { verifySvixSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { logServerError, logServerInfo } from './_lib/observability.js';
@@ -60,10 +61,12 @@ export default {
     const secret = process.env.RESEND_WEBHOOK_SECRET?.trim();
     if (!secret) return json(503, { error: 'webhook_not_configured' });
 
-    const rawBody = await request.text();
-    if (Buffer.byteLength(rawBody, 'utf8') > MAX_WEBHOOK_BODY_BYTES) {
-      return json(413, { error: 'payload_too_large' });
-    }
+    // E-049: o teto é conferido pelo content-length declarado ANTES de materializar
+    // os bytes; a medição real continua decidindo quando o cliente não declara ou
+    // declara menos do que manda.
+    const body = await readRawBodyWithLimit(request, MAX_WEBHOOK_BODY_BYTES);
+    if (body.oversized) return json(413, { error: 'payload_too_large' });
+    const rawBody = body.rawBody;
     const svixId = request.headers.get('svix-id') || '';
     const svixTimestamp = request.headers.get('svix-timestamp') || '';
     const svixSignature = request.headers.get('svix-signature') || '';
