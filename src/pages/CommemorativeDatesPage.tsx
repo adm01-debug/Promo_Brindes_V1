@@ -25,6 +25,7 @@ import {
 } from '../lib/commemorativeDates';
 import { occasionSocialImage } from '../../shared/socialImages.js';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 
 type CalendarView = 'list' | 'calendar';
@@ -286,7 +287,7 @@ export default function CommemorativeDatesPage() {
   const jsonLd = useMemo(() => ({
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Agenda de conexões — datas comemorativas',
     description: 'Calendário editorial de datas comemorativas para campanhas de brindes corporativos.',
-    mainEntity: { '@type': 'ItemList', itemListElement: allOccasions.map((occasion, index) => ({ '@type': 'ListItem', position: index + 1, name: occasion.name, url: `https://promo-brindes-v1.vercel.app/datas-comemorativas?ano=${year}&data=${occasion.id}` })) },
+    mainEntity: { '@type': 'ItemList', itemListElement: allOccasions.map((occasion, index) => ({ '@type': 'ListItem', position: index + 1, name: occasion.name, url: `${publicSiteOrigin()}/datas-comemorativas?ano=${year}&data=${occasion.id}` })) },
   }), [allOccasions, year]);
 
   return (
