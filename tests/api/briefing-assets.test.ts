@@ -86,9 +86,120 @@ describe('inspeção server-side de anexos privados', () => {
     expect(current.result.statusCode).toBe(200);
     expect(current.result.body).toEqual({ verifiedAt: '2026-09-22T12:00:00.000Z' });
     expect(fetchMock.mock.calls[1]?.[0]).toContain('/storage/v1/object/authenticated/customer-briefing-assets/');
-    expect((fetchMock.mock.calls[1]?.[1] as RequestInit).headers).toMatchObject({ Range: 'bytes=0-1023' });
-    expect(JSON.parse(String((fetchMock.mock.calls[2]?.[1] as RequestInit).body))).toMatchObject({ p_id: assetId, p_storage_path: path });
+    // D11: o objeto e lido INTEIRO, sem Range. O metadado a remover pode estar
+    // depois dos 1024 bytes que a assinatura confere.
+    expect((fetchMock.mock.calls[1]?.[1] as RequestInit).headers).not.toHaveProperty('Range');
+    // Este PNG nao tem metadado nenhum, entao nao houve regravacao: a chamada 2
+    // ja e a confirmacao, agora com o tamanho do arquivo saneado.
+    expect(fetchMock.mock.calls[2]?.[0]).toContain('/rpc/confirm_site_briefing_asset_sanitized');
+    expect(JSON.parse(String((fetchMock.mock.calls[2]?.[1] as RequestInit).body))).toMatchObject({
+      p_id: assetId, p_storage_path: path, p_sanitized_size_bytes: png.byteLength,
+    });
     expect(fetchMock.mock.calls[3]?.[0]).toBe(fetchMock.mock.calls[1]?.[0]);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it('D11: JPEG com GPS e autor e regravado limpo antes de ser marcado como verificado', async () => {
+    configure();
+    const ASCII = new TextEncoder();
+    const join = (...parts: Uint8Array[]) => {
+      const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
+      let at = 0;
+      for (const part of parts) { out.set(part, at); at += part.length; }
+      return out;
+    };
+    const segment = (marker: number, payload: Uint8Array) => join(
+      Uint8Array.of(0xff, marker, ((payload.length + 2) >> 8) & 0xff, (payload.length + 2) & 0xff),
+      payload,
+    );
+    // EXIF big-endian com Orientation=6, Artist e ponteiro de GPS.
+    const artist = ASCII.encode('Fulano Fotografo\0');
+    const ifdBytes = 2 + 3 * 12 + 4;
+    const artistOffset = 8 + ifdBytes;
+    const exif = join(
+      ASCII.encode('Exif\0\0'),
+      Uint8Array.of(0x4d, 0x4d, 0x00, 0x2a, 0x00, 0x00, 0x00, 0x08),
+      Uint8Array.of(0x00, 0x03),
+      Uint8Array.of(0x01, 0x12, 0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x06, 0x00, 0x00),
+      Uint8Array.of(0x01, 0x3b, 0x00, 0x02, 0x00, 0x00, 0x00, artist.length,
+        (artistOffset >>> 24) & 0xff, (artistOffset >>> 16) & 0xff, (artistOffset >>> 8) & 0xff, artistOffset & 0xff),
+      Uint8Array.of(0x88, 0x25, 0x00, 0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x7f),
+      Uint8Array.of(0x00, 0x00, 0x00, 0x00),
+      artist,
+    );
+    const scan = Uint8Array.of(0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0xaa, 0xff, 0xd9);
+    const sujo = join(Uint8Array.of(0xff, 0xd8), segment(0xe1, exif), scan);
+
+    const calls: Array<{ url: string; init?: RequestInit }> = [];
+    let armazenado = sujo;
+    const fetchMock = vi.fn(async (url: string | URL, init?: RequestInit) => {
+      const href = String(url);
+      calls.push({ url: href, init });
+      if (href.includes('/rpc/get_my_briefing_asset_verification')) {
+        return new Response(JSON.stringify({ ...candidate('image/jpeg'), path: path.replace(/\.png$/, '.jpg'), sizeBytes: sujo.byteLength }), { status: 200 });
+      }
+      if (href.includes('/rpc/confirm_site_briefing_asset_sanitized')) {
+        return new Response(JSON.stringify('2026-12-02T12:00:00.000Z'), { status: 200 });
+      }
+      if (init?.method === 'PUT') {
+        armazenado = new Uint8Array(init.body as ArrayBuffer);
+        return new Response('{}', { status: 200 });
+      }
+      return new Response(armazenado, { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const current = responseDouble();
+    await handler(request(), current.response);
+    expect(current.result.statusCode).toBe(200);
+    expect(current.result.body).toEqual({ verifiedAt: '2026-12-02T12:00:00.000Z' });
+
+    // O objeto no bucket perdeu o autor e o GPS, e ficou menor.
+    expect(Buffer.from(armazenado).includes(Buffer.from('Fulano Fotografo'))).toBe(false);
+    expect(armazenado.byteLength).toBeLessThan(sujo.byteLength);
+    // A regravacao usou PUT com o Content-Type exato do anexo.
+    const put = calls.find((call) => call.init?.method === 'PUT');
+    expect(put).toBeDefined();
+    expect(put!.init?.headers).toMatchObject({ 'Content-Type': 'image/jpeg' });
+    // A confirmacao recebeu o tamanho do arquivo LIMPO, nao o reservado.
+    const confirma = calls.find((call) => call.url.includes('/rpc/confirm_site_briefing_asset_sanitized'));
+    expect(JSON.parse(String(confirma!.init?.body))).toMatchObject({ p_sanitized_size_bytes: armazenado.byteLength });
+    // A regravacao vem ANTES da confirmacao: nunca ha anexo verificado com GPS no bucket.
+    expect(calls.indexOf(put!)).toBeLessThan(calls.indexOf(confirma!));
+  });
+
+  it('D11: anexo que muda durante a verificacao e descartado pela segunda limpeza', async () => {
+    configure();
+    const ASCII = new TextEncoder();
+    const limpo = Uint8Array.of(0xff, 0xd8, 0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0xaa, 0xff, 0xd9);
+    const comComentario = (() => {
+      const comment = ASCII.encode('camera Canon EOS');
+      const out = new Uint8Array(limpo.length + comment.length + 4);
+      out.set(limpo.subarray(0, 2), 0);
+      out.set(Uint8Array.of(0xff, 0xfe, ((comment.length + 2) >> 8) & 0xff, (comment.length + 2) & 0xff), 2);
+      out.set(comment, 6);
+      out.set(limpo.subarray(2), 6 + comment.length);
+      return out;
+    })();
+    let leituras = 0;
+    const fetchMock = vi.fn(async (url: string | URL, init?: RequestInit) => {
+      const href = String(url);
+      if (href.includes('/rpc/get_my_briefing_asset_verification')) {
+        return new Response(JSON.stringify({ ...candidate('image/jpeg'), path: path.replace(/\.png$/, '.jpg'), sizeBytes: limpo.byteLength }), { status: 200 });
+      }
+      if (href.includes('/rpc/confirm_site_briefing_asset_sanitized')) return new Response(JSON.stringify('2026-12-02T12:00:00.000Z'), { status: 200 });
+      if (href.includes('/rpc/reject_site_briefing_asset_verification')) return new Response('true', { status: 200 });
+      if (init?.method === 'PUT' || init?.method === 'DELETE') return new Response('{}', { status: 200 });
+      leituras += 1;
+      // 1a leitura: limpo (nada a remover). 2a leitura, depois do bloqueio:
+      // alguem escreveu metadado no objeto.
+      return new Response(leituras === 1 ? limpo : comComentario, { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const current = responseDouble();
+    await handler(request(), current.response);
+    expect(current.result.statusCode).toBe(422);
+    expect(current.result.body).toMatchObject({ error: 'briefing_asset_signature_mismatch' });
   });
 
   it('remove blob e metadado pelo caminho server-side quando o conteúdo contradiz o MIME declarado', async () => {
