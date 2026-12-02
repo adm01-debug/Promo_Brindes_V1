@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-02 14:07 UTC · HEAD em `5d27bbc` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-02 16:32 UTC · HEAD em `d1e27ea` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 130 | 60 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 134 | 56 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 34 | 166 |
-| **Total** | **390** | **164** | **226** |
+| **Total** | **390** | **168** | **222** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -49,7 +49,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:31`<br>`tests/api/briefing-assets.test.ts:179` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:124` |
-| `E-012` | Schema Zod do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:110`<br>`tests/api/notification-events-whatsapp.test.ts:117` |
+| `E-012` | Schema Zod do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:110`<br>`tests/api/notification-events-whatsapp.test.ts:175` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/site-page.ts:76`<br>`api/site-page.ts:81`<br>`tests/api/site-page.test.ts:95` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:152`<br>`tests/api/contracts/validation-matrix.contract.test.ts:264` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
@@ -59,11 +59,15 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-022` | Caso de método não permitido com header `Allow` | `tests/api/notification-events-whatsapp.test.ts:34` |
 | `E-023` | Caso de `content-type` incompatível (415) | `tests/api/contracts/media-type.contract.test.ts:6`<br>`tests/api/contracts/media-type.contract.test.ts:20` |
 | `E-024` | Caso de corpo acima do limite (413) com pré-checagem | `tests/api/contracts/payload-size.contract.test.ts:1`<br>`tests/api/contracts/payload-size.contract.test.ts:60` |
+| `E-025` | Caso de assinatura inválida nos dois webhooks | `tests/api/notification-events-resend.test.ts:197`<br>`tests/api/notification-events-resend.test.ts:202`<br>`tests/api/notification-events-resend.test.ts:215` |
+| `E-026` | Relógio fixo na verificação de assinatura | `tests/api/notification-events-resend.test.ts:7`<br>`tests/api/webhookSignature.test.ts:14` |
 | `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:203`<br>`tests/api/commercial-alerts-cron.test.ts:215`<br>`tests/api/commercial-alerts-cron.test.ts:228` |
+| `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:242`<br>`tests/api/notification-events-resend.test.ts:243`<br>`tests/api/notification-events-resend.test.ts:253` |
 | `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:76`<br>`tests/api/shared-selections.test.ts:233`<br>`tests/api/shared-selections.test.ts:246` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:179`<br>`tests/api/customer-proposals.test.ts:124` |
 | `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:734`<br>`tests/api/lead-requests.test.ts:746` |
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
+| `E-033` | Consumir `fields` no cliente HTTP do front | `src/lib/http.test.ts:83` |
 | `E-034` | Marcar o campo com erro no formulário de orçamento a partir de `fields` | `src/lib/serverFieldErrors.test.ts:4`<br>`src/lib/serverFieldErrors.ts:4`<br>`src/pages/QuotePage.context.test.tsx:403` |
 | `E-035` | Marcar o campo com erro no formulário de contato | `src/components/ConversationForm.test.tsx:135`<br>`src/components/ConversationForm.tsx:125`<br>`src/lib/serverFieldErrors.test.ts:4` |
 | `E-036` | Definir a política de versão dos contratos | `api/_lib/contractVersion.ts:4` |
@@ -74,14 +78,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
-| `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:86`<br>`tests/api/notification-events-resend.test.ts:152` |
+| `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:86`<br>`tests/api/notification-events-resend.test.ts:162` |
 | `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/notification-events-resend.ts:64`<br>`api/notification-events-whatsapp.ts:171` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:89` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:85`<br>`tests/api/maxDuration.test.ts:89`<br>`tests/api/maxDuration.test.ts:94` |
 | `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:86` |
-| `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:126`<br>`api/notification-events-whatsapp.ts:144`<br>`tests/api/notification-events-resend.test.ts:168` |
+| `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:126`<br>`api/notification-events-whatsapp.ts:144`<br>`tests/api/notification-events-resend.test.ts:178` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:53`<br>`api/notification-events-whatsapp.ts:73`<br>`tests/api/notification-events-whatsapp.test.ts:34` |
-| `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:17`<br>`api/notification-events-whatsapp.ts:155`<br>`tests/api/notification-events-whatsapp.test.ts:222` |
+| `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:17`<br>`api/notification-events-whatsapp.ts:155`<br>`tests/api/notification-events-whatsapp.test.ts:280` |
 | `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:138`<br>`tests/api/serverless-hardening.test.ts:24` |
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
 | `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:58`<br>`api/briefing-assets.ts:134` |
