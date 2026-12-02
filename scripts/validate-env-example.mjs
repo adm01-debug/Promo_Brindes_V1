@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -17,6 +17,14 @@ import path from 'node:path';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API_DIR = path.join(ROOT, 'api');
+// ENG-ENV-01: o guard varria so api/. Uma variavel VITE_* lida pelo front e
+// ausente do exemplo passava batido — foi o caso de VITE_SITE_DEPLOYMENT_ENV,
+// que decide se o front aponta para o banco de preview ou o de producao
+// (src/lib/siteSupabaseConfig.ts:7). Sem ela definida no escopo Preview da
+// Vercel, o preview silenciosamente escreve no banco de producao.
+const SRC_DIR = path.join(ROOT, 'src');
+const SHARED_DIR = path.join(ROOT, 'shared');
+const SCANNED_DIRS = [API_DIR, SRC_DIR, SHARED_DIR];
 const ENV_EXAMPLE_FILE = path.join(ROOT, '.env.example');
 const WORKFLOWS_DIR = path.join(ROOT, '.github', 'workflows');
 
@@ -30,15 +38,22 @@ const TEST_ONLY = new Set(['SITE_TEST_APP_SHELL']);
 const ACTIONS_PROVIDED = new Set(['GITHUB_TOKEN']);
 
 const ENV_REFERENCE_PATTERN = /process\.env\.([A-Z][A-Z0-9_]*)/g;
+// O front le a mesma coisa por outro caminho: o Vite troca import.meta.env em
+// tempo de build. Sem este padrao, varrer src/ nao acharia nada.
+const VITE_REFERENCE_PATTERN = /import\.meta\.env\.([A-Z][A-Z0-9_]*)/g;
 const WORKFLOW_SECRET_PATTERN = /\bsecrets\.([A-Z][A-Z0-9_]*)/g;
 
 export function extractEnvNames(source) {
   const names = new Set();
   for (const match of source.matchAll(ENV_REFERENCE_PATTERN)) names.add(match[1]);
+  for (const match of source.matchAll(VITE_REFERENCE_PATTERN)) names.add(match[1]);
   return names;
 }
 
 function listTypeScriptFiles(directory, readDir = readdirSync) {
+  // Pasta ausente devolve lista vazia em vez de ENOENT: quem chama decide se
+  // isso e erro (ver findUndocumentedEnvVars). shared/ pode nao existir.
+  if (!existsSync(directory)) return [];
   const files = [];
   for (const entry of readDir(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name);
@@ -79,15 +94,28 @@ export function findUndocumentedWorkflowSecrets(
 }
 
 export function findUndocumentedEnvVars(
-  apiDir = API_DIR,
+  // Aceita uma pasta ou uma lista: a assinatura antiga (uma string) continua
+  // valendo para quem chama com um diretorio so.
+  dirs = SCANNED_DIRS,
   envExampleFile = ENV_EXAMPLE_FILE,
   readFile = readFileSync,
   listFiles = listTypeScriptFiles,
 ) {
   const envExample = readFile(envExampleFile, 'utf8');
-  const files = listFiles(apiDir);
+  const scanned = Array.isArray(dirs) ? dirs : [dirs];
+  const files = [];
+  for (const directory of scanned) {
+    const found = listFiles(directory);
+    // Pasta que EXISTE e nao tem .ts e erro: significa que o alvo mudou de lugar
+    // e o guard pararia de olhar sem avisar. Pasta ausente nao e erro, porque a
+    // lista inclui shared/, que nem todo checkout precisa ter.
+    if (found.length === 0 && existsSync(directory)) {
+      throw new Error(`Nenhum arquivo .ts encontrado em ${directory} — nada foi verificado.`);
+    }
+    files.push(...found);
+  }
   if (files.length === 0) {
-    throw new Error(`Nenhum arquivo .ts encontrado em ${apiDir} — nada foi verificado.`);
+    throw new Error(`Nenhum arquivo .ts encontrado em ${scanned.join(', ')} — nada foi verificado.`);
   }
 
   const referenced = new Set();
@@ -120,7 +148,7 @@ function runCli() {
     process.exit(1);
   }
   if (undocumented.length > 0) {
-    console.error('Variáveis lidas por api/ e ausentes de .env.example:');
+    console.error('Variáveis lidas por api/, src/ ou shared/ e ausentes de .env.example:');
     for (const name of undocumented) console.error(`  - ${name}`);
     console.error('\nDocumente cada uma no .env.example (atribuição ou comentário) antes de commitar.');
     console.error('Se for injetada pela plataforma ou exclusiva de teste, acrescente-a à lista certa em scripts/validate-env-example.mjs, com o motivo.');
@@ -132,7 +160,7 @@ function runCli() {
     console.error('\nCite cada um na seção de segredos do GitHub Actions do .env.example, sem valor real.');
     process.exit(1);
   }
-  console.log('.env.example cita todas as variáveis de ambiente lidas por api/ e todos os segredos dos workflows.');
+  console.log('.env.example cita todas as variáveis de ambiente lidas por api/, src/ e shared/ e todos os segredos dos workflows.');
 }
 
 function isMainModule() {
