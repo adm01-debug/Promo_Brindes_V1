@@ -10,10 +10,14 @@
 // Fonte 1 — marcador no código: o código e os testes citam o id da etapa que os
 //   produziu (ex. api/_lib/sharedSelections.ts:49 "E-008: sem coerção"). É a
 //   evidência mais forte: aponta o arquivo e a linha.
-// Fonte 2 — assunto de commit na main: "fix: lote D de bugs de front (E-064,
-//   E-065, ...) (#305)", inclusive faixas ("E-036 a E-044").
+// Por que SÓ o marcador, e não o assunto do commit: o assunto também cita ids, mas
+// `git log` devolve conjuntos diferentes conforme o checkout — no CI a Action
+// confere o merge commit da PR, com profundidade rasa, e o índice regerado nunca
+// bateria com o versionado. O marcador no código é lido da árvore de trabalho,
+// é igual em qualquer máquina e ainda aponta arquivo e linha. Para saber qual PR
+// entregou uma etapa, `git log --grep` responde na hora.
 //
-// Uma etapa com qualquer das duas fontes conta como ENTREGUE. Sem nenhuma, conta
+// Uma etapa com marcador conta como ENTREGUE. Sem ele, conta
 // como SEM EVIDÊNCIA — que não é o mesmo que "não feita": há etapas entregues sem
 // citar o id (o envelope de erro do bloco 1 é o caso conhecido). O arquivo diz
 // isso em vez de fingir precisão que não tem.
@@ -36,7 +40,9 @@ function markersFromCode() {
   let out;
   try {
     out = execFileSync('grep', ['-rnoP', '--include=*.ts', '--include=*.tsx', '--include=*.mjs',
-      '--include=*.sql', '--include=*.md', '--include=*.yml', '\\b[EN]-\\d{3}\\b', ...DIRS],
+      '--include=*.sql', '--include=*.md', '--include=*.yml',
+      '--exclude=gerar-indice-etapas.mjs', `--exclude=${OUT.split('/').pop()}`,
+      '\\b[EN]-\\d{3}\\b', ...DIRS],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   } catch (error) {
     if (error.status !== 1) throw error; // 1 = nenhuma ocorrência, não é falha
@@ -49,24 +55,6 @@ function markersFromCode() {
     if (!byCode.has(code)) byCode.set(code, []);
     const refs = byCode.get(code);
     if (refs.length < 3) refs.push(`${file}:${lineNo}`);
-  }
-  return byCode;
-}
-
-/** Fonte 2: assunto dos commits de primeira linha da main, inclusive faixas. */
-function markersFromHistory() {
-  const byCode = new Map();
-  const log = git('log', '--first-parent', '--format=%h%x09%ad%x09%s', '--date=short', 'HEAD');
-  for (const line of log.split('\n').filter(Boolean).reverse()) {
-    const [sha, date, subject] = line.split('\t');
-    const pr = subject.match(/\(#(\d+)\)\s*$/)?.[1] ?? null;
-    const record = { date, pr, sha };
-    const add = (code) => { if (!byCode.has(code)) byCode.set(code, record); };
-    for (const m of subject.matchAll(/\b([EN])-(\d{3})\s*(?:a|\.\.|…)\s*(?:[EN]-)?(\d{3})\b/g)) {
-      const lo = Number(m[2]); const hi = Number(m[3]);
-      if (hi > lo && hi - lo <= 60) for (let i = lo; i <= hi; i += 1) add(`${m[1]}-${String(i).padStart(3, '0')}`);
-    }
-    for (const m of subject.matchAll(/\b([EN])-(\d{3})\b/g)) add(`${m[1]}-${m[2]}`);
   }
   return byCode;
 }
@@ -86,7 +74,6 @@ function titlesFromPlans() {
 }
 
 const code = markersFromCode();
-const history = markersFromHistory();
 const titles = titlesFromPlans();
 const head = git('rev-parse', '--short', 'HEAD').trim();
 const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
@@ -97,15 +84,13 @@ for (const prefix of ['E', 'N']) {
   for (let i = 1; i <= TOTAL[prefix]; i += 1) {
     const id = `${prefix}-${String(i).padStart(3, '0')}`;
     const inCode = code.get(id);
-    const inHistory = history.get(id);
-    const delivered = Boolean(inCode || inHistory);
+    const delivered = Boolean(inCode);
     tally[prefix][delivered ? 'done' : 'none'] += 1;
     if (!delivered) continue;
     rows.push({
       id,
       titulo: titles.get(id) || '—',
-      commit: inHistory ? `${inHistory.date} · ${inHistory.pr ? `#${inHistory.pr}` : inHistory.sha}` : '—',
-      codigo: inCode ? inCode.map((r) => `\`${r}\``).join('<br>') : '—',
+      codigo: inCode.map((r) => `\`${r}\``).join('<br>'),
     });
   }
 }
@@ -131,12 +116,15 @@ const lines = [
   '',
   '## Como ler, e o que este arquivo NÃO afirma',
   '',
-  '**Duas fontes, as duas verificáveis:**',
+  '**Uma fonte, verificável linha a linha:** o código ou o teste cita o id da etapa que',
+  'o produziu — por exemplo `api/_lib/sharedSelections.ts:49`, `// E-008: sem coerção`.',
+  'O índice imprime até três arquivos e linhas por etapa, então qualquer afirmação daqui',
+  'se confere abrindo o arquivo.',
   '',
-  '1. **Marcador no código** — o código ou o teste cita o id da etapa que o produziu',
-  '   (ex. `api/_lib/sharedSelections.ts:49`, `// E-008: sem coerção`). É a evidência',
-  '   forte: aponta arquivo e linha.',
-  '2. **Assunto de commit no histórico** — inclusive faixas, como `E-036 a E-044`.',
+  'O assunto dos commits **não** entra: ele também cita ids, mas `git log` devolve',
+  'conjuntos diferentes conforme o checkout (no CI, o merge commit da PR, raso), e o',
+  'índice regerado nunca bateria com o versionado. Para saber qual PR entregou uma etapa,',
+  'use `git log --grep=\'E-064\'`.',
   '',
   '**"Sem evidência" não quer dizer "não feita".** Algumas etapas entraram sem citar o',
   'id em nenhum dos dois lugares — o envelope único de erro do bloco 1 é o caso',
@@ -151,9 +139,9 @@ const lines = [
   '',
   '## Etapas com evidência de entrega',
   '',
-  '| Etapa | Assunto | Commit na main | Marcador no código |',
-  '|---|---|---|---|',
-  ...rows.map((r) => `| \`${r.id}\` | ${r.titulo} | ${r.commit} | ${r.codigo} |`),
+  '| Etapa | Assunto | Marcador no código (arquivo:linha) |',
+  '|---|---|---|',
+  ...rows.map((r) => `| \`${r.id}\` | ${r.titulo} | ${r.codigo} |`),
   '',
 ];
 
