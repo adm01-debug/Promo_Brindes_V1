@@ -60,6 +60,12 @@ function imageCandidates(row: PublicProductRow): string[] {
     .filter((image): image is string => Boolean(image?.trim()));
 }
 
+// Mesma ordem de normalizeImages (src/lib/catalog.ts): é a foto que a galeria abre primeiro.
+function galleryFirstImage(row: PublicProductRow): string | undefined {
+  const fromImages = Array.isArray(row.images) ? row.images.filter((image): image is string => typeof image === 'string' && image.trim().length > 0) : [];
+  return [row.primary_image_url, row.primary_image_fallback_url, ...fromImages].find((image): image is string => Boolean(image?.trim()));
+}
+
 export function configuredSiteOrigin(): string {
   const candidate = process.env.VITE_PUBLIC_URL?.trim() || process.env.SITE_PUBLIC_ORIGIN?.trim() || FALLBACK_SITE_URL;
   try {
@@ -137,6 +143,7 @@ export function productMetadata(row: PublicProductRow): PublicPageMetadata {
     description,
     canonicalUrl: `${siteOrigin}/produto/${encodeURIComponent(slug)}`,
     imageUrl,
+    preloadImageUrl: galleryFirstImage(row),
     jsonLd: productJsonLd({ origin: siteOrigin, slug, name: row.name.trim(), sku: row.sku.trim(), description, images: images.length ? images : [imageUrl] }),
   };
 }
