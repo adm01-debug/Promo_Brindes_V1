@@ -8,7 +8,13 @@ vi.mock('../context/quoteCart', () => ({
     items: [], addKit: vi.fn(), setDrawerOpen: vi.fn(), setSelectionTitle: vi.fn(), replaceItems: vi.fn(),
   }),
 }));
-vi.mock('../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));
+// N-160: o disparo do início da composição é asserido, então o mock precisa de
+// alça. `draftAgeBand` e o resto vêm do módulo real.
+const trackMock = vi.hoisted(() => vi.fn());
+vi.mock('../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/analytics')>()),
+  trackFunnelEvent: trackMock,
+}));
 vi.mock('../lib/hooks', () => ({
   useCatalog: () => ({
     data: {
@@ -102,5 +108,44 @@ describe('quantidade de kits aceita digitação livre (E-065)', () => {
     expect(input.value).toBe('');
     fireEvent.blur(input);
     expect(Number(input.value)).toBeGreaterThanOrEqual(1);
+  });
+});
+
+// N-160: a composição de kit só aparecia no funil quando era CONCLUÍDA. Sem o
+// início, não havia como saber quantas pessoas começam a montar e desistem.
+describe('início da composição no funil (N-160)', () => {
+  const chamadas = () => trackMock.mock.calls.filter(([evento]) => evento === 'kit_composition_started');
+
+  afterEach(() => { cleanup(); trackMock.mockClear(); });
+
+  async function abrir() {
+    trackMock.mockClear();
+    renderPage();
+    await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+  }
+
+  const escolher = (nome: RegExp) => screen.getAllByRole('button', { name: nome }).find((b) => b.closest('.kit-product-grid'))!;
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((r) => setTimeout(r, 0)); }); };
+
+  it('abrir a tela sem escolher nada não anuncia início', async () => {
+    await abrir();
+    expect(chamadas()).toEqual([]);
+  });
+
+  it('o primeiro componente escolhido anuncia o tamanho da estrutura', async () => {
+    await abrir();
+    await comAct(() => fireEvent.click(escolher(/Mochila Aurora/)));
+    expect(chamadas()).toHaveLength(1);
+    const [, propriedades] = chamadas()[0]!;
+    expect((propriedades as { component_count: number }).component_count).toBeGreaterThan(0);
+  });
+
+  it('o segundo componente não anuncia de novo: é a mesma composição', async () => {
+    await abrir();
+    await comAct(() => fireEvent.click(escolher(/Mochila Aurora/)));
+    const slots = document.querySelectorAll<HTMLButtonElement>('.kit-slots > article > button');
+    await comAct(() => fireEvent.click(slots[1] ?? slots[0]!));
+    await comAct(() => fireEvent.click(escolher(/Caneca Lume/)));
+    expect(chamadas()).toHaveLength(1);
   });
 });
