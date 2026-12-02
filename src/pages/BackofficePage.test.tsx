@@ -135,6 +135,17 @@ describe('back-office comercial', () => {
     expect(screen.getByRole('heading', { name: 'Empresa Exemplo' })).toBeInTheDocument();
   });
 
+  // D30: os botões desta tela usavam `btn`/`btn-outline`/`btn-primary`, que
+  // nenhum CSS define (`git grep -E '\\.btn\\b|\\.btn-' -- '*.css'` = 0), e por isso
+  // apareciam com o padrão do navegador. Esta asserção impede a volta: classe
+  // `btn` nesta tela é classe sem estilo.
+  it('D30: nenhum botão volta a usar classe btn, que nenhum CSS define', async () => {
+    const view = renderAt(`?pedido=${REQUEST_ID}`);
+    await screen.findByRole('heading', { name: 'Empresa Exemplo' });
+    expect(view.container.querySelectorAll('[class~="btn"], [class*="btn-"]')).toHaveLength(0);
+    expect(view.container.querySelectorAll('.button--compact').length).toBeGreaterThan(0);
+  });
+
   it('página além do total volta para a última página válida (E-084)', async () => {
     mocks.list.mockResolvedValue({ operator: 'op', total: 30, limit: 25, offset: 500, requests: [] });
     renderAt('?pagina=500');
