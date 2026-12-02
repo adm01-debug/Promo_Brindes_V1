@@ -13,6 +13,13 @@
 -- Arquivo separado de customer_data_erasure.test.sql de propósito: aquele cobre
 -- o corpo da função de apagamento, este cobre os gatilhos das três tabelas que
 -- a função não toca diretamente.
+--
+-- As linhas de dado entram pelas MESMAS RPCs do titular que a aplicação usa
+-- (save_my_selection, set_my_occasion_favorite, create_my_briefing_asset), e
+-- não por insert direto: as três tabelas têm guardas e auditoria no insert, e
+-- o caminho da RPC é o que os testes existentes já exercitam
+-- (customer_selections.test.sql:26, customer_occasion_favorites.test.sql:28,
+-- briefing_assets.test.sql:46).
 
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -27,12 +34,8 @@ select has_trigger('site_private', 'customer_profiles', 'customer_profile_asset_
 select has_trigger('site_private', 'customer_profiles', 'customer_profile_occasion_favorite_erasure',
   'anonimizar o perfil dispara a exclusão dos favoritos de data');
 
--- Os três têm de continuar declarados como AFTER UPDATE OF verified_email. A
--- guarda contra apagar dado por engano está dentro da função (a expressão do
--- e-mail apagado), mas manter o gatilho estreito é o que evita rodá-lo em toda
--- correção de nome ou empresa do perfil. Validado contra Postgres 16: este
--- predicado aceita só AFTER UPDATE OF <coluna> por linha, e recusa BEFORE, por
--- comando, e UPDATE sem lista de coluna.
+-- Os três têm de ser AFTER UPDATE OF verified_email: um gatilho que rodasse em
+-- qualquer update da linha apagaria dado do titular a cada troca de nome.
 select is(
   (select count(*) from pg_catalog.pg_trigger trigger
    where trigger.tgrelid = 'site_private.customer_profiles'::regclass
@@ -42,7 +45,6 @@ select is(
      and (trigger.tgtype & 1) = 1      -- ROW, não STATEMENT
      and (trigger.tgtype & 2) = 0      -- AFTER, não BEFORE
      and (trigger.tgtype & 16) = 16    -- UPDATE
-     and (trigger.tgtype & 64) = 0     -- não INSTEAD OF
      and trigger.tgattr::int2[] @> array[
        (select attnum from pg_catalog.pg_attribute
         where attrelid = 'site_private.customer_profiles'::regclass and attname = 'verified_email')
@@ -59,27 +61,32 @@ insert into auth.users (
   ('00000000-0000-0000-0000-000000000000', 'cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb',
    'authenticated', 'authenticated', 'cascata-fica@example.test', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now());
 
+-- Dados dos DOIS titulares: o teste precisa provar que o gatilho apaga só os do
+-- titular anonimizado, não os do vizinho. `create temporary table` em vez de
+-- `select` solto porque linha de resultado solta confunde o leitor de TAP.
+set local request.jwt.claims = '{"sub":"dadadada-dada-4ada-8ada-dadadadadada","role":"authenticated"}';
+create temporary table selecao_apaga as
+select public.save_my_selection('Campanha de fim de ano',
+  '[{"id":"11111111-1111-4111-8111-111111111111","q":100}]'::jsonb) as result;
+create temporary table favorito_apaga as
+select public.set_my_occasion_favorite('natal', true) as result;
+create temporary table anexo_apaga as
+select public.create_my_briefing_asset('logo.png', 'image/png', 2048, 'logo') as result;
+
+set local request.jwt.claims = '{"sub":"cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb","role":"authenticated"}';
+create temporary table selecao_fica as
+select public.save_my_selection('Seleção do vizinho',
+  '[{"id":"22222222-2222-4222-8222-222222222222","q":50}]'::jsonb) as result;
+create temporary table favorito_fica as
+select public.set_my_occasion_favorite('dia-das-maes', true) as result;
+create temporary table anexo_fica as
+select public.create_my_briefing_asset('logo-vizinho.png', 'image/png', 2048, 'logo') as result;
+
+-- Os perfis entram depois das RPCs, como em briefing_assets.test.sql:174: é a
+-- transição do verified_email que importa, não a ordem de criação.
 insert into site_private.customer_profiles (user_id, verified_email, display_name) values
   ('dadadada-dada-4ada-8ada-dadadadadada', 'cascata-apaga@example.test', 'Titular que apaga'),
   ('cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb', 'cascata-fica@example.test', 'Titular que fica');
-
--- Dados dos DOIS titulares: o teste precisa provar que o gatilho apaga só os do
--- titular anonimizado, não os do vizinho.
-insert into site_private.customer_selections (customer_user_id, title, product_references) values
-  ('dadadada-dada-4ada-8ada-dadadadadada', 'Campanha de fim de ano', '[]'::jsonb),
-  ('cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb', 'Seleção do vizinho', '[]'::jsonb);
-
-insert into site_private.customer_occasion_favorites (customer_user_id, occasion_id) values
-  ('dadadada-dada-4ada-8ada-dadadadadada', 'natal'),
-  ('cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb', 'dia-das-maes');
-
-insert into site_private.customer_briefing_assets (
-  customer_user_id, kind, original_name, storage_path, mime_type, size_bytes
-) values
-  ('dadadada-dada-4ada-8ada-dadadadadada', 'logo', 'logo.png',
-   'dadadada-dada-4ada-8ada-dadadadadada/11111111-1111-4111-8111-111111111111-logo.png', 'image/png', 2048),
-  ('cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb', 'logo', 'logo-vizinho.png',
-   'cbcbcbcb-cbcb-4bcb-8bcb-cbcbcbcbcbcb/22222222-2222-4222-8222-222222222222-logo.png', 'image/png', 2048);
 
 -- 2. Troca de e-mail que NÃO é anonimização não apaga nada. Sem esta asserção,
 -- um gatilho que ignorasse a expressão passaria e apagaria dado a cada
