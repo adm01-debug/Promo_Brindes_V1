@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { readCronHeartbeats, type CronHeartbeatStatus } from './_lib/cronHeartbeats.js';
-import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 
 /** Orçamento abaixo do maxDuration de 15 s declarado em vercel.json. */
@@ -50,7 +50,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     const beats = await readCronHeartbeats(controller.signal);
     const unhealthy = beats.filter(isUnhealthy);
     if (!unhealthy.length) {
-      console.info('cron_watchdog_ok', { checked: beats.length });
+      logServerInfo('cron_watchdog_ok', { checked: beats.length });
       response.status(200).json({ ok: true, checked: beats.length, unhealthy: [] });
       return;
     }
@@ -66,7 +66,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     // `console.error` para o log da Vercel e o webhook: este é o único caminho
     // pelo qual um cron silencioso (cron que a plataforma deixou de disparar,
     // ou que passou a falhar antes do próprio `try`) vira alerta.
-    console.error('cron_watchdog_unhealthy', detalhe);
+    logServerError('cron_watchdog_unhealthy', detalhe);
     const alerted = await sendOperationalAlert('cron_watchdog_unhealthy', detalhe);
     if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !alerted) {
       logServerWarning('cron_watchdog_alert_delivery_failed', {});

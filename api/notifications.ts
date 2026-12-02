@@ -1,10 +1,11 @@
 import { timingSafeEqual } from 'node:crypto';
-import { getSiteDatabaseConfig } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
-import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import { requestSiteRpc } from './_lib/siteDatabase.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
+import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
 import { recordCronHeartbeat } from './_lib/cronHeartbeats.js';
 import { OPERATIONAL_ALERT_TIMEOUT_MS, sendOperationalAlert } from './_lib/operationalAlerts.js';
 import type { SiteRpcArgs, SiteRpcName } from './_lib/siteRpcContract.js';
+import { UUID_PATTERN } from './_lib/identifiers.js';
 
 const BATCH_SIZE = 10;
 // Orçamento total da invocação, com folga sobre o maxDuration de 30s
@@ -35,7 +36,6 @@ export const TOTAL_TIME_BUDGET_MS = OVERALL_TIME_BUDGET_MS + QUEUE_HEALTH_TIMEOU
 // pior caso observado entre as duas rodadas (~20 min, um job raro que encadeou 4
 // falhas seguidas) fica abaixo do limiar.
 export const QUEUE_AGE_ALERT_SECONDS = 45 * 60;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 interface NotificationItem {
   name: string;
@@ -221,14 +221,10 @@ function parseBooleanRpc(value: unknown, name: string): boolean {
 }
 
 async function rpc<Name extends SiteRpcName, T = unknown>(name: Name, body: SiteRpcArgs<Name>, signal: AbortSignal): Promise<T> {
-  const config = getSiteDatabaseConfig();
-  const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body), signal,
-  });
-  if (!response.ok) throw new Error(`notification_${name}_failed`);
-  return response.json() as Promise<T>;
+  return requestSiteRpc(name, body, async (response) => {
+    if (!response.ok) throw new Error(`notification_${name}_failed`);
+    return response.json() as Promise<T>;
+  }, { signal });
 }
 
 function html(value: string): string {
@@ -596,11 +592,11 @@ async function reportQueueHealth(): Promise<void> {
     } finally {
       clearTimeout(timeout);
     }
-    console.info('site_notifications_queue_health', { channels });
+    logServerInfo('site_notifications_queue_health', { channels });
     for (const health of channels) {
       const stale = health.oldestEligibleAgeSeconds !== null && health.oldestEligibleAgeSeconds > QUEUE_AGE_ALERT_SECONDS;
       if (stale || health.exhaustedCount > 0 || Number(health.uncertainCount || 0) > 0) {
-        console.error('site_notifications_queue_alert', { ...health, ageAlertThresholdSeconds: QUEUE_AGE_ALERT_SECONDS });
+        logServerError('site_notifications_queue_alert', { ...health, ageAlertThresholdSeconds: QUEUE_AGE_ALERT_SECONDS });
         const alerted = await sendOperationalAlert('notification_queue_alert', {
           channel: health.channel,
           oldestEligibleAgeSeconds: health.oldestEligibleAgeSeconds,
@@ -669,7 +665,7 @@ export async function deliverQuoteConfirmationsNow(requestId: string, whatsappRe
     if (outcome.value.channel === 'email') result.email = outcome.value.status;
     else result.whatsapp = outcome.value.status;
   }
-  console.info('site_quote_confirmations_completed', { requestId, correlationId: correlationId || null, email: result.email, whatsapp: result.whatsapp });
+  logServerInfo('site_quote_confirmations_completed', { requestId, correlationId: correlationId || null, email: result.email, whatsapp: result.whatsapp });
   return result;
 }
 
@@ -737,7 +733,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
           if (outcome === 'delivered') delivered += 1;
           else if (outcome === 'failed') failed += 1;
           else inconclusive += 1;
-          console.info('site_notification_delivery_processed', { requestId: job.requestId, channel: job.channel, attempt: job.attempt, outcome });
+          logServerInfo('site_notification_delivery_processed', { requestId: job.requestId, channel: job.channel, attempt: job.attempt, outcome });
         } finally {
           clearTimeout(jobTimeout);
         }
@@ -745,7 +741,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       // Lote não cheio: a fila elegível provavelmente esgotou por agora.
       if (jobs.length < batchSize) break;
     }
-    console.info('site_notifications_completed', { claimed, delivered, failed, inconclusive, channels });
+    logServerInfo('site_notifications_completed', { claimed, delivered, failed, inconclusive, channels });
     await recordCronHeartbeat('notifications', true, failed ? `failed:${failed}` : undefined);
     await reportQueueHealth();
     response.status(200).json({ ok: true, claimed, delivered, failed, inconclusive });

@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { getSiteDatabaseConfig } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
-import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
+import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
 import {
   commercialAlertsEnabled,
   deliverCommercialAlertJob,
@@ -83,7 +83,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   // chance de entrega, levando a fila a exhausted sem nenhuma tentativa real. O cron roda a
   // cada 5 min (vercel.json), entao a perda era continua.
   if (!commercialAlertsEnabled('cron')) {
-    console.info('commercial_alerts_cron_skipped', { reason: 'not_configured' });
+    logServerInfo('commercial_alerts_cron_skipped', { reason: 'not_configured' });
     // F-87: o cron rodou, so nao havia destino. Sem este heartbeat o vigia
     // confundiria "sem provedor" com "agendador parado" e alertaria sem motivo.
     await recordCronHeartbeat('commercial-alerts', true, 'skipped:not_configured');
@@ -131,7 +131,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     // Jobs que a guarda de tempo não chegou a tentar voltam como 'pending' na
     // resposta — a próxima rodada os recupera.
     const pendingTotal = pending + untouched;
-    console.info('commercial_alerts_cron_completed', {
+    logServerInfo('commercial_alerts_cron_completed', {
       claimed: claimedJobs.length,
       delivered,
       failed,
