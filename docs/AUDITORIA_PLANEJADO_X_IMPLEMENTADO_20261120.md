@@ -5,7 +5,7 @@ Levantamento exaustivo de tudo o que foi **planejado** para o site Promo Brindes
 | Campo | Valor |
 | --- | --- |
 | Base auditada | `main` = `40f6420` (19/11/2026, "infra(ci): verify-db tolera espera dos gates…" #210) |
-| PRs abertas consideradas | #211 (caminho "ainda não sei o que escolher" — PF-38), #212 (limpar contexto da campanha — PF-39), #213 (contexto editável no orçamento — PF-41). Nenhuma conta como implementada. |
+| PRs abertas consideradas | #211 (caminho "ainda não sei o que escolher" — PF-38), #212 (limpar contexto da campanha — PF-39), #213 (contexto editável no orçamento — PF-41). Nenhuma conta como implementada. **Correção de 01/12/2026 (CRIT-4-1):** as três foram mergeadas no mesmo dia 20/11 (#211 às 11:21Z, #212 às 13:55Z, #213 às 16:34Z); o estado atual de PF-38/39/41 está no placar do §1. |
 | Ponto de partida | `docs/AUDITORIA_FUNCIONALIDADES_PENDENTES_20261011.md` (128 itens PF, base `3f82233`) e `docs/AUDITORIA_PENDENCIAS_ENG_VERIFICACAO_20261117.md` (58 itens ENG). Entre 11/10 e 19/11 entraram 111 commits (PRs #88–#210); cada item foi **reverificado no código de hoje**, não assumido. |
 | Escopo lido | `docs/` (planos, revisões, execuções, runbooks, contratos, matrizes), `AUDITORIA.md`, `PLANO_100.md`, `UX_AUDIT_REPORT.md`, `PENDENCIAS.md`, `analise-prs/`; `src/`, `api/`, `shared/`, `site-supabase/` (69 migrations, 29 pgTAP), `scripts/`, `tests/`, `e2e/`, `.github/` (15 workflows), `vercel.json`, `.env.example`, `package.json` |
 | Método | 8 lotes de verificação em paralelo (um por bloco de itens), cada afirmação com `arquivo:linha` no HEAD ou busca negativa reproduzível (`grep … = 0`). Estado remoto lido pela API do GitHub e pelo snapshot do banco publicado na branch `contexto` (19/11 15:08). A Vercel recusou o token disponível: variáveis de produção **não verificadas**. |
@@ -144,7 +144,7 @@ Tabela consolidada (uma linha por item). Evidência completa, comandos reproduz�
 | PF-35 | Saneamento de anexos; PDF | PARCIAL | Reencode/EXIF/dimensões; PDF em quarentena | `fileSignatures.ts:3-8`; `briefing-assets.ts:69,80-81` | não | ENG |
 | PF-36 | Criptografia de PII, E.164, rate limit de borda | BLOQUEADO | Decisão | só `DATABASE_FUNCTION_CONTRACTS.md` | não | DONO |
 | PF-37 | Resumo "O que entendemos" editável | COMPLETA | Resumo abre com N escolhas, "Cancelar edição" restaura o snapshot e o foco volta ao título; restante coberto pela #94 | `CampaignFinder.tsx` | sim (#94 em 27/10, #226, #159, #103) | ENG + DONO |
-| PF-38 | "Ainda não sei o que escolher" | NÃO INICIADO | CTA desabilitado sem resposta (PR #211 aberta) | `CampaignFinder.tsx:109,199` | não | ENG + mockup |
+| PF-38 | "Ainda não sei o que escolher" | NÃO INICIADO em 20/11 → **código entregue** pela #211 (mergeada 20/11, corrigido em 01/12) | Botão "Ainda não sei o que escolher" leva a `/catalogo` e registra `campaign_finder_skipped`; falta só a aprovação visual registrada | `CampaignFinder.tsx:168,264`; `analytics.ts:7,61`; `CampaignFinder.test.tsx:244,254,267` | sim: #211 | DONO (aprovação visual) |
 | PF-39 | Troca de campanha consciente | NÃO INICIADO | `setCampaign` sobrescreve; "Limpar tudo" não limpa contexto (PR #212 aberta) | `useCatalogPageState.ts:134-139,236` | não | ENG + mockup |
 | PF-40 | Separar intenção de filtros; explicar seleção/ordenação | PARCIAL | Mostrar qual resposta virou filtro; descrever "Curadoria Promo" | `CatalogPage.tsx:44,62-67`; `useCatalogPageState.ts:80-102,115` | não | DONO + ENG |
 | PF-41 | Contexto editável no orçamento; ordem da conversa | NÃO INICIADO | Formulário começa por dados pessoais (PR #213 aberta) | `QuotePage.tsx:469-488` | não | ENG + mockup |
@@ -409,7 +409,7 @@ Encontrados na releitura etapa a etapa dos planos (anexos 06 e 07), dos runbooks
 | D12 | Pesquisa com compradores; acessibilidade manual | PF-104, 105 | — |
 | D13 (novo) | `allowed_actions` | PF-67 | **Resolvido em 20/11 10:36 UTC**: o valor `selected` fazia o Quality gate falhar na inicialização em todas as PRs (#211–#214, 12 `startup_failure` entre 00:05 e 10:32), bloqueando `validate`/`cross-browser`; restaurado para `all` + `sha_pinning_required: true`, como AGENTS.md exige. Resta ao dono decidir se quer um guard contra regressão |
 | D14 (novo) | Aplicar o reparo retroativo `20261117030100` (destrutivo) | PF-31 | Snapshot indica aplicado; confirmar no projeto |
-| D15 (novo) | Mockups [AV] para 8 etapas Carnegie ainda sem proposta visual | NOVO-CA-10..17, PF-37/38/39/41/48/60/116/118/119/121 | PRs #211–#213 avançam sem mockup aprovado versionado |
+| D15 (novo) | Mockups [AV] para 8 etapas Carnegie ainda sem proposta visual | NOVO-CA-10..17, PF-37/38/39/41/48/60/116/118/119/121 | PRs #211–#213 mergeadas em 20/11 sem mockup aprovado versionado (corrigido em 01/12) |
 
 ---
 
@@ -474,7 +474,7 @@ Os dois agentes (resultado inicial e contraprova cética) confirmaram esses trê
 
 | ID | Pendência | Por que não fecha agora |
 | --- | --- | --- |
-| PF-38, PF-39, PF-41 | PRs #211, #212, #213 abertas | Aguardam decisão visual do DONO (mockup), não código |
+| PF-38, PF-39, PF-41 | PRs #211, #212, #213 — **mergeadas em 20/11** (corrigido em 01/12; a linha dizia "abertas") | O código está na `main`; falta só o DONO registrar a aprovação visual em `docs/aprovacoes-visuais/REGISTRO.md`, que não cita nenhuma das três |
 | PF-68 | `environment:` nos jobs | Toca `.github/workflows/` — regra 8 |
 | PF-93 | Ensaio do rollback automático | Toca `release.yml` — regra 8 |
 | PF-95 | Pipeline sem duplicação | Toca `quality.yml` — regra 8 |

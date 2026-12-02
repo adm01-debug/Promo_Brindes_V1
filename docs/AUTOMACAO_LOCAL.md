@@ -23,32 +23,51 @@ O comando estático para CI é `node scripts/automation.mjs doctor --static`. El
 | Gatilho                                                  | Cadeia real de execução                                                                                                                                                          | Ativação                                                                                                                                                                                                              |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | PR para main / push em main / dispatch                   | `.github/workflows/automation-local.yml` → `doctor --static` → `test` → suites exatas do perfil                                                                                  | Workflow versionado; atividade remota depende de publicação/merge e run observado.                                                                                                                                    |
-| pre-commit com tooling staged                            | Ponte privada → hook original → `automation.mjs hook pre-commit` → suites registradas                                                                                            | `automation:install-hooks` instala por clone; não é instalado pelo prepare.                                                                                                                                           |
+| pre-commit com tooling staged                            | Ponte privada → hook original → `automation.mjs hook pre-commit` → suites registradas                                                                                            | `automation:install-hooks` instala por clone; não há script `prepare` que o instale.                                                                                                                                           |
 | pre-push                                                 | Ponte privada → hook original → doctor local → suites registradas                                                                                                                | A mesma instalação local; erro bloqueia a operação.                                                                                                                                                                   |
 | Fontes staged / post-commit / post-merge / post-checkout | Ponte privada → hook original → adaptador de grafo marca estado sujo                                                                                                             | Não reconstrói grafo durante commit nem altera staging.                                                                                                                                                               |
 | Noturno local, previsto 04:30                            | `repo-maintenance.service` → `repo-automation-nightly` → `repo-automation nightly` → `central.mjs` → suites do snapshot → nightly do snapshot → graph ensure + motor bridge heal | Configuração do timer fica fora do repositório, sob responsabilidade do runtime local. A cadeia instalada usa o snapshot aprovado antes do merge; presença dos arquivos versionados não comprova serviço/timer ativo. |
 
-A ponte privada fica em `.tools/repo-automation/`; não substitui os arquivos Husky. Preserva erros, argumentos e stdin dos hooks originais, incluindo commit-msg. `prepare`, hooks e guards existentes foram preservados. Para reverter, use `automation:uninstall-hooks`. `nightly.command` declara o comando real do core. O timer instalado usa o snapshot aprovado por projeto antes do merge; o alias `automation:nightly` chama o core versionado manualmente após integração. Não há callback shell redundante no repositório nem `nightly.file` fictício. A existência do perfil não comprova agendamento ativo. O runtime deve conferir `systemctl --user status` e a cadeia do callback instalado antes de declarar o timer ativo.
+A ponte privada fica em `.tools/repo-automation/`. Este repositório não usa Husky nem script `prepare` (não há `.husky/` versionado nem `prepare` no `package.json`); se um clone tiver hooks próprios, a ponte encadeia o original em vez de substituí-lo. Preserva erros, argumentos e stdin dos hooks originais, incluindo commit-msg. Para reverter, use `automation:uninstall-hooks`. `nightly.command` declara o comando real do core. O timer instalado usa o snapshot aprovado por projeto antes do merge; o alias `automation:nightly` chama o core versionado manualmente após integração. Não há callback shell redundante no repositório nem `nightly.file` fictício. A existência do perfil não comprova agendamento ativo. O runtime deve conferir `systemctl --user status` e a cadeia do callback instalado antes de declarar o timer ativo.
 
 ## Suites efetivamente executadas
+
+Fonte: `testSuites` em `scripts/automation.config.json`.
 
 - `scripts/automation.unit.mjs`
 - `scripts/maintenance/maintenance.unit.mjs`
 - `scripts/graphify-local.unit.mjs`
+- `tests/validate-visual-approvals.node.mjs` (guarda do registro de aprovação visual)
+- `tests/validate-commercial-claims.node.mjs` (guarda do inventário de afirmações)
+- `tests/validate-persuasion-limits.node.mjs` (guarda dos limites de persuasão)
 
-As suites usam fixtures descartáveis e não executam os scripts operacionais do inventário. O motor mantém isolamento de rede, validações obrigatórias, escopo e quotas; um gate herdado vermelho bloqueia o patch. Nenhuma referência, tipo gerado, configuração de produção ou regra de negócio é alterada para forçar verde. O grafo usa o perfil específico `graphify.local.json`; seu estado local fica em `.tools/graphify/local-state/`.
+As três primeiras usam fixtures descartáveis e não executam os scripts operacionais do inventário. O motor mantém isolamento de rede, validações obrigatórias, escopo e quotas; um gate herdado vermelho bloqueia o patch. Nenhuma referência, tipo gerado, configuração de produção ou regra de negócio é alterada para forçar verde. O grafo usa o perfil específico `graphify.local.json`; seu estado local fica em `.tools/graphify/local-state/`.
 
 ## Registro exato dos demais scripts
+
+Registros do próprio pipeline (`kind` diferente de `legacy`), executados pelo dispatcher:
+
+| Arquivo exato                         | Registro | Invocação                                       |
+| ------------------------------------- | -------- | ----------------------------------------------- |
+| `scripts/automation.mjs`              | `core`   | `node scripts/automation.mjs doctor`            |
+| `scripts/maintenance/run.sh`          | `motor`  | `node scripts/automation.mjs heal --ref origin/main` |
+| `scripts/maintenance/run.mjs`         | `motor`  | idem                                            |
+| `scripts/maintenance/lib.mjs`         | `motor`  | idem                                            |
+| `scripts/maintenance/typecheck.mjs`   | `motor`  | idem                                            |
+| `scripts/graphify-local.mjs`          | `graph`  | `node scripts/automation.mjs graph status`      |
+
+`tests/scripts/docs-inventarios.test.ts` reprova arquivo registrado no perfil (ou suíte de `testSuites`) que falte neste documento.
 
 Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores; não são incluídos automaticamente no novo pipeline. Para arquivos TypeScript de apoio sem runner comprovado, o comando listado só valida o inventário; os chamadores originais continuam sendo a referência de execução. Referência literal indica onde o arquivo é citado, sem garantir que esse caminho rode nem autorização para executar operações contra serviços. Sem referência, o arquivo é mantido manual porque função, parâmetros e ambiente precisam de revisão antes de ativar qualquer gatilho. Scripts novos não cobertos por registro fazem `doctor --static` falhar; não existe registro genérico `scripts/**` para ocultá-los.
 
 | Arquivo exato                                 | Invocação manual de inventário                       | Chamadores literais / justificativa                                                  |
 | --------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `scripts/_lib/supabaseDbQuery.mjs`            | `node scripts/_lib/supabaseDbQuery.mjs`              | Sem chamador literal; manter manual e revisar parâmetros/ambiente antes de executar. |
+| `scripts/_lib/supabaseDbQuery.mjs`            | `node scripts/_lib/supabaseDbQuery.mjs`              | Helper importado por `scripts/generate-database-dictionary.mjs:4` e `scripts/generate-database-schema-doc.mjs:4`; teste em `tests/supabase-db-query.node.mjs` (`npm run test:supabase-db-query`). |
 | `scripts/ai-context/cenarios.mjs`             | `node scripts/ai-context/cenarios.mjs`               | .github/workflows/contexto.yml                                                       |
 | `scripts/ai-context/gerar.mjs`                | `node scripts/ai-context/gerar.mjs`                  | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/ai-context/gerar.unit.mjs`           | `node --test scripts/ai-context/gerar.unit.mjs`      | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/check-catalog-public-contract.mjs`   | `node scripts/check-catalog-public-contract.mjs`     | package.json:scripts, .github/workflows/catalog-contract.yml                         |
+| `scripts/check-orphan-refs.mjs`               | `node scripts/check-orphan-refs.mjs`                 | package.json:scripts (`npm run refs:orfaos`)                                         |
 | `scripts/check-performance-budget.mjs`        | `node scripts/check-performance-budget.mjs`          | package.json:scripts                                                                 |
 | `scripts/ci-health-metrics.mjs`               | `node scripts/ci-health-metrics.mjs`                 | .github/workflows/ci-health.yml                                                      |
 | `scripts/generate-database-dictionary.mjs`    | `node scripts/generate-database-dictionary.mjs`      | package.json:scripts                                                                 |
@@ -64,16 +83,23 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/regras_negocio/indice.py`            | `python3 scripts/regras_negocio/indice.py`           | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/regras_negocio/publish.sh`           | `sh scripts/regras_negocio/publish.sh`               | .github/workflows/contexto.yml                                                       |
 | `scripts/regras_negocio/test_generate.py`     | `python3 scripts/regras_negocio/test_generate.py`    | package.json:scripts, .github/workflows/contexto.yml                                 |
+| `scripts/regras_negocio/test_indice.py`       | `python3 scripts/regras_negocio/test_indice.py`      | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
+| `scripts/regras_negocio/test_publish.py`      | `python3 scripts/regras_negocio/test_publish.py`     | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
 | `scripts/smoke-deployment.mjs`                | `node scripts/smoke-deployment.mjs`                  | package.json:scripts                                                                 |
+| `scripts/run-node-tests.mjs`                  | `node scripts/run-node-tests.mjs`                    | package.json:scripts (`npm run test:node`)                                           |
 | `scripts/soak-test-notification-queue.mjs`    | `node scripts/soak-test-notification-queue.mjs`      | package.json:scripts                                                                 |
 | `scripts/stage-app-shell.mjs`                 | `node scripts/stage-app-shell.mjs`                   | package.json:scripts                                                                 |
 | `scripts/supabase_snapshot/snapshot.py`       | `python3 scripts/supabase_snapshot/snapshot.py`      | .github/workflows/contexto.yml                                                       |
 | `scripts/supabase_snapshot/test_snapshot.py`  | `python3 scripts/supabase_snapshot/test_snapshot.py` | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/validate-agent-instructions.mjs`     | `node scripts/validate-agent-instructions.mjs`       | package.json:scripts                                                                 |
 | `scripts/validate-closure-ledger.mjs`         | `node scripts/validate-closure-ledger.mjs`           | package.json:scripts                                                                 |
+| `scripts/validate-commercial-claims.mjs`      | `node scripts/validate-commercial-claims.mjs`        | package.json:scripts (`npm run claims:check`)                                        |
+| `scripts/validate-env-example.mjs`            | `node scripts/validate-env-example.mjs`              | package.json:scripts (`npm run env:example:check`)                                   |
 | `scripts/validate-error-catalog.mjs`          | `node scripts/validate-error-catalog.mjs`            | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-migration-names.mjs`        | `node scripts/validate-migration-names.mjs`          | package.json:scripts, .github/workflows/database.yml                                 |
+| `scripts/validate-persuasion-limits.mjs`      | `node scripts/validate-persuasion-limits.mjs`        | package.json:scripts (`npm run persuasion:check`)                                    |
 | `scripts/validate-site-supabase-target.mjs`   | `node scripts/validate-site-supabase-target.mjs`     | package.json:scripts                                                                 |
+| `scripts/validate-visual-approvals.mjs`       | `node scripts/validate-visual-approvals.mjs`         | package.json:scripts (`npm run approvals:visual:check`)                              |
 | `scripts/verify-vercel-artifact.mjs`          | `node scripts/verify-vercel-artifact.mjs`            | .github/workflows/release.yml                                                        |
 
 ## Hooks e workflows anteriores
