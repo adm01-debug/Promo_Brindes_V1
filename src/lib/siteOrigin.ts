@@ -1,4 +1,6 @@
-/** Origem pública do site no cliente; mesma regra de src/components/Seo.tsx. */
+import { FALLBACK_SITE_ORIGIN } from '../../shared/siteOrigin';
+
+/** Origem pública do site no cliente; usada também por src/components/Seo.tsx. */
 export function publicSiteOrigin(): string {
-  return import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || 'https://promo-brindes-v1.vercel.app';
+  return import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || FALLBACK_SITE_ORIGIN;
 }
