@@ -97,7 +97,8 @@ describe('E-114: categorias consultadas uma vez por sessão', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ message: 'sem acesso' }), { status: 401 }))
       .mockResolvedValueOnce(jsonResponse(categoryRows));
     vi.stubGlobal('fetch', fetchMock);
-    await expect(fetchAllCategories()).rejects.toThrow('sem acesso');
+    // E-185: a mensagem do banco fica só na causa; a tela recebe o texto neutro.
+    await expect(fetchAllCategories()).rejects.toThrow('Não foi possível carregar o catálogo (401).');
     await expect(fetchAllCategories()).resolves.toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
