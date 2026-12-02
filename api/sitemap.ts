@@ -1,3 +1,4 @@
+import { ideaLandingIds } from '../shared/ideaLandingPages.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { configuredSiteOrigin } from './_lib/publicProductPage.js';
@@ -31,10 +32,8 @@ const STATIC_PAGES = [
   { path: '/sobre', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/contato', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/privacidade', changeFrequency: 'yearly', priority: '0.2' },
-  { path: '/ideias/onboarding', changeFrequency: 'monthly', priority: '0.7' },
-  { path: '/ideias/eventos', changeFrequency: 'monthly', priority: '0.7' },
-  { path: '/ideias/clientes-vip', changeFrequency: 'monthly', priority: '0.7' },
-  { path: '/ideias/sustentaveis', changeFrequency: 'monthly', priority: '0.7' },
+  // E-136: derivado de shared/ideaLandingPages.ts; uma landing nova entra aqui sem edição manual.
+  ...ideaLandingIds.map((id) => ({ path: `/ideias/${id}`, changeFrequency: 'monthly', priority: '0.7' }) as const),
 ] as const;
 
 class CatalogHttpError extends Error {

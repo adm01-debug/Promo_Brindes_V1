@@ -14,6 +14,9 @@ import type { CatalogProduct, ProductColor } from '../types';
 import { QuoteCartContext, type QuoteCartValue } from './quoteCart';
 import { cartReducer, loadInitialQuoteCartState, type CartState } from './quoteCartReducer';
 
+/** Piso de exibição dos avisos dispensáveis (N-039). */
+export const NOTICE_MIN_DURATION_MS = 10_000;
+
 const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
 
 export function QuoteCartProvider({ children }: { children: ReactNode }) {
@@ -25,24 +28,41 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   // conversão irreversível e o "Desfazer" deixava de restaurar o kit original.
   const [lastRemoved, setLastRemoved] = useState<CartState | null>(null);
   const [selectionLimitReached, setSelectionLimitReached] = useState(false);
+  // N-039 (WCAG 2.2.1): avisos com ação ficam pelo menos 10 s e não expiram
+  // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
+  const [noticesPaused, setNoticesPaused] = useState(false);
 
+  // Aviso que sai da tela (desfeito, fechado) desmonta sem onMouseLeave/onBlur: a pausa
+  // dele não pode prender os demais avisos, mesmo que outro (ex.: limite) siga ativo.
   useEffect(() => {
-    if (!lastCleared) return;
-    const timeout = window.setTimeout(() => setLastCleared(null), 8_000);
-    return () => window.clearTimeout(timeout);
+    if (!lastCleared) setNoticesPaused(false);
   }, [lastCleared]);
 
   useEffect(() => {
-    if (!lastRemoved) return;
-    const timeout = window.setTimeout(() => setLastRemoved(null), 8_000);
-    return () => window.clearTimeout(timeout);
+    if (!lastRemoved) setNoticesPaused(false);
   }, [lastRemoved]);
 
   useEffect(() => {
-    if (!selectionLimitReached) return;
-    const timeout = window.setTimeout(() => setSelectionLimitReached(false), 8_000);
-    return () => window.clearTimeout(timeout);
+    if (!selectionLimitReached) setNoticesPaused(false);
   }, [selectionLimitReached]);
+
+  useEffect(() => {
+    if (!lastCleared || noticesPaused) return;
+    const timeout = window.setTimeout(() => setLastCleared(null), NOTICE_MIN_DURATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [lastCleared, noticesPaused]);
+
+  useEffect(() => {
+    if (!lastRemoved || noticesPaused) return;
+    const timeout = window.setTimeout(() => setLastRemoved(null), NOTICE_MIN_DURATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [lastRemoved, noticesPaused]);
+
+  useEffect(() => {
+    if (!selectionLimitReached || noticesPaused) return;
+    const timeout = window.setTimeout(() => setSelectionLimitReached(false), NOTICE_MIN_DURATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [selectionLimitReached, noticesPaused]);
 
   useEffect(() => {
     try {
@@ -166,6 +186,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
         setLastRemoved(null);
       },
       dismissLastRemoval: () => setLastRemoved(null),
+      setNoticesPaused,
     }),
     [addProduct, drawerOpen, lastCleared, lastRemoved, selectionLimitReached, state],
   );

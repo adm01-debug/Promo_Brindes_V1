@@ -24,6 +24,8 @@ import {
   type OccasionKind,
 } from '../lib/commemorativeDates';
 import { occasionSocialImage } from '../../shared/socialImages.js';
+import { lockBodyScroll } from '../lib/scrollLock';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 
 type CalendarView = 'list' | 'calendar';
@@ -190,8 +192,7 @@ export default function CommemorativeDatesPage() {
 
   useEffect(() => {
     if (!selected) return;
-    const priorOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockBodyScroll();
     closeRef.current?.focus();
     function handleKeyboard(event: KeyboardEvent) {
       if (event.key === 'Escape') closeDetail();
@@ -206,7 +207,7 @@ export default function CommemorativeDatesPage() {
     }
     window.addEventListener('keydown', handleKeyboard);
     return () => {
-      document.body.style.overflow = priorOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', handleKeyboard);
       returnFocusRef.current?.focus();
     };
@@ -286,7 +287,7 @@ export default function CommemorativeDatesPage() {
   const jsonLd = useMemo(() => ({
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Agenda de conexões — datas comemorativas',
     description: 'Calendário editorial de datas comemorativas para campanhas de brindes corporativos.',
-    mainEntity: { '@type': 'ItemList', itemListElement: allOccasions.map((occasion, index) => ({ '@type': 'ListItem', position: index + 1, name: occasion.name, url: `https://promo-brindes-v1.vercel.app/datas-comemorativas?ano=${year}&data=${occasion.id}` })) },
+    mainEntity: { '@type': 'ItemList', itemListElement: allOccasions.map((occasion, index) => ({ '@type': 'ListItem', position: index + 1, name: occasion.name, url: `${publicSiteOrigin()}/datas-comemorativas?ano=${year}&data=${occasion.id}` })) },
   }), [allOccasions, year]);
 
   return (

@@ -1,9 +1,10 @@
 import { normalizeLeadPayload, RequestValidationError, type LeadKind } from './contracts.js';
 import { reconcileQuoteItems } from './catalogValidation.js';
 import { enforceLeadPreflightRateLimit, persistLead, SiteDatabaseError } from './siteDatabase.js';
+import type { ApiRequest, ApiResponse } from './apiTypes.js';
 import { deliverQuoteConfirmationsNow, emailChannelConfigured, whatsappChannelConfigured } from '../notifications.js';
 import { COMMERCIAL_ALERT_TIMEOUT_MS, deliverCommercialTeamAlertNow } from './commercialTeamAlerts.js';
-import { createCorrelationId, errorClass, logServerError } from './observability.js';
+import { createCorrelationId, errorClass, logServerError, logServerInfo } from './observability.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
 import { ApiError, sendApiError } from './apiError.js';
 import { resolveContractVersion, type ContractVersion } from './contractVersion.js';
@@ -13,18 +14,8 @@ export const LEAD_TOTAL_TIME_BUDGET_MS = 24_000;
 /** A confirmação imediata usa até 7 s; esta folga protege a resposta HTTP. */
 export const MIN_CONFIRMATION_WINDOW_MS = 8_000;
 
-export interface ApiRequest {
-  method?: string;
-  headers: Record<string, string | string[] | undefined>;
-  body?: unknown;
-  socket?: { remoteAddress?: string };
-}
-
-export interface ApiResponse {
-  setHeader(name: string, value: string): void;
-  status(code: number): ApiResponse;
-  json(body: unknown): void;
-}
+// Reexportados para quem ainda importa daqui; a definição mora em apiTypes.ts (E-162).
+export type { ApiRequest, ApiResponse } from './apiTypes.js';
 
 function header(request: ApiRequest, name: string): string {
   const value = request.headers[name] ?? request.headers[name.toLowerCase()];
@@ -106,7 +97,7 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
   let version: ContractVersion = 'v1';
   try {
     version = resolveContractVersion(request.headers);
-    if (version === 'v1') console.info('site_contract_version_used', { version, kind });
+    if (version === 'v1') logServerInfo('site_contract_version_used', { version, kind });
     const contentType = header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase();
     if (contentType !== 'application/json') {
       throw new RequestValidationError('Envie o conteúdo como application/json.', 415, 'unsupported_media_type');
@@ -136,7 +127,7 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
       ? await reconcileQuoteItems(normalizedPayload, deadlineController.signal)
       : normalizedPayload;
     const result = await persistLead(kind, payload, metadata, deadlineController.signal);
-    console.info('site_lead_request_persisted', { kind, requestId: result.requestId, duplicate: result.duplicate, correlationId });
+    logServerInfo('site_lead_request_persisted', { kind, requestId: result.requestId, duplicate: result.duplicate, correlationId });
     const confirmations = payload.source === 'site-promo-brindes'
       ? result.duplicate || Date.now() > deadline - MIN_CONFIRMATION_WINDOW_MS
         // O atalho nao chama deliverQuoteConfirmationsNow, entao repete aqui a

@@ -12,7 +12,10 @@ import { replaceBrokenProductImage } from '../lib/images';
 const PAGE_SIZE = 12;
 
 function dateLabel(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(value));
+  // E-080: data inválida vinda do banco mostra "—" em vez de derrubar a página (RangeError).
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(date);
 }
 
 function AccountContent() {
@@ -246,7 +249,7 @@ function CustomerDataSection() {
             {confirmingDelete
               ? <form onSubmit={(event) => { event.preventDefault(); confirmDelete(); }}>
                   <div className="form-field"><label htmlFor="customer-data-delete-email">Digite <strong>{auth.user?.email}</strong> para confirmar</label><input id="customer-data-delete-email" value={deleteEmail} onChange={(event) => setDeleteEmail(event.target.value)} autoComplete="off" disabled={busy} /></div>
-                  <div className="customer-data-actions"><button className="button button--dark" type="submit" disabled={busy || deleteEmail.trim() !== (auth.user?.email || '')}>Confirmar exclusão</button><button className="button" type="button" disabled={busy} onClick={() => { setConfirmingDelete(false); setDeleteEmail(''); }}>Cancelar</button></div>
+                  <div className="customer-data-actions"><button className="button button--dark" type="submit" disabled={busy || deleteEmail.trim().toLowerCase() !== (auth.user?.email || '').toLowerCase()}>Confirmar exclusão</button><button className="button" type="button" disabled={busy} onClick={() => { setConfirmingDelete(false); setDeleteEmail(''); }}>Cancelar</button></div>
                 </form>
               : <button className="button button--dark" type="button" disabled={busy} onClick={() => setConfirmingDelete(true)}>Excluir minha conta</button>}
           </article>

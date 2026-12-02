@@ -232,15 +232,28 @@ export function isPersistentSharedSelectionToken(value: string | null): value is
   return Boolean(value && UUID_PATTERN.test(value));
 }
 
+/** E-070: sem prazo, uma rede presa deixava "Preparando link…" na tela para sempre. */
+export const SHARED_SELECTION_TIMEOUT_MS = 15_000;
+
 async function selectionApi<T>(body: Record<string, unknown>): Promise<T> {
-  const response = await fetch('/api/shared-selections', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const payload = await response.json().catch(() => ({})) as T & { message?: string };
-  if (!response.ok) throw new Error(payload.message || 'Não conseguimos preparar este link agora.');
-  return payload;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), SHARED_SELECTION_TIMEOUT_MS);
+  try {
+    const response = await fetch('/api/shared-selections', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    const payload = await response.json().catch(() => ({})) as T & { message?: string };
+    if (!response.ok) throw new Error(payload.message || 'Não conseguimos preparar este link agora.');
+    return payload;
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error('O link demorou além do esperado. Tente novamente.', { cause: error });
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 export async function createPersistentSharedSelection(items: QuoteItem[]): Promise<PersistentSharedSelection> {

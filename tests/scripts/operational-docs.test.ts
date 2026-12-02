@@ -89,8 +89,11 @@ describe('runbooks coerentes com o código', () => {
     const rotacao = read('docs/RUNBOOK_ROTACAO_SEGREDOS.md').replace(/\s+/g, ' ');
     // Recusa do destino (401/403, URL inválida) vira job failed/pending e o cron ainda
     // registra commercial_alerts_cron_completed; cron_failed só sai do catch de claim/RPC.
-    expect(read('api/_lib/commercialTeamAlerts.ts')).toContain("console.info('commercial_alert_completed'");
-    expect(read('api/commercial-alerts.ts')).toMatch(/console\.info\('commercial_alerts_cron_completed', \{[^}]*delivered,/);
+    // A #311 centralizou o log em api/_lib/observability.ts; logServerInfo é console.info(event, details),
+    // então o runbook continua procurando o mesmo evento nos logs da Vercel.
+    expect(read('api/_lib/observability.ts')).toMatch(/export function logServerInfo[\s\S]{0,120}console\.info\(event, details\)/);
+    expect(read('api/_lib/commercialTeamAlerts.ts')).toContain("logServerInfo('commercial_alert_completed'");
+    expect(read('api/commercial-alerts.ts')).toMatch(/logServerInfo\('commercial_alerts_cron_completed', \{[^}]*delivered,/);
     const item = rotacao.slice(
       rotacao.indexOf('**`COMMERCIAL_TEAM_WEBHOOK_URL` / `COMMERCIAL_TEAM_WEBHOOK_TOKEN`**'),
       rotacao.indexOf('**`SITE_SUPABASE_DB_URL`**'),

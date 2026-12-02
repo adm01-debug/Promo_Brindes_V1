@@ -28,13 +28,15 @@ import { defaultQuoteQuantity } from '../lib/catalog';
 import { rankRelatedProducts } from '../lib/catalogRanking';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
+import { useNearViewport } from '../lib/useNearViewport';
 import type { CatalogProduct, ProductColor } from '../types';
 import { productSeo } from '../lib/productSeo';
 
-function RelatedProducts({ product }: { product: CatalogProduct }) {
-  const related = useCatalog({ pageSize: 24, categoryId: product.mainCategoryId || undefined, sort: 'curated' });
+// E-117: 12 candidatos bastam para ranquear 4; a consulta só sai quando a seção chega perto da tela.
+function RelatedProducts({ product, enabled }: { product: CatalogProduct; enabled: boolean }) {
+  const related = useCatalog({ pageSize: 12, categoryId: product.mainCategoryId || undefined, sort: 'curated' }, 0, enabled);
   const products = rankRelatedProducts(related.data.products, product).slice(0, 4);
-  if (related.loading) return <ProductGridSkeleton count={4} />;
+  if (!enabled || related.loading || related.stale) return <ProductGridSkeleton count={4} />;
   if (related.error || products.length === 0) return null;
   return <div className="product-grid">{products.map((item) => <ProductCard key={item.id} product={item} />)}</div>;
 }
@@ -60,6 +62,7 @@ export default function ProductPage() {
   const [requestedQuantity, setRequestedQuantity] = useState<number | null>(null);
   const [shareStatus, setShareStatus] = useState('');
   const trackedProductRef = useRef('');
+  const [relatedRef, relatedNearViewport] = useNearViewport<HTMLElement>();
 
   useLayoutEffect(() => {
     setSelectedColor(undefined);
@@ -228,9 +231,9 @@ export default function ProductPage() {
 
         <ContextualFaq scope="product" />
 
-        <section className="related-section section" aria-labelledby="related-title">
+        <section ref={relatedRef} className="related-section section" aria-labelledby="related-title">
           <div className="section-heading section-heading--split"><div><span className="section-kicker">Continue selecionando</span><h2 id="related-title">Ideias que podem entrar no mesmo conceito.</h2></div><Link className="text-link" to="/catalogo">Abrir catálogo <ArrowRight size={17} /></Link></div>
-          <RelatedProducts product={product} />
+          <RelatedProducts product={product} enabled={relatedNearViewport} />
         </section>
       </div>
     </>

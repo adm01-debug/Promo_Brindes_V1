@@ -139,7 +139,11 @@ test('headline principal usa Fold Text sem perder acessibilidade', async ({ page
   const headerLogo = page.locator('.brand img');
   await expect(headerLogo).toHaveAttribute('src', '/brand/promo-brindes-logo-v2-800.webp');
   await expect(page.locator('.footer-brand img')).toHaveAttribute('src', '/brand/promo-brindes-logo-v2-800.webp');
-  expect(await headerLogo.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([800, 420]);
+  // E-123: com srcset o navegador baixa a versão de 400 px; a medida natural passa a ser corrigida pela
+  // densidade, então o teste confere o arquivo aprovado e a proporção 800×420, não os pixels brutos.
+  const logo = await headerLogo.evaluate((image: HTMLImageElement) => ({ file: new URL(image.currentSrc).pathname, ratio: image.naturalWidth / image.naturalHeight }));
+  expect(['/brand/promo-brindes-logo-v2-400.webp', '/brand/promo-brindes-logo-v2-800.webp']).toContain(logo.file);
+  expect(logo.ratio).toBeCloseTo(800 / 420, 1);
   await expect(page.locator('#hero-title .fold-text-piece')).toHaveCount(8);
   await expect(page.locator('#featured-title .glitch-text')).toHaveText('Tendências da vez.');
   await expect(page.locator('a[href="#tendencias-da-vez"]')).toHaveText('Explorar tendências');
@@ -165,6 +169,8 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await page.goto('/');
   const category = page.locator('.category-card--photo').first();
   await expect(category).toBeVisible();
+  // E-110: a prévia só é consultada quando o cartão chega perto da tela.
+  await category.scrollIntoViewIfNeeded();
   await expect(category.locator('img.category-card__photo')).toHaveAttribute('src', product.primary_image_url);
   await expect(category.getByText('Ver produtos')).toBeVisible();
   await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));

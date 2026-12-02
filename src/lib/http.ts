@@ -1,3 +1,4 @@
+import { anyAbortSignal } from './browserCompat';
 // O servidor encerra o fluxo de orçamento em 24 s; o navegador guarda uma
 // margem para receber o protocolo e não abandonar uma persistência concluída.
 export const REQUEST_TIMEOUT_MS = 28_000;
@@ -92,7 +93,7 @@ export async function postJson(endpoint: string, payload: unknown, label: string
   const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   // externalSignal permite ao chamador cancelar por um motivo próprio (ex.:
   // troca de titular em outra aba) sem se misturar com o timeout interno.
-  const signal = externalSignal ? AbortSignal.any([controller.signal, externalSignal]) : controller.signal;
+  const signal = externalSignal ? anyAbortSignal([controller.signal, externalSignal]) : controller.signal;
   let response: Response;
   try {
     response = await fetch(url, {
