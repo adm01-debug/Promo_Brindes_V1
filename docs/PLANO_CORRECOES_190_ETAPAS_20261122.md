@@ -1,7 +1,12 @@
 # Plano de correções e melhorias em 190 etapas — Promo Brindes V1
 
 Data: 22/11/2026. Base: `main` em `18eebb5704943b58c162630bb9a18a6c0e805948`. Autor: auditoria front-end sênior conduzida nesta sessão.
-Estado: **planejado. Nenhuma etapa deste documento foi executada.** Criar e commitar este plano não executa nada.
+Estado: **em execução.** Criar e commitar este plano não executou nada, mas desde
+22/11/2026 parte das etapas entrou na `main`. **Quais, e com que evidência, está em
+`docs/INDICE_EXECUCAO_PLANOS_20261122.md`** — gerado por `npm run planos:indice` a
+partir dos marcadores no código e do histórico de commits, não mantido à mão. O
+placar do anexo 11 da auditoria de 20/11 (`docs/audits/planejado-x-implementado-20261120/11-plano-correcoes-190-etapas.md`)
+está congelado em 29/11 e não deve ser lido como estado atual.
 
 ## O que esta auditoria realmente fez
 

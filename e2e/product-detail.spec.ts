@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from './support/axe';
+import { mockCatalog } from './support/catalog-mocks';
 
 const image = '/images/product-placeholder.svg';
 const product = {
@@ -17,10 +18,7 @@ const product = {
 };
 
 async function mockProduct(page: Page, overrides: Record<string, unknown> = {}) {
-  await page.route('**/rest/v1/categories?**', (route) => route.fulfill({ contentType: 'application/json', body: '[]' }));
-  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
-    contentType: 'application/json', headers: { 'content-range': '0-0/1' }, body: JSON.stringify([{ ...product, ...overrides }]),
-  }));
+  await mockCatalog(page, { products: [{ ...product, ...overrides }] });
 }
 
 test.beforeEach(async ({ page }) => { await mockProduct(page); });

@@ -202,6 +202,47 @@ describe('inspeção server-side de anexos privados', () => {
     expect(current.result.body).toMatchObject({ error: 'briefing_asset_signature_mismatch' });
   });
 
+  it('E-060: a consulta com o JWT do titular manda a chave publicavel como apikey, nao a credencial de servico', async () => {
+    configure();
+    const publishable = `sb_publishable_${'p'.repeat(40)}`;
+    vi.stubEnv('VITE_SITE_SUPABASE_PUBLISHABLE_KEY', publishable);
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(candidate()), { status: 200 }))
+      .mockResolvedValueOnce(new Response(png, { status: 206 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify('2026-09-22T12:00:00.000Z'), { status: 200 }))
+      .mockResolvedValueOnce(new Response(png, { status: 206 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const current = responseDouble();
+    await handler(request(), current.response);
+    expect(current.result.statusCode).toBe(200);
+    const lookupHeaders = (fetchMock.mock.calls[0]?.[1] as RequestInit).headers as Record<string, string>;
+    expect(lookupHeaders.apikey).toBe(publishable);
+    expect(lookupHeaders.apikey).not.toContain('sb_secret_');
+    // O papel vem do JWT do titular: get_my_briefing_asset_verification e
+    // grant ... to authenticated, nao a site_api nem a service_role.
+    expect(lookupHeaders.Authorization).toBe(`Bearer ${'a'.repeat(40)}`);
+    // A confirmacao server-side (chamada 2) continua administrativa.
+    expect((fetchMock.mock.calls[2]?.[1] as RequestInit).headers).toMatchObject({ apikey: `sb_secret_${'x'.repeat(40)}` });
+  });
+
+  it('E-060: sem a chave publicavel publicada, recua para a credencial de servico e avisa', async () => {
+    configure();
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(candidate()), { status: 200 }))
+      .mockResolvedValueOnce(new Response(png, { status: 206 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify('2026-09-22T12:00:00.000Z'), { status: 200 }))
+      .mockResolvedValueOnce(new Response(png, { status: 206 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const current = responseDouble();
+    await handler(request(), current.response);
+    expect(current.result.statusCode).toBe(200);
+    expect((fetchMock.mock.calls[0]?.[1] as RequestInit).headers).toMatchObject({ apikey: `sb_secret_${'x'.repeat(40)}` });
+    expect(warnSpy).toHaveBeenCalledWith('site_user_call_without_publishable_key', { endpoint: 'briefing-assets' });
+  });
+
   it('remove blob e metadado pelo caminho server-side quando o conteúdo contradiz o MIME declarado', async () => {
     configure();
     const fetchMock = vi.fn()

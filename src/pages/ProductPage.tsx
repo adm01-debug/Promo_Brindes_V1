@@ -196,7 +196,7 @@ export default function ProductPage() {
               {quantityAdjustment && <p className="product-quantity__adjustment" id="product-quantity-adjustment" role="status">{quantityAdjustment}</p>}
             </div>
 
-            <button className="button button--green button--wide button--large" type="button" onClick={() => { console.log('DBCLICK', selectedColor); cart.addProduct(product, commitQuantityDraft(), selectedColor); }}><Plus size={19} /> Adicionar à minha seleção</button>
+            <button className="button button--green button--wide button--large" type="button" onClick={() => { cart.addProduct(product, commitQuantityDraft(), selectedColor); }}><Plus size={19} /> Adicionar à minha seleção</button>
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}

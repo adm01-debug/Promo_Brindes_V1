@@ -1,7 +1,11 @@
 # Plano de navegação e fluidez em 200 etapas — Promo Brindes V1
 
 Data: 22/11/2026. Base: `main` em `18eebb5704943b58c162630bb9a18a6c0e805948`. Autoria: auditoria de produto e design conduzida nesta sessão.
-Estado: **planejado. Nenhuma etapa deste documento foi executada.**
+Estado: **em execução.** Parte das etapas entrou na `main` desde 22/11/2026.
+**Quais, e com que evidência, está em `docs/INDICE_EXECUCAO_PLANOS_20261122.md`** —
+gerado por `npm run planos:indice`, não mantido à mão. O placar do anexo 12 da
+auditoria de 20/11 (`docs/audits/planejado-x-implementado-20261120/12-plano-navegacao-200-etapas.md`)
+está congelado em 29/11 e não deve ser lido como estado atual.
 
 Documento irmão: `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` (correções técnicas). Quando as duas tratam do mesmo ponto, a referência cruzada está na etapa.
 
