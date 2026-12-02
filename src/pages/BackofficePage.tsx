@@ -128,7 +128,7 @@ function BackofficeList({
           maxLength={80}
           placeholder="Ex.: PB26123456 ou Metalúrgica"
         />
-        <button type="submit" className="btn btn-outline"><Search aria-hidden="true" size={16} /> Buscar</button>
+        <button type="submit" className="button button--outline button--compact"><Search aria-hidden="true" size={16} /> Buscar</button>
       </form>
 
       <form className="customer-pagination" onSubmit={onCutBacklog}>
@@ -145,7 +145,7 @@ function BackofficeList({
           required
           placeholder="Motivo do corte (3 a 200 caracteres)"
         />
-        <button type="submit" className="btn btn-outline" disabled={cutting}>
+        <button type="submit" className="button button--outline button--compact" disabled={cutting}>
           {cutting ? 'Limpando…' : 'Limpar fila'}
         </button>
         {cutError ? <p className="customer-data-error" role="alert">{cutError}</p> : null}
@@ -159,7 +159,7 @@ function BackofficeList({
       <div className="customer-data-actions" role="group" aria-label="Filtrar por estágio">
         <button
           type="button"
-          className={`btn ${status === null ? 'btn-primary' : 'btn-outline'}`}
+          className={`button button--compact ${status === null ? 'button--dark' : 'button--outline'}`}
           aria-pressed={status === null}
           onClick={() => onStatus(null)}
         >
@@ -169,7 +169,7 @@ function BackofficeList({
           <button
             key={value}
             type="button"
-            className={`btn ${status === value ? 'btn-primary' : 'btn-outline'}`}
+            className={`button button--compact ${status === value ? 'button--dark' : 'button--outline'}`}
             aria-pressed={status === value}
             onClick={() => onStatus(value)}
           >
@@ -181,7 +181,7 @@ function BackofficeList({
       {error ? (
         <div className="customer-data-error" role="alert">
           <p>{error}</p>
-          <button type="button" className="btn btn-outline" onClick={onRetry}>
+          <button type="button" className="button button--outline button--compact" onClick={onRetry}>
             <RefreshCw aria-hidden="true" size={16} /> Tentar de novo
           </button>
         </div>
@@ -228,13 +228,13 @@ function BackofficeList({
 
       {total > 0 ? (
         <nav className="customer-pagination" aria-label="Paginação da fila">
-          <button type="button" className="btn btn-outline" disabled={!hasPrevious || loading} onClick={() => onPage(Math.max(offset - PAGE_SIZE, 0))}>
+          <button type="button" className="button button--outline button--compact" disabled={!hasPrevious || loading} onClick={() => onPage(Math.max(offset - PAGE_SIZE, 0))}>
             Anterior
           </button>
           <span role="status">
             {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} de {total}
           </span>
-          <button type="button" className="btn btn-outline" disabled={!hasNext || loading} onClick={() => onPage(offset + PAGE_SIZE)}>
+          <button type="button" className="button button--outline button--compact" disabled={!hasNext || loading} onClick={() => onPage(offset + PAGE_SIZE)}>
             Próxima
           </button>
         </nav>
@@ -291,7 +291,7 @@ function BackofficeQueuePanel({
       {error ? (
         <div className="customer-data-error" role="alert">
           <p>{error}</p>
-          <button type="button" className="btn btn-outline" onClick={onRetry}>
+          <button type="button" className="button button--outline button--compact" onClick={onRetry}>
             <RefreshCw aria-hidden="true" size={16} /> Tentar de novo
           </button>
         </div>
@@ -364,7 +364,7 @@ function BackofficeQueuePanel({
               maxLength={200}
               placeholder="Ex.: provedor restabelecido após incidente de 12/11"
             />
-            <button type="button" className="btn btn-primary" disabled={!canReprocess} onClick={onReprocess}>
+            <button type="button" className="button button--dark button--compact" disabled={!canReprocess} onClick={onReprocess}>
               <RefreshCw aria-hidden="true" size={16} /> Reprocessar {selected.length > 0 ? `(${selected.length})` : ''}
             </button>
           </div>
@@ -438,8 +438,8 @@ function BackofficeDetail({
     return (
       <div className="customer-data-error" role="alert">
         <p>{error}</p>
-        <button type="button" className="btn btn-outline" onClick={onRetry}><RefreshCw aria-hidden="true" size={16} /> Tentar de novo</button>
-        <button type="button" className="btn btn-outline" onClick={onBack}>Voltar para a fila</button>
+        <button type="button" className="button button--outline button--compact" onClick={onRetry}><RefreshCw aria-hidden="true" size={16} /> Tentar de novo</button>
+        <button type="button" className="button button--outline button--compact" onClick={onBack}>Voltar para a fila</button>
       </div>
     );
   }
@@ -448,7 +448,7 @@ function BackofficeDetail({
 
   return (
     <>
-      <button type="button" className="btn btn-outline" onClick={onBack}>
+      <button type="button" className="button button--outline button--compact" onClick={onBack}>
         <ArrowLeft aria-hidden="true" size={16} /> Voltar para a fila
       </button>
 
@@ -475,7 +475,7 @@ function BackofficeDetail({
               <button
                 key={value}
                 type="button"
-                className="btn btn-outline"
+                className="button button--outline button--compact"
                 disabled={busy}
                 onClick={() => onStatus(value)}
               >
@@ -548,7 +548,7 @@ function BackofficeDetail({
             <input id="proposal-path" value={proposalPath} onChange={(event) => setProposalPath(event.target.value)} maxLength={500} required placeholder="00000000/proposta-v1.pdf" />
             <label htmlFor="proposal-valid">Válida até (opcional)</label>
             <input id="proposal-valid" type="date" value={proposalValidUntil} onChange={(event) => setProposalValidUntil(event.target.value)} />
-            <button type="submit" className="btn btn-primary" disabled={busy}>Publicar proposta</button>
+            <button type="submit" className="button button--dark button--compact" disabled={busy}>Publicar proposta</button>
           </form>
         ) : (
           <p className="customer-data-note">
@@ -581,7 +581,7 @@ function BackofficeDetail({
                         maxLength={500}
                         required
                       />
-                      <button type="submit" className="btn btn-outline" disabled={busy}>Registrar resposta</button>
+                      <button type="submit" className="button button--outline button--compact" disabled={busy}>Registrar resposta</button>
                     </form>
                   ) : null}
                 </div>
@@ -863,7 +863,7 @@ function BackofficeContent() {
           Sua conta está autenticada, mas não está na lista de operadores do comercial. Peça a um
           administrador para incluir seu usuário em <code>commercial_operators</code>.
         </p>
-        <Link to="/" className="btn btn-outline">Voltar ao site</Link>
+        <Link to="/" className="button button--outline button--compact">Voltar ao site</Link>
       </div>
     );
   }

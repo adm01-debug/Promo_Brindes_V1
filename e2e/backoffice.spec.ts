@@ -77,3 +77,23 @@ test('N-017: voltar do navegador fecha o pedido aberto e avançar reabre', async
   await page.goForward();
   await expect(page.getByRole('heading', { name: 'Empresa Exemplo', level: 1 })).toBeVisible();
 });
+
+// D30: os botões desta tela usavam `btn`/`btn-outline`/`btn-primary`, classes que
+// nenhum CSS define — apareciam com o padrão do navegador (cerca de 20 px de
+// altura, cantos retos). Com `button button--compact` a altura computada passa a
+// respeitar o piso de 40 px do design (src/styles.css:336). Mede no navegador de
+// verdade porque o jsdom do teste unitário não calcula altura.
+test('D30: os botões da fila têm a altura do design, não a do navegador', async ({ page }) => {
+  await signInAsOperator(page);
+  await page.route('**/rest/v1/rpc/list_site_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(listPage) }));
+  await page.route('**/rest/v1/rpc/get_site_notification_delivery_report', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(emptyReport) }));
+
+  await page.goto('/admin/orcamentos');
+  const buttons = page.locator('main .button--compact');
+  await expect(buttons.first()).toBeVisible();
+  const heights = await buttons.evaluateAll((nodes) =>
+    nodes.filter((node) => (node as HTMLElement).offsetParent !== null)
+      .map((node) => node.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThan(0);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(40);
+});
