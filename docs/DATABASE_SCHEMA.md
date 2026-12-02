@@ -31,6 +31,7 @@ erDiagram
   storage_deletion_queue
   subject_right_requests
   commercial_audit_log }o--|| users : references
+  commercial_audit_log }o--|| contact_requests : references
   commercial_audit_log }o--|| quote_requests : references
   commercial_operators }o--|| users : references
   consent_receipts }o--|| contact_requests : references

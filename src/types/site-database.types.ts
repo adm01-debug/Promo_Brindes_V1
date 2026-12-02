@@ -196,6 +196,15 @@ export type Database = {
         Args: { p_include_archived?: boolean }
         Returns: Json
       }
+      list_site_contact_requests: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
       list_site_quote_requests: {
         Args: {
           p_limit?: number
@@ -314,6 +323,10 @@ export type Database = {
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
+      update_site_contact_status: {
+        Args: { p_request_id: string; p_status: string }
+        Returns: Json
+      }
       update_site_quote_status: {
         Args: { p_request_id: string; p_status: string }
         Returns: Json
@@ -398,30 +411,40 @@ export type Database = {
           action: string
           actor_label: string
           actor_user_id: string | null
+          contact_request_id: string | null
           created_at: string
           detail: Json
           id: number
-          quote_request_id: string
+          quote_request_id: string | null
         }
         Insert: {
           action: string
           actor_label: string
           actor_user_id?: string | null
+          contact_request_id?: string | null
           created_at?: string
           detail?: Json
           id?: never
-          quote_request_id: string
+          quote_request_id?: string | null
         }
         Update: {
           action?: string
           actor_label?: string
           actor_user_id?: string | null
+          contact_request_id?: string | null
           created_at?: string
           detail?: Json
           id?: never
-          quote_request_id?: string
+          quote_request_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "commercial_audit_log_contact_request_id_fkey"
+            columns: ["contact_request_id"]
+            isOneToOne: false
+            referencedRelation: "contact_requests"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "commercial_audit_log_quote_request_id_fkey"
             columns: ["quote_request_id"]

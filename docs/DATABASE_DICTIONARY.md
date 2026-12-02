@@ -44,6 +44,7 @@ Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o qu�
 | `quote_request_id` | `uuid` | — |
 | `detail` | `jsonb` | — |
 | `created_at` | `timestamp with time zone` | — |
+| `contact_request_id` | `uuid` | MG9: pedido de contato alvo da ação. Exatamente um entre quote_request_id e contact_request_id fica preenchido (commercial_audit_log_single_target_check). |
 
 ### `site_private.commercial_operators`
 
@@ -455,6 +456,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `list_my_briefing_assets` | `` | — |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
+| `list_site_contact_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | MG9: fila paginada dos pedidos de contato para o back-office. Só operador ativo (42501 nos demais); limite 1..100; filtro de status validado; busca por id, nome, e-mail ou telefone. Registra a leitura de PII em pii_read_audit_log. |
 | `list_site_quote_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | Fila paginada do back-office (F-03): filtro por status e busca por protocolo, empresa, contato, e-mail ou telefone. Só operador ativo. |
 | `matches_my_briefing_asset_upload` | `p_path text, p_metadata jsonb` | Autoriza apenas o primeiro upload de uma reserva ainda não verificada; conteúdo validado não pode ser substituído pelo titular. |
 | `owns_my_briefing_asset_path` | `p_path text` | — |
@@ -478,6 +480,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |
 | `site_notification_queue_health` | `` | F-11: saúde da fila por canal. eligibleCount usa o mesmo critério do claim (status pronto, dentro da janela, pedido não spam e não anonimizado); outOfWindowCount conta o pending/failed que o próximo claim vai cancelar; suppressedCount é o bloqueio ativo de supressão; exhaustedCount conta só a esgotada que o operador consegue reabrir (é o único que dispara alerta) e expiredExhaustedCount a esgotada que o painel desabilita (fora da janela, spam ou pedido apagado). |
+| `update_site_contact_status` | `p_request_id uuid, p_status text` | MG9: muda o status do pedido de contato respeitando status_transitions (entity contact_requests). Update condicionado ao status lido (40001 em concorrência), trilha contact_status_changed em commercial_audit_log; ao entrar em spam, cancela o alerta comercial pendente. |
 | `update_site_quote_status` | `p_request_id uuid, p_status text` | F-03/F-11: muda o status do orçamento respeitando status_transitions. Ao entrar em spam, cancela as entregas pendentes do pedido (o trigger de enfileiramento é AFTER INSERT, então sem isso o job ficaria órfão na fila). |
 | `withdraw_my_quote_contact_consent` | `p_request_id uuid` | MG6: o titular retira o consentimento de contato comercial sobre um pedido seu em aberto (new, triaged, in_progress ou quoted). O pedido vai para closed (o gatilho de status publica Solicitação encerrada ao cliente), entra um evento interno titular_action, a fila ainda nao enviada do pedido e dos ajustes dele e cancelada (sem esconder envio incerto), a fila passa a recusar nova tentativa ou reabertura dessas entregas (notification_consent_withdrawn) e revoke_consent vai para a trilha. Erros: quote_request_not_found, quote_request_not_open. A retencao do pedido nao muda; a eliminacao imediata continua em delete_my_data. |
 | `withdraw_my_whatsapp_consent` | `p_request_id uuid` | MG6: o titular retira a copia pelo WhatsApp de um pedido seu (p_request_id) ou de todos (null). Grava request_metadata.notificationPreferences.whatsappCopy = false, cancela as entregas whatsapp/customer ainda nao enviadas (sem esconder envio incerto), faz a fila recusar qualquer nova tentativa ou reabertura dessa copia (notification_consent_withdrawn) e registra revoke_consent na trilha. Pedido inexistente ou de outra conta: quote_request_not_found. |
