@@ -139,3 +139,72 @@ describe('sitemap público', () => {
     expect(String(fetchMock.mock.calls[0]?.[0])).not.toContain('supplier_products_raw');
   });
 });
+
+// E-134: toda entrada de produto saía sem <lastmod>, então o mecanismo de busca
+// não tinha como saber se valia reindexar. A view canônica do site expõe só
+// `created_at` (36 colunas, conferido no banco); a de reserva expõe `updated_at`.
+describe('data de modificação das entradas de produto (E-134)', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+
+  function comProdutos(linhas: Array<Record<string, unknown>>) {
+    const pedidos: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = new URL(String(input));
+      pedidos.push(url.searchParams.get('select') || '');
+      const offset = Number(url.searchParams.get('offset'));
+      return new Response(JSON.stringify(offset === 0 ? linhas : []), { status: 200 });
+    }));
+    return pedidos;
+  }
+
+  it('publica lastmod em TODA entrada de produto', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    comProdutos([
+      { id: 'a', slug: 'mochila', created_at: '2026-09-08T10:00:00Z' },
+      { id: 'b', slug: 'caneca', created_at: '2026-10-01T10:00:00Z' },
+    ]);
+    const { response, result } = responseDouble();
+    await handler({ method: 'GET' }, response);
+
+    const entradasDeProduto = result.body.split('<url>').filter((bloco) => bloco.includes('/produto/'));
+    expect(entradasDeProduto).toHaveLength(2);
+    for (const entrada of entradasDeProduto) expect(entrada).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    expect(result.body).toContain('<lastmod>2026-09-08</lastmod>');
+    expect(result.body).toContain('<lastmod>2026-10-01</lastmod>');
+  });
+
+  it('prefere updated_at quando a fonte oferece as duas datas', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubEnv('VITE_PRODUCT_CATALOG_RESOURCE', 'v_products_public');
+    const pedidos = comProdutos([
+      { id: 'a', slug: 'mochila', created_at: '2026-09-08T10:00:00Z', updated_at: '2026-11-20T10:00:00Z' },
+    ]);
+    const { response, result } = responseDouble();
+    await handler({ method: 'GET' }, response);
+
+    expect(pedidos[0]).toBe('id,slug,created_at,updated_at');
+    expect(result.body).toContain('<lastmod>2026-11-20</lastmod>');
+    expect(result.body).not.toContain('<lastmod>2026-09-08</lastmod>');
+  });
+
+  it('não pede updated_at da view canônica, que não tem essa coluna', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    const pedidos = comProdutos([{ id: 'a', slug: 'mochila', created_at: '2026-09-08T10:00:00Z' }]);
+    const { response } = responseDouble();
+    await handler({ method: 'GET' }, response);
+
+    expect(pedidos[0]).toBe('id,slug,created_at');
+    expect(pedidos[0]).not.toContain('updated_at');
+  });
+
+  it('produto sem data nenhuma continua no sitemap, só sem lastmod', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    comProdutos([{ id: 'a', slug: 'mochila' }]);
+    const { response, result } = responseDouble();
+    await handler({ method: 'GET' }, response);
+
+    const entrada = result.body.split('<url>').find((bloco) => bloco.includes('/produto/mochila'));
+    expect(entrada).toBeDefined();
+    expect(entrada).not.toContain('<lastmod>');
+  });
+});
