@@ -58,6 +58,8 @@ export function useCategories(refreshKey = 0): AsyncState<Category[]> {
   const [state, setState] = useState<AsyncState<Category[]>>({ data: [], loading: true, error: null });
   useEffect(() => {
     const controller = new AbortController();
+    // E-078: "tentar novamente" após erro volta ao carregamento; categorias já carregadas ficam como estão.
+    setState((current) => (current.error ? { data: [], loading: true, error: null } : current));
     void fetchCategories(controller.signal)
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error: unknown) => {
@@ -72,6 +74,8 @@ export function useAllCategories(refreshKey = 0): AsyncState<Category[]> {
   const [state, setState] = useState<AsyncState<Category[]>>({ data: [], loading: true, error: null });
   useEffect(() => {
     const controller = new AbortController();
+    // E-078: "tentar novamente" após erro volta ao carregamento; categorias já carregadas ficam como estão.
+    setState((current) => (current.error ? { data: [], loading: true, error: null } : current));
     void fetchAllCategories(controller.signal)
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error: unknown) => {

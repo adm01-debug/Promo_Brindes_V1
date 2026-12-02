@@ -2,6 +2,7 @@ import type { CatalogProduct, Category, ProductColor } from '../types';
 import { accentInsensitivePattern, buildCatalogSearchGroups, normalizeSku } from './search';
 import { isCatalogCategoryId, parseCatalogPage, resolveColorValues, resolveMaterialValues } from './catalogFilters';
 import { isWithinNoveltyWindow, productBadgeConfig } from './productBadges';
+import { anyAbortSignal } from './browserCompat';
 import { cleanSupplierText } from '../../shared/supplierText';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
@@ -321,7 +322,7 @@ async function fetchRestResponse(url: string, signal?: AbortSignal): Promise<Res
 
 async function rest<T>(resource: string, params: URLSearchParams, signal?: AbortSignal): Promise<{ data: T; total: number }> {
   const controller = new AbortController();
-  const requestSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal;
+  const requestSignal = signal ? anyAbortSignal([signal, controller.signal]) : controller.signal;
   const timeout = globalThis.setTimeout(() => controller.abort(new DOMException('Catálogo demorou além do esperado.', 'TimeoutError')), CATALOG_REQUEST_TIMEOUT_MS);
   try {
     const response = await fetchRestResponse(`${API_URL}/${resource}?${params.toString()}`, requestSignal);
