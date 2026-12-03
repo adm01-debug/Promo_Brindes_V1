@@ -262,7 +262,12 @@ try {
     // Recalibrado em 01/12/2026 de 295/297 para 300/302 KiB pela mesma razao do teto
     // raw acima: main em 292,5 KiB (producao) e 293,4 KiB (pior caso) com ~20 PRs na
     // fila (~0,3 KiB cada). Pior caso segue 2 KiB acima do de producao.
-    rawBytes(WORST_CASE ? 302 : 300),
+    // Recalibrado em 03/12/2026 de 300/302 para 305/307 KiB na fila de contatos do
+    // back-office (CRIT-2-4): a rota lazy nova pesa 4,0 KiB Brotli (main em
+    // 297,3 KiB -> 301,3 KiB), entao o teto de 300 reprovava com 1,3 KiB de
+    // excedente e 2,7 KiB de folga na base. 305 volta a ~4 KiB de folga, mesmo
+    // criterio das recalibracoes acima; o pior caso segue 2 KiB acima.
+    rawBytes(WORST_CASE ? 307 : 305),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
