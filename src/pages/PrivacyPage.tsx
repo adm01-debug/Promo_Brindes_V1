@@ -2,6 +2,13 @@ import { useLocation } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import {
+  DATA_PROTECTION_AUTHORITY,
+  DPO_EMAIL,
+  PRIVACY_CONTACT_EMAIL,
+  describeDataController,
+  describeDataProtectionOfficer,
+} from '../lib/controllerIdentity';
 
 export default function PrivacyPage() {
   const location = useLocation();
@@ -13,6 +20,14 @@ export default function PrivacyPage() {
       <header className="legal-hero"><div className="container"><span className="section-kicker">Transparência</span><h1>Aviso de privacidade</h1><p>Última atualização: setembro de 2026</p></div></header>
       {accountClosed && <div className="container"><div className="customer-data-note" role="status"><strong>Conta encerrada.</strong> Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.</div></div>}
       <article className="container legal-content">
+
+        <section aria-labelledby="privacidade-controlador">
+          <h2 id="privacidade-controlador">Quem trata seus dados</h2>
+          <p>O controlador dos dados pessoais tratados neste site é <strong>{describeDataController()}</strong>. É a empresa que decide como a sua solicitação é atendida e é a ela que você deve dirigir pedidos sobre os seus dados.</p>
+          <p>O encarregado pelo tratamento de dados (<abbr title="Data Protection Officer">DPO</abbr>) é <strong>{describeDataProtectionOfficer()}</strong>, que pode ser acionado em <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>. O aviso completo também fica disponível em <a href="/privacidade">a página de privacidade</a> e no rodapé de todas as páginas.</p>
+          <p>Se a resposta do controlador ou do encarregado não resolver a sua solicitação, você pode peticionar à <strong>{DATA_PROTECTION_AUTHORITY}</strong>, que fiscaliza o cumprimento da Lei Geral de Proteção de Dados.</p>
+          <p>Bases legais por tratamento: <strong>solicitações de orçamento e contato</strong> — procedimentos preliminares a contrato, a seu pedido, e legítimo interesse no relacionamento comercial; <strong>Área do Cliente e histórico</strong> — execução de contrato e legítimo interesse na segurança do acesso; <strong>métricas de uso agregadas</strong> — legítimo interesse na melhoria da jornada, sem cookies de identificação; <strong>cópias por WhatsApp</strong> — consentimento, que você pode retirar a qualquer momento; <strong>conservação e descarte</strong> — cumprimento de obrigação legal e exercício regular de direitos.</p>
+        </section>
         <section><h2>1. Dados usados na solicitação</h2><p>Quando você pede um orçamento, podemos receber nome, empresa, e-mail, telefone, cidade, prazo desejado, observações e a lista de produtos selecionados. Solicitamos apenas os dados necessários para entender o pedido e retornar o contato.</p></section>
         <section><h2>2. Finalidade</h2><p>Usamos essas informações para analisar a solicitação, preparar uma proposta, esclarecer detalhes e manter a comunicação comercial relacionada ao seu pedido.</p></section>
         <section><h2>3. Catálogo e armazenamento local</h2><p>A sua seleção pode ser salva no armazenamento local do navegador para que ela não seja perdida ao fechar ou atualizar a página. Ela não contém preço, mas o nome livre da campanha pode conter informação inserida por você; por isso, evite incluir nomes de pessoas, e-mails ou dados sensíveis. Você pode remover a seleção a qualquer momento em “Minha seleção”.</p><p>O rascunho do formulário de orçamento, incluindo dados de contato, fica somente na sessão desta aba por até 24 horas para evitar perda de trabalho. Você pode apagá-lo no próprio formulário; ele também é apagado após envio confirmado ou ao sair da Área do Cliente.</p></section>
@@ -22,7 +37,7 @@ export default function PrivacyPage() {
         <section><h2>7. Compartilhamento</h2><p>Os dados não são comercializados. Eles podem ser processados por fornecedores de infraestrutura estritamente necessários à operação, autenticação, mensuração e atendimento, observadas as medidas de segurança aplicáveis.</p></section>
         <section><h2>8. Confirmações por e-mail e WhatsApp</h2><p>Mensagens de autenticação da Área do Cliente são enviadas pelo provedor de identidade configurado. Ao registrar um orçamento, geramos uma confirmação transacional por e-mail; o protocolo exibido na tela continua sendo o comprovante imediato de persistência. A cópia pelo WhatsApp somente entra na fila quando você marca a autorização específica no formulário. Essa escolha vale para o atendimento da solicitação e não autoriza campanhas promocionais.</p><p>Se um desses canais não estiver disponível, a tela de confirmação informa a situação de cada um em vez de prometer uma entrega que não vai ocorrer: “Enviada” confirma a saída, “Registrado para envio” indica que a mensagem está na fila para o próximo ciclo, e “Indisponível no momento” significa que aquele canal não tem provedor ativo e a mensagem não será enviada. Em todos os casos, o protocolo exibido na tela é o comprovante de que a solicitação foi recebida e registrada.</p></section>
         <section><h2>9. Seus direitos</h2><p>Você pode solicitar confirmação de tratamento, acesso, correção ou eliminação dos dados, quando aplicável, além de retirar consentimentos relacionados ao contato. Na <a href="/minha-conta">Área do Cliente</a>, você pode hoje, sem esperar atendimento humano: consultar o resumo do que guardamos sobre a sua conta, baixar seus dados em formato aberto (JSON), corrigir nome e empresa do seu perfil e encerrar a conta com a exclusão dos registros e arquivos vinculados. A exclusão da conta de acesso não elimina automaticamente registros que precisem ser mantidos por obrigação legal ou para conclusão do atendimento.</p></section>
-        <section><h2>10. Contato</h2><p>Para dúvidas sobre privacidade, escreva para <a href="mailto:adm01@promobrindes.com.br">adm01@promobrindes.com.br</a> ou ligue para <a href="tel:+551146375517">(11) 4637-5517</a> (segunda a sexta, das 9h às 18h).</p></section>
+        <section><h2>10. Contato</h2><p>Para dúvidas sobre privacidade, escreva para <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>, onde o encarregado pelo tratamento recebe os pedidos, ou ligue para <a href="tel:+551146375517">(11) 4637-5517</a> (segunda a sexta, das 9h às 18h). Pedidos de outra natureza podem usar o canal geral <a href={`mailto:${PRIVACY_CONTACT_EMAIL}`}>{PRIVACY_CONTACT_EMAIL}</a>.</p></section>
       </article>
     </>
   );
