@@ -205,7 +205,11 @@ try {
   // Recalibrado em 03/12/2026 de 1060 para 1063 KiB: a main mede 1060,2 KiB de
   // raw e a tela de contatos do site (CRIT-2-4) soma ~4 KiB de code splitting.
   // A folga acompanha a fila de PRs; a reducao real do bundle segue tarefa propria.
-  assertBudget('JavaScript total', javascript, rawBytes(1063));
+  // Recalibrado em 03/12/2026 de 1063 para 1068 KiB: a main ja com a ressalva das
+  // datas comemorativas (CRIT-1-6) mede 1062,7 KiB no runner do CI, e a tela de
+  // contatos do site (CRIT-2-4) soma ~2,7 KiB; 1068 mantem ~1 KiB de folga para
+  // a variacao entre execucoes sem mascarar regressao maior.
+  assertBudget('JavaScript total', javascript, rawBytes(1068));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real

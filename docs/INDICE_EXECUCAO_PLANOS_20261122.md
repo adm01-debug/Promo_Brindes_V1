@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-03 21:11 UTC · HEAD em `c2bd28df` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-03 22:33 UTC · HEAD em `58835caa` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -50,7 +50,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:290` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:124` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:110`<br>`tests/api/notification-events-whatsapp.test.ts:175` |
-| `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/site-page.ts:76`<br>`api/site-page.ts:81`<br>`tests/api/site-page.test.ts:95` |
+| `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/site-page.ts:77`<br>`api/site-page.ts:82`<br>`tests/api/site-page.test.ts:95` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:152`<br>`tests/api/contracts/validation-matrix.contract.test.ts:267` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
 | `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
@@ -105,7 +105,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:63` |
 | `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:48`<br>`src/pages/CustomerAccountPage.test.tsx:59`<br>`src/pages/CustomerAccountPage.tsx:145` |
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:34`<br>`src/pages/CustomerAccountPage.tsx:45` |
-| `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:59`<br>`src/lib/customerAccount.ts:55` |
+| `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:55` |
 | `E-078` | Nova tentativa de categorias não volta ao carregamento | `src/lib/hooks.categories.test.tsx:9`<br>`src/lib/hooks.ts:86`<br>`src/lib/hooks.ts:102` |
 | `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:412` |
 | `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:10`<br>`src/pages/CustomerAccountPage.tsx:15`<br>`src/pages/CustomerQuotePage.tsx:22` |
@@ -148,7 +148,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:56`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
-| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:108`<br>`src/pages/CommemorativeDatesPage.tsx:299`<br>`tests/api/site-page.test.ts:169` |
+| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:109`<br>`src/pages/CommemorativeDatesPage.tsx:299`<br>`tests/api/site-page.test.ts:169` |
 | `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:121`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:85`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:83`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:81` |
@@ -182,7 +182,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | — | `e2e/smoke.spec.ts:1216`<br>`src/components/ProductCard.tsx:26`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-002` | — | `e2e/smoke.spec.ts:1216`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:2` |
-| `N-004` | — | `e2e/smoke.spec.ts:1254`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:237` |
+| `N-004` | — | `e2e/smoke.spec.ts:1254`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:239` |
 | `N-005` | — | `e2e/smoke.spec.ts:1254` |
 | `N-006` | — | `src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:2`<br>`src/pages/CatalogPage.tsx:23` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
@@ -200,7 +200,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-049` | — | `src/lib/analytics.ts:10` |
 | `N-055` | — | `src/components/RouteAnnouncer.test.tsx:1`<br>`src/components/RouteAnnouncer.test.tsx:49`<br>`src/components/RouteAnnouncer.test.tsx:66` |
 | `N-073` | — | `src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5`<br>`src/lib/analytics.ts:8` |
-| `N-088` | — | `src/App.tsx:88`<br>`src/App.tsx:91`<br>`src/components/RouteFallback.test.tsx:1` |
+| `N-088` | — | `src/App.tsx:89`<br>`src/App.tsx:92`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.ts:14` |
 | `N-121` | — | `e2e/smoke.spec.ts:693`<br>`src/components/SearchAutocomplete.test.tsx:70` |
