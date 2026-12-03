@@ -1,0 +1,321 @@
+## Bloco C — Feed mobile (Z-051..Z-085)
+
+### Z-051 · Casca `FeedShell`
+Objetivo: lista vertical por tela, virtualizada · Origem: lib `@tanstack/react-virtual`; V4 `src/pages/magazine/hooks/useMagazineReaderState.ts` (lógica de "última posição lida") · Toca: `src/components/feed/FeedShell.tsx`, `src/components/feed/feed.css`, `src/components/feed/useFeedPosition.ts` · Depende: Z-033, Z-012, Z-028 · Gate: C
+- [ ] `scroll-snap-type: y mandatory`, item = `100dvh - var(--feed-bar)`; virtualização com `overscan: 2`; posição restaurada ao voltar (sessionStorage)
+- [ ] Teclado: setas e PageDown movem um item; foco visível; `aria-roledescription="carrossel vertical"`; leitor de tela anuncia "item N de M"
+- [ ] `prefers-reduced-motion`: sem rolagem suave, sem autoplay
+- [ ] Spec `e2e/feed-shell.mobile.spec.ts` no projeto `mobile-chromium`
+- [ ] Variáveis CSS do feed com tema escuro por `prefers-color-scheme` (A19)
+- [ ] Paisagem: mídia à esquerda, texto à direita; spec em `e2e/viewports.spec.ts`, único arquivo que o projeto `mobile-landscape-chromium` executa (B03)
+- [ ] Sem suporte a `dvh` (Chrome < 108, iOS < 15.4): fallback `100vh` corrigido por JS (B30)
+- [ ] `color-scheme: light dark` declarado e cores por variável; teste com "modo escuro forçado" do Samsung Internet confere que fotos não invertem (X03)
+- [ ] Textos dinâmicos do feed ficam em elementos próprios (`<span>` por trecho), sem nó de texto solto ao lado de elementos, para a tradução automática do Chrome não quebrar o React; teste manual com tradução ligada (X12)
+- [ ] `browserslist` explícito em `package.json`: últimas 2 versões de Chrome, Firefox, Safari, Samsung Internet e iOS ≥ 15; fora disso o site serve a versão clássica (X19)
+- [ ] Virtualização mantém 3 itens montados (anterior, atual, próximo); se o `scroll-snap mandatory` "pular" no iOS, virtualizar só fora da janela de 5 (Z03)
+- [ ] Carregamento por esqueleto com a forma do item (foto, duas linhas, botões), nunca spinner; troca esqueleto → conteúdo em ≤ 150 ms sem salto (G16)
+
+### Z-052 · Tipos de item do feed e registro de renderizadores
+Objetivo: um só feed para produto, ideia, tendência, kit, pergunta, conta · Toca: `src/components/feed/feedItems.ts`, `src/components/feed/renderers/*.tsx` · Depende: Z-051 · Gate: C
+- [ ] União discriminada `FeedItem`; renderizador por tipo; item desconhecido não quebra (registro em `clientObservability.ts`)
+- [ ] Item "conta" some quando a pessoa está autenticada (B21)
+- [ ] Tipo de item `bastidores` (vídeo de processo + 1 linha "como fazemos") registrado desde o início, mesmo sem conteúdo no lote 1 (G09)
+
+### Z-053 · Barra inferior fixa
+Objetivo: Início, Buscar, Salvar, Conta · Toca: `src/components/feed/FeedBar.tsx`, `Layout.tsx` (só mobile e só nas rotas de feed) · Depende: Z-051 · Gate: C, V (aprovado em Z-033)
+- [ ] Contador de "Salvar" lê `QuoteCartContext`; "Conta" leva a `/entrar` ou `/minha-conta`; área de toque ≥ 44 px; safe-area do iOS
+- [ ] Chips e barra usam `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`; teste no iPhone com Dynamic Island (X17)
+
+### Z-054 · Barra lateral do item (salvar, compartilhar, abrir)
+Toca: `src/components/feed/FeedItemActions.tsx` · Depende: Z-052 · Gate: C
+- [ ] Salvar usa o mesmo reducer de `quoteCartReducer.ts`; compartilhar usa Web Share API com fallback de copiar link; abrir navega sem perder posição (Z-051)
+- [ ] Eventos `feed_item_save`, `feed_item_share` com `posicao_faixa`
+- [ ] Webview de Instagram/TikTok/LinkedIn: sem Web Share, botão vira "copiar link" + "abrir no navegador"; sem gesto de "abrir para cima" no feed (cima = rolar); abrir é toque ou botão (A03, B10)
+- [ ] Limite de itens é `MAX_QUOTE_ITEMS` (`quoteItems.ts`); o reducer hoje ignora o excedente em silêncio, então a barra lateral mostra "limite de N itens atingido" e oferece o briefing (B02)
+- [ ] Toque duplo no card = guardar (ícone de guardar do site, animação ≤ 300 ms, `navigator.vibrate(10)` quando existir, respeita `prefers-reduced-motion`); toque longo = prévia da ficha em bottom sheet; teste e2e mobile dos dois gestos (G14)
+
+### Z-055 · Home mobile passa a ser o feed (atrás da flag)
+Objetivo: Experiência 0 no ar para quem tem a flag · Toca: `src/pages/HomePage.tsx`, `src/pages/HomeFeedPage.tsx` (novo), `src/App.tsx` · Depende: Z-053, Z-007 · Gate: C
+- [ ] `VITE_FEED_MOBILE=on` + viewport mobile → `HomeFeedPage`; caso contrário, `HomePage` intacta (snapshot test da home atual não muda)
+- [ ] Hero, manifesto, processo e formulário atuais ficam acessíveis em `/sobre` e `/contato` no mobile (links na barra e no último item do feed)
+
+### Z-056 · Fonte de dados do feed inicial
+Objetivo: ordem de partida sem servidor novo · Origem: `src/lib/catalog.ts` (`useCatalog` com `profile: 'featured'`), `content/curados.json`, `content/tendencias/` · Toca: `src/components/feed/useFeedSource.ts` · Depende: Z-055, Z-004 · Gate: C
+- [ ] Sequência inicial: item pergunta → 3 produtos curados → 1 ideia → 3 produtos → 1 tendência → 1 kit → …; curados primeiro, depois `featured`, depois catálogo por cursor (Z-061)
+- [ ] Produto sem foto ou fora de `v_site_products_public` nunca entra (filtro no cliente com teste)
+- [ ] Item automático de prazo: quando a próxima data comemorativa (Z-227) estiver a menos de 60 dias e houver prazo de produção (Z-158), entra um item "para chegar até <data>, peça até <data limite>"; some quando a data passa (Q03)
+- [ ] Os 10 primeiros itens do feed vêm do índice gerado no build (Z-022: `content.generated.json` + HTML do servidor), sem consulta ao BD Gold; só a rolagem a partir do 11º consulta o catálogo por cursor; o pedido ZD-09 inclui conferir o limite de conexões do projeto BD Gold (R01)
+- [ ] Último item do feed: "você viu os 40 que a gente mais indica" com três saídas (monte sua ação, catálogo inteiro, falar com a Promo); nunca repete itens para simular feed infinito (G15)
+
+### Z-057 · Card-quadro de produto
+Objetivo: um produto por tela, foto ou vídeo grande, uma linha de "por que" · Origem: `src/components/ProductCard.tsx` (ações e badges reaproveitados), mockup Z-035 · Toca: `src/components/feed/renderers/ProductFeedItem.tsx` · Depende: Z-052, Z-056 · Gate: C, T
+- [ ] Mostra nome, categoria, "por que" (`content.vidaDoBrinde.resumo` ou descrição curta), mínimo só ao abrir; código nunca na capa
+- [ ] Badge única por card (contrato preservado); `productBadges.ts` reaproveitado
+- [ ] Texto passa `persuasion:check`
+
+### Z-058 · Item "pergunta" (Experiência 1, CA016/CA021)
+Objetivo: "para quem é a sua campanha?" como primeiro item, pulável · Origem: `src/lib/campaignPresets.ts` (AUDIENCES) · Toca: `src/components/feed/renderers/QuestionFeedItem.tsx`, `src/lib/campaignBrief.ts` · Depende: Z-052 · Gate: C, T
+- [ ] Quatro respostas de um toque (time, clientes, evento, ainda não sei) gravam `campaignBrief.audience`; "pular" visível; nome e empresa só depois, opcionais, com `localStore`
+- [ ] Resposta reordena o feed (Z-074) sem recarregar; "ainda não sei" leva ao item ideia/tendência seguinte
+- [ ] Limite 7: link "ver catálogo" dentro do item
+- [ ] Chip fixo no topo do feed "campanha: evento · trocar" para mudar a resposta (B20)
+- [ ] O nome que a pessoa escolhe passa a nomear a jornada: "sua ação de fim de ano", "seu kit de boas-vindas", "seu evento"; "campanha" só quando não houve escolha (G07)
+
+### Z-059 · Item "ideia" e item "kit"
+Origem: `src/lib/ideaLandings.ts`, `src/lib/kitBuilder.ts` (templates) · Toca: `renderers/IdeaFeedItem.tsx`, `renderers/KitFeedItem.tsx` · Depende: Z-052 · Gate: C
+- [ ] Ideia: título, uma frase, 3 produtos, "ver ideia"; kit: nome do modelo, itens, "montar"; ambos com saída para catálogo
+
+### Z-060 · Catálogo mobile vira rolagem contínua (atrás da flag)
+Toca: `src/pages/CatalogPage.tsx`, `src/pages/CatalogFeedPage.tsx` (novo), `src/lib/useCatalogPageState.ts` · Depende: Z-034, Z-051 · Gate: C
+- [ ] Mesmo `useCatalogPageState` (filtros, busca, comparação) sem paginação numerada no mobile; desktop mantém a paginação
+- [ ] URL continua refletindo filtros e busca (`?busca=`, filtros) para compartilhamento
+
+### Z-061 · Cursor em vez de página no `useCatalog`
+Origem: `src/lib/catalog.ts` · Toca: `catalog.ts`, `catalog.test.ts` · Depende: Z-060 · Gate: C
+- [ ] `useCatalogInfinite` com `pageSize` 12 e `fetchNext` ao chegar no item `n-4`; dedupe por id; ordem estável (`catalogRanking.ts`)
+- [ ] Contrato do catálogo inalterado (`npm run check:catalog-contract`)
+- [ ] Cursor composto (pontuação, id) e ordenação determinística; teste com dois itens de mesma pontuação não repete nem pula (Z11)
+
+### Z-062 · Chips de filtro no topo do catálogo mobile
+Origem: `src/components/CatalogFilterPanel.tsx`, `catalogFilters.ts` · Toca: `src/components/feed/FilterChips.tsx` · Depende: Z-060 · Gate: C
+- [ ] Chips de categoria, ocasião e público; painel completo acessível por "mais filtros"; remover filtro em um toque
+
+### Z-063 · Busca por intenção no mobile (fase 1: sugestões locais)
+Origem: V4 `src/components/search/{SmartSearchInput.tsx,useQuickSuggestions.ts,searchCache.ts}` (portados para `src/lib/pg4/search/`), site `SearchAutocomplete.tsx`, `searchRelevance.ts` · Toca: `src/components/feed/FeedSearch.tsx` · Depende: Z-060, Z-005 · Gate: C
+- [ ] Sugestões por ocasião, público e categoria ("brinde para evento de tech") mapeadas por `campaignPresets.ts`; cache local; sem rede nova
+- [ ] Busca semântica (V4 `semantic-search`) fica para Z-291 (fase 3)
+- [ ] Código do produto continua aceito na busca, como hoje (B13)
+
+### Z-064 · Estado vazio inteligente
+Origem: V4 `src/components/collections/CollectionsEmptyStateSmart.tsx` (padrão) · Toca: `src/components/feed/EmptyState.tsx` · Depende: Z-060 · Gate: C, T
+- [ ] "Nenhum resultado" sugere 3 termos parecidos (`searchRelevance.ts`), "descrever o que procuro" (leva ao Z-270 quando ligado, senão ao contato) e limpa filtros em um toque (CA089)
+
+### Z-065 · Fim do feed com saída
+Toca: `renderers/EndFeedItem.tsx` · Depende: Z-056 · Gate: C, T
+- [ ] Último item: "quer ajuda para fechar?" com contato e "ver minha seleção"; nunca loop infinito artificial
+
+### Z-066 · Os 40 curados primeiro
+Toca: `content/curados.json`, `src/components/feed/useFeedSource.ts` · Depende: ZD-11, Z-056 · Gate: C
+- [ ] Lista preenchida pelo dono; teste garante que todo SKU existe em `v_site_products_public` no build (`scripts/validate-product-content.mjs`)
+- [ ] Mínimo viável para ligar o feed: os 10 produtos do lote 1 de conteúdo (Z-144) com vídeo no ar; sem isso o feed estreia com as mesmas fotos de sempre e a hipótese não é testada
+
+### Z-067 · Componente de vídeo curto
+Origem: lib nativa · Toca: `src/components/media/ShortVideo.tsx`, `media.css` · Depende: Z-011, ZD-05 · Gate: C
+- [ ] `muted playsinline loop preload="none"` com poster; toca quando ≥ 60% visível (`IntersectionObserver`, reaproveitar `useNearViewport.ts`); pausa fora; botão de som com rótulo; legenda como texto sobre o vídeo (`content.videoUso.legenda`), não `<track>` (evita produzir VTT por produto)
+- [ ] `prefers-reduced-motion` → só poster com botão "reproduzir"
+- [ ] Teste unitário com `IntersectionObserver` simulado
+- [ ] Respeita `prefers-reduced-data` e cabeçalho `Save-Data`: sem autoplay, só poster (A21)
+- [ ] Erro de carga do vídeo → poster fixo com rótulo, sem spinner infinito (B08)
+- [ ] Rejeição de `play()` (modo de baixa energia do iOS) → botão reproduzir (B23)
+- [ ] A legenda em HTML continua para leitor de tela e para quem desliga legenda queimada (G08)
+
+### Z-068 · Proxy de mídia e cache
+Origem: Cloudflare Worker de proxy de mídia já existente; V4 `supabase/functions/image-proxy/index.ts` (cabeçalhos de cache) · Toca: `docs/agentes/vercel-deploy.md` (origem de mídia), `src/lib/images.ts` · Depende: ZD-05 · Gate: S, C
+- [ ] Caminho relativo em `content/` → URL do proxy; `Cache-Control` de 1 ano com hash no nome do arquivo
+- [ ] Proxy de vídeo exige `Origin`/`Referer` do próprio domínio (`siteOrigin`) ou user-agent de robô de preview (WhatsApp, LinkedIn, Google, Meta); fora disso, 403 (T17)
+
+### Z-069 · Blurhash nas fotos do feed
+Origem: V4 `supabase/functions/generate-blurhashes/index.ts` (algoritmo) → `scripts/generate-blurhashes.mjs` (roda local sobre as fotos dos 40) · Toca: o script, `content/produtos/<SKU>.json` (`fotos[].blurhash`), `src/components/media/BlurImage.tsx` · Depende: Z-066 · Gate: C
+- [ ] Placeholder decodificado em canvas 32×32; troca pela foto sem salto de layout (`aspect-ratio` fixo)
+- [ ] `onerror` da foto → placeholder e registro em `clientObservability` (B07)
+
+### Z-070 · Pré-carregamento do próximo item
+Toca: `FeedShell.tsx` · Depende: Z-067, Z-069 · Gate: C
+- [ ] Poster e primeiro vídeo do item `n+1` pré-carregados; nunca mais de 2 vídeos em memória; teste de vazamento com 200 itens
+
+### Z-071 · Som nunca sozinho
+Toca: `ShortVideo.tsx` · Depende: Z-067 · Gate: C
+- [ ] Estado de som global por sessão; ligar som em um item não liga nos demais; `aria-pressed` no botão
+
+### Z-072 · Compartilhar item do feed
+Toca: `FeedItemActions.tsx`, `shared/socialMeta.ts` · Depende: Z-054, Z-021 · Gate: C
+- [ ] Link de produto com OG já existente; link de ideia idem; `?o=feed` no link e evento `share_landing` (`origem: 'feed'|'quiz'|'swipe'|'revista'|'aprovacao'|'presente'`, um por sessão) ao abrir, porque o painel de UTM do Vercel só existe no add-on Plus
+
+### Z-073 · Salvar com motivo (opcional)
+Origem: V4 `src/components/favorites/ItemNoteEditor.tsx` (ideia) · Toca: `src/lib/quoteItems.ts` (campo `motivo` ≤ 80 caracteres, só local), `FeedItemActions.tsx` · Depende: Z-054 · Gate: C
+- [ ] Três motivos de um toque (útil, bonito, dentro da verba) + texto curto; vai para a página de aprovação (Z-210) e para o briefing como texto livre já aceito pelo contrato (`quoteBriefing.ts`)
+
+### Z-074 · Ranking local da visita
+Objetivo: o feed aprende dentro da visita, sem servidor · Toca: `src/lib/feedRanking.ts`, teste · Depende: Z-056 · Gate: C
+- [ ] Pontuação por categoria, material e cor dos itens vistos ≥ 3 s, salvos e abertos; itens seguintes reordenados por afinidade com teto de 40% de itens "parecidos" (diversidade)
+- [ ] Estado só em memória e `sessionStorage`; zerado em "apagar meus dados locais"
+- [ ] Teste de propriedade: com histórico vazio, ordem = ordem inicial
+
+### Z-075 · Eventos de visualização
+Toca: `FeedShell.tsx`, `analytics.ts` · Depende: Z-008 · Gate: C
+- [ ] `feed_item_view` só após 1 s visível; propriedades `item_tipo`, `posicao_faixa`, `origem`; sem id de produto (contrato de analytics)
+- [ ] `feed_item_view` deduplicado por item e sessão (Set em memória + sessionStorage); StrictMode em dev não dobra (Y03)
+
+### Z-076 · Acessibilidade do feed
+Toca: componentes do bloco · Depende: Z-051..Z-075 · Gate: C
+- [ ] `@axe-core/playwright` sem violações sérias em `/` e `/catalogo` mobile; ordem de foco por item; "pular para o conteúdo"; contraste AA
+- [ ] Teste a 200% de zoom e com fonte grande do sistema: texto do item rola dentro do item, nada cortado (A20)
+- [ ] `forced-colors: active`: botões e chips com borda visível (`border: 1px solid ButtonText`) (X06)
+- [ ] Todo botão de ícone tem `aria-label` igual ao texto visível ou ao tooltip, para controle por voz (X08)
+
+### Z-077 · Desempenho do feed
+Depende: Z-076 · Gate: C
+- [ ] LCP ≤ 2,5 s em 4G simulado no `mobile-chromium` com os 10 primeiros itens; INP ≤ 200 ms ao rolar; `npm run check:performance-budget` verde
+- [ ] Validar barra inferior do Safari iOS: WebKit com viewport mobile e `env(safe-area-inset-bottom)` (B22)
+- [ ] Matriz de viewports no `viewports.spec.ts`: 360×640, 375×667 (iPhone SE), 390×844, 412×915; barra inferior e chips nunca sobrepõem o texto do card (X01, X02)
+- [ ] Checagem manual em Firefox Android e Safari iOS a cada lote de feed (L03, L05, L07), registrada em `docs/execucao/feed-manual.md` com data e aparelho; o CI só cobre Chromium mobile (X04)
+- [ ] Teste de corredor remoto com 5 pessoas de 22 a 30 anos (mesmo perfil de Z-032) antes de ligar cada lote de feed; registrado em `docs/execucao/feed-manual.md` (G22)
+
+### Z-078 · Desktop inalterado
+Depende: Z-055, Z-060 · Gate: C
+- [ ] Snapshots Playwright de `desktop-chromium` para `/`, `/catalogo` e `/produto/<sku>` idênticos ao `main` anterior ao bloco (diff visual zero)
+
+### Z-079 · Experiência 12 no feed: falha de carga
+Origem: `HomePage.loadFailure.test.tsx`, `OfflineBanner.tsx` · Toca: `FeedShell.tsx` · Depende: Z-056 · Gate: C, T
+- [ ] Falha do catálogo mostra itens de ideia e tendência (locais) e aviso honesto; retorno automático quando volta a rede
+
+### Z-080 · Link "versão completa" no mobile
+Toca: `FeedBar.tsx` · Depende: Z-055 · Gate: C
+- [ ] Quem quer a página clássica no celular tem como chegar (`?classico=1`, persistido 7 dias); mede-se quantos usam
+
+### Z-081 · Spec e2e do fluxo feed → salvar → briefing
+Toca: `e2e/feed-to-briefing.mobile.spec.ts` · Depende: Z-054, Z-073 · Gate: C
+- [ ] Rola 5 itens, salva 2 com motivo, abre `QuoteDrawer`, chega em `/orcamento` com os 2 e os motivos
+- [ ] E2E usa fixtures com 12 produtos; rede real só no smoke de deploy (M11)
+
+### Z-082 · Teste com os 5 analistas: feed
+Depende: Z-081, Z-031 · Gate: T
+- [ ] Tarefa 1 do roteiro em preview da Vercel; tempo até o primeiro salvamento, confusões anotadas; ajustes viram etapas `Z-083`/`Z-084`
+- [ ] Conferir que o ambiente Preview da Vercel tem as variáveis do catálogo antes do teste (M06)
+
+### Z-083 · Ajustes do teste (lote 1)
+Depende: Z-082 · Gate: C, V (se visual)
+- [ ] Até 5 ajustes priorizados; mudança visual relevante exige nova proposta
+
+### Z-084 · Ajustes do teste (lote 2)
+Depende: Z-083 · Gate: C
+- [ ] Restante dos ajustes ou registro "sem ajustes"
+
+### Z-085 · Ligar a flag do feed em produção e relatório do bloco C
+Depende: Z-077, Z-078, Z-084, Z-016 (linha de base fechada), Z-144 (10 produtos com vídeo) · Gate: C
+- [ ] `VITE_FEED_MOBILE=on` em Production (variável + redeploy, sem mudança de código); smoke de deploy; 7 dias de observação comparados à linha de base no `PLANO_Z_PROGRESSO.md`
+
+## Bloco D — Entrada, quiz e cartão (Z-086..Z-110)
+
+### Z-086 · Revisão das quatro perguntas do localizador (CA031)
+Origem: `src/components/CampaignFinder.tsx`, `src/lib/campaignPresets.ts` · Toca: `campaignPresets.ts`, `campaignPresets.test.ts` · Depende: Z-010, D22 · Gate: T, D
+- [ ] Perguntas reescritas no guia de voz; aceite editorial (D22) registrado; `resolveCampaignFilters` mantém o contrato (testes existentes verdes)
+
+### Z-087 · Quinta pergunta: verba e quantidade
+Toca: `campaignPresets.ts` (`BUDGET_BANDS`), `campaignBrief.ts` · Depende: Z-086 · Gate: C, T
+- [ ] Reaproveita `budgetScope`/`budgetRange` que o briefing já tem em `src/lib/quoteBriefing.ts` (faixa por pessoa ou total) em vez de criar `BUDGET_BANDS`; quantidade em faixas ("até 50", "50–200", "200–1.000", "mais de 1.000"); sem valor em reais na tela até ZD-03; chega ao briefing nos campos existentes
+
+### Z-088 · Sexta pergunta: prazo pretendido
+Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
+- [ ] Reaproveita `eventDate` e data de recebimento de `quoteBriefing.ts`; data ou "sem data"; alerta de prazo curto só depois do número, conforme D13 (sem D13, sem alerta)
+
+### Z-089 · `QuizPage` mobile, uma pergunta por tela
+Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C
+- [ ] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "2 de 6"; pulável a qualquer momento com saída para o catálogo (limite 7)
+- [ ] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout
+- [ ] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
+- [ ] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03)
+- [ ] Teclado virtual aberto no campo nome: botão continua visível acima do teclado; testado (C19)
+
+### Z-090 · Resultado do quiz: a cara da campanha
+Toca: `src/lib/campaignResult.ts` (novo), teste · Depende: Z-089 · Gate: C, T
+- [ ] Resultado = nome (de uma lista de 8 nomes aprovados em Z-032, ex.: "Rotina que fica", "Evento que rende conteúdo"), clima, público, escala, 3 mecânicas de experiência (estação de gravação ao vivo, brinde conquistado, kit com abertura planejada etc.) e 6 produtos dos 40 por filtro
+- [ ] Nenhum nome classifica negativamente (limite 8); teste percorre todas as combinações
+- [ ] Nome do resultado é editável pela pessoa antes de compartilhar (C04)
+- [ ] "Ainda não sei" em tudo → resultado padrão "Explorar com calma" com 6 produtos variados (C12)
+- [ ] Tela de resultado desenhada para print: terço central sem botões nem barra, nome do resultado grande, rodapé discreto com o domínio; teste visual em 390×844 (G17)
+
+### Z-091 · Resultado segue para catálogo, kit e briefing (sem repetir)
+Origem: `campaignBrief.ts`, `useCatalogPageState.ts`, `quoteBriefing.ts` · Depende: Z-090 · Gate: C
+- [ ] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e
+- [ ] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01)
+
+### Z-092 · Função `api/og-card.ts` (edge) para o cartão
+Origem: lib `@vercel/og`; fontes de `@fontsource/space-grotesk` e `inter` lidas como `ArrayBuffer` · Toca: `api/og-card.ts`, `vercel.json` (rewrite `/cartao/:tipo`), `tests/api/og-card.test.ts` · Depende: Z-029 · Gate: C
+- [ ] Entrada só por token assinado emitido por `api/campaign-token.ts` (node; HMAC com segredo da Vercel via `api/_lib/webhookSignature.ts`; o navegador nunca assina) com nome da campanha, público, clima e até 3 SKUs; nada pessoal; token inválido → 404
+- [ ] Saída 1200×630 (OG) e 1080×1920 (stories) com cache de 1 dia; tempo < 1 s
+- [ ] Texto do cartão: acentos testados na fonte, emoji removido, máximo 40 caracteres com corte, sem URLs; lista de termos bloqueados em `shared/blockedTerms.ts` (mesma lista para capa da revista, kit e página do presente); rodapé discreto "feito no site da Promo" (C06, C07, G19)
+- [ ] Resposta com `Cache-Control: public, max-age=86400, s-maxage=604800` por token; limite por IP (60/min) via `check_site_rate_limit`; token inválido devolve 404 sem renderizar (R09)
+- [ ] Layout em flex puro (satori não suporta grid, `position: sticky`, `calc` em várias propriedades); fontes carregadas como `ArrayBuffer` no cold start; teste de renderização no CI gera o PNG de 3 tipos e compara dimensões (Z04)
+
+### Z-093 · Página pública do resultado (`/campanha/:token`)
+Toca: `src/pages/CampaignResultPage.tsx`, `api/site-page.ts` (meta OG dinâmico), `shared/pageMeta.ts` · Depende: Z-092 · Gate: C
+- [ ] Token = parâmetros assinados por `api/campaign-token.ts` (sem banco); OG image aponta para `api/og-card.ts`; preview no WhatsApp confere (teste manual com captura)
+- [ ] Rota `/campanha/:token`: rewrite em `vercel.json` para `api/site-page`, `X-Robots-Tag: noindex`, entrada em `shared/pageMeta.ts` com OG dinâmico
+- [ ] Página mostra o resultado e "montar a minha" (entra no quiz)
+- [ ] Token expirado ou adulterado → página 404 amigável com "monte a sua campanha" (A12)
+
+### Z-094 · Compartilhar no WhatsApp e no time
+Toca: `src/components/quiz/ShareResult.tsx`, `src/lib/whatsappContact.ts` · Depende: Z-093 · Gate: C, T
+- [ ] Botão principal "mandar para o time" (Web Share → WhatsApp); secundário "copiar link"; "baixar cartão" (stories) em terceiro; nome e empresa só entram no cartão se a pessoa marcar
+- [ ] Evento `quiz_share` com `destino: 'whatsapp'|'copiar'|'baixar'`
+
+### Z-095 · Nome da pessoa em pontos escolhidos
+Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T
+- [ ] Nome aparece em no máximo 3 lugares (gaveta, kit completo, confirmação); nunca em título de página nem em e-mail automático; teste garante ausência fora da lista
+
+### Z-096 · Quiz respeita o verificador de persuasão
+Depende: Z-090 · Gate: T
+- [ ] `persuasion:check` cobre `src/components/quiz/**` e `campaignResult.ts`; nenhuma pergunta capciosa (lista de padrões no verificador)
+
+### Z-097 · Eventos do quiz
+Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
+- [ ] `quiz_start`, `quiz_step` (`passo: '1'..'6'`), `quiz_finish`, `quiz_share`, `quiz_to_catalog`; nenhum valor de resposta enviado
+
+### Z-098 · Link de retorno pelo WhatsApp ("continuar em outro aparelho")
+Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-52 continua fora: nenhuma sincronização automática) · Toca: `src/lib/handoffLink.ts`, `QuoteDrawer.tsx` · Depende: Z-093 · Gate: C
+- [ ] "Mandar para mim" reaproveita a seleção compartilhada que já existe (`api/shared-selections.ts`: token, retenção e revogação prontos) em vez de inventar link assinado; o link não cabe 60 itens na URL e o navegador não pode assinar
+- [ ] Abrir o link em outro aparelho oferece "importar para a minha seleção" (reaproveitar o que `SharedSelectionPage` já faz ao adicionar itens); motivos (Z-073) viajam dentro do JSON da seleção se o contrato aceitar, senão ficam de fora com aviso
+- [ ] Sem sincronização automática (PF-52 continua fora do roadmap, D17)
+- [ ] O link leva também um token de capa assinado (`?c=`, `api/campaign-token.ts`, tipo `capa`) com nome da campanha, ideia, público, faixa de verba, prazo e até 3 etiquetas curtas por SKU; nada disso vai ao banco na fase 1; quem abre vê a capa e os motivos (S01, Z15)
+- [ ] Ao abrir, além de "Substituir sua seleção atual?" existe "Juntar com a minha seleção" (união sem duplicar SKU, respeitando `MAX_QUOTE_ITEMS`) (S08)
+- [ ] Rótulo "Me manda no WhatsApp"; a mensagem leva o link de retorno e os links dos itens, um por linha (G24)
+
+### Z-099 · e2e do quiz
+Toca: `e2e/quiz.mobile.spec.ts`, `e2e/quiz.desktop.spec.ts` · Depende: Z-091, Z-094 · Gate: C
+- [ ] Mobile: 6 telas, resultado, compartilhar (copiar), catálogo filtrado; desktop: `CampaignFinder` com perguntas novas
+
+### Z-100 · Teste com os 5 analistas: quiz e cartão
+Depende: Z-099 · Gate: T
+- [ ] "Você mandaria isso para o seu time?" por analista; nome de resultado que 2+ não mandariam é trocado
+
+### Z-101 · Ajustes do teste do quiz
+Depende: Z-100 · Gate: C, V (se visual)
+- [ ] Ajustes registrados ou "sem ajustes"
+
+### Z-102 · Item "pergunta" ligado ao quiz
+Toca: `QuestionFeedItem.tsx` · Depende: Z-058, Z-089 · Gate: C
+- [ ] A resposta do feed é a pergunta 1 do quiz; "continuar o quiz" leva à pergunta 2 sem repetir
+
+### Z-103 · Entradas por objetivo (CA022)
+Origem: `shared/ideaLandingPages.ts`, `src/lib/ideaLandings.ts` · Toca: `FeedBar.tsx` (Buscar), `CatalogFeedPage.tsx` · Depende: Z-063 · Gate: C
+- [ ] Atalhos "onboarding", "evento", "clientes VIP", "sustentáveis" como chips de busca; cada um aplica o preset e leva ao feed filtrado
+
+### Z-104 · Navegação e rodapé por tarefa (CA027)
+Toca: `src/components/Layout.tsx`, `src/App.tsx` · Depende: Z-049 (mockup de barra) · Gate: C, V
+- [ ] Menu desktop e mobile agrupado por tarefa (Encontrar, Montar, Apresentar, Falar com a gente); rodapé idem; rotas inalteradas
+
+### Z-105 · Validação do formulário ao digitar (CA075)
+Origem: `src/pages/QuotePage.tsx`, `ConversationForm.tsx` · Toca: os dois, `quoteRequest.ts` · Depende: Z-044 · Gate: C, T
+- [ ] Erro por campo ao sair do campo, mensagem conforme guia de voz; `aria-describedby`; nada bloqueia o envio além do que o contrato exige
+
+### Z-106 · Mensagens de falha que ajudam (CA089, D29)
+Toca: o catálogo de erros existente (localizar pelo que `scripts/validate-error-catalog.mjs` lê; `npm run db:site:error-catalog:check`), `QuotePage.tsx`, `ContactPage.tsx` · Depende: Z-105 · Gate: C, T
+- [ ] Toda falha de envio diz o que houve, que o rascunho foi guardado (`quoteDraft.ts`, `contactDraft.ts`) e o próximo passo (tentar de novo, WhatsApp); nenhuma mensagem técnica ao visitante
+
+### Z-107 · Rascunho sobrevive à falha e ao fechamento
+Toca: `quoteDraft.ts` (TTL 24 h → 7 dias para o rascunho de briefing, decisão documentada), teste · Depende: Z-106 · Gate: C
+- [ ] Reabrir o site mostra "você tinha um briefing em andamento" com retomar/descartar
+
+### Z-108 · Progresso que reconhece (Experiência 9)
+Toca: `src/components/ProgressTrail.tsx`, `Layout.tsx` · Depende: Z-044, Z-010 · Gate: C, T
+- [ ] Barra discreta ideia → seleção → kit → briefing; frase específica por etapa ("sua seleção cobre três momentos de uso", calculada de categorias reais); nunca "parabéns" genérico; `persuasion:check` cobre o arquivo
+
+### Z-109 · e2e de erros e progresso
+Toca: `e2e/errors-progress.mobile.spec.ts` · Depende: Z-106..Z-108 · Gate: C
+- [ ] Simula falha de rede no envio, confere rascunho e mensagem; confere frase da barra após salvar 3 categorias
+
+### Z-110 · Relatório do bloco D e ligar `VITE_QUIZ_V2`
+Depende: Z-099..Z-109 · Gate: C
+- [ ] Flag ligada em Production (variável + redeploy); 7 dias de `quiz_finish` e `quiz_share` comparados à linha de base
+
