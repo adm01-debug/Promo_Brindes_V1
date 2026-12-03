@@ -69,6 +69,15 @@ export type Database = {
         Args: { p_channel: string; p_request_id: string }
         Returns: Json
       }
+      confirm_site_briefing_asset_sanitized: {
+        Args: {
+          p_id: string
+          p_mime_type: string
+          p_sanitized_size_bytes: number
+          p_storage_path: string
+        }
+        Returns: string
+      }
       confirm_site_briefing_asset_verification: {
         Args: {
           p_id: string

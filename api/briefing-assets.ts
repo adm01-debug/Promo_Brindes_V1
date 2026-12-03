@@ -1,4 +1,6 @@
-import { matchesDeclaredFileSignature, readSignaturePrefix } from './_lib/fileSignatures.js';
+import { matchesDeclaredFileSignature } from './_lib/fileSignatures.js';
+import { stripImageMetadata } from './_lib/imageMetadata.js';
+import { declaresOversizedBody } from './_lib/httpRequest.js';
 import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.js';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
@@ -78,26 +80,71 @@ async function removeRejectedAsset(baseUrl: string, secret: string, path: string
   }).catch(() => undefined);
 }
 
-async function readStoredSignature(baseUrl: string, credential: string, path: string, signal: AbortSignal): Promise<Uint8Array | null> {
+function storageObjectUrl(baseUrl: string, path: string, authenticated: boolean): string {
   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-  const object = await fetch(`${baseUrl}/storage/v1/object/authenticated/${encodeURIComponent(BUCKET)}/${encodedPath}`, {
-    headers: { apikey: credential, Authorization: `Bearer ${credential}`, Range: 'bytes=0-1023' },
-    signal,
-  });
-  return object.ok ? readSignaturePrefix(object) : null;
+  const prefix = authenticated ? 'object/authenticated' : 'object';
+  return `${baseUrl}/storage/v1/${prefix}/${encodeURIComponent(BUCKET)}/${encodedPath}`;
 }
 
-type StoredAssetValidation = 'valid' | 'invalid' | 'missing';
+/**
+ * D11: o objeto é lido INTEIRO, não só os 1024 bytes da assinatura. O metadado
+ * que precisa sair pode estar em qualquer lugar do arquivo — inclusive depois
+ * do trecho que a assinatura confere.
+ */
+async function readStoredObject(baseUrl: string, credential: string, path: string, signal: AbortSignal): Promise<Uint8Array | null | 'too_large'> {
+  const object = await fetch(storageObjectUrl(baseUrl, path, true), {
+    headers: { apikey: credential, Authorization: `Bearer ${credential}` },
+    signal,
+  });
+  if (!object.ok) return null;
+  // Mesma ordem da E-049: o content-length declarado barra antes de
+  // materializar os bytes; a medição real decide quando o Storage não declara.
+  if (declaresOversizedBody(object.headers, MAX_ASSET_BYTES)) return 'too_large';
+  const body = new Uint8Array(await object.arrayBuffer());
+  return body.byteLength > MAX_ASSET_BYTES ? 'too_large' : body;
+}
 
-async function validateStoredAsset(baseUrl: string, credential: string, candidate: { path: string; mimeType: string; sizeBytes: number }, signal: AbortSignal): Promise<StoredAssetValidation> {
+type StoredAssetInspection =
+  | { status: 'missing' }
+  | { status: 'invalid' }
+  | { status: 'ok'; bytes: Uint8Array; changed: boolean };
+
+async function inspectStoredAsset(baseUrl: string, credential: string, candidate: { path: string; mimeType: string; sizeBytes: number }, signal: AbortSignal): Promise<StoredAssetInspection> {
   // PDFs ficam em quarentena até existir parser estrutural/CDR isolado. Não
   // aceite uma blacklist textual como prova de que um documento é inerte.
   if (candidate.mimeType === 'application/pdf') {
-    return 'invalid';
+    return { status: 'invalid' };
   }
-  const prefix = await readStoredSignature(baseUrl, credential, candidate.path, signal);
-  if (!prefix) return 'missing';
-  return matchesDeclaredFileSignature(candidate.mimeType, prefix) ? 'valid' : 'invalid';
+  const stored = await readStoredObject(baseUrl, credential, candidate.path, signal);
+  if (stored === null) return { status: 'missing' };
+  if (stored === 'too_large') return { status: 'invalid' };
+  if (!matchesDeclaredFileSignature(candidate.mimeType, stored)) return { status: 'invalid' };
+  const { bytes: sanitized, changed } = stripImageMetadata(candidate.mimeType, stored);
+  // A limpeza nunca pode produzir arquivo que a própria assinatura recusaria,
+  // nem arquivo maior: as duas coisas indicariam defeito no removedor, e o
+  // anexo é descartado em vez de ser gravado assim.
+  if (changed && (sanitized.byteLength > stored.byteLength || !matchesDeclaredFileSignature(candidate.mimeType, sanitized))) {
+    return { status: 'invalid' };
+  }
+  return { status: 'ok', bytes: sanitized, changed };
+}
+
+/** Regrava o objeto limpo com o Content-Type exato do anexo. */
+async function rewriteStoredAsset(baseUrl: string, secret: string, path: string, mimeType: string, bytes: Uint8Array, signal: AbortSignal): Promise<boolean> {
+  const written = await fetch(storageObjectUrl(baseUrl, path, false), {
+    method: 'PUT',
+    headers: {
+      apikey: secret,
+      Authorization: `Bearer ${secret}`,
+      'Content-Type': mimeType,
+      'Cache-Control': 'no-store',
+      'x-upsert': 'true',
+    },
+    // ArrayBuffer (nao Uint8Array) e o que o tipo BodyInit aceita aqui.
+    body: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer,
+    signal,
+  });
+  return written.ok;
 }
 
 export default async function handler(request: ApiRequest, response: ApiResponse) {
@@ -160,25 +207,33 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       return;
     }
 
-    const validBeforeLock = await validateStoredAsset(config.url, config.storageDeleteCredential, {
+    const beforeLock = await inspectStoredAsset(config.url, config.storageDeleteCredential, {
       path: candidate.path, mimeType: candidate.mimeType, sizeBytes: candidate.sizeBytes,
     }, controller.signal);
-    if (validBeforeLock === 'missing') {
+    if (beforeLock.status === 'missing') {
       response.status(409).json({ error: 'briefing_asset_upload_incomplete', message: 'A transferência ainda não foi confirmada. Tente enviar novamente.' });
       return;
     }
-    if (validBeforeLock === 'invalid') {
+    if (beforeLock.status === 'invalid') {
       await removeRejectedAsset(config.url, config.storageDeleteCredential, candidate.path, assetId, controller.signal);
       response.status(422).json({ error: 'briefing_asset_signature_mismatch', message: 'O conteúdo do arquivo não corresponde ao formato informado.' });
       return;
     }
 
-    const confirmed = await fetch(`${config.url}/rest/v1/rpc/confirm_site_briefing_asset_verification`, {
+    // D11: a regravação vem ANTES da confirmação. Confirmar primeiro e limpar
+    // depois deixaria uma janela em que o anexo está marcado como verificado
+    // com GPS e autor ainda no bucket.
+    if (beforeLock.changed && !await rewriteStoredAsset(config.url, config.storageDeleteCredential, candidate.path, candidate.mimeType, beforeLock.bytes, controller.signal)) {
+      throw new Error('briefing_asset_sanitize_write_failed');
+    }
+    const sanitizedSize = beforeLock.bytes.byteLength;
+
+    const confirmed = await fetch(`${config.url}/rest/v1/rpc/confirm_site_briefing_asset_sanitized`, {
       method: 'POST', headers: serviceHeaders(config.serviceCredential), body: JSON.stringify({
         p_id: assetId,
         p_storage_path: candidate.path,
         p_mime_type: candidate.mimeType,
-        p_size_bytes: candidate.sizeBytes,
+        p_sanitized_size_bytes: sanitizedSize,
       }), signal: controller.signal,
     });
     const verifiedAt = await confirmed.json().catch(() => null) as string | null;
@@ -186,10 +241,13 @@ export default async function handler(request: ApiRequest, response: ApiResponse
 
     // A confirmação torna o objeto imutável para o titular. Uma segunda leitura
     // fecha a janela entre a primeira inspeção e esse bloqueio (TOCTOU).
-    const lockedValid = await validateStoredAsset(config.url, config.storageDeleteCredential, {
-      path: candidate.path, mimeType: candidate.mimeType, sizeBytes: candidate.sizeBytes,
+    const locked = await inspectStoredAsset(config.url, config.storageDeleteCredential, {
+      path: candidate.path, mimeType: candidate.mimeType, sizeBytes: sanitizedSize,
     }, controller.signal);
-    if (lockedValid !== 'valid') {
+    // D11: além da assinatura, a limpeza roda de novo e TEM de responder "nada
+    // mudou". Se ainda houver metadado a remover, o objeto no bucket não é o
+    // que acabou de ser gravado — alguém escreveu nele durante a verificação.
+    if (locked.status !== 'ok' || locked.changed || locked.bytes.byteLength !== sanitizedSize) {
       await removeRejectedAsset(config.url, config.storageDeleteCredential, candidate.path, assetId, controller.signal);
       response.status(422).json({ error: 'briefing_asset_signature_mismatch', message: 'O arquivo mudou durante a verificação e foi descartado.' });
       return;
