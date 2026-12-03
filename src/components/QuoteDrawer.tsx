@@ -1,0 +1,325 @@
+import { ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useQuoteCart } from '../context/quoteCart';
+import { ClearSelectionConfirm } from './ClearSelectionConfirm';
+import { minimumQuantityNotice } from '../lib/quantityAdjustment';
+import { campaignBriefLabels } from '../lib/campaignBrief';
+import { replaceBrokenProductImage } from '../lib/images';
+import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
+import { trackFunnelEvent } from '../lib/analytics';
+import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
+import { lockBodyScroll } from '../lib/scrollLock';
+import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
+
+export function QuoteDrawer() {
+  const cart = useQuoteCart();
+  const campaignLabels = campaignBriefLabels(cart.campaign);
+  const location = useLocation();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const clearTriggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  // N-041: o manipulador de teclado lê a confirmação por referência. Antes ela
+  // era dependência do efeito do painel, e abrir/fechar a confirmação refazia
+  // trava de rolagem e devolução de foco do painel inteiro.
+  const confirmClearRef = useRef(confirmClear);
+  confirmClearRef.current = confirmClear;
+  const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
+  const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
+  const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
+  const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
+  // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
+  // sumir quando o painel fecha por Esc, clique fora, botão ou troca de rota.
+  const quantityDraftsRef = useRef(quantityDrafts);
+  quantityDraftsRef.current = quantityDrafts;
+  const commitDraftsOnCloseRef = useRef<() => void>(() => undefined);
+  commitDraftsOnCloseRef.current = () => {
+    const drafts = quantityDraftsRef.current;
+    const keys = Object.keys(drafts);
+    if (!keys.length) return;
+    for (const key of keys) {
+      const item = cart.items.find((candidate) => candidate.key === key);
+      if (!item) continue;
+      const isKit = Boolean(item.kitGroupId && item.kitQuantity && item.unitsPerKit);
+      const minimum = isKit ? Math.ceil(item.minQuantity / (item.unitsPerKit || 1)) : item.minQuantity;
+      const draft = drafts[key];
+      const requested = draft ? Number(draft) : minimum;
+      if (isKit && item.kitGroupId) cart.updateKitQuantity(item.kitGroupId, requested);
+      else cart.updateQuantity(item.key, requested);
+    }
+    setQuantityDrafts({});
+  };
+
+  // E-086: rascunho de quantidade de item removido (ou da seleção limpa) não fica pendurado.
+  useEffect(() => {
+    setQuantityDrafts((drafts) => {
+      const keys = new Set(cart.items.map((item) => item.key));
+      const kept = Object.entries(drafts).filter(([key]) => keys.has(key));
+      return kept.length === Object.keys(drafts).length ? drafts : Object.fromEntries(kept);
+    });
+  }, [cart.items]);
+
+  // E-074: "Link copiado" descreve a seleção de antes; qualquer mudança nela volta ao estado inicial.
+  useEffect(() => {
+    setShareState((state) => (state === 'copied' || state === 'shared' || state === 'limited' ? 'idle' : state));
+  }, [cart.items]);
+
+  useEffect(() => {
+    if (cart.drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
+    else commitDraftsOnCloseRef.current();
+  }, [cart.drawerOpen]);
+
+  const closeClearConfirmation = useCallback(() => {
+    setConfirmClear(false);
+    window.requestAnimationFrame(() => clearTriggerRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    cart.setDrawerOpen(false);
+    // A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável
+    // por vir de useState). `cart` é o valor memoizado do contexto e ganha
+    // nova referência a cada mudança de estado do carrinho — incluí-lo faria
+    // este efeito fechar o drawer a cada edição de item, mesmo sem navegação.
+    // Só a rota deve fechar o drawer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!cart.drawerOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const releaseScroll = lockBodyScroll();
+    if (!confirmClearRef.current) closeRef.current?.focus();
+
+    const handleKey = (event: KeyboardEvent) => {
+      if (confirmClearRef.current) return;
+      if (event.key === 'Escape') cart.setDrawerOpen(false);
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
+      )];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    const dialog = dialogRef.current;
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      releaseScroll();
+      window.removeEventListener('keydown', handleKey);
+      // Só devolve o foco se ele ainda está no painel ou caiu no body. Ao trocar de
+      // rota pelo painel, este cleanup pode rodar depois que a nova página já está
+      // na tela; sem a guarda, ele tirava o foco do campo em que a pessoa entrou
+      // (no Safari, o texto digitado em seguida se perdia).
+      const active = document.activeElement;
+      if (!active || active === document.body || dialog?.contains(active)) restoreFocus(previousFocus);
+    };
+    // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
+    // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
+    // campanha, limite...) — uma nova referência a cada edição de item. Incluí-lo
+    // reexecutaria este efeito a cada mudança de quantidade com o drawer aberto,
+    // roubando o foco de volta para closeRef enquanto a pessoa ainda digita.
+    // cart.drawerOpen e cart.setDrawerOpen já cobrem o que o efeito de fato lê.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cart.drawerOpen, cart.setDrawerOpen]);
+
+  useEffect(() => {
+    if (cart.drawerOpen && cart.itemCount === 0) closeRef.current?.focus();
+  }, [cart.drawerOpen, cart.itemCount]);
+
+  async function shareSelection() {
+    if (shareState === 'preparing') return;
+    if (cart.items.length > MAX_SHARED_SELECTION_ITEMS) {
+      setShareState('limited');
+      return;
+    }
+    let mode: 'native' | 'copy' = 'copy';
+    try {
+      setShareState('preparing');
+      let url: string | null;
+      if (persistentSharedSelectionsEnabled) {
+        const persistent = await createPersistentSharedSelection(cart.items);
+        url = persistent.url;
+        setManagedShareTokens(managedSharedSelectionTokens());
+      } else {
+        url = sharedSelectionUrl(cart.items);
+        if (!url) throw new Error('legacy_link_too_large');
+      }
+      if (navigator.share) {
+        await navigator.share({ title: 'Seleção de brindes | Promo Brindes', text: 'Referências para uma próxima campanha.', url });
+        mode = 'native';
+        setShareState('shared');
+      } else {
+        await navigator.clipboard.writeText(url);
+        setShareState('copied');
+      }
+      trackFunnelEvent('selection_shared', { item_count: cart.itemCount, mode });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setShareState('idle');
+        return;
+      }
+      setShareState('error');
+    }
+  }
+
+  async function revokeShare(token: string) {
+    try {
+      const revoked = await revokePersistentSharedSelection(token);
+      if (!revoked) throw new Error('not_revoked');
+      setManagedShareTokens(managedSharedSelectionTokens());
+      setShareState('idle');
+    } catch {
+      setShareState('error');
+    }
+  }
+
+  function updateItemQuantity(item: typeof cart.items[number], quantity: number) {
+    setQuantityDrafts((drafts) => {
+      const { [item.key]: _draft, ...remaining } = drafts;
+      return remaining;
+    });
+    if (item.kitGroupId && item.kitQuantity && item.unitsPerKit) cart.updateKitQuantity(item.kitGroupId, quantity);
+    else cart.updateQuantity(item.key, quantity);
+  }
+
+  function commitQuantityDraft(item: typeof cart.items[number]) {
+    const draft = quantityDrafts[item.key];
+    if (draft === undefined) return;
+    const isKit = Boolean(item.kitGroupId && item.unitsPerKit);
+    const minimum = isKit
+      ? Math.ceil(item.minQuantity / (item.unitsPerKit || 1))
+      : item.minQuantity;
+    const requested = draft ? Number(draft) : minimum;
+    const notice = minimumQuantityNotice(requested, minimum, isKit ? 'kits' : 'un.');
+    setQuantityNotices((notices) => {
+      const { [item.key]: _notice, ...remaining } = notices;
+      return notice ? { ...remaining, [item.key]: notice } : remaining;
+    });
+    updateItemQuantity(item, requested);
+  }
+
+  if (!cart.drawerOpen) return null;
+
+  return (
+    <div
+      className="drawer-backdrop"
+      role="presentation"
+      {...backdropDismissProps(() => cart.setDrawerOpen(false))}
+    >
+      <div
+        ref={dialogRef}
+        className="quote-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quote-drawer-title"
+      >
+        <div className="quote-drawer__header">
+          <div>
+            <span className="section-kicker">Sua seleção de produtos</span>
+            <h2 id="quote-drawer-title">Minha seleção</h2>
+          </div>
+          <button ref={closeRef} className="icon-button" onClick={() => cart.setDrawerOpen(false)} aria-label="Fechar seleção">
+            <X size={22} />
+          </button>
+        </div>
+
+        {cart.items.length === 0 ? (
+          <div className="quote-drawer__empty">
+            <span className="empty-icon"><ShoppingBag size={30} /></span>
+            <h3>Escolha o que desperta uma ideia.</h3>
+            <p>Explore o catálogo e adicione produtos. Quantidade, cor e contexto podem ser ajustados depois.</p>
+            <Link className="button button--dark" to="/catalogo">Explorar catálogo</Link>
+          </div>
+        ) : (
+          <>
+            <p className="sr-only" role="status" aria-live="polite">{cart.selectionLimitReached ? `Sua seleção chegou ao limite de ${cart.itemCount} produtos. Remova uma referência para incluir outra.` : ''}</p>
+            {cart.selectionLimitReached && <div className="quote-drawer__notice"><span>Sua seleção chegou ao limite de {cart.itemCount} produtos. Remova uma referência para incluir outra.</span><button type="button" className="text-button" onClick={cart.dismissSelectionLimit}>Entendi</button></div>}
+            <div className="quote-drawer__intro">
+              <p>{cart.itemCount} {cart.itemCount === 1 ? 'produto selecionado' : 'produtos selecionados'}</p>
+              <button ref={clearTriggerRef} className="text-button text-button--danger" type="button" onClick={() => setConfirmClear(true)}>Limpar seleção</button>
+            </div>
+            {campaignLabels.length > 0 && (
+              <div className="quote-drawer__campaign-context" role="group" aria-label="Briefing da campanha">
+                <strong>Briefing da campanha</strong>
+                <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>
+                <small>Ajuste as respostas no <Link to="/#ache-pelo-briefing">descobridor de campanhas</Link>, se o briefing mudou.</small>
+              </div>
+            )}
+            <label className="quote-drawer__campaign">
+              <span>Nome da campanha <em>opcional</em></span>
+              <input value={cart.selectionTitle || ''} maxLength={100} placeholder="Ex.: Boas-vindas do time 2026" onChange={(event) => cart.setSelectionTitle(event.target.value)} />
+              <small>Use um nome interno da campanha; evite nomes de pessoas, e-mails ou dados sensíveis.</small>
+            </label>
+            <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>
+            <div className="quote-drawer__items">
+              {cart.items.map((item) => (
+                <article className="drawer-item" key={item.key}>
+                  <Link to={`/produto/${item.slug}`} className="drawer-item__image" aria-label={`Abrir ${item.name}`}>
+                    <img src={item.imageUrl} alt="" width="96" height="96" loading="lazy" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
+                  </Link>
+                  <div className="drawer-item__content">
+                    <Link to={`/produto/${item.slug}`} className="drawer-item__name">{item.name}</Link>
+                    <p>Cód. {item.sku}{item.colorName ? ` · ${item.colorName}` : ''}</p>
+                    {quoteDecisionGroupsEnabled && <label className="drawer-item__decision">
+                      <span>Prioridade</span>
+                      <select
+                        aria-label={`Prioridade de ${item.name}`}
+                        value={item.decisionGroup || 'primary'}
+                        onChange={(event) => cart.setItemDecisionGroup(item.key, event.target.value as 'primary' | 'alternative')}
+                      >
+                        <option value="primary">Referência principal</option>
+                        <option value="alternative">Alternativa</option>
+                      </select>
+                    </label>}
+                    <div className="quantity-control quantity-control--small" role="group" aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade'} de ${item.name}`}>
+                      <button type="button" onClick={() => updateItemQuantity(item, (item.kitQuantity || item.quantity) - 1)} aria-label={item.kitGroupId ? 'Diminuir quantidade de kits' : 'Diminuir quantidade'}><Minus size={15} /></button>
+                      <input
+                        aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade desejada'} de ${item.name}`}
+                        inputMode="numeric"
+                        min={item.kitGroupId && item.unitsPerKit ? Math.ceil(item.minQuantity / item.unitsPerKit) : item.minQuantity}
+                        max="999999"
+                        type="number"
+                        value={quantityDrafts[item.key] ?? item.kitQuantity ?? item.quantity}
+                        onFocus={(event) => event.currentTarget.select()}
+                        onChange={(event) => setQuantityDrafts((drafts) => ({ ...drafts, [item.key]: event.target.value.replace(/\D/g, '') }))}
+                        onBlur={() => commitQuantityDraft(item)}
+                        onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }}
+                      />
+                      <button type="button" onClick={() => updateItemQuantity(item, (item.kitQuantity || item.quantity) + 1)} aria-label={item.kitGroupId ? 'Aumentar quantidade de kits' : 'Aumentar quantidade'}><Plus size={15} /></button>
+                    </div>
+                    {item.kitGroupId && item.kitQuantity && item.unitsPerKit && <small>{item.kitQuantity.toLocaleString('pt-BR')} kits × {item.unitsPerKit} = {item.quantity.toLocaleString('pt-BR')} un.</small>}
+                    {!item.kitGroupId && item.minQuantity > 1 && <small>Mín. {item.minQuantity.toLocaleString('pt-BR')} un.</small>}
+                    {quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}
+                  </div>
+                  <button className="drawer-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}>
+                    <Trash2 size={17} />
+                  </button>
+                </article>
+              ))}
+            </div>
+            <div className="quote-drawer__footer">
+              <div className="drawer-note">
+                <strong>Zero checkout. Zero compromisso.</strong>
+                <span>A curadoria analisa sua seleção e transforma tudo em uma proposta real.</span>
+              </div>
+              <Link className="button button--green button--wide" to="/orcamento">
+                Transformar em briefing <ArrowRight size={18} />
+              </Link>
+              <button className="text-button" type="button" onClick={() => cart.setDrawerOpen(false)}>Continuar escolhendo</button>
+            </div>
+          </>
+        )}
+      </div>
+      <ClearSelectionConfirm open={confirmClear} itemCount={cart.itemCount} idSuffix="quote-drawer" onCancel={closeClearConfirmation} onConfirm={() => { cart.clear(); setConfirmClear(false); }} />
+    </div>
+  );
+}

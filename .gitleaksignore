@@ -1,0 +1,5 @@
+# Falso positivo pontual (generic-api-key): senha fictícia de fixture e2e no
+# commit 1f2bc82 da PR #324. O valor saiu do arquivo no commit seguinte; como o
+# gitleaks da PR varre todos os commits da PR, sem esta linha o check `validate`
+# continua vermelho sem reescrever histórico (force-push proibido).
+1f2bc82bf42399b5d47a7432454719e62e1e201a:e2e/account-journeys.spec.ts:generic-api-key:46

@@ -1,0 +1,184 @@
+name: Quality gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan committed history for secrets
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: ./.github/actions/setup-node-project
+        with:
+          node-version: 24.15.0
+          npm-version: 11.17.0
+      # O escopo que bloqueia e o que vai ao ar: vulnerabilidade em dependencia de
+      # producao continua reprovando o build. Ferramenta de build (vite, vitest,
+      # eslint) nao e publicada no bundle, e passou a ser informativa depois que
+      # GHSA-fc5q-39xc-vjpf travou toda PR por `picomatch <=4.0.7` — faixa que
+      # inclui a ultima versao publicada, ou seja sem correcao para aplicar. Com o
+      # escopo anterior, uma PR de tres arquivos markdown morria neste passo.
+      - name: Run npm audit --audit-level=high (escopo de producao)
+        id: audit
+        run: npm audit --audit-level=high --omit=dev
+      # Mesma auditoria no escopo completo, sem bloquear: deixar de reprovar nao
+      # pode virar deixar de olhar. O resultado vai para o resumo do job.
+      - name: Run npm audit --audit-level=high (escopo completo, informativo)
+        id: audit_dev
+        continue-on-error: true
+        run: npm audit --audit-level=high
+      - name: Run npm audit signatures
+        id: audit_signatures
+        run: npm audit signatures
+      - run: npm run ledger:check
+      - name: Vigiar integridade das instruções para agentes
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          AGENT_INSTRUCTIONS_BASE=FETCH_HEAD node scripts/validate-agent-instructions.mjs
+      - name: Cache Playwright browsers
+        uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-chromium-
+      # O Chromium do Playwright não depende do repositório do Google Chrome.
+      # Removê-lo no runner efêmero evita falhas transitórias de hash nesse
+      # espelho antes que os testes do projeto possam começar.
+      # Falhas de DNS no mirror azure.archive.ubuntu.com são transitórias de
+      # infra; o retry no apt e o comparativo de lockfile são redundâncias
+      # baratas para não descartar um runner por uma resolução perdida.
+      - name: Install Chromium for Playwright
+        run: |
+          sudo grep -rl 'dl.google.com/linux/chrome-stable' /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null | xargs -r sudo rm -f || true
+          sudo rm -rf /var/lib/apt/lists/*
+          echo 'Acquire::Retries "3";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
+          for i in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            fi
+            echo "Playwright install falhou (tentativa $i); limpando cache e tentando de novo."
+            sudo rm -rf /var/lib/apt/lists/*
+            npx playwright install-deps chromium || true
+            sleep 10
+          done
+          echo "Playwright install falhou após 3 tentativas."
+          exit 1
+      # `npm run check` roda a suíte Vitest uma única vez, já com cobertura e
+      # limiares (`test:coverage`), e termina com `test:e2e`, cujo servidor
+      # (playwright.config.ts) reconstrói `dist/` com os três recursos ligados.
+      - name: Run npm run check
+        id: check
+        run: npm run check
+      - name: Record the performance budget evidence
+        id: performance
+        env:
+          # Mede o `dist/` deixado pelo servidor do e2e no fim de `npm run check`,
+          # construído com os três recursos ligados (webServer em
+          # playwright.config.ts): é o pior caso, conferido contra o teto de pior
+          # caso, sem um terceiro build só para medir (E-183).
+          PERFORMANCE_BUDGET_PROFILE: worst-case
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          npm run check:performance-budget 2>&1 | tee artifacts/performance-budget.log
+      - name: Reject production sourcemaps
+        run: test -z "$(find dist -type f -name '*.map' -print -quit)"
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "## Quality gate — $(date -u '+%Y-%m-%dT%H:%MZ')"
+            echo ""
+            echo "Commit: \`$GITHUB_SHA\`  Branch: \`${GITHUB_REF_NAME}\`"
+            echo ""
+            echo "| Check | Result |"
+            echo "| ----- | ------ |"
+            echo "| npm audit | ${{ steps.audit.outcome || 'skipped' }} |"
+            echo "| npm audit (escopo completo, informativo) | ${{ steps.audit_dev.outcome || 'skipped' }} |"
+            echo "| npm audit signatures | ${{ steps.audit_signatures.outcome || 'skipped' }} |"
+            echo "| Lint / type-check / testes com cobertura / e2e (npm run check) | ${{ steps.check.outcome || 'skipped' }} |"
+            echo "| Performance budget | ${{ steps.performance.outcome || 'skipped' }} |"
+            echo ""
+            echo "Resultado do job: \`${{ job.status }}\`. Cada linha acima e o resultado do PROPRIO passo;"
+            echo "um passo que nao chegou a rodar aparece como \`skipped\`, nao como \`failure\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage, browser and budget evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-evidence-${{ github.sha }}
+          path: |
+            coverage/
+            playwright-report/
+            test-results/
+            artifacts/performance-budget.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  cross-browser:
+    needs: validate
+    runs-on: ubuntu-24.04
+    # 20 minutos nao davam conta: em 17-18/11/2026 este job foi cancelado no
+    # teto tres vezes sem rodar um unico teste, sempre ainda dentro do apt-get
+    # de `playwright install --with-deps` (a execucao 44205830066 estava no
+    # pacote 130 de ~130 quando o teto chegou, com o mirror da Ubuntu a
+    # ~65 KB/s). O custo normal do job e de 258 a 360 segundos, entao 35
+    # minutos nao afrouxam o gate: so impedem que um mirror lento reprove PR
+    # sem relacao com o diff.
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-project
+        with:
+          node-version: 24.15.0
+          npm-version: 11.17.0
+      - name: Cache Playwright browsers
+        uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-firefox-webkit-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-firefox-webkit-
+      # Separado em dois passos de proposito: `--with-deps` junta a instalacao de
+      # ~130 pacotes de sistema com o download dos navegadores, e no log do job
+      # as duas aparecem como um passo so. Separadas, o relatorio diz qual das
+      # duas gastou o tempo quando este job voltar a estourar.
+      - name: Dependencias de sistema do Firefox e do WebKit
+        run: npx playwright install-deps firefox webkit
+      - name: Navegadores Firefox e WebKit
+        run: npx playwright install firefox webkit
+      - run: npm run test:e2e:cross-browser
+      - name: Upload cross-browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cross-browser-evidence-${{ github.sha }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 30

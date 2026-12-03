@@ -1,0 +1,269 @@
+# Contratos das funções do banco do site (Etapas 22 e 23)
+
+Escopo: projeto isolado `xlzmclcjdncjfdrjxclt`. Este documento consolida dois artefatos
+que antes só existiam espalhados em comentários de migration:
+
+- **Catálogo de erros** (Etapa 22): toda mensagem `invalid_*`/`*_exceeded`/`*_conflict`
+  lançada pelas RPCs, de onde vem, e como (se) o TypeScript trata.
+- **Convenção de versionamento de RPC** (Etapa 23): como mudar uma função sem deixar
+  órfã no catálogo.
+
+Gerado a partir de uma varredura real das migrations em 16/09/2026
+(`grep -rhoE "message = '[a-z0-9_]+'" site-supabase/supabase/migrations/*.sql`), não de
+memória — mantenha assim: ao adicionar uma mensagem de erro nova, rode a mesma busca e
+atualize a tabela abaixo na mesma migration/PR. `npm run db:site:error-catalog:check`
+(`scripts/validate-error-catalog.mjs`) faz a conferência e reprova o build; ele casa
+`message = '<token>'`, `message = format('<token>...` e a forma curta
+`raise exception '<token>'` (usada por `record_cron_heartbeat`).
+
+Linhas de código são citadas pelo símbolo (função, constante, código de erro), não por
+número de linha: o número envelhece a cada edição do arquivo e já apontou para o lugar
+errado aqui (a chamada de `finalize_site_storage_retention` mudou de linha em `api/retention.ts` e o documento seguiu apontando a antiga).
+
+## Catálogo de erros
+
+Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
+"entrada inválida" genérica) exceto onde indicado.
+
+| Mensagem | Função(ões) | Tratamento no TypeScript | HTTP |
+|---|---|---|---|
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` (via `create_site_quote_request`/`create_site_contact_request`) | `api/_lib/siteDatabase.ts` — `.includes('rate_limit_exceeded')` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `preflight_site_lead_request` | `api/_lib/siteDatabase.ts` (`enforceLeadPreflightRateLimit`) — `.includes('rate_limit_exceeded')` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `get_my_proposal_document` (30 downloads por 15 min) | `api/customer-proposals.ts` — vira `proposal_download_rate_limited` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `get_my_briefing_asset_verification` | `api/briefing-assets.ts` — vira `briefing_asset_rate_limited` | 429 |
+| `rate_limit_exceeded` | `site_private.consume_rate_limit` via `request_my_quote_adjustment` (5 por hora) | Chamada direta por supabase-js em `src/lib/customerAccount.ts`; **não traduzida** — a mensagem crua chega à tela do pedido | erro no pedido (sem HTTP próprio) |
+| `client_request_id_conflict` | `create_site_quote_request`, `create_site_contact_request` | `api/_lib/siteDatabase.ts` — `.includes('client_request_id_conflict')` | 409 |
+| `shared_selection_rate_limit_exceeded` | `create_site_shared_selection` | `api/_lib/sharedSelections.ts` — `.includes(...)` | ver `sharedSelections.ts` |
+| `authentication_required` (`errcode 42501`) | `get_my_quote_request(s)`, `get_my_proposal_document`, `claim_my_quote_requests`, `request_my_quote_adjustment` e RPCs F-30 (`get_my_data_access`, `export_my_data`, `correct_my_data`, `delete_my_data`) | Nas Functions, 401 com `authentication_required` (`api/customer-proposals.ts`, `api/briefing-assets.ts`); no navegador, `src/lib/briefingAssets.ts` e `src/lib/commercialBackofficeContract.ts` (`siteOperatorErrorMessage`) traduzem. As demais RPCs do portal vão direto por supabase-js e não passam pelo 503 do site | 401 nas Functions; mensagem de sessão expirada no navegador |
+| `invalid_quote_payload`, `invalid_contact_payload` | `create_site_quote_request`, `create_site_contact_request` | **Não mapeada** — a validação de `api/_lib/contracts.ts` já deveria ter barrado isso antes da RPC; chegar aqui é defesa em profundidade, não caminho esperado do usuário | genérico |
+| `invalid_client_request_id` | `create_site_quote_request`, `create_site_contact_request` | **Não mapeada** — mesma razão acima | genérico |
+| `invalid_item_decision_group` | `create_site_quote_request` | **Não mapeada** | genérico |
+| `invalid_status_filter` | `get_my_quote_requests`, `list_site_quote_requests` (back-office) | **Não mapeada** — filtro vem de UI própria, não de input livre do usuário | genérico |
+| `adjustment_message_required` | `request_my_quote_adjustment` | **Não mapeada** | genérico |
+| `too_many_pending_adjustments` (`errcode P0001`) | `request_my_quote_adjustment` | Limite transacional de solicitações pendentes por pedido; a Área do Cliente apresenta o erro do pedido sem criar uma solicitação duplicada | erro no pedido |
+| `verified_email_required` (`errcode 42501`) | `claim_my_quote_requests` e RPCs F-30 (`get_my_data_access`, `export_my_data`, `correct_my_data`, `delete_my_data`) | **Não mapeada** — fluxo interno, não acionável pelo usuário diretamente | genérico |
+| `identity_erased` (`errcode 42501`) | ~~`claim_my_quote_requests`~~ | **Removido (F-30 fix BUG 0002).** Uma conta recriada após autoexclusão LGPD não é mais bloqueada por completo: pedidos com `created_at > erased_at` (posteriores ao apagamento) podem ser associados; o histórico anterior permanece inacessível porque o e-mail já foi anonimizado (`titular-…@erased.invalid`). A associação usa `created_at` (server-side, imutável), e não `client_submitted_at` (navegador) — um relógio atrasado no navegador não oculta pedidos legitimamente posteriores ao apagamento. Não expõe o hash-túmulo ao cliente | n/a |
+| `quote_not_found` | `request_my_quote_adjustment` | **Não mapeada** | genérico |
+| `invalid_rate_limit_input` | `site_private.consume_rate_limit` | Interno — nunca deveria propagar a um chamador HTTP | n/a |
+| `invalid_lead_preflight_input` | `preflight_site_lead_request` | Interno — entrada é montada pelo backend após validação | n/a |
+| `invalid_mod11_input` | `site_private.mod11_check_digit` (via trigger `site_private.assign_quote_protocol` em `quote_requests`) | Interno — a base do protocolo é montada só com dígitos pela própria trigger; nunca deveria propagar a um chamador HTTP | n/a |
+| `invalid_notification_channel` | `claim_site_quote_notification` | Só chamada pelo backend (`api/notifications.ts`, envio imediato do lead): a falha vira confirmação `pending` e o lead segue com 201; o cron tenta de novo | 201 no lead (canal `pending`) |
+| `invalid_notification_claim_input` | `claim_site_notification_deliveries` | Cron de `api/notifications.ts`: o catch registra o heartbeat com falha e responde 503 | 503 (`notification_delivery_unavailable`) |
+| `invalid_notification_backlog_input` | `cancel_site_notification_backlog` (F-11) | Motivo do corte fora de 3..200 caracteres; a UI do back-office envia texto do operador e mostra o erro no painel | 400 no painel; não alcançável por visitante |
+| `invalid_notification_finalize_input` | `finalize_site_notification_delivery` | Cron de `api/notifications.ts` (mesmo catch); em `api/commercial-alerts.ts`, o equivalente responde `commercial_alerts_unavailable` | 503 (`notification_delivery_unavailable` / `commercial_alerts_unavailable`) |
+| `invalid_notification_acceptance_input` | `record_site_notification_provider_acceptance` | Idem | 503 (`notification_delivery_unavailable`) |
+| `invalid_notification_provider_event_input` | `apply_site_notification_provider_event` | `api/notification-events-resend.ts`/`-whatsapp.ts`; o erro vem da RPC, depois da assinatura já validada | 500 (`apply_failed`, para o provedor reentregar; mesmo tratamento nos dois handlers). O 400 é outra coisa: payload malformado detectado antes da RPC (`invalid_json`, `invalid_payload`, `invalid_event_timestamp`) |
+| `invalid_retry_attempts`, `invalid_retry_jitter` | `site_private.next_retry_at` | Interno — só chamado por `finalize_site_notification_delivery`, nunca com input de usuário | n/a |
+| `invalid_shared_selection_payload`, `invalid_shared_selection_item`, `duplicate_shared_selection_item` | `create_site_shared_selection` | `api/_lib/sharedSelections.ts` | ver arquivo |
+| `invalid_shared_selection_management_token` | `revoke_site_shared_selection` | `api/shared-selections.ts` | ver arquivo |
+| `invalid_selection_reference_set` | `normalize_selection_references` | fronteira interna; wrappers convertem para o erro público do fluxo | não exposto diretamente |
+| `invalid_shared_selection_rate_limit` | `consume_shared_selection_action_limit` | `api/_lib/sharedSelections.ts` | erro de configuração; não expor detalhe |
+| `invalid_retention_batch_size`, `invalid_retention_finalize_input` | `get_site_data_retention_candidates`, `finalize_site_data_retention` | Só chamado por `api/retention.ts` (cron), nunca por input de usuário | 503 (`retention_unavailable`, no catch do handler de `api/retention.ts`) |
+| `invalid_audit_retention_input` | `purge_site_admin_audit_logs` | Somente operação de retenção administrativa; valida lote e período mínimo antes de remover auditoria antiga | n/a |
+| `invalid_pii_read_retention_input` | `purge_site_pii_read_audit_log` | Somente operação de retenção da trilha de leitura de PII; valida janela (30..3650 dias) e tamanho do lote (1..5000) antes de remover auditoria antiga | n/a |
+| `invalid_site_storage_retention_input` | `finalize_site_storage_retention` | Somente `api/retention.ts` (`rpc('finalize_site_storage_retention')`); valida bucket, lote, UUID e resultado do expurgo assíncrono de Storage | 503 (`retention_unavailable`; nova tentativa no cron seguinte) |
+| `invalid_profile_fields` (`errcode 22023`) | correct_my_data — os dois campos em branco, ou display_name fora de 2–100 / company fora de 2–150 | Área do Cliente valida antes do envio; a RPC rejeita payload forjado (src/lib/customerAccount.ts + CustomerAccountPage) | erro no perfil |
+| `invalid_phone` (`errcode 22023`), `quote_request_not_open` (`errcode P0001`) | `correct_my_quote_phone` (telefone fora da regra de `api/_lib/contracts.ts`: trim, só `+` dígitos espaços `( ) . -`, 10–24 caracteres, 10–15 dígitos); `withdraw_my_quote_contact_consent` e `correct_my_quote_phone` (pedido fora de `new`/`triaged`/`in_progress`/`quoted`). Pedido inexistente ou de outra conta nessas duas e em `withdraw_my_whatsapp_consent` devolve `quote_request_not_found` (`errcode P0002`) (MG6/MG7) | **Sem chamador ainda** — a tela da Área do Cliente espera mockup aprovado; o cliente em `src/lib/customerAccount.ts` deve validar o telefone antes do envio e traduzir os três erros | erro no pedido |
+| `invalid_erasure_email` | `erase_customer_data` (Etapa 32) | Só `service_role`, executado manualmente via Studio (`docs/RUNBOOK_PEDIDO_TITULAR.md`) — nunca alcançável pela API pública | n/a |
+| `invalid_selection_payload`, `invalid_selection_reference`, `duplicate_selection_reference`, `invalid_selection_version` | `save_my_selection` | Área do Cliente valida antes do envio; a RPC rejeita payload forjado | erro no rascunho |
+| `selection_version_conflict`, `selection_limit_reached` (`errcode P0001`) | `save_my_selection`, `set_my_selection_archived`, `delete_my_selection` | Conflito visível com ação para recarregar; limite de 30 seleções, com arquivamento e exclusão | erro no rascunho |
+| `invalid_batch_size` | `purge_archived_customer_selections` | Somente cron de retenção; nunca aceita entrada direta do visitante | 503 |
+| `invalid_kit_composition` | `create_site_quote_request` | `api/_lib/contracts.ts` valida presença conjunta dos quatro campos e a igualdade `quantity = kitQuantity × unitsPerKit`; a RPC repete a defesa | 400 antes da RPC; genérico se a segunda linha disparar |
+| `invalid_kit_reference_set` | `site_private.enforce_valid_kit_reference_set` (triggers de `customer_selections` e `shared_selections`) | A aplicação normaliza a composição antes de persistir; o banco também bloqueia kit unitário, metadados divergentes e colisão do mesmo produto/variante | erro no rascunho ou 400 no link compartilhado |
+| `invalid_briefing_asset` | `create_my_briefing_asset` | `src/lib/briefingAssets.ts` valida nome, MIME e tamanho antes do RPC; a RPC impõe os mesmos limites e tipos | erro visível no anexo |
+| `briefing_asset_limit_reached` (`errcode P0001`) | `create_my_briefing_asset` | `src/lib/briefingAssets.ts` traduz para o limite combinado de 10 arquivos/50 MB por conta | erro visível no anexo |
+| `briefing_asset_not_deletable` (`errcode P0001`) | `delete_my_briefing_asset` | Arquivo já vinculado a pedido não pode ser removido pelo fluxo de rascunho; mensagem específica no frontend | erro visível no anexo |
+| `invalid_briefing_asset_attachment` | `attach_my_briefing_assets_to_quote` | O frontend só envia UUIDs retornados pela biblioteca privada; a RPC também exige pedido e lista válidos | erro genérico com opção de tentar vincular novamente |
+| `briefing_asset_attachment_conflict` (`errcode P0001`) | `attach_my_briefing_assets_to_quote` | Impede anexar arquivo de outro titular, já vinculado ou incompatível com o e-mail verificado | erro genérico com opção de tentar vincular novamente |
+| `briefing_asset_not_verified` (`errcode P0001`) | `site_private.require_verified_briefing_asset_attachment` | O endpoint `api/briefing-assets.ts` precisa validar a assinatura binária antes do vínculo; a interface mantém arquivos não verificados indisponíveis | erro visível no anexo |
+| `briefing_asset_verification_conflict` (`errcode P0001`) | `confirm_site_briefing_asset_sanitized` (e a descontinuada `confirm_site_briefing_asset_verification`) | Somente `api/briefing-assets.ts`; indica objeto ausente, expirado, já vinculado, metadado divergente após a inspeção ou tamanho maior que o reservado no upload | 503 sem expor detalhe interno |
+| `invalid_briefing_asset_verification` | `confirm_site_briefing_asset_sanitized` (e a descontinuada `confirm_site_briefing_asset_verification`) | Somente `api/briefing-assets.ts`; defesa para metadado de Storage malformado, fora da faixa, ou tamanho saneado nulo/menor que 1 | 503 sem expor detalhe interno |
+| `invalid_briefing_asset_retention_input` | `finalize_briefing_asset_retention` | **Legada, sem chamador**: `api/retention.ts` usa `finalize_site_storage_retention` (`rpc('finalize_site_storage_retention')`). A função continua no banco (`20260922150000_add_private_briefing_assets.sql:259`) e só seria alcançada por chamada manual | n/a enquanto não houver chamador |
+| `invalid_batch_size` | `get_briefing_asset_retention_candidates` | Somente `api/retention.ts` (`rpc('get_briefing_asset_retention_candidates')`); valida o tamanho do lote antes de listar candidatos | 503 (`retention_unavailable`; nova tentativa no cron seguinte) |
+| `invalid_occasion_id` | `set_my_occasion_favorite` | `src/lib/customerOccasionFavorites.ts` normaliza e rejeita IDs fora do formato editorial antes da RPC; resposta remota malformada vira indisponibilidade do recurso | erro na seleção de datas; sem gravar |
+| `invalid_favorite_state` | `set_my_occasion_favorite` | O contrato exige booleano explícito; `NULL` é rejeitado no banco em vez de ser interpretado como remoção | erro de contrato; sem gravar |
+| `occasion_favorite_limit_reached` (`errcode P0001`) | `set_my_occasion_favorite` | Limite transacional de 100 datas por conta; a interface mantém o estado anterior e informa que a sincronização não foi concluída | erro na seleção de datas |
+| `invalid_status_transition: <entity>.<de> -> <para> not allowed for <id>` (`format()`, prefixo fixo) | `site_private.enforce_status_transition` (Etapa 8, reaproveitada por `notification_deliveries` na Etapa 9) e `update_site_quote_status` (back-office, `format('invalid_status_transition: %s -> %s')`) | Pela API pública, inalcançável. Pelo back-office, `src/lib/commercialBackofficeContract.ts` (`siteOperatorErrorMessage`) traduz para "Essa mudança de status não é permitida pela máquina de estados." | n/a na API pública; aviso na tela do back-office |
+| `invalid_notification_delivery_transition: ...` (`format()`, prefixo fixo) | `site_private.enforce_notification_delivery_lease_and_attempts` (Etapa 9) | Idem — só update administrativo direto | n/a |
+| `invariant_violated: ...` (`format()`, prefixo fixo, `errcode 23505`/`23514`) | Blocos `do $$ ... $$` de pré-checagem em migrations (Etapas 15, 24) | Só roda durante `db push`, nunca em runtime de request | n/a |
+| `unknown_cron_name`, `invalid_cron_outcome` (`raise exception '<token>'`) | `record_cron_heartbeat` (nome fora de `retention`/`notifications`/`commercial-alerts`, ou `p_ok` nulo) | `api/_lib/cronHeartbeats.ts` (`recordCronHeartbeat`): resposta não-ok vira `cron_heartbeat_write_failed` no log e o cron segue; o tipo `CronName` impede nome fora da lista | n/a (o cron não muda a resposta) |
+| `invalid_notification_suppression_input` | `get_site_notification_suppression` (hash fora do formato sha256 hex) | **Sem chamador no código** (`src/`, `api/`, `shared/` não chamam a RPC; só o tipo gerado a cita) — concedida só a `site_api`/`service_role`; se ganha consumidor (back-office) é decisão pendente do PF-12. A RPC é a única defesa | n/a enquanto não houver chamador |
+| `invalid_notification_reprocessing_input` | `reprocess_site_notification_deliveries` (lote vazio/acima de 100, ou motivo fora de 3–200 caracteres) | A UI de back-office exige seleção e motivo antes de habilitar o botão; chegar aqui é defesa em profundidade | 400 na tela de back-office |
+| `invalid_notification_reconciliation_input` | `reconcile_site_notification_provider_events` (lote fora de 1–500) | Só `api/retention.ts` — o tamanho do lote é constante no código | 503 (`retention_unavailable`) |
+| `invalid_notification_report_input` | `get_site_notification_delivery_report` (limite fora de 1–200) | Só o back-office; o limite é fixo na chamada do cliente | genérico |
+| `invalid_notification_event_purge_input` | `purge_site_notification_provider_events` (retenção fora de 7–3650 dias ou lote fora de 1–5000) | Só `api/retention.ts`; constantes fixas (`ORPHAN_EVENT_RETENTION_DAYS`, `ORPHAN_EVENT_BATCH_SIZE`) | 503 (`retention_unavailable`) |
+| `not_a_site_operator` (`errcode 42501`) | Todas as 5 RPCs de back-office (`list_site_quote_requests`, `get_site_quote_request`, `update_site_quote_status`, `reply_site_quote_adjustment`, `publish_site_quote_proposal`) via `assert_site_operator()`, mais `get_site_notification_delivery_report` e `reprocess_site_notification_deliveries` (F-12) | `src/lib/commercialBackofficeContract.ts` — `isSiteOperatorError` + `siteOperatorErrorMessage` | 403 (renderizado como aviso na tela) |
+| `request_id_required`, `status_required`, `adjustment_id_required`, `response_required`, `title_required`, `storage_path_required` | RPCs de back-office (parâmetro obrigatório ausente) | Defesa em profundidade: a UI já envia tudo preenchido; se chegar aqui, o erro é exibido cru | genérico |
+| `quote_request_not_found`, `adjustment_not_found` | `get_site_quote_request`, `update_site_quote_status`, `reply_site_quote_adjustment`, `publish_site_quote_proposal` | `src/lib/commercialBackofficeContract.ts` — `siteOperatorErrorMessage` | genérico |
+| `quote_request_changed_concurrently` (`errcode 40001`) | `update_site_quote_status` (o `select ... for update` não encontrou mais o status esperado), `publish_site_quote_proposal` | UI recarrega o detalhe e pede para repetir a ação (`siteOperatorErrorMessage`) | genérico |
+| `invalid_adjustment_status` | `reply_site_quote_adjustment` (status fora de `triaged`/`resolved`/`closed`) | Defesa em profundidade: o tipo `SiteAdjustmentReplyStatus` já restringe na UI | genérico |
+| `response_too_long` | `reply_site_quote_adjustment` (resposta acima de 500 caracteres, `errcode 22023`) | Defesa em profundidade: `BackofficePage.tsx` já limita com `maxLength={500}` e o `check` de `site_quote_adjustment_events` repete o limite. A RPC recusa em vez de cortar, porque `left()` escondia a condição comercial no fim do texto | genérico |
+| `proposal_requires_in_progress` | `publish_site_quote_proposal` (só publica a partir de `in_progress`) | `siteOperatorErrorMessage` orienta mover o pedido para `in_progress` antes de publicar | genérico |
+| `proposal_file_not_found` (`errcode P0002`) | `publish_site_quote_proposal` (o PDF informado não existe em `storage.objects` no bucket `customer-proposals`) | `siteOperatorErrorMessage` pede para conferir o caminho e enviar o PDF antes de publicar; `isSiteProposalRejected` mostra no formulário | genérico |
+| `quoted_requires_proposal_publication` | `update_site_quote_status` (o estágio `quoted` promete uma proposta no portal) | `allowedStatuses` já omite `quoted`; a RPC recusa como segunda linha de defesa | genérico |
+| `invalid_storage_path` | `publish_site_quote_proposal` (caminho fora do padrão `nome.pdf` do bucket `customer-proposals`) | `siteOperatorErrorMessage` explica que o caminho precisa ser `pasta/arquivo.pdf` | genérico |
+| `contact_request_not_found` (`errcode P0002`) | `update_site_contact_status` (MG9: id que não existe em `contact_requests`) | `src/lib/contactBackofficeContract.ts` — `siteContactErrorMessage`, helper pronto para a aba Contatos (L25); nenhuma tela o chama ainda | genérico |
+| `contact_request_changed_concurrently` (`errcode 40001`) | `update_site_contact_status` (o update condicionado ao status lido não encontrou mais o contato nesse status) | `src/lib/contactBackofficeContract.ts` — `isSiteContactConflict`, helper pronto para a aba Contatos (L25), que deve recarregar a fila e pedir para repetir a ação; nenhuma tela o chama ainda | genérico |
+
+**Leitura honesta desta tabela**: a maioria das mensagens `invalid_*` de `create_site_*`
+não tem tratamento HTTP específico porque **não deveriam ser alcançáveis** — a validação
+de `api/_lib/contracts.ts` roda antes e é mais estrita. Elas existem como a segunda
+linha de defesa (a RPC nunca confia cegamente no chamador), não como contrato de erro
+para o frontend. Só `rate_limit_exceeded`, `client_request_id_conflict` e as de
+`shared_selections`/`webhook` têm tratamento dedicado porque são cenários que a
+validação de entrada não consegue prevenir (dependem de estado do banco, não só do
+payload).
+
+## Decisão registrada — retaguarda pg_cron, adiada (Etapa 34)
+
+Avaliado e adiado, não implementado como meia-medida. `pg_cron` + `pg_net` estão
+disponíveis no projeto (confirmado em `pg_available_extensions`) mas não instalados.
+Implementar isto direito exige, além de agendar os dois jobs:
+
+1. **Lock advisory compartilhado** com o caminho da Vercel, para as duas origens nunca
+   rodarem ao mesmo tempo — sem isso, a "retaguarda" pode duplicar entregas em vez de
+   só cobrir uma falha real.
+2. **Réplica da lógica de negócio em SQL** (o job do `pg_cron` chamaria as mesmas RPCs,
+   mas via `pg_net` teria que reautenticar como `site_api`/`service_role` de dentro do
+   banco — gerenciar essa credencial dentro de uma configuração de `cron.job` é uma
+   superfície nova de exposição de segredo, não trivial).
+3. **`site_notification_queue_health` ganhar `lastRunAt` por origem**, para o alerta
+   (Etapa 42) saber diferenciar "cron da Vercel silencioso, retaguarda cobrindo" de
+   "as duas origens paradas".
+
+Dado o estágio atual do site (volume baixo, Vercel Cron é a origem primária e
+confiável), o retorno de implementar isso agora não compensa o risco de uma
+implementação apressada de lock/reautenticação — exatamente o tipo de atalho que este
+plano evita em outras etapas (ex.: Etapa 27). Fica como item de backlog explícito, não
+como um `cron.schedule` silenciosamente incompleto.
+
+## Atendimento a pedido de apagamento do titular (Etapa 32)
+
+Não há painel administrativo neste projeto. Até que exista um, um pedido de
+apagamento (LGPD art. 18) chegado por qualquer canal (e-mail, WhatsApp) é atendido
+manualmente:
+
+```sql
+select public.erase_customer_data('email-do-titular@exemplo.com');
+```
+
+Rodar autenticado como `service_role` (Studio > SQL Editor já roda dessa forma). A
+função devolve `storagePathsToRemove` — os PDFs de proposta associados foram apagados do
+banco, mas os objetos no bucket `customer-proposals` do Storage precisam ser removidos
+manualmente a partir dessa lista (`storage.buckets`, via Studio ou pela API do Storage).
+Guarde a saída da função como evidência de que o pedido foi atendido (data, e-mail,
+contagens) — ela não fica registrada em nenhum lugar além do que você salvar.
+
+## Decisão registrada — PII em repouso, adiada (Etapa 27)
+
+O plano original previa "hash para busca + mascaramento nas funções `get_my_*`" como
+subconjunto seguro da etapa, deixando criptografia completa (pgsodium) como spike à
+parte. Ao detalhar a implementação, essa divisão não sobrevive ao exame:
+
+1. **Mascarar nas funções `get_my_*` não faz sentido** — essas funções retornam os
+   dados do próprio titular autenticado (`auth.uid()`); mascarar o e-mail/telefone de
+   alguém para ele mesmo não reduz exposição nenhuma, só piora a experiência.
+2. **Hash para busca não substitui o valor em claro** — `site_api` (Etapa 25) e o
+   worker de notificações (`api/notifications.ts`) **precisam** do e-mail/telefone reais
+   para enviar a confirmação; um hash ao lado não impede que a coluna original continue
+   em texto puro, então não reduz a exposição num backup/dump.
+3. A mitigação real seria criptografia de coluna (pgsodium) com gerenciamento de chave
+   — exatamente o que o plano original já qualificava como "spike separado, com revisão
+   de design dedicada", não algo para decidir no meio de um lote de 50 etapas.
+
+**Decisão: etapa 27 fica formalmente adiada**, não implementada como meia-medida. Se
+isto voltar à pauta, o ponto de partida é pgsodium com chave no Vault do Supabase,
+avaliando separadamente: rotação de chave, custo de decriptar em toda leitura do
+backend, e se o valor supera o de simplesmente reduzir ainda mais quem tem acesso de
+leitura a essas colunas (já bem mais restrito depois da Etapa 25).
+
+## Decisão registrada — exposição do token de seleção compartilhada (Etapa 28)
+
+`site_private.shared_selections.token uuid primary key` é o próprio token de acesso
+público ao link (não um identificador interno) — quem lê a tabela (backup, Studio, ou
+`site_api`, que precisa de `select` nela para `get_site_shared_selection`) vê todos os
+links ativos, ao contrário de `management_token_hash`, que já é armazenado como hash.
+
+**Decisão: aceitar o risco, não implementar `token_hash` como chave.** Razões:
+
+1. O token tem 122 bits de aleatoriedade (UUID v4), expira em até 31 dias
+   (`check (expires_at <= created_at + interval '31 days')`) e não carrega PII — o pior
+   cenário de exposição é alguém enumerar links de seleção de produtos ainda válidos,
+   não dados pessoais.
+2. O acesso a essa tabela já está bem mais restrito depois da Etapa 25: só `site_api`
+   (via JWT que não chega ao navegador) e `service_role` a alcançam — não é mais
+   `service_role` sozinho com acesso a tudo.
+3. Migrar para `token_hash` exigiria period de compatibilidade dupla (tokens já emitidos
+   continuam existindo por até 31 dias) e mudar `create_site_shared_selection`,
+   `get_site_shared_selection` e `revoke_site_shared_selection` simultaneamente — custo
+   de implementação e de revisão desproporcional ao ganho, dado o ponto 1.
+
+Reavaliar se algum dia o conteúdo de uma seleção compartilhada passar a incluir dado
+pessoal (hoje só tem `id`/`q`/`v` de produto — ver `create_site_shared_selection` em
+`docs/DATABASE_FUNCTION_CONTRACTS.md`), ou se o prazo de expiração for estendido.
+
+## Decisão registrada — normalização de telefone, adiada (Etapa 24)
+
+O plano original previa normalização canônica de e-mail **e** telefone (E.164) direto no
+banco. Ao implementar (`20260916150000_add_email_normalization.sql`), o escopo foi
+revisado: e-mail é seguro de normalizar em SQL puro (`trim` + `lower`, sem ambiguidade);
+telefone para E.164 de verdade exige inferir código de país, tratar números já
+formatados de jeitos diferentes, e uma biblioteca de parsing decente
+(`libphonenumber` ou equivalente) — que não existe hoje nem no TypeScript
+(`api/_lib/contracts.ts` guarda o telefone como veio, só valida formato). Implementar
+uma versão simplificada em PL/pgSQL sem essa garantia seria pior que não normalizar:
+criaria uma falsa sensação de dado limpo, e uma constraint baseada nela poderia
+rejeitar números legítimos.
+
+**Decisão: etapa 24 fica formalmente adiada quanto a telefone** (e-mail foi
+implementado por completo — `site_private.normalize_email`, constraint aplicada,
+`create_site_*` normalizam antes de gravar). Encontrada como gap de documentação numa
+auditoria em 16/09/2026: a decisão já estava correta e registrada no cabeçalho da
+migration, mas o texto do plano nunca foi atualizado para refletir o descope, dando a
+impressão de etapa 100% completa. Se isto voltar à pauta, o ponto de partida é escolher
+uma biblioteca de parsing (TypeScript, chamada antes da escrita — não PL/pgSQL) e
+decidir a suposição de país padrão para números sem DDI.
+
+## Decisão registrada — rate limit de borda, adiada (Etapa 30)
+
+O plano original previa duas camadas: uma regra de borda (Vercel Firewall/rate limit
+por IP/rota) como primeira linha, e a camada de banco (`rate_limit_buckets`) como
+segunda. Só a camada de banco foi implementada
+(`20260916180000_tune_high_churn_tables.sql`: `unlogged`, autovacuum agressivo; a purga
+por retenção já existia). A regra de borda nunca foi configurada nem documentada.
+
+**Decisão: etapa 30 fica formalmente adiada quanto à camada de borda.** Motivo
+encontrado numa auditoria em 16/09/2026 (não documentado antes): configurar Vercel
+Firewall é uma mudança de infraestrutura de produção (afeta todo o tráfego do domínio,
+não só este banco) que não deveria ser feita por uma sessão focada em banco de dados
+sem revisão de alguém com visão do tráfego real do site — limiares errados bloqueiam
+usuários legítimos, não é um `--dry-run` reversível como as migrations. A camada de
+banco sozinha já absorve o custo de um ataque melhor que nada (a tabela é `unlogged`,
+efêmera, com autovacuum agressivo), mas não impede que ele chegue ao banco. Também não
+implementado: teste de carga (`autocannon` ou equivalente) validando latência estável
+sob a camada de banco isolada — o soak test da Etapa 38 mede a fila de notificações,
+não o rate limit especificamente. Se isto voltar à pauta, o ponto de partida é a
+configuração de Firewall da Vercel com limiares baseados em tráfego real observado, não
+um chute.
+
+## Convenção de versionamento de RPC
+
+1. **Assinatura igual, comportamento diferente**: `create or replace function`. É o caso
+   comum (a maioria das migrations deste plano).
+2. **Assinatura diferente** (parâmetro novo, removido, ou tipo mudado):
+   `create or replace function` com uma assinatura diferente cria uma **segunda**
+   função em vez de substituir a original — a antiga fica órfã no catálogo, ainda
+   executável se algum grant sobrevivesse. Sempre precedido de
+   `drop function if exists nome_antigo(tipos_antigos);` na mesma migration
+   (exemplo real: `20260914120000_fix_notification_outbox_contract.sql`, ao inserir
+   `p_lease_token` em `finalize_site_notification_delivery`).
+3. **Mudança de semântica incompatível sem mudar assinatura** (raro — evitar): preferir
+   criar `nome_v2` e manter a original por um ciclo de deploy, documentando a
+   descontinuação, em vez de trocar o comportamento por baixo do mesmo nome/assinatura.
+4. Toda função pública (schema `public`) exposta a `anon`/`authenticated`/`service_role`
+   termina a migration com `revoke all ... from public, anon, authenticated` seguido do
+   `grant execute` explícito só para quem precisa — nunca depender do grant implícito de
+   `create function`.
+5. Teste automatizado (`site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql`,
+   já presente): `select proname, count(*) from pg_proc where pronamespace='public'::regnamespace group by proname having count(*) > 1` deve retornar zero linhas — nenhuma função
+   pública pode ter duas assinaturas simultâneas (indicaria um `drop` esquecido).

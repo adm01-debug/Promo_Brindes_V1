@@ -1,0 +1,542 @@
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { normalizeCampaignBrief } from '../lib/campaignBrief';
+import { localDateInputValue } from '../lib/quoteCalendar';
+
+const mocks = vi.hoisted(() => {
+  const items = [{
+    key: '11111111-1111-4111-8111-111111111111::sem-cor', productId: '11111111-1111-4111-8111-111111111111',
+    slug: 'mochila', name: 'Mochila', sku: 'MO-42', imageUrl: '/images/product-placeholder.svg',
+    minQuantity: 50, quantity: 100, productUnavailable: false, variantUnavailable: false,
+  }];
+  let listeners: Array<() => void> = [];
+  let campaign: ReturnType<typeof normalizeCampaignBrief> = { source: 'finder', moment: 'evento', audience: 'clientes', scale: '51-200', mood: 'util' };
+  const emit = () => { for (const listener of [...listeners]) listener(); };
+  return {
+    items,
+    subscribe: (listener: () => void) => { listeners.push(listener); return () => { listeners = listeners.filter((candidate: () => void) => candidate !== listener); }; },
+    getCampaign: () => campaign,
+    setCampaign: vi.fn((next: ReturnType<typeof normalizeCampaignBrief>) => { campaign = normalizeCampaignBrief(next); emit(); }),
+    resetCampaign: () => { campaign = { source: 'finder', moment: 'evento', audience: 'clientes', scale: '51-200', mood: 'util' }; emit(); },
+    clearSubmissionAttempt: vi.fn(),
+    setSelectionTitle: vi.fn(),
+    user: null as { id: string; email?: string } | null,
+    track: vi.fn(),
+    submitQuoteRequest: vi.fn(),
+    // N-160: a idade do rascunho recuperado é o que decide o evento de retomada.
+    draftAgeMs: undefined as number | undefined,
+  };
+});
+
+vi.mock('../context/quoteCart', async () => {
+  const { useSyncExternalStore } = await import('react');
+  return {
+    useQuoteCart: () => {
+      const campaign = useSyncExternalStore(mocks.subscribe, mocks.getCampaign, mocks.getCampaign);
+      return {
+        items: mocks.items,
+        itemCount: 1,
+        selectionTitle: 'Feira de outubro',
+        campaign,
+        setCampaign: mocks.setCampaign,
+        setSelectionTitle: mocks.setSelectionTitle,
+        totalUnits: 0,
+        setDrawerOpen: vi.fn(),
+        clear: vi.fn(),
+        reset: vi.fn(),
+        replaceItems: vi.fn(),
+      };
+    },
+  };
+});
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: mocks.user }) }));
+vi.mock('../components/Seo', () => ({ Seo: () => null }));
+vi.mock('../components/ContextualFaq', () => ({ ContextualFaq: () => null }));
+vi.mock('../components/BriefingAssetUploader', () => ({ BriefingAssetUploader: () => null }));
+vi.mock('../lib/quoteRequest', () => ({ buildQuotePayload: vi.fn(() => ({})), submitQuoteRequest: mocks.submitQuoteRequest, sanitizeLeadPageUrl: vi.fn() }));
+vi.mock('../lib/quoteSubmission', () => ({
+  sameQuoteSelectionContext: vi.fn(() => true), sameQuoteSelection: vi.fn(() => true), remainingItemsAfterSubmission: vi.fn(),
+}));
+vi.mock('../lib/briefingAssets', () => ({ attachMyBriefingAssetsToQuote: vi.fn() }));
+vi.mock('../lib/http', () => ({
+  ClientRequestError: class extends Error { constructor(message: string, readonly status?: number, readonly code?: string, readonly fields: Array<{ field: string; code: string; message: string }> = []) { super(message); } }, getOrCreateSubmissionAttempt: () => ({ submittedAt: new Date(0).toISOString(), id: 'a1b2c3' }), clearSubmissionAttempt: mocks.clearSubmissionAttempt,
+}));
+// N-160: `draftAgeBand` vem do módulo real de propósito — quem traduz
+// milissegundos em faixa é a função de produção, não um substituto do teste.
+vi.mock('../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/analytics')>()),
+  trackFunnelEvent: mocks.track,
+}));
+vi.mock('../lib/quoteDraft', () => ({
+  EMPTY_QUOTE_CONTACT: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false },
+  QUOTE_DRAFT_RETENTION_LABEL: '24 horas nesta aba do navegador',
+  loadQuoteDraft: () => ({ contact: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false }, briefing: { actionName: '', budgetRange: '', budgetScope: '', eventDate: '', deadlineFlexibility: '', responseChannel: '', brandAssetStatus: '' }, ageMs: mocks.draftAgeMs }),
+  saveQuoteDraft: vi.fn(), clearQuoteDraft: vi.fn(),
+}));
+vi.mock('../lib/quoteRepeat', () => ({ loadQuoteRepeat: () => undefined, clearQuoteRepeat: vi.fn() }));
+vi.mock('../lib/personalDataReset', () => ({ clearPersonalQuoteStorage: vi.fn() }));
+vi.mock('../lib/quoteConfirmation', () => ({
+  confirmationDeliveryLabel: () => '', quoteConfirmationTitle: () => '',
+  quoteAnalysisPromise: () => 'Nosso time vai analisar a sua solicitacao.',
+}));
+vi.mock('../lib/useInitialSuccessScroll', () => ({ useInitialSuccessScroll: vi.fn() }));
+import QuotePage from './QuotePage';
+
+const renderPage = () => render(<MemoryRouter initialEntries={['/orcamento']}><QuotePage /></MemoryRouter>);
+
+describe('data mínima do briefing', () => {
+  it('usa o calendário comercial brasileiro em vez de converter o instante para UTC', () => {
+    expect(localDateInputValue(new Date('2026-09-09T02:45:00.000Z'))).toBe('2026-09-08');
+    expect(localDateInputValue(new Date('2026-01-02T03:05:00.000Z'))).toBe('2026-01-02');
+  });
+
+  it('permanece no dia de São Paulo durante a virada UTC', () => {
+    expect(localDateInputValue(new Date('2026-09-13T01:30:00.000Z'))).toBe('2026-09-12');
+  });
+});
+
+describe('editor do contexto da campanha no orçamento (PF-41)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.setCampaign.mockClear();
+  });
+  afterEach(() => {
+    cleanup();
+    mocks.setCampaign.mockClear();
+    mocks.clearSubmissionAttempt.mockClear();
+  });
+
+  it('deixa ajustar uma dimensão do contexto e salva no carrinho', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    fireEvent.change(screen.getByLabelText('Clima'), { target: { value: 'premium' } });
+    expect(mocks.setCampaign).toHaveBeenCalledWith(expect.objectContaining({ mood: 'premium', moment: 'evento', source: 'finder' }));
+  });
+
+  it('permite remover o contexto recuperado do carrinho sem abrir o editor (CA 040)', () => {
+    renderPage();
+    // O botao tem de estar na superficie visivel, nao atras de "Ajustar contexto".
+    expect(screen.queryByLabelText('Editor do contexto da campanha')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
+    expect(mocks.setCampaign).toHaveBeenCalledWith(undefined);
+  });
+
+  it('invalida a tentativa de envio ao editar o contexto (reenvio sem 409)', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    fireEvent.change(screen.getByLabelText('Clima'), { target: { value: 'premium' } });
+    expect(mocks.clearSubmissionAttempt).toHaveBeenCalledWith('promo-brindes:quote-attempt');
+  });
+
+  it('invalida a tentativa de envio ao remover o contexto', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
+    expect(mocks.clearSubmissionAttempt).toHaveBeenCalledWith('promo-brindes:quote-attempt');
+  });
+
+  it('mantém o editor visível ao limpar o último campo do contexto', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    fireEvent.change(screen.getByLabelText('Momento'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Público'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Escala'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Clima'), { target: { value: '' } });
+    expect(screen.getByLabelText('Clima')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Concluir' })).toBeInTheDocument();
+  });
+});
+
+describe('feedback de clareza do envio (PF-54)', () => {
+  const fillContact = () => {
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+  };
+
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({
+      mode: 'endpoint',
+      requestId: 'e2e-1',
+      confirmations: { email: 'sent', whatsapp: 'unavailable' },
+    });
+  });
+  afterEach(() => {
+    cleanup();
+    mocks.track.mockClear();
+  });
+
+  it('oferece uma resposta opcional e envia so a escolha, nunca texto livre', async () => {
+    renderPage();
+    fillContact();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    await waitFor(() => expect(mocks.submitQuoteRequest).toHaveBeenCalled());
+    const choice = await screen.findByRole('button', { name: 'Ficou claro' });
+    mocks.track.mockClear();
+    fireEvent.click(choice);
+
+    expect(mocks.track).toHaveBeenCalledWith('feedback_answered', {
+      scope: 'envio',
+      answer: 'sim',
+      has_campaign: true,
+    });
+    const thanks = await screen.findByText(/Obrigado/);
+    expect(thanks.closest('[role="status"]')).not.toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ficou claro' })).not.toBeInTheDocument();
+  });
+
+  it('permite recusar sem alterar o atendimento ja confirmado', async () => {
+    renderPage();
+    fillContact();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const decline = await screen.findByRole('button', { name: /Prefiro n.o responder/ });
+    mocks.track.mockClear();
+    fireEvent.click(decline);
+
+    expect(mocks.track).toHaveBeenCalledWith('feedback_declined', { scope: 'envio', has_campaign: true });
+    const thanks = await screen.findByText(/nada muda no seu atendimento/);
+    expect(thanks.closest('[role="status"]')).not.toBeNull();
+    // Os quatro botoes deixam de existir ao responder: sem mover o foco, o
+    // teclado perde a posicao e o leitor de tela nao anuncia nada.
+    await waitFor(() => expect(thanks).toHaveFocus());
+    expect(screen.getByRole('link', { name: /Acompanhar meus or/ })).toBeInTheDocument();
+  });
+
+  it('registra qual dimensao do resumo foi editada e se ficou preenchida', () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText(/Como voc\u00ea chama esta a\u00e7\u00e3o/), { target: { value: 'Kit 2027' } });
+    expect(mocks.track).toHaveBeenCalledWith('summary_edited', { field: 'actionName', filled: true });
+  });
+
+  it('mede o conflito ao ajustar e ao remover o contexto recuperado', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar contexto' }));
+    fireEvent.change(screen.getByLabelText('Clima'), { target: { value: 'premium' } });
+    expect(mocks.track).toHaveBeenCalledWith('campaign_context_adjusted', { resolution: 'editada', fields: 4 });
+    mocks.track.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Remover contexto' }));
+    expect(mocks.track).toHaveBeenCalledWith('campaign_context_adjusted', { resolution: 'removida', fields: 4 });
+  });
+});
+
+describe('e-mail da conta no formulario', () => {
+  afterEach(() => { mocks.user = null; });
+
+  it('preenche o e-mail da conta quando o campo ainda esta vazio', async () => {
+    mocks.user = { id: 'u1', email: 'ana@empresa.com.br' };
+    renderPage();
+    await waitFor(() => expect(screen.getByLabelText(/Seu e-mail/)).toHaveValue('ana@empresa.com.br'));
+  });
+
+  it('nao sobrescreve o e-mail que a pessoa ja digitou', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText(/Seu e-mail/), { target: { value: 'outro@empresa.com.br' } });
+    mocks.user = { id: 'u1', email: 'ana@empresa.com.br' };
+    renderPage();
+    expect(screen.getAllByLabelText(/Seu e-mail/).pop()).toHaveValue('outro@empresa.com.br');
+  });
+});
+
+describe('validacao antecipada por campo (CA 075)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+  });
+  afterEach(() => cleanup());
+
+  it('avisa o e-mail invalido ao sair do campo, sem esperar o envio', async () => {
+    renderPage();
+    const email = screen.getByLabelText('Seu e-mail *');
+    fireEvent.change(email, { target: { value: 'ana@' } });
+    expect(screen.queryByText(/Confira o e-mail/, { selector: '.field-error' })).toBeNull();
+    fireEvent.blur(email);
+
+    expect(await screen.findByText(/Confira o e-mail/, { selector: '.field-error' })).toBeInTheDocument();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+
+  it('limpa o aviso assim que o valor fica valido', async () => {
+    renderPage();
+    const phone = screen.getByLabelText('Telefone / WhatsApp *');
+    fireEvent.change(phone, { target: { value: '11' } });
+    fireEvent.blur(phone);
+    expect(await screen.findByText(/Inclua o DDD/, { selector: '.field-error' })).toBeInTheDocument();
+
+    fireEvent.change(phone, { target: { value: '11999999999' } });
+    await waitFor(() => expect(screen.queryByText(/Inclua o DDD/, { selector: '.field-error' })).toBeNull());
+    expect(phone).toHaveAttribute('aria-invalid', 'false');
+  });
+
+  it('mostra o resumo dos campos pendentes com atalho para cada um', async () => {
+
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const resumo = await screen.findByText('Revise os 5 campos abaixo para enviar:');
+    const bloco = resumo.closest('.quote-form-errors') as HTMLElement;
+    expect(bloco.querySelectorAll('li')).toHaveLength(5);
+    expect(resumo).toHaveTextContent('Revise os 5 campos abaixo para enviar:');
+    expect(screen.getByRole('link', { name: 'Seu e-mail' })).toHaveAttribute('href', '#email');
+    expect(screen.getByRole('link', { name: 'Telefone / WhatsApp' })).toHaveAttribute('href', '#phone');
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+});
+
+describe('envio que estoura o tempo (CA 079)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(new Error('O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.'));
+  });
+  afterEach(() => cleanup());
+
+  it('diz que o recebimento e incerto e leva a conferir os pedidos antes de reenviar', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('Não sabemos se a solicitação chegou');
+    expect(screen.getByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toHaveAttribute('href', '/entrar?next=/minha-conta');
+    expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'timeout' });
+  });
+});
+
+describe('gravação do rascunho com atraso (E-085)', () => {
+  afterEach(() => { cleanup(); vi.useRealTimers(); });
+
+  it('dez teclas rápidas gravam o rascunho uma vez, depois da pausa', async () => {
+    const { saveQuoteDraft } = await import('../lib/quoteDraft');
+    const save = vi.mocked(saveQuoteDraft);
+    vi.useFakeTimers();
+    renderPage();
+    act(() => { vi.advanceTimersByTime(1_000); });
+    save.mockClear();
+    const name = screen.getByLabelText('Seu nome *');
+    for (const value of ['A', 'An', 'Ana', 'Ana ', 'Ana S', 'Ana So', 'Ana Sou', 'Ana Souz', 'Ana Souza', 'Ana Souza!']) {
+      fireEvent.change(name, { target: { value } });
+      act(() => { vi.advanceTimersByTime(50); });
+    }
+    expect(save).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenLastCalledWith(expect.objectContaining({ contact: expect.objectContaining({ name: 'Ana Souza!' }) }));
+  });
+});
+
+describe('falha de envio comum oferece canal alternativo (E-159)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(new Error('Não conseguimos enviar agora. Tente novamente em instantes.'));
+  });
+  afterEach(() => cleanup());
+
+  it('mostra o link do WhatsApp no bloco de erro e lembra que a seleção segue salva', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('sua seleção continua salva aqui');
+    expect(screen.getByRole('link', { name: 'fale com a gente pelo WhatsApp' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\//));
+  });
+});
+
+describe('anexo pendente anunciado como impedimento (CA 077)', () => {
+  const fillBasics = () => {
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+  };
+
+  beforeEach(() => {
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({ mode: 'endpoint', requestId: 'r-1', confirmations: { email: 'sent', whatsapp: 'unavailable' } });
+  });
+  afterEach(cleanup);
+
+  it('mantem o anuncio como status quando nao ha impedimento', async () => {
+    renderPage();
+    fillBasics();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+    expect(await screen.findByRole('link', { name: /Acompanhar meus or/ })).toBeInTheDocument();
+    expect(screen.queryByText(/v.inculo dos arquivos pendente/)).toBeNull();
+  });
+});
+
+describe('conta como beneficio opcional no formulario (PF-28)', () => {
+  afterEach(() => {
+    cleanup();
+    mocks.user = null;
+  });
+
+  it('explica o beneficio e deixa claro que a conta e opcional', () => {
+    renderPage();
+    const aviso = screen.getByText(/n.o exige conta/);
+    expect(aviso).toHaveTextContent('histórico');
+    expect(screen.getByRole('link', { name: 'Entrar ou criar conta' })).toHaveAttribute('href', '/entrar?next=/orcamento');
+  });
+
+  it('nao convida a entrar quem ja esta logado', () => {
+    mocks.user = { id: 'u-1', email: 'ana@empresa.test' } as { id: string };
+    renderPage();
+    expect(screen.queryByText(/n.o exige conta/)).toBeNull();
+  });
+});
+
+describe('campo recusado pelo servidor (E-034)', () => {
+  beforeEach(async () => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    const { ClientRequestError } = await import('../lib/http');
+    mocks.submitQuoteRequest.mockRejectedValue(new ClientRequestError('Informe um telefone com DDD válido.', 422, 'validation_failed', [
+      { field: 'contact.phone', code: 'invalid_format', message: 'Informe um telefone com DDD válido.' },
+      { field: 'items[0].quantity', code: 'out_of_range', message: 'O campo items[0].quantity é inválido.' },
+    ]));
+  });
+  afterEach(() => cleanup());
+
+  it('marca o telefone recusado com aria-invalid, descreve o motivo e leva o foco até ele', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const phone = screen.getByLabelText('Telefone / WhatsApp *');
+    await waitFor(() => expect(phone).toHaveAttribute('aria-invalid', 'true'));
+    expect(screen.getAllByText('Informe um telefone com DDD válido.').length).toBeGreaterThan(0);
+    await waitFor(() => expect(phone).toHaveFocus());
+  });
+});
+
+// PF-120: `briefing_abandoned` estava declarado em src/lib/analytics.ts, com
+// teste de unidade do contrato, e sem nenhum chamador de produção. Sem ele,
+// briefing aberto e abandonado não se distingue de briefing nunca aberto: o
+// funil ficava sem o denominador do par `briefing_started`.
+describe('abandono do briefing (PF-120)', () => {
+  const abandonCalls = () => mocks.track.mock.calls.filter(([name]) => name === 'briefing_abandoned');
+
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockResolvedValue({
+      mode: 'endpoint', requestId: 'aband-1', confirmations: { email: 'sent', whatsapp: 'unavailable' },
+    });
+  });
+  afterEach(() => { cleanup(); mocks.track.mockClear(); });
+
+  it('sai ao deixar a rota sem enviar, sem nenhum campo tocado', () => {
+    // `filled_fields` nasce em 1: o nome da ação vem do título da seleção
+    // salva no carrinho, não de digitação nesta tela.
+    const view = renderPage();
+    view.unmount();
+    expect(abandonCalls()).toEqual([['briefing_abandoned', { last_field: 'none', filled_fields: 1 }]]);
+  });
+
+  it('informa o último campo de contato tocado e quantos ficaram preenchidos', () => {
+    const view = renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    view.unmount();
+    expect(abandonCalls()).toEqual([['briefing_abandoned', { last_field: 'email', filled_fields: 3 }]]);
+  });
+
+  it('também reconhece campo do resumo, não só do contato', () => {
+    const view = renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana' } });
+    fireEvent.change(screen.getByLabelText(/Investimento considerado/), { target: { value: 'por-pessoa' } });
+    view.unmount();
+    expect(abandonCalls()).toEqual([['briefing_abandoned', { last_field: 'budgetScope', filled_fields: 3 }]]);
+  });
+
+  it('não sai quando o briefing foi enviado: envio confirmado não é abandono', async () => {
+    const view = renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '(11) 99999-9999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+    await waitFor(() => expect(mocks.submitQuoteRequest).toHaveBeenCalled());
+    await screen.findByRole('button', { name: 'Ficou claro' });
+    view.unmount();
+    expect(abandonCalls()).toEqual([]);
+  });
+});
+
+// N-160: três eventos estavam declarados no contrato de src/lib/analytics.ts e
+// nunca eram disparados. O funil não via em qual campo o visitante para, nem
+// quantos retomam rascunho, nem quantos o descartam.
+describe('eventos de funil dentro do briefing (N-160)', () => {
+  const chamadas = (nome: string) => mocks.track.mock.calls.filter(([evento]) => evento === nome);
+
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.draftAgeMs = undefined;
+  });
+  afterEach(() => { cleanup(); mocks.track.mockClear(); mocks.draftAgeMs = undefined; });
+
+  it('valida\u00e7\u00e3o falhada nomeia o campo, nunca o valor digitado', () => {
+    renderPage();
+    const telefone = screen.getByLabelText('Telefone / WhatsApp *');
+    fireEvent.change(telefone, { target: { value: '119' } });
+    fireEvent.blur(telefone);
+    expect(chamadas('quote_validation_failed')).toEqual([['quote_validation_failed', { field: 'phone' }]]);
+    expect(JSON.stringify(chamadas('quote_validation_failed'))).not.toContain('119');
+  });
+
+  it('campo v\u00e1lido no blur n\u00e3o gera evento de falha', () => {
+    renderPage();
+    const nome = screen.getByLabelText('Seu nome *');
+    fireEvent.change(nome, { target: { value: 'Ana Souza' } });
+    fireEvent.blur(nome);
+    expect(chamadas('quote_validation_failed')).toEqual([]);
+  });
+
+  it('rascunho recuperado anuncia a faixa de idade, uma vez s\u00f3', () => {
+    mocks.draftAgeMs = 2 * 60 * 60 * 1000;
+    renderPage();
+    expect(chamadas('quote_draft_resumed')).toEqual([['quote_draft_resumed', { age_band: 'ate-1d', item_count: 1 }]]);
+  });
+
+  it('sem rascunho recuperado n\u00e3o h\u00e1 retomada: a aus\u00eancia de idade \u00e9 a guarda', () => {
+    renderPage();
+    expect(chamadas('quote_draft_resumed')).toEqual([]);
+  });
+
+  it('descartar o rascunho a pedido do visitante anuncia a faixa', () => {
+    mocks.draftAgeMs = 30 * 60 * 1000;
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: /Apagar rascunho/i }));
+    expect(chamadas('quote_draft_discarded')).toEqual([['quote_draft_discarded', { age_band: 'ate-1h' }]]);
+  });
+});

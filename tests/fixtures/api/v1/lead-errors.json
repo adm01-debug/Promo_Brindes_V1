@@ -1,0 +1,254 @@
+{
+  "json-invalido": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O corpo da solicitação não contém JSON válido."
+    }
+  },
+  "corpo-nulo": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo payload é inválido."
+    }
+  },
+  "corpo-lista": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo payload é inválido."
+    }
+  },
+  "content-type-texto": {
+    "status": 415,
+    "body": {
+      "error": "unsupported_media_type",
+      "message": "Envie o conteúdo como application/json."
+    }
+  },
+  "origem-nao-autorizada": {
+    "status": 403,
+    "body": {
+      "error": "origin_not_allowed",
+      "message": "Origem não autorizada."
+    }
+  },
+  "contato-ausente": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo contact é inválido."
+    }
+  },
+  "nome-vazio": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo nome deve ter entre 2 e 100 caracteres."
+    }
+  },
+  "nome-numero": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo nome é inválido."
+    }
+  },
+  "email-invalido": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo e-mail deve ter entre 5 e 160 caracteres."
+    }
+  },
+  "telefone-curto": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo telefone deve ter entre 10 e 24 caracteres."
+    }
+  },
+  "telefone-ausente-orcamento": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo telefone é inválido."
+    }
+  },
+  "mensagem-longa": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo mensagem deve ter entre 0 e 800 caracteres."
+    }
+  },
+  "canal-desconhecido": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo canal de retorno é inválido."
+    }
+  },
+  "origem-payload-errada": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "A origem da solicitação é inválida."
+    }
+  },
+  "submitted-at-ausente": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo submittedAt é inválido."
+    }
+  },
+  "submitted-at-futuro": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo submittedAt está fora da janela permitida."
+    }
+  },
+  "client-request-id-curto": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo clientRequestId deve ter entre 8 e 100 caracteres."
+    }
+  },
+  "page-url-hostil": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo pageUrl é inválido."
+    }
+  },
+  "page-url-javascript": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo pageUrl é inválido."
+    }
+  },
+  "consentimento-recusado": {
+    "status": 422,
+    "body": {
+      "error": "consent_required",
+      "message": "O consentimento de privacidade é obrigatório."
+    }
+  },
+  "consentimento-versao": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "A versão do aviso de privacidade é inválida."
+    }
+  },
+  "consentimento-fora-da-janela": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O instante do consentimento não corresponde ao envio."
+    }
+  },
+  "consentimento-ausente": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo consent é inválido."
+    }
+  },
+  "itens-vazios": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O orçamento deve conter entre 1 e 50 produtos."
+    }
+  },
+  "itens-acima-do-teto": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O orçamento deve conter entre 1 e 50 produtos."
+    }
+  },
+  "quantidade-zero": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo items[0].quantity é inválido."
+    }
+  },
+  "quantidade-texto": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo items[0].quantity é inválido."
+    }
+  },
+  "quantidade-abaixo-do-minimo": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "A quantidade do produto 1 está abaixo do mínimo."
+    }
+  },
+  "imagem-http": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo items[0].imageUrl é inválido."
+    }
+  },
+  "prazo-passado": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O prazo não pode estar no passado."
+    }
+  },
+  "prazo-invalido": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo prazo é inválido."
+    }
+  },
+  "campanha-vazia": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O contexto da campanha está vazio."
+    }
+  },
+  "briefing-sem-escopo": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "Informe se a faixa de investimento é por pessoa ou para o total da ação."
+    }
+  },
+  "preferencias-sem-email": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "A cópia de confirmação por e-mail é obrigatória para este fluxo."
+    }
+  },
+  "tres-campos-errados": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "O campo items[0].quantity é inválido."
+    }
+  },
+  "idempotencia-divergente": {
+    "status": 409,
+    "body": {
+      "error": "idempotency_key_mismatch",
+      "message": "A chave de idempotência não corresponde à solicitação."
+    }
+  }
+}
