@@ -1334,7 +1334,7 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
 
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
-  await expect(page.getByText('Para conversar diretamente com nosso time de especialistas.')).toBeVisible();
+  await expect(page.getByText(/Para conversar diretamente com nosso time de especialistas/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Quer impressionar seu público? Vamos conversar.' })).toBeVisible();
   await page.getByRole('button', { name: 'Falar com a Promo' }).click();
   const name = page.getByLabel('Seu nome *');
