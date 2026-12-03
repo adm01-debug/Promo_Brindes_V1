@@ -299,7 +299,7 @@
   },
   {
    "arquivo": ".github/workflows/contexto.yml",
-   "nome": "Contexto para agentes de IA (10 min)",
+   "nome": "Contexto para agentes de IA (1x/hora)",
    "gatilhos": [
     "push",
     "schedule",

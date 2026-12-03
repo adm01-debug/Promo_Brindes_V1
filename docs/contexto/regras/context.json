@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "76358dee162919e8da2f21ff2ff14dffd7b96841",
+  "sha": "32a25290f8cde1dba0bb210533f581eb93ddf9cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-03 23:03 UTC",
+  "generated_at": "2026-12-03 23:27 UTC",
   "files_total": 877,
   "code_files": 573,
   "code_lines": 103301,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3d4c531c03faf607",
+ "facts_hash": "c3cdff3dbb0cffdf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
    },
    {
     "file": ".github/workflows/contexto.yml",
-    "name": "Contexto para agentes de IA (10 min)",
+    "name": "Contexto para agentes de IA (1x/hora)",
     "triggers": [
      "push",
      "schedule",
@@ -49601,10 +49601,19 @@
   }
  },
  "git": {
-  "sha": "76358dee162919e8da2f21ff2ff14dffd7b96841",
+  "sha": "32a25290f8cde1dba0bb210533f581eb93ddf9cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "32a2529",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "76358de",
     "date": "2026-12-03",
@@ -49960,13 +49969,6 @@
     "author": "Claude",
     "subject": "Merge remote-tracking branch 'origin/claude/chore-arquitetura-bloco8-261201-0443' into claude/fix-integracao-onda-b-261202-1125",
     "files": []
-   },
-   {
-    "sha": "a558575",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/fix-seo-bloco6-lote-b-261201-0420' into claude/fix-integracao-onda-b-261202-1125",
-    "files": []
    }
   ],
   "hot_files": [
@@ -50043,11 +50045,11 @@
     2
    ],
    [
-    "api/site-page.ts",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "api/site-page.ts",
     1
    ]
   ]

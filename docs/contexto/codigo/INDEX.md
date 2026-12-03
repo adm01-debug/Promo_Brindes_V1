@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76358dee162919e8da2f21ff2ff14dffd7b96841` (2026-12-03T23:02:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `32a25290f8cde1dba0bb210533f581eb93ddf9cd` (2026-12-03T23:26:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -199,7 +199,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `catalog-contract.yml` — Canonical catalog public contract (schedule, workflow_dispatch; cron 30 7 * * *)
 - `ci-health.yml` — CI health report (schedule, workflow_dispatch; cron 0 6 * * *)
 - `codeql.yml` — CodeQL security (pull_request, push, schedule; cron 23 4 * * 1)
-- `contexto.yml` — Contexto para agentes de IA (10 min) (push, schedule, workflow_dispatch; cron 7 * * * *)
+- `contexto.yml` — Contexto para agentes de IA (1x/hora) (push, schedule, workflow_dispatch; cron 7 * * * *)
 - `cron-external-check.yml` — Vigia externo dos crons (de hora em hora) (schedule, workflow_dispatch; cron 41 * * * *)
 - `database-drift.yml` — Database drift (Advisor + grants/policies) (schedule, workflow_dispatch; cron 37 5 * * *)
 - `database.yml` — Isolated site database (pull_request, push)
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `32a2529` fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)
 - 2026-12-03 `76358de` feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)
 - 2026-12-03 `50c88a9` feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)
 - 2026-12-03 `b3804f0` feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `6d05d8d` feat: dispara os dois eventos de funil que estavam órfãos (PF-120) (#364)
 - 2026-12-02 `4c18108` chore: integração de 5 correções (#349, #351, #352, #354, #355) (#356)
 - 2026-12-02 `71efc2f` fix: webhook recusa corpo grande antes de materializar os bytes (E-049, E-024) (#348)
-- 2026-12-02 `be18d6b` feat: integração onda C — direitos do titular, anexos, contatos e proposta no banco (6 PRs, 7 migrations) (#346)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
