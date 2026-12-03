@@ -48,6 +48,7 @@
     { "source": "/minha-conta", "destination": "/api/site-page?page=conta" },
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
     { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
+    { "source": "/admin/contatos", "destination": "/api/site-page?page=contatos" },
     { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$).*)", "destination": "/api/not-found" }
   ],
   "headers": [
@@ -61,6 +62,10 @@
     },
     {
       "source": "/admin/orcamentos",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/contatos",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

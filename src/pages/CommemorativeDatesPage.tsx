@@ -10,12 +10,14 @@ import { occasionAudienceContext, occasionCatalogUrl } from '../lib/campaignBrie
 import { useOccasionFavorites } from '../lib/useOccasionFavorites';
 import {
   filterOccasions,
+  leadWeeksWindow,
   monthNames,
   nextOccasion,
   occasionAudienceOptions,
   occasionCalendarFile,
   occasionsForYear,
-  planningDate,
+  planningDeadline,
+  planningStatus,
   prioritizeUpcomingOccasions,
   saoPauloToday,
   toDateKey,
@@ -62,11 +64,10 @@ function proximityLabel(date: Date) {
 }
 
 function planningLabel(occasion: DatedOccasion) {
-  const start = planningDate(occasion);
-  const today = utcToday();
-  if (occasion.date < today) return 'Planeje a próxima edição';
-  if (start <= today) return 'Consulte a viabilidade agora';
-  return `Comece até ${formatDate(start)}`;
+  const status = planningStatus(occasion, utcToday());
+  if (status === 'past') return 'Planeje a próxima edição';
+  if (status === 'late') return 'Consulte a viabilidade agora';
+  return `Comece até ${formatDate(planningDeadline(occasion, utcToday()))}`;
 }
 
 function downloadCalendar(occasion: DatedOccasion, planning: boolean) {
@@ -119,7 +120,7 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
     <article className={`commemorative-card commemorative-card--${occasion.kind}`}>
       <div className="commemorative-card__date"><strong>{String(occasion.date.getUTCDate()).padStart(2, '0')}</strong><span>{(monthNames[occasion.date.getUTCMonth()] || '').slice(0, 3)}</span></div>
       <div className="commemorative-card__content">
-        <div className="commemorative-card__meta"><span>{kindLabels[occasion.kind]}</span><span><Clock3 size={14} /> {planningLabel(occasion)}</span></div>
+        <div className="commemorative-card__meta"><span>{kindLabels[occasion.kind]}</span><span title="Antecedência editorial: prazo e disponibilidade são confirmados na proposta."><Clock3 size={14} /> {planningLabel(occasion)}</span></div>
         <h2>{occasion.name}</h2>
         <p>{occasion.description}</p>
         <blockquote>“{occasion.concept}”</blockquote>
@@ -362,7 +363,7 @@ export default function CommemorativeDatesPage() {
 
       <aside className="dates-sources"><div className="container"><Sparkles size={18} /><p>Curadoria editorial baseada em calendários de referência do <a href="https://cliente.sebraees.com.br/calendario-promocional" target="_blank" rel="noreferrer">Sebrae</a> e de observâncias da <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noreferrer">ONU</a>. Datas sazonais próprias estão identificadas pelo contexto.</p></div></aside>
 
-      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><button ref={closeRef} type="button" className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes"><X /></button><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {selected.leadWeeks[0]} a {selected.leadWeeks[1]} semanas antes.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
+      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><button ref={closeRef} type="button" className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes"><X /></button><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {leadWeeksWindow(selected)} antes. Orientação de planejamento — prazo, personalização e disponibilidade são confirmados na proposta.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
     </>
   );
 }

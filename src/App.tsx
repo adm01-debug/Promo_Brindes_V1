@@ -33,6 +33,7 @@ const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
 const IdeaLandingPage = lazy(() => import('./pages/IdeaLandingPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
+const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
 
 function ScrollManager() {
   const { key, pathname } = useLocation();
@@ -143,6 +144,7 @@ export default function App() {
                   <Route path="/minha-conta" element={<CustomerAccountPage />} />
                   <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
                   <Route path="/admin/orcamentos" element={<BackofficePage />} />
+                  <Route path="/admin/contatos" element={<ContactBackofficePage />} />
                   <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </Suspense>

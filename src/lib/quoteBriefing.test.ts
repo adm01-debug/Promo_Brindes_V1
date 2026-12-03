@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice } from './quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
 
 describe('contexto opcional do briefing', () => {
   it('preserva apenas escolhas reconhecidas e texto limitado', () => {
@@ -70,5 +70,25 @@ describe('explicacao do canal preferido (CA 081)', () => {
 
   it('ignora canal fora da lista aceita', () => {
     expect(quoteBriefingChannelNotice({ responseChannel: 'telegram' })).toContain('Sem preferência');
+  });
+
+  it('conta dias úteis pulando o fim de semana', () => {
+    expect(addBusinessDays('2026-12-04', 1)).toBe('2026-12-07');
+    expect(addBusinessDays('2026-12-05', 1)).toBe('2026-12-07');
+    expect(addBusinessDays('2026-12-04', 10)).toBe('2026-12-18');
+    expect(addBusinessDays('2026-12-04', 0)).toBe('2026-12-04');
+  });
+
+  it('CRIT-1-7: avisa prazo curto abaixo do mínimo de produção e mantém o envio', () => {
+    expect(shortDeadlineNotice(undefined, '2026-12-04')).toBeNull();
+    expect(shortDeadlineNotice('data-invalida', '2026-12-04')).toBeNull();
+    expect(shortDeadlineNotice('2026-12-18', '2026-12-04')).toBeNull();
+    expect(shortDeadlineNotice('2026-12-21', '2026-12-04')).toBeNull();
+
+    const aviso = shortDeadlineNotice('2026-12-10', '2026-12-04');
+    expect(aviso).toMatchObject({ minimumDate: '2026-12-18', businessDays: 10 });
+    expect(aviso?.message).toContain('10 dias úteis');
+    expect(aviso?.message).toContain('confirma a viabilidade');
+    expect(shortDeadlineNotice('2026-12-04', '2026-12-04', 1)?.message).toContain('1 dia útil');
   });
 });

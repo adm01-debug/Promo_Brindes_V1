@@ -65,7 +65,7 @@ describe('contrato de headers da Vercel (FE 089)', () => {
     .find((entry) => entry.source === source)
     ?.headers.find((header) => header.key === 'X-Robots-Tag')?.value;
 
-  it.each(['/minha-conta', '/minha-conta/(.*)', '/admin/orcamentos', '/entrar', '/auth/confirm', '/definir-senha'])(
+  it.each(['/minha-conta', '/minha-conta/(.*)', '/admin/orcamentos', '/admin/contatos', '/entrar', '/auth/confirm', '/definir-senha'])(
     '%s fica fora dos buscadores',
     (source) => {
       expect(robotsValueOf(source)).toBe('noindex, nofollow, noarchive');
