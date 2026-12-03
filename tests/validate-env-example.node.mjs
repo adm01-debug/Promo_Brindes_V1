@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import test from 'node:test';
-import { extractEnvNames, findUndocumentedEnvVars, findUndocumentedWorkflowSecrets } from '../scripts/validate-env-example.mjs';
+import { extractEnvNames, findUndocumentedConfigEnvVars, findUndocumentedEnvVars, findUndocumentedWorkflowSecrets } from '../scripts/validate-env-example.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'validate-env-example.mjs');
@@ -13,7 +13,7 @@ const SCRIPT = path.join(ROOT, 'scripts', 'validate-env-example.mjs');
 // Mesmo formato do fixture de validate-error-catalog.node.mjs: copia o script
 // para uma raiz temporaria com arvore falsa e executa a CLI de verdade, em vez
 // de chamar a funcao exportada e fingir que isso cobre o encerramento.
-function cliFixture(t, { apiSource, envExample, workflow = 'jobs: {}\n' }) {
+function cliFixture(t, { apiSource, envExample, workflow = 'jobs: {}\n', viteConfig = 'export default {};\n' }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'env example é-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'scripts'));
@@ -21,6 +21,7 @@ function cliFixture(t, { apiSource, envExample, workflow = 'jobs: {}\n' }) {
   fs.copyFileSync(SCRIPT, path.join(root, 'scripts', 'validate-env-example.mjs'));
   if (apiSource !== null) fs.writeFileSync(path.join(root, 'api', '_lib', 'fake.ts'), apiSource);
   if (envExample !== null) fs.writeFileSync(path.join(root, '.env.example'), envExample);
+  if (viteConfig !== null) fs.writeFileSync(path.join(root, 'vite.config.ts'), viteConfig);
   fs.mkdirSync(path.join(root, '.github', 'workflows'), { recursive: true });
   fs.writeFileSync(path.join(root, '.github', 'workflows', 'fake.yml'), workflow);
   const script = path.join(root, 'scripts', 'validate-env-example.mjs');
@@ -159,8 +160,41 @@ test('E-179: pasta de workflows sem .yml falha em vez de aprovar silenciosamente
   );
 });
 
-test('CLI: código 0 no repositório atual', () => {
-  const atual = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
+test('CRIT-2-2: acusa variável de build lida por vite.config.ts e ausente do exemplo', () => {
+  const faltando = findUndocumentedConfigEnvVars(
+    '/vite.config.ts',
+    '/.env.example',
+    leitor({ '/.env.example': '# ANALYZE=1\n', '/vite.config.ts': "process.env.ANALYZE; process.env.VITE_BUILD_SOURCEMAP;" }),
+    () => true,
+  );
+  assert.deepEqual(faltando, ['VITE_BUILD_SOURCEMAP']);
+});
+
+test('CRIT-2-2: variável injetada pela plataforma não é cobrada no vite.config.ts', () => {
+  const faltando = findUndocumentedConfigEnvVars(
+    '/vite.config.ts',
+    '/.env.example',
+    leitor({ '/.env.example': '', '/vite.config.ts': 'process.env.NODE_ENV; process.env.VERCEL_ENV;' }),
+    () => true,
+  );
+  assert.deepEqual(faltando, []);
+});
+
+test('CRIT-2-2: vite.config.ts ausente falha em vez de aprovar silenciosamente', () => {
+  assert.throws(
+    () => findUndocumentedConfigEnvVars('/vite.config.ts', '/.env.example', leitor({ '/.env.example': '' }), () => false),
+    /vite\.config\.ts ausente/,
+  );
+});
+
+test('CLI: variável de build ausente do exemplo sai com código 1 e nome em stderr', (t) => {
+  const result = cliFixture(t, { apiSource: 'process.env.OUTRA_COISA;\n', envExample: 'OUTRA_COISA=\n', viteConfig: 'if (process.env.ANALYZE) {}\n' }).run();
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Variáveis lidas por vite\.config\.ts no build e ausentes de \.env\.example:\n {2}- ANALYZE\n/);
+  assert.equal(result.stdout, '');
+});
+
+test('CLI: código 0 no repositório atual', () => {  const atual = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
   assert.equal(atual.status, 0, atual.stderr);
   assert.match(atual.stdout, /cita todas as variáveis/);
 });
