@@ -73,6 +73,64 @@ function optionalDate(value: unknown): string | undefined {
   return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? undefined : value;
 }
 
+/** Prazo mínimo de produção comunicado ao cliente: 10 dias úteis entre o fechamento e a entrega. */
+export const MINIMUM_PRODUCTION_BUSINESS_DAYS = 10;
+
+function isoDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+/** Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */
+export function businessDay(value = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(value);
+  const map = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${map.year}-${map.month}-${map.day}`;
+}
+
+function isWeekend(date: Date): boolean {
+  const weekday = date.getUTCDay();
+  return weekday === 0 || weekday === 6;
+}
+
+/** Soma dias úteis (segunda a sexta) a uma data comercial. Feriados ficam a cargo do time comercial. */
+export function addBusinessDays(dateKey: string, days: number): string {
+  const cursor = new Date(`${dateKey}T00:00:00.000Z`);
+  let remaining = Math.max(0, Math.trunc(days));
+  while (remaining > 0) {
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+    if (!isWeekend(cursor)) remaining -= 1;
+  }
+  return isoDay(cursor);
+}
+
+export interface ShortDeadlineNotice {
+  message: string;
+  minimumDate: string;
+  businessDays: number;
+}
+
+/**
+ * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),
+ * mas deixa claro que a data escolhida está abaixo do prazo mínimo de produção.
+ */
+export function shortDeadlineNotice(
+  dateKey: string | undefined,
+  today = businessDay(),
+  minimumBusinessDays = MINIMUM_PRODUCTION_BUSINESS_DAYS,
+): ShortDeadlineNotice | null {
+  if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null;
+  const minimumDate = addBusinessDays(today, minimumBusinessDays);
+  if (dateKey >= minimumDate) return null;
+  const businessDays = minimumBusinessDays === 1 ? '1 dia útil' : `${minimumBusinessDays} dias úteis`;
+  return {
+    message: `Prazo curto: para ${businessDays} de produção o time confirma a viabilidade e pode sugerir alternativas. O envio da solicitação continua garantido.`,
+    minimumDate,
+    businessDays: minimumBusinessDays,
+  };
+}
+
 export function localizedDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'long' }).format(new Date(`${value}T12:00:00.000Z`));
 }
