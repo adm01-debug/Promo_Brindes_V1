@@ -1,3 +1,10 @@
+# docs:
+#   gatilho: push em main e dispatch manual
+#   prova: que o SHA da main no isolado do site bate com a URL publicada na Vercel e que as migrations estao aplicadas
+#   falha: a producao nao recebe o deploy e a issue de release fica aberta com o motivo
+#   avisa: comentario na conclusao do job e a Observacao pos-release
+# nao-e-bug:
+#   - sem-mudanca: main sem migration nova ainda publica o front; a verificacao de banco passa sem aplicar nada
 name: Release isolated database then Vercel
 
 on:

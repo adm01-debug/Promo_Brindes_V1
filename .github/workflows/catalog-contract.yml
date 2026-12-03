@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado e dispatch manual
+#   prova: que a leitura publica de produtos do site devolve o contrato minimo (campos, ordenacao, limite) contra o banco do site
+#   falha: o contrato publico quebrou e o relatorio aponta o campo divergente
+#   avisa: job summary e a issue aberta pelo proprio workflow
 name: Canonical catalog public contract
 
 on:

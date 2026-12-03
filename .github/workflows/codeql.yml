@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: pull_request, push em main e varredura semanal agendada
+#   prova: que nao entrou padrao de injecao/segredo conhecido no JavaScript e TypeScript
+#   falha: achado de severidade alta aparece na aba Security e a PR fica vermelha
+#   avisa: aba Security (alertas CodeQL)
 name: CodeQL security
 
 on:

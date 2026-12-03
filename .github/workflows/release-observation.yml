@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: workflow_run depois do Release terminar
+#   prova: que /api/health da producao responde em 60 min de janela depois de cada release
+#   falha: falha de health abre issue de incidente com o SHA e os codigos de status observados
+#   avisa: issue de incidente pos-release
 name: Observação pós-release (60 min)
 
 # D22 (ajustado pela objeção): a janela de observação NÃO é passo do release.yml.

@@ -1,3 +1,11 @@
+# docs:
+#   gatilho: pull_request e push em main
+#   prova: lint, typecheck, testes com cobertura, e2e, performance budget, ledger de fechamento e os contratos estaticos (env, migration names, claims, persuasao); a segunda etapa repete o e2e em firefox e webkit
+#   falha: a PR fica vermelha e nao entra; push em main fica vermelho e o Release nao roda
+#   avisa: aba Actions e o resumo do job; nenhuma notificacao ativa
+# nao-e-bug:
+#   - cobertura-baixa: o limiar de cobertura e o do vitest.config, nao um numero escolhido aqui
+#   - cross-browser-lento: a etapa cross-browser espera o validate terminar e leva ~9 min; PR sem ela fica BLOCKED por tempo, nao por erro
 name: Quality gate
 
 on:
@@ -54,6 +62,10 @@ jobs:
         id: audit_signatures
         run: npm audit signatures
       - run: npm run ledger:check
+      # docs/ci/README.md e projecao dos blocos `# docs:` de cada workflow; se
+      # alguem mexeu num gatilho sem atualizar o README, o check acusa.
+      - name: Conferir docs/ci/README.md contra os workflows
+        run: npm run ci:docs:check
       - name: Vigiar integridade das instruções para agentes
         run: |
           git fetch --no-tags --depth=1 origin main
