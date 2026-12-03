@@ -118,9 +118,9 @@
           "snippet": "time de especialistas"
         },
         {
-          "file": "src/pages/ProductPage.tsx",
-          "line": 170,
-          "snippet": "Nosso time de especialistas confirma"
+          "file": "src/lib/quoteConfirmation.ts",
+          "line": 24,
+          "snippet": "Nosso time de especialistas vai analisar"
         }
       ],
       "owner": "adm01-debug (dono do negocio)",
@@ -238,7 +238,7 @@
       "where": [
         {
           "file": "src/pages/QuotePage.tsx",
-          "line": 578,
+          "line": 630,
           "snippet": "recomendação sob medida"
         },
         {
