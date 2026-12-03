@@ -1,0 +1,1946 @@
+# 07 · REGRAS DE NEGÓCIO
+
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76358dee16` · branch `main` · 2026-12-03 23:03 UTC
+> Não edite à mão — regras humanas vão em `manual/`.
+
+## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
+
+### confirmacoes.md
+
+# Regras de negócio — confirmação do pedido de orçamento (e-mail e WhatsApp)
+
+> Regra humana registrada em 01/12/2026 por delegação escrita do dono (decisão D5,
+> `docs/decisoes/2026-12-01-decisoes-delegadas.md`, PR #330). Só registra o que o código já faz.
+
+## 1. O que o sistema faz e para quem (1 parágrafo)
+
+Depois que o cliente envia um pedido de orçamento, o site manda uma confirmação de recebimento
+por e-mail (sempre que houver provedor configurado) e, se o cliente autorizou, por WhatsApp.
+A confirmação é um **resumo com protocolo**, não a cópia integral do briefing. A íntegra fica na
+Área do Cliente (`/minha-conta`).
+
+## 2. Atores / perfis e o que cada um pode fazer
+| Perfil | Pode | Não pode |
+|---|---|---|
+| Cliente que enviou o pedido | Receber o resumo no e-mail informado; receber o template no WhatsApp se marcou a autorização específica; ver a íntegra na Área do Cliente | Receber observações livres, telefone, e-mail de contato ou anexos no corpo da mensagem |
+| Worker da fila (`api/notifications.ts`) | Montar e enviar o resumo pelos provedores configurados | Incluir campo fora da lista do item 5 |
+
+## 3. Entidades principais e o que significam (glossário do negócio)
+| Termo | Significa | Tabela/arquivo |
+|---|---|---|
+| Confirmação | Mensagem de recebimento com protocolo | `api/notifications.ts` (`sendEmail`, `sendWhatsApp`) |
+| Protocolo | Identificador curto do pedido mostrado ao cliente | `NotificationJob.protocol` |
+| Contexto estruturado | Campos de escolha fechada do briefing, mais **dois textos livres do cliente**: o nome da ação e o nome da data especial | `confirmationContext()` em `api/notifications.ts` |
+| Nome da ação | Texto curto informado pelo cliente (até 100 caracteres), sempre escapado no HTML | `briefing.actionName` (`safeText(..., 100)`) |
+| Nome da data especial | Texto livre (até 120 caracteres) que chega em `campaign.occasion.name`; o front o preenche a partir do parâmetro de URL `ocasiao_nome` (`src/lib/campaignBrief.ts`, `occasionCatalogUrl`), e a API só valida o tamanho, sem lista fechada (`api/_lib/contracts.ts`, `campaign.occasion.name`, 1–120). Sai no e-mail como "Data especial: …", escapado no HTML | `campaign.occasion.name` (`safeText(..., 120)` em `api/notifications.ts`) |
+
+## 4. Ciclo de vida / estados e transições permitidas
+
+Sem mudança: segue a fila de notificação descrita em `docs/agentes/regras-dominio.md`.
+
+## 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos)
+
+**Corpo do e-mail = só isto:**
+
+- protocolo e empresa;
+- itens: nome, quantidade, código, cor e a marcação "alternativa para comparar" (e o kit, quando houver);
+- contexto estruturado: recebimento desejado, **data especial** (nome em texto livre do cliente,
+  até 120 caracteres, escapado, mais a data), momento, público, escala, estilo,
+  **nome da ação** (texto curto do cliente, até 100 caracteres, escapado), faixa de verba,
+  data do evento, flexibilidade, canal de retorno e status da marca;
+- o link "Acompanhar meus orçamentos" para a Área do Cliente.
+
+**Nunca no corpo:** observações livres (`contact.notes`), telefone, e-mail de contato, anexos.
+
+**WhatsApp:** só com o opt-in específico marcado no pedido; template com exatamente três
+parâmetros: nome, protocolo e empresa.
+
+## 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano)
+
+- Nome da ação: até 100 caracteres (`safeText(raw.actionName, 100)`).
+- Nome da data especial: até 120 caracteres (`api/_lib/contracts.ts` na entrada; `safeText(..., 120)` no worker).
+
+## 7. Integrações: o que entra, o que sai, o que acontece se falhar
+
+- Resend (e-mail) e WhatsApp Cloud API (template). Falha e retentativa seguem a fila; não muda aqui.
+
+## 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê)
+
+- **Resumo, não cópia integral (D5).** Motivo: minimização de dado (LGPD). E-mail e WhatsApp saem do
+  controle do site e podem ser encaminhados; texto livre pode ter dado pessoal de terceiros.
+- Evidência: `api/notifications.ts` (`confirmationContext`, `sendEmail` com a frase "As observações
+  livres e os dados de contato ficam apenas na área privada"; `sendWhatsApp` com contactName, protocol
+  e company); `src/pages/QuotePage.tsx` (tela de sucesso e checkbox do WhatsApp); `src/pages/PrivacyPage.tsx`.
+- Os dois textos livres que vão ao corpo (nome da ação e nome da data especial) podem trazer dado
+  pessoal digitado pelo cliente. A D5 mantém os dois como estão no código ("fica como está"); a
+  minimização vale para observações, telefone, e-mail e anexos. Quem mexer nesses campos trata os
+  dois do mesmo jeito: limite de tamanho e escape no HTML.
+- Teste de regressão: `tests/api/notifications.test.ts`, caso "D5: confirmação por e-mail nunca leva o
+  telefone do contato e escapa os textos livres" (telefone `(11) 98888-7777` fora de `text` e `html`;
+  `actionName` `<b>x</b>` sai como `&lt;b&gt;x&lt;/b&gt;`; `campaign.occasion.name` `<i>y</i>` sai
+  como `&lt;i&gt;y&lt;/i&gt;`).
+
+## 9. Dúvidas em aberto
+
+- Nenhuma nesta regra.
+
+### encerramento-planos-20261201.md
+
+# Regras de negócio — encerramento de planos por consolidação (01/12/2026)
+
+> Regra humana registrada em 01/12/2026 por delegação escrita do dono (decisão D22,
+> `docs/decisoes/2026-12-01-decisoes-delegadas.md`, PR #330). Espelha a seção
+> "Encerramento por consolidação — 01/12/2026" de `docs/GOVERNANCA_FECHAMENTO.md`.
+
+## 1. O que o sistema faz e para quem (1 parágrafo)
+
+Define onde fica o que falta fazer no site depois de 01/12/2026. Os planos Fechamento e Carnegie
+ficam encerrados por consolidação: o que não foi feito migrou para o backlog consolidado de
+01/12/2026, com os ids de origem preservados. O ledger de 230 linhas não muda.
+
+## 2. Atores / perfis e o que cada um pode fazer
+| Perfil | Pode | Não pode |
+|---|---|---|
+| Dono (`adm01-debug`) | Decidir e aceitar cada etapa | — |
+| Agentes de IA | Executar as etapas do backlog consolidado | Reescrever os arquivos dos planos encerrados; acrescentar plano novo ao ledger; inventar outro dono |
+
+## 3. Entidades principais e o que significam (glossário do negócio)
+| Termo | Significa | Tabela/arquivo |
+|---|---|---|
+| Ledger de fechamento | 230 linhas UX/LK/GR/AC com estado auditado | `docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv`, `scripts/validate-closure-ledger.mjs` |
+| Backlog consolidado | Fonte única do que falta desde 01/12/2026, com ids de origem | Decisões em `docs/decisoes/2026-12-01-decisoes-delegadas.md` (PR #330) |
+| Janela de observação | 60 min de conferência após cada promoção a produção | Job de workflow separado (lote L41), só reporta |
+
+## 4. Ciclo de vida / estados e transições permitidas
+
+| Plano | Arquivo (não é reescrito) | Estado em 01/12/2026 | Destino do que faltava |
+|---|---|---|---|
+| Fechamento | `docs/PLANO_FECHAMENTO_100_ETAPAS_20261001.md` | Encerrado por consolidação | Backlog consolidado de 01/12/2026 |
+| Carnegie | `docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md` | Encerrado por consolidação | Backlog consolidado de 01/12/2026 |
+
+## 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos)
+
+Não se aplica.
+
+## 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano)
+
+- Janela de observação: 60 min após cada promoção, consultando `/api/health` a cada 5 min, em job
+  separado e fora do grupo de concorrência do release. **Só reporta:** se falhar, marca a run e
+  avisa; **sem rollback automático**. Implementação no lote L41 (workflow, regra 8).
+
+## 7. Integrações: o que entra, o que sai, o que acontece se falhar
+
+- **Hoje:** o registro de cada release é o resumo da run do `release.yml` (SHA e URL do candidato,
+  passo final do job) e o metadado `githubCommitSha` gravado no deployment da Vercel
+  (`vercel deploy ... --meta "githubCommitSha=$GITHUB_SHA"`). Sem tag.
+- **Decidido, ainda não implementado (R2, lote `L34-ci-environments-r2`, regra 8):** registrar cada
+  release também como deployment do Environment `Production` do GitHub, sem tag. O `release.yml`
+  atual não declara `environment:` nem `deployments: write`; até esse lote entrar, não procure o
+  registro na aba Environments.
+
+## 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê)
+
+- O CSV do ledger e o validador não mudam (`npm run ledger:check` continua exigindo os 230 ids
+  UX/LK/GR/AC). Estender o ledger duplicaria o backlog e criaria duas fontes de verdade.
+- Um passo de 60 min dentro do job de deploy seria morto (`timeout-minutes: 20`) e, dentro do grupo
+  de concorrência `production-release`, seguraria qualquer hotfix por uma hora.
+
+## 9. Dúvidas em aberto
+
+- Aceite editorial dos textos de campanha e prontidão assinada dependem de pessoa (D15/D21).
+
+### recusas-infra-20261201.md
+
+# Regras de negócio — recusas de infraestrutura e metas de carga (01/12/2026)
+
+> Regra humana registrada em 01/12/2026 por delegação escrita do dono (decisão D19,
+> `docs/decisoes/2026-12-01-decisoes-delegadas.md`, PR #330). Trava aplicada: sem custo novo.
+
+## 1. O que o sistema faz e para quem (1 parágrafo)
+
+Registra o que foi **recusado com motivo** na infraestrutura do site e as **metas de carga**
+aprovadas para a fila de notificação e para os crons. Um agente não reabre uma recusa sem fato
+novo (mudança de custo, de volume medido ou pedido explícito do dono).
+
+## 2. Atores / perfis e o que cada um pode fazer
+| Perfil | Pode | Não pode |
+|---|---|---|
+| Dono (`adm01-debug`) | Reabrir qualquer recusa; aprovar custo novo | — |
+| Agentes de IA | Citar a recusa e o motivo; propor reabertura com fato novo | Ativar add-on pago, projeto novo cobrado ou serviço recusado aqui |
+
+## 3. Entidades principais e o que significam (glossário do negócio)
+| Termo | Significa | Tabela/arquivo |
+|---|---|---|
+| Fila de notificação | Outbox de e-mail/WhatsApp no banco isolado | `api/notifications.ts`, `site-supabase/supabase/migrations` |
+| Teste de concorrência | 2 workers reivindicando 50 jobs | `tests/queue-concurrency.node.mjs` |
+| Soak | 1.000 jobs com falha simulada | `scripts/soak-test-notification-queue.mjs` |
+
+## 4. Ciclo de vida / estados e transições permitidas
+
+Recusado → reaberto só com fato novo citado.
+
+## 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos)
+
+**Recusas (D19):**
+
+| Item | Id(s) | Decisão | Motivo |
+|---|---|---|---|
+| Transformação de imagem do Supabase | E-120 | Recusado | Nenhuma imagem principal está no Supabase (medido em 01/12/2026 no canônico, `v_site_products_public.primary_image_url` por host, 7.990 produtos: 7.202 em imagedelivery.net, 556 em cdn.xbzbrindes.com.br, 75 em cdndeprodutos.azureedge.net, 7 em www.xbzbrindes.com.br, 6 em media.asiaimport.com.br, 1 em .xbzbrindes.com.br, 143 sem imagem; 0 em host do Supabase). O render/image do Supabase não alcança esses hosts; pagar por ele não melhora o catálogo |
+| Criptografia de coluna da PII | PF-36 = PC-34/PC-A5-A7 | Recusado | O Supabase já criptografa em repouso; já há RLS, minimização e retenção. Criptografar coluna quebraria busca e dedupe por e-mail e dependeria de pgsodium, que está descontinuado |
+| Telefone em E.164 | PF-36 | Já atendido, sem mudança | `api/notifications.ts` (`whatsappRecipient`) converte 10/11 dígitos em 55+DDD no envio |
+| Rate limit na borda (Vercel WAF) | PF-36 | Recusado | Já existe limite por IP no banco que devolve 429 nos endpoints de lead (`api/_lib/siteDatabase.ts`, `rate_limit_exceeded`) |
+| PITR | PF-86 = PC-24/FE029 | Recusado | Add-on pago. Metas com o que existe: banco (tabelas/Auth) RPO ≤ 24 h se o plano tiver backup diário; RTO ≤ 8 h, NÃO VERIFICADO até o drill. Storage (briefing-assets, PDFs) sem cópia hoje, fora da meta (`docs/RUNBOOK_RESTORE_SITE.md`, item 4) |
+| Projeto Supabase de preview | PF-89 = WF86/WF87/WF89/FE028/PC-23 | Recusado | Custo recorrente. A validação de migration continua no stack local da CI (check `Migrations and pgTAP`) |
+
+**Metas de carga aprovadas (FE026):**
+
+1. **Fila:** 50 pedidos, 2 workers concorrentes, conjuntos reivindicados disjuntos, **0 duplicidade**
+   (`tests/queue-concurrency.node.mjs`, `QUOTE_COUNT = 50`).
+2. **Soak:** 1.000 jobs com 10% de falha simulada, **drenados em ≤ 20 min**, **0 envio duplicado**,
+   nenhum job com **mais de 5 tentativas**. Parâmetros já no script
+   (`scripts/soak-test-notification-queue.mjs`: `DEFAULT_JOB_COUNT = 1000`, `DEFAULT_FAILURE_RATE = 0.1`,
+   `MAX_ATTEMPTS = 5`). **O script ainda não reprova fora das metas:** `HARD_CAP_MS` (20 min) só corta a
+   execução, não mede envio duplicado e a saída só é diferente de zero em exceção. Até a PR #337
+   ("Soak da fila de notificação reprova fora das metas da D19") entrar, confira as três metas lendo o
+   relatório; exit 0 não prova que passaram.
+3. **Crons:** cada execução termina dentro do `maxDuration` do `vercel.json`
+   (`api/notifications.ts` 30 s; `api/commercial-alerts.ts` 15 s; `api/retention.ts` 15 s;
+   `api/cron-watchdog.ts` 15 s).
+
+## 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano)
+
+- Máximo de 5 tentativas por job; soak com corte de segurança de 20 min (meta, não reprovação automática, até a #337); `maxDuration` conforme item 5.
+
+## 7. Integrações: o que entra, o que sai, o que acontece se falhar
+
+- Imagens do catálogo vêm de hosts de terceiros (Cloudflare Images e CDNs de fornecedor), fora do Supabase.
+
+## 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê)
+
+- Nenhum serviço pago novo sem decisão explícita do dono (trava "sem custo novo").
+- O drill de restore cria projeto cobrado por hora: só com aprovação do dono.
+
+## 9. Dúvidas em aberto
+
+- Plano do Supabase isolado `xlzmclcjdncjfdrjxclt` (Free ou Pro): define se o RPO de 24 h vale. NÃO VERIFICADO.
+- Autorização do drill de restore (custo de algumas horas de um projeto Supabase), com cópia separada do Storage.
+- Quem administra a conta Cloudflare Images e se as "flexible variants" estão ligadas. NÃO VERIFICADO.
+
+### roadmap-produto-20261201.md
+
+# Regras de negócio — roadmap de produto (01/12/2026)
+
+> Regra humana registrada em 01/12/2026 por delegação escrita do dono (decisões D17 e D13,
+> `docs/decisoes/2026-12-01-decisoes-delegadas.md`, PR #330). Não há mudança de código nesta regra.
+
+## 1. O que o sistema faz e para quem (1 parágrafo)
+
+Site público B2B de catálogo e orçamento. Esta regra registra o que **fica fora do roadmap** em
+01/12/2026 e o que precisa acontecer para cada item voltar à mesa.
+
+## 2. Atores / perfis e o que cada um pode fazer
+| Perfil | Pode | Não pode |
+|---|---|---|
+| Dono (`adm01-debug`) | Reabrir qualquer item por pedido explícito | — |
+| Agentes de IA | Reabrir um item só com o critério do item 5 cumprido e citado | Implementar item desta lista sem o critério cumprido |
+
+## 3. Entidades principais e o que significam (glossário do negócio)
+| Termo | Significa | Tabela/arquivo |
+|---|---|---|
+| Seleção salva | Seleção guardada na conta do cliente, usada em vários aparelhos | `src/pages/CustomerAccountPage.tsx` (`SavedSelections`) |
+| Comparação | Bandeja de comparação do catálogo, limite de 3 itens | `src/lib/catalogComparison.ts` (`MAX_COMPARISON_ITEMS = 3`) |
+
+## 4. Ciclo de vida / estados e transições permitidas
+
+Item fora do roadmap → reaberto, só pelo critério do item 5.
+
+## 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos)
+
+**Fora do roadmap em 01/12/2026 (D17):**
+
+| Item | Id(s) | Motivo | Critério para reabrir |
+|---|---|---|---|
+| Sincronização automática da seleção entre aparelhos | PF-52 | As "Seleções salvas" da conta já cobrem o uso em vários aparelhos, sem conflito de merge | Dado de uso medido (`comparison_changed`, `selection_shared`, `shared_selection_opened`) ou pedido explícito do dono |
+| Página de projeto especial | PF-64 | Não há definição comercial nem conteúdo (depende de D4/D15) | Dado de uso medido (mesmos eventos) ou pedido explícito do dono |
+| Preferências de contato na conta | PF-84 = PF-125 | WhatsApp não está ativo (C2); a única preferência real é a cópia por WhatsApp, escolhida a cada pedido | Dado de uso medido (mesmos eventos) ou pedido explícito do dono |
+| Comparar 4 itens | NOVO-UX-05 | Muda o layout da bandeja no celular (exige mockup); o limite de 3 não tem evidência de atrito | **Só pedido explícito do dono**: a tentativa de passar de 3 não gera evento (`src/lib/useCatalogPageState.ts:304`, `if (current.length >= 3) return current;`), então não há dado de uso possível |
+| Comentários na seleção compartilhada | NOVO-UX-07 | Comentário de terceiros em link público traz moderação, abuso e dado pessoal de quem não é titular | Dado de uso medido (mesmos eventos) ou pedido explícito do dono |
+
+"Dado de uso medido" = indicadores de `docs/METRICAS_FUNIL.md` com a linha de base já fechada.
+
+## 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano)
+
+- Comparação: máximo de 3 itens (`MAX_COMPARISON_ITEMS`).
+
+## 7. Integrações: o que entra, o que sai, o que acontece se falhar
+
+Nenhuma nova.
+
+## 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê)
+
+- **CRIT-1-5 (D13): sem anexo no formulário de contato.** O texto atual de `/catalogos`
+  ("Traga a referência. A gente encontra o caminho." e o botão "Começar uma conversa", em
+  `src/pages/CatalogsPage.tsx`) não promete anexo. Anexo só existe no orçamento
+  (`BriefingAssetUploader`). **Sem mudança de código.**
+- **CRIT-1-6 (D13):** a "janela sugerida" das datas comemorativas continua rotulada como
+  "Antecedência editorial" (`src/lib/commemorativeDates.ts`) e não vira validação.
+
+## 9. Dúvidas em aberto
+
+- CRIT-1-7 (D13): aviso de prazo curto depende do número de dias úteis mínimo entre o pedido e o
+  recebimento. Aguarda o dono; nenhum valor é inventado.
+
+## B. Quem pode ver/alterar o quê (RLS — conforme migrations do repo; schema real em `docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo))
+
+| Tabela | Política | Comando | Roles | Modo | USING | WITH CHECK |
+|---|---|---|---|---|---|---|
+| `storage.objects` | customer_briefing_assets_select_own | SELECT | authenticated | permissive | `bucket_id = 'customer-briefing-assets' and public.owns_my_briefing_asset_path(name)` |  |
+| `storage.objects` | customer_briefing_assets_insert_own | INSERT | authenticated | permissive |  | `bucket_id = 'customer-briefing-assets' and owner_id = auth.uid()::text and public.matches_my_briefing_asset_upload(name, metadata)` |
+| `storage.objects` | customer_briefing_assets_delete_own | DELETE | authenticated | permissive | `bucket_id = 'customer-briefing-assets' and owner_id = auth.uid()::text and public.can_delete_my_unverified_briefing_asset_path(name)` |  |
+
+## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
+
+| Tabela | Coluna | Regra |
+|---|---|---|
+| `site_private.quote_requests` | `id` | PK; default gen_random_uuid() |
+| `site_private.quote_requests` | `client_request_id` | obrigatório; único; CHECK length(client_request_id) between 8 and 100 |
+| `site_private.quote_requests` | `request_hash` | obrigatório; CHECK request_hash ~ '^[0-9a-f]{64}$' |
+| `site_private.quote_requests` | `source` | obrigatório; CHECK source = 'site-promo-brindes' |
+| `site_private.quote_requests` | `status` | default 'new'; CHECK status in ('new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam') |
+| `site_private.quote_requests` | `contact_name` | obrigatório; CHECK length(contact_name) between 2 and 100 |
+| `site_private.quote_requests` | `company` | obrigatório; CHECK length(company) between 2 and 150 |
+| `site_private.quote_requests` | `email` | obrigatório; CHECK length(email) between 5 and 160 |
+| `site_private.quote_requests` | `phone` | obrigatório; CHECK length(phone) between 10 and 24 |
+| `site_private.quote_requests` | `notes` | CHECK notes is null or length(notes) <= 800 |
+| `site_private.quote_requests` | `page_url` | CHECK page_url is null or length(page_url) <= 500 |
+| `site_private.quote_requests` | `client_submitted_at` | obrigatório |
+| `site_private.quote_requests` | `request_metadata` | default '{}'::jsonb; CHECK jsonb_typeof(request_metadata) = 'object' |
+| `site_private.quote_requests` | `retention_until` | default (now() + interval '24 months') |
+| `site_private.quote_requests` | `created_at` | default now() |
+| `site_private.quote_requests` | `updated_at` | default now() |
+| `site_private.quote_requests` | `customer_user_id` | FK → users.id on delete set null |
+| `site_private.quote_requests` | `protocol` | obrigatório |
+| `site_private.quote_requests` | `(tabela)` | constraint quote_requests_protocol_key unique (protocol) |
+| `site_private.quote_requests` | `(tabela)` | constraint quote_requests_protocol_format_check check (protocol ~ '^PB[0-9]{9}$') |
+| `site_private.quote_requests` | `(tabela)` | constraint quote_requests_email_normalized_check check (email = site_private.normalize_email(email)) |
+| `site_private.quote_items` | `id` | PK; default gen_random_uuid() |
+| `site_private.quote_items` | `quote_request_id` | obrigatório; FK → quote_requests.id on delete cascade |
+| `site_private.quote_items` | `position` | obrigatório; CHECK position between 1 and 50 |
+| `site_private.quote_items` | `source_product_id` | obrigatório; CHECK length(source_product_id) between 8 and 100 |
+| `site_private.quote_items` | `item_key` | obrigatório; CHECK length(item_key) between 1 and 220 |
+| `site_private.quote_items` | `product_slug` | obrigatório; CHECK length(product_slug) between 1 and 180 |
+| `site_private.quote_items` | `product_name_snapshot` | obrigatório; CHECK length(product_name_snapshot) between 1 and 240 |
+| `site_private.quote_items` | `sku_snapshot` | obrigatório; CHECK length(sku_snapshot) between 1 and 120 |
+| `site_private.quote_items` | `image_url_snapshot` | CHECK image_url_snapshot is null or length(image_url_snapshot) <= 1000 |
+| `site_private.quote_items` | `quantity` | obrigatório; CHECK quantity between 1 and 999999 |
+| `site_private.quote_items` | `minimum_quantity_snapshot` | obrigatório; CHECK minimum_quantity_snapshot between 1 and 999999 |
+| `site_private.quote_items` | `color_name_snapshot` | CHECK color_name_snapshot is null or length(color_name_snapshot) <= 120 |
+| `site_private.quote_items` | `color_hex_snapshot` | CHECK color_hex_snapshot is null or length(color_hex_snapshot) <= 32 |
+| `site_private.quote_items` | `created_at` | default now() |
+| `site_private.quote_items` | `variant_id_snapshot` | CHECK variant_id_snapshot is null or variant_id_snapshot ~ '^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$' |
+| `site_private.quote_items` | `decision_group_snapshot` | default 'primary'; CHECK decision_group_snapshot in ('primary', 'alternative') |
+| `site_private.quote_items` | `kit_name_snapshot` | CHECK kit_name_snapshot is null or length(kit_name_snapshot) between 1 and 100 |
+| `site_private.quote_items` | `kit_quantity_snapshot` | CHECK kit_quantity_snapshot is null or kit_quantity_snapshot between 1 and 999999 |
+| `site_private.quote_items` | `units_per_kit_snapshot` | CHECK units_per_kit_snapshot is null or units_per_kit_snapshot between 1 and 100 |
+| `site_private.quote_items` | `(tabela)` | unique (quote_request_id, position) |
+| `site_private.quote_items` | `(tabela)` | check (quantity >= minimum_quantity_snapshot) |
+| `site_private.quote_items` | `(tabela)` | constraint quote_items_kit_composition_check check ( (kit_group_id is null and kit_name_snapshot is null and kit_quantity_snapshot is null and units_per_kit_snapshot is null) or (kit_group_id is not null and kit_name_snapshot is not null and kit_quantity_snapshot is not null and units_per_kit_snapshot is not null and quantity = kit_quantity_snapshot * units_per_kit_snapshot) ) |
+| `site_private.contact_requests` | `id` | PK; default gen_random_uuid() |
+| `site_private.contact_requests` | `client_request_id` | obrigatório; único; CHECK length(client_request_id) between 8 and 100 |
+| `site_private.contact_requests` | `request_hash` | obrigatório; CHECK request_hash ~ '^[0-9a-f]{64}$' |
+| `site_private.contact_requests` | `source` | obrigatório; CHECK source = 'site-promo-brindes-contact' |
+| `site_private.contact_requests` | `status` | default 'new'; CHECK status in ('new', 'triaged', 'in_progress', 'closed', 'spam') |
+| `site_private.contact_requests` | `contact_name` | obrigatório; CHECK length(contact_name) between 2 and 100 |
+| `site_private.contact_requests` | `email` | obrigatório; CHECK length(email) between 5 and 160 |
+| `site_private.contact_requests` | `page_url` | CHECK page_url is null or length(page_url) <= 500 |
+| `site_private.contact_requests` | `client_submitted_at` | obrigatório |
+| `site_private.contact_requests` | `request_metadata` | default '{}'::jsonb; CHECK jsonb_typeof(request_metadata) = 'object' |
+| `site_private.contact_requests` | `retention_until` | default (now() + interval '24 months') |
+| `site_private.contact_requests` | `created_at` | default now() |
+| `site_private.contact_requests` | `updated_at` | default now() |
+| `site_private.contact_requests` | `message` | CHECK message is null or length(message) <= 800 |
+| `site_private.contact_requests` | `preferred_channel` | CHECK preferred_channel is null or preferred_channel in ('email', 'telefone', 'whatsapp') |
+| `site_private.contact_requests` | `(tabela)` | constraint contact_requests_email_normalized_check check (email = site_private.normalize_email(email)) |
+| `site_private.consent_receipts` | `id` | PK; default gen_random_uuid() |
+| `site_private.consent_receipts` | `request_kind` | obrigatório; CHECK request_kind in ('quote', 'contact') |
+| `site_private.consent_receipts` | `quote_request_id` | FK → quote_requests.id on delete cascade |
+| `site_private.consent_receipts` | `contact_request_id` | FK → contact_requests.id on delete cascade |
+| `site_private.consent_receipts` | `purpose` | default 'commercial_contact'; CHECK purpose = 'commercial_contact' |
+| `site_private.consent_receipts` | `accepted` | obrigatório; CHECK accepted is true |
+| `site_private.consent_receipts` | `notice_version` | obrigatório; CHECK length(notice_version) between 1 and 40 |
+| `site_private.consent_receipts` | `client_accepted_at` | obrigatório |
+| `site_private.consent_receipts` | `server_recorded_at` | default now() |
+| `site_private.consent_receipts` | `(tabela)` | check ( (request_kind = 'quote' and quote_request_id is not null and contact_request_id is null) or (request_kind = 'contact' and contact_request_id is not null and quote_request_id is null) ) |
+| `site_private.notification_deliveries` | `id` | PK; default gen_random_uuid() |
+| `site_private.notification_deliveries` | `request_kind` | obrigatório |
+| `site_private.notification_deliveries` | `request_id` | obrigatório |
+| `site_private.notification_deliveries` | `channel` | obrigatório; CHECK channel in ('email', 'whatsapp') |
+| `site_private.notification_deliveries` | `audience` | obrigatório; CHECK audience in ('customer', 'commercial_team') |
+| `site_private.notification_deliveries` | `status` | default 'pending' |
+| `site_private.notification_deliveries` | `attempts` | default 0; CHECK attempts between 0 and 20 |
+| `site_private.notification_deliveries` | `created_at` | default now() |
+| `site_private.notification_deliveries` | `updated_at` | default now() |
+| `site_private.notification_deliveries` | `next_attempt_at` | default now() |
+| `site_private.notification_deliveries` | `delivery_state` | CHECK delivery_state in ('delivered', 'bounced') |
+| `site_private.notification_deliveries` | `bounce_reason` | CHECK bounce_reason is null or length(bounce_reason) <= 200 |
+| `site_private.notification_deliveries` | `delivery_state_source_event_id` | FK → notification_provider_events.id on delete set null |
+| `site_private.notification_deliveries` | `(tabela)` | unique (request_kind, request_id, channel, audience) |
+| `site_private.notification_deliveries` | `(tabela)` | constraint notification_deliveries_status_check check (status in ('pending', 'processing', 'sent', 'failed', 'cancelled', 'exhausted')) |
+| `site_private.notification_deliveries` | `(tabela)` | constraint notification_deliveries_lease_matches_status check ( (status = 'processing' and lease_token is not null and lease_expires_at is not null) or (status <> 'processing' and lease_token is null and lease_expires_at is null) ) |
+| `site_private.notification_deliveries` | `(tabela)` | constraint notification_deliveries_delivery_state_source_event_id_fkey foreign key (delivery_state_source_event_id) references site_private.notification_provider_events(id) on delete set null |
+| `site_private.notification_deliveries` | `(tabela)` | constraint notification_deliveries_request_kind_check check (request_kind in ('quote', 'contact', 'adjustment')) |
+| `site_private.rate_limit_buckets` | `request_kind` | obrigatório |
+| `site_private.rate_limit_buckets` | `identifier_hash` | obrigatório; CHECK identifier_hash ~ '^[0-9a-f]{64}$' |
+| `site_private.rate_limit_buckets` | `window_started_at` | obrigatório |
+| `site_private.rate_limit_buckets` | `request_count` | obrigatório; CHECK request_count > 0 |
+| `site_private.rate_limit_buckets` | `updated_at` | default now() |
+| `site_private.rate_limit_buckets` | `(tabela)` | primary key (request_kind, identifier_hash) |
+| `site_private.rate_limit_buckets` | `(tabela)` | constraint rate_limit_buckets_request_kind_check check (request_kind in ( 'quote', 'contact', 'quote_preflight', 'contact_preflight', 'adjustment', 'briefing_asset_verification', 'proposal_download' )) |
+| `site_private.customer_profiles` | `user_id` | PK; FK → users.id on delete cascade |
+| `site_private.customer_profiles` | `verified_email` | obrigatório; CHECK length(verified_email) between 5 and 160 |
+| `site_private.customer_profiles` | `display_name` | CHECK display_name is null or length(display_name) between 2 and 100 |
+| `site_private.customer_profiles` | `company` | CHECK company is null or length(company) between 2 and 150 |
+| `site_private.customer_profiles` | `created_at` | default now() |
+| `site_private.customer_profiles` | `updated_at` | default now() |
+| `site_private.customer_profiles` | `(tabela)` | constraint customer_profiles_verified_email_normalized_check check (verified_email = site_private.normalize_email(verified_email)) |
+| `site_private.quote_request_events` | `id` | PK; default gen_random_uuid() |
+| `site_private.quote_request_events` | `quote_request_id` | obrigatório; FK → quote_requests.id on delete cascade |
+| `site_private.quote_request_events` | `event_type` | obrigatório |
+| `site_private.quote_request_events` | `status` | CHECK status is null or status in ('new', 'triaged', 'in_progress', 'quoted', 'closed') |
+| `site_private.quote_request_events` | `title` | obrigatório; CHECK length(title) between 2 and 120 |
+| `site_private.quote_request_events` | `description` | CHECK description is null or length(description) <= 500 |
+| `site_private.quote_request_events` | `audience` | default 'customer'; CHECK audience in ('customer', 'internal') |
+| `site_private.quote_request_events` | `created_at` | default now() |
+| `site_private.quote_request_events` | `(tabela)` | constraint quote_request_events_sequence_key unique (sequence) |
+| `site_private.quote_request_events` | `(tabela)` | constraint quote_request_events_event_type_check check (event_type in ( 'received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action' )) |
+| `site_private.proposal_documents` | `id` | PK; default gen_random_uuid() |
+| `site_private.proposal_documents` | `quote_request_id` | obrigatório; FK → quote_requests.id on delete cascade |
+| `site_private.proposal_documents` | `version` | obrigatório; CHECK version between 1 and 999 |
+| `site_private.proposal_documents` | `title` | obrigatório; CHECK length(title) between 2 and 160 |
+| `site_private.proposal_documents` | `storage_bucket` | default 'customer-proposals'; CHECK storage_bucket = 'customer-proposals' |
+| `site_private.proposal_documents` | `storage_path` | obrigatório; CHECK length(storage_path) between 2 and 500 and storage_path !~ '(^\|/)\.\.(/\|$)' |
+| `site_private.proposal_documents` | `created_at` | default now() |
+| `site_private.proposal_documents` | `(tabela)` | unique (quote_request_id, version) |
+| `site_private.proposal_documents` | `(tabela)` | unique (storage_bucket, storage_path) |
+| `site_private.quote_adjustment_requests` | `id` | PK; default gen_random_uuid() |
+| `site_private.quote_adjustment_requests` | `quote_request_id` | obrigatório; FK → quote_requests.id on delete cascade |
+| `site_private.quote_adjustment_requests` | `requested_by` | obrigatório; FK → users.id on delete cascade |
+| `site_private.quote_adjustment_requests` | `client_request_id` | obrigatório; CHECK client_request_id ~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' |
+| `site_private.quote_adjustment_requests` | `message` | obrigatório; CHECK length(trim(message)) between 2 and 800 |
+| `site_private.quote_adjustment_requests` | `status` | default 'new'; CHECK status in ('new', 'triaged', 'resolved', 'closed') |
+| `site_private.quote_adjustment_requests` | `created_at` | default now() |
+| `site_private.quote_adjustment_requests` | `updated_at` | default now() |
+| `site_private.quote_adjustment_requests` | `(tabela)` | unique (quote_request_id, requested_by, client_request_id) |
+| `site_private.shared_selections` | `token` | PK; default gen_random_uuid() |
+| `site_private.shared_selections` | `management_token_hash` | obrigatório; CHECK management_token_hash ~ '^[0-9a-f]{64}$' |
+| `site_private.shared_selections` | `items` | obrigatório; CHECK jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 8 |
+| `site_private.shared_selections` | `expires_at` | default (now() + interval '30 days') |
+| `site_private.shared_selections` | `created_at` | default now() |
+| `site_private.shared_selections` | `updated_at` | default now() |
+| `site_private.shared_selections` | `(tabela)` | check (expires_at > created_at) |
+| `site_private.shared_selections` | `(tabela)` | check (expires_at <= created_at + interval '31 days') |
+| `site_private.shared_selections` | `(tabela)` | constraint shared_selections_items_count_check check ( jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50 ) |
+| `site_private.shared_selection_rate_limits` | `identifier_hash` | PK; CHECK identifier_hash ~ '^[0-9a-f]{64}$' |
+| `site_private.shared_selection_rate_limits` | `window_started_at` | obrigatório |
+| `site_private.shared_selection_rate_limits` | `request_count` | obrigatório; CHECK request_count > 0 |
+| `site_private.shared_selection_rate_limits` | `updated_at` | default now() |
+| `site_private.notification_provider_events` | `id` | PK; default gen_random_uuid() |
+| `site_private.notification_provider_events` | `provider` | obrigatório; CHECK provider in ('resend', 'meta-whatsapp-cloud') |
+| `site_private.notification_provider_events` | `provider_event_id` | obrigatório; CHECK length(provider_event_id) between 1 and 240 |
+| `site_private.notification_provider_events` | `event_type` | obrigatório; CHECK event_type in ('delivered', 'bounced', 'complained') |
+| `site_private.notification_provider_events` | `delivery_id` | FK → notification_deliveries.id on delete cascade |
+| `site_private.notification_provider_events` | `received_at` | default now() |
+| `site_private.notification_provider_events` | `provider_message_id` | CHECK provider_message_id is null or length(provider_message_id) between 1 and 240 |
+| `site_private.notification_provider_events` | `bounce_reason` | CHECK bounce_reason is null or length(bounce_reason) <= 200 |
+| `site_private.notification_provider_events` | `(tabela)` | unique (provider, provider_event_id) |
+| `site_private.notification_provider_events` | `(tabela)` | constraint notification_provider_events_delivery_id_fkey foreign key (delivery_id) references site_private.notification_deliveries(id) on delete cascade |
+| `site_private.status_transitions` | `entity` | obrigatório |
+| `site_private.status_transitions` | `from_status` | obrigatório |
+| `site_private.status_transitions` | `to_status` | obrigatório |
+| `site_private.status_transitions` | `(tabela)` | primary key (entity, from_status, to_status) |
+| `site_private.status_transitions` | `(tabela)` | constraint status_transitions_entity_check check (entity in ('quote_requests', 'contact_requests', 'notification_deliveries')) |
+| `site_private.admin_audit_log` | `id` | PK |
+| `site_private.admin_audit_log` | `table_name` | obrigatório |
+| `site_private.admin_audit_log` | `operation` | obrigatório; CHECK operation in ('INSERT', 'UPDATE', 'DELETE') |
+| `site_private.admin_audit_log` | `performed_by` | obrigatório |
+| `site_private.admin_audit_log` | `occurred_at` | default now() |
+| `site_private.admin_ddl_log` | `id` | PK |
+| `site_private.admin_ddl_log` | `command_tag` | obrigatório |
+| `site_private.admin_ddl_log` | `performed_by` | obrigatório |
+| `site_private.admin_ddl_log` | `occurred_at` | default now() |
+| `site_private.customer_selections` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_selections` | `customer_user_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_selections` | `title` | obrigatório; CHECK length(title) between 1 and 100 |
+| `site_private.customer_selections` | `product_references` | obrigatório; CHECK jsonb_typeof(product_references) = 'array' |
+| `site_private.customer_selections` | `version` | default 1; CHECK version > 0 |
+| `site_private.customer_selections` | `created_at` | default now() |
+| `site_private.customer_selections` | `updated_at` | default now() |
+| `site_private.customer_briefing_assets` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_briefing_assets` | `customer_user_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_briefing_assets` | `quote_request_id` | FK → quote_requests.id on delete cascade |
+| `site_private.customer_briefing_assets` | `kind` | obrigatório; CHECK kind in ('logo', 'reference') |
+| `site_private.customer_briefing_assets` | `original_name` | obrigatório; CHECK length(original_name) between 1 and 160 |
+| `site_private.customer_briefing_assets` | `storage_bucket` | default 'customer-briefing-assets'; CHECK storage_bucket = 'customer-briefing-assets' |
+| `site_private.customer_briefing_assets` | `storage_path` | obrigatório; único; CHECK length(storage_path) between 40 and 160 and storage_path !~ '(^\|/)\.\.(/\|$)' |
+| `site_private.customer_briefing_assets` | `mime_type` | obrigatório |
+| `site_private.customer_briefing_assets` | `size_bytes` | obrigatório; CHECK size_bytes between 1 and 10485760 |
+| `site_private.customer_briefing_assets` | `created_at` | default now() |
+| `site_private.customer_briefing_assets` | `expires_at` | default (now() + interval '30 days') |
+| `site_private.customer_briefing_assets` | `(tabela)` | constraint customer_briefing_assets_mime_type_check check (mime_type in ('image/png', 'image/jpeg', 'image/webp')) |
+| `site_private.storage_deletion_queue` | `bucket` | obrigatório |
+| `site_private.storage_deletion_queue` | `object_path` | obrigatório; CHECK length(object_path) between 2 and 500 and object_path !~ '(^\|/)\.\.(/\|$)' |
+| `site_private.storage_deletion_queue` | `queued_at` | default now() |
+| `site_private.storage_deletion_queue` | `(tabela)` | primary key (bucket, object_path) |
+| `site_private.storage_deletion_queue` | `(tabela)` | constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals')) |
+| `site_private.erased_customer_identities` | `email_sha256` | PK; CHECK email_sha256 ~ '^[0-9a-f]{64}$' |
+| `site_private.erased_customer_identities` | `erased_at` | default now() |
+| `site_private.erased_customer_identities` | `auth_users_deleted` | default 0; CHECK auth_users_deleted >= 0 |
+| `site_private.customer_occasion_favorites` | `customer_user_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_occasion_favorites` | `occasion_id` | obrigatório; CHECK occasion_id ~ '^[a-z0-9]+(?:-[a-z0-9]+){0,15}$' and length(occasion_id) <= 80 |
+| `site_private.customer_occasion_favorites` | `created_at` | default now() |
+| `site_private.customer_occasion_favorites` | `updated_at` | default now() |
+| `site_private.customer_occasion_favorites` | `(tabela)` | primary key (customer_user_id, occasion_id) |
+| `site_private.subject_right_requests` | `id` | PK; default gen_random_uuid() |
+| `site_private.subject_right_requests` | `subject_user_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.subject_right_requests` | `right_type` | obrigatório |
+| `site_private.subject_right_requests` | `requested_at` | default now() |
+| `site_private.subject_right_requests` | `(tabela)` | constraint subject_right_requests_right_type_check check (right_type in ('access', 'export', 'correct', 'delete', 'revoke_consent')) |
+| `site_private.commercial_operators` | `user_id` | PK; FK → users.id on delete cascade |
+| `site_private.commercial_operators` | `display_name` | obrigatório; CHECK length(display_name) between 2 and 120 |
+| `site_private.commercial_operators` | `is_active` | default true |
+| `site_private.commercial_operators` | `created_at` | default now() |
+| `site_private.commercial_operators` | `updated_at` | default now() |
+| `site_private.commercial_audit_log` | `id` | PK |
+| `site_private.commercial_audit_log` | `actor_user_id` | FK → users.id on delete set null |
+| `site_private.commercial_audit_log` | `actor_label` | obrigatório; CHECK length(actor_label) between 2 and 160 |
+| `site_private.commercial_audit_log` | `action` | obrigatório |
+| `site_private.commercial_audit_log` | `quote_request_id` | FK → quote_requests.id on delete cascade |
+| `site_private.commercial_audit_log` | `detail` | default '{}'::jsonb; CHECK jsonb_typeof(detail) = 'object' |
+| `site_private.commercial_audit_log` | `created_at` | default now() |
+| `site_private.commercial_audit_log` | `contact_request_id` | FK → contact_requests.id on delete cascade |
+| `site_private.commercial_audit_log` | `(tabela)` | constraint commercial_audit_log_single_target_check check (num_nonnulls(quote_request_id, contact_request_id) = 1) |
+| `site_private.commercial_audit_log` | `(tabela)` | constraint commercial_audit_log_action_check check (action in ('status_changed', 'adjustment_replied', 'proposal_published', 'contact_status_changed')) |
+| `site_private.cron_heartbeats` | `name` | PK; CHECK name in ('retention', 'notifications', 'commercial-alerts') |
+| `site_private.cron_heartbeats` | `installed_at` | default now() |
+| `site_private.cron_heartbeats` | `last_failure_detail` | CHECK last_failure_detail is null or length(last_failure_detail) <= 240 |
+| `site_private.cron_heartbeats` | `consecutive_failures` | default 0; CHECK consecutive_failures >= 0 |
+| `site_private.cron_heartbeats` | `updated_at` | default now() |
+| `site_private.pii_read_audit_log` | `id` | PK |
+| `site_private.pii_read_audit_log` | `table_name` | obrigatório |
+| `site_private.pii_read_audit_log` | `operation` | default 'SELECT'; CHECK operation = 'SELECT' |
+| `site_private.pii_read_audit_log` | `performed_by` | obrigatório |
+| `site_private.pii_read_audit_log` | `actor_kind` | default 'titular'; CHECK actor_kind in ('titular', 'operador') |
+| `site_private.pii_read_audit_log` | `occurred_at` | default now() |
+
+## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
+
+| Trigger | Quando | Tabela | Executa | Condição |
+|---|---|---|---|---|
+| quote_requests_set_updated_at | BEFORE UPDATE | `site_private.quote_requests` | `set_updated_at` |  |
+| contact_requests_set_updated_at | BEFORE UPDATE | `site_private.contact_requests` | `set_updated_at` |  |
+| notification_deliveries_set_updated_at | BEFORE UPDATE | `site_private.notification_deliveries` | `set_updated_at` |  |
+| customer_profiles_set_updated_at | BEFORE UPDATE | `site_private.customer_profiles` | `set_updated_at` |  |
+| quote_requests_record_customer_event | AFTER INSERT OR UPDATE OF STATUS | `site_private.quote_requests` | `record_quote_status_event` |  |
+| quote_adjustment_requests_set_updated_at | BEFORE UPDATE | `site_private.quote_adjustment_requests` | `set_updated_at` |  |
+| shared_selections_set_updated_at | BEFORE UPDATE | `site_private.shared_selections` | `set_updated_at` |  |
+| shared_selection_rate_limits_set_updated_at | BEFORE UPDATE | `site_private.shared_selection_rate_limits` | `set_updated_at` |  |
+| quote_requests_enqueue_confirmations | AFTER INSERT | `site_private.quote_requests` | `enqueue_quote_confirmations` |  |
+| quote_requests_enforce_status_transition | BEFORE UPDATE OF STATUS | `site_private.quote_requests` | `enforce_status_transition` |  |
+| contact_requests_enforce_status_transition | BEFORE UPDATE OF STATUS | `site_private.contact_requests` | `enforce_status_transition` |  |
+| quote_requests_assign_protocol | BEFORE INSERT | `site_private.quote_requests` | `assign_quote_protocol` |  |
+| notification_deliveries_enforce_status_transition | BEFORE UPDATE OF STATUS | `site_private.notification_deliveries` | `enforce_status_transition` |  |
+| notification_deliveries_enforce_lease_and_attempts | BEFORE UPDATE OF STATUS, ATTEMPTS | `site_private.notification_deliveries` | `enforce_notification_delivery_lease_and_attempts` |  |
+| customer_profile_selection_erasure | AFTER UPDATE OF VERIFIED_EMAIL | `site_private.customer_profiles` | `erase_customer_selections_on_profile_change` |  |
+| customer_briefing_assets_queue_deletion | BEFORE DELETE | `site_private.customer_briefing_assets` | `queue_briefing_asset_deletion` |  |
+| customer_profile_asset_erasure | AFTER UPDATE OF VERIFIED_EMAIL | `site_private.customer_profiles` | `erase_customer_assets_on_profile_change` |  |
+| customer_selections_validate_kit_insert | BEFORE INSERT | `site_private.customer_selections` | `enforce_valid_kit_reference_set` |  |
+| customer_selections_validate_kit_update | BEFORE UPDATE OF PRODUCT_REFERENCES | `site_private.customer_selections` | `enforce_valid_kit_reference_set` |  |
+| shared_selections_validate_kit_insert | BEFORE INSERT | `site_private.shared_selections` | `enforce_valid_kit_reference_set` |  |
+| shared_selections_validate_kit_update | BEFORE UPDATE OF ITEMS | `site_private.shared_selections` | `enforce_valid_kit_reference_set` |  |
+| customer_briefing_assets_require_verification | BEFORE UPDATE OF QUOTE_REQUEST_ID | `site_private.customer_briefing_assets` | `require_verified_briefing_asset_attachment` |  |
+| customer_briefing_assets_require_verification_on_insert | BEFORE INSERT | `site_private.customer_briefing_assets` | `require_verified_briefing_asset_attachment` |  |
+| customer_profile_occasion_favorite_erasure | AFTER UPDATE OF VERIFIED_EMAIL | `site_private.customer_profiles` | `erase_customer_occasion_favorites_on_profile_change` |  |
+| contact_requests_enqueue_commercial_alert | AFTER INSERT | `site_private.contact_requests` | `enqueue_contact_commercial_alert` |  |
+| commercial_operators_set_updated_at | BEFORE UPDATE | `site_private.commercial_operators` | `set_updated_at` |  |
+| quote_adjustment_requests_enqueue_commercial_alert | AFTER INSERT | `site_private.quote_adjustment_requests` | `enqueue_adjustment_commercial_alert` |  |
+
+Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
+
+| Função | Mensagem | Origem |
+|---|---|---|
+| `create_site_contact_request` | invalid_contact_payload | `site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql` |
+| `create_site_contact_request` | client_request_id_conflict | `site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql` |
+| `get_expired_site_data_candidates` | invalid_retention_batch_size | `site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql` |
+| `finalize_expired_site_data` | invalid_retention_finalize_input | `site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql` |
+| `record_site_notification_provider_acceptance` | invalid_notification_acceptance_input | `site-supabase/supabase/migrations/20260914120000_fix_notification_outbox_contract.sql` |
+| `enforce_status_transition` | (dinâmica) format('invalid_status_transition: %s.%s -> %s not allowed for %s', tg_table_name, old.status, new.status, old.id) | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `next_retry_at` | invalid_retry_attempts | `site-supabase/supabase/migrations/20260916110000_add_notification_queue_policy_lease_and_backoff.sql` |
+| `next_retry_at` | invalid_retry_jitter | `site-supabase/supabase/migrations/20260916110000_add_notification_queue_policy_lease_and_backoff.sql` |
+| `finalize_site_notification_delivery` | invalid_notification_finalize_input | `site-supabase/supabase/migrations/20260916110000_add_notification_queue_policy_lease_and_backoff.sql` |
+| `mod11_check_digit` | invalid_mod11_input | `site-supabase/supabase/migrations/20260916130000_add_persisted_quote_protocol.sql` |
+| `enforce_notification_delivery_lease_and_attempts` | (dinâmica) format('invalid_notification_delivery_transition: lease_token obrigatório ao entrar em processing (id=%s)', old.id) | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| `enforce_notification_delivery_lease_and_attempts` | (dinâmica) format('invalid_notification_delivery_transition: lease_token deve ser zerado ao sair de processing para %s (id=%s)', new.status, old.id) | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| `enforce_notification_delivery_lease_and_attempts` | (dinâmica) format('invalid_notification_delivery_transition: attempts deve incrementar em exatamente 1 ao entrar em processing (id=%s, old=%s, new=%s)', old.id, old.attemp … | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| `enforce_notification_delivery_lease_and_attempts` | (dinâmica) format('invalid_notification_delivery_transition: reabertura de exhausted exige attempts = 0 (id=%s, new=%s)', old.id, new.attempts) | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| `enforce_notification_delivery_lease_and_attempts` | (dinâmica) format('invalid_notification_delivery_transition: attempts só muda ao entrar em processing ou ao reabrir de exhausted (id=%s)', old.id) | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| `list_my_selections` | authentication_required | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `set_my_selection_archived` | authentication_required | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `set_my_selection_archived` | selection_version_conflict | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `delete_my_selection` | authentication_required | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `delete_my_selection` | selection_version_conflict | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `purge_archived_customer_selections` | invalid_batch_size | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `delete_my_briefing_asset` | authentication_required | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
+| `delete_my_briefing_asset` | briefing_asset_not_deletable | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
+| `finalize_briefing_asset_retention` | invalid_briefing_asset_retention_input | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
+| `create_site_quote_request` | invalid_quote_payload | `site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql` |
+| `create_site_quote_request` | client_request_id_conflict | `site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql` |
+| `create_site_quote_request` | invalid_item_decision_group | `site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql` |
+| `create_site_quote_request` | invalid_kit_composition | `site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql` |
+| `normalize_selection_references` | invalid_selection_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `normalize_selection_references` | invalid_selection_reference | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `normalize_selection_references` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `normalize_selection_references` | duplicate_selection_reference | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `enforce_valid_kit_reference_set` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `create_site_shared_selection` | invalid_shared_selection_payload | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `create_site_shared_selection` | duplicate_shared_selection_item | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `create_site_shared_selection` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `create_site_shared_selection` | invalid_shared_selection_item | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `create_site_shared_selection` | shared_selection_rate_limit_exceeded | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `consume_shared_selection_action_limit` | invalid_shared_selection_rate_limit | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `consume_shared_selection_action_limit` | shared_selection_rate_limit_exceeded | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | authentication_required | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | invalid_selection_payload | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | duplicate_selection_reference | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | invalid_selection_reference | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | invalid_selection_version | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | selection_limit_reached | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `save_my_selection` | selection_version_conflict | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `revoke_site_shared_selection` | invalid_shared_selection_management_token | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `confirm_site_briefing_asset_verification` | briefing_asset_verification_conflict | `site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql` |
+| `confirm_site_briefing_asset_verification` | invalid_briefing_asset_verification | `site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql` |
+| `require_verified_briefing_asset_attachment` | briefing_asset_not_verified | `site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql` |
+| `purge_site_admin_audit_logs` | invalid_audit_retention_input | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `request_my_quote_adjustment` | authentication_required | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `request_my_quote_adjustment` | quote_not_found | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `request_my_quote_adjustment` | adjustment_message_required | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `request_my_quote_adjustment` | invalid_client_request_id | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `request_my_quote_adjustment` | too_many_pending_adjustments | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `finalize_site_storage_retention` | invalid_site_storage_retention_input | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `list_my_occasion_favorites` | authentication_required | `site-supabase/supabase/migrations/20260923130000_add_customer_occasion_favorites.sql` |
+| `create_my_briefing_asset` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `create_my_briefing_asset` | invalid_briefing_asset | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `create_my_briefing_asset` | briefing_asset_limit_reached | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `get_my_briefing_asset_verification` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `get_my_proposal_document` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `set_my_occasion_favorite` | authentication_required | `site-supabase/supabase/migrations/20260928174000_reject_null_occasion_favorite_state.sql` |
+| `set_my_occasion_favorite` | invalid_favorite_state | `site-supabase/supabase/migrations/20260928174000_reject_null_occasion_favorite_state.sql` |
+| `set_my_occasion_favorite` | invalid_occasion_id | `site-supabase/supabase/migrations/20260928174000_reject_null_occasion_favorite_state.sql` |
+| `set_my_occasion_favorite` | occasion_favorite_limit_reached | `site-supabase/supabase/migrations/20260928174000_reject_null_occasion_favorite_state.sql` |
+| `consume_rate_limit` | invalid_rate_limit_input | `site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql` |
+| `consume_rate_limit` | rate_limit_exceeded | `site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql` |
+| `preflight_site_lead_request` | invalid_lead_preflight_input | `site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql` |
+| `attach_my_briefing_assets_to_quote` | authentication_required | `site-supabase/supabase/migrations/20261006134751_make_briefing_asset_attachment_idempotent.sql` |
+| `attach_my_briefing_assets_to_quote` | invalid_briefing_asset_attachment | `site-supabase/supabase/migrations/20261006134751_make_briefing_asset_attachment_idempotent.sql` |
+| `attach_my_briefing_assets_to_quote` | briefing_asset_attachment_conflict | `site-supabase/supabase/migrations/20261006134751_make_briefing_asset_attachment_idempotent.sql` |
+| `current_titular_verified_email` | authentication_required | `site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql` |
+| `current_titular_verified_email` | verified_email_required | `site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql` |
+| `correct_my_data` | invalid_profile_fields | `site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql` |
+| `claim_my_quote_requests` | authentication_required | `site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql` |
+| `claim_my_quote_requests` | verified_email_required | `site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql` |
+| `assert_site_operator` | authentication_required | `site-supabase/supabase/migrations/20261122030000_add_commercial_backoffice_rpcs.sql` |
+| `assert_site_operator` | not_a_site_operator | `site-supabase/supabase/migrations/20261122030000_add_commercial_backoffice_rpcs.sql` |
+| `record_cron_heartbeat` | unknown_cron_name | `site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql` |
+| `record_cron_heartbeat` | invalid_cron_outcome | `site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql` |
+| `apply_site_notification_provider_event` | invalid_notification_provider_event_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
+| `get_site_notification_suppression` | invalid_notification_suppression_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
+| `reconcile_site_notification_provider_events` | invalid_notification_reconciliation_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
+| `purge_site_notification_provider_events` | invalid_notification_event_purge_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
+| `cancel_site_notification_backlog` | invalid_notification_backlog_input | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `claim_site_notification_deliveries` | invalid_notification_claim_input | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `update_site_quote_status` | request_id_required | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `update_site_quote_status` | status_required | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `update_site_quote_status` | quote_request_not_found | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `update_site_quote_status` | (dinâmica) format('invalid_status_transition: %s -> %s', v_previous, v_target) | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `update_site_quote_status` | quoted_requires_proposal_publication | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `update_site_quote_status` | quote_request_changed_concurrently | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `get_site_notification_delivery_report` | invalid_notification_report_input | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `claim_site_quote_notification` | invalid_notification_channel | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `reply_site_quote_adjustment` | adjustment_id_required | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
+| `reply_site_quote_adjustment` | response_required | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
+| `reply_site_quote_adjustment` | response_too_long | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
+| `reply_site_quote_adjustment` | invalid_adjustment_status | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
+| `reply_site_quote_adjustment` | adjustment_not_found | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
+| `purge_site_pii_read_audit_log` | invalid_pii_read_retention_input | `site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql` |
+| `list_site_quote_requests` | invalid_status_filter | `site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql` |
+| `get_site_quote_request` | request_id_required | `site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql` |
+| `get_site_quote_request` | quote_request_not_found | `site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql` |
+| `claim_site_commercial_team_alerts` | invalid_notification_claim_input | `site-supabase/supabase/migrations/20261128160000_add_commercial_team_adjustment_alert.sql` |
+| `get_my_quote_requests` | authentication_required | `site-supabase/supabase/migrations/20261129100000_log_pii_read_on_customer_history.sql` |
+| `get_my_quote_requests` | invalid_status_filter | `site-supabase/supabase/migrations/20261129100000_log_pii_read_on_customer_history.sql` |
+| `publish_site_quote_proposal` | request_id_required | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | title_required | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | storage_path_required | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | invalid_storage_path | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | quote_request_not_found | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | (dinâmica) format('proposal_requires_in_progress: status atual %s', v_request.status) | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | proposal_file_not_found | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `publish_site_quote_proposal` | quote_request_changed_concurrently | `site-supabase/supabase/migrations/20261201113132_publish_proposal_requires_storage_object.sql` |
+| `reprocess_notification_deliveries_core` | invalid_notification_reprocessing_input | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `withdraw_my_whatsapp_consent` | quote_request_not_found | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `withdraw_my_quote_contact_consent` | quote_request_not_found | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `withdraw_my_quote_contact_consent` | quote_request_not_open | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `correct_my_quote_phone` | invalid_phone | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `correct_my_quote_phone` | quote_request_not_found | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `correct_my_quote_phone` | quote_request_not_open | `site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql` |
+| `get_my_quote_request` | authentication_required | `site-supabase/supabase/migrations/20261201120021_expose_briefing_assets_in_customer_quote.sql` |
+| `list_site_contact_requests` | invalid_status_filter | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `update_site_contact_status` | request_id_required | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `update_site_contact_status` | status_required | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `update_site_contact_status` | contact_request_not_found | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `update_site_contact_status` | (dinâmica) format('invalid_status_transition: %s -> %s', v_previous, v_target) | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `update_site_contact_status` | contact_request_changed_concurrently | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `erase_customer_data` | invalid_erasure_email | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
+| `confirm_site_briefing_asset_sanitized` | invalid_briefing_asset_verification | `site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql` |
+| `confirm_site_briefing_asset_sanitized` | briefing_asset_verification_conflict | `site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql` |
+
+## E. Estados, máquinas de estado e transições
+
+### E.1 Colunas de status no banco
+
+| Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
+|---|---|---|---|
+| `site_private.quote_requests` | `status` | `closed`, `in_progress`, `new`, `quoted`, `spam`, `triaged` | `new` |
+| `site_private.contact_requests` | `status` | `closed`, `in_progress`, `new`, `spam`, `triaged` | `new` |
+| `site_private.notification_deliveries` | `status` | `cancelled`, `exhausted`, `failed`, `pending`, `processing`, `sent` | `pending` |
+| `site_private.notification_deliveries` | `delivery_state` | `bounced`, `delivered` |  |
+| `site_private.quote_request_events` | `status` | `closed`, `in_progress`, `new`, `quoted`, `triaged` |  |
+| `site_private.quote_adjustment_requests` | `status` | `closed`, `new`, `resolved`, `triaged` | `new` |
+| `site_private.status_transitions` | `from_status` | **livre (sem enum/CHECK)** |  |
+| `site_private.status_transitions` | `to_status` | **livre (sem enum/CHECK)** |  |
+
+### E.2 Transições permitidas (tabela de transições no banco e mapas declarados no código)
+
+Transições declaradas no banco — linhas que as migrations inserem em tabela de transições. Quem as impõe é o trigger/função que consulta essa tabela (seção D); par de/para ausente aqui não foi declarado:
+
+| Tabela de transições | Escopo | De | Para (permitidos) | Migration |
+|---|---|---|---|---|
+| `site_private.status_transitions` | `entity=quote_requests` | `new` | `triaged`, `in_progress`, `spam`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=quote_requests` | `triaged` | `in_progress`, `spam`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=quote_requests` | `in_progress` | `quoted`, `spam`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=quote_requests` | `quoted` | `in_progress`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=contact_requests` | `new` | `triaged`, `in_progress`, `spam`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=contact_requests` | `triaged` | `in_progress`, `spam`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=contact_requests` | `in_progress` | `spam`, `closed` | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
+| `site_private.status_transitions` | `entity=notification_deliveries` | `pending` | `processing`, `exhausted`, `cancelled` | `site-supabase/supabase/migrations/20261117030000_complete_customer_data_erasure.sql` |
+| `site_private.status_transitions` | `entity=notification_deliveries` | `processing` | `sent`, `failed`, `cancelled`, `exhausted` | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| `site_private.status_transitions` | `entity=notification_deliveries` | `failed` | `processing`, `exhausted`, `cancelled` | `site-supabase/supabase/migrations/20261117030000_complete_customer_data_erasure.sql` |
+| `site_private.status_transitions` | `entity=notification_deliveries` | `exhausted` | `pending` | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+
+- **NEXT_STEP_BY_STATUS** (`src/lib/customerAccount.ts`):
+  ```ts
+  new: 'Recebemos sua solicitação. O próximo passo é a leitura do briefing pelo nosso time de especialistas.', triaged: 'Seu briefing está em análise. Em seguida montamos a curadoria das opções.', in_progress: 'Estamos selecionando produtos e quantidades. Depois disso a proposta fica disponível aqui.', quoted: 'Sua proposta está disponível acima. Abra o arquivo, confira as versões e envie um pedido de ajuste se precisar.', closed: 'Esta solicitação foi encerrada. Você pode usar o briefing como ponto de partida para uma nova solicitação.',
+  ```
+
+### E.3 Valores de status usados no código (escreve / compara / filtra)
+
+| Campo | Valor | Uso | Onde |
+|---|---|---|---|
+| `status` | `attached` | compara, escreve | `src/pages/QuotePage.tsx` |
+| `status` | `closed` | compara | `src/lib/customerAccount.ts` |
+| `status` | `delivered` | compara | `api/notification-events-whatsapp.ts` |
+| `status` | `failed` | compara | `api/notification-events-whatsapp.ts` |
+| `status` | `failing` | compara | `api/cron-watchdog.ts` |
+| `status` | `in_progress` | compara | `src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
+| `status` | `invalid` | compara, escreve | `api/briefing-assets.ts` |
+| `status` | `late` | compara | `api/cron-watchdog.ts`<br>`src/pages/CommemorativeDatesPage.tsx` |
+| `status` | `missing` | compara, escreve | `api/briefing-assets.ts` |
+| `status` | `new` | compara | `src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
+| `status` | `ok` | compara, escreve | `api/_lib/cronHeartbeats.ts`<br>`api/briefing-assets.ts` |
+| `status` | `past` | compara | `src/pages/CommemorativeDatesPage.tsx` |
+| `status` | `pending` | compara, escreve | `src/lib/quoteConfirmation.ts`<br>`src/pages/QuotePage.tsx` |
+| `status` | `published` | compara, escreve | `shared/catalogEditorial.ts` |
+| `status` | `quoted` | compara | `src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx` |
+| `status` | `sent` | compara, escreve | `api/_lib/commercialTeamAlerts.ts`<br>`api/notifications.ts`<br>`src/lib/quoteConfirmation.ts`<br>`src/pages/QuotePage.tsx` |
+| `status` | `triaged` | compara, escreve | `src/lib/commercialBackoffice.ts`<br>`src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
+| `status` | `unavailable` | compara | `src/lib/quoteConfirmation.ts` |
+| `type` | `IEND` | compara | `api/_lib/imageMetadata.ts` |
+| `type` | `VP8X` | compara | `api/_lib/imageMetadata.ts` |
+| `type` | `add` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `body` | escreve | `api/notifications.ts` |
+| `type` | `campaign` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `clear` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `constructor` | escreve | `api/notification-events-resend.ts` |
+| `type` | `decision-group` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `delete` | compara | `src/components/SavedSelections.tsx` |
+| `type` | `easter` | escreve | `src/lib/commemorativeDates.ts` |
+| `type` | `email` | escreve | `src/pages/CustomerLoginPage.tsx` |
+| `type` | `fixed` | compara, escreve | `src/lib/commemorativeDates.ts` |
+| `type` | `kit-quantity` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `list` | compara | `src/components/ProductDescription.tsx` |
+| `type` | `nth-weekday` | compara, escreve | `src/lib/commemorativeDates.ts` |
+| `type` | `occasion` | escreve | `src/lib/analytics.ts` |
+| `type` | `paragraph` | escreve | `src/components/ProductDescription.tsx` |
+| `type` | `quantity` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `remove` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `replace` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `replace-selection` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `reset` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `restore` | compara, escreve | `src/components/SavedSelections.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `restore-saved-selection` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `restore-selection` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `selection-title` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `template` | escreve | `api/notifications.ts` |
+| `type` | `text` | escreve | `api/notifications.ts` |
+| `role` | `anon` | compara | `api/_lib/publicProductPage.ts`<br>`api/sitemap.ts`<br>`src/lib/catalog.ts`<br>`src/lib/siteSupabaseConfig.ts` |
+| `state` | `copied` | compara | `src/components/QuoteDrawer.tsx` |
+| `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
+| `state` | `shared` | compara | `src/components/QuoteDrawer.tsx` |
+
+### E.4 Enums e listas de valores
+
+| Nome | Valores | Onde |
+|---|---|---|
+| FieldIssueCode | required \| invalid_type \| invalid_format \| invalid_value \| out_of_range \| below_minimum \| duplicate \| empty \| consent_required | `api/_lib/apiError.ts` |
+| CommercialAlertChannel | webhook \| email | `api/_lib/commercialTeamAlerts.ts` |
+| CommercialAlertResult | sent \| pending | `api/_lib/commercialTeamAlerts.ts` |
+| ContractVersion | v1 \| v2 | `api/_lib/contractVersion.ts` |
+| LeadKind | quote \| contact | `api/_lib/contracts.ts` |
+| CronName | retention \| notifications \| commercial-alerts | `api/_lib/cronHeartbeats.ts` |
+| OperationalAlertEvent | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed | `api/_lib/operationalAlerts.ts` |
+| ProviderEventApplyReason | duplicate \| delivery_not_found \| delivery_state_already_set | `api/_lib/siteDatabase.ts` |
+| CatalogEditorialStatus | published \| draft \| retired | `shared/catalogEditorial.ts` |
+| IdeaLandingId | onboarding \| eventos \| clientes-vip \| sustentaveis | `shared/ideaLandingPages.ts` |
+| CampaignMoment | onboarding \| evento \| relacionamento \| reconhecimento \| sazonal | `src/types.ts` |
+| CampaignAudience | clientes \| colaboradores \| lideranca \| parceiros \| publico-evento | `src/types.ts` |
+| CampaignScale | ate-50 \| 51-200 \| 201-500 \| 500-mais | `src/types.ts` |
+| CampaignMood | util \| premium \| sustentavel \| tech \| afetivo \| divertido | `src/types.ts` |
+| QuoteBudgetRange | ate-25 \| 26-50 \| 51-100 \| 101-200 \| acima-200 \| a-definir | `src/types.ts` |
+| QuoteBudgetScope | por-pessoa \| total | `src/types.ts` |
+| QuoteResponseChannel | whatsapp \| email \| telefone \| sem-preferencia | `src/types.ts` |
+| QuoteBrandAssetStatus | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda | `src/types.ts` |
+| QuoteDeadlineFlexibility | flexivel \| data-fixa | `src/types.ts` |
+| NavigationSurface | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results | `src/lib/analytics.ts` |
+| OverlayName | selection \| mobile_menu \| filters \| comparison \| dialog | `src/lib/analytics.ts` |
+| OverlayTrigger | header \| floating \| card \| product \| kit \| auto \| button | `src/lib/analytics.ts` |
+| LoadSurface | catalog \| featured \| categories \| product \| related \| idea \| chunk | `src/lib/analytics.ts` |
+| LoadFailureReason | network \| timeout \| server \| not_found \| unknown | `src/lib/analytics.ts` |
+| DraftAgeBand | ate-1h \| ate-1d \| ate-7d \| acima-7d | `src/lib/analytics.ts` |
+| FirstSelectionBand | ate-30s \| ate-2min \| ate-10min \| acima-10min | `src/lib/analytics.ts` |
+| EditorialSource | idea \| occasion \| catalog_library \| campaign_finder | `src/lib/analytics.ts` |
+| CatalogFilterDimension | categoria \| cor \| material \| campanha \| destaque \| personalizavel \| ordem | `src/lib/analytics.ts` |
+| BriefingAssetKind | logo \| reference | `src/lib/briefingAssets.ts` |
+| BRIEFING_ASSET_MIME_TYPES | 'image/png', 'image/jpeg', 'image/webp' | `src/lib/briefingAssets.ts` |
+| ProfileParam | todos \| destaques \| novos \| kits | `src/lib/catalogFilters.ts` |
+| CatalogCollectionFormat | online \| pdf \| digital | `src/lib/catalogLibrary.ts` |
+| CatalogCollectionTheme | people \| events \| impact \| products | `src/lib/catalogLibrary.ts` |
+| OccasionAudience | clientes \| colaboradores \| eventos \| comunidade | `src/lib/commemorativeDates.ts` |
+| OccasionKind | relacionamento \| cultura \| impacto \| sazonal | `src/lib/commemorativeDates.ts` |
+| SITE_QUOTE_STATUSES | 'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam' | `src/lib/commercialBackofficeContract.ts` |
+| SITE_NOTIFICATION_SKIP_REASONS | 'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible', | `src/lib/commercialBackofficeContract.ts` |
+| SITE_CONTACT_STATUSES | 'new', 'triaged', 'in_progress', 'closed', 'spam' | `src/lib/contactBackofficeContract.ts` |
+| SITE_CONTACT_CHANNELS | 'email', 'telefone', 'whatsapp' | `src/lib/contactBackofficeContract.ts` |
+| CustomerQuoteStatus | new \| triaged \| in_progress \| quoted \| closed | `src/lib/customerQuoteContract.ts` |
+| ProductBadgeKind | new \| kit \| personalizable | `src/lib/productBadges.ts` |
+| ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
+
+## F. Validações de entrada
+
+### F.1 Schemas Zod
+
+_nenhum_
+
+### F.2 react-hook-form (register/rules)
+
+_nenhum item encontrado_
+
+### F.3 Restrições em inputs HTML (required/min/max/pattern)
+
+| Campo | Restrições | Arquivo |
+|---|---|---|
+| `conversation-name` | max | `src/components/ConversationForm.tsx` |
+| `conversation-email` | type=email, max | `src/components/ConversationForm.tsx` |
+| `conversation-phone` | type=tel, max | `src/components/ConversationForm.tsx` |
+| `conversation-message` | max | `src/components/ConversationForm.tsx` |
+| `proposal-valid` | type=date | `src/pages/BackofficePage.tsx` |
+| `dates-search` | max | `src/pages/CommemorativeDatesPage.tsx` |
+| `customer-email` | type=email, required | `src/pages/CustomerLoginPage.tsx` |
+| `customer-password` | type=passwordVisible ? , min, required | `src/pages/CustomerLoginPage.tsx` |
+| `customer-code` | max | `src/pages/CustomerLoginPage.tsx` |
+| `customer-adjustment-message` | disabled=adjustmentState === , max | `src/pages/CustomerQuotePage.tsx` |
+| `product-quantity` | type=number, min=product.minQuantity, max=999999, min | `src/pages/ProductPage.tsx` |
+| `name` | max | `src/pages/QuotePage.tsx` |
+| `company` | max | `src/pages/QuotePage.tsx` |
+| `email` | type=email, max | `src/pages/QuotePage.tsx` |
+| `phone` | type=tel, max | `src/pages/QuotePage.tsx` |
+| `city` | max | `src/pages/QuotePage.tsx` |
+| `deadline` | type=date, min=minimumDeadline | `src/pages/QuotePage.tsx` |
+| `actionName` | max | `src/pages/QuotePage.tsx` |
+| `eventDate` | type=date, min=minimumDeadline | `src/pages/QuotePage.tsx` |
+| `notes` | max | `src/pages/QuotePage.tsx` |
+| `new-password` | type=passwordVisible ? , min, disabled=pending | `src/pages/SetPasswordPage.tsx` |
+| `confirm-password` | type=passwordVisible ? , min, disabled=pending | `src/pages/SetPasswordPage.tsx` |
+
+## G. Fórmulas e derivações (como valores são calculados)
+
+### G.1 Colunas calculadas no banco
+
+_nenhum item encontrado_
+
+### G.2 Views (consultas derivadas)
+
+_nenhum item encontrado_
+
+### G.3 Funções de cálculo/decisão no código
+
+- **applyStatus(status: WhatsAppStatus)** — `api/notification-events-whatsapp.ts`
+  ```
+  // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOString(); if (status.timestamp !== undefi …
+  ```
+- **applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number)** — `api/notification-events-whatsapp.ts`
+  ```
+  const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status)))); } return outcomes;
+  ```
+- **validCalendarDate(value: string, field: string)** — `api/_lib/contracts.ts`
+  ```
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw fieldError(field, 'invalid_format', `O campo ${field} é inválido.`); const date = new Date(`${value}T00:00:00.000Z`); if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) { throw fieldError(field, 'invalid_format', `O campo ${field} é inválido.`); } return value;
+  ```
+- **invalidJson()** — `api/_lib/leadHandler.ts`
+  ```
+  return new RequestValidationError('O corpo da solicitação não contém JSON válido.', 400, 'invalid_request', [], true);
+  ```
+- **validateOrigin(request: ApiRequest)** — `api/_lib/leadHandler.ts`
+  ```
+  const origin = header(request, 'origin'); const allowedOrigins = allowedSiteOrigins(); if (!allowedOrigins.size) { throw new RequestValidationError('O recebimento online ainda não está configurado.', 503, 'origin_not_configured'); } if (!allowedOrigins.has(origin)) { throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed'); }
+  ```
+- **validProductIdentifier(value: string)** — `api/_lib/publicProductPage.ts`
+  ```
+  return UUID_PATTERN.test(value) || SLUG_PATTERN.test(value);
+  ```
+- **validDate(value: string)** — `shared/catalogEditorial.ts`
+  ```
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false; const [year, month, day] = value.split('-').map(Number); const candidate = new Date(Date.UTC(year!, month! - 1, day!)); return candidate.getUTCFullYear() === year && candidate.getUTCMonth() === month! - 1 && candidate.getUTCDate() === day;
+  ```
+- **validate(lead: ContactLead)** — `src/components/ConversationForm.tsx`
+  ```
+  const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && lead.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um …
+  ```
+- **campaignScore(product: CatalogProduct, campaign?: CampaignSelection)** — `src/lib/catalogRanking.ts`
+  ```
+  if (!campaign) return 0; let score = 0; const haystack = searchableProductText(product); if (campaign.audience === 'publico-evento' && product.allowsPersonalization) score += 6; if (campaign.scale === '500-mais' && product.minQuantity <= 500) score += 6; if (campaign.scale === '201-500' && product.minQuantity <= 500) score += 4; if (campaign.scale === '51-200' && product.minQuantity <= 200) score += 4; if (campaign.scale === 'ate-50' && product.minQuantity <= 50) score += 4; if (campaign.mood == …
+  ```
+- **scoreProduct(product: CatalogProduct, context: CatalogRankingContext)** — `src/lib/catalogRanking.ts`
+  ```
+  const haystack = searchableProductText(product); const matches = queryTokens(context.query).reduce((total, token) => total + (haystack.includes(token) ? 12 : 0), 0); return matches + (product.isFeatured ? 5 : 0) + (product.isBestseller ? 3 : 0) + (product.isNew ? 2 : 0) + (product.isKit ? 1 : 0) + campaignScore(product, context.campaign);
+  ```
+- **rankCatalogProducts(products: CatalogProduct[], context: CatalogRankingContext = {})** — `src/lib/catalogRanking.ts`
+  ```
+  return rankProducts(products, context);
+  ```
+- **rankProducts(products: CatalogProduct[], context: CatalogRankingContext, adjustment: (product: CatalogProduct)** — `src/lib/catalogRanking.ts`
+  ```
+  number = () => 0): CatalogProduct[] {
+  ```
+- **rankRelatedProducts(products: CatalogProduct[], product: CatalogProduct)** — `src/lib/catalogRanking.ts`
+  ```
+  const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number(candidate …
+  ```
+- **invalid()** — `src/lib/customerQuoteContract.ts`
+  ```
+  throw new Error('invalid_customer_quote_response');
+  ```
+- **validHttpsEndpoint(endpoint: string, label: string)** — `src/lib/http.ts`
+  ```
+  const isRelativeApiRoute = SITE_API_ROUTES.has(endpoint); if (isRelativeApiRoute) return endpoint; try { const url = new URL(endpoint); const currentOrigin = typeof window === 'undefined' ? '' : window.location.origin; if (url.protocol !== 'https:' || !url.hostname || url.origin !== currentOrigin || !SITE_API_ROUTES.has(url.pathname)) throw new Error(); return url.href; } catch { // E-185: configuração errada é indisponibilidade para o visitante; o detalhe // técnico fica só na causa, para diagn …
+  ```
+- **kitTotalUnits(quantity: number, components: KitComponent[])** — `src/lib/kitBuilder.ts`
+  ```
+  return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);
+  ```
+- **validProfile(value: string | null)** — `src/lib/useCatalogPageState.ts`
+  ```
+  return value === 'destaques' || value === 'novos' || value === 'kits' ? value : 'todos';
+  ```
+- **validSort(value: string | null)** — `src/lib/useCatalogPageState.ts`
+  ```
+  return value === 'recentes' || value === 'nome' ? value : 'curadoria';
+  ```
+- **applyIntents(confirmed: Set<string>, intents: Map<string, FavoriteIntent>)** — `src/lib/useOccasionFavorites.ts`
+  ```
+  const next = new Set(confirmed); for (const [occasionId, { saved }] of intents) { saved ? next.add(occasionId) : next.delete(occasionId); } return next;
+  ```
+- **validStatus(value: string | null)** — `src/pages/BackofficePage.tsx`
+  ```
+  return value && (SITE_QUOTE_STATUSES as readonly string[]).includes(value) ? (value as SiteQuoteStatus) : null;
+  ```
+- **validTheme(value: string | null)** — `src/pages/CatalogsPage.tsx`
+  ```
+  return catalogThemeOptions.some((option) => option.id === value) ? value as CatalogThemeFilter : 'all';
+  ```
+- **validStatus(value: string | null)** — `src/pages/ContactBackofficePage.tsx`
+  ```
+  return value && (SITE_CONTACT_STATUSES as readonly string[]).includes(value) ? (value as SiteContactStatus) : null;
+  ```
+- **apply(next: { q?: string; status?: string; page?: number })** — `src/pages/CustomerAccountPage.tsx`
+  ```
+  const updated = new URLSearchParams(params); if (next.q !== undefined) next.q ? updated.set('q', next.q) : updated.delete('q'); if (next.status !== undefined) next.status ? updated.set('status', next.status) : updated.delete('status'); if (next.page !== undefined && next.page > 1) updated.set('page', String(next.page)); else updated.delete('page'); setParams(updated, { replace: true });
+  ```
+- **applyPending(id: string)** — `src/pages/KitBuilderPage.tsx`
+  ```
+  const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {}; espacosDaNova.forEach((slotId) => { if (current[slotId]) kept[slotId] = current[slotId]!; }); return kept; }); patchKit({ templateId: next.id, activeSlotId: next.slots.find((slot) => !slot.optional && !selectedRef.current[slot.id])?.id || next.slots …
+  ```
+- **validate(contact: QuoteContact)** — `src/pages/QuotePage.tsx`
+  ```
+  const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Incl …
+  ```
+- **operationIsStale()** — `src/pages/QuotePage.tsx`
+  ```
+  controller.signal.aborted
+  ```
+- **focusFeedbackReply()** — `src/pages/QuotePage.tsx`
+  ```
+  // O parágrafo entra no mesmo commit que remove os botões; o foco é movido // depois para que o destino já exista no DOM. requestAnimationFrame(() => feedbackReplyRef.current?.focus());
+  ```
+- **answerFeedback(answer: 'sim' | 'parcial' | 'nao')** — `src/pages/QuotePage.tsx`
+  ```
+  setFeedback(answer); focusFeedbackReply(); trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: submittedHasCampaign });
+  ```
+- **declineFeedback()** — `src/pages/QuotePage.tsx`
+  ```
+  setFeedback('recusado'); focusFeedbackReply(); trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: submittedHasCampaign });
+  ```
+- **totalUnits(items: QuoteItem[])** — `src/pages/SharedSelectionPage.tsx`
+  ```
+  return items.reduce((total, item) => total + item.quantity, 0);
+  ```
+- **applyDuplicate()** — `src/pages/SharedSelectionPage.tsx`
+  ```
+  if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true);
+  ```
+
+### G.4 Percentuais e multiplicadores no código
+
+| Trecho | Arquivo |
+|---|---|
+| `// 1000 jobs sintéticos, 10% de falha injetada, duas rodadas) — p95 real de tempo de` | `api/notifications.ts` |
+| `'--glitch-before-duration': `${speed * 0.85}s`,` | `src/components/GlitchText.tsx` |
+| `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
+
+## H. Parâmetros de negócio (constantes, prazos, limites)
+
+### H.1 Constantes
+
+| Constante | Valor | Arquivo |
+|---|---|---|
+| `REQUEST_TIMEOUT_MS` | `10_000` | `api/briefing-assets.ts` |
+| `MAX_BODY_BYTES` | `4 * 1024` | `api/briefing-assets.ts` |
+| `MAX_ASSET_BYTES` | `10 * 1024 * 1024` | `api/briefing-assets.ts` |
+| `BUCKET` | `'customer-briefing-assets'` | `api/briefing-assets.ts` |
+| `COMMERCIAL_ALERTS_TIMEOUT_MS` | `10_000` | `api/commercial-alerts.ts` |
+| `COMMERCIAL_ALERTS_BATCH_SIZE` | `4` | `api/commercial-alerts.ts` |
+| `CRON_WATCHDOG_TIMEOUT_MS` | `8_000` | `api/cron-watchdog.ts` |
+| `PROPOSAL_BUCKET` | `'customer-proposals'` | `api/customer-proposals.ts` |
+| `REQUEST_TIMEOUT_MS` | `10_000` | `api/customer-proposals.ts` |
+| `MAX_PROPOSAL_BODY_BYTES` | `4 * 1024` | `api/customer-proposals.ts` |
+| `REQUEST_TIMEOUT_MS` | `10_000` | `api/notification-events-resend.ts` |
+| `MAX_WEBHOOK_BODY_BYTES` | `256 * 1024` | `api/notification-events-resend.ts` |
+| `REQUEST_TIMEOUT_MS` | `10_000` | `api/notification-events-whatsapp.ts` |
+| `MAX_WEBHOOK_BODY_BYTES` | `256 * 1024` | `api/notification-events-whatsapp.ts` |
+| `MAX_STATUSES_PER_WEBHOOK` | `100` | `api/notification-events-whatsapp.ts` |
+| `MAX_CONCURRENT_STATUS_RPCS` | `10` | `api/notification-events-whatsapp.ts` |
+| `BATCH_SIZE` | `10` | `api/notifications.ts` |
+| `OVERALL_TIME_BUDGET_MS` | `20_000` | `api/notifications.ts` |
+| `MIN_TIME_PER_JOB_MS` | `8_000` | `api/notifications.ts` |
+| `QUEUE_HEALTH_TIMEOUT_MS` | `3_000` | `api/notifications.ts` |
+| `ALERTABLE_CHANNELS` | `2` | `api/notifications.ts` |
+| `QUEUE_AGE_ALERT_SECONDS` | `45 * 60` | `api/notifications.ts` |
+| `CATALOG_ALERT_SILENCE_MS` | `5 * 60_000` | `api/product-page.ts` |
+| `CATALOG_ALERT_RETRY_MS` | `30_000` | `api/product-page.ts` |
+| `REQUEST_TIMEOUT_MS` | `10_000` | `api/retention.ts` |
+| `TOTAL_TIME_BUDGET_MS` | `11_000` | `api/retention.ts` |
+| `MAX_RETENTION_PASSES` | `5` | `api/retention.ts` |
+| `PASS_RESERVE_MS` | `3_000` | `api/retention.ts` |
+| `RETENTION_BATCH_SIZE` | `100` | `api/retention.ts` |
+| `PROPOSAL_BUCKET` | `'customer-proposals'` | `api/retention.ts` |
+| `BRIEFING_ASSET_BUCKET` | `'customer-briefing-assets'` | `api/retention.ts` |
+| `AUDIT_LOG_BATCH_SIZE` | `1_000` | `api/retention.ts` |
+| `ORPHAN_EVENT_RETENTION_DAYS` | `180` | `api/retention.ts` |
+| `ORPHAN_EVENT_BATCH_SIZE` | `500` | `api/retention.ts` |
+| `MAX_SHARED_SELECTION_BODY_BYTES` | `32 * 1024` | `api/shared-selections.ts` |
+| `REQUEST_TIMEOUT_MS` | `8_000` | `api/sitemap.ts` |
+| `REQUEST_TIMEOUT_MS` | `5_000` | `api/_lib/catalogValidation.ts` |
+| `COMMERCIAL_ALERT_TIMEOUT_MS` | `7_000` | `api/_lib/commercialTeamAlerts.ts` |
+| `DEFAULT_COMMERCIAL_ALERT_EMAIL` | `'adm01@promobrindes.com.br'` | `api/_lib/commercialTeamAlerts.ts` |
+| `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `api/_lib/contractVersion.ts` |
+| `CRON_HEARTBEAT_TIMEOUT_MS` | `2_000` | `api/_lib/cronHeartbeats.ts` |
+| `VP8X_METADATA_FLAGS` | `0x0c` | `api/_lib/imageMetadata.ts` |
+| `ORIENTATION_TAG` | `0x0112` | `api/_lib/imageMetadata.ts` |
+| `TIFF_TYPE_SHORT` | `3` | `api/_lib/imageMetadata.ts` |
+| `LEAD_TOTAL_TIME_BUDGET_MS` | `24_000` | `api/_lib/leadHandler.ts` |
+| `MIN_CONFIRMATION_WINDOW_MS` | `8_000` | `api/_lib/leadHandler.ts` |
+| `OPERATIONAL_ALERT_TIMEOUT_MS` | `1_000` | `api/_lib/operationalAlerts.ts` |
+| `DEFAULT_TITLE` | `'Promo Brindes \| Brindes corporativos personalizados'` | `api/_lib/pageShell.ts` |
+| `NETWORK_TIMEOUT_MS` | `8_000` | `api/_lib/publicProductPage.ts` |
+| `TIMEOUT_MS` | `10_000` | `api/_lib/sharedSelections.ts` |
+| `MAX_SHARED_SELECTION_ITEMS` | `50` | `api/_lib/sharedSelections.ts` |
+| `SITE_DATABASE_PROJECT` | `'xlzmclcjdncjfdrjxclt'` | `api/_lib/siteDatabase.ts` |
+| `INTERNAL_DATABASE_PROJECT` | `'doufsxqlfjyuvxuezpln'` | `api/_lib/siteDatabase.ts` |
+| `REQUEST_TIMEOUT_MS` | `10_000` | `api/_lib/siteDatabase.ts` |
+| `LEAD_PREFLIGHT_TIMEOUT_MS` | `2_500` | `api/_lib/siteDatabase.ts` |
+| `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
+| `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
+| `EDITORIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/catalogEditorial.ts` |
+| `CATALOGS_INDEX_TITLE` | `'Catálogos de brindes'` | `shared/catalogMeta.ts` |
+| `PRIVACY_NOTICE_VERSION` | `'2026-09-08'` | `shared/privacyNotice.ts` |
+| `FALLBACK_SITE_ORIGIN` | `'https://promo-brindes-v1.vercel.app'` | `shared/siteOrigin.ts` |
+| `DEFAULT_SOCIAL_IMAGE` | `'/images/hero-gen-z-v2.webp'` | `shared/socialMeta.ts` |
+| `META_DESCRIPTION_MAX_LENGTH` | `160` | `shared/structuredData.ts` |
+| `PRODUCT_DESCRIPTION_FALLBACK` | `'Um brinde pensado para valorizar a presença da sua marca.'` | `shared/structuredData.ts` |
+| `CONFIRMATION_MS` | `2_000` | `src/components/BriefingAssetUploader.tsx` |
+| `NOTICE_MIN_DURATION_MS` | `10_000` | `src/context/QuoteCartContext.tsx` |
+| `BRIEFING_ASSET_BUCKET` | `'customer-briefing-assets'` | `src/lib/briefingAssets.ts` |
+| `MAX_BRIEFING_ASSET_BYTES` | `10 * 1024 * 1024` | `src/lib/briefingAssets.ts` |
+| `MAX_BRIEFING_ASSETS` | `10` | `src/lib/briefingAssets.ts` |
+| `LEGACY_PRODUCT_RESOURCE` | `'v_products_public'` | `src/lib/catalog.ts` |
+| `PUBLIC_PRODUCT_RESOURCE` | `'v_site_products_public'` | `src/lib/catalog.ts` |
+| `CATALOG_REQUEST_TIMEOUT_MS` | `12_000` | `src/lib/catalog.ts` |
+| `MAX_COMPARISON_ITEMS` | `3` | `src/lib/catalogComparison.ts` |
+| `MAX_CATALOG_PAGE` | `10_000` | `src/lib/catalogFilters.ts` |
+| `MAX_REASON_LENGTH` | `120` | `src/lib/clientObservability.ts` |
+| `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/contactDraft.ts` |
+| `CONTACT_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/contactDraft.ts` |
+| `DEFAULT_CONTACT_EMAIL` | `'adm01@promobrindes.com.br'` | `src/lib/contactRequest.ts` |
+| `CATALOG_CACHE_LIMIT` | `30` | `src/lib/hooks.ts` |
+| `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
+| `PRODUCT_PLACEHOLDER` | `'/images/product-placeholder.svg'` | `src/lib/images.ts` |
+| `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
+| `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
+| `MINIMUM_PRODUCTION_BUSINESS_DAYS` | `10` | `src/lib/quoteBriefing.ts` |
+| `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/quoteDraft.ts` |
+| `QUOTE_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/quoteDraft.ts` |
+| `MAX_QUOTE_ITEMS` | `50` | `src/lib/quoteItems.ts` |
+| `MAX_QUANTITY` | `999_999` | `src/lib/quoteItems.ts` |
+| `MAX_AGE_MS` | `30 * 60 * 1_000` | `src/lib/quoteRepeat.ts` |
+| `DEFAULT_CONTACT_EMAIL` | `'adm01@promobrindes.com.br'` | `src/lib/quoteRequest.ts` |
+| `TITLE_APPLIED_EVENT` | `'promo:title-applied'` | `src/lib/routeAnnouncement.ts` |
+| `TITLE_FALLBACK_MS` | `1_200` | `src/lib/routeAnnouncement.ts` |
+| `DEFAULT_MAX_WAIT_MS` | `1_500` | `src/lib/scrollRestoration.ts` |
+| `POSITION_TOLERANCE_PX` | `2` | `src/lib/scrollRestoration.ts` |
+| `VERSION` | `2` | `src/lib/sharedSelection.ts` |
+| `MAX_SHARED_SELECTION_ITEMS` | `50` | `src/lib/sharedSelection.ts` |
+| `MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH` | `8_000` | `src/lib/sharedSelection.ts` |
+| `SHARED_SELECTION_TIMEOUT_MS` | `15_000` | `src/lib/sharedSelection.ts` |
+| `SITE_RPC_TIMEOUT_MS` | `12_000` | `src/lib/siteRpc.ts` |
+| `DEFAULT_WHATSAPP_NUMBER` | `'551146375517'` | `src/lib/whatsappContact.ts` |
+| `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
+| `PAGE_SIZE` | `25` | `src/pages/ContactBackofficePage.tsx` |
+| `PAGE_SIZE` | `12` | `src/pages/CustomerAccountPage.tsx` |
+| `QUOTE_DRAFT_SAVE_DELAY_MS` | `400` | `src/pages/QuotePage.tsx` |
+| `LINK_ERROR` | `'link'` | `src/pages/SetPasswordPage.tsx` |
+
+### H.2 Prazos, expirações e janelas de tempo
+
+| Trecho | Arquivo |
+|---|---|
+| `body: JSON.stringify({ expiresIn: 60 }),` | `api/customer-proposals.ts` |
+| `if (difference > 10 * 60_000 \|\| difference < -7 * 24 * 60 * 60_000) {` | `api/_lib/contracts.ts` |
+| `or p_window <= interval '0 seconds' then` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
+| `perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
+| `perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
+| `retention_until timestamptz not null default (now() + interval '24 months'),` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
+| `perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');` | `site-supabase/supabase/migrations/20260910103000_store_contact_message.sql` |
+| `perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');` | `site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql` |
+| `perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');` | `site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql` |
+| `perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');` | `site-supabase/supabase/migrations/20260910140000_preserve_item_decision_group.sql` |
+| `where bucket.updated_at <= p_now - interval '30 days';` | `site-supabase/supabase/migrations/20260911130000_add_site_data_retention.sql` |
+| `where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql` |
+| `check (expires_at <= created_at + interval '31 days')` | `site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql` |
+| `expires_at timestamptz not null default (now() + interval '30 days'),` | `site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql` |
+| `return jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');` | `site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql` |
+| `set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,` | `site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql` |
+| `window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,` | `site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql` |
+| `delete from site_private.rate_limit_buckets bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20260911180000_expand_shared_selection_retention.sql` |
+| `delete from site_private.shared_selection_rate_limits bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20260911180000_expand_shared_selection_retention.sql` |
+| `delete from site_private.shared_selections selection where selection.expires_at <= now() or (selection.revoked_at is not null and selection.revoked_at <= now() …` | `site-supabase/supabase/migrations/20260911180000_expand_shared_selection_retention.sql` |
+| `return jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');` | `site-supabase/supabase/migrations/20260911180000_expand_shared_selection_retention.sql` |
+| `set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,` | `site-supabase/supabase/migrations/20260911180000_expand_shared_selection_retention.sql` |
+| `window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,` | `site-supabase/supabase/migrations/20260911180000_expand_shared_selection_retention.sql` |
+| `delete from site_private.rate_limit_buckets bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql` |
+| `delete from site_private.shared_selection_rate_limits bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql` |
+| `delete from site_private.shared_selections selection where selection.expires_at <= now() or (selection.revoked_at is not null and selection.revoked_at <= now() …` | `site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql` |
+| `or (delivery.status = 'processing' and delivery.updated_at <= now() - interval '10 minutes')` | `site-supabase/supabase/migrations/20260912170000_add_quote_notification_outbox.sql` |
+| `or (delivery.status = 'processing' and delivery.updated_at <= now() - interval '10 minutes')` | `site-supabase/supabase/migrations/20260914120000_fix_notification_outbox_contract.sql` |
+| `-- Etapa 10 — a lease era inferida por updated_at <= now() - interval '10 minutes', e` | `site-supabase/supabase/migrations/20260916110000_add_notification_queue_policy_lease_and_backoff.sql` |
+| `select 5::smallint, interval '10 minutes', 25, 60, 3600;` | `site-supabase/supabase/migrations/20260916110000_add_notification_queue_policy_lease_and_backoff.sql` |
+| `where archived_at < now() - interval '90 days'` | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
+| `'expiresAt', now() + interval '30 days'` | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
+| `expires_at timestamptz not null default (now() + interval '30 days')` | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
+| `perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');` | `site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql` |
+| `return jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');` | `site-supabase/supabase/migrations/20260922180000_preserve_kits_in_shared_selections.sql` |
+| `set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,` | `site-supabase/supabase/migrations/20260922180000_preserve_kits_in_shared_selections.sql` |
+| `window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,` | `site-supabase/supabase/migrations/20260922180000_preserve_kits_in_shared_selections.sql` |
+| `return jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');` | `site-supabase/supabase/migrations/20260922200000_preserve_shared_selection_priorities.sql` |
+| `set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,` | `site-supabase/supabase/migrations/20260922200000_preserve_shared_selection_priorities.sql` |
+| `window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,` | `site-supabase/supabase/migrations/20260922200000_preserve_shared_selection_priorities.sql` |
+| `return pg_catalog.jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');` | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,` | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,` | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
+| `or p_limit < 1 or p_window <= interval '0 seconds' then` | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `perform site_private.consume_rate_limit('adjustment', v_identifier_hash, 5, interval '1 hour');` | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
+| `'expiresAt', now() + interval '30 days'` | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `interval '15 minutes'` | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `or p_limit < 1 or p_window <= interval '0 seconds' then` | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
+| `interval '15 minutes'` | `site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql` |
+| `or p_limit < 1 or p_window <= interval '0 seconds' then` | `site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql` |
+| `('retention', 24 * 60 * 60, 180),` | `site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql` |
+| `'pedido marcado como spam', interval '100 years');` | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `select 5::smallint, interval '10 minutes', 25, 60, 3600, interval '30 days';` | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
+| `'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261201113800_erasure_audit_cleanup_and_event.sql` |
+| `'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261201113800_erasure_audit_cleanup_and_event.sql` |
+| `'contato marcado como spam', interval '100 years');` | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
+| `'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
+| `'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
+| `'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
+| `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
+| `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
+| `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/quoteDraft.ts` |
+
+### H.3 Limites de paginação
+
+_nenhum item encontrado_
+
+## I. Regras implícitas em mensagens de erro/validação
+
+| Mensagem | Arquivo |
+|---|---|
+| briefing_asset_rejection_failed | `api/briefing-assets.ts` |
+| briefing_asset_sanitize_write_failed | `api/briefing-assets.ts` |
+| storage_credential_missing | `api/briefing-assets.ts` |
+| verification_confirmation_failed | `api/briefing-assets.ts` |
+| claim_site_commercial_team_alerts_failed | `api/commercial-alerts.ts` |
+| invalid_claim_response | `api/commercial-alerts.ts` |
+| proposal_storage_credential_missing | `api/customer-proposals.ts` |
+| sign_failed | `api/customer-proposals.ts` |
+| unsafe_signed_url | `api/customer-proposals.ts` |
+| email_provider_${response.status \|\|  | `api/notifications.ts` |
+| email_provider_not_configured | `api/notifications.ts` |
+| invalid_notification_${name}_response | `api/notifications.ts` |
+| invalid_notification_item | `api/notifications.ts` |
+| invalid_notification_job | `api/notifications.ts` |
+| invalid_notification_jobs | `api/notifications.ts` |
+| invalid_notification_queue_health | `api/notifications.ts` |
+| notification_${name}_failed | `api/notifications.ts` |
+| whatsapp_provider_${response.status \|\|  | `api/notifications.ts` |
+| whatsapp_provider_not_configured | `api/notifications.ts` |
+| invalid_retention_candidates | `api/retention.ts` |
+| rpc_${name}_failed | `api/retention.ts` |
+| storage_delete_credential_not_configured | `api/retention.ts` |
+| storage_delete_failed | `api/retention.ts` |
+| unsafe_storage_bucket | `api/retention.ts` |
+| A solicitação ultrapassa o limite permitido. | `api/shared-selections.ts` |
+| Ação de compartilhamento inválida. | `api/shared-selections.ts` |
+| Envie o conteúdo como application/json. | `api/shared-selections.ts` |
+| Envie uma solicitação válida. | `api/shared-selections.ts` |
+| Origem não autorizada. | `api/shared-selections.ts` |
+| empty_body | `api/shared-selections.ts` |
+| A quantidade do produto ${index + 1} está abaixo do mínimo atual. | `api/_lib/catalogValidation.ts` |
+| A validação do catálogo está indisponível. Tente novamente em alguns instantes. | `api/_lib/catalogValidation.ts` |
+| A variante do produto ${index + 1} não está mais disponível. Revise a cor escolhida. | `api/_lib/catalogValidation.ts` |
+| Não foi possível validar os produtos agora. Tente novamente em alguns instantes. | `api/_lib/catalogValidation.ts` |
+| O produto ${index + 1} não está mais disponível para briefing. Atualize sua seleção. | `api/_lib/catalogValidation.ts` |
+| commercial_alert_${name}_failed | `api/_lib/commercialTeamAlerts.ts` |
+| commercial_alert_invalid_${name}_response | `api/_lib/commercialTeamAlerts.ts` |
+| Versão de contrato não suportada. Use v1 ou v2. | `api/_lib/contractVersion.ts` |
+| check_cron_heartbeats_failed | `api/_lib/cronHeartbeats.ts` |
+| invalid_cron_heartbeat_status | `api/_lib/cronHeartbeats.ts` |
+| invalid_cron_heartbeats_response | `api/_lib/cronHeartbeats.ts` |
+| A chave de idempotência não corresponde à solicitação. | `api/_lib/leadHandler.ts` |
+| A solicitação ultrapassa o limite permitido. | `api/_lib/leadHandler.ts` |
+| Envie o conteúdo como application/json. | `api/_lib/leadHandler.ts` |
+| O recebimento online ainda não está configurado. | `api/_lib/leadHandler.ts` |
+| Origem não autorizada. | `api/_lib/leadHandler.ts` |
+| unserializable_body | `api/_lib/leadHandler.ts` |
+| invalid app shell | `api/_lib/publicProductPage.ts` |
+| A composição de kit da seleção é inválida. | `api/_lib/sharedSelections.ts` |
+| A seleção contém referências repetidas. | `api/_lib/sharedSelections.ts` |
+| Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar. | `api/_lib/sharedSelections.ts` |
+| Este link não está disponível agora. | `api/_lib/sharedSelections.ts` |
+| Este link não está disponível. | `api/_lib/sharedSelections.ts` |
+| Este link não é válido. | `api/_lib/sharedSelections.ts` |
+| Muitas tentativas em pouco tempo. Aguarde alguns minutos. | `api/_lib/sharedSelections.ts` |
+| Não conseguimos preparar este link agora. | `api/_lib/sharedSelections.ts` |
+| Não foi possível confirmar a propriedade deste link. | `api/_lib/sharedSelections.ts` |
+| O serviço não confirmou um link válido. | `api/_lib/sharedSelections.ts` |
+| Revise os componentes e as quantidades do kit antes de compartilhar. | `api/_lib/sharedSelections.ts` |
+| Uma referência da seleção é inválida. | `api/_lib/sharedSelections.ts` |
+| Configuração do banco do site inválida. | `api/_lib/siteDatabase.ts` |
+| Credenciais server-side do site inválidas. | `api/_lib/siteDatabase.ts` |
+| Destino isolado do banco do site inválido. | `api/_lib/siteDatabase.ts` |
+| Esta solicitação entrou em conflito com uma tentativa anterior. Atualize a página. | `api/_lib/siteDatabase.ts` |
+| Muitas tentativas em pouco tempo. Aguarde alguns minutos. | `api/_lib/siteDatabase.ts` |
+| Não conseguimos registrar sua solicitação agora. Tente novamente. | `api/_lib/siteDatabase.ts` |
+| Não conseguimos validar sua solicitação agora. Tente novamente. | `api/_lib/siteDatabase.ts` |
+| O banco devolveu uma resposta inválida. | `api/_lib/siteDatabase.ts` |
+| O banco não devolveu um protocolo de evento válido. | `api/_lib/siteDatabase.ts` |
+| O banco não devolveu um protocolo válido. | `api/_lib/siteDatabase.ts` |
+| O recebimento online ainda não está configurado. | `api/_lib/siteDatabase.ts` |
+| site_rpc_${name}_failed | `api/_lib/siteDatabase.ts` |
+| Unexpected mocked transport | `docs/audits/closure-review-20260912/notifications.mjs` |
+| Este diagnóstico só pode usar um servidor local. | `docs/audits/plan-review-20260912/reproduce.mjs` |
+| falha fixture | `scripts/automation.unit.mjs` |
+| Contrato inconclusivo: ${resource} respondeu HTTP ${response.status}. | `scripts/check-catalog-public-contract.mjs` |
+| Contrato inconclusivo: catálogo mudou durante duas varreduras (${lastDrift}). | `scripts/check-catalog-public-contract.mjs` |
+| Contrato inconclusivo: paginação não terminou após ${requests} requisições para ${siteTotal ?? baselineTotal} linhas observadas. | `scripts/check-catalog-public-contract.mjs` |
+| Contrato indisponível: categories respondeu HTTP ${response.status}. | `scripts/check-catalog-public-contract.mjs` |
+| Contrato indisponível: falha de rede ao consultar ${resource} após ${attempt + 1} tentativa(s) (${describeNetworkFailure(failure)}). | `scripts/check-catalog-public-contract.mjs` |
+| Contrato indisponível: v_site_products_public respondeu HTTP ${response.status}. | `scripts/check-catalog-public-contract.mjs` |
+| Drift no contrato público: ausentes [${missing.join( | `scripts/check-catalog-public-contract.mjs` |
+| VITE_SUPABASE_URL inválida: não é uma URL absoluta. | `scripts/check-catalog-public-contract.mjs` |
+| Linha de base inválida em ${file}. | `scripts/check-orphan-refs.mjs` |
+| linha de base sem a lista  | `scripts/check-orphan-refs.mjs` |
+| ${label}: ${(value / 1024).toFixed(1)} KiB excede o limite de ${(maximum / 1024).toFixed(0)} KiB. | `scripts/check-performance-budget.mjs` |
+| Chunk  | `scripts/check-performance-budget.mjs` |
+| Manifest do Vite sem entrada principal. | `scripts/check-performance-budget.mjs` |
+| dist/.vite/manifest.json não existe: rode  | `scripts/check-performance-budget.mjs` |
+| dist/.vite/manifest.json não tem o formato de manifest do Vite. | `scripts/check-performance-budget.mjs` |
+| dist/.vite/manifest.json não é um JSON válido: ${error.message} | `scripts/check-performance-budget.mjs` |
+| dist/assets não existe: rode  | `scripts/check-performance-budget.mjs` |
+| A lista de execuções do CI deve ser um array. | `scripts/ci-health-metrics.mjs` |
+| Este comando recebe o JSON exclusivamente por stdin. | `scripts/ci-health-metrics.mjs` |
+| JSON inválido em stdin: ${error instanceof Error ? error.message : String(error)} | `scripts/ci-health-metrics.mjs` |
+| Nenhum JSON recebido por stdin: esperado o array de execuções do CI. | `scripts/ci-health-metrics.mjs` |
+| nenhuma migration <14 dígitos>_<descrição>.sql em ${MIGRATIONS_DIR}; não há versão de schema para registrar. | `scripts/generate-database-dictionary.mjs` |
+| nenhuma migration <14 dígitos>_<descrição>.sql em ${MIGRATIONS_DIR}; não há versão de schema para registrar. | `scripts/generate-database-schema-doc.mjs` |
+| Textos vazam do card de ${card.id}: revise o tamanho da fonte. | `scripts/generate-social-cards.mjs` |
+| Corpus Graphify inválido: caminho fora do diretório de staging (${relative}). | `scripts/graphify-quality.mjs` |
+| Mapa de banco contém ${nonSqlInDatabase.length} nó(s) fora de SQL. | `scripts/graphify-quality.mjs` |
+| Mapa principal contém ${sqlInMain.length} nó(s) SQL. | `scripts/graphify-quality.mjs` |
+| O enriquecimento de referencias TypeScript precisa da dependencia  | `scripts/graphify-quality.mjs` |
+| ${GRAPH_IGNORE_FILE}: padrão não suportado  | `scripts/graphify.mjs` |
+| ${command} ${args[0] ??  | `scripts/graphify.mjs` |
+| ${command} falhou com ${result.signal ?  | `scripts/graphify.mjs` |
+| Arquivo ${label} inválido: ${candidate} | `scripts/graphify.mjs` |
+| Benchmark Graphify falhou: ${failed.map((result) => result.id).join( | `scripts/graphify.mjs` |
+| Benchmark Graphify inválido no cenário ${index + 1}. | `scripts/graphify.mjs` |
+| Benchmark Graphify inválido: são exigidos exatamente 10 cenários versionados. | `scripts/graphify.mjs` |
+| Caminho fora da raiz recusado: ${candidate} | `scripts/graphify.mjs` |
+| Comando Graphify desconhecido: ${COMMAND}. | `scripts/graphify.mjs` |
+| Configuração Graphify inválida: ${field} deve ser um subdiretório relativo dentro da raiz do projeto. | `scripts/graphify.mjs` |
+| Configuração Graphify inválida: ${field}. | `scripts/graphify.mjs` |
+| Configuração Graphify inválida: databaseSourceRoots. | `scripts/graphify.mjs` |
+| Configuração Graphify inválida: maxWorkers deve estar entre 1 e 8. | `scripts/graphify.mjs` |
+| Configuração Graphify inválida: somente mode=code-only é permitido na automação. | `scripts/graphify.mjs` |
+| Configuração Graphify inválida: sourceRoots. | `scripts/graphify.mjs` |
+| Corpus Graphify inválido: mapas principal e de banco exigem arquivos. | `scripts/graphify.mjs` |
+| Grafo ausente. Execute  | `scripts/graphify.mjs` |
+| Informe o ID ou nome exato de um nó. | `scripts/graphify.mjs` |
+| Informe o arquivo ${label}. | `scripts/graphify.mjs` |
+| Informe um símbolo ou arquivo com até 300 caracteres. | `scripts/graphify.mjs` |
+| Informe uma pergunta para o grafo. | `scripts/graphify.mjs` |
+| Mapa de banco ausente. Execute  | `scripts/graphify.mjs` |
+| Nenhum nó corresponde a  | `scripts/graphify.mjs` |
+| Nome ambíguo: ${subject}. Use um ID: ${matches.map((node) => node.id).join( | `scripts/graphify.mjs` |
+| Nó não encontrado: ${subject}. Consulte graph:query. | `scripts/graphify.mjs` |
+| Pergunta recusada: máximo de 500 caracteres. | `scripts/graphify.mjs` |
+| Promoção bloqueada: conteúdo sensível ou caminho pessoal detectado em ${sensitive.map((item) =>  | `scripts/graphify.mjs` |
+| Raiz inválida: package.json e .graphify.project.json são obrigatórios. | `scripts/graphify.mjs` |
+| Recusado: Graphify só pode operar a raiz explícita Promo_Brindes_V1. | `scripts/graphify.mjs` |
+| Use graph:path --  | `scripts/graphify.mjs` |
+| Versão incompatível: esperado graphify ${config.graphifyVersion}, recebido ${version}. | `scripts/graphify.mjs` |
+| graph.json inválido: ${dangling} relação(ões) apontam para nós ausentes. | `scripts/graphify.mjs` |
+| graph.json inválido: grafo vazio não pode ser promovido. | `scripts/graphify.mjs` |
+| graph.json inválido: id duplicado ${node.id}. | `scripts/graphify.mjs` |
+| graph.json inválido: nodes e links são obrigatórios. | `scripts/graphify.mjs` |
+| graph.json inválido: nó sem id. | `scripts/graphify.mjs` |
+| graph.json inválido: source_file fora da raiz (${node.source_file}). | `scripts/graphify.mjs` |
+| metadados do mapa de banco não conferem | `scripts/graphify.mjs` |
+| URL do deployment Vercel ausente. | `scripts/normalize-vercel-deployment-url.mjs` |
+| URL do deployment Vercel fora do domínio ou formato permitido. | `scripts/normalize-vercel-deployment-url.mjs` |
+| URL do deployment Vercel inválida. | `scripts/normalize-vercel-deployment-url.mjs` |
+| Uso: node scripts/normalize-vercel-deployment-url.mjs <url-ou-hostname> (exatamente um argumento). | `scripts/normalize-vercel-deployment-url.mjs` |
+| ${lastError?.message \|\|  | `scripts/smoke-deployment.mjs` |
+| /api/health: corpo não é JSON: ${String(health.body).slice(0, 120)} | `scripts/smoke-deployment.mjs` |
+| /sitemap.xml: endereço de ficha inválido: ${productLoc.slice(0, 160)} | `scripts/smoke-deployment.mjs` |
+| SMOKE_BASE_URL ausente. | `scripts/smoke-deployment.mjs` |
+| SMOKE_BASE_URL deve usar https (ou http em teste local); recebido  | `scripts/smoke-deployment.mjs` |
+| SMOKE_BASE_URL inválida: informe a URL completa do deployment, começando por https://. | `scripts/smoke-deployment.mjs` |
+| Não foi possível conectar ao Postgres local do Supabase em 127.0.0.1:56322. Suba o stack e recrie o banco antes do soak test: npm run db:site:reset | `scripts/soak-test-notification-queue.mjs` |
+| SOAK_FAILURE_RATE deve ser um número entre 0 e 1 (ex.: 0.1 para 10%). | `scripts/soak-test-notification-queue.mjs` |
+| SOAK_JOB_COUNT deve ser um inteiro entre 1 e ${MAX_JOB_COUNT}. | `scripts/soak-test-notification-queue.mjs` |
+| pré-condição falhou: esperava ${JOB_COUNT} jobs semeados, encontrou ${seeded} | `scripts/soak-test-notification-queue.mjs` |
+| psql falhou (código ${error.status ?? error.signal ?? error.code}; a mensagem do banco está acima). | `scripts/soak-test-notification-queue.mjs` |
+| psql não encontrado no PATH: instale o cliente do PostgreSQL para rodar o soak test. | `scripts/soak-test-notification-queue.mjs` |
+| psql não respondeu em ${PSQL_TIMEOUT_MS / 1000}s e foi interrompido. | `scripts/soak-test-notification-queue.mjs` |
+| Não foi possível gravar api/_lib/app-shell.generated.html (${error.code ?? error.message}): execute na raiz do repositório, onde api/_lib existe. | `scripts/stage-app-shell.mjs` |
+| Não foi possível ler dist/index.html (${error.code ?? error.message}): rode \ | `scripts/stage-app-shell.mjs` |
+| O build não gerou um app shell válido para as funções serverless. | `scripts/stage-app-shell.mjs` |
+| ref inválida ( | `scripts/validate-agent-instructions.mjs` |
+| Ledger CSV inválido: aspas não fechadas. | `scripts/validate-closure-ledger.mjs` |
+| Ledger CSV inválido: cabeçalhos duplicados. | `scripts/validate-closure-ledger.mjs` |
+| Ledger CSV inválido: quantidade de colunas divergente no registro ${index + 2} (esperado ${headers.length}, recebido ${values.length}). | `scripts/validate-closure-ledger.mjs` |
+| Ledger CSV vazio. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: commit auditado ausente ou inválido em ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: esperado 230 referências, recebido ${rows.length}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: estado ${row.estado_revisado \|\|  | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: evidência incompleta em ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: fonte ${source} não existe no commit auditado de ${id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: fonte aponta para fora do projeto em ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: fonte ausente ${source} em ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: fonte fora do projeto em ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: id ${row.id \|\|  | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: id duplicado ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger inválido: id fora dos planos ${row.id}. | `scripts/validate-closure-ledger.mjs` |
+| Ledger não verificável: git não encontrado no PATH; o validador confere cada fonte no commit auditado. | `scripts/validate-closure-ledger.mjs` |
+| inventario de afirmacoes nao encontrado: ${INVENTORY_PATH} | `scripts/validate-commercial-claims.mjs` |
+| ${path.basename(configFile)} ausente — nada foi verificado nele. | `scripts/validate-env-example.mjs` |
+| Nenhum arquivo .ts encontrado em ${directory} — nada foi verificado. | `scripts/validate-env-example.mjs` |
+| Nenhum arquivo .ts encontrado em ${scanned.join( | `scripts/validate-env-example.mjs` |
+| Nenhum workflow .yml encontrado em ${workflowsDir} — nada foi verificado. | `scripts/validate-env-example.mjs` |
+| Nenhuma migration .sql encontrada em ${migrationsDir} — nada foi verificado. | `scripts/validate-error-catalog.mjs` |
+| ${relativePath} não é um JSON válido: ${error.message} | `scripts/verify-vercel-artifact.mjs` |
+| A função ${name}, que exige o app shell, não foi encontrada no artefato Vercel. | `scripts/verify-vercel-artifact.mjs` |
+| Diretório ${functionsRoot}/ ausente no artefato. ${buildHint} | `scripts/verify-vercel-artifact.mjs` |
+| Nenhuma função declarou ${expected} em vercel.json. | `scripts/verify-vercel-artifact.mjs` |
+| Nenhuma função encontrada em .vercel/output/functions/api/ | `scripts/verify-vercel-artifact.mjs` |
+| Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint} | `scripts/verify-vercel-artifact.mjs` |
+| O app shell das funções diverge do HTML publicado estaticamente. | `scripts/verify-vercel-artifact.mjs` |
+| O app shell não foi incluído no artefato da função ${name}. | `scripts/verify-vercel-artifact.mjs` |
+| vercel.json declara ${expected} pelo padrão  | `scripts/verify-vercel-artifact.mjs` |
+| Nenhuma lista de linhas encontrada na saída do supabase CLI: ${shown} | `scripts/_lib/supabaseDbQuery.mjs` |
+| runSupabaseDbQuery: SQL vazio. | `scripts/_lib/supabaseDbQuery.mjs` |
+| runSupabaseDbQuery: o SQL não pode começar com  | `scripts/_lib/supabaseDbQuery.mjs` |
+| ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
+| Management API ${caminho}: ${falha} em ${TENTATIVAS} tentativas | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_ACCESS_TOKEN ausente. | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_ACCESS_TOKEN tem espaco, quebra de linha ou caractere fora do ASCII no meio; confira o secret. | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_API_URL aponta para ${url.host}: o token so e enviado a api.supabase.com ou a um servidor local de teste. | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_API_URL nao e uma URL valida. | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_PROJECT_REF nao tem formato de ref do Supabase (20 letras minusculas ou digitos). | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_PROJECT_REF=${PROJETO_CATALOGO_CANONICO} e o catalogo canonico (somente leitura, sem migrations deste repo). | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_PROJECT_REF=${ref} nao e o banco do site (${PROJETO_SITE}). | `scripts/inventario/gerar-banco.mjs` |
+| a consulta rodou com um papel sujeito a RLS em ${sobRls} relacao(oes): contagens e filas  | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao parece ser do banco do site: ${comuns} de ${esperadas.size} tabelas das  | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao parece ser do banco do site: ledger com ${registros} registros e maior versao ${max};  | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao parece ser do banco do site: o banco consultado nao tem ledger de migrations  | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao traz resumo.ledger_versao_max/ledger_registros; rode o banco.sql atual. | `scripts/inventario/gerar-banco.mjs` |
+| a saida tem algo com cara de credencial; nada foi gravado. Revise banco.sql. | `scripts/inventario/gerar-banco.mjs` |
+| argumento desconhecido: ${argv[i]} (use --help) | `scripts/inventario/gerar-banco.mjs` |
+| entrada com secao faltando ou malformada: ${ruim.join( | `scripts/inventario/gerar-banco.mjs` |
+| entrada nao e JSON valido (esperado a resposta do banco.sql:  | `scripts/inventario/gerar-banco.mjs` |
+| entrada sem as chaves: ${faltando.join( | `scripts/inventario/gerar-banco.mjs` |
+| entrada sem tabelas | `scripts/inventario/gerar-banco.mjs` |
+| envelope MCP inesperado: content[0] sem campo  | `scripts/inventario/gerar-banco.mjs` |
+| format_version ${dado.format_version} desconhecido (esperado 1) | `scripts/inventario/gerar-banco.mjs` |
+| sem --entrada e sem SUPABASE_ACCESS_TOKEN: nada para ler (veja o cabecalho do script). | `scripts/inventario/gerar-banco.mjs` |
+| nao consegui rodar o git para ler HEAD:${noRepo} (${error.code ?? error.message}) | `scripts/inventario/mudou-conteudo.mjs` |
+| failed | `scripts/maintenance/lib.mjs` |
+| missing_dependencies | `scripts/maintenance/lib.mjs` |
+| skipped_busy | `scripts/maintenance/lib.mjs` |
+| formatter fixture failed | `scripts/maintenance/maintenance.unit.mjs` |
+| blocked_network_sandbox | `scripts/maintenance/run.mjs` |
+| pending_patch | `scripts/maintenance/run.mjs` |
+| Erro do toast | `scripts/regras_negocio/test_generate.py` |
+| Falha ao salvar o item | `scripts/regras_negocio/test_generate.py` |
+| Outra falha aqui | `scripts/regras_negocio/test_generate.py` |
+| O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
+| banco indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| catálogo indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| disco cheio na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| permission denied | `scripts/supabase_snapshot/test_snapshot.py` |
+| permission denied for schema auth | `scripts/supabase_snapshot/test_snapshot.py` |
+| permission denied for schema storage | `scripts/supabase_snapshot/test_snapshot.py` |
+| relation  | `scripts/supabase_snapshot/test_snapshot.py` |
+| statement timeout simulado | `scripts/supabase_snapshot/test_snapshot.py` |
+| view removida depois da consulta ao catálogo | `scripts/supabase_snapshot/test_snapshot.py` |
+| view sem permissão na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| Elemento #root não encontrado. | `src/main.tsx` |
+| Etapa de briefing inválida. | `src/components/CampaignFinder.tsx` |
+| legacy_link_too_large | `src/components/QuoteDrawer.tsx` |
+| not_revoked | `src/components/QuoteDrawer.tsx` |
+| Site Supabase client unavailable during auth initialization | `src/context/CustomerAuthContext.tsx` |
+| useCustomerAuth must be used inside CustomerAuthProvider | `src/context/customerAuth.ts` |
+| useQuoteCart precisa estar dentro de QuoteCartProvider. | `src/context/quoteCart.ts` |
+| Entre na sua conta para enviar arquivos. | `src/lib/briefingAssets.ts` |
+| Este arquivo já faz parte de um briefing e não pode ser removido por aqui. | `src/lib/briefingAssets.ts` |
+| Não foi possível transferir o arquivo. Ele não foi anexado. | `src/lib/briefingAssets.ts` |
+| O arquivo não recebeu um identificador válido. | `src/lib/briefingAssets.ts` |
+| Sua sessão expirou. Entre novamente. | `src/lib/briefingAssets.ts` |
+| Não foi possível consultar o catálogo. | `src/lib/catalog.ts` |
+| O catálogo demorou além do esperado. Tente novamente. | `src/lib/catalog.ts` |
+| Agenda de datas comemorativas indisponível. | `src/lib/commemorativeDates.ts` |
+| commercial_backoffice_unavailable | `src/lib/commercialBackoffice.ts` |
+| commercial_backoffice_invalid_adjustment | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_audit | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_backlog_cut | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_delivery_report | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_event | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_item | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_item_line | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_proposal | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_proposal_publication | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_reprocessing_result | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_status_change | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_unavailable | `src/lib/commercialBackofficeContract.ts` |
+| contact_backoffice_invalid_row | `src/lib/contactBackofficeContract.ts` |
+| contact_backoffice_invalid_status_change | `src/lib/contactBackofficeContract.ts` |
+| contact_backoffice_unavailable | `src/lib/contactBackofficeContract.ts` |
+| adjustment_message_required | `src/lib/customerAccount.ts` |
+| customer_area_not_configured | `src/lib/customerAccount.ts` |
+| customer_area_unavailable | `src/lib/customerAccount.ts` |
+| invalid_email_confirmation | `src/lib/customerAccount.ts` |
+| invalid_profile_fields | `src/lib/customerAccount.ts` |
+| quote_not_found | `src/lib/customerAccount.ts` |
+| customer_area_not_configured | `src/lib/customerOccasionFavorites.ts` |
+| invalid_occasion_id | `src/lib/customerOccasionFavorites.ts` |
+| occasion_favorite_limit_reached | `src/lib/customerOccasionFavorites.ts` |
+| occasion_favorites_unavailable | `src/lib/customerOccasionFavorites.ts` |
+| invalid_customer_quote_response | `src/lib/customerQuoteContract.ts` |
+| customer_area_not_configured | `src/lib/customerSelections.ts` |
+| selection_catalog_changed | `src/lib/customerSelections.ts` |
+| selection_limit_reached | `src/lib/customerSelections.ts` |
+| selection_version_conflict | `src/lib/customerSelections.ts` |
+| Não conseguimos conectar ao serviço de envio. Verifique sua conexão e tente novamente. | `src/lib/http.ts` |
+| O envio foi cancelado. | `src/lib/http.ts` |
+| O serviço não confirmou um protocolo válido. Sua seleção foi preservada. | `src/lib/http.ts` |
+| A seleção contém itens inválidos, repetidos ou uma composição inválida. Revise antes de continuar. | `src/lib/quoteItems.ts` |
+| A seleção contém uma referência de produto inválida. | `src/lib/sharedSelection.ts` |
+| Este dispositivo não possui a chave para revogar o link. | `src/lib/sharedSelection.ts` |
+| Não há referências válidas para compartilhar. | `src/lib/sharedSelection.ts` |
+| O link demorou além do esperado. Tente novamente. | `src/lib/sharedSelection.ts` |
+| O serviço não confirmou um link válido. | `src/lib/sharedSelection.ts` |
+| stale_favorite_session | `src/lib/useOccasionFavorites.ts` |
+
+## J. Controle de acesso no código (checagens de perfil/permissão)
+
+| Valor comparado | Arquivo |
+|---|---|
+| `anon` | `api/sitemap.ts` |
+| `anon` | `api/_lib/publicProductPage.ts` |
+| `anon` | `src/lib/catalog.ts` |
+| `anon` | `src/lib/siteSupabaseConfig.ts` |
+
+## K. Testes como especificação (3127 testes em 237 arquivos — nomes completos em `context.json`)
+
+| Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
+|---|---|---|
+| `site-supabase/supabase/tests/database/notification_suppression.test.sql` | 80 | evento guarda o id da mensagem no provedor para poder ser religado depois · evento guarda o motivo do bounce para o re-vínculo não perder a informação · pseudônimo do e-mail existe · consulta de supressão existe … |
+| `site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql` | 80 | trilha de exercicio de direito existe · trilha vincula a conta · trilha registra o tipo de direito · coluna right_type tem constraint check … |
+| `e2e/smoke.spec.ts` | 73 | headline principal usa Fold Text sem perder acessibilidade · categorias usam fotografia de produto publicado como ponto de descoberta · rotas públicas essenciais não introduzem violações automáticas de acessibilidade · montador de kits preserva componentes e calcula a quantidade completa … |
+| `site-supabase/supabase/tests/database/lead_storage.test.sql` | 69 | schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87) e a trilha de leitura de PII (F-34) · seleções persistentes ficam no schema privado · criação de links recebe rate limit próprio · máquina de estados administrativa vive em tabela dedicada (Etapa 8) … |
+| `site-supabase/supabase/tests/database/customer_data_erasure.test.sql` | 67 | anon não apaga dados de titular · authenticated não apaga dados de titular (operação administrativa) · service_role executa o apagamento · anonimiza 1 quote_request (e-mail com espaço/maiúsculas normalizado na entrada) … |
+| `tests/inventario-estado.node.mjs` | 63 | extrairInventario aceita objeto direto, envelope do PostgREST e envelope do MCP · extrairInventario recusa entrada sem as chaves obrigatórias, sem tabelas ou de outra versão · conferirOrigem aprova a resposta que cobre as tabelas das migrations e o ledger · conferirOrigem recusa um banco irmão: as tabelas das migrations não estão lá … |
+| `site-supabase/supabase/tests/database/briefing_assets.test.sql` | 59 | metadados privados de arquivos existem · assinatura binária possui recibo de verificação · fila de exclusão de Storage existe · bucket é privado e limitado a 10 MB … |
+| `site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql` | 54 | pedido de teste recebeu protocolo persistido no insert · operador ativo lista a fila · fila identifica o operador que esta consultando · fila informa a quantidade de itens do pedido … |
+| `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 53 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
+| `site-supabase/supabase/tests/database/pii_read_audit.test.sql` | 48 | anon não lê a trilha de leitura de PII · authenticated não lê a trilha de leitura de PII · site_api não lê a trilha de leitura de PII (só grava via RPC) · service_role lê a trilha de leitura de PII … |
+| `site-supabase/supabase/tests/database/notification_outbox.test.sql` | 47 | fila possui agenda de nova tentativa · fila identifica a reivindicação ativa (R04) · novo orçamento alimenta a fila na mesma transação · anon não reivindica notificações … |
+| `src/pages/QuotePage.context.test.tsx` | 45 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC · editor do contexto da campanha no orçamento (PF-41) … |
+| `site-supabase/supabase/tests/database/contact_backoffice.test.sql` | 43 | trilha comercial tem contact_request_id · contact_request_id é opcional · quote_request_id deixa de ser NOT NULL · contact_request_id referencia contact_requests … |
+| `site-supabase/supabase/tests/database/storage_authenticated_rls.test.sql` | 43 | bucket privado tem exatamente 3 policies próprias (leitura, upload, exclusão) · as 3 policies valem só para authenticated (nem anon, nem service_role) · RLS está habilitada em storage.objects · authenticated não tem BYPASSRLS — o papel testado aqui é o que roda em produção … |
+| `site-supabase/supabase/tests/database/customer_portal.test.sql` | 41 | orçamento possui titular autenticado opcional · perfil do cliente existe no schema privado · linha do tempo existe no schema privado · metadados de propostas existem no schema privado … |
+| `site-supabase/supabase/tests/database/notification_delivery_status_machine.test.sql` | 40 | pending -> pending (no-op) · pending -> processing · pending -> sent (rejeitado: pula processing) · pending -> failed (rejeitado: pula processing) … |
+| `tests/api/lead-requests.test.ts` | 39 | APIs de leads isoladas · registra contato normalizado pelo RPC server-side · rejeita resposta malformada do banco: %s · repetição idempotente promete envio quando o provedor de WhatsApp existe … |
+| `tests/graphify-tools.node.mjs` | 37 | path encontra menor caminho, identidade e nós desconectados sem inventar relações · explain preserva fonte e confiança e identifica conexões de entrada · nomes ambíguos e símbolos ausentes não escolhem um resultado arbitrário · fingerprint muda ao mudar conteúdo e preserva ordem determinística … |
+| `src/lib/catalog.test.ts` | 34 | catálogo público · normaliza apenas os dados necessários para a experiência do cliente · marca como novidade um produto dentro da janela canônica mesmo sem flag explícita · não confirma personalização quando o dado público ainda é desconhecido … |
+| `tests/scripts/docs-inventarios.test.ts` | 33 | matriz risco → camada de teste (PF-103, NOVO-DOC-03) · não grava contagem fixa de arquivos na tabela de camadas · linha que cita um spec e2e existente não declara o risco sem e2e nem pendente de PR · cita o e2e do anexo do briefing, que existe desde o PR #206 … |
+| `src/lib/analytics.test.ts` | 31 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
+| `tests/api/notifications.test.ts` | 31 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
+| `site-supabase/supabase/tests/database/notification_provider_events.test.sql` | 30 | entrega ganha estado terminal pós-aceite (Etapa 30) · devolução guarda a categoria curta do provedor · reclamação é rastreada independentemente da entrega · deduplicação de eventos de webhook fica em tabela própria … |
+| `tests/catalog-public-contract.node.mjs` | 30 | aceita somente o contrato público exato de 36 colunas · falha se uma coluna esperada sumir ou uma coluna nova aparecer · falha explicitamente se preço, estoque ou fornecedor forem expostos · recusa identificador, arrays e swatches incompatíveis … |
+| `tests/api/commercial-team-alerts.test.ts` | 29 | alerta comercial de orçamento (PF-01) · rodada sem destino configurado nao passa em silencio · registra a falta de canal uma vez e mantem o lead na fila · parseCommercialAlertJob … |
+| `site-supabase/supabase/tests/database/commercial_backoffice.test.sql` | 28 | allowlist de operadores existe no schema privado · trilha de auditoria comercial existe · RPC de fila existe · RPC de detalhe existe … |
+| `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 28 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
+| `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
+| `src/components/CampaignFinder.test.tsx` | 27 | resumo editável do briefing · resume as quatro respostas antes de abrir a curadoria · remove só a escolha solicitada e volta à etapa correspondente · permite revisar todas as respostas sem apagar o que já foi escolhido … |
+| `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
+| `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
+| `tests/api/notification-events-whatsapp.test.ts` | 25 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
+| `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
+| `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
+| `tests/api/notification-events-resend.test.ts` | 22 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
+| `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
+| `src/lib/commercialBackofficeContract.test.ts` | 21 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
+| `tests/smoke-deployment.node.mjs` | 21 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
+| `tests/validate-commercial-claims.node.mjs` | 21 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
+| `site-supabase/supabase/tests/database/lead_preflight_rate_limit.test.sql` | 20 | preflight distribuído existe · anon não executa preflight · authenticated não executa preflight · service_role executa preflight … |
+| `site-supabase/supabase/tests/database/notification_queue_policy.test.sql` | 20 | política: 5 tentativas máximas · política: lote máximo de 25 · política: lease de 10 minutos · anon não lê a política … |
+| `src/context/QuoteCartContext.test.ts` | 20 | seleção para orçamento · adiciona e mantém uma linha por produto e cor · respeita a quantidade mínima do item · limita quantidades acidentalmente excessivas … |
+| `tests/supabase-db-query.node.mjs` | 20 | extrai de objeto { · extrai de array top-level sem wrapper (formato observado no CI) · ignora banner de conexão (texto solto) antes do JSON · ignora banner de conexão antes de um array top-level … |
+| `tests/validate-env-example.node.mjs` | 20 | extrai só nomes em maiúsculas de process.env · acusa variável lida por api/ e ausente do exemplo · variável citada apenas em comentário conta como documentada · prefixo igual não cobre nome mais longo … |
+| `tests/api/image-metadata.test.ts` | 20 | D11: remoção de metadados de imagem nos bytes · JPEG · tira GPS, autor e câmera e preserva a Orientation em um APP1 mínimo · segunda passada sobre o arquivo já limpo responde  … |
+| `tests/scripts/scheduled-watchers.test.ts` | 20 | vigias agendados (R9, D22) · cron-external-check: de hora em hora, só main, environment automacao-main, segredo só no passo · monthly-database-review: dia 1 às 12:23 UTC, só issues: write, github-script com o SHA do lembrete de segredos · stale-branches: vigia semanal só leitura, sem fetch manual e sem apagar nada … |
+| `site-supabase/supabase/tests/database/status_state_machine.test.sql` | 19 | eventos têm coluna de ordem monotônica · sequence é única (identity) · sequence preserva a ordem de inserção independentemente de created_at · tabela de transições existe … |
+| `tests/database-drift-diff.node.mjs` | 19 | a allowlist versionada é válida e começa só relatório, sem itens · células respeitam pipe escapado e normalizam espaços · só public e site_private entram; cabeçalho e separador ficam de fora · banner de seção NÃO VERIFICADO marca o arquivo como incompleto … |
+| `tests/api/contracts/response-shapes.contract.test.ts` | 19 | shape golden das respostas dos POST públicos (E-032) · sucesso · quote-requests 201: protocolo, confirmações e alerta comercial · quote-requests 200 em repetição idempotente: sem alerta comercial … |
+| `tests/validate-migration-names.node.mjs` | 18 | aceita nomes de 14 dígitos em ordem estritamente crescente · rejeita o formato antigo com underscore no timestamp (regressão do incidente de 15/09) · rejeita data de calendário inválida · rejeita versão duplicada dentro do mesmo diretório … |
+| `tests/validate-visual-approvals.node.mjs` | 18 | sha256 do validador devolve hex de 64 caracteres igual ao node:crypto · registro coerente passa sem erros · imagem aprovada trocada no disco é reprovada pelo hash · PNG novo fora do registro é reprovado … |
+| `tests/api/maxDuration.test.ts` | 18 | Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada rota · api/quote-requests.ts: catalogValidation + siteDatabase + confirmação (canais em paralelo) · api/contact-requests.ts: preflight + siteDatabase + alerta comercial (sem catalogValidation nem confirmação) · api/notification-events-resend.ts (Etapa 30): apenas uma chamada de RPC (callSiteRpc) … |
+| `tests/api/retention.test.ts` | 18 | tarefa de retenção · recusa chamadas sem o segredo da tarefa agendada · lote cheio sinaliza resíduo e alerta o canal operacional · lote cheio de contatos vencidos sinaliza resíduo mesmo sem orçamento vencido … |
+| `site-supabase/supabase/tests/database/quote_protocol.test.sql` | 17 | dígito verificador de 26000001 é determinístico e conhecido (conferido manualmente) · mod11_check_digit é determinística: mesma entrada, mesma saída · entradas diferentes tendem a produzir dígitos diferentes (não uma prova geral, só o par de teste) · soma zero cai no ramo remainder<2 e retorna 0 … |
+| `site-supabase/supabase/tests/database/selection_asset_integrity.test.sql` | 17 | leitura limitada recebe hash do solicitante · revogação limitada recebe hash do solicitante · site_api usa leitura limitada · anônimo não chama leitura limitada diretamente … |
+| `site-supabase/supabase/tests/database/site_api_privileges.test.sql` | 17 | anon continua sem create_site_quote_request · authenticated continua sem create_site_quote_request · site_api não tem acesso a customer_profiles (fora do escopo das 13 RPCs) · site_api não insere proposal_documents (isso é fluxo administrativo) … |
+| `site-supabase/supabase/tests/database/storage_retention_finalize.test.sql` | 17 | finalize_site_storage_retention e SECURITY DEFINER · search_path fixo e vazio (sem resolucao por nome de schema) · anon nao executa · authenticated nao executa … |
+| `tests/api/briefing-assets.test.ts` | 17 | inspeção server-side de anexos privados · estouro do limite devolve 429, não  · sessão que expira entre o upload e a verificação devolve 401, não  · confirma um PNG somente depois de ler a assinatura no Storage privado … |
+| `tests/scripts/operational-docs.test.ts` | 17 | instruções de agente batem com os workflows e o vercel.json · descreve a cadência real do contexto.yml (push em main + cron horário), não  · não diz que falta SITE_SUPABASE_DB_URL, do qual o release depende · lista em vercel-deploy.md todos os crons do vercel.json … |
+| `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
+| `src/lib/http.test.ts` | 16 | transporte dos formulários · recusa endpoint malformado antes de chamar fetch · envia JSON com chave de idempotência apenas para a API do site · aceita rota server-side de mesma origem sem expor outro host … |
+| `tests/ui/seo-route-parity.test.tsx` | 16 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
+| `tests/ui/seo-shell-infra.test.tsx` | 16 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
+| `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
+| `src/lib/commemorativeDates.test.ts` | 15 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
+| `src/lib/sharedSelection.test.ts` | 15 | sharedSelection · preserva prioridade alternativa no link e na seleção reconstruída · preserva cor sem variantId e bloqueia fallback ambíguo ou removido · aceita nomes Unicode e mantém links Latin-1 antigos legíveis … |
+| `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
+| `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
+| `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
+| `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
+| `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
+| `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
+| `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
+| `tests/scripts/verify-vercel-artifact.test.ts` | 14 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · aceita includeFiles como lista sem perder o contrato do app shell · falha quando uma função de página declarada não existe no artefato … |
+| `site-supabase/supabase/tests/database/kit_composition.test.sql` | 13 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
+| `src/lib/campaignPresets.test.ts` | 13 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
+| `tests/closure-ledger.node.mjs` | 13 | ledger atual contém todos os IDs, commits e fontes locais · não aceita trocar uma referência por um ID inexistente mantendo o total · fontes inexistentes e caminhos fora do site não passam como evidência · fonte atual que não existia no commit auditado não passa como evidência histórica … |
+| `tests/session-start-hook.node.mjs` | 13 | hook: fora da sessão remota sai com 0 sem saída e sem criar nada · hook: grafo já carimbado no commit atual responde async e não instala nem gera · hook: grafo de outro commit dispara o build e carimba o commit novo · hook: carimbo sem o mapa de banco não conta como grafo pronto … |
+| `tests/validate-error-catalog.node.mjs` | 13 | extrai mensagens literais (message = \ · extrai o prefixo de mensagens via format() (message = format(\ · extrai a forma curta raise exception \ · raise exception com texto livre ou format string não vira token … |
+| `tests/api/shared-selections.test.ts` | 13 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
+| `tests/api/webhookSignature.test.ts` | 13 | verifySvixSignature (Etapa 30, Resend) · aceita uma assinatura válida · aceita quando o header traz múltiplas assinaturas e uma delas bate (rotação de segredo) · rejeita corpo adulterado … |
+| `tests/api/contracts/payload-size.contract.test.ts` | 13 | declaredContentLength · lê um inteiro decimal · devolve null para ausente, vazio e formatos não confiáveis · devolve null acima do inteiro seguro em vez de um número impreciso … |
+| `site-supabase/supabase/tests/database/admin_write_audit.test.sql` | 12 | anon não lê a trilha de auditoria · authenticated não lê a trilha de auditoria · site_api não lê a própria trilha de auditoria (não precisa para operar) · service_role lê a trilha de auditoria … |
+| `site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql` | 12 | confirmação do anexo saneado existe com a assinatura do contrato · API limitada confirma o anexo saneado · service_role confirma o anexo saneado · cliente não confirma o próprio anexo: a limpeza é server-side … |
+| `site-supabase/supabase/tests/database/kit_persistence_guards.test.sql` | 12 | guarda estrutural de kits existe no schema privado · rascunho valida kits no insert · rascunho valida kits no update · link compartilhado valida kits no insert … |
+| `src/lib/kitBuilder.test.ts` | 12 | composição de kits · permite omitir extras, mas exige os dois componentes obrigatórios · recusa estouro de unidades sem degradar o kit para itens avulsos · calcula o mínimo pelo componente mais restritivo … |
+| `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
+| `src/lib/search.test.ts` | 12 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
+| `tests/api/customer-proposals.test.ts` | 12 | download autenticado de propostas · assina por 60 segundos somente o documento autorizado pelo RPC · usa o JWT limitado no RPC e a credencial de Storage somente para a assinatura · E-060: a chamada com o JWT do titular manda a chave publicavel como apikey, nao a credencial de servico … |
+| `tests/api/site-page.test.ts` | 12 | HTML inicial das páginas estáticas · entrega metadados específicos para catálogo e não indexa o detalhe privado · serve o back-office comercial como rota privada e nao indexavel · preserva 404 real para uma landing editorial desconhecida … |
+| `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
+| `site-supabase/supabase/tests/database/query_plans.test.sql` | 11 | consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17) · recuperação de leases expiradas usa acesso indexado · reconciliação de webhook pelo identificador do provedor usa acesso indexado · histórico do cliente usa acesso indexado por titular e data … |
+| `src/components/ConversationForm.test.tsx` | 11 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
+| `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
+| `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
+| `tests/api/commercial-alerts-cron.test.ts` | 11 | cron do alerta comercial (PF-01) · recusa chamada sem o segredo do agendador · entrega o lote da rodada em paralelo, não um alerta por rodada · um webhook que falha não impede os outros alertas do mesmo lote … |
+| `tests/api/health.test.ts` | 11 | PF-75: /api/health confere a configuração do banco sem expor segredo · responde 200 quando o deployment aponta para o projeto isolado do site · responde 503 backend_not_configured quando falta variável obrigatória · rejeita o banco canônico com unsafe_database_target … |
+| `tests/api/site-origin.test.ts` | 11 | allowedSiteOrigins · sem configuracao devolve conjunto vazio (falha fechada) · producao aceita exatamente a origem configurada · rejeita origin com caminho, com barra final ou com porta implicita … |
+| `tests/api/vercelContract.test.ts` | 11 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · todo cron protegido valida CRON_SECRET no proprio handler … |
+| `site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql` | 10 | anon não marca intenção de disparo · worker limitado pode marcar a intenção antes de chamar a Meta · orçamento com opt-in WhatsApp é criado · worker reivindica o WhatsApp … |
+| `src/components/ProductDescription.test.tsx` | 10 | descrição compacta e segura do produto · preserva texto curto sem exigir expansão · usa o resumo editorial no estado compacto e revela a descrição integral · limita um resumo longo antes de revelar a descrição integral … |
+| `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
+| `src/lib/quoteItems.test.ts` | 10 | revalidação de itens históricos · preserva referência removida como bloqueio visível · marca produto removido sem apagá-lo silenciosamente · mantém os marcadores ao normalizar armazenamento local … |
+| `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
+| `src/lib/useCatalogPageState.test.tsx` | 10 | useCatalogPageState · preserva a resposta da API quando a ordem explícita é %s · aplica curadoria somente quando ela é a ordem escolhida · sincroniza o contexto da campanha a partir da URL … |
+| `tests/check-performance-budget.node.mjs` | 10 | aprova um dist coerente e imprime o resumo em uma linha de stdout · é determinístico e funciona em caminho com espaço e acento · mede a entrada declarada no manifest mesmo quando ela não se chama index-* · não confunde um chunk lazy chamado index-* com a entrada … |
+| `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
+| `tests/api/contracts/validation-matrix.contract.test.ts` | 10 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
+| `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
+| `src/components/QuoteDrawer.test.tsx` | 9 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · mostra o briefing da campanha junto da selecao … |
+| `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
+| `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
+| `src/pages/KitBuilderPage.test.tsx` | 9 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
+| `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
+| `tests/normalize-vercel-deployment-url.node.mjs` | 9 | adiciona https somente quando a CLI devolve hostname · preserva URL https já completa sem duplicar o protocolo · recusa protocolo, credencial, porta, caminho e domínio inesperados · CLI imprime exatamente uma origem normalizada … |
+| `tests/stage-app-shell.node.mjs` | 9 | copia o HTML do build byte a byte e não deixa arquivo temporário · aceita as variações de marcação que a função serverless aceita · reprova build sem root ou sem script de /assets e não grava o destino · reprova página de proteção da Vercel, que a função recusaria com 503 … |
+| `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
+| `src/components/BriefingAssetUploader.test.tsx` | 8 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
+| `src/lib/customerAccount.test.ts` | 8 | contrato da Área do Cliente · traduz somente estados operacionais reais · explica o proximo passo de cada status da solicitacao (PF-29) · aceita retorno apenas para dentro da Área do Cliente … |
+| `src/lib/overlayDismiss.test.ts` | 8 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
+| `src/lib/productLimits.test.ts` | 8 | productLimits · nao inventa limite quando o catalogo nao informou · so mostra quantidade minima quando ela passa de 1 peca · traduz o tipo de gravacao e mostra onde a marca aparece … |
+| `src/lib/quoteConfirmation.test.ts` | 8 | confirmação honesta do orçamento · usa apenas o primeiro nome informado e flexiona produto no singular · mantém uma mensagem neutra quando não há nome e flexiona no plural · não apresenta uma confirmação pendente ou não solicitada como enviada … |
+| `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
+| `src/pages/SetPasswordPage.test.tsx` | 8 | nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho · descreve a força da senha sem bloquear o envio … |
+| `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
+| `tests/validate-site-supabase-target.node.mjs` | 8 | aprova somente o projeto isolado do site, com código 0 e o ref em stdout · independe do diretório de onde é chamado · bloqueia o catálogo canônico e diz como refazer o vínculo · bloqueia qualquer conteúdo que não seja exatamente o ref do site … |
+| `tests/api/page-shell-preload.test.ts` | 8 | documento inicial (index.html) · E-111: pré-carrega a imagem da home sem script síncrono · E-112: pré-carrega os pesos 500 e 700 dos títulos com o mesmo endereço do @font-face · E-119: abre conexão antecipada com o host do catálogo liberado na CSP … |
+| `e2e/account-journeys.spec.ts` | 7 | criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe · troca de senha valida as regras, grava a nova senha e mostra o recibo na conta … |
+| `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
+| `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
+| `src/components/CatalogFeedback.test.tsx` | 7 | estado vazio do catalogo (NOVO-CA-22) · oferece revisar o briefing quando a busca nao devolveu nada · nao oferece revisar o briefing sem busca ativa · falha de carregamento medida (N-096/N-196) … |
+| `src/components/SearchAutocomplete.test.tsx` | 7 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
+| `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
+| `src/lib/clientObservability.test.ts` | 7 | telemetria de erro da interface · envia apenas classe do erro e pathname, nunca mensagem ou query pessoal · não envia o identificador privado nem rotas arbitrárias ao reportar erros · passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92) … |
+| `src/lib/contactDraft.test.ts` | 7 | rascunho do contato · devolve o que o visitante digitou · nao guarda a autorizacao de contato sozinha · descarta rascunho com mais de 24 horas … |
+| `src/lib/contactRequest.test.ts` | 7 | contato rápido · separa o consentimento do contato e registra sua versão · não transmite query ou fragmento da página de contato · prepara fallback de e-mail sem depender de infraestrutura … |
+| `src/lib/customerAccount.rpc.test.ts` | 7 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
+| `src/lib/hooks.catalogCache.test.tsx` | 7 | E-126: useCatalog guarda o último resultado por consulta · ao voltar para a mesma consulta mostra a lista guardada e revalida em segundo plano · falha na revalidação não troca a lista exibida por erro · consulta nova continua passando pelo carregamento … |
+| `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
+| `src/pages/BackofficePage.test.tsx` | 7 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
+| `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
+| `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
+| `tests/api/product-page.test.ts` | 7 | HTML inicial de fichas de produto · escapa conteúdo de catálogo no head e no JSON-LD · entrega produto com metadados específicos e schema sem virar checkout · responde 404 e noindex para um identificador inválido sem consultar o catálogo … |
+| `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
+| `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
+| `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Tendências · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
+| `src/lib/catalogRanking.test.ts` | 6 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
+| `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
+| `src/lib/customerOccasionFavorites.test.ts` | 6 | favoritos de datas na conta · lê apenas IDs editoriais e elimina duplicidades · normaliza a escrita e exige confirmação idempotente do servidor · rejeita payloads e identificadores que não podem representar uma data editorial … |
+| `src/lib/customerSelections.test.ts` | 6 | seleções privadas da conta · envia somente referências públicas e preserva o grupo alternativo · preserva o nome da cor quando o catálogo não fornece variantId · lista, cria e atualiza usando a versão recebida do servidor … |
+| `src/lib/quoteRepeat.test.ts` | 6 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
+| `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
+| `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
+| `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
+| `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
+| `e2e/journey.spec.ts` | 5 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing · jornada sobrevive a armazenamento bloqueado: envia o briefing e não guarda nada … |
+| `site-supabase/supabase/tests/database/shared_selection_priorities.test.sql` | 5 | criar e ler preserva prioridade alternativa · referência sem prioridade continua compatível como principal · recusa prioridade desconhecida · recusa null explícito … |
+| `src/components/ContextualFaq.test.tsx` | 5 | FAQ contextual de minimos (CA 049) · responde sobre pedido minimo no catalogo · explica o que acontece quando a quantidade fica abaixo do minimo · nao abre a resposta de amostra com um  … |
+| `src/components/InternalBreadcrumbs.test.tsx` | 5 | trilha nomeada das paginas internas (NOVO-UX-02) · liga as etapas anteriores e deixa a pagina atual como texto · nao oferece link para a propria pagina, mesmo com destino declarado · uso da trilha medido (N-073) … |
+| `src/components/SavedSelections.test.tsx` | 5 | seleções salvas na Área do Cliente · mostra as seleções sem copiar automaticamente o carrinho para a conta · exige confirmação antes de substituir o carrinho e preserva a seleção ao cancelar · compara conflito entre dispositivos e permite preservar as duas versões … |
+| `src/context/QuoteCartNotices.test.tsx` | 5 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · pausa dos avisos quando o aviso some sob o ponteiro … |
+| `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
+| `src/lib/quoteDraft.test.ts` | 5 | rascunho do briefing · mantém o briefing na sessão para a pessoa voltar ao catálogo · confirma que o rascunho foi persistido e que o navegador aceitou o storage · remove o rascunho vencido em vez de reapresentar dados pessoais antigos … |
+| `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
+| `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
+| `src/pages/CommemorativeDatesPage.test.tsx` | 5 | favoritos de datas comemorativas por titular · promove favoritos anônimos depois do login sem perdê-los · não exibe cache da conta anterior se o carregamento da nova conta falhar · ignora rollback tardio de uma mutação da conta anterior … |
+| `src/pages/IdeaLandingPage.test.tsx` | 5 | telemetria da landing de ideias · conta as referências que a própria página mostrou, não o total do catalogQuery · emite uma única visualização por tópico, com a contagem do próprio tópico · não grava o tópico revisitado com a contagem do tópico que o visitante deixou … |
+| `tests/api/product-page-alert.test.ts` | 5 | alerta de queda do catálogo público · avisa o canal operacional quando o catálogo cai, em vez de só mostrar 503 ao visitante · entrega que falha não compra os cinco minutos de silêncio · duas visitas simultâneas na mesma instância geram um único alerta … |
+| `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
+| `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
+| `src/components/ClearSelectionConfirm.test.tsx` | 4 | confirmacao ao limpar a selecao (PF-44) · pede confirmacao antes de limpar e deixa a pessoa desistir · cancela com Escape e descreve o item unico no singular · nao renderiza nada quando esta fechado |
+| `src/context/QuoteCartFirstSelection.test.tsx` | 4 | first_selection_made (PF-120) · sai na primeira seleção da visita, com a faixa do tempo decorrido · não repete na segunda seleção da mesma visita · não sai quando o carrinho veio restaurado: a primeira seleção foi em outra visita |
+| `src/lib/briefingAssets.test.ts` | 4 | arquivos privados do briefing · aceita somente os formatos publicados dentro de 10 MB · recusa arquivos vazios e nomes maiores que o contrato do banco · revoga o metadado e delega a remoção física à fila protegida |
+| `src/lib/customerQuoteContract.test.ts` | 4 | contrato runtime do histórico de orçamentos · aceita o formato público da RPC e remove somente imagens opcionais inseguras · rejeita status, identificadores e quantidades fora do contrato em vez de renderizar JSON arbitrário · mantém campanha e briefing legados opacos até a normalização de consumo, sem relaxar o snapshot de produtos |
+| `src/lib/productBadges.test.ts` | 4 | badges de produto · replica a janela de 30 dias do Promo Gifts sem aceitar datas futuras · prioriza is_kit e usa categoria ou prefixo somente como fallback legado · resolve exatamente um badge na ordem Novidade, Kit e Sua marca aqui |
+| `src/lib/scrollRestoration.test.ts` | 4 | restauração de rolagem · aguarda uma rota assíncrona crescer antes de concluir a posição salva · para no limite de tempo quando a página não alcança a altura anterior · cancela frames pendentes quando a rota muda ou a pessoa interage |
+| `src/lib/siteRpc.test.ts` | 4 | deadline das RPCs do site · aborta a consulta no deadline padrão · propaga o aborto externo para a consulta · limpa o timer quando a consulta termina |
+| `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
+| `src/pages/CustomerAccountPage.test.tsx` | 4 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) |
+| `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
+| `e2e/favorites.spec.ts` | 3 | favorito sobrevive ao recarregar a pagina, sem conta · favorito salvo numa aba aparece na outra sem recarregar · data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53) |
+| `e2e/kit-journeys.spec.ts` | 3 | kit montado chega inteiro ao briefing enviado e à confirmação (FE049) · kit enviado aparece no histórico, abre no detalhe e volta inteiro ao repetir (FE049) · impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018) |
+| `e2e/performance-network.spec.ts` | 3 | home faz no máximo duas consultas de catálogo antes da primeira rolagem (E-110/E-114) · ficha consulta relacionados só quando a seção chega perto da tela (E-115/E-117) · voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126) |
+| `site-supabase/supabase/tests/database/force_rls_hygiene.test.sql` | 3 | toda tabela de site_private tem row level security habilitada (rowsecurity) · toda tabela de site_private tem row level security FORÇADA (Etapa 26) — nem o dono bypassa sem bypassrls explícito · nenhuma tabela de site_private concede select/insert/update/delete a public, anon ou authenticated |
+| `site-supabase/supabase/tests/database/site_api_timeouts.test.sql` | 3 | site_api tem statement_timeout de 8s · site_api tem lock_timeout de 2s · site_api tem idle_in_transaction_session_timeout de 10s |
+| `src/components/AppErrorBoundary.test.tsx` | 3 | padrao de manutencao do erro de interface (CA 089) · explica manutencao programada e mostra codigo do incidente · gera codigos sem caracteres ambiguos e sempre com 8 simbolos |
+| `src/components/ProductCard.compare.test.tsx` | 3 | limite de comparacao acessivel (CA 048) · explica o quarto item em texto ligado ao botao, nao so no title · nao polui a descricao quando ainda ha vaga na comparacao |
+| `src/components/ProductLimits.test.tsx` | 3 | ProductLimits · mostra os limites que o item realmente tem, ligados por dt/dd · nao renderiza nada quando nao ha limite algum a declarar |
+| `src/components/RouteFallback.test.tsx` | 3 | RouteFallback (N-088) · a região viva tem texto de verdade, não só um rótulo · os três quadros da animação saem da árvore de acessibilidade |
+| `src/lib/browserCompat.test.ts` | 3 | compatibilidade com navegadores antigos (E-071/E-081) · combina sinais de cancelamento mesmo sem AbortSignal.any · gera UUID v4 válido sem crypto.randomUUID |
+| `src/lib/catalogComparison.test.ts` | 3 | comparação persistente · remove dados inválidos, duplicados e respeita o limite de três produtos · salva identificadores estáveis junto de um retrato local para sobreviver à navegação |
+| `src/lib/hooks.categories.test.tsx` | 3 | nova tentativa de categorias (E-078) · volta a mostrar carregamento em vez de manter o erro anterior · mantém as categorias já carregadas quando a busca de produtos é repetida |
+| `src/lib/ideaLandings.test.ts` | 3 | curadoria das landings de ideias · dá a cada tema uma consulta própria, senão a landing vira o catálogo inteiro · resolve o termo de onboarding pelo grupo de sinônimos da intenção, sem exigir kit |
+| `src/lib/quantityAdjustment.test.ts` | 3 | minimumQuantityNotice (E-150) · avisa quando o valor digitado foi elevado ao mínimo · não avisa quando o valor respeita o mínimo ou não há mínimo real |
+| `src/lib/scrollLock.test.ts` | 3 | trava de rolagem com camadas (N-033) · só destrava quando a última camada fecha, em qualquer ordem · devolve o overflow original e ignora liberação repetida |
+| `src/lib/searchRelevance.test.ts` | 3 | baseline editorial de relevância · mantém cobertura integral do corpus versionado · expõe falhas em vez de arredondar a métrica |
+| `src/lib/useOnlineStatus.test.ts` | 3 | useOnlineStatus · acompanha os eventos online e offline do navegador · le o estado atual ao montar |
+| `src/pages/CustomerQuotePage.adjustment.test.tsx` | 3 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) |
+| `src/pages/NotFoundPage.test.tsx` | 3 | página 404 (E-160) · oferece busca e três saídas: catálogo, início e contato · leva a busca para o catálogo com o termo digitado |
+| `src/pages/PrivacyPage.test.tsx` | 3 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue |
+| `src/pages/ProductPage.quantity.test.tsx` | 3 | quantidade estimada na ficha do produto (CA 057) · explica quando a quantidade digitada fica abaixo do minimo · nao anuncia ajuste quando a quantidade e aceita |
+| `src/pages/QuotePage.test.ts` | 3 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC |
+| `src/pages/SharedSelectionPage.test.tsx` | 3 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha |
+| `tests/orphan-refs.node.mjs` | 3 | aponta só o blob que não está na main nem na linha de base · linha de base ausente não é erro; inválida falha com a causa · a linha de base versionada tem veredito legível em toda entrada |
+| `tests/planos-indice.node.mjs` | 3 | o índice está regerado para o HEAD atual (nada de inventário apodrecido) · os cabeçalhos dos dois planos não afirmam que nada foi executado · o índice declara que  |
+| `tests/queue-concurrency.node.mjs` | 3 | duas reivindicações concorrentes da fila obtêm conjuntos disjuntos de jobs · recuperação de lease expirada: duas conexões disputam o MESMO job preso, só uma vence · exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo |
+| `tests/run-node-tests.node.mjs` | 3 | E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada · E-173: cada exclusão aponta um script npm existente que roda a suíte em outro workflow · E-173: o gate check usa o alvo único e não reenumera suítes node |
+| `tests/supplier-text.test.ts` | 3 | cleanSupplierText (CA 053) · tag aninhada não sobrevive a uma passada só (alerta CodeQL de sanitização incompleta) · mantém comparações que não parecem tag |
+| `tests/verify-shared-selection-contract.node.mjs` | 3 | o ensaio é transacional, com timeouts, e termina em rollback sem commit · cada RPC é chamada com a aridade definida na migration mais recente · o leitor de argumentos não se confunde com vírgulas e parênteses dentro de chamadas aninhadas e strings |
+| `tests/api/campaign-years.test.ts` | 3 | anos editoriais da agenda · usa o calendário de São Paulo mesmo quando UTC já virou o ano · aceita somente o ano corrente e o próximo, normalizando os demais |
+| `tests/api/curated-page-previews.test.ts` | 3 | previews das rotas editoriais · mantém todas as coleções públicas sincronizadas com a biblioteca · mantém todas as datas públicas sincronizadas com a agenda |
+| `tests/api/operationalAlerts.test.ts` | 3 | alertas operacionais · não abre conexão sem endpoint HTTPS explicitamente configurado · envia somente o envelope técnico ao endpoint HTTPS configurado |
+| `tests/api/privacy-notice-version.test.ts` | 3 | versão do aviso de privacidade (E-170) · aceita a versão compartilhada e a devolve no payload normalizado · recusa qualquer outra versão |
+| `tests/api/product-page-shell-alert.test.ts` | 3 | origem da falha decide o alerta quando o HTML inicial não carrega · não acusa o catálogo quando só o HTML falhou · ainda alerta a queda do catálogo quando o HTML falha primeiro e a consulta cai depois |
+| `tests/api/contracts/invalid-json.contract.test.ts` | 3 | corpo malformado em todos os POST públicos (E-021) · declara a expectativa de todos os endpoints · %s · %s |
+| `tests/ui/gift-lovers-signature.test.tsx` | 3 | assinatura Gift Lovers · usa o subconjunto de 1 KB da Inter, não o arquivo latino de 24 KB · o crédito só usa caracteres presentes no subconjunto |
+| `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |
+| `e2e/account-switch.spec.ts` | 2 | troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03) · troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03) |
+| `e2e/briefing-upload.spec.ts` | 2 | cliente anexa um PNG: reserva, transferência, verificação e arquivo disponível no briefing · verificação recusa o conteúdo: o cliente é avisado e o arquivo não fica para trás |
+| `e2e/concurrency.spec.ts` | 2 | seleção feita num dispositivo aparece no outro, e limpar num deles esvazia o outro · o mesmo produto escolhido nos dois dispositivos ao mesmo tempo não duplica a seleção |
+| `e2e/customer-adjustment.spec.ts` | 2 | cliente pede ajuste no orçamento: falha temporária reaproveita a chave e o pedido entra na linha do tempo (PF-25) · quarto ajuste pendente é recusado com o motivo e o caminho para falar com a equipe (PF-25) |
+| `e2e/viewports.spec.ts` | 2 | rotas principais não rolam na horizontal no perfil atual (N-190) · a navegação principal alcança o último link no perfil atual (N-190) |
+| `site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql` | 2 | nenhuma função pública tem duas assinaturas simultâneas (nenhum drop esquecido numa mudança de assinatura) · idem para site_private |
+| `src/components/Layout.scrollLock.test.tsx` | 2 | Layout — trava de rolagem entre menu do celular e painel de seleção (N-034) · abrir o painel com o menu aberto mantém a página travada e destrava ao fechar |
+| `src/lib/privacyNotice.test.ts` | 2 | versão do aviso de privacidade no envio · contato e orçamento usam a constante compartilhada |
+| `src/lib/serverFieldErrors.test.ts` | 2 | contactFieldErrors (E-034/E-035) · mapeia só os campos de contato conhecidos, mantendo o primeiro recado de cada um |
+| `src/pages/CommemorativeDatesPage.calendar.test.tsx` | 2 | calendário de datas acessível (E-100) · nomeia cada evento com dia da semana, dia do mês e tipo, sem depender da cor |
+| `src/pages/CommemorativeDatesPage.today.test.tsx` | 2 | virada do dia da agenda (E-190) · recalcula a próxima data quando vira o dia em São Paulo, mesmo com o aparelho em UTC |
+| `src/pages/CustomerLoginPage.test.tsx` | 2 | redirects da Área do Cliente · mantém links de autenticação na origem pública canônica |
+| `src/pages/HomePage.loadFailure.test.tsx` | 2 | falha de carregamento na home (N-096/N-196) · distingue destaques de categorias em vez de rotular as duas falhas como catálogo |
+| `tests/site-origin-unico.node.mjs` | 2 | o endereço público de produção aparece em um arquivo só no código que resolve origem · a regra de resolução da origem também não é reimplementada |
+| `tests/timing-safe-secret-comparisons.node.mjs` | 2 | nenhuma comparação de segredo em api/ usa === fora dos helpers timing-safe estabelecidos · a heurística do teste acima realmente detecta uma comparação insegura (não é sempre-verde) |
+| `tests/api/sitemap-idea-landings.test.ts` | 2 | sitemap das landings de ideias (E-136) · publica toda landing exportada, inclusive uma nova, sem edição no sitemap |
+| `tests/api/contracts/backward-compatibility.contract.test.ts` | 2 | compatibilidade retroativa da v1 do fluxo de lead · responde exatamente como antes do bloco 1 em todos os casos de erro |
+| `tests/api/contracts/media-type.contract.test.ts` | 2 | content-type incompatível em todos os POST públicos (E-023) · %s · %s → 415 |
+| `e2e/performance-fonts.spec.ts` | 1 | assinatura carrega só o subconjunto da Inter e o crédito usa essa fonte |
+| `e2e/web-vitals.spec.ts` | 1 | ${label} fica dentro do teto de CLS e LCP |
+
+## L. Eventos de webhook tratados (contratos com sistemas externos)
+
+| Evento | Arquivo |
+|---|---|
+| `email.bounced` | `api/notification-events-resend.ts` |
+| `email.complained` | `api/notification-events-resend.ts` |
+| `email.delivered` | `api/notification-events-resend.ts` |
+
+## M. Efeitos colaterais (e-mail, SMS, cobrança, fila — não são idempotentes por padrão)
+
+| Chamada | Arquivo |
+|---|---|
+| `sendEmail` | `api/notifications.ts` |
+| `sendWhatsApp` | `api/notifications.ts` |
+
+## N. Regras citadas em comentários do código
+
+| Comentário | Arquivo |
+|---|---|
+| desestruturação); a regra padrão não reconhece essa convenção. | `eslint.config.js` |
+| Somente as duas regras de correção de hooks. A v7 do plugin também empacota | `eslint.config.js` |
+| Vercel não prefixa VERCEL_ENV com VITE_. Expomos somente o nome do ambiente, | `vite.config.ts` |
+| A validação abaixo continua recusando PDF antes de qualquer leitura. | `api/briefing-assets.ts` |
+| Mesmo motivo do download de proposta: o limite de 20 verificacoes por 15 | `api/briefing-assets.ts` |
+| o gate de CI tests/api/maxDuration.test.ts. O sinal de deadline da rodada | `api/commercial-alerts.ts` |
+| foi iniciado (o claim consumiu a janela inteira) — resíduo, não a regra. */ | `api/commercial-alerts.ts` |
+| O lote roda em paralelo sobre o mesmo deadline: as entregas compartilham | `api/commercial-alerts.ts` |
+| aberta. allSettled, e não all, porque uma entrega que estourar não pode | `api/commercial-alerts.ts` |
+| O limite de 30 downloads por 15 minutos (site_private.consume_rate_limit, | `api/customer-proposals.ts` |
+| documento havia sumido e repetia a tentativa que o fez bater no limite. | `api/customer-proposals.ts` |
+| a leitura de propostas após o corte do privilégio mínimo. | `api/customer-proposals.ts` |
+| * PF-75: a validação de destino do banco do site existia só por requisição, dentro | `api/health.ts` |
+| endpoint expõe apenas o código do problema, nunca a URL, o projeto ou a | `api/health.ts` |
+| E-056: resposta de webhook nunca deve ser guardada em cache intermediário. | `api/notification-events-resend.ts` |
+| E-056: resposta de webhook nunca deve ser guardada em cache intermediário. | `api/notification-events-whatsapp.ts` |
+| da entrega e nunca deve competir pelo tempo reservado a ela. | `api/notifications.ts` |
+| justifica o limite de 5 tentativas antes de "exhausted" (Etapa 18). | `api/notifications.ts` |
+| particular, a string "false" é truthy no JavaScript e não pode jamais | `api/notifications.ts` |
+| linha não foi atualizada (lease expirado ou status já mudou) e nunca deve | `api/notifications.ts` |
+| provedor; sem esse header, a função usa apenas a política do banco. | `api/notifications.ts` |
+| não concluiu a finalização. Não reenvia a mensagem — apenas finaliza. | `api/notifications.ts` |
+| chamada. `console.error` funciona como o sinal mínimo (visível em log); | `api/notifications.ts` |
+| um e-mail lento não pode consumir o tempo do WhatsApp até zero, como | `api/notifications.ts` |
+| (20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size` | `api/retention.ts` |
+| Cinquenta referências válidas com variantes e nomes de kit no limite ocupam | `api/shared-selections.ts` |
+| * Formato mínimo de requisição e resposta HTTP usado pelas funções de api/. | `api/_lib/apiTypes.ts` |
+| mensagens de negócio: não os esconda atrás de uma falha genérica. | `api/_lib/catalogValidation.ts` |
+| existingProvider/existingProviderMessageId e apenas finaliza, sem | `api/_lib/commercialTeamAlerts.ts` |
+| finalização. Não reenvia — apenas finaliza. | `api/_lib/commercialTeamAlerts.ts` |
+| próprio do alerta (quem tiver o prazo menor decide). */ | `api/_lib/commercialTeamAlerts.ts` |
+| * E-005: acumula os erros de campo na ordem em que a validação sempre os | `api/_lib/contracts.ts` |
+| * Best-effort de proposito: o heartbeat e observabilidade, nao pode derrubar a | `api/_lib/cronHeartbeats.ts` |
+| E-059: status fora do contrato não pode passar por saudável no vigia. | `api/_lib/cronHeartbeats.ts` |
+| Orientation de 2 a 8, é gravado um APP1 MÍNIMO novo só com essa tag. Ele é | `api/_lib/imageMetadata.ts` |
+| equivalente mínimo para gravar de volta sem reescrever o contêiner. A | `api/_lib/imageMetadata.ts` |
+| Limites conferidos antes de cada leitura: um EXIF forjado não pode fazer o | `api/_lib/imageMetadata.ts` |
+| * APP1 mínimo com uma única tag Orientation. 34 bytes de segmento, sempre os | `api/_lib/imageMetadata.ts` |
+| APP0 fica junto ao SOI para o APP1 mínimo entrar depois dele, como pede | `api/_lib/imageMetadata.ts` |
+| bucket de rate limit; fora da Vercel, usamos somente o endereço do socket. | `api/_lib/leadHandler.ts` |
+| O caminho alternativo existe somente sob Vitest e aponta para uma | `api/_lib/publicProductPage.ts` |
+| Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site. | `api/_lib/siteDatabase.ts` |
+| mínimo — ver docs/RUNBOOK_SITE_API_CUTOVER.md) tem prioridade sobre | `api/_lib/siteDatabase.ts` |
+| PostgREST. Uma resposta 200 malformada não pode confirmar para Resend ou | `api/_lib/siteDatabase.ts` |
+| * Tempo limite próprio da chamada; com `signal`, o que vencer primeiro cancela. */ | `api/_lib/siteDatabase.ts` |
+| resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio | `api/_lib/siteDatabase.ts` |
+| os formulários abertos pela URL da branch recebiam 403. Mesma validação de host. | `api/_lib/siteOrigin.ts` |
+| deve entrar aqui com o canonical declarado, e os dois lados passam a usá-lo. | `shared/pageMeta.ts` |
+| * Normaliza espaços e corta na última palavra inteira dentro do limite (E-132). | `shared/structuredData.ts` |
+| Uma palavra única maior que o limite é cortada no limite. | `shared/structuredData.ts` |
+| >> '{contact,deadline}', '')::date, | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
+| >> '{contact,city}', ''), nullif(p_payload #>> '{contact,deadline}', '')::date, nullif(p_payload #>> '{contact,notes}', ''), | `site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql` |
+| >> '{contact,city}', ''), nullif(p_payload #>> '{contact,deadline}', '')::date, nullif(p_payload #>> '{contact,notes}', ''), | `site-supabase/supabase/migrations/20260910140000_preserve_item_decision_group.sql` |
+| , housekeeping: attempts já no limite sem nunca ter sido marcado) | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| , housekeeping: lease expirada e attempts no limite) | `site-supabase/supabase/migrations/20260916220000_add_notification_delivery_status_machine.sql` |
+| ): CONCURRENTLY não pode coexistir | `site-supabase/supabase/migrations/20260916230000_add_delivery_state_source_event_idx.sql` |
+| >> '{contact,city}', ''), nullif(p_payload #>> '{contact,deadline}', '')::date, nullif(p_payload #>> '{contact,notes}', ''), | `site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql` |
+| capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra, | `src/App.tsx` |
+| * A variante referenciada pelo link não está mais publicada; não deve ser enviada sem revisão. */ | `src/types.ts` |
+| recebe apenas classe e rota. Sem registro próprio no console (E-174): o | `src/components/AppErrorBoundary.tsx` |
+| * Tempo mínimo do aviso de conclusão, para o visitante ver que o arquivo entrou. */ | `src/components/BriefingAssetUploader.tsx` |
+| Quem chega sem intenção definida não deve ficar preso no briefing: este | `src/components/CampaignFinder.tsx` |
+| Recupera somente o que o visitante estava digitando; a autorização de | `src/components/ConversationForm.tsx` |
+| decorativo: carregá-lo somente depois da pintura remove a biblioteca do | `src/components/FoldText.tsx` |
+| excluímos somente os modificadores/targets que o React Router deixa o | `src/components/Layout.tsx` |
+| Catálogo é conteúdo externo: apenas texto e negrito, nunca HTML executável. | `src/components/ProductDescription.tsx` |
+| Move apenas a faixa de miniaturas, sem puxar a rolagem da página. | `src/components/ProductGallery.tsx` |
+| N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode | `src/components/QuoteDrawer.tsx` |
+| A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável | `src/components/QuoteDrawer.tsx` |
+| Só a rota deve fechar o drawer. | `src/components/QuoteDrawer.tsx` |
+| A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem | `src/components/QuoteDrawer.tsx` |
+| campanha, limite...) — uma nova referência a cada edição de item. Incluí-lo | `src/components/QuoteDrawer.tsx` |
+| E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
+| pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de | `src/context/CustomerAuthContext.tsx` |
+| mas a falha não pode desaparecer sem telemetria (Etapa 39). | `src/context/CustomerAuthContext.tsx` |
+| dele não pode prender os demais avisos, mesmo que outro (ex.: limite) siga ativo. | `src/context/QuoteCartContext.tsx` |
+| Private browsing or a full storage quota must not block the quote journey. | `src/context/QuoteCartContext.tsx` |
+| Faixa de tamanho, nunca o byte exato: o evento nao deve virar identificador | `src/lib/analytics.ts` |
+| compensatória não deve esconder o erro original do upload. | `src/lib/briefingAssets.ts` |
+| A reserva expira automaticamente; esta limpeza é apenas compensatória. | `src/lib/briefingAssets.ts` |
+| compartilhando a mesma regra de resolveCampaignFilters. Evita atribuir a | `src/lib/campaignPresets.ts` |
+| resolveCampaignFilters para nunca divergir da regra aplicada na consulta. | `src/lib/campaignPresets.ts` |
+| E-110: prévias que só exibem a foto (cartões de categoria, capas) pedem o mínimo | `src/lib/catalog.ts` |
+| descartados — o SKU exato deve ser encontrado fora do recorte que | `src/lib/catalog.ts` |
+| Sem o signal de quem chamou: a consulta é compartilhada e não pode ser | `src/lib/catalog.ts` |
+| Browsing in a restricted storage context must not block comparison. | `src/lib/catalogComparison.ts` |
+| * Consulta pública usada para uma prévia real, carregada somente quando a capa aparece. */ | `src/lib/catalogLibrary.ts` |
+| apenas na busca, sem reaparecer no conteúdo apresentado ao cliente. | `src/lib/catalogLibrary.ts` |
+| * Camada determinística de curadoria do cliente. Ela somente reorganiza | `src/lib/catalogRanking.ts` |
+| produtos já publicados pela API: não infere preço, estoque, prazo, técnica | `src/lib/catalogRanking.ts` |
+| * Envia somente metadados não pessoais para o painel de Analytics da Vercel. */ | `src/lib/clientObservability.ts` |
+| não prazo comercial. Personalização e disponibilidade são confirmadas na proposta. | `src/lib/commemorativeDates.ts` |
+| * Data-limite sugerida para iniciar a conversa com o time comercial. */ | `src/lib/commemorativeDates.ts` |
+| * Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — | `src/lib/commercialBackoffice.ts` |
+| o back-office não pode ficar com spinner pendurado se o PostgREST travar. | `src/lib/commercialBackoffice.ts` |
+| máquina de estados não pode virar 'new' aqui: isso ofereceria ao operador um | `src/lib/commercialBackofficeContract.ts` |
+| * A RPC devolve a fila já filtrada por operador. Um item sem `deliveryId` não pode | `src/lib/commercialBackofficeContract.ts` |
+| Motivo novo do banco não pode virar "not_exhausted": os dois têm efeitos | `src/lib/commercialBackofficeContract.ts` |
+| * O rascunho do contato vive somente nesta aba e expira em 24 horas. */ | `src/lib/contactDraft.ts` |
+| Uma leitura remota inválida não deve ser confundida com erro de digitação | `src/lib/customerOccasionFavorites.ts` |
+| * Lista somente IDs editoriais; título e descrição continuam no catálogo estático do site. */ | `src/lib/customerOccasionFavorites.ts` |
+| consumidor deve normalizá-los antes de usar. Itens, status e identificadores | `src/lib/customerQuoteContract.ts` |
+| Um envio que estourou o prazo pode ter sido gravado do outro lado. Pedir | `src/lib/http.ts` |
+| Um armazenamento indisponível não pode impedir o envio do formulário. | `src/lib/http.ts` |
+| Estruturas neutras de briefing: não recomendam SKU, preço, embalagem ou regra | `src/lib/kitBuilder.ts` |
+| * Peças que o cliente precisa comprar de verdade (mínimo x unidades por kit). */ | `src/lib/kitBuilder.ts` |
+| Um mesmo produto/variante não pode representar simultaneamente um item | `src/lib/kitBuilder.ts` |
+| producao no mesmo dia: o prazo continua dependendo do orcamento. | `src/lib/productApplications.ts` |
+| O limite de 4 mantém a ficha enxuta; como o eco do briefing entra antes, | `src/lib/productApplications.ts` |
+| * O campo canônico continua soberano; a taxonomia é apenas um fallback para | `src/lib/productBadges.ts` |
+| quantidade, personalização (onde e como), embalagem e prazo. | `src/lib/productLimits.ts` |
+| lugar de um limite esconde que o dado falta e sugere restrição inexistente. | `src/lib/productLimits.ts` |
+| de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do | `src/lib/productSeo.ts` |
+| * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
+| eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |
+| * Prazo mínimo de produção comunicado ao cliente: 10 dias úteis entre o fechamento e a entrega. */ | `src/lib/quoteBriefing.ts` |
+| * Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */ | `src/lib/quoteBriefing.ts` |
+| * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time), | `src/lib/quoteBriefing.ts` |
+| mas deixa claro que a data escolhida está abaixo do prazo mínimo de produção. | `src/lib/quoteBriefing.ts` |
+| * O rascunho vive somente nesta aba e expira em 24 horas. */ | `src/lib/quoteDraft.ts` |
+| recuperar referências avulsas de dados antigos, mas uma transmissão nunca deve | `src/lib/quoteItems.ts` |
+| * PF-43: ao repetir um orçamento, quantidades abaixo do mínimo atual são | `src/lib/quoteItems.ts` |
+| Nothing else is required when browser storage is unavailable. | `src/lib/quoteRepeat.ts` |
+| E-190: o prazo sai do campo de data como AAAA-MM-DD; no e-mail vai por extenso. | `src/lib/quoteRequest.ts` |
+| componente para o arquivo do componente exportar só o componente (a regra | `src/lib/routeAnnouncement.ts` |
+| altura do documento. O primeiro scroll usa o máximo disponível e os frames | `src/lib/scrollRestoration.ts` |
+| então a caixa original do SKU deve chegar intacta. Só remove acentos e | `src/lib/search.ts` |
+| * Sugere somente correções inequívocas de termos editoriais. Códigos e consultas | `src/lib/search.ts` |
+| O moodboard aceita até 50 referências; o link persistente deve representar a | `src/lib/sharedSelection.ts` |
+| opaco e não pode herdar essa limitação de transporte. | `src/lib/sharedSelection.ts` |
+| * Nome da cor legado, usado somente quando o fornecedor não publica variantId. */ | `src/lib/sharedSelection.ts` |
+| * E-070: sem prazo, uma rede presa deixava "Preparando link…" na tela para sempre. */ | `src/lib/sharedSelection.ts` |
+| * Executa uma consulta PostgREST com deadline real. O AbortSignal chega até o | `src/lib/siteRpc.ts` |
+| `exactSku` assume — um código de produto não deve ser reinterpretado como | `src/lib/useCatalogPageState.ts` |
+| apenas quando essa é a ordem selecionada. | `src/lib/useCatalogPageState.ts` |
+| Sem recorte de campanha ativo, o contexto do carrinho não deve reter uma | `src/lib/useCatalogPageState.ts` |
+| não pode fazer o briefing herdar um contexto errado rumo ao comercial. | `src/lib/useCatalogPageState.ts` |
+| preventScroll: o foco não pode disputar a rolagem com scrollToTop. | `src/lib/useInitialSuccessScroll.ts` |
+| Um storage bloqueado não pode impedir a consulta pública do calendário. | `src/lib/useOccasionFavorites.ts` |
+| Intenções pertencem somente à sessão de sincronização do titular atual. | `src/lib/useOccasionFavorites.ts` |
+| Atualiza a identidade somente quando o render foi efetivamente commitado. | `src/lib/useOccasionFavorites.ts` |
+| ainda não estava confirmada. Esse snapshot não pode substituir a | `src/lib/useOccasionFavorites.ts` |
+| Somente uma escrita já concluída pode ser liberada por uma observação | `src/lib/useOccasionFavorites.ts` |
+| `storage` é emitido somente nas outras abas do mesmo navegador. A ação | `src/lib/useOccasionFavorites.ts` |
+| entrada passaria na RPC, senão o operador descobre o limite por um erro. | `src/pages/BackofficePage.tsx` |
+| um caminho recusado nao pode derrubar o pedido da tela e obrigar o operador | `src/pages/BackofficePage.tsx` |
+| nao pode herdar a recusa do anterior no formulario novo. | `src/pages/BackofficePage.tsx` |
+| O estouro do limite de downloads tem conserto proprio: tentar de novo | `src/pages/CustomerQuotePage.tsx` |
+| "em alguns instantes" renova o limite em vez de abrir a proposta. | `src/pages/CustomerQuotePage.tsx` |
+| E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo. | `src/pages/KitBuilderPage.tsx` |
+| Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode | `src/pages/KitBuilderPage.tsx` |
+| Uma âncora só desloca a mesma página; ela não pode invalidar uma | `src/pages/QuotePage.tsx` |
+| A navegação não pode deixar uma solicitação antiga concluir em segundo | `src/pages/QuotePage.tsx` |
+| deve invalidar os dados pessoais ativos deste formulário. Sem isto, o | `src/pages/QuotePage.tsx` |
+| efeitos deste projeto); só a troca de titular deve disparar este reset. | `src/pages/QuotePage.tsx` |
+| Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento. | `src/pages/QuotePage.tsx` |
+| O atraso acima não pode perder a última edição: sair da página, recarregar ou | `src/pages/QuotePage.tsx` |
+| "150" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo. | `src/pages/QuotePage.tsx` |
+| E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local. | `src/pages/QuotePage.tsx` |
+| Estas linhas espelham apenas o estado devolvido pela API; não | `src/pages/QuotePage.tsx` |
+| CA 040: descartar o contexto nao pode depender de abrir o editor. */} | `src/pages/QuotePage.tsx` |
+| * N-148: cada regra com o seu próprio recado, em vez de um erro só para tudo. */ | `src/pages/SetPasswordPage.tsx` |
+| * Força é só orientação local; a regra efetiva continua sendo a do provedor. */ | `src/pages/SetPasswordPage.tsx` |

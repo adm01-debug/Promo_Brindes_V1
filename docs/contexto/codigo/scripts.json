@@ -1,0 +1,582 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 44,
+ "scripts": [
+  {
+   "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
+   "descricao": "`supabase db query --output-format json` mistura o JSON do resultado com outras mensagens do CLI (banner de conexão, aviso de nova versão) na mesma stdout, e o",
+   "linhas": 136,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ai-context/cenarios.mjs",
+   "descricao": "Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere:",
+   "linhas": 221,
+   "env": [
+    "A",
+    "A_KEY",
+    "CI",
+    "CRON_SECRET",
+    "DEV",
+    "FALTOU",
+    "K",
+    "MODE",
+    "NODE_ENV",
+    "OPCIONAL_PREVIEW",
+    "SCRIPT_ONLY",
+    "SO_CITADA",
+    "SRK",
+    "SUPABASE_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_A",
+    "VITE_C",
+    "VITE_FEATURE_X",
+    "VITE_NOVO_FLUXO_ENABLED",
+    "X"
+   ],
+   "npm_scripts": [
+    "contexto:ia:cenarios"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "descricao": "Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório.",
+   "linhas": 1016,
+   "env": [
+    "AI_CONTEXT_DIR",
+    "AI_CONTEXT_PUBLICACAO",
+    "AI_CONTEXT_ROOT"
+   ],
+   "npm_scripts": [
+    "contexto:ia"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/automation.mjs",
+   "descricao": null,
+   "linhas": 1174,
+   "env": [
+    "REPO_AUTOMATION_CHAINING",
+    "REPO_AUTOMATION_STATE"
+   ],
+   "npm_scripts": [
+    "automation:doctor",
+    "automation:test",
+    "automation:check",
+    "automation:heal",
+    "automation:nightly",
+    "automation:graph",
+    "automation:status",
+    "automation:install-hooks",
+    "automation:uninstall-hooks"
+   ],
+   "workflows": [
+    "automation-local.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-catalog-public-contract.mjs",
+   "descricao": null,
+   "linhas": 472,
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [
+    "check:catalog-contract"
+   ],
+   "workflows": [
+    "catalog-contract.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-orphan-refs.mjs",
+   "descricao": "Trabalho de agente estacionado fora de `refs/heads` e `refs/pull` não aparece em nenhuma PR e não é revisado por ninguém. Foi assim que a correção de",
+   "linhas": 112,
+   "env": [],
+   "npm_scripts": [
+    "refs:orfaos"
+   ],
+   "workflows": [
+    "stale-branches.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-performance-budget.mjs",
+   "descricao": "Dois artefatos distintos passam por este script e por isso cada um tem o seu teto, em vez de compartilharem um numero:",
+   "linhas": 293,
+   "env": [
+    "PERFORMANCE_BUDGET_PROFILE"
+   ],
+   "npm_scripts": [
+    "check:performance-budget"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci-health-metrics.mjs",
+   "descricao": null,
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci-health.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/database-drift-diff.mjs",
+   "descricao": "R8-b (database-drift.yml, job 2): compara grants.md, policies.md e functions.md do banco LOCAL (só migrations da main) com os mesmos arquivos da branch contexto (produção), filtrados para public e",
+   "linhas": 345,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "database-drift.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-database-dictionary.mjs",
+   "descricao": "Etapa 35 do plano de correções: gera docs/DATABASE_DICTIONARY.md a partir dos comentários reais do banco local (pg_description), não de memória — evita o",
+   "linhas": 115,
+   "env": [],
+   "npm_scripts": [
+    "db:site:dictionary"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-database-schema-doc.mjs",
+   "descricao": "Etapa 48 do plano de correções: gera docs/DATABASE_SCHEMA.md (ERD em Mermaid) a partir de pg_constraint no banco local — mesma filosofia da Etapa 35 (gerado, não",
+   "linhas": 93,
+   "env": [],
+   "npm_scripts": [
+    "db:site:schema-doc"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-site-api-jwt.mjs",
+   "descricao": "Etapa 25 do plano de correções: gera um JWT de serviço com role:site_api, assinado com o Legacy JWT Secret do projeto isolado do site (Settings > API > JWT Settings no",
+   "linhas": 86,
+   "env": [
+    "SITE_SUPABASE_JWT_SECRET",
+    "SITE_SUPABASE_JWT_TTL_DAYS"
+   ],
+   "npm_scripts": [
+    "db:site:generate-site-api-jwt"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-social-cards.mjs",
+   "descricao": "Gera as capas sociais 1200x630 das colecoes de /catalogos e das datas da agenda. A lista abaixo espelha src/lib/catalogLibrary.ts (id, eyebrow, titulo,",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [
+    "assets:social-cards"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/gerar-indice-etapas.mjs",
+   "descricao": "Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste",
+   "linhas": 157,
+   "env": [],
+   "npm_scripts": [
+    "planos:indice"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/graphify-local.mjs",
+   "descricao": null,
+   "linhas": 1247,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/graphify-quality.mjs",
+   "descricao": "* `typescript` e necessario apenas para enriquecer referencias de TS/TSX",
+   "linhas": 395,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/graphify.mjs",
+   "descricao": null,
+   "linhas": 985,
+   "env": [
+    "GRAPHIFY_BIN",
+    "GRAPHIFY_TIMEOUT_MS"
+   ],
+   "npm_scripts": [
+    "graph:doctor",
+    "graph:build",
+    "graph:update",
+    "graph:status",
+    "graph:check",
+    "graph:query",
+    "graph:path",
+    "graph:explain",
+    "graph:impact",
+    "graph:tree",
+    "graph:db:query",
+    "graph:db:path",
+    "graph:db:explain",
+    "graph:db:tree",
+    "graph:benchmark",
+    "graph:compare"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/banco.sql",
+   "descricao": null,
+   "linhas": 275,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-banco.mjs",
+   "descricao": "* Inventario do banco do site -> inventario/estado/banco.json (fonte de consulta dos agentes).",
+   "linhas": 581,
+   "env": [
+    "INVENTARIO_PERMITIR_OUTRO_PROJETO",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_API_URL",
+    "SUPABASE_PROJECT_REF"
+   ],
+   "npm_scripts": [
+    "inventario:banco"
+   ],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/mudou-conteudo.mjs",
+   "descricao": "* O inventario mudou de verdade? Compara cada arquivo de inventario/estado/ com a versao do",
+   "linhas": 143,
+   "env": [],
+   "npm_scripts": [
+    "inventario:mudou"
+   ],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/lib.mjs",
+   "descricao": null,
+   "linhas": 970,
+   "env": [
+    "PATH"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/run.mjs",
+   "descricao": null,
+   "linhas": 899,
+   "env": [
+    "XDG_STATE_HOME"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/run.sh",
+   "descricao": null,
+   "linhas": 16,
+   "env": [],
+   "npm_scripts": [
+    "maintenance:doctor",
+    "maintenance:check",
+    "maintenance:heal"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/typecheck.mjs",
+   "descricao": null,
+   "linhas": 110,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/normalize-vercel-deployment-url.mjs",
+   "descricao": "Rótulos DNS estritos: o resultado é interpolado em shell e em logs do release, então nenhum caractere fora de [a-z0-9-] pode sobreviver.",
+   "linhas": 59,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "release.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "descricao": null,
+   "linhas": 2662,
+   "env": [],
+   "npm_scripts": [
+    "contexto:regras"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/indice.py",
+   "descricao": null,
+   "linhas": 285,
+   "env": [],
+   "npm_scripts": [
+    "contexto:regras"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/publish.sh",
+   "descricao": "Publica docs/ai-context gerados: commit + push na branch padrão, ou PR quando a branch é protegida. Rode a partir da raiz do repositório. `bash publish.sh --help` mostra este cabeçalho.",
+   "linhas": 292,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/run-node-tests.mjs",
+   "descricao": "E-173: o gate `npm run check` roda TODAS as suítes `tests/*.node.mjs` por este único alvo, em vez de enumerá-las à mão — suíte nova entra sozinha. Só ficam",
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [
+    "test:node"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/smoke-deployment.mjs",
+   "descricao": null,
+   "linhas": 169,
+   "env": [
+    "SMOKE_BASE_URL"
+   ],
+   "npm_scripts": [
+    "smoke:deployment"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/soak-test-notification-queue.mjs",
+   "descricao": "Etapa 38 do plano de correções (docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md): confirma ou recalibra o",
+   "linhas": 458,
+   "env": [
+    "SITE_SOAK_DB_URL"
+   ],
+   "npm_scripts": [
+    "db:site:soak-test"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/verify-shared-selection-contract.sql",
+   "descricao": null,
+   "linhas": 33,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/stage-app-shell.mjs",
+   "descricao": null,
+   "linhas": 39,
+   "env": [],
+   "npm_scripts": [
+    "build"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "descricao": null,
+   "linhas": 2074,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "contexto.yml",
+    "database-drift.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-agent-instructions.mjs",
+   "descricao": "Guarda das instruções para agentes: AGENTS.md (regras) + CLAUDE.md (só `@AGENTS.md`) + docs/agentes/*.md (referência) + os dois skills do repo.",
+   "linhas": 239,
+   "env": [
+    "AGENT_INSTRUCTIONS_ALLOW_NO_BASE",
+    "AGENT_INSTRUCTIONS_BASE"
+   ],
+   "npm_scripts": [
+    "agents:instructions:check"
+   ],
+   "workflows": [
+    "quality.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-closure-ledger.mjs",
+   "descricao": null,
+   "linhas": 128,
+   "env": [],
+   "npm_scripts": [
+    "ledger:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-commercial-claims.mjs",
+   "descricao": "PF-55: o site afirma coisas comerciais (\"proposta real\", \"curadoria humana\", \"voce nao paga nada pelo site\", \"sem checkout\"). Cada afirmacao precisa de dono e",
+   "linhas": 229,
+   "env": [
+    "CLAIMS_INVENTORY"
+   ],
+   "npm_scripts": [
+    "claims:check",
+    "claims:fix-lines"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-env-example.mjs",
+   "descricao": "PF-112 da auditoria de 11/10/2026: `CATALOG_SUPABASE_PUBLISHABLE_KEY` é lida por api/_lib/catalogValidation.ts e nunca foi citada em .env.example. Como ela tem",
+   "linhas": 214,
+   "env": [],
+   "npm_scripts": [
+    "env:example:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-error-catalog.mjs",
+   "descricao": "Etapa 22 do plano de correções (docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md): docs/DATABASE_FUNCTION_CONTRACTS.md documenta um catálogo de erros gerado por",
+   "linhas": 98,
+   "env": [],
+   "npm_scripts": [
+    "db:site:error-catalog:check"
+   ],
+   "workflows": [
+    "database.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-migration-names.mjs",
+   "descricao": "Etapa 4 do plano de correções (docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md): o incidente de 15/09/2026 (timestamps com underscore, ex.: 20260908_230000) só foi",
+   "linhas": 153,
+   "env": [],
+   "npm_scripts": [
+    "db:migration-names:check"
+   ],
+   "workflows": [
+    "database.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-persuasion-limits.mjs",
+   "descricao": "Etapa 009 do plano Carnegie (limites de persuasao). O site nao pode usar urgencia ficticia, culpa ao recusar, elogio automatico, dado presumido, prova social",
+   "linhas": 314,
+   "env": [],
+   "npm_scripts": [
+    "persuasion:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-site-supabase-target.mjs",
+   "descricao": null,
+   "linhas": 46,
+   "env": [
+    "SUPABASE_PROJECT_ID"
+   ],
+   "npm_scripts": [
+    "db:site:guard"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-visual-approvals.mjs",
+   "descricao": "PF-56: o projeto exige proposta visual aprovada antes de mudar design (docs/agentes/aprovacao-visual-design.md). Os PNGs estavam versionados, mas nada",
+   "linhas": 200,
+   "env": [],
+   "npm_scripts": [
+    "approvals:visual:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/verify-vercel-artifact.mjs",
+   "descricao": null,
+   "linhas": 78,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "release.yml"
+   ],
+   "orfao": false
+  }
+ ]
+}

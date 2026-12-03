@@ -1,0 +1,1565 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "stack": {
+  "linguagens": [
+   "TypeScript (344)",
+   "Markdown (210)",
+   "SQL (143)",
+   "JavaScript (78)",
+   "JSON (33)",
+   "YAML (23)",
+   "Python (8)",
+   "CSS (5)"
+  ],
+  "linguagem_principal": "TypeScript",
+  "framework": "React",
+  "backend_http": [
+   "vercel-functions"
+  ],
+  "bundler": "Vite",
+  "roteador": "react-router",
+  "banco": "Supabase",
+  "testes": [
+   "vitest",
+   "playwright"
+  ],
+  "ui": [],
+  "estado": [],
+  "gerenciador_pacotes": "npm",
+  "node": "24.15.0",
+  "python": null,
+  "deploy": [
+   "vercel"
+  ],
+  "monorepo": null,
+  "pastas_fonte": [
+   "src",
+   "api",
+   "shared"
+  ]
+ },
+ "workspaces": [],
+ "package": {
+  "nome": "site-promo-brindes",
+  "versao": "1.0.0",
+  "scripts": {
+   "agents:instructions:check": "node scripts/validate-agent-instructions.mjs",
+   "approvals:visual:check": "node scripts/validate-visual-approvals.mjs",
+   "assets:social-cards": "node scripts/generate-social-cards.mjs",
+   "automation:check": "node scripts/automation.mjs check --ref HEAD",
+   "automation:doctor": "node scripts/automation.mjs doctor",
+   "automation:graph": "node scripts/automation.mjs graph",
+   "automation:heal": "node scripts/automation.mjs heal --ref origin/main",
+   "automation:install-hooks": "node scripts/automation.mjs install-hooks",
+   "automation:nightly": "node scripts/automation.mjs nightly --ref origin/main",
+   "automation:status": "node scripts/automation.mjs graph status",
+   "automation:test": "node scripts/automation.mjs test",
+   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
+   "check:performance-budget": "node scripts/check-performance-budget.mjs",
+   "claims:check": "node scripts/validate-commercial-claims.mjs",
+   "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
+   "contexto:banco:test": "python3 scripts/supabase_snapshot/test_snapshot.py",
+   "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
+   "contexto:ia:cenarios": "node scripts/ai-context/cenarios.mjs",
+   "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
+   "contexto:regras": "python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --schema-snapshot docs/contexto/supabase --index-path docs/contexto/00-INDEX.md --no-pointer && python3 scripts/regras_negocio/indice.py --repo . --out docs/contexto/00-INDEX.md --remote adm01-debug/Promo_Brindes_V1 --fonte \"banco real=docs/contexto/supabase\" --fonte \"código=docs/contexto/codigo\" --fonte \"regras de negócio=docs/contexto/regras\"",
+   "contexto:regras:test": "python3 scripts/regras_negocio/test_generate.py",
+   "contexto:test": "npm run contexto:ia:test && npm run contexto:regras:test && npm run contexto:banco:test",
+   "db:migration-names:check": "node scripts/validate-migration-names.mjs",
+   "db:site:dictionary": "node scripts/generate-database-dictionary.mjs",
+   "db:site:dry-run": "npm run db:site:guard && SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push --dry-run",
+   "db:site:error-catalog:check": "node scripts/validate-error-catalog.mjs",
+   "db:site:generate-site-api-jwt": "node scripts/generate-site-api-jwt.mjs",
+   "db:site:guard": "node scripts/validate-site-supabase-target.mjs",
+   "db:site:lint": "SUPABASE_WORKDIR=site-supabase supabase db lint --local --level warning --fail-on warning",
+   "db:site:reset": "SUPABASE_WORKDIR=site-supabase supabase db reset",
+   "db:site:schema-doc": "node scripts/generate-database-schema-doc.mjs",
+   "db:site:soak-test": "node scripts/soak-test-notification-queue.mjs",
+   "db:site:stop": "SUPABASE_WORKDIR=site-supabase supabase stop",
+   "db:site:test": "SUPABASE_WORKDIR=site-supabase supabase test db",
+   "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > src/types/site-database.types.ts",
+   "dev": "vite",
+   "env:example:check": "node scripts/validate-env-example.mjs",
+   "graph:benchmark": "node scripts/graphify.mjs benchmark",
+   "graph:build": "node scripts/graphify.mjs build",
+   "graph:check": "node scripts/graphify.mjs check",
+   "graph:compare": "node scripts/graphify.mjs compare",
+   "graph:db:explain": "node scripts/graphify.mjs db-explain",
+   "graph:db:path": "node scripts/graphify.mjs db-path",
+   "graph:db:query": "node scripts/graphify.mjs db-query",
+   "graph:db:tree": "node scripts/graphify.mjs db-tree",
+   "graph:doctor": "node scripts/graphify.mjs doctor",
+   "graph:explain": "node scripts/graphify.mjs explain",
+   "graph:impact": "node scripts/graphify.mjs impact",
+   "graph:path": "node scripts/graphify.mjs path",
+   "graph:query": "node scripts/graphify.mjs query",
+   "graph:status": "node scripts/graphify.mjs status",
+   "graph:tree": "node scripts/graphify.mjs tree",
+   "graph:update": "node scripts/graphify.mjs update",
+   "inventario:banco": "node scripts/inventario/gerar-banco.mjs",
+   "inventario:mudou": "node scripts/inventario/mudou-conteudo.mjs",
+   "ledger:check": "node scripts/validate-closure-ledger.mjs && node --test tests/closure-ledger.node.mjs",
+   "lint": "eslint .",
+   "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
+   "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",
+   "maintenance:heal": "sh scripts/maintenance/run.sh heal --root . --ref origin/main",
+   "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
+   "planos:indice": "node scripts/gerar-indice-etapas.mjs",
+   "preview": "vite preview",
+   "refs:orfaos": "node scripts/check-orphan-refs.mjs",
+   "smoke:deployment": "node scripts/smoke-deployment.mjs",
+   "test": "vitest run",
+   "test:agent-instructions": "node --test tests/validate-agent-instructions.node.mjs",
+   "test:approvals-visual": "node --test tests/validate-visual-approvals.node.mjs",
+   "test:catalog-contract": "node --test tests/catalog-public-contract.node.mjs",
+   "test:ci-health": "node --test tests/ci-health-metrics.node.mjs",
+   "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
+   "test:coverage": "vitest run --coverage",
+   "test:database-docs": "node --test tests/generate-database-docs.node.mjs",
+   "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
+   "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
+   "test:env-example": "node --test tests/validate-env-example.node.mjs",
+   "test:error-catalog": "node --test tests/validate-error-catalog.node.mjs",
+   "test:graphify": "node --test tests/graphify-tools.node.mjs",
+   "test:inventario": "node --test tests/inventario-estado.node.mjs",
+   "test:inventario:banco-sql": "node --test tests/inventario-banco-sql.node.mjs",
+   "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
+   "test:migration-names": "node --test tests/validate-migration-names.node.mjs",
+   "test:node": "node scripts/run-node-tests.mjs",
+   "test:orphan-refs": "node --test tests/orphan-refs.node.mjs",
+   "test:performance-budget": "node --test tests/check-performance-budget.node.mjs",
+   "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
+   "test:planos-indice": "node --test tests/planos-indice.node.mjs",
+   "test:queue-concurrency": "node --test tests/queue-concurrency.node.mjs",
+   "test:release-url": "node --test tests/normalize-vercel-deployment-url.node.mjs",
+   "test:shared-selection-sql": "node --test tests/verify-shared-selection-contract.node.mjs",
+   "test:site-api-jwt": "node --test tests/generate-site-api-jwt.node.mjs",
+   "test:site-guard": "node --test tests/validate-site-supabase-target.node.mjs",
+   "test:smoke-deployment": "node --test tests/smoke-deployment.node.mjs",
+   "test:soak-queue": "node --test tests/soak-test-notification-queue.node.mjs",
+   "test:stage-app-shell": "node --test tests/stage-app-shell.node.mjs",
+   "test:supabase-db-query": "node --test tests/supabase-db-query.node.mjs",
+   "test:timing-safe-secrets": "node --test tests/timing-safe-secret-comparisons.node.mjs",
+   "test:watch": "vitest",
+   "typecheck": "tsc -b --pretty false"
+  },
+  "dependencias": 10,
+  "dev_dependencias": 21,
+  "principais": {
+   "@supabase/supabase-js": "^2.119.2",
+   "react": "^19.3.1",
+   "react-dom": "^19.3.1",
+   "react-router-dom": "^7.18.7"
+  },
+  "engines": {
+   "node": ">=24.15.0 <25"
+  },
+  "packageManager": "npm@11.17.0"
+ },
+ "python": {
+  "dependencias": [
+   "graphifyy",
+   "psycopg",
+   "tree_sitter_sql"
+  ]
+ },
+ "configs": [
+  ".editorconfig",
+  ".github/CODEOWNERS",
+  ".github/dependabot.yml",
+  ".nvmrc",
+  "ai-context.config.json",
+  "eslint.config.js",
+  "package.json",
+  "playwright.config.ts",
+  "site-supabase/supabase/config.toml",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vercel.json",
+  "vite.config.ts"
+ ],
+ "workflows": [
+  {
+   "arquivo": ".github/workflows/automation-local.yml",
+   "nome": "Automação local",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "contracts"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/automation.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/catalog-contract.yml",
+   "nome": "Canonical catalog public contract",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "30 7 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "contract"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/check-catalog-public-contract.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/ci-health.yml",
+   "nome": "CI health report",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 6 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "report"
+   ],
+   "permissoes": [
+    "actions: read",
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [
+    "scripts/ci-health-metrics.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/codeql.yml",
+   "nome": "CodeQL security",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "schedule"
+   ],
+   "crons": [
+    "23 4 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "analyze"
+   ],
+   "permissoes": [],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "github/codeql-action/analyze",
+    "github/codeql-action/init"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/contexto.yml",
+   "nome": "Contexto para agentes de IA (10 min)",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "7 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "gate",
+    "codigo",
+    "banco",
+    "regras",
+    "publicar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ai-context/gerar.mjs",
+    "scripts/regras_negocio/generate.py",
+    "scripts/regras_negocio/indice.py",
+    "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "npm_scripts": [
+    "db:site:types",
+    "graph:build"
+   ],
+   "secrets": [
+    "SITE_SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/setup-node",
+    "actions/setup-python",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/cron-external-check.yml",
+   "nome": "Vigia externo dos crons (de hora em hora)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "check"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SITE_SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/database-drift.yml",
+   "nome": "Database drift (Advisor + grants/policies)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "37 5 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "advisor",
+    "drift"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [
+    "scripts/database-drift-diff.mjs",
+    "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/database.yml",
+   "nome": "Isolated site database",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "pg-tap"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/validate-error-catalog.mjs",
+    "scripts/validate-migration-names.mjs"
+   ],
+   "npm_scripts": [
+    "db:site:dictionary",
+    "db:site:schema-doc",
+    "db:site:types",
+    "test:queue-concurrency"
+   ],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/dependency-review.yml",
+   "nome": "Dependency review",
+   "gatilhos": [
+    "pull_request"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "review"
+   ],
+   "permissoes": [
+    "contents: read",
+    "pull-requests: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/dependency-review-action"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/graphify.yml",
+   "nome": "Graphify structural map",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "build-structural-map"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [
+    "graph:benchmark",
+    "graph:build",
+    "graph:check",
+    "graph:compare",
+    "graph:doctor",
+    "test:graphify"
+   ],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/setup-python",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+   "nome": "Inventário do estado real (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 10 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "gerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/inventario/gerar-banco.mjs",
+    "scripts/inventario/mudou-conteudo.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script",
+    "actions/setup-node",
+    "actions/upload-artifact",
+    "peter-evans/create-pull-request"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/monthly-database-review.yml",
+   "nome": "Lembrete da revisão mensal do banco",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 12 1 * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "remind"
+   ],
+   "permissoes": [
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/production-drift.yml",
+   "nome": "Production drift detector",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 7 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "detect"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "VERCEL_TOKEN"
+   ],
+   "actions": [
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/quality.yml",
+   "nome": "Quality gate",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "validate",
+    "cross-browser"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/validate-agent-instructions.mjs"
+   ],
+   "npm_scripts": [
+    "check",
+    "check:performance-budget",
+    "ledger:check",
+    "test:e2e:cross-browser"
+   ],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/upload-artifact",
+    "gitleaks/gitleaks-action"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/release-observation.yml",
+   "nome": "Observação pós-release (60 min)",
+   "gatilhos": [
+    "workflow_dispatch",
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "observe"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/release.yml",
+   "nome": "Release isolated database then Vercel",
+   "gatilhos": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "authorize-main",
+    "verify-db",
+    "deploy-vercel"
+   ],
+   "permissoes": [
+    "actions: read",
+    "checks: read",
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/normalize-vercel-deployment-url.mjs",
+    "scripts/verify-vercel-artifact.mjs"
+   ],
+   "npm_scripts": [
+    "smoke:deployment"
+   ],
+   "secrets": [
+    "SITE_SUPABASE_DB_URL",
+    "SUPABASE_ACCESS_TOKEN",
+    "VERCEL_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/secrets-rotation-reminder.yml",
+   "nome": "Secrets rotation reminder",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 9 1 1,4,7,10 *"
+   ],
+   "branches": [],
+   "jobs": [
+    "remind"
+   ],
+   "permissoes": [
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/stale-branches.yml",
+   "nome": "Branches e refs órfãs (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 11 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "report"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write",
+    "pull-requests: read"
+   ],
+   "scripts_usados": [
+    "scripts/check-orphan-refs.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/workflows-lint.yml",
+   "nome": "Workflow lint",
+   "gatilhos": [
+    "pull_request"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "actionlint"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
+   ]
+  }
+ ],
+ "hooks_git": [],
+ "docs_raiz": [
+  {
+   "arquivo": ".github/pull_request_template.md",
+   "titulo": null,
+   "linhas": 23
+  },
+  {
+   "arquivo": "AGENTS.md",
+   "titulo": "AGENTS.md — Promo_Brindes_V1",
+   "linhas": 91
+  },
+  {
+   "arquivo": "AUDITORIA.md",
+   "titulo": "Auditoria técnica — Promo Brindes V1",
+   "linhas": 343
+  },
+  {
+   "arquivo": "CLAUDE.md",
+   "titulo": null,
+   "linhas": 2
+  },
+  {
+   "arquivo": "PENDENCIAS.md",
+   "titulo": "Pendências de integração — Promo Brindes V1",
+   "linhas": 30
+  },
+  {
+   "arquivo": "PLANO_100.md",
+   "titulo": "Plano de correções — Promo Brindes V1",
+   "linhas": 254
+  },
+  {
+   "arquivo": "README.md",
+   "titulo": "Site Promo Brindes",
+   "linhas": 60
+  },
+  {
+   "arquivo": "RELATORIO_CI.md",
+   "titulo": "Relatório de CI — Promo Brindes V1",
+   "linhas": 140
+  },
+  {
+   "arquivo": "THIRD_PARTY_NOTICES.md",
+   "titulo": "Créditos de terceiros",
+   "linhas": 14
+  },
+  {
+   "arquivo": "UX_AUDIT_REPORT.md",
+   "titulo": "Auditoria total de design, layout e UX",
+   "linhas": 409
+  },
+  {
+   "arquivo": "docs/AUDITORIA_5_ESPECIALISTAS_20260922.md",
+   "titulo": "Auditoria técnica dos cinco especialistas — 22/09/2026",
+   "linhas": 65
+  },
+  {
+   "arquivo": "docs/AUDITORIA_FUNCIONALIDADES_PENDENTES_20261011.md",
+   "titulo": "Auditoria de funcionalidades planejadas e não executadas — 11/10/2026",
+   "linhas": 364
+  },
+  {
+   "arquivo": "docs/AUDITORIA_PENDENCIAS_ENG_VERIFICACAO_20261117.md",
+   "titulo": "Verificação das pendências de engenharia — 17/11/2026",
+   "linhas": 473
+  },
+  {
+   "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+   "titulo": "Auditoria planejado × implementado — 20/11/2026",
+   "linhas": 535
+  },
+  {
+   "arquivo": "docs/AUDITORIA_REFS_AUTOSAVE_20261118.md",
+   "titulo": "Auditoria do namespace `refs/autosave/*` — 18/11/2026",
+   "linhas": 90
+  },
+  {
+   "arquivo": "docs/AUDIT_REPORT_20260908.md",
+   "titulo": "Auditoria técnica consolidada — 08–09/09/2026",
+   "linhas": 75
+  },
+  {
+   "arquivo": "docs/AUTOMACAO_LOCAL.md",
+   "titulo": "Automação local — Promo_Brindes_V1",
+   "linhas": 133
+  },
+  {
+   "arquivo": "docs/CONTRATOS_API.md",
+   "titulo": "Contratos da API do site — versões e envelope de erro",
+   "linhas": 62
+  },
+  {
+   "arquivo": "docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md",
+   "titulo": "Área do Cliente — implementação e critérios de aceite",
+   "linhas": 92
+  },
+  {
+   "arquivo": "docs/DATABASE_DICTIONARY.md",
+   "titulo": "Dicionário de dados — site_private (Etapa 35)",
+   "linhas": 488
+  },
+  {
+   "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+   "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
+   "linhas": 270
+  },
+  {
+   "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
+   "titulo": "Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`)",
+   "linhas": 415
+  },
+  {
+   "arquivo": "docs/DATABASE_PUBLIC_CONTRACT.md",
+   "titulo": "Contrato público de dados do Site Promo Brindes",
+   "linhas": 85
+  },
+  {
+   "arquivo": "docs/DATABASE_SCHEMA.md",
+   "titulo": "Diagrama entidade-relacionamento — site_private (Etapa 48)",
+   "linhas": 58
+  },
+  {
+   "arquivo": "docs/EXECUCAO_COMPLEMENTAR_20260922.md",
+   "titulo": "Execução complementar e correção das evidências — 22/09/2026",
+   "linhas": 50
+  },
+  {
+   "arquivo": "docs/EXECUCAO_CORRECOES_20260912.md",
+   "titulo": "Execução das correções prioritárias — 12/09/2026",
+   "linhas": 68
+  },
+  {
+   "arquivo": "docs/EXECUCAO_FECHAMENTO_TECNICO_20260922.md",
+   "titulo": "Fechamento das lacunas técnicas priorizadas — 22/09/2026",
+   "linhas": 54
+  },
+  {
+   "arquivo": "docs/EXECUCAO_LOTE_FAVORITOS_20260924.md",
+   "titulo": "Execução — lote de favoritos — 24/09/2026",
+   "linhas": 60
+  },
+  {
+   "arquivo": "docs/EXECUCAO_PLANO_FECHAMENTO_20261001.md",
+   "titulo": "Execução controlada do plano de fechamento — 01/10/2026",
+   "linhas": 81
+  },
+  {
+   "arquivo": "docs/EXECUCAO_UX_20260910.md",
+   "titulo": "Execução UX — 10 de setembro de 2026",
+   "linhas": 55
+  },
+  {
+   "arquivo": "docs/EXECUCAO_VALIDACOES_UX_EDITORIAL_20260922.md",
+   "titulo": "Fechamento de navegação, impressão e governança editorial — 22/09/2026",
+   "linhas": 48
+  },
+  {
+   "arquivo": "docs/FREESHOP_BENCHMARK_20260909.md",
+   "titulo": "Benchmark estratégico — Free Shop × Promo Brindes",
+   "linhas": 322
+  },
+  {
+   "arquivo": "docs/GEN_Z_RESEARCH.md",
+   "titulo": "Pesquisa de audiência — Geração Z no marketing B2B",
+   "linhas": 180
+  },
+  {
+   "arquivo": "docs/GOVERNANCA_FECHAMENTO.md",
+   "titulo": "Governança do fechamento técnico",
+   "linhas": 48
+  },
+  {
+   "arquivo": "docs/GRAPHIFY.md",
+   "titulo": "Graphify no Promo Brindes",
+   "linhas": 102
+  },
+  {
+   "arquivo": "docs/GRAPHIFY_09105_EVALUATION_20261117.md",
+   "titulo": "Avaliação isolada do Graphify 0.9.105 — 17/11/2026",
+   "linhas": 44
+  },
+  {
+   "arquivo": "docs/GRAPHIFY_0968_EVALUATION_20261005.md",
+   "titulo": "Avaliação isolada do Graphify 0.9.68",
+   "linhas": 65
+  },
+  {
+   "arquivo": "docs/GRAPHIFY_0994_EVALUATION_20261027.md",
+   "titulo": "Avaliação isolada do Graphify 0.9.94 — 27/10/2026",
+   "linhas": 21
+  },
+  {
+   "arquivo": "docs/GRAPHIFY_IMPLEMENTATION_20260911.md",
+   "titulo": "Execução da integração Graphify — 11/09/2026",
+   "linhas": 32
+  },
+  {
+   "arquivo": "docs/GUIA_DE_VOZ.md",
+   "titulo": "Guia de voz da Promo Brindes",
+   "linhas": 43
+  },
+  {
+   "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+   "titulo": "Índice de execução dos planos de 22/11/2026",
+   "linhas": 221
+  },
+  {
+   "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
+   "titulo": "Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas",
+   "linhas": 335
+  },
+  {
+   "arquivo": "docs/MATRIZ_INDEX.md",
+   "titulo": "Índice de planos e aceites",
+   "linhas": 75
+  },
+  {
+   "arquivo": "docs/MATRIZ_RISCO_CAMADA_TESTE.md",
+   "titulo": "Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026",
+   "linhas": 65
+  },
+  {
+   "arquivo": "docs/METRICAS_FUNIL.md",
+   "titulo": "Métricas do funil — dicionário dos indicadores",
+   "linhas": 36
+  },
+  {
+   "arquivo": "docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md",
+   "titulo": "Plano em 100 etapas para aplicar os princípios de Carnegie à experiência da Promo Brindes",
+   "linhas": 832
+  },
+  {
+   "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+   "titulo": "Plano de correções e melhorias em 190 etapas — Promo Brindes V1",
+   "linhas": 1323
+  },
+  {
+   "arquivo": "docs/PLANO_CORRECOES_50_ETAPAS_20260913.md",
+   "titulo": "Plano de melhorias e correções — 50 etapas — 13/09/2026",
+   "linhas": 770
+  },
+  {
+   "arquivo": "docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md",
+   "titulo": "Plano de correções e melhorias — 50 etapas (banco de dados, integração e governança)",
+   "linhas": 1522
+  },
+  {
+   "arquivo": "docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260917.md",
+   "titulo": "Plano de correções e melhorias — 50 etapas (fase seguinte)",
+   "linhas": 1292
+  },
+  {
+   "arquivo": "docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260924.md",
+   "titulo": "Plano de melhorias e correções — 50 etapas — 24/09/2026",
+   "linhas": 505
+  },
+  {
+   "arquivo": "docs/PLANO_FECHAMENTO_100_ETAPAS_20261001.md",
+   "titulo": "Plano de fechamento da implantação em 100 etapas",
+   "linhas": 981
+  },
+  {
+   "arquivo": "docs/PLANO_FEED_GENZ_300_ETAPAS_20261202.md",
+   "titulo": "Plano em 300 etapas — Feed mobile, Carnegie e brinde com vida (Promo Brindes V1)",
+   "linhas": 16
+  },
+  {
+   "arquivo": "docs/PLANO_GRAPHIFY_50_ETAPAS_20260911.md",
+   "titulo": "Plano de integração Graphify — Promo_Brindes_V1",
+   "linhas": 286
+  },
+  {
+   "arquivo": "docs/PLANO_MELHORIAS_CORRECOES_50_ETAPAS_20260923.md",
+   "titulo": "Plano de melhorias e correções — 50 etapas — 23/09/2026",
+   "linhas": 604
+  },
+  {
+   "arquivo": "docs/PLANO_UX_100_ETAPAS_20260909.md",
+   "titulo": "Promo Brindes — plano de evolução da experiência em 100 etapas",
+   "linhas": 757
+  },
+  {
+   "arquivo": "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md",
+   "titulo": "Plano de navegação e fluidez em 200 etapas — Promo Brindes V1",
+   "linhas": 1530
+  },
+  {
+   "arquivo": "docs/PLANO_WORKFLOWS_100_ETAPAS_20260927.md",
+   "titulo": "Plano de correções e melhorias — GitHub Actions (100 etapas)",
+   "linhas": 505
+  },
+  {
+   "arquivo": "docs/REACT_BITS_MOTION_AUDIT.md",
+   "titulo": "Auditoria de movimento — React Bits para Promo Brindes",
+   "linhas": 97
+  },
+  {
+   "arquivo": "docs/RELATORIO_EXPERIENCIA_MARKETING_GEN_Z_20260909.md",
+   "titulo": "Promo Brindes — experiência de uma pessoa de marketing",
+   "linhas": 514
+  },
+  {
+   "arquivo": "docs/RELATORIO_SOAK_TEST_FILA_20260916.md",
+   "titulo": "Relatório do soak test da fila de notificações (Etapa 38)",
+   "linhas": 46
+  },
+  {
+   "arquivo": "docs/REVISAO_50_ETAPAS_20260928.md",
+   "titulo": "Revisão das 50 etapas de 24/09 — posição em 28/09/2026",
+   "linhas": 116
+  },
+  {
+   "arquivo": "docs/REVISAO_FECHAMENTO_PLANOS_20260912.md",
+   "titulo": "Revisão de fechamento dos planos — 12/09/2026",
+   "linhas": 231
+  },
+  {
+   "arquivo": "docs/REVISAO_IMPLEMENTACAO_ATUAL_20260911.md",
+   "titulo": "Revisão de completude — estado atual do Promo Brindes",
+   "linhas": 286
+  },
+  {
+   "arquivo": "docs/REVISAO_IMPLEMENTACAO_ATUAL_20260912.md",
+   "titulo": "Revisão de implementação — Promo Brindes — 12/09/2026",
+   "linhas": 264
+  },
+  {
+   "arquivo": "docs/REVISAO_INDEPENDENTE_PLANOS_20260922.md",
+   "titulo": "Revisão independente dos planos — 22/09/2026",
+   "linhas": 542
+  },
+  {
+   "arquivo": "docs/REVISAO_INTEGRAL_PLANOS_20260911.md",
+   "titulo": "Revisão integral de implementação — Promo Brindes",
+   "linhas": 566
+  },
+  {
+   "arquivo": "docs/REVISAO_PLANOS_20260923.md",
+   "titulo": "Revisão dos planos — Promo Brindes — 23/09/2026",
+   "linhas": 233
+  },
+  {
+   "arquivo": "docs/REVISAO_PLANOS_20260923_ANEXO_PRODUTO.md",
+   "titulo": "Anexo — revisão das 230 referências de produto",
+   "linhas": 269
+  },
+  {
+   "arquivo": "docs/REVISAO_PLANOS_20260923_ANEXO_TECNICO.md",
+   "titulo": "Anexo — revisão das 150 referências dos planos técnicos",
+   "linhas": 185
+  },
+  {
+   "arquivo": "docs/REVISAO_PLANOS_20260924.md",
+   "titulo": "Revisão dos planos — 24/09/2026",
+   "linhas": 215
+  },
+  {
+   "arquivo": "docs/REVISAO_PLANOS_20260928.md",
+   "titulo": "Revisão dos planos — 28/09/2026",
+   "linhas": 236
+  },
+  {
+   "arquivo": "docs/REVISAO_POS_MIGRATIONS_20260912.md",
+   "titulo": "Revisão dos planos — após reconciliação das migrations",
+   "linhas": 290
+  },
+  {
+   "arquivo": "docs/REVISAO_POS_PUBLICACAO_PLANOS_20260922.md",
+   "titulo": "Revisão dos planos após publicação — 22/09/2026",
+   "linhas": 241
+  },
+  {
+   "arquivo": "docs/REVISAO_PRODUTO_230_20260928.md",
+   "titulo": "Rastreabilidade das 230 referências de produto — revisão 28/09/2026",
+   "linhas": 241
+  },
+  {
+   "arquivo": "docs/REVISAO_WORKFLOWS_100_20260928.md",
+   "titulo": "Revisão das 100 etapas de workflows — 28/09/2026",
+   "linhas": 111
+  },
+  {
+   "arquivo": "docs/RUNBOOK_AUTH_EMAIL_REAL.md",
+   "titulo": "Runbook — login da Área do Cliente com e-mail real",
+   "linhas": 51
+  },
+  {
+   "arquivo": "docs/RUNBOOK_BANCO_PRINCIPAL.md",
+   "titulo": "Runbook — banco principal (`doufsxqlfjyuvxuezpln`)",
+   "linhas": 99
+  },
+  {
+   "arquivo": "docs/RUNBOOK_INCIDENTES.md",
+   "titulo": "Runbooks de incidente (Etapa 49)",
+   "linhas": 206
+  },
+  {
+   "arquivo": "docs/RUNBOOK_PEDIDO_TITULAR.md",
+   "titulo": "Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32)",
+   "linhas": 129
+  },
+  {
+   "arquivo": "docs/RUNBOOK_PREVIEW_ISOLADO.md",
+   "titulo": "Preview isolado do Site Promo Brindes",
+   "linhas": 19
+  },
+  {
+   "arquivo": "docs/RUNBOOK_RECONCILIACAO_LEDGER.md",
+   "titulo": "Runbook — reconciliação do ledger de migrations (Etapa 1 / Etapa 49)",
+   "linhas": 70
+  },
+  {
+   "arquivo": "docs/RUNBOOK_RELEASE.md",
+   "titulo": "Runbook — release banco isolado → aplicação → smoke",
+   "linhas": 56
+  },
+  {
+   "arquivo": "docs/RUNBOOK_RESTORE_SITE.md",
+   "titulo": "Ensaio de recuperação — banco isolado do Site Promo Brindes",
+   "linhas": 20
+  },
+  {
+   "arquivo": "docs/RUNBOOK_REVISAO_MENSAL_BANCO.md",
+   "titulo": "Runbook — revisão mensal do banco do site (Etapa 18)",
+   "linhas": 163
+  },
+  {
+   "arquivo": "docs/RUNBOOK_ROTACAO_SEGREDOS.md",
+   "titulo": "Runbook — rotação de segredos (Etapa 29)",
+   "linhas": 95
+  },
+  {
+   "arquivo": "docs/RUNBOOK_SITE_API_CUTOVER.md",
+   "titulo": "Runbook — cutover para a role `site_api` (Etapa 25)",
+   "linhas": 101
+  },
+  {
+   "arquivo": "docs/RUNBOOK_VERIFICACAO_DB.md",
+   "titulo": "Runbook — verificação em 5 comandos do banco isolado do site (Etapa 6)",
+   "linhas": 128
+  },
+  {
+   "arquivo": "docs/SITE_SUPABASE_IMPLEMENTATION_REPORT_20260908.md",
+   "titulo": "Relatório de implementação — Supabase exclusivo do site",
+   "linhas": 67
+  },
+  {
+   "arquivo": "docs/SITE_SUPABASE_SETUP.md",
+   "titulo": "Supabase exclusivo do Site Promo Brindes",
+   "linhas": 124
+  },
+  {
+   "arquivo": "docs/UX_STRATEGY.md",
+   "titulo": "Estratégia de experiência — Site Promo Brindes",
+   "linhas": 154
+  },
+  {
+   "arquivo": "docs/prod-readiness.md",
+   "titulo": "Prod Readiness — Promo_Brindes_V1",
+   "linhas": 96
+  }
+ ],
+ "docs_em_subpastas": [
+  {
+   "pasta": "docs/audits",
+   "arquivos_md": 69
+  },
+  {
+   "pasta": "docs/plano-z",
+   "arquivos_md": 10
+  },
+  {
+   "pasta": "docs/agentes",
+   "arquivos_md": 9
+  },
+  {
+   "pasta": "docs/contexto",
+   "arquivos_md": 6
+  },
+  {
+   "pasta": "docs/pendencias",
+   "arquivos_md": 4
+  },
+  {
+   "pasta": "docs/homologacao",
+   "arquivos_md": 3
+  },
+  {
+   "pasta": "docs/decisoes",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/inventario-afirmacoes",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/aprovacoes-visuais",
+   "arquivos_md": 1
+  }
+ ],
+ "changelog_topo": null,
+ "env": {
+  "declaradas_no_env_example": [
+   "CATALOG_SUPABASE_PUBLISHABLE_KEY",
+   "COMMERCIAL_TEAM_ALERT_EMAIL",
+   "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+   "COMMERCIAL_TEAM_WEBHOOK_URL",
+   "CRON_SECRET",
+   "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+   "OPERATIONS_ALERT_WEBHOOK_URL",
+   "RESEND_API_KEY",
+   "RESEND_WEBHOOK_SECRET",
+   "SITE_EMAIL_FROM",
+   "SITE_PUBLIC_ORIGIN",
+   "SITE_REQUEST_HASH_SALT",
+   "SITE_SUPABASE_SECRET_KEY",
+   "SITE_SUPABASE_SERVICE_JWT",
+   "SITE_SUPABASE_URL",
+   "VITE_CONTACT_EMAIL",
+   "VITE_CONTACT_REQUEST_ENDPOINT",
+   "VITE_CONTACT_WHATSAPP",
+   "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+   "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+   "VITE_PRODUCT_CATALOG_RESOURCE",
+   "VITE_PUBLIC_URL",
+   "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+   "VITE_QUOTE_REQUEST_ENDPOINT",
+   "VITE_SITE_DEPLOYMENT_ENV",
+   "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SITE_SUPABASE_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "WHATSAPP_ACCESS_TOKEN",
+   "WHATSAPP_APP_SECRET",
+   "WHATSAPP_GRAPH_API_VERSION",
+   "WHATSAPP_PHONE_NUMBER_ID",
+   "WHATSAPP_QUOTE_TEMPLATE",
+   "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
+  ],
+  "usadas_no_front": [
+   "CATALOG_SUPABASE_PUBLISHABLE_KEY",
+   "COMMERCIAL_TEAM_ALERT_EMAIL",
+   "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+   "COMMERCIAL_TEAM_WEBHOOK_URL",
+   "CRON_SECRET",
+   "NODE_ENV",
+   "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+   "OPERATIONS_ALERT_WEBHOOK_URL",
+   "RESEND_API_KEY",
+   "RESEND_WEBHOOK_SECRET",
+   "SITE_EMAIL_FROM",
+   "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+   "SITE_PUBLIC_ORIGIN",
+   "SITE_REQUEST_HASH_SALT",
+   "SITE_SUPABASE_SECRET_KEY",
+   "SITE_SUPABASE_SERVICE_JWT",
+   "SITE_SUPABASE_URL",
+   "SITE_TEST_APP_SHELL",
+   "VERCEL_BRANCH_URL",
+   "VERCEL_ENV",
+   "VERCEL_URL",
+   "VITE_CONTACT_EMAIL",
+   "VITE_CONTACT_REQUEST_ENDPOINT",
+   "VITE_CONTACT_WHATSAPP",
+   "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+   "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+   "VITE_PRODUCT_CATALOG_RESOURCE",
+   "VITE_PUBLIC_URL",
+   "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+   "VITE_QUOTE_REQUEST_ENDPOINT",
+   "VITE_SITE_DEPLOYMENT_ENV",
+   "VITE_SITE_PREVIEW_PROJECT_REF",
+   "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SITE_SUPABASE_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "WHATSAPP_ACCESS_TOKEN",
+   "WHATSAPP_APP_SECRET",
+   "WHATSAPP_GRAPH_API_VERSION",
+   "WHATSAPP_PHONE_NUMBER_ID",
+   "WHATSAPP_QUOTE_TEMPLATE",
+   "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
+  ],
+  "usadas_nas_edges": [],
+  "usadas_no_python": [
+   "AI_CONTEXT_INDEX",
+   "AI_CONTEXT_MODEL",
+   "AI_CONTEXT_PROFILE",
+   "AI_CONTEXT_SCHEMA_SNAPSHOT",
+   "CODE_SCAN_DIRS",
+   "GEN_TYPES",
+   "HOME",
+   "PATH",
+   "PGDUMP",
+   "PGDUMP_SCHEMAS",
+   "REPO_ROOT",
+   "SNAPSHOT_DIR",
+   "SNAPSHOT_EXCLUDE_SCHEMAS",
+   "SNAPSHOT_EXPECTED_REF",
+   "SNAPSHOT_FORBIDDEN_REFS",
+   "SNAPSHOT_INCLUDE_SCHEMAS",
+   "SNAPSHOT_TEST_PG_URL",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SNAPSHOT_PUBLICACAO"
+  ],
+  "usadas_mas_nao_declaradas": [
+   "SITE_TEST_APP_SHELL"
+  ],
+  "secrets_em_workflows": [
+   "GITHUB_TOKEN",
+   "SITE_SUPABASE_DB_URL",
+   "SUPABASE_ACCESS_TOKEN",
+   "VERCEL_TOKEN"
+  ]
+ },
+ "deploy": {
+  "alvos": [
+   "vercel"
+  ],
+  "dockerfiles": [],
+  "compose": [],
+  "vercel": {
+   "framework": null,
+   "build": null,
+   "rewrites": 21,
+   "redirects": 0,
+   "headers": 14,
+   "ignore_command": null,
+   "crons": [
+    "0 3 * * * /api/retention",
+    "*/15 * * * * /api/notifications",
+    "*/5 * * * * /api/commercial-alerts",
+    "*/30 * * * * /api/cron-watchdog"
+   ]
+  }
+ },
+ "integracoes": {
+  "sdks": [
+   {
+    "pacote": "@supabase/supabase-js",
+    "servico": "Supabase",
+    "versao": "^2.119.2"
+   },
+   {
+    "pacote": "@vercel/analytics",
+    "servico": "Vercel Analytics",
+    "versao": "^2.0.1"
+   }
+  ],
+  "hosts_externos": [
+   {
+    "host": "api.resend.com",
+    "arquivos": 2
+   },
+   {
+    "host": "cliente.sebraees.com.br",
+    "arquivos": 2
+   },
+   {
+    "host": "www.un.org",
+    "arquivos": 2
+   },
+   {
+    "host": "br.pinterest.com",
+    "arquivos": 1
+   },
+   {
+    "host": "doufsxqlfjyuvxuezpln.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "facebook.com",
+    "arquivos": 1
+   },
+   {
+    "host": "graph.facebook.com",
+    "arquivos": 1
+   },
+   {
+    "host": "instagram.com",
+    "arquivos": 1
+   },
+   {
+    "host": "promo-brindes-v1.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "promo-brindes.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "vercel.com",
+    "arquivos": 1
+   },
+   {
+    "host": "wa.me",
+    "arquivos": 1
+   },
+   {
+    "host": "www.sitemaps.org",
+    "arquivos": 1
+   },
+   {
+    "host": "youtube.com",
+    "arquivos": 1
+   }
+  ],
+  "env_de_integracao": [
+   "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+   "COMMERCIAL_TEAM_WEBHOOK_URL",
+   "CRON_SECRET",
+   "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+   "OPERATIONS_ALERT_WEBHOOK_URL",
+   "RESEND_API_KEY",
+   "RESEND_WEBHOOK_SECRET",
+   "SITE_SUPABASE_SECRET_KEY",
+   "VITE_CONTACT_WHATSAPP",
+   "WHATSAPP_ACCESS_TOKEN",
+   "WHATSAPP_APP_SECRET",
+   "WHATSAPP_GRAPH_API_VERSION",
+   "WHATSAPP_PHONE_NUMBER_ID",
+   "WHATSAPP_QUOTE_TEMPLATE",
+   "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
+  ],
+  "webhooks_recebidos": [
+   "GET,POST /api/notification-events-whatsapp",
+   "POST /api/notification-events-resend"
+  ],
+  "realtime": []
+ },
+ "permissoes": {
+  "papeis_no_codigo": [
+   {
+    "papel": "anon",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "papel",
+    "ocorrencias": 1
+   }
+  ],
+  "enums_de_papel": [],
+  "rpcs_de_autorizacao": [
+   "purge_site_admin_audit_logs"
+  ],
+  "guards": [],
+  "rotas_protegidas": 0,
+  "rotas_publicas": [
+   "/",
+   "/*",
+   "/admin/contatos",
+   "/admin/orcamentos",
+   "/auth/confirm",
+   "/catalogo",
+   "/catalogos",
+   "/contato",
+   "/datas-comemorativas",
+   "/definir-senha",
+   "/entrar",
+   "/ideias/:topic",
+   "/minha-conta",
+   "/minha-conta/orcamentos/:id",
+   "/montar-kit",
+   "/orcamento",
+   "/privacidade",
+   "/produto/:identifier",
+   "/selecoes/compartilhada",
+   "/sobre"
+  ],
+  "menu_com_papeis": [],
+  "tabelas_sem_rls": []
+ },
+ "feature_flags": {
+  "total": 3,
+  "flags": [
+   {
+    "flag": "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "arquivos": 1
+   },
+   {
+    "flag": "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "arquivos": 1
+   },
+   {
+    "flag": "QUOTE_DECISION_GROUPS_ENABLED",
+    "arquivos": 1
+   }
+  ],
+  "tabelas_de_flag": []
+ },
+ "providers": {
+  "entrada": "src/main.tsx",
+  "providers": [
+   "AppErrorBoundary",
+   "BrowserRouter",
+   "CustomerAuthProvider",
+   "QuoteCartProvider",
+   "RouteBoundary"
+  ]
+ },
+ "i18n": {
+  "arquivos": 0,
+  "idiomas": [],
+  "lib": []
+ }
+}
