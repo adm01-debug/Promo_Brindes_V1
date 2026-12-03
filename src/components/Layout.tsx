@@ -9,6 +9,7 @@ import { GiftLoversSignature } from './GiftLoversSignature';
 import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { COMMERCIAL_HOURS, COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
 import { lockBodyScroll } from '../lib/scrollLock';
 
@@ -164,7 +165,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <aside className="utility-bar" aria-label="Atendimento rápido">
         <div className="container utility-bar__inner">
           <span><i aria-hidden="true" /> Estratégia de marca em forma de presente</span>
-          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> Meus orçamentos</Link>}<a href="tel:+551146375517">Briefing urgente? (11) 4637-5517</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
+          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> Meus orçamentos</Link>}<a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
         </div>
       </aside>
       <header className="site-header">
@@ -256,7 +257,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Vamos conversar?</h2>
-            <a href="tel:+551146375517">(11) 4637-5517</a>
+            <a href={commercialPhoneHref()}>{COMMERCIAL_PHONE_DISPLAY}</a>
             <a href="mailto:adm01@promobrindes.com.br">adm01@promobrindes.com.br</a>
             <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'footer' })}>WhatsApp</a>
             <span>São Paulo · SP</span>
