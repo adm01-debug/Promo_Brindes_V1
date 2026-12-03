@@ -22,11 +22,12 @@ select public.erase_customer_data('email-do-titular@exemplo.com');
 ```
 
 A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
-último em `20261201113800_erasure_audit_cleanup_and_event.sql` (passando por
+último em `20261202140000_erasure_quote_backlog_via_core.sql` (passando por
 `20260923120000_audit_security_reliability_hardening.sql`,
 `20261117030000_complete_customer_data_erasure.sql`,
-`20261121110000_add_titular_lgpd_rights_rpcs.sql` e
-`20261122070000_add_customer_message_events.sql`):
+`20261121110000_add_titular_lgpd_rights_rpcs.sql`,
+`20261122070000_add_customer_message_events.sql` e
+`20261201113800_erasure_audit_cleanup_and_event.sql`):
 
 - É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
@@ -37,8 +38,15 @@ A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinid
 - Anonimiza o nome de kit digitado pelo cliente (`quote_items.kit_name_snapshot`), as
   mensagens de ajuste (`quote_adjustment_requests`) e as mensagens que a equipe escreveu
   ao cliente na linha do tempo (`quote_request_events` do tipo `message`).
-- Cancela as entregas de notificação ainda reivindicáveis do pedido (`pending`,
-  `failed`, `processing`), para nenhum e-mail/WhatsApp sair depois do apagamento.
+- Tira da fila, no ato, as entregas de notificação do pedido, do contato e do
+  ajuste, sempre pelo núcleo `site_private.cancel_ineligible_notification_backlog`:
+  cancela `pending`, `failed` e `processing` **com o lease já vencido**, e grava
+  a trilha em `admin_audit_log` com o motivo "apagamento a pedido do titular".
+  **Duas entregas ficam de fora de propósito** (envio incerto, para reconciliação):
+  a que está em `processing` com lease vivo e a que tem
+  `last_error_code = 'whatsapp_dispatch_started'` sem `provider_message_id` — nelas
+  a mensagem pode ter saído de verdade, e cancelar apagaria o único rastro disso.
+  Nenhuma delas é reenviada: a reivindicação recusa pedido anonimizado.
 - Remove a conta de `auth.users`; sessões, perfil, seleções, anexos e pedidos de ajuste
   ligados à conta desaparecem pelas FKs. O protocolo não identificável do pedido é
   preservado como evidência operacional.
@@ -111,7 +119,7 @@ o ticket jurídico/operacional. Guarde, fora do banco, como evidência de atendi
 
 Banco local, 23/09/2026, com 28 contratos na época. Hoje
 `site-supabase/supabase/tests/database/customer_data_erasure.test.sql` declara
-`plan(63)`: idempotência, texto livre (inclusive metadados e kit), Auth/perfil,
+`plan(67)`: idempotência, texto livre (inclusive metadados e kit), Auth/perfil,
 tombstone, entregas canceladas, dois buckets, bloqueio de nova reivindicação,
 evento `data_erased` na linha do tempo e limpeza da resposta do operador na trilha
 comercial; o
