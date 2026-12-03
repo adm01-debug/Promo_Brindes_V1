@@ -26,6 +26,7 @@ const SRC_DIR = path.join(ROOT, 'src');
 const SHARED_DIR = path.join(ROOT, 'shared');
 const SCANNED_DIRS = [API_DIR, SRC_DIR, SHARED_DIR];
 const ENV_EXAMPLE_FILE = path.join(ROOT, '.env.example');
+const VITE_CONFIG_FILE = path.join(ROOT, 'vite.config.ts');
 const WORKFLOWS_DIR = path.join(ROOT, '.github', 'workflows');
 
 // Injetadas pela plataforma em tempo de execução: documentá-las no exemplo sugeriria,
@@ -65,6 +66,32 @@ function listTypeScriptFiles(directory, readDir = readdirSync) {
 
 function isDocumented(name, envExample) {
   return new RegExp(`(?<![A-Z0-9_])${name}(?![A-Z0-9_])`).test(envExample);
+}
+
+// CRIT-2-2: o build do Vite le process.env direto (vite.config.ts). Sao flags de
+// desenvolvimento, nao de servico — por isso ficam comentadas no .env.example e
+// nao aparecem listadas em lugar nenhum como se fossem segredo.
+export function extractViteConfigEnv(source) {
+  return [...source.matchAll(ENV_REFERENCE_PATTERN)].map((match) => match[1]);
+}
+
+/**
+ * Variaveis citadas por um arquivo que nao e .ts (vite.config.ts). Devolve os
+ * nomes que o .env.example nao cita; arquivo ausente e nada verificado, para o
+ * guard nao ficar mudo se o Vite mudar de configuracao.
+ */
+export function findUndocumentedConfigEnvVars(
+  configFile = VITE_CONFIG_FILE,
+  envExampleFile = ENV_EXAMPLE_FILE,
+  readFile = readFileSync,
+  pathExists = existsSync,
+) {
+  const envExample = readFile(envExampleFile, 'utf8');
+  if (!pathExists(configFile)) throw new Error(`${path.basename(configFile)} ausente — nada foi verificado nele.`);
+  return extractViteConfigEnv(readFile(configFile, 'utf8'))
+    .filter((name) => !PLATFORM_PROVIDED.has(name) && !isDocumented(name, envExample))
+    .filter((name, index, all) => all.indexOf(name) === index)
+    .sort();
 }
 
 function listWorkflowFiles(directory, readDir = readdirSync) {
@@ -140,9 +167,11 @@ export function findUndocumentedEnvVars(
 function runCli() {
   let undocumented;
   let undocumentedSecrets;
+  let undocumentedBuild;
   try {
     undocumented = findUndocumentedEnvVars();
     undocumentedSecrets = findUndocumentedWorkflowSecrets();
+    undocumentedBuild = findUndocumentedConfigEnvVars();
   } catch (error) {
     console.error(`.env.example não verificado: ${error instanceof Error ? error.message : String(error)}`);
     process.exit(1);
@@ -160,7 +189,13 @@ function runCli() {
     console.error('\nCite cada um na seção de segredos do GitHub Actions do .env.example, sem valor real.');
     process.exit(1);
   }
-  console.log('.env.example cita todas as variáveis de ambiente lidas por api/, src/ e shared/ e todos os segredos dos workflows.');
+  if (undocumentedBuild.length > 0) {
+    console.error('Variáveis lidas por vite.config.ts no build e ausentes de .env.example:');
+    for (const name of undocumentedBuild) console.error(`  - ${name}`);
+    console.error('\nDocumente cada uma no bloco de flags de build do .env.example (comentada, sem valor ativo).');
+    process.exit(1);
+  }
+  console.log('.env.example cita todas as variáveis de ambiente lidas por api/, src/, shared/, vite.config.ts e todos os segredos dos workflows.');
 }
 
 function isMainModule() {
