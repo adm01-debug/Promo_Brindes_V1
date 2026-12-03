@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: semanal agendado
+#   prova: quais branches paradas e refs orfas existem, com o commit de cada uma (nunca apaga: o relatorio e a prova de que o trabalho existe antes de qualquer limpeza)
+#   falha: o relatorio nao e publicado e a limpeza do mes seguinte fica sem base
+#   avisa: issue de branches orfas
 name: Branches e refs órfãs (semanal)
 
 # R9 (c) / CRIT-4-3 / WF93 / WF94 / PC-19: vigia semanal, só leitura do repositório.

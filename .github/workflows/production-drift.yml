@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado e dispatch manual
+#   prova: que o SHA publicado na Vercel e o da main (deploy parado ou rollback acidental aparece aqui)
+#   falha: issue de drift de producao com os dois SHAs
+#   avisa: issue de drift de producao
 name: Production drift detector
 
 on:

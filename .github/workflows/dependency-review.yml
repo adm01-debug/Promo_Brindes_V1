@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: pull_request que altera manifesto de dependencia
+#   prova: que a mudanca de dependencia nao introduz vulnerabilidade conhecida nem licenca incompativel
+#   falha: a PR e bloqueada com o relatorio da dependencia culpada
+#   avisa: comentario na PR
 name: Dependency review
 
 on:

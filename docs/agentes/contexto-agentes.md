@@ -87,7 +87,6 @@ e nunca é sobrescrito. Comece copiando `TEMPLATE-regras-de-negocio.md` para `re
 | Lá | Por que não aqui |
 |---|---|
 | `types-sync.yml` | depende de `supabase/migrations`, `schema-manifest.json` e `scripts/db-audit/` do Zapp; aqui os tipos saem de `npm run db:site:types` e o ledger é conferido pelo `release.yml` |
-| `scripts/ci/render-workflow-docs.mjs` (gera `docs/ci/README.md` dos blocos `# docs:`) | exige bloco `# docs:` em **todos** os workflows, e `quality.yml` está numa PR aberta de outro agente (regra 3 do Fluxo Git). Os workflows novos já nascem com o bloco |
 | `talkx-status-regen.yml` | Talk X é produto do Zapp; não existe aqui |
 | `branch-hygiene-audit.yml` / `branch-podaveis.mjs` | já coberto por `stale-branches.yml` |
 | `scripts/db-audit/check-*-fresh.mjs` | conferem manifests que só existem no Zapp (`grants-baseline.json`, `manifest.sql`) |

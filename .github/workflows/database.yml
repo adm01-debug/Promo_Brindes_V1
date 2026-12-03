@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: pull_request e push em main
+#   prova: que todas as migrations aplicam do zero no Postgres isolado e que as suites pgTAP do site passam
+#   falha: migration invalida ou pgTAP vermelho bloqueiam a PR
+#   avisa: aba Actions e o resumo do job
 name: Isolated site database
 
 on:
