@@ -314,6 +314,28 @@ export function nextOccasion(now = new Date()): DatedOccasion {
   return next;
 }
 
+/**
+ * Faixa de antecedência editorial (em semanas) em texto — orientação de planejamento,
+ * não prazo comercial. Personalização e disponibilidade são confirmadas na proposta.
+ */
+export function leadWeeksWindow(occasion: Pick<CommemorativeOccasion, 'leadWeeks'>): string {
+  const [min, max] = occasion.leadWeeks;
+  return min === max ? `${min} semanas` : `${min} a ${max} semanas`;
+}
+
+export const LEAD_WEEKS_DISCLAIMER = 'Antecedência editorial: orientação para planejar. Prazo, personalização e disponibilidade são confirmados na proposta.';
+
+/** 'past' = data já passou; 'late' = já estamos dentro da janela editorial; 'open' = ainda há janela. */
+export function planningStatus(occasion: DatedOccasion, today = saoPauloToday()): 'past' | 'late' | 'open' {
+  if (occasion.date < today) return 'past';
+  return planningDate(occasion) <= today ? 'late' : 'open';
+}
+
+/** Data-limite sugerida para iniciar a conversa com o time comercial. */
+export function planningDeadline(occasion: DatedOccasion, today = saoPauloToday()): Date {
+  return planningStatus(occasion, today) === 'open' ? planningDate(occasion) : today;
+}
+
 export function planningDate(occasion: DatedOccasion): Date {
   const date = new Date(occasion.date);
   date.setUTCDate(date.getUTCDate() - occasion.leadWeeks[1] * 7);
@@ -340,7 +362,7 @@ export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, p
   const startKey = toDateKey(start).replaceAll('-', '');
   const title = planning ? `Começar planejamento — ${occasion.name}` : `${occasion.name} — campanha Promo Brindes`;
   const description = planning
-    ? `Janela sugerida para iniciar a campanha de ${occasion.name}. Antecedência editorial: ${occasion.leadWeeks[0]} a ${occasion.leadWeeks[1]} semanas.`
+    ? `Janela sugerida para iniciar a campanha de ${occasion.name}. Antecedência editorial: ${leadWeeksWindow(occasion)}. Orientação para planejar: prazo, personalização e disponibilidade são confirmados na proposta.`
     : `${occasion.concept} Veja ideias e prepare o briefing em ${pageUrl}`;
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Promo Brindes//Agenda de conexoes//PT-BR', 'CALSCALE:GREGORIAN',
