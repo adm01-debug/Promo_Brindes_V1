@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(57);
+select plan(59);
 
 select has_table('site_private', 'customer_briefing_assets', 'metadados privados de arquivos existem');
 select has_column('site_private', 'customer_briefing_assets', 'verified_at', 'assinatura binária possui recibo de verificação');
@@ -167,9 +167,24 @@ select is(jsonb_array_length(public.list_my_briefing_assets()), 2, 'biblioteca m
 update site_private.customer_briefing_assets set expires_at = now() - interval '1 minute'
 where id = (select (result ->> 'id')::uuid from asset_expired);
 select is(jsonb_array_length(public.get_briefing_asset_retention_candidates(100) -> 'objects'), 2, 'retenção encontra o arquivo expirado e a rejeição que aguarda limpeza de Storage');
-select is(public.finalize_briefing_asset_retention(
-  array[(select result ->> 'path' from asset_expired)], 100
-), 1, 'finalização remove a pendência depois do Storage');
+-- MG4/PF-81: o teste passa a exercitar a função VIGENTE, a que o cron de
+-- retenção chama (api/retention.ts:182-185). A legada perdeu o EXECUTE em
+-- 20261202150000 e as duas asserções abaixo provam isso.
+select is(public.finalize_site_storage_retention(
+  jsonb_build_array(jsonb_build_object(
+    'bucket', 'customer-briefing-assets',
+    'path', (select result ->> 'path' from asset_expired)
+  )), 100
+), jsonb_build_object('assetsDeleted', 1, 'queueEntriesDeleted', 1),
+  'finalização vigente remove a pendência e a linha da fila depois do Storage');
+select ok(
+  not has_function_privilege('site_api', 'public.finalize_briefing_asset_retention(text[], integer)', 'execute'),
+  'MG4: site_api não pode mais executar a função legada de retenção'
+);
+select ok(
+  not has_function_privilege('service_role', 'public.finalize_briefing_asset_retention(text[], integer)', 'execute'),
+  'MG4: service_role não pode mais executar a função legada de retenção'
+);
 select is(jsonb_array_length(public.list_my_briefing_assets()), 1, 'arquivo vigente permanece');
 
 insert into site_private.customer_profiles (user_id, verified_email)
