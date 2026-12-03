@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-03 20:44 UTC · HEAD em `ef20f58d` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-03 23:24 UTC · HEAD em `189adecb` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
