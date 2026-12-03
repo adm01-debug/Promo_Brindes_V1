@@ -221,7 +221,8 @@ function happyDatabase() {
       return Response.json({ id: ASSET_ID, bucket: 'customer-briefing-assets', path: `22222222-2222-4222-8222-222222222222/${ASSET_ID}.png`, mimeType: 'image/png', sizeBytes: 2048 });
     }
     if (target.includes('/storage/v1/object/authenticated/customer-briefing-assets/')) return new Response(PNG_SIGNATURE, { status: 206 });
-    if (target.includes('/rpc/confirm_site_briefing_asset_verification')) return Response.json(FROZEN_NOW);
+    // D11: a confirmacao passou a ser a do anexo saneado.
+    if (target.includes('/rpc/confirm_site_briefing_asset_sanitized')) return Response.json(FROZEN_NOW);
     if (target.includes('/rpc/get_my_proposal_document')) return Response.json({ bucket: 'customer-proposals', path: 'cliente/proposta.pdf' });
     if (target.includes('/storage/v1/object/sign/')) return Response.json({ signedURL: '/object/sign/customer-proposals/cliente/proposta.pdf?token=ok' });
     throw new Error(`fetch inesperado: ${target}`);
@@ -247,9 +248,11 @@ const SUCCESS_CONTRACT: Record<string, (calls: DatabaseCall[], body: unknown) =>
     expect(body).toMatchObject({ token: SELECTION_TOKEN });
   },
   'briefing-assets': (calls, body) => {
-    const confirm = calls.filter((call) => call.url === `${SITE_URL}/rest/v1/rpc/confirm_site_briefing_asset_verification`);
+    const confirm = calls.filter((call) => call.url === `${SITE_URL}/rest/v1/rpc/confirm_site_briefing_asset_sanitized`);
     expect(confirm).toHaveLength(1);
-    expect(confirm[0]!.body).toMatchObject({ p_id: ASSET_ID, p_mime_type: 'image/png' });
+    // D11: o tamanho enviado e o do arquivo DEPOIS da limpeza. Este PNG de
+    // fixture nao tem metadado, entao o tamanho e o dos proprios bytes lidos.
+    expect(confirm[0]!.body).toMatchObject({ p_id: ASSET_ID, p_mime_type: 'image/png', p_sanitized_size_bytes: PNG_SIGNATURE.byteLength });
     expect(body).toEqual({ verifiedAt: FROZEN_NOW });
   },
   'customer-proposals': (calls, body) => {
