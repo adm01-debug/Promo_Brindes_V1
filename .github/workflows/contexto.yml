@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; a cada 10 min (minuto 7); dispatch
+#   gatilho: push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; de hora em hora (minuto 7); dispatch
 #   prova: branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco do site, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests
 #   falha: falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação
 #   avisa: ninguém (a branch contexto é a prova; errors.md em supabase/ e erros_do_gerador em codigo/ listam seções com falha)
@@ -7,8 +7,8 @@
 #   - sem-commit: "nada mudou" no publicar significa que nenhuma das três fontes mudou desde a última publicação
 #   - metricas: métricas/manifests do banco aguardam 60 min desde a coleta publicada; commits de código não reiniciam o prazo; data ausente/inválida/futura e mudanças de saúde/estado do índice publicam sem espera
 #   - banco-pulado: sem o secret SITE_SUPABASE_DB_URL o job do banco sai verde com aviso e a pasta supabase/ fica como estava
-#   - sem-grafo: o grafo do graphify só entra no dispatch com graphify=true (npm ci + pip a cada 10 min não se paga)
-name: Contexto para agentes de IA (10 min)
+#   - sem-grafo: o grafo do graphify só entra no dispatch com graphify=true (npm ci + pip a cada hora não se paga)
+name: Contexto para agentes de IA (1x/hora)
 
 # UM workflow, TRÊS produtores independentes (um job cada), UM índice, UMA branch:
 # Falha fatal deixa o workflow vermelho; publicar ainda reúne as fontes disponíveis via !cancelled().
@@ -20,7 +20,7 @@ name: Contexto para agentes de IA (10 min)
 #
 # Cada fato tem um dono: schema real = supabase/; onde fica o código = codigo/; o que pode/não pode = regras/.
 # Onde fica: branch `contexto` (gerada, com histórico; nunca abra PR dela). A main tem branch protection
-# e um PR a cada 10 min dispararia o CI inteiro. Push com GITHUB_TOKEN não dispara outros workflows
+# e um PR de hora em hora dispararia o CI inteiro. Push com GITHUB_TOKEN não dispara outros workflows
 # (anti-loop) e nenhum workflow deste repo roda em push de branch que não seja a main.
 # Como ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md, ou MCP
 # get_file(ref=contexto), ou raw.githubusercontent.com/adm01-debug/Promo_Brindes_V1/contexto/docs/contexto/00-INDEX.md.
@@ -382,8 +382,8 @@ jobs:
           cat > "$PUB/README.md" <<'EOF'
           # Branch gerada: contexto para agentes de IA
 
-          Comece por `docs/contexto/00-INDEX.md`. Pastas `codigo/`, `supabase/` e `regras/` são regeradas a cada
-          10 min pelo workflow `contexto.yml` da main — não edite nem abra PR desta branch. Regras humanas vivem
+          Comece por `docs/contexto/00-INDEX.md`. Pastas `codigo/`, `supabase/` e `regras/` são regeradas
+          a cada hora pelo workflow `contexto.yml` da main — não edite nem abra PR desta branch. Regras humanas vivem
           em `docs/contexto/regras/manual/` na **main**.
           EOF
           # Sem isto a Vercel faria um deploy a cada push se o deploy por Git for religado
