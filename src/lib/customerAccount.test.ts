@@ -36,6 +36,10 @@ describe('contrato da Área do Cliente', () => {
   it('devolve o operador ao back-office depois do login', () => {
     expect(sanitizeCustomerNextPath('/admin/orcamentos')).toBe('/admin/orcamentos');
     expect(sanitizeCustomerNextPath('/admin/orcamentos?pedido=abc')).toBe('/admin/orcamentos?pedido=abc');
+    // CRIT-2-4: mesma sessão de operador, então o login também devolve para a fila de contatos.
+    expect(sanitizeCustomerNextPath('/admin/contatos')).toBe('/admin/contatos');
+    expect(sanitizeCustomerNextPath('/admin/contatos?status=new')).toBe('/admin/contatos?status=new');
+    expect(sanitizeCustomerNextPath('/admin/contatos-falsos')).toBe('/minha-conta');
     expect(sanitizeCustomerNextPath('/admin')).toBe('/minha-conta');
     expect(sanitizeCustomerNextPath('/admin/orcamentos/../catalogo')).toBe('/minha-conta');
     expect(sanitizeCustomerNextPath('/admin/orcamentosX')).toBe('/minha-conta');

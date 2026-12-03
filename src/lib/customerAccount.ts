@@ -234,6 +234,8 @@ export function sanitizeCustomerNextPath(value: string | null): string {
   // O back-office usa a mesma sessao de cliente, entao o login precisa devolver o
   // operador para /admin/orcamentos em vez de descarta-lo na Area do Cliente.
   if (value === '/admin/orcamentos' || /^\/admin\/orcamentos[?#]/.test(value)) return value;
+  // CRIT-2-4: a fila de contatos é a rota-irmã e usa a mesma sessão de operador.
+  if (value === '/admin/contatos' || /^\/admin\/contatos[?#]/.test(value)) return value;
   // N-004: lista explícita de rotas internas de onde o login é oferecido, para
   // devolver a pessoa ao que estava fazendo (ex.: anexar arquivo no briefing).
   // Só caminho relativo próprio: nada de outro host, `..` ou barra invertida (acima).
