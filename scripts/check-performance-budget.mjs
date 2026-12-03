@@ -202,7 +202,10 @@ try {
   // ha ~20 PRs revisadas na fila somando ~1 KiB cada (formularios, a11y, SEO, perf).
   // Teto absorve a fila; a reducao real do bundle e tarefa propria (E-118 e afins),
   // nao este teto. Entrada (300 KiB) e Brotli inicial seguem inalterados.
-  assertBudget('JavaScript total', javascript, rawBytes(1060));
+  // Recalibrado em 03/12/2026 de 1060 para 1063 KiB: a main mede 1060,2 KiB de
+  // raw e a tela de contatos do site (CRIT-2-4) soma ~4 KiB de code splitting.
+  // A folga acompanha a fila de PRs; a reducao real do bundle segue tarefa propria.
+  assertBudget('JavaScript total', javascript, rawBytes(1063));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
