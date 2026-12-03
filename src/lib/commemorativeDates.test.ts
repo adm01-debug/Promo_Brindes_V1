@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { commemorativeOccasions, easterDate, filterOccasions, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
+import { commemorativeOccasions, easterDate, filterOccasions, leadWeeksWindow, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, planningDeadline, planningStatus, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
 
 describe('commemorativeDates', () => {
   it('calcula datas móveis brasileiras sem depender do fuso do navegador', () => {
@@ -136,5 +136,32 @@ describe('commemorativeDates', () => {
       expect(evento.filter((linha) => linha.startsWith(propriedade))).toHaveLength(1);
     }
     expect(linhas.filter((linha) => linha.startsWith('DTSTAMP:')).every((linha) => /^DTSTAMP:\d{8}T\d{6}Z$/.test(linha))).toBe(true);
+  });
+
+  it('CRIT-1-6: a antecedência é editorial e o lembrete de planejamento carrega a ressalva comercial', () => {
+    const occasion = { ...occasionsForYear(2026).find((item) => item.id === 'dia-do-cliente')!, leadWeeks: [3, 8] as [number, number] };
+    expect(leadWeeksWindow(occasion)).toBe('3 a 8 semanas');
+    expect(leadWeeksWindow({ leadWeeks: [4, 4] })).toBe('4 semanas');
+
+    const descricao = occasionCalendarFile(occasion, 'https://example.com/datas', true)
+      .split('\r\n')
+      .find((linha) => linha.startsWith('DESCRIPTION:')) as string;
+    expect(descricao).toContain('Anteced\u00eancia editorial: 3 a 8 semanas');
+    expect(descricao).toContain('prazo');
+    expect(descricao).toContain('confirmados na proposta');
+  });
+
+  it('CRIT-1-6: planningStatus e planningDeadline distinguem data passada, janela vencida e janela aberta', () => {
+    const occasion = { date: new Date(Date.UTC(2026, 9, 15)), leadWeeks: [2, 4] } as never;
+    const antes = new Date(Date.UTC(2026, 0, 1));
+    const dentro = new Date(Date.UTC(2026, 8, 25));
+    const depois = new Date(Date.UTC(2026, 10, 1));
+
+    expect(planningStatus(occasion, antes)).toBe('open');
+    expect(toDateKey(planningDeadline(occasion, antes))).toBe('2026-09-17');
+    expect(planningStatus(occasion, dentro)).toBe('late');
+    expect(toDateKey(planningDeadline(occasion, dentro))).toBe('2026-09-25');
+    expect(planningStatus(occasion, depois)).toBe('past');
+    expect(toDateKey(planningDeadline(occasion, depois))).toBe('2026-11-01');
   });
 });
