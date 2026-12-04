@@ -48,4 +48,20 @@ describe('PrivacyPage', () => {
     expect(text).toContain('art. 33');
     expect(text).toMatch(/cláusulas de proteção de dados/i);
   });
+
+  it('declara a transferência internacional de dados e a salvaguarda adotada (E-187)', () => {
+    renderPage();
+    const section = screen.getByRole('heading', { name: /compartilhamento e transferência internacional/i }).closest('section');
+    expect(section).not.toBeNull();
+    const text = section?.textContent ?? '';
+    expect(text).toContain('fora do Brasil');
+    expect(text).toContain('transferência internacional');
+    // As três categorias de operadores precisam estar nomeadas, não só "fornecedores".
+    expect(text).toMatch(/hospedagem/i);
+    expect(text).toMatch(/banco de dados/i);
+    expect(text).toMatch(/atendimento/i);
+    // A salvaguarda: base legal e medidas contratadas.
+    expect(text).toContain('art. 33');
+    expect(text).toMatch(/cláusulas de proteção de dados/i);
+  });
 });

@@ -587,7 +587,7 @@ Ação: limitar a página ao total após a carga, corrigindo a URL em vez de exi
 Verificação: teste com página 50 em uma fila de 12 pedidos espera a correção para a última página válida.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
 
-### E-085 · [P3] · efeitos — Gravação do rascunho a cada tecla e a cada aviso
+### E-085 ✅ · [P3] · efeitos — Gravação do rascunho a cada tecla e a cada aviso
 Onde: `src/pages/QuotePage.tsx:177-189`.
 Ação: remover o aviso das dependências e aplicar um pequeno atraso antes de gravar, em vez de escrever no armazenamento da sessão a cada caractere.
 Verificação: teste digita 10 caracteres e espera uma única gravação.
@@ -627,7 +627,7 @@ Ação: usar a sintaxe de texto alternativo vazio nos pseudo-elementos, que mant
 Verificação: `e2e/smoke.spec.ts` passa a exigir um único nó com o texto do título na árvore de acessibilidade da home.
 Diff: ~12 linhas · 2 arquivos. Depende de: —.
 
-### E-091 · [P2] · aria — Atributo de nome proibido em 14 elementos sem papel
+### E-091 ✅ · [P2] · aria — Atributo de nome proibido em 14 elementos sem papel
 Onde: `src/components/QuoteDrawer.tsx:237`, `src/pages/CatalogPage.tsx:43, 65`, `src/pages/CatalogsPage.tsx:212, 229, 256`, `src/pages/CommemorativeDatesPage.tsx:80, 322`, `src/pages/CustomerAccountPage.tsx:95`, `src/pages/CustomerLoginPage.tsx:118`, `src/pages/QuotePage.tsx:505`, `src/components/CampaignFinder.tsx:183`, `src/components/ProductCard.tsx:47`.
 Ação: dar a cada elemento um papel que aceite nome (`group`, `nav`, `region`) ou trocar o elemento. O verificador automático classifica esses casos como indeterminados, e os testes atuais só olham violações, então eles passam sem serem corrigidos.
 Verificação: E-108 passa a falhar o teste quando aparecer um caso indeterminado desse tipo.
@@ -639,13 +639,13 @@ Ação: tirar o campo nativo da sequência de tabulação e marcá-lo como ocult
 Verificação: teste de teclado espera o foco indo do botão direto para o próximo controle.
 Diff: ~8 linhas · 2 arquivos. Depende de: —.
 
-### E-093 · [P2] · foco — Alerta de indisponibilidade recebe foco sem indicador visível
+### E-093 ✅ · [P2] · foco — Alerta de indisponibilidade recebe foco sem indicador visível
 Onde: `src/styles.css:2917` (foco programático em `src/pages/QuotePage.tsx:261, 480`).
 Ação: o contorno usa um token de cor que não existe no projeto, então nenhuma borda aparece. Trocar pelo token azul já definido. Mesmo achado aparece em E-146 pelo lado visual.
 Verificação: teste visual de foco no alerta espera contorno com largura maior que zero.
 Diff: ~5 linhas · 1 arquivo. Depende de: —.
 
-### E-094 · [P2] · contraste — Passo futuro do briefing com contraste abaixo do mínimo
+### E-094 ✅ · [P2] · contraste — Passo futuro do briefing com contraste abaixo do mínimo
 Onde: `src/styles.css:2739-2748` (markup em `src/pages/QuotePage.tsx:466`).
 Ação: usar o token de texto secundário, que atinge contraste suficiente sobre o fundo claro. O texto tem 0,7 rem e hoje fica em 2,75:1.
 Verificação: a varredura automática de contraste na rota de orçamento passa a não reportar o elemento.
@@ -723,7 +723,7 @@ Ação: elevar a cor da borda dos controles sem preenchimento para atingir o mí
 Verificação: medição de contraste das bordas nos quatro grupos de controle.
 Diff: ~10 linhas · 1 arquivo. Depende de: —.
 
-### E-107 · [P3] · forced-colors — Estado "ativo" desaparece no modo de alto contraste
+### E-107 ✅ · [P3] · forced-colors — Estado "ativo" desaparece no modo de alto contraste
 Onde: `src/styles.css` (controles ativos em 90, 1186-1187, 1584, 2151, 5818-5820); nenhum bloco de cores forçadas existe hoje.
 Ação: acrescentar um bloco para o modo de cores forçadas que marque selecionado e ativo com contorno ou borda, já que o navegador descarta o preenchimento nesse modo.
 Verificação: inspeção com cores forçadas ativas nos filtros, na comparação e nas sugestões de busca.

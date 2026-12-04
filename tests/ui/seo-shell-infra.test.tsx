@@ -80,6 +80,16 @@ describe('E-139: dado da organização no documento servido', () => {
     expect((organization.contactPoint as Record<string, unknown>)['@type']).toBe('ContactPoint');
   });
 
+  it('o JSON-LD da organização diz o horário comercial do atendimento', async () => {
+    const html = renderPageShell(indexShell, { title: 'Contato | Promo Brindes', description: 'x', canonicalUrl: `${ORIGIN}/contato`, imageUrl: `${ORIGIN}/images/hero-gen-z-v2.webp` });
+    const organization = JSON.parse(parse(html).getElementById('organization-json-ld')?.textContent || '{}') as Record<string, unknown>;
+    const hours = organization.openingHoursSpecification as Record<string, unknown>;
+    expect(hours['@type']).toBe('OpeningHoursSpecification');
+    expect(hours.dayOfWeek).toEqual(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
+    expect([hours.opens, hours.closes]).toEqual(['09:00', '18:00']);
+    expect(organization.telephone).toBe('+55 11 4637-5517');
+  });
+
   it('a agenda de datas deriva a URL da configuração', () => {
     const source = read('src/pages/CommemorativeDatesPage.tsx');
     expect(source).not.toContain('https://promo-brindes-v1.vercel.app');
