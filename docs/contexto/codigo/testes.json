@@ -1003,12 +1003,12 @@
   {
    "arquivo": "src/pages/BackofficePage.test.tsx",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 174,
    "testa": [
     "src/lib/commercialBackofficeContract.ts",
     "src/pages/BackofficePage.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/CommemorativeDatesPage.calendar.test.tsx",

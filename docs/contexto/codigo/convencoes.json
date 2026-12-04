@@ -50,13 +50,13 @@
  ],
  "alias_imports": {},
  "commits": {
-  "convencao": "livre",
+  "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)",
    "fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)",
    "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)",
    "fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)",
-   "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)",
-   "fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)"
+   "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

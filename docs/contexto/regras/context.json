@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "95389efc39388ca0e220c3208e6dcbd36d130892",
+  "sha": "8b7fdf3a230283648a6cc9459a3477c3c7b059a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 04:48 UTC",
+  "generated_at": "2026-12-04 05:14 UTC",
   "files_total": 881,
   "code_files": 577,
-  "code_lines": 103537,
+  "code_lines": 103555,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "68b60c1ca8a564b8",
+ "facts_hash": "9810572421b79d82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10659,7 +10659,7 @@
   {
    "module": "src/pages",
    "files": 40,
-   "lines": 7019,
+   "lines": 7037,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -24882,6 +24882,10 @@
    {
     "file": "src/pages/BackofficePage.test.tsx",
     "name": "página além do total volta para a última página válida (E-084)"
+   },
+   {
+    "file": "src/pages/BackofficePage.test.tsx",
+    "name": "fila menor que uma página corrige a página 50 para a fila inteira de 12 pedidos (E-084)"
    },
    {
     "file": "src/pages/CommemorativeDatesPage.calendar.test.tsx",
@@ -46803,7 +46807,7 @@
   },
   "src/pages/BackofficePage.test.tsx": {
    "path": "src/pages/BackofficePage.test.tsx",
-   "lines": 156,
+   "lines": 174,
    "is_test": true,
    "routes": [
     {
@@ -46820,7 +46824,8 @@
     "back-office comercial",
     "falha ao mudar o estágio vira aviso e o pedido continua na tela (E-072)",
     "D30: nenhum botão volta a usar classe btn, que nenhum CSS define",
-    "página além do total volta para a última página válida (E-084)"
+    "página além do total volta para a última página válida (E-084)",
+    "fila menor que uma página corrige a página 50 para a fila inteira de 12 pedidos (E-084)"
    ]
   },
   "src/pages/BackofficePage.tsx": {
@@ -49772,10 +49777,21 @@
   }
  },
  "git": {
-  "sha": "95389efc39388ca0e220c3208e6dcbd36d130892",
+  "sha": "8b7fdf3a230283648a6cc9459a3477c3c7b059a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8b7fdf3",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "src/pages/BackofficePage.test.tsx"
+    ]
+   },
    {
     "sha": "95389ef",
     "date": "2026-12-04",
@@ -50158,19 +50174,12 @@
     "author": "Claude",
     "subject": "Merge remote-tracking branch 'origin/claude/feat-anexos-no-portal-261201-1204' into claude/feat-integracao-onda-c-261202-1130",
     "files": []
-   },
-   {
-    "sha": "93af62b",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/feat-direitos-titular-consentimento-261201-1149' into claude/feat-integracao-onda-c-261202-1130",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    13
+    14
    ],
    [
     "src/pages/QuotePage.context.test.tsx",
@@ -50191,6 +50200,14 @@
    [
     "docs/DATABASE_DICTIONARY.md",
     3
+   ],
+   [
+    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    2
+   ],
+   [
+    "src/pages/BackofficePage.test.tsx",
+    2
    ],
    [
     "src/lib/http.test.ts",
@@ -50239,14 +50256,6 @@
    [
     "api/notification-events-resend.ts",
     2
-   ],
-   [
-    "api/notification-events-whatsapp.ts",
-    2
-   ],
-   [
-    "src/lib/http.ts",
-    1
    ]
   ]
  }

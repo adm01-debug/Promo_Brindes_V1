@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95389efc39388ca0e220c3208e6dcbd36d130892",
+  "commit": "8b7fdf3a230283648a6cc9459a3477c3c7b059a1",
   "branch": "main",
-  "data_commit": "2026-12-04T03:29:56Z",
+  "data_commit": "2026-12-04T04:45:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8b7fdf3",
+    "data": "2026-12-04",
+    "assunto": "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)"
+   },
    {
     "sha": "95389ef",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "a7b7d00",
     "data": "2026-12-02",
     "assunto": "Merge remote-tracking branch 'origin/main' into claude/chore-integracao-onda-a-261202-1102"
-   },
-   {
-    "sha": "30d0e8b",
-    "data": "2026-12-02",
-    "assunto": "fix: integração onda B — front, SEO, performance e arquitetura (7 PRs) (#345)"
    }
   ],
   "arquivos_mudados_7d": 497,
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 196
+    "commits": 197
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1055,
   "arquivos_codigo": 433,
-  "linhas_codigo": 78265,
+  "linhas_codigo": 78283,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 40,
-   "linhas": 7019
+   "linhas": 7037
   },
   "src/test": {
    "arquivos": 1,
