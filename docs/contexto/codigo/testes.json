@@ -139,9 +139,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2056,
+   "linhas": 2108,
    "testa": [],
-   "casos": 92
+   "casos": 93
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -1167,7 +1167,7 @@
   {
    "arquivo": "src/pages/QuotePage.context.test.tsx",
    "tipo": "unit",
-   "linhas": 568,
+   "linhas": 601,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/campaignBrief.ts",
@@ -1176,7 +1176,7 @@
     "src/lib/quoteDraft.ts",
     "src/pages/QuotePage.tsx"
    ],
-   "casos": 33
+   "casos": 35
   },
   {
    "arquivo": "src/pages/QuotePage.test.ts",

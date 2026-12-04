@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(legibilidade): topo do briefing volta ao fundo claro e passos ganham contraste (E-093, E-094) (#453)",
    "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)",
    "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)",
    "fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)",
-   "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)",
-   "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)"
+   "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

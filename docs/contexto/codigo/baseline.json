@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c4c6f6b4eac67cbb9edbdcdcfebb7747179d48c7",
+  "commit": "c5ba780e7d4b6bf9f59d252e029f4cb40b8ee6e0",
   "branch": "main",
-  "data_commit": "2026-12-04T17:29:30Z",
+  "data_commit": "2026-12-04T17:43:07Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c5ba780",
+    "data": "2026-12-04",
+    "assunto": "fix(legibilidade): topo do briefing volta ao fundo claro e passos ganham contraste (E-093, E-094) (#453)"
+   },
    {
     "sha": "c4c6f6b",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "50c88a9",
     "data": "2026-12-03",
     "assunto": "feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)"
-   },
-   {
-    "sha": "b3804f0",
-    "data": "2026-12-03",
-    "assunto": "feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)"
    }
   ],
   "arquivos_mudados_7d": 502,
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -172,11 +172,11 @@
     "mudancas": 21
    },
    {
-    "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 20
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 21
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
+    "pasta": "scripts/check-performance-budget.mjs",
     "mudancas": 20
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -219,14 +219,14 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 37
-   },
-   {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 30
+    "mudancas": 38
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 31
+   },
+   {
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 30
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 213
+    "commits": 214
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1059,
   "arquivos_codigo": 437,
-  "linhas_codigo": 78598,
+  "linhas_codigo": 78683,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2056
+   "linhas": 2108
   },
   "e2e/support": {
    "arquivos": 2,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 41,
-   "linhas": 7120
+   "linhas": 7153
   },
   "src/test": {
    "arquivos": 1,
