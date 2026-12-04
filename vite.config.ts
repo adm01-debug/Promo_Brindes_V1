@@ -59,6 +59,14 @@ export default defineConfig({
         // cenários E2E de desktop e mobile, assim como src/pages/**. Mantê-lo
         // no agregado de lógica pura de src/lib/** distorceria o limiar.
         'src/lib/useCatalogPageState.ts',
+        // E-045: os testes de `tests/api/**` que executam os handlers rodam no
+        // projeto Vitest `node` (vitest.node.config.ts), fora desta execução.
+        // Sem a exclusão, esses arquivos entram no denominador com 0% e a
+        // cobertura de `api/**` despenca sem nenhuma linha ter sido removida.
+        'api/_lib/apiError.ts',
+        'api/_lib/contractVersion.ts',
+        'api/_lib/contracts.ts',
+        'api/_lib/leadHandler.ts',
       ],
       // Limiares medidos em 14/09/2026 (docs/PLANO_CORRECOES_50_ETAPAS_20260913.md,
       // Etapa 8), fixados alguns pontos abaixo do valor real para dar folga sem

@@ -110,7 +110,8 @@
     "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
     "planos:indice": "node scripts/gerar-indice-etapas.mjs",
     "test:planos-indice": "node --test tests/planos-indice.node.mjs",
-    "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs"
+    "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
+    "vitest:node": "vitest run --config vitest.node.config.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -122,7 +123,8 @@
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

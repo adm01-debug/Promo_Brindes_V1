@@ -13,5 +13,5 @@ export function resolveContractVersion(headers: Record<string, string | string[]
   const value = (Array.isArray(raw) ? raw[0] : raw)?.trim().toLowerCase() || '';
   if (!value || value === 'v1' || value === '1') return 'v1';
   if (value === 'v2' || value === '2') return 'v2';
-  throw new ApiError('Versão de contrato não suportada. Use v1 ou v2.', 400, 'unsupported_contract_version', [], true);
+  throw new ApiError('Versão de contrato não suportada. Use v1 ou v2.', 400, 'unsupported_contract_version');
 }

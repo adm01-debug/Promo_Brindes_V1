@@ -44,22 +44,24 @@ export class ApiError extends Error {
   }
 }
 
-export function apiErrorResponse(error: ApiError, version: ContractVersion): { status: number; body: ApiErrorBody } {
+/** Payload de erro da versão pedida: v1 congela `{ error, message }`. */
+export function toErrorPayload(error: ApiError, version: ContractVersion): { status: number; body: ApiErrorBody } {
   if (version === 'v1' || error.shape || !error.fields.length) {
     return { status: error.status, body: { error: error.code, message: error.message } };
   }
   return { status: 422, body: { error: 'validation_failed', message: error.message, fields: error.fields } };
 }
 
-export function sendApiError(response: ApiResponse, error: ApiError, version: ContractVersion = 'v1'): void {
-  const { status, body } = apiErrorResponse(error, version);
+/** Resposta de erro no estilo Node da Vercel (POST públicos de `/api`). */
+export function sendApiError(response: ApiResponse, error: ApiError, version: ContractVersion): void {
+  const { status, body } = toErrorPayload(error, version);
   response.setHeader('Cache-Control', 'no-store');
   response.status(status).json(body);
 }
 
 /** Variante para handlers no estilo Web API (webhooks). */
-export function jsonApiError(error: ApiError, version: ContractVersion = 'v1', headers: Record<string, string> = {}): Response {
-  const { status, body } = apiErrorResponse(error, version);
+export function sendApiErrorResponse(error: ApiError, version: ContractVersion, headers: Record<string, string> = {}): Response {
+  const { status, body } = toErrorPayload(error, version);
   return new Response(JSON.stringify(body), {
     status,
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
