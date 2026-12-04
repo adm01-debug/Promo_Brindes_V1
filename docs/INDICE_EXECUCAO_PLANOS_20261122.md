@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-03 22:33 UTC · HEAD em `58835caa` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-03 23:57 UTC · HEAD em `26786b79` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -117,7 +117,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:36` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1173`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1177` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1434`<br>`src/components/Layout.tsx:285` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1434`<br>`src/components/Layout.tsx:286` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:276` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:38` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1177`<br>`src/pages/CustomerLoginPage.tsx:45` |
@@ -191,7 +191,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-027` | — | `src/lib/analytics.ts:8` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:111`<br>`src/components/QuoteDrawer.tsx:32` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
-| `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:73` |
+| `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:74` |
 | `N-039` | — | `src/context/QuoteCartContext.tsx:18`<br>`src/context/QuoteCartContext.tsx:32`<br>`src/context/QuoteCartNotices.test.tsx:17` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
 | `N-041` | — | `src/components/QuoteDrawer.tsx:23` |

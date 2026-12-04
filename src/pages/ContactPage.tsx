@@ -5,6 +5,7 @@ import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 export default function ContactPage() {
@@ -20,7 +21,7 @@ export default function ContactPage() {
       </header>
       <section className="section contact-section">
         <div className="container contact-grid">
-          <div className="contact-card contact-card--primary"><span><Phone /></span><small>Telefone</small><a href="tel:+551146375517">(11) 4637-5517</a><p>Para conversar diretamente com nosso time de especialistas.</p></div>
+          <div className="contact-card contact-card--primary"><span><Phone /></span><small>Telefone</small><a href={commercialPhoneHref()}>{COMMERCIAL_PHONE_DISPLAY}</a><p>Para conversar diretamente com nosso time de especialistas, de segunda a sexta, das 9h às 18h.</p></div>
           <div className="contact-card"><span><Phone /></span><small>WhatsApp</small><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'contact' })}>Chamar no WhatsApp</a><p>Inicie a conversa pelo aplicativo no seu celular.</p></div>
           <div className="contact-card"><span><Mail /></span><small>E-mail</small><a href="mailto:adm01@promobrindes.com.br">adm01@promobrindes.com.br</a><p>Envie seu briefing ou uma seleção de referências.</p></div>
           <div className="contact-card"><span><MapPin /></span><small>Localização</small><strong>São Paulo · SP</strong><p>Atendimento comercial a partir de São Paulo.</p></div>
