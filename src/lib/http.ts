@@ -9,6 +9,15 @@ export const SUBMISSION_TIMEOUT_MESSAGE = 'O envio demorou além do esperado. N�
 const SITE_API_ROUTES = new Set(['/api/contact-requests', '/api/quote-requests']);
 const SERVICE_UNAVAILABLE_MESSAGE = 'Não conseguimos enviar agora. Tente novamente em alguns instantes.';
 
+// E-184: as mensagens da validação citam o nome interno do campo
+// (`contact.phone`, `items[3].quantity`). Só o texto aprovado destes códigos
+// vira frase na tela; o restante cai no genérico, e o campo recusado continua
+// marcado pelo envelope `fields` (E-039).
+const APPROVED_SERVER_MESSAGES: Record<string, string> = {
+  consent_required: 'Precisamos da sua autorização de privacidade para enviar a solicitação.',
+};
+const FIELD_RECUSADO_MESSAGE = 'Confira os campos destacados e tente novamente.';
+
 export interface SubmissionAttempt {
   id: string;
   submittedAt: string;
@@ -118,7 +127,8 @@ export async function postJson(endpoint: string, payload: unknown, label: string
         ? 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.'
         : response.status === 409
           ? 'Encontramos uma tentativa anterior. Atualize a página antes de reenviar.'
-          : body.message || 'Não conseguimos enviar agora. Tente novamente em alguns instantes.';
+          : (body.error && APPROVED_SERVER_MESSAGES[body.error])
+            ?? ((body.fields as unknown[] | undefined)?.length ? FIELD_RECUSADO_MESSAGE : SERVICE_UNAVAILABLE_MESSAGE);
       throw new ClientRequestError(message, response.status, body.error, serverFieldIssues(body.fields));
     }
     const requestId = body.requestId || body.id;

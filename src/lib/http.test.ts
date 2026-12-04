@@ -55,6 +55,34 @@ describe('transporte dos formulários', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  // E-184: a frase de validação do servidor nomeia o campo interno
+  // (`contact.phone`); na tela, só o código aprovado pode virar texto.
+  async function errorFromBody(status: number, body: unknown) {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })));
+    return postJson('/api/contact-requests', { name: 'Ana' }, 'contato', 'stable-e184').then(() => null, (reason: unknown) => reason as ClientRequestError);
+  }
+
+  it('mostra o texto aprovado quando o código do servidor é conhecido', async () => {
+    const error = await errorFromBody(422, { error: 'consent_required', message: 'O campo consent é obrigatório.' });
+    expect(error?.message).toBe('Precisamos da sua autorização de privacidade para enviar a solicitação.');
+    expect(error?.code).toBe('consent_required');
+  });
+
+  it('troca a frase técnica do servidor por texto genérico e mantém o campo marcado', async () => {
+    const error = await errorFromBody(422, {
+      error: 'validation_failed',
+      message: 'O campo contact.phone deve ter entre 10 e 20 caracteres.',
+      fields: [{ field: 'contact.phone', code: 'out_of_range', message: 'O campo contact.phone deve ter entre 10 e 20 caracteres.' }],
+    });
+    expect(error?.message).toBe('Confira os campos destacados e tente novamente.');
+    expect(error?.fields).toEqual([{ field: 'contact.phone', code: 'out_of_range', message: 'O campo contact.phone deve ter entre 10 e 20 caracteres.' }]);
+  });
+
+  it('usa o texto de indisponibilidade quando o servidor não identifica campo algum', async () => {
+    const error = await errorFromBody(500, { error: 'server_error', message: 'TypeError: fetch failed' });
+    expect(error?.message).toBe('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
+  });
+
   it('interrompe uma requisição pendente e devolve erro amigável', async () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn().mockImplementation((_url: string, init: RequestInit) => new Promise((_resolve, reject) => {
@@ -96,7 +124,8 @@ describe('transporte dos formulários', () => {
       message: 'Revise os campos destacados.',
       fields: [{ field: 'phone', code: 'invalid_phone', message: 'Informe um telefone com DDD válido.' }],
     }), { status: 422 }));
-    expect(erro.message).toBe('Revise os campos destacados.');
+    // E-184: a frase do servidor não chega crua; o campo recusado chega em fields.
+    expect(erro.message).toBe('Confira os campos destacados e tente novamente.');
     expect(erro.status).toBe(422);
     expect(erro.code).toBe('validation_failed');
     expect(erro.fields).toEqual([{ field: 'phone', code: 'invalid_phone', message: 'Informe um telefone com DDD válido.' }]);
