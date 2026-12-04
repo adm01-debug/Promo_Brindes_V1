@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 255,
+ "total": 256,
  "por_tipo": {
   "contrato": 10,
   "e2e": 20,
   "pytest": 4,
-  "unit": 176
+  "unit": 177
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 98
+   "arquivos": 99
   },
   {
    "padrao": "tests/",
@@ -638,6 +638,15 @@
     "src/lib/contactRequest.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/customerAccount.delete.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/lib/customerAccount.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/customerAccount.rpc.test.ts",
@@ -2129,7 +2138,7 @@
   "src/lib/contactChannels.ts": 1,
   "src/lib/contactDraft.ts": 2,
   "src/lib/contactRequest.ts": 2,
-  "src/lib/customerAccount.ts": 4,
+  "src/lib/customerAccount.ts": 5,
   "src/lib/customerAuthRedirect.ts": 1,
   "src/lib/customerOccasionFavorites.ts": 1,
   "src/lib/customerQuoteContract.ts": 1,

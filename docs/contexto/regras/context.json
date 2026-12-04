@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8b7fdf3a230283648a6cc9459a3477c3c7b059a1",
+  "sha": "607e3cada1497da5ad2752b6fd7056fe3e426e3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 05:14 UTC",
-  "files_total": 881,
-  "code_files": 577,
-  "code_lines": 103555,
+  "generated_at": "2026-12-04 08:34 UTC",
+  "files_total": 882,
+  "code_files": 578,
+  "code_lines": 103584,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9810572421b79d82",
+ "facts_hash": "4dbf265007fbd2b8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -323,7 +323,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 245,
+   ".ts": 246,
    ".sql": 143,
    ".tsx": 103,
    ".mjs": 77,
@@ -10044,7 +10044,7 @@
   {
    "module": "scripts",
    "files": 50,
-   "lines": 23531,
+   "lines": 23536,
    "tables": [
     "a",
     "contacts",
@@ -10506,8 +10506,8 @@
   },
   {
    "module": "src/lib",
-   "files": 119,
-   "lines": 12417,
+   "files": 120,
+   "lines": 12441,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10614,6 +10614,7 @@
     "src/lib/contactDraft.ts",
     "src/lib/contactRequest.test.ts",
     "src/lib/contactRequest.ts",
+    "src/lib/customerAccount.delete.test.ts",
     "src/lib/customerAccount.rpc.test.ts",
     "src/lib/customerAccount.test.ts",
     "src/lib/customerAccount.ts",
@@ -10652,8 +10653,7 @@
     "src/lib/quoteCalendar.ts",
     "src/lib/quoteConfirmation.test.ts",
     "src/lib/quoteConfirmation.ts",
-    "src/lib/quoteDraft.test.ts",
-    "src/lib/quoteDraft.ts"
+    "src/lib/quoteDraft.test.ts"
    ]
   },
   {
@@ -23726,6 +23726,18 @@
    {
     "file": "src/lib/contactRequest.test.ts",
     "name": "envia somente JSON para um endpoint autorizado"
+   },
+   {
+    "file": "src/lib/customerAccount.delete.test.ts",
+    "name": "exclusão de conta (E-083)"
+   },
+   {
+    "file": "src/lib/customerAccount.delete.test.ts",
+    "name": "aceita o próprio e-mail digitado com maiúsculas e espaços"
+   },
+   {
+    "file": "src/lib/customerAccount.delete.test.ts",
+    "name": "recusa e-mail de outra conta sem chamar a RPC"
    },
    {
     "file": "src/lib/customerAccount.rpc.test.ts",
@@ -38539,7 +38551,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 293,
+   "lines": 298,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -45308,6 +45320,16 @@
     }
    ]
   },
+  "src/lib/customerAccount.delete.test.ts": {
+   "path": "src/lib/customerAccount.delete.test.ts",
+   "lines": 21,
+   "is_test": true,
+   "tests": [
+    "exclusão de conta (E-083)",
+    "aceita o próprio e-mail digitado com maiúsculas e espaços",
+    "recusa e-mail de outra conta sem chamar a RPC"
+   ]
+  },
   "src/lib/customerAccount.rpc.test.ts": {
    "path": "src/lib/customerAccount.rpc.test.ts",
    "lines": 66,
@@ -45339,7 +45361,7 @@
   },
   "src/lib/customerAccount.ts": {
    "path": "src/lib/customerAccount.ts",
-   "lines": 251,
+   "lines": 254,
    "exports": [
     "interface CustomerAccessReport",
     "interface CustomerDataExport",
@@ -49777,10 +49799,34 @@
   }
  },
  "git": {
-  "sha": "8b7fdf3a230283648a6cc9459a3477c3c7b059a1",
+  "sha": "607e3cada1497da5ad2752b6fd7056fe3e426e3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "607e3ca",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "src/lib/customerAccount.delete.test.ts",
+     "src/lib/customerAccount.ts",
+     "src/pages/CustomerAccountPage.tsx"
+    ]
+   },
+   {
+    "sha": "8f47039",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/check-performance-budget.mjs",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "8b7fdf3",
     "date": "2026-12-04",
@@ -50160,26 +50206,16 @@
     "author": "Claude",
     "subject": "Merge remote-tracking branch 'origin/claude/fix-mg5-retroativo-log-comercial-261201-1425' into claude/feat-integracao-onda-c-261202-1130",
     "files": []
-   },
-   {
-    "sha": "ba81c50",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/feat-contatos-backoffice-261201-1205' into claude/feat-integracao-onda-c-261202-1130",
-    "files": []
-   },
-   {
-    "sha": "51f891f",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/feat-anexos-no-portal-261201-1204' into claude/feat-integracao-onda-c-261202-1130",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    14
+    16
+   ],
+   [
+    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    3
    ],
    [
     "src/pages/QuotePage.context.test.tsx",
@@ -50202,7 +50238,15 @@
     3
    ],
    [
-    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "src/lib/customerAccount.ts",
+    2
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    2
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
     2
    ],
    [
@@ -50243,18 +50287,6 @@
    ],
    [
     "package.json",
-    2
-   ],
-   [
-    "tests/api/notification-events-resend.test.ts",
-    2
-   ],
-   [
-    "tests/api/notification-events-whatsapp.test.ts",
-    2
-   ],
-   [
-    "api/notification-events-resend.ts",
     2
    ]
   ]

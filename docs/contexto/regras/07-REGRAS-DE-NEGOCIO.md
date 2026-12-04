@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b7fdf3a23` · branch `main` · 2026-12-04 05:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `607e3cada1` · branch `main` · 2026-12-04 08:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1524,7 +1524,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3144 testes em 240 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3147 testes em 241 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1721,6 +1721,7 @@ _nenhum item encontrado_
 | `src/lib/browserCompat.test.ts` | 3 | compatibilidade com navegadores antigos (E-071/E-081) · combina sinais de cancelamento mesmo sem AbortSignal.any · gera UUID v4 válido sem crypto.randomUUID |
 | `src/lib/catalogComparison.test.ts` | 3 | comparação persistente · remove dados inválidos, duplicados e respeita o limite de três produtos · salva identificadores estáveis junto de um retrato local para sobreviver à navegação |
 | `src/lib/contactChannels.test.ts` | 3 | canais de contato comercial (CRIT-1-4) · mantém o telefone fixo igual ao WhatsApp padrão já publicado · declara o horário de atendimento no texto e no schema.org |
+| `src/lib/customerAccount.delete.test.ts` | 3 | exclusão de conta (E-083) · aceita o próprio e-mail digitado com maiúsculas e espaços · recusa e-mail de outra conta sem chamar a RPC |
 | `src/lib/hooks.categories.test.tsx` | 3 | nova tentativa de categorias (E-078) · volta a mostrar carregamento em vez de manter o erro anterior · mantém as categorias já carregadas quando a busca de produtos é repetida |
 | `src/lib/ideaLandings.test.ts` | 3 | curadoria das landings de ideias · dá a cada tema uma consulta própria, senão a landing vira o catálogo inteiro · resolve o termo de onboarding pelo grupo de sinônimos da intenção, sem exigir kit |
 | `src/lib/quantityAdjustment.test.ts` | 3 | minimumQuantityNotice (E-150) · avisa quando o valor digitado foi elevado ao mínimo · não avisa quando o valor respeita o mínimo ou não há mínimo real |

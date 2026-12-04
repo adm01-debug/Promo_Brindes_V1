@@ -53,6 +53,10 @@
    "importado_por": 10
   },
   {
+   "arquivo": "src/lib/customerAccount.ts",
+   "importado_por": 10
+  },
+  {
    "arquivo": "src/lib/http.ts",
    "importado_por": 10
   },
@@ -70,10 +74,6 @@
   },
   {
    "arquivo": "api/_lib/identifiers.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/customerAccount.ts",
    "importado_por": 9
   },
   {

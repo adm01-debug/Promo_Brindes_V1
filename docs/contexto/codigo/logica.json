@@ -2162,7 +2162,7 @@
     "sanitizeCustomerNextPath"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 254,
    "tabelas": [],
    "rpcs": [
     "claim_my_quote_requests",
@@ -2185,7 +2185,7 @@
     "context",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

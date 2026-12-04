@@ -20,7 +20,7 @@
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (98)",
+   "co-localizado (*.test) (99)",
    "tests/ (83)",
    "e2e/ (20)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)",
+   "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)",
    "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)",
    "fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)",
-   "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)",
-   "fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)",
-   "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)"
+   "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

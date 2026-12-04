@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b7fdf3a230283648a6cc9459a3477c3c7b059a1",
+  "commit": "607e3cada1497da5ad2752b6fd7056fe3e426e3c",
   "branch": "main",
-  "data_commit": "2026-12-04T04:45:34Z",
+  "data_commit": "2026-12-04T07:00:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "607e3ca",
+    "data": "2026-12-04",
+    "assunto": "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)"
+   },
+   {
+    "sha": "8f47039",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)"
+   },
    {
     "sha": "8b7fdf3",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "29fb20d",
     "data": "2026-12-02",
     "assunto": "chore: integração onda A — 13 PRs de docs, testes e infra (#344)"
-   },
-   {
-    "sha": "f798ce7",
-    "data": "2026-12-02",
-    "assunto": "Merge remote-tracking branch 'origin/main' into claude/feat-integracao-onda-c-261202-1130"
-   },
-   {
-    "sha": "a7b7d00",
-    "data": "2026-12-02",
-    "assunto": "Merge remote-tracking branch 'origin/main' into claude/chore-integracao-onda-a-261202-1102"
    }
   ],
-  "arquivos_mudados_7d": 497,
+  "arquivos_mudados_7d": 498,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -168,11 +168,11 @@
     "mudancas": 21
    },
    {
-    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
+    "pasta": "scripts/check-performance-budget.mjs",
+    "mudancas": 20
    },
    {
-    "pasta": "scripts/check-performance-budget.mjs",
+    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
@@ -185,29 +185,29 @@
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 17
+    "mudancas": 18
+   },
+   {
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 16
    },
    {
     "pasta": "tests/api/contracts",
     "mudancas": 16
-   },
-   {
-    "pasta": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 15
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 76
+    "mudancas": 74
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 48
+    "mudancas": 46
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -215,15 +215,11 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 41
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 40
    },
    {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 31
+    "arquivo": "package-lock.json",
+    "mudancas": 39
    },
    {
     "arquivo": "vercel.json",
@@ -231,6 +227,10 @@
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 30
+   },
+   {
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 30
    },
    {
@@ -242,11 +242,11 @@
     "mudancas": 28
    },
    {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 26
+    "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 27
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
+    "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 26
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 22
-   },
-   {
     "arquivo": "tests/api/lead-requests.test.ts",
     "mudancas": 22
    },
@@ -290,18 +286,22 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/lib/analytics.ts",
     "mudancas": 21
    },
    {
-    "arquivo": "src/lib/analytics.ts",
+    "arquivo": "src/pages/CustomerQuotePage.tsx",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 21
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 197
+    "commits": 199
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1055,
-  "arquivos_codigo": 433,
-  "linhas_codigo": 78283,
+  "arquivos_total": 1056,
+  "arquivos_codigo": 434,
+  "linhas_codigo": 78312,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 255,
+  "testes": 256,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -512,7 +512,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 293
+   "linhas": 298
   },
   "scripts/ci-health-metrics.mjs": {
    "arquivos": 1,
@@ -695,8 +695,8 @@
    "linhas": 989
   },
   "src/lib": {
-   "arquivos": 119,
-   "linhas": 12417
+   "arquivos": 120,
+   "linhas": 12441
   },
   "src/main.tsx": {
    "arquivos": 1,
