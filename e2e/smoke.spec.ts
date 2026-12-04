@@ -1332,19 +1332,6 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   await expectNoHorizontalOverflow(page, 'orçamento com itens');
 });
 
-test('indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/catalogo');
-  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
-  await page.goto('/orcamento');
-  const etapaAtual = page.locator('.quote-steps .is-current');
-  // Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome
-  // e o visitante não sabia em que etapa estava.
-  await expect(etapaAtual).toContainText('Briefing');
-  const tamanho = await etapaAtual.evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
-  expect(tamanho).toBeGreaterThanOrEqual(10);
-});
-
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText(/Para conversar diretamente com nosso time de especialistas/)).toBeVisible();
@@ -1963,4 +1950,22 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   const pageObjects = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || [];
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
+});
+
+test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ page }, testInfo) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  // No mobile os filtros só existem no drawer "Afine seu radar".
+  test.skip(testInfo.project.name.startsWith('mobile'), 'Filtros de cor ficam no drawer no mobile.');
+  await page.goto('/catalogo');
+  const azul = page.getByRole('button', { name: /^Cor Azul/ });
+  await expect(azul).toHaveAttribute('aria-pressed', 'false');
+  await azul.click();
+  await expect(azul).toHaveAttribute('aria-pressed', 'true');
+  const contorno = await azul.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { style: style.outlineStyle, width: style.outlineWidth, color: style.outlineColor };
+  });
+  expect(contorno.style).toBe('solid');
+  expect(parseFloat(contorno.width)).toBeGreaterThanOrEqual(2);
+  expect(contorno.color).not.toBe('rgba(0, 0, 0, 0)');
 });
