@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 01:42 UTC · HEAD em `6ad7d022` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 02:27 UTC · HEAD em `1900e76f` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 139 | 51 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 140 | 50 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **177** | **213** |
+| **Total** | **390** | **178** | **212** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -110,6 +110,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:412` |
 | `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:10`<br>`src/pages/CustomerAccountPage.tsx:15`<br>`src/pages/CustomerQuotePage.tsx:22` |
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
+| `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:225` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.tsx:679` |
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:320`<br>`src/pages/QuotePage.tsx:36`<br>`src/pages/QuotePage.tsx:291` |
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:54`<br>`src/pages/QuotePage.tsx:134` |
@@ -184,7 +185,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | — | `e2e/smoke.spec.ts:1216`<br>`src/components/ProductCard.tsx:26`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-002` | — | `e2e/smoke.spec.ts:1216`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:2` |
-| `N-004` | — | `e2e/smoke.spec.ts:1254`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:239` |
+| `N-004` | — | `e2e/smoke.spec.ts:1254`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:242` |
 | `N-005` | — | `e2e/smoke.spec.ts:1254` |
 | `N-006` | — | `src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:2`<br>`src/pages/CatalogPage.tsx:23` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |

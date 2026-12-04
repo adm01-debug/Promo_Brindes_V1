@@ -575,7 +575,7 @@ Ação: usar o tratador de imagem quebrada já existente em `src/lib/images.ts` 
 Verificação: teste dispara o erro da imagem e espera a troca pela imagem de reserva.
 Diff: ~12 linhas · 2 arquivos. Depende de: —.
 
-### E-083 · [P3] · validação — Confirmação de exclusão de conta é sensível a maiúsculas
+### E-083 ✅ · [P3] · validação — Confirmação de exclusão de conta é sensível a maiúsculas
 Onde: `src/pages/CustomerAccountPage.tsx:218`.
 Ação: comparar os e-mails normalizados. Hoje quem digita o próprio e-mail com maiúscula não consegue concluir a exclusão prevista na política de privacidade.
 Verificação: teste com e-mail em maiúsculas espera a exclusão habilitada.
