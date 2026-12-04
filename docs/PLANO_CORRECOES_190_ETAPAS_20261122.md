@@ -581,7 +581,7 @@ Ação: comparar os e-mails normalizados. Hoje quem digita o próprio e-mail com
 Verificação: teste com e-mail em maiúsculas espera a exclusão habilitada.
 Diff: ~8 linhas · 2 arquivos. Depende de: —.
 
-### E-084 · [P3] · paginação — Back-office aceita página além do total
+### E-084 ✅ · [P3] · paginação — Back-office aceita página além do total
 Onde: `src/pages/BackofficePage.tsx:437, 219-228`.
 Ação: limitar a página ao total após a carga, corrigindo a URL em vez de exibir intervalo inválido com lista vazia.
 Verificação: teste com página 50 em uma fila de 12 pedidos espera a correção para a última página válida.
