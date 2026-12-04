@@ -2011,3 +2011,18 @@ test('rótulos em inglês da home são declarados como inglês (E-104)', async (
   await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
   await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
 });
+
+test('cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Afine seu radar".');
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: 'Afinar o radar' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await expect(dialog).toBeVisible();
+  // O estado "selecionada" já vem do aria-pressed; repetir no nome faz o leitor
+  // de tela anunciar a mesma informação duas vezes.
+  const azul = dialog.getByRole('button', { name: 'Cor Azul', exact: true });
+  await expect(azul).toHaveAttribute('aria-pressed', 'false');
+  await azul.click();
+  await expect(page).toHaveURL(/cores=azul/);
+  await expect(azul).toHaveAttribute('aria-pressed', 'true');
+});
