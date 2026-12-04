@@ -633,7 +633,7 @@ test('escolha manual de cor no drawer móvel também preserva o sinal do briefin
       && (url.searchParams.get('and') ?? '').includes('colors')
       && (url.searchParams.get('and') ?? '').includes('Vermelho');
   });
-  await dialog.getByRole('button', { name: /^Cor Vermelho/ }).click();
+  await dialog.getByRole('button', { name: 'Cor Vermelho' }).click();
   await expect(page).toHaveURL(/cores=vermelho/);
   const and = new URL((await colorRequest).url()).searchParams.get('and') ?? '';
   const colors = colorGroup(and, 'Vermelho');
@@ -1473,7 +1473,7 @@ test('superfiltro móvel combina critérios, preserva a URL e devolve o foco', a
   await dialog.getByRole('checkbox', { name: 'Áudio' }).click();
   await expect(page).toHaveURL(new RegExp(`categorias=${childCategoryId}`));
   await expect(dialog.getByRole('checkbox', { name: 'Áudio' })).toBeChecked();
-  await dialog.getByRole('button', { name: /^Cor Preto/ }).click();
+  await dialog.getByRole('button', { name: 'Cor Preto' }).click();
   await expect(page).toHaveURL(/cores=preto/);
   await dialog.getByRole('checkbox', { name: 'Aço inox' }).click();
   await expect(page).toHaveURL(/materiais=aco-inox/);
@@ -2018,4 +2018,19 @@ test('rótulos em inglês da home são declarados como inglês (E-104)', async (
   // Os quatro cartões de ocasião e os três passos do processo.
   await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
   await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
+});
+
+test('cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Afine seu radar".');
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: 'Afinar o radar' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await expect(dialog).toBeVisible();
+  // O estado "selecionada" já vem do aria-pressed; repetir no nome faz o leitor
+  // de tela anunciar a mesma informação duas vezes.
+  const azul = dialog.getByRole('button', { name: 'Cor Azul', exact: true });
+  await expect(azul).toHaveAttribute('aria-pressed', 'false');
+  await azul.click();
+  await expect(page).toHaveURL(/cores=azul/);
+  await expect(azul).toHaveAttribute('aria-pressed', 'true');
 });
