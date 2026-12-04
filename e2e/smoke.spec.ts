@@ -637,7 +637,11 @@ test('escolha manual de cor mantém o sinal de cor do briefing (PF-40)', async (
       && (url.searchParams.get('and') ?? '').includes('colors')
       && (url.searchParams.get('and') ?? '').includes('Vermelho');
   });
-  await page.getByRole('button', { name: 'Cor vermelho' }).click();
+  const botaoVermelho = page.getByRole('button', { name: /^Cor Vermelho/ });
+  // No mobile o filtro mora no painel "Afine seu radar".
+  if (await page.getByRole('button', { name: 'Afinar o radar' }).isVisible()) await page.getByRole('button', { name: 'Afinar o radar' }).click();
+  await expect(botaoVermelho).toBeVisible();
+  await botaoVermelho.click();
   // A consulta soma as opções (OR): a cor do painel não desativa a do briefing.
   const and = new URL((await colorRequest).url()).searchParams.get('and') ?? '';
   const colors = colorGroup(and, 'Vermelho');
