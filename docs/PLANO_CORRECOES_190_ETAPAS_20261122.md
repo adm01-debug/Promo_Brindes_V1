@@ -723,7 +723,7 @@ Ação: elevar a cor da borda dos controles sem preenchimento para atingir o mí
 Verificação: medição de contraste das bordas nos quatro grupos de controle.
 Diff: ~10 linhas · 1 arquivo. Depende de: —.
 
-### E-107 · [P3] · forced-colors — Estado "ativo" desaparece no modo de alto contraste
+### E-107 ✅ · [P3] · forced-colors — Estado "ativo" desaparece no modo de alto contraste
 Onde: `src/styles.css` (controles ativos em 90, 1186-1187, 1584, 2151, 5818-5820); nenhum bloco de cores forçadas existe hoje.
 Ação: acrescentar um bloco para o modo de cores forçadas que marque selecionado e ativo com contorno ou borda, já que o navegador descarta o preenchimento nesse modo.
 Verificação: inspeção com cores forçadas ativas nos filtros, na comparação e nas sugestões de busca.
