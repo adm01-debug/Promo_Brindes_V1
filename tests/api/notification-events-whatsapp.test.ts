@@ -14,7 +14,7 @@ function configureEnv() {
   vi.stubEnv('WHATSAPP_WEBHOOK_VERIFY_TOKEN', VERIFY_TOKEN);
 }
 
-function signedPostRequest(payload: unknown, overrides: { rawBody?: string; signature?: string; contentLength?: string } = {}): Request {
+function signedPostRequest(payload: unknown, overrides: { rawBody?: string; signature?: string; contentLength?: string; version?: string } = {}): Request {
   const rawBody = overrides.rawBody ?? JSON.stringify(payload);
   const signature = overrides.signature ?? `sha256=${createHmac('sha256', APP_SECRET).update(rawBody).digest('hex')}`;
   return new Request('https://example.test/api/notification-events-whatsapp', {
@@ -22,6 +22,7 @@ function signedPostRequest(payload: unknown, overrides: { rawBody?: string; sign
     headers: {
       'x-hub-signature-256': signature, 'content-type': 'application/json',
       ...(overrides.contentLength ? { 'content-length': overrides.contentLength } : {}),
+      ...(overrides.version ? { 'x-webhook-version': overrides.version } : {}),
     },
     body: rawBody,
   });
@@ -78,6 +79,17 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       vi.stubEnv('WHATSAPP_APP_SECRET', '');
       const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }])));
       expect(response.status).toBe(503);
+    });
+
+    // E-042: o lote é despachado por versão do formato do evento.
+    it('E-042: versão de webhook desconhecida responde 400 e não chama a RPC', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered' }]), { version: 'v2' }));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'unsupported_webhook_version' });
+      expect(fetchMock).not.toHaveBeenCalled();
     });
 
     it('rejeita assinatura ausente ou inválida sem chamar o banco', async () => {

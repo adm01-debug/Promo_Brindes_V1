@@ -24,7 +24,7 @@ function configureEnv() {
   vi.stubEnv('RESEND_WEBHOOK_SECRET', SECRET);
 }
 
-function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: string; signature?: string; rawBody?: string; contentLength?: string } = {}): Request {
+function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: string; signature?: string; rawBody?: string; contentLength?: string; version?: string } = {}): Request {
   const rawBody = overrides.rawBody ?? JSON.stringify(payload);
   const id = overrides.id ?? 'msg_test_1';
   const timestamp = overrides.timestamp ?? String(NOW_SECONDS);
@@ -34,6 +34,7 @@ function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: s
     headers: {
       'svix-id': id, 'svix-timestamp': timestamp, 'svix-signature': signature, 'content-type': 'application/json',
       ...(overrides.contentLength ? { 'content-length': overrides.contentLength } : {}),
+      ...(overrides.version ? { 'x-webhook-version': overrides.version } : {}),
     },
     body: rawBody,
   });
@@ -104,6 +105,28 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true, applied: true });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  // E-042: o formato do evento é despachado por versão. `v1` explícita entra
+  // pelo mesmo caminho de antes; qualquer outro valor é 400 sem tocar o banco.
+  it('E-042: cabeçalho x-webhook-version v1 segue o despacho normal', async () => {
+    configureEnv();
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_7' } }, { version: 'v1' }));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true, applied: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('E-042: versão de webhook desconhecida responde 400 e não chama a RPC', async () => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_7' } }, { version: 'v2' }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'unsupported_webhook_version' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('email.bounced extrai bounce.type como bounce_reason', async () => {

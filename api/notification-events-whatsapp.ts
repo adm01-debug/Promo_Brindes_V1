@@ -10,6 +10,7 @@ import { verifyMetaSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
+import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -106,7 +107,8 @@ function handleVerification(request: Request): Response {
   return new Response(challenge, { status: 200, headers: { 'Content-Type': 'text/plain' } });
 }
 
-async function applyStatus(status: WhatsAppStatus): Promise<'ignored' | 'applied' | 'failed'> {
+async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion): Promise<'ignored' | 'applied' | 'failed'> {
+  if (version !== 'v1') return 'ignored';
   // E-012: status com tipo inesperado é ignorado (200), em vez de virar
   // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem.
   if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored';
@@ -155,11 +157,11 @@ type StatusOutcome = Awaited<ReturnType<typeof applyStatus>>;
 // E-057: fatias de concorrência limitada. A ordem do resultado acompanha a
 // ordem dos status, e o orçamento de tempo por chamada (REQUEST_TIMEOUT_MS)
 // continua sendo de cada applyStatus, não do lote.
-async function applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number): Promise<StatusOutcome[]> {
+async function applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number, version: WebhookEventVersion): Promise<StatusOutcome[]> {
   const outcomes: StatusOutcome[] = [];
   for (let start = 0; start < statuses.length; start += limit) {
     const slice = statuses.slice(start, start + limit);
-    outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status))));
+    outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status, version))));
   }
   return outcomes;
 }
@@ -187,12 +189,26 @@ async function handlePost(request: Request): Promise<Response> {
   }
   if (!payload) return json(400, { error: 'invalid_payload' });
 
+  // E-042: versão desconhecida é 400 e nada é aplicado.
+  const version = resolveWebhookVersion(request.headers, 'meta-whatsapp-cloud');
+  if (!version) return json(400, { error: 'unsupported_webhook_version' });
+
+  return applyWhatsAppEvent(payload, version);
+}
+
+/**
+ * E-042: aplica os status do lote na versão pedida. Um formato `v2` da Meta vira
+ * um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência.
+ */
+async function applyWhatsAppEvent(payload: WhatsAppWebhookPayload, version: WebhookEventVersion): Promise<Response> {
+  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' });
+
   const statuses = (payload.entry || [])
     .flatMap((entry) => entry.changes || [])
     .flatMap((change) => change.value?.statuses || []);
   if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' });
 
-  const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS);
+  const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version);
   if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' });
 
   return json(200, { ok: true });
