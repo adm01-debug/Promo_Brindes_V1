@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 16:23 UTC · HEAD em `8f2db0bc` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 16:39 UTC · HEAD em `680b29da` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 146 | 44 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 147 | 43 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **184** | **206** |
+| **Total** | **390** | **185** | **205** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -126,6 +126,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1202`<br>`src/pages/CustomerLoginPage.tsx:45` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:140` |
 | `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2012` |
+| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2023` |
 | `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:1980` |
 | `E-108` | Varredura automática não cobre tamanho de alvo nem casos indeterminados | `e2e/smoke.spec.ts:181` |
 | `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1498` |
