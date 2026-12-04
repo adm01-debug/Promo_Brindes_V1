@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ad42398bd3e7a0149840e5a00fa915406ae73f1e` (2026-12-04T13:06:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64ade880e5b27692098362851ea6bf5e6b964e5d` (2026-12-04T14:45:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1058 |
 | arquivos_codigo | 436 |
-| linhas_codigo | 78460 |
+| linhas_codigo | 78468 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -179,15 +179,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (77)
-- e2e/smoke.spec.ts (71)
-- src/styles.css (46)
+- e2e/smoke.spec.ts (70)
+- src/styles.css (45)
 - docs/DATABASE_DICTIONARY.md (41)
-- src/pages/QuotePage.tsx (40)
 - package-lock.json (39)
+- src/pages/QuotePage.tsx (39)
 - vercel.json (31)
 - .github/workflows/quality.yml (30)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
-- src/components/Layout.tsx (30)
+- src/components/Layout.tsx (29)
 - docs/DATABASE_SCHEMA.md (28)
 - scripts/check-performance-budget.mjs (27)
 - analise-prs/funcionalidades.csv (26)
@@ -416,6 +416,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `64ade88` chore(docs): indice marca a etapa E-091 (E-091) (#444)
+- 2026-12-04 `3fc4a16` chore(docs): indice regerado apos o squash da PF-40 (#455)
 - 2026-12-04 `ad42398` test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)
 - 2026-12-04 `40e7a65` fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)
 - 2026-12-04 `b0bd195` fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)
@@ -429,8 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `3a8954e` fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)
 - 2026-12-04 `96ac92c` feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)
 - 2026-12-03 `32a2529` fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)
-- 2026-12-03 `76358de` feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)
-- 2026-12-03 `50c88a9` feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

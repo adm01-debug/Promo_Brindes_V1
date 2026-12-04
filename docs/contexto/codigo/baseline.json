@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ad42398bd3e7a0149840e5a00fa915406ae73f1e",
+  "commit": "64ade880e5b27692098362851ea6bf5e6b964e5d",
   "branch": "main",
-  "data_commit": "2026-12-04T13:06:24Z",
+  "data_commit": "2026-12-04T14:45:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "64ade88",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): indice marca a etapa E-091 (E-091) (#444)"
+   },
+   {
+    "sha": "3fc4a16",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): indice regerado apos o squash da PF-40 (#455)"
+   },
    {
     "sha": "ad42398",
     "data": "2026-12-04",
@@ -121,16 +131,6 @@
     "sha": "b50475a",
     "data": "2026-12-03",
     "assunto": "chore: plano Z em 300 etapas (feed mobile, pack do produto, estúdio da marca) v6 (#370)"
-   },
-   {
-    "sha": "ff687e2",
-    "data": "2026-12-02",
-    "assunto": "chore: integra a onda 3 — webhooks, a11y de rota, cron de orçamento, sitemap e origem única (#369)"
-   },
-   {
-    "sha": "6d05d8d",
-    "data": "2026-12-02",
-    "assunto": "feat: dispara os dois eventos de funil que estavam órfãos (PF-120) (#364)"
    }
   ],
   "arquivos_mudados_7d": 501,
@@ -148,12 +148,12 @@
     "mudancas": 43
    },
    {
-    "pasta": "site-supabase/supabase/migrations",
+    "pasta": "e2e/smoke.spec.ts",
     "mudancas": 28
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 27
+    "pasta": "site-supabase/supabase/migrations",
+    "mudancas": 28
    },
    {
     "pasta": "package.json",
@@ -164,11 +164,11 @@
     "mudancas": 25
    },
    {
-    "pasta": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 21
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 23
    },
    {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 21
    },
    {
@@ -176,11 +176,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 20
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
+    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
@@ -203,22 +203,22 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 41
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 40
+    "arquivo": "package-lock.json",
+    "mudancas": 39
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 39
    },
    {
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -270,11 +270,15 @@
     "mudancas": 23
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 22
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 23
+   },
+   {
+    "arquivo": ".env.example",
     "mudancas": 22
    },
    {
@@ -286,22 +290,18 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "src/lib/analytics.ts",
-    "mudancas": 21
-   },
-   {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 21
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 20
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 204
+    "commits": 206
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1058,
   "arquivos_codigo": 436,
-  "linhas_codigo": 78460,
+  "linhas_codigo": 78468,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 1971
+   "linhas": 1979
   },
   "e2e/support": {
    "arquivos": 2,

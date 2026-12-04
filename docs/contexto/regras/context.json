@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ad42398bd3e7a0149840e5a00fa915406ae73f1e",
+  "sha": "64ade880e5b27692098362851ea6bf5e6b964e5d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 13:53 UTC",
+  "generated_at": "2026-12-04 14:55 UTC",
   "files_total": 884,
   "code_files": 580,
-  "code_lines": 103732,
+  "code_lines": 103740,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "846041fbfec9c1b1",
+ "facts_hash": "e23c5da73bd674d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10003,7 +10003,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 4098,
+   "lines": 4106,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -17299,10 +17299,6 @@
    {
     "file": "e2e/smoke.spec.ts",
     "name": "rotas de conversão não estouram a largura em 360 px (E-161)"
-   },
-   {
-    "file": "e2e/smoke.spec.ts",
-    "name": "indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)"
    },
    {
     "file": "e2e/smoke.spec.ts",
@@ -38241,7 +38237,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 1971,
+   "lines": 1979,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -38263,7 +38259,6 @@
     "A navegação já abortou este fetch; cumprir a rota depois é apenas",
     "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' })),",
     "A regressão real do R08: editar outro campo não pode regravar o contato anterior.",
-    "Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome",
     "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' }));",
     "Mesmo botão, causa diferente: o estouro do limite de downloads precisa",
     "pedir espera, não convidar a repetir a tentativa que renova o limite."
@@ -38322,7 +38317,6 @@
     "convites de login levam o caminho de volta (N-004/N-005)",
     "painel de seleção só fecha com clique completo no fundo e o botão anuncia o diálogo (N-042/N-045)",
     "rotas de conversão não estouram a largura em 360 px (E-161)",
-    "indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)",
     "convite editorial de contato valida o essencial sem esconder labels",
     "contato oferece CTA de WhatsApp iniciado pelo visitante",
     "limpeza da seleção oferece uma recuperação reversível",
@@ -49867,10 +49861,34 @@
   }
  },
  "git": {
-  "sha": "ad42398bd3e7a0149840e5a00fa915406ae73f1e",
+  "sha": "64ade880e5b27692098362851ea6bf5e6b964e5d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "64ade88",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): indice marca a etapa E-091 (E-091) (#444)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "src/pages/CatalogPage.tsx",
+     "src/pages/CatalogsPage.tsx",
+     "src/pages/CommemorativeDatesPage.tsx",
+     "src/pages/CustomerAccountPage.tsx",
+     "src/pages/QuotePage.tsx"
+    ]
+   },
+   {
+    "sha": "3fc4a16",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): indice regerado apos o squash da PF-40 (#455)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
    {
     "sha": "ad42398",
     "date": "2026-12-04",
@@ -50278,26 +50296,20 @@
     "author": "adm01-debug",
     "subject": "feat: integração onda C — direitos do titular, anexos, contatos e proposta no banco (6 PRs, 7 migrations) (#346)",
     "files": []
-   },
-   {
-    "sha": "a0fa6ab",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/main' into claude/feat-integracao-onda-c-261202-1130",
-    "files": []
-   },
-   {
-    "sha": "29fb20d",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore: integração onda A — 13 PRs de docs, testes e infra (#344)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    21
+    23
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    4
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    4
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -50306,10 +50318,6 @@
    [
     ".env.example",
     4
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    3
    ],
    [
     "src/styles.css",
@@ -50324,12 +50332,16 @@
     3
    ],
    [
-    "src/pages/QuotePage.tsx",
+    "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    3
+    "src/pages/CommemorativeDatesPage.tsx",
+    2
+   ],
+   [
+    "src/pages/CustomerAccountPage.tsx",
+    2
    ],
    [
     "src/pages/PrivacyPage.tsx",
@@ -50365,14 +50377,6 @@
    ],
    [
     "tests/validate-env-example.node.mjs",
-    2
-   ],
-   [
-    "api/briefing-assets.ts",
-    2
-   ],
-   [
-    "tests/api/briefing-assets.test.ts",
     2
    ]
   ]
