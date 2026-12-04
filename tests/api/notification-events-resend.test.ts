@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
-import handler from '../../api/notification-events-resend.js';
+import handler, { MAX_WEBHOOK_BODY_BYTES } from '../../api/notification-events-resend.js';
 
 const SECRET = `whsec_${Buffer.from('resend-webhook-test-secret-0001').toString('base64')}`;
 const DELIVERY_ID = 'a2d52926-96ef-4d72-a5e6-da3d8daed7b4';
@@ -24,14 +24,17 @@ function configureEnv() {
   vi.stubEnv('RESEND_WEBHOOK_SECRET', SECRET);
 }
 
-function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: string; signature?: string; rawBody?: string } = {}): Request {
+function signedRequest(payload: unknown, overrides: { id?: string; timestamp?: string; signature?: string; rawBody?: string; contentLength?: string } = {}): Request {
   const rawBody = overrides.rawBody ?? JSON.stringify(payload);
   const id = overrides.id ?? 'msg_test_1';
   const timestamp = overrides.timestamp ?? String(NOW_SECONDS);
   const signature = overrides.signature ?? svixDigest(id, timestamp, rawBody, SECRET);
   return new Request('https://example.test/api/notification-events-resend', {
     method: 'POST',
-    headers: { 'svix-id': id, 'svix-timestamp': timestamp, 'svix-signature': signature, 'content-type': 'application/json' },
+    headers: {
+      'svix-id': id, 'svix-timestamp': timestamp, 'svix-signature': signature, 'content-type': 'application/json',
+      ...(overrides.contentLength ? { 'content-length': overrides.contentLength } : {}),
+    },
     body: rawBody,
   });
 }
@@ -156,6 +159,19 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     const rawBody = JSON.stringify({ padding: 'x'.repeat(256 * 1024) });
     const response = await handler.fetch(signedRequest({}, { rawBody, signature: 'inválida' }));
     expect(response.status).toBe(413);
+  });
+
+  it('E-050: content-length declarado acima do teto vira 413 sem materializar o corpo', async () => {
+    configureEnv();
+    // O corpo real é pequeno: só a declaração é enorme. A recusa tem de vir do
+    // header, antes de request.text() — é o que evita carregar 50 MB na memória.
+    const response = await handler.fetch(signedRequest({}, {
+      rawBody: '{"type":"email.delivered"}',
+      signature: 'inválida',
+      contentLength: String(MAX_WEBHOOK_BODY_BYTES + 1),
+    }));
+    expect(response.status).toBe(413);
+    expect(await response.json()).toEqual({ error: 'payload_too_large' });
   });
 
   it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty'])(
