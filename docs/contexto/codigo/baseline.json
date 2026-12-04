@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0bd1958627c2d99c37d05f58c8227bbfc32585e",
+  "commit": "40e7a6550d98de49b281b3a2d3940fe93594dff2",
   "branch": "main",
-  "data_commit": "2026-12-04T11:11:28Z",
+  "data_commit": "2026-12-04T11:40:43Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "40e7a65",
+    "data": "2026-12-04",
+    "assunto": "fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)"
+   },
    {
     "sha": "b0bd195",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "4c18108",
     "data": "2026-12-02",
     "assunto": "chore: integração de 5 correções (#349, #351, #352, #354, #355) (#356)"
-   },
-   {
-    "sha": "71efc2f",
-    "data": "2026-12-02",
-    "assunto": "fix: webhook recusa corpo grande antes de materializar os bytes (E-049, E-024) (#348)"
    }
   ],
   "arquivos_mudados_7d": 501,
@@ -156,16 +156,20 @@
     "mudancas": 27
    },
    {
-    "pasta": "analise-prs/funcionalidades.csv",
-    "mudancas": 25
+    "pasta": "e2e/smoke.spec.ts",
+    "mudancas": 26
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
+    "pasta": "analise-prs/funcionalidades.csv",
     "mudancas": 25
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 21
+   },
+   {
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 20
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -176,16 +180,12 @@
     "mudancas": 19
    },
    {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 19
-   },
-   {
     "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 19
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 202
+    "commits": 203
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1058,
   "arquivos_codigo": 436,
-  "linhas_codigo": 78443,
+  "linhas_codigo": 78456,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 1954
+   "linhas": 1967
   },
   "e2e/support": {
    "arquivos": 2,
