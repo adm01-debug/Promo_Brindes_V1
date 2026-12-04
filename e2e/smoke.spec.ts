@@ -2034,3 +2034,22 @@ test('cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)',
   await expect(page).toHaveURL(/cores=azul/);
   await expect(azul).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)', async ({ page }) => {
+  await page.goto('/');
+  const titulo = page.locator('#featured-title');
+  await expect(titulo).toBeVisible();
+  // Os pseudo-elementos ::before/::after trazem o mesmo texto para o efeito visual;
+  // sem `content: attr(data-text) / ""` o leitor de tela lia "Tendências da vez." três vezes.
+  expect(await page.getByRole('heading', { name: /Tendências da vez/ }).count()).toBe(1);
+  // A regra aplicada precisa declarar o texto alternativo vazio no pseudo-elemento.
+  const regra = await page.evaluate(() => {
+    const folhas = Array.from(document.styleSheets).flatMap((sheet) => {
+      try { return Array.from(sheet.cssRules); } catch { return []; }
+    });
+    const texto = folhas.map((rule) => rule.cssText).join('\n');
+    const bloco = texto.slice(texto.indexOf('.glitch-text::before'), texto.indexOf('.glitch-text--active::after'));
+    return { temTextoAlternativo: /content:\s*attr\(data-text\)\s*\/\s*(["'])\1/.test(bloco), trecho: bloco.slice(0, 200) };
+  });
+  expect(regra.temTextoAlternativo, regra.trecho).toBe(true);
+});

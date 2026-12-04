@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 16:39 UTC · HEAD em `680b29da` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 16:54 UTC · HEAD em `91e8edfe` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 147 | 43 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 148 | 42 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **185** | **205** |
+| **Total** | **390** | **186** | **204** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -117,6 +117,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:195` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:36` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:1998`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
+| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2038` |
 | `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:194` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1198`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1202` |
