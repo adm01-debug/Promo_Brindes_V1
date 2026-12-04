@@ -3845,6 +3845,8 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .kit-product-grid em svg { width: 15px; }
 .kit-builder-state { display: grid; min-height: 180px; place-content: center; gap: 8px; text-align: center; color: var(--muted); }
 .kit-builder-state a { color: var(--ink); font-weight: 850; text-decoration: underline; }
+.kit-builder-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+.kit-builder-more p { margin: 0; }
 .kit-builder-summary { position: sticky; top: 95px; grid-column: 2; grid-row: 1; align-self: start; display: grid; gap: 22px; padding: 28px; border: 2px solid var(--ink); border-radius: 20px; background: var(--acid); box-shadow: 8px 8px 0 var(--blue); }
 .kit-builder-summary > div:first-child { display: flex; align-items: flex-start; gap: 11px; }
 .kit-builder-summary > div:first-child svg { flex: 0 0 24px; }
