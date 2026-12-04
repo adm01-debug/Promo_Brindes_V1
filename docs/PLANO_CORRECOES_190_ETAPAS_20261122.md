@@ -479,7 +479,7 @@ Ação: recarregar apenas o orçamento em vez de reiniciar a chave de contexto, 
 Verificação: teste de componente envia o ajuste e espera a mensagem de sucesso visível após a recarga.
 Diff: ~45 linhas · 2 arquivos. Depende de: —.
 
-### E-067 · [P2] · mensagem-de-erro — Mensagem técnica da RPC chega crua ao cliente
+### E-067 ✅ · [P2] · mensagem-de-erro — Mensagem técnica da RPC chega crua ao cliente
 Onde: `src/lib/customerAccount.ts:90-92`, `src/pages/CustomerQuotePage.tsx:225`.
 Ação: mapear apenas os códigos conhecidos para frases em português e usar uma frase genérica para o resto. Hoje o cliente pode ver o identificador de erro do banco.
 Verificação: teste com erro desconhecido espera a frase genérica; com o limite de ajustes pendentes espera a frase específica.
