@@ -34,8 +34,11 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
             <button type="button" onClick={onClear}>Limpar comparação</button>
           </div>
         </div>
+        {/* E-099: o aviso do limite fica fora do corpo recolhido no celular, s? para ser anunciado
+            pelo leitor de tela; a mesma frase continua vis?vel dentro da compara??o aberta. */}
+        {notice && <p className="sr-only" role="status">{notice}</p>}
         <div id="compare-tray-body" className="compare-tray__body">
-          {notice && <p className="compare-tray__notice" role="status">{notice}</p>}
+          {notice && <p className="compare-tray__notice">{notice}</p>}
           <div className="compare-tray__items">
             {comparison.map((item) => (
               <article key={item.id} className="compare-tray__item">
