@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f4454f1cc4aea6406315cacfc2667a41b6eecea5",
+  "sha": "baf1b238db428f53d6ff2989ef7aff845aa90067",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 21:13 UTC",
+  "generated_at": "2026-12-04 22:40 UTC",
   "files_total": 887,
   "code_files": 583,
-  "code_lines": 104170,
+  "code_lines": 104185,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "e2aaccdad670a61c",
+ "facts_hash": "1f82f57147153225",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -9857,7 +9857,7 @@
   {
    "module": "api",
    "files": 38,
-   "lines": 5708,
+   "lines": 5712,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10794,7 +10794,7 @@
   {
    "module": "tests",
    "files": 84,
-   "lines": 16537,
+   "lines": 16548,
    "tables": [
     "constructor",
     "quote_requests",
@@ -28728,6 +28728,10 @@
    },
    {
     "file": "tests/api/site-page.test.ts",
+    "name": "página inexistente responde 404 com noindex e sem cache (E-046)"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
     "name": "data herdada de Object cai na agenda geral, igual a qualquer data desconhecida (E-013)"
    },
    {
@@ -37406,7 +37410,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 163,
+   "lines": 167,
    "exports": [
     "function handler",
     "default async"
@@ -49468,13 +49472,14 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 241,
+   "lines": 252,
    "is_test": true,
    "tests": [
     "HTML inicial das páginas estáticas",
     "entrega metadados específicos para catálogo e não indexa o detalhe privado",
     "serve o back-office comercial como rota privada e nao indexavel",
     "preserva 404 real para uma landing editorial desconhecida",
+    "página inexistente responde 404 com noindex e sem cache (E-046)",
     "data herdada de Object cai na agenda geral, igual a qualquer data desconhecida (E-013)",
     "serve para cada landing o mesmo título que o React grava depois da hidratação",
     "publica o montador de kits com rewrite e metadados indexáveis próprios",
@@ -50015,10 +50020,31 @@
   }
  },
  "git": {
-  "sha": "f4454f1cc4aea6406315cacfc2667a41b6eecea5",
+  "sha": "baf1b238db428f53d6ff2989ef7aff845aa90067",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "baf1b23",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)",
+    "files": [
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "shared/catalogMeta.ts",
+     "tests/api/site-page.test.ts"
+    ]
+   },
+   {
+    "sha": "1229c8c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore: regenera indice de execucao apos merge da 457 (#459)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
    {
     "sha": "f4454f1",
     "date": "2026-12-04",
@@ -50354,39 +50380,6 @@
     "files": [
      ".github/workflows/contexto.yml"
     ]
-   },
-   {
-    "sha": "76358de",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)",
-    "files": [
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/customerAccount.test.ts",
-     "src/lib/customerAccount.ts",
-     "src/pages/ContactBackofficePage.test.tsx",
-     "src/pages/ContactBackofficePage.tsx",
-     "tests/api/vercelContract.test.ts",
-     "tests/check-performance-budget.node.mjs",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "50c88a9",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/quoteBriefing.test.ts",
-     "src/lib/quoteBriefing.ts",
-     "src/pages/QuotePage.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
@@ -50403,19 +50396,11 @@
     4
    ],
    [
-    "src/styles.css",
-    4
-   ],
-   [
     "src/pages/PrivacyPage.test.tsx",
     3
    ],
    [
-    "src/lib/customerAccount.ts",
-    3
-   ],
-   [
-    "src/pages/QuotePage.tsx",
+    "src/styles.css",
     3
    ],
    [
@@ -50423,7 +50408,15 @@
     3
    ],
    [
+    "src/lib/customerAccount.ts",
+    2
+   ],
+   [
     "src/pages/QuotePage.context.test.tsx",
+    2
+   ],
+   [
+    "src/pages/QuotePage.tsx",
     2
    ],
    [
@@ -50431,16 +50424,16 @@
     2
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    2
+    "api/site-page.ts",
+    1
    ],
    [
-    "tests/check-performance-budget.node.mjs",
-    2
+    "shared/catalogMeta.ts",
+    1
    ],
    [
-    "src/App.tsx",
-    2
+    "tests/api/site-page.test.ts",
+    1
    ],
    [
     "api/_lib/apiError.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f4454f1cc4aea6406315cacfc2667a41b6eecea5` (2026-12-04T20:28:41Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `baf1b238db428f53d6ff2989ef7aff845aa90067` (2026-12-04T22:31:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1061 |
 | arquivos_codigo | 439 |
-| linhas_codigo | 78898 |
+| linhas_codigo | 78913 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -178,20 +178,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (76)
+- package.json (74)
 - e2e/smoke.spec.ts (71)
 - docs/DATABASE_DICTIONARY.md (41)
 - package-lock.json (40)
-- src/styles.css (39)
-- src/pages/QuotePage.tsx (37)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (36)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (38)
+- src/styles.css (38)
+- src/pages/QuotePage.tsx (36)
 - .github/workflows/quality.yml (30)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
 - scripts/check-performance-budget.mjs (29)
 - docs/DATABASE_SCHEMA.md (28)
-- vercel.json (27)
 - analise-prs/funcionalidades.csv (26)
 - src/types/site-database.types.ts (26)
+- vercel.json (26)
 - api/notifications.ts (25)
 
 ## Workflows
@@ -361,7 +361,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (239 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (241 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -417,6 +417,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `baf1b23` fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)
+- 2026-12-04 `1229c8c` chore: regenera indice de execucao apos merge da 457 (#459)
 - 2026-12-04 `f4454f1` fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)
 - 2026-12-04 `2908bc8` fix(comparacao): quarto produto explica o limite em vez de desabilitar (E-099) (#436)
 - 2026-12-04 `c07aabe` fix: reintegra o trabalho real das PRs 403-423 (branches reescritas sem conteudo) (#443)
@@ -430,8 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `a8cb503` feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)
 - 2026-12-04 `ddea96b` fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)
 - 2026-12-04 `2ad47ab` test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)
-- 2026-12-04 `64ade88` chore(docs): indice marca a etapa E-091 (E-091) (#444)
-- 2026-12-04 `3fc4a16` chore(docs): indice regerado apos o squash da PF-40 (#455)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

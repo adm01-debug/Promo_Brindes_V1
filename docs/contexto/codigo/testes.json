@@ -1571,7 +1571,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 241,
+   "linhas": 252,
    "testa": [
     "api/_lib/curatedPagePreviews.ts",
     "api/site-page.ts",
@@ -1581,7 +1581,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",

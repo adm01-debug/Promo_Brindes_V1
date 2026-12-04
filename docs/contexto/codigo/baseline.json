@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f4454f1cc4aea6406315cacfc2667a41b6eecea5",
+  "commit": "baf1b238db428f53d6ff2989ef7aff845aa90067",
   "branch": "main",
-  "data_commit": "2026-12-04T20:28:41Z",
+  "data_commit": "2026-12-04T22:31:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "baf1b23",
+    "data": "2026-12-04",
+    "assunto": "fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)"
+   },
+   {
+    "sha": "1229c8c",
+    "data": "2026-12-04",
+    "assunto": "chore: regenera indice de execucao apos merge da 457 (#459)"
+   },
    {
     "sha": "f4454f1",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "8b7fdf3",
     "data": "2026-12-04",
     "assunto": "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)"
-   },
-   {
-    "sha": "95389ef",
-    "data": "2026-12-04",
-    "assunto": "fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)"
-   },
-   {
-    "sha": "611e26c",
-    "data": "2026-12-03",
-    "assunto": "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)"
    }
   ],
-  "arquivos_mudados_7d": 505,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 76
+    "mudancas": 74
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -214,15 +214,15 @@
     "mudancas": 40
    },
    {
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 38
+   },
+   {
     "arquivo": "src/styles.css",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 37
-   },
-   {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
     "mudancas": 36
    },
    {
@@ -242,10 +242,6 @@
     "mudancas": 28
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 27
-   },
-   {
     "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 26
    },
@@ -254,39 +250,43 @@
     "mudancas": 26
    },
    {
+    "arquivo": "vercel.json",
+    "mudancas": 26
+   },
+   {
     "arquivo": "api/notifications.ts",
     "mudancas": 25
-   },
-   {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 23
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
     "mudancas": 23
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "api/_lib/siteDatabase.ts",
     "mudancas": 21
    },
    {
-    "arquivo": "tests/api/lead-requests.test.ts",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 21
    },
    {
@@ -294,14 +294,14 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/CustomerQuotePage.tsx",
+    "arquivo": "src/pages/SharedSelectionPage.tsx",
     "mudancas": 20
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 218
+    "commits": 220
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1061,
   "arquivos_codigo": 439,
-  "linhas_codigo": 78898,
+  "linhas_codigo": 78913,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "api/site-page.ts": {
    "arquivos": 1,
-   "linhas": 163
+   "linhas": 167
   },
   "api/sitemap.ts": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7463
+   "linhas": 7474
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
