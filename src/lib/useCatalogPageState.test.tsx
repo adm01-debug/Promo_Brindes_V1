@@ -134,4 +134,31 @@ describe('useCatalogPageState', () => {
 
     expect(mocks.cart.setCampaign).toHaveBeenLastCalledWith(undefined);
   });
+
+  it('explica o limite da comparação ao acionar o quarto produto (E-099)', () => {
+    const { result } = renderHook(() => useCatalogPageState(), {
+      wrapper: ({ children }) => <MemoryRouter initialEntries={['/catalogo']}>{children}</MemoryRouter>,
+    });
+
+    act(() => {
+      result.current.toggleComparison(product('a', 'A', false));
+      result.current.toggleComparison(product('b', 'B', false));
+      result.current.toggleComparison(product('c', 'C', false));
+    });
+    expect(result.current.comparison).toHaveLength(3);
+    expect(result.current.comparisonNotice).toBe('');
+
+    act(() => result.current.toggleComparison(product('d', 'D', false)));
+
+    expect(result.current.comparison).toHaveLength(3);
+    expect(result.current.comparisonNotice).toMatch(/até três produtos/);
+    // No celular o painel nasce recolhido; o aviso precisa ficar visível.
+    expect(result.current.comparisonExpanded).toBe(true);
+
+    act(() => result.current.toggleComparison(product('c', 'C', false)));
+    act(() => result.current.toggleComparison(product('d', 'D', false)));
+
+    expect(result.current.comparison.map((item) => item.id)).toEqual(['a', 'b', 'd']);
+    expect(result.current.comparisonNotice).toBe('');
+  });
 });
