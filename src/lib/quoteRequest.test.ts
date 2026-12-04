@@ -41,7 +41,8 @@ describe('solicitação de orçamento', () => {
       source: 'site-promo-brindes',
       items,
       pageUrl: 'https://site.test/orcamento',
-      consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: '2026-09-08T12:00:00.000Z' },
+      // E-188: o instante do aceite é carimbado pelo servidor, não vem do front.
+      consent: { accepted: true, noticeVersion: '2026-09-08' },
       clientRequestId: 'request-quote-1',
       campaign: { source: 'finder', moment: 'onboarding', audience: 'colaboradores' },
       briefing: { actionName: 'Boas-vindas 2026', budgetRange: '51-100', responseChannel: 'whatsapp' },

@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 00:55 UTC · HEAD em `d5abf8a8` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 01:40 UTC · HEAD em `6301720c` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 138 | 52 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 139 | 51 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **176** | **214** |
+| **Total** | **390** | **177** | **213** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -45,7 +45,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 |---|---|---|
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:80` |
-| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:380` |
+| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:389` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:290` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:124` |
@@ -180,6 +180,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-179` | Nenhum inventário dos segredos usados só pelo CI **[regra 8]** | `scripts/validate-env-example.mjs:14`<br>`tests/validate-env-example.node.mjs:142`<br>`tests/validate-env-example.node.mjs:156` |
 | `E-182` | Contrato do artefato de deploy só é verificado depois do merge **[regra 8]** | `tests/api/vercelContract.test.ts:82`<br>`tests/api/vercelContract.test.ts:86` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:677`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
+| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:324`<br>`api/_lib/contracts.ts:426`<br>`src/lib/contactRequest.test.ts:17` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | — | `e2e/smoke.spec.ts:1216`<br>`src/components/ProductCard.tsx:26`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-002` | — | `e2e/smoke.spec.ts:1216`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:2` |

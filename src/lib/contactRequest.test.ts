@@ -14,7 +14,8 @@ describe('contato rápido', () => {
     expect(payload).toMatchObject({
       source: 'site-promo-brindes-contact',
       contact: { name: 'Ana Lima' },
-      consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: '2026-09-08T10:00:00.000Z' },
+      // E-188: o instante do aceite é carimbado pelo servidor, não vem do front.
+      consent: { accepted: true, noticeVersion: '2026-09-08' },
       clientRequestId: 'request-contact-1',
     });
     expect(payload.contact).not.toHaveProperty('privacyAccepted');

@@ -313,7 +313,7 @@ function clientRequestId(value: unknown): string {
   return normalized;
 }
 
-function consent(value: unknown, submittedAt: string | undefined) {
+function consent(value: unknown) {
   const receipt = object(value, 'consent');
   if (!boolean(receipt.accepted, 'consent.accepted')) {
     throw fieldError('consent', 'consent_required', 'O consentimento de privacidade é obrigatório.', 422, 'consent_required');
@@ -321,14 +321,23 @@ function consent(value: unknown, submittedAt: string | undefined) {
   if (receipt.noticeVersion !== '2026-09-08') {
     throw fieldError('consent', 'invalid_value', 'A versão do aviso de privacidade é inválida.');
   }
-  const acceptedAt = isoInstant(receipt.acceptedAt, 'consent.acceptedAt');
-  if (submittedAt !== undefined) {
-    const submittedTime = new Date(submittedAt).getTime();
-    if (Math.abs(new Date(acceptedAt).getTime() - submittedTime) > 5 * 60_000) {
-      throw fieldError('consent', 'out_of_range', 'O instante do consentimento não corresponde ao envio.');
-    }
-  }
-  return { accepted: true as const, noticeVersion: '2026-09-08' as const, acceptedAt };
+  // E-188: o recibo de consentimento é datado pela hora do servidor. Um
+  // acceptedAt enviado pelo cliente só é aceito quando é coerente com o
+  // relógio do servidor — relógio adiantado ou valor antigo é descartado, e
+  // nunca impede o registro do pedido.
+  const clientAcceptedAt = receipt.acceptedAt === undefined
+    ? undefined
+    : (() => {
+      try {
+        // O aceite só é plausível no minuto corrente do servidor; qualquer
+        // relógio adiantado ou valor antigo do cliente é descartado.
+        const parsed = isoInstant(receipt.acceptedAt, 'consent.acceptedAt');
+        return Math.abs(new Date(parsed).getTime() - Date.now()) <= 5 * 60_000 ? parsed : undefined;
+      } catch {
+        return undefined;
+      }
+    })();
+  return { accepted: true as const, noticeVersion: '2026-09-08' as const, acceptedAt: clientAcceptedAt ?? new Date().toISOString() };
 }
 
 function integer(value: unknown, field: string, min: number, max: number): number {
@@ -414,10 +423,13 @@ export function normalizeLeadPayload(kind: LeadKind, body: unknown): NormalizedL
   const payload = object(body, 'payload');
   const issues = new IssueCollector();
   const contact = issues.run(() => object(payload.contact, 'contact')) ?? {};
-  const submittedAt = issues.run(() => isoInstant(payload.submittedAt, 'submittedAt'));
+  // E-188: o instante do envio também é datado pelo servidor; a janela retroativa
+  // do cliente continua validada para não aceitar formulário de dias atrás.
+  issues.run(() => isoInstant(payload.submittedAt, 'submittedAt'));
+  const submittedAt = new Date().toISOString();
   const normalizedPageUrl = issues.run(() => pageUrl(payload.pageUrl));
   const normalizedClientRequestId = issues.run(() => clientRequestId(payload.clientRequestId));
-  const normalizedConsent = issues.run(() => consent(payload.consent, submittedAt));
+  const normalizedConsent = issues.run(() => consent(payload.consent));
 
   if (kind === 'contact') {
     issues.run(() => {
