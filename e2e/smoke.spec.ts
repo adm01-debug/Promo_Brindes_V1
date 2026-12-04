@@ -1951,3 +1951,25 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
 });
+
+test('quarto produto na comparação explica o limite em vez de desabilitar o botão (E-099)', async ({ page }) => {
+  await page.unroute(/\/rest\/v1\/v_(?:site_)?products_public\?/);
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'content-range': '0-3/4' },
+    body: JSON.stringify([
+      product,
+      { ...product, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CO-43', slug: 'copo-43', name: 'Copo térmico' },
+      { ...product, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CA-44', slug: 'caderno-44', name: 'Caderno de campanha' },
+      { ...product, id: 'd74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'GA-45', slug: 'garrafa-45', name: 'Garrafa inox' },
+    ]),
+  }));
+  await page.goto('/catalogo');
+  for (const name of ['Mochila Executiva Sustentável', 'Copo térmico', 'Caderno de campanha']) {
+    await page.getByRole('button', { name: `Comparar ${name}` }).click();
+  }
+  const quarto = page.getByRole('button', { name: 'Comparar Garrafa inox' });
+  await expect(quarto).toBeEnabled();
+  await quarto.click();
+  await expect(page.getByText('A comparação comporta até três produtos. Remova um para incluir outro.')).toBeVisible();
+});

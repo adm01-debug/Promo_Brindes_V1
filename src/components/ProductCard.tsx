@@ -73,7 +73,6 @@ export function ProductCard({ product, categoryName, priority = false, compariso
                 type="button"
                 id={comparison.controlId}
                 ref={comparison.controlRef}
-                disabled={comparison.disabled && !comparison.selected}
                 onClick={() => comparison.onToggle(product)}
                 aria-pressed={comparison.selected}
                 aria-label={`${comparison.selected ? 'Remover' : 'Comparar'} ${product.name}`}
