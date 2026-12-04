@@ -48,7 +48,7 @@ describe('PrivacyPage', () => {
     expect(text).toMatch(/consentimento/i);
   });
 
-it('declara a transferência internacional de dados e a salvaguarda adotada (E-187)', () => {
+  it('declara a transferência internacional de dados e a salvaguarda adotada (E-187)', () => {
     renderPage();
     const section = screen.getByRole('heading', { name: /compartilhamento e transferência internacional/i }).closest('section');
     expect(section).not.toBeNull();
