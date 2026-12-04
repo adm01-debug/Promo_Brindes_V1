@@ -182,7 +182,7 @@ function CustomerDataSection() {
     setBusy(true);
     setError('');
     setNotice('');
-    void deleteMyData(deleteEmail)
+    void deleteMyData(deleteEmail, auth.user?.email ?? '')
       .then(() => {
         setDeleted(true);
         // A conta ja foi excluida no banco; encerrar a sessao local e navegar para
