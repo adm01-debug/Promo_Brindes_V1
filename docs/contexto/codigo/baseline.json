@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "611e26c8c36f655bc4b8c212dc01ea868b90fb17",
+  "commit": "95389efc39388ca0e220c3208e6dcbd36d130892",
   "branch": "main",
-  "data_commit": "2026-12-04T02:41:09Z",
+  "data_commit": "2026-12-04T03:29:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "95389ef",
+    "data": "2026-12-04",
+    "assunto": "fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)"
+   },
    {
     "sha": "611e26c",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "30d0e8b",
     "data": "2026-12-02",
     "assunto": "fix: integração onda B — front, SEO, performance e arquitetura (7 PRs) (#345)"
-   },
-   {
-    "sha": "c269d8f",
-    "data": "2026-12-02",
-    "assunto": "fix: runbook do pedido do titular acompanha a redefinição de erase_customer_data"
    }
   ],
   "arquivos_mudados_7d": 497,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 195
+    "commits": 196
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1055,
   "arquivos_codigo": 433,
-  "linhas_codigo": 78201,
+  "linhas_codigo": 78265,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -696,7 +696,7 @@
   },
   "src/lib": {
    "arquivos": 119,
-   "linhas": 12378
+   "linhas": 12417
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 40,
-   "linhas": 6994
+   "linhas": 7019
   },
   "src/test": {
    "arquivos": 1,

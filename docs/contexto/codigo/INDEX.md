@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `611e26c8c36f655bc4b8c212dc01ea868b90fb17` (2026-12-04T02:41:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95389efc39388ca0e220c3208e6dcbd36d130892` (2026-12-04T03:29:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1055 |
 | arquivos_codigo | 433 |
-| linhas_codigo | 78201 |
+| linhas_codigo | 78265 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -360,7 +360,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (223 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (224 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `95389ef` fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)
 - 2026-12-03 `611e26c` fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)
 - 2026-12-03 `3a8954e` fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)
 - 2026-12-04 `96ac92c` feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `5bf9f36` fix(db): apagamento do titular não cancela entrega de orçamento com envio incerto (MG5) (#353)
 - 2026-12-03 `6086e1c` fix: botões do back-office passam a usar as classes que existem (D30) (#371)
 - 2026-12-03 `b50475a` chore: plano Z em 300 etapas (feed mobile, pack do produto, estúdio da marca) v6 (#370)
-- 2026-12-02 `ff687e2` chore: integra a onda 3 — webhooks, a11y de rota, cron de orçamento, sitemap e origem única (#369)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

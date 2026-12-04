@@ -711,11 +711,11 @@
   {
    "arquivo": "src/lib/http.test.ts",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 184,
    "testa": [
     "src/lib/http.ts"
    ],
-   "casos": 15
+   "casos": 18
   },
   {
    "arquivo": "src/lib/ideaLandings.test.ts",
@@ -1140,7 +1140,7 @@
   {
    "arquivo": "src/pages/QuotePage.context.test.tsx",
    "tipo": "unit",
-   "linhas": 543,
+   "linhas": 568,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/campaignBrief.ts",
@@ -1149,7 +1149,7 @@
     "src/lib/quoteDraft.ts",
     "src/pages/QuotePage.tsx"
    ],
-   "casos": 32
+   "casos": 33
   },
   {
    "arquivo": "src/pages/QuotePage.test.ts",
