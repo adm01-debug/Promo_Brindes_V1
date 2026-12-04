@@ -301,7 +301,13 @@ export function useCatalogPageState() {
     setComparison((current) => {
       const exists = current.some((item) => item.id === product.id);
       if (exists) { const next = current.filter((item) => item.id !== product.id); trackFunnelEvent('comparison_changed', { item_count: next.length, action: 'removed' }); return next; }
-      if (current.length >= 3) return current;
+      if (current.length >= 3) {
+        // E-099: o botao fica acionavel mesmo no limite para explicar o motivo
+        // em regiao de status; antes so o aria-describedby (invisivel) contava.
+        setComparisonNotice('A comparação comporta até três produtos. Remova um para incluir outro.');
+        return current;
+      }
+      setComparisonNotice('');
       const next = [...current, product];
       trackFunnelEvent('comparison_changed', { item_count: next.length, action: 'added' });
       return next;
