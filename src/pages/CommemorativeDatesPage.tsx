@@ -302,7 +302,7 @@ export default function CommemorativeDatesPage() {
         jsonLd={jsonLd}
       />
 
-      <header className="dates-hero">
+      <div className="dates-hero" role="group" aria-label="Resumo do radar de datas">
         <div className="container dates-hero__grid">
           <div className="dates-hero__copy">
             <span className="section-kicker">Agenda de conexões · {currentYear}/{currentYear + 1}</span>
@@ -321,7 +321,7 @@ export default function CommemorativeDatesPage() {
           <div><span>PRÓXIMA NO RADAR</span><strong>{next.name}</strong><small>{formatDate(next.date, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {proximityLabel(next.date)}</small></div>
           <button type="button" onClick={() => openDetail(next)}>Abrir oportunidade <ArrowRight size={18} /></button>
         </div>
-      </header>
+      </div>
 
       <section className="dates-planner section" id="agenda" aria-labelledby="dates-planner-title">
         <div className="container">

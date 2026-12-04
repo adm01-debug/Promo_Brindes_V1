@@ -195,7 +195,7 @@ export default function CatalogsPage() {
       />
 
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogos" }]} /></div>
-      <header className="catalogs-hero" aria-labelledby="catalogs-title">
+      <div className="catalogs-hero" role="group" aria-label="Resumo dos catálogos">
         <div className="container catalogs-hero__grid">
           <div className="catalogs-hero__copy">
             <span className="section-kicker">Biblioteca Promo · inspiração aplicada</span>
@@ -214,7 +214,7 @@ export default function CatalogsPage() {
           <span><Copy size={17} aria-hidden="true" /> Links fáceis de compartilhar</span>
           <span><FileText size={17} aria-hidden="true" /> Formato sempre identificado</span>
         </div>
-      </header>
+      </div>
 
       <section className="catalog-library section" id="biblioteca" aria-labelledby="catalog-library-title">
         <div className="container">
