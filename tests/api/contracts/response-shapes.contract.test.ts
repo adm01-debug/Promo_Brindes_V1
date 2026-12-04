@@ -142,10 +142,21 @@ describe('shape golden das respostas dos POST públicos (E-032)', () => {
       expect(result.headers.get('Allow')).toBe('POST');
     });
 
-    it('lead v1: só error e message, sem fields', async () => {
+    it('lead v1: erro de campo é 422 validation_failed, igual à v2 (E-004)', async () => {
       const result = await call('quote-requests', mutate(quotePayload(), 'contact.email', 'ana@'), []);
+      expect(result.statusCode).toBe(422);
+      expect(result.body).toEqual({
+        error: 'validation_failed',
+        message: 'O campo e-mail deve ter entre 5 e 160 caracteres.',
+        fields: [{ field: 'contact.email', code: 'out_of_range', message: 'O campo e-mail deve ter entre 5 e 160 caracteres.' }],
+      });
+      expect(result.headers.get('Deprecation')).toBe('true');
+    });
+
+    it('lead v1: corpo fora do formato continua 400 invalid_request', async () => {
+      const result = await call('quote-requests', '{', []);
       expect(result.statusCode).toBe(400);
-      expect(result.body).toEqual({ error: 'invalid_request', message: 'O campo e-mail deve ter entre 5 e 160 caracteres.' });
+      expect(result.body).toEqual({ error: 'invalid_request', message: 'O corpo da solicitação não contém JSON válido.' });
     });
 
     it('lead v2: validation_failed com fields[] de três chaves', async () => {

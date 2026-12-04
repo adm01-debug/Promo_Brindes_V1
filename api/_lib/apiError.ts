@@ -4,9 +4,11 @@ import { contractVersionHeaders, type ContractVersion } from './contractVersion.
 /**
  * Envelope único de erro da API (bloco 1 do plano de 190 etapas, E-002/E-038/E-039).
  *
- * - v1 (padrão, sem cabeçalho): `{ error, message }` com o status de hoje — um erro por resposta.
- * - v2 (`X-Contract-Version: v2`): erro de campo vira 422 `validation_failed` com `fields[]`;
- *   erro de forma (JSON inválido, raiz errada) segue 400; demais erros mantêm status e código.
+ * - v1 e v2 respondem 422 `validation_failed` com `fields[]` para erro de campo (E-004).
+ * - Corpo ausente, JSON inválido, tipo raiz errado (`shape`) e `content-type` incompatível
+ *   seguem 400/415 nas duas versões.
+ * - O corpo de erro não muda entre versões: a diferença da v1 é anunciada só nos
+ *   cabeçalhos de descontinuação (E-044). Clientes v1 antigos ignoram `fields`.
  */
 export type FieldIssueCode =
   | 'required'
@@ -44,9 +46,12 @@ export class ApiError extends Error {
   }
 }
 
-/** Payload de erro da versão pedida: v1 congela `{ error, message }`. */
-export function toErrorPayload(error: ApiError, version: ContractVersion): { status: number; body: ApiErrorBody } {
-  if (version === 'v1' || error.shape || !error.fields.length) {
+/**
+ * E-004: 400 só para forma (JSON inválido, raiz errada) e `content-type`;
+ * erro de campo em qualquer versão é 422 `validation_failed` com `fields[]`.
+ */
+export function toErrorPayload(error: ApiError, _version: ContractVersion): { status: number; body: ApiErrorBody } {
+  if (error.shape || !error.fields.length) {
     return { status: error.status, body: { error: error.code, message: error.message } };
   }
   return { status: 422, body: { error: 'validation_failed', message: error.message, fields: error.fields } };

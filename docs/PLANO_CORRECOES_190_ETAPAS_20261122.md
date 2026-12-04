@@ -98,6 +98,7 @@ Onde: `api/_lib/contracts.ts:85-94, 282, 383`.
 Ação: 400 apenas para corpo ausente, JSON inválido, tipo raiz errado e `content-type` incompatível. 422 com `code: 'validation_failed'` para todo erro de campo. Atualizar as expectativas de status nos testes que hoje cobram 400 para campo inválido, uma a uma, com o motivo no diff.
 Verificação: a matriz de E-014 exige 422 para campo inválido e 400 para JSON inválido em todos os endpoints POST.
 Diff: ~60 linhas · 3 arquivos. Depende de: E-003.
+Feita em: `toErrorPayload` responde 422 `validation_failed` para erro de campo nas duas versões (E-004).
 
 ### E-005 · [P2] · contratos — Acumular todos os erros de campo em uma resposta
 Onde: `api/_lib/contracts.ts` (normalizadores) e `api/_lib/apiError.ts`.

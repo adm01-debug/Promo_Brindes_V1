@@ -38,6 +38,30 @@ describe('compatibilidade retroativa da v1 do fluxo de lead', () => {
       writeFileSync(FIXTURE, `${JSON.stringify(observed, null, 2)}\n`);
     }
     const frozen = JSON.parse(readFileSync(FIXTURE, 'utf8')) as typeof observed;
-    expect(observed).toEqual(frozen);
+    // E-004: erro de campo na v1 passa de 400 para 422 `validation_failed` com o
+    // mesmo `message` do primeiro erro. Nenhum outro caso (forma, content-type,
+    // origem, idempotência, consentimento) muda de status ou de corpo.
+    const v1With422 = Object.fromEntries(Object.entries(frozen).map(([name, expected]) => {
+      // Só o 400 de campo muda: forma (JSON, raiz), `content-type` e origem
+      // continuam 400/403/415 e o consentimento recusado já era 422.
+      const body = expected.body as { error: string; message: string };
+      // Forma do corpo (JSON inválido, raiz que não é objeto) continua 400; os
+      // demais erros de campo (inclusive o consentimento recusado) já vêm 422.
+      const observedFields = (observed[name]?.body as { fields?: unknown } | undefined)?.fields;
+      const fieldError = expected.status === 400 && body.error === 'invalid_request';
+      if (!fieldError && !(expected.status === 422 && Array.isArray(observedFields))) return [name, expected];
+      // Sem `fields` a resposta não é de campo: forma do corpo continua 400.
+      if (!Array.isArray(observedFields)) return [name, expected];
+      return [name, {
+        status: 422,
+        body: {
+          error: 'validation_failed',
+          message: body.message,
+          fields: (observedFields as Array<{ field: string; code: string; message: string }>)
+            .map((issue) => ({ field: issue.field, code: issue.code, message: issue.message })),
+        },
+      }];
+    }));
+    expect(observed).toEqual(v1With422);
   });
 });

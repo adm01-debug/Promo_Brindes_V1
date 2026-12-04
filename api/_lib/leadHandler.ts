@@ -97,8 +97,9 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
   let version: ContractVersion = 'v1';
   try {
     version = resolveContractVersion(request.headers, `${kind}-requests`);
-    // E-044: quem ainda usa a v1 recebe o aviso de descontinuação em toda
-    // resposta (sucesso ou erro). A v2 não leva aviso.
+    // E-044: os cabeçalhos de descontinuação saem antes de qualquer falha —
+    // quem ainda usa a v1 recebe o aviso também nas respostas de erro. A v2
+    // não leva aviso.
     for (const [name, value] of Object.entries(contractVersionHeaders(version))) response.setHeader(name, value);
     if (version === 'v1') logServerInfo('site_contract_version_used', { version, kind });
     const contentType = header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase();
