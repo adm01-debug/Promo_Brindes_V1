@@ -2130,3 +2130,5 @@ test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ 
   expect(parseFloat(contorno.width)).toBeGreaterThanOrEqual(2);
   expect(contorno.color).not.toBe('rgba(0, 0, 0, 0)');
 });
+
+
