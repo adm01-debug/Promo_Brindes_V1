@@ -2172,11 +2172,14 @@
    "camada": "lib",
    "exports": [
     "ADJUSTMENT_PENDING_LIMIT_MESSAGE",
+    "CUSTOMER_AREA_GENERIC_MESSAGE",
     "CustomerAccessReport",
+    "CustomerAreaError",
     "CustomerDataExport",
     "CustomerProfileCorrection",
     "claimMyQuoteRequests",
     "correctMyData",
+    "customerAreaErrorMessage",
     "customerNextStep",
     "customerStatusLabel",
     "customerStatusOptions",
@@ -2193,7 +2196,7 @@
     "sanitizeCustomerNextPath"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 290,
    "tabelas": [],
    "rpcs": [
     "claim_my_quote_requests",

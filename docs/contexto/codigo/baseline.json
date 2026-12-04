@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5ba780e7d4b6bf9f59d252e029f4cb40b8ee6e0",
+  "commit": "60cf7bd5259334eac39b575f334d58055bbc162b",
   "branch": "main",
-  "data_commit": "2026-12-04T17:43:07Z",
+  "data_commit": "2026-12-04T18:01:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "60cf7bd",
+    "data": "2026-12-04",
+    "assunto": "fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)"
+   },
    {
     "sha": "c5ba780",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "76358de",
     "data": "2026-12-03",
     "assunto": "feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)"
-   },
-   {
-    "sha": "50c88a9",
-    "data": "2026-12-03",
-    "assunto": "feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)"
    }
   ],
-  "arquivos_mudados_7d": 502,
+  "arquivos_mudados_7d": 503,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -215,15 +215,15 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -231,18 +231,22 @@
    },
    {
     "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 28
+    "mudancas": 29
+   },
+   {
+    "arquivo": "vercel.json",
+    "mudancas": 29
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 28
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 28
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 27
    },
    {
@@ -250,7 +254,11 @@
     "mudancas": 26
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "mudancas": 26
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 26
    },
    {
@@ -258,15 +266,11 @@
     "mudancas": 26
    },
    {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "mudancas": 25
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 25
-   },
-   {
     "arquivo": "api/notifications.ts",
+    "mudancas": 25
+   },
+   {
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 24
    },
    {
@@ -274,34 +278,30 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 23
-   },
-   {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "tests/api/lead-requests.test.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "api/_lib/siteDatabase.ts",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
-    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 20
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 214
+    "commits": 215
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1059,
   "arquivos_codigo": 437,
-  "linhas_codigo": 78683,
+  "linhas_codigo": 78745,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -696,7 +696,7 @@
   },
   "src/lib": {
    "arquivos": 122,
-   "linhas": 12542
+   "linhas": 12580
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 41,
-   "linhas": 7153
+   "linhas": 7177
   },
   "src/test": {
    "arquivos": 1,

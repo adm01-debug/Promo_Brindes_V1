@@ -660,7 +660,7 @@
   {
    "arquivo": "src/lib/customerAccount.rpc.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 68,
    "testa": [
     "src/lib/customerAccount.ts"
    ],
@@ -1088,12 +1088,12 @@
   {
    "arquivo": "src/pages/CustomerQuotePage.adjustment.test.tsx",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 79,
    "testa": [
     "src/lib/customerAccount.ts",
     "src/pages/CustomerQuotePage.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/HomePage.loadFailure.test.tsx",

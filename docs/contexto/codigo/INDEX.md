@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5ba780e7d4b6bf9f59d252e029f4cb40b8ee6e0` (2026-12-04T17:43:07Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `60cf7bd5259334eac39b575f334d58055bbc162b` (2026-12-04T18:01:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1059 |
 | arquivos_codigo | 437 |
-| linhas_codigo | 78683 |
+| linhas_codigo | 78745 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -182,17 +182,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - e2e/smoke.spec.ts (72)
 - docs/DATABASE_DICTIONARY.md (41)
 - src/styles.css (41)
-- package-lock.json (38)
-- src/pages/QuotePage.tsx (38)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (31)
+- package-lock.json (39)
+- src/pages/QuotePage.tsx (39)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (32)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
-- .github/workflows/quality.yml (28)
+- .github/workflows/quality.yml (29)
+- vercel.json (29)
 - docs/DATABASE_SCHEMA.md (28)
-- vercel.json (28)
-- scripts/check-performance-budget.mjs (27)
+- scripts/check-performance-budget.mjs (28)
+- src/components/Layout.tsx (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (26)
-- src/types/site-database.types.ts (26)
+- site-supabase/supabase/tests/database/lead_storage.test.sql (26)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -360,7 +360,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (235 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (236 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `60cf7bd` fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)
 - 2026-12-04 `c5ba780` fix(legibilidade): topo do briefing volta ao fundo claro e passos ganham contraste (E-093, E-094) (#453)
 - 2026-12-04 `c4c6f6b` feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)
 - 2026-12-04 `3a4fd98` test(home): trava a leitura unica do titulo com glitch (E-090) (#450)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `40e7a65` fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)
 - 2026-12-04 `b0bd195` fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)
 - 2026-12-04 `3375fe9` chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)
-- 2026-12-04 `2f3d86e` chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

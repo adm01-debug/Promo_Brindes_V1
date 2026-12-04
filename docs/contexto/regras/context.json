@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c5ba780e7d4b6bf9f59d252e029f4cb40b8ee6e0",
+  "sha": "60cf7bd5259334eac39b575f334d58055bbc162b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 17:43 UTC",
+  "generated_at": "2026-12-04 18:01 UTC",
   "files_total": 885,
   "code_files": 581,
-  "code_lines": 103955,
+  "code_lines": 104017,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "facc05ca8bd5e36c",
+ "facts_hash": "8be816033050f7c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10516,7 +10516,7 @@
   {
    "module": "src/lib",
    "files": 122,
-   "lines": 12542,
+   "lines": 12580,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10668,7 +10668,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7153,
+   "lines": 7177,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -13175,14 +13175,6 @@
    {
     "file": "src/lib/customerAccount.ts",
     "msg": "adjustment_message_required"
-   },
-   {
-    "file": "src/lib/customerAccount.ts",
-    "msg": "customer_area_not_configured"
-   },
-   {
-    "file": "src/lib/customerAccount.ts",
-    "msg": "customer_area_unavailable"
    },
    {
     "file": "src/lib/customerAccount.ts",
@@ -23816,11 +23808,11 @@
    },
    {
     "file": "src/lib/customerAccount.rpc.test.ts",
-    "name": "mantém o erro original quando a recusa é outra"
+    "name": "não transforma uma resposta de claim inesperada em sucesso"
    },
    {
     "file": "src/lib/customerAccount.rpc.test.ts",
-    "name": "não transforma uma resposta de claim inesperada em sucesso"
+    "name": "E-067: recusa desconhecida vira frase gen?rica e o texto do banco n?o chega ? tela"
    },
    {
     "file": "src/lib/customerAccount.test.ts",
@@ -25049,6 +25041,14 @@
    {
     "file": "src/pages/CustomerQuotePage.adjustment.test.tsx",
     "name": "a confirmação de envio continua na tela depois de atualizar o orçamento (E-066)"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.adjustment.test.tsx",
+    "name": "E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.adjustment.test.tsx",
+    "name": "E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe"
    },
    {
     "file": "src/pages/HomePage.loadFailure.test.tsx",
@@ -45457,7 +45457,7 @@
   },
   "src/lib/customerAccount.rpc.test.ts": {
    "path": "src/lib/customerAccount.rpc.test.ts",
-   "lines": 66,
+   "lines": 68,
    "is_test": true,
    "tests": [
     "RPCs da Área do Cliente",
@@ -45465,8 +45465,8 @@
     "não mascara JSON malformado como um histórico vazio",
     "rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas",
     "traduz o limite de 3 ajustes pendentes em mensagem acionável",
-    "mantém o erro original quando a recusa é outra",
-    "não transforma uma resposta de claim inesperada em sucesso"
+    "não transforma uma resposta de claim inesperada em sucesso",
+    "E-067: recusa desconhecida vira frase gen?rica e o texto do banco n?o chega ? tela"
    ]
   },
   "src/lib/customerAccount.test.ts": {
@@ -45486,7 +45486,7 @@
   },
   "src/lib/customerAccount.ts": {
    "path": "src/lib/customerAccount.ts",
-   "lines": 254,
+   "lines": 290,
    "exports": [
     "interface CustomerAccessReport",
     "interface CustomerDataExport",
@@ -45497,6 +45497,9 @@
     "function customerNextStep",
     "function customerStatusTone",
     "const ADJUSTMENT_PENDING_LIMIT_MESSAGE",
+    "class CustomerAreaError",
+    "const CUSTOMER_AREA_GENERIC_MESSAGE",
+    "function customerAreaErrorMessage",
     "function claimMyQuoteRequests",
     "function fetchMyQuoteRequests",
     "function fetchMyQuoteRequest",
@@ -45521,8 +45524,6 @@
    ],
    "errors": [
     "adjustment_message_required",
-    "customer_area_not_configured",
-    "customer_area_unavailable",
     "invalid_email_confirmation",
     "invalid_profile_fields",
     "quote_not_found"
@@ -47261,7 +47262,7 @@
   },
   "src/pages/CustomerQuotePage.adjustment.test.tsx": {
    "path": "src/pages/CustomerQuotePage.adjustment.test.tsx",
-   "lines": 55,
+   "lines": 79,
    "is_test": true,
    "routes": [
     {
@@ -47274,7 +47275,9 @@
    "tests": [
     "pedido de ajuste na Área do Cliente",
     "mensagem curta mostra o motivo, não um erro de conexão (E-068)",
-    "a confirmação de envio continua na tela depois de atualizar o orçamento (E-066)"
+    "a confirmação de envio continua na tela depois de atualizar o orçamento (E-066)",
+    "E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco",
+    "E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe"
    ]
   },
   "src/pages/CustomerQuotePage.tsx": {
@@ -49938,10 +49941,23 @@
   }
  },
  "git": {
-  "sha": "c5ba780e7d4b6bf9f59d252e029f4cb40b8ee6e0",
+  "sha": "60cf7bd5259334eac39b575f334d58055bbc162b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "60cf7bd",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/customerAccount.rpc.test.ts",
+     "src/lib/customerAccount.ts",
+     "src/pages/CustomerQuotePage.adjustment.test.tsx",
+     "src/pages/CustomerQuotePage.tsx"
+    ]
+   },
    {
     "sha": "c5ba780",
     "date": "2026-12-04",
@@ -50286,25 +50302,6 @@
      "site-supabase/supabase/migrations/20261202150000_revoke_legacy_briefing_asset_retention.sql",
      "site-supabase/supabase/tests/database/briefing_assets.test.sql"
     ]
-   },
-   {
-    "sha": "7e36722",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: remove GPS, autor e dados de câmera dos anexos no servidor (D11/PF-35) (#361)",
-    "files": [
-     "api/_lib/imageMetadata.ts",
-     "api/briefing-assets.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql",
-     "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",
-     "src/types/site-database.types.ts",
-     "tests/api/briefing-assets.test.ts",
-     "tests/api/contracts/validation-matrix.contract.test.ts",
-     "tests/api/image-metadata.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -50315,6 +50312,10 @@
    [
     "e2e/smoke.spec.ts",
     10
+   ],
+   [
+    "src/lib/customerAccount.ts",
+    3
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -50353,10 +50354,6 @@
     2
    ],
    [
-    "src/lib/customerAccount.ts",
-    2
-   ],
-   [
     "scripts/check-performance-budget.mjs",
     2
    ],
@@ -50365,16 +50362,20 @@
     2
    ],
    [
-    "tests/api/contracts/validation-matrix.contract.test.ts",
-    2
-   ],
-   [
     "src/App.tsx",
     2
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    2
+    "src/lib/customerAccount.rpc.test.ts",
+    1
+   ],
+   [
+    "src/pages/CustomerQuotePage.adjustment.test.tsx",
+    1
+   ],
+   [
+    "src/pages/CustomerQuotePage.tsx",
+    1
    ],
    [
     "src/pages/KitBuilderPage.e089.test.tsx",
@@ -50382,10 +50383,6 @@
    ],
    [
     "src/pages/KitBuilderPage.tsx",
-    1
-   ],
-   [
-    "src/components/ConversationForm.test.tsx",
     1
    ]
   ]
