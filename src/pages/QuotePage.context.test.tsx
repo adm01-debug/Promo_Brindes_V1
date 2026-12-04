@@ -407,6 +407,31 @@ describe('conta como beneficio opcional no formulario (PF-28)', () => {
   });
 });
 
+// E-184: o nome técnico do campo (`items[0].quantity`) não pode aparecer na
+// tela; o visitante lê o convite a revisar os campos marcados.
+describe('mensagem técnica do servidor (E-184)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(Object.assign(new Error('Confira os campos destacados e tente novamente.'), { fields: [] }));
+  });
+  afterEach(() => cleanup());
+
+  it('mostra o texto genérico em vez da frase com o nome interno do campo', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    await screen.findByText('Confira os campos destacados e tente novamente.');
+    expect(screen.queryByText(/items\[0\]\.quantity/)).toBeNull();
+  });
+});
+
 describe('campo recusado pelo servidor (E-034)', () => {
   beforeEach(async () => {
     mocks.resetCampaign();
