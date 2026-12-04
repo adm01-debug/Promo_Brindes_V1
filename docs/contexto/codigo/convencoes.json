@@ -15,12 +15,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (62)",
+   "src/lib (63)",
    "api/_lib (22)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (97)",
+   "co-localizado (*.test) (98)",
    "tests/ (81)",
    "e2e/ (20)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)",
    "fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)",
    "feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)",
    "feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)",
-   "feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)",
-   "fix(env): guard do .env.example cobre vite.config.ts (CRIT-2-1/2-2) (#375)"
+   "feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

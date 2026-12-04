@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32a25290f8cde1dba0bb210533f581eb93ddf9cd",
+  "commit": "96ac92c35139be53636263f3e54812c893ea4541",
   "branch": "main",
-  "data_commit": "2026-12-03T23:26:31Z",
+  "data_commit": "2026-12-04T00:21:01Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "96ac92c",
+    "data": "2026-12-04",
+    "assunto": "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)"
+   },
    {
     "sha": "32a2529",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "ba81c50",
     "data": "2026-12-02",
     "assunto": "Merge remote-tracking branch 'origin/claude/feat-contatos-backoffice-261201-1205' into claude/feat-integracao-onda-c-261"
-   },
-   {
-    "sha": "51f891f",
-    "data": "2026-12-02",
-    "assunto": "Merge remote-tracking branch 'origin/claude/feat-anexos-no-portal-261201-1204' into claude/feat-integracao-onda-c-261202"
    }
   ],
-  "arquivos_mudados_7d": 493,
+  "arquivos_mudados_7d": 495,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -222,15 +222,15 @@
     "mudancas": 40
    },
    {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 31
+   },
+   {
     "arquivo": "vercel.json",
     "mudancas": 31
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 30
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
     "mudancas": 30
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 192
+    "commits": 193
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1051,
-  "arquivos_codigo": 429,
-  "linhas_codigo": 78029,
+  "arquivos_total": 1053,
+  "arquivos_codigo": 431,
+  "linhas_codigo": 78074,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 252,
+  "testes": 253,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -688,15 +688,15 @@
   },
   "src/components": {
    "arquivos": 44,
-   "linhas": 4631
+   "linhas": 4632
   },
   "src/context": {
    "arquivos": 9,
    "linhas": 989
   },
   "src/lib": {
-   "arquivos": 117,
-   "linhas": 12331
+   "arquivos": 119,
+   "linhas": 12374
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 40,
-   "linhas": 6993
+   "linhas": 6994
   },
   "src/test": {
    "arquivos": 1,

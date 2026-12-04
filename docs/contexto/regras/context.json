@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "32a25290f8cde1dba0bb210533f581eb93ddf9cd",
+  "sha": "96ac92c35139be53636263f3e54812c893ea4541",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-03 23:27 UTC",
-  "files_total": 877,
-  "code_files": 573,
-  "code_lines": 103301,
+  "generated_at": "2026-12-04 00:22 UTC",
+  "files_total": 879,
+  "code_files": 575,
+  "code_lines": 103346,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c3cdff3dbb0cffdf",
+ "facts_hash": "2ddecaddfd6d2628",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -323,7 +323,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 242,
+   ".ts": 244,
    ".sql": 143,
    ".tsx": 102,
    ".mjs": 77,
@@ -9208,7 +9208,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "/datas-comemorativas",
@@ -10372,7 +10372,7 @@
   {
    "module": "src/components",
    "files": 44,
-   "lines": 4631,
+   "lines": 4632,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10506,8 +10506,8 @@
   },
   {
    "module": "src/lib",
-   "files": 117,
-   "lines": 12331,
+   "files": 119,
+   "lines": 12374,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10527,6 +10527,7 @@
     "commercialBackofficeContract.ts: SITE_QUOTE_STATUSES, SiteQuoteStatus, SITE_QUOTE_STATUS_LABELS, SiteQuoteListItem, SiteQuoteListPage, SiteQuoteItem",
     "connection.ts: OFFLINE_NOTICE, readConnectionStatus",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
+    "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
     "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft",
     "contactRequest.ts: buildContactPayload, buildContactEmailHref, ContactSubmitResult, submitContactRequest",
     "customerAccount.ts: CustomerAccessReport, CustomerDataExport, CustomerProfileCorrection, isProposalExpired, customerStatusOptions, customerStatusLabel",
@@ -10548,16 +10549,15 @@
     "quantityAdjustment.ts: minimumQuantityNotice",
     "quoteBriefing.ts: EMPTY_QUOTE_BRIEFING, quoteBriefingLabels, QuoteBriefingValidationError, MINIMUM_PRODUCTION_BUSINESS_DAYS, businessDay, addBusinessDays",
     "quoteCalendar.ts: localDateInputValue",
-    "quoteConfirmation.ts: ConfirmationDeliveryStatus, quoteConfirmationTitle, confirmationDeliveryLabel, quoteAnalysisPromise",
-    "quoteDraft.ts: QUOTE_DRAFT_RETENTION_LABEL, EMPTY_QUOTE_CONTACT, QuoteDraft, loadQuoteDraft, saveQuoteDraft, clearQuoteDraft"
+    "quoteConfirmation.ts: ConfirmationDeliveryStatus, quoteConfirmationTitle, confirmationDeliveryLabel, quoteAnalysisPromise"
    ],
    "docs": [
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
     "catalogReturn.ts: N-001/N-002/N-006 do plano de navegação: a ficha de produto sabe de onde a pessoa veio (busca, filtros e página) para devolvê-la à mesma lista. - O link para o produto leva `state.from` com o caminho de origem. - A última lista vista fica em sessionStorage para quem chega à ficha sem estado (recarre …",
     "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …",
     "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir.",
-    "overlayDismiss.ts: N-042: o fundo de uma sobreposição só fecha num clique completo nele, ou seja, pressionar e soltar no próprio fundo. Antes, fechava no `mousedown`, e quem selecionava texto num campo do painel e soltava o mouse fora perdia o painel.",
-    "quantityAdjustment.ts: E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio."
+    "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\".",
+    "overlayDismiss.ts: N-042: o fundo de uma sobreposição só fecha num clique completo nele, ou seja, pressionar e soltar no próprio fundo. Antes, fechava no `mousedown`, e quem selecionava texto num campo do painel e soltava o mouse fora perdia o painel."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -10608,6 +10608,8 @@
     "src/lib/connection.ts",
     "src/lib/contactBackofficeContract.test.ts",
     "src/lib/contactBackofficeContract.ts",
+    "src/lib/contactChannels.test.ts",
+    "src/lib/contactChannels.ts",
     "src/lib/contactDraft.test.ts",
     "src/lib/contactDraft.ts",
     "src/lib/contactRequest.test.ts",
@@ -10651,15 +10653,13 @@
     "src/lib/quoteConfirmation.test.ts",
     "src/lib/quoteConfirmation.ts",
     "src/lib/quoteDraft.test.ts",
-    "src/lib/quoteDraft.ts",
-    "src/lib/quoteItems.test.ts",
-    "src/lib/quoteItems.ts"
+    "src/lib/quoteDraft.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 40,
-   "lines": 6993,
+   "lines": 6994,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -15456,6 +15456,21 @@
     "file": "src/lib/clientObservability.ts",
     "name": "MAX_REASON_LENGTH",
     "value": "120"
+   },
+   {
+    "file": "src/lib/contactChannels.ts",
+    "name": "COMMERCIAL_PHONE_E164",
+    "value": "'+551146375517'"
+   },
+   {
+    "file": "src/lib/contactChannels.ts",
+    "name": "COMMERCIAL_PHONE_DISPLAY",
+    "value": "'(11) 4637-5517'"
+   },
+   {
+    "file": "src/lib/contactChannels.ts",
+    "name": "COMMERCIAL_OPENING_HOURS",
+    "value": "'Mo-Fr 09:00-18:00'"
    },
    {
     "file": "src/lib/contactDraft.ts",
@@ -23633,6 +23648,18 @@
    {
     "file": "src/lib/contactBackofficeContract.test.ts",
     "name": "traduz os erros do contato e reaproveita os do operador"
+   },
+   {
+    "file": "src/lib/contactChannels.test.ts",
+    "name": "canais de contato comercial (CRIT-1-4)"
+   },
+   {
+    "file": "src/lib/contactChannels.test.ts",
+    "name": "mantém o telefone fixo igual ao WhatsApp padrão já publicado"
+   },
+   {
+    "file": "src/lib/contactChannels.test.ts",
+    "name": "declara o horário de atendimento no texto e no schema.org"
    },
    {
     "file": "src/lib/contactDraft.test.ts",
@@ -43412,7 +43439,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 304,
+   "lines": 305,
    "exports": [
     "function Layout"
    ],
@@ -45098,6 +45125,43 @@
      "values": "'email', 'telefone', 'whatsapp'"
     }
    ]
+  },
+  "src/lib/contactChannels.test.ts": {
+   "path": "src/lib/contactChannels.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "canais de contato comercial (CRIT-1-4)",
+    "mantém o telefone fixo igual ao WhatsApp padrão já publicado",
+    "declara o horário de atendimento no texto e no schema.org"
+   ]
+  },
+  "src/lib/contactChannels.ts": {
+   "path": "src/lib/contactChannels.ts",
+   "lines": 24,
+   "exports": [
+    "const COMMERCIAL_PHONE_E164",
+    "const COMMERCIAL_PHONE_DISPLAY",
+    "const COMMERCIAL_HOURS",
+    "function commercialPhoneHref",
+    "const URGENT_BRIEFING_LABEL",
+    "const COMMERCIAL_OPENING_HOURS"
+   ],
+   "params": [
+    {
+     "name": "COMMERCIAL_PHONE_E164",
+     "value": "'+551146375517'"
+    },
+    {
+     "name": "COMMERCIAL_PHONE_DISPLAY",
+     "value": "'(11) 4637-5517'"
+    },
+    {
+     "name": "COMMERCIAL_OPENING_HOURS",
+     "value": "'Mo-Fr 09:00-18:00'"
+    }
+   ],
+   "doc": "Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\"."
   },
   "src/lib/contactDraft.test.ts": {
    "path": "src/lib/contactDraft.test.ts",
@@ -46893,7 +46957,7 @@
   },
   "src/pages/ContactPage.tsx": {
    "path": "src/pages/ContactPage.tsx",
-   "lines": 35,
+   "lines": 36,
    "exports": [
     "function ContactPage"
    ]
@@ -49601,10 +49665,26 @@
   }
  },
  "git": {
-  "sha": "32a25290f8cde1dba0bb210533f581eb93ddf9cd",
+  "sha": "96ac92c35139be53636263f3e54812c893ea4541",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "96ac92c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "src/components/Layout.tsx",
+     "src/lib/contactChannels.test.ts",
+     "src/lib/contactChannels.ts",
+     "src/pages/ContactPage.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "32a2529",
     "date": "2026-12-03",
@@ -49962,19 +50042,12 @@
      "src/lib/catalog.requests.test.ts",
      "tests/scripts/operational-docs.test.ts"
     ]
-   },
-   {
-    "sha": "23970cf",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/chore-arquitetura-bloco8-261201-0443' into claude/fix-integracao-onda-b-261202-1125",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    9
+    10
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -49987,6 +50060,10 @@
    [
     "docs/DATABASE_DICTIONARY.md",
     3
+   ],
+   [
+    "src/styles.css",
+    2
    ],
    [
     "src/App.tsx",
@@ -50045,11 +50122,7 @@
     2
    ],
    [
-    ".github/workflows/contexto.yml",
-    1
-   ],
-   [
-    "api/site-page.ts",
+    "e2e/smoke.spec.ts",
     1
    ]
   ]

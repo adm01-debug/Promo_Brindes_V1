@@ -231,7 +231,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 305,
    "dominio": "components",
    "hooks_locais": [
     "useCategories",
@@ -531,7 +531,7 @@
     "ContactPage"
    ],
    "export_default": "ContactPage",
-   "linhas": 35,
+   "linhas": 36,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

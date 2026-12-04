@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `32a25290f8` · branch `main` · 2026-12-03 23:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `96ac92c351` · branch `main` · 2026-12-04 00:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1108,6 +1108,9 @@ _nenhum item encontrado_
 | `MAX_COMPARISON_ITEMS` | `3` | `src/lib/catalogComparison.ts` |
 | `MAX_CATALOG_PAGE` | `10_000` | `src/lib/catalogFilters.ts` |
 | `MAX_REASON_LENGTH` | `120` | `src/lib/clientObservability.ts` |
+| `COMMERCIAL_PHONE_E164` | `'+551146375517'` | `src/lib/contactChannels.ts` |
+| `COMMERCIAL_PHONE_DISPLAY` | `'(11) 4637-5517'` | `src/lib/contactChannels.ts` |
+| `COMMERCIAL_OPENING_HOURS` | `'Mo-Fr 09:00-18:00'` | `src/lib/contactChannels.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/contactDraft.ts` |
 | `CONTACT_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/contactDraft.ts` |
 | `DEFAULT_CONTACT_EMAIL` | `'adm01@promobrindes.com.br'` | `src/lib/contactRequest.ts` |
@@ -1520,7 +1523,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3127 testes em 237 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3130 testes em 238 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1715,6 +1718,7 @@ _nenhum item encontrado_
 | `src/components/RouteFallback.test.tsx` | 3 | RouteFallback (N-088) · a região viva tem texto de verdade, não só um rótulo · os três quadros da animação saem da árvore de acessibilidade |
 | `src/lib/browserCompat.test.ts` | 3 | compatibilidade com navegadores antigos (E-071/E-081) · combina sinais de cancelamento mesmo sem AbortSignal.any · gera UUID v4 válido sem crypto.randomUUID |
 | `src/lib/catalogComparison.test.ts` | 3 | comparação persistente · remove dados inválidos, duplicados e respeita o limite de três produtos · salva identificadores estáveis junto de um retrato local para sobreviver à navegação |
+| `src/lib/contactChannels.test.ts` | 3 | canais de contato comercial (CRIT-1-4) · mantém o telefone fixo igual ao WhatsApp padrão já publicado · declara o horário de atendimento no texto e no schema.org |
 | `src/lib/hooks.categories.test.tsx` | 3 | nova tentativa de categorias (E-078) · volta a mostrar carregamento em vez de manter o erro anterior · mantém as categorias já carregadas quando a busca de produtos é repetida |
 | `src/lib/ideaLandings.test.ts` | 3 | curadoria das landings de ideias · dá a cada tema uma consulta própria, senão a landing vira o catálogo inteiro · resolve o termo de onboarding pelo grupo de sinônimos da intenção, sem exigir kit |
 | `src/lib/quantityAdjustment.test.ts` | 3 | minimumQuantityNotice (E-150) · avisa quando o valor digitado foi elevado ao mínimo · não avisa quando o valor respeita o mínimo ou não há mínimo real |

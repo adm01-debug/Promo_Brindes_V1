@@ -308,6 +308,7 @@
    "src/components/SearchAutocomplete.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
+   "src/lib/contactChannels.ts",
    "src/lib/hooks.ts",
    "src/lib/scrollLock.ts",
    "src/lib/siteSupabaseConfig.ts",
@@ -656,6 +657,7 @@
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/lib/analytics.ts",
+   "src/lib/contactChannels.ts",
    "src/lib/whatsappContact.ts"
   ],
   "src/pages/CustomerAccountPage.tsx": [

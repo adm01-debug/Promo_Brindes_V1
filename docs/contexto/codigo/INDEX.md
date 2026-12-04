@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `32a25290f8cde1dba0bb210533f581eb93ddf9cd` (2026-12-03T23:26:31Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `96ac92c35139be53636263f3e54812c893ea4541` (2026-12-04T00:21:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (344), Markdown (210), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
+- linguagens: TypeScript (346), Markdown (210), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1051 |
-| arquivos_codigo | 429 |
-| linhas_codigo | 78029 |
+| arquivos_total | 1053 |
+| arquivos_codigo | 431 |
+| linhas_codigo | 78074 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 27 |
 | migrations | 90 |
 | cron_jobs | 0 |
-| testes | 252 |
+| testes | 253 |
 | workflows | 19 |
 | scripts | 44 |
 | docs_md | 210 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (20)
 - componentes: src/components (25), src/pages (20), src/context (2)
 - hooks: src/lib (6), src/context (2)
-- servicos_logica: src/lib (62), api/_lib (22), src/context (3)
-- testes: co-localizado (*.test) (97), tests/ (81), e2e/ (20)
+- servicos_logica: src/lib (63), api/_lib (22), src/context (3)
+- testes: co-localizado (*.test) (98), tests/ (81), e2e/ (20)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | api/_lib | 0 | 0 | 22 | 0 | 0 | 0 |
 | components | 0 | 0 | 26 | 7 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 62 | 9 | 0 | 0 |
+| lib | 0 | 0 | 63 | 9 | 0 | 0 |
 | pages | 7 | 20 | 20 | 9 | 0 | 0 |
 | shared | 0 | 0 | 12 | 0 | 0 | 0 |
 
@@ -179,14 +179,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (78)
-- e2e/smoke.spec.ts (76)
-- src/styles.css (48)
+- e2e/smoke.spec.ts (77)
+- src/styles.css (49)
 - docs/DATABASE_DICTIONARY.md (41)
 - src/pages/QuotePage.tsx (41)
 - package-lock.json (40)
+- src/components/Layout.tsx (31)
 - vercel.json (31)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
-- src/components/Layout.tsx (30)
 - .github/workflows/quality.yml (29)
 - docs/DATABASE_SCHEMA.md (28)
 - analise-prs/funcionalidades.csv (26)
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `96ac92c` feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)
 - 2026-12-03 `32a2529` fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)
 - 2026-12-03 `76358de` feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)
 - 2026-12-03 `50c88a9` feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `ff687e2` chore: integra a onda 3 — webhooks, a11y de rota, cron de orçamento, sitemap e origem única (#369)
 - 2026-12-02 `6d05d8d` feat: dispara os dois eventos de funil que estavam órfãos (PF-120) (#364)
 - 2026-12-02 `4c18108` chore: integração de 5 correções (#349, #351, #352, #354, #355) (#356)
-- 2026-12-02 `71efc2f` fix: webhook recusa corpo grande antes de materializar os bytes (E-049, E-024) (#348)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

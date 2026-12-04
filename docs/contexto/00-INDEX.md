@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-03 23:28 UTC · HEAD `32a25290f8` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-04 00:23 UTC · HEAD `96ac92c351` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
