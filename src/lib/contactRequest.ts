@@ -14,7 +14,8 @@ export function buildContactPayload(
   const { privacyAccepted: _privacyAccepted, ...contact } = lead;
   return {
     contact,
-    consent: { accepted: lead.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION, acceptedAt: submittedAt },
+    // E-188: o instante do aceite é carimbado pelo servidor; o front só relata a versão aceita.
+    consent: { accepted: lead.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION },
     source: 'site-promo-brindes-contact',
     submittedAt,
     pageUrl: sanitizeLeadPageUrl(pageUrl),

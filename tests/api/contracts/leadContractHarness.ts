@@ -116,7 +116,7 @@ export const LEAD_ERROR_CASES: LeadErrorCase[] = [
   { name: 'page-url-javascript', kind: 'contact', changes: [['pageUrl', 'javascript:alert(1)']] },
   { name: 'consentimento-recusado', kind: 'quote', changes: [['consent.accepted', false]] },
   { name: 'consentimento-versao', kind: 'contact', changes: [['consent.noticeVersion', '2020-01-01']] },
-  { name: 'consentimento-fora-da-janela', kind: 'quote', changes: [['consent.acceptedAt', '2026-09-08T11:50:00.000Z']] },
+  { name: 'envio-fora-da-janela', kind: 'quote', changes: [['submittedAt', '2026-08-20T12:00:00.000Z']] },
   { name: 'consentimento-ausente', kind: 'contact', changes: [['consent', REMOVE]] },
   { name: 'itens-vazios', kind: 'quote', changes: [['items', []]] },
   { name: 'itens-acima-do-teto', kind: 'quote', changes: [['items', Array.from({ length: 51 }, () => ({}))]] },

@@ -38,7 +38,7 @@ const EXPECTED_V2: Record<string, Expected> = {
   'page-url-javascript': { status: 422, error: 'validation_failed', fields: [['pageUrl', 'invalid_value']] },
   'consentimento-recusado': { status: 422, error: 'validation_failed', fields: [['consent', 'consent_required']] },
   'consentimento-versao': { status: 422, error: 'validation_failed', fields: [['consent', 'invalid_value']] },
-  'consentimento-fora-da-janela': { status: 422, error: 'validation_failed', fields: [['consent', 'out_of_range']] },
+  'envio-fora-da-janela': { status: 422, error: 'validation_failed', fields: [['submittedAt', 'out_of_range']] },
   'consentimento-ausente': { status: 422, error: 'validation_failed', fields: [['consent', 'required']] },
   'itens-vazios': { status: 422, error: 'validation_failed', fields: [['items', 'required']] },
   'itens-acima-do-teto': { status: 422, error: 'validation_failed', fields: [['items', 'out_of_range']] },
