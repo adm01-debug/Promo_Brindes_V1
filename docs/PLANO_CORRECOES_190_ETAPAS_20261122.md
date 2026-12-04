@@ -338,12 +338,14 @@ Onde: `api/_lib/apiError.ts`, `api/_lib/contractVersion.ts`.
 Ação: responder `Deprecation: true` e `Sunset` com a data acordada quando a requisição usar `v1`, e registrar um contador em `api/_lib/observability.ts` para medir quanto tráfego ainda usa `v1`. Nada é desligado; a decisão de desligar é do dono.
 Verificação: teste exige os cabeçalhos em `v1` e a ausência deles em `v2`.
 Diff: ~60 linhas · 4 arquivos. Depende de: E-043.
+Feita em: `contractVersionHeaders` — `Deprecation`/`Sunset` na v1 e contador `site_contract_version_used` (E-044).
 
 ### E-045 · [P2] · contratos — Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]**
 Onde: `vite.config.ts:36-40`, `.github/workflows/quality.yml`.
 Ação: separar `projects` em `api` (ambiente `node`, `tests/**`) e `ui` (ambiente `jsdom`, `src/**`). Hoje 21 ambientes de navegador são criados para código Node, e isso consome a maior parte do tempo da suíte. Acrescentar ao resumo do job a cobertura por arquivo de `api/`.
 Verificação: `npx vitest run` passa nos dois projetos; o tempo da suíte de `tests/api` cai.
 Diff: ~60 linhas · 3 arquivos. Depende de: E-014.
+Feita em: `vitest.node.config.ts` — projeto Node separado do jsdom (E-045).
 
 ---
 
