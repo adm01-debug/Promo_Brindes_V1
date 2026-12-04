@@ -34,7 +34,7 @@ export default function CatalogPage() {
   return (
     <>
       <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
-      <header className="catalog-hero"><div className="container">
+      <div className="catalog-hero"><div className="container">
         <span className="section-kicker">Busca visual · curadoria humana</span>
         <h1>Sua seleção começa aqui.</h1>
         <p>Explore sem login, adicione o que conversa com a campanha e deixe valores, personalização e prazo para a proposta.</p>
@@ -50,7 +50,7 @@ export default function CatalogPage() {
         />
         <div className="catalog-quick-searches" role="group" aria-label="Sugestões rápidas"><span>Sugestões rápidas:</span>{quickSearches.map((term) => <button key={term} type="button" onClick={() => { setSearchInput(term); submitSearch(term); }}>{term}</button>)}</div>
         {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelo seu briefing.</strong> O radar aplicou apenas sinais confiáveis. Você pode remover ou combinar qualquer filtro abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
-      </div></header>
+      </div></div>
 
       <div className="container catalog-layout">
         <aside className="catalog-filters" aria-label="Filtros do catálogo">
@@ -61,9 +61,9 @@ export default function CatalogPage() {
           <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Afinar o radar{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
           {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
-              <header className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Afine seu radar</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></header>
+              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Afine seu radar</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></div>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>
-              <footer className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar tudo</button>}<button className="filter-drawer__apply" type="button" onClick={() => setMobileFiltersOpen(false)}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></footer>
+              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar tudo</button>}<button className="filter-drawer__apply" type="button" onClick={() => setMobileFiltersOpen(false)}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
             </div>
           </div>}
           <div className="catalog-toolbar"><div>
