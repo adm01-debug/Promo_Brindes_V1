@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 22:37 UTC · HEAD em `bf5f2d0e` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 23:09 UTC · HEAD em `430dfdf9` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 158 | 32 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 159 | 31 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **196** | **194** |
+| **Total** | **390** | **197** | **193** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -45,6 +45,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 |---|---|---|
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:80` |
+| `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:41` |
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:389` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
@@ -77,7 +78,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:364` |
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
-| `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/contractVersion.ts:13`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/validation-matrix.contract.test.ts:142` |
+| `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/contractVersion.ts:13`<br>`api/_lib/leadHandler.ts:100` |
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:106` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
 | `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:86`<br>`tests/api/notification-events-resend.test.ts:162` |

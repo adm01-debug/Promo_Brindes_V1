@@ -15,14 +15,24 @@ Hoje a versão vale para `POST /api/quote-requests` e `POST /api/contact-request
 
 ## Envelope de erro
 
-**v1** — um erro por resposta, congelado byte a byte em `tests/fixtures/api/v1/lead-errors.json`
-(36 casos, gravados antes de qualquer mudança do bloco 1; teste `tests/api/contracts/backward-compatibility.contract.test.ts`):
+Ambas as versões respondem o **mesmo envelope** (E-004): erro de campo é **422 `validation_failed`** com
+`fields[]`, e só forma do corpo fica em **400**. A diferença da v1 está nos cabeçalhos de descontinuação
+(E-044) e no `Deprecation` — o corpo não é mais dividido entre versões.
 
 ```json
-{ "error": "invalid_request", "message": "O campo nome deve ter entre 2 e 100 caracteres." }
+{
+  "error": "validation_failed",
+  "message": "O campo nome deve ter entre 2 e 100 caracteres.",
+  "fields": [{ "field": "contact.name", "code": "out_of_range", "message": "O campo nome deve ter entre 2 e 100 caracteres." }]
+}
 ```
 
-**v2** — erro de campo responde **422** com todos os campos recusados, na mesma ordem de validação:
+A matriz de casos do fluxo de lead continua congelada em `tests/fixtures/api/v1/lead-errors.json`
+(36 casos, gravados antes do bloco 1). O teste `tests/api/contracts/backward-compatibility.contract.test.ts`
+exige que **só** os casos de erro de campo tenham mudado de 400 para 422 — forma do corpo, `content-type`,
+origem, idempotência e consentimento mantêm status e mensagem.
+
+**v2** — mesma regra, com **todos** os campos recusados na mesma ordem de validação:
 
 ```json
 {
@@ -35,7 +45,7 @@ Hoje a versão vale para `POST /api/quote-requests` e `POST /api/contact-request
 }
 ```
 
-- `message` é sempre a mensagem do primeiro erro, idêntica à da v1.
+- `message` é sempre a mensagem do primeiro erro, idêntica à mensagem histórica.
 - `field` é o caminho no payload (`contact.email`, `items[1]`, `consent`, `briefing.budgetScope`).
 - `code` ∈ `required`, `invalid_type`, `invalid_format`, `invalid_value`, `out_of_range`, `below_minimum`, `duplicate`, `empty`, `consent_required`.
 - Erro de **forma** do corpo (JSON inválido, raiz que não é objeto) continua **400** `invalid_request`, sem `fields`.

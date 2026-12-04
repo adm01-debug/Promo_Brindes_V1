@@ -297,13 +297,13 @@ describe('APIs de leads isoladas', () => {
 
     const invalid = responseDouble();
     await quoteHandler(request({ ...quotePayload, items: [{ ...quotePayload.items[0], quantity: 99, ...kit }] }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422);
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/create_site_quote_request'))).toHaveLength(1);
 
     const incomplete = responseDouble();
     await quoteHandler(request({ ...quotePayload, items: [{ ...quotePayload.items[0], quantity: 100, ...kit }] }), incomplete.response);
-    expect(incomplete.result.statusCode).toBe(400);
-    expect(incomplete.result.body).toMatchObject({ error: 'invalid_request' });
+    expect(incomplete.result.statusCode).toBe(422);
+    expect(incomplete.result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/create_site_quote_request'))).toHaveLength(1);
   });
 
@@ -523,8 +523,8 @@ describe('APIs de leads isoladas', () => {
       consent: { ...contactPayload.consent, acceptedAt: submittedAt },
     }), response);
 
-    expect(result.statusCode).toBe(400);
-    expect(result.body).toMatchObject({ error: 'invalid_request' });
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -533,7 +533,7 @@ describe('APIs de leads isoladas', () => {
     const invalidQuote = { ...quotePayload, items: [{ ...quotePayload.items[0], quantity: 10 }] };
     const first = responseDouble();
     await quoteHandler(request(invalidQuote), first.response);
-    expect(first.result.statusCode).toBe(400);
+    expect(first.result.statusCode).toBe(422);
 
     const second = responseDouble();
     await contactHandler(request(JSON.stringify({ ...contactPayload, noise: 'x'.repeat(70_000) })), second.response);
@@ -551,7 +551,7 @@ describe('APIs de leads isoladas', () => {
     const { result, response } = responseDouble();
     await quoteHandler(request(duplicate), response);
     expect(result.statusCode).toBe(422);
-    expect(result.body).toMatchObject({ error: 'duplicate_quote_item' });
+    expect(result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -562,12 +562,12 @@ describe('APIs de leads isoladas', () => {
     const invalidDeadline = { ...quotePayload, contact: { ...quotePayload.contact, deadline: 'not-a-date' } };
     const first = responseDouble();
     await quoteHandler(request(invalidDeadline), first.response);
-    expect(first.result.statusCode).toBe(400);
+    expect(first.result.statusCode).toBe(422);
 
     const invalidImage = { ...quotePayload, items: [{ ...quotePayload.items[0], imageUrl: 'javascript:alert(1)' }] };
     const second = responseDouble();
     await quoteHandler(request(invalidImage), second.response);
-    expect(second.result.statusCode).toBe(400);
+    expect(second.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -578,7 +578,7 @@ describe('APIs de leads isoladas', () => {
     const invalidCampaign = { ...quotePayload, campaign: { source: 'finder', mood: 'nao-existe' } };
     const result = responseDouble();
     await quoteHandler(request(invalidCampaign), result.response);
-    expect(result.result.statusCode).toBe(400);
+    expect(result.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -594,8 +594,8 @@ describe('APIs de leads isoladas', () => {
 
     await quoteHandler(request(inconsistentBriefing), result.response);
 
-    expect(result.result.statusCode).toBe(400);
-    expect(result.result.body).toMatchObject({ error: 'invalid_request' });
+    expect(result.result.statusCode).toBe(422);
+    expect(result.result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -612,8 +612,8 @@ describe('APIs de leads isoladas', () => {
 
     await quoteHandler(request(inconsistentDates), result.response);
 
-    expect(result.result.statusCode).toBe(400);
-    expect(result.result.body).toMatchObject({ error: 'invalid_request' });
+    expect(result.result.statusCode).toBe(422);
+    expect(result.result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -643,7 +643,7 @@ describe('APIs de leads isoladas', () => {
     vi.stubGlobal('fetch', fetchMock);
     const result = responseDouble();
     await quoteHandler(request({ ...quotePayload, items: [{ ...quotePayload.items[0], decisionGroup: 'preferido' }] }), result.response);
-    expect(result.result.statusCode).toBe(400);
+    expect(result.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -656,7 +656,7 @@ describe('APIs de leads isoladas', () => {
       ...quotePayload,
       notificationPreferences: { emailCopy: false, whatsappCopy: 'sim' },
     }), result.response);
-    expect(result.result.statusCode).toBe(400);
+    expect(result.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
