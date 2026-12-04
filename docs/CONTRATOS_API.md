@@ -47,9 +47,21 @@ Matriz de contrato da v2: `tests/api/contracts/validation-matrix.contract.test.t
 
 ## Descontinuação da v1
 
-A v1 **não** está desligada nem tem data de fim. Cada requisição v1 registra o log
-`site_contract_version_used` (Vercel → Logs) para medir quanto tráfego ainda depende dela.
-Desligar a v1 é decisão do dono e exige aviso, data (`Sunset`) e PR própria.
+A v1 **não** está desligada nem tem data de fim. Ela responde `Deprecation: true` em toda resposta
+(sucesso e erro) para avisar que a v2 é a versão corrente; a v2 não leva esse cabeçalho.
+
+- `Sunset` só é enviado quando a data de desligamento está acordada em `CONTRACT_V1_SUNSET`
+  (formato HTTP-date, ex. `Sun, 01 Mar 2026 00:00:00 GMT`). Sem a variável, nenhum desligamento
+  é prometido e o cabeçalho não é inventado.
+- Cada requisição registra `site_contract_version_used` com `{ version, endpoint }`
+  (Vercel → Logs) — é a medida de quanto tráfego ainda depende da v1. Nunca inclui payload,
+  origem ou dado de contato.
+
+Código: `contractVersionHeaders` e `resolveContractVersion` em `api/_lib/contractVersion.ts`;
+o cabeçalho é aplicado em `handleLeadRequest` (`api/_lib/leadHandler.ts`) e em
+`sendApiError`/`sendApiErrorResponse` (`api/_lib/apiError.ts`).
+
+Desligar a v1 é decisão do dono e exige aviso prévio, `CONTRACT_V1_SUNSET` configurado e PR própria.
 
 ## Webhooks de saída
 
