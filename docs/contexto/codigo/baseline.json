@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8cb503eb4a68782541a658fcaed0ede742cbcb1",
+  "commit": "c4c6f6b4eac67cbb9edbdcdcfebb7747179d48c7",
   "branch": "main",
-  "data_commit": "2026-12-04T16:22:55Z",
+  "data_commit": "2026-12-04T17:29:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c4c6f6b",
+    "data": "2026-12-04",
+    "assunto": "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)"
+   },
+   {
+    "sha": "3a4fd98",
+    "data": "2026-12-04",
+    "assunto": "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)"
+   },
+   {
+    "sha": "9fb8295",
+    "data": "2026-12-04",
+    "assunto": "fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)"
+   },
+   {
+    "sha": "e1ab269",
+    "data": "2026-12-04",
+    "assunto": "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)"
+   },
    {
     "sha": "a8cb503",
     "data": "2026-12-04",
@@ -111,26 +131,6 @@
     "sha": "b3804f0",
     "data": "2026-12-03",
     "assunto": "feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)"
-   },
-   {
-    "sha": "66436b7",
-    "data": "2026-12-03",
-    "assunto": "fix(env): guard do .env.example cobre vite.config.ts (CRIT-2-1/2-2) (#375)"
-   },
-   {
-    "sha": "0f4746f",
-    "data": "2026-12-03",
-    "assunto": "fix(claims): reancora o inventario de afirmacoes ao codigo atual (#374)"
-   },
-   {
-    "sha": "d3cc58d",
-    "data": "2026-12-03",
-    "assunto": "fix(db): revoga o EXECUTE da função legada de retenção de anexos (MG4/PF-81) (#357)"
-   },
-   {
-    "sha": "7e36722",
-    "data": "2026-12-03",
-    "assunto": "feat: remove GPS, autor e dados de câmera dos anexos no servidor (D11/PF-35) (#361)"
    }
   ],
   "arquivos_mudados_7d": 502,
@@ -149,6 +149,10 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
+    "mudancas": 33
+   },
+   {
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
     "mudancas": 30
    },
    {
@@ -158,10 +162,6 @@
    {
     "pasta": "package.json",
     "mudancas": 27
-   },
-   {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 26
    },
    {
     "pasta": "analise-prs/funcionalidades.csv",
@@ -199,42 +199,46 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 69
-   },
-   {
-    "arquivo": "src/styles.css",
-    "mudancas": 42
+    "mudancas": 71
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 41
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 39
+    "arquivo": "src/styles.css",
+    "mudancas": 41
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
+    "arquivo": "package-lock.json",
     "mudancas": 38
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 30
+    "arquivo": "src/pages/QuotePage.tsx",
+    "mudancas": 37
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 30
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 29
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 30
+   },
+   {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 28
+   },
+   {
+    "arquivo": "vercel.json",
     "mudancas": 28
    },
    {
@@ -242,24 +246,20 @@
     "mudancas": 27
    },
    {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 27
-   },
-   {
     "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 26
    },
    {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 26
-   },
-   {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 26
    },
    {
     "arquivo": "src/types/site-database.types.ts",
     "mudancas": 26
+   },
+   {
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -278,20 +278,20 @@
     "mudancas": 23
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "api/_lib/siteDatabase.ts",
-    "mudancas": 21
-   },
-   {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 21
    },
    {
     "arquivo": "tests/api/lead-requests.test.ts",
     "mudancas": 21
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "api/_lib/siteDatabase.ts",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 209
+    "commits": 213
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1059,
   "arquivos_codigo": 437,
-  "linhas_codigo": 78566,
+  "linhas_codigo": 78598,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2011
+   "linhas": 2056
   },
   "e2e/support": {
    "arquivos": 2,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 41,
-   "linhas": 7133
+   "linhas": 7120
   },
   "src/test": {
    "arquivos": 1,

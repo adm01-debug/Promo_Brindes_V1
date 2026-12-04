@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)",
-   "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)",
-   "test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)",
-   "chore(docs): indice marca a etapa E-091 (E-091) (#444)",
-   "chore(docs): indice regerado apos o squash da PF-40 (#455)"
+   "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)",
+   "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)",
+   "fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)",
+   "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)",
+   "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

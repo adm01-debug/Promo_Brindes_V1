@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a8cb503eb4a68782541a658fcaed0ede742cbcb1",
+  "sha": "c4c6f6b4eac67cbb9edbdcdcfebb7747179d48c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 16:26 UTC",
+  "generated_at": "2026-12-04 17:33 UTC",
   "files_total": 885,
   "code_files": 581,
-  "code_lines": 103838,
+  "code_lines": 103870,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "622ede834ad51c45",
+ "facts_hash": "05583d30343ae620",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -9073,7 +9073,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 12
    },
    {
     "path": "",
@@ -9337,7 +9337,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 11
    },
    {
     "path": "/produto/:identifier",
@@ -10012,7 +10012,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 4138,
+   "lines": 4183,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10668,7 +10668,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7133,
+   "lines": 7120,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17433,6 +17433,18 @@
    {
     "file": "e2e/smoke.spec.ts",
     "name": "busca do kit informa o total e entrega a segunda página (E-089)"
+   },
+   {
+    "file": "e2e/smoke.spec.ts",
+    "name": "rótulos em inglês da home são declarados como inglês (E-104)"
+   },
+   {
+    "file": "e2e/smoke.spec.ts",
+    "name": "cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)"
+   },
+   {
+    "file": "e2e/smoke.spec.ts",
+    "name": "título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)"
    },
    {
     "file": "e2e/viewports.spec.ts",
@@ -25132,7 +25144,7 @@
    },
    {
     "file": "src/pages/PrivacyPage.test.tsx",
-    "name": "nomeia controlador, encarregado, autoridade nacional e base legal (E-186)"
+    "name": "declara a transferência internacional de dados e a salvaguarda adotada (E-187)"
    },
    {
     "file": "src/pages/ProductPage.quantity.test.tsx",
@@ -38263,7 +38275,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2011,
+   "lines": 2056,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -38287,7 +38299,8 @@
     "A regressão real do R08: editar outro campo não pode regravar o contato anterior.",
     "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' }));",
     "Mesmo botão, causa diferente: o estouro do limite de downloads precisa",
-    "pedir espera, não convidar a repetir a tentativa que renova o limite."
+    "pedir espera, não convidar a repetir a tentativa que renova o limite.",
+    "A regra aplicada precisa declarar o texto alternativo vazio no pseudo-elemento."
    ],
    "temporal": [
     "access_[REDACTED], refresh_[REDACTED], expires_in: 3600,",
@@ -38373,7 +38386,10 @@
     "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono",
     "impressão mantém a seleção legível e gera PDF paginado",
     "filtro ativo ganha contorno no modo de cores forçadas (E-107)",
-    "busca do kit informa o total e entrega a segunda página (E-089)"
+    "busca do kit informa o total e entrega a segunda página (E-089)",
+    "rótulos em inglês da home são declarados como inglês (E-104)",
+    "cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)",
+    "título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)"
    ],
    "webhook_events": [
     "revoke"
@@ -47397,24 +47413,23 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 51,
+   "lines": 52,
    "is_test": true,
    "tests": [
     "PrivacyPage",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
     "não promete que a cópia por WhatsApp sempre será entregue",
-    "nomeia controlador, encarregado, autoridade nacional e base legal (E-186)"
+    "declara a transferência internacional de dados e a salvaguarda adotada (E-187)"
    ]
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 45,
+   "lines": 31,
    "exports": [
     "function PrivacyPage"
    ],
    "navigates": [
-    "/minha-conta",
-    "/privacidade"
+    "/minha-conta"
    ]
   },
   "src/pages/ProductPage.quantity.test.tsx": {
@@ -49898,10 +49913,51 @@
   }
  },
  "git": {
-  "sha": "a8cb503eb4a68782541a658fcaed0ede742cbcb1",
+  "sha": "c4c6f6b4eac67cbb9edbdcdcfebb7747179d48c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c4c6f6b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/pages/PrivacyPage.tsx"
+    ]
+   },
+   {
+    "sha": "3a4fd98",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts"
+    ]
+   },
+   {
+    "sha": "9fb8295",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts"
+    ]
+   },
+   {
+    "sha": "e1ab269",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts"
+    ]
+   },
    {
     "sha": "a8cb503",
     "date": "2026-12-04",
@@ -50225,109 +50281,20 @@
      "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
      "site-supabase/supabase/tests/database/customer_data_erasure.test.sql"
     ]
-   },
-   {
-    "sha": "6086e1c",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: botões do back-office passam a usar as classes que existem (D30) (#371)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/backoffice.spec.ts",
-     "src/pages/BackofficePage.test.tsx",
-     "src/pages/BackofficePage.tsx"
-    ]
-   },
-   {
-    "sha": "b50475a",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: plano Z em 300 etapas (feed mobile, pack do produto, estúdio da marca) v6 (#370)",
-    "files": [
-     "docs/PLANO_FEED_GENZ_300_ETAPAS_20261202.md",
-     "docs/decisoes/2026-12-02-zd-respostas.md",
-     "docs/plano-z/00-index.md",
-     "docs/plano-z/01-blocos-A-B.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "docs/plano-z/03-blocos-E-F.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "docs/plano-z/06-lotes-e-anexos.md",
-     "docs/plano-z/07-cenarios-dia-a-dia.md",
-     "docs/plano-z/08-cenarios-rodada-2.md",
-     "docs/plano-z/09-revisao-genz.md"
-    ]
-   },
-   {
-    "sha": "ff687e2",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore: integra a onda 3 — webhooks, a11y de rota, cron de orçamento, sitemap e origem única (#369)",
-    "files": [
-     ".env.example",
-     "api/_lib/publicProductPage.ts",
-     "api/notifications.ts",
-     "api/sitemap.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "package.json",
-     "scripts/soak-test-notification-queue.mjs",
-     "scripts/validate-env-example.mjs",
-     "shared/siteOrigin.ts",
-     "site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql",
-     "src/App.tsx",
-     "src/components/RouteAnnouncer.test.tsx",
-     "src/components/RouteAnnouncer.tsx",
-     "src/components/RouteFallback.test.tsx",
-     "src/components/Seo.tsx",
-     "src/lib/customerAuthRedirect.ts",
-     "src/lib/http.test.ts",
-     "src/lib/quoteDraft.test.ts",
-     "src/lib/quoteDraft.ts",
-     "src/lib/routeAnnouncement.ts",
-     "src/lib/sharedSelection.ts",
-     "src/lib/siteOrigin.ts",
-     "src/lib/useInitialSuccessScroll.test.tsx",
-     "src/lib/useInitialSuccessScroll.ts",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx",
-     "tests/api/maxDuration.test.ts",
-     "tests/api/notification-events-resend.test.ts",
-     "tests/api/notification-events-whatsapp.test.ts",
-     "tests/api/sitemap.test.ts",
-     "tests/api/webhookSignature.test.ts",
-     "tests/site-origin-unico.node.mjs",
-     "tests/soak-test-notification-queue.node.mjs",
-     "tests/validate-env-example.node.mjs"
-    ]
-   },
-   {
-    "sha": "6d05d8d",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat: dispara os dois eventos de funil que estavam órfãos (PF-120) (#364)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/context/QuoteCartContext.tsx",
-     "src/context/QuoteCartFirstSelection.test.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    25
+    26
    ],
    [
     "e2e/smoke.spec.ts",
-    6
+    9
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
+    "src/pages/PrivacyPage.tsx",
+    3
    ],
    [
     "src/styles.css",
@@ -50338,23 +50305,11 @@
     3
    ],
    [
-    ".env.example",
-    3
-   ],
-   [
-    "src/pages/QuotePage.context.test.tsx",
-    3
-   ],
-   [
-    "src/App.tsx",
-    3
-   ],
-   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "src/pages/PrivacyPage.test.tsx",
     2
    ],
    [
@@ -50366,7 +50321,11 @@
     2
    ],
    [
-    "src/pages/PrivacyPage.tsx",
+    "src/pages/QuotePage.tsx",
+    2
+   ],
+   [
+    ".env.example",
     2
    ],
    [
@@ -50382,20 +50341,28 @@
     2
    ],
    [
-    "src/pages/BackofficePage.test.tsx",
-    2
-   ],
-   [
-    "src/lib/http.test.ts",
-    2
-   ],
-   [
     "tests/api/contracts/validation-matrix.contract.test.ts",
     2
    ],
    [
-    "scripts/validate-env-example.mjs",
+    "src/App.tsx",
     2
+   ],
+   [
+    "src/pages/KitBuilderPage.e089.test.tsx",
+    1
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    1
+   ],
+   [
+    "src/components/ConversationForm.test.tsx",
+    1
+   ],
+   [
+    "src/components/ConversationForm.tsx",
+    1
    ]
   ]
  }

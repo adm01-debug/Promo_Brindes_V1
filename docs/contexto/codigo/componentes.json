@@ -659,7 +659,7 @@
     "PrivacyPage"
    ],
    "export_default": "PrivacyPage",
-   "linhas": 45,
+   "linhas": 31,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

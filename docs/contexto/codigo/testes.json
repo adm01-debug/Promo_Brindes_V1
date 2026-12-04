@@ -139,9 +139,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2011,
+   "linhas": 2056,
    "testa": [],
-   "casos": 87
+   "casos": 92
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -1146,7 +1146,7 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 52,
    "testa": [
     "src/lib/quoteConfirmation.ts",
     "src/pages/PrivacyPage.tsx"
