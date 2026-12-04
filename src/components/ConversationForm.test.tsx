@@ -128,7 +128,8 @@ describe('formulário de conversa', () => {
   it('lista cada canal uma única vez, com a opção vazia como instrução (E-152)', () => {
     render(<MemoryRouter><ConversationForm /></MemoryRouter>);
     const labels = Array.from((screen.getByLabelText(/Como prefere conversar/) as HTMLSelectElement).options).map((option) => option.textContent);
-    expect(labels).toEqual(['Selecione um canal', 'Por e-mail', 'Por telefone', 'Por WhatsApp', 'Sem preferência']);
+    // E-152: a opção vazia já é a instrução; "Sem preferência" não se repete na lista.
+    expect(labels).toEqual(['Selecione um canal', 'Por e-mail', 'Por telefone', 'Por WhatsApp']);
     expect(new Set(labels).size).toBe(labels.length);
   });
 
