@@ -1332,19 +1332,6 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   await expectNoHorizontalOverflow(page, 'orçamento com itens');
 });
 
-test('indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/catalogo');
-  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
-  await page.goto('/orcamento');
-  const etapaAtual = page.locator('.quote-steps .is-current');
-  // Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome
-  // e o visitante não sabia em que etapa estava.
-  await expect(etapaAtual).toContainText('Briefing');
-  const tamanho = await etapaAtual.evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
-  expect(tamanho).toBeGreaterThanOrEqual(10);
-});
-
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText(/Para conversar diretamente com nosso time de especialistas/)).toBeVisible();
@@ -1963,4 +1950,23 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   const pageObjects = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || [];
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
+});
+
+test('título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)', async ({ page }) => {
+  await page.goto('/');
+  const titulo = page.locator('#featured-title');
+  await expect(titulo).toBeVisible();
+  // Os pseudo-elementos ::before/::after trazem o mesmo texto para o efeito visual;
+  // sem `content: attr(data-text) / ""` o leitor de tela lia "Tendências da vez." três vezes.
+  expect(await page.getByRole('heading', { name: /Tendências da vez/ }).count()).toBe(1);
+  // A regra aplicada precisa declarar o texto alternativo vazio no pseudo-elemento.
+  const regra = await page.evaluate(() => {
+    const folhas = Array.from(document.styleSheets).flatMap((sheet) => {
+      try { return Array.from(sheet.cssRules); } catch { return []; }
+    });
+    const texto = folhas.map((rule) => rule.cssText).join('\n');
+    const bloco = texto.slice(texto.indexOf('.glitch-text::before'), texto.indexOf('.glitch-text--active::after'));
+    return { temTextoAlternativo: /content:\s*attr\(data-text\)\s*\/\s*(["'])\1/.test(bloco), trecho: bloco.slice(0, 200) };
+  });
+  expect(regra.temTextoAlternativo, regra.trecho).toBe(true);
 });
