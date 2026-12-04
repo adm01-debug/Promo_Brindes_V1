@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 13:08 UTC · HEAD em `ad42398b` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 13:58 UTC · HEAD em `4d7f1d46` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -69,7 +69,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
 | `E-033` | Consumir `fields` no cliente HTTP do front | `src/lib/http.test.ts:111` |
 | `E-034` | Marcar o campo com erro no formulário de orçamento a partir de `fields` | `src/lib/serverFieldErrors.test.ts:4`<br>`src/lib/serverFieldErrors.ts:4`<br>`src/pages/QuotePage.context.test.tsx:435` |
-| `E-035` | Marcar o campo com erro no formulário de contato | `src/components/ConversationForm.test.tsx:135`<br>`src/components/ConversationForm.tsx:125`<br>`src/lib/serverFieldErrors.test.ts:4` |
+| `E-035` | Marcar o campo com erro no formulário de contato | `src/components/ConversationForm.test.tsx:136`<br>`src/components/ConversationForm.tsx:124`<br>`src/lib/serverFieldErrors.test.ts:4` |
 | `E-036` | Definir a política de versão dos contratos | `api/_lib/contractVersion.ts:4` |
 | `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:4`<br>`tests/api/contracts/validation-matrix.contract.test.ts:142` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
@@ -161,7 +161,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-148` | Indicador de etapas do briefing perde os rótulos no celular | `e2e/smoke.spec.ts:1339` |
 | `E-149` | "Limpar seleção" apaga sem confirmar em uma das telas | `scripts/check-performance-budget.mjs:197` |
 | `E-150` | Quantidade abaixo do mínimo é corrigida em silêncio | `scripts/check-performance-budget.mjs:128`<br>`scripts/check-performance-budget.mjs:197`<br>`src/components/QuoteDrawer.test.tsx:119` |
-| `E-152` | Lista de canais mostra "Sem preferência" duas vezes | `src/components/ConversationForm.test.tsx:128` |
+| `E-152` | Lista de canais mostra "Sem preferência" duas vezes | `src/components/ConversationForm.test.tsx:128`<br>`src/components/ConversationForm.test.tsx:131` |
 | `E-155` | Campos de busca sem o teclado e o tipo adequados | `src/components/SearchAutocomplete.test.tsx:53` |
 | `E-157` | Definir senha mistura três causas de erro e manda pedir novo link sem link | `scripts/check-performance-budget.mjs:197`<br>`src/pages/SetPasswordPage.test.tsx:82`<br>`src/pages/SetPasswordPage.test.tsx:88` |
 | `E-158` | Canal escolhido sem o dado de contato correspondente | `src/components/ConversationForm.test.tsx:103` |
