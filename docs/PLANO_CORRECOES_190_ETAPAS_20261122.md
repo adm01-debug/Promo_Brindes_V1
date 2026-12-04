@@ -627,7 +627,7 @@ Ação: usar a sintaxe de texto alternativo vazio nos pseudo-elementos, que mant
 Verificação: `e2e/smoke.spec.ts` passa a exigir um único nó com o texto do título na árvore de acessibilidade da home.
 Diff: ~12 linhas · 2 arquivos. Depende de: —.
 
-### E-091 · [P2] · aria — Atributo de nome proibido em 14 elementos sem papel
+### E-091 ✅ · [P2] · aria — Atributo de nome proibido em 14 elementos sem papel
 Onde: `src/components/QuoteDrawer.tsx:237`, `src/pages/CatalogPage.tsx:43, 65`, `src/pages/CatalogsPage.tsx:212, 229, 256`, `src/pages/CommemorativeDatesPage.tsx:80, 322`, `src/pages/CustomerAccountPage.tsx:95`, `src/pages/CustomerLoginPage.tsx:118`, `src/pages/QuotePage.tsx:505`, `src/components/CampaignFinder.tsx:183`, `src/components/ProductCard.tsx:47`.
 Ação: dar a cada elemento um papel que aceite nome (`group`, `nav`, `region`) ou trocar o elemento. O verificador automático classifica esses casos como indeterminados, e os testes atuais só olham violações, então eles passam sem serem corrigidos.
 Verificação: E-108 passa a falhar o teste quando aparecer um caso indeterminado desse tipo.

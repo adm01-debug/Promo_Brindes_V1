@@ -189,8 +189,29 @@ async function expectNoA11yViolations(page: Page, label: string, include?: strin
   if (include) builder = builder.include(include);
   const result = await builder.analyze();
   expect(result.violations.map((item) => `${item.id}: ${item.nodes.map((node) => `${node.target.join(' ')} (${node.any[0]?.message || node.failureSummary || ''})`).join(' | ')}`), `Violações em ${label}`).toEqual([]);
+  // O nome proibido vira violação só quando o axe descarta o `aria-labelledby`
+  // proibido; com referência visível ele fica como "não determinável" e some
+  // do relatório. Por isso o E-091 também confere o nome de cada nó.
   const prohibited = result.incomplete.filter((item) => item.id === 'aria-prohibited-attr');
   expect(prohibited.map((item) => item.nodes.map((node) => node.target.join(' ')).join(' | ')), `Nome proibido em ${label}`).toEqual([]);
+  const unnamed = await page.evaluate(() => {
+    const elementos = Array.from(document.querySelectorAll('[aria-labelledby]')) as HTMLElement[];
+    return elementos
+      .filter((element) => element.getAttribute('role') === null)
+      .filter((element) => {
+        try {
+          const interno = (element as HTMLElement & { ariaLabelledByElements?: Element[] }).ariaLabelledByElements;
+          const referencias = interno || element.getAttribute('aria-labelledby')!.split(/\s+/)
+            .map((id) => document.getElementById(id))
+            .filter((item): item is HTMLElement => Boolean(item));
+          return referencias.filter(Boolean).every((item) => (item.textContent || '').trim() === '');
+        } catch {
+          return true;
+        }
+      })
+      .map((element) => element.className || element.tagName.toLowerCase());
+  });
+  expect(unnamed, `Nome proibido em ${label}`).toEqual([]);
 }
 
 test('rotas públicas essenciais não introduzem violações automáticas de acessibilidade', async ({ page }) => {
