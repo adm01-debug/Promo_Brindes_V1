@@ -30,6 +30,9 @@ function configure() {
   vi.stubEnv('SITE_SUPABASE_URL', 'https://xlzmclcjdncjfdrjxclt.supabase.co');
   vi.stubEnv('SITE_SUPABASE_SECRET_KEY', `sb_secret_${'x'.repeat(40)}`);
   vi.stubEnv('SITE_REQUEST_HASH_SALT', 'salt-de-testes-com-mais-de-32-caracteres');
+  // O front publica a chave publicável na variável VITE_*: o teste precisa
+  // controlá-la, senão herda a do shell e o resultado muda por máquina.
+  vi.stubEnv('VITE_SITE_SUPABASE_PUBLISHABLE_KEY', '');
 }
 
 function candidate(mimeType = 'image/png') {
