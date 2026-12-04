@@ -1005,7 +1005,7 @@ Ação: fixar um glossário (seleção = a lista; briefing = o formulário; orç
 Verificação: teste de ponta a ponta percorre a jornada e confere os rótulos esperados por tela.
 Diff: ~60 linhas · 6 arquivos. Depende de: —.
 
-### E-152 · [P2] · bug-ux — Lista de canais mostra "Sem preferência" duas vezes
+### E-152 ✅ · [P2] · bug-ux — Lista de canais mostra "Sem preferência" duas vezes
 Onde: `src/components/ConversationForm.tsx:15, 122-124`.
 Ação: remover a opção duplicada, mantendo a opção vazia como instrução de escolha.
 Verificação: teste espera quatro opções distintas no seletor.
