@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (349)",
+   "TypeScript (351)",
    "Markdown (210)",
    "SQL (143)",
    "JavaScript (78)",
@@ -959,7 +959,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 225
+   "linhas": 226
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1282,7 +1282,12 @@
    "VITE_PUBLIC_URL",
    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
    "VITE_QUOTE_REQUEST_ENDPOINT",
+   "VITE_SITE_CONTROLLER_ADDRESS",
+   "VITE_SITE_CONTROLLER_LEGAL_NAME",
+   "VITE_SITE_CONTROLLER_TAX_ID",
    "VITE_SITE_DEPLOYMENT_ENV",
+   "VITE_SITE_DPO_EMAIL",
+   "VITE_SITE_DPO_NAME",
    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SITE_SUPABASE_URL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",

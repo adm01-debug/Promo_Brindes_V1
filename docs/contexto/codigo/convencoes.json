@@ -15,12 +15,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (63)",
+   "src/lib (64)",
    "api/_lib (22)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (99)",
+   "co-localizado (*.test) (100)",
    "tests/ (83)",
    "e2e/ (20)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)",
+   "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)",
+   "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)",
    "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)",
-   "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)",
-   "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)",
-   "fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)",
-   "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)"
+   "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

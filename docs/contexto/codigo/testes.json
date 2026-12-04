@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 256,
+ "total": 257,
  "por_tipo": {
   "contrato": 10,
   "e2e": 20,
   "pytest": 4,
-  "unit": 177
+  "unit": 178
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 99
+   "arquivos": 100
   },
   {
    "padrao": "tests/",
@@ -640,6 +640,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/controllerIdentity.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/lib/controllerIdentity.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/customerAccount.delete.test.ts",
    "tipo": "unit",
    "linhas": 21,
@@ -1128,12 +1137,12 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 36,
+   "linhas": 51,
    "testa": [
     "src/lib/quoteConfirmation.ts",
     "src/pages/PrivacyPage.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/ProductPage.quantity.test.tsx",
@@ -2138,6 +2147,7 @@
   "src/lib/contactChannels.ts": 1,
   "src/lib/contactDraft.ts": 2,
   "src/lib/contactRequest.ts": 2,
+  "src/lib/controllerIdentity.ts": 1,
   "src/lib/customerAccount.ts": 5,
   "src/lib/customerAuthRedirect.ts": 1,
   "src/lib/customerOccasionFavorites.ts": 1,

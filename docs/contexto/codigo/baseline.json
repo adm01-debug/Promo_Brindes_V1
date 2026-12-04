@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "607e3cada1497da5ad2752b6fd7056fe3e426e3c",
+  "commit": "b0bd1958627c2d99c37d05f58c8227bbfc32585e",
   "branch": "main",
-  "data_commit": "2026-12-04T07:00:58Z",
+  "data_commit": "2026-12-04T11:11:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "b0bd195",
+    "data": "2026-12-04",
+    "assunto": "fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)"
+   },
+   {
+    "sha": "3375fe9",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)"
+   },
+   {
+    "sha": "2f3d86e",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)"
+   },
    {
     "sha": "607e3ca",
     "data": "2026-12-04",
@@ -116,24 +131,9 @@
     "sha": "71efc2f",
     "data": "2026-12-02",
     "assunto": "fix: webhook recusa corpo grande antes de materializar os bytes (E-049, E-024) (#348)"
-   },
-   {
-    "sha": "be18d6b",
-    "data": "2026-12-02",
-    "assunto": "feat: integração onda C — direitos do titular, anexos, contatos e proposta no banco (6 PRs, 7 migrations) (#346)"
-   },
-   {
-    "sha": "a0fa6ab",
-    "data": "2026-12-02",
-    "assunto": "Merge remote-tracking branch 'origin/main' into claude/feat-integracao-onda-c-261202-1130"
-   },
-   {
-    "sha": "29fb20d",
-    "data": "2026-12-02",
-    "assunto": "chore: integração onda A — 13 PRs de docs, testes e infra (#344)"
    }
   ],
-  "arquivos_mudados_7d": 498,
+  "arquivos_mudados_7d": 501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -176,6 +176,10 @@
     "mudancas": 19
    },
    {
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 19
+   },
+   {
     "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 19
    },
@@ -186,10 +190,6 @@
    {
     "pasta": "tests/check-performance-budget.node.mjs",
     "mudancas": 18
-   },
-   {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 16
    },
    {
     "pasta": "tests/api/contracts",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 74
+    "mudancas": 71
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -226,16 +226,16 @@
     "mudancas": 31
    },
    {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 30
+   },
+   {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 30
    },
    {
     "arquivo": "src/components/Layout.tsx",
     "mudancas": 30
-   },
-   {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 29
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -270,16 +270,16 @@
     "mudancas": 23
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 22
+   },
+   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 22
    },
    {
     "arquivo": "tests/api/lead-requests.test.ts",
     "mudancas": 22
-   },
-   {
-    "arquivo": ".env.example",
-    "mudancas": 21
    },
    {
     "arquivo": "api/_lib/siteDatabase.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 199
+    "commits": 202
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1056,
-  "arquivos_codigo": 434,
-  "linhas_codigo": 78312,
+  "arquivos_total": 1058,
+  "arquivos_codigo": 436,
+  "linhas_codigo": 78443,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 256,
+  "testes": 257,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -695,8 +695,8 @@
    "linhas": 989
   },
   "src/lib": {
-   "arquivos": 120,
-   "linhas": 12441
+   "arquivos": 122,
+   "linhas": 12542
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 40,
-   "linhas": 7037
+   "linhas": 7067
   },
   "src/test": {
    "arquivos": 1,

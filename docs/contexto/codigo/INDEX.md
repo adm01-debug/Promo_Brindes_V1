@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `607e3cada1497da5ad2752b6fd7056fe3e426e3c` (2026-12-04T07:00:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0bd1958627c2d99c37d05f58c8227bbfc32585e` (2026-12-04T11:11:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (349), Markdown (210), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
+- linguagens: TypeScript (351), Markdown (210), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1056 |
-| arquivos_codigo | 434 |
-| linhas_codigo | 78312 |
+| arquivos_total | 1058 |
+| arquivos_codigo | 436 |
+| linhas_codigo | 78443 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 27 |
 | migrations | 90 |
 | cron_jobs | 0 |
-| testes | 256 |
+| testes | 257 |
 | workflows | 19 |
 | scripts | 44 |
 | docs_md | 210 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (20)
 - componentes: src/components (25), src/pages (20), src/context (2)
 - hooks: src/lib (6), src/context (2)
-- servicos_logica: src/lib (63), api/_lib (22), src/context (3)
-- testes: co-localizado (*.test) (99), tests/ (83), e2e/ (20)
+- servicos_logica: src/lib (64), api/_lib (22), src/context (3)
+- testes: co-localizado (*.test) (100), tests/ (83), e2e/ (20)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | api/_lib | 0 | 0 | 22 | 0 | 0 | 0 |
 | components | 0 | 0 | 26 | 7 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 63 | 9 | 0 | 0 |
+| lib | 0 | 0 | 64 | 9 | 0 | 0 |
 | pages | 7 | 20 | 20 | 9 | 0 | 0 |
 | shared | 0 | 0 | 12 | 0 | 0 | 0 |
 
@@ -179,15 +179,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (77)
-- e2e/smoke.spec.ts (74)
-- src/styles.css (46)
+- e2e/smoke.spec.ts (71)
+- src/styles.css (45)
 - docs/DATABASE_DICTIONARY.md (41)
 - src/pages/QuotePage.tsx (40)
 - package-lock.json (39)
 - vercel.json (31)
+- .github/workflows/quality.yml (30)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
 - src/components/Layout.tsx (30)
-- .github/workflows/quality.yml (29)
 - docs/DATABASE_SCHEMA.md (28)
 - scripts/check-performance-budget.mjs (27)
 - analise-prs/funcionalidades.csv (26)
@@ -360,7 +360,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (225 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (226 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -416,6 +416,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `b0bd195` fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)
+- 2026-12-04 `3375fe9` chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)
+- 2026-12-04 `2f3d86e` chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)
 - 2026-12-04 `607e3ca` fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)
 - 2026-12-04 `8f47039` fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)
 - 2026-12-04 `8b7fdf3` test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)
@@ -428,9 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `50c88a9` feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)
 - 2026-12-03 `b3804f0` feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)
 - 2026-12-03 `66436b7` fix(env): guard do .env.example cobre vite.config.ts (CRIT-2-1/2-2) (#375)
-- 2026-12-03 `0f4746f` fix(claims): reancora o inventario de afirmacoes ao codigo atual (#374)
-- 2026-12-03 `d3cc58d` fix(db): revoga o EXECUTE da função legada de retenção de anexos (MG4/PF-81) (#357)
-- 2026-12-03 `7e36722` feat: remove GPS, autor e dados de câmera dos anexos no servidor (D11/PF-35) (#361)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

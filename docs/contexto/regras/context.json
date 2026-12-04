@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "607e3cada1497da5ad2752b6fd7056fe3e426e3c",
+  "sha": "b0bd1958627c2d99c37d05f58c8227bbfc32585e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 08:34 UTC",
-  "files_total": 882,
-  "code_files": 578,
-  "code_lines": 103584,
+  "generated_at": "2026-12-04 11:15 UTC",
+  "files_total": 884,
+  "code_files": 580,
+  "code_lines": 103715,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4dbf265007fbd2b8",
+ "facts_hash": "edcd9e978fae5150",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -323,7 +323,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 246,
+   ".ts": 248,
    ".sql": 143,
    ".tsx": 103,
    ".mjs": 77,
@@ -9064,7 +9064,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -9328,7 +9328,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "/produto/:identifier",
@@ -10506,8 +10506,8 @@
   },
   {
    "module": "src/lib",
-   "files": 120,
-   "lines": 12441,
+   "files": 122,
+   "lines": 12542,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10530,6 +10530,7 @@
     "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
     "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft",
     "contactRequest.ts: buildContactPayload, buildContactEmailHref, ContactSubmitResult, submitContactRequest",
+    "controllerIdentity.ts: DATA_CONTROLLER_NAME, DATA_CONTROLLER_LEGAL_NAME, DATA_CONTROLLER_TAX_ID, DATA_CONTROLLER_ADDRESS, PRIVACY_CONTACT_EMAIL, DPO_NAME",
     "customerAccount.ts: CustomerAccessReport, CustomerDataExport, CustomerProfileCorrection, isProposalExpired, customerStatusOptions, customerStatusLabel",
     "customerAuthRedirect.ts: customerAuthRedirect",
     "customerOccasionFavorites.ts: listMyOccasionFavorites, setMyOccasionFavorite",
@@ -10548,8 +10549,7 @@
     "productSeo.ts: productSeo",
     "quantityAdjustment.ts: minimumQuantityNotice",
     "quoteBriefing.ts: EMPTY_QUOTE_BRIEFING, quoteBriefingLabels, QuoteBriefingValidationError, MINIMUM_PRODUCTION_BUSINESS_DAYS, businessDay, addBusinessDays",
-    "quoteCalendar.ts: localDateInputValue",
-    "quoteConfirmation.ts: ConfirmationDeliveryStatus, quoteConfirmationTitle, confirmationDeliveryLabel, quoteAnalysisPromise"
+    "quoteCalendar.ts: localDateInputValue"
    ],
    "docs": [
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
@@ -10557,7 +10557,7 @@
     "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …",
     "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir.",
     "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\".",
-    "overlayDismiss.ts: N-042: o fundo de uma sobreposição só fecha num clique completo nele, ou seja, pressionar e soltar no próprio fundo. Antes, fechava no `mousedown`, e quem selecionava texto num campo do painel e soltava o mouse fora perdia o painel."
+    "controllerIdentity.ts: Identidade do controlador de dados do site, em um único lugar. A razão social, o nome fantasia e o número de inscrição fiscal entram pelas variáveis VITE_SITE_CONTROLLER_*, preenchidas no ambiente do deploy: dado cadastral da empresa não fica versionado no código. Sem a variável, a página de privaci …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -10614,6 +10614,8 @@
     "src/lib/contactDraft.ts",
     "src/lib/contactRequest.test.ts",
     "src/lib/contactRequest.ts",
+    "src/lib/controllerIdentity.test.ts",
+    "src/lib/controllerIdentity.ts",
     "src/lib/customerAccount.delete.test.ts",
     "src/lib/customerAccount.rpc.test.ts",
     "src/lib/customerAccount.test.ts",
@@ -10651,15 +10653,13 @@
     "src/lib/quoteBriefing.test.ts",
     "src/lib/quoteBriefing.ts",
     "src/lib/quoteCalendar.ts",
-    "src/lib/quoteConfirmation.test.ts",
-    "src/lib/quoteConfirmation.ts",
-    "src/lib/quoteDraft.test.ts"
+    "src/lib/quoteConfirmation.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 40,
-   "lines": 7037,
+   "lines": 7067,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -15491,6 +15491,11 @@
     "file": "src/lib/contactRequest.ts",
     "name": "DEFAULT_CONTACT_EMAIL",
     "value": "'adm01@promobrindes.com.br'"
+   },
+   {
+    "file": "src/lib/controllerIdentity.ts",
+    "name": "DATA_PROTECTION_AUTHORITY",
+    "value": "'Autoridade Nacional de Proteção de Dados (ANPD)'"
    },
    {
     "file": "src/lib/hooks.ts",
@@ -23728,6 +23733,22 @@
     "name": "envia somente JSON para um endpoint autorizado"
    },
    {
+    "file": "src/lib/controllerIdentity.test.ts",
+    "name": "controllerIdentity"
+   },
+   {
+    "file": "src/lib/controllerIdentity.test.ts",
+    "name": "monta a descrição do controlador com razão social e inscrição fiscal quando configuradas"
+   },
+   {
+    "file": "src/lib/controllerIdentity.test.ts",
+    "name": "não inventa dado cadastral quando o ambiente não configura a empresa"
+   },
+   {
+    "file": "src/lib/controllerIdentity.test.ts",
+    "name": "usa o e-mail geral como canal do encarregado enquanto não houver canal próprio"
+   },
+   {
     "file": "src/lib/customerAccount.delete.test.ts",
     "name": "exclusão de conta (E-083)"
    },
@@ -25082,6 +25103,10 @@
    {
     "file": "src/pages/PrivacyPage.test.tsx",
     "name": "não promete que a cópia por WhatsApp sempre será entregue"
+   },
+   {
+    "file": "src/pages/PrivacyPage.test.tsx",
+    "name": "nomeia controlador, encarregado, autoridade nacional e base legal (E-186)"
    },
    {
     "file": "src/pages/ProductPage.quantity.test.tsx",
@@ -45320,6 +45345,41 @@
     }
    ]
   },
+  "src/lib/controllerIdentity.test.ts": {
+   "path": "src/lib/controllerIdentity.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "controllerIdentity",
+    "monta a descrição do controlador com razão social e inscrição fiscal quando configuradas",
+    "não inventa dado cadastral quando o ambiente não configura a empresa",
+    "usa o e-mail geral como canal do encarregado enquanto não houver canal próprio"
+   ]
+  },
+  "src/lib/controllerIdentity.ts": {
+   "path": "src/lib/controllerIdentity.ts",
+   "lines": 53,
+   "exports": [
+    "const DATA_CONTROLLER_NAME",
+    "const DATA_CONTROLLER_LEGAL_NAME",
+    "const DATA_CONTROLLER_TAX_ID",
+    "const DATA_CONTROLLER_ADDRESS",
+    "const PRIVACY_CONTACT_EMAIL",
+    "const DPO_NAME",
+    "const DPO_EMAIL",
+    "const DATA_PROTECTION_AUTHORITY",
+    "function describeDataController",
+    "function describeDataProtectionOfficer",
+    "function isControllerIdentityComplete"
+   ],
+   "params": [
+    {
+     "name": "DATA_PROTECTION_AUTHORITY",
+     "value": "'Autoridade Nacional de Proteção de Dados (ANPD)'"
+    }
+   ],
+   "doc": "Identidade do controlador de dados do site, em um único lugar. A razão social, o nome fantasia e o número de inscrição fiscal entram pelas variáveis VITE_SITE_CONTROLLER_*, preenchidas no ambiente do deploy: dado cadastral da empresa não fica versionado no código. Sem a variável, a página de privaci …"
+  },
   "src/lib/customerAccount.delete.test.ts": {
    "path": "src/lib/customerAccount.delete.test.ts",
    "lines": 21,
@@ -47300,22 +47360,24 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 36,
+   "lines": 51,
    "is_test": true,
    "tests": [
     "PrivacyPage",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
-    "não promete que a cópia por WhatsApp sempre será entregue"
+    "não promete que a cópia por WhatsApp sempre será entregue",
+    "nomeia controlador, encarregado, autoridade nacional e base legal (E-186)"
    ]
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 30,
+   "lines": 45,
    "exports": [
     "function PrivacyPage"
    ],
    "navigates": [
-    "/minha-conta"
+    "/minha-conta",
+    "/privacidade"
    ]
   },
   "src/pages/ProductPage.quantity.test.tsx": {
@@ -49799,10 +49861,44 @@
   }
  },
  "git": {
-  "sha": "607e3cada1497da5ad2752b6fd7056fe3e426e3c",
+  "sha": "b0bd1958627c2d99c37d05f58c8227bbfc32585e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b0bd195",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)",
+    "files": [
+     ".github/workflows/quality.yml",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
+   {
+    "sha": "3375fe9",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
+    ]
+   },
+   {
+    "sha": "2f3d86e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)",
+    "files": [
+     ".env.example",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/controllerIdentity.test.ts",
+     "src/lib/controllerIdentity.ts",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/pages/PrivacyPage.tsx"
+    ]
+   },
    {
     "sha": "607e3ca",
     "date": "2026-12-04",
@@ -50183,39 +50279,20 @@
     "author": "Claude",
     "subject": "Merge remote-tracking branch 'origin/main' into claude/chore-integracao-onda-a-261202-1102",
     "files": []
-   },
-   {
-    "sha": "30d0e8b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: integração onda B — front, SEO, performance e arquitetura (7 PRs) (#345)",
-    "files": []
-   },
-   {
-    "sha": "c269d8f",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "fix: runbook do pedido do titular acompanha a redefinição de erase_customer_data",
-    "files": [
-     "docs/RUNBOOK_PEDIDO_TITULAR.md"
-    ]
-   },
-   {
-    "sha": "4a90326",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/fix-mg5-retroativo-log-comercial-261201-1425' into claude/feat-integracao-onda-c-261202-1130",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    16
+    19
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    3
+    4
+   ],
+   [
+    ".env.example",
+    4
    ],
    [
     "src/pages/QuotePage.context.test.tsx",
@@ -50230,12 +50307,12 @@
     3
    ],
    [
-    ".env.example",
+    "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    3
+    "src/pages/PrivacyPage.tsx",
+    2
    ],
    [
     "src/lib/customerAccount.ts",
@@ -50279,10 +50356,6 @@
    ],
    [
     "tests/api/briefing-assets.test.ts",
-    2
-   ],
-   [
-    "docs/RUNBOOK_PEDIDO_TITULAR.md",
     2
    ],
    [

@@ -740,7 +740,8 @@
   "src/pages/PrivacyPage.tsx": [
    "shared/pageMeta.ts",
    "src/components/InternalBreadcrumbs.tsx",
-   "src/components/Seo.tsx"
+   "src/components/Seo.tsx",
+   "src/lib/controllerIdentity.ts"
   ],
   "src/pages/ProductPage.tsx": [
    "src/components/CatalogFeedback.tsx",

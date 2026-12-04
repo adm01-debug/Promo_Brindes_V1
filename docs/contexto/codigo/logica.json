@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 107,
+ "total": 108,
  "por_camada": {
   "api": 38,
   "context": 3,
-  "lib": 63,
+  "lib": 64,
   "python": 3
  },
  "arquivos": [
@@ -2134,6 +2134,39 @@
     "components"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/controllerIdentity.ts",
+   "camada": "lib",
+   "exports": [
+    "DATA_CONTROLLER_ADDRESS",
+    "DATA_CONTROLLER_LEGAL_NAME",
+    "DATA_CONTROLLER_NAME",
+    "DATA_CONTROLLER_TAX_ID",
+    "DATA_PROTECTION_AUTHORITY",
+    "DPO_EMAIL",
+    "DPO_NAME",
+    "PRIVACY_CONTACT_EMAIL",
+    "describeDataController",
+    "describeDataProtectionOfficer",
+    "isControllerIdentityComplete"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
