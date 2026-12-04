@@ -21,7 +21,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (101)",
-   "tests/ (83)",
+   "tests/ (84)",
    "e2e/ (20)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: reintegra o trabalho real das PRs 403-423 (branches reescritas sem conteudo) (#443)",
+   "fix(testes): testes de API deixam de herdar a chave publicavel do shell (#456)",
    "fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)",
    "fix(legibilidade): topo do briefing volta ao fundo claro e passos ganham contraste (E-093, E-094) (#453)",
-   "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)",
-   "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)",
-   "fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)"
+   "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

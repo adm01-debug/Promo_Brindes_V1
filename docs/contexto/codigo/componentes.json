@@ -277,7 +277,7 @@
     "ProductCard"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 103,
    "dominio": "components",
    "hooks_locais": [
     "useQuoteCart"

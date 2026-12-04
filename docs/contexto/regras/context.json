@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "60cf7bd5259334eac39b575f334d58055bbc162b",
+  "sha": "c07aabe1d33bca57e74ec00a44b760e03b8689db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 18:01 UTC",
-  "files_total": 885,
-  "code_files": 581,
-  "code_lines": 104017,
+  "generated_at": "2026-12-04 19:06 UTC",
+  "files_total": 886,
+  "code_files": 582,
+  "code_lines": 104141,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "8be816033050f7c0",
+ "facts_hash": "96aaef8e390dcf31",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -323,7 +323,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 248,
+   ".ts": 249,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -10012,7 +10012,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 4235,
+   "lines": 4260,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10381,7 +10381,7 @@
   {
    "module": "src/components",
    "files": 44,
-   "lines": 4632,
+   "lines": 4643,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10516,7 +10516,7 @@
   {
    "module": "src/lib",
    "files": 122,
-   "lines": 12580,
+   "lines": 12615,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10668,7 +10668,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7177,
+   "lines": 7193,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10785,8 +10785,8 @@
   },
   {
    "module": "tests",
-   "files": 83,
-   "lines": 16500,
+   "files": 84,
+   "lines": 16537,
    "tables": [
     "constructor",
     "quote_requests",
@@ -10908,7 +10908,7 @@
     "tests/scripts/scheduled-watchers.test.ts",
     "tests/scripts/verify-vercel-artifact.test.ts",
     "tests/ui/app-route-boundary.test.tsx",
-    "tests/ui/gift-lovers-signature.test.tsx"
+    "tests/ui/estilos-legibilidade.test.ts"
    ]
   }
  ],
@@ -13835,6 +13835,10 @@
    {
     "file": "src/lib/useCatalogPageState.ts",
     "text": "não pode fazer o briefing herdar um contexto errado rumo ao comercial."
+   },
+   {
+    "file": "src/lib/useCatalogPageState.ts",
+    "text": "E-099: o botao fica acionavel mesmo no limite para explicar o motivo"
    },
    {
     "file": "src/lib/useInitialSuccessScroll.ts",
@@ -17424,11 +17428,11 @@
    },
    {
     "file": "e2e/smoke.spec.ts",
-    "name": "filtro ativo ganha contorno no modo de cores forçadas (E-107)"
+    "name": "busca do kit informa o total e entrega a segunda página (E-089)"
    },
    {
     "file": "e2e/smoke.spec.ts",
-    "name": "busca do kit informa o total e entrega a segunda página (E-089)"
+    "name": "quarto produto na comparação explica o limite em vez de desabilitar o botão (E-099)"
    },
    {
     "file": "e2e/smoke.spec.ts",
@@ -17441,6 +17445,10 @@
    {
     "file": "e2e/smoke.spec.ts",
     "name": "título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)"
+   },
+   {
+    "file": "e2e/smoke.spec.ts",
+    "name": "filtro ativo ganha contorno no modo de cores forçadas (E-107)"
    },
    {
     "file": "e2e/viewports.spec.ts",
@@ -22323,6 +22331,10 @@
     "name": "avisa o formulario enquanto o arquivo esta subindo e mostra o progresso do arquivo"
    },
    {
+    "file": "src/components/BriefingAssetUploader.test.tsx",
+    "name": "deixa o campo nativo fora da tabulacao e oculto para a tecnologia assistiva (E-092)"
+   },
+   {
     "file": "src/components/CampaignFinder.test.tsx",
     "name": "resumo editável do briefing"
    },
@@ -24707,6 +24719,10 @@
     "name": "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão"
    },
    {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "explica o limite da comparação ao acionar o quarto produto (E-099)"
+   },
+   {
     "file": "src/lib/useInitialSuccessScroll.test.tsx",
     "name": "rolagem inicial da confirmação"
    },
@@ -25145,6 +25161,10 @@
    {
     "file": "src/pages/PrivacyPage.test.tsx",
     "name": "não promete que a cópia por WhatsApp sempre será entregue"
+   },
+   {
+    "file": "src/pages/PrivacyPage.test.tsx",
+    "name": "declara a transferência internacional de dados e a salvaguarda adotada (E-187)"
    },
    {
     "file": "src/pages/PrivacyPage.test.tsx",
@@ -29455,6 +29475,18 @@
     "name": "mostra a página normalmente quando não há erro"
    },
    {
+    "file": "tests/ui/estilos-legibilidade.test.ts",
+    "name": "legibilidade do texto de apoio (E-154)"
+   },
+   {
+    "file": "tests/ui/estilos-legibilidade.test.ts",
+    "name": "nenhuma regra declara fonte abaixo de 0,625rem"
+   },
+   {
+    "file": "tests/ui/estilos-legibilidade.test.ts",
+    "name": "mede o piso de verdade (fonte encontrada, nao arquivo vazio)"
+   },
+   {
     "file": "tests/ui/gift-lovers-signature.test.tsx",
     "name": "assinatura Gift Lovers"
    },
@@ -29565,6 +29597,10 @@
    {
     "file": "tests/ui/seo-shell-infra.test.tsx",
     "name": "o shell servido mantém o JSON-LD da organização com logotipo, perfis e contato"
+   },
+   {
+    "file": "tests/ui/seo-shell-infra.test.tsx",
+    "name": "o JSON-LD da organização diz o horário comercial do atendimento"
    },
    {
     "file": "tests/ui/seo-shell-infra.test.tsx",
@@ -38295,7 +38331,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2108,
+   "lines": 2133,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -38406,11 +38442,12 @@
     "navegação de catálogo por query fecha menu e reposiciona resultados",
     "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono",
     "impressão mantém a seleção legível e gera PDF paginado",
-    "filtro ativo ganha contorno no modo de cores forçadas (E-107)",
     "busca do kit informa o total e entrega a segunda página (E-089)",
+    "quarto produto na comparação explica o limite em vez de desabilitar o botão (E-099)",
     "rótulos em inglês da home são declarados como inglês (E-104)",
     "cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)",
-    "título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)"
+    "título com efeito glitch aparece uma vez na árvore de acessibilidade (E-090)",
+    "filtro ativo ganha contorno no modo de cores forçadas (E-107)"
    ],
    "webhook_events": [
     "revoke"
@@ -43315,7 +43352,7 @@
   },
   "src/components/BriefingAssetUploader.test.tsx": {
    "path": "src/components/BriefingAssetUploader.test.tsx",
-   "lines": 128,
+   "lines": 140,
    "is_test": true,
    "temporal": [
     "await waitFor(() => expect(onBusyChange).toHaveBeenLastCalledWith(false), { timeout: 3000 });"
@@ -43328,7 +43365,8 @@
     "mantém o upload da sessão atual disponível para selecionar",
     "não restaura anexos da sessão anterior após renovar a mesma conta",
     "mantém arquivo antigo não verificado indisponível para seleção, mas permite removê-lo",
-    "avisa o formulario enquanto o arquivo esta subindo e mostra o progresso do arquivo"
+    "avisa o formulario enquanto o arquivo esta subindo e mostra o progresso do arquivo",
+    "deixa o campo nativo fora da tabulacao e oculto para a tecnologia assistiva (E-092)"
    ]
   },
   "src/components/BriefingAssetUploader.tsx": {
@@ -43655,7 +43693,7 @@
   },
   "src/components/ProductCard.tsx": {
    "path": "src/components/ProductCard.tsx",
-   "lines": 104,
+   "lines": 103,
    "exports": [
     "function ProductCard"
    ]
@@ -46703,7 +46741,7 @@
   },
   "src/lib/useCatalogPageState.test.tsx": {
    "path": "src/lib/useCatalogPageState.test.tsx",
-   "lines": 138,
+   "lines": 165,
    "is_test": true,
    "rule_comments": [
     "`has_query` da busca nova não pode ser combinado com o total da busca antiga."
@@ -46718,12 +46756,13 @@
     "marca a visualizacao como navegacao quando nao ha termo de busca",
     "marca a busca por SKU exato como busca, e não como navegação",
     "nao registra visualizacao enquanto a consulta ainda descreve a busca anterior",
-    "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão"
+    "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão",
+    "explica o limite da comparação ao acionar o quarto produto (E-099)"
    ]
   },
   "src/lib/useCatalogPageState.ts": {
    "path": "src/lib/useCatalogPageState.ts",
-   "lines": 338,
+   "lines": 346,
    "exports": [
     "function useCatalogPageState"
    ],
@@ -46731,7 +46770,8 @@
     "`exactSku` assume — um código de produto não deve ser reinterpretado como",
     "apenas quando essa é a ordem selecionada.",
     "Sem recorte de campanha ativo, o contexto do carrinho não deve reter uma",
-    "não pode fazer o briefing herdar um contexto errado rumo ao comercial."
+    "não pode fazer o briefing herdar um contexto errado rumo ao comercial.",
+    "E-099: o botao fica acionavel mesmo no limite para explicar o motivo"
    ],
    "hooks": [
     "useCatalogPageState"
@@ -47437,12 +47477,13 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 52,
+   "lines": 68,
    "is_test": true,
    "tests": [
     "PrivacyPage",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
     "não promete que a cópia por WhatsApp sempre será entregue",
+    "declara a transferência internacional de dados e a salvaguarda adotada (E-187)",
     "declara a transferência internacional de dados e a salvaguarda adotada (E-187)"
    ]
   },
@@ -48769,7 +48810,7 @@
   },
   "tests/api/briefing-assets.test.ts": {
    "path": "tests/api/briefing-assets.test.ts",
-   "lines": 381,
+   "lines": 384,
    "is_test": true,
    "tests": [
     "inspeção server-side de anexos privados",
@@ -48936,7 +48977,7 @@
   },
   "tests/api/customer-proposals.test.ts": {
    "path": "tests/api/customer-proposals.test.ts",
-   "lines": 229,
+   "lines": 232,
    "is_test": true,
    "errors": [
     "A assinatura de URL esperada não ocorreu."
@@ -49830,6 +49871,16 @@
     "mostra a página normalmente quando não há erro"
    ]
   },
+  "tests/ui/estilos-legibilidade.test.ts": {
+   "path": "tests/ui/estilos-legibilidade.test.ts",
+   "lines": 21,
+   "is_test": true,
+   "tests": [
+    "legibilidade do texto de apoio (E-154)",
+    "nenhuma regra declara fonte abaixo de 0,625rem",
+    "mede o piso de verdade (fonte encontrada, nao arquivo vazio)"
+   ]
+  },
   "tests/ui/gift-lovers-signature.test.tsx": {
    "path": "tests/ui/gift-lovers-signature.test.tsx",
    "lines": 28,
@@ -49906,7 +49957,7 @@
   },
   "tests/ui/seo-shell-infra.test.tsx": {
    "path": "tests/ui/seo-shell-infra.test.tsx",
-   "lines": 179,
+   "lines": 189,
    "is_test": true,
    "navigates": [
     "/catalogo"
@@ -49927,6 +49978,7 @@
     "exige Disallow: /api/ e mantém as rotas públicas liberadas",
     "E-139: dado da organização no documento servido",
     "o shell servido mantém o JSON-LD da organização com logotipo, perfis e contato",
+    "o JSON-LD da organização diz o horário comercial do atendimento",
     "a agenda de datas deriva a URL da configuração",
     "E-140: metadados de compartilhamento completos e iguais nos dois lados",
     "documento base declara dimensões, texto alternativo e campos do X/Twitter",
@@ -49941,10 +49993,41 @@
   }
  },
  "git": {
-  "sha": "60cf7bd5259334eac39b575f334d58055bbc162b",
+  "sha": "c07aabe1d33bca57e74ec00a44b760e03b8689db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c07aabe",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: reintegra o trabalho real das PRs 403-423 (branches reescritas sem conteudo) (#443)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "index.html",
+     "src/components/BriefingAssetUploader.test.tsx",
+     "src/components/ProductCard.tsx",
+     "src/lib/useCatalogPageState.test.tsx",
+     "src/lib/useCatalogPageState.ts",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/styles.css",
+     "tests/ui/estilos-legibilidade.test.ts",
+     "tests/ui/seo-shell-infra.test.tsx"
+    ]
+   },
+   {
+    "sha": "c21dc07",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(testes): testes de API deixam de herdar a chave publicavel do shell (#456)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/briefing-assets.test.ts",
+     "tests/api/customer-proposals.test.ts"
+    ]
+   },
    {
     "sha": "60cf7bd",
     "date": "2026-12-04",
@@ -50281,37 +50364,28 @@
      "scripts/validate-env-example.mjs",
      "tests/validate-env-example.node.mjs"
     ]
-   },
-   {
-    "sha": "0f4746f",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(claims): reancora o inventario de afirmacoes ao codigo atual (#374)",
-    "files": [
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json"
-    ]
-   },
-   {
-    "sha": "d3cc58d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(db): revoga o EXECUTE da função legada de retenção de anexos (MG4/PF-81) (#357)",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md",
-     "site-supabase/supabase/migrations/20261202150000_revoke_legacy_briefing_asset_retention.sql",
-     "site-supabase/supabase/tests/database/briefing_assets.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    27
+    29
    ],
    [
     "e2e/smoke.spec.ts",
-    10
+    11
+   ],
+   [
+    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    4
+   ],
+   [
+    "src/styles.css",
+    4
+   ],
+   [
+    "src/pages/PrivacyPage.test.tsx",
+    3
    ],
    [
     "src/lib/customerAccount.ts",
@@ -50326,19 +50400,7 @@
     3
    ],
    [
-    "src/styles.css",
-    3
-   ],
-   [
-    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    3
-   ],
-   [
     "src/pages/QuotePage.context.test.tsx",
-    2
-   ],
-   [
-    "src/pages/PrivacyPage.test.tsx",
     2
    ],
    [
@@ -50366,23 +50428,23 @@
     2
    ],
    [
-    "src/lib/customerAccount.rpc.test.ts",
+    "index.html",
     1
    ],
    [
-    "src/pages/CustomerQuotePage.adjustment.test.tsx",
+    "src/components/BriefingAssetUploader.test.tsx",
     1
    ],
    [
-    "src/pages/CustomerQuotePage.tsx",
+    "src/components/ProductCard.tsx",
     1
    ],
    [
-    "src/pages/KitBuilderPage.e089.test.tsx",
+    "src/lib/useCatalogPageState.test.tsx",
     1
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "src/lib/useCatalogPageState.ts",
     1
    ]
   ]

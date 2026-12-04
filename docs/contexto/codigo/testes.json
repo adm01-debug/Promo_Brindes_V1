@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 258,
+ "total": 259,
  "por_tipo": {
   "contrato": 10,
   "e2e": 20,
   "pytest": 4,
-  "unit": 179
+  "unit": 180
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 83
+   "arquivos": 84
   },
   {
    "padrao": "e2e/",
@@ -139,9 +139,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2108,
+   "linhas": 2133,
    "testa": [],
-   "casos": 93
+   "casos": 94
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -246,13 +246,13 @@
   {
    "arquivo": "src/components/BriefingAssetUploader.test.tsx",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 140,
    "testa": [
     "src/components/BriefingAssetUploader.tsx",
     "src/lib/analytics.ts",
     "src/lib/briefingAssets.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/CampaignFinder.test.tsx",
@@ -957,12 +957,12 @@
   {
    "arquivo": "src/lib/useCatalogPageState.test.tsx",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 165,
    "testa": [
     "src/lib/useCatalogPageState.ts",
     "src/types.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -1146,12 +1146,12 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 68,
    "testa": [
     "src/lib/quoteConfirmation.ts",
     "src/pages/PrivacyPage.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/ProductPage.quantity.test.tsx",
@@ -1227,7 +1227,7 @@
   {
    "arquivo": "tests/api/briefing-assets.test.ts",
    "tipo": "unit",
-   "linhas": 381,
+   "linhas": 384,
    "testa": [
     "api/_lib/fileSignatures.ts",
     "api/_lib/leadHandler.ts",
@@ -1382,7 +1382,7 @@
   {
    "arquivo": "tests/api/customer-proposals.test.ts",
    "tipo": "unit",
-   "linhas": 229,
+   "linhas": 232,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/customer-proposals.ts"
@@ -1866,6 +1866,13 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/ui/estilos-legibilidade.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/ui/gift-lovers-signature.test.tsx",
    "tipo": "unit",
    "linhas": 28,
@@ -1909,14 +1916,14 @@
   {
    "arquivo": "tests/ui/seo-shell-infra.test.tsx",
    "tipo": "unit",
-   "linhas": 179,
+   "linhas": 189,
    "testa": [
     "api/_lib/pageShell.ts",
     "api/not-found.ts",
     "api/site-page.ts",
     "src/components/Seo.tsx"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "tests/validate-agent-instructions.node.mjs",

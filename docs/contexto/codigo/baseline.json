@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "60cf7bd5259334eac39b575f334d58055bbc162b",
+  "commit": "c07aabe1d33bca57e74ec00a44b760e03b8689db",
   "branch": "main",
-  "data_commit": "2026-12-04T18:01:23Z",
+  "data_commit": "2026-12-04T18:58:54Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c07aabe",
+    "data": "2026-12-04",
+    "assunto": "fix: reintegra o trabalho real das PRs 403-423 (branches reescritas sem conteudo) (#443)"
+   },
+   {
+    "sha": "c21dc07",
+    "data": "2026-12-04",
+    "assunto": "fix(testes): testes de API deixam de herdar a chave publicavel do shell (#456)"
+   },
    {
     "sha": "60cf7bd",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "96ac92c",
     "data": "2026-12-04",
     "assunto": "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)"
-   },
-   {
-    "sha": "32a2529",
-    "data": "2026-12-03",
-    "assunto": "fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)"
-   },
-   {
-    "sha": "76358de",
-    "data": "2026-12-03",
-    "assunto": "feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)"
    }
   ],
-  "arquivos_mudados_7d": 503,
+  "arquivos_mudados_7d": 504,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 32
+    "mudancas": 34
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -180,11 +180,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
+    "pasta": "src/styles.css",
+    "mudancas": 20
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -215,22 +215,26 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 32
+    "mudancas": 34
+   },
+   {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 30
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 30
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
+    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 29
    },
    {
@@ -242,11 +246,7 @@
     "mudancas": 28
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 28
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 27
    },
    {
@@ -258,7 +258,7 @@
     "mudancas": 26
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 26
    },
    {
@@ -271,7 +271,7 @@
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/release.yml",
@@ -279,29 +279,29 @@
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "tests/api/lead-requests.test.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "api/_lib/siteDatabase.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 20
+    "mudancas": 21
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 215
+    "commits": 217
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1059,
-  "arquivos_codigo": 437,
-  "linhas_codigo": 78745,
+  "arquivos_total": 1060,
+  "arquivos_codigo": 438,
+  "linhas_codigo": 78869,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 258,
+  "testes": 259,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2108
+   "linhas": 2133
   },
   "e2e/support": {
    "arquivos": 2,
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 44,
-   "linhas": 4632
+   "linhas": 4643
   },
   "src/context": {
    "arquivos": 9,
@@ -696,7 +696,7 @@
   },
   "src/lib": {
    "arquivos": 122,
-   "linhas": 12580
+   "linhas": 12615
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -704,7 +704,7 @@
   },
   "src/pages": {
    "arquivos": 41,
-   "linhas": 7177
+   "linhas": 7193
   },
   "src/test": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7457
+   "linhas": 7463
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -823,8 +823,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 5,
-   "linhas": 554
+   "arquivos": 6,
+   "linhas": 585
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
