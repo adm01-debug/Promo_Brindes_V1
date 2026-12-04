@@ -18,6 +18,7 @@ vi.mock('../lib/customerAccount', async (importOriginal) => ({
 }));
 
 import CustomerQuotePage from './CustomerQuotePage';
+import { ADJUSTMENT_PENDING_LIMIT_MESSAGE, CustomerAreaError } from '../lib/customerAccount';
 
 const pedidoCliente = {
   id: '11111111-1111-4111-8111-111111111111', protocol: 'PB-2026-0001', status: 'new', createdAt: '2026-11-20T12:00:00.000Z',
@@ -37,6 +38,7 @@ describe('pedido de ajuste na Área do Cliente', () => {
 
   it('mensagem curta mostra o motivo, não um erro de conexão (E-068)', async () => {
     renderPage();
+    await screen.findByRole('heading', { name: 'Empresa Exemplo' });
     fireEvent.change(await screen.findByLabelText('O que você gostaria de revisar?'), { target: { value: 'x' } });
     fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Escreva pelo menos 2 caracteres');
@@ -45,10 +47,32 @@ describe('pedido de ajuste na Área do Cliente', () => {
 
   it('a confirmação de envio continua na tela depois de atualizar o orçamento (E-066)', async () => {
     renderPage();
+    await screen.findByRole('heading', { name: 'Empresa Exemplo' });
     fireEvent.change(await screen.findByLabelText('O que você gostaria de revisar?'), { target: { value: 'Trocar a cor para azul' } });
     fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
     await waitFor(() => expect(mocks.requestAdjustment).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(mocks.fetchQuote).toHaveBeenCalledTimes(2));
     expect(screen.getByText(/Pedido de ajuste enviado/)).toBeInTheDocument();
+  });
+
+  it('E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco', async () => {
+    mocks.requestAdjustment.mockRejectedValue(Object.assign(new Error('quote_not_found (SQLSTATE P0002)'), { code: 'P0002' }));
+    renderPage();
+    await screen.findByRole('heading', { name: 'Empresa Exemplo' });
+    fireEvent.change(await screen.findByLabelText(/revisar/i), { target: { value: 'Trocar a cor para azul' } });
+    fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent(/^N\u00e3o conseguimos carregar estas informa\u00e7\u00f5es agora\. Tente novamente em alguns instantes\.$/);
+    expect(alerta).not.toHaveTextContent(/quote_not_found|SQLSTATE|P0002/);
+  });
+
+  it('E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe', async () => {
+    mocks.requestAdjustment.mockRejectedValue(new CustomerAreaError('too_many_pending_adjustments', 'too_many_pending_adjustments'));
+    renderPage();
+    await screen.findByRole('heading', { name: 'Empresa Exemplo' });
+    fireEvent.change(await screen.findByLabelText(/revisar/i), { target: { value: 'Trocar a cor para azul' } });
+    fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(ADJUSTMENT_PENDING_LIMIT_MESSAGE);
+    expect(screen.getByRole('link', { name: 'Falar com a equipe' })).toHaveAttribute('href', '/contato');
   });
 });
