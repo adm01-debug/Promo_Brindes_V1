@@ -1286,7 +1286,7 @@
   {
    "arquivo": "tests/api/contracts/backward-compatibility.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 44,
+   "linhas": 68,
    "testa": [
     "api/contact-requests.ts",
     "api/quote-requests.ts"
@@ -1344,9 +1344,9 @@
   {
    "arquivo": "tests/api/contracts/response-shapes.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 209,
+   "linhas": 220,
    "testa": [],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",

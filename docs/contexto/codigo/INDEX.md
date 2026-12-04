@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53c01c55c31a64b0e87b1990fbd589693040912e` (2026-12-04T22:59:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0212abeae1ffc14eae4f9bc89f2eafc6b0a3c6e0` (2026-12-04T23:37:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1061 |
 | arquivos_codigo | 439 |
-| linhas_codigo | 78977 |
+| linhas_codigo | 79018 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -179,12 +179,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (72)
-- e2e/smoke.spec.ts (71)
+- e2e/smoke.spec.ts (70)
 - docs/DATABASE_DICTIONARY.md (41)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (39)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (40)
 - package-lock.json (39)
 - src/styles.css (37)
-- src/pages/QuotePage.tsx (36)
+- src/pages/QuotePage.tsx (35)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
 - .github/workflows/quality.yml (29)
 - scripts/check-performance-budget.mjs (29)
@@ -338,7 +338,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (133 linhas)
-- `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (74 linhas)
+- `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (84 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (488 linhas)
 - `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (270 linhas)
@@ -361,13 +361,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (242 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (243 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
 - `docs/METRICAS_FUNIL.md` — Métricas do funil — dicionário dos indicadores (36 linhas)
 - `docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md` — Plano em 100 etapas para aplicar os princípios de Carnegie à experiência da Promo Brindes (832 linhas)
-- `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` — Plano de correções e melhorias em 190 etapas — Promo Brindes V1 (1325 linhas)
+- `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` — Plano de correções e melhorias em 190 etapas — Promo Brindes V1 (1326 linhas)
 - `docs/PLANO_CORRECOES_50_ETAPAS_20260913.md` — Plano de melhorias e correções — 50 etapas — 13/09/2026 (770 linhas)
 - `docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md` — Plano de correções e melhorias — 50 etapas (banco de dados, integração e governança) (1522 linhas)
 - `docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260917.md` — Plano de correções e melhorias — 50 etapas (fase seguinte) (1292 linhas)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `0212abe` fix(api): separar 400 de forma de 422 de campo nas duas versões (E-004) (#462)
 - 2026-12-04 `53c01c5` feat(api): descontinuação da v1 com Deprecation/Sunset e contador por versão (E-044) (#460)
 - 2026-12-04 `baf1b23` fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)
 - 2026-12-04 `1229c8c` chore: regenera indice de execucao apos merge da 457 (#459)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `9fb8295` fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)
 - 2026-12-04 `e1ab269` test(home): trava o idioma dos rotulos em ingles (E-104) (#448)
 - 2026-12-04 `a8cb503` feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)
-- 2026-12-04 `ddea96b` fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
