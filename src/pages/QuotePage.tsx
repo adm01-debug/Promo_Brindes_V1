@@ -694,7 +694,7 @@ export default function QuotePage() {
   return (
     <>
       <Seo title="Solicitar orçamento" description="Revise sua seleção de brindes e envie um briefing para receber uma proposta personalizada." path="/orcamento" noIndex />
-      <header className="quote-page__header">
+      <div className="quote-page__header" role="group" aria-label="Resumo do seu orçamento">
         <div className="container">
           <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção para cotação · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
           <Link className="back-link" to="/catalogo"><ArrowLeft size={17} /> Continuar escolhendo</Link>
@@ -704,7 +704,7 @@ export default function QuotePage() {
           <button className="quote-print-button" type="button" onClick={() => { trackFunnelEvent('selection_printed', { item_count: cart.items.length }); window.print(); }}><Printer size={17} /> Imprimir / salvar em PDF</button>
           <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span><CheckCircle2 /></span>Seleção</li><li className="is-current"><span>2</span>Briefing</li><li><span>3</span>Curadoria</li></ol>
         </div>
-      </header>
+      </div>
 
       <section className="quote-print-summary" aria-label="Resumo da campanha para impressão">
         <strong>{briefing.actionName || cart.selectionTitle || 'Seleção para cotação'}</strong>
