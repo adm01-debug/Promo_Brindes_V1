@@ -122,34 +122,36 @@ export default function App() {
             <SpeedInsights beforeSend={redactTelemetryUrl} />
             <ScrollManager />
             <RouteAnnouncer />
-            <RouteBoundary>
-              <Layout>
-                <Suspense fallback={<RouteFallback />}>
+            {/* E-172: a barreira da rota fica dentro do layout, para que um erro
+                de página não derrube menu e rodapé. */}
+            <Layout>
+              <Suspense fallback={<RouteFallback />}>
+                <RouteBoundary>
                   <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/catalogo" element={<CatalogPage />} />
-                  <Route path="/catalogos" element={<CatalogsPage />} />
-                  <Route path="/montar-kit" element={<KitBuilderPage />} />
-                  <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
-                  <Route path="/produto/:identifier" element={<ProductPage />} />
-                  <Route path="/orcamento" element={<QuotePage />} />
-                  <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
-                  <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
-                  <Route path="/sobre" element={<AboutPage />} />
-                  <Route path="/contato" element={<ContactPage />} />
-                  <Route path="/privacidade" element={<PrivacyPage />} />
-                  <Route path="/entrar" element={<CustomerLoginPage />} />
-                  <Route path="/auth/confirm" element={<AuthConfirmPage />} />
-                  <Route path="/definir-senha" element={<SetPasswordPage />} />
-                  <Route path="/minha-conta" element={<CustomerAccountPage />} />
-                  <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
-                  <Route path="/admin/orcamentos" element={<BackofficePage />} />
-                  <Route path="/admin/contatos" element={<ContactBackofficePage />} />
-                  <Route path="*" element={<NotFoundPage />} />
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/catalogo" element={<CatalogPage />} />
+                    <Route path="/catalogos" element={<CatalogsPage />} />
+                    <Route path="/montar-kit" element={<KitBuilderPage />} />
+                    <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
+                    <Route path="/produto/:identifier" element={<ProductPage />} />
+                    <Route path="/orcamento" element={<QuotePage />} />
+                    <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
+                    <Route path="/sobre" element={<AboutPage />} />
+                    <Route path="/contato" element={<ContactPage />} />
+                    <Route path="/privacidade" element={<PrivacyPage />} />
+                    <Route path="/entrar" element={<CustomerLoginPage />} />
+                    <Route path="/auth/confirm" element={<AuthConfirmPage />} />
+                    <Route path="/definir-senha" element={<SetPasswordPage />} />
+                    <Route path="/minha-conta" element={<CustomerAccountPage />} />
+                    <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
+                    <Route path="/admin/orcamentos" element={<BackofficePage />} />
+                    <Route path="/admin/contatos" element={<ContactBackofficePage />} />
+                    <Route path="*" element={<NotFoundPage />} />
                   </Routes>
-                </Suspense>
-              </Layout>
-            </RouteBoundary>
+                </RouteBoundary>
+              </Suspense>
+            </Layout>
           </CustomerAuthProvider>
         </QuoteCartProvider>
       </BrowserRouter>
