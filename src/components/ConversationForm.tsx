@@ -15,7 +15,6 @@ const channelOptions: Array<{ value: QuoteResponseChannel; label: string }> = [
   { value: 'email', label: 'Por e-mail' },
   { value: 'telefone', label: 'Por telefone' },
   { value: 'whatsapp', label: 'Por WhatsApp' },
-  { value: 'sem-preferencia', label: 'Sem preferência' },
 ];
 
 function formatPhone(value: string): string {
