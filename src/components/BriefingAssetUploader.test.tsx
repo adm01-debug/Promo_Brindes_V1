@@ -124,4 +124,16 @@ describe('privacidade de anexos durante troca de sessão', () => {
     // da CI a espera do botao pode terminar antes desse commit.
     await waitFor(() => expect(onBusyChange).toHaveBeenLastCalledWith(false), { timeout: 3000 });
   });
+
+  it('deixa o campo nativo fora da tabulacao e oculto para a tecnologia assistiva (E-092)', async () => {
+    render(<MemoryRouter><BriefingAssetUploader value={[]} onChange={vi.fn()} contactEmail="" onBusyChange={vi.fn()} /></MemoryRouter>);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Escolher arquivo' })).toBeEnabled());
+
+    // Antes o input ficava na ordem de tabulacao sem indicador de foco visivel.
+    const input = document.querySelector('input[type="file"]');
+    expect(input).not.toBeNull();
+    expect(input).toHaveAttribute('tabindex', '-1');
+    expect(input).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('button', { name: 'Escolher arquivo' })).toHaveAttribute('type', 'button');
+  });
 });
