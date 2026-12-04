@@ -2066,3 +2066,21 @@ test('título com efeito glitch aparece uma vez na árvore de acessibilidade (E-
   });
   expect(regra.temTextoAlternativo, regra.trecho).toBe(true);
 });
+
+test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ page }, testInfo) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  // No mobile os filtros só existem no drawer "Afine seu radar".
+  test.skip(testInfo.project.name.startsWith('mobile'), 'Filtros de cor ficam no drawer no mobile.');
+  await page.goto('/catalogo');
+  const azul = page.getByRole('button', { name: /^Cor Azul/ });
+  await expect(azul).toHaveAttribute('aria-pressed', 'false');
+  await azul.click();
+  await expect(azul).toHaveAttribute('aria-pressed', 'true');
+  const contorno = await azul.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { style: style.outlineStyle, width: style.outlineWidth, color: style.outlineColor };
+  });
+  expect(contorno.style).toBe('solid');
+  expect(parseFloat(contorno.width)).toBeGreaterThanOrEqual(2);
+  expect(contorno.color).not.toBe('rgba(0, 0, 0, 0)');
+});
