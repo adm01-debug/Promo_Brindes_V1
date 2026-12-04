@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 07:19 UTC · HEAD em `ddb929c3` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 09:02 UTC · HEAD em `2f3d86eb` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 142 | 48 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 143 | 47 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **180** | **210** |
+| **Total** | **390** | **181** | **209** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -118,13 +118,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:36` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1173`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1177` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1434`<br>`src/components/Layout.tsx:286` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1447`<br>`src/components/Layout.tsx:286` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:276` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:38` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1177`<br>`src/pages/CustomerLoginPage.tsx:45` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:140` |
 | `E-108` | Varredura automática não cobre tamanho de alvo nem casos indeterminados | `e2e/smoke.spec.ts:181` |
-| `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1473` |
+| `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1486` |
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:97`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -156,8 +156,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:41`<br>`tests/ui/seo-shell-infra.test.tsx:154` |
 | `E-143` | Política explícita para o catálogo com parâmetros | `shared/pageMeta.ts:43`<br>`tests/ui/seo-route-parity.test.tsx:194` |
 | `E-145` | Campos com fonte pequena fazem o iOS dar zoom | `scripts/check-performance-budget.mjs:124` |
-| `E-146` | Botão flutuante cobre o aviso de desfazer | `e2e/smoke.spec.ts:1389` |
-| `E-147` | Botão flutuante cobre as ações da comparação | `e2e/smoke.spec.ts:1404` |
+| `E-146` | Botão flutuante cobre o aviso de desfazer | `e2e/smoke.spec.ts:1402` |
+| `E-147` | Botão flutuante cobre as ações da comparação | `e2e/smoke.spec.ts:1417` |
+| `E-148` | Indicador de etapas do briefing perde os rótulos no celular | `e2e/smoke.spec.ts:1335` |
 | `E-149` | "Limpar seleção" apaga sem confirmar em uma das telas | `scripts/check-performance-budget.mjs:197` |
 | `E-150` | Quantidade abaixo do mínimo é corrigida em silêncio | `scripts/check-performance-budget.mjs:128`<br>`scripts/check-performance-budget.mjs:197`<br>`src/components/QuoteDrawer.test.tsx:119` |
 | `E-152` | Lista de canais mostra "Sem preferência" duas vezes | `src/components/ConversationForm.test.tsx:128` |
