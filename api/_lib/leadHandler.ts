@@ -7,7 +7,7 @@ import { COMMERCIAL_ALERT_TIMEOUT_MS, deliverCommercialTeamAlertNow } from './co
 import { createCorrelationId, errorClass, logServerError, logServerInfo } from './observability.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
 import { ApiError, sendApiError } from './apiError.js';
-import { resolveContractVersion, type ContractVersion } from './contractVersion.js';
+import { contractVersionHeaders, resolveContractVersion, type ContractVersion } from './contractVersion.js';
 
 /** Orçamento ponta a ponta abaixo do maxDuration de 30 s da Vercel. */
 export const LEAD_TOTAL_TIME_BUDGET_MS = 24_000;
@@ -96,7 +96,10 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
 
   let version: ContractVersion = 'v1';
   try {
-    version = resolveContractVersion(request.headers);
+    version = resolveContractVersion(request.headers, `${kind}-requests`);
+    // E-044: quem ainda usa a v1 recebe o aviso de descontinuação em toda
+    // resposta (sucesso ou erro). A v2 não leva aviso.
+    for (const [name, value] of Object.entries(contractVersionHeaders(version))) response.setHeader(name, value);
     if (version === 'v1') logServerInfo('site_contract_version_used', { version, kind });
     const contentType = header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase();
     if (contentType !== 'application/json') {

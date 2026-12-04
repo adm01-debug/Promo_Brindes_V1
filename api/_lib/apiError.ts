@@ -1,5 +1,5 @@
 import type { ApiResponse } from './leadHandler.js';
-import type { ContractVersion } from './contractVersion.js';
+import { contractVersionHeaders, type ContractVersion } from './contractVersion.js';
 
 /**
  * Envelope único de erro da API (bloco 1 do plano de 190 etapas, E-002/E-038/E-039).
@@ -56,6 +56,7 @@ export function toErrorPayload(error: ApiError, version: ContractVersion): { sta
 export function sendApiError(response: ApiResponse, error: ApiError, version: ContractVersion): void {
   const { status, body } = toErrorPayload(error, version);
   response.setHeader('Cache-Control', 'no-store');
+  for (const [name, value] of Object.entries(contractVersionHeaders(version))) response.setHeader(name, value);
   response.status(status).json(body);
 }
 
@@ -64,6 +65,6 @@ export function sendApiErrorResponse(error: ApiError, version: ContractVersion, 
   const { status, body } = toErrorPayload(error, version);
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...contractVersionHeaders(version), ...headers },
   });
 }

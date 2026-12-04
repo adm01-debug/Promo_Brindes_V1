@@ -139,6 +139,40 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
     expect((result.body as { fields: unknown[] }).fields).toEqual([expect.objectContaining({ field: 'contact.name', code: 'required' })]);
   });
 
+  it('E-044: v1 responde com Deprecation e registra o uso no contador', async () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const { result, response } = responseDouble();
+    await quoteHandler(leadRequest({ ...quotePayload(), contact: {} }, { 'x-contract-version': 'v1' }), response);
+    expect(result.headers.get('Deprecation')).toBe('true');
+    // Sem data acordada no ambiente, nenhum desligamento é prometido.
+    expect(result.headers.has('Sunset')).toBe(false);
+    expect(info).toHaveBeenCalledWith('site_contract_version_used', { version: 'v1', endpoint: 'quote-requests' });
+    info.mockRestore();
+  });
+
+  it('E-044: v2 não leva aviso de descontinuação', async () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const { result, response } = responseDouble();
+    await quoteHandler(leadRequest({ ...quotePayload(), contact: {} }, V2), response);
+    expect(result.headers.has('Deprecation')).toBe(false);
+    expect(result.headers.has('Sunset')).toBe(false);
+    expect(info).toHaveBeenCalledWith('site_contract_version_used', { version: 'v2', endpoint: 'quote-requests' });
+    info.mockRestore();
+  });
+
+  it('E-044: com data acordada, v1 leva Sunset e v2 continua sem aviso', async () => {
+    vi.stubEnv('CONTRACT_V1_SUNSET', 'Sun, 01 Mar 2026 00:00:00 GMT');
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    const v1 = responseDouble();
+    await quoteHandler(leadRequest({ ...quotePayload(), contact: {} }, { 'x-contract-version': 'v1' }), v1.response);
+    expect(v1.result.headers.get('Deprecation')).toBe('true');
+    expect(v1.result.headers.get('Sunset')).toBe('Sun, 01 Mar 2026 00:00:00 GMT');
+    const v2 = responseDouble();
+    await quoteHandler(leadRequest({ ...quotePayload(), contact: {} }, V2), v2.response);
+    expect(v2.result.headers.has('Sunset')).toBe(false);
+    vi.mocked(console.info).mockRestore();
+  });
+
   it('versão desconhecida responde 400 unsupported_contract_version (E-037)', async () => {
     const { result, response } = responseDouble();
     await quoteHandler(leadRequest(quotePayload(), { 'x-contract-version': 'v9' }), response);
