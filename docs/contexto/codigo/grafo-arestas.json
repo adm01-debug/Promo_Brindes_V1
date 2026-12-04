@@ -16,7 +16,8 @@
    "api/_lib/siteRpcContract.ts"
   ],
   "api/_lib/contractVersion.ts": [
-   "api/_lib/apiError.ts"
+   "api/_lib/apiError.ts",
+   "api/_lib/observability.ts"
   ],
   "api/_lib/contracts.ts": [
    "api/_lib/apiError.ts",

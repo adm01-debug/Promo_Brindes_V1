@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "baf1b238db428f53d6ff2989ef7aff845aa90067",
+  "sha": "53c01c55c31a64b0e87b1990fbd589693040912e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 22:40 UTC",
+  "generated_at": "2026-12-04 23:01 UTC",
   "files_total": 887,
   "code_files": 583,
-  "code_lines": 104185,
+  "code_lines": 104249,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1f82f57147153225",
+ "facts_hash": "6147a3f0bd53d02a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -9857,7 +9857,7 @@
   {
    "module": "api",
    "files": 38,
-   "lines": 5712,
+   "lines": 5742,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9880,7 +9880,7 @@
     "apiTypes.ts: ApiRequest, ApiResponse",
     "catalogValidation.ts: REQUEST_TIMEOUT_MS, reconcileQuoteItems",
     "commercialTeamAlerts.ts: COMMERCIAL_ALERT_TIMEOUT_MS, DEFAULT_COMMERCIAL_ALERT_EMAIL, CommercialAlertChannel, commercialAlertChannel, commercialAlertEmailDestination, resetCommercialAlertWarnings",
-    "contractVersion.ts: ContractVersion, CONTRACT_VERSION_HEADER, resolveContractVersion",
+    "contractVersion.ts: ContractVersion, CONTRACT_VERSION_HEADER, contractVersionHeaders, resolveContractVersion",
     "contracts.ts: LeadKind, NormalizedQuoteItem, NormalizedCampaignBrief, NormalizedQuoteBriefing, NormalizedQuotePayload, NormalizedLeadPayload",
     "cronHeartbeats.ts: CronName, CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat, CronHeartbeatStatus, readCronHeartbeats",
     "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews",
@@ -10794,7 +10794,7 @@
   {
    "module": "tests",
    "files": 84,
-   "lines": 16548,
+   "lines": 16582,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11109,6 +11109,9 @@
    ],
    "COMMERCIAL_TEAM_WEBHOOK_URL": [
     "api/_lib/commercialTeamAlerts.ts"
+   ],
+   "CONTRACT_V1_SUNSET": [
+    "api/_lib/contractVersion.ts"
    ],
    "CRON_SECRET": [
     "api/commercial-alerts.ts",
@@ -29104,6 +29107,18 @@
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-044: v1 responde com Deprecation e registra o uso no contador"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-044: v2 não leva aviso de descontinuação"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-044: com data acordada, v1 leva Sunset e v2 continua sem aviso"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
     "name": "versão desconhecida responde 400 unsupported_contract_version (E-037)"
    },
    {
@@ -37448,7 +37463,7 @@
   },
   "api/_lib/apiError.ts": {
    "path": "api/_lib/apiError.ts",
-   "lines": 70,
+   "lines": 71,
    "exports": [
     "type FieldIssueCode",
     "interface FieldIssue",
@@ -37574,11 +37589,15 @@
   },
   "api/_lib/contractVersion.ts": {
    "path": "api/_lib/contractVersion.ts",
-   "lines": 18,
+   "lines": 44,
    "exports": [
     "type ContractVersion",
     "const CONTRACT_VERSION_HEADER",
+    "function contractVersionHeaders",
     "function resolveContractVersion"
+   ],
+   "env": [
+    "CONTRACT_V1_SUNSET"
    ],
    "errors": [
     "Versão de contrato não suportada. Use v1 ou v2."
@@ -37749,7 +37768,7 @@
   },
   "api/_lib/leadHandler.ts": {
    "path": "api/_lib/leadHandler.ts",
-   "lines": 178,
+   "lines": 181,
    "exports": [
     "const LEAD_TOTAL_TIME_BUDGET_MS",
     "const MIN_CONFIRMATION_WINDOW_MS",
@@ -49710,7 +49729,7 @@
   },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 297,
+   "lines": 331,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -49726,6 +49745,9 @@
     "%s → 422 com o código do campo (E-015 a E-017)",
     "item duplicado aponta o segundo item (E-019)",
     "contato com mensagem vazia continua válido e contato com nome ausente nomeia o campo",
+    "E-044: v1 responde com Deprecation e registra o uso no contador",
+    "E-044: v2 não leva aviso de descontinuação",
+    "E-044: com data acordada, v1 leva Sunset e v2 continua sem aviso",
     "versão desconhecida responde 400 unsupported_contract_version (E-037)",
     "matriz de validação dos demais POST públicos (E-014)",
     "cobre todos os POST públicos fora do fluxo de lead",
@@ -50020,10 +50042,26 @@
   }
  },
  "git": {
-  "sha": "baf1b238db428f53d6ff2989ef7aff845aa90067",
+  "sha": "53c01c55c31a64b0e87b1990fbd589693040912e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "53c01c5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(api): descontinuação da v1 com Deprecation/Sunset e contador por versão (E-044) (#460)",
+    "files": [
+     ".env.example",
+     "api/_lib/apiError.ts",
+     "api/_lib/contractVersion.ts",
+     "api/_lib/leadHandler.ts",
+     "docs/CONTRATOS_API.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/contracts/validation-matrix.contract.test.ts"
+    ]
+   },
    {
     "sha": "baf1b23",
     "date": "2026-12-04",
@@ -50371,21 +50409,12 @@
      "src/pages/PrivacyPage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "32a2529",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    29
+    30
    ],
    [
     "e2e/smoke.spec.ts",
@@ -50393,7 +50422,7 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    4
+    5
    ],
    [
     "src/pages/PrivacyPage.test.tsx",
@@ -50406,6 +50435,22 @@
    [
     "src/pages/PrivacyPage.tsx",
     3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "api/_lib/apiError.ts",
+    2
+   ],
+   [
+    "api/_lib/contractVersion.ts",
+    2
+   ],
+   [
+    "tests/api/contracts/validation-matrix.contract.test.ts",
+    2
    ],
    [
     "src/lib/customerAccount.ts",
@@ -50424,6 +50469,14 @@
     2
    ],
    [
+    "api/_lib/leadHandler.ts",
+    1
+   ],
+   [
+    "docs/CONTRATOS_API.md",
+    1
+   ],
+   [
     "api/site-page.ts",
     1
    ],
@@ -50436,31 +50489,7 @@
     1
    ],
    [
-    "api/_lib/apiError.ts",
-    1
-   ],
-   [
-    "api/_lib/contractVersion.ts",
-    1
-   ],
-   [
     "package-lock.json",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "vite.config.ts",
-    1
-   ],
-   [
-    "vitest.node.config.ts",
-    1
-   ],
-   [
-    "index.html",
     1
    ]
   ]

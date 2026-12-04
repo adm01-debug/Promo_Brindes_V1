@@ -1351,12 +1351,12 @@
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 297,
+   "linhas": 331,
    "testa": [
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "tests/api/cron-watchdog.test.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "baf1b238db428f53d6ff2989ef7aff845aa90067",
+  "commit": "53c01c55c31a64b0e87b1990fbd589693040912e",
   "branch": "main",
-  "data_commit": "2026-12-04T22:31:16Z",
+  "data_commit": "2026-12-04T22:59:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "53c01c5",
+    "data": "2026-12-04",
+    "assunto": "feat(api): descontinuação da v1 com Deprecation/Sunset e contador por versão (E-044) (#460)"
+   },
    {
     "sha": "baf1b23",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "8f47039",
     "data": "2026-12-04",
     "assunto": "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)"
-   },
-   {
-    "sha": "8b7fdf3",
-    "data": "2026-12-04",
-    "assunto": "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)"
    }
   ],
   "arquivos_mudados_7d": 506,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 16
+    "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 74
+    "mudancas": 72
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -210,28 +210,28 @@
     "mudancas": 41
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 40
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 39
    },
    {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 38
+    "arquivo": "package-lock.json",
+    "mudancas": 39
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 36
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 30
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 30
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 29
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -250,11 +250,11 @@
     "mudancas": 26
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 26
+    "arquivo": "api/notifications.ts",
+    "mudancas": 25
    },
    {
-    "arquivo": "api/notifications.ts",
+    "arquivo": "vercel.json",
     "mudancas": 25
    },
    {
@@ -263,14 +263,14 @@
    },
    {
     "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/Layout.tsx",
+    "mudancas": 22
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 22
    },
    {
@@ -282,26 +282,26 @@
     "mudancas": 21
    },
    {
-    "arquivo": "api/_lib/siteDatabase.ts",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 21
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 21
+    "arquivo": "api/_lib/siteDatabase.ts",
+    "mudancas": 20
    },
    {
     "arquivo": "api/retention.ts",
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/SharedSelectionPage.tsx",
-    "mudancas": 20
+    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 220
+    "commits": 221
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1061,
   "arquivos_codigo": 439,
-  "linhas_codigo": 78913,
+  "linhas_codigo": 78977,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 22,
-   "linhas": 2922
+   "linhas": 2952
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7474
+   "linhas": 7508
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
