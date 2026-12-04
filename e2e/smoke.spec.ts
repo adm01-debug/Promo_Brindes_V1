@@ -585,7 +585,7 @@ test('escolha manual de cor mantém o sinal de cor do briefing (PF-40)', async (
       && (url.searchParams.get('and') ?? '').includes('colors')
       && (url.searchParams.get('and') ?? '').includes('Vermelho');
   });
-  await page.getByRole('button', { name: 'Cor vermelho' }).click();
+  await page.getByRole('button', { name: 'Cor Vermelho', exact: true }).click();
   // A consulta soma as opções (OR): a cor do painel não desativa a do briefing.
   const and = new URL((await colorRequest).url()).searchParams.get('and') ?? '';
   const colors = colorGroup(and, 'Vermelho');
@@ -608,7 +608,7 @@ test('escolha manual de cor no drawer móvel também preserva o sinal do briefin
       && (url.searchParams.get('and') ?? '').includes('colors')
       && (url.searchParams.get('and') ?? '').includes('Vermelho');
   });
-  await dialog.getByRole('button', { name: /^Cor Vermelho/ }).click();
+  await dialog.getByRole('button', { name: 'Cor Vermelho' }).click();
   await expect(page).toHaveURL(/cores=vermelho/);
   const and = new URL((await colorRequest).url()).searchParams.get('and') ?? '';
   const colors = colorGroup(and, 'Vermelho');
@@ -1448,7 +1448,7 @@ test('superfiltro móvel combina critérios, preserva a URL e devolve o foco', a
   await dialog.getByRole('checkbox', { name: 'Áudio' }).click();
   await expect(page).toHaveURL(new RegExp(`categorias=${childCategoryId}`));
   await expect(dialog.getByRole('checkbox', { name: 'Áudio' })).toBeChecked();
-  await dialog.getByRole('button', { name: /^Cor Preto/ }).click();
+  await dialog.getByRole('button', { name: 'Cor Preto' }).click();
   await expect(page).toHaveURL(/cores=preto/);
   await dialog.getByRole('checkbox', { name: 'Aço inox' }).click();
   await expect(page).toHaveURL(/materiais=aco-inox/);
@@ -1950,4 +1950,19 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   const pageObjects = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || [];
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
+});
+
+test('cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Afine seu radar".');
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: 'Afinar o radar' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await expect(dialog).toBeVisible();
+  // O estado "selecionada" já vem do aria-pressed; repetir no nome faz o leitor
+  // de tela anunciar a mesma informação duas vezes.
+  const azul = dialog.getByRole('button', { name: 'Cor Azul', exact: true });
+  await expect(azul).toHaveAttribute('aria-pressed', 'false');
+  await azul.click();
+  await expect(page).toHaveURL(/cores=azul/);
+  await expect(azul).toHaveAttribute('aria-pressed', 'true');
 });
