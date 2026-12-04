@@ -139,9 +139,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 1979,
+   "linhas": 1997,
    "testa": [],
-   "casos": 84
+   "casos": 86
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -293,7 +293,7 @@
   {
    "arquivo": "src/components/ConversationForm.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 150,
    "testa": [
     "src/components/ConversationForm.tsx",
     "src/lib/analytics.ts",

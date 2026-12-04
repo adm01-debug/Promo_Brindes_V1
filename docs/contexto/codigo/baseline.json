@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "64ade880e5b27692098362851ea6bf5e6b964e5d",
+  "commit": "ddea96b94c3e8ded59d7e2636e30346b2b14f34e",
   "branch": "main",
-  "data_commit": "2026-12-04T14:45:00Z",
+  "data_commit": "2026-12-04T16:02:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ddea96b",
+    "data": "2026-12-04",
+    "assunto": "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)"
+   },
+   {
+    "sha": "2ad47ab",
+    "data": "2026-12-04",
+    "assunto": "test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)"
+   },
    {
     "sha": "64ade88",
     "data": "2026-12-04",
@@ -121,16 +131,6 @@
     "sha": "5bf9f36",
     "data": "2026-12-03",
     "assunto": "fix(db): apagamento do titular não cancela entrega de orçamento com envio incerto (MG5) (#353)"
-   },
-   {
-    "sha": "6086e1c",
-    "data": "2026-12-03",
-    "assunto": "fix: botões do back-office passam a usar as classes que existem (D30) (#371)"
-   },
-   {
-    "sha": "b50475a",
-    "data": "2026-12-03",
-    "assunto": "chore: plano Z em 300 etapas (feed mobile, pack do produto, estúdio da marca) v6 (#370)"
    }
   ],
   "arquivos_mudados_7d": 501,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 43
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -219,11 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 39
-   },
-   {
-    "arquivo": "vercel.json",
-    "mudancas": 31
+    "mudancas": 38
    },
    {
     "arquivo": ".github/workflows/quality.yml",
@@ -234,7 +230,7 @@
     "mudancas": 30
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "vercel.json",
     "mudancas": 29
    },
    {
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 27
+   },
+   {
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 27
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 26
    },
    {
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 25
+   },
+   {
     "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 25
    },
@@ -270,20 +274,12 @@
     "mudancas": 23
    },
    {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 23
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 23
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "tests/api/lead-requests.test.ts",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "api/_lib/siteDatabase.ts",
@@ -294,14 +290,18 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 20
+    "arquivo": "tests/api/lead-requests.test.ts",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 206
+    "commits": 208
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1058,
   "arquivos_codigo": 436,
-  "linhas_codigo": 78468,
+  "linhas_codigo": 78486,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 1979
+   "linhas": 1997
   },
   "e2e/support": {
    "arquivos": 2,

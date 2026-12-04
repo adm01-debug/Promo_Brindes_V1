@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "64ade880e5b27692098362851ea6bf5e6b964e5d",
+  "sha": "ddea96b94c3e8ded59d7e2636e30346b2b14f34e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 14:55 UTC",
+  "generated_at": "2026-12-04 16:06 UTC",
   "files_total": 884,
   "code_files": 580,
-  "code_lines": 103740,
+  "code_lines": 103758,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "e23c5da73bd674d1",
+ "facts_hash": "012ffe8a7a8f2d1b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10003,7 +10003,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 4106,
+   "lines": 4124,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -17415,6 +17415,10 @@
    {
     "file": "e2e/smoke.spec.ts",
     "name": "impressão mantém a seleção legível e gera PDF paginado"
+   },
+   {
+    "file": "e2e/smoke.spec.ts",
+    "name": "filtro ativo ganha contorno no modo de cores forçadas (E-107)"
    },
    {
     "file": "e2e/viewports.spec.ts",
@@ -38237,7 +38241,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 1979,
+   "lines": 1997,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -38345,7 +38349,8 @@
     "perfil de novidades apresenta Tendências em toda a interface",
     "navegação de catálogo por query fecha menu e reposiciona resultados",
     "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono",
-    "impressão mantém a seleção legível e gera PDF paginado"
+    "impressão mantém a seleção legível e gera PDF paginado",
+    "filtro ativo ganha contorno no modo de cores forçadas (E-107)"
    ],
    "webhook_events": [
     "revoke"
@@ -43426,7 +43431,7 @@
   },
   "src/components/ConversationForm.test.tsx": {
    "path": "src/components/ConversationForm.test.tsx",
-   "lines": 149,
+   "lines": 150,
    "is_test": true,
    "tests": [
     "formulário de conversa",
@@ -43444,7 +43449,7 @@
   },
   "src/components/ConversationForm.tsx": {
    "path": "src/components/ConversationForm.tsx",
-   "lines": 199,
+   "lines": 198,
    "exports": [
     "function ConversationForm"
    ],
@@ -49861,10 +49866,31 @@
   }
  },
  "git": {
-  "sha": "64ade880e5b27692098362851ea6bf5e6b964e5d",
+  "sha": "ddea96b94c3e8ded59d7e2636e30346b2b14f34e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ddea96b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/ConversationForm.test.tsx",
+     "src/components/ConversationForm.tsx"
+    ]
+   },
+   {
+    "sha": "2ad47ab",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts"
+    ]
+   },
    {
     "sha": "64ade88",
     "date": "2026-12-04",
@@ -50277,35 +50303,16 @@
      "tests/api/notification-events-whatsapp.test.ts",
      "tests/planos-indice.node.mjs"
     ]
-   },
-   {
-    "sha": "71efc2f",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: webhook recusa corpo grande antes de materializar os bytes (E-049, E-024) (#348)",
-    "files": [
-     "api/_lib/httpRequest.ts",
-     "api/notification-events-resend.ts",
-     "api/notification-events-whatsapp.ts",
-     "tests/api/contracts/payload-size.contract.test.ts"
-    ]
-   },
-   {
-    "sha": "be18d6b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat: integração onda C — direitos do titular, anexos, contatos e proposta no banco (6 PRs, 7 migrations) (#346)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    25
    ],
    [
     "e2e/smoke.spec.ts",
-    4
+    5
    ],
    [
     "src/pages/QuotePage.tsx",

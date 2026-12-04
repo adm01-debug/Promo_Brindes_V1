@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64ade880e5b27692098362851ea6bf5e6b964e5d` (2026-12-04T14:45:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ddea96b94c3e8ded59d7e2636e30346b2b14f34e` (2026-12-04T16:02:30Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1058 |
 | arquivos_codigo | 436 |
-| linhas_codigo | 78468 |
+| linhas_codigo | 78486 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -178,18 +178,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (77)
-- e2e/smoke.spec.ts (70)
-- src/styles.css (45)
+- package.json (76)
+- e2e/smoke.spec.ts (69)
+- src/styles.css (43)
 - docs/DATABASE_DICTIONARY.md (41)
 - package-lock.json (39)
-- src/pages/QuotePage.tsx (39)
-- vercel.json (31)
+- src/pages/QuotePage.tsx (38)
 - .github/workflows/quality.yml (30)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
-- src/components/Layout.tsx (29)
+- vercel.json (29)
 - docs/DATABASE_SCHEMA.md (28)
 - scripts/check-performance-budget.mjs (27)
+- src/components/Layout.tsx (27)
 - analise-prs/funcionalidades.csv (26)
 - site-supabase/supabase/tests/database/lead_storage.test.sql (26)
 - src/types/site-database.types.ts (26)
@@ -360,7 +360,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (227 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (228 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -416,6 +416,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `ddea96b` fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)
+- 2026-12-04 `2ad47ab` test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)
 - 2026-12-04 `64ade88` chore(docs): indice marca a etapa E-091 (E-091) (#444)
 - 2026-12-04 `3fc4a16` chore(docs): indice regerado apos o squash da PF-40 (#455)
 - 2026-12-04 `ad42398` test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)
@@ -429,8 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `95389ef` fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)
 - 2026-12-03 `611e26c` fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)
 - 2026-12-03 `3a8954e` fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)
-- 2026-12-04 `96ac92c` feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)
-- 2026-12-03 `32a2529` fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
