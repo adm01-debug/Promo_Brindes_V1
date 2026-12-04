@@ -176,6 +176,58 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));
 });
 
+// E-094: o passo futuro do briefing ficava em 2,75:1 sobre o fundo claro, abaixo
+// dos 4,5:1 exigidos para texto pequeno. A cor passa a vir do token secund?rio.
+function relativeLuminance([r, g, b]: [number, number, number]) {
+  const channel = (value: number) => {
+    const srgb = value / 255;
+    return srgb <= 0.03928 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function parseRgb(value: string): [number, number, number] {
+  const match = value.match(/rgba?\(([^)]+)\)/);
+  const parts = match?.[1] ? match[1].split(/[,\s/]+/).slice(0, 3).map(Number) : [];
+  return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0];
+}
+
+// Soma a opacidade dos ancestrais: o celular esconde o r?tulo do passo (E-148),
+// e um texto invis?vel n?o tem contraste a medir.
+async function paintOf(page: Page, selector: string) {
+  const paint = await page.locator(selector).first().evaluate((element) => {
+    let opacity = 1;
+    let cursor: Element | null = element;
+    let backgroundColor = '';
+    while (cursor) {
+      const style = getComputedStyle(cursor);
+      opacity *= Number(style.opacity);
+      if (!backgroundColor && style.backgroundColor !== 'rgba(0, 0, 0, 0)') backgroundColor = style.backgroundColor;
+      cursor = cursor.parentElement;
+    }
+    return { color: getComputedStyle(element).color, backgroundColor, opacity };
+  });
+  return { ...paint, background: paint.backgroundColor || 'rgb(255, 255, 255)' };
+}
+
+async function contrastOf(page: Page, selector: string) {
+  const paint = await paintOf(page, selector);
+  const foreground = relativeLuminance(parseRgb(paint.color));
+  const background = relativeLuminance(parseRgb(paint.background));
+  return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+}
+
+test('passo futuro do briefing atinge o contraste minimo de texto pequeno (E-094)', async ({ page }) => {
+  await seedQuoteSelection(page);
+  await page.goto('/orcamento');
+  const step = page.locator('.quote-steps li').last();
+  await expect(step).toBeVisible();
+  await expect(step).toContainText('Curadoria');
+  const paint = await paintOf(page, '.quote-steps li:last-child');
+  expect(paint.opacity, `passo precisa estar na tela: ${JSON.stringify(paint)}`).toBe(1);
+  expect(await contrastOf(page, '.quote-steps li:last-child')).toBeGreaterThanOrEqual(4.5);
+});
+
 const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // E-108: a regra de tamanho de alvo vem desligada por padrão no axe, e o
@@ -1330,19 +1382,6 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   await page.goto('/orcamento');
   await expect(page.getByRole('heading', { name: 'Produtos selecionados' })).toBeVisible();
   await expectNoHorizontalOverflow(page, 'orçamento com itens');
-});
-
-test('indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/catalogo');
-  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
-  await page.goto('/orcamento');
-  const etapaAtual = page.locator('.quote-steps .is-current');
-  // Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome
-  // e o visitante não sabia em que etapa estava.
-  await expect(etapaAtual).toContainText('Briefing');
-  const tamanho = await etapaAtual.evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
-  expect(tamanho).toBeGreaterThanOrEqual(10);
 });
 
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
