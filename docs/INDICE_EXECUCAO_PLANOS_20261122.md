@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-04 01:40 UTC · HEAD em `6301720c` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-04 03:16 UTC · HEAD em `e6e7a304` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 139 | 51 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 140 | 50 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **177** | **213** |
+| **Total** | **390** | **178** | **212** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -122,6 +122,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:38` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1177`<br>`src/pages/CustomerLoginPage.tsx:45` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:140` |
+| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:1955` |
 | `E-108` | Varredura automática não cobre tamanho de alvo nem casos indeterminados | `e2e/smoke.spec.ts:181` |
 | `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1473` |
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |

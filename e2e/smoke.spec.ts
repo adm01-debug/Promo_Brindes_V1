@@ -1951,3 +1951,14 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
 });
+
+test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
+  await page.goto('/');
+  const ingles = ['01 / PEOPLE', '01 / DISCOVERY'];
+  for (const rotulo of ingles) {
+    await expect(page.getByText(rotulo, { exact: true })).toHaveAttribute('lang', 'en');
+  }
+  // Os quatro cartões de ocasião e os três passos do processo.
+  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
+  await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
+});
