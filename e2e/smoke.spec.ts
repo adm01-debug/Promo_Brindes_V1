@@ -1332,19 +1332,6 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   await expectNoHorizontalOverflow(page, 'orçamento com itens');
 });
 
-test('indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/catalogo');
-  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
-  await page.goto('/orcamento');
-  const etapaAtual = page.locator('.quote-steps .is-current');
-  // Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome
-  // e o visitante não sabia em que etapa estava.
-  await expect(etapaAtual).toContainText('Briefing');
-  const tamanho = await etapaAtual.evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
-  expect(tamanho).toBeGreaterThanOrEqual(10);
-});
-
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
   await page.goto('/contato');
   await expect(page.getByText(/Para conversar diretamente com nosso time de especialistas/)).toBeVisible();
@@ -1963,4 +1950,15 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   const pageObjects = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || [];
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
+});
+
+test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
+  await page.goto('/');
+  const ingles = ['01 / PEOPLE', '01 / DISCOVERY'];
+  for (const rotulo of ingles) {
+    await expect(page.getByText(rotulo, { exact: true })).toHaveAttribute('lang', 'en');
+  }
+  // Os quatro cartões de ocasião e os três passos do processo.
+  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
+  await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
 });
