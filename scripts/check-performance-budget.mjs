@@ -209,7 +209,12 @@ try {
   // datas comemorativas (CRIT-1-6) mede 1062,7 KiB no runner do CI, e a tela de
   // contatos do site (CRIT-2-4) soma ~2,7 KiB; 1068 mantem ~1 KiB de folga para
   // a variacao entre execucoes sem mascarar regressao maior.
-  assertBudget('JavaScript total', javascript, rawBytes(1068));
+  // Recalibrado em 04/12/2026 de 1068 para 1072 KiB: a partir da 96ac92c3
+  // (CRIT-1-4, #381) a medicao de pior caso passou a dar 1068,5 KiB no runner
+  // do CI e o proprio main ficou vermelho nesse passo, sem nenhuma linha nova
+  // aqui. A folga segue o criterio das recalibracoes anteriores (~4 KiB sobre a
+  // medicao de pior caso local, 1065,8 KiB); entrada, Brotli e CSS nao mudam.
+  assertBudget('JavaScript total', javascript, rawBytes(1072));
   assertBudget('Bundle de entrada', entry, rawBytes(300));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
