@@ -5,7 +5,7 @@ export const CATALOGS_INDEX_TITLE = 'Catálogos de brindes';
 export const CATALOGS_INDEX_DESCRIPTION =
   'Explore catálogos e coleções de brindes corporativos por campanha, público e objetivo. Encontre referências e monte seu briefing.';
 
-/** Titulo de uma colecao compartilhada, ainda sem o sufixo da marca. */
+/** Titulo de uma colecao compartilhada, ainda sem o sufixo da marca (o Seo acrescenta). */
 export function catalogCollectionTitle(collectionTitle: string): string {
   return `${collectionTitle} | Catálogos`;
 }

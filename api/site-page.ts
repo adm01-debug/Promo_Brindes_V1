@@ -95,6 +95,8 @@ function pageFrom(request: VercelRequest): StaticPage | null {
     const collection = collectionId ? catalogPreviews()[collectionId] : undefined;
     if (collectionId && collection) return {
       path: `/catalogos?colecao=${encodeURIComponent(collectionId)}`,
+      // E-128/E-129: mesma composição do Seo (`titulo | Promo Brindes`); sem
+      // duplicar o sufixo, o title do shell trazia a marca duas vezes.
       title: `${catalogCollectionTitle(collection.title)} | ${SITE_NAME}`,
       description: collection.description,
       image: catalogSocialImage(collectionId),
@@ -102,16 +104,18 @@ function pageFrom(request: VercelRequest): StaticPage | null {
     };
   }
   if (page === 'datas') {
-    const year = normalizeCampaignYear(queryValue(request, 'ano'));
     const occasionId = queryValue(request, 'data');
     const occasion = own(occasionPreviews, occasionId);
-    if (occasion) return {
-      // E-138: qualquer ano pedido consolida no ano corrente, o único publicado no sitemap.
-      path: `/datas-comemorativas?ano=${currentCampaignYear()}&data=${encodeURIComponent(occasionId)}`,
-      title: `${occasion.title} ${year} | ${SITE_NAME}`,
-      description: occasion.description,
-      image: occasionSocialImage(occasionId),
-    };
+    if (occasion) {
+      const year = normalizeCampaignYear(queryValue(request, 'ano'));
+      return {
+        // E-138: qualquer ano pedido consolida no ano corrente, o único publicado no sitemap.
+        path: `/datas-comemorativas?ano=${currentCampaignYear()}&data=${encodeURIComponent(occasionId)}`,
+        title: `${occasion.title} ${year} | ${SITE_NAME}`,
+        description: occasion.description,
+        image: occasionSocialImage(occasionId),
+      };
+    }
   }
   return own(pages, page) || null;
 }
@@ -150,8 +154,8 @@ export default async function handler(request: VercelRequest, response: VercelRe
   try {
     const shell = await loadAppShell();
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
-    response.setHeader('Cache-Control', page?.noIndex ? 'no-store' : 'public, s-maxage=300, stale-while-revalidate=3600');
-    if (page?.noIndex) response.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    response.setHeader('Cache-Control', page && !page.noIndex ? 'public, s-maxage=300, stale-while-revalidate=3600' : 'no-store');
+    if (!page || page.noIndex) response.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
     response.status(status).send(request.method === 'HEAD' ? '' : renderPageShell(shell, resolvedMetadata));
   } catch {
     response.setHeader('Content-Type', 'text/html; charset=utf-8');

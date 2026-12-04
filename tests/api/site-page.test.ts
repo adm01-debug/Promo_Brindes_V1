@@ -92,6 +92,7 @@ describe('HTML inicial das páginas estáticas', () => {
     ['topic=__proto__', { page: 'ideia', topic: '__proto__' }],
     ['topic=constructor', { page: 'ideia', topic: 'constructor' }],
     ['page com 5.000 caracteres', { page: 'x'.repeat(5000) }],
+
   ])('responde 404 sem índice para %s em vez de página herdada de Object (E-013)', async (_label, query) => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
@@ -100,6 +101,16 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(result.statusCode).toBe(404);
     expect(result.body).toContain('noindex,nofollow');
     expect(result.body).not.toContain('undefined');
+  });
+
+  it('página inexistente responde 404 com noindex e sem cache (E-046)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const { result, response } = responseDouble();
+    await handler({ method: 'GET', query: { page: 'nao-existe' } }, response);
+    expect(result.statusCode).toBe(404);
+    expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
+    expect(result.headers.get('Cache-Control')).toBe('no-store');
   });
 
   it('data herdada de Object cai na agenda geral, igual a qualquer data desconhecida (E-013)', async () => {
