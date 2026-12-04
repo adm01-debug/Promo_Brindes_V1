@@ -20,6 +20,8 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      completa: ${{ steps.escopo.outputs.completa }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -88,6 +90,22 @@ jobs:
       # `npm run check` roda a suíte Vitest uma única vez, já com cobertura e
       # limiares (`test:coverage`), e termina com `test:e2e`, cujo servidor
       # (playwright.config.ts) reconstrói `dist/` com os três recursos ligados.
+      # A PR nasce com `validacao-rapida`: o gate valida o essencial sem a
+      # matriz de navegadores, que entra so quando o mantenedor troca para
+      # `ci-completa` ou quando o merge leva a `main` (a `main` sempre roda o
+      # conjunto inteiro). Sem a label, nada muda: o padrao continua completo.
+      - name: Decide a profundidade da validacao
+        id: escopo
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          completa=1
+          case ",${PR_LABELS}," in *,validacao-rapida,*) completa=0 ;; esac
+          case ",${PR_LABELS}," in *,ci-completa,*) completa=1 ;; esac
+          [ "$EVENT_NAME" != pull_request ] && completa=1
+          echo "completa=$completa" >> "$GITHUB_OUTPUT"
+          echo "Validacao completa para este commit: $completa"
       - name: Run npm run check
         id: check
         run: npm run check
@@ -169,9 +187,14 @@ jobs:
       # duas gastou o tempo quando este job voltar a estourar.
       - name: Dependencias de sistema do Firefox e do WebKit
         run: npx playwright install-deps firefox webkit
+      # Navegadores e a matriz em si so entram quando o escopo e completo:
+      # em `validacao-rapida` este job termina aqui, marcado como aprovado,
+      # porque o comportamento essencial ja passou no `validate`.
       - name: Navegadores Firefox e WebKit
+        if: needs.validate.outputs.completa == '1'
         run: npx playwright install firefox webkit
       - run: npm run test:e2e:cross-browser
+        if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
