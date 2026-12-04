@@ -219,8 +219,11 @@ export async function correctMyData(displayName: string, company: string): Promi
   return payload;
 }
 
-export async function deleteMyData(confirmationEmail: string): Promise<string> {
-  if (!EMAIL_PATTERN.test(confirmationEmail.trim())) throw new Error('invalid_email_confirmation');
+export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {
+  const normalizedConfirmation = confirmationEmail.trim().toLowerCase();
+  if (!EMAIL_PATTERN.test(normalizedConfirmation)) throw new Error('invalid_email_confirmation');
+  // E-083: maiúscula não impede a exclusão prevista na política de privacidade.
+  if (normalizedConfirmation !== accountEmail.trim().toLowerCase()) throw new Error('invalid_email_confirmation');
   const { data, error } = await runSiteRpc(requireClient().rpc('delete_my_data'));
   if (error) rpcError(error);
   const payload = parseCustomerPayload<Record<string, unknown>>(data);
