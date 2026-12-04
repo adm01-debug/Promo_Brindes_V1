@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a8954e005384c3111e249016357a38be3111ae0",
+  "commit": "611e26c8c36f655bc4b8c212dc01ea868b90fb17",
   "branch": "main",
-  "data_commit": "2026-12-04T01:39:30Z",
+  "data_commit": "2026-12-04T02:41:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "611e26c",
+    "data": "2026-12-03",
+    "assunto": "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)"
+   },
    {
     "sha": "3a8954e",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "c269d8f",
     "data": "2026-12-02",
     "assunto": "fix: runbook do pedido do titular acompanha a redefinição de erase_customer_data"
-   },
-   {
-    "sha": "4a90326",
-    "data": "2026-12-02",
-    "assunto": "Merge remote-tracking branch 'origin/claude/fix-mg5-retroativo-log-comercial-261201-1425' into claude/feat-integracao-on"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 497,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -188,12 +188,12 @@
     "mudancas": 17
    },
    {
-    "pasta": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 15
+    "pasta": "tests/api/contracts",
+    "mudancas": 16
    },
    {
-    "pasta": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 14
+    "pasta": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 15
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -270,15 +270,15 @@
     "mudancas": 23
    },
    {
-    "arquivo": "tests/api/lead-requests.test.ts",
-    "mudancas": 23
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 22
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 22
+   },
+   {
+    "arquivo": "tests/api/lead-requests.test.ts",
     "mudancas": 22
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 194
+    "commits": 195
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1054,
-  "arquivos_codigo": 432,
-  "linhas_codigo": 78128,
+  "arquivos_total": 1055,
+  "arquivos_codigo": 433,
+  "linhas_codigo": 78201,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 254,
+  "testes": 255,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -336,7 +336,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 22,
-   "linhas": 2908
+   "linhas": 2920
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -696,7 +696,7 @@
   },
   "src/lib": {
    "arquivos": 119,
-   "linhas": 12374
+   "linhas": 12378
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -716,11 +716,11 @@
   },
   "src/types.ts": {
    "arquivos": 1,
-   "linhas": 174
+   "linhas": 178
   },
   "tests/api": {
-   "arquivos": 39,
-   "linhas": 7404
+   "arquivos": 40,
+   "linhas": 7457
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -926,7 +926,7 @@
   },
   {
    "arquivo": "api/_lib/contracts.ts",
-   "linhas": 525
+   "linhas": 537
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",

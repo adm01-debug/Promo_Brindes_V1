@@ -121,6 +121,10 @@
    "importado_por": 7
   },
   {
+   "arquivo": "api/_lib/contracts.ts",
+   "importado_por": 6
+  },
+  {
    "arquivo": "api/_lib/pageShell.ts",
    "importado_por": 6
   },
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/lib/whatsappContact.ts",
    "importado_por": 6
-  },
-  {
-   "arquivo": "api/_lib/commercialTeamAlerts.ts",
-   "importado_por": 5
   }
  ],
  "ciclos": {

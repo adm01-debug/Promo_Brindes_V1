@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 254,
+ "total": 255,
  "por_tipo": {
   "contrato": 10,
   "e2e": 20,
   "pytest": 4,
-  "unit": 175
+  "unit": 176
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 82
+   "arquivos": 83
   },
   {
    "padrao": "e2e/",
@@ -633,7 +633,7 @@
   {
    "arquivo": "src/lib/contactRequest.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 61,
    "testa": [
     "src/lib/contactRequest.ts"
    ],
@@ -846,7 +846,7 @@
   {
    "arquivo": "src/lib/quoteRequest.test.ts",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 115,
    "testa": [
     "src/lib/quoteRequest.ts",
     "src/types.ts"
@@ -1246,6 +1246,15 @@
     "api/_lib/commercialTeamAlerts.ts"
    ],
    "casos": 23
+  },
+  {
+   "arquivo": "tests/api/consent-server-clock.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "api/_lib/contracts.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/api/contracts/backward-compatibility.contract.test.ts",
@@ -2010,7 +2019,7 @@
  "cobertura_por_arquivo": {
   "api/_lib/catalogValidation.ts": 3,
   "api/_lib/commercialTeamAlerts.ts": 3,
-  "api/_lib/contracts.ts": 2,
+  "api/_lib/contracts.ts": 3,
   "api/_lib/cronHeartbeats.ts": 3,
   "api/_lib/curatedPagePreviews.ts": 3,
   "api/_lib/fileSignatures.ts": 2,

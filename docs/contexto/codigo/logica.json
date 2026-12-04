@@ -152,7 +152,7 @@
     "normalizeLeadPayload"
    ],
    "export_default": null,
-   "linhas": 525,
+   "linhas": 537,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -165,7 +165,7 @@
    "usado_por_modulos": [
     "api/_lib"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -2117,7 +2117,7 @@
     "submitContactRequest"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 56,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2820,7 +2820,7 @@
     "submitQuoteRequest"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 114,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

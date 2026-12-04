@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3a8954e005384c3111e249016357a38be3111ae0",
+  "sha": "611e26c8c36f655bc4b8c212dc01ea868b90fb17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 02:16 UTC",
-  "files_total": 880,
-  "code_files": 576,
-  "code_lines": 103400,
+  "generated_at": "2026-12-04 03:39 UTC",
+  "files_total": 881,
+  "code_files": 577,
+  "code_lines": 103473,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "93d899704911ee67",
+ "facts_hash": "3b563d154ac00448",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -323,7 +323,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 244,
+   ".ts": 245,
    ".sql": 143,
    ".tsx": 103,
    ".mjs": 77,
@@ -9840,7 +9840,7 @@
   {
    "module": "api",
    "files": 38,
-   "lines": 5694,
+   "lines": 5706,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10338,7 +10338,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 368,
+   "lines": 372,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -10507,7 +10507,7 @@
   {
    "module": "src/lib",
    "files": 119,
-   "lines": 12374,
+   "lines": 12378,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10775,8 +10775,8 @@
   },
   {
    "module": "tests",
-   "files": 82,
-   "lines": 16447,
+   "files": 83,
+   "lines": 16500,
    "tables": [
     "constructor",
     "quote_requests",
@@ -10858,6 +10858,7 @@
     "tests/api/catalog-validation.test.ts",
     "tests/api/commercial-alerts-cron.test.ts",
     "tests/api/commercial-team-alerts.test.ts",
+    "tests/api/consent-server-clock.test.ts",
     "tests/api/cron-watchdog.test.ts",
     "tests/api/curated-page-previews.test.ts",
     "tests/api/customer-proposals.test.ts",
@@ -10897,8 +10898,7 @@
     "tests/scripts/scheduled-watchers.test.ts",
     "tests/scripts/verify-vercel-artifact.test.ts",
     "tests/ui/app-route-boundary.test.tsx",
-    "tests/ui/gift-lovers-signature.test.tsx",
-    "tests/ui/seo-catalog-parity.test.tsx"
+    "tests/ui/gift-lovers-signature.test.tsx"
    ]
   }
  ],
@@ -27479,6 +27479,26 @@
     "name": "preview não reivindica nem envia webhook comercial real"
    },
    {
+    "file": "tests/api/consent-server-clock.test.ts",
+    "name": "recibo de consentimento datado pelo servidor (E-188)"
+   },
+   {
+    "file": "tests/api/consent-server-clock.test.ts",
+    "name": "grava o instante do servidor mesmo quando o cliente informa um dia atrás"
+   },
+   {
+    "file": "tests/api/consent-server-clock.test.ts",
+    "name": "grava o instante do servidor quando o relógio do visitante está adiantado"
+   },
+   {
+    "file": "tests/api/consent-server-clock.test.ts",
+    "name": "data o envio pelo servidor, mantendo a janela retroativa do cliente"
+   },
+   {
+    "file": "tests/api/consent-server-clock.test.ts",
+    "name": "não exige mais que o front envie acceptedAt"
+   },
+   {
     "file": "tests/api/cron-watchdog.test.ts",
     "name": "vigia dos crons (F-87)"
    },
@@ -37388,7 +37408,7 @@
   },
   "api/_lib/contracts.ts": {
    "path": "api/_lib/contracts.ts",
-   "lines": 525,
+   "lines": 537,
    "exports": [
     "type LeadKind",
     "interface NormalizedQuoteItem",
@@ -43062,7 +43082,7 @@
   },
   "src/types.ts": {
    "path": "src/types.ts",
-   "lines": 174,
+   "lines": 178,
    "exports": [
     "interface ProductColor",
     "interface CatalogProduct",
@@ -43084,7 +43104,8 @@
     "interface QuoteRequestPayload",
     "interface ContactLead",
     "interface ContactRequestPayload",
-    "interface PrivacyConsentReceipt"
+    "interface PrivacyConsentReceipt",
+    "type SubmittedPrivacyConsent"
    ],
    "enums": [
     {
@@ -45222,7 +45243,7 @@
   },
   "src/lib/contactRequest.test.ts": {
    "path": "src/lib/contactRequest.test.ts",
-   "lines": 60,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "contato rápido",
@@ -45236,7 +45257,7 @@
   },
   "src/lib/contactRequest.ts": {
    "path": "src/lib/contactRequest.ts",
-   "lines": 55,
+   "lines": 56,
    "exports": [
     "function buildContactPayload",
     "function buildContactEmailHref",
@@ -46096,7 +46117,7 @@
   },
   "src/lib/quoteRequest.test.ts": {
    "path": "src/lib/quoteRequest.test.ts",
-   "lines": 114,
+   "lines": 115,
    "is_test": true,
    "rule_comments": [
     "Sem provedor de e-mail, a API marca unavailable; o cliente não pode"
@@ -46116,7 +46137,7 @@
   },
   "src/lib/quoteRequest.ts": {
    "path": "src/lib/quoteRequest.ts",
-   "lines": 113,
+   "lines": 114,
    "exports": [
     "function sanitizeLeadPageUrl",
     "function buildQuotePayload",
@@ -48660,6 +48681,18 @@
     "preview não reivindica nem envia webhook comercial real"
    ]
   },
+  "tests/api/consent-server-clock.test.ts": {
+   "path": "tests/api/consent-server-clock.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "recibo de consentimento datado pelo servidor (E-188)",
+    "grava o instante do servidor mesmo quando o cliente informa um dia atrás",
+    "grava o instante do servidor quando o relógio do visitante está adiantado",
+    "data o envio pelo servidor, mantendo a janela retroativa do cliente",
+    "não exige mais que o front envie acceptedAt"
+   ]
+  },
   "tests/api/cron-watchdog.test.ts": {
    "path": "tests/api/cron-watchdog.test.ts",
    "lines": 129,
@@ -49694,10 +49727,29 @@
   }
  },
  "git": {
-  "sha": "3a8954e005384c3111e249016357a38be3111ae0",
+  "sha": "611e26c8c36f655bc4b8c212dc01ea868b90fb17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "611e26c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)",
+    "files": [
+     "api/_lib/contracts.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/contactRequest.test.ts",
+     "src/lib/contactRequest.ts",
+     "src/lib/quoteRequest.test.ts",
+     "src/lib/quoteRequest.ts",
+     "src/types.ts",
+     "tests/api/consent-server-clock.test.ts",
+     "tests/api/contracts/leadContractHarness.ts",
+     "tests/api/contracts/validation-matrix.contract.test.ts",
+     "tests/fixtures/api/v1/lead-errors.json"
+    ]
+   },
    {
     "sha": "3a8954e",
     "date": "2026-12-03",
@@ -50063,19 +50115,12 @@
     "author": "Claude",
     "subject": "Merge remote-tracking branch 'origin/claude/feat-apagamento-completo-261201-1138' into claude/feat-integracao-onda-c-261202-1130",
     "files": []
-   },
-   {
-    "sha": "abe7aa0",
-    "date": "2026-12-02",
-    "author": "Claude",
-    "subject": "Merge remote-tracking branch 'origin/claude/feat-proposta-exige-pdf-storage-261201-1131' into claude/feat-integracao-onda-c-261202-1130",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    11
+    12
    ],
    [
     "src/App.tsx",
@@ -50092,6 +50137,10 @@
    [
     "docs/DATABASE_DICTIONARY.md",
     3
+   ],
+   [
+    "tests/api/contracts/validation-matrix.contract.test.ts",
+    2
    ],
    [
     "src/styles.css",
@@ -50142,15 +50191,11 @@
     2
    ],
    [
-    "tests/ui/app-route-boundary.test.tsx",
+    "api/_lib/contracts.ts",
     1
    ],
    [
-    "e2e/smoke.spec.ts",
-    1
-   ],
-   [
-    "src/components/Layout.tsx",
+    "src/lib/contactRequest.test.ts",
     1
    ]
   ]

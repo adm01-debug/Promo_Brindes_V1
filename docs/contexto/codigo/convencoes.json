@@ -21,7 +21,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (98)",
-   "tests/ (82)",
+   "tests/ (83)",
    "e2e/ (20)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)",
    "fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)",
    "feat(contato): horario de atendimento no briefing urgente e telefone unico (CRIT-1-4) (#381)",
    "fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)",
-   "feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)",
-   "feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)"
+   "feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
