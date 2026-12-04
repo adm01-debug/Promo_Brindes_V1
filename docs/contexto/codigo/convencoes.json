@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)",
    "fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)",
    "fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)",
    "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)",
-   "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)",
-   "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)"
+   "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

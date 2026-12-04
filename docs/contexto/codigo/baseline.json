@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40e7a6550d98de49b281b3a2d3940fe93594dff2",
+  "commit": "ad42398bd3e7a0149840e5a00fa915406ae73f1e",
   "branch": "main",
-  "data_commit": "2026-12-04T11:40:43Z",
+  "data_commit": "2026-12-04T13:06:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ad42398",
+    "data": "2026-12-04",
+    "assunto": "test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)"
+   },
    {
     "sha": "40e7a65",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "6d05d8d",
     "data": "2026-12-02",
     "assunto": "feat: dispara os dois eventos de funil que estavam órfãos (PF-120) (#364)"
-   },
-   {
-    "sha": "4c18108",
-    "data": "2026-12-02",
-    "assunto": "chore: integração de 5 correções (#349, #351, #352, #354, #355) (#356)"
    }
   ],
   "arquivos_mudados_7d": 501,
@@ -152,12 +152,12 @@
     "mudancas": 28
    },
    {
-    "pasta": "package.json",
+    "pasta": "e2e/smoke.spec.ts",
     "mudancas": 27
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 26
+    "pasta": "package.json",
+    "mudancas": 27
    },
    {
     "pasta": "analise-prs/funcionalidades.csv",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -286,22 +286,22 @@
     "mudancas": 21
    },
    {
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 21
+   },
+   {
     "arquivo": "src/lib/analytics.ts",
     "mudancas": 21
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 21
-   },
-   {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 21
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 203
+    "commits": 204
    },
    {
     "autor": "Claude",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1058,
   "arquivos_codigo": 436,
-  "linhas_codigo": 78456,
+  "linhas_codigo": 78460,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 1967
+   "linhas": 1971
   },
   "e2e/support": {
    "arquivos": 2,

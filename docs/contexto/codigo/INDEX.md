@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40e7a6550d98de49b281b3a2d3940fe93594dff2` (2026-12-04T11:40:43Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ad42398bd3e7a0149840e5a00fa915406ae73f1e` (2026-12-04T13:06:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1058 |
 | arquivos_codigo | 436 |
-| linhas_codigo | 78456 |
+| linhas_codigo | 78460 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `ad42398` test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)
 - 2026-12-04 `40e7a65` fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)
 - 2026-12-04 `b0bd195` fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)
 - 2026-12-04 `3375fe9` chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `32a2529` fix(ci): alinha o nome e o cabeçalho do contexto com a cadência horária (CRIT-4-6) (#380)
 - 2026-12-03 `76358de` feat(backoffice): fila de contatos do site ganha tela e mudanca de estagio (CRIT-2-4) (#376)
 - 2026-12-03 `50c88a9` feat(orcamento): aviso de prazo curto nas datas do pedido (CRIT-1-7) (#379)
-- 2026-12-03 `b3804f0` feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
