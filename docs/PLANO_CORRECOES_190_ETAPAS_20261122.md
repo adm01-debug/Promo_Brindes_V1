@@ -433,25 +433,25 @@ Ação: validar `name` e `status` contra o conjunto conhecido e lançar quando d
 Verificação: teste com `status: 'weird'` espera 503 e alerta `cron_watchdog_failed`.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
 
-### E-060 · [P3] · menor-privilégio — Chamada "como usuário" não deve levar credencial de serviço
+### E-060 ✅ · [P3] · menor-privilégio — Chamada "como usuário" não deve levar credencial de serviço
 Onde: `api/briefing-assets.ts:48-50, 117-118`, `api/customer-proposals.ts:103-105`.
 Ação: usar a chave publicável do projeto isolado como `apikey` nas chamadas feitas com o JWT do cliente, reservando a credencial de serviço para as chamadas administrativas. Hoje as duas viajam juntas na mesma requisição.
 Verificação: teste verifica que o header `apikey` da chamada autenticada não é a credencial de serviço.
 Diff: ~40 linhas · 4 arquivos. Depende de: —.
 
-### E-061 · [P3] · cors — Preview por URL de branch recebe 403 nos formulários
+### E-061 ✅ · [P3] · cors — Preview por URL de branch recebe 403 nos formulários
 Onde: `api/_lib/siteOrigin.ts:2-7`.
 Ação: aceitar também `VERCEL_BRANCH_URL`, com a mesma validação de host `*.vercel.app` já aplicada a `VERCEL_URL`. Hoje só a URL de deployment é permitida, então testar um preview pela URL de branch falha em todo envio.
 Verificação: teste com as duas variáveis definidas espera as duas origens permitidas; host fora do padrão continua rejeitado.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
 
-### E-062 · [P3] · robustez-entrada — Canonical do 404 de produto não reflete a entrada
+### E-062 ✅ · [P3] · robustez-entrada — Canonical do 404 de produto não reflete a entrada
 Onde: `api/product-page.ts:77-79`.
 Ação: quando o identificador não casa com o padrão válido, usar `/produto` como canonical em vez de ecoar o valor recebido sem limite de tamanho.
 Verificação: identificador de 5.000 caracteres espera canonical `/produto` e 404.
 Diff: ~15 linhas · 2 arquivos. Depende de: E-013.
 
-### E-063 · [P3] · configuração — Sitemap passa a usar a origem validada
+### E-063 ✅ · [P3] · configuração — Sitemap passa a usar a origem validada
 Onde: `api/sitemap.ts:135, 138, 267`.
 Ação: usar `configuredSiteOrigin()` em vez de ler `VITE_PUBLIC_URL` cru, removendo o fallback duplicado. Hoje o `<loc>` do sitemap pode divergir do canonical das páginas.
 Verificação: teste com `VITE_PUBLIC_URL` sem esquema espera o mesmo comportamento do canonical das páginas.
@@ -461,115 +461,115 @@ Diff: ~25 linhas · 2 arquivos. Depende de: —.
 
 # Bloco 3 — Bugs de front-end, estado e efeitos (E-064 a E-089)
 
-### E-064 · [P2] · estado — Campo "Nome da campanha" descarta o espaço digitado
+### E-064 ✅ · [P2] · estado — Campo "Nome da campanha" descarta o espaço digitado
 Onde: `src/components/QuoteDrawer.tsx:213`, `src/context/quoteCartReducer.ts:114-117`.
 Ação: guardar o texto bruto no input e normalizar só ao persistir. Hoje o reducer aplica `trim` a cada tecla em um input controlado, então o usuário não consegue digitar duas palavras.
 Verificação: teste de componente digita "Kit de " e espera o espaço preservado no valor exibido.
 Diff: ~30 linhas · 3 arquivos. Depende de: —.
 
-### E-065 · [P2] · estado — Quantidade de kits não aceita apagar nem valor intermediário
+### E-065 ✅ · [P2] · estado — Quantidade de kits não aceita apagar nem valor intermediário
 Onde: `src/pages/QuotePage.tsx:486`, `src/pages/KitBuilderPage.tsx:95, 105`, `src/context/quoteCartReducer.ts:86`.
 Ação: aplicar o padrão de rascunho já usado nos itens avulsos: manter string no `onChange` e confirmar no `blur` ou `Enter`. Hoje o valor é limitado a cada tecla, o que impede digitar 150 (o 1 vira o mínimo imediatamente).
 Verificação: teste digita "150" em campo com mínimo 50 e espera 150 ao sair do campo.
 Diff: ~70 linhas · 4 arquivos. Depende de: —.
 
-### E-066 · [P2] · efeitos — Sucesso do pedido de ajuste é apagado no mesmo instante
+### E-066 ✅ · [P2] · efeitos — Sucesso do pedido de ajuste é apagado no mesmo instante
 Onde: `src/pages/CustomerQuotePage.tsx:219-221, 64-75, 229`.
 Ação: recarregar apenas o orçamento em vez de reiniciar a chave de contexto, que hoje devolve a página inteira ao estado "Carregando solicitação…" e apaga a mensagem de sucesso que o cliente acabou de receber.
 Verificação: teste de componente envia o ajuste e espera a mensagem de sucesso visível após a recarga.
 Diff: ~45 linhas · 2 arquivos. Depende de: —.
 
-### E-067 · [P2] · mensagem-de-erro — Mensagem técnica da RPC chega crua ao cliente
+### E-067 ✅ · [P2] · mensagem-de-erro — Mensagem técnica da RPC chega crua ao cliente
 Onde: `src/lib/customerAccount.ts:90-92`, `src/pages/CustomerQuotePage.tsx:225`.
 Ação: mapear apenas os códigos conhecidos para frases em português e usar uma frase genérica para o resto. Hoje o cliente pode ver o identificador de erro do banco.
 Verificação: teste com erro desconhecido espera a frase genérica; com o limite de ajustes pendentes espera a frase específica.
 Diff: ~35 linhas · 3 arquivos. Depende de: —.
 
-### E-068 · [P3] · mensagem-de-erro — Validação local do ajuste mostra erro de rede
+### E-068 ✅ · [P3] · mensagem-de-erro — Validação local do ajuste mostra erro de rede
 Onde: `src/pages/CustomerQuotePage.tsx:201-204, 246`.
 Ação: definir a mensagem de validação antes do `return`, em vez de deixar a tela com o texto de falha de conexão.
 Verificação: teste com mensagem de 1 caractere espera o texto de validação.
 Diff: ~10 linhas · 2 arquivos. Depende de: E-067.
 
-### E-069 · [P2] · sessão — "Sair" ignora o erro e deixa a sessão ativa
+### E-069 ✅ · [P2] · sessão — "Sair" ignora o erro e deixa a sessão ativa
 Onde: `src/context/CustomerAuthContext.tsx:100`, `src/pages/CustomerAccountPage.tsx:81`.
 Ação: tratar o erro de `signOut`, tentar o encerramento local como segunda tentativa e avisar o cliente quando nem isso funcionar. Hoje o botão aparenta sucesso com a sessão ainda válida, em computador compartilhado.
 Verificação: teste com `signOut` falhando espera a chamada local e a mensagem de erro na tela.
 Diff: ~35 linhas · 3 arquivos. Depende de: —.
 
-### E-070 · [P2] · race — "Preparando link…" pode ficar para sempre
+### E-070 ✅ · [P2] · race — "Preparando link…" pode ficar para sempre
 Onde: `src/lib/sharedSelection.ts:236`, `src/components/QuoteDrawer.tsx:113-116, 216`.
 Ação: aceitar `signal` na chamada e aplicar o mesmo timeout usado em `postJson`, caindo em estado de erro quando esgotar. Hoje a requisição de compartilhamento não tem limite de tempo.
 Verificação: teste com `fetch` que nunca resolve espera o estado de erro após o timeout com timers simulados.
 Diff: ~45 linhas · 3 arquivos. Depende de: —.
 
-### E-071 · [P2] · compatibilidade — Envio falha com erro cru em Safari antigo
+### E-071 ✅ · [P2] · compatibilidade — Envio falha com erro cru em Safari antigo
 Onde: `src/lib/http.ts:69-74`.
 Ação: combinar os sinais de abortar manualmente em vez de usar a API que não existe em Safari anterior ao 17.4. Hoje o visitante nesses navegadores vê um erro de tipo em vez da mensagem de falha de envio.
 Verificação: teste que remove a API global espera a mensagem tratada e não um erro de tipo.
 Diff: ~30 linhas · 2 arquivos. Depende de: —.
 
-### E-072 · [P3] · estado-de-erro — Falha de ação no back-office apaga o pedido inteiro
+### E-072 ✅ · [P3] · estado-de-erro — Falha de ação no back-office apaga o pedido inteiro
 Onde: `src/pages/BackofficePage.tsx:495, 513, 532, 243-250`.
 Ação: separar o erro de ação do erro de carregamento e mostrá-lo como aviso acima do conteúdo, mantendo o pedido na tela.
 Verificação: teste com falha de mudança de estágio espera o pedido ainda visível e o aviso presente.
 Diff: ~40 linhas · 2 arquivos. Depende de: —.
 
-### E-073 · [P2] · efeitos — Rascunho de proposta é zerado a cada recarga do detalhe
+### E-073 ✅ · [P2] · efeitos — Rascunho de proposta é zerado a cada recarga do detalhe
 Onde: `src/pages/BackofficePage.tsx:233-239`.
 Ação: depender do identificador do pedido em vez do objeto inteiro, para que uma revalidação não apague o texto que o operador está escrevendo.
 Verificação: teste revalida o detalhe e espera o rascunho preservado.
 Diff: ~20 linhas · 2 arquivos. Depende de: E-072.
 
-### E-074 · [P3] · estado-obsoleto — "Link copiado" permanece depois de a seleção mudar
+### E-074 ✅ · [P3] · estado-obsoleto — "Link copiado" permanece depois de a seleção mudar
 Onde: `src/components/QuoteDrawer.tsx:126-129, 216`.
 Ação: voltar o botão ao estado inicial quando os itens mudarem, e desabilitar o botão de revogar enquanto a revogação está em curso. Hoje o cliente pode compartilhar um link que não corresponde mais à seleção.
 Verificação: teste adiciona item após copiar e espera o rótulo de volta a "Compartilhar".
 Diff: ~30 linhas · 2 arquivos. Depende de: —.
 
-### E-075 · [P3] · estados — Área do cliente mostra "Carregando…" e erro ao mesmo tempo
+### E-075 ✅ · [P3] · estados — Área do cliente mostra "Carregando…" e erro ao mesmo tempo
 Onde: `src/pages/CustomerAccountPage.tsx:117-129, 194`.
 Ação: estado de carregamento próprio para o bloco de dados e direitos, com botão de nova tentativa no erro.
 Verificação: teste com falha espera o botão e, ao clicar, nova chamada.
 Diff: ~40 linhas · 2 arquivos. Depende de: —.
 
-### E-076 · [P2] · efeitos — Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão
+### E-076 ✅ · [P2] · efeitos — Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão
 Onde: `src/pages/CustomerAccountPage.tsx:42-52`.
 Ação: separar a reivindicação do histórico (uma vez por identidade) da listagem (por filtro e página). Hoje trocar de página dispara de novo a RPC de escrita e o evento de analytics.
 Verificação: teste muda de página três vezes e espera uma única chamada da RPC de reivindicação.
 Diff: ~45 linhas · 2 arquivos. Depende de: —.
 
-### E-077 · [P3] · fuso — Validade da proposta usa o fuso do dispositivo
+### E-077 ✅ · [P3] · fuso — Validade da proposta usa o fuso do dispositivo
 Onde: `src/lib/customerAccount.ts:54-63`.
 Ação: reutilizar o utilitário de data local já usado no calendário, para que a proposta não apareça expirada um dia antes para quem está em outro fuso.
 Verificação: teste com `TZ=Pacific/Kiritimati` e `TZ=Etc/GMT+12` espera o mesmo resultado.
 Diff: ~15 linhas · 2 arquivos. Depende de: —.
 
-### E-078 · [P3] · estados — Nova tentativa de categorias não volta ao carregamento
+### E-078 ✅ · [P3] · estados — Nova tentativa de categorias não volta ao carregamento
 Onde: `src/lib/hooks.ts:57-69, 71-83`.
 Ação: marcar carregamento e limpar o erro no início de cada efeito, para que a nova tentativa não mantenha a mensagem antiga na tela.
 Verificação: teste espera `loading: true` e `error: null` imediatamente após a nova tentativa.
 Diff: ~15 linhas · 2 arquivos. Depende de: —.
 
-### E-079 · [P3] · estado-inconsistente — "Apagar rascunho" não apaga o nome da seleção
+### E-079 ✅ · [P3] · estado-inconsistente — "Apagar rascunho" não apaga o nome da seleção
 Onde: `src/pages/QuotePage.tsx:238-245, 73-77`.
 Ação: limpar também o nome da seleção, ou declarar que o nome pertence à seleção e não ao rascunho, mantendo um único comportamento. Hoje o nome volta sozinho depois de apagar.
 Verificação: teste apaga o rascunho e espera o campo de nome vazio.
 Diff: ~15 linhas · 2 arquivos. Depende de: —.
 
-### E-080 · [P3] · robustez — Data inválida derruba a página do cliente
+### E-080 ✅ · [P3] · robustez — Data inválida derruba a página do cliente
 Onde: `src/pages/CustomerAccountPage.tsx:14-16`, `src/pages/CustomerQuotePage.tsx:19-21`, `src/components/SavedSelections.tsx:7-9`.
 Ação: replicar a guarda já usada no back-office, devolvendo um travessão quando a data não é válida, em vez de deixar a formatação lançar e quebrar a árvore.
 Verificação: teste com `'não-é-data'` espera o travessão nos três pontos.
 Diff: ~20 linhas · 4 arquivos. Depende de: —.
 
-### E-081 · [P3] · compatibilidade — Montar kit usa API de identificador sem alternativa
+### E-081 ✅ · [P3] · compatibilidade — Montar kit usa API de identificador sem alternativa
 Onde: `src/pages/KitBuilderPage.tsx:76`.
 Ação: reutilizar o gerador de identificador já existente no cliente HTTP, que tem alternativa para navegador antigo, e envolver em tratamento de erro com mensagem ao usuário.
 Verificação: teste sem a API global espera a composição criada e nenhuma exceção.
 Diff: ~20 linhas · 2 arquivos. Depende de: —.
 
-### E-082 · [P3] · imagem — Seleção compartilhada e orçamento histórico sem imagem de reserva
+### E-082 ✅ · [P3] · imagem — Seleção compartilhada e orçamento histórico sem imagem de reserva
 Onde: `src/pages/SharedSelectionPage.tsx:202`, `src/pages/CustomerQuotePage.tsx:243`.
 Ação: usar o tratador de imagem quebrada já existente em `src/lib/images.ts` nos dois pontos.
 Verificação: teste dispara o erro da imagem e espera a troca pela imagem de reserva.
