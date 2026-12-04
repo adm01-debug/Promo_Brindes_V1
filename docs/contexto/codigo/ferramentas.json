@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (353)",
+   "TypeScript (354)",
    "Markdown (210)",
    "SQL (143)",
    "JavaScript (78)",
@@ -145,15 +145,17 @@
    "test:supabase-db-query": "node --test tests/supabase-db-query.node.mjs",
    "test:timing-safe-secrets": "node --test tests/timing-safe-secret-comparisons.node.mjs",
    "test:watch": "vitest",
-   "typecheck": "tsc -b --pretty false"
+   "typecheck": "tsc -b --pretty false",
+   "vitest:node": "vitest run --config vitest.node.config.ts"
   },
-  "dependencias": 10,
+  "dependencias": 11,
   "dev_dependencias": 21,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
    "react": "^19.3.1",
    "react-dom": "^19.3.1",
-   "react-router-dom": "^7.18.7"
+   "react-router-dom": "^7.18.7",
+   "zod": "^4.6.7"
   },
   "engines": {
    "node": ">=24.15.0 <25"
@@ -1409,6 +1411,11 @@
     "pacote": "@vercel/analytics",
     "servico": "Vercel Analytics",
     "versao": "^2.0.1"
+   },
+   {
+    "pacote": "zod",
+    "servico": "zod",
+    "versao": "^4.6.7"
    }
   ],
   "hosts_externos": [

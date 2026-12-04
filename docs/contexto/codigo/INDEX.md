@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c07aabe1d33bca57e74ec00a44b760e03b8689db` (2026-12-04T18:58:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f4454f1cc4aea6406315cacfc2667a41b6eecea5` (2026-12-04T20:28:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (353), Markdown (210), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
+- linguagens: TypeScript (354), Markdown (210), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1060 |
-| arquivos_codigo | 438 |
-| linhas_codigo | 78869 |
+| arquivos_total | 1061 |
+| arquivos_codigo | 439 |
+| linhas_codigo | 78898 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -146,7 +146,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - */30 * * * * /api/cron-watchdog
 
 ## Integrações externas
-- SDKs: Supabase, Vercel Analytics
+- SDKs: Supabase, Vercel Analytics, zod
 - hosts mais citados: api.resend.com, cliente.sebraees.com.br, www.un.org, br.pinterest.com, doufsxqlfjyuvxuezpln.supabase.co, facebook.com, graph.facebook.com, instagram.com, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, wa.me, www.sitemaps.org, youtube.com
 - webhooks recebidos: GET,POST /api/notification-events-whatsapp, POST /api/notification-events-resend
 - env de integração (só nomes): COMMERCIAL_TEAM_WEBHOOK_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL, CRON_SECRET, OPERATIONS_ALERT_WEBHOOK_TOKEN, OPERATIONS_ALERT_WEBHOOK_URL, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, SITE_SUPABASE_SECRET_KEY, VITE_CONTACT_WHATSAPP, WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_GRAPH_API_VERSION, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_QUOTE_TEMPLATE, WHATSAPP_WEBHOOK_VERIFY_TOKEN
@@ -179,20 +179,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (76)
-- e2e/smoke.spec.ts (72)
+- e2e/smoke.spec.ts (71)
 - docs/DATABASE_DICTIONARY.md (41)
-- src/styles.css (41)
 - package-lock.json (40)
-- src/pages/QuotePage.tsx (40)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (34)
+- src/styles.css (39)
+- src/pages/QuotePage.tsx (37)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (36)
 - .github/workflows/quality.yml (30)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (30)
 - scripts/check-performance-budget.mjs (29)
-- vercel.json (29)
 - docs/DATABASE_SCHEMA.md (28)
-- src/components/QuoteDrawer.tsx (27)
+- vercel.json (27)
 - analise-prs/funcionalidades.csv (26)
-- site-supabase/supabase/tests/database/lead_storage.test.sql (26)
+- src/types/site-database.types.ts (26)
+- api/notifications.ts (25)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -318,6 +318,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `planos:indice`: `node scripts/gerar-indice-etapas.mjs`
 - `test:planos-indice`: `node --test tests/planos-indice.node.mjs`
 - `test:persuasion`: `node --test tests/validate-persuasion-limits.node.mjs`
+- `vitest:node`: `vitest run --config vitest.node.config.ts`
 
 ## Documentos (raiz e docs/)
 - `.github/pull_request_template.md` (23 linhas)
@@ -416,6 +417,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `f4454f1` fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)
+- 2026-12-04 `2908bc8` fix(comparacao): quarto produto explica o limite em vez de desabilitar (E-099) (#436)
 - 2026-12-04 `c07aabe` fix: reintegra o trabalho real das PRs 403-423 (branches reescritas sem conteudo) (#443)
 - 2026-12-04 `c21dc07` fix(testes): testes de API deixam de herdar a chave publicavel do shell (#456)
 - 2026-12-04 `60cf7bd` fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)
@@ -429,8 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `2ad47ab` test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)
 - 2026-12-04 `64ade88` chore(docs): indice marca a etapa E-091 (E-091) (#444)
 - 2026-12-04 `3fc4a16` chore(docs): indice regerado apos o squash da PF-40 (#455)
-- 2026-12-04 `ad42398` test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)
-- 2026-12-04 `40e7a65` fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

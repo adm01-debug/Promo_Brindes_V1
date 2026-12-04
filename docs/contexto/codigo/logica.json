@@ -17,12 +17,12 @@
     "ApiErrorBody",
     "FieldIssue",
     "FieldIssueCode",
-    "apiErrorResponse",
-    "jsonApiError",
-    "sendApiError"
+    "sendApiError",
+    "sendApiErrorResponse",
+    "toErrorPayload"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 70,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

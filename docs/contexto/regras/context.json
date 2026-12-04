@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c07aabe1d33bca57e74ec00a44b760e03b8689db",
+  "sha": "f4454f1cc4aea6406315cacfc2667a41b6eecea5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 19:06 UTC",
-  "files_total": 886,
-  "code_files": 582,
-  "code_lines": 104141,
+  "generated_at": "2026-12-04 21:13 UTC",
+  "files_total": 887,
+  "code_files": 583,
+  "code_lines": 104170,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "96aaef8e390dcf31",
+ "facts_hash": "e2aaccdad670a61c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35,6 +35,11 @@
    "react-router-dom": {
     "version": "^7.18.7",
     "role": "Roteamento (React Router)",
+    "in": "package.json"
+   },
+   "zod": {
+    "version": "^4.6.7",
+    "role": "Validação de schemas (Zod)",
     "in": "package.json"
    },
    "@playwright/test": {
@@ -155,7 +160,8 @@
    "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
    "planos:indice": "node scripts/gerar-indice-etapas.mjs",
    "test:planos-indice": "node --test tests/planos-indice.node.mjs",
-   "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs"
+   "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
+   "vitest:node": "vitest run --config vitest.node.config.ts"
   },
   "infra": [
    {
@@ -323,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 249,
+   ".ts": 250,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9816,13 +9822,14 @@
  "modules": [
   {
    "module": "(raiz)",
-   "files": 3,
-   "lines": 250,
+   "files": 4,
+   "lines": 275,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
     "playwright.config.ts: defineConfig",
-    "vite.config.ts: defineConfig"
+    "vite.config.ts: defineConfig",
+    "vitest.node.config.ts: defineConfig"
    ],
    "docs": [
     "eslint.config.js: @ts-check"
@@ -9843,13 +9850,14 @@
    "file_list": [
     "eslint.config.js",
     "playwright.config.ts",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vitest.node.config.ts"
    ]
   },
   {
    "module": "api",
    "files": 38,
-   "lines": 5706,
+   "lines": 5708,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9868,7 +9876,7 @@
     "shared-selections.ts: handler, async",
     "site-page.ts: handler, async",
     "sitemap.ts: REQUEST_TIMEOUT_MS, productLastModified, handler, async",
-    "apiError.ts: FieldIssueCode, FieldIssue, ApiErrorBody, ApiError, apiErrorResponse, sendApiError",
+    "apiError.ts: FieldIssueCode, FieldIssue, ApiErrorBody, ApiError, toErrorPayload, sendApiError",
     "apiTypes.ts: ApiRequest, ApiResponse",
     "catalogValidation.ts: REQUEST_TIMEOUT_MS, reconcileQuoteItems",
     "commercialTeamAlerts.ts: COMMERCIAL_ALERT_TIMEOUT_MS, DEFAULT_COMMERCIAL_ALERT_EMAIL, CommercialAlertChannel, commercialAlertChannel, commercialAlertEmailDestination, resetCommercialAlertWarnings",
@@ -10012,7 +10020,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 4260,
+   "lines": 4262,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -16932,6 +16940,10 @@
    }
   ],
   "percents": [
+   {
+    "file": "vite.config.ts",
+    "line": "// Sem a exclusão, esses arquivos entram no denominador com 0% e a"
+   },
    {
     "file": "api/notifications.ts",
     "line": "// 1000 jobs sintéticos, 10% de falha injetada, duas rodadas) — p95 real de tempo de"
@@ -36792,7 +36804,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 80,
+   "lines": 88,
    "exports": [
     "default defineConfig"
    ],
@@ -36804,6 +36816,16 @@
    ],
    "rule_comments": [
     "Vercel não prefixa VERCEL_ENV com VITE_. Expomos somente o nome do ambiente,"
+   ],
+   "percents": [
+    "// Sem a exclusão, esses arquivos entram no denominador com 0% e a"
+   ]
+  },
+  "vitest.node.config.ts": {
+   "path": "vitest.node.config.ts",
+   "lines": 17,
+   "exports": [
+    "default defineConfig"
    ]
   },
   "api/briefing-assets.ts": {
@@ -37422,15 +37444,15 @@
   },
   "api/_lib/apiError.ts": {
    "path": "api/_lib/apiError.ts",
-   "lines": 68,
+   "lines": 70,
    "exports": [
     "type FieldIssueCode",
     "interface FieldIssue",
     "interface ApiErrorBody",
     "class ApiError",
-    "function apiErrorResponse",
+    "function toErrorPayload",
     "function sendApiError",
-    "function jsonApiError"
+    "function sendApiErrorResponse"
    ],
    "enums": [
     {
@@ -38331,7 +38353,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2133,
+   "lines": 2135,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -49993,10 +50015,35 @@
   }
  },
  "git": {
-  "sha": "c07aabe1d33bca57e74ec00a44b760e03b8689db",
+  "sha": "f4454f1cc4aea6406315cacfc2667a41b6eecea5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f4454f1",
+    "date": "2026-12-04",
+    "author": "claude",
+    "subject": "fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)",
+    "files": [
+     "api/_lib/apiError.ts",
+     "api/_lib/contractVersion.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "package-lock.json",
+     "package.json",
+     "vite.config.ts",
+     "vitest.node.config.ts"
+    ]
+   },
+   {
+    "sha": "2908bc8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(comparacao): quarto produto explica o limite em vez de desabilitar (E-099) (#436)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts"
+    ]
+   },
    {
     "sha": "c07aabe",
     "date": "2026-12-04",
@@ -50340,30 +50387,6 @@
      "src/pages/QuotePage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "b3804f0",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(datas): ressalva comercial na antecedência das datas comemorativas (CRIT-1-6) (#378)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/commemorativeDates.test.ts",
-     "src/lib/commemorativeDates.ts",
-     "src/pages/CommemorativeDatesPage.tsx"
-    ]
-   },
-   {
-    "sha": "66436b7",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(env): guard do .env.example cobre vite.config.ts (CRIT-2-1/2-2) (#375)",
-    "files": [
-     ".env.example",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/validate-env-example.mjs",
-     "tests/validate-env-example.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -50373,7 +50396,7 @@
    ],
    [
     "e2e/smoke.spec.ts",
-    11
+    12
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -50404,15 +50427,7 @@
     2
    ],
    [
-    "src/pages/CommemorativeDatesPage.tsx",
-    2
-   ],
-   [
     "src/pages/CustomerAccountPage.tsx",
-    2
-   ],
-   [
-    ".env.example",
     2
    ],
    [
@@ -50428,23 +50443,31 @@
     2
    ],
    [
+    "api/_lib/apiError.ts",
+    1
+   ],
+   [
+    "api/_lib/contractVersion.ts",
+    1
+   ],
+   [
+    "package-lock.json",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
+    "vite.config.ts",
+    1
+   ],
+   [
+    "vitest.node.config.ts",
+    1
+   ],
+   [
     "index.html",
-    1
-   ],
-   [
-    "src/components/BriefingAssetUploader.test.tsx",
-    1
-   ],
-   [
-    "src/components/ProductCard.tsx",
-    1
-   ],
-   [
-    "src/lib/useCatalogPageState.test.tsx",
-    1
-   ],
-   [
-    "src/lib/useCatalogPageState.ts",
     1
    ]
   ]

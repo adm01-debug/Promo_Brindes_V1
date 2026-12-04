@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c07aabe1d3` · branch `main` · 2026-12-04 19:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f4454f1cc4` · branch `main` · 2026-12-04 21:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1023,6 +1023,7 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `// Sem a exclusão, esses arquivos entram no denominador com 0% e a` | `vite.config.ts` |
 | `// 1000 jobs sintéticos, 10% de falha injetada, duas rodadas) — p95 real de tempo de` | `api/notifications.ts` |
 | `'--glitch-before-duration': `${speed * 0.85}s`,` | `src/components/GlitchText.tsx` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
