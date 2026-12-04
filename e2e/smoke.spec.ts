@@ -1964,3 +1964,17 @@ test('impressão mantém a seleção legível e gera PDF paginado', async ({ pag
   expect(pdf.byteLength).toBeGreaterThan(20_000);
   expect(pageObjects.length).toBeGreaterThanOrEqual(2);
 });
+
+test('busca do kit informa o total e entrega a segunda página (E-089)', async ({ page }) => {
+  await page.goto('/montar-kit');
+  const grade = page.locator('.kit-product-grid button');
+  await expect(grade.first()).toBeVisible();
+  const resumo = page.getByText(/^Mostrando \d+ de \d+ referências?$/);
+  await expect(resumo).toBeVisible();
+  const antes = await grade.count();
+  const carregarMais = page.getByRole('button', { name: 'Carregar mais' });
+  if (await carregarMais.isVisible()) {
+    await carregarMais.click();
+    await expect.poll(() => grade.count()).toBeGreaterThan(antes);
+  }
+});
