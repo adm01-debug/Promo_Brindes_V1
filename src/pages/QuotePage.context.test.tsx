@@ -432,6 +432,39 @@ describe('mensagem técnica do servidor (E-184)', () => {
   });
 });
 
+describe('etapas do briefing no topo (E-094)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.items[0]!.productUnavailable = false;
+    mocks.items[0]!.variantUnavailable = false;
+  });
+  afterEach(() => { cleanup(); mocks.items[0]!.productUnavailable = false; mocks.items[0]!.variantUnavailable = false; });
+
+  it('marca o passo futuro com a classe que recebe a cor de contraste suficiente', () => {
+    renderPage();
+    const steps = screen.getAllByRole('listitem').filter((item) => item.closest('.quote-steps'));
+    expect(steps.map((item) => item.className)).toEqual(['is-complete', 'is-current', 'is-pending']);
+    expect(steps[2]).toHaveTextContent('Curadoria');
+  });
+});
+
+describe('foco no alerta de indisponibilidade (E-093)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.items[0]!.productUnavailable = true;
+  });
+  afterEach(() => { cleanup(); mocks.items[0]!.productUnavailable = false; });
+
+  it('envio com referência indisponível leva o foco para o alerta', async () => {
+    renderPage();
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveClass('quote-availability-alert');
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+    await waitFor(() => expect(alert).toHaveFocus());
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+  });
+});
+
 describe('campo recusado pelo servidor (E-034)', () => {
   beforeEach(async () => {
     mocks.resetCampaign();

@@ -1429,7 +1429,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .quote-item__decision { margin-bottom: 0; }
 .quote-availability-alert { display: grid; gap: 4px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #d68462; border-left-width: 5px; border-radius: 10px; color: #6e2d14; background: #fff4ee; font-size: .78rem; line-height: 1.5; }
-.quote-availability-alert:focus { outline: 3px solid var(--blue); outline-offset: 3px; }
+.quote-availability-alert:focus { outline: 3px solid #a63f16; outline-offset: 3px; }
 .quote-item__unavailable { display: block; margin-top: 8px; color: #973b16; font-size: .7rem; font-weight: 800; line-height: 1.35; }
 
 .customer-item-priority { display: inline-flex; margin-top: 7px; padding: 3px 7px; color: #17613a; background: #dcf6e6; border-radius: 999px; font-size: .6rem; font-weight: 760; }
@@ -2615,18 +2615,28 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-info { border-color: #b9c8b5; background: #f4f8ec; }
 
-.quote-page__header,
+/* E-094: o topo do or?amento ? claro. O fundo azul que existia aqui deixava o
+   passo futuro em 1,1:1 e o pr?prio texto do topo ileg?vel. */
+.quote-page__header { background: #fff; border-bottom: 1px solid var(--line); }
+
+
 .content-hero--green { background: var(--blue); }
 
 
 .quote-page__header .back-link,
-.quote-page__header > .container > p,
+.quote-page__header > .container > p { color: var(--muted); }
+
+
 .content-hero--green .content-hero__grid > p { color: #fff; }
 
 
-.quote-steps li,
+/* E-094: o passo futuro ficava em 2,75:1 sobre o branco; o token secundario
+   atinge 4,9:1. Os passos concluido e atual continuam em branco sobre o azul. */
+.quote-steps .is-pending { color: var(--muted); }
+
+
 .quote-steps .is-complete,
-.quote-steps .is-current { color: #fff; }
+.quote-steps .is-current { color: var(--ink); }
 
 
 .quote-steps li:not(:last-child)::after { background: rgb(255 255 255 / 0.52); }
