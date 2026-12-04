@@ -48,7 +48,7 @@ function readCount(value: unknown): number {
 }
 
 function parseCustomerPayload<T>(data: unknown): T {
-  if (!customerPayloadIsObject(data)) throw new Error('customer_area_unavailable');
+  if (!customerPayloadIsObject(data)) throw customerAreaError('unavailable');
   return data as unknown as T;
 }
 
@@ -90,24 +90,63 @@ export function customerStatusTone(status: CustomerQuoteStatus): 'new' | 'progre
 }
 
 function requireClient() {
-  if (!siteSupabase) throw new Error('customer_area_not_configured');
+  if (!siteSupabase) throw customerAreaError('not_configured');
   return siteSupabase;
-}
-
-function rpcError(error: { message?: string } | null): never {
-  throw new Error(error?.message || 'customer_area_unavailable');
 }
 
 /** Mensagem devolvida quando a RPC recusa um 4º pedido de ajuste pendente. */
 export const ADJUSTMENT_PENDING_LIMIT_MESSAGE =
   'Você já tem 3 ajustes em análise neste orçamento. Assim que respondermos um deles, você pode enviar outro.';
 
+/** Falha da área do Cliente já traduzida: `message` é o que a pessoa lê, `originalMessage` fica para os logs. */
+export class CustomerAreaError extends Error {
+  readonly reason: string;
+  readonly originalMessage: string;
+
+  constructor(reason: string, originalMessage = '') {
+    super(CUSTOMER_AREA_MESSAGES[reason] || CUSTOMER_AREA_GENERIC_MESSAGE);
+    this.name = 'CustomerAreaError';
+    this.reason = reason;
+    this.originalMessage = originalMessage;
+  }
+}
+
+/** Frase para toda falha que a página não sabe explicar (E-067). */
+export const CUSTOMER_AREA_GENERIC_MESSAGE =
+  'Não conseguimos carregar estas informações agora. Tente novamente em alguns instantes.';
+
+const CUSTOMER_AREA_MESSAGES: Record<string, string> = {
+  unavailable: CUSTOMER_AREA_GENERIC_MESSAGE,
+  not_configured: 'A área de acompanhamento está temporariamente indisponível. Fale com a equipe para consultar seu orçamento.',
+  too_many_pending_adjustments: ADJUSTMENT_PENDING_LIMIT_MESSAGE,
+};
+
+function customerAreaError(reason: string, originalMessage = ''): CustomerAreaError {
+  return new CustomerAreaError(Object.hasOwn(CUSTOMER_AREA_MESSAGES, reason) ? reason : 'unavailable', originalMessage);
+}
+
+/**
+ * E-067: a tela mostra a frase em português; o texto técnico da RPC fica só em `originalMessage`
+ * (observabilidade). Código ainda não mapeado cai na frase genérica.
+ */
+export function customerAreaErrorMessage(error: unknown): string {
+  return error instanceof CustomerAreaError ? error.message : CUSTOMER_AREA_GENERIC_MESSAGE;
+}
+
+const KNOWN_RPC_ERRORS: Array<[string, string]> = [['too_many_pending_adjustments', 'too_many_pending_adjustments']];
+
+function rpcError(error: { message?: string } | null): never {
+  const message = error?.message ?? '';
+  const known = KNOWN_RPC_ERRORS.find(([needle]) => message.includes(needle));
+  throw customerAreaError(known?.[1] ?? 'unavailable', message);
+}
+
 export async function claimMyQuoteRequests(): Promise<number> {
   const { data, error } = await runSiteRpc(requireClient().rpc('claim_my_quote_requests'));
   if (error) rpcError(error);
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('customer_area_unavailable');
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw customerAreaError('unavailable');
   const claimed = (data as Record<string, unknown>).claimed;
-  if (!Number.isInteger(claimed) || Number(claimed) < 0 || Number(claimed) > 1_000_000) throw new Error('customer_area_unavailable');
+  if (!Number.isInteger(claimed) || Number(claimed) < 0 || Number(claimed) > 1_000_000) throw customerAreaError('unavailable');
   return Number(claimed);
 }
 
@@ -127,7 +166,7 @@ export async function fetchMyQuoteRequests(options: {
   try {
     return parseCustomerQuotePage(data);
   } catch {
-    throw new Error('customer_area_unavailable');
+    throw customerAreaError('unavailable');
   }
 }
 
@@ -138,7 +177,7 @@ export async function fetchMyQuoteRequest(id: string): Promise<CustomerQuoteDeta
   try {
     return parseCustomerQuoteDetail(data);
   } catch {
-    throw new Error('customer_area_unavailable');
+    throw customerAreaError('unavailable');
   }
 }
 
@@ -151,14 +190,11 @@ export async function requestMyQuoteAdjustment(requestId: string, message: strin
     p_message: normalizedMessage,
     p_client_request_id: clientRequestId,
   }));
-  if (error) {
-    if (error.message?.includes('too_many_pending_adjustments')) throw new Error(ADJUSTMENT_PENDING_LIMIT_MESSAGE);
-    rpcError(error);
-  }
+  if (error) rpcError(error);
   try {
     return parseCustomerQuoteAdjustmentResult(data);
   } catch {
-    throw new Error('customer_area_unavailable');
+    throw customerAreaError('unavailable');
   }
 }
 
@@ -169,7 +205,7 @@ export async function fetchMyDataAccess(): Promise<CustomerAccessReport> {
   const counts = customerPayloadIsObject(payload.counts)
     ? { quotes: readCount(payload.counts.quotes), selections: readCount(payload.counts.selections), favorites: readCount(payload.counts.favorites), contacts: readCount(payload.counts.contacts) }
     : { quotes: Number.NaN, selections: Number.NaN, favorites: Number.NaN, contacts: Number.NaN };
-  if (Number.isNaN(counts.quotes)) throw new Error('customer_area_unavailable');
+  if (Number.isNaN(counts.quotes)) throw customerAreaError('unavailable');
   return {
     profile: customerPayloadIsObject(payload.profile)
       ? { displayName: typeof payload.profile.displayName === 'string' || payload.profile.displayName === null ? payload.profile.displayName : null, company: typeof payload.profile.company === 'string' || payload.profile.company === null ? payload.profile.company : null }
@@ -182,7 +218,7 @@ export async function exportMyData(): Promise<CustomerDataExport> {
   const { data, error } = await runSiteRpc(requireClient().rpc('export_my_data'));
   if (error) rpcError(error);
   const payload = parseCustomerPayload<CustomerDataExport>(data);
-  if (typeof payload.exportedAt !== 'string' || !Array.isArray(payload.quotes) || !Array.isArray(payload.rights)) throw new Error('customer_area_unavailable');
+  if (typeof payload.exportedAt !== 'string' || !Array.isArray(payload.quotes) || !Array.isArray(payload.rights)) throw customerAreaError('unavailable');
   return payload;
 }
 
@@ -215,7 +251,7 @@ export async function correctMyData(displayName: string, company: string): Promi
   }));
   if (error) rpcError(error);
   const payload = parseCustomerPayload<CustomerProfileCorrection>(data);
-  if (payload.updated !== true) throw new Error('customer_area_unavailable');
+  if (payload.updated !== true) throw customerAreaError('unavailable');
   return payload;
 }
 
@@ -228,7 +264,7 @@ export async function deleteMyData(confirmationEmail: string, accountEmail: stri
   if (error) rpcError(error);
   const payload = parseCustomerPayload<Record<string, unknown>>(data);
   const deleted = readCount(payload.authUsersDeleted);
-  if (Number.isNaN(deleted)) throw new Error('customer_area_unavailable');
+  if (Number.isNaN(deleted)) throw customerAreaError('unavailable');
   return 'Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.';
 }
 
