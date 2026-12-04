@@ -152,4 +152,22 @@ describe('back-office comercial', () => {
     await waitFor(() => expect(screen.getByTestId('url')).toHaveTextContent('?pagina=25'));
     mocks.list.mockResolvedValue({ operator: 'op', total: 0, limit: 25, offset: 25, requests: [] });
   });
+
+  it('fila menor que uma página corrige a página 50 para a fila inteira de 12 pedidos (E-084)', async () => {
+    const requests = Array.from({ length: 12 }, (_, index) => ({
+      ...detail,
+      id: `req-${index + 1}`,
+      protocol: String(index + 1).padStart(4, '0'),
+    }));
+    mocks.list.mockImplementation(({ offset }: { offset: number }) => Promise.resolve({
+      operator: 'op', total: 12, limit: 25, offset,
+      requests: offset === 0 ? requests : [],
+    }));
+    renderAt('?pagina=50');
+    await waitFor(() => expect(mocks.list).toHaveBeenLastCalledWith(expect.objectContaining({ offset: 0 })));
+    await waitFor(() => expect(screen.getByTestId('url')).not.toHaveTextContent('pagina=50'));
+    expect(await screen.findByText('1–12 de 12')).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(12);
+    expect(mocks.list).toHaveBeenLastCalledWith(expect.objectContaining({ offset: 0 }));
+  });
 });
