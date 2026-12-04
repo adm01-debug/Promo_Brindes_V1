@@ -100,9 +100,9 @@ function AccountContent() {
   return (
     <>
       <Seo title="Meus orçamentos" description="Consulte e reaproveite suas solicitações de orçamento na Área do Cliente Promo Brindes." path="/minha-conta" noIndex />
-      <header className="customer-dashboard-hero">
+      <div className="customer-dashboard-hero" role="group" aria-label="Resumo da sua conta">
         <div className="container customer-dashboard-hero__inner"><div><span className="section-kicker">Área do Cliente</span><h1>Suas campanhas<br /><em>continuam daqui.</em></h1><p>Consulte briefings enviados, acompanhe o que já está disponível e reutilize boas escolhas.</p></div><div className="customer-dashboard-hero__account"><span>ACESSO VERIFICADO</span><strong>{auth.user?.email}</strong><button type="button" onClick={() => void auth.signOut()}><LogOut size={16} /> Sair</button></div></div>
-      </header>
+      </div>
       {/* Chaves distintas entre irmãos: repetidas, a troca de titular deixava a seção de A montada ao lado da de B (NOVO-UX-03). */}
       <SavedSelections key={`selections:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerDataSection key={`data:${auth.user?.id || ''}:${auth.identityEpoch}`} />

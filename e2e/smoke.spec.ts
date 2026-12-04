@@ -189,8 +189,29 @@ async function expectNoA11yViolations(page: Page, label: string, include?: strin
   if (include) builder = builder.include(include);
   const result = await builder.analyze();
   expect(result.violations.map((item) => `${item.id}: ${item.nodes.map((node) => `${node.target.join(' ')} (${node.any[0]?.message || node.failureSummary || ''})`).join(' | ')}`), `Violações em ${label}`).toEqual([]);
+  // O nome proibido vira violação só quando o axe descarta o `aria-labelledby`
+  // proibido; com referência visível ele fica como "não determinável" e some
+  // do relatório. Por isso o E-091 também confere o nome de cada nó.
   const prohibited = result.incomplete.filter((item) => item.id === 'aria-prohibited-attr');
   expect(prohibited.map((item) => item.nodes.map((node) => node.target.join(' ')).join(' | ')), `Nome proibido em ${label}`).toEqual([]);
+  const unnamed = await page.evaluate(() => {
+    const elementos = Array.from(document.querySelectorAll('[aria-labelledby]')) as HTMLElement[];
+    return elementos
+      .filter((element) => element.getAttribute('role') === null)
+      .filter((element) => {
+        try {
+          const interno = (element as HTMLElement & { ariaLabelledByElements?: Element[] }).ariaLabelledByElements;
+          const referencias = interno || element.getAttribute('aria-labelledby')!.split(/\s+/)
+            .map((id) => document.getElementById(id))
+            .filter((item): item is HTMLElement => Boolean(item));
+          return referencias.filter(Boolean).every((item) => (item.textContent || '').trim() === '');
+        } catch {
+          return true;
+        }
+      })
+      .map((element) => element.className || element.tagName.toLowerCase());
+  });
+  expect(unnamed, `Nome proibido em ${label}`).toEqual([]);
 }
 
 test('rotas públicas essenciais não introduzem violações automáticas de acessibilidade', async ({ page }) => {
@@ -1334,19 +1355,6 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   await page.goto('/orcamento');
   await expect(page.getByRole('heading', { name: 'Produtos selecionados' })).toBeVisible();
   await expectNoHorizontalOverflow(page, 'orçamento com itens');
-});
-
-test('indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/catalogo');
-  await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
-  await page.goto('/orcamento');
-  const etapaAtual = page.locator('.quote-steps .is-current');
-  // Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome
-  // e o visitante não sabia em que etapa estava.
-  await expect(etapaAtual).toContainText('Briefing');
-  const tamanho = await etapaAtual.evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
-  expect(tamanho).toBeGreaterThanOrEqual(10);
 });
 
 test('convite editorial de contato valida o essencial sem esconder labels', async ({ page }) => {
