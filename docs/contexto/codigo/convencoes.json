@@ -20,7 +20,7 @@
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (100)",
+   "co-localizado (*.test) (101)",
    "tests/ (83)",
    "e2e/ (20)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)",
    "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)",
    "test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)",
    "chore(docs): indice marca a etapa E-091 (E-091) (#444)",
-   "chore(docs): indice regerado apos o squash da PF-40 (#455)",
-   "test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)"
+   "chore(docs): indice regerado apos o squash da PF-40 (#455)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

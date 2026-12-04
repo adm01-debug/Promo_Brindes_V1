@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ddea96b94c3e8ded59d7e2636e30346b2b14f34e",
+  "commit": "a8cb503eb4a68782541a658fcaed0ede742cbcb1",
   "branch": "main",
-  "data_commit": "2026-12-04T16:02:30Z",
+  "data_commit": "2026-12-04T16:22:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a8cb503",
+    "data": "2026-12-04",
+    "assunto": "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)"
+   },
    {
     "sha": "ddea96b",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "7e36722",
     "data": "2026-12-03",
     "assunto": "feat: remove GPS, autor e dados de câmera dos anexos no servidor (D11/PF-35) (#361)"
-   },
-   {
-    "sha": "5bf9f36",
-    "data": "2026-12-03",
-    "assunto": "fix(db): apagamento do titular não cancela entrega de orçamento com envio incerto (MG5) (#353)"
    }
   ],
-  "arquivos_mudados_7d": 501,
+  "arquivos_mudados_7d": 502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -160,11 +160,11 @@
     "mudancas": 27
    },
    {
-    "pasta": "analise-prs/funcionalidades.csv",
-    "mudancas": 25
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 26
    },
    {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "pasta": "analise-prs/funcionalidades.csv",
     "mudancas": 25
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -250,16 +250,16 @@
     "mudancas": 26
    },
    {
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 26
+   },
+   {
     "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
     "mudancas": 26
    },
    {
     "arquivo": "src/types/site-database.types.ts",
     "mudancas": 26
-   },
-   {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 25
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 208
+    "commits": 209
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1058,
-  "arquivos_codigo": 436,
-  "linhas_codigo": 78486,
+  "arquivos_total": 1059,
+  "arquivos_codigo": 437,
+  "linhas_codigo": 78566,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 257,
+  "testes": 258,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -464,7 +464,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 1997
+   "linhas": 2011
   },
   "e2e/support": {
    "arquivos": 2,
@@ -703,8 +703,8 @@
    "linhas": 10
   },
   "src/pages": {
-   "arquivos": 40,
-   "linhas": 7067
+   "arquivos": 41,
+   "linhas": 7133
   },
   "src/test": {
    "arquivos": 1,

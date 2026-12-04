@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ddea96b94c` · branch `main` · 2026-12-04 16:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8cb503eb4` · branch `main` · 2026-12-04 16:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1525,13 +1525,13 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3153 testes em 242 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3156 testes em 243 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `site-supabase/supabase/tests/database/notification_suppression.test.sql` | 80 | evento guarda o id da mensagem no provedor para poder ser religado depois · evento guarda o motivo do bounce para o re-vínculo não perder a informação · pseudônimo do e-mail existe · consulta de supressão existe … |
 | `site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql` | 80 | trilha de exercicio de direito existe · trilha vincula a conta · trilha registra o tipo de direito · coluna right_type tem constraint check … |
-| `e2e/smoke.spec.ts` | 74 | headline principal usa Fold Text sem perder acessibilidade · categorias usam fotografia de produto publicado como ponto de descoberta · rotas públicas essenciais não introduzem violações automáticas de acessibilidade · montador de kits preserva componentes e calcula a quantidade completa … |
+| `e2e/smoke.spec.ts` | 75 | headline principal usa Fold Text sem perder acessibilidade · categorias usam fotografia de produto publicado como ponto de descoberta · rotas públicas essenciais não introduzem violações automáticas de acessibilidade · montador de kits preserva componentes e calcula a quantidade completa … |
 | `site-supabase/supabase/tests/database/lead_storage.test.sql` | 69 | schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87) e a trilha de leitura de PII (F-34) · seleções persistentes ficam no schema privado · criação de links recebe rate limit próprio · máquina de estados administrativa vive em tabela dedicada (Etapa 8) … |
 | `site-supabase/supabase/tests/database/customer_data_erasure.test.sql` | 67 | anon não apaga dados de titular · authenticated não apaga dados de titular (operação administrativa) · service_role executa o apagamento · anonimiza 1 quote_request (e-mail com espaço/maiúsculas normalizado na entrada) … |
 | `tests/inventario-estado.node.mjs` | 63 | extrairInventario aceita objeto direto, envelope do PostgREST e envelope do MCP · extrairInventario recusa entrada sem as chaves obrigatórias, sem tabelas ou de outra versão · conferirOrigem aprova a resposta que cobre as tabelas das migrations e o ledger · conferirOrigem recusa um banco irmão: as tabelas das migrations não estão lá … |
@@ -1764,6 +1764,7 @@ _nenhum item encontrado_
 | `src/pages/CommemorativeDatesPage.today.test.tsx` | 2 | virada do dia da agenda (E-190) · recalcula a próxima data quando vira o dia em São Paulo, mesmo com o aparelho em UTC |
 | `src/pages/CustomerLoginPage.test.tsx` | 2 | redirects da Área do Cliente · mantém links de autenticação na origem pública canônica |
 | `src/pages/HomePage.loadFailure.test.tsx` | 2 | falha de carregamento na home (N-096/N-196) · distingue destaques de categorias em vez de rotular as duas falhas como catálogo |
+| `src/pages/KitBuilderPage.e089.test.tsx` | 2 | busca do kit informa o total e carrega mais (E-089) · mostra quantas referências existem e entrega a segunda página ao clicar |
 | `tests/site-origin-unico.node.mjs` | 2 | o endereço público de produção aparece em um arquivo só no código que resolve origem · a regra de resolução da origem também não é reimplementada |
 | `tests/timing-safe-secret-comparisons.node.mjs` | 2 | nenhuma comparação de segredo em api/ usa === fora dos helpers timing-safe estabelecidos · a heurística do teste acima realmente detecta uma comparação insegura (não é sempre-verde) |
 | `tests/api/sitemap-idea-landings.test.ts` | 2 | sitemap das landings de ideias (E-136) · publica toda landing exportada, inclusive uma nova, sem edição no sitemap |

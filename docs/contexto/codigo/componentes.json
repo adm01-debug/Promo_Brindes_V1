@@ -628,7 +628,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 246,
+   "linhas": 260,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

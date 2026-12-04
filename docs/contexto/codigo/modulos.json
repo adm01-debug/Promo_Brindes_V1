@@ -520,8 +520,8 @@
   {
    "modulo": "pages",
    "arquivos": 20,
-   "testes": 20,
-   "linhas": 5108,
+   "testes": 21,
+   "linhas": 5122,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

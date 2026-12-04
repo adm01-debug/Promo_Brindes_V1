@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 257,
+ "total": 258,
  "por_tipo": {
   "contrato": 10,
   "e2e": 20,
   "pytest": 4,
-  "unit": 178
+  "unit": 179
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 100
+   "arquivos": 101
   },
   {
    "padrao": "tests/",
@@ -139,9 +139,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 1997,
+   "linhas": 2011,
    "testa": [],
-   "casos": 86
+   "casos": 87
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -1114,6 +1114,15 @@
     "src/pages/IdeaLandingPage.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/pages/KitBuilderPage.e089.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/pages/KitBuilderPage.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/pages/KitBuilderPage.test.tsx",
@@ -2195,7 +2204,7 @@
   "src/pages/CustomerQuotePage.tsx": 1,
   "src/pages/HomePage.tsx": 1,
   "src/pages/IdeaLandingPage.tsx": 2,
-  "src/pages/KitBuilderPage.tsx": 1,
+  "src/pages/KitBuilderPage.tsx": 2,
   "src/pages/NotFoundPage.tsx": 1,
   "src/pages/PrivacyPage.tsx": 1,
   "src/pages/ProductPage.tsx": 1,
