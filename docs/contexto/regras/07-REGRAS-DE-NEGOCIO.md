@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `96ac92c351` · branch `main` · 2026-12-04 00:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a8954e005` · branch `main` · 2026-12-04 02:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1523,7 +1523,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3130 testes em 238 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3133 testes em 239 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1743,6 +1743,7 @@ _nenhum item encontrado_
 | `tests/api/privacy-notice-version.test.ts` | 3 | versão do aviso de privacidade (E-170) · aceita a versão compartilhada e a devolve no payload normalizado · recusa qualquer outra versão |
 | `tests/api/product-page-shell-alert.test.ts` | 3 | origem da falha decide o alerta quando o HTML inicial não carrega · não acusa o catálogo quando só o HTML falhou · ainda alerta a queda do catálogo quando o HTML falha primeiro e a consulta cai depois |
 | `tests/api/contracts/invalid-json.contract.test.ts` | 3 | corpo malformado em todos os POST públicos (E-021) · declara a expectativa de todos os endpoints · %s · %s |
+| `tests/ui/app-route-boundary.test.tsx` | 3 | barreira de erro da rota dentro do layout (E-172) · mantém cabeçalho e rodapé visíveis quando a página quebra · mostra a página normalmente quando não há erro |
 | `tests/ui/gift-lovers-signature.test.tsx` | 3 | assinatura Gift Lovers · usa o subconjunto de 1 KB da Inter, não o arquivo latino de 24 KB · o crédito só usa caracteres presentes no subconjunto |
 | `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |
 | `e2e/account-switch.spec.ts` | 2 | troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03) · troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03) |

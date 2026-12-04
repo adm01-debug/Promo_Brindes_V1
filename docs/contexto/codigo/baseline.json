@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "96ac92c35139be53636263f3e54812c893ea4541",
+  "commit": "3a8954e005384c3111e249016357a38be3111ae0",
   "branch": "main",
-  "data_commit": "2026-12-04T00:21:01Z",
+  "data_commit": "2026-12-04T01:39:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3a8954e",
+    "data": "2026-12-03",
+    "assunto": "fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)"
+   },
    {
     "sha": "96ac92c",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "4a90326",
     "data": "2026-12-02",
     "assunto": "Merge remote-tracking branch 'origin/claude/fix-mg5-retroativo-log-comercial-261201-1425' into claude/feat-integracao-on"
-   },
-   {
-    "sha": "ba81c50",
-    "data": "2026-12-02",
-    "assunto": "Merge remote-tracking branch 'origin/claude/feat-contatos-backoffice-261201-1205' into claude/feat-integracao-onda-c-261"
    }
   ],
-  "arquivos_mudados_7d": 495,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -290,18 +290,18 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/lib/analytics.ts",
+    "arquivo": "src/App.tsx",
     "mudancas": 21
    },
    {
-    "arquivo": "src/lib/catalog.ts",
+    "arquivo": "src/lib/analytics.ts",
     "mudancas": 21
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 193
+    "commits": 194
    },
    {
     "autor": "Claude",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1053,
-  "arquivos_codigo": 431,
-  "linhas_codigo": 78074,
+  "arquivos_total": 1054,
+  "arquivos_codigo": 432,
+  "linhas_codigo": 78128,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 253,
+  "testes": 254,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -684,7 +684,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 159
+   "linhas": 161
   },
   "src/components": {
    "arquivos": 44,
@@ -823,8 +823,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 4,
-   "linhas": 502
+   "arquivos": 5,
+   "linhas": 554
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
