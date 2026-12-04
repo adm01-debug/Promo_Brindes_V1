@@ -2008,3 +2008,14 @@ test('busca do kit informa o total e entrega a segunda página (E-089)', async (
     await expect.poll(() => grade.count()).toBeGreaterThan(antes);
   }
 });
+
+test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
+  await page.goto('/');
+  const ingles = ['01 / PEOPLE', '01 / DISCOVERY'];
+  for (const rotulo of ingles) {
+    await expect(page.getByText(rotulo, { exact: true })).toHaveAttribute('lang', 'en');
+  }
+  // Os quatro cartões de ocasião e os três passos do processo.
+  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
+  await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
+});
