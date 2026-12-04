@@ -38,7 +38,8 @@ export function buildQuotePayload(
     items: normalizeQuoteItemsForTransmission(items),
     ...(campaign ? { campaign } : {}),
     ...(normalizedBriefing ? { briefing: normalizedBriefing } : {}),
-    consent: { accepted: contact.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION, acceptedAt: submittedAt },
+    // E-188: o instante do aceite é carimbado pelo servidor; o front só relata a versão aceita.
+    consent: { accepted: contact.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION },
     source: 'site-promo-brindes',
     submittedAt,
     pageUrl: sanitizeLeadPageUrl(pageUrl),

@@ -146,11 +146,11 @@
       "message": "A versão do aviso de privacidade é inválida."
     }
   },
-  "consentimento-fora-da-janela": {
+  "envio-fora-da-janela": {
     "status": 400,
     "body": {
       "error": "invalid_request",
-      "message": "O instante do consentimento não corresponde ao envio."
+      "message": "O campo submittedAt está fora da janela permitida."
     }
   },
   "consentimento-ausente": {

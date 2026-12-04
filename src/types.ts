@@ -137,7 +137,7 @@ export interface QuoteRequestPayload {
   items: QuoteItem[];
   campaign?: CampaignBrief;
   briefing?: QuoteBriefingDetails;
-  consent: PrivacyConsentReceipt;
+  consent: SubmittedPrivacyConsent;
   source: 'site-promo-brindes';
   submittedAt: string;
   pageUrl: string;
@@ -159,7 +159,7 @@ export interface ContactLead {
 
 export interface ContactRequestPayload {
   contact: Omit<ContactLead, 'privacyAccepted'>;
-  consent: PrivacyConsentReceipt;
+  consent: SubmittedPrivacyConsent;
   source: 'site-promo-brindes-contact';
   submittedAt: string;
   pageUrl: string;
@@ -169,5 +169,9 @@ export interface ContactRequestPayload {
 export interface PrivacyConsentReceipt {
   accepted: boolean;
   noticeVersion: PrivacyNoticeVersion;
+  /** Informativo: o recibo gravado usa a hora do servidor (E-188). */
   acceptedAt: string;
 }
+
+/** O que o front envia como recibo de consentimento; o servidor carimba o instante (E-188). */
+export type SubmittedPrivacyConsent = Omit<PrivacyConsentReceipt, 'acceptedAt'>;
