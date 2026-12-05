@@ -207,7 +207,7 @@ describe('feedback de clareza do envio (PF-54)', () => {
     // Os quatro botoes deixam de existir ao responder: sem mover o foco, o
     // teclado perde a posicao e o leitor de tela nao anuncia nada.
     await waitFor(() => expect(thanks).toHaveFocus());
-    expect(screen.getByRole('link', { name: /Acompanhar meus or/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Acompanhar meus briefings e orçamentos/ })).toBeInTheDocument();
   });
 
   it('registra qual dimensao do resumo foi editada e se ficou preenchida', () => {
@@ -382,7 +382,7 @@ describe('anexo pendente anunciado como impedimento (CA 077)', () => {
     renderPage();
     fillBasics();
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
-    expect(await screen.findByRole('link', { name: /Acompanhar meus or/ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Acompanhar meus briefings e orçamentos/ })).toBeInTheDocument();
     expect(screen.queryByText(/v.inculo dos arquivos pendente/)).toBeNull();
   });
 });
