@@ -21,6 +21,7 @@ import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
 import { publicSiteOrigin } from '../lib/siteOrigin';
+import { navLabelFor } from '../lib/navigation';
 import './catalogs.css';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
@@ -202,7 +203,7 @@ export default function CatalogsPage() {
       <div className="catalogs-hero" role="group" aria-label="Resumo dos catálogos">
         <div className="container catalogs-hero__grid">
           <div className="catalogs-hero__copy">
-            <span className="section-kicker">Biblioteca Promo · inspiração aplicada</span>
+            <span className="section-kicker">{navLabelFor('/catalogos')} · inspiração aplicada</span>
             <h1 id="catalogs-title">Catálogos para tirar seu briefing <em>do branco.</em></h1>
             <p>Escolha uma ocasião, encontre uma direção e abra uma curadoria de produtos reais. Sem cadastro, sem preço genérico e sem cinquenta abas abertas.</p>
             <a className="button button--green button--large" href="#biblioteca">Explorar catálogos <ArrowRight size={19} aria-hidden="true" /></a>
