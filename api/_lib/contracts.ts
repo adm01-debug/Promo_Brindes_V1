@@ -1,4 +1,5 @@
 import { ApiError, type FieldIssue, type FieldIssueCode } from './apiError.js';
+import { checkLeadShape } from './schemas/lead.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
 import type { PrivacyNoticeVersion } from '../../shared/privacyNotice.js';
 
@@ -419,7 +420,23 @@ class IssueCollector {
   }
 }
 
+/**
+ * E-006/E-007: o schema Zod confere a forma do payload. A resposta em produção
+ * continua a do normalizador (paridade garantida pelos testes); `LEAD_SCHEMA_STRICT=1`
+ * faz o schema decidir, para o corte ser verificável e reversível.
+ */
+function shapeIssues(kind: LeadKind, body: unknown): FieldIssue[] {
+  const shape = checkLeadShape(kind, body);
+  if (shape.ok) return [];
+  const fields: FieldIssue[] = [{ field: shape.field, code: 'invalid_value', message: shape.message }];
+  if (process.env.LEAD_SCHEMA_STRICT === '1') {
+    throw new RequestValidationError('O payload da solicitação é inválido.', 400, 'invalid_request', fields);
+  }
+  return fields;
+}
+
 export function normalizeLeadPayload(kind: LeadKind, body: unknown): NormalizedLeadPayload {
+  if (process.env.LEAD_SCHEMA_STRICT === '1') shapeIssues(kind, body);
   const payload = object(body, 'payload');
   const issues = new IssueCollector();
   const contact = issues.run(() => object(payload.contact, 'contact')) ?? {};
