@@ -7,6 +7,7 @@ import { trackFunnelEvent } from '../lib/analytics';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import './contact.css';
 
 export default function ContactPage() {
   return (

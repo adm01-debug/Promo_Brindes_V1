@@ -6,6 +6,14 @@ import { CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat } from './_lib/cronHeart
 import { OPERATIONAL_ALERT_TIMEOUT_MS, sendOperationalAlert } from './_lib/operationalAlerts.js';
 import type { SiteRpcArgs, SiteRpcName } from './_lib/siteRpcContract.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
+import type { NotificationBriefing, NotificationCampaign, NotificationJob } from './_lib/notificationTypes.js';
+import {
+  configuredChannels, emailChannelConfigured, safeDate, safeText, sendEmail, sendWhatsApp,
+  ProviderDeliveryError, whatsappChannelConfigured, whatsappRequestConfig,
+} from './_lib/notificationProviders.js';
+import type { WhatsAppRequestConfig } from './_lib/notificationProviders.js';
+
+export { emailChannelConfigured, whatsappChannelConfigured };
 
 const BATCH_SIZE = 10;
 // Orçamento total da invocação, com folga sobre o maxDuration de 30s
@@ -59,54 +67,6 @@ export const TOTAL_TIME_BUDGET_MS = OVERALL_TIME_BUDGET_MS + CRON_TAIL_MS;
 // falhas seguidas) fica abaixo do limiar.
 export const QUEUE_AGE_ALERT_SECONDS = 45 * 60;
 
-interface NotificationItem {
-  name: string;
-  sku: string;
-  quantity: number;
-  colorName?: string | null;
-  decisionGroup?: 'primary' | 'alternative';
-  kitGroupId?: string | null;
-  kitName?: string | null;
-  kitQuantity?: number | null;
-  unitsPerKit?: number | null;
-}
-interface NotificationCampaign {
-  moment?: 'onboarding' | 'evento' | 'relacionamento' | 'reconhecimento' | 'sazonal';
-  audience?: 'clientes' | 'colaboradores' | 'lideranca' | 'parceiros' | 'publico-evento';
-  scale?: 'ate-50' | '51-200' | '201-500' | '500-mais';
-  mood?: 'util' | 'premium' | 'sustentavel' | 'tech' | 'afetivo' | 'divertido';
-  occasion?: { name: string; date?: string };
-}
-interface NotificationBriefing {
-  actionName?: string;
-  budgetRange?: 'ate-25' | '26-50' | '51-100' | '101-200' | 'acima-200' | 'a-definir';
-  budgetScope?: 'por-pessoa' | 'total';
-  eventDate?: string;
-  deadlineFlexibility?: 'flexivel' | 'data-fixa';
-  responseChannel?: 'whatsapp' | 'email' | 'telefone' | 'sem-preferencia';
-  brandAssetStatus?: 'logo-pronto' | 'identidade-em-criacao' | 'preciso-de-ajuda';
-}
-interface NotificationJob {
-  id: string;
-  leaseToken: string;
-  /** Presentes quando uma tentativa anterior obteve aceite do provedor mas não concluiu a finalização (R01, R02). */
-  existingProvider: string | null;
-  existingProviderMessageId: string | null;
-  requestId: string;
-  channel: 'email' | 'whatsapp';
-  attempt: number;
-  protocol: string;
-  recipientEmail: string;
-  recipientPhone: string;
-  contactName: string;
-  company: string;
-  submittedAt: string;
-  items: NotificationItem[];
-  desiredDeadline?: string | null;
-  campaign?: NotificationCampaign;
-  briefing?: NotificationBriefing;
-}
-
 /** Resultado de uma tentativa de entrega. 'inconclusive' cobre tanto uma falha
  * de rede ao chamar nosso próprio banco quanto uma finalização que retornou
  * `false` (lease expirado ou linha já alterada) — em nenhum dos dois casos
@@ -123,17 +83,6 @@ function matchesSecret(authorization: string, secret: string): boolean {
   const expected = Buffer.from(`Bearer ${secret}`);
   const received = Buffer.from(authorization);
   return expected.length === received.length && timingSafeEqual(expected, received);
-}
-
-function safeText(value: unknown, max: number): string {
-  return typeof value === 'string' ? value.replace(/[\r\n]+/g, ' ').trim().slice(0, max) : '';
-}
-
-function safeDate(value: unknown): string | undefined {
-  const date = safeText(value, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return undefined;
-  const parsed = new Date(`${date}T00:00:00.000Z`);
-  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date ? undefined : date;
 }
 
 function safeEnum<Value extends string>(value: unknown, values: readonly Value[]): Value | undefined {
@@ -170,26 +119,6 @@ function safeBriefing(value: unknown): NotificationBriefing | undefined {
     brandAssetStatus: safeEnum(raw.brandAssetStatus, ['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda']),
   };
   return Object.values(result).some(Boolean) ? result : undefined;
-}
-
-class ProviderDeliveryError extends Error {
-  constructor(code: string, readonly retryAfterSeconds: number | null, readonly definitiveRejection = true) {
-    super(code);
-  }
-}
-
-function retryAfterSeconds(response: Response): number | null {
-  if (response.status !== 429 && response.status !== 503) return null;
-  const value = response.headers.get('Retry-After')?.trim();
-  if (!value || value.length > 128) return null;
-  let seconds: number;
-  if (/^\d{1,10}$/.test(value)) seconds = Number(value);
-  else {
-    const date = Date.parse(value);
-    if (!Number.isFinite(date)) return null;
-    seconds = Math.ceil((date - Date.now()) / 1_000);
-  }
-  return Math.min(86_400, Math.max(0, seconds));
 }
 
 function parseJobs(value: unknown): NotificationJob[] {
@@ -249,177 +178,6 @@ async function rpc<Name extends SiteRpcName, T = unknown>(name: Name, body: Site
   }, { signal });
 }
 
-function html(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character] || character);
-}
-
-function publicAccountUrl(): string {
-  const origin = process.env.SITE_PUBLIC_ORIGIN?.trim() || '';
-  try { return `${new URL(origin).origin}/minha-conta`; } catch { return ''; }
-}
-
-function localizedDate(value?: string | null): string | undefined {
-  const valid = safeDate(value);
-  return valid ? new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'long' }).format(new Date(`${valid}T12:00:00.000Z`)) : undefined;
-}
-
-const campaignLabels = {
-  moment: { onboarding: 'Onboarding', evento: 'Evento', relacionamento: 'Relacionamento', reconhecimento: 'Reconhecimento', sazonal: 'Data especial' },
-  audience: { clientes: 'Clientes', colaboradores: 'Colaboradores', lideranca: 'Liderança', parceiros: 'Parceiros', 'publico-evento': 'Público de evento' },
-  scale: { 'ate-50': 'Até 50 pessoas', '51-200': '51–200 pessoas', '201-500': '201–500 pessoas', '500-mais': '500+ pessoas' },
-  mood: { util: 'Útil', premium: 'Premium', sustentavel: 'Sustentável', tech: 'Tech', afetivo: 'Afetivo', divertido: 'Divertido' },
-} as const;
-
-const briefingLabels = {
-  budgetRange: { 'ate-25': 'Até R$ 25', '26-50': 'De R$ 26 a R$ 50', '51-100': 'De R$ 51 a R$ 100', '101-200': 'De R$ 101 a R$ 200', 'acima-200': 'Acima de R$ 200', 'a-definir': 'Verba a definir' },
-  budgetScope: { 'por-pessoa': 'por pessoa', total: 'no total da ação' },
-  deadlineFlexibility: { flexivel: 'Recebimento com data flexível', 'data-fixa': 'Recebimento em data fixa' },
-  responseChannel: { whatsapp: 'Contato por WhatsApp', email: 'Contato por e-mail', telefone: 'Contato por telefone', 'sem-preferencia': 'Sem preferência de contato' },
-  brandAssetStatus: { 'logo-pronto': 'Logo pronto para compartilhar', 'identidade-em-criacao': 'Identidade visual em criação', 'preciso-de-ajuda': 'Preciso de ajuda com o direcionamento visual' },
-} as const;
-
-function confirmationContext(job: NotificationJob): string[] {
-  const campaign = job.campaign;
-  const briefing = job.briefing;
-  return [
-    job.desiredDeadline ? `Recebimento desejado: ${localizedDate(job.desiredDeadline)}` : '',
-    campaign?.occasion?.name ? `Data especial: ${campaign.occasion.name}${localizedDate(campaign.occasion.date) ? ` (${localizedDate(campaign.occasion.date)})` : ''}` : '',
-    campaign?.moment ? campaignLabels.moment[campaign.moment] : '',
-    campaign?.audience ? campaignLabels.audience[campaign.audience] : '',
-    campaign?.scale ? campaignLabels.scale[campaign.scale] : '',
-    campaign?.mood ? campaignLabels.mood[campaign.mood] : '',
-    briefing?.actionName ? `Ação: ${briefing.actionName}` : '',
-    briefing?.budgetRange ? `${briefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${briefingLabels.budgetScope[briefing.budgetScope]}` : ''}` : '',
-    briefing?.eventDate ? `Evento em ${localizedDate(briefing.eventDate)}` : '',
-    briefing?.deadlineFlexibility ? briefingLabels.deadlineFlexibility[briefing.deadlineFlexibility] : '',
-    briefing?.responseChannel ? briefingLabels.responseChannel[briefing.responseChannel] : '',
-    briefing?.brandAssetStatus ? briefingLabels.brandAssetStatus[briefing.brandAssetStatus] : '',
-  ].filter((value): value is string => Boolean(value));
-}
-
-function itemDescription(item: NotificationItem): string {
-  const details = [
-    `${item.quantity.toLocaleString('pt-BR')} un.`,
-    item.name,
-    `cód. ${item.sku}`,
-    item.colorName || '',
-    item.decisionGroup === 'alternative' ? 'alternativa para comparar' : '',
-    item.kitName && item.kitQuantity && item.unitsPerKit ? `kit ${item.kitName}: ${item.kitQuantity.toLocaleString('pt-BR')} kits × ${item.unitsPerKit} un.` : '',
-  ].filter(Boolean);
-  return details.join(' · ');
-}
-
-async function sendEmail(job: NotificationJob, signal: AbortSignal): Promise<{ provider: string; id: string }> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = safeText(process.env.SITE_EMAIL_FROM, 200);
-  if (!apiKey || !from || !job.recipientEmail.includes('@')) throw new Error('email_provider_not_configured');
-  const itemLines = job.items.map(itemDescription);
-  const contextLines = confirmationContext(job);
-  const accountUrl = publicAccountUrl();
-  const text = [
-    `Olá, ${job.contactName}.`, '', `Recebemos a solicitação #${job.protocol} para ${job.company}.`, '',
-    ...itemLines.map((line) => `• ${line}`),
-    ...(contextLines.length ? ['Contexto registrado:', ...contextLines.map((line) => `• ${line}`)] : []),
-    '', 'As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.',
-    'Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.',
-    accountUrl ? `Acompanhe em: ${accountUrl}` : '', '', 'Promo Brindes · Conectando Marcas e Pessoas',
-  ].filter(Boolean).join('\n');
-  const itemHtml = job.items.map((item) => `<li>${html(itemDescription(item))}</li>`).join('');
-  const contextHtml = contextLines.length ? `<h2 style="font-size:18px">Contexto registrado</h2><ul>${contextLines.map((line) => `<li>${html(line)}</li>`).join('')}</ul>` : '';
-  const emailHtml = `<div style="font-family:Arial,sans-serif;color:#151515;line-height:1.55"><p>Olá, ${html(job.contactName)}.</p><h1 style="font-size:24px">Recebemos sua solicitação.</h1><p>Protocolo <strong>#${html(job.protocol)}</strong> · ${html(job.company)}</p><h2 style="font-size:18px">Seleção enviada</h2><ul>${itemHtml}</ul>${contextHtml}<p>As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.</p><p>Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.</p>${accountUrl ? `<p><a href="${html(accountUrl)}">Acompanhar meus orçamentos</a></p>` : ''}<p><strong>Promo Brindes</strong><br>Conectando Marcas e Pessoas</p></div>`;
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST', signal,
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': `quote-${job.requestId}-customer-email` },
-    body: JSON.stringify({ from, to: [job.recipientEmail], subject: `Recebemos sua solicitação #${job.protocol} | Promo Brindes`, text, html: emailHtml }),
-  });
-  const body = await response.json().catch(() => ({})) as { id?: unknown };
-  if (!response.ok || typeof body.id !== 'string') {
-    throw new ProviderDeliveryError(`email_provider_${response.status || 'invalid_response'}`, retryAfterSeconds(response));
-  }
-  return { provider: 'resend', id: body.id.slice(0, 240) };
-}
-
-function whatsappRecipient(phone: string): string {
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length === 10 || digits.length === 11) return `55${digits}`;
-  return digits.length >= 12 && digits.length <= 15 ? digits : '';
-}
-
-interface WhatsAppRequestConfig {
-  token: string;
-  phoneNumberId: string;
-  template: string;
-  apiVersion: string;
-  to: string;
-}
-
-function whatsappRequestConfig(job: NotificationJob): WhatsAppRequestConfig {
-  const token = process.env.WHATSAPP_ACCESS_TOKEN?.trim();
-  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
-  const template = process.env.WHATSAPP_QUOTE_TEMPLATE?.trim();
-  const apiVersion = process.env.WHATSAPP_GRAPH_API_VERSION?.trim();
-  const to = whatsappRecipient(job.recipientPhone);
-  if (!token || !/^\d{5,30}$/.test(phoneNumberId || '') || !/^[a-z0-9_]{2,120}$/.test(template || '') || !/^v\d{1,2}\.\d{1,2}$/.test(apiVersion || '') || !to) {
-    throw new Error('whatsapp_provider_not_configured');
-  }
-  return { token, phoneNumberId: phoneNumberId || '', template: template || '', apiVersion: apiVersion || '', to };
-}
-
-async function sendWhatsApp(job: NotificationJob, signal: AbortSignal, config = whatsappRequestConfig(job)): Promise<{ provider: string; id: string }> {
-  const response = await fetch(`https://graph.facebook.com/${config.apiVersion}/${config.phoneNumberId}/messages`, {
-    method: 'POST', signal,
-    headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      messaging_product: 'whatsapp', to: config.to, type: 'template',
-      template: {
-        name: config.template, language: { code: 'pt_BR' },
-        components: [{ type: 'body', parameters: [
-          { type: 'text', text: job.contactName }, { type: 'text', text: job.protocol }, { type: 'text', text: job.company },
-        ] }],
-      },
-    }),
-  });
-  const body = await response.json().catch(() => ({})) as { messages?: Array<{ id?: unknown }> };
-  const id = body.messages?.[0]?.id;
-  if (!response.ok || typeof id !== 'string') {
-    // HTTP não-2xx confirma rejeição e permite retry. Já um 2xx sem ID deixa
-    // o aceite incerto: reenviar automaticamente poderia duplicar a mensagem.
-    throw new ProviderDeliveryError(
-      `whatsapp_provider_${response.status || 'invalid_response'}`,
-      retryAfterSeconds(response),
-      !response.ok,
-    );
-  }
-  return { provider: 'meta-whatsapp-cloud', id: id.slice(0, 240) };
-}
-
-// Exportada porque o atalho de api/_lib/leadHandler.ts (repeticao idempotente
-// ou pouco tempo restante) monta a resposta sem passar por
-// deliverQuoteConfirmationsNow, e sem esta checagem voltaria a prometer envio
-// de WhatsApp num ambiente que nao tem provedor.
-export function whatsappChannelConfigured(): boolean {
-  return configuredChannels().includes('whatsapp');
-}
-
-/** PF-14: mesma pergunta do WhatsApp, para o e-mail não prometer envio sem provedor. */
-export function emailChannelConfigured(): boolean {
-  return configuredChannels().includes('email');
-}
-
-function configuredChannels(): Array<'email' | 'whatsapp'> {
-  // Deploys de Preview nunca disparam mensagens reais, mesmo que herdem
-  // acidentalmente credenciais de produção na Vercel.
-  if (process.env.VERCEL_ENV === 'preview') return [];
-  const channels: Array<'email' | 'whatsapp'> = [];
-  if (process.env.RESEND_API_KEY?.trim() && process.env.SITE_EMAIL_FROM?.trim()) channels.push('email');
-  if (process.env.WHATSAPP_ACCESS_TOKEN?.trim() && process.env.WHATSAPP_PHONE_NUMBER_ID?.trim()
-    && process.env.WHATSAPP_QUOTE_TEMPLATE?.trim() && process.env.WHATSAPP_GRAPH_API_VERSION?.trim()) channels.push('whatsapp');
-  return channels;
-}
-
-/** Finaliza e devolve o boolean real do banco (R01): `false` significa que a
- * linha não foi atualizada (lease expirado ou status já mudou) e nunca deve
- * ser tratado como sucesso. */
 async function finalize(job: NotificationJob, status: 'sent' | 'failed', signal: AbortSignal, delivery?: { provider: string; id: string }, errorCode?: string, providerRetryAfter?: number | null): Promise<boolean> {
   // O backoff exponencial com jitter agora é calculado no banco por
   // site_private.next_retry_at (plano de correções, etapa 11): não enviamos
