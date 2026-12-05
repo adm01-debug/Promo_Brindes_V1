@@ -11,7 +11,7 @@ const layout = readFileSync(join(process.cwd(), 'src/components/Layout.tsx'), 'u
  */
 describe('N-052: menu ativo por seção, não por igualdade de rota', () => {
   it('deriva a seção pelo prefixo da rota', () => {
-    const section = layout.match(/function navSectionFor[\s\S]*?\n  \}/);
+    const section = layout.match(/function navSectionFor[\s\S]*?\n {2}\}/);
     expect(section?.[0]).toContain("pathname.startsWith('/produto/')");
     expect(section?.[0]).toContain("return '/catalogo'");
   });
