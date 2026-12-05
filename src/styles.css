@@ -223,19 +223,10 @@
   --radius: 14px;
   --radius-lg: 24px;
   --header-height: 76px;
-  /* N-038: escala única de camadas — cada camada nova usa a variável, não um número solto. */
-  --z-base: 0;
-  --z-raised: 1;
-  --z-content: 2;
-  --z-suggestions: 30;
-  --z-tray: 35;
-  --z-header: 50;
-  --z-fab: 45;
-  --z-dialog: 80;
-  --z-overlay: 100;
-  --z-overlay-nested: 120;
-  --z-notice: 200;
-  --z-skip-link: 1000;
+  /* N-038: escala única de camadas; número solto não entra. */
+  --z-base: 0; --z-raised: 1; --z-content: 2; --z-suggestions: 30; --z-tray: 35;
+  --z-fab: 45; --z-header: 50; --z-dialog: 80; --z-overlay: 100; --z-overlay-nested: 120;
+  --z-notice: 200; --z-skip-link: 1000;
 }
 
 * { box-sizing: border-box; }
