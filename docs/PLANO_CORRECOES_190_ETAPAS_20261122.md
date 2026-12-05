@@ -1161,17 +1161,19 @@ Verificação: teste força erro em uma rota e espera o cabeçalho ainda present
 Diff: ~30 linhas · 2 arquivos. Depende de: —.
 Feita em: `src/App.tsx:110-130` (`RouteBoundary` dentro de `Layout`, com `key={pathname}`) e `tests/ui/barreira-erro-por-rota.test.tsx` (2 testes; provado por mutação — com a barreira fora do layout, o primeiro falha).
 
-### E-173 · [P3] · gate — Gate de qualidade enumera 25 testes à mão e esquece cinco suítes
+### E-173 · ✅ · [P3] · gate — Gate de qualidade enumera 25 testes à mão e esquece cinco suítes
 Onde: `package.json` (script `check`), `tests/session-start-hook.node.mjs`.
 Ação: trocar a enumeração por um único alvo que rode todos os testes do diretório, e incluir as cinco suítes hoje fora do gate. Uma delas não tem script nenhum, então nunca roda.
 Verificação: `npm run check` executa as 30 suítes; o número aparece no resumo do job.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
+Feita em: `scripts/run-node-tests.mjs` (`gateSuites()` descobre por diretório; `npm run test:node` roda o diretório inteiro). Saída real: `Suítes node no gate: 28 (fora: queue-concurrency, graphify-tools, session-start-hook)` → **408 testes, 0 falhas**. As três de fora rodam nos workflows próprios (`database.yml`, `graphify.yml`), registrado em `EXCLUDED_SUITES`.
 
-### E-174 · [P3] · observabilidade — Registro direto no console em 16 pontos das funções
+### E-174 · ✅ · [P3] · observabilidade — Registro direto no console em 16 pontos das funções
 Onde: `api/_lib/observability.ts:17-23` e 16 pontos em `api/*.ts`; `src/components/AppErrorBoundary.tsx`.
 Ação: acrescentar a função de registro informativo ao módulo de observabilidade e trocar os registros diretos, para que a política de não registrar dado pessoal valha em um só lugar. Na barreira de erro do front, remover o registro duplicado.
 Verificação: teste exige que nenhum arquivo de `api/` chame o console diretamente (verificação por padrão de texto no próprio teste).
 Diff: ~70 linhas · 18 arquivos. Depende de: E-055.
+Feita em: `api/_lib/observability.ts:27` (`logServerInfo`) consumido pelos 16 pontos; `api/` só chama console dentro de `observability.ts` (5 ocorrências, 3 delas as funções). `src/components/AppErrorBoundary.tsx:38` sem registro próprio. Coberto por `tests/api/architecture-boundaries.test.ts:135` ("nenhum arquivo de api/ chama o console diretamente").
 
 ### E-175 · ✅ · [P3] · arquitetura — Camada de funções importa tipos do front
 Onde: `api/_lib/siteRpcContract.ts:1`.
