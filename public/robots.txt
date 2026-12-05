@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Rotas HTML tambem respondem 200 em /api/* (duplicam as URLs publicas reescritas).
+Disallow: /api/
+
+Sitemap: https://promo-brindes-v1.vercel.app/sitemap.xml

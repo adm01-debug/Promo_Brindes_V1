@@ -1,0 +1,160 @@
+import { createHash, createHmac, randomUUID } from 'node:crypto';
+import { getSiteDatabaseConfig, requestSiteRpc, SiteDatabaseError, type RequestMetadata } from './siteDatabase.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { UUID_PATTERN } from './identifiers.js';
+
+const VARIANT_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$/;
+const UNSAFE_DISPLAY_CODE_POINTS = new Set([0x200b, 0x200e, 0x200f, 0x2060, 0xfeff]);
+export const TIMEOUT_MS = 10_000;
+const MAX_SHARED_SELECTION_ITEMS = 50;
+
+// Alias (não interface) para caber em `Json` no contrato tipado da RPC (E-164).
+export type SharedSelectionReference = {
+  id: string;
+  q: number;
+  v?: string;
+  c?: string;
+  d?: 'alternative';
+  k?: string;
+  kn?: string;
+  kq?: number;
+  ku?: number;
+};
+
+function hash(value: string) {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function identifierHash(ip: string, salt: string) {
+  return createHmac('sha256', salt).update(ip || 'unknown').digest('hex');
+}
+
+function hasUnsafeDisplayControls(value: string): boolean {
+  return Array.from(value).some((character) => {
+    const point = character.codePointAt(0) || 0;
+    return point <= 0x1f || (point >= 0x7f && point <= 0x9f)
+      || (point >= 0x202a && point <= 0x202e) || (point >= 0x2066 && point <= 0x2069)
+      || UNSAFE_DISPLAY_CODE_POINTS.has(point);
+  });
+}
+
+export function normalizeSharedSelectionReferences(value: unknown): SharedSelectionReference[] {
+  if (!Array.isArray(value) || value.length < 1 || value.length > MAX_SHARED_SELECTION_ITEMS) {
+    throw new SiteDatabaseError(`Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar.`, 'invalid_shared_selection', 422);
+  }
+  const unique = new Map<string, SharedSelectionReference>();
+  value.forEach((candidate) => {
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
+    }
+    const record = candidate as Record<string, unknown>;
+    // E-008: sem coerção. `q: true` ou `q: '5'` eram aceitos como 1 e 5.
+    const wrongType = typeof record.id !== 'string' || typeof record.q !== 'number'
+      || (record.v != null && typeof record.v !== 'string') || (record.c != null && typeof record.c !== 'string')
+      || (record.k != null && typeof record.k !== 'string') || (record.kn != null && typeof record.kn !== 'string')
+      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number');
+    if (wrongType) throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
+    const id = String(record.id || '');
+    const quantity = Number(record.q);
+    const variant = record.v == null ? undefined : String(record.v);
+    const hasKit = ['k', 'kn', 'kq', 'ku'].some((field) => record[field] !== undefined);
+    const kitGroupId = record.k == null ? undefined : String(record.k);
+    const colorName = record.c == null ? undefined : String(record.c).trim().normalize('NFC');
+    const kitName = record.kn == null ? undefined : String(record.kn).trim().normalize('NFC');
+    const kitQuantity = Number(record.kq);
+    const unitsPerKit = Number(record.ku);
+    if (!UUID_PATTERN.test(id) || !Number.isInteger(quantity) || quantity < 1 || quantity > 999_999 || (variant && !VARIANT_PATTERN.test(variant))
+      || (colorName !== undefined && (!colorName || colorName.length > 100 || hasUnsafeDisplayControls(colorName)))
+      || (variant !== undefined && colorName !== undefined)
+      || (record.d !== undefined && record.d !== 'alternative')) {
+      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
+    }
+    if (hasKit && (!kitGroupId || !UUID_PATTERN.test(kitGroupId) || !kitName || kitName.length > 100 || hasUnsafeDisplayControls(kitName)
+      || !Number.isInteger(kitQuantity) || kitQuantity < 1 || kitQuantity > 999_999
+      || !Number.isInteger(unitsPerKit) || unitsPerKit < 1 || unitsPerKit > 100
+      || quantity !== kitQuantity * unitsPerKit)) {
+      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
+    }
+    const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}) };
+    const key = `${normalized.id}:${normalized.v || normalized.c || ''}`;
+    if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 422);
+    unique.set(key, normalized);
+  });
+  const references = Array.from(unique.values());
+  const kits = new Map<string, SharedSelectionReference[]>();
+  for (const reference of references) {
+    if (reference.k) kits.set(reference.k, [...(kits.get(reference.k) || []), reference]);
+  }
+  for (const components of Array.from(kits.values())) {
+    if (components.length < 2 || components.some((component) => component.kn !== components[0]!.kn || component.kq !== components[0]!.kq)) {
+      throw new SiteDatabaseError('Revise os componentes e as quantidades do kit antes de compartilhar.', 'invalid_shared_selection', 422);
+    }
+  }
+  return references;
+}
+
+async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs<Name>, signal?: AbortSignal): Promise<T> {
+  const config = getSiteDatabaseConfig();
+  try {
+    return await requestSiteRpc(name, payload, async (response) => {
+      const result = await response.json().catch(() => null) as T | { message?: string } | null;
+      if (!response.ok) {
+        if ((result as { message?: string } | null)?.message?.includes('shared_selection_rate_limit_exceeded')) {
+          throw new SiteDatabaseError('Muitas tentativas em pouco tempo. Aguarde alguns minutos.', 'shared_selection_rate_limited', 429);
+        }
+        throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
+      }
+      return result as T;
+    }, { config, signal, timeoutMs: TIMEOUT_MS });
+  } catch (error) {
+    if (error instanceof SiteDatabaseError) throw error;
+    throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
+  }
+}
+
+export async function createSharedSelection(items: unknown, metadata: RequestMetadata) {
+  const references = normalizeSharedSelectionReferences(items);
+  const managementToken = randomUUID();
+  const config = getSiteDatabaseConfig();
+  const result = await rpc<'create_site_shared_selection', { token?: string; expiresAt?: string }>('create_site_shared_selection', {
+    p_items: references,
+    p_management_token_hash: hash(managementToken),
+    p_identifier_hash: identifierHash(metadata.ip, config.requestHashSalt),
+  });
+  if (!result.token || !UUID_PATTERN.test(result.token) || !result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) {
+    throw new SiteDatabaseError('O serviço não confirmou um link válido.', 'invalid_shared_selection_response');
+  }
+  return { token: result.token, managementToken, expiresAt: result.expiresAt };
+}
+
+export async function readSharedSelection(token: string, metadata: RequestMetadata) {
+  if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
+  const config = getSiteDatabaseConfig();
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string } | null>('get_site_shared_selection', {
+    p_token: token,
+    p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
+  });
+  if (!result) return null;
+  // E-058: referência inválida vinda do banco é falha do serviço (503), não erro de quem pediu (4xx).
+  let items: SharedSelectionReference[];
+  try {
+    items = normalizeSharedSelectionReferences(result.items);
+  } catch {
+    throw new SiteDatabaseError('Este link não está disponível agora.', 'invalid_shared_selection_response');
+  }
+  if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
+  return { items, expiresAt: result.expiresAt };
+}
+
+export async function revokeSharedSelection(token: string, managementToken: string, metadata: RequestMetadata) {
+  if (!UUID_PATTERN.test(token) || !UUID_PATTERN.test(managementToken)) {
+    throw new SiteDatabaseError('Não foi possível confirmar a propriedade deste link.', 'invalid_shared_selection_management_token', 400);
+  }
+  const config = getSiteDatabaseConfig();
+  const result = await rpc<'revoke_site_shared_selection', { revoked?: boolean }>('revoke_site_shared_selection', {
+    p_token: token,
+    p_management_token_hash: hash(managementToken),
+    p_identifier_hash: identifierHash(`${metadata.ip}:revoke`, config.requestHashSalt),
+  });
+  return Boolean(result.revoked);
+}

@@ -1,0 +1,319 @@
+## Bloco I — Estúdio da marca (Z-236..Z-265)
+
+### Z-236 · Login progressivo: pedir conta só no primeiro "guardar"
+Origem: `CustomerLoginPage.tsx`, `CustomerAuthContext.tsx`, `customerAuthRedirect.ts` · Toca: `src/components/account/SaveToAccountPrompt.tsx`, `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `MagazinePage.tsx` · Depende: Z-045 · Gate: C, V, T
+- [ ] Convite aparece no primeiro "guardar"/"compartilhar", nunca na entrada; texto "guardar isso na sua conta?"; "agora não" sempre visível; depois do login, volta exatamente para onde estava com o estado local importado
+- [ ] Limite do envio de link mágico (Supabase) vira mensagem "já enviamos um link há pouco; procure na caixa de entrada ou no spam", nunca erro técnico (R12)
+- [ ] Campo de e-mail sugere e-mail corporativo ("use o e-mail da empresa para a equipe encontrar depois") sem exigir (S09)
+- [ ] Ponto de extensão para login por código no WhatsApp (ZD-14, futuro): o provedor de OTP fica atrás de `src/lib/auth/providers.ts`; nada de SMS agora (G21)
+
+### Z-237 · Entrar com Google e Microsoft (ZD-06)
+Toca: `CustomerLoginPage.tsx`, `customerAuth.ts`, `docs/agentes/vercel-deploy.md` (provedores configurados no Supabase do site pelo dono) · Depende: ZD-06 · Gate: D, C
+- [ ] Botões só aparecem se o provedor estiver configurado (consulta a `auth.settings`); e-mail por link continua primeiro; teste e2e com provedor simulado
+- [ ] ZD-06 (02/12): Google + Microsoft + e-mail; o dono cadastra os dois apps (Google Cloud Console, Entra ID) e cola client id/secret no Supabase do site antes do lote L17 — etapa `bloqueada` até isso
+
+### Z-238 · Importar o estado local para a conta
+Toca: `customerSelections.ts`, `src/lib/localStore.ts` · Depende: Z-236 · Gate: C
+- [ ] Seleções, motivos, resultado do quiz, kit em andamento, nome da campanha vão para `customer_selections` (contrato existente) no primeiro login; local limpo depois; teste
+- [ ] Login concluído em outro navegador (app de e-mail): tela "não encontrei sua seleção neste navegador" com "mandar para mim" (Z-098) (I01)
+
+### Z-239 · DDL lote ZD-07: tabelas do estúdio
+Toca: `site-supabase/supabase/migrations/<ts>_add_brand_studio.sql` (+ pgTAP, tipos, dicionário, schema-doc) · Depende: ZD-07 · Gate: B
+- [ ] `customer_brand_kits` (owner, nome, cores jsonb, logo_asset_id → bucket de anexos, consent_at), `customer_kits` (owner, nome, identidade jsonb, itens jsonb, caixa, mensagem), `customer_magazines` (owner, nome, modelo, selection_token, branding jsonb), `customer_mockups` (owner, sku, area jsonb, logo_asset_id, imagem_asset_id), `site_rate_limits` + RPC `check_site_rate_limit(chave, janela, limite)` (portada de `check_edge_rate_limit` do V4), `customer_moments` (owner, título, data, lembrete_em, origem) para o calendário da empresa (Z-225/Z-252), RPC `increment_magazine_open(token)` SECURITY DEFINER para o contador de Z-249; `approval_events` **fica fora** deste lote e só existe se ZD-08 for aprovada (migration própria em Z-216)
+- [ ] RLS por `owner_id` como em `customer_selections`; apagamento do titular cobre as tabelas novas (`complete_customer_data_erasure` estendida); retenção no aviso (D8)
+- [ ] PR aberta aguardando o dono; nenhuma tela depende dela antes do merge
+- [ ] Limites por conta: 50 mockups, 20 revistas, 20 kits, 50 momentos (constraints + mensagem na tela) (I12)
+- [ ] Migration que estende `complete_customer_data_erasure` só entra depois das PRs de apagamento abertas (#353, #357) mergearem; rebase obrigatório; nunca editar função que outra PR aberta toca (Z07)
+- [ ] Limite de `brand_kits` por conta: 5 (ver Z-243) (W01)
+- [ ] ZD-07 (02/12): o dono autorizou; o agente mergeia esta PR com CI verde (pgTAP passando) sem nova aprovação e manda o link; vale só para esta migration — qualquer DDL fora da lista de ZD-07 volta à regra 8
+
+### Z-240 · Upload do logo com consentimento
+Origem: `BriefingAssetUploader.tsx`, `api/briefing-assets.ts`, V4 `secure-upload` (validação de assinatura de arquivo já existe em `api/_lib/fileSignatures.ts`) · Toca: `src/components/brand/LogoUpload.tsx` · Depende: Z-239, Z-194 · Gate: C, T
+- [ ] PNG/SVG/JPG ≤ 2 MB; consentimento explícito desmarcado; texto diz onde fica e como apagar; evento `brandkit_create`
+- [ ] SVG é rasterizado em canvas no navegador antes de qualquer upload; SVG cru nunca é armazenado nem renderizado (I04)
+- [ ] Declaração "tenho direito de usar esta marca" (G11)
+
+### Z-241 · Fundo branco → transparente
+Toca: `src/lib/image/whiteToAlpha.ts`, teste com fixture · Depende: Z-240 · Gate: C
+- [ ] Limiar ajustável (padrão 245); antes/depois na tela; a pessoa pode desfazer; roda no navegador antes do upload
+
+### Z-242 · Cores do logo sem IA
+Toca: `src/lib/image/palette.ts` (median cut, 5 cores), teste · Depende: Z-240 · Gate: C
+- [ ] Paleta sugerida; a pessoa escolhe primária e secundária; contraste AA conferido contra branco e preto com aviso
+
+### Z-243 · Kit de marca aplicado em tudo
+Toca: `src/context/BrandKitContext.tsx`, `magazineFromSelection.ts`, `ApprovalPage.tsx`, `api/og-card.ts` (cores) · Depende: Z-239..Z-242 · Gate: C
+- [ ] Revista, aprovação, cartão OG e kit usam nome, logo e cores da conta; sem conta, padrão do site; teste de que nenhum texto do site muda de cor fora dos componentes da marca
+- [ ] Até 5 kits de marca por conta (agência com vários clientes) com seletor "marca desta campanha"; o limite por conta de Z-239 sobe de 1 para 5 em `brand_kits` (W01)
+
+### Z-244 · "Ver com minha marca": motor de composição
+Origem: V4 `supabase/functions/generate-mockup/index.ts` (composição em canvas por área; limites em `limits.ts`), `src/components/mockup/LogoPositionEditor.tsx` (modelo de posição em %) · Toca: `src/lib/mockup/compose.ts`, teste com fixture · Depende: Z-162 (áreas), Z-240 · Gate: C
+- [ ] `drawImage` com transform por `areaLogo` (x, y, w, h, rotação em % da foto); `superficie: 'curva'` → aviso "prévia aproximada" e sem composição até fase 3; roda no navegador; nada sai do aparelho para anônimo
+- [ ] Fotos de produto desenhadas no canvas vêm pelo proxy de mídia (Z-068) com `Access-Control-Allow-Origin` e `crossorigin="anonymous"` na `<img>`; sem isso o canvas fica "tainted" e `toDataURL`/salvar falha; teste cobre `toDataURL` após compor
+- [ ] Foto reduzida para no máximo 1.200 px no lado maior antes de compor (`createImageBitmap` com `resizeWidth`); teste com foto de 4.000 px em celular de 2 GB (Z08)
+
+### Z-245 · "Ver com minha marca" na página de produto
+Toca: `src/components/product/SeeWithMyBrand.tsx`, `ProductPage.tsx` · Depende: Z-244, Z-046 · Gate: C, V
+- [ ] Botão nos 40 produtos marcados; anônimo usa logo local (Z-013); logado usa o kit de marca; antes/depois (ideia do `MockupBeforeAfter`); salvar PNG local
+
+### Z-246 · Interruptor "com minha marca" no feed e no catálogo
+Toca: `FeedShell.tsx`, `ProductFeedItem.tsx`, `CatalogFeedPage.tsx` · Depende: Z-245 · Gate: C
+- [ ] Liga composição ao vivo nos cards dos 40 (cache por SKU em memória); fora dos 40, card normal; desempenho medido (Z-077 refeito)
+
+### Z-247 · Galeria de mockups na conta
+Toca: `CustomerAccountPage.tsx`, `src/components/account/MockupGallery.tsx`, `api/customer-mockups.ts` (JWT do site) · Depende: Z-239 aplicada, Z-245 · Gate: C
+- [ ] Salvar mockup (imagem no bucket de anexos, metadados em `customer_mockups`); apagar; levar para revista/aprovação
+- [ ] Produto que saiu do catálogo → "produto indisponível", imagem mantida (I11)
+- [ ] Troca de logo não altera mockups antigos; botão "refazer com o logo novo" (I16)
+
+### Z-248 · Meus kits
+Toca: `CustomerAccountPage.tsx`, `src/components/account/MyKits.tsx`, `api/customer-kits.ts` · Depende: Z-239, Z-174, Z-178 · Gate: C
+- [ ] Salvar, nomear, duplicar ("kit de fim de ano 2026 → 2027"), abrir no montador, compartilhar com abertura
+- [ ] Duplicar um kit com item fora de linha marca o item como indisponível e sugere substituto da mesma categoria entre os 40 (`content/curados.json`), sem apagar o original (S07)
+
+### Z-249 · Minhas revistas
+Toca: `src/components/account/MyMagazines.tsx`, `api/customer-magazines.ts` · Depende: Z-239, Z-189 · Gate: C
+- [ ] Lista com modelo, data, aberturas do link (contador próprio `customer_magazines.open_count`, incrementado pela RPC `increment_magazine_open` de Z-239 quando `api/shared-selections.ts` serve o token; o analytics não serve para isso porque não identifica o token); duplicar; arquivar
+- [ ] Revista da conta guarda cópia própria (modelo, branding, snapshot dos itens) e sobrevive à expiração da seleção compartilhada
+
+### Z-250 · Identidade de quem está logado no feed e no quiz
+Depende: Z-058, Z-243 · Gate: C
+- [ ] Item "pergunta" pula nome/empresa quando a conta já tem; nome nos 3 pontos de Z-095 vem da conta
+
+### Z-251 · CNPJ preenche empresa e setor
+Origem: V4 `supabase/functions/cnpj-lookup/index.ts` (fonte pública usada) → `api/cnpj.ts` com limite de uso · Toca: `api/cnpj.ts`, `QuotePage.tsx`, `SaveToAccountPrompt.tsx` · Depende: Z-029, Z-239 (rate limit) · Gate: C, S
+- [ ] Digita CNPJ → razão social e CNAE preenchidos, editáveis; setor alimenta sugestões (Z-291) e o briefing; nada salvo sem envio
+
+### Z-252 · Calendário da empresa na conta
+Depende: Z-225, Z-239 · Gate: C
+- [ ] Momentos salvos em `customer_moments` (Z-239; `customer_occasion_favorites` não aceita data própria); `.ics`; lembrete por e-mail/WhatsApp só com consentimento e fila existente (`notification-events-*`), decisão D7
+
+### Z-253 · Apagamento e exportação cobrem o estúdio
+Toca: `personalDataReset.ts`, `api/customer-*.ts`, fluxo `add_customer_data_erasure` · Depende: Z-239 · Gate: C, B (se a RPC de apagamento mudar)
+- [ ] "Apagar minha conta" remove kit de marca, mockups, kits, revistas e arquivos do bucket; exportação do titular inclui as tabelas novas; pgTAP
+- [ ] Retirada de consentimento (MG6) apaga logo e mockups (I21)
+
+### Z-254 · Aviso de privacidade: estúdio e flag de retorno
+Toca: `shared/privacyNotice.ts`, migration de versão do aviso (processo D8) · Depende: Z-239, Z-019 · Gate: B, T, D
+- [ ] Finalidade, retenção e como apagar para cada tabela nova; versão aceita registrada; PR para o dono
+
+### Z-255 · Estados vazios da conta
+Origem: V4 `FavoritesEmptyStateSmart.tsx` (padrão) · Toca: `CustomerAccountPage.tsx` · Depende: Z-247..Z-249 · Gate: C, T
+- [ ] Cada seção vazia sugere o próximo passo com um link; sem tour
+
+### Z-256 · Eventos do estúdio
+Depende: Z-008 · Gate: C
+- [ ] `account_prompt_shown/accepted`, `brandkit_create`, `mockup_create` (`superficie`), `mockup_save`, `kit_save`, `magazine_save`
+
+### Z-257 · e2e do estúdio
+Toca: `e2e/brand-studio.mobile.spec.ts` · Depende: Z-236..Z-249 · Gate: C
+- [ ] Anônimo monta seleção → "guardar" → login por link (simulado) → estado importado → kit de marca → mockup → revista com logo
+
+### Z-258 · Acessibilidade do estúdio
+Depende: Z-257 · Gate: C
+- [ ] `axe` em `/minha-conta` e no fluxo de mockup; editor de posição operável por teclado (setas movem 1%)
+
+### Z-259 · Desempenho do estúdio
+Depende: Z-258 · Gate: C
+- [ ] Chunk ≤ 80 kB; composição de mockup < 150 ms por card em CPU 4× mais lenta
+
+### Z-260 · Lembrete semanal opcional pelo canal escolhido
+Depende: Z-252, D7 · Gate: C, D
+- [ ] Resumo semanal ("3 datas chegando; seu kit X precisa ser pedido até Y") só com opt-in explícito e canal escolhido; sem D7, `bloqueada`
+
+### Z-261 · Verificador cobre o estúdio
+Depende: Z-236..Z-255 · Gate: T
+- [ ] `persuasion:check` sobre `src/components/account/**`, `brand/**`, `product/SeeWithMyBrand.tsx`
+
+### Z-262 · Teste com os 5 analistas: estúdio
+Depende: Z-257 · Gate: T
+- [ ] "Isso parece seu ou da Promo?"; onde travaram no login
+
+### Z-263 · Ajustes do teste
+Depende: Z-262 · Gate: C, V (se visual)
+- [ ] Registrados ou "sem ajustes"
+
+### Z-264 · Ligar `VITE_BRAND_STUDIO`
+Depende: Z-263, Z-239 aplicada, Z-254 aplicada · Gate: C
+- [ ] Flag em Production (variável + redeploy) só depois das duas migrations; 7 dias de `account_prompt_accepted` e `brandkit_create`
+
+### Z-265 · Relatório do bloco I
+Depende: Z-264 · Gate: —
+- [ ] Estado; decisões ZD-06/ZD-07/D7/D8 com situação
+
+## Bloco J — "Me dá uma ideia" com dados próprios (Z-266..Z-280)
+
+### Z-266 · Base de conhecimento própria da Promo
+Objetivo: o que o ChatGPT não sabe · Toca: `content/conhecimento/{tecnicas,materiais,caixas,prazos,minimos}.json` (gerados das views de ZD-09 quando existirem; senão, cadastrados por conteúdo com fonte) · Depende: Z-148, Z-158, Z-172 · Gate: T, C
+- [ ] Técnica × material × mínimo × prazo × área típica; sem preço até ZD-03; `claims:check` cobre; script `scripts/content/build-knowledge.mjs` regenera a partir das views
+
+### Z-267 · Função `api/ideas.ts`
+Origem: V4 `supabase/functions/expert-chat/index.ts` (expansão da mensagem em filtros e termos; esquema Zod; timeout de IA; degradação) e `kit-ai-builder` (tool-calling JSON) · Toca: `api/ideas.ts`, `api/_lib/ideasPrompt.ts`, `tests/api/ideas.test.ts` · Depende: Z-029, Z-266, ZD-02 · Gate: C, S
+- [ ] Entrada: texto ≤ 600 caracteres, verba (faixa), quantidade (faixa), público, prazo opcional; saída JSON estrita: 3 caminhos com nome, ideia em uma frase, mecânica de experiência, 3 SKUs dos 40 por caminho (escolhidos pelo modelo entre candidatos filtrados pelo código), técnica recomendada (do conhecimento), "o que levar para a reunião"
+- [ ] Preço, prazo e mínimo são preenchidos pelo **código** a partir de `content/conhecimento` e das views, nunca pelo modelo (teste adversário: pedido de preço no texto não produz número vindo do modelo)
+- [ ] Limite: 10 pedidos/visitante/dia e teto diário global (ZD-02); log sem o texto da pessoa (só faixas e SKUs); `503` honesto quando o provedor falha
+- [ ] Provedor atrás de `api/_lib/aiProvider.ts` (interface `complete(prompt, schema)`); implementação única `fatorx` (ZD-02, contrato em Z-029); trocar o modelo é configuração do agente no Fator X, não código do site (V08)
+- [ ] JSON exigido no prompt (o `widget-proxy` do Fator X não expõe `response_format`), validação Zod da saída, até 2 novas tentativas com o erro no prompt; depois 503 honesto "não deu para gerar agora" (Z09)
+
+### Z-268 · Persona e prompt no guia de voz
+Origem: V4 `mockup-assistant` (persona que só orienta) · Toca: `api/_lib/ideasPrompt.ts`, `docs/voz/PROMPT_IDEIAS.md` · Depende: Z-010 · Gate: T
+- [ ] Persona "alguém da Promo que já fez centenas de campanhas e fala curto"; proibições explícitas (preço, prazo, promessa, elogio, gíria); exemplos de saída aprovados em Z-032
+- [ ] Responde sempre em PT-BR, mesmo a pedido em outra língua (J01); fora de escopo → "só sei de brindes e campanhas" + saída para o quiz (J04)
+- [ ] Caminho "criar algo exclusivo" (produto sob medida) leva ao contato com contexto, nunca a uma promessa (P11)
+
+### Z-269 · Verificadores sobre a saída da IA
+Toca: `api/_lib/persuasionGuard.ts` (porta das regras do `validate-persuasion-limits.mjs` para runtime), `api/ideas.ts` · Depende: Z-009, Z-267 · Gate: C
+- [ ] Toda saída passa pelas 8 regras antes de responder; saída reprovada é regenerada uma vez e, se reprovar de novo, a função devolve caminhos sem o texto reprovado; teste
+- [ ] Nomes de clientes só da lista autorizada (D15); qualquer outro nome de empresa é removido da saída (J10)
+
+### Z-270 · Tela "Me dá uma ideia" (`/ideia`)
+Toca: `src/pages/IdeaPage.tsx`, `src/components/ideas/*` · Depende: Z-267, Z-047 · Gate: C, V
+- [ ] Campo com exemplo ("conta como contaria para um colega"); faixas de verba/quantidade de um toque; três caminhos em cartões; combinar dois; renomear; "levar para o briefing"; "mandar para quem atende"; saída para o catálogo (limite 7)
+- [ ] Rótulo "gerado com IA, revisado pelas regras do site" visível
+- [ ] Rota `/ideia`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap
+- [ ] Estado "pensando, leva uns 10 s" com cancelar (J06)
+
+### Z-271 · Ideia no briefing e no WhatsApp
+Depende: Z-270, Z-224, Z-219 · Gate: C
+- [ ] Caminho escolhido (nome + frase + SKUs) vai no campo livre do briefing e na mensagem pré-preenchida
+
+### Z-272 · Entrada de voz (Web Speech API, sem serviço)
+Toca: `src/components/ideas/VoiceInput.tsx` · Depende: Z-270 · Gate: C
+- [ ] Só onde o navegador suporta; transcrição fica no campo editável; nada enviado além do texto final; fallback silencioso
+
+### Z-273 · Ideia a partir do quiz e do swipe
+Depende: Z-090, Z-115, Z-270 · Gate: C
+- [ ] Resultado do quiz/swipe preenche público, verba e estilo; "quero caminhos de campanha" chama a função com esse contexto
+
+### Z-274 · Eventos da IA
+Depende: Z-008 · Gate: C
+- [ ] `idea_request` (`faixa_verba`, `faixa_qtd`, `origem`), `idea_result`, `idea_combine`, `idea_to_briefing`, `idea_to_contact`, `idea_error`
+
+### Z-275 · Custo e teto
+Toca: `api/ideas.ts`, `docs/agentes/vercel-deploy.md`, alerta em `api/commercial-alerts.ts` · Depende: ZD-02 · Gate: C, D
+- [ ] Contador diário em `site_rate_limits`; ao atingir 80% do teto, alerta ao time; ao atingir 100%, função responde "hoje acabou, amanhã volta" (texto aprovado)
+- [ ] Limite por IP + sessão; chave de IA separada para Preview com teto baixo (J14, J17); Turnstile (Cloudflare) só se houver abuso, como decisão (CSP)
+
+### Z-276 · Qualidade: revisão semanal de 20 saídas
+Toca: `docs/metricas/revisao-ideias-<semana>.md` · Depende: Z-267 · Gate: T
+- [ ] 20 saídas anônimas lidas por pessoa; nota 1–5; taxa de reprovação pelo guard; ajustes no prompt como etapa nova quando < 4
+- [ ] Mede diversidade das saídas (mesmo caminho repetido para pedidos diferentes) (J16)
+
+### Z-277 · e2e e testes adversários
+Toca: `e2e/ideas.mobile.spec.ts`, `tests/api/ideas.adversarial.test.ts` · Depende: Z-269..Z-271 · Gate: C
+- [ ] Pedidos de preço, prazo, "me elogia", injeção de prompt: nenhuma saída viola as regras; e2e com provedor simulado
+
+### Z-278 · Teste com os 5 analistas: ideia
+Depende: Z-277 · Gate: T
+- [ ] "Usaria isso em vez do ChatGPT? Por quê?"; respostas registradas
+
+### Z-279 · Ligar `VITE_IDEAS_AI`
+Depende: Z-278, Z-275 · Gate: C, D
+- [ ] Só com ZD-02 e teto configurado; flag = variável + redeploy; 7 dias de `idea_to_briefing`
+
+### Z-280 · IA v2: catálogo inteiro
+Depende: Z-279, sinal de banco pronto do Promo Gifts · Gate: D, C
+- [ ] Candidatos passam dos 40 para o catálogo por filtro; só com decisão registrada
+
+## Bloco K — Tendências, novidades, prova social, página do presente (Z-281..Z-292)
+
+### Z-281 · Esquema e verificador dos cartões de tendência
+Toca: `content/schema/tendencia.schema.json`, `scripts/validate-product-content.mjs` (mesmo script) · Depende: Z-004, Z-137 · Gate: C, T
+- [ ] Campos: título, o que está acontecendo, por que importa para uma campanha, fonte (URL e data), 1–3 SKUs ou categoria, mídia vertical, `publicadoEm`, `expiraEm` (padrão 60 dias)
+- [ ] Campo opcional `recorrente: { mes, dia }`: o cartão volta todo ano nessa data com a fonte marcada "revisar"; `expiraEm` continua obrigatório para cartão não recorrente (Q10)
+- [ ] `publicadoEm` futuro é permitido: o cartão só aparece a partir da data (U13)
+- [ ] Datas `AAAA-MM-DD` são interpretadas como data local ao meio-dia (`parseLocalDate` em `shared/dates.ts`), nunca como UTC; teste com `publicadoEm` igual a hoje (Y04)
+
+### Z-282 · Lote inicial: 12 cartões
+Toca: `content/tendencias/*.json` · Depende: Z-281, D22 (aceite editorial) · Gate: T
+- [ ] Referências brasileiras (The Town, CCXP, Dia do Cliente, festa junina, fim de ano); fonte em cada um; `claims:check`
+
+### Z-283 · Item tendência no feed e página `/tendencias`
+Toca: `renderers/TrendFeedItem.tsx`, `src/pages/TrendsPage.tsx`, `IdeaLandingPage.tsx` (substitui o bloco "Tendências da vez" no mobile) · Depende: Z-052, Z-282 · Gate: C
+- [ ] Data visível; cartão expirado some; "salvar ideia" leva à seleção; `trend_view`, `trend_save`
+- [ ] Rota `/tendencias`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap; cartões com conteúdo no HTML do servidor (Z-022)
+- [ ] Cartão de tendência pode ser um bastidor (técnica em alta); mesmo esquema, `tipo: "bastidores"` (G09)
+
+### Z-284 · Rotina semanal de um cartão
+Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T
+- [ ] Agente rascunha a partir de fontes listadas (sem raspagem de redes), marketing aprova por PR; `content:check` barra sem fonte
+- [ ] Verificação mensal de links das fontes; cartão com fonte morta some (K01)
+- [ ] SLA de revisão de PR de conteúdo: 2 dias úteis; o relatório do agente lembra (L07)
+- [ ] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
+
+### Z-285 · Exportar cartão como vídeo vertical para Reels/TikTok
+Origem: `scripts/generate-social-cards.mjs` (já gera imagens sociais) · Toca: `scripts/generate-social-video.mjs` (ffmpeg: imagem + texto + 6 s, 1080×1920) · Depende: Z-282, Z-143 · Gate: C
+- [ ] Um comando gera o MP4 do cartão; postagem é manual (sem API de rede social)
+- [ ] Só mídia própria da Promo (K08)
+
+### Z-286 · Série "esse brinde vai pra gaveta?"
+Toca: `docs/conteudo/SERIE_GAVETA.md`, `scripts/generate-social-video.mjs` (modo "índice") · Depende: Z-121, Z-285 · Gate: T
+- [ ] Roteiro de 15 s por produto com índice de uso e fonte; 10 vídeos do lote 1
+
+### Z-287 · Novidades: "chegou esta semana"
+Origem: V4 `src/components/novelties/*` (ideia), `created_at` da view (D16: `updated_at` ainda pendente) · Toca: `src/lib/novelties.ts`, badge em `productBadges.ts` · Depende: D16 · Gate: C
+- [ ] Badge para produtos com `created_at` ≤ 14 dias (prioridade máxima da badge única); item do feed "chegou esta semana" com até 6
+- [ ] Nenhuma novidade em 14 dias → bloco some; nunca "sem novidades" (K07)
+
+### Z-288 · Prova social agregada: pedido de view (ZD-09)
+Origem: V4 `trends_*`, `market-intelligence-insights` · Toca: `docs/decisoes/` · Depende: ZD-09 · Gate: G
+- [ ] `v_site_demand_by_sector` (setor CNAE agregado, categoria, contagem de pedidos nos últimos 90 dias, mínimo 5 pedidos por linha; sem cliente); sem a view, Z-289 fica `bloqueada`
+
+### Z-289 · "Empresas do seu setor pedem…"
+Toca: `src/components/social/SectorDemand.tsx`, `ProductPage.tsx`, `IdeaPage.tsx` · Depende: Z-288, Z-251 (setor) · Gate: C, T
+- [ ] Só com setor informado pela pessoa; frase "empresas de <setor> pediram mais <categoria> nos últimos 90 dias (fonte: pedidos da Promo)"; nunca nome de cliente; `claims:check`
+
+### Z-290 · Página do presente (QR no kit)
+Toca: `api/present-page.ts`, `src/pages/PresentPage.tsx` (`/presente/:token`), `api/og-card.ts` (tipo `presente`), `src/components/kit/PresentQr.tsx` (QR gerado com `qrcode` para imprimir na caixa) · Depende: Z-174, Z-029 · Gate: C, T
+- [ ] Quem recebe o kit lê o QR: "quem te mandou e por quê" (nome da campanha, mensagem), "o que tem na caixa", botão "mandar uma foto" (abre WhatsApp da Promo com texto; sem upload anônimo) e "quero um para o meu time" (entra no feed); token = derivado da seleção compartilhada com escopo `presente` (HMAC, validado por `api/present-page.ts`), que devolve **só** itens do kit, nome da campanha e mensagem — nunca os motivos, a verba ou o restante da seleção de quem comprou; nada pessoal do recebedor
+- [ ] Rota `/presente/:token`: rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG da capa do kit
+- [ ] Cache de 5 min na CDN por token (K03); texto "ao enviar a foto você confirma que as pessoas nela autorizam" (K04); QR em nível de correção M, testado impresso a 2 cm (K05)
+- [ ] Token do presente cifrado (AES-GCM com `PRESENT_TOKEN_SECRET` da Vercel), não só assinado: o recebedor nunca vê o token da seleção; `api/present-page.ts` resolve no servidor e devolve só o que a página mostra (Z17)
+- [ ] v2, só depois de 20 leituras reais de QR: reação de 1 toque na página do presente (3 opções, sem texto, sem identificação, 1 por sessão); o agregado aparece na ficha do produto só com n ≥ 20 e como contagem ("23 pessoas reagiram"), nunca porcentagem (G18)
+
+### Z-291 · Busca semântica e por foto (fase 3)
+Origem: V4 `semantic-search/index.ts` (expansão + fallback), `product-visual-search/index.ts` (Roboflow) · Toca: `api/search-intent.ts`, `FeedSearch.tsx` · Depende: Z-063, ZD-02, sinal de banco pronto · Gate: C, S, D
+- [ ] Texto livre → filtros (como o V4) com fallback por palavra; foto → produto parecido só se o serviço do V4 puder ser reusado com chave própria e custo aprovado; sem decisão, `adiada`
+
+### Z-292 · Ligar `VITE_TRENDS_FEED` e relatório do bloco K
+Depende: Z-283, Z-287 · Gate: C
+- [ ] Flag em Production (variável + redeploy); 7 dias de `trend_view`/`trend_save`; visitas vindas de Reels/TikTok contadas pelo evento `share_landing` (`origem: 'reels'|'tiktok'`), não pelo painel de UTM
+
+## Bloco L — Verificação final e encerramento (Z-293..Z-300)
+
+### Z-293 · Comparação com a linha de base (30 dias com tudo ligado)
+Toca: `docs/metricas/linha-de-base-2026-12.md` · Depende: Z-085, Z-110, Z-135, Z-203, Z-264, Z-279, Z-292 · Gate: —
+- [ ] Todas as métricas "depois" preenchidas; por experiência, taxa de início → fim e contribuição para briefing; regra de decisão de Z-014 aplicada: cada experiência marcada "fica", "ajusta" ou "desliga"
+- [ ] Comparação por taxas e com nota de sazonalidade (regra de Z-014) (Q12)
+
+### Z-294 · Remover gravação de sessão
+Depende: Z-020 · Gate: C
+- [ ] ZD-04 (02/12) = não gravar: etapa `dispensada por evidência` (Clarity nunca entrou); nada a remover
+
+### Z-295 · Auditoria de acessibilidade completa
+Depende: Z-293 · Gate: C
+- [ ] `axe` em todas as rotas novas (mobile e desktop); sessão com leitor de tela e 3 celulares físicos (D21: pessoa definida pelo dono); problemas viram etapas de correção numeradas no `PLANO_Z_PROGRESSO.md`
+
+### Z-296 · Auditoria de desempenho
+Depende: Z-293 · Gate: C
+- [ ] Speed Insights de 30 dias: LCP p75 ≤ 2,5 s no mobile em `/`, `/catalogo`, `/produto/*`; `npm run check:performance-budget` verde no `main`
+
+### Z-297 · Auditoria de GEO e SEO
+Depende: Z-293 · Gate: C
+- [ ] `curl -A GPTBot` nas 10 páginas principais devolve conteúdo; Search Console sem erro de cobertura nos 40 produtos; `llms.txt` válido; sitemap no domínio oficial (D14)
+
+### Z-298 · Auditoria de persuasão e LGPD
+Depende: Z-293 · Gate: T
+- [ ] `persuasion:check` e `claims:check` verdes no `main`; checklist de 8 limites revisado com exemplos reais do site; aviso de privacidade reflete tudo que o estúdio guarda; apagamento testado de ponta a ponta com conta de teste
+
+### Z-299 · Documentação para quem opera
+Toca: `docs/RUNBOOK_FEED_E_ESTUDIO.md`, `docs/agentes/mapa-repo.md`, `README.md` · Depende: Z-293..Z-298 · Gate: C
+- [ ] Como adicionar um produto curado, um cartão de tendência, uma caixa; como ligar/desligar cada flag; como responder um briefing com contexto; o que fazer quando a IA estoura o teto
+- [ ] Runbook inclui: janela de flags (ter–qui, manhã), revisão anual das fontes (Z-121), exportação mensal de métricas (Z-014), relatório de conteúdo órfão (Z-284) (Q13, Q19)
+
+### Z-300 · Encerramento do plano
+Toca: `docs/execucao/PLANO_Z_PROGRESSO.md`, `docs/MATRIZ_INDEX.md` · Depende: Z-299 · Gate: D
+- [ ] 300 linhas com estado final e evidência; o que ficou "adiado por decisão" vai para o backlog consolidado com id `Z-NNN` de origem; dono assina o encerramento; nenhum plano novo é criado por este
+
+---
+
