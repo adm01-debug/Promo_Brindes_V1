@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1101addc50b9a6908c25d7e2586e30283c4edd99",
+  "commit": "03aea4804ed75e9d72512506c92d237f12a38863",
   "branch": "main",
-  "data_commit": "2026-12-05T07:34:39Z",
+  "data_commit": "2026-12-05T07:59:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "03aea48",
+    "data": "2026-12-05",
+    "assunto": "feat(a11y): anuncia o carregamento como região de status (E-102) (#474)"
+   },
    {
     "sha": "1101add",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "c4c6f6b",
     "data": "2026-12-04",
     "assunto": "feat(lgpd): aviso de privacidade declara a transferencia internacional e as salvaguardas (E-187) (#452)"
-   },
-   {
-    "sha": "3a4fd98",
-    "data": "2026-12-04",
-    "assunto": "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)"
    }
   ],
-  "arquivos_mudados_7d": 519,
+  "arquivos_mudados_7d": 520,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "public/images/og",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 62
+    "mudancas": 65
    },
    {
     "arquivo": "package.json",
-    "mudancas": 62
+    "mudancas": 64
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -215,18 +215,22 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 37
+    "mudancas": 39
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 35
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 31
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 32
+   },
+   {
+    "arquivo": ".github/workflows/quality.yml",
     "mudancas": 29
    },
    {
@@ -238,10 +242,6 @@
     "mudancas": 27
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 26
-   },
-   {
     "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 26
    },
@@ -250,58 +250,58 @@
     "mudancas": 26
    },
    {
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 25
+   },
+   {
+    "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 25
+   },
+   {
+    "arquivo": "api/notifications.ts",
+    "mudancas": 24
+   },
+   {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 23
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "api/notifications.ts",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 20
-   },
-   {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 20
+    "mudancas": 23
    },
    {
     "arquivo": "vercel.json",
-    "mudancas": 20
+    "mudancas": 23
    },
    {
     "arquivo": "api/site-page.ts",
-    "mudancas": 19
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 21
    },
    {
     "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 18
+    "mudancas": 21
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 17
+    "mudancas": 20
+   },
+   {
+    "arquivo": "api/_lib/siteDatabase.ts",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "mudancas": 20
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 235
+    "commits": 236
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1074,
-  "arquivos_codigo": 452,
-  "linhas_codigo": 80057,
+  "arquivos_total": 1075,
+  "arquivos_codigo": 453,
+  "linhas_codigo": 80108,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 264,
+  "testes": 265,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -835,8 +835,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 9,
-   "linhas": 749
+   "arquivos": 10,
+   "linhas": 800
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,

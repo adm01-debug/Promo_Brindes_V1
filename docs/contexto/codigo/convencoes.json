@@ -21,7 +21,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (101)",
-   "tests/ (89)",
+   "tests/ (90)",
    "e2e/ (20)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(a11y): anuncia o carregamento como região de status (E-102) (#474)",
    "fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)",
    "fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)",
    "perf(catalogo): memoiza o cartao da busca e estabiliza as props da lista (E-125) (#475)",
-   "test(contratos): tipos trocados por campo e pageUrl hostil de verdade (E-016, E-020) (#473)",
-   "feat(contratos): schema Zod do payload de orçamento e de contato (E-006, E-007) (#472)"
+   "test(contratos): tipos trocados por campo e pageUrl hostil de verdade (E-016, E-020) (#473)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

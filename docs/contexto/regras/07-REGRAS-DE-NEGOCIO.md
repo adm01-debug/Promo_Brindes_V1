@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1101addc50` · branch `main` · 2026-12-05 07:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03aea4804e` · branch `main` · 2026-12-05 07:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1596,7 +1596,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3217 testes em 249 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3220 testes em 250 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1827,6 +1827,7 @@ _nenhum item encontrado_
 | `tests/ui/estilos-legibilidade.test.ts` | 3 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) |
 | `tests/ui/gift-lovers-signature.test.tsx` | 3 | assinatura Gift Lovers · usa o subconjunto de 1 KB da Inter, não o arquivo latino de 24 KB · o crédito só usa caracteres presentes no subconjunto |
 | `tests/ui/product-card-memo.test.tsx` | 3 | E-125: o cartão é memoizado · exporta um componente memo, não a função crua · pai re-renderizado com as mesmas props mantém o cartão vivo e funcional |
+| `tests/ui/regiao-viva.test.tsx` | 3 | E-102: estados de carregamento anunciados · o painel de filtros anuncia  · os três pontos de carga marcam a região como ocupada e viva |
 | `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |
 | `e2e/account-switch.spec.ts` | 2 | troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03) · troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03) |
 | `e2e/briefing-upload.spec.ts` | 2 | cliente anexa um PNG: reserva, transferência, verificação e arquivo disponível no briefing · verificação recusa o conteúdo: o cliente é avisado e o arquivo não fica para trás |
