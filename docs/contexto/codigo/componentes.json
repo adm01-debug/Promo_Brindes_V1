@@ -274,10 +274,11 @@
   {
    "arquivo": "src/components/ProductCard.tsx",
    "exports": [
-    "ProductCard"
+    "ProductCard",
+    "ProductCardProps"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 107,
    "dominio": "components",
    "hooks_locais": [
     "useQuoteCart"
@@ -468,7 +469,7 @@
     "CatalogPage"
    ],
    "export_default": "CatalogPage",
-   "linhas": 96,
+   "linhas": 113,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogPageState"

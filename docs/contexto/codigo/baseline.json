@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d1b71cc987741e9d4cdd4ec87dfb45aaf8c64416",
+  "commit": "ec88801caf9663256826397d872f0303a4953db7",
   "branch": "main",
-  "data_commit": "2026-12-05T04:54:02Z",
+  "data_commit": "2026-12-05T05:50:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ec88801",
+    "data": "2026-12-05",
+    "assunto": "perf(catalogo): memoiza o cartao da busca e estabiliza as props da lista (E-125) (#475)"
+   },
+   {
+    "sha": "9ff2214",
+    "data": "2026-12-05",
+    "assunto": "test(contratos): tipos trocados por campo e pageUrl hostil de verdade (E-016, E-020) (#473)"
+   },
    {
     "sha": "d1b71cc",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "e1ab269",
     "data": "2026-12-04",
     "assunto": "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)"
-   },
-   {
-    "sha": "a8cb503",
-    "data": "2026-12-04",
-    "assunto": "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)"
-   },
-   {
-    "sha": "ddea96b",
-    "data": "2026-12-04",
-    "assunto": "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)"
    }
   ],
-  "arquivos_mudados_7d": 513,
+  "arquivos_mudados_7d": 514,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 49
+    "mudancas": 51
    },
    {
     "pasta": "public/images/og",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
@@ -192,22 +192,22 @@
     "mudancas": 19
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "package.json",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 49
+    "mudancas": 51
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -290,18 +290,18 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/lib/customerAccount.ts",
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 18
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
+    "arquivo": "src/lib/customerAccount.ts",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 231
+    "commits": 233
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1068,
-  "arquivos_codigo": 446,
-  "linhas_codigo": 79716,
+  "arquivos_total": 1069,
+  "arquivos_codigo": 447,
+  "linhas_codigo": 79829,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 260,
+  "testes": 261,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
@@ -692,7 +692,7 @@
   },
   "src/components": {
    "arquivos": 44,
-   "linhas": 4643
+   "linhas": 4647
   },
   "src/context": {
    "arquivos": 9,
@@ -708,7 +708,7 @@
   },
   "src/pages": {
    "arquivos": 41,
-   "linhas": 7193
+   "linhas": 7210
   },
   "src/test": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 41,
-   "linhas": 7847
+   "linhas": 7887
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -827,8 +827,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 6,
-   "linhas": 585
+   "arquivos": 7,
+   "linhas": 637
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,

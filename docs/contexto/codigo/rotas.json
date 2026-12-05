@@ -747,6 +747,7 @@
    "redireciona": null,
    "hooks": [
     "useAllCategories",
+    "useCallback",
     "useCatalog",
     "useCatalogPageState",
     "useCategories",

@@ -629,7 +629,8 @@
    "src/lib/catalogFilters.ts",
    "src/lib/catalogReturn.ts",
    "src/lib/overlayDismiss.ts",
-   "src/lib/useCatalogPageState.ts"
+   "src/lib/useCatalogPageState.ts",
+   "src/types.ts"
   ],
   "src/pages/CatalogsPage.tsx": [
    "shared/catalogEditorial.ts",
