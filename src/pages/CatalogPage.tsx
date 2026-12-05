@@ -12,8 +12,10 @@ import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
-import { useEffect } from 'react';
+import { useEffect, useMemo, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
+import type { RefCallback } from 'react';
+import type { CatalogProduct } from '../types';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
@@ -30,6 +32,21 @@ export default function CatalogPage() {
     selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
   } = state;
+
+  // E-125: identidade estável para o que o cartão recebe, senão o `memo` nunca acerta.
+  const selectedComparisonIds = useMemo(() => new Set(comparison.map((item) => item.id)), [comparison]);
+  const comparisonLimitReached = comparison.length >= 3;
+  const controlRefsByProduct = useMemo(() => new Map<string, RefCallback<HTMLButtonElement>>(), []);
+  const comparisonProps = useCallback((product: CatalogProduct) => {
+    let controlRef = controlRefsByProduct.get(product.id);
+    if (!controlRef) {
+      controlRef = (element: HTMLButtonElement | null) => {
+        if (element) comparisonControlRefs.current.set(product.id, element); else comparisonControlRefs.current.delete(product.id);
+      };
+      controlRefsByProduct.set(product.id, controlRef);
+    }
+    return { selected: selectedComparisonIds.has(product.id), disabled: comparisonLimitReached, onToggle: toggleComparison, controlId: `compare-${product.id}`, controlRef };
+  }, [comparisonControlRefs, comparisonLimitReached, controlRefsByProduct, selectedComparisonIds, toggleComparison]);
 
   return (
     <>
@@ -83,7 +100,7 @@ export default function CatalogPage() {
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
           {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
           {!catalogLoading && !catalogError && catalog.data.products.length > 0 && <>
-            <div className="product-grid">{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={{ selected: comparison.some((item) => item.id === product.id), disabled: comparison.length >= 3, onToggle: toggleComparison, controlId: `compare-${product.id}`, controlRef: (element) => { if (element) comparisonControlRefs.current.set(product.id, element); else comparisonControlRefs.current.delete(product.id); } }} />)}</div>
+            <div className="product-grid">{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
             {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo"><button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
           </>}
         </section>

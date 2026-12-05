@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check, GitCompareArrows, Layers3, Plus, Sparkles } from 'lucide-react';
-import { type RefCallback } from 'react';
+import { memo, type RefCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { productLinkState } from '../lib/catalogReturn';
@@ -7,7 +7,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { resolveProductBadge } from '../lib/productBadges';
 import type { CatalogProduct } from '../types';
 
-interface ProductCardProps {
+export interface ProductCardProps {
   product: CatalogProduct;
   categoryName?: string;
   priority?: boolean;
@@ -20,7 +20,7 @@ interface ProductCardProps {
   };
 }
 
-export function ProductCard({ product, categoryName, priority = false, comparison }: ProductCardProps) {
+function ProductCardBase({ product, categoryName, priority = false, comparison }: ProductCardProps) {
   const cart = useQuoteCart();
   const location = useLocation();
   // N-001: a ficha recebe a lista de origem (busca, filtros, página) para o retorno.
@@ -100,3 +100,7 @@ export function ProductCard({ product, categoryName, priority = false, compariso
     </article>
   );
 }
+
+// E-125: a busca guarda o texto localmente e nada do cartão muda por isso; sem
+// memo, as 24 fichas da página re-renderizavam a cada tecla digitada.
+export const ProductCard = memo(ProductCardBase);
