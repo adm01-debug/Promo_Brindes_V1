@@ -12,6 +12,7 @@ import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { COMMERCIAL_HOURS, COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { useOverlayHistory } from '../lib/useOverlayHistory';
 
 const navItems = [
   { to: '/catalogo', label: 'Radar de produtos' },
@@ -113,6 +114,9 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.cancelAnimationFrame(resultsFrame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
+
+  // N-029: no celular, o gesto de voltar fecha o menu em vez de sair da página.
+  useOverlayHistory(menuOpen, () => setMenuOpen(false));
 
   useEffect(() => {
     if (!menuOpen) return;
