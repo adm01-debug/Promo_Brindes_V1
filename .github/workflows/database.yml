@@ -49,9 +49,9 @@ jobs:
       - name: Regenerate TypeScript types and fail on drift (Etapa 21)
         run: |
           npm run db:site:types
-          if ! git diff --exit-code -- src/types/site-database.types.ts; then
-            echo "::error::src/types/site-database.types.ts está desatualizado. Rode 'npm run db:site:types' e commite o resultado."
-            git diff -- src/types/site-database.types.ts
+          if ! git diff --exit-code -- shared/site-database.types.ts; then
+            echo "::error::shared/site-database.types.ts está desatualizado. Rode 'npm run db:site:types' e commite o resultado."
+            git diff -- shared/site-database.types.ts
             exit 1
           fi
       - name: Regenerate data dictionary and fail on drift (Etapa 35)

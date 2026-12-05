@@ -1,5 +1,5 @@
 import type { CampaignBrief, QuoteItem } from '../types';
-import type { Json } from '../types/site-database.types';
+import type { Json } from '../../shared/site-database.types';
 import { normalizeCampaignBrief } from './campaignBrief';
 import { fetchProductsByIds } from './catalog';
 import { normalizePublicLabel, normalizeQuoteItemsForTransmission } from './quoteItems';

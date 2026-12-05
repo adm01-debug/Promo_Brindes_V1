@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '../types/site-database.types';
+import type { Database } from '../../shared/site-database.types';
 import { resolveSiteSupabaseRuntimeConfig } from './siteSupabaseConfig';
 
 const { url: configuredUrl, publishableKey: configuredKey } = resolveSiteSupabaseRuntimeConfig();
