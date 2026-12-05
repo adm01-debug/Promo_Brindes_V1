@@ -1,8 +1,9 @@
+import { STORAGE_KEYS } from '../lib/storageKeys';
 import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems } from '../lib/quoteItems';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
 import type { CampaignBrief, QuoteItem } from '../types';
 
-const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
+const STORAGE_KEY = STORAGE_KEYS.quoteSelection.name;
 
 export interface CartState {
   items: QuoteItem[];

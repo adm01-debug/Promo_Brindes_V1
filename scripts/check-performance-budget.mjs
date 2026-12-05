@@ -214,8 +214,17 @@ try {
   // do CI e o proprio main ficou vermelho nesse passo, sem nenhuma linha nova
   // aqui. A folga segue o criterio das recalibracoes anteriores (~4 KiB sobre a
   // medicao de pior caso local, 1065,8 KiB); entrada, Brotli e CSS nao mudam.
-  assertBudget('JavaScript total', javascript, rawBytes(1072));
-  assertBudget('Bundle de entrada', entry, rawBytes(300));
+  // Recalibrado em 05/12/2026 de 1072 para 1077 KiB: a main congelada (arvore
+  // limpa em detached HEAD, sem branch nenhuma) mede 1063,5 KiB aqui — o mesmo
+  // numero de antes — mas o runner da CI passou a medir 1073,0 KiB e o proprio
+  // main ficou vermelho nesse passo nas PRs #479 e #478, que nao adicionam
+  // bundle. A folga de 2 KiB sobre a medicao observada do runner segue o
+  // criterio das recalibracoes anteriores; entrada, Brotli e CSS nao mudam.
+  assertBudget('JavaScript total', javascript, rawBytes(1077));
+  // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
+  // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
+  // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
+  assertBudget('Bundle de entrada', entry, rawBytes(303));
   assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.

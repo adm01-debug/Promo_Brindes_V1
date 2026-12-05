@@ -1144,11 +1144,12 @@ Ação: uma constante compartilhada, com o tipo derivado dela. Trocar a versão 
 Verificação: teste espera a mesma versão nos seis pontos; `npm run test:error-catalog` continua passando.
 Diff: ~25 linhas · 7 arquivos. Depende de: —.
 
-### E-171 · [P3] · duplicação — Chaves de armazenamento local espalhadas em onze arquivos
+### E-171 · ✅ · [P3] · duplicação — Chaves de armazenamento local espalhadas em onze arquivos
 Onde: `src/pages/QuotePage.tsx:100-340` (nove ocorrências da mesma chave) e mais dez arquivos.
 Ação: um módulo com todas as chaves como constantes e uma lista das que contêm dado pessoal, usada pela rotina de apagamento. Hoje a rotina de apagamento pode não cobrir uma chave nova.
 Verificação: teste exige que a rotina apague todas as chaves da lista; `npm run test` passa.
 Diff: ~60 linhas · 12 arquivos. Depende de: —.
+Feita em: `src/lib/storageKeys.ts`, `src/lib/personalDataReset.ts`, `tests/ui/chaves-armazenamento.test.ts` (4 testes; provado por mutação — removendo a limpeza nova, 1 falha).
 
 ### E-172 · [P2] · resiliência — Erro de uma página derruba o cabeçalho e a navegação
 Onde: `src/App.tsx:107-109`.

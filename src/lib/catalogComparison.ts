@@ -1,6 +1,7 @@
+import { STORAGE_KEYS } from './storageKeys';
 import type { CatalogProduct } from '../types';
 
-const STORAGE_KEY = 'promo-brindes:catalog-comparison:v1';
+const STORAGE_KEY = STORAGE_KEYS.catalogComparison.name;
 export const MAX_COMPARISON_ITEMS = 3;
 
 interface StoredComparison {

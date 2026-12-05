@@ -1,6 +1,7 @@
 import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { STORAGE_KEYS } from '../lib/storageKeys';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -75,7 +76,7 @@ export function ConversationForm() {
   function updateField<Key extends keyof ContactLead>(key: Key, value: ContactLead[Key]) {
     setLead((current) => ({ ...current, [key]: value }));
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:contact-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.contactAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
   }
 
@@ -95,7 +96,7 @@ export function ConversationForm() {
     setSubmitError('');
     setSuccess('');
     try {
-      const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt('promo-brindes:contact-attempt');
+      const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt(STORAGE_KEYS.contactAttempt.name);
       requestAttemptRef.current = attempt;
       const result = await submitContactRequest(buildContactPayload(lead, undefined, attempt.submittedAt, attempt.id));
       if (result.mode === 'email') {
@@ -108,7 +109,7 @@ export function ConversationForm() {
       } else {
         trackFunnelEvent('contact_submitted', { channel: 'form', has_message: lead.message.trim().length > 0 });
         requestAttemptRef.current = null;
-        clearSubmissionAttempt('promo-brindes:contact-attempt');
+        clearSubmissionAttempt(STORAGE_KEYS.contactAttempt.name);
         setSuccess(result.requestId ? `Mensagem recebida. Protocolo ${result.requestId}.` : 'Mensagem recebida. Nosso time de especialistas vai falar com você.');
         setLead(initialLead);
       }

@@ -1,3 +1,4 @@
+import { STORAGE_KEYS, STORAGE_KEY_PREFIXES } from './storageKeys';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { listMyOccasionFavorites, setMyOccasionFavorite } from './customerOccasionFavorites';
 
@@ -6,10 +7,10 @@ type FavoriteIntent = { saved: boolean; version: number; writeStatus: 'pending' 
 type FavoriteScope = { owner: FavoriteOwner; sessionEpoch: number };
 type FavoriteIntentSnapshot = Map<string, FavoriteIntent>;
 
-const FAVORITES_KEY = 'promo-brindes:occasion-favorites:v1';
-const FAVORITES_PROMOTION_KEY = 'promo-brindes:occasion-favorites:account-promoted:';
-const FAVORITES_OWNER_KEY = 'promo-brindes:occasion-favorites:local-owner';
-const FAVORITES_ACCOUNT_CACHE_PREFIX = 'promo-brindes:occasion-favorites:account:';
+const FAVORITES_KEY = STORAGE_KEYS.occasionFavorites.name;
+const FAVORITES_PROMOTION_KEY = STORAGE_KEY_PREFIXES.occasionFavoritesPromotion;
+const FAVORITES_OWNER_KEY = STORAGE_KEYS.occasionFavoritesOwner.name;
+const FAVORITES_ACCOUNT_CACHE_PREFIX = STORAGE_KEY_PREFIXES.occasionFavoritesCache;
 const EMPTY_FAVORITES = new Set<string>();
 const FAVORITE_LIMIT_MESSAGE = 'Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.';
 

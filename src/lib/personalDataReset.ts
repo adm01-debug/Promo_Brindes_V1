@@ -1,8 +1,11 @@
 import { clearQuoteDraft } from './quoteDraft';
 import { clearSubmissionAttempt } from './http';
 import { clearQuoteRepeat } from './quoteRepeat';
+import { clearContactDraft } from './contactDraft';
+import { STORAGE_KEYS } from './storageKeys';
 
-const QUOTE_ATTEMPT_STORAGE_KEY = 'promo-brindes:quote-attempt';
+const QUOTE_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.quoteAttempt.name;
+const CONTACT_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.contactAttempt.name;
 
 /**
  * Contrato único de limpeza de dados pessoais ao trocar de titular (login,
@@ -22,4 +25,8 @@ export function clearPersonalQuoteStorage(): void {
   clearQuoteDraft();
   clearSubmissionAttempt(QUOTE_ATTEMPT_STORAGE_KEY);
   clearQuoteRepeat();
+  // E-171: chaves que existiam no navegador e esta rotina não alcançava.
+  clearContactDraft();
+  clearSubmissionAttempt(CONTACT_ATTEMPT_STORAGE_KEY);
+  // E-171: chaves que existiam no navegador e esta rotina não alcançava.
 }
