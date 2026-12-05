@@ -12,6 +12,7 @@ import { getIdeaLanding } from '../lib/ideaLandings';
 import { useCatalog } from '../lib/hooks';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import { breadcrumbJsonLd, ideaLandingBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
+import './idea.css';
 
 export default function IdeaLandingPage() {
   const { topic } = useParams();
