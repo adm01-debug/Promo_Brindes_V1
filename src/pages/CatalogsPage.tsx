@@ -22,6 +22,7 @@ import { BackLink } from '../components/BackLink';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import { navLabelFor } from '../lib/navigation';
+import './catalogs.css';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';

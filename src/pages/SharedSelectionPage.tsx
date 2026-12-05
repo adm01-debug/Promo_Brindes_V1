@@ -13,6 +13,7 @@ import { lockBodyScroll } from '../lib/scrollLock';
 import { replaceBrokenProductImage } from '../lib/images';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import './sharedselection.css';
 
 function totalUnits(items: QuoteItem[]): number {
   return items.reduce((total, item) => total + item.quantity, 0);

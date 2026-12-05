@@ -4,6 +4,7 @@ import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { navLabelFor } from '../lib/navigation';
+import './about.css';
 
 export default function AboutPage() {
   return (

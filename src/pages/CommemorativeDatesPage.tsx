@@ -31,6 +31,7 @@ import { publicSiteOrigin } from '../lib/siteOrigin';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { navLabelFor } from '../lib/navigation';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import './commemorative.css';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
