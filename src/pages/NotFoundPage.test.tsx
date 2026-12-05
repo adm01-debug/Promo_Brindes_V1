@@ -12,9 +12,28 @@ describe('página 404 (E-160)', () => {
   it('oferece busca e três saídas: catálogo, início e contato', () => {
     render(<MemoryRouter initialEntries={['/nao-existe']}><Routes><Route path="*" element={<NotFoundPage />} /></Routes></MemoryRouter>);
     expect(screen.getByRole('searchbox', { name: 'Buscar no catálogo' })).toBeInTheDocument();
-    const nav = screen.getByRole('navigation', { name: 'Caminhos a partir daqui' });
+    const nav = screen.getByRole('navigation', { name: 'Atalhos' });
     const hrefs = Array.from(nav.querySelectorAll('a')).map((link) => link.getAttribute('href'));
-    expect(hrefs).toEqual(['/catalogo', '/', '/contato']);
+    expect(hrefs).toEqual(['/', '/contato']);
+    // N-009: a saída fixa vive no componente de retorno, fora da lista de atalhos.
+    const returns = screen.getByRole('navigation', { name: 'Caminhos a partir daqui' });
+    expect(Array.from(returns.querySelectorAll('a')).map((link) => link.getAttribute('href'))).toEqual(['/catalogo']);
+  });
+
+  // N-009: "voltar uma posição" só quando existe entrada anterior no site.
+  // Quem chega por link externo (primeira entrada) não pode ser mandado para fora.
+  it('não oferece voltar quando a entrada é a primeira do site', () => {
+    render(<MemoryRouter initialEntries={['/nao-existe']}><Routes><Route path="*" element={<NotFoundPage />} /></Routes></MemoryRouter>);
+    expect(screen.queryByRole('button', { name: /Voltar/ })).not.toBeInTheDocument();
+  });
+
+  it('oferece voltar quando houve uma tela anterior no site', () => {
+    render(
+      <MemoryRouter initialEntries={['/catalogo', '/nao-existe']} initialIndex={1}>
+        <Routes><Route path="*" element={<NotFoundPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: /Voltar/ })).toBeInTheDocument();
   });
 
   it('leva a busca para o catálogo com o termo digitado', () => {

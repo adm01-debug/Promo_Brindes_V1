@@ -1,5 +1,6 @@
 import { ArrowLeft, Compass } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { trackFunnelEvent } from '../lib/analytics';
 
 interface ReturnActionsProps {
   /** Saída fixa, sempre presente (ex.: catálogo). */
@@ -21,11 +22,18 @@ export function ReturnActions({ fallbackTo, fallbackLabel }: ReturnActionsProps)
   return (
     <nav className="return-actions" aria-label="Caminhos a partir daqui">
       {canGoBack && (
-        <button className="button button--outline" type="button" onClick={() => navigate(-1)}>
+        <button
+          className="button button--outline"
+          type="button"
+          onClick={() => {
+            trackFunnelEvent('navigation_return_used', { origin: location.pathname, destination: 'history' });
+            navigate(-1);
+          }}
+        >
           <ArrowLeft size={17} aria-hidden="true" /> Voltar
         </button>
       )}
-      <Link className="button button--dark" to={fallbackTo}>
+      <Link className="button button--dark" to={fallbackTo} onClick={() => trackFunnelEvent('navigation_return_used', { origin: location.pathname, destination: fallbackTo })}>
         <Compass size={17} aria-hidden="true" /> {fallbackLabel}
       </Link>
     </nav>

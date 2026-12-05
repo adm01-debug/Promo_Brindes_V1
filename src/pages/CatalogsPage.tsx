@@ -18,6 +18,7 @@ import { catalogSocialImage } from '../../shared/socialImages';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveCatalogEditorialId } from '../../shared/catalogEditorial';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { BackLink } from '../components/BackLink';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 
@@ -195,6 +196,8 @@ export default function CatalogsPage() {
       />
 
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogos" }]} /></div>
+      {/* N-022: coleção aberta ganha caminho de volta no conteúdo, não só na trilha. */}
+      {sharedCollectionId && <div className="container"><BackLink to="/catalogos" label="Voltar aos catálogos" /></div>}
       <div className="catalogs-hero" role="group" aria-label="Resumo dos catálogos">
         <div className="container catalogs-hero__grid">
           <div className="catalogs-hero__copy">

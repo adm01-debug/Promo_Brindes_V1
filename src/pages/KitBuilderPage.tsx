@@ -10,6 +10,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
@@ -173,7 +174,7 @@ export default function KitBuilderPage() {
     <>
       <Seo title={publicPageMeta.montarKit.title} description={publicPageMeta.montarKit.description} path="/montar-kit" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Montar kit" }]} /></div>
-      <header className="kit-builder-hero"><div className="container"><span className="section-kicker">Mix & match · do seu jeito</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
+      <header className="kit-builder-hero"><div className="container">{/* N-023 */}<BackLink to="/catalogo" label="Voltar ao catálogo" /><span className="section-kicker">Mix & match · do seu jeito</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
       <div className="container kit-builder">
         <section className="kit-builder__config" aria-labelledby="kit-config-title">
           <div className="section-heading"><span className="section-kicker">01 · Estrutura</span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>

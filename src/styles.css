@@ -1619,8 +1619,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .empty-quote > p,
 .not-found > p { max-width: 590px; margin-bottom: 28px; color: var(--muted); line-height: 1.7; }
 .not-found__search { width: min(100%, 460px); padding-right: 6px; }
-.not-found__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
-.not-found__actions > a:not(.button) { min-height: 44px; display: inline-flex; align-items: center; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.not-found__actions,
+.not-found__shortcuts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
+.not-found__actions > a:not(.button),
+.not-found__shortcuts > a:not(.button) { min-height: 44px; display: inline-flex; align-items: center; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
 
 
 .success-page__icon { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 20px; color: #07391c; background: #a8f3c5; border: 1.5px solid #78c997; border-radius: 50%; }

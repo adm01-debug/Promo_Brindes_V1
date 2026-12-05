@@ -26,8 +26,8 @@ export default function NotFoundPage() {
         <input id="not-found-search" type="search" enterKeyHint="search" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
         <button type="submit">Buscar</button>
       </form>
-      <nav className="not-found__actions" aria-label="Caminhos a partir daqui">
-        <ReturnActions fallbackTo="/catalogo" fallbackLabel="Ir para o catálogo" />
+      <ReturnActions fallbackTo="/catalogo" fallbackLabel="Ir para o catálogo" />
+      <nav className="not-found__shortcuts" aria-label="Atalhos">
         <Link to="/">Página inicial</Link>
         <Link to="/contato">Falar com a Promo</Link>
       </nav>
