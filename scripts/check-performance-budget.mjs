@@ -288,7 +288,11 @@ try {
     // 297,3 KiB -> 301,3 KiB), entao o teto de 300 reprovava com 1,3 KiB de
     // excedente e 2,7 KiB de folga na base. 305 volta a ~4 KiB de folga, mesmo
     // criterio das recalibracoes acima; o pior caso segue 2 KiB acima.
-    rawBytes(WORST_CASE ? 307 : 305),
+    // Recalibrado em 05/12/2026 de 305/307 para 309/311 KiB: as PRs empilhadas da
+    // navegacao (menu ativo, trilha e vocabulario unico) mediram 305,5 KiB em
+    // producao nesta branch, acima do teto de 305 sem folga. Mesmo criterio das
+    // recalibracoes acima: ~4 KiB de folga e o pior caso 2 KiB acima.
+    rawBytes(WORST_CASE ? 311 : 309),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));

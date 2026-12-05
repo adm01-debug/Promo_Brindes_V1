@@ -283,17 +283,18 @@ export function Layout({ children }: { children: ReactNode }) {
         </button>
       )}
       <QuoteDrawer />
-      {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar. */}
+      {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar.
+          N-037: `data-drawer` avisa o estilo que o painel de seleção está aberto, para o aviso subir acima do rodapé. */}
       <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
       {cart.canUndoClear && (
-        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Seleção limpa.</span>
           <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastClear}><X size={16} /></button>
         </div>
       )}
       {cart.canUndoRemoval && !cart.canUndoClear && (
-        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Produto removido.</span>
           <button type="button" onClick={cart.restoreLastRemoval}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastRemoval}><X size={16} /></button>

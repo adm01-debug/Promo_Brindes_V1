@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 13:39 UTC · HEAD em `514f32d4` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 17:31 UTC · HEAD em `2ba400b2` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 178 | 12 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **216** | **174** |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 181 | 9 |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 51 | 149 |
+| **Total** | **390** | **232** | **158** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -43,16 +43,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 
 | Etapa | Assunto | Marcador no código (arquivo:linha) |
 |---|---|---|
+| `E-001` | Adicionar Zod como dependência direta e fixar a política de uso | `api/_lib/schemas/lead.ts:1` |
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:81` |
 | `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:41` |
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:390` |
-| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:7`<br>`api/_lib/schemas/lead.ts:113` |
-| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:7`<br>`api/_lib/schemas/lead.ts:134` |
+| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:114` |
+| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:135` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:4`<br>`api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
-| `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40`<br>`tests/api/notification-events-resend.test.ts:91` |
+| `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:77` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:278`<br>`tests/api/contracts/validation-matrix.contract.test.ts:394` |
@@ -86,6 +87,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:80`<br>`api/notification-events-resend.ts:105` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/contractVersion.ts:13`<br>`api/_lib/leadHandler.ts:100` |
+| `E-045` | Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]** | `vite.config.ts:62`<br>`vitest.node.config.ts:4` |
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:106` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
 | `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:84`<br>`tests/api/notification-events-resend.test.ts:220` |
@@ -105,10 +107,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:81` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:136`<br>`tests/api/sitemap.test.ts:86` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:116` |
-| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:96`<br>`src/pages/KitBuilderPage.tsx:65`<br>`src/pages/QuotePage.tsx:369` |
-| `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:238` |
+| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:96`<br>`src/pages/KitBuilderPage.tsx:66`<br>`src/pages/QuotePage.tsx:370` |
+| `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:239` |
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:60`<br>`src/lib/customerAccount.ts:114`<br>`src/lib/customerAccount.ts:129` |
-| `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:217` |
+| `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:218` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
 | `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:196`<br>`src/lib/sharedSelection.ts:237` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
@@ -119,15 +121,16 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:34`<br>`src/pages/CustomerAccountPage.tsx:45` |
 | `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:55` |
 | `E-078` | Nova tentativa de categorias não volta ao carregamento | `src/lib/hooks.categories.test.tsx:9`<br>`src/lib/hooks.ts:86`<br>`src/lib/hooks.ts:102` |
-| `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:407` |
-| `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:10`<br>`src/pages/CustomerAccountPage.tsx:15`<br>`src/pages/CustomerQuotePage.tsx:22` |
+| `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:408` |
+| `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:10`<br>`src/pages/CustomerAccountPage.tsx:15`<br>`src/pages/CustomerQuotePage.tsx:23` |
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
+| `E-082` | Seleção compartilhada e orçamento histórico sem imagem de reserva | `src/lib/images.ts:7` |
 | `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:261` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.test.tsx:156`<br>`src/pages/BackofficePage.tsx:679` |
-| `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:320`<br>`src/pages/QuotePage.tsx:38`<br>`src/pages/QuotePage.tsx:286` |
-| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:54`<br>`src/pages/QuotePage.tsx:129` |
-| `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:195` |
-| `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:36` |
+| `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:320`<br>`src/pages/QuotePage.tsx:39`<br>`src/pages/QuotePage.tsx:287` |
+| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:54`<br>`src/pages/QuotePage.tsx:130` |
+| `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:196` |
+| `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:37` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2037`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
 | `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2099` |
 | `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:246` |
@@ -154,7 +157,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-114` | Tabela de categorias buscada três vezes na home | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`src/lib/catalog.requests.test.ts:71` |
 | `E-115` | Contagem exata pedida em toda consulta, inclusive nas de um item | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:70`<br>`e2e/performance-network.spec.ts:76` |
 | `E-116` | Ficha de produto não pré-carrega a imagem que o servidor já conhece | `api/_lib/pageShell.ts:14`<br>`api/_lib/pageShell.ts:100`<br>`tests/api/page-shell-preload.test.ts:7` |
-| `E-117` | Relacionados buscam 24 produtos para mostrar quatro | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:76`<br>`src/pages/ProductPage.tsx:35` |
+| `E-117` | Relacionados buscam 24 produtos para mostrar quatro | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:76`<br>`src/pages/ProductPage.tsx:36` |
 | `E-118` | Painel de seleção entra no pacote inicial sem ser usado | `scripts/check-performance-budget.mjs:203` |
 | `E-119` | Sem conexão antecipada ao host do catálogo | `tests/api/page-shell-preload.test.ts:7`<br>`tests/api/page-shell-preload.test.ts:42` |
 | `E-120` | Mesma imagem original servida para quatro tamanhos diferentes | `docs/contexto/regras/manual/recusas-infra-20261201.md:35` |
@@ -167,9 +170,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:38`<br>`api/site-page.ts:101`<br>`shared/pageMeta.ts:8` |
 | `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:101` |
 | `E-130` | Descrição das páginas de data difere entre servidor e cliente | `tests/ui/seo-route-parity.test.tsx:89` |
-| `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:7`<br>`src/lib/productSeo.ts:6`<br>`src/pages/ProductPage.tsx:117` |
+| `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:7`<br>`src/lib/productSeo.ts:6`<br>`src/pages/ProductPage.tsx:118` |
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:7`<br>`shared/structuredData.ts:15`<br>`src/lib/productSeo.ts:6` |
-| `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:34`<br>`shared/structuredData.ts:39`<br>`src/pages/CatalogsPage.tsx:112` |
+| `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:34`<br>`shared/structuredData.ts:39`<br>`src/pages/CatalogsPage.tsx:113` |
 | `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:25`<br>`api/sitemap.ts:37`<br>`api/sitemap.ts:42` |
 | `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:57`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
@@ -201,7 +204,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-163` | Quatro implementações diferentes de chamada ao banco isolado | `api/_lib/siteDatabase.ts:300`<br>`tests/api/architecture-boundaries.test.ts:50` |
 | `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:188`<br>`api/_lib/sharedSelections.ts:11`<br>`api/_lib/siteDatabase.ts:300` |
 | `E-165` | Padrão de identificador redefinido em cinco arquivos com duas formas | `api/_lib/identifiers.ts:2`<br>`tests/api/architecture-boundaries.test.ts:108` |
-| `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:45`<br>`shared/contactRules.ts:1`<br>`tests/api/contact-parity.test.ts:27` |
+| `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:46`<br>`shared/contactRules.ts:1`<br>`tests/api/contact-parity.test.ts:27` |
 | `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:11`<br>`shared/siteOrigin.ts:2`<br>`src/components/Seo.tsx:43` |
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:9`<br>`api/sitemap.ts:140` |
@@ -218,21 +221,34 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:758`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
 | `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:16`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:50` |
-| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:443`<br>`api/_lib/schemas/lead.ts:34` |
+| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:443`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:179`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
-| `N-001` | — | `e2e/smoke.spec.ts:1297`<br>`src/components/ProductCard.tsx:26`<br>`src/lib/catalogReturn.test.ts:4` |
-| `N-002` | — | `e2e/smoke.spec.ts:1297`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3` |
+| `N-001` | — | `e2e/smoke.spec.ts:1297`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
+| `N-002` | — | `e2e/smoke.spec.ts:1297`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
+| `N-003` | — | `src/components/BackLink.tsx:15` |
 | `N-004` | — | `e2e/smoke.spec.ts:1335`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:278` |
 | `N-005` | — | `e2e/smoke.spec.ts:1335` |
 | `N-006` | — | `src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3`<br>`src/pages/CatalogPage.tsx:25` |
+| `N-009` | — | `src/components/ReturnActions.tsx:12`<br>`src/pages/NotFoundPage.test.tsx:18`<br>`src/pages/NotFoundPage.test.tsx:23` |
+| `N-010` | — | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:15` |
+| `N-013` | — | `src/pages/SharedSelectionPage.tsx:196` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
 | `N-020` | — | `e2e/smoke.spec.ts:1297` |
-| `N-024` | — | `src/lib/catalogReturn.test.ts:34`<br>`src/lib/catalogReturn.ts:58` |
-| `N-027` | — | `src/lib/analytics.ts:8` |
+| `N-021` | — | `src/pages/IdeaLandingPage.tsx:41` |
+| `N-022` | — | `src/pages/CatalogsPage.tsx:199` |
+| `N-023` | — | `src/pages/KitBuilderPage.tsx:177` |
+| `N-024` | — | `src/components/BackLink.tsx:18`<br>`src/lib/catalogReturn.test.ts:34`<br>`src/lib/catalogReturn.ts:58` |
+| `N-025` | — | `src/components/BackLink.tsx:18` |
+| `N-026` | — | `src/components/BackLink.tsx:17` |
+| `N-027` | — | `src/components/BackLink.tsx:20`<br>`src/components/BackLink.tsx:28`<br>`src/lib/analytics.ts:8` |
+| `N-028` | — | `docs/agentes/regras-dominio.md:69` |
+| `N-029` | — | `src/lib/useOverlayHistory.ts:4`<br>`tests/ui/retorno-historico-overlay.test.tsx:18`<br>`tests/ui/retorno-historico-overlay.test.tsx:23` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:111`<br>`src/components/QuoteDrawer.tsx:32` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:74` |
+| `N-037` | — | `src/components/Layout.tsx:287` |
+| `N-038` | — | `src/styles/README.md:6` |
 | `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:33`<br>`src/context/QuoteCartNotices.test.tsx:17` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
 | `N-041` | — | `src/components/QuoteDrawer.tsx:23` |
@@ -246,8 +262,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-096` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.ts:14` |
 | `N-121` | — | `e2e/smoke.spec.ts:774`<br>`src/components/SearchAutocomplete.test.tsx:70` |
 | `N-122` | — | `e2e/smoke.spec.ts:774`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:99` |
-| `N-146` | — | `src/pages/KitBuilderPage.test.tsx:39`<br>`src/pages/KitBuilderPage.tsx:17`<br>`src/pages/KitBuilderPage.tsx:28` |
-| `N-147` | — | `src/pages/QuotePage.tsx:117`<br>`src/pages/QuotePage.tsx:329` |
+| `N-146` | — | `src/pages/KitBuilderPage.test.tsx:39`<br>`src/pages/KitBuilderPage.tsx:18`<br>`src/pages/KitBuilderPage.tsx:29` |
+| `N-147` | — | `src/pages/QuotePage.tsx:118`<br>`src/pages/QuotePage.tsx:330` |
 | `N-148` | — | `src/pages/SetPasswordPage.test.tsx:20`<br>`src/pages/SetPasswordPage.tsx:10` |
 | `N-149` | — | `src/pages/SetPasswordPage.tsx:83` |
 | `N-160` | — | `src/lib/quoteDraft.test.ts:15`<br>`src/lib/quoteDraft.test.ts:30`<br>`src/lib/quoteDraft.test.ts:35` |
@@ -255,7 +271,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-191` | — | `src/lib/analytics.ts:89` |
 | `N-192` | — | `src/lib/analytics.ts:12` |
 | `N-193` | — | `src/lib/analytics.ts:17` |
-| `N-194` | — | `src/lib/analytics.ts:19`<br>`src/lib/analytics.ts:224` |
+| `N-194` | — | `src/lib/analytics.ts:19`<br>`src/lib/analytics.ts:228` |
 | `N-195` | — | `src/lib/analytics.ts:8` |
 | `N-196` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.test.ts:128` |
 | `N-197` | — | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:119` |

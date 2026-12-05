@@ -293,6 +293,7 @@ async function fetchRestResponse(url: string, signal?: AbortSignal): Promise<Res
   // paginada (a única que envia offset) usa o total. Ficha, busca por IDs,
   // categorias e prévias de foto saem sem o cabeçalho.
   const withTotal = new URL(url).searchParams.has('offset');
+  // E-115 — só a listagem paginada pede o `Prefer: count=exact`; o resto sai sem.
   const headers: Record<string, string> = {
     apikey: API_KEY,
     Authorization: `Bearer ${API_KEY}`,

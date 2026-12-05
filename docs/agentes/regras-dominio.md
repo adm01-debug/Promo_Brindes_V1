@@ -63,3 +63,21 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
 
 O site lê o catálogo canônico somente por view pública; nada de escrita, nada de cópia de tabela do
 sistema interno. Detalhe e runbook: `docs/agentes/banco.md`.
+
+## Retorno e navegação de saída
+
+Três regras fechadas (N-028). Tela nova que não as seguir está errada, não é preferência de estilo.
+
+1. **O destino é explícito.** Todo retorno carrega o endereço para onde leva — nunca "uma posição
+   atrás" sozinho. Qualquer página pode ser o primeiro acesso do visitante, vindo de busca, de link
+   compartilhado ou de anúncio. `src/components/BackLink.tsx` é o único ponto de retorno.
+2. **A origem é preservada quando enriquece a volta.** Se o visitante veio de uma lista com busca,
+   filtro ou página, o retorno leva ao mesmo estado, não à raiz do catálogo. `src/lib/catalogReturn.ts`
+   faz isso; o componente de detalhe recebe o destino via estado da navegação.
+3. **"Voltar uma posição" só existe nas telas de erro.** `src/components/ReturnActions.tsx` mostra o
+   botão do histórico apenas quando há entrada anterior dentro do site (`location.key !== 'default'`),
+   e o esconde quando o visitante entrou direto — sair do site não é saída válida.
+
+A seta à esquerda significa **voltar**; seta à direita significa **avançar ou abrir**. A seta vem antes
+do texto no retorno e depois do texto no avanço. O alvo de toque é de 44 px (regra `.back-link`).
+Uso do retorno é medido pelo evento `navigation_return_used` em `src/lib/analytics.ts`.

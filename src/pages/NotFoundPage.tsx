@@ -1,6 +1,7 @@
-import { ArrowLeft, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ReturnActions } from '../components/ReturnActions';
 import { Seo } from '../components/Seo';
 
 export default function NotFoundPage() {
@@ -25,8 +26,8 @@ export default function NotFoundPage() {
         <input id="not-found-search" type="search" enterKeyHint="search" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
         <button type="submit">Buscar</button>
       </form>
-      <nav className="not-found__actions" aria-label="Caminhos a partir daqui">
-        <Link className="button button--green" to="/catalogo"><ArrowLeft size={17} /> Ir para o catálogo</Link>
+      <ReturnActions fallbackTo="/catalogo" fallbackLabel="Ir para o catálogo" />
+      <nav className="not-found__shortcuts" aria-label="Atalhos">
         <Link to="/">Página inicial</Link>
         <Link to="/contato">Falar com a Promo</Link>
       </nav>

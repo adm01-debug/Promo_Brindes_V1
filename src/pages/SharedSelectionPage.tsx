@@ -2,6 +2,7 @@ import { ArrowRight, Copy, PackageOpen, ShieldCheck, ShoppingBag } from 'lucide-
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
+import { ReturnActions } from '../components/ReturnActions';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
 import { fetchProductsByIds } from '../lib/catalog';
@@ -189,9 +190,11 @@ export default function SharedSelectionPage() {
   }
 
   if (!visibleLoading && !visiblePayload.length && !visibleError) {
-    return <div className="shared-selection-state container"><Seo title="Seleção não encontrada" path="/selecoes/compartilhada" noIndex /><PackageOpen size={42} /><span>LINK INVÁLIDO</span><h1>Esta seleção não está disponível.</h1><p>Peça um novo link ou comece uma seleção pelo catálogo.</p><Link className="button button--dark" to="/catalogo">Abrir catálogo <ArrowRight size={18} /></Link></div>;
+    return <div className="shared-selection-state container"><Seo title="Seleção não encontrada" path="/selecoes/compartilhada" noIndex /><PackageOpen size={42} /><span>LINK INVÁLIDO</span><h1>Esta seleção não está disponível.</h1><p>Peça um novo link ou comece uma seleção pelo catálogo.</p><ReturnActions fallbackTo="/catalogo" fallbackLabel="Abrir catálogo" /></div>;
   }
 
+  // N-013: a seleção compartilhada é página de entrada; a saída para o catálogo
+  // aparece no cabeçalho, não só no rodapé depois de rolar a lista inteira.
   return (
     <>
       <Seo title="Seleção compartilhada" description="Referências de brindes compartilhadas pela Promo Brindes." path="/selecoes/compartilhada" noIndex />

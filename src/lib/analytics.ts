@@ -94,6 +94,9 @@ export interface FunnelEventMap {
   briefing_abandoned: { last_field: QuoteFormField | 'none'; filled_fields: number };
   kit_composition_started: { component_count: number };
   first_selection_made: { elapsed_band: FirstSelectionBand };
+  // N-027: mede se o retorno unificado é usado e de onde — sem isso, a decisão
+  // de produto do bloco 1 fica no achismo.
+  navigation_return_used: { origin: string; destination: string };
   // PF-92/PC-13: o erro de interface passa pelo mesmo contrato fechado.
   frontend_error: { error_class: string; route: string; error_reason?: string };
 }
@@ -159,6 +162,7 @@ const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof Funne
   briefing_abandoned: ['last_field', 'filled_fields'],
   kit_composition_started: ['component_count'],
   first_selection_made: ['elapsed_band'],
+  navigation_return_used: ['origin', 'destination'],
   frontend_error: ['error_class', 'route', 'error_reason'],
 };
 
