@@ -30,6 +30,7 @@ import { lockBodyScroll } from '../lib/scrollLock';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { navLabelFor } from '../lib/navigation';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -303,6 +304,7 @@ export default function CommemorativeDatesPage() {
         jsonLd={jsonLd}
       />
 
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Datas comemorativas" }]} /></div>
       <div className="dates-hero" role="group" aria-label="Resumo do radar de datas">
         <div className="container dates-hero__grid">
           <div className="dates-hero__copy">
