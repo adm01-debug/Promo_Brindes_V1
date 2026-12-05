@@ -139,7 +139,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2135,
+   "linhas": 2139,
    "testa": [],
    "casos": 94
   },

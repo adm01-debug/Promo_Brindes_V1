@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1f47de872e755dc057025060bda80f06810112c2",
+  "commit": "c2484549cdb2b08b6d1fb7a45cda032912aca5f6",
   "branch": "main",
-  "data_commit": "2026-12-05T12:28:38Z",
+  "data_commit": "2026-12-05T12:56:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c248454",
+    "data": "2026-12-05",
+    "assunto": "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)"
+   },
    {
     "sha": "1f47de8",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "f4454f1",
     "data": "2026-12-04",
     "assunto": "fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)"
-   },
-   {
-    "sha": "2908bc8",
-    "data": "2026-12-04",
-    "assunto": "fix(comparacao): quarto produto explica o limite em vez de desabilitar (E-099) (#436)"
    }
   ],
   "arquivos_mudados_7d": 532,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "public/images/og",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "package.json",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "package.json",
-    "mudancas": 57
+    "mudancas": 55
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 40
+    "mudancas": 42
    },
    {
     "arquivo": "src/styles.css",
@@ -223,19 +223,19 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 31
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 28
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 30
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 28
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 29
    },
    {
     "arquivo": ".github/workflows/quality.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 241
+    "commits": 242
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1080,
   "arquivos_codigo": 456,
-  "linhas_codigo": 80293,
+  "linhas_codigo": 80297,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2135
+   "linhas": 2139
   },
   "e2e/support": {
    "arquivos": 2,

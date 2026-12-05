@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)",
    "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)",
    "test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)",
    "chore: registra auditoria de pendências docs × código × banco (05/12) (#484)",
-   "refactor(storage): chaves de armazenamento centralizadas e limpeza de dados pessoais completa (E-171) (#478)",
-   "refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)"
+   "refactor(storage): chaves de armazenamento centralizadas e limpeza de dados pessoais completa (E-171) (#478)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

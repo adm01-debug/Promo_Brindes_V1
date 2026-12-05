@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f47de872e755dc057025060bda80f06810112c2` (2026-12-05T12:28:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2484549cdb2b08b6d1fb7a45cda032912aca5f6` (2026-12-05T12:56:30Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1080 |
 | arquivos_codigo | 456 |
-| linhas_codigo | 80293 |
+| linhas_codigo | 80297 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -178,16 +178,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- e2e/smoke.spec.ts (62)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (58)
-- package.json (57)
-- docs/DATABASE_DICTIONARY.md (40)
+- e2e/smoke.spec.ts (63)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (59)
+- package.json (55)
+- docs/DATABASE_DICTIONARY.md (42)
 - src/styles.css (36)
 - src/pages/QuotePage.tsx (33)
-- package-lock.json (32)
+- package-lock.json (31)
 - scripts/check-performance-budget.mjs (31)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (28)
-- docs/DATABASE_SCHEMA.md (28)
+- docs/DATABASE_SCHEMA.md (30)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (29)
 - .github/workflows/quality.yml (26)
 - analise-prs/funcionalidades.csv (26)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (25)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `c248454` fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)
 - 2026-12-05 `1f47de8` feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)
 - 2026-12-05 `81b22a6` test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)
 - 2026-12-05 `9283886` chore: registra auditoria de pendências docs × código × banco (05/12) (#484)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `1df2199` chore(contratos): registra a dependencia direta do zod (E-001) (#470)
 - 2026-12-05 `f0f92b7` feat(contratos): schema do corpo do ativo de briefing (E-009) (#469)
 - 2026-12-05 `42aa3da` feat(contratos): schema dos parametros das rotas de HTML (E-013) (#467)
-- 2026-12-04 `dcc5b70` feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
