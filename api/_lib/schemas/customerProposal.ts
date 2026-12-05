@@ -18,10 +18,14 @@ export function proposalIdFromBody(body: unknown): string | undefined {
 }
 
 /**
- * Nome do campo que deveria estar no lugar (ex.: `quoteId` em vez de
- * `proposalId`), para a resposta 422 dizer o que está errado em vez de "inválido".
+ * Campo que o cliente mandou no lugar de `proposalId` (ex.: `quoteId`). Só é
+ * nomeado quando `proposalId` não veio: com o campo certo presente e inválido,
+ * a resposta continua sendo a genérica "Proposta inválida".
  */
 export function missingProposalField(body: unknown): string | undefined {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
-  return Object.keys(body).find((key) => key !== 'proposalId') ?? undefined;
+  const record = body as Record<string, unknown>;
+  if ('proposalId' in record) return undefined;
+  const [first] = Object.keys(record);
+  return first;
 }

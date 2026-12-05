@@ -283,7 +283,7 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
  * (api/_lib/sharedSelections.ts, readSharedSelection e revokeSharedSelection),
  * declarado aqui para que a troca por 422 seja uma decisão explícita.
  */
-type MatrixCase = [endpoint: string, label: string, body: unknown, status: number, error: string | null];
+type MatrixCase = [endpoint: string, label: string, body: unknown, status: number, error: string | null, extra?: Record<string, unknown>];
 
 const creating = (extra: Record<string, unknown> = {}) => ({ action: 'create', items: [{ ...SELECTION_ITEM }], ...extra });
 const reading = (extra: Record<string, unknown> = {}) => ({ action: 'read', token: SELECTION_TOKEN, ...extra });
@@ -323,7 +323,8 @@ const OTHER_ENDPOINT_CASES: MatrixCase[] = [
   ['briefing-assets', 'corpo acima de 4 KiB', { assetId: ASSET_ID, padding: 'x'.repeat(4 * 1024) }, 413, 'payload_too_large'],
   ['briefing-assets', 'campo extra é ignorado', { assetId: ASSET_ID, mimeType: 'application/pdf' }, 200, null],
   ['customer-proposals', 'proposalId ausente', {}, 422, 'invalid_proposal'],
-  ['customer-proposals', 'quoteId no lugar de proposalId', { quoteId: PROPOSAL_ID }, 422, 'invalid_proposal'],
+  // E-010: com outro nome de campo, a recusa diz qual veio (`field`).
+  ['customer-proposals', 'quoteId no lugar de proposalId', { quoteId: PROPOSAL_ID }, 422, 'invalid_proposal', { field: 'quoteId' }],
   ['customer-proposals', 'proposalId número', { proposalId: 42 }, 422, 'invalid_proposal'],
   ['customer-proposals', 'proposalId vazio', { proposalId: '' }, 422, 'invalid_proposal'],
   ['customer-proposals', 'proposalId com caminho', { proposalId: '../segredo' }, 422, 'invalid_proposal'],
@@ -404,7 +405,7 @@ describe('matriz de validação dos demais POST públicos (E-014)', () => {
     expect([...covered].sort()).toEqual(POST_ENDPOINTS.map((item) => item.name).filter((name) => !name.endsWith('-requests')).sort());
   });
 
-  it.each(OTHER_ENDPOINT_CASES)('%s · %s', async (name, _label, body, status, error) => {
+  it.each(OTHER_ENDPOINT_CASES)('%s · %s', async (name, _label, body, status, error, extra) => {
     const fetchMock = happyDatabase();
     vi.stubGlobal('fetch', fetchMock);
     const target = endpoint(name);
@@ -416,7 +417,8 @@ describe('matriz de validação dos demais POST públicos (E-014)', () => {
       SUCCESS_CONTRACT[name]!(databaseCalls(fetchMock), result.body);
       return;
     }
-    expect(result.body).toEqual({ error, message: expect.any(String) });
+    expect(result.body).toEqual({ error, message: expect.any(String), ...extra });
+    if (extra) expect(Object.keys(result.body as object).sort()).toEqual(['error', 'field', 'message']);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
