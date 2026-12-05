@@ -848,7 +848,7 @@ Ação: alinhar a política de exibição à do resto do site para eliminar o re
 Verificação: o orçamento registra a queda; a assinatura continua com a mesma forma na home.
 Diff: ~15 linhas · 2 arquivos. Depende de: —.
 
-### ✅ E-125 · [P3] · interatividade — 24 cartões re-renderizam a cada tecla digitada na busca
+### E-125 · ✅ · [P3] · interatividade — 24 cartões re-renderizam a cada tecla digitada na busca
 Onde: `src/pages/CatalogPage.tsx:35, 78`, `src/components/ProductCard.tsx`.
 Ação: manter o texto digitado dentro do componente de busca, sincronizando com a URL só quando o termo muda, e memoizar o cartão e os manipuladores. Nenhum componente usa memoização hoje.
 Verificação: teste de digitação espera que o cartão não re-renderize (contador de render no teste).

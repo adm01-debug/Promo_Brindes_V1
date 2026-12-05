@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 05:34 UTC · HEAD em `9ff22142` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 05:35 UTC · HEAD em `30364bf6` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -161,7 +161,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-122` | Imagem ampliada sem dimensão declarada no elemento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:52` |
 | `E-123` | Logotipo de 800 por 420 pixels servido em tamanho pequeno | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:41`<br>`e2e/smoke.spec.ts:142` |
 | `E-124` | Fonte carregada em toda página para uma assinatura do rodapé | `e2e/performance-fonts.spec.ts:3`<br>`tests/ui/gift-lovers-signature.test.tsx:7` |
-| `E-125` | — | `src/components/ProductCard.tsx:104`<br>`src/pages/CatalogPage.tsx:36`<br>`tests/ui/product-card-memo.test.tsx:24` |
+| `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:104`<br>`src/pages/CatalogPage.tsx:36`<br>`tests/ui/product-card-memo.test.tsx:24` |
 | `E-126` | Voltar ao catálogo refaz a consulta e mostra esqueleto | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:93`<br>`src/lib/hooks.catalogCache.test.tsx:20` |
 | `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:38`<br>`api/site-page.ts:101`<br>`shared/pageMeta.ts:8` |
 | `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:101` |
