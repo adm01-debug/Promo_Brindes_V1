@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+/**
+ * E-151: glossario fixado — selecao = a lista de produtos; briefing = o
+ * formulario enviado; orcamento = o que o cliente recebe de volta.
+ * As telas da jornada nao podem mais tratar os termos como sinonimos.
+ */
+const glossary: Array<[string, RegExp, string]> = [
+  ['src/components/Layout.tsx', /monte sua seleção e envie o briefing/i, 'Layout deve falar selecao + briefing'],
+  ['src/pages/QuotePage.tsx', /Enviar briefing/, 'QuotePage deve ter titulo "Enviar briefing"'],
+  ['src/pages/QuotePage.tsx', /Preparamos seu orçamento/, 'o retorno ao cliente e o orcamento'],
+  ['src/components/QuoteDrawer.tsx', /transforma tudo em um orçamento real/i, 'Drawer deve fechar a jornada no orcamento'],
+  ['src/pages/HomePage.tsx', /Receba o orçamento/, 'HomePage deve anunciar o orcamento'],
+];
+
+const banned: Array<[string, RegExp, string]> = [
+  ['src/pages/QuotePage.tsx', /Solicitar orçamento/, '"solicitar orcamento" como rotulo de envio'],
+  ['src/pages/QuotePage.tsx', /Seleção para cotação/, '"selecao para cotacao" como nome da lista'],
+  ['src/pages/QuotePage.tsx', /proposta personalizada|proposta real/i, '"proposta" como sinonimo de orcamento'],
+  ['src/components/QuoteDrawer.tsx', /proposta real/i, '"proposta real" no lugar do orcamento'],
+  ['src/components/Layout.tsx', /peça uma proposta/i, '"peca uma proposta" no rodape'],
+];
+
+describe('E-151 · glossario da jornada', () => {
+  it('cada tela usa o termo combinado', () => {
+    for (const [file, pattern, message] of glossary) {
+      expect(readFileSync(file, 'utf8'), message).toMatch(pattern);
+    }
+  });
+
+  it('nenhuma tela da jornada volta a usar sinonimo', () => {
+    for (const [file, pattern, message] of banned) {
+      expect(readFileSync(file, 'utf8'), `${file}: ${message}`).not.toMatch(pattern);
+    }
+  });
+});

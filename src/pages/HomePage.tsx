@@ -201,7 +201,7 @@ export default function HomePage() {
           <p><span>01</span> Explore no seu ritmo</p>
           <p><span>02</span> Salve em um clique</p>
           <p><span>03</span> Chame a curadoria</p>
-          <p><span>04</span> Receba uma proposta real</p>
+          <p><span>04</span> Receba o orçamento</p>
         </div>
       </section>
 
