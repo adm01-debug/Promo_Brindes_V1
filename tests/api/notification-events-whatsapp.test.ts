@@ -212,6 +212,46 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       expect(calls[1]?.p_bounce_reason).toBeUndefined();
     });
 
+    // E-012: o envelope é validado em Zod antes de qualquer leitura. Forma que
+    // não é evento da Meta vira 400 invalid_payload sem tocar o banco.
+    it.each([
+      ['entry que não é lista', { entry: {} }],
+      ['changes que não é lista', { entry: [{ changes: 'x' }] }],
+      ['value que não é objeto', { entry: [{ changes: [{ value: 3 }] }] }],
+      ['statuses que não é lista', { entry: [{ changes: [{ value: { statuses: 'x' } }] }] }],
+      ['status que não é objeto', { entry: [{ changes: [{ value: { statuses: ['x'] } }] }] }],
+      ['entry com item nulo', { entry: [null] }],
+    ])('E-012: envelope com %s responde 400 invalid_payload sem chamar a RPC', async (_label, payload) => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(signedPostRequest(payload));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'invalid_payload' });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-012: o schema aceita envelope vazio e lista mista mantém os status aplicáveis', async () => {
+      configureEnv();
+      const calls: Array<Record<string, unknown>> = [];
+      vi.stubGlobal('fetch', vi.fn(async (_url: string | URL, init?: RequestInit) => {
+        calls.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+        return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+      }));
+
+      const vazio = await handler.fetch(signedPostRequest({ entry: [] }));
+      expect(vazio.status).toBe(200);
+      expect(calls).toHaveLength(0);
+
+      const misto = await handler.fetch(signedPostRequest(statusPayload([
+        { id: 'wamid.a', status: 'delivered' },
+        { id: 'wamid.b', status: 'failed', errors: [{ title: 'Número inexistente', code: 131026 }] },
+      ])));
+      expect(misto.status).toBe(200);
+      expect(calls.map((call) => call.p_provider_message_id)).toEqual(['wamid.a', 'wamid.b']);
+      expect(calls[1]?.p_bounce_reason).toBe('Número inexistente');
+    });
+
     it('solicita reentrega quando qualquer evento assinado não pôde ser persistido', async () => {
       configureEnv();
       const fetchMock = vi.fn(async (_url: string | URL, init?: RequestInit) => {
