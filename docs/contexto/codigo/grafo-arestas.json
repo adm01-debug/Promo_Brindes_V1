@@ -270,6 +270,9 @@
   "src/components/AppErrorBoundary.tsx": [
    "src/lib/clientObservability.ts"
   ],
+  "src/components/BackLink.tsx": [
+   "src/lib/analytics.ts"
+  ],
   "src/components/BriefingAssetUploader.tsx": [
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
@@ -371,6 +374,9 @@
    "src/lib/scrollLock.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts"
+  ],
+  "src/components/ReturnActions.tsx": [
+   "src/lib/analytics.ts"
   ],
   "src/components/RouteAnnouncer.tsx": [
    "src/lib/routeAnnouncement.ts"
@@ -658,6 +664,7 @@
    "shared/catalogMeta.ts",
    "shared/socialImages.ts",
    "shared/structuredData.ts",
+   "src/components/BackLink.tsx",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/lib/analytics.ts",
@@ -715,6 +722,7 @@
    "src/lib/siteSupabase.ts"
   ],
   "src/pages/CustomerQuotePage.tsx": [
+   "src/components/BackLink.tsx",
    "src/components/CustomerRoute.tsx",
    "src/components/Seo.tsx",
    "src/context/customerAuth.ts",
@@ -750,9 +758,11 @@
   ],
   "src/pages/IdeaLandingPage.tsx": [
    "shared/structuredData.ts",
+   "src/components/BackLink.tsx",
    "src/components/CatalogFeedback.tsx",
    "src/components/ContextualFaq.tsx",
    "src/components/ProductCard.tsx",
+   "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
    "src/lib/analytics.ts",
    "src/lib/hooks.ts",
@@ -761,6 +771,7 @@
   ],
   "src/pages/KitBuilderPage.tsx": [
    "shared/pageMeta.ts",
+   "src/components/BackLink.tsx",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/context/quoteCart.ts",
@@ -772,6 +783,7 @@
    "src/types.ts"
   ],
   "src/pages/NotFoundPage.tsx": [
+   "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx"
   ],
   "src/pages/PrivacyPage.tsx": [
@@ -788,6 +800,7 @@
    "src/components/ProductDescription.tsx",
    "src/components/ProductGallery.tsx",
    "src/components/ProductLimits.tsx",
+   "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
@@ -801,6 +814,7 @@
   ],
   "src/pages/QuotePage.tsx": [
    "shared/contactRules.ts",
+   "src/components/BackLink.tsx",
    "src/components/BriefingAssetUploader.tsx",
    "src/components/ClearSelectionConfirm.tsx",
    "src/components/ContextualFaq.tsx",
@@ -835,6 +849,7 @@
    "src/lib/siteSupabase.ts"
   ],
   "src/pages/SharedSelectionPage.tsx": [
+   "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",

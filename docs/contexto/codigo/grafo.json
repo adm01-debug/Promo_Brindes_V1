@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 235,
- "arestas": 567,
+ "nos": 238,
+ "arestas": 578,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 34
+   "importado_por": 36
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -186,7 +186,8 @@
  },
  "orfaos": [
   "src/components/OfflineBanner.tsx",
-  "src/lib/searchRelevance.ts"
+  "src/lib/searchRelevance.ts",
+  "src/lib/useOverlayHistory.ts"
  ],
  "modulos_mais_acoplados": [
   {

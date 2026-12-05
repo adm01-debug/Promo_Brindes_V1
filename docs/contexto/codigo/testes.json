@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 270,
+ "total": 271,
  "por_tipo": {
   "contrato": 11,
   "e2e": 20,
   "pytest": 4,
-  "unit": 190
+  "unit": 191
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 95
+   "arquivos": 96
   },
   {
    "padrao": "e2e/",
@@ -1137,11 +1137,11 @@
   {
    "arquivo": "src/pages/NotFoundPage.test.tsx",
    "tipo": "unit",
-   "linhas": 27,
+   "linhas": 46,
    "testa": [
     "src/pages/NotFoundPage.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
@@ -1987,6 +1987,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/ui/retorno-historico-overlay.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/useOverlayHistory.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/ui/seo-catalog-parity.test.tsx",
    "tipo": "unit",
    "linhas": 85,
@@ -2312,6 +2321,7 @@
   "src/lib/useNearViewport.ts": 1,
   "src/lib/useOccasionFavorites.ts": 1,
   "src/lib/useOnlineStatus.ts": 1,
+  "src/lib/useOverlayHistory.ts": 1,
   "src/lib/whatsappContact.ts": 2,
   "src/pages/AuthConfirmPage.tsx": 1,
   "src/pages/BackofficePage.tsx": 2,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 8,
+ "total": 9,
  "hooks": [
   {
    "arquivo": "src/context/customerAuth.ts",
@@ -208,6 +208,25 @@
    "usado_por_arquivos": [
     "src/components/Layout.tsx"
    ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/useOverlayHistory.ts",
+   "hooks_exportados": [
+    "useOverlayHistory"
+   ],
+   "linhas": 54,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 1
   }
  ]

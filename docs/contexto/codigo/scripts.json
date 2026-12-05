@@ -118,7 +118,7 @@
   {
    "arquivo": "scripts/check-performance-budget.mjs",
    "descricao": "Dois artefatos distintos passam por este script e por isso cada um tem o seu teto, em vez de compartilharem um numero:",
-   "linhas": 307,
+   "linhas": 311,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -200,7 +200,7 @@
   {
    "arquivo": "scripts/gerar-indice-etapas.mjs",
    "descricao": "Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste",
-   "linhas": 157,
+   "linhas": 161,
    "env": [],
    "npm_scripts": [
     "planos:indice"

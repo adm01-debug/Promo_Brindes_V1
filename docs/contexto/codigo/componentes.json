@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 48,
+ "total": 50,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -32,6 +32,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BackLink.tsx",
+   "exports": [
+    "BackLink"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -231,7 +245,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 306,
    "dominio": "components",
    "hooks_locais": [
     "useCategories",
@@ -344,6 +358,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ReturnActions.tsx",
+   "exports": [
+    "ReturnActions"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -485,7 +513,7 @@
     "CatalogsPage"
    ],
    "export_default": "CatalogsPage",
-   "linhas": 304,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog"
@@ -579,7 +607,7 @@
     "CustomerQuotePage"
    ],
    "export_default": "CustomerQuotePage",
-   "linhas": 278,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -614,7 +642,7 @@
     "IdeaLandingPage"
    ],
    "export_default": "IdeaLandingPage",
-   "linhas": 52,
+   "linhas": 56,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog"
@@ -630,7 +658,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 260,
+   "linhas": 261,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -647,7 +675,7 @@
     "NotFoundPage"
    ],
    "export_default": "NotFoundPage",
-   "linhas": 36,
+   "linhas": 37,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -675,7 +703,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 242,
+   "linhas": 243,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -694,7 +722,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 832,
+   "linhas": 833,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -728,7 +756,7 @@
     "SharedSelectionPage"
    ],
    "export_default": "SharedSelectionPage",
-   "linhas": 212,
+   "linhas": 215,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"

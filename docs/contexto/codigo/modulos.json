@@ -143,7 +143,7 @@
    "modulo": "api/_lib",
    "arquivos": 29,
    "testes": 0,
-   "linhas": 3335,
+   "linhas": 3336,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -237,13 +237,13 @@
   },
   {
    "modulo": "components",
-   "arquivos": 26,
+   "arquivos": 28,
    "testes": 18,
-   "linhas": 3067,
+   "linhas": 3146,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 25,
+   "componentes": 27,
    "hooks_locais": [
     "useAllCategories",
     "useCatalog",
@@ -374,9 +374,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 65,
+   "arquivos": 66,
    "testes": 58,
-   "linhas": 7733,
+   "linhas": 7793,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -389,6 +389,7 @@
     "useInitialSuccessScroll",
     "useOccasionFavorites",
     "useOnlineStatus",
+    "useOverlayHistory",
     "useProduct",
     "useQuoteCart"
    ],
@@ -401,7 +402,8 @@
     "useInitialSuccessScroll",
     "useNearViewport",
     "useOccasionFavorites",
-    "useOnlineStatus"
+    "useOnlineStatus",
+    "useOverlayHistory"
    ],
    "edges": [],
    "tabelas": [],
@@ -515,7 +517,7 @@
    "modulo": "pages",
    "arquivos": 20,
    "testes": 21,
-   "linhas": 5199,
+   "linhas": 5214,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

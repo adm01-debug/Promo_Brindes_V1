@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "063431e6b2ea551edbd11e1c67878e4cfd774557",
+  "sha": "db6993e48efc9f68c3dbf74b4edd38fc6d85c199",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 14:14 UTC",
-  "files_total": 910,
-  "code_files": 604,
-  "code_lines": 105928,
+  "generated_at": "2026-12-05 18:02 UTC",
+  "files_total": 915,
+  "code_files": 608,
+  "code_lines": 106164,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1f06a0a89a08c4af",
+ "facts_hash": "d92b89477c237597",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,9 +329,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 265,
+   ".ts": 266,
    ".sql": 143,
-   ".tsx": 110,
+   ".tsx": 113,
    ".mjs": 77,
    ".py": 8,
    ".js": 1
@@ -9025,7 +9025,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -9043,7 +9043,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 31
    },
    {
     "path": "",
@@ -9052,7 +9052,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -9061,7 +9061,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -9070,7 +9070,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 10
    },
    {
     "path": "",
@@ -9088,7 +9088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -9102,7 +9102,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -9120,7 +9120,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "*",
@@ -9129,7 +9129,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 6
+    "deps_count": 10
    },
    {
     "path": "/",
@@ -9214,7 +9214,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "/contato",
@@ -9271,7 +9271,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 30
    },
    {
     "path": "/minha-conta",
@@ -9311,7 +9311,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/montar-kit",
@@ -9320,7 +9320,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "/orcamento",
@@ -9334,7 +9334,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/privacidade",
@@ -9352,7 +9352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "/selecoes/compartilhada",
@@ -9361,7 +9361,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "/sobre",
@@ -9644,7 +9644,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 48,
+  "components_count": 50,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -9689,6 +9689,10 @@
    {
     "name": "useOnlineStatus",
     "file": "src/lib/useOnlineStatus.ts"
+   },
+   {
+    "name": "useOverlayHistory",
+    "file": "src/lib/useOverlayHistory.ts"
    }
   ],
   "middleware_matchers": [],
@@ -9857,7 +9861,7 @@
   {
    "module": "api",
    "files": 45,
-   "lines": 6145,
+   "lines": 6146,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10070,7 +10074,7 @@
   {
    "module": "scripts",
    "files": 50,
-   "lines": 23545,
+   "lines": 23553,
    "tables": [
     "a",
     "contacts",
@@ -10403,11 +10407,12 @@
   },
   {
    "module": "src/components",
-   "files": 44,
-   "lines": 4642,
+   "files": 46,
+   "lines": 4721,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
+    "BackLink.tsx: BackLink",
     "BriefingAssetUploader.tsx: BriefingAssetUploader",
     "CampaignFinder.tsx: CampaignFinder",
     "CatalogComparisonTray.tsx: CatalogComparisonTray",
@@ -10429,6 +10434,7 @@
     "ProductGallery.tsx: ProductGallery",
     "ProductLimits.tsx: ProductLimits",
     "QuoteDrawer.tsx: QuoteDrawer",
+    "ReturnActions.tsx: ReturnActions",
     "RouteAnnouncer.tsx: RouteAnnouncer",
     "SavedSelections.tsx: SavedSelections",
     "SearchAutocomplete.tsx: SearchAutocomplete",
@@ -10455,6 +10461,7 @@
    "file_list": [
     "src/components/AppErrorBoundary.test.tsx",
     "src/components/AppErrorBoundary.tsx",
+    "src/components/BackLink.tsx",
     "src/components/BriefingAssetUploader.test.tsx",
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CampaignFinder.test.tsx",
@@ -10489,6 +10496,7 @@
     "src/components/ProductLimits.tsx",
     "src/components/QuoteDrawer.test.tsx",
     "src/components/QuoteDrawer.tsx",
+    "src/components/ReturnActions.tsx",
     "src/components/RouteAnnouncer.test.tsx",
     "src/components/RouteAnnouncer.tsx",
     "src/components/RouteFallback.test.tsx",
@@ -10538,8 +10546,8 @@
   },
   {
    "module": "src/lib",
-   "files": 123,
-   "lines": 12649,
+   "files": 124,
+   "lines": 12709,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10691,7 +10699,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7284,
+   "lines": 7318,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10793,8 +10801,8 @@
   },
   {
    "module": "tests",
-   "files": 95,
-   "lines": 17606,
+   "files": 96,
+   "lines": 17660,
    "tables": [
     "constructor",
     "quote_requests",
@@ -10824,6 +10832,7 @@
     "node:test",
     "node:url",
     "node:util",
+    "react",
     "react-router-dom",
     "vitest"
    ],
@@ -13596,6 +13605,10 @@
    {
     "file": "api/_lib/schemas/briefingAsset.ts",
     "text": "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "text": "* E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */"
    },
    {
     "file": "api/_lib/schemas/lead.ts",
@@ -25353,6 +25366,14 @@
    },
    {
     "file": "src/pages/NotFoundPage.test.tsx",
+    "name": "não oferece voltar quando a entrada é a primeira do site"
+   },
+   {
+    "file": "src/pages/NotFoundPage.test.tsx",
+    "name": "oferece voltar quando houve uma tela anterior no site"
+   },
+   {
+    "file": "src/pages/NotFoundPage.test.tsx",
     "name": "leva a busca para o catálogo com o termo digitado"
    },
    {
@@ -29966,6 +29987,22 @@
    {
     "file": "tests/ui/regiao-viva.test.tsx",
     "name": "os três pontos de carga marcam a região como ocupada e viva"
+   },
+   {
+    "file": "tests/ui/retorno-historico-overlay.test.tsx",
+    "name": "histórico de sobreposição (N-029)"
+   },
+   {
+    "file": "tests/ui/retorno-historico-overlay.test.tsx",
+    "name": "empilha uma entrada ao abrir a sobreposição"
+   },
+   {
+    "file": "tests/ui/retorno-historico-overlay.test.tsx",
+    "name": "fecha a sobreposição quando o visitante volta no histórico"
+   },
+   {
+    "file": "tests/ui/retorno-historico-overlay.test.tsx",
+    "name": "não empilha nada enquanto a sobreposição está fechada"
    },
    {
     "file": "tests/ui/seo-catalog-parity.test.tsx",
@@ -38543,7 +38580,7 @@
   },
   "api/_lib/schemas/lead.ts": {
    "path": "api/_lib/schemas/lead.ts",
-   "lines": 160,
+   "lines": 161,
    "exports": [
     "const leadConsentSchema",
     "const quotePayloadSchema",
@@ -38629,8 +38666,10 @@
     }
    ],
    "rule_comments": [
+    "* E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */",
     "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
-   ]
+   ],
+   "doc": "E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`."
   },
   "api/_lib/schemas/pages.ts": {
    "path": "api/_lib/schemas/pages.ts",
@@ -39344,7 +39383,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 307,
+   "lines": 311,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -39477,7 +39516,7 @@
   },
   "scripts/gerar-indice-etapas.mjs": {
    "path": "scripts/gerar-indice-etapas.mjs",
-   "lines": 157,
+   "lines": 161,
    "params": [
     {
      "name": "OUT",
@@ -44111,6 +44150,13 @@
     "recebe apenas classe e rota. Sem registro próprio no console (E-174): o"
    ]
   },
+  "src/components/BackLink.tsx": {
+   "path": "src/components/BackLink.tsx",
+   "lines": 36,
+   "exports": [
+    "function BackLink"
+   ]
+  },
   "src/components/BriefingAssetUploader.test.tsx": {
    "path": "src/components/BriefingAssetUploader.test.tsx",
    "lines": 140,
@@ -44407,7 +44453,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 305,
+   "lines": 306,
    "exports": [
     "function Layout"
    ],
@@ -44580,6 +44626,13 @@
     "Só a rota deve fechar o drawer.",
     "A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem",
     "campanha, limite...) — uma nova referência a cada edição de item. Incluí-lo"
+   ]
+  },
+  "src/components/ReturnActions.tsx": {
+   "path": "src/components/ReturnActions.tsx",
+   "lines": 42,
+   "exports": [
+    "function ReturnActions"
    ]
   },
   "src/components/RouteAnnouncer.test.tsx": {
@@ -45153,7 +45206,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 252,
+   "lines": 256,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -45452,7 +45505,7 @@
   },
   "src/lib/catalog.ts": {
    "path": "src/lib/catalog.ts",
-   "lines": 562,
+   "lines": 563,
    "exports": [
     "function resolveSupabaseUrl",
     "function resolvePublicApiKey",
@@ -46622,7 +46675,7 @@
   },
   "src/lib/images.ts": {
    "path": "src/lib/images.ts",
-   "lines": 11,
+   "lines": 12,
    "exports": [
     "function replaceBrokenProductImage"
    ],
@@ -47671,6 +47724,16 @@
     "useOnlineStatus"
    ]
   },
+  "src/lib/useOverlayHistory.ts": {
+   "path": "src/lib/useOverlayHistory.ts",
+   "lines": 54,
+   "exports": [
+    "function useOverlayHistory"
+   ],
+   "hooks": [
+    "useOverlayHistory"
+   ]
+  },
   "src/lib/whatsappContact.test.ts": {
    "path": "src/lib/whatsappContact.test.ts",
    "lines": 27,
@@ -47855,7 +47918,7 @@
   },
   "src/pages/CatalogsPage.tsx": {
    "path": "src/pages/CatalogsPage.tsx",
-   "lines": 304,
+   "lines": 307,
    "exports": [
     "function CatalogsPage"
    ],
@@ -48091,7 +48154,7 @@
   },
   "src/pages/CustomerQuotePage.tsx": {
    "path": "src/pages/CustomerQuotePage.tsx",
-   "lines": 278,
+   "lines": 279,
    "exports": [
     "function CustomerQuotePage"
    ],
@@ -48153,7 +48216,7 @@
   },
   "src/pages/IdeaLandingPage.tsx": {
    "path": "src/pages/IdeaLandingPage.tsx",
-   "lines": 52,
+   "lines": 56,
    "exports": [
     "function IdeaLandingPage"
    ],
@@ -48188,7 +48251,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 260,
+   "lines": 261,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -48209,9 +48272,21 @@
   },
   "src/pages/NotFoundPage.test.tsx": {
    "path": "src/pages/NotFoundPage.test.tsx",
-   "lines": 27,
+   "lines": 46,
    "is_test": true,
    "routes": [
+    {
+     "path": "*",
+     "component": "NotFoundPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "*",
+     "component": "NotFoundPage",
+     "guard": "",
+     "roles": []
+    },
     {
      "path": "*",
      "component": "NotFoundPage",
@@ -48231,15 +48306,20 @@
      "roles": []
     }
    ],
+   "rule_comments": [
+    "Quem chega por link externo (primeira entrada) não pode ser mandado para fora."
+   ],
    "tests": [
     "página 404 (E-160)",
     "oferece busca e três saídas: catálogo, início e contato",
+    "não oferece voltar quando a entrada é a primeira do site",
+    "oferece voltar quando houve uma tela anterior no site",
     "leva a busca para o catálogo com o termo digitado"
    ]
   },
   "src/pages/NotFoundPage.tsx": {
    "path": "src/pages/NotFoundPage.tsx",
-   "lines": 36,
+   "lines": 37,
    "exports": [
     "function NotFoundPage"
    ]
@@ -48286,7 +48366,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 242,
+   "lines": 243,
    "exports": [
     "function ProductPage"
    ],
@@ -48374,7 +48454,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 832,
+   "lines": 833,
    "exports": [
     "function QuotePage"
    ],
@@ -48583,7 +48663,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 212,
+   "lines": 215,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -50828,6 +50908,17 @@
     "os três pontos de carga marcam a região como ocupada e viva"
    ]
   },
+  "tests/ui/retorno-historico-overlay.test.tsx": {
+   "path": "tests/ui/retorno-historico-overlay.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "histórico de sobreposição (N-029)",
+    "empilha uma entrada ao abrir a sobreposição",
+    "fecha a sobreposição quando o visitante volta no histórico",
+    "não empilha nada enquanto a sobreposição está fechada"
+   ]
+  },
   "tests/ui/seo-catalog-parity.test.tsx": {
    "path": "tests/ui/seo-catalog-parity.test.tsx",
    "lines": 85,
@@ -50924,10 +51015,44 @@
   }
  },
  "git": {
-  "sha": "063431e6b2ea551edbd11e1c67878e4cfd774557",
+  "sha": "db6993e48efc9f68c3dbf74b4edd38fc6d85c199",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "db6993e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)",
+    "files": [
+     "api/_lib/schemas/lead.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/agentes/regras-dominio.md",
+     "scripts/check-performance-budget.mjs",
+     "scripts/gerar-indice-etapas.mjs",
+     "shell.png",
+     "src/components/BackLink.tsx",
+     "src/components/Layout.tsx",
+     "src/components/ReturnActions.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/catalog.ts",
+     "src/lib/images.ts",
+     "src/lib/useOverlayHistory.ts",
+     "src/pages/CatalogsPage.tsx",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/IdeaLandingPage.tsx",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/NotFoundPage.test.tsx",
+     "src/pages/NotFoundPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "src/styles.css",
+     "src/styles/README.md",
+     "tests/check-performance-budget.node.mjs",
+     "tests/ui/retorno-historico-overlay.test.tsx"
+    ]
+   },
    {
     "sha": "063431e",
     "date": "2026-12-05",
@@ -51340,17 +51465,6 @@
      "tests/ui/estilos-legibilidade.test.ts",
      "tests/ui/seo-shell-infra.test.tsx"
     ]
-   },
-   {
-    "sha": "c21dc07",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(testes): testes de API deixam de herdar a chave publicavel do shell (#456)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/briefing-assets.test.ts",
-     "tests/api/customer-proposals.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -51367,11 +51481,19 @@
     5
    ],
    [
+    "src/pages/QuotePage.tsx",
+    4
+   ],
+   [
     "e2e/smoke.spec.ts",
     4
    ],
    [
-    "src/pages/QuotePage.tsx",
+    "api/_lib/schemas/lead.ts",
+    3
+   ],
+   [
+    "src/styles.css",
     3
    ],
    [
@@ -51391,7 +51513,27 @@
     3
    ],
    [
-    "src/styles.css",
+    "scripts/check-performance-budget.mjs",
+    2
+   ],
+   [
+    "src/components/Layout.tsx",
+    2
+   ],
+   [
+    "src/lib/catalog.ts",
+    2
+   ],
+   [
+    "src/pages/CustomerQuotePage.tsx",
+    2
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    2
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
     2
    ],
    [
@@ -51403,35 +51545,7 @@
     2
    ],
    [
-    "tests/api/customer-proposals.test.ts",
-    2
-   ],
-   [
     "src/components/ConversationForm.tsx",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    "api/_lib/schemas/lead.ts",
-    2
-   ],
-   [
-    "src/components/ProductCard.tsx",
-    2
-   ],
-   [
-    "tests/api/lead-requests.test.ts",
-    2
-   ],
-   [
-    ".env.example",
-    2
-   ],
-   [
-    "api/site-page.ts",
     2
    ]
   ]

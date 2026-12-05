@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 116,
+ "total": 117,
  "por_camada": {
   "api": 45,
   "context": 3,
-  "lib": 65,
+  "lib": 66,
   "python": 3
  },
  "arquivos": [
@@ -565,7 +565,7 @@
     "quotePayloadSchema"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 161,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1648,7 +1648,7 @@
     "trackFunnelEvent"
    ],
    "export_default": null,
-   "linhas": 252,
+   "linhas": 256,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1659,7 +1659,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components",
     "context",
@@ -1828,7 +1828,7 @@
     "sanitizeSearch"
    ],
    "export_default": null,
-   "linhas": 562,
+   "linhas": 563,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2623,7 +2623,7 @@
     "replaceBrokenProductImage"
    ],
    "export_default": null,
-   "linhas": 11,
+   "linhas": 12,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3584,6 +3584,29 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/useOverlayHistory.ts",
+   "camada": "lib",
+   "exports": [
+    "useOverlayHistory"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/whatsappContact.ts",

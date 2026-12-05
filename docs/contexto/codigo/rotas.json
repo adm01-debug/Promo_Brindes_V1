@@ -68,6 +68,7 @@
    "redireciona": null,
    "hooks": [
     "useEffect",
+    "useLocation",
     "useNavigate",
     "useState"
    ],
@@ -78,7 +79,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 6
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -822,6 +823,7 @@
     "useCatalog",
     "useCategories",
     "useEffect",
+    "useLocation",
     "useMemo",
     "useProduct",
     "useSearchParams",
@@ -841,7 +843,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -1005,6 +1007,7 @@
     "useEffect",
     "useLocation",
     "useMemo",
+    "useNavigate",
     "useParams",
     "useProduct",
     "useQuoteCart",
@@ -1025,7 +1028,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1125,7 +1128,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -1145,6 +1148,7 @@
     "useCategories",
     "useContext",
     "useEffect",
+    "useLocation",
     "useNavigate",
     "useProduct",
     "useQuoteCart",
@@ -1166,7 +1170,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -1185,6 +1189,7 @@
     "useCustomerAuth",
     "useEffect",
     "useInitialSuccessScroll",
+    "useLocation",
     "useMemo",
     "useQuoteCart",
     "useRef",
@@ -1213,7 +1218,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": false,
@@ -1263,6 +1268,7 @@
     "useLayoutEffect",
     "useLocation",
     "useMemo",
+    "useNavigate",
     "useParams",
     "useProduct",
     "useQuoteCart",
@@ -1285,7 +1291,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 38
   },
   {
    "protegida": false,
@@ -1302,7 +1308,9 @@
    "hooks": [
     "useContext",
     "useEffect",
+    "useLocation",
     "useMemo",
+    "useNavigate",
     "useQuoteCart",
     "useRef",
     "useSearchParams",
@@ -1323,7 +1331,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
