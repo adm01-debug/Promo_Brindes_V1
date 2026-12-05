@@ -4,6 +4,7 @@ import { isCatalogCategoryId, parseCatalogPage, resolveColorValues, resolveMater
 import { isWithinNoveltyWindow, productBadgeConfig } from './productBadges';
 import { anyAbortSignal } from './browserCompat';
 import { cleanSupplierText } from '../../shared/supplierText';
+import { isPublicCatalogKey, resolveCatalogApiKey, resolveCatalogResource } from '../../shared/catalogAccess';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const CANONICAL_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
@@ -22,28 +23,13 @@ export function resolveSupabaseUrl(candidate?: string): string {
   return CANONICAL_URL;
 }
 
+// E-169: reexporta a regra única (shared/catalogAccess.ts) em vez de manter um clone.
 export function resolvePublicApiKey(candidate?: string): string {
-  const value = candidate?.trim();
-  if (!value || value.startsWith('sb_secret_')) return '';
-  const parts = value.split('.');
-  if (parts.length === 3) {
-    try {
-      const tokenPayload = parts[1];
-      if (!tokenPayload) return '';
-      const encoded = tokenPayload.replaceAll('-', '+').replaceAll('_', '/');
-      const payload = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, '='))) as { role?: string };
-      if (payload.role !== 'anon') return '';
-    } catch {
-      return '';
-    }
-  } else if (!value.startsWith('sb_publishable_')) {
-    return '';
-  }
-  return value;
+  return isPublicCatalogKey(candidate) ? (candidate as string).trim() : '';
 }
 
 export function resolveProductResource(candidate?: string): typeof PUBLIC_PRODUCT_RESOURCE | typeof LEGACY_PRODUCT_RESOURCE {
-  return candidate?.trim() === LEGACY_PRODUCT_RESOURCE ? LEGACY_PRODUCT_RESOURCE : PUBLIC_PRODUCT_RESOURCE;
+  return resolveCatalogResource(candidate) === LEGACY_PRODUCT_RESOURCE ? LEGACY_PRODUCT_RESOURCE : PUBLIC_PRODUCT_RESOURCE;
 }
 
 function resolveUrl(): string {
@@ -53,7 +39,7 @@ function resolveUrl(): string {
 const API_URL = `${resolveUrl()}/rest/v1`;
 const LEGACY_PRODUCT_RESOURCE = 'v_products_public';
 const PUBLIC_PRODUCT_RESOURCE = 'v_site_products_public';
-const API_KEY = resolvePublicApiKey(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
+const API_KEY = resolveCatalogApiKey(import.meta.env as Record<string, string | undefined>);
 const PREFERRED_PRODUCT_RESOURCE = resolveProductResource(import.meta.env.VITE_PRODUCT_CATALOG_RESOURCE);
 let activeProductResource = PREFERRED_PRODUCT_RESOURCE;
 
