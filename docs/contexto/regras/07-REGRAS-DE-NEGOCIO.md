@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0df7dc691` · branch `main` · 2026-12-05 01:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `554467e5cc` · branch `main` · 2026-12-05 02:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1537,7 +1537,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3184 testes em 244 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3188 testes em 244 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1573,7 +1573,7 @@ _nenhum item encontrado_
 | `tests/api/notification-events-whatsapp.test.ts` | 27 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
-| `tests/api/notification-events-resend.test.ts` | 25 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
+| `tests/api/notification-events-resend.test.ts` | 26 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
@@ -1603,6 +1603,7 @@ _nenhum item encontrado_
 | `tests/scripts/operational-docs.test.ts` | 17 | instruções de agente batem com os workflows e o vercel.json · descreve a cadência real do contexto.yml (push em main + cron horário), não  · não diz que falta SITE_SUPABASE_DB_URL, do qual o release depende · lista em vercel-deploy.md todos os crons do vercel.json … |
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
+| `tests/api/contracts/validation-matrix.contract.test.ts` | 16 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
 | `tests/ui/seo-route-parity.test.tsx` | 16 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `src/lib/commemorativeDates.test.ts` | 15 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
@@ -1624,7 +1625,6 @@ _nenhum item encontrado_
 | `tests/api/site-page.test.ts` | 13 | HTML inicial das páginas estáticas · entrega metadados específicos para catálogo e não indexa o detalhe privado · serve o back-office comercial como rota privada e nao indexavel · preserva 404 real para uma landing editorial desconhecida … |
 | `tests/api/webhookSignature.test.ts` | 13 | verifySvixSignature (Etapa 30, Resend) · aceita uma assinatura válida · aceita quando o header traz múltiplas assinaturas e uma delas bate (rotação de segredo) · rejeita corpo adulterado … |
 | `tests/api/contracts/payload-size.contract.test.ts` | 13 | declaredContentLength · lê um inteiro decimal · devolve null para ausente, vazio e formatos não confiáveis · devolve null acima do inteiro seguro em vez de um número impreciso … |
-| `tests/api/contracts/validation-matrix.contract.test.ts` | 13 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
 | `site-supabase/supabase/tests/database/admin_write_audit.test.sql` | 12 | anon não lê a trilha de auditoria · authenticated não lê a trilha de auditoria · site_api não lê a própria trilha de auditoria (não precisa para operar) · service_role lê a trilha de auditoria … |
 | `site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql` | 12 | confirmação do anexo saneado existe com a assinatura do contrato · API limitada confirma o anexo saneado · service_role confirma o anexo saneado · cliente não confirma o próprio anexo: a limpeza é server-side … |
 | `site-supabase/supabase/tests/database/kit_persistence_guards.test.sql` | 12 | guarda estrutural de kits existe no schema privado · rascunho valida kits no insert · rascunho valida kits no update · link compartilhado valida kits no insert … |

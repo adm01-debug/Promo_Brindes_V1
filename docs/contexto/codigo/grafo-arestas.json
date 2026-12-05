@@ -113,6 +113,7 @@
   "api/notification-events-resend.ts": [
    "api/_lib/httpRequest.ts",
    "api/_lib/observability.ts",
+   "api/_lib/schemas/resendEvent.ts",
    "api/_lib/siteDatabase.ts",
    "api/_lib/webhookSignature.ts",
    "api/_lib/webhookVersion.ts"

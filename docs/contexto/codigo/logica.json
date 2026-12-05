@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 109,
+ "total": 110,
  "por_camada": {
-  "api": 39,
+  "api": 40,
   "context": 3,
   "lib": 64,
   "python": 3
@@ -505,6 +505,32 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/schemas/resendEvent.ts",
+   "camada": "api",
+   "exports": [
+    "ResendEvent",
+    "resendEventSchema"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "api/_lib/sharedSelections.ts",
    "camada": "api",
    "exports": [
@@ -875,7 +901,7 @@
     "REQUEST_TIMEOUT_MS"
    ],
    "export_default": "(anônimo)",
-   "linhas": 166,
+   "linhas": 159,
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event"

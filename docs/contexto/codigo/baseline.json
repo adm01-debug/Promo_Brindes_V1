@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0df7dc691713091dfb4b3b3447a6bbab77daf9e",
+  "commit": "554467e5cc967e526565203801cdeec9a6813c4a",
   "branch": "main",
-  "data_commit": "2026-12-05T01:07:31Z",
+  "data_commit": "2026-12-05T02:18:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "554467e",
+    "data": "2026-12-04",
+    "assunto": "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)"
+   },
+   {
+    "sha": "ff231c3",
+    "data": "2026-12-04",
+    "assunto": "test(contrato): cobre consentimento recusado e acceptedAt fora da janela (E-018) (#464)"
+   },
    {
     "sha": "c0df7dc",
     "data": "2026-12-04",
@@ -121,23 +131,17 @@
     "sha": "40e7a65",
     "data": "2026-12-04",
     "assunto": "fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)"
-   },
-   {
-    "sha": "b0bd195",
-    "data": "2026-12-04",
-    "assunto": "fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)"
-   },
-   {
-    "sha": "3375fe9",
-    "data": "2026-12-04",
-    "assunto": "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)"
    }
   ],
-  "arquivos_mudados_7d": 507,
+  "arquivos_mudados_7d": 508,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 68
+   },
+   {
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 44
    },
    {
     "pasta": "public/images/og",
@@ -146,10 +150,6 @@
    {
     "pasta": "site-supabase/supabase/tests",
     "mudancas": 43
-   },
-   {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 42
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -184,11 +184,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
+    "pasta": "tests/api/contracts",
+    "mudancas": 20
    },
    {
-    "pasta": "tests/api/contracts",
+    "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 70
+    "mudancas": 68
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 69
+    "mudancas": 67
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 42
+    "mudancas": 44
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -250,16 +250,12 @@
     "mudancas": 26
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 24
-   },
-   {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 23
    },
    {
-    "arquivo": "api/notifications.ts",
-    "mudancas": 22
+    "arquivo": "vercel.json",
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/Layout.tsx",
@@ -270,11 +266,7 @@
     "mudancas": 22
    },
    {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": "api/notifications.ts",
     "mudancas": 21
    },
    {
@@ -282,12 +274,12 @@
     "mudancas": 21
    },
    {
-    "arquivo": "tests/api/lead-requests.test.ts",
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
     "mudancas": 20
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 19
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
@@ -296,12 +288,20 @@
    {
     "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 19
+   },
+   {
+    "arquivo": "tests/api/lead-requests.test.ts",
+    "mudancas": 19
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 224
+    "commits": 226
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1062,
-  "arquivos_codigo": 440,
-  "linhas_codigo": 79154,
+  "arquivos_total": 1063,
+  "arquivos_codigo": 441,
+  "linhas_codigo": 79224,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -339,8 +339,8 @@
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 23,
-   "linhas": 2980
+   "arquivos": 24,
+   "linhas": 3000
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -372,7 +372,7 @@
   },
   "api/notification-events-resend.ts": {
    "arquivos": 1,
-   "linhas": 166
+   "linhas": 159
   },
   "api/notification-events-whatsapp.ts": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7611
+   "linhas": 7668
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

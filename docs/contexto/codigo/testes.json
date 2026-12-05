@@ -1351,12 +1351,12 @@
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 331,
+   "linhas": 369,
    "testa": [
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
-   "casos": 12
+   "casos": 15
   },
   {
    "arquivo": "tests/api/cron-watchdog.test.ts",
@@ -1444,11 +1444,11 @@
   {
    "arquivo": "tests/api/notification-events-resend.test.ts",
    "tipo": "unit",
-   "linhas": 334,
+   "linhas": 353,
    "testa": [
     "api/notification-events-resend.ts"
    ],
-   "casos": 24
+   "casos": 25
   },
   {
    "arquivo": "tests/api/notification-events-whatsapp.test.ts",

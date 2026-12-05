@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c0df7dc691713091dfb4b3b3447a6bbab77daf9e",
+  "sha": "554467e5cc967e526565203801cdeec9a6813c4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 01:17 UTC",
-  "files_total": 888,
-  "code_files": 584,
-  "code_lines": 104426,
+  "generated_at": "2026-12-05 02:19 UTC",
+  "files_total": 889,
+  "code_files": 585,
+  "code_lines": 104496,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "5a7e3e263a89a753",
+ "facts_hash": "3339b6effeef32bc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 251,
+   ".ts": 252,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 39,
-   "lines": 5816,
+   "files": 40,
+   "lines": 5829,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9898,7 +9898,8 @@
     "siteOrigin.ts: allowedSiteOrigins",
     "siteRpcContract.ts: SiteRpcName, SiteRpcArgs",
     "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature",
-    "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion"
+    "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion",
+    "resendEvent.ts: resendEventSchema, ResendEvent"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -9911,7 +9912,8 @@
    "deps": [
     "node:crypto",
     "node:fs",
-    "node:path"
+    "node:path",
+    "zod"
    ],
    "imports_modules": [
     "shared",
@@ -9956,7 +9958,8 @@
     "api/_lib/siteOrigin.ts",
     "api/_lib/siteRpcContract.ts",
     "api/_lib/webhookSignature.ts",
-    "api/_lib/webhookVersion.ts"
+    "api/_lib/webhookVersion.ts",
+    "api/_lib/schemas/resendEvent.ts"
    ]
   },
   {
@@ -10796,7 +10799,7 @@
   {
    "module": "tests",
    "files": 84,
-   "lines": 16685,
+   "lines": 16742,
    "tables": [
     "constructor",
     "quote_requests",
@@ -28160,6 +28163,10 @@
    },
    {
     "file": "tests/api/notification-events-resend.test.ts",
+    "name": "E-011: %s responde 400 invalid_payload sem chamar o banco"
+   },
+   {
+    "file": "tests/api/notification-events-resend.test.ts",
     "name": "%s assinado corretamente chama a RPC com o evento mapeado"
    },
    {
@@ -29153,6 +29160,18 @@
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
     "name": "%s → 422 com o código do campo (E-015 a E-017)"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-018: consent.accepted false responde 422 consent_required no campo consent"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-018: versão do aviso divergente responde 422 invalid_value no campo consent"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-018: acceptedAt fora da janela do servidor é descartado e o pedido é aceito"
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
@@ -37134,7 +37153,7 @@
   },
   "api/notification-events-resend.ts": {
    "path": "api/notification-events-resend.ts",
-   "lines": 166,
+   "lines": 159,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES"
@@ -38158,6 +38177,14 @@
      "name": "WEBHOOK_VERSION_HEADER",
      "value": "'x-webhook-version'"
     }
+   ]
+  },
+  "api/_lib/schemas/resendEvent.ts": {
+   "path": "api/_lib/schemas/resendEvent.ts",
+   "lines": 20,
+   "exports": [
+    "const resendEventSchema",
+    "type ResendEvent"
    ]
   },
   "docs/audits/closure-review-20260912/build-matrix.mjs": {
@@ -49293,7 +49320,7 @@
   },
   "tests/api/notification-events-resend.test.ts": {
    "path": "tests/api/notification-events-resend.test.ts",
-   "lines": 334,
+   "lines": 353,
    "is_test": true,
    "errors": [
     "smtp recusou destinatario cliente@example.test"
@@ -49305,6 +49332,7 @@
     "rejeita assinatura ausente ou inválida sem chamar o banco",
     "rejeita timestamp fora da tolerância de replay",
     "ignora tipos de evento fora de interesse sem chamar o banco",
+    "E-011: %s responde 400 invalid_payload sem chamar o banco",
     "%s assinado corretamente chama a RPC com o evento mapeado",
     "E-042: cabeçalho x-webhook-version v1 segue o despacho normal",
     "E-042: versão de webhook desconhecida responde 400 e não chama a RPC",
@@ -49826,7 +49854,7 @@
   },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 331,
+   "lines": 369,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -49840,6 +49868,9 @@
     "cobre todos os casos congelados da v1",
     "a mensagem principal da v2 é a mesma da v1 para o primeiro erro",
     "%s → 422 com o código do campo (E-015 a E-017)",
+    "E-018: consent.accepted false responde 422 consent_required no campo consent",
+    "E-018: versão do aviso divergente responde 422 invalid_value no campo consent",
+    "E-018: acceptedAt fora da janela do servidor é descartado e o pedido é aceito",
     "item duplicado aponta o segundo item (E-019)",
     "contato com mensagem vazia continua válido e contato com nome ausente nomeia o campo",
     "E-044: v1 responde com Deprecation e registra o uso no contador",
@@ -50139,10 +50170,34 @@
   }
  },
  "git": {
-  "sha": "c0df7dc691713091dfb4b3b3447a6bbab77daf9e",
+  "sha": "554467e5cc967e526565203801cdeec9a6813c4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "554467e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)",
+    "files": [
+     "api/_lib/schemas/resendEvent.ts",
+     "api/notification-events-resend.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/notification-events-resend.test.ts"
+    ]
+   },
+   {
+    "sha": "ff231c3",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(contrato): cobre consentimento recusado e acceptedAt fora da janela (E-018) (#464)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/contracts/validation-matrix.contract.test.ts"
+    ]
+   },
    {
     "sha": "c0df7dc",
     "date": "2026-12-04",
@@ -50481,29 +50536,6 @@
      "scripts/check-performance-budget.mjs",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "8b7fdf3",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(backoffice): cobre pagina 50 em fila de 12 pedidos (E-084) (#421)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "src/pages/BackofficePage.test.tsx"
-    ]
-   },
-   {
-    "sha": "95389ef",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(formularios): tela nao mostra o nome tecnico do campo recusado (E-184) (#387)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/http.test.ts",
-     "src/lib/http.ts",
-     "src/pages/QuotePage.context.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -50517,7 +50549,11 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    8
+    9
+   ],
+   [
+    "tests/api/notification-events-resend.test.ts",
+    3
    ],
    [
     "docs/CONTRATOS_API.md",
@@ -50532,7 +50568,11 @@
     3
    ],
    [
-    "tests/api/notification-events-resend.test.ts",
+    "api/notification-events-resend.ts",
+    2
+   ],
+   [
+    "tests/api/contracts/validation-matrix.contract.test.ts",
     2
    ],
    [
@@ -50560,10 +50600,6 @@
     2
    ],
    [
-    "src/pages/QuotePage.context.test.tsx",
-    2
-   ],
-   [
     "src/pages/QuotePage.tsx",
     2
    ],
@@ -50576,15 +50612,11 @@
     2
    ],
    [
+    "api/_lib/schemas/resendEvent.ts",
+    1
+   ],
+   [
     "api/_lib/webhookVersion.ts",
-    1
-   ],
-   [
-    "api/notification-events-resend.ts",
-    1
-   ],
-   [
-    "api/notification-events-whatsapp.ts",
     1
    ]
   ]
