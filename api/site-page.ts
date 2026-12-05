@@ -9,6 +9,7 @@ import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.
 import { SITE_NAME } from '../shared/siteName.js';
 import { catalogCanonicalPath, publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
+import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 
 interface VercelRequest {
   method?: string;
@@ -72,10 +73,10 @@ const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map(
   breadcrumbs: ideaLandingBreadcrumbs(id, ideaLandingMeta[id].title),
 }]));
 
-function queryValue(request: VercelRequest, key: string): string {
-  const value = request.query?.[key];
-  // E-013: parâmetros de rota são identificadores curtos; acima disso não existe página.
-  return typeof value === 'string' && value.length <= 120 ? value : '';
+function queryValue(request: VercelRequest, key: Exclude<keyof SitePageQuery, 'page'>): string {
+  // E-013: o contrato dos parâmetros vive em `api/_lib/schemas/pages.ts`; valor
+  // fora dele vira `''` e cai no 404 do shell, sem chegar em mapa nenhum.
+  return pageParam(request.query, key);
 }
 
 /**
@@ -88,7 +89,9 @@ function own<Value>(record: Record<string, Value>, key: string): Value | undefin
 }
 
 function pageFrom(request: VercelRequest): StaticPage | null {
-  const page = queryValue(request, 'page');
+  // E-013: `page` também vem do contrato; chave fora dele nem chega ao mapa.
+  const page = pageParam(request.query, 'page');
+  if (!page) return null;
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
   if (page === 'catalogos') {
     const collectionId = resolveCatalogEditorialId(queryValue(request, 'colecao'));
@@ -107,7 +110,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
     const occasionId = queryValue(request, 'data');
     const occasion = own(occasionPreviews, occasionId);
     if (occasion) {
-      const year = normalizeCampaignYear(queryValue(request, 'ano'));
+      const year = normalizeCampaignYear(yearParam(request.query));
       return {
         // E-138: qualquer ano pedido consolida no ano corrente, o único publicado no sitemap.
         path: `/datas-comemorativas?ano=${currentCampaignYear()}&data=${encodeURIComponent(occasionId)}`,
@@ -117,7 +120,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
       };
     }
   }
-  return own(pages, page) || null;
+  return own(pages, page as keyof typeof pages) || null;
 }
 
 function metadata(page: StaticPage): PublicPageMetadata {

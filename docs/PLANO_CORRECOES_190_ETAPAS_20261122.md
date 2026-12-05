@@ -151,6 +151,7 @@ Verificação: teste com `errors: [{ title: 42 }]` espera 400 `invalid_payload` 
 Diff: ~110 linhas · 3 arquivos. Depende de: E-011.
 
 ### E-013 · [P2] · contratos — Schema Zod dos parâmetros das rotas de HTML
+Feita em: 261205-0010 (PR schema dos parâmetros das rotas de HTML)
 Onde: novo `api/_lib/schemas/pages.ts`; consumido por `api/site-page.ts:30-90`, `api/product-page.ts:77-79`, `api/sitemap.ts`.
 Ação: validar `page`, `topic`, `data`, `ano`, `colecao` e `identifier` por enum ou padrão, com teto de tamanho. Valor fora do contrato cai no 404 do shell em vez de virar página 200 com canonical quebrado.
 Verificação: `page=constructor`, `topic=__proto__`, `ano=99999` e identificador de 5.000 caracteres esperam 404 e `noindex`.

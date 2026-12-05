@@ -124,6 +124,18 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(hostile.result.body).toBe(unknown.result.body);
   });
 
+  it('ano fora do formato publicado cai no ano corrente, como qualquer ano não suportado (E-013)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const invalido = responseDouble();
+    await handler({ method: 'GET', query: { page: 'datas', ano: '99999', data: 'carnaval' } }, invalido.response);
+    const corrente = responseDouble();
+    await handler({ method: 'GET', query: { page: 'datas', ano: '', data: 'carnaval' } }, corrente.response);
+    expect(invalido.result.statusCode).toBe(200);
+    expect(invalido.result.body).toBe(corrente.result.body);
+    expect(invalido.result.body).not.toContain('99999');
+  });
+
   it('serve para cada landing o mesmo título que o React grava depois da hidratação', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));

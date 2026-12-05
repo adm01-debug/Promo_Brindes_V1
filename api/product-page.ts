@@ -9,6 +9,7 @@ import {
   configuredSiteOrigin,
 } from './_lib/publicProductPage.js';
 import { renderPageShell } from './_lib/pageShell.js';
+import { pageParam } from './_lib/schemas/pages.js';
 import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 
@@ -59,10 +60,16 @@ interface VercelResponse {
 }
 
 function identifierFrom(request: VercelRequest): string {
+  // E-013: UUID ou slug do contrato (`api/_lib/schemas/pages.ts`). Caminho,
+  // espaços e valor acima de 199 caracteres não são identificador: viram '' e
+  // caem no 404, sem entrar no canonical.
   const queryValue = request.query?.identifier;
-  if (typeof queryValue === 'string') return queryValue.trim();
+  if (typeof queryValue === 'string') return pageParam(request.query, 'identifier') || queryValue.trim();
   if (request.url) {
-    try { return new URL(request.url, configuredSiteOrigin()).searchParams.get('identifier')?.trim() || ''; } catch { return ''; }
+    try {
+      const fromUrl = new URL(request.url, configuredSiteOrigin()).searchParams.get('identifier') ?? '';
+      return pageParam({ identifier: fromUrl }, 'identifier') || fromUrl.trim();
+    } catch { return ''; }
   }
   return '';
 }
