@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Eye, EyeOff, KeyRound, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
-import { type FormEvent, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
@@ -9,6 +9,17 @@ import { siteSupabase } from '../lib/siteSupabase';
 import { trackFunnelEvent } from '../lib/analytics';
 
 type AccessMode = 'email' | 'password' | 'create' | 'recover';
+
+/**
+ * E-156: o reenvio já funcionava (submeter com o código vazio pede outro
+ * e-mail), mas nada dizia isso e nada impedia dez cliques seguidos. Além disso
+ * o provedor limita pedidos por e-mail, então insistir só gasta a cota.
+ */
+export const RESEND_COOLDOWN_SECONDS = 30;
+
+function cooldownLabel(seconds: number): string {
+  return `Reenviar em ${seconds}s`;
+}
 
 function authMessage(message: string): string {
   const normalized = message.toLowerCase();
@@ -35,6 +46,20 @@ export default function CustomerLoginPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
+  // E-156: contagem entre reenvios, o destino mostrado e o foco no código.
+  const [cooldown, setCooldown] = useState(0);
+  const [deliveredTo, setDeliveredTo] = useState('');
+  const codeRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (cooldown <= 0) return undefined;
+    const timer = window.setInterval(() => setCooldown((seconds) => Math.max(0, seconds - 1)), 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldown]);
+
+  useEffect(() => {
+    if (codeSent) codeRef.current?.focus();
+  }, [codeSent]);
 
   if (auth.user) return <Navigate to={next} replace />;
 
@@ -66,7 +91,10 @@ export default function CustomerLoginPage() {
           options: { emailRedirectTo: customerAuthRedirect(next), shouldCreateUser: true },
         });
         if (result.error) throw result.error;
+        const destination = email.trim().toLowerCase();
         setCodeSent(true);
+        setDeliveredTo(destination);
+        setCooldown(RESEND_COOLDOWN_SECONDS);
         setMessage('Enviamos um link e, quando disponível, um código para o seu e-mail.');
         return;
       }
@@ -125,12 +153,35 @@ export default function CustomerLoginPage() {
           <fieldset className="submission-lock" disabled={sending}>
           <div className="form-field"><label htmlFor="customer-email">E-mail</label><input ref={emailRef} id="customer-email" name="email" type="email" inputMode="email" autoComplete="email" required aria-invalid={emailInvalid || undefined} aria-describedby={emailInvalid ? 'customer-login-error' : undefined} value={email} onChange={(event) => { setEmail(event.target.value); setEmailInvalid(false); }} /></div>
           {(mode === 'password' || mode === 'create') && <div className="form-field"><label htmlFor="customer-password">Senha</label><div className="password-field"><input id="customer-password" name="password" type={passwordVisible ? 'text' : 'password'} autoComplete={mode === 'create' ? 'new-password' : 'current-password'} minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Ocultar senha' : 'Mostrar senha'}>{passwordVisible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div><small>Mínimo de 8 caracteres.</small></div>}
-          {mode === 'email' && codeSent && <div className="form-field"><label htmlFor="customer-code">Código recebido <span>opcional se usar o link</span></label><input id="customer-code" name="one-time-code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} /></div>}
+          {mode === 'email' && codeSent && <div className="form-field"><label htmlFor="customer-code">Código recebido <span>opcional se usar o link</span></label><input ref={codeRef} id="customer-code" name="one-time-code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} /></div>}
           {error && <div id="customer-login-error" className="submit-error" role="alert">{error}</div>}
           {message && <div className="customer-auth-message" role="status"><Mail aria-hidden="true" /> {message}</div>}
           <button className="button button--green button--large button--wide" type="submit" disabled={!email.trim() || ((mode === 'password' || mode === 'create') && password.length < 8)}>{sending ? 'Aguarde…' : mode === 'email' && codeSent && code ? 'Validar código' : mode === 'email' ? 'Enviar acesso por e-mail' : mode === 'password' ? 'Entrar com senha' : mode === 'create' ? 'Criar acesso' : 'Enviar recuperação'} <ArrowRight size={18} /></button>
           </fieldset>
         </form>
+        {mode === 'email' && codeSent && (
+          <div className="customer-auth-resend" data-testid="customer-auth-resend">
+            <p>Não recebeu? Confira a caixa de spam de <strong>{deliveredTo}</strong>. O link e o código chegam pelo mesmo endereço de remetente.</p>
+            <button
+              className="button button--outline"
+              type="button"
+              disabled={sending || cooldown > 0 || !email.trim()}
+              aria-live="polite"
+              onClick={(event) => {
+                setCooldown(RESEND_COOLDOWN_SECONDS);
+                void submit(event as unknown as FormEvent);
+              }}
+            >
+              {cooldown > 0 ? cooldownLabel(cooldown) : 'Reenviar link e código'}
+            </button>
+          </div>
+        )}
+        {/* E-189: quem cria acesso está entregando o e-mail — o aviso fica aqui,
+            e a linha explica o que passa a aparecer no histórico. */}
+        <p className="customer-auth-privacy">
+          Ao criar o acesso, solicitações enviadas com este mesmo e-mail passam a aparecer no histórico da conta. Veja o{' '}
+          <Link to="/privacidade">aviso de privacidade</Link>.
+        </p>
         <div className="customer-auth-links">
           {mode !== 'create' && <button type="button" disabled={sending} onClick={() => { setMode('create'); setCodeSent(false); setError(''); setMessage(''); }}>Prefiro criar uma senha</button>}
           {mode !== 'recover' && <button type="button" disabled={sending} onClick={() => { setMode('recover'); setCodeSent(false); setError(''); setMessage(''); }}>Esqueci minha senha</button>}
