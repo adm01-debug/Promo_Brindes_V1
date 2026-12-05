@@ -848,11 +848,12 @@ Ação: alinhar a política de exibição à do resto do site para eliminar o re
 Verificação: o orçamento registra a queda; a assinatura continua com a mesma forma na home.
 Diff: ~15 linhas · 2 arquivos. Depende de: —.
 
-### E-125 · [P3] · interatividade — 24 cartões re-renderizam a cada tecla digitada na busca
+### E-125 · ✅ · [P3] · interatividade — 24 cartões re-renderizam a cada tecla digitada na busca
 Onde: `src/pages/CatalogPage.tsx:35, 78`, `src/components/ProductCard.tsx`.
 Ação: manter o texto digitado dentro do componente de busca, sincronizando com a URL só quando o termo muda, e memoizar o cartão e os manipuladores. Nenhum componente usa memoização hoje.
 Verificação: teste de digitação espera que o cartão não re-renderize (contador de render no teste).
 Diff: ~70 linhas · 3 arquivos. Depende de: —.
+Feita em: `src/components/ProductCard.tsx` (`memo(ProductCardBase)`), `src/pages/CatalogPage.tsx` (`comparisonProps`/`selectedComparisonIds` com identidade estável) e `tests/ui/product-card-memo.test.tsx` (falha sem o `memo`).
 
 ### E-126 · [P3] · navegação — Voltar ao catálogo refaz a consulta e mostra esqueleto
 Onde: `src/lib/hooks.ts:16-23, 36-38`.
