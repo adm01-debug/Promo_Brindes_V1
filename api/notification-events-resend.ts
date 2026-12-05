@@ -15,6 +15,7 @@ import { verifySvixSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
+import { resendEventSchema } from './_lib/schemas/resendEvent.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -36,18 +37,10 @@ interface ResendWebhookPayload {
   };
 }
 
-function parsePayload(value: unknown): ResendWebhookPayload | null {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  const payload = value as Record<string, unknown>;
-  if (payload.type !== undefined && typeof payload.type !== 'string') return null;
-  if (payload.created_at !== undefined && typeof payload.created_at !== 'string') return null;
-  if (payload.data !== undefined && (!payload.data || typeof payload.data !== 'object' || Array.isArray(payload.data))) return null;
-  const data = payload.data as Record<string, unknown> | undefined;
-  if (data?.email_id !== undefined && typeof data.email_id !== 'string') return null;
-  if (data?.bounce !== undefined && (!data.bounce || typeof data.bounce !== 'object' || Array.isArray(data.bounce))) return null;
-  const bounce = data?.bounce as Record<string, unknown> | undefined;
-  if (bounce?.type !== undefined && typeof bounce.type !== 'string') return null;
-  return value as ResendWebhookPayload;
+// E-011: o formato do evento é declarado em Zod e o parse manual saiu daqui.
+function parsePayload(value: unknown): ResendWebhookPayload | undefined {
+  const parsed = resendEventSchema.safeParse(value);
+  return parsed.success ? (parsed.data as ResendWebhookPayload) : undefined;
 }
 
 function json(status: number, body: unknown, extraHeaders?: Record<string, string>): Response {
@@ -76,7 +69,7 @@ export default {
       return json(401, { error: 'invalid_signature' });
     }
 
-    let payload: ResendWebhookPayload | null;
+    let payload: ResendWebhookPayload | undefined;
     try {
       payload = parsePayload(JSON.parse(rawBody));
     } catch {

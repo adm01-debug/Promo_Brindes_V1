@@ -141,6 +141,7 @@ Onde: novo `api/_lib/schemas/resendEvent.ts`; consumido por `api/notification-ev
 Ação: `z.object({ type: z.string(), created_at: z.string().datetime().optional(), data: z.object({ email_id: z.string().optional(), bounce: z.object({ type: z.string().optional() }).optional() }).optional() })`. O `parsePayload` manual sai. Tipo desconhecido continua respondendo 200 com `applied: false` (o provedor não deve reentregar).
 Verificação: casos de tipo incorreto em cada campo esperam 400 `invalid_payload`; tipo desconhecido espera 200.
 Diff: ~90 linhas · 3 arquivos. Depende de: E-002.
+Feita em: `api/_lib/schemas/resendEvent.ts` (schema Zod) + `api/notification-events-resend.ts:parsePayload` + 6 casos em `tests/api/notification-events-resend.test.ts`
 
 ### E-012 · [P2] · contratos — Schema Zod do webhook do WhatsApp
 Onde: novo `api/_lib/schemas/whatsappEvent.ts`; consumido por `api/notification-events-whatsapp.ts:51, 95, 115`.
