@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5688e5ae1d61772bab88cc7528bf94b2dabaf2dc",
+  "sha": "f1ef5e8bf46c3c6ee21b43685aacb8d448aa0974",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 21:20 UTC",
-  "files_total": 917,
-  "code_files": 610,
-  "code_lines": 106243,
+  "generated_at": "2026-12-05 22:31 UTC",
+  "files_total": 924,
+  "code_files": 611,
+  "code_lines": 106295,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "903541a177940c31",
+ "facts_hash": "09da4e1397c32713",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 268,
+   ".ts": 269,
    ".sql": 143,
    ".tsx": 113,
    ".mjs": 77,
@@ -10032,8 +10032,8 @@
   },
   {
    "module": "e2e",
-   "files": 20,
-   "lines": 4266,
+   "files": 21,
+   "lines": 4304,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10058,6 +10058,7 @@
     "e2e/favorites.spec.ts",
     "e2e/journey.spec.ts",
     "e2e/kit-journeys.spec.ts",
+    "e2e/performance-css.spec.ts",
     "e2e/performance-document.spec.ts",
     "e2e/performance-fonts.spec.ts",
     "e2e/performance-network.spec.ts",
@@ -10074,7 +10075,7 @@
   {
    "module": "scripts",
    "files": 50,
-   "lines": 23553,
+   "lines": 23561,
    "tables": [
     "a",
     "contacts",
@@ -10699,7 +10700,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7318,
+   "lines": 7324,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17273,6 +17274,10 @@
    {
     "file": "e2e/kit-journeys.spec.ts",
     "name": "impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018)"
+   },
+   {
+    "file": "e2e/performance-css.spec.ts",
+    "name": "cada rota sob demanda baixa apenas o proprio CSS (E-113)"
    },
    {
     "file": "e2e/performance-document.spec.ts",
@@ -39025,6 +39030,17 @@
     "impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018)"
    ]
   },
+  "e2e/performance-css.spec.ts": {
+   "path": "e2e/performance-css.spec.ts",
+   "lines": 38,
+   "is_test": true,
+   "rule_comments": [
+    "de toda a aplicacao. A home nao pode mais baixar o estilo de back-office,"
+   ],
+   "tests": [
+    "cada rota sob demanda baixa apenas o proprio CSS (E-113)"
+   ]
+  },
   "e2e/performance-document.spec.ts": {
    "path": "e2e/performance-document.spec.ts",
    "lines": 80,
@@ -39421,7 +39437,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 311,
+   "lines": 319,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -47822,7 +47838,7 @@
   },
   "src/pages/AboutPage.tsx": {
    "path": "src/pages/AboutPage.tsx",
-   "lines": 45,
+   "lines": 46,
    "exports": [
     "function AboutPage"
    ]
@@ -47972,7 +47988,7 @@
   },
   "src/pages/CatalogsPage.tsx": {
    "path": "src/pages/CatalogsPage.tsx",
-   "lines": 307,
+   "lines": 308,
    "exports": [
     "function CatalogsPage"
    ],
@@ -48019,7 +48035,7 @@
   },
   "src/pages/CommemorativeDatesPage.tsx": {
    "path": "src/pages/CommemorativeDatesPage.tsx",
-   "lines": 370,
+   "lines": 371,
    "exports": [
     "function CommemorativeDatesPage"
    ],
@@ -48103,7 +48119,7 @@
   },
   "src/pages/ContactPage.tsx": {
    "path": "src/pages/ContactPage.tsx",
-   "lines": 36,
+   "lines": 37,
    "exports": [
     "function ContactPage"
    ]
@@ -48270,7 +48286,7 @@
   },
   "src/pages/IdeaLandingPage.tsx": {
    "path": "src/pages/IdeaLandingPage.tsx",
-   "lines": 56,
+   "lines": 57,
    "exports": [
     "function IdeaLandingPage"
    ],
@@ -48717,7 +48733,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 215,
+   "lines": 216,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -51079,10 +51095,35 @@
   }
  },
  "git": {
-  "sha": "5688e5ae1d61772bab88cc7528bf94b2dabaf2dc",
+  "sha": "f1ef5e8bf46c3c6ee21b43685aacb8d448aa0974",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f1ef5e8",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/performance-css.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/pages/AboutPage.tsx",
+     "src/pages/CatalogsPage.tsx",
+     "src/pages/CommemorativeDatesPage.tsx",
+     "src/pages/ContactPage.tsx",
+     "src/pages/IdeaLandingPage.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "src/pages/about.css",
+     "src/pages/catalogs.css",
+     "src/pages/commemorative.css",
+     "src/pages/contact.css",
+     "src/pages/idea.css",
+     "src/pages/sharedselection.css",
+     "src/styles.css",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "5688e5a",
     "date": "2026-12-05",
@@ -51508,21 +51549,6 @@
     "files": [
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
     ]
-   },
-   {
-    "sha": "f4454f1",
-    "date": "2026-12-04",
-    "author": "claude",
-    "subject": "fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)",
-    "files": [
-     "api/_lib/apiError.ts",
-     "api/_lib/contractVersion.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "package-lock.json",
-     "package.json",
-     "vite.config.ts",
-     "vitest.node.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -51539,15 +51565,23 @@
     5
    ],
    [
+    "src/styles.css",
+    4
+   ],
+   [
     "src/pages/QuotePage.tsx",
     4
    ],
    [
-    "src/lib/catalog.ts",
+    "scripts/check-performance-budget.mjs",
     3
    ],
    [
-    "src/styles.css",
+    "tests/check-performance-budget.node.mjs",
+    3
+   ],
+   [
+    "src/lib/catalog.ts",
     3
    ],
    [
@@ -51567,11 +51601,15 @@
     3
    ],
    [
-    "api/_lib/apiError.ts",
-    3
+    "src/pages/CatalogsPage.tsx",
+    2
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "src/pages/IdeaLandingPage.tsx",
+    2
+   ],
+   [
+    "src/pages/SharedSelectionPage.tsx",
     2
    ],
    [
@@ -51587,23 +51625,11 @@
     2
    ],
    [
-    "tests/check-performance-budget.node.mjs",
-    2
-   ],
-   [
     "e2e/smoke.spec.ts",
     2
    ],
    [
     "src/lib/customerAccount.ts",
-    2
-   ],
-   [
-    "src/pages/HomePage.tsx",
-    2
-   ],
-   [
-    "src/components/ConversationForm.tsx",
     2
    ]
   ]

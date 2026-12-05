@@ -453,7 +453,7 @@
     "AboutPage"
    ],
    "export_default": "AboutPage",
-   "linhas": 45,
+   "linhas": 46,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -513,7 +513,7 @@
     "CatalogsPage"
    ],
    "export_default": "CatalogsPage",
-   "linhas": 307,
+   "linhas": 308,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog"
@@ -529,7 +529,7 @@
     "CommemorativeDatesPage"
    ],
    "export_default": "CommemorativeDatesPage",
-   "linhas": 370,
+   "linhas": 371,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -560,7 +560,7 @@
     "ContactPage"
    ],
    "export_default": "ContactPage",
-   "linhas": 36,
+   "linhas": 37,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -642,7 +642,7 @@
     "IdeaLandingPage"
    ],
    "export_default": "IdeaLandingPage",
-   "linhas": 56,
+   "linhas": 57,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog"
@@ -756,7 +756,7 @@
     "SharedSelectionPage"
    ],
    "export_default": "SharedSelectionPage",
-   "linhas": 215,
+   "linhas": 216,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"

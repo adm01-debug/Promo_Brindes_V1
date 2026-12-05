@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5688e5ae1d` · branch `main` · 2026-12-05 21:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1ef5e8bf4` · branch `main` · 2026-12-05 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1595,7 +1595,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3258 testes em 257 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3259 testes em 258 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1854,6 +1854,7 @@ _nenhum item encontrado_
 | `tests/api/sitemap-idea-landings.test.ts` | 2 | sitemap das landings de ideias (E-136) · publica toda landing exportada, inclusive uma nova, sem edição no sitemap |
 | `tests/api/contracts/backward-compatibility.contract.test.ts` | 2 | compatibilidade retroativa da v1 do fluxo de lead · responde exatamente como antes do bloco 1 em todos os casos de erro |
 | `tests/api/contracts/media-type.contract.test.ts` | 2 | content-type incompatível em todos os POST públicos (E-023) · %s · %s → 415 |
+| `e2e/performance-css.spec.ts` | 1 | cada rota sob demanda baixa apenas o proprio CSS (E-113) |
 | `e2e/performance-fonts.spec.ts` | 1 | assinatura carrega só o subconjunto da Inter e o crédito usa essa fonte |
 | `e2e/web-vitals.spec.ts` | 1 | ${label} fica dentro do teto de CLS e LCP |
 

@@ -634,7 +634,8 @@
   "src/pages/AboutPage.tsx": [
    "shared/pageMeta.ts",
    "src/components/InternalBreadcrumbs.tsx",
-   "src/components/Seo.tsx"
+   "src/components/Seo.tsx",
+   "src/pages/about.css"
   ],
   "src/pages/AuthConfirmPage.tsx": [
    "src/components/Seo.tsx",
@@ -676,7 +677,8 @@
    "src/lib/hooks.ts",
    "src/lib/images.ts",
    "src/lib/siteOrigin.ts",
-   "src/lib/useNearViewport.ts"
+   "src/lib/useNearViewport.ts",
+   "src/pages/catalogs.css"
   ],
   "src/pages/CommemorativeDatesPage.tsx": [
    "shared/campaignYears.ts",
@@ -690,7 +692,8 @@
    "src/lib/overlayDismiss.ts",
    "src/lib/scrollLock.ts",
    "src/lib/siteOrigin.ts",
-   "src/lib/useOccasionFavorites.ts"
+   "src/lib/useOccasionFavorites.ts",
+   "src/pages/commemorative.css"
   ],
   "src/pages/ContactBackofficePage.tsx": [
    "src/components/CustomerRoute.tsx",
@@ -706,7 +709,8 @@
    "src/components/Seo.tsx",
    "src/lib/analytics.ts",
    "src/lib/contactChannels.ts",
-   "src/lib/whatsappContact.ts"
+   "src/lib/whatsappContact.ts",
+   "src/pages/contact.css"
   ],
   "src/pages/CustomerAccountPage.tsx": [
    "src/components/CustomerRoute.tsx",
@@ -771,7 +775,8 @@
    "src/lib/analytics.ts",
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
-   "src/lib/siteOrigin.ts"
+   "src/lib/siteOrigin.ts",
+   "src/pages/idea.css"
   ],
   "src/pages/KitBuilderPage.tsx": [
    "shared/pageMeta.ts",
@@ -863,6 +868,7 @@
    "src/lib/scrollLock.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
+   "src/pages/sharedselection.css",
    "src/types.ts"
   ],
   "src/types.ts": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5688e5ae1d61772bab88cc7528bf94b2dabaf2dc` (2026-12-05T21:16:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f1ef5e8bf46c3c6ee21b43685aacb8d448aa0974` (2026-12-05T22:26:54Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (381), Markdown (212), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
+- linguagens: TypeScript (382), Markdown (212), SQL (143), JavaScript (78), JSON (33), YAML (23), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1092 |
-| arquivos_codigo | 466 |
-| linhas_codigo | 80971 |
+| arquivos_total | 1099 |
+| arquivos_codigo | 467 |
+| linhas_codigo | 81023 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 27 |
 | migrations | 90 |
 | cron_jobs | 0 |
-| testes | 272 |
+| testes | 273 |
 | workflows | 19 |
 | scripts | 44 |
 | docs_md | 212 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (27), src/pages (20), src/context (2)
 - hooks: src/lib (7), src/context (2)
 - servicos_logica: src/lib (67), api/_lib (29), src/context (3)
-- testes: co-localizado (*.test) (102), tests/ (96), e2e/ (20)
+- testes: co-localizado (*.test) (102), tests/ (96), e2e/ (21)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -178,21 +178,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (64)
-- e2e/smoke.spec.ts (63)
-- package.json (50)
-- docs/DATABASE_DICTIONARY.md (40)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (65)
+- e2e/smoke.spec.ts (62)
+- package.json (48)
+- docs/DATABASE_DICTIONARY.md (39)
 - src/styles.css (38)
-- src/pages/QuotePage.tsx (34)
+- src/pages/QuotePage.tsx (33)
 - scripts/check-performance-budget.mjs (31)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (28)
-- docs/DATABASE_SCHEMA.md (28)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (27)
 - analise-prs/funcionalidades.csv (26)
-- package-lock.json (26)
-- .github/workflows/quality.yml (24)
+- docs/DATABASE_SCHEMA.md (26)
+- package-lock.json (24)
+- .github/workflows/quality.yml (23)
 - .github/workflows/release.yml (23)
-- src/components/Layout.tsx (22)
+- src/pages/CommemorativeDatesPage.tsx (22)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -361,7 +361,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (281 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (282 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `f1ef5e8` perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)
 - 2026-12-05 `5688e5a` refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)
 - 2026-12-05 `d62c05e` feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)
 - 2026-12-05 `db6993e` feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `03aea48` feat(a11y): anuncia o carregamento como região de status (E-102) (#474)
 - 2026-12-05 `1101add` fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)
 - 2026-12-05 `89f0468` fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)
-- 2026-12-05 `ec88801` perf(catalogo): memoiza o cartao da busca e estabiliza as props da lista (E-125) (#475)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

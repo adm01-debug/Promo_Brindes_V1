@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (381)",
+   "TypeScript (382)",
    "Markdown (212)",
    "SQL (143)",
    "JavaScript (78)",
    "JSON (33)",
    "YAML (23)",
-   "Python (8)",
-   "CSS (5)"
+   "CSS (11)",
+   "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -961,7 +961,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 281
+   "linhas": 282
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
