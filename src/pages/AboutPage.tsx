@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import './about.css';
 
 export default function AboutPage() {
   return (
