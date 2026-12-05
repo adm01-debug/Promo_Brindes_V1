@@ -104,10 +104,13 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const proposalId = payload.proposalId || '';
   if (!UUID_PATTERN.test(proposalId)) {
-    // E-010: a resposta nomeia o campo que veio no lugar do esperado (`quoteId`).
+    // E-010: quando o cliente manda outro nome de campo (`quoteId`), a resposta
+    // 422 diz qual veio; com `proposalId` presente e inválido, fica a genérica.
     const body = request.body && typeof request.body === 'object' ? request.body : null;
     const field = missingProposalField(body);
-    response.status(422).json(field ? { error: 'invalid_proposal', field, message: 'Proposta inválida.' } : { error: 'invalid_proposal', message: 'Proposta inválida.' });
+    response.status(422).json(field
+      ? { error: 'invalid_proposal', field, message: 'Proposta inválida.' }
+      : { error: 'invalid_proposal', message: 'Proposta inválida.' });
     return;
   }
   let timeout: ReturnType<typeof setTimeout> | undefined;
