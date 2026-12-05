@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (365)",
+   "TypeScript (367)",
    "Markdown (210)",
    "SQL (143)",
    "JavaScript (78)",
@@ -961,7 +961,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 254
+   "linhas": 255
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -991,7 +991,7 @@
   {
    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
    "titulo": "Plano de correções e melhorias em 190 etapas — Promo Brindes V1",
-   "linhas": 1339
+   "linhas": 1340
   },
   {
    "arquivo": "docs/PLANO_CORRECOES_50_ETAPAS_20260913.md",
@@ -1303,7 +1303,6 @@
    "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
   ],
   "usadas_no_front": [
-   "CATALOG_SUPABASE_PUBLISHABLE_KEY",
    "COMMERCIAL_TEAM_ALERT_EMAIL",
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1339,7 +1338,6 @@
    "VITE_SITE_PREVIEW_PROJECT_REF",
    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SITE_SUPABASE_URL",
-   "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "WHATSAPP_ACCESS_TOKEN",
    "WHATSAPP_APP_SECRET",
@@ -1506,7 +1504,7 @@
   "papeis_no_codigo": [
    {
     "papel": "anon",
-    "ocorrencias": 4
+    "ocorrencias": 2
    },
    {
     "papel": "papel",

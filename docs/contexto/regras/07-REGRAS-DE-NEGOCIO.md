@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89f0468b06` · branch `main` · 2026-12-05 06:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1101addc50` · branch `main` · 2026-12-05 07:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -793,7 +793,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `type` | `selection-title` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `template` | escreve | `api/notifications.ts` |
 | `type` | `text` | escreve | `api/notifications.ts` |
-| `role` | `anon` | compara | `api/_lib/publicProductPage.ts`<br>`api/sitemap.ts`<br>`src/lib/catalog.ts`<br>`src/lib/siteSupabaseConfig.ts` |
+| `role` | `anon` | compara | `shared/catalogAccess.ts`<br>`src/lib/siteSupabaseConfig.ts` |
 | `state` | `copied` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `shared` | compara | `src/components/QuoteDrawer.tsx` |
@@ -1160,6 +1160,8 @@ _nenhum item encontrado_
 | `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
 | `WEBHOOK_VERSION_HEADER` | `'x-webhook-version'` | `api/_lib/webhookVersion.ts` |
 | `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
+| `LEGACY_PRODUCT_RESOURCE` | `'v_products_public'` | `shared/catalogAccess.ts` |
+| `PUBLIC_PRODUCT_RESOURCE` | `'v_site_products_public'` | `shared/catalogAccess.ts` |
 | `EDITORIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/catalogEditorial.ts` |
 | `CATALOGS_INDEX_TITLE` | `'Catálogos de brindes'` | `shared/catalogMeta.ts` |
 | `PHONE_MIN_DIGITS` | `10` | `shared/contactRules.ts` |
@@ -1591,12 +1593,10 @@ _nenhum item encontrado_
 
 | Valor comparado | Arquivo |
 |---|---|
-| `anon` | `api/sitemap.ts` |
-| `anon` | `api/_lib/publicProductPage.ts` |
-| `anon` | `src/lib/catalog.ts` |
+| `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3212 testes em 248 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3217 testes em 249 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1773,6 +1773,7 @@ _nenhum item encontrado_
 | `tests/api/consent-server-clock.test.ts` | 5 | recibo de consentimento datado pelo servidor (E-188) · grava o instante do servidor mesmo quando o cliente informa um dia atrás · grava o instante do servidor quando o relógio do visitante está adiantado · data o envio pelo servidor, mantendo a janela retroativa do cliente … |
 | `tests/api/contact-parity.test.ts` | 5 | E-166: validação de contato igual nas duas camadas · e-mail %j: veredito igual no front e na função · telefone %j: veredito igual no front e no módulo compartilhado · o canal de resposta é quem exige o telefone, não a regra de formato … |
 | `tests/api/product-page-alert.test.ts` | 5 | alerta de queda do catálogo público · avisa o canal operacional quando o catálogo cai, em vez de só mostrar 503 ao visitante · entrega que falha não compra os cinco minutos de silêncio · duas visitas simultâneas na mesma instância geram um único alerta … |
+| `tests/ui/ordenacao-chave-catalogo.test.ts` | 5 | E-169 / ordem unica da chave do catalogo · as tres camadas leem a mesma chave, nas mesmas ordens · chave secreta nunca e aceita, venha de qual variavel vier · recursos e origem seguem a mesma regra em todas as camadas … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
 | `src/components/ClearSelectionConfirm.test.tsx` | 4 | confirmacao ao limpar a selecao (PF-44) · pede confirmacao antes de limpar e deixa a pessoa desistir · cancela com Escape e descreve o item unico no singular · nao renderiza nada quando esta fechado |
@@ -1920,6 +1921,8 @@ _nenhum item encontrado_
 | o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`. | `api/_lib/schemas/briefingAsset.ts` |
 | E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário | `api/_lib/schemas/lead.ts` |
 | conferirem a regra num lugar só. | `api/_lib/schemas/whatsappEvent.ts` |
+| de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` | `shared/catalogAccess.ts` |
+| e o cliente repetia a mesma regra no bundle. Resultado: um ambiente com | `shared/catalogAccess.ts` |
 | E-166: a validação de contato estava copiada entre o front e as funções, e as | `shared/contactRules.ts` |
 | A regra fica aqui, compartilhada pelas duas camadas. | `shared/contactRules.ts` |
 | deve entrar aqui com o canonical declarado, e os dois lados passam a usá-lo. | `shared/pageMeta.ts` |
@@ -1957,6 +1960,7 @@ _nenhum item encontrado_
 | A reserva expira automaticamente; esta limpeza é apenas compensatória. | `src/lib/briefingAssets.ts` |
 | compartilhando a mesma regra de resolveCampaignFilters. Evita atribuir a | `src/lib/campaignPresets.ts` |
 | resolveCampaignFilters para nunca divergir da regra aplicada na consulta. | `src/lib/campaignPresets.ts` |
+| E-169: reexporta a regra única (shared/catalogAccess.ts) em vez de manter um clone. | `src/lib/catalog.ts` |
 | E-110: prévias que só exibem a foto (cartões de categoria, capas) pedem o mínimo | `src/lib/catalog.ts` |
 | descartados — o SKU exato deve ser encontrado fora do recorte que | `src/lib/catalog.ts` |
 | Sem o signal de quem chamou: a consulta é compartilhada e não pode ser | `src/lib/catalog.ts` |

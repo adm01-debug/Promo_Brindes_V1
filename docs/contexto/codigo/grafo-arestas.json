@@ -7,7 +7,8 @@
    "api/_lib/leadHandler.ts"
   ],
   "api/_lib/catalogValidation.ts": [
-   "api/_lib/contracts.ts"
+   "api/_lib/contracts.ts",
+   "shared/catalogAccess.ts"
   ],
   "api/_lib/commercialTeamAlerts.ts": [
    "api/_lib/identifiers.ts",
@@ -51,6 +52,7 @@
   "api/_lib/publicProductPage.ts": [
    "api/_lib/identifiers.ts",
    "api/_lib/pageShell.ts",
+   "shared/catalogAccess.ts",
    "shared/siteOrigin.ts",
    "shared/structuredData.ts"
   ],
@@ -186,6 +188,7 @@
    "api/_lib/curatedPagePreviews.ts",
    "api/_lib/publicProductPage.ts",
    "shared/campaignYears.ts",
+   "shared/catalogAccess.ts",
    "shared/ideaLandingPages.ts"
   ],
   "docs/audits/plan-review-20260923/findings.probe.tsx": [
@@ -426,6 +429,7 @@
    "src/types.ts"
   ],
   "src/lib/catalog.ts": [
+   "shared/catalogAccess.ts",
    "shared/supplierText.ts",
    "src/lib/browserCompat.ts",
    "src/lib/catalogFilters.ts",

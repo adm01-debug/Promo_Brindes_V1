@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 232,
- "arestas": 549,
+ "nos": 233,
+ "arestas": 553,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -17,11 +17,11 @@
    "importado_por": 25
   },
   {
-   "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 16
+   "arquivo": "src/lib/catalog.ts",
+   "importado_por": 17
   },
   {
-   "arquivo": "src/lib/catalog.ts",
+   "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 16
   },
   {

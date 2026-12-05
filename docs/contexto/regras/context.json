@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "89f0468b06d5618d2563b1a60a6c2f4ad12a1262",
+  "sha": "1101addc50b9a6908c25d7e2586e30283c4edd99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 06:10 UTC",
-  "files_total": 898,
-  "code_files": 594,
-  "code_lines": 105226,
+  "generated_at": "2026-12-05 07:42 UTC",
+  "files_total": 900,
+  "code_files": 596,
+  "code_lines": 105329,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "b4e092d7a4123350",
+ "facts_hash": "5d6ecf4e0c1f742c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 259,
+   ".ts": 261,
    ".sql": 143,
    ".tsx": 106,
    ".mjs": 77,
@@ -9025,7 +9025,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -9034,7 +9034,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -9043,7 +9043,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -9052,7 +9052,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -9061,7 +9061,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -9088,7 +9088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -9120,7 +9120,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "*",
@@ -9138,7 +9138,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "/admin/contatos",
@@ -9205,7 +9205,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "/catalogos",
@@ -9214,7 +9214,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/contato",
@@ -9271,7 +9271,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/minha-conta",
@@ -9293,7 +9293,7 @@
      "save_my_selection",
      "set_my_selection_archived"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -9311,7 +9311,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "/montar-kit",
@@ -9320,7 +9320,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/orcamento",
@@ -9352,7 +9352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "/selecoes/compartilhada",
@@ -9361,7 +9361,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/sobre",
@@ -9857,7 +9857,7 @@
   {
    "module": "api",
    "files": 44,
-   "lines": 6145,
+   "lines": 6104,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10227,11 +10227,12 @@
   },
   {
    "module": "shared",
-   "files": 13,
-   "lines": 497,
+   "files": 14,
+   "lines": 579,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
+    "catalogAccess.ts: CANONICAL_PROJECT_ID, CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, CatalogEnv, resolveCatalogApiKey",
     "catalogEditorial.ts: CatalogEditorialStatus, CatalogEditorialEntry, CatalogEditorialId, catalogEditorialEntries, resolveCatalogEditorialId, isCatalogEditorialEntryPublic",
     "catalogMeta.ts: CATALOGS_INDEX_TITLE, CATALOGS_INDEX_DESCRIPTION, catalogCollectionTitle",
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
@@ -10246,17 +10247,18 @@
     "supplierText.ts: cleanSupplierText"
    ],
    "docs": [
+    "catalogAccess.ts: E-169: a chave, o recurso e a origem do catálogo público tinham três ordens de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` primeiro, o sitemap e a página de produto liam só `VITE_SUPABASE_PUBLISHABLE_KEY`, e o cliente repetia a mesma regra no bundle. Resultado: um a …",
     "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL.",
     "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
     "ideaLandingPages.ts: Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação.",
     "pageMeta.ts: Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição depois da hidrata …",
-    "privacyNotice.ts: Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa.",
-    "siteName.ts: Nome da marca usado no sufixo de todo `<title>`. Vive aqui porque o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) precisam compor o mesmo título para a mesma URL. Com o literal duplicado nos dois lados, uma mudança de assinatura da marca passava em um e não n …"
+    "privacyNotice.ts: Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa."
    ],
    "deps": [],
    "imports_modules": [],
    "file_list": [
     "shared/campaignYears.ts",
+    "shared/catalogAccess.ts",
     "shared/catalogEditorial.ts",
     "shared/catalogMeta.ts",
     "shared/contactRules.ts",
@@ -10535,7 +10537,7 @@
   {
    "module": "src/lib",
    "files": 122,
-   "lines": 12615,
+   "lines": 12601,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10804,8 +10806,8 @@
   },
   {
    "module": "tests",
-   "files": 88,
-   "lines": 17116,
+   "files": 89,
+   "lines": 17192,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11096,7 +11098,6 @@
     "scripts/ai-context/cenarios.mjs"
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY": [
-    "api/_lib/catalogValidation.ts",
     "docs/audits/plan-review-20260912/reproduce.mjs"
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY_V2": [
@@ -11289,7 +11290,6 @@
    ],
    "SITE_PUBLIC_ORIGIN": [
     "api/_lib/commercialTeamAlerts.ts",
-    "api/_lib/publicProductPage.ts",
     "api/_lib/siteOrigin.ts",
     "api/notifications.ts",
     "tests/api/site-origin.test.ts"
@@ -11460,7 +11460,6 @@
     "src/lib/catalog.ts"
    ],
    "VITE_PUBLIC_URL": [
-    "api/_lib/publicProductPage.ts",
     "src/lib/siteOrigin.ts"
    ],
    "VITE_QUOTE_DECISION_GROUPS_ENABLED": [
@@ -11488,12 +11487,8 @@
     "scripts/maintenance/maintenance.unit.mjs"
    ],
    "VITE_SUPABASE_PUBLISHABLE_KEY": [
-    "api/_lib/catalogValidation.ts",
-    "api/_lib/publicProductPage.ts",
-    "api/sitemap.ts",
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
-    "src/lib/catalog.ts",
     "tests/catalog-public-contract.node.mjs"
    ],
    "VITE_SUPABASE_URL": [
@@ -13406,15 +13401,7 @@
   ],
   "role_checks": [
    {
-    "file": "api/sitemap.ts",
-    "value": "anon"
-   },
-   {
-    "file": "api/_lib/publicProductPage.ts",
-    "value": "anon"
-   },
-   {
-    "file": "src/lib/catalog.ts",
+    "file": "shared/catalogAccess.ts",
     "value": "anon"
    },
    {
@@ -13632,6 +13619,14 @@
     "text": "conferirem a regra num lugar só."
    },
    {
+    "file": "shared/catalogAccess.ts",
+    "text": "de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY`"
+   },
+   {
+    "file": "shared/catalogAccess.ts",
+    "text": "e o cliente repetia a mesma regra no bundle. Resultado: um ambiente com"
+   },
+   {
     "file": "shared/contactRules.ts",
     "text": "E-166: a validação de contato estava copiada entre o front e as funções, e as"
    },
@@ -13778,6 +13773,10 @@
    {
     "file": "src/lib/campaignPresets.ts",
     "text": "resolveCampaignFilters para nunca divergir da regra aplicada na consulta."
+   },
+   {
+    "file": "src/lib/catalog.ts",
+    "text": "E-169: reexporta a regra única (shared/catalogAccess.ts) em vez de manter um clone."
    },
    {
     "file": "src/lib/catalog.ts",
@@ -15551,6 +15550,16 @@
     "value": "'America/Sao_Paulo'"
    },
    {
+    "file": "shared/catalogAccess.ts",
+    "name": "LEGACY_PRODUCT_RESOURCE",
+    "value": "'v_products_public'"
+   },
+   {
+    "file": "shared/catalogAccess.ts",
+    "name": "PUBLIC_PRODUCT_RESOURCE",
+    "value": "'v_site_products_public'"
+   },
+   {
     "file": "shared/catalogEditorial.ts",
     "name": "EDITORIAL_TIME_ZONE",
     "value": "'America/Sao_Paulo'"
@@ -15979,12 +15988,6 @@
     "kind": "escreve"
    },
    {
-    "file": "api/sitemap.ts",
-    "field": "role",
-    "value": "anon",
-    "kind": "compara"
-   },
-   {
     "file": "api/_lib/commercialTeamAlerts.ts",
     "field": "status",
     "value": "sent",
@@ -16009,7 +16012,7 @@
     "kind": "compara"
    },
    {
-    "file": "api/_lib/publicProductPage.ts",
+    "file": "shared/catalogAccess.ts",
     "field": "role",
     "value": "anon",
     "kind": "compara"
@@ -16391,12 +16394,6 @@
     "field": "type",
     "value": "occasion",
     "kind": "escreve"
-   },
-   {
-    "file": "src/lib/catalog.ts",
-    "field": "role",
-    "value": "anon",
-    "kind": "compara"
    },
    {
     "file": "src/lib/commemorativeDates.ts",
@@ -29855,6 +29852,26 @@
     "name": "o último item do menu está dentro do diálogo que rola"
    },
    {
+    "file": "tests/ui/ordenacao-chave-catalogo.test.ts",
+    "name": "E-169 / ordem unica da chave do catalogo"
+   },
+   {
+    "file": "tests/ui/ordenacao-chave-catalogo.test.ts",
+    "name": "as tres camadas leem a mesma chave, nas mesmas ordens"
+   },
+   {
+    "file": "tests/ui/ordenacao-chave-catalogo.test.ts",
+    "name": "chave secreta nunca e aceita, venha de qual variavel vier"
+   },
+   {
+    "file": "tests/ui/ordenacao-chave-catalogo.test.ts",
+    "name": "recursos e origem seguem a mesma regra em todas as camadas"
+   },
+   {
+    "file": "tests/ui/ordenacao-chave-catalogo.test.ts",
+    "name": "nenhuma camada mantem leitura propria das variaveis do catalogo"
+   },
+   {
     "file": "tests/ui/product-card-memo.test.tsx",
     "name": "E-125: o cartão é memoizado"
    },
@@ -33356,9 +33373,7 @@
     },
     "role": {
      "anon": [
-      "compara:api/_lib/publicProductPage.ts",
-      "compara:api/sitemap.ts",
-      "compara:src/lib/catalog.ts",
+      "compara:shared/catalogAccess.ts",
       "compara:src/lib/siteSupabaseConfig.ts"
      ]
     },
@@ -37789,7 +37804,7 @@
   },
   "api/sitemap.ts": {
    "path": "api/sitemap.ts",
-   "lines": 215,
+   "lines": 197,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function productLastModified",
@@ -37797,24 +37812,13 @@
     "default async"
    ],
    "env": [
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "params": [
     {
      "name": "REQUEST_TIMEOUT_MS",
      "value": "8_000"
     }
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "anon",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "anon"
    ]
   },
   "api/_lib/apiError.ts": {
@@ -37850,14 +37854,10 @@
   },
   "api/_lib/catalogValidation.ts": {
    "path": "api/_lib/catalogValidation.ts",
-   "lines": 146,
+   "lines": 148,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function reconcileQuoteItems"
-   ],
-   "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
    ],
    "errors": [
     "A quantidade do produto ${index + 1} está abaixo do mínimo atual.",
@@ -38227,7 +38227,7 @@
   },
   "api/_lib/publicProductPage.ts": {
    "path": "api/_lib/publicProductPage.ts",
-   "lines": 166,
+   "lines": 141,
    "exports": [
     "const NETWORK_TIMEOUT_MS",
     "interface PublicProductRow",
@@ -38242,11 +38242,8 @@
    ],
    "env": [
     "NODE_ENV",
-    "SITE_PUBLIC_ORIGIN",
     "SITE_TEST_APP_SHELL",
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "errors": [
     "invalid app shell"
@@ -38256,16 +38253,6 @@
      "name": "NETWORK_TIMEOUT_MS",
      "value": "8_000"
     }
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "anon",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "anon"
    ],
    "rule_comments": [
     "O caminho alternativo existe somente sob Vitest e aponta para uma"
@@ -41274,6 +41261,47 @@
      "value": "'America/Sao_Paulo'"
     }
    ]
+  },
+  "shared/catalogAccess.ts": {
+   "path": "shared/catalogAccess.ts",
+   "lines": 82,
+   "exports": [
+    "const CANONICAL_PROJECT_ID",
+    "const CANONICAL_CATALOG_URL",
+    "const LEGACY_PRODUCT_RESOURCE",
+    "const PUBLIC_PRODUCT_RESOURCE",
+    "type CatalogEnv",
+    "function resolveCatalogApiKey",
+    "function isPublicCatalogKey",
+    "function resolveCatalogResource",
+    "function resolveCatalogOrigin",
+    "function resolveCatalogBaseUrl"
+   ],
+   "params": [
+    {
+     "name": "LEGACY_PRODUCT_RESOURCE",
+     "value": "'v_products_public'"
+    },
+    {
+     "name": "PUBLIC_PRODUCT_RESOURCE",
+     "value": "'v_site_products_public'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "anon",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "anon"
+   ],
+   "rule_comments": [
+    "de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY`",
+    "e o cliente repetia a mesma regra no bundle. Resultado: um ambiente com"
+   ],
+   "doc": "E-169: a chave, o recurso e a origem do catálogo público tinham três ordens de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` primeiro, o sitemap e a página de produto liam só `VITE_SUPABASE_PUBLISHABLE_KEY`, e o cliente repetia a mesma regra no bundle. Resultado: um a …"
   },
   "shared/catalogEditorial.ts": {
    "path": "shared/catalogEditorial.ts",
@@ -45315,7 +45343,7 @@
   },
   "src/lib/catalog.ts": {
    "path": "src/lib/catalog.ts",
-   "lines": 576,
+   "lines": 562,
    "exports": [
     "function resolveSupabaseUrl",
     "function resolvePublicApiKey",
@@ -45341,7 +45369,6 @@
    ],
    "env": [
     "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
@@ -45362,17 +45389,8 @@
      "value": "12_000"
     }
    ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "anon",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "anon"
-   ],
    "rule_comments": [
+    "E-169: reexporta a regra única (shared/catalogAccess.ts) em vez de manter um clone.",
     "E-110: prévias que só exibem a foto (cartões de categoria, capas) pedem o mínimo",
     "descartados — o SKU exato deve ser encontrado fora do recorte que",
     "Sem o signal de quem chamou: a consulta é compartilhada e não pode ser"
@@ -50584,6 +50602,18 @@
     "o último item do menu está dentro do diálogo que rola"
    ]
   },
+  "tests/ui/ordenacao-chave-catalogo.test.ts": {
+   "path": "tests/ui/ordenacao-chave-catalogo.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "E-169 / ordem unica da chave do catalogo",
+    "as tres camadas leem a mesma chave, nas mesmas ordens",
+    "chave secreta nunca e aceita, venha de qual variavel vier",
+    "recursos e origem seguem a mesma regra em todas as camadas",
+    "nenhuma camada mantem leitura propria das variaveis do catalogo"
+   ]
+  },
   "tests/ui/product-card-memo.test.tsx": {
    "path": "tests/ui/product-card-memo.test.tsx",
    "lines": 52,
@@ -50690,10 +50720,26 @@
   }
  },
  "git": {
-  "sha": "89f0468b06d5618d2563b1a60a6c2f4ad12a1262",
+  "sha": "1101addc50b9a6908c25d7e2586e30283c4edd99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "1101add",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)",
+    "files": [
+     "api/_lib/catalogValidation.ts",
+     "api/_lib/publicProductPage.ts",
+     "api/sitemap.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "shared/catalogAccess.ts",
+     "src/lib/catalog.ts",
+     "tests/ui/ordenacao-chave-catalogo.test.ts"
+    ]
+   },
    {
     "sha": "89f0468",
     "date": "2026-12-05",
@@ -51059,21 +51105,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "e2e/smoke.spec.ts"
     ]
-   },
-   {
-    "sha": "64ade88",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): indice marca a etapa E-091 (E-091) (#444)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/CatalogsPage.tsx",
-     "src/pages/CommemorativeDatesPage.tsx",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/QuotePage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -51083,19 +51114,15 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    14
+    15
    ],
    [
     "e2e/smoke.spec.ts",
-    9
+    8
    ],
    [
     "tests/api/contracts/validation-matrix.contract.test.ts",
     4
-   ],
-   [
-    "src/pages/QuotePage.tsx",
-    3
    ],
    [
     "tests/api/notification-events-whatsapp.test.ts",
@@ -51126,11 +51153,11 @@
     2
    ],
    [
-    "src/components/ProductCard.tsx",
+    "src/pages/QuotePage.tsx",
     2
    ],
    [
-    "src/pages/CatalogPage.tsx",
+    "src/components/ProductCard.tsx",
     2
    ],
    [
@@ -51155,6 +51182,10 @@
    ],
    [
     "api/notification-events-resend.ts",
+    2
+   ],
+   [
+    "api/_lib/leadHandler.ts",
     2
    ]
   ]

@@ -7,7 +7,7 @@
    "modulo": "api",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2820,
+   "linhas": 2802,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -67,7 +67,6 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -91,9 +90,7 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_APP_SECRET",
     "WHATSAPP_GRAPH_API_VERSION",
@@ -146,7 +143,7 @@
    "modulo": "api/_lib",
    "arquivos": 28,
    "testes": 0,
-   "linhas": 3325,
+   "linhas": 3302,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -175,7 +172,6 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -198,9 +194,7 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -289,7 +283,6 @@
     "VITE_SITE_PREVIEW_PROJECT_REF",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -357,7 +350,6 @@
     "VITE_SITE_PREVIEW_PROJECT_REF",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -385,7 +377,7 @@
    "modulo": "lib",
    "arquivos": 64,
    "testes": 58,
-   "linhas": 7699,
+   "linhas": 7685,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -460,7 +452,6 @@
     "VITE_SITE_PREVIEW_PROJECT_REF",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -620,7 +611,6 @@
     "VITE_SITE_PREVIEW_PROJECT_REF",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -651,9 +641,9 @@
   },
   {
    "modulo": "shared",
-   "arquivos": 13,
+   "arquivos": 14,
    "testes": 0,
-   "linhas": 497,
+   "linhas": 579,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -667,7 +657,9 @@
    "canais_realtime": [],
    "env": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "anon"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],

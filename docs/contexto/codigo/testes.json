@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 263,
+ "total": 264,
  "por_tipo": {
   "contrato": 11,
   "e2e": 20,
   "pytest": 4,
-  "unit": 183
+  "unit": 184
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 88
+   "arquivos": 89
   },
   {
    "padrao": "e2e/",
@@ -1910,6 +1910,16 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/ui/ordenacao-chave-catalogo.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "shared/catalogAccess.ts",
+    "src/lib/catalog.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/ui/product-card-memo.test.tsx",
    "tipo": "unit",
    "linhas": 52,
@@ -2148,6 +2158,7 @@
   "scripts/validate-persuasion-limits.mjs": 1,
   "scripts/validate-visual-approvals.mjs": 1,
   "shared/campaignYears.ts": 4,
+  "shared/catalogAccess.ts": 1,
   "shared/catalogEditorial.ts": 2,
   "shared/catalogMeta.ts": 2,
   "shared/contactRules.ts": 1,
@@ -2188,7 +2199,7 @@
   "src/lib/browserCompat.ts": 1,
   "src/lib/campaignBrief.ts": 3,
   "src/lib/campaignPresets.ts": 1,
-  "src/lib/catalog.ts": 7,
+  "src/lib/catalog.ts": 8,
   "src/lib/catalogComparison.ts": 1,
   "src/lib/catalogFilters.ts": 1,
   "src/lib/catalogLibrary.ts": 2,

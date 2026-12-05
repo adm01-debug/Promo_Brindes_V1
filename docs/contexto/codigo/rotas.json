@@ -52,7 +52,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": false,
@@ -206,8 +206,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 23
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -241,8 +243,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -275,8 +279,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -309,8 +315,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -344,8 +352,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -378,8 +388,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -402,7 +414,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 8
+   "arquivos_puxados": 9
   },
   {
    "protegida": false,
@@ -436,8 +448,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 23
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -471,8 +485,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 23
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -505,8 +521,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 18
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,
@@ -529,7 +547,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -562,8 +580,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -604,8 +624,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -641,8 +663,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 20
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -665,7 +689,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": false,
@@ -688,7 +712,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "protegida": false,
@@ -778,7 +802,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -817,7 +841,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -1001,7 +1025,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -1051,7 +1075,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -1101,7 +1125,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -1142,7 +1166,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,
@@ -1261,7 +1285,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "protegida": false,
@@ -1299,7 +1323,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,
@@ -1333,7 +1357,6 @@
    "arquivo": "api/briefing-assets.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1354,7 +1377,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1400,7 +1422,6 @@
    "arquivo": "api/commercial-alerts.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1421,7 +1442,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1464,7 +1484,6 @@
    "arquivo": "api/contact-requests.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1485,7 +1504,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1524,7 +1542,6 @@
    "arquivo": "api/cron-watchdog.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1545,7 +1562,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1585,7 +1601,6 @@
    "arquivo": "api/customer-proposals.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1606,7 +1621,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1648,7 +1662,6 @@
    "arquivo": "api/health.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1669,7 +1682,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1707,11 +1719,8 @@
    "tabelas": [],
    "env": [
     "NODE_ENV",
-    "SITE_PUBLIC_ORIGIN",
     "SITE_TEST_APP_SHELL",
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "rpcs": [],
    "diretos": {
@@ -1733,7 +1742,6 @@
    "arquivo": "api/notification-events-resend.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1755,7 +1763,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1797,7 +1804,6 @@
    "arquivo": "api/notification-events-whatsapp.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1818,7 +1824,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_APP_SECRET",
     "WHATSAPP_GRAPH_API_VERSION",
@@ -1863,7 +1868,6 @@
    "arquivo": "api/notifications.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1884,7 +1888,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -1942,11 +1945,8 @@
     "NODE_ENV",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
-    "SITE_PUBLIC_ORIGIN",
     "SITE_TEST_APP_SHELL",
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "rpcs": [],
    "diretos": {
@@ -1970,7 +1970,6 @@
    "arquivo": "api/quote-requests.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1991,7 +1990,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -2030,7 +2028,6 @@
    "arquivo": "api/retention.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -2051,7 +2048,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -2108,7 +2104,6 @@
    "arquivo": "api/shared-selections.ts",
    "tabelas": [],
    "env": [
-    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -2129,7 +2124,6 @@
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "WHATSAPP_ACCESS_TOKEN",
     "WHATSAPP_GRAPH_API_VERSION",
     "WHATSAPP_PHONE_NUMBER_ID",
@@ -2172,11 +2166,8 @@
    "tabelas": [],
    "env": [
     "NODE_ENV",
-    "SITE_PUBLIC_ORIGIN",
     "SITE_TEST_APP_SHELL",
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "rpcs": [],
    "diretos": {
@@ -2215,19 +2206,15 @@
    "tabelas": [],
    "env": [
     "NODE_ENV",
-    "SITE_PUBLIC_ORIGIN",
     "SITE_TEST_APP_SHELL",
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_PUBLIC_URL",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "rpcs": [],
    "diretos": {
     "tabelas": [],
     "rpcs": [],
     "env": [
-     "VITE_PRODUCT_CATALOG_RESOURCE",
-     "VITE_SUPABASE_PUBLISHABLE_KEY"
+     "VITE_PRODUCT_CATALOG_RESOURCE"
     ]
    },
    "origem": "vercel/api",
