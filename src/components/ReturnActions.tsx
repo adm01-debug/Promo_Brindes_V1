@@ -27,7 +27,7 @@ export function ReturnActions({ fallbackTo, fallbackLabel }: ReturnActionsProps)
           type="button"
           onClick={() => {
             trackFunnelEvent('navigation_return_used', { origin: location.pathname, destination: 'history' });
-            navigate(-1);
+            void navigate(-1);
           }}
         >
           <ArrowLeft size={17} aria-hidden="true" /> Voltar

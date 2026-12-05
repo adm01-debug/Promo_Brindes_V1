@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Download, MessageCircleMore, PackageOpen, RefreshCw, Send } from 'lucide-react';
+import { Check, Download, MessageCircleMore, PackageOpen, RefreshCw, Send } from 'lucide-react';
 import { type FormEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CustomerRoute } from '../components/CustomerRoute';

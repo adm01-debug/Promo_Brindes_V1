@@ -1,5 +1,5 @@
 import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Mail, MessageCircle, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock3, Mail, MessageCircle, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
