@@ -1,3 +1,4 @@
+import { emailIsValid } from '../../shared/contactRules';
 import { localDateInputValue } from './quoteCalendar';
 import { siteSupabase } from './siteSupabase';
 import {
@@ -37,7 +38,6 @@ export interface CustomerProfileCorrection {
   company: string | null;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function customerPayloadIsObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -257,7 +257,7 @@ export async function correctMyData(displayName: string, company: string): Promi
 
 export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {
   const normalizedConfirmation = confirmationEmail.trim().toLowerCase();
-  if (!EMAIL_PATTERN.test(normalizedConfirmation)) throw new Error('invalid_email_confirmation');
+  if (!emailIsValid(normalizedConfirmation)) throw new Error('invalid_email_confirmation');
   // E-083: maiúscula não impede a exclusão prevista na política de privacidade.
   if (normalizedConfirmation !== accountEmail.trim().toLowerCase()) throw new Error('invalid_email_confirmation');
   const { data, error } = await runSiteRpc(requireClient().rpc('delete_my_data'));

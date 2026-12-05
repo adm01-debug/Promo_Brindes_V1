@@ -1,3 +1,4 @@
+import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
@@ -17,19 +18,12 @@ const channelOptions: Array<{ value: QuoteResponseChannel; label: string }> = [
   { value: 'whatsapp', label: 'Por WhatsApp' },
 ];
 
-function formatPhone(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-}
 
 function validate(lead: ContactLead) {
   const errors: Partial<Record<keyof ContactLead, string>> = {};
   if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.';
-  if (lead.phone && lead.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.';
+  if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.';
+  if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.';
   else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) {
     errors.phone = `Informe um telefone com DDD para conversarmos ${lead.responseChannel === 'whatsapp' ? 'pelo WhatsApp' : 'por telefone'}, ou escolha outro canal.`;
   }
