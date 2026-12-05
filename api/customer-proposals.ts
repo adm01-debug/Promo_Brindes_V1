@@ -3,6 +3,7 @@ import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
+import { missingProposalField, proposalIdFromBody } from './_lib/schemas/customerProposal.js';
 
 const PROPOSAL_BUCKET = 'customer-proposals';
 export const REQUEST_TIMEOUT_MS = 10_000;
@@ -18,7 +19,7 @@ function hasAllowedOrigin(request: ApiRequest): boolean {
   return allowedSiteOrigins().has(header(request, 'origin'));
 }
 
-function proposalPayload(request: ApiRequest): { proposalId?: string; error?: 'unsupported_media_type' | 'payload_too_large' | 'invalid_proposal' } {
+function proposalPayload(request: ApiRequest): { proposalId?: string; body?: Record<string, unknown>; error?: 'unsupported_media_type' | 'payload_too_large' | 'invalid_proposal' } {
   if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') return { error: 'unsupported_media_type' };
   let parsed: unknown;
   try {
@@ -29,10 +30,10 @@ function proposalPayload(request: ApiRequest): { proposalId?: string; error?: 'u
   } catch {
     return { error: 'invalid_proposal' };
   }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { error: 'invalid_proposal' };
-  // E-010: sem coerção; `proposalId` precisa vir como texto.
-  const proposalId = (parsed as { proposalId?: unknown }).proposalId;
-  return typeof proposalId === 'string' ? { proposalId } : { error: 'invalid_proposal' };
+  // E-010: contrato em `api/_lib/schemas/customerProposal.ts` — sem coerção,
+  // `proposalId` precisa ser UUID.
+  const proposalId = proposalIdFromBody(parsed);
+  return { proposalId: proposalId || undefined, body: parsed as Record<string, unknown> };
 }
 
 function hasControlCharacter(value: string): boolean {
@@ -103,7 +104,14 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const proposalId = payload.proposalId || '';
   if (!UUID_PATTERN.test(proposalId)) {
-    response.status(422).json({ error: 'invalid_proposal', message: 'Proposta inválida.' });
+    // E-010: quando o cliente manda outro nome de campo (`quoteId`), a resposta
+    // 422 diz qual veio; com `proposalId` presente e inválido, fica a genérica.
+    // O corpo já foi lido em `proposalPayload` — reler `request.body` aqui
+    // reexecuta o getter da Vercel e estoura SyntaxError fora do `try`.
+    const field = missingProposalField(payload.body);
+    response.status(422).json(field
+      ? { error: 'invalid_proposal', field, message: 'Proposta inválida.' }
+      : { error: 'invalid_proposal', message: 'Proposta inválida.' });
     return;
   }
   let timeout: ReturnType<typeof setTimeout> | undefined;

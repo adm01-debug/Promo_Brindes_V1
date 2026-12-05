@@ -123,6 +123,7 @@ describe('download autenticado de propostas', () => {
     ['ID com caminho', () => request({ body: { proposalId: '../segredo' } }), 422],
     ['quoteId no lugar de proposalId', () => request({ body: { quoteId: '11111111-1111-4111-8111-111111111111' } }), 422],
     ['proposalId numérico', () => request({ body: { proposalId: 42 } }), 422],
+    ['proposalId vazio', () => request({ body: { proposalId: '' } }), 422],
     ['conteúdo text/plain', () => request({ headers: { origin: 'https://promo-brindes-v1.vercel.app', authorization: `Bearer ${'a'.repeat(40)}`, 'content-type': 'text/plain' } }), 415],
   ] as const)('%s responde status exato antes de acessar o banco (E-010/E-030)', async (_label, build, status) => {
     configure();
@@ -131,6 +132,17 @@ describe('download autenticado de propostas', () => {
     const current = responseDouble();
     await proposalHandler(build(), current.response);
     expect(current.result.statusCode).toBe(status);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('E-010: quoteId no lugar de proposalId responde 422 nomeando o campo recebido', async () => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const current = responseDouble();
+    await proposalHandler(request({ body: { quoteId: '11111111-1111-4111-8111-111111111111' } }), current.response);
+    expect(current.result.statusCode).toBe(422);
+    expect(current.result.body).toMatchObject({ error: 'invalid_proposal', field: 'quoteId' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
