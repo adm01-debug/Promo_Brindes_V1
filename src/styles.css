@@ -223,6 +223,19 @@
   --radius: 14px;
   --radius-lg: 24px;
   --header-height: 76px;
+  /* N-038: escala única de camadas — cada camada nova usa a variável, não um número solto. */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-content: 2;
+  --z-suggestions: 30;
+  --z-tray: 35;
+  --z-header: 50;
+  --z-fab: 45;
+  --z-dialog: 80;
+  --z-overlay: 100;
+  --z-overlay-nested: 120;
+  --z-notice: 200;
+  --z-skip-link: 1000;
 }
 
 * { box-sizing: border-box; }
@@ -285,7 +298,7 @@ p { text-wrap: pretty; }
 
 .offline-banner strong { font-weight: 800; }
 
-.skip-link { position: fixed; z-index: 1000; top: 10px; left: 10px; padding: 12px 16px; color: #fff; background: var(--ink); border-radius: 8px; transform: translateY(-150%); transition: transform 160ms ease; }
+.skip-link { position: fixed; z-index: var(--z-skip-link); top: 10px; left: 10px; padding: 12px 16px; color: #fff; background: var(--ink); border-radius: 8px; transform: translateY(-150%); transition: transform 160ms ease; }
 
 
 .skip-link:focus { transform: translateY(0); }
@@ -397,7 +410,7 @@ p { text-wrap: pretty; }
 .utility-bar a:hover { color: #8df6b8; }
 
 
-.site-header { position: sticky; z-index: 50; top: 0; background: rgb(255 254 250 / 0.94); border-bottom: 1px solid rgb(23 26 24 / 0.12); backdrop-filter: blur(18px); }
+.site-header { position: sticky; z-index: var(--z-header); top: 0; background: rgb(255 254 250 / 0.94); border-bottom: 1px solid rgb(23 26 24 / 0.12); backdrop-filter: blur(18px); }
 
 
 .site-header__inner { min-height: var(--header-height); display: flex; align-items: center; gap: 28px; }
@@ -452,6 +465,7 @@ p { text-wrap: pretty; }
 
 
 /* E-144: a gaveta rola dentro da janela; sem o limite de altura os ?ltimos links ficam inalcan??veis em tela baixa. */
+/* N-036: menu de celular com altura limitada à janela e rolagem interna. */
 .mobile-nav { max-height: calc(100vh - var(--header-height)); max-height: calc(100dvh - var(--header-height)); padding: 18px 24px 28px; overflow-y: auto; overscroll-behavior: contain; background: var(--white); border-top: 1px solid var(--line); }
 
 
@@ -644,7 +658,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card__compare:disabled { cursor: not-allowed; opacity: 0.4; }
 
-.compare-tray { position: sticky; z-index: 35; bottom: 0; padding-block: 14px 18px; color: #fff; background: rgb(23 26 24 / 0.97); border-top: 2px solid var(--green); box-shadow: 0 -14px 38px rgb(23 26 24 / 0.16); }
+.compare-tray { position: sticky; z-index: var(--z-tray); bottom: 0; padding-block: 14px 18px; color: #fff; background: rgb(23 26 24 / 0.97); border-top: 2px solid var(--green); box-shadow: 0 -14px 38px rgb(23 26 24 / 0.16); }
 
 
 /* E-161: minmax(0, 1fr) impede a tabela (min-width 620px) de esticar a grade e a página no celular. */
@@ -1200,7 +1214,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .standalone-message { min-height: 75vh; display: grid; place-items: center; padding-block: 60px; }
 
 /* Quote drawer */
-.drawer-backdrop { position: fixed; z-index: 100; inset: 0; display: flex; justify-content: flex-end; background: rgb(15 17 16 / 0.58); backdrop-filter: blur(5px); }
+.drawer-backdrop { position: fixed; z-index: var(--z-overlay); inset: 0; display: flex; justify-content: flex-end; background: rgb(15 17 16 / 0.58); backdrop-filter: blur(5px); }
 
 
 .quote-drawer { width: min(100%, 520px); height: 100%; display: flex; flex-direction: column; background: var(--paper); box-shadow: -30px 0 80px rgb(0 0 0 / 0.22); animation: drawer-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -1326,7 +1340,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .quote-clear-confirmation .button { flex: 1 1 150px; }
 
-.mobile-selection-fab { position: fixed; z-index: 45; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); min-height: 50px; display: none; align-items: center; gap: 8px; padding: 7px 8px 7px 17px; color: #fff; background: var(--ink); border: 0; border-radius: 999px; box-shadow: 0 15px 38px rgb(0 0 0 / 0.28); font-size: 0.77rem; font-weight: 750; }
+.mobile-selection-fab { position: fixed; z-index: var(--z-fab); right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); min-height: 50px; display: none; align-items: center; gap: 8px; padding: 7px 8px 7px 17px; color: #fff; background: var(--ink); border: 0; border-radius: 999px; box-shadow: 0 15px 38px rgb(0 0 0 / 0.28); font-size: 0.77rem; font-weight: 750; }
 
 
 .mobile-selection-fab span { width: 35px; height: 35px; display: grid; place-items: center; color: var(--ink); background: var(--green); border-radius: 50%; }
@@ -1598,7 +1612,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-submit span { color: var(--muted); font-size: 0.66rem; }
 
 
-.selection-undo { position: fixed; z-index: 100; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 11px; min-height: 50px; padding: 9px 10px 9px 15px; color: #fff; background: var(--ink); border: 1px solid #fff; border-radius: 999px; box-shadow: 5px 5px 0 var(--blue); font-size: 0.72rem; font-weight: 700; }
+/* N-037: aviso acima da sobreposição (--z-notice) e deslocado para cima do rodapé do painel de seleção, para o botão de enviar briefing não ficar coberto. */
+.selection-undo { position: fixed; z-index: var(--z-notice); right: 22px; bottom: 22px; display: flex; align-items: center; gap: 11px; min-height: 50px; padding: 9px 10px 9px 15px; color: #fff; background: var(--ink); border: 1px solid #fff; border-radius: 999px; box-shadow: 5px 5px 0 var(--blue); font-size: 0.72rem; font-weight: 700; }
+/* N-037: com o painel de seleção aberto o aviso sobe acima do rodapé fixo (botão de enviar briefing). */
+.selection-undo[data-drawer='open'] { right: calc(min(100%, 520px) + 22px); }
+@media (max-width: 560px) { .selection-undo[data-drawer='open'] { right: 12px; bottom: 92px; } }
 
 
 .selection-undo button { min-height: 32px; display: inline-grid; place-items: center; color: var(--ink); background: var(--acid); border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
@@ -2830,7 +2848,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .mobile-filter-trigger { display: none; }
 
 
-.filter-drawer-backdrop { position: fixed; z-index: 1200; inset: 0; display: flex; justify-content: flex-end; background: rgb(17 20 16 / 0.62); backdrop-filter: blur(3px); }
+.filter-drawer-backdrop { position: fixed; z-index: var(--z-overlay-nested); inset: 0; display: flex; justify-content: flex-end; background: rgb(17 20 16 / 0.62); backdrop-filter: blur(3px); }
 
 
 .filter-drawer { width: min(100%, 480px); height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; color: var(--ink); background: var(--paper); box-shadow: -12px 0 40px rgb(0 0 0 / 0.24); animation: filter-drawer-in 220ms ease-out both; }
@@ -3036,7 +3054,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* Descoberta assistida — briefing, busca semântica e respostas contextuais */
 .smart-search { position: relative; z-index: 12; }
 
-.search-suggestions { position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; left: 0; display: none; overflow: hidden; padding: 7px; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 7px 7px 0 var(--ink); }
+.search-suggestions { position: absolute; z-index: var(--z-suggestions); top: calc(100% + 10px); right: 0; left: 0; display: none; overflow: hidden; padding: 7px; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 7px 7px 0 var(--ink); }
 
 
 .search-suggestions.is-open { display: grid; pointer-events: auto; }
@@ -3316,7 +3334,7 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .saved-selections__empty h3 { margin: 0; font-size: 1.5rem; }
 .saved-selections__empty p { max-width: 650px; margin: 0; line-height: 1.5; }
 .saved-selections__empty a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 800; }
-.saved-selections__dialog-backdrop { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 20px; background: rgba(17,20,16,.75); }
+.saved-selections__dialog-backdrop { position: fixed; inset: 0; z-index: var(--z-overlay-nested); display: grid; place-items: center; padding: 20px; background: rgba(17,20,16,.75); }
 .saved-selections__dialog { width: min(480px, 100%); padding: 28px; border: 2px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 8px 8px 0 var(--blue); }
 .saved-selections__dialog h2 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -.06em; }
 .saved-selections__dialog p { margin: 0 0 24px; color: #343646; line-height: 1.55; }
@@ -3423,7 +3441,7 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .customer-adjustment__message.is-success { color: #153c26; background: #ddf7e5; }
 .customer-adjustment__message.is-error { color: #75300e; background: #fff0e9; }
 
-.customer-confirmation-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(9 13 10 / 76%); }
+.customer-confirmation-backdrop { position: fixed; z-index: var(--z-dialog); inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(9 13 10 / 76%); }
 .customer-confirmation { width: min(100%, 540px); padding: clamp(24px, 5vw, 42px); border: 2px solid var(--ink); border-radius: 22px; background: var(--paper); box-shadow: 9px 9px 0 var(--lime); }
 .customer-confirmation h2 { margin: 12px 0; font-size: clamp(1.8rem, 5vw, 2.7rem); }
 .customer-confirmation p { margin: 0; color: var(--muted); line-height: 1.55; }
@@ -3702,7 +3720,7 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .dates-sources p { margin: 0; font-size: .7rem; line-height: 1.6; }
 .dates-sources a { color: var(--acid); text-decoration: underline; text-underline-offset: 3px; }
 
-.occasion-detail-backdrop { position: fixed; z-index: 90; inset: 0; display: flex; justify-content: flex-end; padding-left: 20px; background: rgb(9 11 9 / 78%); backdrop-filter: blur(5px); }
+.occasion-detail-backdrop { position: fixed; z-index: var(--z-dialog); inset: 0; display: flex; justify-content: flex-end; padding-left: 20px; background: rgb(9 11 9 / 78%); backdrop-filter: blur(5px); }
 .occasion-detail { --detail-accent: #4844ff; width: min(680px, 100%); height: 100%; overflow-y: auto; padding: clamp(28px, 5vw, 55px); border-left: 3px solid var(--ink); color: var(--ink); background: #f8f4eb; box-shadow: -22px 0 70px rgb(0 0 0 / 34%); }
 .occasion-detail--cultura { --detail-accent: #ff8d80; }
 .occasion-detail--impacto { --detail-accent: #0e7540; }
