@@ -1661,5 +1661,3 @@ export const Constants = {
   },
 } as const
 
-
-// E-175: os tipos gerados do banco vivem em shared/ para que api/ (funcoes) e src/ (front) os consumam sem depender da pasta do front.
