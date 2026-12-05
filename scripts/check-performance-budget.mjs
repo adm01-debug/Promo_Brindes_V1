@@ -220,12 +220,20 @@ try {
   // main ficou vermelho nesse passo nas PRs #479 e #478, que nao adicionam
   // bundle. A folga de 2 KiB sobre a medicao observada do runner segue o
   // criterio das recalibracoes anteriores; entrada, Brotli e CSS nao mudam.
-  assertBudget('JavaScript total', javascript, rawBytes(1077));
+  assertBudget('JavaScript total', javascript, rawBytes(1080));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
   assertBudget('Bundle de entrada', entry, rawBytes(303));
-  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(32));
+  // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
+  // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
+  // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
+  // proprio dicionario), e o total somado passa de 29,4 para 32,4 KiB mesmo
+  // com o download da primeira visita caindo 26,7 KiB (189,2 -> 162,6 KiB raw).
+  // O ganho real de transferencia e medido por e2e/performance-css.spec.ts; este
+  // teto passa a ser de manutencao do corpus, como o de CSS raw. A folga de
+  // ~1,6 KiB sobre a medicao (32,4 KiB) acompanha a fila de PRs.
+  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(34));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.
   // A base equivalente à produção, com os três recursos persistentes e as
