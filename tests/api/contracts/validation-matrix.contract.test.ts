@@ -63,6 +63,24 @@ async function run(testCase: LeadErrorCase, headers: Record<string, string> = V2
   return result;
 }
 
+/**
+ * E-016: um caso por campo do payload com um tipo que o campo n\u00e3o aceita.
+ * Objeto onde se espera texto, texto onde se espera n\u00famero/booleano/lista,
+ * n\u00famero onde se espera objeto \u2014 o normalizador tem de nomear o campo.
+ */
+const TYPE_CASES: Array<[field: string, value: unknown]> = [
+  ['contact.name', 42], ['contact.email', 42], ['contact.phone', 42],
+  ['contact.message', 42], ['contact.deadline', 42],
+  ['contact.responseChannel', 42],
+  ['submittedAt', 42], ['clientRequestId', 42], ['pageUrl', 42],
+  ['items', 'nao-e-lista'], ['items[0].key', 42], ['items[0].name', 42],
+  ['items[0].quantity', {}], ['items[0].imageUrl', 42],
+  ['campaign', 'nao-e-objeto'], ['campaign.source', 42], ['campaign.mood', 42],
+  ['briefing', 'nao-e-objeto'], ['briefing.budgetScope', 42], ['briefing.budgetRange', 42],
+    ['consent', 'nao-e-objeto'], ['consent.accepted', 'sim'],
+  ['notificationPreferences', 'nao-e-objeto'],
+];
+
 describe('matriz de validação da v2 do fluxo de lead', () => {
   const fetchMock = vi.fn(async (_url: string | URL, _init?: RequestInit) => new Response('true', { status: 200 }));
   beforeEach(() => {
@@ -189,6 +207,21 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
     if (!shape.ok) expect(shape.field).toBe('contact.message');
     expect((strict.body as { error: string }).error).toBe('validation_failed');
     expect((strict.body as { fields: Array<{ field: string }> }).fields[0]!.field).toBe('contact.message');
+  });
+
+  // E-016: todo campo do payload de lead responde `invalid_type` quando recebe
+  // um tipo que n\u00e3o o dele, e nomeia o campo no path. Os casos de contato
+  // ficam no la\u00e7o de `TYPE_CASES`; os de or\u00e7amento usam itens.
+  it.each(TYPE_CASES)('E-016: tipo trocado em $0 nomeia o campo', async (path, value) => {
+    const kind = path.startsWith('contact.') && !path.startsWith('contact.deadline') ? 'contact' : 'quote';
+    const payload = kind === 'contact' ? contactPayload() : quotePayload();
+    mutate(payload, path, value);
+    const { result, response } = responseDouble();
+    await (kind === 'contact' ? contactHandler : quoteHandler)(leadRequest(payload, V2), response);
+    expect(result.statusCode).toBe(422);
+    const fields = (result.body as { fields: Array<{ field: string; code: string }> }).fields;
+    expect(fields).toContainEqual(expect.objectContaining({ field: path }));
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('contato com mensagem vazia continua válido e contato com nome ausente nomeia o campo', async () => {
