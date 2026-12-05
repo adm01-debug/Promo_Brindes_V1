@@ -122,6 +122,43 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
     expect((result.body as { fields: Array<{ field: string; code: string }> }).fields).toContainEqual(expect.objectContaining({ field: path, code }));
   });
 
+  // E-018: o recibo de consentimento recusado, com versão de aviso divergente e
+  // com `acceptedAt` fora da janela do servidor. Os dois primeiros vêm dos casos
+  // congelados ('consentimento-recusado' e 'consentimento-versao'); o terceiro
+  // não tem fixture — `acceptedAt` antigo é descartado e o pedido passa, com a
+  // data do servidor no lugar (E-188).
+  it('E-018: consent.accepted false responde 422 consent_required no campo consent', async () => {
+    const testCase = LEAD_ERROR_CASES.find((item) => item.name === 'consentimento-recusado')!;
+    const result = await run(testCase);
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toEqual(expect.objectContaining({ error: 'validation_failed', fields: [expect.objectContaining({ field: 'consent', code: 'consent_required' })] }));
+  });
+
+  it('E-018: versão do aviso divergente responde 422 invalid_value no campo consent', async () => {
+    const testCase = LEAD_ERROR_CASES.find((item) => item.name === 'consentimento-versao')!;
+    const result = await run(testCase);
+    expect(result.statusCode).toBe(422);
+    expect((result.body as { fields: unknown[] }).fields).toEqual([expect.objectContaining({ field: 'consent', code: 'invalid_value' })]);
+  });
+
+  it('E-018: acceptedAt fora da janela do servidor é descartado e o pedido é aceito', async () => {
+    // A RPC de gravação devolve o envelope do registro criado; o default do
+    // describe responde só `true` (serve à pré-checagem, não ao create).
+    // Sem provedor de e-mail o handler recusaria o alerta comercial antes de gravar.
+    vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
+    fetchMock.mockImplementation(async (url: string | URL) => String(url).includes('/preflight_site_lead_request')
+      ? new Response('true', { status: 200 })
+      : new Response(JSON.stringify({ requestId: '11111111-1111-4111-8111-111111111111', duplicate: false }), { status: 200 }));
+    const { result, response } = responseDouble();
+    const payload = mutate(contactPayload(), 'consent.acceptedAt', '2020-01-01T00:00:00.000Z');
+    await contactHandler(leadRequest(payload, V2), response);
+    expect(result.statusCode).toBe(201);
+    const create = fetchMock.mock.calls.find(([url]) => String(url).includes('/create_site_contact_request'));
+    // acceptedAt antigo é descartado: o recibo gravado leva a hora do servidor.
+    expect(JSON.stringify(create?.[1]?.body)).toContain('2026-09-08T12:00:00.000Z');
+    expect(JSON.stringify(create?.[1]?.body)).not.toContain('2020-01-01');
+  });
+
   it('item duplicado aponta o segundo item (E-019)', async () => {
     const payload = quotePayload();
     const items = payload.items as Array<Record<string, unknown>>;
