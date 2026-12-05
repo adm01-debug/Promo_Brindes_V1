@@ -16,7 +16,7 @@
   ],
   "servicos_logica": [
    "src/lib (67)",
-   "api/_lib (29)",
+   "api/_lib (31)",
    "src/context (3)"
   ],
   "testes": [
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
    "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)",
    "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)",
    "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)",
-   "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)",
-   "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)"
+   "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

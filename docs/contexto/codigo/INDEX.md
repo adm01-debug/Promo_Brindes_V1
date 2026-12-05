@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f1ef5e8bf46c3c6ee21b43685aacb8d448aa0974` (2026-12-05T22:26:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e156ae3e7328c3eeed2aff962ce557a49906bae` (2026-12-05T22:56:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (382), Markdown (212), SQL (143), JavaScript (78), JSON (33), YAML (23), CSS (11), Python (8)
+- linguagens: TypeScript (384), Markdown (212), SQL (143), JavaScript (78), JSON (33), YAML (23), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1099 |
-| arquivos_codigo | 467 |
-| linhas_codigo | 81023 |
+| arquivos_total | 1101 |
+| arquivos_codigo | 469 |
+| linhas_codigo | 81045 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -57,7 +57,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (20)
 - componentes: src/components (27), src/pages (20), src/context (2)
 - hooks: src/lib (7), src/context (2)
-- servicos_logica: src/lib (67), api/_lib (29), src/context (3)
+- servicos_logica: src/lib (67), api/_lib (31), src/context (3)
 - testes: co-localizado (*.test) (102), tests/ (96), e2e/ (21)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
@@ -70,7 +70,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | api | 0 | 16 | 16 | 0 | 0 | 0 |
-| api/_lib | 0 | 0 | 29 | 0 | 0 | 0 |
+| api/_lib | 0 | 0 | 31 | 0 | 0 | 0 |
 | components | 0 | 0 | 28 | 7 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
 | lib | 0 | 0 | 67 | 10 | 0 | 0 |
@@ -178,21 +178,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (65)
-- e2e/smoke.spec.ts (62)
-- package.json (48)
-- docs/DATABASE_DICTIONARY.md (39)
-- src/styles.css (38)
-- src/pages/QuotePage.tsx (33)
-- scripts/check-performance-budget.mjs (31)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (66)
+- e2e/smoke.spec.ts (61)
+- package.json (47)
+- docs/DATABASE_DICTIONARY.md (38)
+- src/styles.css (37)
+- src/pages/QuotePage.tsx (32)
+- scripts/check-performance-budget.mjs (30)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (27)
 - analise-prs/funcionalidades.csv (26)
-- docs/DATABASE_SCHEMA.md (26)
-- package-lock.json (24)
-- .github/workflows/quality.yml (23)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (26)
+- docs/DATABASE_SCHEMA.md (25)
 - .github/workflows/release.yml (23)
-- src/pages/CommemorativeDatesPage.tsx (22)
+- package-lock.json (23)
+- .github/workflows/quality.yml (22)
+- src/pages/CommemorativeDatesPage.tsx (21)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `0e156ae` refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)
 - 2026-12-05 `f1ef5e8` perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)
 - 2026-12-05 `5688e5a` refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)
 - 2026-12-05 `d62c05e` feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `97002ac` refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)
 - 2026-12-05 `03aea48` feat(a11y): anuncia o carregamento como região de status (E-102) (#474)
 - 2026-12-05 `1101add` fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)
-- 2026-12-05 `89f0468` fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

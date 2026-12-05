@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 118,
+ "total": 120,
  "por_camada": {
-  "api": 45,
+  "api": 47,
   "context": 3,
   "lib": 67,
   "python": 3
@@ -373,6 +373,72 @@
     "api/_lib"
    ],
    "coberto_por_testes": 12,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/notificationProviders.ts",
+   "camada": "api",
+   "exports": [
+    "ProviderDeliveryError",
+    "WhatsAppRequestConfig",
+    "configuredChannels",
+    "confirmationContext",
+    "emailChannelConfigured",
+    "itemDescription",
+    "safeDate",
+    "safeText",
+    "sendEmail",
+    "sendWhatsApp",
+    "whatsappChannelConfigured",
+    "whatsappRecipient",
+    "whatsappRequestConfig"
+   ],
+   "export_default": null,
+   "linhas": 212,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_ENV",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/notificationTypes.ts",
+   "camada": "api",
+   "exports": [],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "api",
+    "api/_lib"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -1105,7 +1171,7 @@
     "whatsappChannelConfigured"
    ],
    "export_default": "handler",
-   "linhas": 778,
+   "linhas": 536,
    "tabelas": [],
    "rpcs": [
     "claim_site_notification_deliveries",
@@ -1118,15 +1184,7 @@
    "edges": [],
    "env": [
     "CRON_SECRET",
-    "OPERATIONS_ALERT_WEBHOOK_URL",
-    "RESEND_API_KEY",
-    "SITE_EMAIL_FROM",
-    "SITE_PUBLIC_ORIGIN",
-    "VERCEL_ENV",
-    "WHATSAPP_ACCESS_TOKEN",
-    "WHATSAPP_GRAPH_API_VERSION",
-    "WHATSAPP_PHONE_NUMBER_ID",
-    "WHATSAPP_QUOTE_TEMPLATE"
+    "OPERATIONS_ALERT_WEBHOOK_URL"
    ],
    "externos": [
     "node:crypto"

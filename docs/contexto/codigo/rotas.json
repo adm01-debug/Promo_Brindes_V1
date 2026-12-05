@@ -210,7 +210,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -247,7 +247,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -283,7 +283,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -319,7 +319,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -356,7 +356,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,
@@ -392,7 +392,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -452,7 +452,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -489,7 +489,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -525,7 +525,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -584,7 +584,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -628,7 +628,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -667,7 +667,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,
@@ -1927,15 +1927,7 @@
     ],
     "env": [
      "CRON_SECRET",
-     "OPERATIONS_ALERT_WEBHOOK_URL",
-     "RESEND_API_KEY",
-     "SITE_EMAIL_FROM",
-     "SITE_PUBLIC_ORIGIN",
-     "VERCEL_ENV",
-     "WHATSAPP_ACCESS_TOKEN",
-     "WHATSAPP_GRAPH_API_VERSION",
-     "WHATSAPP_PHONE_NUMBER_ID",
-     "WHATSAPP_QUOTE_TEMPLATE"
+     "OPERATIONS_ALERT_WEBHOOK_URL"
     ]
    },
    "origem": "vercel/api",

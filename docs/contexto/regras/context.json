@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f1ef5e8bf46c3c6ee21b43685aacb8d448aa0974",
+  "sha": "0e156ae3e7328c3eeed2aff962ce557a49906bae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 22:31 UTC",
-  "files_total": 924,
-  "code_files": 611,
-  "code_lines": 106295,
+  "generated_at": "2026-12-05 23:11 UTC",
+  "files_total": 926,
+  "code_files": 613,
+  "code_lines": 106317,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "09da4e1397c32713",
+ "facts_hash": "1d4d23ea290fbaee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 269,
+   ".ts": 271,
    ".sql": 143,
    ".tsx": 113,
    ".mjs": 77,
@@ -9860,8 +9860,8 @@
   },
   {
    "module": "api",
-   "files": 45,
-   "lines": 6146,
+   "files": 47,
+   "lines": 6168,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9893,6 +9893,7 @@
     "identifiers.ts: UUID_PATTERN",
     "imageMetadata.ts: StripResult, exifOrientation, minimalOrientationApp1, stripImageMetadata",
     "leadHandler.ts: LEAD_TOTAL_TIME_BUDGET_MS, MIN_CONFIRMATION_WINDOW_MS, handleLeadRequest",
+    "notificationProviders.ts: safeText, safeDate, ProviderDeliveryError, confirmationContext, itemDescription, sendEmail",
     "observability.ts: createCorrelationId, errorClass, logServerError, logServerWarning, logServerInfo",
     "operationalAlerts.ts: OPERATIONAL_ALERT_TIMEOUT_MS, OperationalAlertEvent, sendOperationalAlert",
     "pageShell.ts: PublicPageMetadata, renderPageShell, fallbackPageShell",
@@ -9902,8 +9903,7 @@
     "siteOrigin.ts: allowedSiteOrigins",
     "siteRpcContract.ts: SiteRpcName, SiteRpcArgs",
     "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature",
-    "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion",
-    "briefingAsset.ts: briefingAssetRequestSchema, BriefingAssetRequest, BriefingAssetRequestFailure, parseBriefingAssetRequest"
+    "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -9952,6 +9952,8 @@
     "api/_lib/identifiers.ts",
     "api/_lib/imageMetadata.ts",
     "api/_lib/leadHandler.ts",
+    "api/_lib/notificationProviders.ts",
+    "api/_lib/notificationTypes.ts",
     "api/_lib/observability.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pageShell.ts",
@@ -11255,7 +11257,7 @@
    ],
    "RESEND_API_KEY": [
     "api/_lib/commercialTeamAlerts.ts",
-    "api/notifications.ts",
+    "api/_lib/notificationProviders.ts",
     "scripts/ai-context/gerar.unit.mjs",
     "tests/api/notifications.test.ts",
     "tests/validate-env-example.node.mjs"
@@ -11278,7 +11280,7 @@
    ],
    "SITE_EMAIL_FROM": [
     "api/_lib/commercialTeamAlerts.ts",
-    "api/notifications.ts",
+    "api/_lib/notificationProviders.ts",
     "tests/api/notifications.test.ts"
    ],
    "SITE_PREVIEW_SUPABASE_PROJECT_REF": [
@@ -11287,8 +11289,8 @@
    ],
    "SITE_PUBLIC_ORIGIN": [
     "api/_lib/commercialTeamAlerts.ts",
+    "api/_lib/notificationProviders.ts",
     "api/_lib/siteOrigin.ts",
-    "api/notifications.ts",
     "tests/api/site-origin.test.ts"
    ],
    "SITE_REQUEST_HASH_SALT": [
@@ -11392,9 +11394,9 @@
    ],
    "VERCEL_ENV": [
     "api/_lib/commercialTeamAlerts.ts",
+    "api/_lib/notificationProviders.ts",
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
-    "api/notifications.ts",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "tests/api/site-origin.test.ts",
@@ -11496,19 +11498,19 @@
     "tests/catalog-public-contract.node.mjs"
    ],
    "WHATSAPP_ACCESS_TOKEN": [
-    "api/notifications.ts"
+    "api/_lib/notificationProviders.ts"
    ],
    "WHATSAPP_APP_SECRET": [
     "api/notification-events-whatsapp.ts"
    ],
    "WHATSAPP_GRAPH_API_VERSION": [
-    "api/notifications.ts"
+    "api/_lib/notificationProviders.ts"
    ],
    "WHATSAPP_PHONE_NUMBER_ID": [
-    "api/notifications.ts"
+    "api/_lib/notificationProviders.ts"
    ],
    "WHATSAPP_QUOTE_TEMPLATE": [
-    "api/notifications.ts"
+    "api/_lib/notificationProviders.ts"
    ],
    "WHATSAPP_WEBHOOK_VERIFY_TOKEN": [
     "api/notification-events-whatsapp.ts"
@@ -11703,14 +11705,14 @@
    ],
    "https://api.resend.com": [
     "api/_lib/commercialTeamAlerts.ts",
-    "api/notifications.ts",
+    "api/_lib/notificationProviders.ts",
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "https://api.x.com": [
     "scripts/ai-context/cenarios.mjs"
    ],
    "https://graph.facebook.com": [
-    "api/notifications.ts"
+    "api/_lib/notificationProviders.ts"
    ],
    "https://test-only.test": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -12253,14 +12255,6 @@
    },
    {
     "file": "api/notifications.ts",
-    "msg": "email_provider_${response.status || "
-   },
-   {
-    "file": "api/notifications.ts",
-    "msg": "email_provider_not_configured"
-   },
-   {
-    "file": "api/notifications.ts",
     "msg": "invalid_notification_${name}_response"
    },
    {
@@ -12282,14 +12276,6 @@
    {
     "file": "api/notifications.ts",
     "msg": "notification_${name}_failed"
-   },
-   {
-    "file": "api/notifications.ts",
-    "msg": "whatsapp_provider_${response.status || "
-   },
-   {
-    "file": "api/notifications.ts",
-    "msg": "whatsapp_provider_not_configured"
    },
    {
     "file": "api/retention.ts",
@@ -12406,6 +12392,22 @@
    {
     "file": "api/_lib/leadHandler.ts",
     "msg": "unserializable_body"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "msg": "email_provider_${response.status || "
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "msg": "email_provider_not_configured"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "msg": "whatsapp_provider_${response.status || "
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "msg": "whatsapp_provider_not_configured"
    },
    {
     "file": "api/_lib/publicProductPage.ts",
@@ -13493,10 +13495,6 @@
    },
    {
     "file": "api/notifications.ts",
-    "text": "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve"
-   },
-   {
-    "file": "api/notifications.ts",
     "text": "provedor; sem esse header, a função usa apenas a política do banco."
    },
    {
@@ -13574,6 +13572,10 @@
    {
     "file": "api/_lib/leadHandler.ts",
     "text": "bucket de rate limit; fora da Vercel, usamos somente o endereço do socket."
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "text": "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve"
    },
    {
     "file": "api/_lib/publicProductPage.ts",
@@ -15943,36 +15945,6 @@
    },
    {
     "file": "api/notifications.ts",
-    "field": "type",
-    "value": "template",
-    "kind": "escreve"
-   },
-   {
-    "file": "api/notifications.ts",
-    "field": "type",
-    "value": "body",
-    "kind": "escreve"
-   },
-   {
-    "file": "api/notifications.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "api/notifications.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "api/notifications.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "api/notifications.ts",
     "field": "status",
     "value": "sent",
     "kind": "escreve"
@@ -16006,6 +15978,36 @@
     "field": "type",
     "value": "VP8X",
     "kind": "compara"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "field": "type",
+    "value": "template",
+    "kind": "escreve"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "field": "type",
+    "value": "body",
+    "kind": "escreve"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
    },
    {
     "file": "shared/catalogAccess.ts",
@@ -30214,6 +30216,14 @@
    {
     "file": "api/notifications.ts",
     "call": "sendWhatsApp"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "call": "sendEmail"
+   },
+   {
+    "file": "api/_lib/notificationProviders.ts",
+    "call": "sendWhatsApp"
    }
   ],
   "db_policies": [
@@ -33423,20 +33433,20 @@
      "constructor": [
       "escreve:api/notification-events-resend.ts"
      ],
-     "template": [
-      "escreve:api/notifications.ts"
-     ],
-     "body": [
-      "escreve:api/notifications.ts"
-     ],
-     "text": [
-      "escreve:api/notifications.ts"
-     ],
      "IEND": [
       "compara:api/_lib/imageMetadata.ts"
      ],
      "VP8X": [
       "compara:api/_lib/imageMetadata.ts"
+     ],
+     "template": [
+      "escreve:api/_lib/notificationProviders.ts"
+     ],
+     "body": [
+      "escreve:api/_lib/notificationProviders.ts"
+     ],
+     "text": [
+      "escreve:api/_lib/notificationProviders.ts"
      ],
      "paragraph": [
       "escreve:src/components/ProductDescription.tsx"
@@ -37709,7 +37719,7 @@
   },
   "api/notifications.ts": {
    "path": "api/notifications.ts",
-   "lines": 778,
+   "lines": 536,
    "exports": [
     "const OVERALL_TIME_BUDGET_MS",
     "const MIN_TIME_PER_JOB_MS",
@@ -37718,40 +37728,22 @@
     "const CRON_TAIL_MS",
     "const TOTAL_TIME_BUDGET_MS",
     "const QUEUE_AGE_ALERT_SECONDS",
-    "function whatsappChannelConfigured",
-    "function emailChannelConfigured",
     "interface QuoteConfirmationResult",
     "function deliverQuoteConfirmationsNow",
     "function handler",
     "default async"
    ],
-   "external_urls": [
-    "https://api.resend.com/emails",
-    "https://graph.facebook.com/${config.apiVersion}/${config.phoneNumberId}/…"
-   ],
    "env": [
     "CRON_SECRET",
-    "OPERATIONS_ALERT_WEBHOOK_URL",
-    "RESEND_API_KEY",
-    "SITE_EMAIL_FROM",
-    "SITE_PUBLIC_ORIGIN",
-    "VERCEL_ENV",
-    "WHATSAPP_ACCESS_TOKEN",
-    "WHATSAPP_GRAPH_API_VERSION",
-    "WHATSAPP_PHONE_NUMBER_ID",
-    "WHATSAPP_QUOTE_TEMPLATE"
+    "OPERATIONS_ALERT_WEBHOOK_URL"
    ],
    "errors": [
-    "email_provider_${response.status || ",
-    "email_provider_not_configured",
     "invalid_notification_${name}_response",
     "invalid_notification_item",
     "invalid_notification_job",
     "invalid_notification_jobs",
     "invalid_notification_queue_health",
-    "notification_${name}_failed",
-    "whatsapp_provider_${response.status || ",
-    "whatsapp_provider_not_configured"
+    "notification_${name}_failed"
    ],
    "params": [
     {
@@ -37781,31 +37773,6 @@
    ],
    "status_values": [
     {
-     "field": "type",
-     "value": "template",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "body",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
      "field": "status",
      "value": "sent",
      "kind": "escreve"
@@ -37820,7 +37787,6 @@
     "da entrega e nunca deve competir pelo tempo reservado a ela.",
     "justifica o limite de 5 tentativas antes de \"exhausted\" (Etapa 18).",
     "particular, a string \"false\" é truthy no JavaScript e não pode jamais",
-    "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve",
     "provedor; sem esse header, a função usa apenas a política do banco.",
     "não concluiu a finalização. Não reenvia a mensagem — apenas finaliza.",
     "chamada. `console.error` funciona como o sinal mínimo (visível em log);",
@@ -38333,6 +38299,85 @@
      "body": "const origin = header(request, 'origin'); const allowedOrigins = allowedSiteOrigins(); if (!allowedOrigins.size) { throw new RequestValidationError('O recebimento online ainda não está configurado.', 503, 'origin_not_configured'); } if (!allowedOrigins.has(origin)) { throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed'); }"
     }
    ]
+  },
+  "api/_lib/notificationProviders.ts": {
+   "path": "api/_lib/notificationProviders.ts",
+   "lines": 212,
+   "exports": [
+    "function safeText",
+    "function safeDate",
+    "class ProviderDeliveryError",
+    "function confirmationContext",
+    "function itemDescription",
+    "function sendEmail",
+    "function whatsappRecipient",
+    "interface WhatsAppRequestConfig",
+    "function whatsappRequestConfig",
+    "function sendWhatsApp",
+    "function whatsappChannelConfigured",
+    "function emailChannelConfigured",
+    "function configuredChannels"
+   ],
+   "external_urls": [
+    "https://api.resend.com/emails",
+    "https://graph.facebook.com/${config.apiVersion}/${config.phoneNumberId}/…"
+   ],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_ENV",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "errors": [
+    "email_provider_${response.status || ",
+    "email_provider_not_configured",
+    "whatsapp_provider_${response.status || ",
+    "whatsapp_provider_not_configured"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "template",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "body",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve"
+   ],
+   "doc": "Transporte dos provedores de notificação (e-mail e WhatsApp) e a política de canais configurados. Extraído de api/notifications.ts no E-176: o handler e a fila ficam lá; aqui só mora a conversa com o mundo externo.",
+   "side_effects": [
+    "sendEmail",
+    "sendWhatsApp"
+   ]
+  },
+  "api/_lib/notificationTypes.ts": {
+   "path": "api/_lib/notificationTypes.ts",
+   "lines": 52,
+   "doc": "Tipos da fila de notificações, compartilhados entre api/notifications.ts e o transporte dos provedores (E-176)."
   },
   "api/_lib/observability.ts": {
    "path": "api/_lib/observability.ts",
@@ -51095,10 +51140,22 @@
   }
  },
  "git": {
-  "sha": "f1ef5e8bf46c3c6ee21b43685aacb8d448aa0974",
+  "sha": "0e156ae3e7328c3eeed2aff962ce557a49906bae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "0e156ae",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
+    "files": [
+     "api/_lib/notificationProviders.ts",
+     "api/_lib/notificationTypes.ts",
+     "api/notifications.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
    {
     "sha": "f1ef5e8",
     "date": "2026-12-05",
@@ -51539,15 +51596,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "shared/catalogMeta.ts",
      "tests/api/site-page.test.ts"
-    ]
-   },
-   {
-    "sha": "1229c8c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore: regenera indice de execucao apos merge da 457 (#459)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
     ]
    }
   ],

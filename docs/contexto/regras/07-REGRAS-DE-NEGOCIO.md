@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1ef5e8bf4` · branch `main` · 2026-12-05 22:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e156ae3e7` · branch `main` · 2026-12-05 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -768,7 +768,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `type` | `IEND` | compara | `api/_lib/imageMetadata.ts` |
 | `type` | `VP8X` | compara | `api/_lib/imageMetadata.ts` |
 | `type` | `add` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
-| `type` | `body` | escreve | `api/notifications.ts` |
+| `type` | `body` | escreve | `api/_lib/notificationProviders.ts` |
 | `type` | `campaign` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `clear` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `constructor` | escreve | `api/notification-events-resend.ts` |
@@ -791,8 +791,8 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `type` | `restore-saved-selection` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `restore-selection` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `selection-title` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
-| `type` | `template` | escreve | `api/notifications.ts` |
-| `type` | `text` | escreve | `api/notifications.ts` |
+| `type` | `template` | escreve | `api/_lib/notificationProviders.ts` |
+| `type` | `text` | escreve | `api/_lib/notificationProviders.ts` |
 | `role` | `anon` | compara | `shared/catalogAccess.ts`<br>`src/lib/siteSupabaseConfig.ts` |
 | `state` | `copied` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
@@ -1301,16 +1301,12 @@ _nenhum item encontrado_
 | proposal_storage_credential_missing | `api/customer-proposals.ts` |
 | sign_failed | `api/customer-proposals.ts` |
 | unsafe_signed_url | `api/customer-proposals.ts` |
-| email_provider_${response.status \|\|  | `api/notifications.ts` |
-| email_provider_not_configured | `api/notifications.ts` |
 | invalid_notification_${name}_response | `api/notifications.ts` |
 | invalid_notification_item | `api/notifications.ts` |
 | invalid_notification_job | `api/notifications.ts` |
 | invalid_notification_jobs | `api/notifications.ts` |
 | invalid_notification_queue_health | `api/notifications.ts` |
 | notification_${name}_failed | `api/notifications.ts` |
-| whatsapp_provider_${response.status \|\|  | `api/notifications.ts` |
-| whatsapp_provider_not_configured | `api/notifications.ts` |
 | invalid_retention_candidates | `api/retention.ts` |
 | rpc_${name}_failed | `api/retention.ts` |
 | storage_delete_credential_not_configured | `api/retention.ts` |
@@ -1340,6 +1336,10 @@ _nenhum item encontrado_
 | O recebimento online ainda não está configurado. | `api/_lib/leadHandler.ts` |
 | Origem não autorizada. | `api/_lib/leadHandler.ts` |
 | unserializable_body | `api/_lib/leadHandler.ts` |
+| email_provider_${response.status \|\|  | `api/_lib/notificationProviders.ts` |
+| email_provider_not_configured | `api/_lib/notificationProviders.ts` |
+| whatsapp_provider_${response.status \|\|  | `api/_lib/notificationProviders.ts` |
+| whatsapp_provider_not_configured | `api/_lib/notificationProviders.ts` |
 | invalid app shell | `api/_lib/publicProductPage.ts` |
 | A composição de kit da seleção é inválida. | `api/_lib/sharedSelections.ts` |
 | A seleção contém referências repetidas. | `api/_lib/sharedSelections.ts` |
@@ -1872,6 +1872,8 @@ _nenhum item encontrado_
 |---|---|
 | `sendEmail` | `api/notifications.ts` |
 | `sendWhatsApp` | `api/notifications.ts` |
+| `sendEmail` | `api/_lib/notificationProviders.ts` |
+| `sendWhatsApp` | `api/_lib/notificationProviders.ts` |
 
 ## N. Regras citadas em comentários do código
 
@@ -1898,7 +1900,6 @@ _nenhum item encontrado_
 | da entrega e nunca deve competir pelo tempo reservado a ela. | `api/notifications.ts` |
 | justifica o limite de 5 tentativas antes de "exhausted" (Etapa 18). | `api/notifications.ts` |
 | particular, a string "false" é truthy no JavaScript e não pode jamais | `api/notifications.ts` |
-| linha não foi atualizada (lease expirado ou status já mudou) e nunca deve | `api/notifications.ts` |
 | provedor; sem esse header, a função usa apenas a política do banco. | `api/notifications.ts` |
 | não concluiu a finalização. Não reenvia a mensagem — apenas finaliza. | `api/notifications.ts` |
 | chamada. `console.error` funciona como o sinal mínimo (visível em log); | `api/notifications.ts` |
@@ -1919,6 +1920,7 @@ _nenhum item encontrado_
 | * APP1 mínimo com uma única tag Orientation. 34 bytes de segmento, sempre os | `api/_lib/imageMetadata.ts` |
 | APP0 fica junto ao SOI para o APP1 mínimo entrar depois dele, como pede | `api/_lib/imageMetadata.ts` |
 | bucket de rate limit; fora da Vercel, usamos somente o endereço do socket. | `api/_lib/leadHandler.ts` |
+| linha não foi atualizada (lease expirado ou status já mudou) e nunca deve | `api/_lib/notificationProviders.ts` |
 | O caminho alternativo existe somente sob Vitest e aponta para uma | `api/_lib/publicProductPage.ts` |
 | Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site. | `api/_lib/siteDatabase.ts` |
 | mínimo — ver docs/RUNBOOK_SITE_API_CUTOVER.md) tem prioridade sobre | `api/_lib/siteDatabase.ts` |
