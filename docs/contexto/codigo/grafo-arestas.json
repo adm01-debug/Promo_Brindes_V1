@@ -303,6 +303,7 @@
    "src/lib/contactRequest.ts",
    "src/lib/http.ts",
    "src/lib/serverFieldErrors.ts",
+   "src/lib/storageKeys.ts",
    "src/lib/whatsappContact.ts",
    "src/types.ts"
   ],
@@ -404,6 +405,7 @@
    "src/lib/campaignBrief.ts",
    "src/lib/catalog.ts",
    "src/lib/quoteItems.ts",
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/context/quoteCart.ts": [
@@ -412,6 +414,7 @@
   "src/context/quoteCartReducer.ts": [
    "src/lib/campaignBrief.ts",
    "src/lib/quoteItems.ts",
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/lib/analytics.ts": [
@@ -438,6 +441,7 @@
    "src/types.ts"
   ],
   "src/lib/catalogComparison.ts": [
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/lib/catalogFilters.ts": [
@@ -452,6 +456,9 @@
    "src/lib/campaignPresets.ts",
    "src/lib/search.ts",
    "src/types.ts"
+  ],
+  "src/lib/catalogReturn.ts": [
+   "src/lib/storageKeys.ts"
   ],
   "src/lib/clientObservability.ts": [
    "src/lib/analytics.ts"
@@ -470,6 +477,7 @@
    "src/lib/commercialBackofficeContract.ts"
   ],
   "src/lib/contactDraft.ts": [
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/lib/contactRequest.ts": [
@@ -522,9 +530,11 @@
    "src/types.ts"
   ],
   "src/lib/personalDataReset.ts": [
+   "src/lib/contactDraft.ts",
    "src/lib/http.ts",
    "src/lib/quoteDraft.ts",
-   "src/lib/quoteRepeat.ts"
+   "src/lib/quoteRepeat.ts",
+   "src/lib/storageKeys.ts"
   ],
   "src/lib/productApplications.ts": [
    "src/types.ts"
@@ -542,6 +552,7 @@
   ],
   "src/lib/quoteDraft.ts": [
    "src/lib/quoteBriefing.ts",
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/lib/quoteItems.ts": [
@@ -550,6 +561,7 @@
   "src/lib/quoteRepeat.ts": [
    "src/lib/campaignBrief.ts",
    "src/lib/quoteBriefing.ts",
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/lib/quoteRequest.ts": [
@@ -601,7 +613,8 @@
    "src/types.ts"
   ],
   "src/lib/useOccasionFavorites.ts": [
-   "src/lib/customerOccasionFavorites.ts"
+   "src/lib/customerOccasionFavorites.ts",
+   "src/lib/storageKeys.ts"
   ],
   "src/main.tsx": [
    "src/App.tsx",
@@ -809,6 +822,7 @@
    "src/lib/quoteSubmission.ts",
    "src/lib/serverFieldErrors.ts",
    "src/lib/siteFeatureFlags.ts",
+   "src/lib/storageKeys.ts",
    "src/lib/useInitialSuccessScroll.ts",
    "src/lib/whatsappContact.ts",
    "src/types.ts"

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 265,
+ "total": 266,
  "por_tipo": {
   "contrato": 11,
   "e2e": 20,
   "pytest": 4,
-  "unit": 185
+  "unit": 186
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 90
+   "arquivos": 91
   },
   {
    "padrao": "e2e/",
@@ -1887,6 +1887,20 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/ui/chaves-armazenamento.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/lib/contactDraft.ts",
+    "src/lib/http.ts",
+    "src/lib/personalDataReset.ts",
+    "src/lib/quoteDraft.ts",
+    "src/lib/quoteRepeat.ts",
+    "src/lib/storageKeys.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/ui/estilos-legibilidade.test.ts",
    "tipo": "unit",
    "linhas": 21,
@@ -2222,7 +2236,7 @@
   "src/lib/connection.ts": 1,
   "src/lib/contactBackofficeContract.ts": 2,
   "src/lib/contactChannels.ts": 1,
-  "src/lib/contactDraft.ts": 2,
+  "src/lib/contactDraft.ts": 3,
   "src/lib/contactRequest.ts": 2,
   "src/lib/controllerIdentity.ts": 1,
   "src/lib/customerAccount.ts": 5,
@@ -2231,11 +2245,11 @@
   "src/lib/customerQuoteContract.ts": 1,
   "src/lib/customerSelections.ts": 1,
   "src/lib/hooks.ts": 4,
-  "src/lib/http.ts": 3,
+  "src/lib/http.ts": 4,
   "src/lib/ideaLandings.ts": 1,
   "src/lib/kitBuilder.ts": 1,
   "src/lib/overlayDismiss.ts": 1,
-  "src/lib/personalDataReset.ts": 1,
+  "src/lib/personalDataReset.ts": 2,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
   "src/lib/productLimits.ts": 1,
@@ -2244,9 +2258,9 @@
   "src/lib/quoteBriefing.ts": 3,
   "src/lib/quoteCalendar.ts": 2,
   "src/lib/quoteConfirmation.ts": 2,
-  "src/lib/quoteDraft.ts": 2,
+  "src/lib/quoteDraft.ts": 3,
   "src/lib/quoteItems.ts": 2,
-  "src/lib/quoteRepeat.ts": 1,
+  "src/lib/quoteRepeat.ts": 2,
   "src/lib/quoteRequest.ts": 2,
   "src/lib/quoteSubmission.ts": 1,
   "src/lib/routeAnnouncement.ts": 1,
@@ -2258,6 +2272,7 @@
   "src/lib/sharedSelection.ts": 1,
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
+  "src/lib/storageKeys.ts": 1,
   "src/lib/useCatalogPageState.ts": 1,
   "src/lib/useInitialSuccessScroll.ts": 1,
   "src/lib/useNearViewport.ts": 1,

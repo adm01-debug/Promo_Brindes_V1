@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 233,
- "arestas": 553,
+ "nos": 234,
+ "arestas": 565,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -41,6 +41,10 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/lib/storageKeys.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/context/customerAuth.ts",
    "importado_por": 11
   },
@@ -49,15 +53,15 @@
    "importado_por": 11
   },
   {
+   "arquivo": "src/lib/http.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "api/_lib/apiTypes.ts",
    "importado_por": 10
   },
   {
    "arquivo": "src/lib/customerAccount.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "src/lib/http.ts",
    "importado_por": 10
   },
   {
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/siteOrigin.ts",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "src/lib/siteRpc.ts",
    "importado_por": 6
   }
  ],

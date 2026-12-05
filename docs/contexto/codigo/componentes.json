@@ -143,7 +143,7 @@
     "ConversationForm"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 193,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -411,7 +411,7 @@
     "QuoteCartProvider"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 209,
    "dominio": "context",
    "hooks_locais": [],
    "tabelas": [],
@@ -693,7 +693,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 831,
+   "linhas": 832,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "97002acb9a12dcf05958763ea23929822e77a8e6",
+  "sha": "73200d6cccd2aefcfa3b659141ea49b519ffd27a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 10:16 UTC",
-  "files_total": 901,
-  "code_files": 597,
-  "code_lines": 105381,
+  "generated_at": "2026-12-05 11:10 UTC",
+  "files_total": 903,
+  "code_files": 599,
+  "code_lines": 105511,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "932134933e1e5903",
+ "facts_hash": "a034a23ed6bdf42b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 261,
+   ".ts": 263,
    ".sql": 143,
    ".tsx": 107,
    ".mjs": 77,
@@ -8932,7 +8932,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -8944,7 +8944,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -8956,7 +8956,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -9025,7 +9025,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -9034,7 +9034,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -9043,7 +9043,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -9088,7 +9088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -9102,7 +9102,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -9120,7 +9120,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "*",
@@ -9138,7 +9138,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/admin/contatos",
@@ -9205,7 +9205,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "/catalogos",
@@ -9223,7 +9223,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "/datas-comemorativas",
@@ -9235,7 +9235,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/definir-senha",
@@ -9271,7 +9271,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/minha-conta",
@@ -9311,7 +9311,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "/montar-kit",
@@ -9334,7 +9334,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "/privacidade",
@@ -9352,7 +9352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10069,7 +10069,7 @@
   {
    "module": "scripts",
    "files": 50,
-   "lines": 23536,
+   "lines": 23545,
    "tables": [
     "a",
     "contacts",
@@ -10403,7 +10403,7 @@
   {
    "module": "src/components",
    "files": 44,
-   "lines": 4641,
+   "lines": 4642,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10501,7 +10501,7 @@
   {
    "module": "src/context",
    "files": 9,
-   "lines": 989,
+   "lines": 991,
    "tables": [],
    "exports": [
     "CustomerAuthContext.tsx: CustomerAuthProvider",
@@ -10537,8 +10537,8 @@
   },
   {
    "module": "src/lib",
-   "files": 122,
-   "lines": 12601,
+   "files": 123,
+   "lines": 12649,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10584,11 +10584,11 @@
    ],
    "docs": [
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
-    "catalogReturn.ts: N-001/N-002/N-006 do plano de navegação: a ficha de produto sabe de onde a pessoa veio (busca, filtros e página) para devolvê-la à mesma lista. - O link para o produto leva `state.from` com o caminho de origem. - A última lista vista fica em sessionStorage para quem chega à ficha sem estado (recarre …",
     "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …",
     "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir.",
     "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\".",
-    "controllerIdentity.ts: Identidade do controlador de dados do site, em um único lugar. A razão social, o nome fantasia e o número de inscrição fiscal entram pelas variáveis VITE_SITE_CONTROLLER_*, preenchidas no ambiente do deploy: dado cadastral da empresa não fica versionado no código. Sem a variável, a página de privaci …"
+    "controllerIdentity.ts: Identidade do controlador de dados do site, em um único lugar. A razão social, o nome fantasia e o número de inscrição fiscal entram pelas variáveis VITE_SITE_CONTROLLER_*, preenchidas no ambiente do deploy: dado cadastral da empresa não fica versionado no código. Sem a variável, a página de privaci …",
+    "overlayDismiss.ts: N-042: o fundo de uma sobreposição só fecha num clique completo nele, ou seja, pressionar e soltar no próprio fundo. Antes, fechava no `mousedown`, e quem selecionava texto num campo do painel e soltava o mouse fora perdia o painel."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -10690,7 +10690,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7204,
+   "lines": 7205,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10792,8 +10792,8 @@
   },
   {
    "module": "tests",
-   "files": 90,
-   "lines": 17243,
+   "files": 91,
+   "lines": 17312,
    "tables": [
     "constructor",
     "quote_requests",
@@ -29798,6 +29798,26 @@
     "name": "mostra a página normalmente quando não há erro"
    },
    {
+    "file": "tests/ui/chaves-armazenamento.test.ts",
+    "name": "E-171: chaves de armazenamento em um só lugar"
+   },
+   {
+    "file": "tests/ui/chaves-armazenamento.test.ts",
+    "name": "a limpeza alcança toda chave marcada como pessoal"
+   },
+   {
+    "file": "tests/ui/chaves-armazenamento.test.ts",
+    "name": "as chaves que escapavam da limpeza estão na lista de pessoais"
+   },
+   {
+    "file": "tests/ui/chaves-armazenamento.test.ts",
+    "name": "a seleção de produtos continua preservada de propósito"
+   },
+   {
+    "file": "tests/ui/chaves-armazenamento.test.ts",
+    "name": "nenhum arquivo de produção escreve uma chave literal"
+   },
+   {
     "file": "tests/ui/estilos-legibilidade.test.ts",
     "name": "legibilidade do texto de apoio (E-154)"
    },
@@ -39248,7 +39268,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 298,
+   "lines": 307,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -44212,7 +44232,7 @@
   },
   "src/components/ConversationForm.tsx": {
    "path": "src/components/ConversationForm.tsx",
-   "lines": 192,
+   "lines": 193,
    "exports": [
     "function ConversationForm"
    ],
@@ -44675,7 +44695,7 @@
   },
   "src/context/QuoteCartContext.tsx": {
    "path": "src/context/QuoteCartContext.tsx",
-   "lines": 208,
+   "lines": 209,
    "exports": [
     "const NOTICE_MIN_DURATION_MS",
     "function QuoteCartProvider"
@@ -44850,7 +44870,7 @@
   },
   "src/context/quoteCartReducer.ts": {
    "path": "src/context/quoteCartReducer.ts",
-   "lines": 135,
+   "lines": 136,
    "exports": [
     "interface CartState",
     "type CartAction",
@@ -45421,7 +45441,7 @@
   },
   "src/lib/catalogComparison.ts": {
    "path": "src/lib/catalogComparison.ts",
-   "lines": 58,
+   "lines": 59,
    "exports": [
     "const MAX_COMPARISON_ITEMS",
     "function normalizeComparison",
@@ -45599,7 +45619,7 @@
   },
   "src/lib/catalogReturn.ts": {
    "path": "src/lib/catalogReturn.ts",
-   "lines": 67,
+   "lines": 68,
    "exports": [
     "interface ProductLinkState",
     "function isReturnableListPath",
@@ -45608,8 +45628,7 @@
     "function productLinkState",
     "function resolveListReturn",
     "function listReturnLabel"
-   ],
-   "doc": "N-001/N-002/N-006 do plano de navegação: a ficha de produto sabe de onde a pessoa veio (busca, filtros e página) para devolvê-la à mesma lista. - O link para o produto leva `state.from` com o caminho de origem. - A última lista vista fica em sessionStorage para quem chega à ficha sem estado (recarre …"
+   ]
   },
   "src/lib/clientObservability.test.ts": {
    "path": "src/lib/clientObservability.test.ts",
@@ -46045,7 +46064,7 @@
   },
   "src/lib/contactDraft.ts": {
    "path": "src/lib/contactDraft.ts",
-   "lines": 81,
+   "lines": 82,
    "exports": [
     "const CONTACT_DRAFT_RETENTION_LABEL",
     "const EMPTY_CONTACT_LEAD",
@@ -46612,7 +46631,7 @@
   },
   "src/lib/personalDataReset.ts": {
    "path": "src/lib/personalDataReset.ts",
-   "lines": 26,
+   "lines": 33,
    "exports": [
     "function clearPersonalQuoteStorage"
    ]
@@ -46894,7 +46913,7 @@
   },
   "src/lib/quoteDraft.ts": {
    "path": "src/lib/quoteDraft.ts",
-   "lines": 105,
+   "lines": 106,
    "exports": [
     "const QUOTE_DRAFT_RETENTION_LABEL",
     "const EMPTY_QUOTE_CONTACT",
@@ -46983,7 +47002,7 @@
   },
   "src/lib/quoteRepeat.ts": {
    "path": "src/lib/quoteRepeat.ts",
-   "lines": 81,
+   "lines": 82,
    "exports": [
     "interface QuoteRepeatQuantityChange",
     "interface QuoteRepeatContext",
@@ -47395,6 +47414,17 @@
     "anon"
    ]
   },
+  "src/lib/storageKeys.ts": {
+   "path": "src/lib/storageKeys.ts",
+   "lines": 35,
+   "exports": [
+    "interface StorageKey",
+    "const STORAGE_KEYS",
+    "const STORAGE_KEY_PREFIXES",
+    "const PERSONAL_STORAGE_KEYS"
+   ],
+   "doc": "E-171: as chaves de armazenamento estavam repetidas em onze arquivos e a rotina de limpeza de dados pessoais so cobria tres delas — uma chave nova entrava no navegador e nunca saia. Aqui ficam todas as chaves e a lista das que contem dado pessoal, consumida por `clearPersonalQuoteStorage`."
+  },
   "src/lib/useCatalogPageState.test.tsx": {
    "path": "src/lib/useCatalogPageState.test.tsx",
    "lines": 165,
@@ -47518,7 +47548,7 @@
   },
   "src/lib/useOccasionFavorites.ts": {
    "path": "src/lib/useOccasionFavorites.ts",
-   "lines": 425,
+   "lines": 426,
    "exports": [
     "interface OccasionFavoritesOptions",
     "function useOccasionFavorites"
@@ -48261,7 +48291,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 831,
+   "lines": 832,
    "exports": [
     "function QuotePage"
    ],
@@ -50561,6 +50591,18 @@
     "mostra a página normalmente quando não há erro"
    ]
   },
+  "tests/ui/chaves-armazenamento.test.ts": {
+   "path": "tests/ui/chaves-armazenamento.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "E-171: chaves de armazenamento em um só lugar",
+    "a limpeza alcança toda chave marcada como pessoal",
+    "as chaves que escapavam da limpeza estão na lista de pessoais",
+    "a seleção de produtos continua preservada de propósito",
+    "nenhum arquivo de produção escreve uma chave literal"
+   ]
+  },
   "tests/ui/estilos-legibilidade.test.ts": {
    "path": "tests/ui/estilos-legibilidade.test.ts",
    "lines": 21,
@@ -50729,10 +50771,35 @@
   }
  },
  "git": {
-  "sha": "97002acb9a12dcf05958763ea23929822e77a8e6",
+  "sha": "73200d6cccd2aefcfa3b659141ea49b519ffd27a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "73200d6",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "refactor(storage): chaves de armazenamento centralizadas e limpeza de dados pessoais completa (E-171) (#478)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/ConversationForm.tsx",
+     "src/context/QuoteCartContext.tsx",
+     "src/context/quoteCartReducer.ts",
+     "src/lib/catalogComparison.ts",
+     "src/lib/catalogReturn.ts",
+     "src/lib/contactDraft.ts",
+     "src/lib/personalDataReset.ts",
+     "src/lib/quoteDraft.ts",
+     "src/lib/quoteRepeat.ts",
+     "src/lib/storageKeys.ts",
+     "src/lib/useOccasionFavorites.ts",
+     "src/pages/QuotePage.tsx",
+     "tests/check-performance-budget.node.mjs",
+     "tests/ui/chaves-armazenamento.test.ts"
+    ]
+   },
    {
     "sha": "97002ac",
     "date": "2026-12-05",
@@ -51113,18 +51180,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "e2e/smoke.spec.ts"
     ]
-   },
-   {
-    "sha": "a8cb503",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(kit): busca informa o total e carrega mais referencias (E-089) (#447)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "src/pages/KitBuilderPage.e089.test.tsx",
-     "src/pages/KitBuilderPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -51134,15 +51189,19 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    17
+    18
    ],
    [
     "e2e/smoke.spec.ts",
-    7
+    6
    ],
    [
     "tests/api/contracts/validation-matrix.contract.test.ts",
     4
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    3
    ],
    [
     "tests/api/notification-events-whatsapp.test.ts",
@@ -51161,6 +51220,10 @@
     3
    ],
    [
+    "src/components/ConversationForm.tsx",
+    2
+   ],
+   [
     "package.json",
     2
    ],
@@ -51170,10 +51233,6 @@
    ],
    [
     "src/lib/customerAccount.ts",
-    2
-   ],
-   [
-    "src/pages/QuotePage.tsx",
     2
    ],
    [
@@ -51202,10 +51261,6 @@
    ],
    [
     "api/notification-events-resend.ts",
-    2
-   ],
-   [
-    "api/_lib/leadHandler.ts",
     2
    ]
   ]
