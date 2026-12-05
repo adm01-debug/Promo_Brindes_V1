@@ -706,11 +706,12 @@ Ação: marcar o campo como inválido, ligá-lo à mensagem e mover o foco para 
 Verificação: teste submete e-mail inválido e espera foco no campo e a mensagem associada.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
 
-### E-102 · [P3] · região-viva — Estados de carregamento não são anunciados
-Onde: `src/components/CatalogFilterPanel.tsx:170`, `src/pages/ProductPage.tsx:127`, `src/pages/HomePage.tsx:319`.
+### E-102 ✅ · [P3] · região-viva — Estados de carregamento não são anunciados
+Onde: `src/components/CatalogFilterPanel.tsx:175`, `src/pages/ProductPage.tsx:138`, `src/pages/HomePage.tsx:314`.
 Ação: marcar os três blocos como região de status e indicar ocupado durante a carga.
-Verificação: teste espera o anúncio "Carregando categorias…" nos três pontos.
+Verificação: `tests/ui/regiao-viva.test.tsx` renderiza o painel de filtros em carga e exige `role="status"` + `aria-live="polite"` + `aria-busy="true"`; confere as três fontes. Falha sem a correção.
 Diff: ~25 linhas · 4 arquivos. Depende de: E-097.
+Feita em: `src/components/CatalogFilterPanel.tsx`, `src/pages/ProductPage.tsx`, `src/pages/HomePage.tsx` e `tests/ui/regiao-viva.test.tsx` (E-102).
 
 ### E-103 · [P3] · foco — Envio de arquivo desabilita o conjunto e derruba o foco
 Onde: `src/components/BriefingAssetUploader.tsx:119, 126`.
