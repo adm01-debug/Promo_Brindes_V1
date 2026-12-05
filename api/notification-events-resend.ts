@@ -14,6 +14,7 @@ import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { verifySvixSignature } from './_lib/webhookSignature.js';
 import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
+import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -83,6 +84,10 @@ export default {
     }
     if (!payload) return json(400, { error: 'invalid_payload' });
 
+    // E-042: versão desconhecida é 400 e nada é aplicado.
+    const version = resolveWebhookVersion(request.headers, 'resend');
+    if (!version) return json(400, { error: 'unsupported_webhook_version' });
+
     // E-048: só tipo declarado no próprio mapa vira evento. Sem esta guarda,
     // `type: 'constructor'` devolvia a função herdada do prototype: ela passa o
     // `if (!eventType)` abaixo, JSON.stringify a descarta do corpo da RPC e o
@@ -98,38 +103,64 @@ export default {
       logServerInfo('site_notification_event_ignored', { provider: 'resend', type: payload.type || null });
       return json(200, { ok: true, applied: false });
     }
-    let occurredAt = new Date().toISOString();
-    if (payload.created_at !== undefined) {
-      const parsed = new Date(payload.created_at);
-      if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' });
-      occurredAt = parsed.toISOString();
-    }
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-    try {
-      const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_event', {
-        p_provider: 'resend',
-        p_provider_message_id: emailId,
-        p_event_type: eventType,
-        p_provider_event_id: svixId,
-        p_occurred_at: occurredAt,
-        p_bounce_reason: eventType === 'bounced' ? ((payload.data?.bounce?.type || '').slice(0, 200) || undefined) : undefined,
-      }, controller.signal);
-      const result = parseProviderEventApplyResponse(rawResult);
-      logServerInfo('site_notification_event_applied', { provider: 'resend', eventType, applied: result.applied, reason: result.reason });
-      return json(200, { ok: true, applied: result.applied });
-    } catch (error) {
-      // Ao contrário do padrão best-effort da Etapa 29 (onde havia trabalho
-      // já concluído a proteger), aqui persistir o evento É o trabalho — um
-      // 500 propositalmente aciona a reentrega em backoff do Svix.
-      // E-055: só a classe do erro. A mensagem do provedor pode trazer o e-mail
-      // do destinatário, e o log da Vercel não é lugar de dado pessoal
-      // (política em api/_lib/observability.ts:3-7).
-      logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error) });
-      return json(500, { error: 'apply_failed' });
-    } finally {
-      clearTimeout(timeout);
-    }
+    return applyResendEvent(payload, version, eventType, emailId, svixId);
   },
 };
+
+/**
+ * E-042: aplica o evento na versão pedida. O corpo do despacho fica fora do
+ * `fetch` para que um formato `v2` do provedor vire um caso novo aqui, sem
+ * tocar em assinatura, limite de corpo nem resposta HTTP.
+ */
+async function applyResendEvent(
+  payload: ResendWebhookPayload,
+  version: WebhookEventVersion,
+  eventType: ResendEventType,
+  emailId: string,
+  providerEventId: string,
+): Promise<Response> {
+  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' });
+  return applyResendEventV1(payload, eventType, emailId, providerEventId);
+}
+
+async function applyResendEventV1(
+  payload: ResendWebhookPayload,
+  eventType: ResendEventType,
+  emailId: string,
+  providerEventId: string,
+): Promise<Response> {
+  let occurredAt = new Date().toISOString();
+  if (payload.created_at !== undefined) {
+    const parsed = new Date(payload.created_at);
+    if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' });
+    occurredAt = parsed.toISOString();
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_event', {
+      p_provider: 'resend',
+      p_provider_message_id: emailId,
+      p_event_type: eventType,
+      p_provider_event_id: providerEventId,
+      p_occurred_at: occurredAt,
+      p_bounce_reason: eventType === 'bounced' ? ((payload.data?.bounce?.type || '').slice(0, 200) || undefined) : undefined,
+    }, controller.signal);
+    const result = parseProviderEventApplyResponse(rawResult);
+    logServerInfo('site_notification_event_applied', { provider: 'resend', eventType, applied: result.applied, reason: result.reason });
+    return json(200, { ok: true, applied: result.applied });
+  } catch (error) {
+    // Ao contrário do padrão best-effort da Etapa 29 (onde havia trabalho
+    // já concluído a proteger), aqui persistir o evento É o trabalho — um
+    // 500 propositalmente aciona a reentrega em backoff do Svix.
+    // E-055: só a classe do erro. A mensagem do provedor pode trazer o e-mail
+    // do destinatário, e o log da Vercel não é lugar de dado pessoal
+    // (política em api/_lib/observability.ts:3-7).
+    logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error) });
+    return json(500, { error: 'apply_failed' });
+  } finally {
+    clearTimeout(timeout);
+  }
+}

@@ -81,3 +81,15 @@ Todo corpo enviado pelo site carrega `"version": "v1"` como primeiro campo (adit
 - Alerta operacional (`api/_lib/operationalAlerts.ts`, `{ version, event, occurredAt, details }`).
 
 Consumidor que ignora campo desconhecido continua funcionando. Uma mudança incompatível vira `v2` com PR e aviso.
+
+## Webhooks de entrada (`X-Webhook-Version`)
+
+Formato do evento recebido de provedor externo (E-042). Cabeçalho `X-Webhook-Version`:
+ausente, `v1` ou `1` = v1, o formato que já está em produção; qualquer outro valor =
+`400 unsupported_webhook_version`, sem chamar o banco. Vale para
+`POST /api/notification-events-resend` e `POST /api/notification-events-whatsapp`.
+
+O despacho por versão fica em `applyResendEvent(payload, version)` e
+`applyWhatsAppEvent(payload, version)`; assinatura, limite de corpo e resposta HTTP não se
+repetem no caso novo. Cada requisição registra `site_webhook_version_used` com
+`{ provider, version }` — só isso, nunca payload. Código: `api/_lib/webhookVersion.ts`.

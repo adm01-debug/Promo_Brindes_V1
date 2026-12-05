@@ -327,6 +327,7 @@ Onde: `api/notification-events-resend.ts`, `api/notification-events-whatsapp.ts`
 Ação: extrair o corpo do handler para `applyResendEvent(payload, version)` e `applyWhatsAppEvent(payload, version)`, com a versão vinda do schema (`v1` para o formato atual). Abre caminho para um `v2` do provedor sem duplicar o handler.
 Verificação: os testes existentes passam sem alteração; teste novo exige que versão desconhecida responda 400 e não chame RPC.
 Diff: ~140 linhas · 4 arquivos. Depende de: E-011, E-012.
+Feita em: `applyResendEvent`/`applyWhatsAppEvent` despacham por `X-Webhook-Version` em `api/_lib/webhookVersion.ts` (E-042).
 
 ### E-043 · [P2] · versionamento — Teste de compatibilidade retroativa com fixtures congelados
 Onde: novo `tests/api/contracts/backward-compatibility.contract.test.ts` e `tests/fixtures/api/v1/*.json`.
