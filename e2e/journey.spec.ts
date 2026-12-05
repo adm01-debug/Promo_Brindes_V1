@@ -83,9 +83,10 @@ async function fillRequiredQuoteContact(page: Page) {
 /** Descoberta → catálogo → produto → seleção → briefing, sem atalho por URL. */
 async function walkDiscoveryToSelection(page: Page) {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Catálogos por campanha' }).first().click();
+  // N-058 unificou o vocabulário: o rodapé usa o rótulo da fonte única.
+  await page.getByRole('link', { name: 'Catálogos', exact: true }).first().click();
   await expect(page).toHaveURL(/\/catalogos$/);
-  await page.getByRole('link', { name: 'Radar completo' }).first().click();
+  await page.getByRole('link', { name: 'Radar de produtos' }).first().click();
   await expect(page).toHaveURL(/\/catalogo$/);
   await expect(page.getByText('1 produto encontrado')).toBeVisible();
   await page.getByRole('link', { name: new RegExp(product.name, 'i') }).first().click();
