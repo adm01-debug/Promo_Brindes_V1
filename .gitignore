@@ -1,0 +1,42 @@
+node_modules
+dist
+api/_lib/app-shell.generated.html
+api/_lib/app-shell.generated.html.*.tmp
+.env*
+!.env.example
+.DS_Store
+coverage
+playwright-report
+test-results
+*.log
+*.tsbuildinfo
+graphify-out/
+.graphify-work/
+.vercel/
+supabase/.temp/
+supabase/.branches/
+site-supabase/supabase/.temp/
+site-supabase/supabase/.branches/
+
+# gerado pelo contexto.yml na branch contexto (nunca em main); manual/ e texto humano e fica em main
+docs/contexto/*
+!docs/contexto/regras/
+docs/contexto/regras/*
+!docs/contexto/regras/manual/
+# gerado pelo inventario-estado-semanal.yml e entregue por PR; o README da pasta fica em main
+inventario/estado/*.json
+
+# bytecode do Python dos geradores de contexto
+__pycache__/
+*.pyc
+
+# Ambiente e estado local privados dos novos adaptadores de automação
+/.tools/repo-automation/
+/.tools/graphify/
+# saida do graphify local: graphify.local.json declara output: graphify-local-out e
+# scripts/graphify-local.mjs exige o caminho ignorado antes de qualquer acao, inclusive mark
+graphify-local-out/
+
+# worktrees temporarios criados por agentes de IA para rodar build isolado;
+# carregam node_modules proprio (centenas de MB) e nunca devem ser versionados
+.claude/worktrees/

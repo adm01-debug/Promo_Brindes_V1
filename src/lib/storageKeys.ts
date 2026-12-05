@@ -1,0 +1,34 @@
+// E-171: as chaves de armazenamento estavam repetidas em onze arquivos e a
+// rotina de limpeza de dados pessoais so cobria tres delas — uma chave nova
+// entrava no navegador e nunca saia. Aqui ficam todas as chaves e a lista das
+// que contem dado pessoal, consumida por `clearPersonalQuoteStorage`.
+type StorageKind = 'local' | 'session';
+
+export interface StorageKey {
+  name: string;
+  storage: StorageKind;
+  /** Contém dado do titular (nome, e-mail, telefone, rascunho de texto). */
+  personal: boolean;
+}
+
+export const STORAGE_KEYS = {
+  quoteSelection: { name: 'promo-brindes:quote-selection:v1', storage: 'local', personal: false },
+  quoteDraft: { name: 'promo-brindes:quote-draft:v1', storage: 'session', personal: true },
+  quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
+  contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
+  quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },
+  contactDraft: { name: 'promo-brindes:contact-draft:v1', storage: 'session', personal: true },
+  lastList: { name: 'promo-brindes:last-list:v1', storage: 'session', personal: false },
+  catalogComparison: { name: 'promo-brindes:catalog-comparison:v1', storage: 'session', personal: false },
+  occasionFavorites: { name: 'promo-brindes:occasion-favorites:v1', storage: 'local', personal: false },
+  occasionFavoritesOwner: { name: 'promo-brindes:occasion-favorites:local-owner', storage: 'local', personal: false },
+} as const satisfies Record<string, StorageKey>;
+
+/** Prefixos com sufixo variável (por conta ou por produto). */
+export const STORAGE_KEY_PREFIXES = {
+  occasionFavoritesCache: 'promo-brindes:occasion-favorites:account:',
+  occasionFavoritesPromotion: 'promo-brindes:occasion-favorites:account-promoted:',
+} as const;
+
+/** Tudo que precisa sair do navegador quando o titular troca. */
+export const PERSONAL_STORAGE_KEYS: readonly StorageKey[] = Object.values(STORAGE_KEYS).filter((key) => key.personal);
