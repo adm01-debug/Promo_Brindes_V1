@@ -1168,11 +1168,12 @@ Ação: acrescentar a função de registro informativo ao módulo de observabili
 Verificação: teste exige que nenhum arquivo de `api/` chame o console diretamente (verificação por padrão de texto no próprio teste).
 Diff: ~70 linhas · 18 arquivos. Depende de: E-055.
 
-### E-175 · [P3] · arquitetura — Camada de funções importa tipos do front
+### E-175 · ✅ · [P3] · arquitetura — Camada de funções importa tipos do front
 Onde: `api/_lib/siteRpcContract.ts:1`.
 Ação: gerar os tipos do banco em `shared/` e atualizar os três pontos de importação, removendo a dependência das funções para a pasta do front.
 Verificação: `npm run db:site:types` grava no novo caminho; `npm run typecheck` passa nos dois projetos.
 Diff: ~40 linhas · 5 arquivos. Depende de: —.
+Feita em: `shared/site-database.types.ts` (movido de `src/types/`); `api/_lib/siteRpcContract.ts`, `src/lib/siteSupabase.ts` e `src/lib/customerSelections.ts` apontam para o novo caminho; `npm run db:site:types`, `tsconfig.node.json`, `ai-context.config.json` e o guarda de drift do `database.yml` também.
 
 ### E-176 · [P3] · manutenibilidade — Quatro arquivos acima de 500 linhas concentram responsabilidades distintas
 Onde: `api/notifications.ts` (733), `src/pages/BackofficePage.tsx` (617), `src/pages/QuotePage.tsx` (557), `src/lib/catalog.ts` (511).
