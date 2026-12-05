@@ -112,12 +112,14 @@ Onde: novo `api/_lib/schemas/lead.ts`; consumido por `api/_lib/contracts.ts`.
 Ação: declarar `quotePayloadSchema` espelhando exatamente as regras atuais de `NormalizedQuotePayload` (contato, itens com `quantity`/`minQuantity`, `decisionGroup`, kit, campanha, briefing, `notificationPreferences`, consentimento com versão fixa). `normalizeLeadPayload` passa a delegar o parse e traduzir `ZodError` em `issues[]`. As mensagens em português continuam vindo de um mapa de códigos, não do Zod.
 Verificação: `tests/api/lead-requests.test.ts` inteiro passa sem mudança de mensagem; teste de paridade compara o resultado do schema com o do normalizador antigo para 10 payloads fixos.
 Diff: ~260 linhas · 3 arquivos. Depende de: E-005.
+Feita em: `api/_lib/schemas/lead.ts` (`quotePayloadSchema`) + `api/_lib/contracts.ts:shapeIssues` (o corte para o schema fica atrás de `LEAD_SCHEMA_STRICT=1`, porque a v1 é congelada em E-002 e a v2 só em E-039) + `tests/api/contracts/lead-schema-parity.contract.test.ts` (paridade schema × normalizador em 31 casos)
 
 ### E-007 · [P2] · contratos — Schema Zod do payload de contato
 Onde: `api/_lib/schemas/lead.ts` (`contactPayloadSchema`).
 Ação: mesmo tratamento para `NormalizedContactPayload`, incluindo `responseChannel` opcional e o consentimento obrigatório.
 Verificação: casos de contato em `tests/api/lead-requests.test.ts` passam; novo caso exige 422 com `fields[0].field === 'mensagem'` para mensagem vazia.
 Diff: ~90 linhas · 2 arquivos. Depende de: E-006.
+Feita em: `api/_lib/schemas/lead.ts` (`contactPayloadSchema`; mensagem ausente nomeia `contact.message` com `LEAD_SCHEMA_STRICT=1`) + caso em `tests/api/contracts/validation-matrix.contract.test.ts`
 
 ### E-008 · [P2] · contratos — Schema Zod das referências de seleção compartilhada
 Onde: novo `api/_lib/schemas/sharedSelection.ts`; consumido por `api/_lib/sharedSelections.ts:49-58`.

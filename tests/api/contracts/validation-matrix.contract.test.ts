@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { checkLeadShape } from '../../../api/_lib/schemas/lead.js';
 import contactHandler from '../../../api/contact-requests.js';
 import quoteHandler from '../../../api/quote-requests.js';
 import {
@@ -168,6 +169,26 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
     await quoteHandler(leadRequest(payload, V2), response);
     expect(result.statusCode).toBe(422);
     expect((result.body as { fields: unknown[] }).fields).toEqual([expect.objectContaining({ field: 'items[1]', code: 'duplicate' })]);
+  });
+
+  // E-007: o schema do contato exige `message` na forma, mas o normalizador a
+  // trata como opcional na v1; o corte para o schema (LEAD_SCHEMA_STRICT) só
+  // pode acontecer depois de a v1 ser congelada (E-002) e publicada na v2 (E-039).
+  it('E-007: mensagem ausente no contato nomeia o campo no schema e passa na v1', async () => {
+    const body = structuredClone(contactPayload());
+    (body.contact as Record<string, unknown>).message = 42;
+    vi.stubEnv('SITE_PUBLIC_ORIGIN', 'https://www.promobrindes.com.br');
+    vi.stubEnv('LEAD_SCHEMA_STRICT', '1');
+    const strict = await run({ name: 'mensagem-texto', kind: 'contact', changes: [['contact.message', 42]] } as LeadErrorCase);
+    vi.unstubAllEnvs();
+    expect(strict.statusCode).toBe(422);
+    vi.stubEnv('SITE_PUBLIC_ORIGIN', 'https://www.promobrindes.com.br');
+    const shape = checkLeadShape('contact', body);
+    vi.unstubAllEnvs();
+    expect(shape.ok).toBe(false);
+    if (!shape.ok) expect(shape.field).toBe('contact.message');
+    expect((strict.body as { error: string }).error).toBe('validation_failed');
+    expect((strict.body as { fields: Array<{ field: string }> }).fields[0]!.field).toBe('contact.message');
   });
 
   it('contato com mensagem vazia continua válido e contato com nome ausente nomeia o campo', async () => {

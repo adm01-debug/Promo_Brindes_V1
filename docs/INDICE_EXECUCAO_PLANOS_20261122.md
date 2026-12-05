@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 03:25 UTC · HEAD em `f0f92b76` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 03:58 UTC · HEAD em `1df21995` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 163 | 27 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 165 | 25 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **201** | **189** |
+| **Total** | **390** | **203** | **187** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -44,20 +44,22 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | Etapa | Assunto | Marcador no código (arquivo:linha) |
 |---|---|---|
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
-| `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:80` |
+| `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:81` |
 | `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:41` |
-| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:389` |
+| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:390` |
+| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:6`<br>`api/_lib/schemas/lead.ts:110` |
+| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:6`<br>`api/_lib/schemas/lead.ts:131` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:4`<br>`api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:127` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40`<br>`tests/api/notification-events-resend.test.ts:91` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:77` |
-| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:224`<br>`tests/api/contracts/validation-matrix.contract.test.ts:339` |
-| `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
-| `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
-| `E-018` | Caso do consentimento recusado (422 `consent_required`) | `tests/api/contracts/validation-matrix.contract.test.ts:125`<br>`tests/api/contracts/validation-matrix.contract.test.ts:130`<br>`tests/api/contracts/validation-matrix.contract.test.ts:137` |
-| `E-019` | Caso do item duplicado e do limite de itens | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:163` |
+| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:245`<br>`tests/api/contracts/validation-matrix.contract.test.ts:360` |
+| `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:119` |
+| `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:119` |
+| `E-018` | Caso do consentimento recusado (422 `consent_required`) | `tests/api/contracts/validation-matrix.contract.test.ts:126`<br>`tests/api/contracts/validation-matrix.contract.test.ts:131`<br>`tests/api/contracts/validation-matrix.contract.test.ts:138` |
+| `E-019` | Caso do item duplicado e do limite de itens | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:164` |
 | `E-021` | Caso de JSON inválido em todos os POST | `tests/api/contracts/invalid-json.contract.test.ts:7`<br>`tests/api/contracts/invalid-json.contract.test.ts:45` |
 | `E-022` | Caso de método não permitido com header `Allow` | `tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-023` | Caso de `content-type` incompatível (415) | `tests/api/contracts/media-type.contract.test.ts:6`<br>`tests/api/contracts/media-type.contract.test.ts:20` |
@@ -74,7 +76,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-034` | Marcar o campo com erro no formulário de orçamento a partir de `fields` | `src/lib/serverFieldErrors.test.ts:4`<br>`src/lib/serverFieldErrors.ts:4`<br>`src/pages/QuotePage.context.test.tsx:468` |
 | `E-035` | Marcar o campo com erro no formulário de contato | `src/components/ConversationForm.test.tsx:136`<br>`src/components/ConversationForm.tsx:124`<br>`src/lib/serverFieldErrors.test.ts:4` |
 | `E-036` | Definir a política de versão dos contratos | `api/_lib/contractVersion.ts:5` |
-| `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:5`<br>`tests/api/contracts/validation-matrix.contract.test.ts:214` |
+| `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:5`<br>`tests/api/contracts/validation-matrix.contract.test.ts:235` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
 | `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:364` |
@@ -204,7 +206,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:127`<br>`src/lib/http.ts:12` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:754`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:22` |
-| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:324`<br>`api/_lib/contracts.ts:426`<br>`src/lib/contactRequest.test.ts:17` |
+| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:443`<br>`api/_lib/schemas/lead.ts:33` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | — | `e2e/smoke.spec.ts:1293`<br>`src/components/ProductCard.tsx:26`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-002` | — | `e2e/smoke.spec.ts:1293`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:2` |
