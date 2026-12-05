@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2484549cd` · branch `main` · 2026-12-05 13:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f659c092e` · branch `main` · 2026-12-05 13:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -740,7 +740,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 - **NEXT_STEP_BY_STATUS** (`src/lib/customerAccount.ts`):
   ```ts
-  new: 'Recebemos sua solicitação. O próximo passo é a leitura do briefing pelo nosso time de especialistas.', triaged: 'Seu briefing está em análise. Em seguida montamos a curadoria das opções.', in_progress: 'Estamos selecionando produtos e quantidades. Depois disso a proposta fica disponível aqui.', quoted: 'Sua proposta está disponível acima. Abra o arquivo, confira as versões e envie um pedido de ajuste se precisar.', closed: 'Esta solicitação foi encerrada. Você pode usar o briefing como ponto de partida para uma nova solicitação.',
+  new: 'Recebemos seu briefing. O próximo passo é a leitura pelo nosso time de especialistas.', triaged: 'Seu briefing está em análise. Em seguida montamos a curadoria das opções.', in_progress: 'Estamos selecionando produtos e quantidades. Depois disso a proposta fica disponível aqui.', quoted: 'Sua proposta está disponível acima. Abra o arquivo, confira as versões e envie um pedido de ajuste se precisar.', closed: 'Esta solicitação foi encerrada. Você pode usar o briefing como ponto de partida para uma nova solicitação.',
   ```
 
 ### E.3 Valores de status usados no código (escreve / compara / filtra)
@@ -1060,7 +1060,7 @@ _nenhum item encontrado_
   ```
 - **validate(contact: QuoteContact)** — `src/pages/QuotePage.tsx`
   ```
-  const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone …
+  const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefon …
   ```
 - **operationIsStale()** — `src/pages/QuotePage.tsx`
   ```
@@ -1596,7 +1596,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3226 testes em 251 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3229 testes em 252 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1827,6 +1827,7 @@ _nenhum item encontrado_
 | `tests/ui/app-route-boundary.test.tsx` | 3 | barreira de erro da rota dentro do layout (E-172) · mantém cabeçalho e rodapé visíveis quando a página quebra · mostra a página normalmente quando não há erro |
 | `tests/ui/estilos-legibilidade.test.ts` | 3 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) |
 | `tests/ui/gift-lovers-signature.test.tsx` | 3 | assinatura Gift Lovers · usa o subconjunto de 1 KB da Inter, não o arquivo latino de 24 KB · o crédito só usa caracteres presentes no subconjunto |
+| `tests/ui/glossario-jornada.test.ts` | 3 | E-151 · glossario da jornada · cada tela usa o termo combinado · nenhuma tela da jornada volta a usar sinonimo |
 | `tests/ui/product-card-memo.test.tsx` | 3 | E-125: o cartão é memoizado · exporta um componente memo, não a função crua · pai re-renderizado com as mesmas props mantém o cartão vivo e funcional |
 | `tests/ui/regiao-viva.test.tsx` | 3 | E-102: estados de carregamento anunciados · o painel de filtros anuncia  · os três pontos de carga marcam a região como ocupada e viva |
 | `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |

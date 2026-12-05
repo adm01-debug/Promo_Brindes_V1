@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 266,
+ "total": 267,
  "por_tipo": {
   "contrato": 11,
   "e2e": 20,
   "pytest": 4,
-  "unit": 186
+  "unit": 187
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 91
+   "arquivos": 92
   },
   {
    "padrao": "e2e/",
@@ -1914,6 +1914,13 @@
    "testa": [
     "src/components/GiftLoversSignature.tsx"
    ],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/ui/glossario-jornada.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
    "casos": 2
   },
   {

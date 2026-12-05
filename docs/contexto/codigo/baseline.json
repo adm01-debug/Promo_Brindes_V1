@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2484549cdb2b08b6d1fb7a45cda032912aca5f6",
+  "commit": "3f659c092ef637714cd363a359310bda7cf8478b",
   "branch": "main",
-  "data_commit": "2026-12-05T12:56:30Z",
+  "data_commit": "2026-12-05T13:36:26Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3f659c0",
+    "data": "2026-12-05",
+    "assunto": "feat(ux): glossario unico da jornada (E-151) (#481)"
+   },
    {
     "sha": "c248454",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "1229c8c",
     "data": "2026-12-04",
     "assunto": "chore: regenera indice de execucao apos merge da 457 (#459)"
-   },
-   {
-    "sha": "f4454f1",
-    "data": "2026-12-04",
-    "assunto": "fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "public/images/og",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "package.json",
@@ -164,20 +164,20 @@
     "mudancas": 28
    },
    {
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 26
+   },
+   {
     "pasta": "analise-prs/funcionalidades.csv",
     "mudancas": 25
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 25
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 24
    },
    {
     "pasta": "tests/api/contracts",
     "mudancas": 24
-   },
-   {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 23
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "package.json",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -223,23 +223,19 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 31
-   },
-   {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 31
-   },
-   {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 30
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 30
+   },
+   {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 29
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 26
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 28
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
@@ -247,7 +243,11 @@
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 25
+    "mudancas": 26
+   },
+   {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/release.yml",
@@ -255,27 +255,23 @@
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 22
-   },
-   {
-    "arquivo": "api/notifications.ts",
-    "mudancas": 21
    },
    {
     "arquivo": "src/components/Layout.tsx",
     "mudancas": 21
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 21
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "vercel.json",
     "mudancas": 20
+   },
+   {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
@@ -290,18 +286,22 @@
     "mudancas": 19
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 18
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 17
+   },
+   {
     "arquivo": "api/_lib/siteDatabase.ts",
-    "mudancas": 18
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 242
+    "commits": 243
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1080,
-  "arquivos_codigo": 456,
-  "linhas_codigo": 80297,
+  "arquivos_total": 1081,
+  "arquivos_codigo": 457,
+  "linhas_codigo": 80343,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 266,
+  "testes": 267,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 211
@@ -835,8 +835,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 11,
-   "linhas": 869
+   "arquivos": 12,
+   "linhas": 915
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
