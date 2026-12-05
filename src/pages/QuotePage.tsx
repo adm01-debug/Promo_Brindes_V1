@@ -42,8 +42,8 @@ const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
   if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
-  if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.';
-  if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.';
+  if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.';
+  if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.';
   if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
   if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
   if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
@@ -610,10 +610,10 @@ export default function QuotePage() {
     const endpointSuccess = success.mode === 'endpoint';
     return (
       <div className="success-page container">
-        <Seo title={endpointSuccess ? 'Solicitação recebida' : 'Solicitação preparada'} path="/orcamento" noIndex />
+        <Seo title={endpointSuccess ? 'Briefing enviado' : 'Briefing preparado'} path="/orcamento" noIndex />
         <div className="sp-panel">
           <span className="success-page__icon"><CheckCircle2 size={42} /></span>
-          <span className="section-kicker">{endpointSuccess ? 'Solicitação recebida' : 'Briefing em movimento'}</span>
+          <span className="section-kicker">{endpointSuccess ? 'Briefing enviado' : 'Briefing em movimento'}</span>
           <h1 ref={successTitleRef} tabIndex={-1}>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
           <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
           {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
@@ -624,7 +624,7 @@ export default function QuotePage() {
               <ol>
                 <li><span>1</span><div><strong>Analisamos sua seleção</strong><small>Entendemos referências, quantidades e contexto.</small></div></li>
                 <li><span>2</span><div><strong>Confirmamos os detalhes</strong><small>Alinhamos personalização, prazo e possibilidades.</small></div></li>
-                <li><span>3</span><div><strong>Construímos sua proposta</strong><small>Você recebe uma recomendação sob medida.</small></div></li>
+                <li><span>3</span><div><strong>Preparamos seu orçamento</strong><small>Você recebe o orçamento com valores e prazo.</small></div></li>
               </ol>
             </section>
           )}
@@ -639,13 +639,13 @@ export default function QuotePage() {
             </section>
           )}
 
-          {success.assets && <div className={`sp-asset ${success.assets.status === 'pending' ? 'sp-asset--warning' : ''}`} role={success.assets.status === 'pending' ? 'alert' : 'status'}><strong>{success.assets.status === 'attached' ? 'Arquivos protegidos vinculados' : 'Orçamento recebido; vínculo dos arquivos pendente'}</strong><span>{success.assets.status === 'attached' ? `${success.assets.count} ${success.assets.count === 1 ? 'arquivo acompanha' : 'arquivos acompanham'} este briefing.` : 'Os arquivos continuam privados na sua conta. Tente vinculá-los novamente sem reenviar o orçamento.'}</span>{success.assets.status === 'pending' && <button type="button" className="text-button" onClick={() => void retryAssetAttachment()}>Tentar vincular novamente</button>}</div>}
+          {success.assets && <div className={`sp-asset ${success.assets.status === 'pending' ? 'sp-asset--warning' : ''}`} role={success.assets.status === 'pending' ? 'alert' : 'status'}><strong>{success.assets.status === 'attached' ? 'Arquivos protegidos vinculados' : 'Briefing recebido; vínculo dos arquivos pendente'}</strong><span>{success.assets.status === 'attached' ? `${success.assets.count} ${success.assets.count === 1 ? 'arquivo acompanha' : 'arquivos acompanham'} este briefing.` : 'Os arquivos continuam privados na sua conta. Tente vinculá-los novamente sem reenviar o briefing.'}</span>{success.assets.status === 'pending' && <button type="button" className="text-button" onClick={() => void retryAssetAttachment()}>Tentar vincular novamente</button>}</div>}
           <div className="success-page__actions">
             {success.href && <a className="button button--green" href={success.href}><Mail size={18} /> Abrir e-mail novamente</a>}
-            {endpointSuccess && <Link className="button button--green" to="/entrar?next=/minha-conta">Acompanhar meus orçamentos</Link>}
+            {endpointSuccess && <Link className="button button--green" to="/entrar?next=/minha-conta">Acompanhar meus briefings e orçamentos</Link>}
             <Link className="button button--outline" to="/catalogo">Voltar ao catálogo</Link>
           </div>
-          {endpointSuccess && <p className="success-page__account-note">Entre com o mesmo e-mail informado no briefing para ver esta solicitação no seu histórico.</p>}
+          {endpointSuccess && <p className="success-page__account-note">Entre com o mesmo e-mail informado no briefing para ver este envio no seu histórico.</p>}
           {endpointSuccess && (
             <section className="sp-feedback" aria-labelledby="success-feedback-title">
               {feedback ? (
@@ -676,7 +676,7 @@ export default function QuotePage() {
   if (cart.items.length === 0) {
     return (
       <div className="empty-quote container">
-        <Seo title="Solicitar orçamento" path="/orcamento" noIndex />
+        <Seo title="Enviar briefing" path="/orcamento" noIndex />
         <span className="empty-icon"><ShoppingBag size={34} /></span>
         <span className="section-kicker">Minha seleção</span>
         <h1>Sua seleção ainda está em branco.</h1>
@@ -688,10 +688,10 @@ export default function QuotePage() {
 
   return (
     <>
-      <Seo title="Solicitar orçamento" description="Revise sua seleção de brindes e envie um briefing para receber uma proposta personalizada." path="/orcamento" noIndex />
-      <div className="quote-page__header" role="group" aria-label="Resumo do seu orçamento">
+      <Seo title="Enviar briefing" description="Revise sua seleção de brindes, preencha o briefing e receba o orçamento personalizado." path="/orcamento" noIndex />
+      <div className="quote-page__header" role="group" aria-label="Resumo do seu briefing">
         <div className="container">
-          <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção para cotação · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
+          <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção de produtos · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
           <Link className="back-link" to="/catalogo"><ArrowLeft size={17} /> Continuar escolhendo</Link>
           <span className="section-kicker">Seleção feita. Contexto agora.</span>
           <h1>Transforme sua seleção em briefing.</h1>
@@ -702,7 +702,7 @@ export default function QuotePage() {
       </div>
 
       <section className="quote-print-summary" aria-label="Resumo da campanha para impressão">
-        <strong>{briefing.actionName || cart.selectionTitle || 'Seleção para cotação'}</strong>
+        <strong>{briefing.actionName || cart.selectionTitle || 'Seleção de produtos'}</strong>
         <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Curadoria personalizada'}</span>
         {contact.deadline && <span>Recebimento desejado: {new Intl.DateTimeFormat('pt-BR').format(new Date(`${contact.deadline}T12:00:00`))}</span>}
         <small>Resumo sem dados pessoais. O briefing completo permanece protegido no envio.</small>
@@ -729,8 +729,8 @@ export default function QuotePage() {
         <section className="quote-form-section" aria-labelledby="briefing-title">
           <div className="quote-section-heading"><div><span>02</span><div><h2 id="briefing-title">Seu briefing</h2><p>Campos com * são obrigatórios</p></div></div><button type="button" className="text-button" disabled={sending} onClick={discardDraft}>Apagar rascunho</button></div>
           {repeatQuantityChanges.length > 0 && (
-            <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o orçamento">
-              <strong>O catálogo mudou desde o orçamento original.</strong>
+            <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o briefing">
+              <strong>O catálogo mudou desde o briefing original.</strong>
               <ul>
                 {repeatQuantityChanges.map((change) => (
                   <li key={change.name}>{change.name}: {change.from.toLocaleString('pt-BR')} → {change.to.toLocaleString('pt-BR')} unidades (mínimo atual)</li>
@@ -768,7 +768,7 @@ export default function QuotePage() {
           <form ref={formRef} className="quote-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
             <fieldset className="submission-lock" disabled={sending}>
             <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
-            {!auth.user && <p className="quote-form__account-hint" id="quote-account-hint">Preencher o briefing não exige conta. Criar uma conta (opcional) guarda este orçamento no seu histórico, permite anexar referências com segurança e acompanhar cada etapa. <Link to="/entrar?next=/orcamento">Entrar ou criar conta</Link></p>}
+            {!auth.user && <p className="quote-form__account-hint" id="quote-account-hint">Preencher o briefing não exige conta. Criar uma conta (opcional) guarda este briefing e o orçamento no seu histórico, permite anexar referências com segurança e acompanhar cada etapa. <Link to="/entrar?next=/orcamento">Entrar ou criar conta</Link></p>}
             {(() => {
               const summary = [
                 ...(Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>)
@@ -817,7 +817,7 @@ export default function QuotePage() {
             </div>
             <label className={`privacy-check ${errors.privacyAccepted ? 'has-error' : ''}`}><input name="privacyAccepted" type="checkbox" checked={contact.privacyAccepted} onChange={(event) => updateField('privacyAccepted', event.target.checked)} aria-invalid={Boolean(errors.privacyAccepted)} aria-describedby={errors.privacyAccepted ? 'privacy-error' : undefined} /><span><ShieldCheck size={20} /></span><span>Li o <Link to="/privacidade" target="_blank">aviso de privacidade</Link> e autorizo o contato da Promo Brindes sobre esta solicitação. *</span></label>
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
-            <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste orçamento.</span></label>
+            <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste briefing.</span></label>
             {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a> — sua seleção continua salva aqui.</p>}{uncertainSubmission && <p className="submit-error__recovery">Já enviamos um protocolo para esta seleção. <Link to="/entrar?next=/minha-conta">Confira seus pedidos em Minha conta</Link> antes de enviar de novo — se o briefing já estiver lá, não reenvie.</p>}</div>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy}>{sending ? 'Enviando…' : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
             </fieldset>

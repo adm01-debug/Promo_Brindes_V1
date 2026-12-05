@@ -4,17 +4,17 @@
   "claims": [
     {
       "id": "AC-01",
-      "claim": "Receba uma proposta real",
+      "claim": "Receba o orçamento",
       "where": [
         {
           "file": "src/pages/HomePage.tsx",
           "line": 204,
-          "snippet": "Receba uma proposta real"
+          "snippet": "Receba o orçamento"
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
           "line": 312,
-          "snippet": "transforma tudo em uma proposta real"
+          "snippet": "transforma tudo em um orçamento real"
         }
       ],
       "owner": "adm01-debug (dono do negocio)",
@@ -90,7 +90,7 @@
         },
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 40,
+          "line": 57,
           "snippet": "Explore sem login"
         }
       ],
@@ -109,12 +109,12 @@
       "where": [
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 38,
+          "line": 55,
           "snippet": "curadoria humana"
         },
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 18,
+          "line": 19,
           "snippet": "time de especialistas"
         },
         {
@@ -238,8 +238,8 @@
       "where": [
         {
           "file": "src/pages/QuotePage.tsx",
-          "line": 630,
-          "snippet": "recomendação sob medida"
+          "line": 626,
+          "snippet": "Preparamos seu orçamento"
         },
         {
           "file": "src/components/ProductCard.tsx",

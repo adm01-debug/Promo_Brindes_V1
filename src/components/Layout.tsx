@@ -273,7 +273,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
         <div className="container footer-bottom">
           <span>© {new Date().getFullYear()} Promo Brindes.</span>
-          <span>Explore, salve e peça uma proposta · Sem venda online.</span>
+          <span>Explore, monte sua seleção e envie o briefing · Sem venda online.</span>
         </div>
       </footer>
 

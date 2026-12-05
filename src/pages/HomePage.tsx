@@ -201,7 +201,7 @@ export default function HomePage() {
           <p><span>01</span> Explore no seu ritmo</p>
           <p><span>02</span> Salve em um clique</p>
           <p><span>03</span> Chame a curadoria</p>
-          <p><span>04</span> Receba uma proposta real</p>
+          <p><span>04</span> Receba o orçamento</p>
         </div>
       </section>
 
@@ -362,7 +362,7 @@ export default function HomePage() {
           <ol className="process-list">
             <li><span lang="en">01 / DISCOVERY</span><div><MousePointer2 /><h3>Salve referências</h3><p>Explore sem login, compare produtos e monte uma seleção visual no seu ritmo.</p></div></li>
             <li><span lang="en">02 / BRIEF</span><div><Sparkles /><h3>Dê o contexto</h3><p>Ajuste quantidades, prazo e objetivo da ação em um briefing curto.</p></div></li>
-            <li><span lang="en">03 / HUMAN TOUCH</span><div><MessageCircleMore /><h3>Converse com quem entende</h3><p>Receba uma proposta consultiva, clara e pronta para levar ao time.</p></div></li>
+            <li><span lang="en">03 / HUMAN TOUCH</span><div><MessageCircleMore /><h3>Converse com quem entende</h3><p>Receba um orçamento consultivo, clara e pronta para levar ao time.</p></div></li>
           </ol>
         </div>
       </section>

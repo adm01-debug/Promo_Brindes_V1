@@ -1020,11 +1020,12 @@ Ação: mostrar o mínimo no painel, como já aparece na página, e avisar quand
 Verificação: teste digita 5 em item com mínimo 50 e espera o aviso e o valor 50.
 Diff: ~45 linhas · 3 arquivos. Depende de: E-065.
 
-### E-151 · [P2] · terminologia — Cinco nomes para a mesma coisa
+### E-151 · ✅ · [P2] · terminologia — Cinco nomes para a mesma coisa
 Onde: `src/components/Layout.tsx:147, 198, 221, 255`, `src/pages/QuotePage.tsx:404, 457, 460, 463, 549`, `src/components/QuoteDrawer.tsx:267`.
 Ação: fixar um glossário (seleção = a lista; briefing = o formulário; orçamento = o que o cliente recebe) e alinhar todos os rótulos a ele. Hoje "orçamento", "briefing", "cotação", "proposta" e "solicitação" aparecem como sinônimos na mesma jornada.
 Verificação: teste de ponta a ponta percorre a jornada e confere os rótulos esperados por tela.
 Diff: ~60 linhas · 6 arquivos. Depende de: —.
+Feita em: glossário aplicado — "seleção" é a lista de produtos, "briefing" é o formulário enviado, "orçamento" é o que o cliente recebe. `src/pages/QuotePage.tsx` (título SEO e de etapa, resumo, aviso de catálogo alterado, mensagens de erro e de conta), `src/components/QuoteDrawer.tsx`, `src/components/Layout.tsx` e `src/pages/HomePage.tsx` deixaram de usar "solicitação", "cotação" e "proposta" como sinônimos. `tests/ui/glossario-jornada.test.ts` exige o termo certo em cada tela e recusa os sinônimos antigos (provado por mutação: devolver "Solicitar orçamento" ao título faz o teste falhar).
 
 ### E-152 · [P2] · bug-ux — Lista de canais mostra "Sem preferência" duas vezes
 Onde: `src/components/ConversationForm.tsx:15, 122-124`.

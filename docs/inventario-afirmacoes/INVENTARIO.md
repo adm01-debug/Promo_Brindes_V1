@@ -28,7 +28,7 @@ Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `Quote
 
 | ID | Afirmação | Onde vive | Dono | Status |
 | --- | --- | --- | --- | --- |
-| AC-01 | "Receba uma proposta real" | `HomePage.tsx:204`, `QuoteDrawer.tsx:312` | negócio | confirmada |
+| AC-01 | "Receba o orçamento" | `HomePage.tsx:204`, `QuoteDrawer.tsx:312` | negócio | confirmada |
 | AC-02 | "Zero checkout. Zero compromisso." / "não é uma loja virtual" | `QuoteDrawer.tsx:311`, `ContextualFaq.tsx:8`, `AboutPage.tsx:18` | negócio | confirmada |
 | AC-03 | "Você não paga nada pelo site" | `ProductPage.tsx:157` | negócio | confirmada |
 | AC-04 | "Explore sem login" | `HomePage.tsx:363`, `CatalogPage.tsx:32` | negócio | confirmada |
@@ -38,7 +38,7 @@ Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `Quote
 | AC-08 | Contato continua pelo e-mail ou WhatsApp informado | `ContextualFaq.tsx:18` | negócio | confirmada |
 | AC-09 | Amostra, variantes e prazo dependem do produto | `ContextualFaq.tsx:15` | negócio | confirmada |
 | AC-10 | "Materiais de menor impacto" | `campaignPresets.ts:50`, `commemorativeDates.ts:104` | negócio | confirmada |
-| AC-11 | "Proposta sob medida" / "recomendação sob medida" | `QuotePage.tsx:630`, `ProductCard.tsx:64` | negócio | confirmada |
+| AC-11 | "Proposta sob medida" / "orçamento sob medida" | `QuotePage.tsx:630`, `ProductCard.tsx:64` | negócio | confirmada |
 
 ## Por que cada uma tem lastro
 

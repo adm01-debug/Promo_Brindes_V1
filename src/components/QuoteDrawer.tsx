@@ -309,7 +309,7 @@ export function QuoteDrawer() {
             <div className="quote-drawer__footer">
               <div className="drawer-note">
                 <strong>Zero checkout. Zero compromisso.</strong>
-                <span>A curadoria analisa sua seleção e transforma tudo em uma proposta real.</span>
+                <span>A curadoria analisa sua seleção e transforma tudo em um orçamento real.</span>
               </div>
               <Link className="button button--green button--wide" to="/orcamento">
                 Transformar em briefing <ArrowRight size={18} />
