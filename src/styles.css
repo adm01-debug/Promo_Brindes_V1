@@ -71,58 +71,6 @@
 .catalog-how__steps h3 { margin: 36px 0 12px; font-size: clamp(1.6rem, 3vw, 2.8rem); letter-spacing: -0.055em; }
 .catalog-how__steps p { max-width: 370px; margin: 0; color: #ffffff; line-height: 1.65; }
 
-.catalog-shelf-teaser__inner { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(520px, 1.22fr); align-items:center; gap: clamp(50px, 8vw, 120px); padding: clamp(36px, 5vw, 72px); border: 2px solid var(--ink); border-radius: 28px; background: var(--acid); box-shadow: 10px 10px 0 var(--blue); }
-.catalog-shelf-teaser__copy h2 { margin: 16px 0; font-size: clamp(2.6rem, 4.6vw, 5.1rem); letter-spacing: -0.07em; line-height: 0.9; }
-.catalog-shelf-teaser__copy p { margin: 0 0 28px; line-height: 1.65; }
-.catalog-shelf-teaser__covers { display: flex; align-items:center; justify-content: center; min-height: 380px; }
-.catalog-shelf-teaser__covers > div { display: flex; flex-direction:column; justify-content:space-between; width: 220px; aspect-ratio: 0.72; padding: 22px; border: 2px solid var(--ink); border-radius: 5px 12px 12px 5px; box-shadow: -7px 9px 0 var(--ink); }
-.catalog-shelf-teaser__covers > div:nth-child(1) { z-index: 1; color: var(--white); background: var(--blue); transform: rotate(-8deg) translateX(28px); }
-.catalog-shelf-teaser__covers > div:nth-child(2) { z-index: 2; background: #ff8d80; transform: translateY(-14px); }
-.catalog-shelf-teaser__covers > div:nth-child(3) { z-index: 1; background: #dbe4ff; transform: rotate(8deg) translateX(-28px); }
-.catalog-shelf-teaser__covers small, .catalog-shelf-teaser__covers span { align-self: flex-end; font-size: 0.625rem; font-weight: 850; letter-spacing: 0.07em; text-transform: uppercase; }
-.catalog-shelf-teaser__covers strong { font-size: 2.8rem; letter-spacing: -0.075em; line-height: 0.82; }
-
-@media (max-width: 1080px) {
-  .catalogs-hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(390px, 1.1fr); }
-  .catalogs-hero__visual { min-height: 470px; }
-  .catalog-library__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .catalog-shelf-teaser__inner { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 760px) {
-  .catalogs-hero { padding-top: 64px; }
-  .catalogs-hero__grid { display: block; min-height: 0; }
-  .catalogs-hero__copy { padding-bottom: 44px; }
-  .catalogs-hero__copy h1 { font-size: clamp(3.4rem, 17vw, 5.8rem); }
-  .catalogs-hero__visual { min-height: 380px; margin: 0 -20px; overflow: hidden; }
-  .catalogs-hero__book { width: 210px; padding: 20px; }
-  .catalogs-hero__book--middle { left: 4%; }
-  .catalogs-hero__book--front { right: 12%; }
-  .catalogs-hero__book--back { right: -16%; }
-  .catalogs-hero__facts { grid-template-columns: 1fr; }
-  .catalogs-hero__facts span { justify-content: flex-start; min-height: 52px; }
-  .catalogs-hero__facts span + span { border-top: 1px solid rgba(255,255,255,0.22); border-left: 0; }
-  .catalog-library__heading, .catalog-toolbar { grid-template-columns: 1fr; }
-  .catalog-toolbar { gap: 22px; box-shadow: 5px 5px 0 var(--ink); }
-  .catalog-search > div { grid-template-columns: auto 1fr auto; }
-  .catalog-search button[type='submit'] { grid-column: 1 / -1; width: calc(100% + 3px); height: 44px; margin: 5px 0 -1px -2px; border-radius: 0 0 20px 20px; }
-  .catalog-library__grid { grid-template-columns: 1fr; }
-  .catalog-card--featured { display: block; }
-  .catalog-card--featured .catalog-cover { min-height: 430px; border-right: 0; border-bottom: 2px solid var(--ink); }
-  .catalog-card--featured .catalog-card__content { min-height: 360px; }
-  .catalog-card__content { min-height: 0; }
-  .catalog-card__actions { align-items: flex-start; flex-direction:column; }
-  .catalog-card__share { margin-left: 0; }
-  .catalog-empty > div, .catalogs-cta__inner { align-items: flex-start; flex-direction:column; }
-  .catalog-how__steps { grid-template-columns: 1fr; }
-  .catalog-how__steps li, .catalog-how__steps li + li { padding: 26px 0; border-left: 0; }
-  .catalog-how__steps li + li { border-top: 1px solid rgba(255,255,255,0.4); }
-  .catalog-how__steps h3 { margin-top: 18px; }
-  .catalog-shelf-teaser__inner { padding: 30px 22px; box-shadow: 6px 6px 0 var(--blue); }
-  .catalog-shelf-teaser__covers { min-height: 280px; margin: 0 -34px; overflow: hidden; }
-  .catalog-shelf-teaser__covers > div { width: 155px; padding: 15px; }
-  .catalog-shelf-teaser__covers strong { font-size: 2rem; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .catalog-card { transition: none; }
@@ -2492,65 +2440,6 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .occasion-detail__calendar-actions { margin-top: 10px; }
 .occasion-detail__calendar-actions button { border-radius: 12px; color: var(--white); background: var(--ink); }
 .occasion-detail__source { display: inline-block; margin-top: 24px; color: var(--muted); font-size: .65rem; text-decoration: underline; text-underline-offset: 3px; }
-
-@media (max-width: 1180px) {
-  .dates-hero__grid { grid-template-columns: 1fr 420px; }
-  .dates-toolbar { grid-template-columns: minmax(280px, 1fr) 150px; }
-  .dates-view { grid-column: 1 / -1; justify-self: end; }
-  .occasion-list { grid-template-columns: 1fr; }
-  .dates-calendar__day, .dates-calendar__blank { min-height: 120px; padding: 8px; }
-}
-
-@media (max-width: 880px) {
-  .dates-hero__grid { grid-template-columns: 1fr; padding-bottom: 35px; }
-  .dates-hero__calendar { width: min(540px, 100%); min-height: 470px; margin-inline: auto; }
-  .dates-next { align-items: flex-start; flex-direction:column; padding-block: 25px; }
-  .dates-planner__heading, .saved-dates__grid, .own-date__grid { grid-template-columns: 1fr; }
-  .saved-dates__grid, .own-date__grid { gap: 45px; }
-  .own-date__number { font-size: 13rem; }
-  .dates-calendar { overflow-x: auto; }
-  .dates-calendar__weekdays, .dates-calendar__days { min-width: 760px; }
-  .dates-method ol { grid-template-columns: repeat(2, 1fr); }
-  .dates-method li:nth-child(2) { border-right: 0; }
-  .dates-method li:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
-}
-
-@media (max-width: 620px) {
-  .dates-hero__copy h1 { font-size: clamp(4rem, 19vw, 6.2rem); }
-  .dates-hero__calendar { min-height: 390px; }
-  .dates-hero__sheet { right: 4%; width: 78%; padding: 24px; }
-  .dates-hero__sheet--back { right: 13%; }
-  .dates-hero__sheet > strong { font-size: 9rem; }
-  .dates-hero__pin--one { right: 18%; }
-  .dates-hero__pin--two { right: 60%; }
-  .dates-hero__note { right: 3px; bottom: 2px; }
-  .dates-next div { grid-template-columns: 1fr; }
-  .dates-next div > span { grid-row: auto; justify-self: start; }
-  .dates-toolbar { grid-template-columns: 1fr; border-radius: 18px 18px 0 0; }
-  .dates-view { grid-column: auto; justify-self: stretch; }
-  .dates-view button { flex: 1; }
-  .dates-search > div { grid-template-columns: auto 1fr auto; border-radius: 14px; }
-  .dates-search button[type='submit'] { grid-column: 1 / -1; width: 100%; margin: 0; border-radius: 0 0 12px 12px; }
-  .commemorative-card { grid-template-columns: 82px minmax(0, 1fr); }
-  .commemorative-card__date strong { font-size: 3rem; }
-  .commemorative-card__content { padding: 20px 17px; }
-  .commemorative-card__meta { align-items: flex-start; flex-direction:column; }
-  .commemorative-card h2 { font-size: 2.25rem; }
-  .commemorative-card__actions { align-items: stretch; flex-direction:column; }
-  .commemorative-card__favorite { width: 100%; margin-left: 0; }
-  .saved-dates__content li > button:first-child { grid-template-columns: 55px 1fr; }
-  .saved-dates__content li > button:first-child svg { display: none; }
-  .dates-empty > div { flex-direction:column; }
-  .dates-method ol { grid-template-columns: 1fr; }
-  .dates-method li, .dates-method li:first-child { min-height: 220px; padding: 25px 0; border-right: 0; border-bottom: 1px solid var(--ink); }
-  .occasion-detail-backdrop { padding-left: 0; }
-  .occasion-detail { border-left: 0; }
-  .occasion-detail__header { grid-template-columns: 82px 1fr; gap: 15px; }
-  .occasion-detail__date { min-height: 96px; }
-  .occasion-detail__date strong { font-size: 3rem; }
-  .occasion-detail__header h2 { font-size: 2.7rem; }
-  .occasion-detail__actions, .occasion-detail__calendar-actions { grid-template-columns: 1fr; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .dates-hero__sheet, .dates-hero__note, .own-date__number, .commemorative-card, .dates-months button { transform: none; }

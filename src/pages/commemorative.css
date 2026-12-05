@@ -148,3 +148,64 @@
 .dates-sources { padding-block: 22px; color: #d9ded9; background: #202420; }
 .dates-sources p { margin: 0; font-size: .7rem; line-height: 1.6; }
 .dates-sources a { color: var(--acid); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Consultas responsivas de /datas-comemorativas, movidas de src/styles.css
+   junto com as regras que elas ajustam. */
+@media (max-width: 1180px) {
+  .dates-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
+  .dates-toolbar { grid-template-columns: minmax(280px, 1fr) 150px; }
+  .dates-view { grid-column: 1 / -1; justify-self: end; }
+  .occasion-list { grid-template-columns: 1fr; }
+  .dates-calendar__day, .dates-calendar__blank { min-height: 120px; padding: 8px; }
+}
+
+@media (max-width: 880px) {
+  .dates-hero__grid { grid-template-columns: 1fr; padding-bottom: 35px; }
+  .dates-hero__calendar { width: min(540px, 100%); min-height: 470px; margin-inline: auto; }
+  .dates-next { align-items: flex-start; flex-direction:column; padding-block: 25px; }
+  .dates-planner__heading, .saved-dates__grid, .own-date__grid { grid-template-columns: 1fr; }
+  .saved-dates__grid, .own-date__grid { gap: 45px; }
+  .own-date__number { font-size: 13rem; }
+  .dates-calendar { overflow-x: auto; }
+  .dates-calendar__weekdays, .dates-calendar__days { min-width: 760px; }
+  .dates-method ol { grid-template-columns: repeat(2, 1fr); }
+  .dates-method li:nth-child(2) { border-right: 0; }
+  .dates-method li:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+}
+
+@media (max-width: 620px) {
+  .dates-hero__copy h1 { font-size: clamp(4rem, 19vw, 6.2rem); }
+  .dates-hero__calendar { min-height: 390px; }
+  .dates-hero__sheet { right: 4%; width: 78%; padding: 24px; }
+  .dates-hero__sheet--back { right: 13%; }
+  .dates-hero__sheet > strong { font-size: 9rem; }
+  .dates-hero__pin--one { right: 18%; }
+  .dates-hero__pin--two { right: 60%; }
+  .dates-hero__note { right: 3px; bottom: 2px; }
+  .dates-next div { grid-template-columns: 1fr; }
+  .dates-next div > span { grid-row: auto; justify-self: start; }
+  .dates-toolbar { grid-template-columns: 1fr; border-radius: 18px 18px 0 0; }
+  .dates-view { grid-column: auto; justify-self: stretch; }
+  .dates-view button { flex: 1; }
+  .dates-search > div { grid-template-columns: auto 1fr auto; border-radius: 14px; }
+  .dates-search button[type='submit'] { grid-column: 1 / -1; width: 100%; margin: 0; border-radius: 0 0 12px 12px; }
+  .commemorative-card { grid-template-columns: 82px minmax(0, 1fr); }
+  .commemorative-card__date strong { font-size: 3rem; }
+  .commemorative-card__content { padding: 20px 17px; }
+  .commemorative-card__meta { align-items: flex-start; flex-direction:column; }
+  .commemorative-card h2 { font-size: 2.25rem; }
+  .commemorative-card__actions { align-items: stretch; flex-direction:column; }
+  .commemorative-card__favorite { width: 100%; margin-left: 0; }
+  .saved-dates__content li > button:first-child { grid-template-columns: 55px 1fr; }
+  .saved-dates__content li > button:first-child svg { display: none; }
+  .dates-empty > div { flex-direction:column; }
+  .dates-method ol { grid-template-columns: 1fr; }
+  .dates-method li, .dates-method li:first-child { min-height: 220px; padding: 25px 0; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .occasion-detail-backdrop { padding-left: 0; }
+  .occasion-detail { border-left: 0; }
+  .occasion-detail__header { grid-template-columns: 82px 1fr; gap: 15px; }
+  .occasion-detail__date { min-height: 96px; }
+  .occasion-detail__date strong { font-size: 3rem; }
+  .occasion-detail__header h2 { font-size: 2.7rem; }
+  .occasion-detail__actions, .occasion-detail__calendar-actions { grid-template-columns: 1fr; }
+}

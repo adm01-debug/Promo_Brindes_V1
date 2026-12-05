@@ -8,7 +8,56 @@
     linear-gradient(135deg, #111411 0%, #1b201b 100%);
 }
 .catalogs-hero::before { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(to right, transparent 15%, #000 75%); content: ''; }
-.catalogs-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(470px, 1.1fr); align-items:center; gap: clamp(50px, 7vw, 112px); min-height: 520px; }
+.catalogs-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items:center; gap: clamp(50px, 7vw, 112px); min-height: 520px; }
+/* As consultas abaixo vieram de src/styles.css: a coluna minima de 470px
+   transbordava em telas de 412px antes de a media query chegar ao bundle. */
+@media (max-width: 1080px) {
+  .catalogs-hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .catalogs-hero__visual { min-height: 470px; }
+  .catalog-library__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-shelf-teaser__inner { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  .catalog-shelf-teaser__covers > div { transform: none; }
+  /* O bloco do teaser mora aqui, e nao em styles.css: so o CatalogsPage
+     importa este arquivo hoje, e a home usa o mesmo teaser em 412px. */
+  .catalog-shelf-teaser__inner { padding: 30px 22px; box-shadow: 6px 6px 0 var(--blue); }
+  .catalog-shelf-teaser__covers { min-width: 0; margin: 0; overflow: hidden; }
+  .catalog-shelf-teaser__covers > div { flex: 1 1 0; width: auto; max-width: 155px; min-width: 0; padding: 15px; }
+  .catalog-shelf-teaser__covers strong { font-size: 2rem; }
+}
+
+@media (max-width: 760px) {
+  .catalogs-hero { padding-top: 64px; }
+  .catalogs-hero__grid { display: block; min-height: 0; }
+  .catalogs-hero__copy { padding-bottom: 44px; }
+  .catalogs-hero__copy h1 { font-size: clamp(3.4rem, 17vw, 5.8rem); }
+  .catalogs-hero__visual { min-height: 380px; margin: 0 -20px; overflow: hidden; }
+  .catalogs-hero__book { width: 210px; padding: 20px; }
+  .catalogs-hero__book--middle { left: 4%; }
+  .catalogs-hero__book--front { right: 12%; }
+  .catalogs-hero__book--back { right: -16%; }
+  .catalogs-hero__facts { grid-template-columns: 1fr; }
+  .catalogs-hero__facts span { justify-content: flex-start; min-height: 52px; }
+  .catalogs-hero__facts span + span { border-top: 1px solid rgba(255,255,255,0.22); border-left: 0; }
+  .catalog-library__heading, .catalog-toolbar { grid-template-columns: 1fr; }
+  .catalog-toolbar { gap: 22px; box-shadow: 5px 5px 0 var(--ink); }
+  .catalog-search > div { grid-template-columns: auto 1fr auto; }
+  .catalog-search button[type='submit'] { grid-column: 1 / -1; width: calc(100% + 3px); height: 44px; margin: 5px 0 -1px -2px; border-radius: 0 0 20px 20px; }
+  .catalog-library__grid { grid-template-columns: 1fr; }
+  .catalog-card--featured { display: block; }
+  .catalog-card--featured .catalog-cover { min-height: 430px; border-right: 0; border-bottom: 2px solid var(--ink); }
+  .catalog-card--featured .catalog-card__content { min-height: 360px; }
+  .catalog-card__content { min-height: 0; }
+  .catalog-card__actions { align-items: flex-start; flex-direction:column; }
+  .catalog-card__share { margin-left: 0; }
+  .catalog-empty > div, .catalogs-cta__inner { align-items: flex-start; flex-direction:column; }
+  .catalog-how__steps { grid-template-columns: 1fr; }
+  .catalog-how__steps li, .catalog-how__steps li + li { padding: 26px 0; border-left: 0; }
+  .catalog-how__steps li + li { border-top: 1px solid rgba(255,255,255,0.4); }
+  .catalog-how__steps h3 { margin-top: 18px; }
+  /* 220px por capa (styles.css) nao cabe em 412px: sem o encolhimento
+     flexivel a coluna estoura a home. */
+}
+
 .catalogs-hero__copy { padding-bottom: clamp(60px, 8vw, 100px); }.catalogs-hero__copy .section-kicker, .catalog-how .section-kicker, .occasion-grid .occasion-card:hover, .quote-print-button:hover, .category-card--photo .category-card__icon, .dates-hero__copy .section-kicker, .saved-dates .section-kicker{ color: var(--ink); background: var(--acid); }
 .catalogs-hero__copy h1 { max-width: 810px; margin: 24px 0; font-size: clamp(3.6rem, 6.8vw, 7.8rem); letter-spacing: -0.085em; line-height: 0.84; }.catalogs-hero__copy h1 em, .conversation-section h2 em{ display: block; color: var(--acid); font-style: normal; }
 .catalogs-hero__copy > p { max-width: 650px; margin: 0 0 34px; color: #d7ddd7; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.65; }
