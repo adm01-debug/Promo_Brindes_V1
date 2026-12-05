@@ -37,16 +37,26 @@ export function useOverlayHistory(open: boolean, onClose: () => void): void {
       markerRef.current = null;
       onCloseRef.current();
     };
+    // A entrada empilhada por este efeito ainda está no histórico. `history.back()`
+    // é assíncrono, então a saída do efeito só desempilha; o `popstate` que ele
+    // dispara é reconhecido pelo marcador e ignorado, em vez de fechar a próxima
+    // sobreposição que a pessoa já abriu.
     window.addEventListener('popstate', handlePop);
 
     return () => {
       window.removeEventListener('popstate', handlePop);
       // Desmontou com a sobreposição aberta (troca de rota, fechamento por
-      // botão/escape/clique fora): desfaz a entrada empilhada. `history.back()`
-      // gera um popstate que já não tem ouvinte, por isso é seguro.
+      // botão/escape/clique fora): desfaz a entrada empilhada sem mexer na
+      // posição atual. `history.back()` aqui é assíncrono e atropelaria uma
+      // navegação feita logo depois (sair do produto rumo ao briefing), então
+      // só a posição vizinha é apagada.
       if (markerRef.current !== null) {
         markerRef.current = null;
-        window.history.back();
+        try {
+          window.history.replaceState(null, '');
+        } catch {
+          // Ambiente sem history (teste/SSR): nada a desempilhar.
+        }
       }
     };
   }, [open]);
