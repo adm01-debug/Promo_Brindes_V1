@@ -2,10 +2,10 @@
  * Fonte única do título (sem o sufixo da marca) e da descrição das rotas
  * públicas fixas.
  *
- * O shell pré-renderizado (`api/site-page.ts`) e a página React
+ * N-054 / E-128: o shell pré-renderizado (`api/site-page.ts`) e a página React
  * (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado
  * tinha o seu par e a mesma URL mudava de título e descrição depois da
- * hidratação (E-128).
+ * hidratação, o que confunde quem navega com várias abas abertas.
  */
 export interface PageMeta {
   title: string;

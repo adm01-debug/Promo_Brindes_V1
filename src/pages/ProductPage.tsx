@@ -1,9 +1,7 @@
 import {
-  ArrowLeft,
   ArrowRight,
   Box,
   Check,
-  ChevronRight,
   Minus,
   PackageCheck,
   Plus,
@@ -15,6 +13,7 @@ import {
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
@@ -150,10 +149,15 @@ export default function ProductPage() {
     <>
       <Seo title={product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
-        <nav className="breadcrumbs" aria-label="Navegação estrutural">
-          {listReturn && listReturn !== '/catalogo' && <><Link to={listReturn} className="breadcrumbs__return"><ArrowLeft size={14} aria-hidden="true" /> {listReturnLabel(listReturn)}</Link><span className="breadcrumbs__divider" aria-hidden="true">·</span></>}
-          <Link to="/">Início</Link><ChevronRight size={14} /><Link to={catalogTarget}>Catálogo</Link>{categoryName && <><ChevronRight size={14} /><Link to={`/catalogo?categoria=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}`}>{categoryName.replaceAll(' | ', ' & ')}</Link></>}
-        </nav>
+        {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente. */}
+        <Breadcrumbs
+          returnLink={listReturn && listReturn !== '/catalogo' ? { to: listReturn, label: listReturnLabel(listReturn) } : undefined}
+          items={[
+            { label: 'Catálogo', to: catalogTarget },
+            ...(categoryName ? [{ label: categoryName.replaceAll(' | ', ' & '), to: `/catalogo?categoria=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}` }] : []),
+            { label: product.name },
+          ]}
+        />
 
         <div className="product-detail">
           <header className="product-heading">

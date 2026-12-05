@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
+import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navSections } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { GiftLoversSignature } from './GiftLoversSignature';
 import { QuoteDrawer } from './QuoteDrawer';
@@ -13,15 +14,7 @@ import { COMMERCIAL_HOURS, COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from 
 import { useOnlineStatus } from '../lib/useOnlineStatus';
 import { lockBodyScroll } from '../lib/scrollLock';
 
-const navItems = [
-  { to: '/catalogo', label: 'Radar de produtos' },
-  { to: '/catalogos', label: 'Catálogos' },
-  { to: '/datas-comemorativas', label: 'Datas comemorativas' },
-  { to: '/montar-kit', label: 'Monte seu kit' },
-  { to: '/catalogo?perfil=novos', label: 'Tendências', catalogQuery: true },
-  { to: '/sobre', label: 'Como funciona' },
-  { to: '/contato', label: 'Fale com a gente' },
-];
+const navItems = navSections.filter((section) => section.inMenu);
 
 const socialLinks = [
   { network: 'instagram', label: 'Instagram', href: 'https://instagram.com/promobrindesBR' },
@@ -55,6 +48,28 @@ export function Layout({ children }: { children: ReactNode }) {
     if (item.to === '/catalogo') return location.pathname === '/catalogo' && !catalogParams.get('perfil');
     if (item.catalogQuery) return location.pathname === '/catalogo' && catalogParams.get('perfil') === item.to.split('perfil=')[1];
     return location.pathname === item.to;
+  }
+
+  // N-052: o item de menu marca a seção inteira, não só a rota raiz — a ficha de produto
+  // conta como Radar de produtos, o detalhe do orçamento como área do cliente e as landings
+  // de ideias como o caminho de ideias.
+  function navSectionFor(pathname: string) {
+    if (pathname === '/catalogo' || pathname.startsWith('/produto/')) return '/catalogo';
+    if (pathname.startsWith('/catalogos')) return '/catalogos';
+    if (pathname.startsWith('/datas-comemorativas')) return '/datas-comemorativas';
+    if (pathname.startsWith('/montar-kit')) return '/montar-kit';
+    if (pathname.startsWith('/sobre')) return '/sobre';
+    if (pathname.startsWith('/contato')) return '/contato';
+    return null;
+  }
+
+  const activeSection = navSectionFor(location.pathname);
+
+  function isSectionActive(item: typeof navItems[number]) {
+    if (isNavItemActive(item)) return true;
+    if (item.to === '/catalogo' && !catalogParams.get('perfil')) return activeSection === '/catalogo';
+    if (item.catalogQuery || item.to === '/catalogo') return false;
+    return activeSection === item.to;
   }
 
   function rememberCatalogProfileNavigation(event: ReactMouseEvent<HTMLAnchorElement>, catalogQuery?: boolean) {
@@ -165,7 +180,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <aside className="utility-bar" aria-label="Atendimento rápido">
         <div className="container utility-bar__inner">
           <span><i aria-hidden="true" /> Estratégia de marca em forma de presente</span>
-          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> Meus orçamentos</Link>}<a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
+          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> {CUSTOMER_AREA_LABEL}</Link>}<a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
         </div>
       </aside>
       <header className="site-header">
@@ -175,7 +190,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
             {navItems.map((item) => {
-              const active = isNavItemActive(item);
+              const active = isSectionActive(item);
               return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}>{item.label}</Link>;
             })}
           </nav>
@@ -213,11 +228,11 @@ export function Layout({ children }: { children: ReactNode }) {
             </form>
             <nav aria-label="Navegação móvel">
               {navItems.map((item) => {
-                const active = isNavItemActive(item);
+                const active = isSectionActive(item);
                 return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}>{item.label}</Link>;
               })}
-              <Link to="/orcamento">Transformar seleção em briefing</Link>
-              {customerAreaEnabled && <Link to="/minha-conta">Meus orçamentos</Link>}
+              <Link to="/orcamento" aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined}>{QUOTE_PAGE_LABEL}</Link>
+              {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined}>{CUSTOMER_AREA_LABEL}</Link>}
             </nav>
           </div>
         )}
@@ -234,13 +249,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Explore</h2>
-            <Link to="/catalogo">Radar completo</Link>
-            <Link to="/catalogos">Catálogos por campanha</Link>
-            <Link to="/datas-comemorativas">Datas comemorativas</Link>
-            <Link to="/montar-kit">Monte seu kit</Link>
-            <Link to="/catalogo?perfil=novos">Tendências</Link>
-            <Link to="/orcamento">Minha seleção</Link>
-            {customerAreaEnabled && <Link to="/minha-conta">Meus orçamentos</Link>}
+            {navSections.map((section) => <Link key={section.to} to={section.to}>{section.label}</Link>)}
+            <Link to="/orcamento">{QUOTE_PAGE_LABEL}</Link>
+            {customerAreaEnabled && <Link to="/minha-conta">{CUSTOMER_AREA_LABEL}</Link>}
           </div>
           <div>
             <h2>Ideias</h2>

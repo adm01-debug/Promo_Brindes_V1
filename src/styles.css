@@ -668,8 +668,17 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* Product detail */
 .product-page { padding-bottom: 100px; }
 
-.breadcrumbs { min-height: 62px; display: flex; align-items:center; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 0.68rem; }
-.breadcrumbs__return { display: inline-flex; align-items:center; gap: 5px; color: var(--ink); font-weight: 750; }
+.breadcrumbs { min-height: 62px; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 0.78rem; }
+/* N-051: a trilha é uma lista ordenada; separadores ficam dentro do item. */
+.breadcrumbs__list { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs__item { display: inline-flex; align-items: center; gap: 7px; }
+.breadcrumbs__item svg { flex: 0 0 auto; opacity: 0.5; }
+.breadcrumbs__item [aria-current='page'] { color: var(--ink); font-weight: 700; }
+
+
+.breadcrumbs a:hover { color: var(--green-dark); }
+.breadcrumbs__return { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 750; }
+
 
 .product-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .product-gallery__thumbs { max-width: 100%; overscroll-behavior-inline: contain; }
