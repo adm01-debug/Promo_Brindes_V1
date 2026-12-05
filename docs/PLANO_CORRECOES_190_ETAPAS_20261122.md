@@ -381,6 +381,7 @@ Onde: `api/notification-events-resend.ts:61-64`, `api/notification-events-whatsa
 Ação: checar `content-length` contra `MAX_WEBHOOK_BODY_BYTES` antes de `request.text()`, mantendo a medição real do corpo depois (o cabeçalho pode mentir).
 Verificação: caso com `content-length` acima do teto espera 413 sem ler o corpo; caso com cabeçalho mentiroso ainda espera 413 após a leitura.
 Diff: ~25 linhas · 3 arquivos. Depende de: E-049.
+Feita em: `content-length` declarado conferido antes de ler o corpo, com teste nos dois webhooks (E-050).
 
 ### E-051 · [P2] · robustez-timeout — Orçamento de tempo do cron de notificações estoura o limite da função
 Onde: `api/notifications.ts:18-26, 706-708, 723-724`; `vercel.json` (`maxDuration: 30`).

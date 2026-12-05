@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
-import handler, { MAX_CONCURRENT_STATUS_RPCS } from '../../api/notification-events-whatsapp.js';
+import handler, { MAX_CONCURRENT_STATUS_RPCS, MAX_WEBHOOK_BODY_BYTES } from '../../api/notification-events-whatsapp.js';
 
 const APP_SECRET = 'whatsapp-webhook-test-app-secret';
 const VERIFY_TOKEN = 'verify-token-de-testes-0001';
@@ -14,12 +14,15 @@ function configureEnv() {
   vi.stubEnv('WHATSAPP_WEBHOOK_VERIFY_TOKEN', VERIFY_TOKEN);
 }
 
-function signedPostRequest(payload: unknown, overrides: { rawBody?: string; signature?: string } = {}): Request {
+function signedPostRequest(payload: unknown, overrides: { rawBody?: string; signature?: string; contentLength?: string } = {}): Request {
   const rawBody = overrides.rawBody ?? JSON.stringify(payload);
   const signature = overrides.signature ?? `sha256=${createHmac('sha256', APP_SECRET).update(rawBody).digest('hex')}`;
   return new Request('https://example.test/api/notification-events-whatsapp', {
     method: 'POST',
-    headers: { 'x-hub-signature-256': signature, 'content-type': 'application/json' },
+    headers: {
+      'x-hub-signature-256': signature, 'content-type': 'application/json',
+      ...(overrides.contentLength ? { 'content-length': overrides.contentLength } : {}),
+    },
     body: rawBody,
   });
 }
@@ -274,6 +277,20 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       )));
       expect(response.status).toBe(413);
       expect(await response.json()).toEqual({ error: 'too_many_events' });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-050: content-length declarado acima do teto vira 413 sem ler o corpo', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(signedPostRequest({}, {
+        rawBody: '{"object":"whatsapp_business_account"}',
+        signature: 'sha256=00',
+        contentLength: String(MAX_WEBHOOK_BODY_BYTES + 1),
+      }));
+      expect(response.status).toBe(413);
+      expect(await response.json()).toEqual({ error: 'payload_too_large' });
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
