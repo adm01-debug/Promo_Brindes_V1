@@ -568,6 +568,13 @@ describe('APIs de leads isoladas', () => {
     const second = responseDouble();
     await quoteHandler(request(invalidImage), second.response);
     expect(second.result.statusCode).toBe(422);
+
+    // E-020: URL hostil nunca vira pedido no banco, nem por pageUrl nem por imagem.
+    for (const pageUrl of ['https://evil.test/', 'javascript:alert(1)']) {
+      const hostile = responseDouble();
+      await quoteHandler(request({ ...quotePayload, pageUrl }), hostile.response);
+      expect(hostile.result.statusCode).toBe(422);
+    }
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
