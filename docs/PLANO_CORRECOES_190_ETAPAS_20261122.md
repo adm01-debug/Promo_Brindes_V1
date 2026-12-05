@@ -139,6 +139,7 @@ Onde: novo `api/_lib/schemas/customerProposal.ts`; consumido por `api/customer-p
 Ação: schema de `{ proposalId: uuid }`, que é exatamente o corpo que a tela envia (`src/pages/CustomerQuotePage.tsx:176`) e o que o handler valida hoje. **Corrigido em revisão:** o texto anterior dizia `quoteId`, campo que este endpoint não usa. Os erros passam pelo envelope único em vez do mapeamento ad hoc atual, preservando o código `invalid_proposal`.
 Verificação: `tests/api/customer-proposals.test.ts` troca a asserção `status >= 400` por status e código exatos, e um caso envia `quoteId` em vez de `proposalId` esperando 422 com o campo nomeado.
 Diff: ~90 linhas · 3 arquivos. Depende de: E-002.
+Feita em: `api/_lib/schemas/customerProposal.ts` (`customerProposalRequestSchema`, `proposalIdFromBody`, `missingProposalField`) + `api/customer-proposals.ts` (campo nomeado na 422) + 3 casos em `tests/api/customer-proposals.test.ts` (19/19)
 
 ### E-011 · [P2] · contratos — Schema Zod do webhook do Resend
 Onde: novo `api/_lib/schemas/resendEvent.ts`; consumido por `api/notification-events-resend.ts:36-50`.

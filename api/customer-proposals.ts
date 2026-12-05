@@ -3,6 +3,7 @@ import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
+import { missingProposalField, proposalIdFromBody } from './_lib/schemas/customerProposal.js';
 
 const PROPOSAL_BUCKET = 'customer-proposals';
 export const REQUEST_TIMEOUT_MS = 10_000;
@@ -29,10 +30,10 @@ function proposalPayload(request: ApiRequest): { proposalId?: string; error?: 'u
   } catch {
     return { error: 'invalid_proposal' };
   }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { error: 'invalid_proposal' };
-  // E-010: sem coerção; `proposalId` precisa vir como texto.
-  const proposalId = (parsed as { proposalId?: unknown }).proposalId;
-  return typeof proposalId === 'string' ? { proposalId } : { error: 'invalid_proposal' };
+  // E-010: contrato em `api/_lib/schemas/customerProposal.ts` — sem coerção,
+  // `proposalId` precisa ser UUID.
+  const proposalId = proposalIdFromBody(parsed);
+  return proposalId ? { proposalId } : { error: 'invalid_proposal' };
 }
 
 function hasControlCharacter(value: string): boolean {
@@ -103,7 +104,10 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const proposalId = payload.proposalId || '';
   if (!UUID_PATTERN.test(proposalId)) {
-    response.status(422).json({ error: 'invalid_proposal', message: 'Proposta inválida.' });
+    // E-010: a resposta nomeia o campo que veio no lugar do esperado (`quoteId`).
+    const body = request.body && typeof request.body === 'object' ? request.body : null;
+    const field = missingProposalField(body);
+    response.status(422).json(field ? { error: 'invalid_proposal', field, message: 'Proposta inválida.' } : { error: 'invalid_proposal', message: 'Proposta inválida.' });
     return;
   }
   let timeout: ReturnType<typeof setTimeout> | undefined;
