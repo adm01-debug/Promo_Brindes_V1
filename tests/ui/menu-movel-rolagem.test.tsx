@@ -30,6 +30,6 @@ describe('E-144: o menu móvel rola dentro da janela', () => {
   it('o último item do menu está dentro do diálogo que rola', () => {
     const layout = readFileSync(join(process.cwd(), 'src/components/Layout.tsx'), 'utf8');
     const dialog = layout.match(/className="mobile-nav"[\s\S]*?<\/nav>/);
-    expect(dialog?.[0]).toMatch(/Meus orçamentos|Transformar seleção em briefing/);
+    expect(dialog?.[0]).toMatch(/CUSTOMER_AREA_LABEL|QUOTE_PAGE_LABEL/);
   });
 });
