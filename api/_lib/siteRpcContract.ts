@@ -1,3 +1,4 @@
+// E-175: os tipos do banco moram em `shared/`; a camada de funcoes nao depende mais de `src/`.
 import type { Database } from '../../shared/site-database.types.js';
 
 type SiteFunctions = Database['public']['Functions'];
