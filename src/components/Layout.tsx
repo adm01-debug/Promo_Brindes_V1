@@ -57,6 +57,28 @@ export function Layout({ children }: { children: ReactNode }) {
     return location.pathname === item.to;
   }
 
+  // N-052: o item de menu marca a seção inteira, não só a rota raiz — a ficha de produto
+  // conta como Radar de produtos, o detalhe do orçamento como área do cliente e as landings
+  // de ideias como o caminho de ideias.
+  function navSectionFor(pathname: string) {
+    if (pathname === '/catalogo' || pathname.startsWith('/produto/')) return '/catalogo';
+    if (pathname.startsWith('/catalogos')) return '/catalogos';
+    if (pathname.startsWith('/datas-comemorativas')) return '/datas-comemorativas';
+    if (pathname.startsWith('/montar-kit')) return '/montar-kit';
+    if (pathname.startsWith('/sobre')) return '/sobre';
+    if (pathname.startsWith('/contato')) return '/contato';
+    return null;
+  }
+
+  const activeSection = navSectionFor(location.pathname);
+
+  function isSectionActive(item: typeof navItems[number]) {
+    if (isNavItemActive(item)) return true;
+    if (item.to === '/catalogo' && !catalogParams.get('perfil')) return activeSection === '/catalogo';
+    if (item.catalogQuery || item.to === '/catalogo') return false;
+    return activeSection === item.to;
+  }
+
   function rememberCatalogProfileNavigation(event: ReactMouseEvent<HTMLAnchorElement>, catalogQuery?: boolean) {
     // `onClick` cobre ativações primárias (mouse, toque e teclado). Aqui
     // excluímos somente os modificadores/targets que o React Router deixa o
@@ -175,7 +197,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
             {navItems.map((item) => {
-              const active = isNavItemActive(item);
+              const active = isSectionActive(item);
               return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}>{item.label}</Link>;
             })}
           </nav>
@@ -213,11 +235,11 @@ export function Layout({ children }: { children: ReactNode }) {
             </form>
             <nav aria-label="Navegação móvel">
               {navItems.map((item) => {
-                const active = isNavItemActive(item);
+                const active = isSectionActive(item);
                 return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}>{item.label}</Link>;
               })}
-              <Link to="/orcamento">Transformar seleção em briefing</Link>
-              {customerAreaEnabled && <Link to="/minha-conta">Meus orçamentos</Link>}
+              <Link to="/orcamento" aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined}>Transformar seleção em briefing</Link>
+              {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined}>Meus orçamentos</Link>}
             </nav>
           </div>
         )}
