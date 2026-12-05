@@ -1153,11 +1153,12 @@ Verificação: teste exige que a rotina apague todas as chaves da lista; `npm ru
 Diff: ~60 linhas · 12 arquivos. Depende de: —.
 Feita em: `src/lib/storageKeys.ts`, `src/lib/personalDataReset.ts`, `tests/ui/chaves-armazenamento.test.ts` (4 testes; provado por mutação — removendo a limpeza nova, 1 falha).
 
-### E-172 · [P2] · resiliência — Erro de uma página derruba o cabeçalho e a navegação
+### E-172 · ✅ · [P2] · resiliência — Erro de uma página derruba o cabeçalho e a navegação
 Onde: `src/App.tsx:107-109`.
 Ação: mover a barreira de erro para dentro do layout, envolvendo apenas o conteúdo da rota, e manter uma barreira externa simples para falhas do próprio layout. Hoje qualquer erro de render deixa o visitante sem menu e sem saída.
 Verificação: teste força erro em uma rota e espera o cabeçalho ainda presente.
 Diff: ~30 linhas · 2 arquivos. Depende de: —.
+Feita em: `src/App.tsx:110-130` (`RouteBoundary` dentro de `Layout`, com `key={pathname}`) e `tests/ui/barreira-erro-por-rota.test.tsx` (2 testes; provado por mutação — com a barreira fora do layout, o primeiro falha).
 
 ### E-173 · [P3] · gate — Gate de qualidade enumera 25 testes à mão e esquece cinco suítes
 Onde: `package.json` (script `check`), `tests/session-start-hook.node.mjs`.
