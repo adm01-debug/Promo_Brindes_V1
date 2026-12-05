@@ -21,6 +21,7 @@ import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
 import { publicSiteOrigin } from '../lib/siteOrigin';
+import './catalogs.css';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';

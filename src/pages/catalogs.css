@@ -1,0 +1,29 @@
+.catalogs-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(76px, 10vw, 144px) 0 0;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 78% 28%, rgba(72, 68, 255, 0.42), transparent 28%),
+    linear-gradient(135deg, #111411 0%, #1b201b 100%);
+}
+.catalogs-hero::before { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(to right, transparent 15%, #000 75%); content: ''; }
+.catalogs-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(470px, 1.1fr); align-items:center; gap: clamp(50px, 7vw, 112px); min-height: 520px; }
+.catalogs-hero__copy { padding-bottom: clamp(60px, 8vw, 100px); }.catalogs-hero__copy .section-kicker, .catalog-how .section-kicker, .occasion-grid .occasion-card:hover, .quote-print-button:hover, .category-card--photo .category-card__icon, .dates-hero__copy .section-kicker, .saved-dates .section-kicker{ color: var(--ink); background: var(--acid); }
+.catalogs-hero__copy h1 { max-width: 810px; margin: 24px 0; font-size: clamp(3.6rem, 6.8vw, 7.8rem); letter-spacing: -0.085em; line-height: 0.84; }.catalogs-hero__copy h1 em, .conversation-section h2 em{ display: block; color: var(--acid); font-style: normal; }
+.catalogs-hero__copy > p { max-width: 650px; margin: 0 0 34px; color: #d7ddd7; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.65; }
+.catalogs-hero__visual { position: relative; min-height: 540px; perspective: 1200px; }
+.catalogs-hero__book { position: absolute; display: flex; flex-direction:column; justify-content:space-between; width: clamp(230px, 19vw, 330px); aspect-ratio: 0.72; padding: 28px; border: 2px solid #070807; border-radius: 7px 16px 16px 7px; color: var(--ink); box-shadow: -10px 12px 0 rgba(0,0,0,0.72), 0 30px 70px rgba(0,0,0,0.36); transform-origin: bottom center; }
+.catalogs-hero__book::before { position: absolute; inset: 0 auto 0 18px; width: 2px; background: rgba(0,0,0,0.18); content: ''; }
+.catalogs-hero__book span, .catalogs-hero__book small { align-self: flex-end; font-size: 0.64rem; font-weight: 850; letter-spacing: 0.1em; text-transform: uppercase; }
+.catalogs-hero__book strong { font-size: clamp(2.6rem, 4vw, 4.8rem); letter-spacing: -0.075em; line-height: 0.83; }
+.catalogs-hero__book--back { top: 0; right: 2%; background: #dbe4ff; transform: rotate(12deg) translateY(34px); }
+.catalogs-hero__book--middle { top: 30px; left: 14%; color: #fff; background: var(--blue); transform: rotate(-10deg) translateY(22px); }
+.catalogs-hero__book--front { z-index: 2; right: 18%; bottom: -28px; background: var(--acid); transform: rotate(2deg); }
+.catalogs-hero__facts { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.22); }
+.catalogs-hero__facts span { display: flex; align-items:center; justify-content: center; gap: 10px; min-height: 72px; padding: 14px; color: #e6ebe6; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.02em; text-align: center; }
+.catalogs-hero__facts span + span { border-left: 1px solid rgba(255,255,255,0.22); }.catalog-library, .catalog-shelf-teaser, .customer-dashboard, .dates-planner{ background: #f4f0e7; }
+.catalogs-cta { padding: clamp(68px, 9vw, 126px) 0; color: var(--white); background: var(--ink); }
+.catalogs-cta__inner { display: flex; align-items: end; justify-content:space-between; gap: 60px; }
+.catalogs-cta h2 { margin: 18px 0; font-size: clamp(3rem, 6vw, 6.5rem); letter-spacing: -0.08em; line-height: 0.85; }
+.catalogs-cta p { max-width: 650px; margin: 0; color: #cad0ca; }.catalogs-cta .button, .quote-drawer__notice .text-button, .campaign-context svg, .customer-auth-message svg, .customer-data-card > h3 svg{ flex: 0 0 auto; }
