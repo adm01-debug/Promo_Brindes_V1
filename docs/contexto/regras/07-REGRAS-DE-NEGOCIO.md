@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `554467e5cc` · branch `main` · 2026-12-05 02:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dcc5b701b6` · branch `main` · 2026-12-05 02:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -849,7 +849,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 ### F.1 Schemas Zod
 
-_nenhum_
+- **parsed** (`api/_lib/schemas/whatsappEvent.ts`, z.array):
+  ```ts
+  z.looseObject({ title: z.unknown().optional(), code: z.unknown().optional() })
+  ```
 
 ### F.2 react-hook-form (register/rules)
 
@@ -1537,7 +1540,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3188 testes em 244 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3190 testes em 244 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1566,11 +1569,11 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/notification_provider_events.test.sql` | 30 | entrega ganha estado terminal pós-aceite (Etapa 30) · devolução guarda a categoria curta do provedor · reclamação é rastreada independentemente da entrega · deduplicação de eventos de webhook fica em tabela própria … |
 | `tests/catalog-public-contract.node.mjs` | 30 | aceita somente o contrato público exato de 36 colunas · falha se uma coluna esperada sumir ou uma coluna nova aparecer · falha explicitamente se preço, estoque ou fornecedor forem expostos · recusa identificador, arrays e swatches incompatíveis … |
 | `tests/api/commercial-team-alerts.test.ts` | 29 | alerta comercial de orçamento (PF-01) · rodada sem destino configurado nao passa em silencio · registra a falta de canal uma vez e mantem o lead na fila · parseCommercialAlertJob … |
+| `tests/api/notification-events-whatsapp.test.ts` | 29 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
 | `site-supabase/supabase/tests/database/commercial_backoffice.test.sql` | 28 | allowlist de operadores existe no schema privado · trilha de auditoria comercial existe · RPC de fila existe · RPC de detalhe existe … |
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 28 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
 | `src/components/CampaignFinder.test.tsx` | 27 | resumo editável do briefing · resume as quatro respostas antes de abrir a curadoria · remove só a escolha solicitada e volta à etapa correspondente · permite revisar todas as respostas sem apagar o que já foi escolhido … |
-| `tests/api/notification-events-whatsapp.test.ts` | 27 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `tests/api/notification-events-resend.test.ts` | 26 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
@@ -1854,6 +1857,7 @@ _nenhum item encontrado_
 | * Tempo limite próprio da chamada; com `signal`, o que vencer primeiro cancela. */ | `api/_lib/siteDatabase.ts` |
 | resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio | `api/_lib/siteDatabase.ts` |
 | os formulários abertos pela URL da branch recebiam 403. Mesma validação de host. | `api/_lib/siteOrigin.ts` |
+| conferirem a regra num lugar só. | `api/_lib/schemas/whatsappEvent.ts` |
 | deve entrar aqui com o canonical declarado, e os dois lados passam a usá-lo. | `shared/pageMeta.ts` |
 | * Normaliza espaços e corta na última palavra inteira dentro do limite (E-132). | `shared/structuredData.ts` |
 | Uma palavra única maior que o limite é cortada no limite. | `shared/structuredData.ts` |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "554467e5cc967e526565203801cdeec9a6813c4a",
+  "commit": "dcc5b701b6060b430e7cbfa8c8655230f8253dee",
   "branch": "main",
-  "data_commit": "2026-12-05T02:18:44Z",
+  "data_commit": "2026-12-05T02:41:43Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "dcc5b70",
+    "data": "2026-12-04",
+    "assunto": "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)"
+   },
    {
     "sha": "554467e",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "ad42398",
     "data": "2026-12-04",
     "assunto": "test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)"
-   },
-   {
-    "sha": "40e7a65",
-    "data": "2026-12-04",
-    "assunto": "fix(orcamento): etapas do briefing mantêm o rótulo no celular (E-148) (#432)"
    }
   ],
-  "arquivos_mudados_7d": 508,
+  "arquivos_mudados_7d": 509,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "public/images/og",
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "package.json",
-    "mudancas": 68
-   },
-   {
     "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 67
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 67
+   },
+   {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -223,14 +223,14 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
-   },
-   {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 30
+    "mudancas": 33
    },
    {
     "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 29
+   },
+   {
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 29
    },
    {
@@ -258,15 +258,15 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 22
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 22
    },
    {
     "arquivo": "api/notifications.ts",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 21
    },
    {
@@ -278,15 +278,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 20
-   },
-   {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 19
    },
    {
@@ -296,12 +292,16 @@
    {
     "arquivo": ".env.example",
     "mudancas": 18
+   },
+   {
+    "arquivo": "api/_lib/leadHandler.ts",
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 226
+    "commits": 227
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1063,
-  "arquivos_codigo": 441,
-  "linhas_codigo": 79224,
+  "arquivos_total": 1064,
+  "arquivos_codigo": 442,
+  "linhas_codigo": 79297,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -339,8 +339,8 @@
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 24,
-   "linhas": 3000
+   "arquivos": 25,
+   "linhas": 3049
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "arquivos": 1,
-   "linhas": 224
+   "linhas": 208
   },
   "api/notifications.ts": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7668
+   "linhas": 7708
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

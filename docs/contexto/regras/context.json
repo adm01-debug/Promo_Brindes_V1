@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "554467e5cc967e526565203801cdeec9a6813c4a",
+  "sha": "dcc5b701b6060b430e7cbfa8c8655230f8253dee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 02:19 UTC",
-  "files_total": 889,
-  "code_files": 585,
-  "code_lines": 104496,
+  "generated_at": "2026-12-05 02:44 UTC",
+  "files_total": 890,
+  "code_files": 586,
+  "code_lines": 104569,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3339b6effeef32bc",
+ "facts_hash": "fe7208993a62d4ec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 252,
+   ".ts": 253,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 40,
-   "lines": 5829,
+   "files": 41,
+   "lines": 5862,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9959,7 +9959,8 @@
     "api/_lib/siteRpcContract.ts",
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
-    "api/_lib/schemas/resendEvent.ts"
+    "api/_lib/schemas/resendEvent.ts",
+    "api/_lib/schemas/whatsappEvent.ts"
    ]
   },
   {
@@ -10799,7 +10800,7 @@
   {
    "module": "tests",
    "files": 84,
-   "lines": 16742,
+   "lines": 16782,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11777,7 +11778,16 @@
   "columns_unknown": []
  },
  "rules": {
-  "validation_schemas": [],
+  "validation_schemas": [
+   {
+    "file": "api/_lib/schemas/whatsappEvent.ts",
+    "name": "parsed",
+    "kind": "array",
+    "body": "z.looseObject({ title: z.unknown().optional(), code: z.unknown().optional() })",
+    "refines": [],
+    "chain": []
+   }
+  ],
   "rhf": [],
   "html_constraints": [
    {
@@ -13495,6 +13505,10 @@
    {
     "file": "api/_lib/siteOrigin.ts",
     "text": "os formulários abertos pela URL da branch recebiam 403. Mesma validação de host."
+   },
+   {
+    "file": "api/_lib/schemas/whatsappEvent.ts",
+    "text": "conferirem a regra num lugar só."
    },
    {
     "file": "shared/pageMeta.ts",
@@ -28311,6 +28325,14 @@
    },
    {
     "file": "tests/api/notification-events-whatsapp.test.ts",
+    "name": "E-012: envelope com %s responde 400 invalid_payload sem chamar a RPC"
+   },
+   {
+    "file": "tests/api/notification-events-whatsapp.test.ts",
+    "name": "E-012: o schema aceita envelope vazio e lista mista mantém os status aplicáveis"
+   },
+   {
+    "file": "tests/api/notification-events-whatsapp.test.ts",
     "name": "solicita reentrega quando qualquer evento assinado não pôde ser persistido"
    },
    {
@@ -37203,7 +37225,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "path": "api/notification-events-whatsapp.ts",
-   "lines": 224,
+   "lines": 208,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES",
@@ -38185,6 +38207,28 @@
    "exports": [
     "const resendEventSchema",
     "type ResendEvent"
+   ]
+  },
+  "api/_lib/schemas/whatsappEvent.ts": {
+   "path": "api/_lib/schemas/whatsappEvent.ts",
+   "lines": 49,
+   "exports": [
+    "const whatsappEventSchema",
+    "type WhatsAppEvent",
+    "function whatsappBounceTitle",
+    "function whatsappStatuses"
+   ],
+   "zod": [
+    {
+     "name": "parsed",
+     "kind": "array",
+     "body": "z.looseObject({ title: z.unknown().optional(), code: z.unknown().optional() })",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "conferirem a regra num lugar só."
    ]
   },
   "docs/audits/closure-review-20260912/build-matrix.mjs": {
@@ -49356,7 +49400,7 @@
   },
   "tests/api/notification-events-whatsapp.test.ts": {
    "path": "tests/api/notification-events-whatsapp.test.ts",
-   "lines": 366,
+   "lines": 406,
    "is_test": true,
    "errors": [
     "meta recusou o numero 5511999998888"
@@ -49379,6 +49423,8 @@
     "E-025: assinatura hexadecimal de tamanho diferente é recusada sem estourar",
     "chama a RPC apenas para status delivered/failed, ignorando sent/read",
     "status com tipos inesperados não derruba o lote: aplica o válido e ignora o malformado (E-012)",
+    "E-012: envelope com %s responde 400 invalid_payload sem chamar a RPC",
+    "E-012: o schema aceita envelope vazio e lista mista mantém os status aplicáveis",
     "solicita reentrega quando qualquer evento assinado não pôde ser persistido",
     "solicita reentrega quando a RPC retorna um protocolo 200 malformado",
     "rejeita JSON inválido depois de validar a assinatura",
@@ -50170,10 +50216,23 @@
   }
  },
  "git": {
-  "sha": "554467e5cc967e526565203801cdeec9a6813c4a",
+  "sha": "dcc5b701b6060b430e7cbfa8c8655230f8253dee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "dcc5b70",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)",
+    "files": [
+     "api/_lib/schemas/whatsappEvent.ts",
+     "api/notification-events-whatsapp.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/notification-events-whatsapp.test.ts"
+    ]
+   },
    {
     "sha": "554467e",
     "date": "2026-12-04",
@@ -50525,17 +50584,6 @@
      "src/lib/customerAccount.ts",
      "src/pages/CustomerAccountPage.tsx"
     ]
-   },
-   {
-    "sha": "8f47039",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): teto raw de JS acompanha a medicao e teste segue o teto (1068 -> 1072 KiB) (#404)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -50549,7 +50597,11 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    9
+    10
+   ],
+   [
+    "tests/api/notification-events-whatsapp.test.ts",
+    3
    ],
    [
     "tests/api/notification-events-resend.test.ts",
@@ -50568,15 +50620,15 @@
     3
    ],
    [
+    "api/notification-events-whatsapp.ts",
+    2
+   ],
+   [
     "api/notification-events-resend.ts",
     2
    ],
    [
     "tests/api/contracts/validation-matrix.contract.test.ts",
-    2
-   ],
-   [
-    "tests/api/notification-events-whatsapp.test.ts",
     2
    ],
    [
@@ -50612,11 +50664,7 @@
     2
    ],
    [
-    "api/_lib/schemas/resendEvent.ts",
-    1
-   ],
-   [
-    "api/_lib/webhookVersion.ts",
+    "api/_lib/schemas/whatsappEvent.ts",
     1
    ]
   ]

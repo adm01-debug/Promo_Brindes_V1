@@ -1453,11 +1453,11 @@
   {
    "arquivo": "tests/api/notification-events-whatsapp.test.ts",
    "tipo": "unit",
-   "linhas": 366,
+   "linhas": 406,
    "testa": [
     "api/notification-events-whatsapp.ts"
    ],
-   "casos": 24
+   "casos": 26
   },
   {
    "arquivo": "tests/api/notifications.test.ts",
