@@ -1022,7 +1022,7 @@ test('resposta persistida finaliza o briefing antes do vínculo opcional de arqu
 
   await claimRequested;
   await expect(page.getByRole('heading', { name: /recebemos sua seleção/i })).toBeVisible();
-  await expect(page.getByText('Orçamento recebido; vínculo dos arquivos pendente')).toBeVisible();
+  await expect(page.getByText('Briefing recebido; vínculo dos arquivos pendente')).toBeVisible();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-attempt'))).toBeNull();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{"items":[]}').items.length)).toBe(0);
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
