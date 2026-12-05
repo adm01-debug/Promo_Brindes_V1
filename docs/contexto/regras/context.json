@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ec88801caf9663256826397d872f0303a4953db7",
+  "sha": "89f0468b06d5618d2563b1a60a6c2f4ad12a1262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 05:55 UTC",
-  "files_total": 895,
-  "code_files": 591,
-  "code_lines": 105101,
+  "generated_at": "2026-12-05 06:10 UTC",
+  "files_total": 898,
+  "code_files": 594,
+  "code_lines": 105226,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9d0b2d46137790ca",
+ "facts_hash": "b4e092d7a4123350",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,9 +329,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 257,
+   ".ts": 259,
    ".sql": 143,
-   ".tsx": 105,
+   ".tsx": 106,
    ".mjs": 77,
    ".py": 8,
    ".js": 1
@@ -8880,7 +8880,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -8998,7 +8998,7 @@
      "save_my_selection",
      "set_my_selection_archived"
     ],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -9025,7 +9025,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -9034,7 +9034,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -9102,7 +9102,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -9138,7 +9138,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "/admin/contatos",
@@ -9196,7 +9196,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "/catalogo",
@@ -9223,7 +9223,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/datas-comemorativas",
@@ -9262,7 +9262,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "/ideias/:topic",
@@ -9293,7 +9293,7 @@
      "save_my_selection",
      "set_my_selection_archived"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -9311,7 +9311,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "/montar-kit",
@@ -9334,7 +9334,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "/privacidade",
@@ -9857,7 +9857,7 @@
   {
    "module": "api",
    "files": 44,
-   "lines": 6142,
+   "lines": 6145,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10227,13 +10227,14 @@
   },
   {
    "module": "shared",
-   "files": 12,
-   "lines": 466,
+   "files": 13,
+   "lines": 497,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
     "catalogEditorial.ts: CatalogEditorialStatus, CatalogEditorialEntry, CatalogEditorialId, catalogEditorialEntries, resolveCatalogEditorialId, isCatalogEditorialEntryPublic",
     "catalogMeta.ts: CATALOGS_INDEX_TITLE, CATALOGS_INDEX_DESCRIPTION, catalogCollectionTitle",
+    "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, ideaLandingIds",
     "pageMeta.ts: PageMeta, publicPageMeta, catalogCanonicalPath",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion",
@@ -10246,11 +10247,11 @@
    ],
    "docs": [
     "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL.",
+    "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
     "ideaLandingPages.ts: Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação.",
     "pageMeta.ts: Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição depois da hidrata …",
     "privacyNotice.ts: Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa.",
-    "siteName.ts: Nome da marca usado no sufixo de todo `<title>`. Vive aqui porque o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) precisam compor o mesmo título para a mesma URL. Com o literal duplicado nos dois lados, uma mudança de assinatura da marca passava em um e não n …",
-    "siteOrigin.ts: E-167: o endereço público de produção estava escrito à mão em cinco pontos independentes — dois no cliente, um no servidor e um na trava de autenticação — e cada um podia divergir dos outros numa troca de domínio. Aqui fica a única cópia do literal. Isto NÃO é a origem a ser usada em runtime: quem r …"
+    "siteName.ts: Nome da marca usado no sufixo de todo `<title>`. Vive aqui porque o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) precisam compor o mesmo título para a mesma URL. Com o literal duplicado nos dois lados, uma mudança de assinatura da marca passava em um e não n …"
    ],
    "deps": [],
    "imports_modules": [],
@@ -10258,6 +10259,7 @@
     "shared/campaignYears.ts",
     "shared/catalogEditorial.ts",
     "shared/catalogMeta.ts",
+    "shared/contactRules.ts",
     "shared/ideaLandingPages.ts",
     "shared/pageMeta.ts",
     "shared/privacyNotice.ts",
@@ -10398,7 +10400,7 @@
   {
    "module": "src/components",
    "files": 44,
-   "lines": 4647,
+   "lines": 4641,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10685,7 +10687,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7210,
+   "lines": 7204,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10802,8 +10804,8 @@
   },
   {
    "module": "tests",
-   "files": 86,
-   "lines": 17013,
+   "files": 88,
+   "lines": 17116,
    "tables": [
     "constructor",
     "quote_requests",
@@ -10887,6 +10889,7 @@
     "tests/api/commercial-alerts-cron.test.ts",
     "tests/api/commercial-team-alerts.test.ts",
     "tests/api/consent-server-clock.test.ts",
+    "tests/api/contact-parity.test.ts",
     "tests/api/cron-watchdog.test.ts",
     "tests/api/curated-page-previews.test.ts",
     "tests/api/customer-proposals.test.ts",
@@ -10925,8 +10928,7 @@
     "tests/scripts/operational-docs.test.ts",
     "tests/scripts/release-workflow.test.ts",
     "tests/scripts/scheduled-watchers.test.ts",
-    "tests/scripts/verify-vercel-artifact.test.ts",
-    "tests/ui/app-route-boundary.test.tsx"
+    "tests/scripts/verify-vercel-artifact.test.ts"
    ]
   }
  ],
@@ -13622,8 +13624,20 @@
     "text": "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
    },
    {
+    "file": "api/_lib/schemas/lead.ts",
+    "text": "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
+   },
+   {
     "file": "api/_lib/schemas/whatsappEvent.ts",
     "text": "conferirem a regra num lugar só."
+   },
+   {
+    "file": "shared/contactRules.ts",
+    "text": "E-166: a validação de contato estava copiada entre o front e as funções, e as"
+   },
+   {
+    "file": "shared/contactRules.ts",
+    "text": "A regra fica aqui, compartilhada pelas duas camadas."
    },
    {
     "file": "shared/pageMeta.ts",
@@ -15547,6 +15561,16 @@
     "value": "'Catálogos de brindes'"
    },
    {
+    "file": "shared/contactRules.ts",
+    "name": "PHONE_MIN_DIGITS",
+    "value": "10"
+   },
+   {
+    "file": "shared/contactRules.ts",
+    "name": "PHONE_MAX_CHARS",
+    "value": "24"
+   },
+   {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
     "value": "'2026-09-08'"
@@ -16713,10 +16737,22 @@
     "body": "if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false; const [year, month, day] = value.split('-').map(Number); const candidate = new Date(Date.UTC(year!, month! - 1, day!)); return candidate.getUTCFullYear() === year && candidate.getUTCMonth() === month! - 1 && candidate.getUTCDate() === day;"
    },
    {
+    "file": "shared/contactRules.ts",
+    "name": "emailIsValid",
+    "params": "value: string",
+    "body": "return EMAIL_PATTERN.test(value.trim());"
+   },
+   {
+    "file": "shared/contactRules.ts",
+    "name": "phoneIsValid",
+    "params": "value: string",
+    "body": "const digits = phoneDigits(value); return digits.length >= PHONE_MIN_DIGITS;"
+   },
+   {
     "file": "src/components/ConversationForm.tsx",
     "name": "validate",
     "params": "lead: ContactLead",
-    "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && lead.phone.replace(/\\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um …"
+    "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …"
    },
    {
     "file": "src/lib/catalogRanking.ts",
@@ -16818,7 +16854,7 @@
     "file": "src/pages/QuotePage.tsx",
     "name": "validate",
     "params": "contact: QuoteContact",
-    "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (contact.phone.replace(/\\D/g, '').length < 10) errors.phone = 'Incl …"
+    "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone …"
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -27827,6 +27863,26 @@
     "name": "não exige mais que o front envie acceptedAt"
    },
    {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "E-166: validação de contato igual nas duas camadas"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "e-mail %j: veredito igual no front e na função"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "telefone %j: veredito igual no front e no módulo compartilhado"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "o canal de resposta é quem exige o telefone, não a regra de formato"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "a digitação do telefone é formatada do mesmo jeito nos dois formulários"
+   },
+   {
     "file": "tests/api/cron-watchdog.test.ts",
     "name": "vigia dos crons (F-87)"
    },
@@ -29781,6 +29837,22 @@
    {
     "file": "tests/ui/gift-lovers-signature.test.tsx",
     "name": "o crédito só usa caracteres presentes no subconjunto"
+   },
+   {
+    "file": "tests/ui/menu-movel-rolagem.test.tsx",
+    "name": "E-144: o menu móvel rola dentro da janela"
+   },
+   {
+    "file": "tests/ui/menu-movel-rolagem.test.tsx",
+    "name": "limita a altura pelo tamanho visível"
+   },
+   {
+    "file": "tests/ui/menu-movel-rolagem.test.tsx",
+    "name": "permite rolagem interna e isola o gesto do resto da página"
+   },
+   {
+    "file": "tests/ui/menu-movel-rolagem.test.tsx",
+    "name": "o último item do menu está dentro do diálogo que rola"
    },
    {
     "file": "tests/ui/product-card-memo.test.tsx",
@@ -38389,7 +38461,7 @@
   },
   "api/_lib/schemas/lead.ts": {
    "path": "api/_lib/schemas/lead.ts",
-   "lines": 157,
+   "lines": 160,
    "exports": [
     "const leadConsentSchema",
     "const quotePayloadSchema",
@@ -38473,6 +38545,9 @@
       "refine"
      ]
     }
+   ],
+   "rule_comments": [
+    "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
    ]
   },
   "api/_lib/schemas/pages.ts": {
@@ -41260,6 +41335,46 @@
     }
    ],
    "doc": "Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL."
+  },
+  "shared/contactRules.ts": {
+   "path": "shared/contactRules.ts",
+   "lines": 31,
+   "exports": [
+    "const EMAIL_PATTERN",
+    "const PHONE_MIN_DIGITS",
+    "const PHONE_MAX_CHARS",
+    "function emailIsValid",
+    "function phoneDigits",
+    "function phoneIsValid",
+    "function formatPhone"
+   ],
+   "params": [
+    {
+     "name": "PHONE_MIN_DIGITS",
+     "value": "10"
+    },
+    {
+     "name": "PHONE_MAX_CHARS",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "E-166: a validação de contato estava copiada entre o front e as funções, e as",
+    "A regra fica aqui, compartilhada pelas duas camadas."
+   ],
+   "doc": "E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
+   "calc_fns": [
+    {
+     "name": "emailIsValid",
+     "params": "value: string",
+     "body": "return EMAIL_PATTERN.test(value.trim());"
+    },
+    {
+     "name": "phoneIsValid",
+     "params": "value: string",
+     "body": "const digits = phoneDigits(value); return digits.length >= PHONE_MIN_DIGITS;"
+    }
+   ]
   },
   "shared/ideaLandingPages.ts": {
    "path": "shared/ideaLandingPages.ts",
@@ -44056,7 +44171,7 @@
   },
   "src/components/ConversationForm.tsx": {
    "path": "src/components/ConversationForm.tsx",
-   "lines": 198,
+   "lines": 192,
    "exports": [
     "function ConversationForm"
    ],
@@ -44085,7 +44200,7 @@
     {
      "name": "validate",
      "params": "lead: ContactLead",
-     "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && lead.phone.replace(/\\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um …"
+     "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …"
     }
    ]
   },
@@ -48115,7 +48230,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 837,
+   "lines": 831,
    "exports": [
     "function QuotePage"
    ],
@@ -48246,7 +48361,7 @@
     {
      "name": "validate",
      "params": "contact: QuoteContact",
-     "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (contact.phone.replace(/\\D/g, '').length < 10) errors.phone = 'Incl …"
+     "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone …"
     },
     {
      "name": "operationIsStale",
@@ -49458,6 +49573,21 @@
     "não exige mais que o front envie acceptedAt"
    ]
   },
+  "tests/api/contact-parity.test.ts": {
+   "path": "tests/api/contact-parity.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "rule_comments": [
+    "* E-166: front e funções tinham cópias da validação de contato, e as cópias já"
+   ],
+   "tests": [
+    "E-166: validação de contato igual nas duas camadas",
+    "e-mail %j: veredito igual no front e na função",
+    "telefone %j: veredito igual no front e no módulo compartilhado",
+    "o canal de resposta é quem exige o telefone, não a regra de formato",
+    "a digitação do telefone é formatada do mesmo jeito nos dois formulários"
+   ]
+  },
   "tests/api/cron-watchdog.test.ts": {
    "path": "tests/api/cron-watchdog.test.ts",
    "lines": 129,
@@ -50440,6 +50570,20 @@
     "o crédito só usa caracteres presentes no subconjunto"
    ]
   },
+  "tests/ui/menu-movel-rolagem.test.tsx": {
+   "path": "tests/ui/menu-movel-rolagem.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "rule_comments": [
+    "* E-144: em celular na horizontal a janela tem pouca altura. Sem limite de"
+   ],
+   "tests": [
+    "E-144: o menu móvel rola dentro da janela",
+    "limita a altura pelo tamanho visível",
+    "permite rolagem interna e isola o gesto do resto da página",
+    "o último item do menu está dentro do diálogo que rola"
+   ]
+  },
   "tests/ui/product-card-memo.test.tsx": {
    "path": "tests/ui/product-card-memo.test.tsx",
    "lines": 52,
@@ -50546,10 +50690,27 @@
   }
  },
  "git": {
-  "sha": "ec88801caf9663256826397d872f0303a4953db7",
+  "sha": "89f0468b06d5618d2563b1a60a6c2f4ad12a1262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "89f0468",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)",
+    "files": [
+     "api/_lib/schemas/lead.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "shared/contactRules.ts",
+     "src/components/ConversationForm.tsx",
+     "src/lib/customerAccount.ts",
+     "src/pages/QuotePage.tsx",
+     "tests/api/contact-parity.test.ts",
+     "tests/ui/menu-movel-rolagem.test.tsx"
+    ]
+   },
    {
     "sha": "ec88801",
     "date": "2026-12-05",
@@ -50913,15 +51074,6 @@
      "src/pages/CustomerAccountPage.tsx",
      "src/pages/QuotePage.tsx"
     ]
-   },
-   {
-    "sha": "3fc4a16",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): indice regerado apos o squash da PF-40 (#455)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
    }
   ],
   "hot_files": [
@@ -50931,7 +51083,7 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    13
+    14
    ],
    [
     "e2e/smoke.spec.ts",
@@ -50940,6 +51092,10 @@
    [
     "tests/api/contracts/validation-matrix.contract.test.ts",
     4
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    3
    ],
    [
     "tests/api/notification-events-whatsapp.test.ts",
@@ -50956,6 +51112,18 @@
    [
     "api/_lib/apiError.ts",
     3
+   ],
+   [
+    "api/_lib/schemas/lead.ts",
+    2
+   ],
+   [
+    "src/components/ConversationForm.tsx",
+    2
+   ],
+   [
+    "src/lib/customerAccount.ts",
+    2
    ],
    [
     "src/components/ProductCard.tsx",
@@ -50987,22 +51155,6 @@
    ],
    [
     "api/notification-events-resend.ts",
-    2
-   ],
-   [
-    "api/_lib/leadHandler.ts",
-    2
-   ],
-   [
-    "api/_lib/contractVersion.ts",
-    2
-   ],
-   [
-    "src/pages/PrivacyPage.test.tsx",
-    2
-   ],
-   [
-    "src/pages/QuotePage.tsx",
     2
    ]
   ]

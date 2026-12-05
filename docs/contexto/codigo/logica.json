@@ -545,7 +545,7 @@
     "quotePayloadSchema"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 160,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -560,7 +560,7 @@
    "usado_por_modulos": [
     "api/_lib"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

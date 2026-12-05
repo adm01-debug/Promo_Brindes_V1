@@ -56,6 +56,7 @@
   ],
   "api/_lib/schemas/lead.ts": [
    "api/_lib/siteOrigin.ts",
+   "shared/contactRules.ts",
    "shared/privacyNotice.ts"
   ],
   "api/_lib/sharedSelections.ts": [
@@ -293,6 +294,7 @@
    "src/lib/analytics.ts"
   ],
   "src/components/ConversationForm.tsx": [
+   "shared/contactRules.ts",
    "src/lib/analytics.ts",
    "src/lib/contactDraft.ts",
    "src/lib/contactRequest.ts",
@@ -473,6 +475,7 @@
    "src/types.ts"
   ],
   "src/lib/customerAccount.ts": [
+   "shared/contactRules.ts",
    "src/lib/customerQuoteContract.ts",
    "src/lib/quoteCalendar.ts",
    "src/lib/siteRpc.ts",
@@ -778,6 +781,7 @@
    "src/types.ts"
   ],
   "src/pages/QuotePage.tsx": [
+   "shared/contactRules.ts",
    "src/components/BriefingAssetUploader.tsx",
    "src/components/ClearSelectionConfirm.tsx",
    "src/components/ContextualFaq.tsx",

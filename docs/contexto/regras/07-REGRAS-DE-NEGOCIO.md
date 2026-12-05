@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec88801caf` · branch `main` · 2026-12-05 05:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89f0468b06` · branch `main` · 2026-12-05 06:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -982,9 +982,17 @@ _nenhum item encontrado_
   ```
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false; const [year, month, day] = value.split('-').map(Number); const candidate = new Date(Date.UTC(year!, month! - 1, day!)); return candidate.getUTCFullYear() === year && candidate.getUTCMonth() === month! - 1 && candidate.getUTCDate() === day;
   ```
+- **emailIsValid(value: string)** — `shared/contactRules.ts`
+  ```
+  return EMAIL_PATTERN.test(value.trim());
+  ```
+- **phoneIsValid(value: string)** — `shared/contactRules.ts`
+  ```
+  const digits = phoneDigits(value); return digits.length >= PHONE_MIN_DIGITS;
+  ```
 - **validate(lead: ContactLead)** — `src/components/ConversationForm.tsx`
   ```
-  const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && lead.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um …
+  const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …
   ```
 - **campaignScore(product: CatalogProduct, campaign?: CampaignSelection)** — `src/lib/catalogRanking.ts`
   ```
@@ -1052,7 +1060,7 @@ _nenhum item encontrado_
   ```
 - **validate(contact: QuoteContact)** — `src/pages/QuotePage.tsx`
   ```
-  const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Incl …
+  const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone …
   ```
 - **operationIsStale()** — `src/pages/QuotePage.tsx`
   ```
@@ -1154,6 +1162,8 @@ _nenhum item encontrado_
 | `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
 | `EDITORIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/catalogEditorial.ts` |
 | `CATALOGS_INDEX_TITLE` | `'Catálogos de brindes'` | `shared/catalogMeta.ts` |
+| `PHONE_MIN_DIGITS` | `10` | `shared/contactRules.ts` |
+| `PHONE_MAX_CHARS` | `24` | `shared/contactRules.ts` |
 | `PRIVACY_NOTICE_VERSION` | `'2026-09-08'` | `shared/privacyNotice.ts` |
 | `FALLBACK_SITE_ORIGIN` | `'https://promo-brindes-v1.vercel.app'` | `shared/siteOrigin.ts` |
 | `DEFAULT_SOCIAL_IMAGE` | `'/images/hero-gen-z-v2.webp'` | `shared/socialMeta.ts` |
@@ -1586,7 +1596,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3203 testes em 246 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3212 testes em 248 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1761,6 +1771,7 @@ _nenhum item encontrado_
 | `src/pages/IdeaLandingPage.test.tsx` | 5 | telemetria da landing de ideias · conta as referências que a própria página mostrou, não o total do catalogQuery · emite uma única visualização por tópico, com a contagem do próprio tópico · não grava o tópico revisitado com a contagem do tópico que o visitante deixou … |
 | `src/pages/PrivacyPage.test.tsx` | 5 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/api/consent-server-clock.test.ts` | 5 | recibo de consentimento datado pelo servidor (E-188) · grava o instante do servidor mesmo quando o cliente informa um dia atrás · grava o instante do servidor quando o relógio do visitante está adiantado · data o envio pelo servidor, mantendo a janela retroativa do cliente … |
+| `tests/api/contact-parity.test.ts` | 5 | E-166: validação de contato igual nas duas camadas · e-mail %j: veredito igual no front e na função · telefone %j: veredito igual no front e no módulo compartilhado · o canal de resposta é quem exige o telefone, não a regra de formato … |
 | `tests/api/product-page-alert.test.ts` | 5 | alerta de queda do catálogo público · avisa o canal operacional quando o catálogo cai, em vez de só mostrar 503 ao visitante · entrega que falha não compra os cinco minutos de silêncio · duas visitas simultâneas na mesma instância geram um único alerta … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
@@ -1775,6 +1786,7 @@ _nenhum item encontrado_
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
 | `src/pages/CustomerAccountPage.test.tsx` | 4 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) |
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
+| `tests/ui/menu-movel-rolagem.test.tsx` | 4 | E-144: o menu móvel rola dentro da janela · limita a altura pelo tamanho visível · permite rolagem interna e isola o gesto do resto da página · o último item do menu está dentro do diálogo que rola |
 | `e2e/favorites.spec.ts` | 3 | favorito sobrevive ao recarregar a pagina, sem conta · favorito salvo numa aba aparece na outra sem recarregar · data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53) |
 | `e2e/kit-journeys.spec.ts` | 3 | kit montado chega inteiro ao briefing enviado e à confirmação (FE049) · kit enviado aparece no histórico, abre no detalhe e volta inteiro ao repetir (FE049) · impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018) |
 | `e2e/performance-network.spec.ts` | 3 | home faz no máximo duas consultas de catálogo antes da primeira rolagem (E-110/E-114) · ficha consulta relacionados só quando a seção chega perto da tela (E-115/E-117) · voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126) |
@@ -1906,7 +1918,10 @@ _nenhum item encontrado_
 | resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio | `api/_lib/siteDatabase.ts` |
 | os formulários abertos pela URL da branch recebiam 403. Mesma validação de host. | `api/_lib/siteOrigin.ts` |
 | o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`. | `api/_lib/schemas/briefingAsset.ts` |
+| E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário | `api/_lib/schemas/lead.ts` |
 | conferirem a regra num lugar só. | `api/_lib/schemas/whatsappEvent.ts` |
+| E-166: a validação de contato estava copiada entre o front e as funções, e as | `shared/contactRules.ts` |
+| A regra fica aqui, compartilhada pelas duas camadas. | `shared/contactRules.ts` |
 | deve entrar aqui com o canonical declarado, e os dois lados passam a usá-lo. | `shared/pageMeta.ts` |
 | * Normaliza espaços e corta na última palavra inteira dentro do limite (E-132). | `shared/structuredData.ts` |
 | Uma palavra única maior que o limite é cortada no limite. | `shared/structuredData.ts` |

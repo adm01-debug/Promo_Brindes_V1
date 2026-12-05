@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 261,
+ "total": 263,
  "por_tipo": {
   "contrato": 11,
   "e2e": 20,
   "pytest": 4,
-  "unit": 181
+  "unit": 183
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 86
+   "arquivos": 88
   },
   {
    "padrao": "e2e/",
@@ -1284,6 +1284,16 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/api/contact-parity.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "api/_lib/schemas/lead.ts",
+    "shared/contactRules.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/api/contracts/backward-compatibility.contract.test.ts",
    "tipo": "contrato",
    "linhas": 68,
@@ -1893,6 +1903,13 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/ui/menu-movel-rolagem.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/ui/product-card-memo.test.tsx",
    "tipo": "unit",
    "linhas": 52,
@@ -2085,7 +2102,7 @@
   "api/_lib/operationalAlerts.ts": 2,
   "api/_lib/pageShell.ts": 3,
   "api/_lib/publicProductPage.ts": 3,
-  "api/_lib/schemas/lead.ts": 2,
+  "api/_lib/schemas/lead.ts": 3,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
   "api/_lib/siteOrigin.ts": 1,
@@ -2133,6 +2150,7 @@
   "shared/campaignYears.ts": 4,
   "shared/catalogEditorial.ts": 2,
   "shared/catalogMeta.ts": 2,
+  "shared/contactRules.ts": 1,
   "shared/ideaLandingPages.ts": 2,
   "shared/pageMeta.ts": 1,
   "shared/privacyNotice.ts": 2,
