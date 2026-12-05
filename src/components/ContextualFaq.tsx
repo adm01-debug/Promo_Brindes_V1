@@ -5,7 +5,7 @@ type FaqScope = 'catalog' | 'product' | 'quote';
 
 const FAQS: Record<FaqScope, Array<{ id: string; question: string; answer: string }>> = {
   catalog: [
-    { id: 'price', question: 'Por que os produtos não mostram preço?', answer: 'O valor muda conforme quantidade, técnica de personalização, acabamento, embalagem, frete e prazo. Você salva as referências e recebe uma proposta feita para o seu cenário, sem checkout e sem compromisso.' },
+    { id: 'price', question: 'Por que os produtos não mostram preço?', answer: 'O valor muda conforme quantidade, técnica de personalização, acabamento, embalagem, frete e prazo. Você salva as referências e recebe um orçamento feito para o seu cenário, sem checkout e sem compromisso.' },
     { id: 'availability', question: 'Tudo o que aparece pode entrar no orçamento?', answer: 'Todos os produtos ativos podem ser consultados. Como estoques de fornecedores mudam e não são publicados como promessa, disponibilidade, cor e prazo são confirmados pelo nosso time de especialistas durante a proposta.' },
     { id: 'minimum', question: 'Existe pedido mínimo para cada produto?', answer: 'Sim. Cada item tem uma quantidade mínima de produção, que aparece na ficha do produto. Se a sua necessidade for menor, conte no briefing: o nosso time avalia alternativas e apresenta o caminho possível antes de qualquer decisão.' },
     { id: 'selection', question: 'Posso misturar categorias e ideias?', answer: 'Sim. Sua seleção pode reunir produtos diferentes. Depois você ajusta quantidade e contexto em um único briefing para a curadoria entender o conceito completo.' },

@@ -12,6 +12,10 @@ const glossary: Array<[string, RegExp, string]> = [
   ['src/pages/QuotePage.tsx', /Preparamos seu orçamento/, 'o retorno ao cliente e o orcamento'],
   ['src/components/QuoteDrawer.tsx', /transforma tudo em um orçamento real/i, 'Drawer deve fechar a jornada no orcamento'],
   ['src/pages/HomePage.tsx', /Receba o orçamento/, 'HomePage deve anunciar o orcamento'],
+  ['src/lib/quoteRequest.ts', /receber um orçamento desta seleção/i, 'a mensagem enviada a curadoria pede orcamento'],
+  ['src/lib/customerAccount.ts', /Recebemos seu briefing/, 'o andamento da conta fala do briefing recebido'],
+  ['src/pages/CustomerQuotePage.tsx', /Recebemos seu briefing/, 'o historico vazio fala do briefing recebido'],
+  ['src/components/ContextualFaq.tsx', /recebe um orçamento feito/i, 'a explicacao de preco termina no orcamento'],
 ];
 
 const banned: Array<[string, RegExp, string]> = [
@@ -20,6 +24,10 @@ const banned: Array<[string, RegExp, string]> = [
   ['src/pages/QuotePage.tsx', /proposta personalizada|proposta real/i, '"proposta" como sinonimo de orcamento'],
   ['src/components/QuoteDrawer.tsx', /proposta real/i, '"proposta real" no lugar do orcamento'],
   ['src/components/Layout.tsx', /peça uma proposta/i, '"peca uma proposta" no rodape'],
+  ['src/lib/customerAccount.ts', /Recebemos sua solicitação/, '"solicitacao" no andamento da conta'],
+  ['src/pages/CustomerQuotePage.tsx', /Recebemos a solicitação/, '"solicitacao" no historico vazio'],
+  ['src/components/ContextualFaq.tsx', /recebe uma proposta/i, '"proposta" como sinonimo de orcamento na FAQ'],
+  ['src/lib/quoteRequest.ts', /receber uma proposta/i, '"proposta" na mensagem enviada a curadoria'],
 ];
 
 describe('E-151 · glossario da jornada', () => {

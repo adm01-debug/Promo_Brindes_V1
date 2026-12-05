@@ -63,7 +63,7 @@ export function buildEmailHref(payload: QuoteRequestPayload, email = DEFAULT_CON
   const body = [
     'Olá, time de especialistas da Promo Brindes!',
     '',
-    'Gostaria de receber uma proposta para esta seleção:',
+    'Gostaria de receber um orçamento desta seleção:',
     ...itemLines,
     '',
     `Nome: ${payload.contact.name}`,

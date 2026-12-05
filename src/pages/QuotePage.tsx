@@ -624,7 +624,7 @@ export default function QuotePage() {
               <ol>
                 <li><span>1</span><div><strong>Analisamos sua seleção</strong><small>Entendemos referências, quantidades e contexto.</small></div></li>
                 <li><span>2</span><div><strong>Confirmamos os detalhes</strong><small>Alinhamos personalização, prazo e possibilidades.</small></div></li>
-                <li><span>3</span><div><strong>Preparamos seu orçamento</strong><small>Você recebe a proposta com valores e prazo.</small></div></li>
+                <li><span>3</span><div><strong>Preparamos seu orçamento</strong><small>Você recebe o orçamento com valores e prazo.</small></div></li>
               </ol>
             </section>
           )}
