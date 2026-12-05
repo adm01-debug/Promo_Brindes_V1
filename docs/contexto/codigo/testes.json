@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 259,
+ "total": 260,
  "por_tipo": {
-  "contrato": 10,
+  "contrato": 11,
   "e2e": 20,
   "pytest": 4,
   "unit": 180
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 84
+   "arquivos": 85
   },
   {
    "padrao": "e2e/",
@@ -1303,6 +1303,16 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 91,
+   "testa": [
+    "api/_lib/contracts.ts",
+    "api/_lib/schemas/lead.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/api/contracts/leadContractHarness.ts",
    "tipo": "contrato",
    "linhas": 142,
@@ -1351,12 +1361,13 @@
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 369,
+   "linhas": 390,
    "testa": [
+    "api/_lib/schemas/lead.ts",
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "tests/api/cron-watchdog.test.ts",
@@ -2053,7 +2064,7 @@
  "cobertura_por_arquivo": {
   "api/_lib/catalogValidation.ts": 3,
   "api/_lib/commercialTeamAlerts.ts": 3,
-  "api/_lib/contracts.ts": 3,
+  "api/_lib/contracts.ts": 4,
   "api/_lib/cronHeartbeats.ts": 3,
   "api/_lib/curatedPagePreviews.ts": 3,
   "api/_lib/fileSignatures.ts": 2,
@@ -2064,6 +2075,7 @@
   "api/_lib/operationalAlerts.ts": 2,
   "api/_lib/pageShell.ts": 3,
   "api/_lib/publicProductPage.ts": 3,
+  "api/_lib/schemas/lead.ts": 2,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
   "api/_lib/siteOrigin.ts": 1,

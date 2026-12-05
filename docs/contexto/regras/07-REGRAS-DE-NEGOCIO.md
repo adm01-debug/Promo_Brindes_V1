@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0f92b7643` · branch `main` · 2026-12-05 03:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1b71cc987` · branch `main` · 2026-12-05 04:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -849,6 +849,43 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 ### F.1 Schemas Zod
 
+- **calendarDate** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+- **imageUrl** (`api/_lib/schemas/lead.ts`, z.union):
+  ```ts
+  [ z.string().trim().refine((value) => value === '' || value.startsWith('/')), z.string().trim().pipe(z.url()).refine((value) => { try { const parsed = new URL(value); return parsed.protocol === 'https:' && !parsed.username && !parsed.password; } catch { return false; } }), ]
+  ```
+- **colorHex** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+- **variantId** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+- **instanteEnviado** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+- **leadConsentSchema** (`api/_lib/schemas/lead.ts`, z.object):
+  ```ts
+  { accepted: z.literal(true), noticeVersion: z.literal(PRIVACY_NOTICE_VERSION), acceptedAt: instanteEnviado.optional(), }
+  ```
+- **campaignSchema** (`api/_lib/schemas/lead.ts`, z.object):
+  ```ts
+  { source: z.enum(['finder', 'commemorative_date']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }
+  ```
+- **briefingSchema** (`api/_lib/schemas/lead.ts`, z.object):
+  ```ts
+  { actionName: z.string().trim().max(100).optional(), budgetRange: z.enum(['ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir']).optional(), budgetScope: z.enum(['por-pessoa', 'total']).optional(), eventDate: calendarDate.optional(), deadlineFlexibility: z.enum(['flexivel', 'data-fixa']).optional(), responseChannel: z.enum(['whatsapp', 'email', 'telefone', 'sem-preferencia']).optional(), brandAssetStatus: z.enum(['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda']).optional(), }
+  ```
+- **pageUrlSchema** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “https:”
 - **pageIdentifierSchema** (`api/_lib/schemas/pages.ts`, z.string):
   ```ts
   
@@ -1282,6 +1319,7 @@ _nenhum item encontrado_
 | commercial_alert_${name}_failed | `api/_lib/commercialTeamAlerts.ts` |
 | commercial_alert_invalid_${name}_response | `api/_lib/commercialTeamAlerts.ts` |
 | Versão de contrato não suportada. Use v1 ou v2. | `api/_lib/contractVersion.ts` |
+| O payload da solicitação é inválido. | `api/_lib/contracts.ts` |
 | check_cron_heartbeats_failed | `api/_lib/cronHeartbeats.ts` |
 | invalid_cron_heartbeat_status | `api/_lib/cronHeartbeats.ts` |
 | invalid_cron_heartbeats_response | `api/_lib/cronHeartbeats.ts` |
@@ -1548,7 +1586,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3192 testes em 244 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3199 testes em 245 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1611,10 +1649,10 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/site_api_privileges.test.sql` | 17 | anon continua sem create_site_quote_request · authenticated continua sem create_site_quote_request · site_api não tem acesso a customer_profiles (fora do escopo das 13 RPCs) · site_api não insere proposal_documents (isso é fluxo administrativo) … |
 | `site-supabase/supabase/tests/database/storage_retention_finalize.test.sql` | 17 | finalize_site_storage_retention e SECURITY DEFINER · search_path fixo e vazio (sem resolucao por nome de schema) · anon nao executa · authenticated nao executa … |
 | `tests/api/briefing-assets.test.ts` | 17 | inspeção server-side de anexos privados · estouro do limite devolve 429, não  · sessão que expira entre o upload e a verificação devolve 401, não  · confirma um PNG somente depois de ler a assinatura no Storage privado … |
+| `tests/api/contracts/validation-matrix.contract.test.ts` | 17 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
 | `tests/scripts/operational-docs.test.ts` | 17 | instruções de agente batem com os workflows e o vercel.json · descreve a cadência real do contexto.yml (push em main + cron horário), não  · não diz que falta SITE_SUPABASE_DB_URL, do qual o release depende · lista em vercel-deploy.md todos os crons do vercel.json … |
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
-| `tests/api/contracts/validation-matrix.contract.test.ts` | 16 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
 | `tests/ui/seo-route-parity.test.tsx` | 16 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `src/lib/commemorativeDates.test.ts` | 15 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
@@ -1706,6 +1744,7 @@ _nenhum item encontrado_
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
 | `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
+| `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
 | `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
 | `e2e/journey.spec.ts` | 5 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing · jornada sobrevive a armazenamento bloqueado: envia o briefing e não guarda nada … |
 | `site-supabase/supabase/tests/database/shared_selection_priorities.test.sql` | 5 | criar e ler preserva prioridade alternativa · referência sem prioridade continua compatível como principal · recusa prioridade desconhecida · recusa null explícito … |

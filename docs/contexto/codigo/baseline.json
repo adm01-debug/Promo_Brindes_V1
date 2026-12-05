@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f0f92b7643840eb9f041d0402d0aeeac8356cd5c",
+  "commit": "d1b71cc987741e9d4cdd4ec87dfb45aaf8c64416",
   "branch": "main",
-  "data_commit": "2026-12-05T03:23:54Z",
+  "data_commit": "2026-12-05T04:54:02Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d1b71cc",
+    "data": "2026-12-05",
+    "assunto": "feat(contratos): schema Zod do payload de orçamento e de contato (E-006, E-007) (#472)"
+   },
+   {
+    "sha": "1df2199",
+    "data": "2026-12-05",
+    "assunto": "chore(contratos): registra a dependencia direta do zod (E-001) (#470)"
+   },
    {
     "sha": "f0f92b7",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "ddea96b",
     "data": "2026-12-04",
     "assunto": "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)"
-   },
-   {
-    "sha": "2ad47ab",
-    "data": "2026-12-04",
-    "assunto": "test(a11y): contorno do filtro ativo no modo de cores forçadas (E-107) (#445)"
-   },
-   {
-    "sha": "64ade88",
-    "data": "2026-12-04",
-    "assunto": "chore(docs): indice marca a etapa E-091 (E-091) (#444)"
    }
   ],
-  "arquivos_mudados_7d": 511,
+  "arquivos_mudados_7d": 513,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 47
+    "mudancas": 49
    },
    {
     "pasta": "public/images/og",
@@ -168,6 +168,10 @@
     "mudancas": 25
    },
    {
+    "pasta": "tests/api/contracts",
+    "mudancas": 22
+   },
+   {
     "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 21
    },
@@ -184,10 +188,6 @@
     "mudancas": 20
    },
    {
-    "pasta": "tests/api/contracts",
-    "mudancas": 20
-   },
-   {
     "pasta": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "package.json",
-    "mudancas": 67
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 64
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 66
+    "arquivo": "package.json",
+    "mudancas": 64
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 47
+    "mudancas": 49
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 39
+    "mudancas": 37
    },
    {
     "arquivo": "src/styles.css",
@@ -226,7 +226,7 @@
     "mudancas": 32
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
+    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 29
    },
    {
@@ -234,7 +234,7 @@
     "mudancas": 29
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "arquivo": ".github/workflows/quality.yml",
     "mudancas": 28
    },
    {
@@ -266,42 +266,42 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "vercel.json",
     "mudancas": 21
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 21
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
-    "arquivo": "api/_lib/leadHandler.ts",
+    "arquivo": ".env.example",
     "mudancas": 18
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "api/_lib/siteDatabase.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "arquivo": "src/lib/customerAccount.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 229
+    "commits": 231
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1066,
-  "arquivos_codigo": 444,
-  "linhas_codigo": 79430,
+  "arquivos_total": 1068,
+  "arquivos_codigo": 446,
+  "linhas_codigo": 79716,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -332,15 +332,15 @@
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 259,
+  "testes": 260,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 210
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 27,
-   "linhas": 3148
+   "arquivos": 28,
+   "linhas": 3322
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -723,8 +723,8 @@
    "linhas": 178
   },
   "tests/api": {
-   "arquivos": 40,
-   "linhas": 7735
+   "arquivos": 41,
+   "linhas": 7847
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -934,7 +934,7 @@
   },
   {
    "arquivo": "api/_lib/contracts.ts",
-   "linhas": 537
+   "linhas": 554
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 230,
- "arestas": 541,
+ "nos": 231,
+ "arestas": 544,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -97,6 +97,10 @@
    "importado_por": 8
   },
   {
+   "arquivo": "api/_lib/contracts.ts",
+   "importado_por": 7
+  },
+  {
    "arquivo": "api/_lib/cronHeartbeats.ts",
    "importado_por": 7
   },
@@ -109,6 +113,10 @@
    "importado_por": 7
   },
   {
+   "arquivo": "api/_lib/siteOrigin.ts",
+   "importado_por": 7
+  },
+  {
    "arquivo": "shared/campaignYears.ts",
    "importado_por": 7
   },
@@ -117,23 +125,15 @@
    "importado_por": 7
   },
   {
+   "arquivo": "shared/privacyNotice.ts",
+   "importado_por": 7
+  },
+  {
    "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 7
   },
   {
-   "arquivo": "api/_lib/contracts.ts",
-   "importado_por": 6
-  },
-  {
    "arquivo": "api/_lib/pageShell.ts",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "api/_lib/siteOrigin.ts",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "shared/privacyNotice.ts",
    "importado_por": 6
   },
   {

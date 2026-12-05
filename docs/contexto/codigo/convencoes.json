@@ -16,12 +16,12 @@
   ],
   "servicos_logica": [
    "src/lib (64)",
-   "api/_lib (27)",
+   "api/_lib (28)",
    "src/context (3)"
   ],
   "testes": [
    "co-localizado (*.test) (101)",
-   "tests/ (84)",
+   "tests/ (85)",
    "e2e/ (20)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contratos): schema Zod do payload de orçamento e de contato (E-006, E-007) (#472)",
+   "chore(contratos): registra a dependencia direta do zod (E-001) (#470)",
    "feat(contratos): schema do corpo do ativo de briefing (E-009) (#469)",
    "feat(contratos): schema dos parametros das rotas de HTML (E-013) (#467)",
-   "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)",
-   "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)",
-   "test(contrato): cobre consentimento recusado e acceptedAt fora da janela (E-018) (#464)"
+   "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

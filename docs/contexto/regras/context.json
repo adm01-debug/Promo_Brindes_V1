@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f0f92b7643840eb9f041d0402d0aeeac8356cd5c",
+  "sha": "d1b71cc987741e9d4cdd4ec87dfb45aaf8c64416",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 03:24 UTC",
-  "files_total": 892,
-  "code_files": 588,
-  "code_lines": 104702,
+  "generated_at": "2026-12-05 04:54 UTC",
+  "files_total": 894,
+  "code_files": 590,
+  "code_lines": 104988,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "ed3ed21ec0002ef8",
+ "facts_hash": "f54e72e9a546b93d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 255,
+   ".ts": 257,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 43,
-   "lines": 5968,
+   "files": 44,
+   "lines": 6142,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9960,6 +9960,7 @@
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
     "api/_lib/schemas/briefingAsset.ts",
+    "api/_lib/schemas/lead.ts",
     "api/_lib/schemas/pages.ts",
     "api/_lib/schemas/resendEvent.ts",
     "api/_lib/schemas/whatsappEvent.ts"
@@ -10801,8 +10802,8 @@
   },
   {
    "module": "tests",
-   "files": 84,
-   "lines": 16809,
+   "files": 85,
+   "lines": 16921,
    "tables": [
     "constructor",
     "quote_requests",
@@ -10912,6 +10913,7 @@
     "tests/api/webhookSignature.test.ts",
     "tests/api/contracts/backward-compatibility.contract.test.ts",
     "tests/api/contracts/invalid-json.contract.test.ts",
+    "tests/api/contracts/lead-schema-parity.contract.test.ts",
     "tests/api/contracts/leadContractHarness.ts",
     "tests/api/contracts/media-type.contract.test.ts",
     "tests/api/contracts/payload-size.contract.test.ts",
@@ -10923,8 +10925,7 @@
     "tests/scripts/release-workflow.test.ts",
     "tests/scripts/scheduled-watchers.test.ts",
     "tests/scripts/verify-vercel-artifact.test.ts",
-    "tests/ui/app-route-boundary.test.tsx",
-    "tests/ui/estilos-legibilidade.test.ts"
+    "tests/ui/app-route-boundary.test.tsx"
    ]
   }
  ],
@@ -11172,6 +11173,9 @@
    ],
    "INVENTARIO_PERMITIR_OUTRO_PROJETO": [
     "scripts/inventario/gerar-banco.mjs"
+   ],
+   "LEAD_SCHEMA_STRICT": [
+    "api/_lib/contracts.ts"
    ],
    "MAINTENANCE_TEST_": [
     "scripts/maintenance/maintenance.unit.mjs"
@@ -11782,6 +11786,90 @@
  "rules": {
   "validation_schemas": [
    {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "calendarDate",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "imageUrl",
+    "kind": "union",
+    "body": "[ z.string().trim().refine((value) => value === '' || value.startsWith('/')), z.string().trim().pipe(z.url()).refine((value) => { try { const parsed = new URL(value); return parsed.protocol === 'https:' && !parsed.username && !parsed.password; } catch { return false; } }), ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "colorHex",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "variantId",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "instanteEnviado",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "leadConsentSchema",
+    "kind": "object",
+    "body": "{ accepted: z.literal(true), noticeVersion: z.literal(PRIVACY_NOTICE_VERSION), acceptedAt: instanteEnviado.optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "campaignSchema",
+    "kind": "object",
+    "body": "{ source: z.enum(['finder', 'commemorative_date']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "briefingSchema",
+    "kind": "object",
+    "body": "{ actionName: z.string().trim().max(100).optional(), budgetRange: z.enum(['ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir']).optional(), budgetScope: z.enum(['por-pessoa', 'total']).optional(), eventDate: calendarDate.optional(), deadlineFlexibility: z.enum(['flexivel', 'data-fixa']).optional(), responseChannel: z.enum(['whatsapp', 'email', 'telefone', 'sem-preferencia']).optional(), brandAssetStatus: z.enum(['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda']).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
+    "name": "pageUrlSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "https:"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
     "file": "api/_lib/schemas/pages.ts",
     "name": "pageIdentifierSchema",
     "kind": "string",
@@ -12283,6 +12371,10 @@
    {
     "file": "api/_lib/contractVersion.ts",
     "msg": "Versão de contrato não suportada. Use v1 ou v2."
+   },
+   {
+    "file": "api/_lib/contracts.ts",
+    "msg": "O payload da solicitação é inválido."
    },
    {
     "file": "api/_lib/cronHeartbeats.ts",
@@ -29058,6 +29150,30 @@
     "name": "%s · %s"
    },
    {
+    "file": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+    "name": "paridade entre o schema Zod e o normalizador do fluxo de lead"
+   },
+   {
+    "file": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+    "name": "aceita os payloads válidos dos dois formulários"
+   },
+   {
+    "file": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+    "name": "schema aceita o que o normalizador aceita em %s"
+   },
+   {
+    "file": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+    "name": "schema rejeita o que o normalizador rejeita em %s"
+   },
+   {
+    "file": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+    "name": "nomeia o primeiro campo inválido no caminho do payload"
+   },
+   {
+    "file": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+    "name": "LEAD_SCHEMA_STRICT=1 recusa pelo schema o payload que o normalizador aceitaria"
+   },
+   {
     "file": "tests/api/contracts/media-type.contract.test.ts",
     "name": "content-type incompatível em todos os POST públicos (E-023)"
    },
@@ -29228,6 +29344,10 @@
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
     "name": "item duplicado aponta o segundo item (E-019)"
+   },
+   {
+    "file": "tests/api/contracts/validation-matrix.contract.test.ts",
+    "name": "E-007: mensagem ausente no contato nomeia o campo no schema e passa na v1"
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
@@ -37764,7 +37884,7 @@
   },
   "api/_lib/contracts.ts": {
    "path": "api/_lib/contracts.ts",
-   "lines": 537,
+   "lines": 554,
    "exports": [
     "type LeadKind",
     "interface NormalizedQuoteItem",
@@ -37774,6 +37894,12 @@
     "type NormalizedLeadPayload",
     "class RequestValidationError",
     "function normalizeLeadPayload"
+   ],
+   "env": [
+    "LEAD_SCHEMA_STRICT"
+   ],
+   "errors": [
+    "O payload da solicitação é inválido."
    ],
    "enums": [
     {
@@ -38242,6 +38368,94 @@
    ],
    "rule_comments": [
     "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
+   ]
+  },
+  "api/_lib/schemas/lead.ts": {
+   "path": "api/_lib/schemas/lead.ts",
+   "lines": 157,
+   "exports": [
+    "const leadConsentSchema",
+    "const quotePayloadSchema",
+    "const contactPayloadSchema",
+    "type LeadShapeResult",
+    "function checkLeadShape"
+   ],
+   "zod": [
+    {
+     "name": "calendarDate",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "imageUrl",
+     "kind": "union",
+     "body": "[ z.string().trim().refine((value) => value === '' || value.startsWith('/')), z.string().trim().pipe(z.url()).refine((value) => { try { const parsed = new URL(value); return parsed.protocol === 'https:' && !parsed.username && !parsed.password; } catch { return false; } }), ]",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "colorHex",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "variantId",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "instanteEnviado",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "leadConsentSchema",
+     "kind": "object",
+     "body": "{ accepted: z.literal(true), noticeVersion: z.literal(PRIVACY_NOTICE_VERSION), acceptedAt: instanteEnviado.optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "campaignSchema",
+     "kind": "object",
+     "body": "{ source: z.enum(['finder', 'commemorative_date']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "briefingSchema",
+     "kind": "object",
+     "body": "{ actionName: z.string().trim().max(100).optional(), budgetRange: z.enum(['ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir']).optional(), budgetScope: z.enum(['por-pessoa', 'total']).optional(), eventDate: calendarDate.optional(), deadlineFlexibility: z.enum(['flexivel', 'data-fixa']).optional(), responseChannel: z.enum(['whatsapp', 'email', 'telefone', 'sem-preferencia']).optional(), brandAssetStatus: z.enum(['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda']).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "pageUrlSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "https:"
+     ],
+     "chain": [
+      "refine"
+     ]
+    }
    ]
   },
   "api/_lib/schemas/pages.ts": {
@@ -49845,6 +50059,19 @@
     "%s · %s"
    ]
   },
+  "tests/api/contracts/lead-schema-parity.contract.test.ts": {
+   "path": "tests/api/contracts/lead-schema-parity.contract.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "paridade entre o schema Zod e o normalizador do fluxo de lead",
+    "aceita os payloads válidos dos dois formulários",
+    "schema aceita o que o normalizador aceita em %s",
+    "schema rejeita o que o normalizador rejeita em %s",
+    "nomeia o primeiro campo inválido no caminho do payload",
+    "LEAD_SCHEMA_STRICT=1 recusa pelo schema o payload que o normalizador aceitaria"
+   ]
+  },
   "tests/api/contracts/leadContractHarness.ts": {
    "path": "tests/api/contracts/leadContractHarness.ts",
    "lines": 142,
@@ -49973,7 +50200,7 @@
   },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 369,
+   "lines": 390,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -49991,6 +50218,7 @@
     "E-018: versão do aviso divergente responde 422 invalid_value no campo consent",
     "E-018: acceptedAt fora da janela do servidor é descartado e o pedido é aceito",
     "item duplicado aponta o segundo item (E-019)",
+    "E-007: mensagem ausente no contato nomeia o campo no schema e passa na v1",
     "contato com mensagem vazia continua válido e contato com nome ausente nomeia o campo",
     "E-044: v1 responde com Deprecation e registra o uso no contador",
     "E-044: v2 não leva aviso de descontinuação",
@@ -50289,10 +50517,35 @@
   }
  },
  "git": {
-  "sha": "f0f92b7643840eb9f041d0402d0aeeac8356cd5c",
+  "sha": "d1b71cc987741e9d4cdd4ec87dfb45aaf8c64416",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d1b71cc",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): schema Zod do payload de orçamento e de contato (E-006, E-007) (#472)",
+    "files": [
+     ".env.example",
+     "api/_lib/contracts.ts",
+     "api/_lib/schemas/lead.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/contracts/lead-schema-parity.contract.test.ts",
+     "tests/api/contracts/validation-matrix.contract.test.ts"
+    ]
+   },
+   {
+    "sha": "1df2199",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "chore(contratos): registra a dependencia direta do zod (E-001) (#470)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
+    ]
+   },
    {
     "sha": "f0f92b7",
     "date": "2026-12-05",
@@ -50637,26 +50890,6 @@
      "e2e/smoke.spec.ts",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "b0bd195",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): nome acessível deixa de depender de papel de cabeçalho (E-091) (#440)",
-    "files": [
-     ".github/workflows/quality.yml",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
-   },
-   {
-    "sha": "3375fe9",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
-    ]
    }
   ],
   "hot_files": [
@@ -50666,11 +50899,15 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    11
+    12
    ],
    [
     "e2e/smoke.spec.ts",
     11
+   ],
+   [
+    "tests/api/contracts/validation-matrix.contract.test.ts",
+    3
    ],
    [
     "tests/api/notification-events-whatsapp.test.ts",
@@ -50689,6 +50926,10 @@
     3
    ],
    [
+    ".env.example",
+    2
+   ],
+   [
     "api/site-page.ts",
     2
    ],
@@ -50702,10 +50943,6 @@
    ],
    [
     "api/notification-events-resend.ts",
-    2
-   ],
-   [
-    "tests/api/contracts/validation-matrix.contract.test.ts",
     2
    ],
    [
@@ -50729,15 +50966,11 @@
     2
    ],
    [
-    "api/_lib/schemas/briefingAsset.ts",
+    "api/_lib/contracts.ts",
     1
    ],
    [
-    "api/briefing-assets.ts",
-    1
-   ],
-   [
-    "api/_lib/schemas/pages.ts",
+    "api/_lib/schemas/lead.ts",
     1
    ]
   ]

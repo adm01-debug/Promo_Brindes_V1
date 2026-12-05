@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 113,
+ "total": 114,
  "por_camada": {
-  "api": 43,
+  "api": 44,
   "context": 3,
   "lib": 64,
   "python": 3
@@ -152,11 +152,13 @@
     "normalizeLeadPayload"
    ],
    "export_default": null,
-   "linhas": 537,
+   "linhas": 554,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "env": [],
+   "env": [
+    "LEAD_SCHEMA_STRICT"
+   ],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
@@ -165,7 +167,7 @@
    "usado_por_modulos": [
     "api/_lib"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -533,6 +535,35 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/schemas/lead.ts",
+   "camada": "api",
+   "exports": [
+    "LeadShapeResult",
+    "checkLeadShape",
+    "contactPayloadSchema",
+    "leadConsentSchema",
+    "quotePayloadSchema"
+   ],
+   "export_default": null,
+   "linhas": 157,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 4,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api/_lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "api/_lib/schemas/pages.ts",
    "camada": "api",
    "exports": [
@@ -723,7 +754,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "api",
     "api/_lib"

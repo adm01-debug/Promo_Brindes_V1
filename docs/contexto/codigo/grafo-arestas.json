@@ -21,6 +21,7 @@
   ],
   "api/_lib/contracts.ts": [
    "api/_lib/apiError.ts",
+   "api/_lib/schemas/lead.ts",
    "api/_lib/siteOrigin.ts",
    "shared/privacyNotice.ts"
   ],
@@ -52,6 +53,10 @@
    "api/_lib/pageShell.ts",
    "shared/siteOrigin.ts",
    "shared/structuredData.ts"
+  ],
+  "api/_lib/schemas/lead.ts": [
+   "api/_lib/siteOrigin.ts",
+   "shared/privacyNotice.ts"
   ],
   "api/_lib/sharedSelections.ts": [
    "api/_lib/identifiers.ts",

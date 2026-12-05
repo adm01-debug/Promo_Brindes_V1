@@ -207,7 +207,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -242,7 +242,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -276,7 +276,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -310,7 +310,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -345,7 +345,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -379,7 +379,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -437,7 +437,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -472,7 +472,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -506,7 +506,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -563,7 +563,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -605,7 +605,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -642,7 +642,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,
@@ -1338,6 +1338,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1404,6 +1405,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1467,6 +1469,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1526,6 +1529,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1586,6 +1590,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1648,6 +1653,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1732,6 +1738,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1795,6 +1802,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1860,6 +1868,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -1966,6 +1975,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -2025,6 +2035,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -2102,6 +2113,7 @@
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
     "RESEND_API_KEY",
