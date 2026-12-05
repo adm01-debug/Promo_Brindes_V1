@@ -125,6 +125,7 @@ Verificação: teste com `q: true`, `q: '5'`, `q: 0`, `q: 1e6` e `id: 'abc'` esp
 Diff: ~80 linhas · 3 arquivos. Depende de: E-002.
 
 ### E-009 · [P2] · contratos — Schema Zod do pedido de ativo de briefing
+Feita em: 261205-0045 (PR schema do corpo do ativo de briefing)
 Onde: novo `api/_lib/schemas/briefingAsset.ts`; consumido por `api/briefing-assets.ts:31-42`.
 Ação: schema do corpo `{ assetId: uuid }`, que é tudo o que a tela envia (`src/lib/briefingAssets.ts:71`) e tudo o que o handler lê hoje (`api/briefing-assets.ts:31-42`), com mapeamento para 415, 413 e 422 conforme a falha, no formato de `api/customer-proposals.ts:21-34`. **Corrigido em revisão:** o texto anterior inventava `contentType` e `size` no corpo. Tipo e tamanho do arquivo são outra camada, validada na emissão da URL de envio e em `api/_lib/fileSignatures.ts`; o limite de corpo HTTP (415 e 413) é separado dos limites do próprio arquivo e não deve ser misturado neste schema.
 Verificação: `tests/api/briefing-assets.test.ts` ganha casos para `assetId: '../objeto'` (422), `content-type` errado (415) e corpo grande (413) com `toBe` no status.

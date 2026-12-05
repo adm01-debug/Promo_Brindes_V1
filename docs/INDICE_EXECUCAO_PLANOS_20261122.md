@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 02:43 UTC · HEAD em `dcc5b701` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 03:07 UTC · HEAD em `42aa3dae` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -48,7 +48,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:41` |
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:389` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
-| `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
+| `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:4`<br>`api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:127` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40`<br>`tests/api/notification-events-resend.test.ts:91` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
@@ -85,7 +85,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:106` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
 | `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:84`<br>`tests/api/notification-events-resend.test.ts:220` |
-| `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/briefing-assets.ts:100`<br>`api/notification-events-resend.ts:58` |
+| `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/briefing-assets.ts:97`<br>`api/notification-events-resend.ts:58` |
 | `E-050` | Rejeitar corpo grande antes de lê-lo | `tests/api/notification-events-resend.test.ts:206`<br>`tests/api/notification-events-whatsapp.test.ts:335` |
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:19`<br>`api/notifications.ts:28`<br>`api/notifications.ts:32` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:105` |
@@ -96,7 +96,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:19`<br>`api/notification-events-whatsapp.ts:141`<br>`tests/api/notification-events-whatsapp.test.ts:349` |
 | `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:138`<br>`tests/api/serverless-hardening.test.ts:24` |
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
-| `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:60`<br>`api/briefing-assets.ts:181` |
+| `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:57`<br>`api/briefing-assets.ts:178` |
 | `E-061` | Preview por URL de branch recebe 403 nos formulários | `api/_lib/siteOrigin.ts:4`<br>`tests/api/site-origin.test.ts:88` |
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:81` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:155`<br>`tests/api/sitemap.test.ts:86` |

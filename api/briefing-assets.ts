@@ -5,7 +5,7 @@ import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
-import { UUID_PATTERN } from './_lib/identifiers.js';
+import { parseBriefingAssetRequest } from './_lib/schemas/briefingAsset.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 const MAX_BODY_BYTES = 4 * 1024;
@@ -35,18 +35,15 @@ function assetIdFrom(request: ApiRequest): { assetId: string } | { status: 413 |
   if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') {
     return { status: 415, error: 'unsupported_media_type', message: 'Envie o conteúdo como application/json.' };
   }
+  let serialized: string | undefined;
+  let parsed: unknown = null;
   try {
-    const serialized = JSON.stringify(request.body ?? null);
-    if (serialized && Buffer.byteLength(serialized) > MAX_BODY_BYTES) {
-      return { status: 413, error: 'payload_too_large', message: 'A solicitação ultrapassa o limite permitido.' };
-    }
-    const parsed = serialized ? JSON.parse(serialized) as { assetId?: unknown } | null : null;
-    const assetId = typeof parsed?.assetId === 'string' ? parsed.assetId : '';
-    if (UUID_PATTERN.test(assetId)) return { assetId };
+    serialized = JSON.stringify(request.body ?? null) ?? undefined;
+    parsed = serialized ? JSON.parse(serialized) : null;
   } catch {
-    // corpo que não serializa cai no 422 abaixo
+    serialized = undefined;
   }
-  return { status: 422, error: 'invalid_briefing_asset', message: 'Arquivo inválido.' };
+  return parseBriefingAssetRequest(parsed, serialized, MAX_BODY_BYTES);
 }
 
 function serviceHeaders(credential: string): Record<string, string> {
