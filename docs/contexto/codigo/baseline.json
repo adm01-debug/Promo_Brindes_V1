@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dcc5b701b6060b430e7cbfa8c8655230f8253dee",
+  "commit": "42aa3daedfda1b32e25bc78621cb3e37d47b0c8f",
   "branch": "main",
-  "data_commit": "2026-12-05T02:41:43Z",
+  "data_commit": "2026-12-05T03:02:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "42aa3da",
+    "data": "2026-12-05",
+    "assunto": "feat(contratos): schema dos parametros das rotas de HTML (E-013) (#467)"
+   },
    {
     "sha": "dcc5b70",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "3fc4a16",
     "data": "2026-12-04",
     "assunto": "chore(docs): indice regerado apos o squash da PF-40 (#455)"
-   },
-   {
-    "sha": "ad42398",
-    "data": "2026-12-04",
-    "assunto": "test(e2e): escolha manual de cor funciona no painel movel (PF-40) (#442)"
    }
   ],
-  "arquivos_mudados_7d": 509,
+  "arquivos_mudados_7d": 510,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "public/images/og",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -230,12 +230,12 @@
     "mudancas": 29
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 29
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 29
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -254,11 +254,15 @@
     "mudancas": 23
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 23
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 22
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 22
+   },
+   {
+    "arquivo": "vercel.json",
     "mudancas": 22
    },
    {
@@ -270,15 +274,11 @@
     "mudancas": 21
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 21
+    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
    },
    {
     "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 19
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "api/_lib/leadHandler.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "api/_lib/leadHandler.ts",
+    "arquivo": "api/site-page.ts",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 227
+    "commits": 228
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1064,
-  "arquivos_codigo": 442,
-  "linhas_codigo": 79297,
+  "arquivos_total": 1065,
+  "arquivos_codigo": 443,
+  "linhas_codigo": 79394,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -339,8 +339,8 @@
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 25,
-   "linhas": 3049
+   "arquivos": 26,
+   "linhas": 3109
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -384,7 +384,7 @@
   },
   "api/product-page.ts": {
    "arquivos": 1,
-   "linhas": 136
+   "linhas": 143
   },
   "api/quote-requests.ts": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "api/site-page.ts": {
    "arquivos": 1,
-   "linhas": 167
+   "linhas": 170
   },
   "api/sitemap.ts": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7708
+   "linhas": 7735
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

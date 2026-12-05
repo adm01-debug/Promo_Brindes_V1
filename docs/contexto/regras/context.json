@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "dcc5b701b6060b430e7cbfa8c8655230f8253dee",
+  "sha": "42aa3daedfda1b32e25bc78621cb3e37d47b0c8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 02:44 UTC",
-  "files_total": 890,
-  "code_files": 586,
-  "code_lines": 104569,
+  "generated_at": "2026-12-05 03:02 UTC",
+  "files_total": 891,
+  "code_files": 587,
+  "code_lines": 104666,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "fe7208993a62d4ec",
+ "facts_hash": "13eeeef472044818",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 253,
+   ".ts": 254,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 41,
-   "lines": 5862,
+   "files": 42,
+   "lines": 5932,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9899,7 +9899,7 @@
     "siteRpcContract.ts: SiteRpcName, SiteRpcArgs",
     "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature",
     "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion",
-    "resendEvent.ts: resendEventSchema, ResendEvent"
+    "pages.ts: pageIdentifierSchema, staticPageSchema, sitePageQuerySchema, SitePageQuery, pageParam, yearParam"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -9959,6 +9959,7 @@
     "api/_lib/siteRpcContract.ts",
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
+    "api/_lib/schemas/pages.ts",
     "api/_lib/schemas/resendEvent.ts",
     "api/_lib/schemas/whatsappEvent.ts"
    ]
@@ -10800,7 +10801,7 @@
   {
    "module": "tests",
    "files": 84,
-   "lines": 16782,
+   "lines": 16809,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11779,6 +11780,22 @@
  },
  "rules": {
   "validation_schemas": [
+   {
+    "file": "api/_lib/schemas/pages.ts",
+    "name": "pageIdentifierSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/_lib/schemas/pages.ts",
+    "name": "staticPageSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
    {
     "file": "api/_lib/schemas/whatsappEvent.ts",
     "name": "parsed",
@@ -28601,6 +28618,10 @@
    },
    {
     "file": "tests/api/product-page.test.ts",
+    "name": "E-013: identificador de 5.000 caracteres responde 404 e noindex sem refletir o valor"
+   },
+   {
+    "file": "tests/api/product-page.test.ts",
     "name": "preserva 404 real quando o item ativo não existe"
    },
    {
@@ -28818,6 +28839,10 @@
    {
     "file": "tests/api/site-page.test.ts",
     "name": "data herdada de Object cai na agenda geral, igual a qualquer data desconhecida (E-013)"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
+    "name": "ano fora do formato publicado cai no ano corrente, como qualquer ano não suportado (E-013)"
    },
    {
     "file": "tests/api/site-page.test.ts",
@@ -37418,7 +37443,7 @@
   },
   "api/product-page.ts": {
    "path": "api/product-page.ts",
-   "lines": 136,
+   "lines": 143,
    "exports": [
     "const CATALOG_ALERT_SILENCE_MS",
     "const CATALOG_ALERT_RETRY_MS",
@@ -37542,7 +37567,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 167,
+   "lines": 170,
    "exports": [
     "function handler",
     "default async"
@@ -38198,6 +38223,34 @@
     {
      "name": "WEBHOOK_VERSION_HEADER",
      "value": "'x-webhook-version'"
+    }
+   ]
+  },
+  "api/_lib/schemas/pages.ts": {
+   "path": "api/_lib/schemas/pages.ts",
+   "lines": 60,
+   "exports": [
+    "const pageIdentifierSchema",
+    "const staticPageSchema",
+    "const sitePageQuerySchema",
+    "type SitePageQuery",
+    "function pageParam",
+    "function yearParam"
+   ],
+   "zod": [
+    {
+     "name": "pageIdentifierSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "staticPageSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
     }
    ]
   },
@@ -49554,13 +49607,14 @@
   },
   "tests/api/product-page.test.ts": {
    "path": "tests/api/product-page.test.ts",
-   "lines": 127,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "HTML inicial de fichas de produto",
     "escapa conteúdo de catálogo no head e no JSON-LD",
     "entrega produto com metadados específicos e schema sem virar checkout",
     "responde 404 e noindex para um identificador inválido sem consultar o catálogo",
+    "E-013: identificador de 5.000 caracteres responde 404 e noindex sem refletir o valor",
     "preserva 404 real quando o item ativo não existe",
     "entrega 404 real também para uma rota de interface inexistente",
     "usa o shell incluso no mesmo deployment e nunca consulta a origem pública"
@@ -49661,7 +49715,7 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 252,
+   "lines": 264,
    "is_test": true,
    "tests": [
     "HTML inicial das páginas estáticas",
@@ -49670,6 +49724,7 @@
     "preserva 404 real para uma landing editorial desconhecida",
     "página inexistente responde 404 com noindex e sem cache (E-046)",
     "data herdada de Object cai na agenda geral, igual a qualquer data desconhecida (E-013)",
+    "ano fora do formato publicado cai no ano corrente, como qualquer ano não suportado (E-013)",
     "serve para cada landing o mesmo título que o React grava depois da hidratação",
     "publica o montador de kits com rewrite e metadados indexáveis próprios",
     "gera previews específicos para coleção e data compartilhadas",
@@ -50216,10 +50271,25 @@
   }
  },
  "git": {
-  "sha": "dcc5b701b6060b430e7cbfa8c8655230f8253dee",
+  "sha": "42aa3daedfda1b32e25bc78621cb3e37d47b0c8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "42aa3da",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): schema dos parametros das rotas de HTML (E-013) (#467)",
+    "files": [
+     "api/_lib/schemas/pages.ts",
+     "api/product-page.ts",
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/product-page.test.ts",
+     "tests/api/site-page.test.ts"
+    ]
+   },
    {
     "sha": "dcc5b70",
     "date": "2026-12-04",
@@ -50571,19 +50641,6 @@
      "src/pages/PrivacyPage.test.tsx",
      "src/pages/PrivacyPage.tsx"
     ]
-   },
-   {
-    "sha": "607e3ca",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "src/lib/customerAccount.delete.test.ts",
-     "src/lib/customerAccount.ts",
-     "src/pages/CustomerAccountPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -50620,6 +50677,14 @@
     3
    ],
    [
+    "api/site-page.ts",
+    2
+   ],
+   [
+    "tests/api/site-page.test.ts",
+    2
+   ],
+   [
     "api/notification-events-whatsapp.ts",
     2
    ],
@@ -50648,10 +50713,6 @@
     2
    ],
    [
-    "src/lib/customerAccount.ts",
-    2
-   ],
-   [
     "src/pages/QuotePage.tsx",
     2
    ],
@@ -50660,11 +50721,7 @@
     2
    ],
    [
-    "src/pages/CustomerAccountPage.tsx",
-    2
-   ],
-   [
-    "api/_lib/schemas/whatsappEvent.ts",
+    "api/_lib/schemas/pages.ts",
     1
    ]
   ]

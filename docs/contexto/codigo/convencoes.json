@@ -16,7 +16,7 @@
   ],
   "servicos_logica": [
    "src/lib (64)",
-   "api/_lib (25)",
+   "api/_lib (26)",
    "src/context (3)"
   ],
   "testes": [
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contratos): schema dos parametros das rotas de HTML (E-013) (#467)",
    "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)",
    "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)",
    "test(contrato): cobre consentimento recusado e acceptedAt fora da janela (E-018) (#464)",
-   "feat(api): despacho dos webhooks por versao do formato do evento (E-042) (#463)",
-   "test(api): recusa por content-length declarado nos webhooks (E-050) (#461)"
+   "feat(api): despacho dos webhooks por versao do formato do evento (E-042) (#463)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

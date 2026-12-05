@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 111,
+ "total": 112,
  "por_camada": {
-  "api": 41,
+  "api": 42,
   "context": 3,
   "lib": 64,
   "python": 3
@@ -502,6 +502,36 @@
     "api"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/schemas/pages.ts",
+   "camada": "api",
+   "exports": [
+    "SitePageQuery",
+    "pageIdentifierSchema",
+    "pageParam",
+    "sitePageQuerySchema",
+    "staticPageSchema",
+    "yearParam"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -1041,7 +1071,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 136,
+   "linhas": 143,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1145,7 +1175,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 167,
+   "linhas": 170,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

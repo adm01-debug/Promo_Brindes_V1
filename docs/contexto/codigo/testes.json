@@ -1519,13 +1519,13 @@
   {
    "arquivo": "tests/api/product-page.test.ts",
    "tipo": "unit",
-   "linhas": 127,
+   "linhas": 142,
    "testa": [
     "api/_lib/pageShell.ts",
     "api/not-found.ts",
     "api/product-page.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "tests/api/retention.test.ts",
@@ -1571,7 +1571,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 252,
+   "linhas": 264,
    "testa": [
     "api/_lib/curatedPagePreviews.ts",
     "api/site-page.ts",
@@ -1581,7 +1581,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",

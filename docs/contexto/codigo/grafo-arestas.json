@@ -139,7 +139,8 @@
    "api/_lib/observability.ts",
    "api/_lib/operationalAlerts.ts",
    "api/_lib/pageShell.ts",
-   "api/_lib/publicProductPage.ts"
+   "api/_lib/publicProductPage.ts",
+   "api/_lib/schemas/pages.ts"
   ],
   "api/quote-requests.ts": [
    "api/_lib/apiTypes.ts",
@@ -165,6 +166,7 @@
    "api/_lib/curatedPagePreviews.ts",
    "api/_lib/pageShell.ts",
    "api/_lib/publicProductPage.ts",
+   "api/_lib/schemas/pages.ts",
    "shared/campaignYears.ts",
    "shared/catalogEditorial.ts",
    "shared/catalogMeta.ts",
