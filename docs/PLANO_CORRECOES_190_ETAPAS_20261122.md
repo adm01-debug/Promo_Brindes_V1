@@ -122,6 +122,7 @@ Diff: ~90 linhas · 2 arquivos. Depende de: E-006.
 Feita em: `api/_lib/schemas/lead.ts` (`contactPayloadSchema`; mensagem ausente nomeia `contact.message` com `LEAD_SCHEMA_STRICT=1`) + caso em `tests/api/contracts/validation-matrix.contract.test.ts`
 
 ### E-008 · [P2] · contratos — Schema Zod das referências de seleção compartilhada
+Feita em: 261205-0030 (casos de coerção em tests/api/shared-selections.test.ts)
 Onde: novo `api/_lib/schemas/sharedSelection.ts`; consumido por `api/_lib/sharedSelections.ts:49-58`.
 Ação: `z.object({ id: uuid, q: int().min(1).max(999_999), v: regex do padrão de variante opcional, c: string max 100 opcional, d: literal('alternative') opcional, k: uuid opcional, kn: string max 100 opcional })` sem coerção. Hoje `q: true` vira 1 e `q: '5'` vira 5 (`sharedSelections.ts:49-58`).
 Verificação: teste com `q: true`, `q: '5'`, `q: 0`, `q: 1e6` e `id: 'abc'` espera 422 em todos.
