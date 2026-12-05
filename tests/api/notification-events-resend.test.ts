@@ -88,6 +88,25 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  // E-011: o formato do evento é declarado em Zod; tipo errado em qualquer
+  // campo aninhado continua respondendo 400 invalid_payload sem tocar o banco.
+  it.each([
+    ['type numérico', { type: 42, data: { email_id: 'em_1' } }],
+    ['created_at numérico', { type: 'email.sent', created_at: 1, data: { email_id: 'em_1' } }],
+    ['data que não é objeto', { type: 'email.sent', data: 'x' }],
+    ['email_id numérico', { type: 'email.delivered', data: { email_id: 7 } }],
+    ['bounce que não é objeto', { type: 'email.bounced', data: { email_id: 'em_1', bounce: 'x' } }],
+    ['bounce.type numérico', { type: 'email.bounced', data: { email_id: 'em_1', bounce: { type: 1 } } }],
+  ])('E-011: %s responde 400 invalid_payload sem chamar o banco', async (_label, payload) => {
+    configureEnv();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await handler.fetch(signedRequest(payload));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'invalid_payload' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['email.delivered', 'delivered'],
     ['email.complained', 'complained'],
