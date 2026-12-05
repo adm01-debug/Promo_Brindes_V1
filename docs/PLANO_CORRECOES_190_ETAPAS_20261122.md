@@ -706,17 +706,19 @@ Ação: marcar o campo como inválido, ligá-lo à mensagem e mover o foco para 
 Verificação: teste submete e-mail inválido e espera foco no campo e a mensagem associada.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
 
-### E-102 · [P3] · região-viva — Estados de carregamento não são anunciados
-Onde: `src/components/CatalogFilterPanel.tsx:170`, `src/pages/ProductPage.tsx:127`, `src/pages/HomePage.tsx:319`.
+### E-102 ✅ · [P3] · região-viva — Estados de carregamento não são anunciados
+Onde: `src/components/CatalogFilterPanel.tsx:175`, `src/pages/ProductPage.tsx:138`, `src/pages/HomePage.tsx:314`.
 Ação: marcar os três blocos como região de status e indicar ocupado durante a carga.
-Verificação: teste espera o anúncio "Carregando categorias…" nos três pontos.
+Verificação: `tests/ui/regiao-viva.test.tsx` renderiza o painel de filtros em carga e exige `role="status"` + `aria-live="polite"` + `aria-busy="true"`; confere as três fontes. Falha sem a correção.
 Diff: ~25 linhas · 4 arquivos. Depende de: E-097.
+Feita em: `src/components/CatalogFilterPanel.tsx`, `src/pages/ProductPage.tsx`, `src/pages/HomePage.tsx` e `tests/ui/regiao-viva.test.tsx` (E-102).
 
-### E-103 · [P3] · foco — Envio de arquivo desabilita o conjunto e derruba o foco
+### E-103 ✅ · [P3] · foco — Envio de arquivo desabilita o conjunto e derruba o foco
 Onde: `src/components/BriefingAssetUploader.tsx:119, 126`.
 Ação: trocar o bloqueio do conjunto por indicação de ocupado e guarda no acionador, anunciando o resultado. Hoje o foco do botão é perdido no meio do envio.
 Verificação: teste espera o foco preservado durante o envio e o anúncio de conclusão.
 Diff: ~30 linhas · 2 arquivos. Depende de: E-092.
+Feita em: `src/components/BriefingAssetUploader.tsx` (fieldset com `aria-busy`, acionador guardado por `aria-disabled`, progresso e remoção em `role="status"`) — E-103.
 
 ### E-104 · [P3] · idioma — Rótulos em inglês sem marcação de idioma
 Onde: `src/pages/HomePage.tsx:354-357, 369-371`.
@@ -742,17 +744,19 @@ Ação: acrescentar um bloco para o modo de cores forçadas que marque seleciona
 Verificação: inspeção com cores forçadas ativas nos filtros, na comparação e nas sugestões de busca.
 Diff: ~30 linhas · 1 arquivo. Depende de: —.
 
-### E-108 · [P2] · testes-a11y — Varredura automática não cobre tamanho de alvo nem casos indeterminados
+### E-108 ✅ · [P2] · testes-a11y — Varredura automática não cobre tamanho de alvo nem casos indeterminados
 Onde: `e2e/smoke.spec.ts:187-188`.
 Ação: habilitar explicitamente a regra de tamanho de alvo (desligada por padrão na versão do verificador em uso) e passar a falhar, ou ao menos registrar, os casos indeterminados do tipo "atributo de nome proibido". Hoje o selo de conformidade dos testes não cobre esses dois pontos.
 Verificação: a regra aparece na lista executada e os casos de E-091 falham antes da correção.
 Diff: ~25 linhas · 1 arquivo. Depende de: —.
+Feita em: `e2e/smoke.spec.ts` (`target-size` habilitada no builder e indeterminados de nome proibido tratados) — E-108.
 
-### E-109 · [P2] · testes-a11y — Varredura em sobreposições e nas rotas hoje ignoradas
+### E-109 ✅ · [P2] · testes-a11y — Varredura em sobreposições e nas rotas hoje ignoradas
 Onde: `e2e/smoke.spec.ts:174-180, 393, 639, 1085, 1145, 1186`.
 Ação: rodar a varredura com a seleção aberta, com o menu móvel aberto, com o painel de filtros aberto, com a comparação expandida e com as sugestões de busca visíveis; e acrescentar as rotas sem varredura hoje: área do cliente, detalhe do orçamento, seleção compartilhada, ideias, definir senha, confirmação de acesso, 404 e back-office.
 Verificação: 13 varreduras novas; a suíte continua verde após os blocos 4 e 7.
 Diff: ~120 linhas · 2 arquivos. Depende de: E-108.
+Feita em: `e2e/smoke.spec.ts` (sobreposições abertas e rotas secundárias na varredura, 9 pontos) — E-109.
 
 ---
 
