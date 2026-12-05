@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d62c05e296bc6493e89dcbed3e83f952568b33b9",
+  "sha": "5688e5ae1d61772bab88cc7528bf94b2dabaf2dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 19:28 UTC",
-  "files_total": 915,
-  "code_files": 608,
-  "code_lines": 106210,
+  "generated_at": "2026-12-05 21:20 UTC",
+  "files_total": 917,
+  "code_files": 610,
+  "code_lines": 106243,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "49d915441797ec67",
+ "facts_hash": "903541a177940c31",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 266,
+   ".ts": 268,
    ".sql": 143,
    ".tsx": 113,
    ".mjs": 77,
@@ -9025,7 +9025,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -9034,7 +9034,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -9043,7 +9043,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -9052,7 +9052,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -9061,7 +9061,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -9088,7 +9088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -9120,7 +9120,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "*",
@@ -9138,7 +9138,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "/admin/contatos",
@@ -9205,7 +9205,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "/catalogos",
@@ -9214,7 +9214,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/contato",
@@ -9271,7 +9271,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/minha-conta",
@@ -9311,7 +9311,7 @@
      "get_my_quote_requests",
      "request_my_quote_adjustment"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "/montar-kit",
@@ -9320,7 +9320,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/orcamento",
@@ -9352,7 +9352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "/selecoes/compartilhada",
@@ -9361,7 +9361,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/sobre",
@@ -10546,8 +10546,8 @@
   },
   {
    "module": "src/lib",
-   "files": 124,
-   "lines": 12709,
+   "files": 126,
+   "lines": 12742,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10561,6 +10561,7 @@
     "catalogLibrary.ts: CatalogCollectionFormat, CatalogCollectionTheme, CatalogCollection, catalogThemeOptions, catalogCollections, publicCatalogCollections",
     "catalogRanking.ts: CatalogRankingContext, rankCatalogProducts, rankRelatedProducts",
     "catalogReturn.ts: ProductLinkState, isReturnableListPath, rememberListLocation, lastListLocation, productLinkState, resolveListReturn",
+    "catalogTransport.ts: activeProductResource, setActiveProductResource, isPublicProductResource, parseContentRange, CATALOG_REQUEST_TIMEOUT_MS, fetchRestResponse",
     "clientObservability.ts: describeErrorReason, reportClientError",
     "commemorativeDates.ts: OccasionAudience, OccasionKind, OccasionRule, OccasionIdea, CommemorativeOccasion, DatedOccasion",
     "commercialBackoffice.ts: SiteQuoteListQuery, listSiteQuoteRequests, fetchSiteQuoteDetail, updateSiteQuoteStatus, SiteContactListQuery, listContactRequests",
@@ -10588,8 +10589,7 @@
     "productLimits.ts: ProductLimit, productLimits",
     "productSeo.ts: productSeo",
     "quantityAdjustment.ts: minimumQuantityNotice",
-    "quoteBriefing.ts: EMPTY_QUOTE_BRIEFING, quoteBriefingLabels, QuoteBriefingValidationError, MINIMUM_PRODUCTION_BUSINESS_DAYS, businessDay, addBusinessDays",
-    "quoteCalendar.ts: localDateInputValue"
+    "quoteBriefing.ts: EMPTY_QUOTE_BRIEFING, quoteBriefingLabels, QuoteBriefingValidationError, MINIMUM_PRODUCTION_BUSINESS_DAYS, businessDay, addBusinessDays"
    ],
    "docs": [
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
@@ -10637,6 +10637,8 @@
     "src/lib/catalogRanking.ts",
     "src/lib/catalogReturn.test.ts",
     "src/lib/catalogReturn.ts",
+    "src/lib/catalogTransport.test.ts",
+    "src/lib/catalogTransport.ts",
     "src/lib/clientObservability.test.ts",
     "src/lib/clientObservability.ts",
     "src/lib/commemorativeDates.test.ts",
@@ -10691,9 +10693,7 @@
     "src/lib/quantityAdjustment.test.ts",
     "src/lib/quantityAdjustment.ts",
     "src/lib/quoteBriefing.test.ts",
-    "src/lib/quoteBriefing.ts",
-    "src/lib/quoteCalendar.ts",
-    "src/lib/quoteConfirmation.test.ts"
+    "src/lib/quoteBriefing.ts"
    ]
   },
   {
@@ -11453,7 +11453,7 @@
    "VITE_PRODUCT_CATALOG_RESOURCE": [
     "api/_lib/publicProductPage.ts",
     "api/sitemap.ts",
-    "src/lib/catalog.ts"
+    "src/lib/catalogTransport.ts"
    ],
    "VITE_PUBLIC_URL": [
     "src/lib/siteOrigin.ts"
@@ -11477,6 +11477,7 @@
     "src/lib/siteSupabaseConfig.ts"
    ],
    "VITE_SITE_SUPABASE_URL": [
+    "src/lib/catalogTransport.ts",
     "src/lib/siteSupabaseConfig.ts"
    ],
    "VITE_SUPABASE_PROJECT_ID": [
@@ -11491,7 +11492,6 @@
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
-    "src/lib/catalog.ts",
     "tests/catalog-public-contract.node.mjs"
    ],
    "WHATSAPP_ACCESS_TOKEN": [
@@ -13227,11 +13227,11 @@
     "msg": "Sua sessão expirou. Entre novamente."
    },
    {
-    "file": "src/lib/catalog.ts",
+    "file": "src/lib/catalogTransport.ts",
     "msg": "Não foi possível consultar o catálogo."
    },
    {
-    "file": "src/lib/catalog.ts",
+    "file": "src/lib/catalogTransport.ts",
     "msg": "O catálogo demorou além do esperado. Tente novamente."
    },
    {
@@ -15630,21 +15630,6 @@
     "value": "10"
    },
    {
-    "file": "src/lib/catalog.ts",
-    "name": "LEGACY_PRODUCT_RESOURCE",
-    "value": "'v_products_public'"
-   },
-   {
-    "file": "src/lib/catalog.ts",
-    "name": "PUBLIC_PRODUCT_RESOURCE",
-    "value": "'v_site_products_public'"
-   },
-   {
-    "file": "src/lib/catalog.ts",
-    "name": "CATALOG_REQUEST_TIMEOUT_MS",
-    "value": "12_000"
-   },
-   {
     "file": "src/lib/catalogComparison.ts",
     "name": "MAX_COMPARISON_ITEMS",
     "value": "3"
@@ -15653,6 +15638,11 @@
     "file": "src/lib/catalogFilters.ts",
     "name": "MAX_CATALOG_PAGE",
     "value": "10_000"
+   },
+   {
+    "file": "src/lib/catalogTransport.ts",
+    "name": "CATALOG_REQUEST_TIMEOUT_MS",
+    "value": "12_000"
    },
    {
     "file": "src/lib/clientObservability.ts",
@@ -23679,6 +23669,26 @@
    {
     "file": "src/lib/catalogReturn.test.ts",
     "name": "nomeia o destino do retorno (N-024)"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "catalogTransport (E-176)"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "expoe o timeout do catalogo em 12s"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "parseContentRange extrai o total e cai no fallback"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "repete uma vez quando o status e retentavel"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "nao repete erro de cliente"
    },
    {
     "file": "src/lib/clientObservability.test.ts",
@@ -45533,7 +45543,7 @@
   },
   "src/lib/catalog.ts": {
    "path": "src/lib/catalog.ts",
-   "lines": 563,
+   "lines": 460,
    "exports": [
     "function resolveSupabaseUrl",
     "function resolvePublicApiKey",
@@ -45546,8 +45556,6 @@
     "interface CatalogResult",
     "function mapProductRow",
     "function sanitizeSearch",
-    "function parseContentRange",
-    "const CATALOG_REQUEST_TIMEOUT_MS",
     "function buildCatalogParams",
     "function fetchCatalog",
     "function fetchProduct",
@@ -45556,28 +45564,6 @@
     "function fetchAllCategories",
     "function resetCategoryCache",
     "function defaultQuoteQuantity"
-   ],
-   "env": [
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_SUPABASE_URL"
-   ],
-   "errors": [
-    "Não foi possível consultar o catálogo.",
-    "O catálogo demorou além do esperado. Tente novamente."
-   ],
-   "params": [
-    {
-     "name": "LEGACY_PRODUCT_RESOURCE",
-     "value": "'v_products_public'"
-    },
-    {
-     "name": "PUBLIC_PRODUCT_RESOURCE",
-     "value": "'v_site_products_public'"
-    },
-    {
-     "name": "CATALOG_REQUEST_TIMEOUT_MS",
-     "value": "12_000"
-    }
    ],
    "rule_comments": [
     "E-169: reexporta a regra única (shared/catalogAccess.ts) em vez de manter um clone.",
@@ -45785,6 +45771,46 @@
     "function productLinkState",
     "function resolveListReturn",
     "function listReturnLabel"
+   ]
+  },
+  "src/lib/catalogTransport.test.ts": {
+   "path": "src/lib/catalogTransport.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "catalogTransport (E-176)",
+    "expoe o timeout do catalogo em 12s",
+    "parseContentRange extrai o total e cai no fallback",
+    "repete uma vez quando o status e retentavel",
+    "nao repete erro de cliente"
+   ]
+  },
+  "src/lib/catalogTransport.ts": {
+   "path": "src/lib/catalogTransport.ts",
+   "lines": 102,
+   "exports": [
+    "let activeProductResource",
+    "const setActiveProductResource",
+    "const isPublicProductResource",
+    "function parseContentRange",
+    "const CATALOG_REQUEST_TIMEOUT_MS",
+    "function fetchRestResponse",
+    "function rest",
+    "function productRest"
+   ],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "Não foi possível consultar o catálogo.",
+    "O catálogo demorou além do esperado. Tente novamente."
+   ],
+   "params": [
+    {
+     "name": "CATALOG_REQUEST_TIMEOUT_MS",
+     "value": "12_000"
+    }
    ]
   },
   "src/lib/clientObservability.test.ts": {
@@ -51053,10 +51079,22 @@
   }
  },
  "git": {
-  "sha": "d62c05e296bc6493e89dcbed3e83f952568b33b9",
+  "sha": "5688e5ae1d61772bab88cc7528bf94b2dabaf2dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5688e5a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/catalog.ts",
+     "src/lib/catalogTransport.test.ts",
+     "src/lib/catalogTransport.ts"
+    ]
+   },
    {
     "sha": "d62c05e",
     "date": "2026-12-05",
@@ -51485,16 +51523,6 @@
      "vite.config.ts",
      "vitest.node.config.ts"
     ]
-   },
-   {
-    "sha": "2908bc8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(comparacao): quarto produto explica o limite em vez de desabilitar (E-099) (#436)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -51515,15 +51543,15 @@
     4
    ],
    [
+    "src/lib/catalog.ts",
+    3
+   ],
+   [
     "src/styles.css",
     3
    ],
    [
     "api/_lib/schemas/lead.ts",
-    3
-   ],
-   [
-    "e2e/smoke.spec.ts",
     3
    ],
    [
@@ -51551,10 +51579,6 @@
     2
    ],
    [
-    "src/lib/catalog.ts",
-    2
-   ],
-   [
     "src/pages/CustomerQuotePage.tsx",
     2
    ],
@@ -51564,6 +51588,10 @@
    ],
    [
     "tests/check-performance-budget.node.mjs",
+    2
+   ],
+   [
+    "e2e/smoke.spec.ts",
     2
    ],
    [

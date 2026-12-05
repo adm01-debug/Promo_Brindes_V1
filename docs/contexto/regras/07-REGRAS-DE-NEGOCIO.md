@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d62c05e296` · branch `main` · 2026-12-05 19:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5688e5ae1d` · branch `main` · 2026-12-05 21:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1176,11 +1176,9 @@ _nenhum item encontrado_
 | `BRIEFING_ASSET_BUCKET` | `'customer-briefing-assets'` | `src/lib/briefingAssets.ts` |
 | `MAX_BRIEFING_ASSET_BYTES` | `10 * 1024 * 1024` | `src/lib/briefingAssets.ts` |
 | `MAX_BRIEFING_ASSETS` | `10` | `src/lib/briefingAssets.ts` |
-| `LEGACY_PRODUCT_RESOURCE` | `'v_products_public'` | `src/lib/catalog.ts` |
-| `PUBLIC_PRODUCT_RESOURCE` | `'v_site_products_public'` | `src/lib/catalog.ts` |
-| `CATALOG_REQUEST_TIMEOUT_MS` | `12_000` | `src/lib/catalog.ts` |
 | `MAX_COMPARISON_ITEMS` | `3` | `src/lib/catalogComparison.ts` |
 | `MAX_CATALOG_PAGE` | `10_000` | `src/lib/catalogFilters.ts` |
+| `CATALOG_REQUEST_TIMEOUT_MS` | `12_000` | `src/lib/catalogTransport.ts` |
 | `MAX_REASON_LENGTH` | `120` | `src/lib/clientObservability.ts` |
 | `COMMERCIAL_PHONE_E164` | `'+551146375517'` | `src/lib/contactChannels.ts` |
 | `COMMERCIAL_PHONE_DISPLAY` | `'(11) 4637-5517'` | `src/lib/contactChannels.ts` |
@@ -1547,8 +1545,8 @@ _nenhum item encontrado_
 | Não foi possível transferir o arquivo. Ele não foi anexado. | `src/lib/briefingAssets.ts` |
 | O arquivo não recebeu um identificador válido. | `src/lib/briefingAssets.ts` |
 | Sua sessão expirou. Entre novamente. | `src/lib/briefingAssets.ts` |
-| Não foi possível consultar o catálogo. | `src/lib/catalog.ts` |
-| O catálogo demorou além do esperado. Tente novamente. | `src/lib/catalog.ts` |
+| Não foi possível consultar o catálogo. | `src/lib/catalogTransport.ts` |
+| O catálogo demorou além do esperado. Tente novamente. | `src/lib/catalogTransport.ts` |
 | Agenda de datas comemorativas indisponível. | `src/lib/commemorativeDates.ts` |
 | commercial_backoffice_unavailable | `src/lib/commercialBackoffice.ts` |
 | commercial_backoffice_invalid_adjustment | `src/lib/commercialBackofficeContract.ts` |
@@ -1597,7 +1595,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3253 testes em 256 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3258 testes em 257 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1765,6 +1763,7 @@ _nenhum item encontrado_
 | `src/components/SavedSelections.test.tsx` | 5 | seleções salvas na Área do Cliente · mostra as seleções sem copiar automaticamente o carrinho para a conta · exige confirmação antes de substituir o carrinho e preserva a seleção ao cancelar · compara conflito entre dispositivos e permite preservar as duas versões … |
 | `src/context/QuoteCartNotices.test.tsx` | 5 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · pausa dos avisos quando o aviso some sob o ponteiro … |
 | `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
+| `src/lib/catalogTransport.test.ts` | 5 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
 | `src/lib/quoteDraft.test.ts` | 5 | rascunho do briefing · mantém o briefing na sessão para a pessoa voltar ao catálogo · confirma que o rascunho foi persistido e que o navegador aceitou o storage · remove o rascunho vencido em vez de reapresentar dados pessoais antigos … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |

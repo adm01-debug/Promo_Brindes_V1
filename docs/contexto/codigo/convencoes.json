@@ -15,12 +15,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (66)",
+   "src/lib (67)",
    "api/_lib (29)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (101)",
+   "co-localizado (*.test) (102)",
    "tests/ (96)",
    "e2e/ (20)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)",
    "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)",
    "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)",
    "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)",
-   "feat(ux): glossario unico da jornada (E-151) (#481)",
-   "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)"
+   "feat(ux): glossario unico da jornada (E-151) (#481)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

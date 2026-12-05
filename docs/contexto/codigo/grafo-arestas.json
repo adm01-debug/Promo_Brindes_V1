@@ -441,8 +441,8 @@
   "src/lib/catalog.ts": [
    "shared/catalogAccess.ts",
    "shared/supplierText.ts",
-   "src/lib/browserCompat.ts",
    "src/lib/catalogFilters.ts",
+   "src/lib/catalogTransport.ts",
    "src/lib/productBadges.ts",
    "src/lib/search.ts",
    "src/types.ts"
@@ -466,6 +466,10 @@
   ],
   "src/lib/catalogReturn.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/catalogTransport.ts": [
+   "shared/catalogAccess.ts",
+   "src/lib/browserCompat.ts"
   ],
   "src/lib/clientObservability.ts": [
    "src/lib/analytics.ts"

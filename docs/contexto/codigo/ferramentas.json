@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (379)",
+   "TypeScript (381)",
    "Markdown (212)",
    "SQL (143)",
    "JavaScript (78)",
@@ -961,7 +961,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 280
+   "linhas": 281
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1338,7 +1338,6 @@
    "VITE_SITE_PREVIEW_PROJECT_REF",
    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SITE_SUPABASE_URL",
-   "VITE_SUPABASE_URL",
    "WHATSAPP_ACCESS_TOKEN",
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_GRAPH_API_VERSION",
@@ -1429,15 +1428,15 @@
     "arquivos": 2
    },
    {
+    "host": "doufsxqlfjyuvxuezpln.supabase.co",
+    "arquivos": 2
+   },
+   {
     "host": "www.un.org",
     "arquivos": 2
    },
    {
     "host": "br.pinterest.com",
-    "arquivos": 1
-   },
-   {
-    "host": "doufsxqlfjyuvxuezpln.supabase.co",
     "arquivos": 1
    },
    {

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 238,
- "arestas": 578,
+ "nos": 239,
+ "arestas": 580,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -141,6 +141,10 @@
    "importado_por": 6
   },
   {
+   "arquivo": "shared/catalogAccess.ts",
+   "importado_por": 6
+  },
+  {
    "arquivo": "shared/structuredData.ts",
    "importado_por": 6
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 6
   }
  ],

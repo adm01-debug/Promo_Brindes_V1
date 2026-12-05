@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 271,
+ "total": 272,
  "por_tipo": {
   "contrato": 11,
   "e2e": 20,
   "pytest": 4,
-  "unit": 191
+  "unit": 192
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 101
+   "arquivos": 102
   },
   {
    "padrao": "tests/",
@@ -563,6 +563,15 @@
    "linhas": 43,
    "testa": [
     "src/lib/catalogReturn.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/catalogTransport.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/lib/catalogTransport.ts"
    ],
    "casos": 4
   },
@@ -2272,6 +2281,7 @@
   "src/lib/catalogLibrary.ts": 2,
   "src/lib/catalogRanking.ts": 1,
   "src/lib/catalogReturn.ts": 1,
+  "src/lib/catalogTransport.ts": 1,
   "src/lib/clientObservability.ts": 1,
   "src/lib/commemorativeDates.ts": 3,
   "src/lib/commercialBackoffice.ts": 1,

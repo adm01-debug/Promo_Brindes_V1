@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 117,
+ "total": 118,
  "por_camada": {
   "api": 45,
   "context": 3,
-  "lib": 66,
+  "lib": 67,
   "python": 3
  },
  "arquivos": [
@@ -1828,14 +1828,11 @@
     "sanitizeSearch"
    ],
    "export_default": null,
-   "linhas": 563,
+   "linhas": 460,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "env": [
-    "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_SUPABASE_URL"
-   ],
+   "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
@@ -2000,6 +1997,39 @@
    "usado_por_modulos": [
     "components",
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/catalogTransport.ts",
+   "camada": "lib",
+   "exports": [
+    "CATALOG_REQUEST_TIMEOUT_MS",
+    "activeProductResource",
+    "fetchRestResponse",
+    "isPublicProductResource",
+    "parseContentRange",
+    "productRest",
+    "rest",
+    "setActiveProductResource"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
