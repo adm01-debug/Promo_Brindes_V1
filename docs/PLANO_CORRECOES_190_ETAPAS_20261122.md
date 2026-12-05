@@ -183,6 +183,7 @@ Onde: `tests/api/contracts/validation-matrix.contract.test.ts` e `api/_lib/contr
 Ação: cobrir `consent.accepted: false`, versão de aviso divergente e `acceptedAt` fora da janela. Linha 282 nunca foi executada por teste.
 Verificação: três casos, todos 422 com `fields[0].field === 'consent'`.
 Diff: ~40 linhas · 1 arquivo. Depende de: E-017.
+Feita em: recusa, versão divergente e `acceptedAt` fora da janela cobertos em `validation-matrix.contract.test.ts` (E-018).
 
 ### E-019 · [P2] · testes-de-contrato — Caso do item duplicado e do limite de itens
 Onde: `tests/api/contracts/validation-matrix.contract.test.ts`.
