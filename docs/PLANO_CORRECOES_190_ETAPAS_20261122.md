@@ -74,6 +74,7 @@ Hoje a validação é manual e espalhada. `api/_lib/contracts.ts` tem 416 linhas
 - **Zod não é dependência direta.** `package.json` não o lista; aparece apenas transitivamente em `package-lock.json`. Adotá-lo é adicionar uma dependência, e isso vai declarado na PR.
 
 ### E-001 · [P2] · contratos — Adicionar Zod como dependência direta e fixar a política de uso
+Feita em: 261205-0110 (`zod` ^4.6.7 em dependencies; em uso desde a E-011)
 Onde: `package.json` (dependencies).
 Ação: adicionar `zod` na versão major já presente no lockfile, sem bump de outras dependências. Registrar na PR por que entra: substituir 416 linhas de validadores manuais por schemas declarativos reaproveitáveis em teste. Nenhum código passa a usá-lo nesta etapa.
 Verificação: `npm run typecheck` e `npm run build` passam; `npm ls zod` mostra a versão direta.
