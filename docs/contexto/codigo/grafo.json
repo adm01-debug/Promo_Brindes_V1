@@ -192,18 +192,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 3,
+   "depende_de": 2,
    "importado_por": 3
   },
   {
    "modulo": "shared",
    "depende_de": 0,
    "importado_por": 5
-  },
-  {
-   "modulo": "api/_lib",
-   "depende_de": 3,
-   "importado_por": 1
   },
   {
    "modulo": "components",
@@ -226,9 +221,9 @@
    "importado_por": 1
   },
   {
-   "modulo": "types",
-   "depende_de": 0,
-   "importado_por": 2
+   "modulo": "api/_lib",
+   "depende_de": 2,
+   "importado_por": 1
   },
   {
    "modulo": "test",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03aea4804ed75e9d72512506c92d237f12a38863` (2026-12-05T07:59:23Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97002acb9a12dcf05958763ea23929822e77a8e6` (2026-12-05T10:11:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,12 +36,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1075 |
 | arquivos_codigo | 453 |
-| linhas_codigo | 80108 |
+| linhas_codigo | 80109 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
 | itens_menu | 11 |
-| modulos | 9 |
+| modulos | 8 |
 | componentes | 48 |
 | hooks | 8 |
 | edge_functions | 0 |
@@ -75,7 +75,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
 | lib | 0 | 0 | 64 | 9 | 0 | 0 |
 | pages | 7 | 20 | 20 | 9 | 0 | 0 |
-| shared | 0 | 0 | 14 | 0 | 0 | 0 |
+| shared | 0 | 0 | 15 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/HomePage.tsx
@@ -178,21 +178,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- e2e/smoke.spec.ts (65)
-- package.json (64)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (54)
-- docs/DATABASE_DICTIONARY.md (40)
+- e2e/smoke.spec.ts (67)
+- package.json (65)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (55)
+- src/styles.css (40)
+- docs/DATABASE_DICTIONARY.md (39)
 - package-lock.json (39)
-- src/styles.css (38)
-- src/pages/QuotePage.tsx (34)
-- scripts/check-performance-budget.mjs (32)
-- .github/workflows/quality.yml (29)
-- docs/DATABASE_SCHEMA.md (28)
+- src/pages/QuotePage.tsx (36)
+- scripts/check-performance-budget.mjs (34)
+- .github/workflows/quality.yml (31)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (27)
+- docs/DATABASE_SCHEMA.md (27)
+- src/pages/CommemorativeDatesPage.tsx (27)
+- tests/api/site-page.test.ts (27)
 - analise-prs/funcionalidades.csv (26)
-- src/types/site-database.types.ts (26)
-- src/pages/CommemorativeDatesPage.tsx (25)
-- tests/api/site-page.test.ts (25)
+- api/notifications.ts (26)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -269,7 +269,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `db:site:dry-run`: `npm run db:site:guard && SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push --dry-run`
 - `db:site:test`: `SUPABASE_WORKDIR=site-supabase supabase test db`
 - `db:site:lint`: `SUPABASE_WORKDIR=site-supabase supabase db lint --local --level warning --fail-on warning`
-- `db:site:types`: `SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > src/types/site-database.types.ts`
+- `db:site:types`: `SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts`
 - `db:site:stop`: `SUPABASE_WORKDIR=site-supabase supabase stop`
 - `ledger:check`: `node scripts/validate-closure-ledger.mjs && node --test tests/closure-ledger.node.mjs`
 - `graph:doctor`: `node scripts/graphify.mjs doctor`
@@ -361,13 +361,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (256 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (257 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
 - `docs/METRICAS_FUNIL.md` — Métricas do funil — dicionário dos indicadores (36 linhas)
 - `docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md` — Plano em 100 etapas para aplicar os princípios de Carnegie à experiência da Promo Brindes (832 linhas)
-- `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` — Plano de correções e melhorias em 190 etapas — Promo Brindes V1 (1344 linhas)
+- `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` — Plano de correções e melhorias em 190 etapas — Promo Brindes V1 (1345 linhas)
 - `docs/PLANO_CORRECOES_50_ETAPAS_20260913.md` — Plano de melhorias e correções — 50 etapas — 13/09/2026 (770 linhas)
 - `docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md` — Plano de correções e melhorias — 50 etapas (banco de dados, integração e governança) (1522 linhas)
 - `docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260917.md` — Plano de correções e melhorias — 50 etapas (fase seguinte) (1292 linhas)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `97002ac` refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)
 - 2026-12-05 `03aea48` feat(a11y): anuncia o carregamento como região de status (E-102) (#474)
 - 2026-12-05 `1101add` fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)
 - 2026-12-05 `89f0468` fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `ff231c3` test(contrato): cobre consentimento recusado e acceptedAt fora da janela (E-018) (#464)
 - 2026-12-04 `c0df7dc` feat(api): despacho dos webhooks por versao do formato do evento (E-042) (#463)
 - 2026-12-04 `2f43867` test(api): recusa por content-length declarado nos webhooks (E-050) (#461)
-- 2026-12-04 `0212abe` fix(api): separar 400 de forma de 422 de campo nas duas versões (E-004) (#462)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

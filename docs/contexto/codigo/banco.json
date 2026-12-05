@@ -3,8 +3,8 @@
  "format_version": 2,
  "nota": "Reconstruído de migrations/schemas/types do repo — visão do CÓDIGO, não do banco vivo. `drift` compara colunas (migrations) com colunas_types (types.ts).",
  "fonte": [
-  "site-supabase/supabase/migrations",
-  "src/types/site-database.types.ts"
+  "shared/site-database.types.ts",
+  "site-supabase/supabase/migrations"
  ],
  "migrations": 90,
  "seeds": [],

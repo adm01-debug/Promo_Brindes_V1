@@ -72,7 +72,7 @@
    "api/_lib/siteRpcContract.ts"
   ],
   "api/_lib/siteRpcContract.ts": [
-   "src/types/site-database.types.ts"
+   "shared/site-database.types.ts"
   ],
   "api/_lib/webhookVersion.ts": [
    "api/_lib/observability.ts"
@@ -497,14 +497,14 @@
    "src/types.ts"
   ],
   "src/lib/customerSelections.ts": [
+   "shared/site-database.types.ts",
    "src/lib/campaignBrief.ts",
    "src/lib/catalog.ts",
    "src/lib/quoteItems.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts",
-   "src/types.ts",
-   "src/types/site-database.types.ts"
+   "src/types.ts"
   ],
   "src/lib/hooks.ts": [
    "src/lib/catalog.ts",
@@ -582,8 +582,8 @@
    "shared/siteOrigin.ts"
   ],
   "src/lib/siteSupabase.ts": [
-   "src/lib/siteSupabaseConfig.ts",
-   "src/types/site-database.types.ts"
+   "shared/site-database.types.ts",
+   "src/lib/siteSupabaseConfig.ts"
   ],
   "src/lib/useCatalogPageState.ts": [
    "src/context/quoteCart.ts",

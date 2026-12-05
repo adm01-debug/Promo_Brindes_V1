@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)",
    "feat(a11y): anuncia o carregamento como região de status (E-102) (#474)",
    "fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)",
    "fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)",
-   "perf(catalogo): memoiza o cartao da busca e estabiliza as props da lista (E-125) (#475)",
-   "test(contratos): tipos trocados por campo e pageUrl hostil de verdade (E-016, E-020) (#473)"
+   "perf(catalogo): memoiza o cartao da busca e estabiliza as props da lista (E-125) (#475)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

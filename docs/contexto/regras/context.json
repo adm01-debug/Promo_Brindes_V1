@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "03aea4804ed75e9d72512506c92d237f12a38863",
+  "sha": "97002acb9a12dcf05958763ea23929822e77a8e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 07:59 UTC",
+  "generated_at": "2026-12-05 10:16 UTC",
   "files_total": 901,
   "code_files": 597,
-  "code_lines": 105380,
+  "code_lines": 105381,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "bb9677bef841baf4",
+ "facts_hash": "932134933e1e5903",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112,7 +112,7 @@
    "db:site:dry-run": "npm run db:site:guard && SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push --dry-run",
    "db:site:test": "SUPABASE_WORKDIR=site-supabase supabase test db",
    "db:site:lint": "SUPABASE_WORKDIR=site-supabase supabase db lint --local --level warning --fail-on warning",
-   "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > src/types/site-database.types.ts",
+   "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts",
    "db:site:stop": "SUPABASE_WORKDIR=site-supabase supabase stop",
    "ledger:check": "node scripts/validate-closure-ledger.mjs && node --test tests/closure-ledger.node.mjs",
    "graph:doctor": "node scripts/graphify.mjs doctor",
@@ -9857,7 +9857,7 @@
   {
    "module": "api",
    "files": 44,
-   "lines": 6104,
+   "lines": 6105,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9916,8 +9916,7 @@
     "zod"
    ],
    "imports_modules": [
-    "shared",
-    "src/types"
+    "shared"
    ],
    "file_list": [
     "api/briefing-assets.ts",
@@ -10227,8 +10226,8 @@
   },
   {
    "module": "shared",
-   "files": 14,
-   "lines": 579,
+   "files": 15,
+   "lines": 2243,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10239,6 +10238,7 @@
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, ideaLandingIds",
     "pageMeta.ts: PageMeta, publicPageMeta, catalogCanonicalPath",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion",
+    "site-database.types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums",
     "siteName.ts: SITE_NAME",
     "siteOrigin.ts: FALLBACK_SITE_ORIGIN",
     "socialImages.ts: catalogSocialImages, catalogSocialImage, occasionSocialImage",
@@ -10265,6 +10265,7 @@
     "shared/ideaLandingPages.ts",
     "shared/pageMeta.ts",
     "shared/privacyNotice.ts",
+    "shared/site-database.types.ts",
     "shared/siteName.ts",
     "shared/siteOrigin.ts",
     "shared/socialImages.ts",
@@ -10787,21 +10788,6 @@
    "imports_modules": [],
    "file_list": [
     "src/test/setup.ts"
-   ]
-  },
-  {
-   "module": "src/types",
-   "files": 1,
-   "lines": 1664,
-   "tables": [],
-   "exports": [
-    "site-database.types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums"
-   ],
-   "docs": [],
-   "deps": [],
-   "imports_modules": [],
-   "file_list": [
-    "src/types/site-database.types.ts"
    ]
   },
   {
@@ -38408,11 +38394,12 @@
   },
   "api/_lib/siteRpcContract.ts": {
    "path": "api/_lib/siteRpcContract.ts",
-   "lines": 20,
+   "lines": 21,
    "exports": [
     "type SiteRpcName",
     "type SiteRpcArgs"
-   ]
+   ],
+   "doc": "E-175: os tipos do banco moram em `shared/`; a camada de funcoes nao depende mais de `src/`."
   },
   "api/_lib/webhookSignature.ts": {
    "path": "api/_lib/webhookSignature.ts",
@@ -41460,6 +41447,20 @@
     }
    ],
    "doc": "Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa."
+  },
+  "shared/site-database.types.ts": {
+   "path": "shared/site-database.types.ts",
+   "lines": 1664,
+   "exports": [
+    "type Json",
+    "type Database",
+    "type Tables",
+    "type TablesInsert",
+    "type TablesUpdate",
+    "type Enums",
+    "type CompositeTypes",
+    "const Constants"
+   ]
   },
   "shared/siteName.ts": {
    "path": "shared/siteName.ts",
@@ -48491,20 +48492,6 @@
    "lines": 2,
    "is_test": true
   },
-  "src/types/site-database.types.ts": {
-   "path": "src/types/site-database.types.ts",
-   "lines": 1664,
-   "exports": [
-    "type Json",
-    "type Database",
-    "type Tables",
-    "type TablesInsert",
-    "type TablesUpdate",
-    "type Enums",
-    "type CompositeTypes",
-    "const Constants"
-   ]
-  },
   "tests/catalog-public-contract.node.mjs": {
    "path": "tests/catalog-public-contract.node.mjs",
    "lines": 595,
@@ -50742,10 +50729,28 @@
   }
  },
  "git": {
-  "sha": "03aea4804ed75e9d72512506c92d237f12a38863",
+  "sha": "97002acb9a12dcf05958763ea23929822e77a8e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "97002ac",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)",
+    "files": [
+     ".github/workflows/database.yml",
+     "ai-context.config.json",
+     "api/_lib/siteRpcContract.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "package.json",
+     "shared/site-database.types.ts",
+     "src/lib/customerSelections.ts",
+     "src/lib/siteSupabase.ts",
+     "tsconfig.node.json"
+    ]
+   },
    {
     "sha": "03aea48",
     "date": "2026-12-05",
@@ -51120,17 +51125,6 @@
      "src/pages/KitBuilderPage.e089.test.tsx",
      "src/pages/KitBuilderPage.tsx"
     ]
-   },
-   {
-    "sha": "ddea96b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(contato): remove a opcao de canal duplicada no formulario (E-152) (#446)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/ConversationForm.test.tsx",
-     "src/components/ConversationForm.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -51140,7 +51134,7 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    16
+    17
    ],
    [
     "e2e/smoke.spec.ts",
@@ -51167,11 +51161,11 @@
     3
    ],
    [
-    "api/_lib/schemas/lead.ts",
+    "package.json",
     2
    ],
    [
-    "src/components/ConversationForm.tsx",
+    "api/_lib/schemas/lead.ts",
     2
    ],
    [

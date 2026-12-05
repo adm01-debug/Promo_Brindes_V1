@@ -81,7 +81,7 @@
    "db:site:soak-test": "node scripts/soak-test-notification-queue.mjs",
    "db:site:stop": "SUPABASE_WORKDIR=site-supabase supabase stop",
    "db:site:test": "SUPABASE_WORKDIR=site-supabase supabase test db",
-   "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > src/types/site-database.types.ts",
+   "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts",
    "dev": "vite",
    "env:example:check": "node scripts/validate-env-example.mjs",
    "graph:benchmark": "node scripts/graphify.mjs benchmark",
@@ -961,7 +961,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 256
+   "linhas": 257
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -991,7 +991,7 @@
   {
    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
    "titulo": "Plano de correções e melhorias em 190 etapas — Promo Brindes V1",
-   "linhas": 1344
+   "linhas": 1345
   },
   {
    "arquivo": "docs/PLANO_CORRECOES_50_ETAPAS_20260913.md",
