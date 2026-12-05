@@ -63,7 +63,7 @@ async function run(testCase: LeadErrorCase, headers: Record<string, string> = V2
 }
 
 describe('matriz de validação da v2 do fluxo de lead', () => {
-  const fetchMock = vi.fn(async () => new Response('true', { status: 200 }));
+  const fetchMock = vi.fn(async (_url: string | URL, _init?: RequestInit) => new Response('true', { status: 200 }));
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(FROZEN_NOW));
@@ -155,8 +155,9 @@ describe('matriz de validação da v2 do fluxo de lead', () => {
     expect(result.statusCode).toBe(201);
     const create = fetchMock.mock.calls.find(([url]) => String(url).includes('/create_site_contact_request'));
     // acceptedAt antigo é descartado: o recibo gravado leva a hora do servidor.
-    expect(JSON.stringify(create?.[1]?.body)).toContain('2026-09-08T12:00:00.000Z');
-    expect(JSON.stringify(create?.[1]?.body)).not.toContain('2020-01-01');
+    const sentBody = String(create?.[1]?.body ?? '');
+    expect(sentBody).toContain('2026-09-08T12:00:00.000Z');
+    expect(sentBody).not.toContain('2020-01-01');
   });
 
   it('item duplicado aponta o segundo item (E-019)', async () => {
