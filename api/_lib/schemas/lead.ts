@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { allowedSiteOrigins } from '../siteOrigin.js';
 import { PRIVACY_NOTICE_VERSION } from '../../../shared/privacyNotice.js';
+import { emailIsValid } from '../../../shared/contactRules.js';
 
 /**
  * E-006/E-007: espelho em Zod das regras de `NormalizedQuotePayload` e
@@ -41,7 +42,9 @@ export const leadConsentSchema = z.object({
 
 const contactFields = {
   name: z.string().trim().min(2).max(MAX.name),
-  email: z.string().trim().min(5).max(160),
+  // E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário
+  // aceita o que a função recusa e o visitante só descobre no envio.
+  email: z.string().trim().min(5).max(160).refine(emailIsValid, { message: 'E-mail inválido.' }),
   phone: z.string().trim().max(MAX.phoneChars).refine((value) => !value || /^\+?[\d\s().-]+$/.test(value)),
 };
 

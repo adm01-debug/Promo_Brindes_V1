@@ -971,11 +971,12 @@ Diff: ~70 linhas · 4 arquivos. Depende de: E-128.
 
 # Bloco 7 — UX, responsividade e consistência (E-144 a E-161)
 
-### E-144 · [P1] · responsividade — Menu móvel não rola e esconde os últimos links
+### E-144 · ✅ · [P1] · responsividade — Menu móvel não rola e esconde os últimos links
 Onde: `src/styles.css:734-751`, `src/components/Layout.tsx:100-103`.
 Ação: limitar a altura do menu à janela visível e permitir rolagem interna. Em telas baixas (celular na horizontal, telas pequenas) os últimos itens ficam inalcançáveis.
 Verificação: teste de ponta a ponta em 360 por 500 pixels espera o último item do menu clicável.
 Diff: ~8 linhas · 1 arquivo. Depende de: —.
+Feita em: `.mobile-nav` recebeu `max-height: calc(100dvh - var(--header-height))`, `overflow-y: auto` e `overscroll-behavior: contain` em `src/styles.css`; `tests/ui/menu-movel-rolagem.test.tsx` confere o limite, a rolagem e o último item dentro do diálogo (falha se a rolagem interna sai).
 
 ### E-145 · [P2] · responsividade — Campos com fonte pequena fazem o iOS dar zoom
 Onde: `src/styles.css:675, 1681, 2248, 2456, 2551, 5175`.
@@ -1107,11 +1108,12 @@ Ação: mover um único padrão para um módulo de validação e importar nos ci
 Verificação: teste do padrão com identificadores válidos e inválidos; a suíte passa.
 Diff: ~25 linhas · 6 arquivos. Depende de: —.
 
-### E-166 · [P3] · duplicação — Validação de contato duplicada entre front e funções
+### E-166 · ✅ · [P3] · duplicação — Validação de contato duplicada entre front e funções
 Onde: `src/pages/QuotePage.tsx:32-45`, `src/components/ConversationForm.tsx:18-30`, `src/lib/customerAccount.ts:39`, `api/_lib/contracts.ts:110`.
 Ação: criar em `shared/` o padrão de e-mail e as funções de telefone, e importar nos quatro pontos, mantendo a regra idêntica dos dois lados. Hoje o front pode aceitar o que a função rejeita.
 Verificação: teste de paridade roda os mesmos 20 casos nas duas camadas.
 Diff: ~90 linhas · 6 arquivos. Depende de: E-006.
+Feita em: `shared/contactRules.ts` (e-mail, telefone, formatação); importado por `src/pages/QuotePage.tsx`, `src/components/ConversationForm.tsx`, `src/lib/customerAccount.ts` e `api/_lib/schemas/lead.ts` (o schema Zod passou a recusar o mesmo e-mail que o formulário recusa). `tests/api/contact-parity.test.ts`: 20 e-mails e 20 telefones nas duas camadas, 42 casos verdes.
 
 ### E-167 · [P2] · configuração — Origem pública fixa em oito arquivos, dois ignorando a variável
 Onde: `src/components/Seo.tsx:35`, `src/pages/HomePage.tsx:40`, `src/pages/ProductPage.tsx:104`, `src/pages/CommemorativeDatesPage.tsx:274`, `src/lib/customerAuthRedirect.ts:1`, `src/lib/sharedSelection.ts:145`, `api/_lib/publicProductPage.ts:7`, `api/sitemap.ts:6`.

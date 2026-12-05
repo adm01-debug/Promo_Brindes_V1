@@ -1,3 +1,4 @@
+import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Mail, MessageCircle, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -36,20 +37,13 @@ import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionCo
 /** Atraso da gravação do rascunho depois da última edição (E-085). */
 const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 
-function formatPhone(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-}
 
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
   if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
   if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para a proposta sair no nome dela.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.';
-  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
+  if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos a proposta e o protocolo.';
+  if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
   if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
   if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
   return errors;
