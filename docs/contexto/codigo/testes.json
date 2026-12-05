@@ -1921,9 +1921,9 @@
   {
    "arquivo": "tests/ui/estilos-legibilidade.test.ts",
    "tipo": "unit",
-   "linhas": 21,
+   "linhas": 67,
    "testa": [],
-   "casos": 2
+   "casos": 7
   },
   {
    "arquivo": "tests/ui/gift-lovers-signature.test.tsx",

@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)",
    "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)",
    "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)",
    "feat(ux): glossario unico da jornada (E-151) (#481)",
-   "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)",
-   "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)"
+   "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
