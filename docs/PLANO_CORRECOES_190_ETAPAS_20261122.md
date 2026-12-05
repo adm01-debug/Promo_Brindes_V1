@@ -734,7 +734,7 @@ Ação: remover ", selecionada" do nome acessível, já que o estado de pression
 Verificação: teste espera o nome "Cor Azul" e o estado pressionado.
 Diff: ~4 linhas · 1 arquivo. Depende de: —.
 
-### E-106 · [P3] · contraste-não-textual — Bordas de controles abaixo de 3:1
+### E-106 ✅ · [P3] · contraste-não-textual — Bordas de controles abaixo de 3:1
 Onde: `src/styles.css:90, 1584, 5275, 5886`.
 Ação: elevar a cor da borda dos controles sem preenchimento para atingir o mínimo de contraste contra o fundo. **[mockup]** obrigatório: a regra de aprovação visual do repositório cobre mudança de cor, sem exceção por percepção. Corrigido em revisão.
 Verificação: medição de contraste das bordas nos quatro grupos de controle.
@@ -867,7 +867,7 @@ Ação: guardar os resultados por chave de consulta em um mapa limitado no módu
 Verificação: teste de ponta a ponta volta da ficha e espera a lista já preenchida e a rolagem restaurada.
 Diff: ~70 linhas · 2 arquivos. Depende de: E-114.
 
-### E-127 · [P2] · ci — Medir o que o usuário sente, não só os bytes **[regra 8]**
+### E-127 ✅ · [P2] · ci — Medir o que o usuário sente, não só os bytes **[regra 8]**
 Onde: `.github/workflows/quality.yml`, `scripts/check-performance-budget.mjs`.
 Ação: acrescentar uma medição das métricas de carregamento e interatividade contra a prévia local em três rotas fixas (home, catálogo e uma ficha de produto), com teto declarado. O gate atual só mede tamanho de pacote, então uma regressão de maior conteúdo passa.
 Verificação: o job falha quando a métrica passa do teto; o resultado aparece no resumo do job.
@@ -1033,7 +1033,7 @@ Ação: remover a opção duplicada, mantendo a opção vazia como instrução d
 Verificação: teste espera quatro opções distintas no seletor.
 Diff: ~5 linhas · 1 arquivo. Depende de: —.
 
-### E-153 · [P2] · alvo-de-toque — Controles frequentes abaixo de 44 pixels
+### E-153 ✅ · [P2] · alvo-de-toque — Controles frequentes abaixo de 44 pixels
 Onde: `src/styles.css:678-680, 1219, 2257, 3221-3233, 3951, 4252, 4975, 5178-5180, 6174`.
 Ação: elevar a altura e a largura dos controles de quantidade, busca, comparação e paginação ao mínimo recomendado, removendo as reduções específicas de tela pequena. **[mockup]** o dono aprova o novo tamanho dos controles de quantidade.
 Verificação: a regra de tamanho de alvo habilitada em E-108 passa a não reportar os nove grupos.
@@ -1195,7 +1195,7 @@ Diff: ~700 linhas movidas · 4 PRs. Depende de: E-162, E-163.
 
 Etapas marcadas **[regra 8]** tocam CI, workflows ou segredos: a PR fica aberta aguardando o dono, conforme `AGENTS.md`.
 
-### E-177 · [P2] · ci — Navegadores de teste baixados do zero em toda execução **[regra 8]**
+### E-177 ✅ · [P2] · ci — Navegadores de teste baixados do zero em toda execução **[regra 8]**
 Onde: `.github/workflows/quality.yml:74` (Chromium, job de validação) e `:172` (Firefox e WebKit, job de navegadores).
 Ação: guardar o diretório de navegadores do Playwright em cache por chave do arquivo de dependências. O acerto no cache pula **apenas o download dos navegadores**; a preparação do runner continua: o job de navegadores já instala as bibliotecas do sistema em passo próprio (`quality.yml:165-173`) e esse passo permanece. **Precisão acrescentada em revisão.** **Corrigido na verificação:** não existe download duplicado; são navegadores diferentes em jobs diferentes, e não há nenhuma entrada de cache em todo o diretório de workflows. O cancelamento por teto de tempo registrado no comentário de `quality.yml:146-152` ocorreu durante a instalação de pacotes do sistema, que o cache de navegadores não cobre: esta etapa corta minutos e banda, não aquela falha.
 Verificação: a execução seguinte registra acerto de cache; o tempo dos dois jobs cai.
@@ -1213,13 +1213,13 @@ Ação: documentar em uma seção própria os segredos que existem apenas no cof
 Verificação: `npm run env:example:check` falha se um segredo novo aparecer em workflow sem estar documentado.
 Diff: ~60 linhas · 3 arquivos. Depende de: —.
 
-### E-180 · [P3] · cadeia-de-suprimentos — Binário de lint de workflow instalado sem conferir integridade **[regra 8]**
+### E-180 ✅ · [P3] · cadeia-de-suprimentos — Binário de lint de workflow instalado sem conferir integridade **[regra 8]**
 Onde: `.github/workflows/workflows-lint.yml:31-35`.
 Ação: baixar para arquivo, conferir contra uma soma fixada no próprio workflow e só então extrair. Hoje o binário vem por tubo direto para execução, sem verificação. **Dimensionado na verificação:** a versão está fixada e o job tem permissão apenas de leitura e nenhum segredo, então um pacote trocado executaria código no runner sem token de escrita para exfiltrar. É endurecimento, não risco com custo hoje.
 Verificação: alterar um byte da soma esperada faz o job falhar.
 Diff: ~20 linhas · 1 arquivo. Depende de: —.
 
-### E-181 · [P2] · ci-segurança — Um job herda a credencial do Actions no repositório clonado **[regra 8]**
+### E-181 ✅ · [P2] · ci-segurança — Um job herda a credencial do Actions no repositório clonado **[regra 8]**
 Onde: `.github/workflows/release.yml:47`.
 Ação: declarar explicitamente que esse checkout não persiste credencial. **Preciso, conforme a verificação:** é o único dos 17 checkouts do repositório que omite a diretiva e herda o padrão, que é persistir; `stale-branches.yml:24` persiste de propósito. O risco concreto é que o mesmo job instala uma ferramenta de terceiros por gerenciador de pacotes logo depois (`release.yml:78`), com o token ainda na configuração do clone. Atenua: o job tem apenas permissão de leitura e autentica por variável própria, então nada deixa de funcionar.
 Verificação: o job continua verde; o arquivo de configuração do git clonado não contém token.
@@ -1233,7 +1233,7 @@ Diff: ~70 linhas · 3 arquivos. Depende de: —.
 
 > Substituiu um achado descartado na verificação. O original afirmava que o bloqueio de licença de dependência nunca roda neste repositório. **Falso:** o repositório é público, a condição do workflow é satisfeita, e as cinco execuções mais recentes concluíram com sucesso, inclusive na branch deste plano. O bloqueio de licença está ativo hoje. O que resta é opcional e vai no anexo.
 
-### E-183 · [P2] · ci-custo — Build do empacotador roda três vezes e a suíte roda duas **[regra 8]**
+### E-183 ✅ · [P2] · ci-custo — Build do empacotador roda três vezes e a suíte roda duas **[regra 8]**
 Onde: `package.json:28`, `.github/workflows/quality.yml:84-89`.
 Ação: reaproveitar o resultado de build que o servidor de teste de ponta a ponta já produz com as mesmas variáveis, em vez de um build separado só para medir o pior caso; e rodar a suíte uma única vez, com cobertura. **Mapeado na verificação:** os três builds do job de validação são o do gate, o do servidor de teste de ponta a ponta (`playwright.config.ts:21`, que não reaproveita servidor) e o de `quality.yml:105`; o job de navegadores adiciona um quarto. As duas execuções da suíte são `quality.yml:86` (dentro do gate) e `:89` (com cobertura).
 Verificação: o job continua cobrindo os mesmos passos; o tempo total cai e o resumo registra uma execução de cada.
