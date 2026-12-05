@@ -7,6 +7,7 @@ import { trackFunnelEvent } from '../lib/analytics';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { navLabelFor } from '../lib/navigation';
 
 export default function ContactPage() {
   return (
@@ -15,7 +16,7 @@ export default function ContactPage() {
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Contato" }]} /></div>
       <header className="content-hero">
         <div className="container content-hero__grid">
-          <div><span className="section-kicker">Vamos conversar</span><h1>Uma boa ideia começa com um bom briefing.</h1></div>
+          <div><span className="section-kicker">{navLabelFor('/contato')}</span><h1>Uma boa ideia começa com um bom briefing.</h1></div>
           <p>Se você já sabe o que procura, conte para a gente. Se ainda não sabe, nosso time de especialistas ajuda a transformar o contexto da sua ação em possibilidades.</p>
         </div>
       </header>

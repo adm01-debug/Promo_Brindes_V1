@@ -29,6 +29,7 @@ import { occasionSocialImage } from '../../shared/socialImages.js';
 import { lockBodyScroll } from '../lib/scrollLock';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import { backdropDismissProps } from '../lib/overlayDismiss';
+import { navLabelFor } from '../lib/navigation';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -305,7 +306,7 @@ export default function CommemorativeDatesPage() {
       <div className="dates-hero" role="group" aria-label="Resumo do radar de datas">
         <div className="container dates-hero__grid">
           <div className="dates-hero__copy">
-            <span className="section-kicker">Agenda de conexões · {currentYear}/{currentYear + 1}</span>
+            <span className="section-kicker">{navLabelFor('/datas-comemorativas')} · {currentYear}/{currentYear + 1}</span>
             <h1>Marque a data.<br /><em>Deixe sua marca.</em></h1>
             <p>Um calendário para transformar ocasiões em histórias, presentes em vínculos e briefings em campanhas que as pessoas lembram.</p>
             <a className="button button--green button--large" href="#agenda">Explorar oportunidades <ArrowRight size={19} /></a>

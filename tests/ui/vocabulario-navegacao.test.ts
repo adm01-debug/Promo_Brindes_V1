@@ -38,3 +38,29 @@ describe('vocabulário único de navegação (N-058, N-059)', () => {
     expect(navLabelFor('/rota-inexistente')).toBeNull();
   });
 });
+
+describe('N-062 · o kicker de cada seção usa o rótulo do menu', () => {
+  const paginas = [
+    ['CatalogPage', '/catalogo'],
+    ['CatalogsPage', '/catalogos'],
+    ['KitBuilderPage', '/montar-kit'],
+    ['AboutPage', '/sobre'],
+    ['ContactPage', '/contato'],
+    ['CommemorativeDatesPage', '/datas-comemorativas'],
+  ] as const;
+
+  it.each(paginas)('%s começa o kicker com o rótulo de %s', (arquivo, rota) => {
+    const fonte = readFileSync(join(process.cwd(), 'src/pages', `${arquivo}.tsx`), 'utf8');
+    const rotulo = navLabelFor(rota);
+
+    expect(fonte).toContain(`navLabelFor('${rota}')`);
+    expect(fonte).not.toMatch(/section-kicker">Busca visual/);
+    expect(rotulo).toBe(navSections.find((s) => s.to === rota)?.label);
+  });
+
+  it('toda rota de menu tem rótulo único', () => {
+    const rotulos = navSections.map((s) => s.label);
+    expect(new Set(rotulos).size).toBe(rotulos.length);
+    for (const rotulo of rotulos) expect(rotulo.trim()).not.toBe('');
+  });
+});
