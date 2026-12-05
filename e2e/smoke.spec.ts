@@ -281,6 +281,10 @@ test('rotas públicas essenciais não introduzem violações automáticas de ace
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     await expectNoA11yViolations(page, path);
+    // Sete rotas no mesmo documento esgotam a memoria do Firefox no runner da
+    // CI ("Page crashed" em page.evaluate). Uma pagina por rota mantem a
+    // cobertura e devolve o heap entre elas.
+    await page.goto('about:blank');
   }
 });
 
