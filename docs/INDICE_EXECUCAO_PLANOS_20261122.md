@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 14:59 UTC · HEAD em `7dd36461` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 15:29 UTC · HEAD em `3178ebc7` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 181 | 9 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 48 | 152 |
-| **Total** | **390** | **229** | **161** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 49 | 151 |
+| **Total** | **390** | **230** | **160** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -243,6 +243,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-026` | — | `src/components/BackLink.tsx:17` |
 | `N-027` | — | `src/components/BackLink.tsx:20`<br>`src/components/BackLink.tsx:28`<br>`src/lib/analytics.ts:8` |
 | `N-028` | — | `docs/agentes/regras-dominio.md:69` |
+| `N-029` | — | `src/lib/useOverlayHistory.ts:4`<br>`tests/ui/retorno-historico-overlay.test.tsx:18`<br>`tests/ui/retorno-historico-overlay.test.tsx:23` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:111`<br>`src/components/QuoteDrawer.tsx:32` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:74` |
