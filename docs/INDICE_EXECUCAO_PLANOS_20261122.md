@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 02:22 UTC · HEAD em `554467e5` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 02:43 UTC · HEAD em `dcc5b701` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -52,7 +52,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:127` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40`<br>`tests/api/notification-events-resend.test.ts:91` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
-| `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/site-page.ts:77`<br>`api/site-page.ts:82`<br>`tests/api/site-page.test.ts:96` |
+| `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:77` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:224`<br>`tests/api/contracts/validation-matrix.contract.test.ts:339` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
 | `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
@@ -98,7 +98,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
 | `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:60`<br>`api/briefing-assets.ts:181` |
 | `E-061` | Preview por URL de branch recebe 403 nos formulários | `api/_lib/siteOrigin.ts:4`<br>`tests/api/site-origin.test.ts:88` |
-| `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:78`<br>`tests/api/product-page.test.ts:81` |
+| `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:81` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:155`<br>`tests/api/sitemap.test.ts:86` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:115` |
 | `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:96`<br>`src/pages/KitBuilderPage.tsx:65`<br>`src/pages/QuotePage.tsx:374` |
@@ -158,17 +158,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-123` | Logotipo de 800 por 420 pixels servido em tamanho pequeno | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:41`<br>`e2e/smoke.spec.ts:142` |
 | `E-124` | Fonte carregada em toda página para uma assinatura do rodapé | `e2e/performance-fonts.spec.ts:3`<br>`tests/ui/gift-lovers-signature.test.tsx:7` |
 | `E-126` | Voltar ao catálogo refaz a consulta e mostra esqueleto | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:93`<br>`src/lib/hooks.catalogCache.test.tsx:20` |
-| `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:37`<br>`api/site-page.ts:98`<br>`shared/pageMeta.ts:8` |
-| `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:98` |
+| `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:38`<br>`api/site-page.ts:101`<br>`shared/pageMeta.ts:8` |
+| `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:101` |
 | `E-130` | Descrição das páginas de data difere entre servidor e cliente | `tests/ui/seo-route-parity.test.tsx:89` |
 | `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:7`<br>`src/lib/productSeo.ts:6`<br>`src/pages/ProductPage.tsx:117` |
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:7`<br>`shared/structuredData.ts:15`<br>`src/lib/productSeo.ts:6` |
-| `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:33`<br>`shared/structuredData.ts:39`<br>`src/pages/CatalogsPage.tsx:112` |
+| `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:34`<br>`shared/structuredData.ts:39`<br>`src/pages/CatalogsPage.tsx:112` |
 | `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:24`<br>`api/sitemap.ts:36`<br>`api/sitemap.ts:41` |
 | `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:56`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
-| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:112`<br>`src/pages/CommemorativeDatesPage.tsx:299`<br>`tests/api/site-page.test.ts:180` |
+| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:115`<br>`src/pages/CommemorativeDatesPage.tsx:299`<br>`tests/api/site-page.test.ts:192` |
 | `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:121`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:85`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:83`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:81` |

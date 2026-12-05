@@ -86,6 +86,21 @@ describe('HTML inicial de fichas de produto', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('E-013: identificador de 5.000 caracteres responde 404 e noindex sem refletir o valor', async () => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    const gigante = `squeeze-${'a'.repeat(4_990)}`;
+
+    await handler({ method: 'GET', query: { identifier: gigante } }, response);
+
+    expect(result.statusCode).toBe(404);
+    expect(result.body).toContain('noindex,nofollow');
+    expect(result.body).not.toContain(gigante);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('preserva 404 real quando o item ativo não existe', async () => {
     configure();
     vi.stubGlobal('fetch', vi.fn(async () => new Response('[]', { status: 200 })));
