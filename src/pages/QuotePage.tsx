@@ -17,6 +17,7 @@ import { draftAgeBand, trackFunnelEvent, type QuoteFormField } from '../lib/anal
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
+import { QUOTE_PAGE_LABEL } from '../lib/navigation';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
 import { campaignBriefLabels } from '../lib/campaignBrief';
@@ -677,9 +678,9 @@ export default function QuotePage() {
   if (cart.items.length === 0) {
     return (
       <div className="empty-quote container">
-        <Seo title="Enviar briefing" path="/orcamento" noIndex />
+        <Seo title={QUOTE_PAGE_LABEL} path="/orcamento" noIndex />
         <span className="empty-icon"><ShoppingBag size={34} /></span>
-        <span className="section-kicker">Minha seleção</span>
+        <span className="section-kicker">{QUOTE_PAGE_LABEL}</span>
         <h1>Sua seleção ainda está em branco.</h1>
         <p>Salve ao menos um produto. Depois você organiza quantidades, contexto e prazo em um único briefing.</p>
         <Link className="button button--green button--large" to="/catalogo">Explorar catálogo <ArrowRight size={18} /></Link>
@@ -689,7 +690,7 @@ export default function QuotePage() {
 
   return (
     <>
-      <Seo title="Enviar briefing" description="Revise sua seleção de brindes, preencha o briefing e receba o orçamento personalizado." path="/orcamento" noIndex />
+      <Seo title={QUOTE_PAGE_LABEL} description="Revise sua seleção de brindes, preencha o briefing e receba o orçamento personalizado." path="/orcamento" noIndex />
       <div className="quote-page__header" role="group" aria-label="Resumo do seu briefing">
         <div className="container">
           <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção de produtos · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
