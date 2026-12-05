@@ -559,10 +559,11 @@
   {
    "arquivo": "src/pages/CustomerLoginPage.tsx",
    "exports": [
-    "CustomerLoginPage"
+    "CustomerLoginPage",
+    "RESEND_COOLDOWN_SECONDS"
    ],
    "export_default": "CustomerLoginPage",
-   "linhas": 143,
+   "linhas": 194,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -660,7 +661,7 @@
     "PrivacyPage"
    ],
    "export_default": "PrivacyPage",
-   "linhas": 31,
+   "linhas": 59,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

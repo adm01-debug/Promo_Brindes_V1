@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 235,
- "arestas": 566,
+ "arestas": 567,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -186,7 +186,6 @@
  },
  "orfaos": [
   "src/components/OfflineBanner.tsx",
-  "src/lib/controllerIdentity.ts",
   "src/lib/searchRelevance.ts"
  ],
  "modulos_mais_acoplados": [

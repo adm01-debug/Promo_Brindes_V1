@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f659c092ef637714cd363a359310bda7cf8478b` (2026-12-05T13:36:26Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `063431e6b2ea551edbd11e1c67878e4cfd774557` (2026-12-05T14:02:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (372), Markdown (211), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
+- linguagens: TypeScript (375), Markdown (211), SQL (143), JavaScript (78), JSON (33), YAML (23), Python (8), CSS (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1081 |
-| arquivos_codigo | 457 |
-| linhas_codigo | 80343 |
+| arquivos_total | 1084 |
+| arquivos_codigo | 460 |
+| linhas_codigo | 80656 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 27 |
 | migrations | 90 |
 | cron_jobs | 0 |
-| testes | 267 |
+| testes | 270 |
 | workflows | 19 |
 | scripts | 44 |
 | docs_md | 211 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (25), src/pages (20), src/context (2)
 - hooks: src/lib (6), src/context (2)
 - servicos_logica: src/lib (65), api/_lib (29), src/context (3)
-- testes: co-localizado (*.test) (101), tests/ (92), e2e/ (20)
+- testes: co-localizado (*.test) (101), tests/ (95), e2e/ (20)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -178,21 +178,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- e2e/smoke.spec.ts (63)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (60)
+- e2e/smoke.spec.ts (65)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (61)
 - package.json (54)
-- docs/DATABASE_DICTIONARY.md (41)
-- src/styles.css (35)
-- src/pages/QuotePage.tsx (33)
+- docs/DATABASE_DICTIONARY.md (43)
+- src/styles.css (38)
+- src/pages/QuotePage.tsx (35)
+- scripts/check-performance-budget.mjs (32)
+- docs/DATABASE_SCHEMA.md (31)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (30)
 - package-lock.json (30)
-- scripts/check-performance-budget.mjs (30)
-- docs/DATABASE_SCHEMA.md (29)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (28)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
+- .github/workflows/quality.yml (26)
 - analise-prs/funcionalidades.csv (26)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (26)
-- .github/workflows/quality.yml (24)
+- src/pages/CommemorativeDatesPage.tsx (24)
 - .github/workflows/release.yml (23)
-- src/pages/CommemorativeDatesPage.tsx (22)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -361,13 +361,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (43 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (259 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (262 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (75 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
 - `docs/METRICAS_FUNIL.md` — Métricas do funil — dicionário dos indicadores (36 linhas)
 - `docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md` — Plano em 100 etapas para aplicar os princípios de Carnegie à experiência da Promo Brindes (832 linhas)
-- `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` — Plano de correções e melhorias em 190 etapas — Promo Brindes V1 (1349 linhas)
+- `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` — Plano de correções e melhorias em 190 etapas — Promo Brindes V1 (1355 linhas)
 - `docs/PLANO_CORRECOES_50_ETAPAS_20260913.md` — Plano de melhorias e correções — 50 etapas — 13/09/2026 (770 linhas)
 - `docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260916.md` — Plano de correções e melhorias — 50 etapas (banco de dados, integração e governança) (1522 linhas)
 - `docs/PLANO_CORRECOES_MELHORIAS_50_ETAPAS_20260917.md` — Plano de correções e melhorias — 50 etapas (fase seguinte) (1292 linhas)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `063431e` test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)
 - 2026-12-05 `3f659c0` feat(ux): glossario unico da jornada (E-151) (#481)
 - 2026-12-05 `c248454` fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)
 - 2026-12-05 `1f47de8` feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `9ff2214` test(contratos): tipos trocados por campo e pageUrl hostil de verdade (E-016, E-020) (#473)
 - 2026-12-05 `d1b71cc` feat(contratos): schema Zod do payload de orçamento e de contato (E-006, E-007) (#472)
 - 2026-12-05 `1df2199` chore(contratos): registra a dependencia direta do zod (E-001) (#470)
-- 2026-12-05 `f0f92b7` feat(contratos): schema do corpo do ativo de briefing (E-009) (#469)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

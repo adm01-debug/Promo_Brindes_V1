@@ -21,7 +21,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (101)",
-   "tests/ (92)",
+   "tests/ (95)",
    "e2e/ (20)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)",
    "feat(ux): glossario unico da jornada (E-151) (#481)",
    "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)",
    "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)",
-   "test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)",
-   "chore: registra auditoria de pendências docs × código × banco (05/12) (#484)"
+   "test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

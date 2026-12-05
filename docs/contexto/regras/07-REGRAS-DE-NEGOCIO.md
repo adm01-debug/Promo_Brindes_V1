@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f659c092e` · branch `main` · 2026-12-05 13:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `063431e6b2` · branch `main` · 2026-12-05 14:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1215,6 +1215,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
 | `PAGE_SIZE` | `25` | `src/pages/ContactBackofficePage.tsx` |
 | `PAGE_SIZE` | `12` | `src/pages/CustomerAccountPage.tsx` |
+| `RESEND_COOLDOWN_SECONDS` | `30` | `src/pages/CustomerLoginPage.tsx` |
 | `QUOTE_DRAFT_SAVE_DELAY_MS` | `400` | `src/pages/QuotePage.tsx` |
 | `LINK_ERROR` | `'link'` | `src/pages/SetPasswordPage.tsx` |
 
@@ -1596,7 +1597,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3229 testes em 252 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3240 testes em 255 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1775,6 +1776,7 @@ _nenhum item encontrado_
 | `tests/api/product-page-alert.test.ts` | 5 | alerta de queda do catálogo público · avisa o canal operacional quando o catálogo cai, em vez de só mostrar 503 ao visitante · entrega que falha não compra os cinco minutos de silêncio · duas visitas simultâneas na mesma instância geram um único alerta … |
 | `tests/ui/chaves-armazenamento.test.ts` | 5 | E-171: chaves de armazenamento em um só lugar · a limpeza alcança toda chave marcada como pessoal · as chaves que escapavam da limpeza estão na lista de pessoais · a seleção de produtos continua preservada de propósito … |
 | `tests/ui/ordenacao-chave-catalogo.test.ts` | 5 | E-169 / ordem unica da chave do catalogo · as tres camadas leem a mesma chave, nas mesmas ordens · chave secreta nunca e aceita, venha de qual variavel vier · recursos e origem seguem a mesma regra em todas as camadas … |
+| `tests/ui/reenvio-acesso.test.tsx` | 5 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
 | `src/components/ClearSelectionConfirm.test.tsx` | 4 | confirmacao ao limpar a selecao (PF-44) · pede confirmacao antes de limpar e deixa a pessoa desistir · cancela com Escape e descreve o item unico no singular · nao renderiza nada quando esta fechado |
@@ -1825,6 +1827,8 @@ _nenhum item encontrado_
 | `tests/api/product-page-shell-alert.test.ts` | 3 | origem da falha decide o alerta quando o HTML inicial não carrega · não acusa o catálogo quando só o HTML falhou · ainda alerta a queda do catálogo quando o HTML falha primeiro e a consulta cai depois |
 | `tests/api/contracts/invalid-json.contract.test.ts` | 3 | corpo malformado em todos os POST públicos (E-021) · declara a expectativa de todos os endpoints · %s · %s |
 | `tests/ui/app-route-boundary.test.tsx` | 3 | barreira de erro da rota dentro do layout (E-172) · mantém cabeçalho e rodapé visíveis quando a página quebra · mostra a página normalmente quando não há erro |
+| `tests/ui/aviso-privacidade.test.tsx` | 3 | E-186: aviso de privacidade nomeia quem trata os dados · mostra controlador, encarregado, autoridade e bases legais · sem configuração, não inventa razão social e declara a pendência |
+| `tests/ui/barreira-erro-por-rota.test.tsx` | 3 | E-172: erro de página não derruba o cabeçalho · mantém a navegação visível quando a rota falha · a barreira se refaz quando a rota muda |
 | `tests/ui/estilos-legibilidade.test.ts` | 3 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) |
 | `tests/ui/gift-lovers-signature.test.tsx` | 3 | assinatura Gift Lovers · usa o subconjunto de 1 KB da Inter, não o arquivo latino de 24 KB · o crédito só usa caracteres presentes no subconjunto |
 | `tests/ui/glossario-jornada.test.ts` | 3 | E-151 · glossario da jornada · cada tela usa o termo combinado · nenhuma tela da jornada volta a usar sinonimo |

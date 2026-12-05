@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3f659c092ef637714cd363a359310bda7cf8478b",
+  "sha": "063431e6b2ea551edbd11e1c67878e4cfd774557",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 13:44 UTC",
-  "files_total": 907,
-  "code_files": 601,
-  "code_lines": 105615,
+  "generated_at": "2026-12-05 14:14 UTC",
+  "files_total": 910,
+  "code_files": 604,
+  "code_lines": 105928,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4c64de9b2fceb9c6",
+ "facts_hash": "1f06a0a89a08c4af",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -331,7 +331,7 @@
   "languages": {
    ".ts": 265,
    ".sql": 143,
-   ".tsx": 107,
+   ".tsx": 110,
    ".mjs": 77,
    ".py": 8,
    ".js": 1
@@ -9079,7 +9079,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -9343,7 +9343,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "/produto/:identifier",
@@ -10691,7 +10691,7 @@
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7205,
+   "lines": 7284,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10703,7 +10703,7 @@
     "ContactBackofficePage.tsx: ContactBackofficePage",
     "ContactPage.tsx: ContactPage",
     "CustomerAccountPage.tsx: CustomerAccountPage",
-    "CustomerLoginPage.tsx: CustomerLoginPage",
+    "CustomerLoginPage.tsx: RESEND_COOLDOWN_SECONDS, CustomerLoginPage",
     "CustomerQuotePage.tsx: CustomerQuotePage",
     "HomePage.tsx: HomePage",
     "IdeaLandingPage.tsx: IdeaLandingPage",
@@ -10793,8 +10793,8 @@
   },
   {
    "module": "tests",
-   "files": 92,
-   "lines": 17372,
+   "files": 95,
+   "lines": 17606,
    "tables": [
     "constructor",
     "quote_requests",
@@ -15810,6 +15810,11 @@
     "file": "src/pages/CustomerAccountPage.tsx",
     "name": "PAGE_SIZE",
     "value": "12"
+   },
+   {
+    "file": "src/pages/CustomerLoginPage.tsx",
+    "name": "RESEND_COOLDOWN_SECONDS",
+    "value": "30"
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -29803,6 +29808,30 @@
     "name": "mostra a página normalmente quando não há erro"
    },
    {
+    "file": "tests/ui/aviso-privacidade.test.tsx",
+    "name": "E-186: aviso de privacidade nomeia quem trata os dados"
+   },
+   {
+    "file": "tests/ui/aviso-privacidade.test.tsx",
+    "name": "mostra controlador, encarregado, autoridade e bases legais"
+   },
+   {
+    "file": "tests/ui/aviso-privacidade.test.tsx",
+    "name": "sem configuração, não inventa razão social e declara a pendência"
+   },
+   {
+    "file": "tests/ui/barreira-erro-por-rota.test.tsx",
+    "name": "E-172: erro de página não derruba o cabeçalho"
+   },
+   {
+    "file": "tests/ui/barreira-erro-por-rota.test.tsx",
+    "name": "mantém a navegação visível quando a rota falha"
+   },
+   {
+    "file": "tests/ui/barreira-erro-por-rota.test.tsx",
+    "name": "a barreira se refaz quando a rota muda"
+   },
+   {
     "file": "tests/ui/chaves-armazenamento.test.ts",
     "name": "E-171: chaves de armazenamento em um só lugar"
    },
@@ -29905,6 +29934,26 @@
    {
     "file": "tests/ui/product-card-memo.test.tsx",
     "name": "pai re-renderizado com as mesmas props mantém o cartão vivo e funcional"
+   },
+   {
+    "file": "tests/ui/reenvio-acesso.test.tsx",
+    "name": "E-156: bloco de reenvio do acesso por e-mail"
+   },
+   {
+    "file": "tests/ui/reenvio-acesso.test.tsx",
+    "name": "mostra o bloco, o destino e a contagem depois do primeiro envio"
+   },
+   {
+    "file": "tests/ui/reenvio-acesso.test.tsx",
+    "name": "leva o foco para o campo de código"
+   },
+   {
+    "file": "tests/ui/reenvio-acesso.test.tsx",
+    "name": "libera o reenvio quando a contagem termina e pede outro e-mail"
+   },
+   {
+    "file": "tests/ui/reenvio-acesso.test.tsx",
+    "name": "E-189: o aviso de privacidade aparece junto do formulário"
    },
    {
     "file": "tests/ui/regiao-viva.test.tsx",
@@ -47987,8 +48036,9 @@
   },
   "src/pages/CustomerLoginPage.tsx": {
    "path": "src/pages/CustomerLoginPage.tsx",
-   "lines": 143,
+   "lines": 194,
    "exports": [
+    "const RESEND_COOLDOWN_SECONDS",
     "function CustomerLoginPage"
    ],
    "html_constraints": [
@@ -48003,6 +48053,12 @@
     {
      "field": "customer-code",
      "rules": "max"
+    }
+   ],
+   "params": [
+    {
+     "name": "RESEND_COOLDOWN_SECONDS",
+     "value": "30"
     }
    ],
    "status_values": [
@@ -48202,7 +48258,7 @@
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 31,
+   "lines": 59,
    "exports": [
     "function PrivacyPage"
    ],
@@ -50619,6 +50675,53 @@
     "mostra a página normalmente quando não há erro"
    ]
   },
+  "tests/ui/aviso-privacidade.test.tsx": {
+   "path": "tests/ui/aviso-privacidade.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "E-186: aviso de privacidade nomeia quem trata os dados",
+    "mostra controlador, encarregado, autoridade e bases legais",
+    "sem configuração, não inventa razão social e declara a pendência"
+   ]
+  },
+  "tests/ui/barreira-erro-por-rota.test.tsx": {
+   "path": "tests/ui/barreira-erro-por-rota.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/quebrada",
+     "component": "Broken",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/quebrada",
+     "component": "Broken",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/outra",
+     "component": "Fine",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "navigates": [
+    "/catalogo",
+    "/quebrada"
+   ],
+   "errors": [
+    "falha de render"
+   ],
+   "tests": [
+    "E-172: erro de página não derruba o cabeçalho",
+    "mantém a navegação visível quando a rota falha",
+    "a barreira se refaz quando a rota muda"
+   ]
+  },
   "tests/ui/chaves-armazenamento.test.ts": {
    "path": "tests/ui/chaves-armazenamento.test.ts",
    "lines": 69,
@@ -50701,6 +50804,18 @@
     "E-125: o cartão é memoizado",
     "exporta um componente memo, não a função crua",
     "pai re-renderizado com as mesmas props mantém o cartão vivo e funcional"
+   ]
+  },
+  "tests/ui/reenvio-acesso.test.tsx": {
+   "path": "tests/ui/reenvio-acesso.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "E-156: bloco de reenvio do acesso por e-mail",
+    "mostra o bloco, o destino e a contagem depois do primeiro envio",
+    "leva o foco para o campo de código",
+    "libera o reenvio quando a contagem termina e pede outro e-mail",
+    "E-189: o aviso de privacidade aparece junto do formulário"
    ]
   },
   "tests/ui/regiao-viva.test.tsx": {
@@ -50809,10 +50924,26 @@
   }
  },
  "git": {
-  "sha": "3f659c092ef637714cd363a359310bda7cf8478b",
+  "sha": "063431e6b2ea551edbd11e1c67878e4cfd774557",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "063431e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "src/pages/CustomerLoginPage.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "src/styles.css",
+     "tests/ui/aviso-privacidade.test.tsx",
+     "tests/ui/barreira-erro-por-rota.test.tsx",
+     "tests/ui/reenvio-acesso.test.tsx"
+    ]
+   },
    {
     "sha": "3f659c0",
     "date": "2026-12-05",
@@ -51220,19 +51351,6 @@
      "tests/api/briefing-assets.test.ts",
      "tests/api/customer-proposals.test.ts"
     ]
-   },
-   {
-    "sha": "60cf7bd",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/customerAccount.rpc.test.ts",
-     "src/lib/customerAccount.ts",
-     "src/pages/CustomerQuotePage.adjustment.test.tsx",
-     "src/pages/CustomerQuotePage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -51242,7 +51360,7 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    21
+    22
    ],
    [
     "tests/api/contracts/validation-matrix.contract.test.ts",
@@ -51251,10 +51369,6 @@
    [
     "e2e/smoke.spec.ts",
     4
-   ],
-   [
-    "src/lib/customerAccount.ts",
-    3
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -51277,7 +51391,11 @@
     3
    ],
    [
-    "src/pages/CustomerQuotePage.tsx",
+    "src/styles.css",
+    2
+   ],
+   [
+    "src/lib/customerAccount.ts",
     2
    ],
    [

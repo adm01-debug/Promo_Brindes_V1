@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (372)",
+   "TypeScript (375)",
    "Markdown (211)",
    "SQL (143)",
    "JavaScript (78)",
@@ -961,7 +961,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 259
+   "linhas": 262
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -991,7 +991,7 @@
   {
    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
    "titulo": "Plano de correções e melhorias em 190 etapas — Promo Brindes V1",
-   "linhas": 1349
+   "linhas": 1355
   },
   {
    "arquivo": "docs/PLANO_CORRECOES_50_ETAPAS_20260913.md",
