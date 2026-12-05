@@ -370,7 +370,11 @@ p { text-wrap: pretty; }
 
 
 .text-link,
-.back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 750; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.86rem; font-weight: 750; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+
+/* N-003/N-009: saída única das telas de erro e "não encontrado". */
+.return-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
 
 .text-link:hover,

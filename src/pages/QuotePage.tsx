@@ -7,6 +7,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
+import { BackLink } from '../components/BackLink';
 import { ClearSelectionConfirm } from '../components/ClearSelectionConfirm';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { useQuoteCart } from '../context/quoteCart';
@@ -692,7 +693,7 @@ export default function QuotePage() {
       <div className="quote-page__header" role="group" aria-label="Resumo do seu briefing">
         <div className="container">
           <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção de produtos · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
-          <Link className="back-link" to="/catalogo"><ArrowLeft size={17} /> Continuar escolhendo</Link>
+          <BackLink to="/catalogo" label="Continuar escolhendo" />
           <span className="section-kicker">Seleção feita. Contexto agora.</span>
           <h1>Transforme sua seleção em briefing.</h1>
           <p>Revise quantidades e compartilhe o essencial. Não há pagamento nem compromisso nesta etapa.</p>

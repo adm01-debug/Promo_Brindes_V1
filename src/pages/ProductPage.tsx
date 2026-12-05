@@ -19,6 +19,7 @@ import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { ProductLimits } from '../components/ProductLimits';
+import { ReturnActions } from '../components/ReturnActions';
 import { ProductGallery } from '../components/ProductGallery';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { Seo } from '../components/Seo';
@@ -142,7 +143,7 @@ export default function ProductPage() {
     return <><Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
   }
   if (!product) {
-    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><Link className="button button--dark" to={listReturn || '/catalogo'}><ArrowLeft size={17} /> {listReturn ? listReturnLabel(listReturn) : 'Voltar ao catálogo'}</Link></div></>;
+    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><ReturnActions fallbackTo="/catalogo" fallbackLabel="Voltar ao catálogo" /></div></>;
   }
 
   return (

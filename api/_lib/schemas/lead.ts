@@ -1,3 +1,4 @@
+/** E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */
 import { z } from 'zod';
 import { allowedSiteOrigins } from '../siteOrigin.js';
 import { PRIVACY_NOTICE_VERSION } from '../../../shared/privacyNotice.js';

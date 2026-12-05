@@ -25,7 +25,9 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync, readFileSync } from 'node:fs';
 
 const OUT = 'docs/INDICE_EXECUCAO_PLANOS_20261122.md';
-const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'site-supabase', 'docs/contexto/regras/manual'];
+// `vitest.node.config.ts` e `vite.config.ts` ficam na raiz e também citam ids:
+// sem eles a E-045, que mora ali, nunca aparecia no índice.
+const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'site-supabase', 'docs/contexto/regras/manual', 'vitest.node.config.ts', 'vite.config.ts'];
 const TOTAL = { E: 190, N: 200 };
 const PLANS = {
   E: 'docs/PLANO_CORRECOES_190_ETAPAS_20261122.md',
@@ -42,7 +44,9 @@ function markersFromCode() {
     out = execFileSync('grep', ['-rnoP', '--include=*.ts', '--include=*.tsx', '--include=*.mjs',
       '--include=*.sql', '--include=*.md', '--include=*.yml',
       '--exclude=gerar-indice-etapas.mjs', `--exclude=${OUT.split('/').pop()}`,
-      '\\b[EN]-\\d{3}\\b', ...DIRS],
+      // `\b` do grep -P é ASCII: em arquivo UTF-8 ele conta byte e não acha
+      // `E-045` ao lado de um acento. Lookaround por classe explícita resolve.
+      '(?<![A-Za-z0-9_-])[EN]-\\d{3}(?![0-9])', ...DIRS],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   } catch (error) {
     if (error.status !== 1) throw error; // 1 = nenhuma ocorrência, não é falha
