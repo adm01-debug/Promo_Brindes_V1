@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { navLabelFor } from '../lib/navigation';
 
 export default function AboutPage() {
   return (
@@ -11,7 +12,7 @@ export default function AboutPage() {
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Sobre" }]} /></div>
       <header className="content-hero content-hero--green">
         <div className="container content-hero__grid">
-          <div><span className="section-kicker">Como trabalhamos</span><h1>Sua ideia vem primeiro. O produto vem depois.</h1></div>
+          <div><span className="section-kicker">{navLabelFor('/sobre')}</span><h1>Sua ideia vem primeiro. O produto vem depois.</h1></div>
           <p>O catálogo é o ponto de partida. A melhor escolha aparece quando entendemos a ação, o público, a quantidade e o momento da sua marca.</p>
         </div>
       </header>

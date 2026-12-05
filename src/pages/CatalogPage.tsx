@@ -16,6 +16,7 @@ import { useEffect, useMemo, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
+import { navLabelFor } from '../lib/navigation';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
@@ -52,7 +53,7 @@ export default function CatalogPage() {
     <>
       <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
       <div className="catalog-hero"><div className="container">
-        <span className="section-kicker">Busca visual · curadoria humana</span>
+        <span className="section-kicker">{navLabelFor('/catalogo')} · curadoria humana</span>
         <h1>Sua seleção começa aqui.</h1>
         <p>Explore sem login, adicione o que conversa com a campanha e deixe valores, personalização e prazo para a proposta.</p>
         <SearchAutocomplete
