@@ -1,7 +1,8 @@
+import { STORAGE_KEYS } from './storageKeys';
 import type { QuoteBriefingForm, QuoteContact } from '../types';
 import { EMPTY_QUOTE_BRIEFING, quoteBriefingForm } from './quoteBriefing';
 
-const STORAGE_KEY = 'promo-brindes:quote-draft:v1';
+const STORAGE_KEY = STORAGE_KEYS.quoteDraft.name;
 const MAX_AGE_MS = 24 * 60 * 60 * 1_000;
 
 /** O rascunho vive somente nesta aba e expira em 24 horas. */

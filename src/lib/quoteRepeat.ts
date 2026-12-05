@@ -1,8 +1,9 @@
+import { STORAGE_KEYS } from './storageKeys';
 import type { CampaignBrief, QuoteBriefingDetails } from '../types';
 import { normalizeCampaignBrief } from './campaignBrief';
 import { normalizeQuoteBriefing } from './quoteBriefing';
 
-const STORAGE_KEY = 'promo-brindes:quote-repeat:v1';
+const STORAGE_KEY = STORAGE_KEYS.quoteRepeat.name;
 const MAX_AGE_MS = 30 * 60 * 1_000;
 
 export interface QuoteRepeatQuantityChange {

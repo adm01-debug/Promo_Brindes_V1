@@ -1,6 +1,7 @@
+import { STORAGE_KEYS } from './storageKeys';
 import type { ContactLead } from '../types';
 
-const STORAGE_KEY = 'promo-brindes:contact-draft:v1';
+const STORAGE_KEY = STORAGE_KEYS.contactDraft.name;
 const MAX_AGE_MS = 24 * 60 * 60 * 1_000;
 
 /** O rascunho do contato vive somente nesta aba e expira em 24 horas. */

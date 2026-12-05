@@ -1,3 +1,4 @@
+import { STORAGE_KEYS } from '../lib/storageKeys';
 import {
   type ReactNode,
   useCallback,
@@ -18,7 +19,7 @@ import { cartReducer, loadInitialQuoteCartState, type CartState } from './quoteC
 /** Piso de exibição dos avisos dispensáveis (N-039). */
 export const NOTICE_MIN_DURATION_MS = 10_000;
 
-const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
+const STORAGE_KEY = STORAGE_KEYS.quoteSelection.name;
 
 export function QuoteCartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, undefined, loadInitialQuoteCartState);

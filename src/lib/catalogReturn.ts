@@ -1,3 +1,4 @@
+import { STORAGE_KEYS } from './storageKeys';
 /**
  * N-001/N-002/N-006 do plano de navegação: a ficha de produto sabe de onde a
  * pessoa veio (busca, filtros e página) para devolvê-la à mesma lista.
@@ -8,7 +9,7 @@
  * - Só caminhos internos de listas conhecidas são aceitos: nada de URL externa
  *   nem de rotas privadas.
  */
-const STORAGE_KEY = 'promo-brindes:last-list:v1';
+const STORAGE_KEY = STORAGE_KEYS.lastList.name;
 const LIST_PATH = /^\/(catalogo|catalogos|datas-comemorativas|montar-kit|ideias\/[a-z0-9-]+)?(?:\?[^#]*)?$/i;
 
 export interface ProductLinkState {

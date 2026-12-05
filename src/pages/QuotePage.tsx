@@ -1,6 +1,7 @@
 import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Mail, MessageCircle, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { STORAGE_KEYS } from '../lib/storageKeys';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -178,7 +179,7 @@ export default function QuotePage() {
     }
     cart.setCampaign(campaign);
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   };
   const updateActiveCampaign = <Key extends keyof CampaignBrief>(key: Key, value: CampaignBrief[Key]) => {
     const next: CampaignBrief = {
@@ -191,7 +192,7 @@ export default function QuotePage() {
     }
     cart.setCampaign(next);
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   };
   const minimumDeadline = localDateInputValue();
   const deadlineNotice = shortDeadlineNotice(contact.deadline);
@@ -321,7 +322,7 @@ export default function QuotePage() {
     setContact((current) => ({ ...current, [key]: value }));
     lastQuoteFieldRef.current = key;
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
   }
 
@@ -346,7 +347,7 @@ export default function QuotePage() {
     // PF-54: registra quais dimensões do resumo foram ajustadas, nunca o texto.
     trackFunnelEvent('summary_edited', { field: key, filled: Boolean(String(value ?? '').trim()) });
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   }
 
   function commitItemQuantity(key: string, minimum: number) {
@@ -426,7 +427,7 @@ export default function QuotePage() {
       return;
     }
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   }, [cart.items]);
 
   async function submit(event: FormEvent) {
@@ -480,7 +481,7 @@ export default function QuotePage() {
     submitAbortControllerRef.current = controller;
     const submittedSelection = latestSelectionRef.current;
     try {
-      const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt('promo-brindes:quote-attempt');
+      const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
       requestAttemptRef.current = attempt;
       const payload = buildQuotePayload(contact, submittedSelection.items, undefined, attempt.submittedAt, attempt.id, submittedSelection.campaign, normalizeQuoteBriefing(briefing));
       const result = await submitQuoteRequest(payload, controller.signal);
@@ -519,7 +520,7 @@ export default function QuotePage() {
           assets: pendingAssets,
         });
         requestAttemptRef.current = null;
-        clearSubmissionAttempt('promo-brindes:quote-attempt');
+        clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
 
         if (result.requestId && briefingAssetIds.length && auth.user) {
           try {
