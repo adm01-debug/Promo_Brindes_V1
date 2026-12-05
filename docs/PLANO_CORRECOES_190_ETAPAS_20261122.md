@@ -1127,11 +1127,12 @@ Ação: concentrar a leitura em um módulo que exporte os valores já resolvidos
 Verificação: `npm run typecheck` e a suíte passam; teste espera erro claro quando a variável obrigatória falta.
 Diff: ~90 linhas · 11 arquivos. Depende de: E-167.
 
-### E-169 · [P2] · configuração — Chave do catálogo resolvida de três formas diferentes
+### E-169 · ✅ · [P2] · configuração — Chave do catálogo resolvida de três formas diferentes
 Onde: `api/_lib/catalogValidation.ts:66`, `api/_lib/publicProductPage.ts:63, 84, 95`, `api/sitemap.ts:135, 138, 139`, `src/lib/catalog.ts:6-7, 23-45`.
 Ação: um módulo compartilhado com a ordem única de resolução da chave, do recurso e da origem, usado pelas duas camadas. Hoje a mesma chave tem três ordens de precedência, e um ambiente mal configurado funciona em um ponto e falha em outro.
 Verificação: teste cobre as três ordens antigas e exige o mesmo resultado da nova.
 Diff: ~110 linhas · 7 arquivos. Depende de: E-167.
+Feita em: `shared/catalogAccess.ts` — ordem única de chave (`CATALOG_SUPABASE_PUBLISHABLE_KEY` → `VITE_SUPABASE_PUBLISHABLE_KEY`), recurso (`v_products_public` só quando pedido) e origem (`VITE_PUBLIC_URL` → `SITE_PUBLIC_ORIGIN`, só `https:`), recusando chave `sb_secret_`; importado por `api/_lib/catalogValidation.ts`, `api/_lib/publicProductPage.ts`, `api/sitemap.ts` e `src/lib/catalog.ts` (o bundle passou a reexportar a mesma regra em vez de manter um clone). `tests/ui/ordenacao-chave-catalogo.test.ts`: as quatro combinações de ambiente dão o mesmo resultado nas duas camadas e uma varredura falha se qualquer camada voltar a ler `process.env.VITE_SUPABASE_PUBLISHABLE_KEY` direto (provado por mutação).
 
 ### E-170 · [P3] · duplicação — Versão do aviso de privacidade literal em seis pontos
 Onde: `api/_lib/contracts.ts:26, 284, 292`, `src/types.ts:165`, `src/lib/quoteRequest.ts:40`, `src/lib/contactRequest.ts:16`.

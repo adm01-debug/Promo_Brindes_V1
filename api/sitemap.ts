@@ -2,6 +2,7 @@ import { ideaLandingIds } from '../shared/ideaLandingPages.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { configuredSiteOrigin } from './_lib/publicProductPage.js';
+import { LEGACY_PRODUCT_RESOURCE, resolveCatalogApiKey, resolveCatalogResource } from '../shared/catalogAccess.js';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const SUPABASE_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
@@ -63,27 +64,7 @@ class CatalogHttpError extends Error {
   }
 }
 
-function publicApiKey(candidate?: string): string {
-  const value = candidate?.trim();
-  if (!value || value.startsWith('sb_secret_')) return '';
-  const parts = value.split('.');
-  if (parts.length === 3) {
-    try {
-      const tokenPayload = parts[1];
-      if (!tokenPayload) return '';
-      const encoded = tokenPayload.replace(/-/g, '+').replace(/_/g, '/');
-      const payload = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, '='))) as { role?: string };
-      if (payload.role !== 'anon') return '';
-    } catch {
-      return '';
-    }
-  } else if (!value.startsWith('sb_publishable_')) return '';
-  return value;
-}
 
-function productResource(candidate?: string): 'v_site_products_public' | 'v_products_public' {
-  return candidate?.trim() === 'v_products_public' ? 'v_products_public' : 'v_site_products_public';
-}
 
 function escapeXml(value: string): string {
   return value.replace(/[<>&'"]/g, (character) => ({
@@ -156,8 +137,9 @@ export default async function handler(request: VercelRequest, response: VercelRe
   const siteUrl = configuredSiteOrigin();
   const currentCatalogPreviews = catalogPreviews();
   const maxProductUrls = MAX_SITEMAP_URLS - STATIC_PAGES.length - Object.keys(currentCatalogPreviews).length - Object.keys(occasionPreviews).length;
-  const apiKey = publicApiKey(process.env.VITE_SUPABASE_PUBLISHABLE_KEY);
-  const preferredResource = productResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE);
+  // E-169: ordem unica em shared/catalogAccess.ts.
+  const apiKey = resolveCatalogApiKey(process.env as Record<string, string | undefined>);
+  const preferredResource = resolveCatalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE);
   let products: ProductSitemapRow[] = [];
   let catalogAvailable = true;
 
@@ -166,7 +148,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   } catch (error) {
     if (preferredResource !== 'v_products_public' && error instanceof CatalogHttpError && error.status === 404) {
       try {
-        products = await fetchAllProducts('v_products_public', apiKey, maxProductUrls);
+        products = await fetchAllProducts(LEGACY_PRODUCT_RESOURCE, apiKey, maxProductUrls);
       } catch {
         catalogAvailable = false;
       }

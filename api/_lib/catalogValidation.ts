@@ -1,3 +1,4 @@
+import { resolveCatalogApiKey } from '../../shared/catalogAccess.js';
 import { RequestValidationError, type NormalizedQuotePayload } from './contracts.js';
 
 const CANONICAL_CATALOG_URL = 'https://doufsxqlfjyuvxuezpln.supabase.co';
@@ -58,7 +59,8 @@ function canonicalImage(row: CatalogRow): string {
 }
 
 function catalogKey(): string {
-  const key = process.env.CATALOG_SUPABASE_PUBLISHABLE_KEY?.trim() || process.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
+  // E-169: ordem unica em shared/catalogAccess.ts — a mesma das outras camadas.
+  const key = resolveCatalogApiKey(process.env as Record<string, string | undefined>);
   if (!key || key.startsWith('sb_secret_')) {
     throw new RequestValidationError('A validação do catálogo está indisponível. Tente novamente em alguns instantes.', 503, 'catalog_validation_unavailable');
   }

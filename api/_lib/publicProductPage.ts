@@ -1,12 +1,13 @@
 import { FALLBACK_SITE_ORIGIN } from '../../shared/siteOrigin.js';
+import { CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, resolveCatalogApiKey, resolveCatalogOrigin, resolveCatalogResource } from '../../shared/catalogAccess.js';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { UUID_PATTERN } from './identifiers.js';
 import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './pageShell.js';
 import { productJsonLd, productMetaDescription } from '../../shared/structuredData.js';
 
-const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
-const CATALOG_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
+// E-169: chave, recurso e origem resolvidos em shared/catalogAccess.ts.
+const CATALOG_URL = CANONICAL_CATALOG_URL;
 // E-167: mesmo literal do cliente, em um lugar só.
 const FALLBACK_SITE_URL = FALLBACK_SITE_ORIGIN;
 const PRODUCT_FIELDS = 'id,name,sku,slug,short_description,description,ai_summary,ai_description,primary_image_url,primary_image_fallback_url,set_image_url,og_image_url,images';
@@ -35,26 +36,6 @@ export class PublicProductPageError extends Error {
   }
 }
 
-function publicApiKey(candidate?: string): string {
-  const value = candidate?.trim();
-  if (!value || value.startsWith('sb_secret_')) return '';
-  const parts = value.split('.');
-  if (parts.length === 3) {
-    try {
-      const tokenPayload = parts[1];
-      if (!tokenPayload) return '';
-      const payload = JSON.parse(atob(tokenPayload.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(tokenPayload.length / 4) * 4, '='))) as { role?: string };
-      return payload.role === 'anon' ? value : '';
-    } catch {
-      return '';
-    }
-  }
-  return value.startsWith('sb_publishable_') ? value : '';
-}
-
-function catalogResource(candidate?: string): 'v_site_products_public' | 'v_products_public' {
-  return candidate?.trim() === 'v_products_public' ? 'v_products_public' : 'v_site_products_public';
-}
 
 function imageCandidates(row: PublicProductRow): string[] {
   const fromImages = Array.isArray(row.images) ? row.images.filter((image): image is string => typeof image === 'string' && image.trim().length > 0) : [];
@@ -69,13 +50,7 @@ function galleryFirstImage(row: PublicProductRow): string | undefined {
 }
 
 export function configuredSiteOrigin(): string {
-  const candidate = process.env.VITE_PUBLIC_URL?.trim() || process.env.SITE_PUBLIC_ORIGIN?.trim() || FALLBACK_SITE_URL;
-  try {
-    const url = new URL(candidate);
-    return url.protocol === 'https:' ? url.origin : FALLBACK_SITE_URL;
-  } catch {
-    return FALLBACK_SITE_URL;
-  }
+  return resolveCatalogOrigin(process.env as Record<string, string | undefined>, FALLBACK_SITE_URL);
 }
 
 function isValidAppShell(html: string): boolean {
@@ -90,7 +65,7 @@ export function validProductIdentifier(value: string): boolean {
 
 export async function fetchPublicProduct(identifier: string): Promise<PublicProductRow | null> {
   if (!validProductIdentifier(identifier)) throw new PublicProductPageError(400, 'Identificador de produto inválido.');
-  const apiKey = publicApiKey(process.env.VITE_SUPABASE_PUBLISHABLE_KEY);
+  const apiKey = resolveCatalogApiKey(process.env as Record<string, string | undefined>);
   if (!apiKey) throw new PublicProductPageError(503, 'Catálogo público não configurado.');
   const isUuid = UUID_PATTERN.test(identifier);
   const params = new URLSearchParams({ select: PRODUCT_FIELDS, is_active: 'eq.true', limit: '1' });
@@ -101,8 +76,8 @@ export async function fetchPublicProduct(identifier: string): Promise<PublicProd
     headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}`, Accept: 'application/json' }, signal: controller.signal,
   });
   try {
-    let response = await get(catalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE));
-    if (response.status === 404 && catalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE) !== 'v_products_public') response = await get('v_products_public');
+    let response = await get(resolveCatalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE));
+    if (response.status === 404 && resolveCatalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE) !== 'v_products_public') response = await get(LEGACY_PRODUCT_RESOURCE);
     if (!response.ok) throw new PublicProductPageError(503, 'Catálogo temporariamente indisponível.');
     // O timer só é limpo após JSON; o corpo também faz parte da consulta.
     const products = await response.json().catch(() => null);
