@@ -10,6 +10,7 @@ import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePe
 import { trackFunnelEvent } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 
 export function QuoteDrawer() {
@@ -84,6 +85,9 @@ export function QuoteDrawer() {
     // Só a rota deve fechar o drawer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
+
+  // N-029: o gesto de voltar fecha o painel, em vez de abandonar a página.
+  useOverlayHistory(cart.drawerOpen, () => cart.setDrawerOpen(false));
 
   useEffect(() => {
     if (!cart.drawerOpen) return;
