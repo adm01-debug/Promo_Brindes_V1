@@ -71,7 +71,7 @@ export function customerStatusLabel(status: CustomerQuoteStatus): string {
 }
 
 const NEXT_STEP_BY_STATUS: Record<CustomerQuoteStatus, string> = {
-  new: 'Recebemos sua solicitação. O próximo passo é a leitura do briefing pelo nosso time de especialistas.',
+  new: 'Recebemos seu briefing. O próximo passo é a leitura pelo nosso time de especialistas.',
   triaged: 'Seu briefing está em análise. Em seguida montamos a curadoria das opções.',
   in_progress: 'Estamos selecionando produtos e quantidades. Depois disso a proposta fica disponível aqui.',
   quoted: 'Sua proposta está disponível acima. Abra o arquivo, confira as versões e envie um pedido de ajuste se precisar.',

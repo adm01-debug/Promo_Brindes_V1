@@ -10,7 +10,7 @@ describe('contrato da Área do Cliente', () => {
   });
 
   it('explica o proximo passo de cada status da solicitacao (PF-29)', () => {
-    expect(customerNextStep('new')).toContain('leitura do briefing');
+    expect(customerNextStep('new')).toContain('leitura pelo nosso time');
     expect(customerNextStep('triaged')).toContain('análise');
     expect(customerNextStep('in_progress')).toContain('proposta fica disponível');
     expect(customerNextStep('quoted')).toContain('pedido de ajuste');
