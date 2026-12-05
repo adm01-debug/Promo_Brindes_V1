@@ -7,7 +7,7 @@
    "modulo": "api",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2790,
+   "linhas": 2836,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -143,9 +143,9 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 22,
+   "arquivos": 23,
    "testes": 0,
-   "linhas": 2958,
+   "linhas": 2980,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

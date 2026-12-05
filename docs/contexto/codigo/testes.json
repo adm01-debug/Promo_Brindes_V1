@@ -1444,20 +1444,20 @@
   {
    "arquivo": "tests/api/notification-events-resend.test.ts",
    "tipo": "unit",
-   "linhas": 295,
+   "linhas": 334,
    "testa": [
     "api/notification-events-resend.ts"
    ],
-   "casos": 21
+   "casos": 24
   },
   {
    "arquivo": "tests/api/notification-events-whatsapp.test.ts",
    "tipo": "unit",
-   "linhas": 337,
+   "linhas": 366,
    "testa": [
     "api/notification-events-whatsapp.ts"
    ],
-   "casos": 22
+   "casos": 24
   },
   {
    "arquivo": "tests/api/notifications.test.ts",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0212abeae1ffc14eae4f9bc89f2eafc6b0a3c6e0",
+  "commit": "c0df7dc691713091dfb4b3b3447a6bbab77daf9e",
   "branch": "main",
-  "data_commit": "2026-12-04T23:37:16Z",
+  "data_commit": "2026-12-05T01:07:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c0df7dc",
+    "data": "2026-12-04",
+    "assunto": "feat(api): despacho dos webhooks por versao do formato do evento (E-042) (#463)"
+   },
+   {
+    "sha": "2f43867",
+    "data": "2026-12-04",
+    "assunto": "test(api): recusa por content-length declarado nos webhooks (E-050) (#461)"
+   },
    {
     "sha": "0212abe",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "3375fe9",
     "data": "2026-12-04",
     "assunto": "chore(docs): indice reconhece as etapas E-060 a E-082 entregues (#441)"
-   },
-   {
-    "sha": "2f3d86e",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)"
-   },
-   {
-    "sha": "607e3ca",
-    "data": "2026-12-04",
-    "assunto": "fix(conta): confirmacao de exclusao ignora maiusculas e valida o e-mail da conta (E-083) (#405)"
    }
   ],
-  "arquivos_mudados_7d": 506,
+  "arquivos_mudados_7d": 507,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 40
+    "mudancas": 42
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 72
+    "mudancas": 70
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 70
+    "mudancas": 69
+   },
+   {
+    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+    "mudancas": 42
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 41
-   },
-   {
-    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 40
    },
    {
     "arquivo": "package-lock.json",
@@ -250,19 +250,15 @@
     "mudancas": 26
    },
    {
-    "arquivo": "api/notifications.ts",
-    "mudancas": 25
-   },
-   {
     "arquivo": "vercel.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 23
    },
    {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "arquivo": "api/notifications.ts",
     "mudancas": 22
    },
    {
@@ -270,15 +266,15 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 22
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 22
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 21
    },
    {
@@ -286,22 +282,26 @@
     "mudancas": 21
    },
    {
-    "arquivo": "api/_lib/siteDatabase.ts",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "api/retention.ts",
-    "mudancas": 20
-   },
-   {
     "arquivo": "tests/api/lead-requests.test.ts",
     "mudancas": 20
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 19
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 222
+    "commits": 224
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1061,
-  "arquivos_codigo": 439,
-  "linhas_codigo": 79018,
+  "arquivos_total": 1062,
+  "arquivos_codigo": 440,
+  "linhas_codigo": 79154,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -339,8 +339,8 @@
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 22,
-   "linhas": 2958
+   "arquivos": 23,
+   "linhas": 2980
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -372,11 +372,11 @@
   },
   "api/notification-events-resend.ts": {
    "arquivos": 1,
-   "linhas": 136
+   "linhas": 166
   },
   "api/notification-events-whatsapp.ts": {
    "arquivos": 1,
-   "linhas": 208
+   "linhas": 224
   },
   "api/notifications.ts": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "tests/api": {
    "arquivos": 40,
-   "linhas": 7543
+   "linhas": 7611
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

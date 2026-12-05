@@ -66,6 +66,9 @@
   "api/_lib/siteRpcContract.ts": [
    "src/types/site-database.types.ts"
   ],
+  "api/_lib/webhookVersion.ts": [
+   "api/_lib/observability.ts"
+  ],
   "api/briefing-assets.ts": [
    "api/_lib/apiTypes.ts",
    "api/_lib/fileSignatures.ts",
@@ -111,13 +114,15 @@
    "api/_lib/httpRequest.ts",
    "api/_lib/observability.ts",
    "api/_lib/siteDatabase.ts",
-   "api/_lib/webhookSignature.ts"
+   "api/_lib/webhookSignature.ts",
+   "api/_lib/webhookVersion.ts"
   ],
   "api/notification-events-whatsapp.ts": [
    "api/_lib/httpRequest.ts",
    "api/_lib/observability.ts",
    "api/_lib/siteDatabase.ts",
-   "api/_lib/webhookSignature.ts"
+   "api/_lib/webhookSignature.ts",
+   "api/_lib/webhookVersion.ts"
   ],
   "api/notifications.ts": [
    "api/_lib/apiTypes.ts",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0212abeae1ffc14eae4f9bc89f2eafc6b0a3c6e0",
+  "sha": "c0df7dc691713091dfb4b3b3447a6bbab77daf9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-04 23:37 UTC",
-  "files_total": 887,
-  "code_files": 583,
-  "code_lines": 104290,
+  "generated_at": "2026-12-05 01:17 UTC",
+  "files_total": 888,
+  "code_files": 584,
+  "code_lines": 104426,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c174533efd7aed47",
+ "facts_hash": "5a7e3e263a89a753",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 250,
+   ".ts": 251,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 38,
-   "lines": 5748,
+   "files": 39,
+   "lines": 5816,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9897,7 +9897,8 @@
     "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse",
     "siteOrigin.ts: allowedSiteOrigins",
     "siteRpcContract.ts: SiteRpcName, SiteRpcArgs",
-    "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature"
+    "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature",
+    "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -9954,7 +9955,8 @@
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
     "api/_lib/siteRpcContract.ts",
-    "api/_lib/webhookSignature.ts"
+    "api/_lib/webhookSignature.ts",
+    "api/_lib/webhookVersion.ts"
    ]
   },
   {
@@ -10794,7 +10796,7 @@
   {
    "module": "tests",
    "files": 84,
-   "lines": 16617,
+   "lines": 16685,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13356,8 +13358,16 @@
     "text": "E-056: resposta de webhook nunca deve ser guardada em cache intermediário."
    },
    {
+    "file": "api/notification-events-resend.ts",
+    "text": "tocar em assinatura, limite de corpo nem resposta HTTP."
+   },
+   {
     "file": "api/notification-events-whatsapp.ts",
     "text": "E-056: resposta de webhook nunca deve ser guardada em cache intermediário."
+   },
+   {
+    "file": "api/notification-events-whatsapp.ts",
+    "text": "um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência."
    },
    {
     "file": "api/notifications.ts",
@@ -15385,6 +15395,11 @@
     "value": "300"
    },
    {
+    "file": "api/_lib/webhookVersion.ts",
+    "name": "WEBHOOK_VERSION_HEADER",
+    "value": "'x-webhook-version'"
+   },
+   {
     "file": "shared/campaignYears.ts",
     "name": "CAMPAIGN_TIME_ZONE",
     "value": "'America/Sao_Paulo'"
@@ -16506,16 +16521,34 @@
   ],
   "calc_fns": [
    {
+    "file": "api/notification-events-resend.ts",
+    "name": "applyResendEvent",
+    "params": "payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI",
+    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); return applyResendEventV1(payload, eventType, emailId, providerEventId);"
+   },
+   {
+    "file": "api/notification-events-resend.ts",
+    "name": "applyResendEventV1",
+    "params": "payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string,",
+    "body": "let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' }); occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS); try { const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_ …"
+   },
+   {
     "file": "api/notification-events-whatsapp.ts",
     "name": "applyStatus",
-    "params": "status: WhatsAppStatus",
-    "body": "// E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOString(); if (status.timestamp !== undefi …"
+    "params": "status: WhatsAppStatus, version: WebhookEventVersion",
+    "body": "if (version !== 'v1') return 'ignored'; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOS …"
    },
    {
     "file": "api/notification-events-whatsapp.ts",
     "name": "applyStatusesWithLimit",
-    "params": "statuses: WhatsAppStatus[], limit: number",
-    "body": "const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status)))); } return outcomes;"
+    "params": "statuses: WhatsAppStatus[], limit: number, version: WebhookEventVersion",
+    "body": "const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status, version)))); } return outcomes;"
+   },
+   {
+    "file": "api/notification-events-whatsapp.ts",
+    "name": "applyWhatsAppEvent",
+    "params": "payload: WhatsAppWebhookPayload, version: WebhookEventVersion",
+    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { …"
    },
    {
     "file": "api/_lib/contracts.ts",
@@ -28131,6 +28164,14 @@
    },
    {
     "file": "tests/api/notification-events-resend.test.ts",
+    "name": "E-042: cabeçalho x-webhook-version v1 segue o despacho normal"
+   },
+   {
+    "file": "tests/api/notification-events-resend.test.ts",
+    "name": "E-042: versão de webhook desconhecida responde 400 e não chama a RPC"
+   },
+   {
+    "file": "tests/api/notification-events-resend.test.ts",
     "name": "email.bounced extrai bounce.type como bounce_reason"
    },
    {
@@ -28152,6 +28193,10 @@
    {
     "file": "tests/api/notification-events-resend.test.ts",
     "name": "recusa corpo acima de 256 KiB antes de verificar assinatura"
+   },
+   {
+    "file": "tests/api/notification-events-resend.test.ts",
+    "name": "E-050: content-length declarado acima do teto vira 413 sem materializar o corpo"
    },
    {
     "file": "tests/api/notification-events-resend.test.ts",
@@ -28227,6 +28272,10 @@
    },
    {
     "file": "tests/api/notification-events-whatsapp.test.ts",
+    "name": "E-042: versão de webhook desconhecida responde 400 e não chama a RPC"
+   },
+   {
+    "file": "tests/api/notification-events-whatsapp.test.ts",
     "name": "rejeita assinatura ausente ou inválida sem chamar o banco"
    },
    {
@@ -28276,6 +28325,10 @@
    {
     "file": "tests/api/notification-events-whatsapp.test.ts",
     "name": "recusa lotes com mais de cem status sem iniciar chamadas ao banco"
+   },
+   {
+    "file": "tests/api/notification-events-whatsapp.test.ts",
+    "name": "E-050: content-length declarado acima do teto vira 413 sem ler o corpo"
    },
    {
     "file": "tests/api/notification-events-whatsapp.test.ts",
@@ -37081,7 +37134,7 @@
   },
   "api/notification-events-resend.ts": {
    "path": "api/notification-events-resend.ts",
-   "lines": 136,
+   "lines": 166,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES"
@@ -37107,9 +37160,22 @@
     }
    ],
    "rule_comments": [
-    "E-056: resposta de webhook nunca deve ser guardada em cache intermediário."
+    "E-056: resposta de webhook nunca deve ser guardada em cache intermediário.",
+    "tocar em assinatura, limite de corpo nem resposta HTTP."
    ],
    "doc": "Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
+   "calc_fns": [
+    {
+     "name": "applyResendEvent",
+     "params": "payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI",
+     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); return applyResendEventV1(payload, eventType, emailId, providerEventId);"
+    },
+    {
+     "name": "applyResendEventV1",
+     "params": "payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string,",
+     "body": "let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' }); occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS); try { const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_ …"
+    }
+   ],
    "webhook_events": [
     "email.bounced",
     "email.complained",
@@ -37118,7 +37184,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "path": "api/notification-events-whatsapp.ts",
-   "lines": 208,
+   "lines": 224,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES",
@@ -37160,19 +37226,25 @@
     }
    ],
    "rule_comments": [
-    "E-056: resposta de webhook nunca deve ser guardada em cache intermediário."
+    "E-056: resposta de webhook nunca deve ser guardada em cache intermediário.",
+    "um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência."
    ],
    "doc": "Etapa 30 (R07): webhook de entrega/devolução da Meta (WhatsApp Cloud API). Mesmo racional de api/notification-events-resend.ts para o estilo Request/Response (Web API): verificação de assinatura exige os bytes BRUTOS do corpo, e os helpers clássicos só desligam por env var de projeto inteiro. Ver o …",
    "calc_fns": [
     {
      "name": "applyStatus",
-     "params": "status: WhatsAppStatus",
-     "body": "// E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOString(); if (status.timestamp !== undefi …"
+     "params": "status: WhatsAppStatus, version: WebhookEventVersion",
+     "body": "if (version !== 'v1') return 'ignored'; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOS …"
     },
     {
      "name": "applyStatusesWithLimit",
-     "params": "statuses: WhatsAppStatus[], limit: number",
-     "body": "const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status)))); } return outcomes;"
+     "params": "statuses: WhatsAppStatus[], limit: number, version: WebhookEventVersion",
+     "body": "const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status, version)))); } return outcomes;"
+    },
+    {
+     "name": "applyWhatsAppEvent",
+     "params": "payload: WhatsAppWebhookPayload, version: WebhookEventVersion",
+     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { …"
     }
    ]
   },
@@ -38070,6 +38142,21 @@
     {
      "name": "SVIX_TIMESTAMP_TOLERANCE_SECONDS",
      "value": "300"
+    }
+   ]
+  },
+  "api/_lib/webhookVersion.ts": {
+   "path": "api/_lib/webhookVersion.ts",
+   "lines": 22,
+   "exports": [
+    "type WebhookEventVersion",
+    "const WEBHOOK_VERSION_HEADER",
+    "function resolveWebhookVersion"
+   ],
+   "params": [
+    {
+     "name": "WEBHOOK_VERSION_HEADER",
+     "value": "'x-webhook-version'"
     }
    ]
   },
@@ -49206,7 +49293,7 @@
   },
   "tests/api/notification-events-resend.test.ts": {
    "path": "tests/api/notification-events-resend.test.ts",
-   "lines": 295,
+   "lines": 334,
    "is_test": true,
    "errors": [
     "smtp recusou destinatario cliente@example.test"
@@ -49219,12 +49306,15 @@
     "rejeita timestamp fora da tolerância de replay",
     "ignora tipos de evento fora de interesse sem chamar o banco",
     "%s assinado corretamente chama a RPC com o evento mapeado",
+    "E-042: cabeçalho x-webhook-version v1 segue o despacho normal",
+    "E-042: versão de webhook desconhecida responde 400 e não chama a RPC",
     "email.bounced extrai bounce.type como bounce_reason",
     "responde 200 mesmo quando a RPC reporta duplicata ou entrega desconhecida",
     "responde 500 quando a chamada ao banco falha, para o Svix reentregar",
     "solicita reentrega quando a RPC retorna um protocolo 200 malformado",
     "recusa timestamp de evento inválido sem chamar o banco",
     "recusa corpo acima de 256 KiB antes de verificar assinatura",
+    "E-050: content-length declarado acima do teto vira 413 sem materializar o corpo",
     "E-048: type %s não vira evento — 200 applied:false e nenhuma RPC",
     "E-055: a falha do banco é registrada sem a mensagem do provedor",
     "E-025: assinatura gerada com outro segredo é recusada sem chamar o banco",
@@ -49238,7 +49328,7 @@
   },
   "tests/api/notification-events-whatsapp.test.ts": {
    "path": "tests/api/notification-events-whatsapp.test.ts",
-   "lines": 337,
+   "lines": 366,
    "is_test": true,
    "errors": [
     "meta recusou o numero 5511999998888"
@@ -49253,6 +49343,7 @@
     "rejeita hub.mode diferente de subscribe",
     "POST",
     "responde 503 quando o app secret não está configurado",
+    "E-042: versão de webhook desconhecida responde 400 e não chama a RPC",
     "rejeita assinatura ausente ou inválida sem chamar o banco",
     "E-025: assinatura gerada com outro app secret é recusada sem chamar o banco",
     "E-025: corpo alterado depois de assinar é recusado sem chamar o banco",
@@ -49266,6 +49357,7 @@
     "recusa uma estrutura JSON assinada que não é um evento Meta",
     "ignora timestamp numérico fora do intervalo sem lançar RangeError nem chamar o banco",
     "recusa lotes com mais de cem status sem iniciar chamadas ao banco",
+    "E-050: content-length declarado acima do teto vira 413 sem ler o corpo",
     "E-057: 40 status nunca abrem mais de 10 chamadas simultaneas ao banco",
     "E-055: a falha e registrada sem a mensagem do provedor",
     "recusa corpo acima de 256 KiB antes de verificar assinatura ou parsear JSON"
@@ -50047,10 +50139,38 @@
   }
  },
  "git": {
-  "sha": "0212abeae1ffc14eae4f9bc89f2eafc6b0a3c6e0",
+  "sha": "c0df7dc691713091dfb4b3b3447a6bbab77daf9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c0df7dc",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(api): despacho dos webhooks por versao do formato do evento (E-042) (#463)",
+    "files": [
+     "api/_lib/webhookVersion.ts",
+     "api/notification-events-resend.ts",
+     "api/notification-events-whatsapp.ts",
+     "docs/CONTRATOS_API.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/notification-events-resend.test.ts",
+     "tests/api/notification-events-whatsapp.test.ts"
+    ]
+   },
+   {
+    "sha": "2f43867",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(api): recusa por content-length declarado nos webhooks (E-050) (#461)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/notification-events-resend.test.ts",
+     "tests/api/notification-events-whatsapp.test.ts"
+    ]
+   },
    {
     "sha": "0212abe",
     "date": "2026-12-04",
@@ -50384,36 +50504,6 @@
      "src/lib/http.ts",
      "src/pages/QuotePage.context.test.tsx"
     ]
-   },
-   {
-    "sha": "611e26c",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): recibo de consentimento passa a ser datado pela hora do servidor (E-188) (#384)",
-    "files": [
-     "api/_lib/contracts.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/contactRequest.test.ts",
-     "src/lib/contactRequest.ts",
-     "src/lib/quoteRequest.test.ts",
-     "src/lib/quoteRequest.ts",
-     "src/types.ts",
-     "tests/api/consent-server-clock.test.ts",
-     "tests/api/contracts/leadContractHarness.ts",
-     "tests/api/contracts/validation-matrix.contract.test.ts",
-     "tests/fixtures/api/v1/lead-errors.json"
-    ]
-   },
-   {
-    "sha": "3a8954e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ui): erro de pagina nao derruba cabecalho nem rodape (E-172) (#385)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/App.tsx",
-     "tests/ui/app-route-boundary.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -50427,7 +50517,11 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    6
+    8
+   ],
+   [
+    "docs/CONTRATOS_API.md",
+    3
    ],
    [
     "api/_lib/apiError.ts",
@@ -50438,11 +50532,15 @@
     3
    ],
    [
-    "api/_lib/leadHandler.ts",
+    "tests/api/notification-events-resend.test.ts",
     2
    ],
    [
-    "docs/CONTRATOS_API.md",
+    "tests/api/notification-events-whatsapp.test.ts",
+    2
+   ],
+   [
+    "api/_lib/leadHandler.ts",
     2
    ],
    [
@@ -50451,10 +50549,6 @@
    ],
    [
     "api/_lib/contractVersion.ts",
-    2
-   ],
-   [
-    "tests/api/contracts/validation-matrix.contract.test.ts",
     2
    ],
    [
@@ -50482,19 +50576,15 @@
     2
    ],
    [
-    "tests/api/contracts/backward-compatibility.contract.test.ts",
+    "api/_lib/webhookVersion.ts",
     1
    ],
    [
-    "tests/api/contracts/response-shapes.contract.test.ts",
+    "api/notification-events-resend.ts",
     1
    ],
    [
-    "tests/api/lead-requests.test.ts",
-    1
-   ],
-   [
-    "api/site-page.ts",
+    "api/notification-events-whatsapp.ts",
     1
    ]
   ]

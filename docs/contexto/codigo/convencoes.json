@@ -16,7 +16,7 @@
   ],
   "servicos_logica": [
    "src/lib (64)",
-   "api/_lib (22)",
+   "api/_lib (23)",
    "src/context (3)"
   ],
   "testes": [
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(api): despacho dos webhooks por versao do formato do evento (E-042) (#463)",
+   "test(api): recusa por content-length declarado nos webhooks (E-050) (#461)",
    "fix(api): separar 400 de forma de 422 de campo nas duas versões (E-004) (#462)",
    "feat(api): descontinuação da v1 com Deprecation/Sunset e contador por versão (E-044) (#460)",
-   "fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)",
-   "chore: regenera indice de execucao apos merge da 457 (#459)",
-   "fix(api): recompor envelope de erro e versao de contrato truncados, zod direto e projeto node (E-001, E-045)"
+   "fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

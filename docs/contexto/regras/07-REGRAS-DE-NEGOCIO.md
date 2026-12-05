@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0212abeae1` · branch `main` · 2026-12-04 23:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0df7dc691` · branch `main` · 2026-12-05 01:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -894,13 +894,25 @@ _nenhum item encontrado_
 
 ### G.3 Funções de cálculo/decisão no código
 
-- **applyStatus(status: WhatsAppStatus)** — `api/notification-events-whatsapp.ts`
+- **applyResendEvent(payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI)** — `api/notification-events-resend.ts`
   ```
-  // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOString(); if (status.timestamp !== undefi …
+  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); return applyResendEventV1(payload, eventType, emailId, providerEventId);
   ```
-- **applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number)** — `api/notification-events-whatsapp.ts`
+- **applyResendEventV1(payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string,)** — `api/notification-events-resend.ts`
   ```
-  const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status)))); } return outcomes;
+  let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' }); occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS); try { const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_ …
+  ```
+- **applyStatus(status: WhatsAppStatus, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
+  ```
+  if (version !== 'v1') return 'ignored'; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOS …
+  ```
+- **applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
+  ```
+  const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status, version)))); } return outcomes;
+  ```
+- **applyWhatsAppEvent(payload: WhatsAppWebhookPayload, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
+  ```
+  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { …
   ```
 - **validCalendarDate(value: string, field: string)** — `api/_lib/contracts.ts`
   ```
@@ -1090,6 +1102,7 @@ _nenhum item encontrado_
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/_lib/siteDatabase.ts` |
 | `LEAD_PREFLIGHT_TIMEOUT_MS` | `2_500` | `api/_lib/siteDatabase.ts` |
 | `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
+| `WEBHOOK_VERSION_HEADER` | `'x-webhook-version'` | `api/_lib/webhookVersion.ts` |
 | `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
 | `EDITORIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/catalogEditorial.ts` |
 | `CATALOGS_INDEX_TITLE` | `'Catálogos de brindes'` | `shared/catalogMeta.ts` |
@@ -1524,7 +1537,7 @@ _nenhum item encontrado_
 | `anon` | `src/lib/catalog.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3179 testes em 244 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3184 testes em 244 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1557,12 +1570,12 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 28 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
 | `src/components/CampaignFinder.test.tsx` | 27 | resumo editável do briefing · resume as quatro respostas antes de abrir a curadoria · remove só a escolha solicitada e volta à etapa correspondente · permite revisar todas as respostas sem apagar o que já foi escolhido … |
+| `tests/api/notification-events-whatsapp.test.ts` | 27 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
-| `tests/api/notification-events-whatsapp.test.ts` | 25 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
+| `tests/api/notification-events-resend.test.ts` | 25 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
-| `tests/api/notification-events-resend.test.ts` | 22 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
 | `src/lib/commercialBackofficeContract.test.ts` | 21 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
 | `tests/smoke-deployment.node.mjs` | 21 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
@@ -1807,7 +1820,9 @@ _nenhum item encontrado_
 | * PF-75: a validação de destino do banco do site existia só por requisição, dentro | `api/health.ts` |
 | endpoint expõe apenas o código do problema, nunca a URL, o projeto ou a | `api/health.ts` |
 | E-056: resposta de webhook nunca deve ser guardada em cache intermediário. | `api/notification-events-resend.ts` |
+| tocar em assinatura, limite de corpo nem resposta HTTP. | `api/notification-events-resend.ts` |
 | E-056: resposta de webhook nunca deve ser guardada em cache intermediário. | `api/notification-events-whatsapp.ts` |
+| um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência. | `api/notification-events-whatsapp.ts` |
 | da entrega e nunca deve competir pelo tempo reservado a ela. | `api/notifications.ts` |
 | justifica o limite de 5 tentativas antes de "exhausted" (Etapa 18). | `api/notifications.ts` |
 | particular, a string "false" é truthy no JavaScript e não pode jamais | `api/notifications.ts` |

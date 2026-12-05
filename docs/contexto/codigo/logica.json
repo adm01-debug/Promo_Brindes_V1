@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 108,
+ "total": 109,
  "por_camada": {
-  "api": 38,
+  "api": 39,
   "context": 3,
   "lib": 64,
   "python": 3
@@ -398,7 +398,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -673,6 +673,31 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/webhookVersion.ts",
+   "camada": "api",
+   "exports": [
+    "WEBHOOK_VERSION_HEADER",
+    "WebhookEventVersion",
+    "resolveWebhookVersion"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "api/briefing-assets.ts",
    "camada": "api",
    "exports": [
@@ -850,7 +875,7 @@
     "REQUEST_TIMEOUT_MS"
    ],
    "export_default": "(anônimo)",
-   "linhas": 136,
+   "linhas": 166,
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event"
@@ -878,7 +903,7 @@
     "REQUEST_TIMEOUT_MS"
    ],
    "export_default": "(anônimo)",
-   "linhas": 208,
+   "linhas": 224,
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event"
