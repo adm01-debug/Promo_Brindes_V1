@@ -1051,11 +1051,12 @@ Ação: declarar o tipo de busca, a dica de tecla de ação e desligar correçã
 Verificação: teste espera os atributos nos três campos.
 Diff: ~10 linhas · 3 arquivos. Depende de: —.
 
-### E-156 · [P3] · recuperação — Reenvio do acesso existe, mas é invisível e sem intervalo mínimo
+### E-156 · ✅ · [P3] · recuperação — Reenvio do acesso existe, mas é invisível e sem intervalo mínimo
 Onde: `src/pages/CustomerLoginPage.tsx:50, 58-66, 126`.
 Ação: nomear o reenvio e controlar a cadência. **Corrigido na verificação:** o reenvio já funciona, porque submeter com o campo de código vazio cai de novo no envio por e-mail; o que falta é o visitante saber disso. Acrescentar um bloco "Não recebeu? Reenviar" com contagem mínima entre tentativas, mover o foco para o campo de código após o primeiro envio e mostrar o e-mail de destino. Manter o botão desabilitado quando o e-mail está vazio, que é comportamento correto.
 Verificação: teste espera o bloco de reenvio com contagem após o primeiro envio e o foco no campo de código.
 Diff: ~55 linhas · 2 arquivos. Depende de: E-101.
+Feita em: `src/pages/CustomerLoginPage.tsx` (`RESEND_COOLDOWN_SECONDS = 30`, bloco "Não recebeu?", destino visível, foco em `codeRef`) e `tests/ui/reenvio-acesso.test.tsx` (4 testes; provado por mutação).
 
 ### E-157 · [P3] · recuperação — Definir senha mistura três causas de erro e manda pedir novo link sem link
 Onde: `src/pages/SetPasswordPage.tsx:266, 273, 276`.
@@ -1154,23 +1155,26 @@ Verificação: teste exige que a rotina apague todas as chaves da lista; `npm ru
 Diff: ~60 linhas · 12 arquivos. Depende de: —.
 Feita em: `src/lib/storageKeys.ts`, `src/lib/personalDataReset.ts`, `tests/ui/chaves-armazenamento.test.ts` (4 testes; provado por mutação — removendo a limpeza nova, 1 falha).
 
-### E-172 · [P2] · resiliência — Erro de uma página derruba o cabeçalho e a navegação
+### E-172 · ✅ · [P2] · resiliência — Erro de uma página derruba o cabeçalho e a navegação
 Onde: `src/App.tsx:107-109`.
 Ação: mover a barreira de erro para dentro do layout, envolvendo apenas o conteúdo da rota, e manter uma barreira externa simples para falhas do próprio layout. Hoje qualquer erro de render deixa o visitante sem menu e sem saída.
 Verificação: teste força erro em uma rota e espera o cabeçalho ainda presente.
 Diff: ~30 linhas · 2 arquivos. Depende de: —.
+Feita em: `src/App.tsx:110-130` (`RouteBoundary` dentro de `Layout`, com `key={pathname}`) e `tests/ui/barreira-erro-por-rota.test.tsx` (2 testes; provado por mutação — com a barreira fora do layout, o primeiro falha).
 
-### E-173 · [P3] · gate — Gate de qualidade enumera 25 testes à mão e esquece cinco suítes
+### E-173 · ✅ · [P3] · gate — Gate de qualidade enumera 25 testes à mão e esquece cinco suítes
 Onde: `package.json` (script `check`), `tests/session-start-hook.node.mjs`.
 Ação: trocar a enumeração por um único alvo que rode todos os testes do diretório, e incluir as cinco suítes hoje fora do gate. Uma delas não tem script nenhum, então nunca roda.
 Verificação: `npm run check` executa as 30 suítes; o número aparece no resumo do job.
 Diff: ~25 linhas · 2 arquivos. Depende de: —.
+Feita em: `scripts/run-node-tests.mjs` (`gateSuites()` descobre por diretório; `npm run test:node` roda o diretório inteiro). Saída real: `Suítes node no gate: 28 (fora: queue-concurrency, graphify-tools, session-start-hook)` → **408 testes, 0 falhas**. As três de fora rodam nos workflows próprios (`database.yml`, `graphify.yml`), registrado em `EXCLUDED_SUITES`.
 
-### E-174 · [P3] · observabilidade — Registro direto no console em 16 pontos das funções
+### E-174 · ✅ · [P3] · observabilidade — Registro direto no console em 16 pontos das funções
 Onde: `api/_lib/observability.ts:17-23` e 16 pontos em `api/*.ts`; `src/components/AppErrorBoundary.tsx`.
 Ação: acrescentar a função de registro informativo ao módulo de observabilidade e trocar os registros diretos, para que a política de não registrar dado pessoal valha em um só lugar. Na barreira de erro do front, remover o registro duplicado.
 Verificação: teste exige que nenhum arquivo de `api/` chame o console diretamente (verificação por padrão de texto no próprio teste).
 Diff: ~70 linhas · 18 arquivos. Depende de: E-055.
+Feita em: `api/_lib/observability.ts:27` (`logServerInfo`) consumido pelos 16 pontos; `api/` só chama console dentro de `observability.ts` (5 ocorrências, 3 delas as funções). `src/components/AppErrorBoundary.tsx:38` sem registro próprio. Coberto por `tests/api/architecture-boundaries.test.ts:135` ("nenhum arquivo de api/ chama o console diretamente").
 
 ### E-175 · ✅ · [P3] · arquitetura — Camada de funções importa tipos do front
 Onde: `api/_lib/siteRpcContract.ts:1`.
@@ -1247,11 +1251,12 @@ Ação: descartar o detalhe técnico do banco na mensagem exibida, mantendo-o ap
 Verificação: teste com erro do banco espera o texto único; teste com endpoint inválido espera o texto de indisponibilidade.
 Diff: ~35 linhas · 3 arquivos. Depende de: —.
 
-### E-186 · [P2] · lgpd — Aviso de privacidade não nomeia controlador, encarregado nem base legal
+### E-186 · ✅ · [P2] · lgpd — Aviso de privacidade não nomeia controlador, encarregado nem base legal
 Onde: `src/pages/PrivacyPage.tsx:13-22`.
 Ação: acrescentar o controlador com razão social e inscrição fiscal, o canal nominal do encarregado, a menção à autoridade nacional e a base legal de cada tratamento descrito nas seções de coleta. O texto final é decisão do dono; a etapa entrega a estrutura e os campos a preencher.
 Verificação: teste espera os quatro elementos presentes na página; revisão do dono antes do merge.
 Diff: ~70 linhas · 2 arquivos. Depende de: —.
+Feita em: `src/pages/PrivacyPage.tsx` (seção "0. Quem trata os seus dados" + base legal em 1, 4 e 5) consumindo `src/lib/controllerIdentity.ts`, que existia e **não era usado por nenhuma página**. Teste `tests/ui/aviso-privacidade.test.tsx` (2 testes: com e sem `VITE_SITE_CONTROLLER_*`). O dado cadastral continua vindo do ambiente; sem ele a página declara a pendência em vez de inventar razão social.
 
 ### E-187 · [P2] · lgpd — Transferência internacional de dados não é informada
 Onde: `src/pages/PrivacyPage.tsx:19` (seção 7).
@@ -1265,11 +1270,12 @@ Ação: gravar o instante do aceite com a hora do servidor, mantendo o valor env
 Verificação: teste com `acceptedAt` de três dias atrás espera o registro com a hora do servidor; o recibo continua sendo criado.
 Diff: ~35 linhas · 3 arquivos. Depende de: E-006.
 
-### E-189 · [P3] · lgpd — Aviso de privacidade distante do ponto de coleta no acesso à conta
+### E-189 · ✅ · [P3] · lgpd — Aviso de privacidade distante do ponto de coleta no acesso à conta
 Onde: `src/pages/CustomerLoginPage.tsx:121-122`, `src/pages/SetPasswordPage.tsx:40`, `src/components/BriefingAssetUploader.tsx:125`.
 Ação: incluir o link para o aviso de privacidade sob o formulário de criação de acesso e uma linha curta explicando que solicitações enviadas com o mesmo e-mail passam a aparecer no histórico da conta. Acrescentar um teste que exija o link nos pontos que coletam contato novo. **Rebaixado na verificação:** o rodapé tem link para o aviso em todas as páginas (`src/components/Layout.tsx:235`), e definir senha e envio de arquivo não coletam contato novo; o briefing e o contato já têm link local e consentimento explícito. Resta proximidade do aviso no modo de criação de acesso, que é melhoria.
 Verificação: teste percorre os pontos de coleta e exige o link; `npm run test` passa.
 Diff: ~50 linhas · 5 arquivos. Depende de: E-170.
+Feita em: `src/pages/CustomerLoginPage.tsx` (bloco `customer-auth-privacy` com link e a explicação de que o histórico passa a incluir o e-mail) + teste em `tests/ui/reenvio-acesso.test.tsx`. Provado por mutação (`hidden` no bloco → 1 falha).
 
 ### E-190 · [P3] · formatação-local — Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto
 Onde: `src/lib/quoteRequest.ts:65`, `src/lib/commemorativeDates.ts:290, 300, 330-334`, `src/pages/CommemorativeDatesPage.tsx:32`.

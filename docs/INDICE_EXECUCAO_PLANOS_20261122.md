@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 13:05 UTC · HEAD em `1eb6f1f9` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 13:39 UTC · HEAD em `514f32d4` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 175 | 15 |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 178 | 12 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 38 | 162 |
-| **Total** | **390** | **213** | **177** |
+| **Total** | **390** | **216** | **174** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -140,7 +140,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:276` |
 | `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2052`<br>`src/lib/useCatalogPageState.test.tsx:138`<br>`src/lib/useCatalogPageState.ts:305` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:38` |
-| `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1258`<br>`src/pages/CustomerLoginPage.tsx:45` |
+| `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1258`<br>`src/pages/CustomerLoginPage.tsx:70` |
 | `E-102` | Estados de carregamento não são anunciados | `tests/ui/regiao-viva.test.tsx:6`<br>`tests/ui/regiao-viva.test.tsx:15` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:140` |
 | `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2073` |
@@ -191,6 +191,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-152` | Lista de canais mostra "Sem preferência" duas vezes | `src/components/ConversationForm.test.tsx:128`<br>`src/components/ConversationForm.test.tsx:131` |
 | `E-154` | Textos de apoio abaixo de 10 pixels | `tests/ui/estilos-legibilidade.test.ts:5`<br>`tests/ui/estilos-legibilidade.test.ts:11` |
 | `E-155` | Campos de busca sem o teclado e o tipo adequados | `src/components/SearchAutocomplete.test.tsx:53` |
+| `E-156` | Reenvio do acesso existe, mas é invisível e sem intervalo mínimo | `src/pages/CustomerLoginPage.tsx:14`<br>`src/pages/CustomerLoginPage.tsx:49`<br>`tests/ui/reenvio-acesso.test.tsx:42` |
 | `E-157` | Definir senha mistura três causas de erro e manda pedir novo link sem link | `scripts/check-performance-budget.mjs:197`<br>`src/pages/SetPasswordPage.test.tsx:82`<br>`src/pages/SetPasswordPage.test.tsx:88` |
 | `E-158` | Canal escolhido sem o dado de contato correspondente | `src/components/ConversationForm.test.tsx:103` |
 | `E-159` | Bloco de erro de envio não oferece canal alternativo | `scripts/check-performance-budget.mjs:197`<br>`src/components/ConversationForm.test.tsx:116`<br>`src/pages/QuotePage.context.test.tsx:342` |
@@ -215,8 +216,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-182` | Contrato do artefato de deploy só é verificado depois do merge **[regra 8]** | `tests/api/vercelContract.test.ts:82`<br>`tests/api/vercelContract.test.ts:86` |
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:127`<br>`src/lib/http.ts:12` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:758`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
-| `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:22` |
+| `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:16`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
+| `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:50` |
 | `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:443`<br>`api/_lib/schemas/lead.ts:34` |
+| `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:179`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | — | `e2e/smoke.spec.ts:1297`<br>`src/components/ProductCard.tsx:26`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-002` | — | `e2e/smoke.spec.ts:1297`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3` |

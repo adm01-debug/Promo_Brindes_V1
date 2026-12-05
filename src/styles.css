@@ -3256,6 +3256,11 @@ form.catalog-search > .search-suggestions.is-open { display: grid; pointer-event
 .customer-auth-card .form-field small { display: block; margin-top: 6px; color: var(--muted); font-size: .7rem; }
 .customer-auth-message { display: flex; gap: 9px; padding: 13px; border: 1px solid #77a48a; border-radius: 12px; color: #173e2a; background: #d8f5e3; font-size: .76rem; line-height: 1.5; }
 .customer-auth-message svg { flex: 0 0 auto; }
+/* E-156: bloco de reenvio, com destino visível e contagem entre tentativas. */
+/* E-186: pendencia de dado cadastral do controlador, visivel em vez de silenciosa. */
+.legal-pending,.customer-auth-resend{padding:12px 14px;border:1px dashed;border-radius:10px}
+.customer-auth-privacy{margin-top:16px}
+.customer-auth-resend{display:grid;gap:12px;margin-top:16px}
 .customer-auth-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 22px; }
 .customer-auth-links button { min-height: 34px; padding: 0; border: 0; color: var(--ink); background: transparent; font: inherit; font-size: .73rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
