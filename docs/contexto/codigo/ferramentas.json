@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (370)",
-   "Markdown (210)",
+   "TypeScript (371)",
+   "Markdown (211)",
    "SQL (143)",
    "JavaScript (78)",
    "JSON (33)",
@@ -991,7 +991,7 @@
   {
    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
    "titulo": "Plano de correções e melhorias em 190 etapas — Promo Brindes V1",
-   "linhas": 1346
+   "linhas": 1348
   },
   {
    "arquivo": "docs/PLANO_CORRECOES_50_ETAPAS_20260913.md",
@@ -1222,7 +1222,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/audits",
-   "arquivos_md": 69
+   "arquivos_md": 70
   },
   {
    "pasta": "docs/plano-z",

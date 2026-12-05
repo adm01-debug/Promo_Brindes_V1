@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73200d6cccd2aefcfa3b659141ea49b519ffd27a",
+  "commit": "1f47de872e755dc057025060bda80f06810112c2",
   "branch": "main",
-  "data_commit": "2026-12-05T11:10:17Z",
+  "data_commit": "2026-12-05T12:28:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1f47de8",
+    "data": "2026-12-05",
+    "assunto": "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)"
+   },
+   {
+    "sha": "81b22a6",
+    "data": "2026-12-05",
+    "assunto": "test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)"
+   },
+   {
+    "sha": "9283886",
+    "data": "2026-12-05",
+    "assunto": "chore: registra auditoria de pendências docs × código × banco (05/12) (#484)"
+   },
    {
     "sha": "73200d6",
     "data": "2026-12-05",
@@ -116,24 +131,9 @@
     "sha": "2908bc8",
     "data": "2026-12-04",
     "assunto": "fix(comparacao): quarto produto explica o limite em vez de desabilitar (E-099) (#436)"
-   },
-   {
-    "sha": "c07aabe",
-    "data": "2026-12-04",
-    "assunto": "fix: reintegra o trabalho real das PRs 403-423 (branches reescritas sem conteudo) (#443)"
-   },
-   {
-    "sha": "c21dc07",
-    "data": "2026-12-04",
-    "assunto": "fix(testes): testes de API deixam de herdar a chave publicavel do shell (#456)"
-   },
-   {
-    "sha": "60cf7bd",
-    "data": "2026-12-04",
-    "assunto": "fix(conta): mensagem tecnica da RPC nao chega crua ao cliente (E-067) (#454)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "pasta": "public/images/og",
@@ -169,14 +169,14 @@
    },
    {
     "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 23
-   },
-   {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "pasta": "tests/api/contracts",
+    "mudancas": 24
+   },
+   {
+    "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 23
    },
    {
@@ -199,109 +199,109 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 67
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 65
+    "mudancas": 62
    },
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
-    "arquivo": "src/styles.css",
-    "mudancas": 40
+    "arquivo": "package.json",
+    "mudancas": 57
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 39
+    "arquivo": "src/styles.css",
+    "mudancas": 36
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 37
+    "mudancas": 33
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 35
-   },
-   {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 27
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 26
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 26
    },
    {
-    "arquivo": "api/notifications.ts",
-    "mudancas": 26
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 25
-   },
-   {
-    "arquivo": "vercel.json",
-    "mudancas": 25
-   },
-   {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 23
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 23
+   },
+   {
+    "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 22
+   },
+   {
+    "arquivo": "api/notifications.ts",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "vercel.json",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
    },
    {
     "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 23
+    "mudancas": 19
+   },
+   {
+    "arquivo": "tests/check-performance-budget.node.mjs",
+    "mudancas": 19
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 22
+    "mudancas": 18
    },
    {
     "arquivo": "api/_lib/siteDatabase.ts",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 22
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 238
+    "commits": 241
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1077,
-  "arquivos_codigo": 455,
-  "linhas_codigo": 80239,
+  "arquivos_total": 1080,
+  "arquivos_codigo": 456,
+  "linhas_codigo": 80293,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -335,12 +335,12 @@
   "testes": 266,
   "workflows": 19,
   "scripts": 44,
-  "docs_md": 210
+  "docs_md": 211
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 28,
-   "linhas": 3303
+   "arquivos": 29,
+   "linhas": 3335
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -360,7 +360,7 @@
   },
   "api/customer-proposals.ts": {
    "arquivos": 1,
-   "linhas": 163
+   "linhas": 171
   },
   "api/health.ts": {
    "arquivos": 1,
@@ -732,7 +732,7 @@
   },
   "tests/api": {
    "arquivos": 42,
-   "linhas": 7954
+   "linhas": 7968
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

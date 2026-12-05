@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 115,
+ "total": 116,
  "por_camada": {
-  "api": 44,
+  "api": 45,
   "context": 3,
   "lib": 65,
   "python": 3
@@ -527,6 +527,34 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/schemas/customerProposal.ts",
+   "camada": "api",
+   "exports": [
+    "CustomerProposalRequest",
+    "customerProposalRequestSchema",
+    "missingProposalField",
+    "proposalIdFromBody"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "api/_lib/schemas/lead.ts",
    "camada": "api",
    "exports": [
@@ -944,7 +972,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 163,
+   "linhas": 171,
    "tabelas": [],
    "rpcs": [
     "get_my_proposal_document"

@@ -1371,7 +1371,7 @@
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 423,
+   "linhas": 425,
    "testa": [
     "api/_lib/schemas/lead.ts",
     "api/contact-requests.ts",
@@ -1403,12 +1403,12 @@
   {
    "arquivo": "tests/api/customer-proposals.test.ts",
    "tipo": "unit",
-   "linhas": 232,
+   "linhas": 244,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/customer-proposals.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "tests/api/health.test.ts",

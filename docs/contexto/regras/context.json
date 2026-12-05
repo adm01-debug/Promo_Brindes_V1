@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "73200d6cccd2aefcfa3b659141ea49b519ffd27a",
+  "sha": "1f47de872e755dc057025060bda80f06810112c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 11:10 UTC",
-  "files_total": 903,
-  "code_files": 599,
-  "code_lines": 105511,
+  "generated_at": "2026-12-05 12:44 UTC",
+  "files_total": 906,
+  "code_files": 600,
+  "code_lines": 105565,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a034a23ed6bdf42b",
+ "facts_hash": "ffb2c6d0a4a97973",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 263,
+   ".ts": 264,
    ".sql": 143,
    ".tsx": 107,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 44,
-   "lines": 6105,
+   "files": 45,
+   "lines": 6145,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9959,6 +9959,7 @@
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
     "api/_lib/schemas/briefingAsset.ts",
+    "api/_lib/schemas/customerProposal.ts",
     "api/_lib/schemas/lead.ts",
     "api/_lib/schemas/pages.ts",
     "api/_lib/schemas/resendEvent.ts",
@@ -10793,7 +10794,7 @@
   {
    "module": "tests",
    "files": 91,
-   "lines": 17312,
+   "lines": 17326,
    "tables": [
     "constructor",
     "quote_requests",
@@ -27931,6 +27932,10 @@
    },
    {
     "file": "tests/api/customer-proposals.test.ts",
+    "name": "E-010: quoteId no lugar de proposalId responde 422 nomeando o campo recebido"
+   },
+   {
+    "file": "tests/api/customer-proposals.test.ts",
     "name": "aceita o deployment Vercel Preview isolado e bloqueia corpo inválido antes do banco"
    },
    {
@@ -37391,7 +37396,7 @@
   },
   "api/customer-proposals.ts": {
    "path": "api/customer-proposals.ts",
-   "lines": 163,
+   "lines": 171,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function handler",
@@ -38463,6 +38468,16 @@
    ],
    "rule_comments": [
     "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
+   ]
+  },
+  "api/_lib/schemas/customerProposal.ts": {
+   "path": "api/_lib/schemas/customerProposal.ts",
+   "lines": 32,
+   "exports": [
+    "const customerProposalRequestSchema",
+    "type CustomerProposalRequest",
+    "function proposalIdFromBody",
+    "function missingProposalField"
    ]
   },
   "api/_lib/schemas/lead.ts": {
@@ -49664,7 +49679,7 @@
   },
   "tests/api/customer-proposals.test.ts": {
    "path": "tests/api/customer-proposals.test.ts",
-   "lines": 232,
+   "lines": 244,
    "is_test": true,
    "errors": [
     "A assinatura de URL esperada não ocorreu."
@@ -49683,6 +49698,7 @@
     "E-060: a chamada com o JWT do titular manda a chave publicavel como apikey, nao a credencial de servico",
     "E-060: uma credencial de servico publicada por engano na variavel da chave publicavel e descartada",
     "E-060: sem a chave publicavel publicada, recua para a credencial de servico e avisa",
+    "E-010: quoteId no lugar de proposalId responde 422 nomeando o campo recebido",
     "aceita o deployment Vercel Preview isolado e bloqueia corpo inválido antes do banco",
     "estouro do limite devolve 429, não ",
     "não revela se proposta alheia existe",
@@ -50395,7 +50411,7 @@
   },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 423,
+   "lines": 425,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -50771,10 +50787,44 @@
   }
  },
  "git": {
-  "sha": "73200d6cccd2aefcfa3b659141ea49b519ffd27a",
+  "sha": "1f47de872e755dc057025060bda80f06810112c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "1f47de8",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)",
+    "files": [
+     "api/_lib/schemas/customerProposal.ts",
+     "api/customer-proposals.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+     "tests/api/contracts/validation-matrix.contract.test.ts",
+     "tests/api/customer-proposals.test.ts"
+    ]
+   },
+   {
+    "sha": "81b22a6",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
+    ]
+   },
+   {
+    "sha": "9283886",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "chore: registra auditoria de pendências docs × código × banco (05/12) (#484)",
+    "files": [
+     "docs/audits/pendencias-docs-x-codigo-20261205/README.md",
+     "docs/audits/pendencias-docs-x-codigo-20261205/itens-nao-ok-bruto.csv"
+    ]
+   },
    {
     "sha": "73200d6",
     "date": "2026-12-05",
@@ -51150,54 +51200,20 @@
      "src/pages/PrivacyPage.test.tsx",
      "src/pages/PrivacyPage.tsx"
     ]
-   },
-   {
-    "sha": "3a4fd98",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(home): trava a leitura unica do titulo com glitch (E-090) (#450)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts"
-    ]
-   },
-   {
-    "sha": "9fb8295",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(filtros): cor anuncia o nome uma vez e o estado pelo aria-pressed (E-105) (#449)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts"
-    ]
-   },
-   {
-    "sha": "e1ab269",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(home): trava o idioma dos rotulos em ingles (E-104) (#448)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    30
+    29
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    18
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    6
+    20
    ],
    [
     "tests/api/contracts/validation-matrix.contract.test.ts",
-    4
+    5
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -51218,6 +51234,14 @@
    [
     "api/_lib/apiError.ts",
     3
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    3
+   ],
+   [
+    "tests/api/customer-proposals.test.ts",
+    2
    ],
    [
     "src/components/ConversationForm.tsx",
@@ -51257,10 +51281,6 @@
    ],
    [
     "api/notification-events-whatsapp.ts",
-    2
-   ],
-   [
-    "api/notification-events-resend.ts",
     2
    ]
   ]

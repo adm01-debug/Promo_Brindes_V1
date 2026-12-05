@@ -109,6 +109,7 @@
    "api/_lib/apiTypes.ts",
    "api/_lib/identifiers.ts",
    "api/_lib/observability.ts",
+   "api/_lib/schemas/customerProposal.ts",
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteOrigin.ts"
   ],
