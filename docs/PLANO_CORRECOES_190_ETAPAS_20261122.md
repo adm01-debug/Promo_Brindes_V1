@@ -144,6 +144,7 @@ Diff: ~90 linhas · 3 arquivos. Depende de: E-002.
 Feita em: `api/_lib/schemas/resendEvent.ts` (schema Zod) + `api/notification-events-resend.ts:parsePayload` + 6 casos em `tests/api/notification-events-resend.test.ts`
 
 ### E-012 · [P2] · contratos — Schema Zod do webhook do WhatsApp
+Feita em: 261204-2345 (PR schema do webhook do WhatsApp)
 Onde: novo `api/_lib/schemas/whatsappEvent.ts`; consumido por `api/notification-events-whatsapp.ts:51, 95, 115`.
 Ação: validar cada status da lista: `id` string obrigatória, `status` e `timestamp` strings opcionais, `errors` como array de objetos com `title`/`code` opcionais. Hoje um `errors[0].title` não-string gera `TypeError`, 500 e reentrega infinita da Meta.
 Verificação: teste com `errors: [{ title: 42 }]` espera 400 `invalid_payload` e nenhuma RPC chamada; teste com lista mista espera que o status válido seja aplicado.

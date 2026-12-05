@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-05 01:46 UTC · HEAD em `ff231c36` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-05 02:22 UTC · HEAD em `554467e5` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -51,7 +51,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/customer-proposals.ts:33`<br>`tests/api/customer-proposals.test.ts:127` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40`<br>`tests/api/notification-events-resend.test.ts:91` |
-| `E-012` | Schema Zod do webhook do WhatsApp | `api/notification-events-whatsapp.ts:25`<br>`api/notification-events-whatsapp.ts:112`<br>`tests/api/notification-events-whatsapp.test.ts:190` |
+| `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/site-page.ts:77`<br>`api/site-page.ts:82`<br>`tests/api/site-page.test.ts:96` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:11`<br>`tests/api/contracts/validation-matrix.contract.test.ts:224`<br>`tests/api/contracts/validation-matrix.contract.test.ts:339` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:118` |
@@ -86,14 +86,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
 | `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:84`<br>`tests/api/notification-events-resend.test.ts:220` |
 | `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/briefing-assets.ts:100`<br>`api/notification-events-resend.ts:58` |
-| `E-050` | Rejeitar corpo grande antes de lê-lo | `tests/api/notification-events-resend.test.ts:206`<br>`tests/api/notification-events-whatsapp.test.ts:295` |
+| `E-050` | Rejeitar corpo grande antes de lê-lo | `tests/api/notification-events-resend.test.ts:206`<br>`tests/api/notification-events-whatsapp.test.ts:335` |
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:19`<br>`api/notifications.ts:28`<br>`api/notifications.ts:32` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:105` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:101`<br>`tests/api/maxDuration.test.ts:105`<br>`tests/api/maxDuration.test.ts:110` |
 | `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:86` |
-| `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:151`<br>`api/notification-events-whatsapp.ts:146`<br>`tests/api/notification-events-resend.test.ts:236` |
-| `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:47`<br>`api/notification-events-whatsapp.ts:74`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
-| `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:18`<br>`api/notification-events-whatsapp.ts:157`<br>`tests/api/notification-events-whatsapp.test.ts:309` |
+| `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:151`<br>`api/notification-events-whatsapp.ts:130`<br>`tests/api/notification-events-resend.test.ts:236` |
+| `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:47`<br>`api/notification-events-whatsapp.ts:58`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
+| `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:19`<br>`api/notification-events-whatsapp.ts:141`<br>`tests/api/notification-events-whatsapp.test.ts:349` |
 | `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:138`<br>`tests/api/serverless-hardening.test.ts:24` |
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
 | `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:60`<br>`api/briefing-assets.ts:181` |
