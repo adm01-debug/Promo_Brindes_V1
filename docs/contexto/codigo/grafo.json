@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 229,
+ "nos": 230,
  "arestas": 541,
  "hubs": [
   {
@@ -73,16 +73,16 @@
    "importado_por": 10
   },
   {
-   "arquivo": "api/_lib/identifiers.ts",
-   "importado_por": 9
-  },
-  {
    "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 9
   },
   {
    "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 9
+  },
+  {
+   "arquivo": "api/_lib/identifiers.ts",
+   "importado_por": 8
   },
   {
    "arquivo": "shared/pageMeta.ts",

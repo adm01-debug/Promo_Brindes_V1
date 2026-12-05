@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 112,
+ "total": 113,
  "por_camada": {
-  "api": 42,
+  "api": 43,
   "context": 3,
   "lib": 64,
   "python": 3
@@ -316,7 +316,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -502,6 +502,34 @@
     "api"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/schemas/briefingAsset.ts",
+   "camada": "api",
+   "exports": [
+    "BriefingAssetRequest",
+    "BriefingAssetRequestFailure",
+    "briefingAssetRequestSchema",
+    "parseBriefingAssetRequest"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -789,7 +817,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 265,
+   "linhas": 262,
    "tabelas": [],
    "rpcs": [
     "confirm_site_briefing_asset_sanitized",

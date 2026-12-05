@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "42aa3daedfda1b32e25bc78621cb3e37d47b0c8f",
+  "commit": "f0f92b7643840eb9f041d0402d0aeeac8356cd5c",
   "branch": "main",
-  "data_commit": "2026-12-05T03:02:22Z",
+  "data_commit": "2026-12-05T03:23:54Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f0f92b7",
+    "data": "2026-12-05",
+    "assunto": "feat(contratos): schema do corpo do ativo de briefing (E-009) (#469)"
+   },
    {
     "sha": "42aa3da",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "64ade88",
     "data": "2026-12-04",
     "assunto": "chore(docs): indice marca a etapa E-091 (E-091) (#444)"
-   },
-   {
-    "sha": "3fc4a16",
-    "data": "2026-12-04",
-    "assunto": "chore(docs): indice regerado apos o squash da PF-40 (#455)"
    }
   ],
-  "arquivos_mudados_7d": 510,
+  "arquivos_mudados_7d": 511,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "public/images/og",
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 67
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 67
    },
    {
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 66
+   },
+   {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": ".github/workflows/quality.yml",
@@ -234,12 +234,12 @@
     "mudancas": 29
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 28
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 28
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 27
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
@@ -262,10 +262,6 @@
     "mudancas": 22
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 22
-   },
-   {
     "arquivo": "api/notifications.ts",
     "mudancas": 21
    },
@@ -274,19 +270,11 @@
     "mudancas": 21
    },
    {
+    "arquivo": "vercel.json",
+    "mudancas": 21
+   },
+   {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "tests/api/lead-requests.test.ts",
     "mudancas": 19
    },
    {
@@ -296,12 +284,24 @@
    {
     "arquivo": "api/site-page.ts",
     "mudancas": 18
+   },
+   {
+    "arquivo": "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 228
+    "commits": 229
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1065,
-  "arquivos_codigo": 443,
-  "linhas_codigo": 79394,
+  "arquivos_total": 1066,
+  "arquivos_codigo": 444,
+  "linhas_codigo": 79430,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -339,12 +339,12 @@
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 26,
-   "linhas": 3109
+   "arquivos": 27,
+   "linhas": 3148
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
-   "linhas": 265
+   "linhas": 262
   },
   "api/commercial-alerts.ts": {
    "arquivos": 1,

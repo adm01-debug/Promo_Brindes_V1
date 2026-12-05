@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "42aa3daedfda1b32e25bc78621cb3e37d47b0c8f",
+  "sha": "f0f92b7643840eb9f041d0402d0aeeac8356cd5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 03:02 UTC",
-  "files_total": 891,
-  "code_files": 587,
-  "code_lines": 104666,
+  "generated_at": "2026-12-05 03:24 UTC",
+  "files_total": 892,
+  "code_files": 588,
+  "code_lines": 104702,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "13eeeef472044818",
+ "facts_hash": "ed3ed21ec0002ef8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 254,
+   ".ts": 255,
    ".sql": 143,
    ".tsx": 104,
    ".mjs": 77,
@@ -9856,8 +9856,8 @@
   },
   {
    "module": "api",
-   "files": 42,
-   "lines": 5932,
+   "files": 43,
+   "lines": 5968,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -9899,7 +9899,7 @@
     "siteRpcContract.ts: SiteRpcName, SiteRpcArgs",
     "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature",
     "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion",
-    "pages.ts: pageIdentifierSchema, staticPageSchema, sitePageQuerySchema, SitePageQuery, pageParam, yearParam"
+    "briefingAsset.ts: briefingAssetRequestSchema, BriefingAssetRequest, BriefingAssetRequestFailure, parseBriefingAssetRequest"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -9959,6 +9959,7 @@
     "api/_lib/siteRpcContract.ts",
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
+    "api/_lib/schemas/briefingAsset.ts",
     "api/_lib/schemas/pages.ts",
     "api/_lib/schemas/resendEvent.ts",
     "api/_lib/schemas/whatsappEvent.ts"
@@ -13522,6 +13523,10 @@
    {
     "file": "api/_lib/siteOrigin.ts",
     "text": "os formulários abertos pela URL da branch recebiam 403. Mesma validação de host."
+   },
+   {
+    "file": "api/_lib/schemas/briefingAsset.ts",
+    "text": "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
    },
    {
     "file": "api/_lib/schemas/whatsappEvent.ts",
@@ -36972,7 +36977,7 @@
   },
   "api/briefing-assets.ts": {
    "path": "api/briefing-assets.ts",
-   "lines": 265,
+   "lines": 262,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function handler",
@@ -38224,6 +38229,19 @@
      "name": "WEBHOOK_VERSION_HEADER",
      "value": "'x-webhook-version'"
     }
+   ]
+  },
+  "api/_lib/schemas/briefingAsset.ts": {
+   "path": "api/_lib/schemas/briefingAsset.ts",
+   "lines": 39,
+   "exports": [
+    "const briefingAssetRequestSchema",
+    "type BriefingAssetRequest",
+    "type BriefingAssetRequestFailure",
+    "function parseBriefingAssetRequest"
+   ],
+   "rule_comments": [
+    "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
    ]
   },
   "api/_lib/schemas/pages.ts": {
@@ -50271,10 +50289,22 @@
   }
  },
  "git": {
-  "sha": "42aa3daedfda1b32e25bc78621cb3e37d47b0c8f",
+  "sha": "f0f92b7643840eb9f041d0402d0aeeac8356cd5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f0f92b7",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): schema do corpo do ativo de briefing (E-009) (#469)",
+    "files": [
+     "api/_lib/schemas/briefingAsset.ts",
+     "api/briefing-assets.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
+    ]
+   },
    {
     "sha": "42aa3da",
     "date": "2026-12-05",
@@ -50627,20 +50657,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
     ]
-   },
-   {
-    "sha": "2f3d86e",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): republica para rodar o validate com o teto de JS corrigido (#415)",
-    "files": [
-     ".env.example",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/controllerIdentity.test.ts",
-     "src/lib/controllerIdentity.ts",
-     "src/pages/PrivacyPage.test.tsx",
-     "src/pages/PrivacyPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -50649,12 +50665,12 @@
     30
    ],
    [
-    "e2e/smoke.spec.ts",
+    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     11
    ],
    [
-    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    10
+    "e2e/smoke.spec.ts",
+    11
    ],
    [
     "tests/api/notification-events-whatsapp.test.ts",
@@ -50670,10 +50686,6 @@
    ],
    [
     "api/_lib/apiError.ts",
-    3
-   ],
-   [
-    "src/pages/PrivacyPage.test.tsx",
     3
    ],
    [
@@ -50701,11 +50713,11 @@
     2
    ],
    [
-    ".env.example",
+    "api/_lib/contractVersion.ts",
     2
    ],
    [
-    "api/_lib/contractVersion.ts",
+    "src/pages/PrivacyPage.test.tsx",
     2
    ],
    [
@@ -50717,8 +50729,12 @@
     2
    ],
    [
-    "src/pages/PrivacyPage.tsx",
-    2
+    "api/_lib/schemas/briefingAsset.ts",
+    1
+   ],
+   [
+    "api/briefing-assets.ts",
+    1
    ],
    [
     "api/_lib/schemas/pages.ts",
