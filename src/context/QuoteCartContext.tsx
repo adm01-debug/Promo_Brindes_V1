@@ -18,7 +18,7 @@ import { cartReducer, loadInitialQuoteCartState, type CartState } from './quoteC
 
 /** Piso de exibição dos avisos dispensáveis (N-039). */
 export const NOTICE_MIN_DURATION_MS = 10_000;
-
+/** Confirmação de adição (N-031) some sozinha, sem exigir atenção. */
 const STORAGE_KEY = STORAGE_KEYS.quoteSelection.name;
 
 export function QuoteCartProvider({ children }: { children: ReactNode }) {
@@ -30,8 +30,9 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   // conversão irreversível e o "Desfazer" deixava de restaurar o kit original.
   const [lastRemoved, setLastRemoved] = useState<CartState | null>(null);
   const [selectionLimitReached, setSelectionLimitReached] = useState(false);
-  // N-031: cada produto adicionado gera uma confirmação discreta no rodapé em vez de
-  // abrir o painel. O painel só interrompe no primeiro item da seleção e no limite.
+  // N-031 e N-039 (WCAG 2.2.1): a confirmação do produto adicionado é passageira, não
+  // pede decisão e some sozinha em NOTICE_MIN_DURATION_MS, pausando com o ponteiro ou
+  // o foco nela. O painel só interrompe no primeiro item da seleção e no limite.
   const [lastAdded, setLastAdded] = useState<{ name: string; count: number } | null>(null);
   // N-039 (WCAG 2.2.1): avisos com ação ficam pelo menos 10 s e não expiram
   // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
@@ -59,12 +60,6 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!lastAdded) setNoticesPaused(false);
   }, [lastAdded]);
-
-  useEffect(() => {
-    if (!lastAdded || noticesPaused) return;
-    const timeout = window.setTimeout(() => setLastAdded(null), NOTICE_MIN_DURATION_MS);
-    return () => window.clearTimeout(timeout);
-  }, [lastAdded, noticesPaused]);
 
   useEffect(() => {
     if (!lastCleared || noticesPaused) return;

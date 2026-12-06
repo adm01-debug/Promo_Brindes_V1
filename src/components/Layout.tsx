@@ -312,9 +312,10 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar.
           N-037: `data-drawer` avisa o estilo que o painel de seleção está aberto, para o aviso subir acima do rodapé. */}
       <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : cart.lastAdded ? `${cart.lastAdded.name} na seleção.` : ''}</p>
-      {/* N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite. */}
+      {/* N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite.
+          Fica na região que já agrupa os avisos de ação; fora dela o leitor de tela acusava conteúdo solto. */}
       {cart.lastAdded && !cart.canUndoClear && !cart.canUndoRemoval && !cart.selectionLimitReached && (
-        <div className="selection-undo selection-undo--added" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span><strong>{cart.lastAdded.name}</strong> na seleção · {cart.lastAdded.count}</span>
           <button type="button" onClick={() => { cart.setDrawerOpen(true); cart.dismissLastAdded(); }}>Ver seleção</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastAdded}><X size={16} /></button>

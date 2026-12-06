@@ -1050,8 +1050,13 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .selection-undo button:first-of-type { padding: 0 12px; }
 
-/* N-031: confirmação de produto adicionado no rodapé; o nome do produto não estica a pílula. */
+/* N-031: confirmação de produto adicionado no rodapé; o nome do produto não estica a pílula.
+   Mais estreita e acima da bandeja de comparação, para não cobrir "Limpar comparação" (E-147). */
+.selection-undo--added { max-width: min(360px, calc(100vw - 32px)); }
 .selection-undo--added span { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body:has(.compare-tray .compare-tray__header-actions) .selection-undo--added {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 196px);
+}
 .selection-undo button:last-child { width: 32px; color: #fff; background: transparent; }
 
 .empty-quote,

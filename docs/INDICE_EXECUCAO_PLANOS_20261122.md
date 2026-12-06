@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-06 03:24 UTC · HEAD em `b2209b18` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-06 03:58 UTC · HEAD em `ef56b5d5` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -261,7 +261,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:136`<br>`src/components/Layout.tsx:234` |
 | `N-037` | — | `src/components/Layout.tsx:313` |
 | `N-038` | — | `src/styles/README.md:6` |
-| `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:36`<br>`src/context/QuoteCartNotices.test.tsx:17` |
+| `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:33`<br>`src/context/QuoteCartContext.tsx:37` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
 | `N-041` | — | `src/components/QuoteDrawer.tsx:24` |
 | `N-042` | — | `e2e/smoke.spec.ts:1340`<br>`src/lib/overlayDismiss.test.ts:4`<br>`src/lib/overlayDismiss.ts:2` |
