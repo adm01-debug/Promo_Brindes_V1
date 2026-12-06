@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 246,
- "arestas": 612,
+ "nos": 247,
+ "arestas": 614,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -34,11 +34,15 @@
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "arquivo": "src/lib/campaignBrief.ts",
    "importado_por": 13
+  },
+  {
+   "arquivo": "src/lib/hooks.ts",
+   "importado_por": 12
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
@@ -53,15 +57,15 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/lib/hooks.ts",
-   "importado_por": 11
-  },
-  {
    "arquivo": "src/lib/http.ts",
    "importado_por": 11
   },
   {
    "arquivo": "api/_lib/apiTypes.ts",
+   "importado_por": 10
+  },
+  {
+   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 10
   },
   {
@@ -138,10 +142,6 @@
   },
   {
    "arquivo": "shared/privacyNotice.ts",
-   "importado_por": 7
-  },
-  {
-   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 7
   },
   {

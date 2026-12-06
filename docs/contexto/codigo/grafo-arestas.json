@@ -317,6 +317,7 @@
    "src/lib/http.ts",
    "src/lib/serverFieldErrors.ts",
    "src/lib/storageKeys.ts",
+   "src/lib/useUnsavedExitGuard.ts",
    "src/lib/whatsappContact.ts",
    "src/types.ts"
   ],
@@ -875,6 +876,7 @@
    "src/lib/serverFieldErrors.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/storageKeys.ts",
+   "src/lib/useUnsavedExitGuard.ts",
    "src/lib/whatsappContact.ts",
    "src/types.ts"
   ],

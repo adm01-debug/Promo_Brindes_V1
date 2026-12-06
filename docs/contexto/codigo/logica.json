@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 123,
+ "total": 124,
  "por_camada": {
   "api": 47,
   "context": 3,
-  "lib": 70,
+  "lib": 71,
   "python": 3
  },
  "arquivos": [
@@ -1635,7 +1635,7 @@
     "useQuoteCart"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 45,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1653,7 +1653,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -2643,7 +2643,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3638,7 +3638,7 @@
     "useCatalogPageState"
    ],
    "export_default": null,
-   "linhas": 358,
+   "linhas": 361,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3779,6 +3779,32 @@
    "usado_por": 3,
    "usado_por_modulos": [
     "components"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/useUnsavedExitGuard.ts",
+   "camada": "lib",
+   "exports": [
+    "useUnsavedExitGuard"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

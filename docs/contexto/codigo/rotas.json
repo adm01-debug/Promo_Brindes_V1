@@ -35,14 +35,16 @@
     "useProduct",
     "useQuoteCart",
     "useRef",
-    "useState"
+    "useState",
+    "useUnsavedExitGuard"
    ],
    "hooks_locais": [
     "useAllCategories",
     "useCatalog",
     "useCategories",
     "useProduct",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useUnsavedExitGuard"
    ],
    "tabelas": [],
    "rpcs": [],
@@ -52,7 +54,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,
@@ -860,16 +862,19 @@
    "hooks": [
     "useEffect",
     "useRef",
-    "useState"
+    "useState",
+    "useUnsavedExitGuard"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useUnsavedExitGuard"
+   ],
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -1194,11 +1199,13 @@
     "useQuoteCart",
     "useRef",
     "useSearchParams",
-    "useState"
+    "useState",
+    "useUnsavedExitGuard"
    ],
    "hooks_locais": [
     "useCustomerAuth",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useUnsavedExitGuard"
    ],
    "tabelas": [],
    "rpcs": [
@@ -1217,7 +1224,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,

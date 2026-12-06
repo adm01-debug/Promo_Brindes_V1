@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2209b1842` · branch `main` · 2026-12-06 03:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4aebd42737` · branch `main` · 2026-12-06 06:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1593,7 +1593,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3309 testes em 265 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3311 testes em 268 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1668,7 +1668,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
-| `src/lib/useCatalogPageState.test.tsx` | 14 | useCatalogPageState · preserva a resposta da API quando a ordem explícita é %s · aplica curadoria somente quando ela é a ordem escolhida · sincroniza o contexto da campanha a partir da URL … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
 | `tests/api/site-page.test.ts` | 14 | HTML inicial das páginas estáticas · entrega metadados específicos para catálogo e não indexa o detalhe privado · serve o back-office comercial como rota privada e nao indexavel · preserva 404 real para uma landing editorial desconhecida … |
@@ -1764,11 +1763,13 @@ _nenhum item encontrado_
 | `src/components/ContextualFaq.test.tsx` | 5 | FAQ contextual de minimos (CA 049) · responde sobre pedido minimo no catalogo · explica o que acontece quando a quantidade fica abaixo do minimo · nao abre a resposta de amostra com um  … |
 | `src/components/InternalBreadcrumbs.test.tsx` | 5 | trilha nomeada das paginas internas (NOVO-UX-02) · liga as etapas anteriores e deixa a pagina atual como texto · nao oferece link para a propria pagina, mesmo com destino declarado · uso da trilha medido (N-073) … |
 | `src/components/SavedSelections.test.tsx` | 5 | seleções salvas na Área do Cliente · mostra as seleções sem copiar automaticamente o carrinho para a conta · exige confirmação antes de substituir o carrinho e preserva a seleção ao cancelar · compara conflito entre dispositivos e permite preservar as duas versões … |
+| `src/context/QuoteCartAddNotice.test.tsx` | 5 | confirmação de produto adicionado (N-031) · abre o painel no primeiro item sem aviso de rodapé · no segundo item não abre o painel e confirma no rodapé · fechar a confirmação limpa o aviso … |
 | `src/context/QuoteCartNotices.test.tsx` | 5 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · pausa dos avisos quando o aviso some sob o ponteiro … |
 | `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
 | `src/lib/catalogTransport.test.ts` | 5 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
 | `src/lib/quoteDraft.test.ts` | 5 | rascunho do briefing · mantém o briefing na sessão para a pessoa voltar ao catálogo · confirma que o rascunho foi persistido e que o navegador aceitou o storage · remove o rascunho vencido em vez de reapresentar dados pessoais antigos … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
+| `src/lib/useUnsavedExitGuard.test.ts` | 5 | guarda de saída com dados não salvos (N-047) · sem conteúdo digitado não interrompe nada · pede confirmação ao sair da página com conteúdo digitado · confirmação recusada cancela a navegação … |
 | `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
 | `src/pages/CommemorativeDatesPage.test.tsx` | 5 | favoritos de datas comemorativas por titular · promove favoritos anônimos depois do login sem perdê-los · não exibe cache da conta anterior se o carregamento da nova conta falhar · ignora rollback tardio de uma mutação da conta anterior … |
 | `src/pages/CustomerLoginPage.test.tsx` | 5 | login com motivo (N-012) · link vencido abre a recuperação de senha com a explicação do vencimento · sem motivo a tela abre no acesso por e-mail · redirects da Área do Cliente … |
@@ -1805,6 +1806,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/force_rls_hygiene.test.sql` | 3 | toda tabela de site_private tem row level security habilitada (rowsecurity) · toda tabela de site_private tem row level security FORÇADA (Etapa 26) — nem o dono bypassa sem bypassrls explícito · nenhuma tabela de site_private concede select/insert/update/delete a public, anon ou authenticated |
 | `site-supabase/supabase/tests/database/site_api_timeouts.test.sql` | 3 | site_api tem statement_timeout de 8s · site_api tem lock_timeout de 2s · site_api tem idle_in_transaction_session_timeout de 10s |
 | `src/components/AppErrorBoundary.test.tsx` | 3 | padrao de manutencao do erro de interface (CA 089) · explica manutencao programada e mostra codigo do incidente · gera codigos sem caracteres ambiguos e sempre com 8 simbolos |
+| `src/components/Layout.mobileNav.test.tsx` | 3 | Layout — fundo do menu de celular (N-035) · toque fora do menu fecha e devolve o foco ao botão · escolher um item do menu também fecha o menu |
 | `src/components/ProductCard.compare.test.tsx` | 3 | limite de comparacao acessivel (CA 048) · explica o quarto item em texto ligado ao botao, nao so no title · nao polui a descricao quando ainda ha vaga na comparacao |
 | `src/components/ProductLimits.test.tsx` | 3 | ProductLimits · mostra os limites que o item realmente tem, ligados por dt/dd · nao renderiza nada quando nao ha limite algum a declarar |
 | `src/components/RouteFallback.test.tsx` | 3 | RouteFallback (N-088) · a região viva tem texto de verdade, não só um rótulo · os três quadros da animação saem da árvore de acessibilidade |
@@ -1817,6 +1819,7 @@ _nenhum item encontrado_
 | `src/lib/quantityAdjustment.test.ts` | 3 | minimumQuantityNotice (E-150) · avisa quando o valor digitado foi elevado ao mínimo · não avisa quando o valor respeita o mínimo ou não há mínimo real |
 | `src/lib/scrollLock.test.ts` | 3 | trava de rolagem com camadas (N-033) · só destrava quando a última camada fecha, em qualquer ordem · devolve o overflow original e ignora liberação repetida |
 | `src/lib/searchRelevance.test.ts` | 3 | baseline editorial de relevância · mantém cobertura integral do corpus versionado · expõe falhas em vez de arredondar a métrica |
+| `src/lib/useCatalogPageState.test.tsx` | 3 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros |
 | `src/lib/useOnlineStatus.test.ts` | 3 | useOnlineStatus · acompanha os eventos online e offline do navegador · le o estado atual ao montar |
 | `src/pages/ProductPage.quantity.test.tsx` | 3 | quantidade estimada na ficha do produto (CA 057) · explica quando a quantidade digitada fica abaixo do minimo · nao anuncia ajuste quando a quantidade e aceita |
 | `src/pages/QuotePage.test.ts` | 3 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC |
@@ -1959,6 +1962,7 @@ _nenhum item encontrado_
 | Recupera somente o que o visitante estava digitando; a autorização de | `src/components/ConversationForm.tsx` |
 | decorativo: carregá-lo somente depois da pintura remove a biblioteca do | `src/components/FoldText.tsx` |
 | excluímos somente os modificadores/targets que o React Router deixa o | `src/components/Layout.tsx` |
+| N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite. | `src/components/Layout.tsx` |
 | Catálogo é conteúdo externo: apenas texto e negrito, nunca HTML executável. | `src/components/ProductDescription.tsx` |
 | Move apenas a faixa de miniaturas, sem puxar a rolagem da página. | `src/components/ProductGallery.tsx` |
 | N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode | `src/components/QuoteDrawer.tsx` |
@@ -1969,6 +1973,7 @@ _nenhum item encontrado_
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
 | pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de | `src/context/CustomerAuthContext.tsx` |
 | mas a falha não pode desaparecer sem telemetria (Etapa 39). | `src/context/CustomerAuthContext.tsx` |
+| interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s). | `src/context/QuoteCartContext.tsx` |
 | dele não pode prender os demais avisos, mesmo que outro (ex.: limite) siga ativo. | `src/context/QuoteCartContext.tsx` |
 | Private browsing or a full storage quota must not block the quote journey. | `src/context/QuoteCartContext.tsx` |
 | Faixa de tamanho, nunca o byte exato: o evento nao deve virar identificador | `src/lib/analytics.ts` |
@@ -2049,6 +2054,7 @@ _nenhum item encontrado_
 | E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo. | `src/pages/KitBuilderPage.tsx` |
 | Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode | `src/pages/KitBuilderPage.tsx` |
 | Uma âncora só desloca a mesma página; ela não pode invalidar uma | `src/pages/QuotePage.tsx` |
+| N-047: o que já foi digitado não pode se perder por uma saída acidental. Um | `src/pages/QuotePage.tsx` |
 | A navegação não pode deixar uma solicitação antiga concluir em segundo | `src/pages/QuotePage.tsx` |
 | deve invalidar os dados pessoais ativos deste formulário. Sem isto, o | `src/pages/QuotePage.tsx` |
 | efeitos deste projeto); só a troca de titular deve disparar este reset. | `src/pages/QuotePage.tsx` |

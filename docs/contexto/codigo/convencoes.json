@@ -11,16 +11,16 @@
    "src/context (2)"
   ],
   "hooks": [
-   "src/lib (7)",
+   "src/lib (8)",
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (70)",
+   "src/lib (71)",
    "api/_lib (31)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (106)",
+   "co-localizado (*.test) (109)",
    "tests/ (99)",
    "e2e/ (21)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: confirmacao discreta ao adicionar produto e saida protegida com dados nao salvos (N-031, N-035, N-047) (#497)",
    "feat: retorno unico, confirmacao em rota propria e memoria de rolagem (N-007..N-024, N-044) (#495)",
    "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)",
    "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)",
-   "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
-   "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)"
+   "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b2209b1842103de3b8fc53065287195bb18489c2",
+  "sha": "4aebd4273708906010e45c56341f6615d6d94b4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-06 03:33 UTC",
-  "files_total": 938,
-  "code_files": 625,
-  "code_lines": 107203,
+  "generated_at": "2026-12-06 06:24 UTC",
+  "files_total": 942,
+  "code_files": 629,
+  "code_lines": 107327,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "86c05ba42ba5b73f",
+ "facts_hash": "0583cd78845c7bad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,9 +329,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 278,
+   ".ts": 280,
    ".sql": 143,
-   ".tsx": 118,
+   ".tsx": 120,
    ".mjs": 77,
    ".py": 8,
    ".js": 1
@@ -9052,7 +9052,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -9120,7 +9120,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "",
@@ -9156,7 +9156,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/admin/contatos",
@@ -9241,7 +9241,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/datas-comemorativas",
@@ -9352,7 +9352,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -9678,7 +9678,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 52,
+  "components_count": 53,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -9727,6 +9727,10 @@
    {
     "name": "useOverlayHistory",
     "file": "src/lib/useOverlayHistory.ts"
+   },
+   {
+    "name": "useUnsavedExitGuard",
+    "file": "src/lib/useUnsavedExitGuard.ts"
    }
   ],
   "middleware_matchers": [],
@@ -10111,7 +10115,7 @@
   {
    "module": "scripts",
    "files": 50,
-   "lines": 23571,
+   "lines": 23579,
    "tables": [
     "a",
     "contacts",
@@ -10444,8 +10448,8 @@
   },
   {
    "module": "src/components",
-   "files": 48,
-   "lines": 4865,
+   "files": 49,
+   "lines": 4935,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10522,6 +10526,7 @@
     "src/components/GlitchText.tsx",
     "src/components/InternalBreadcrumbs.test.tsx",
     "src/components/InternalBreadcrumbs.tsx",
+    "src/components/Layout.mobileNav.test.tsx",
     "src/components/Layout.scrollLock.test.tsx",
     "src/components/Layout.tsx",
     "src/components/OfflineBanner.test.tsx",
@@ -10549,8 +10554,8 @@
   },
   {
    "module": "src/context",
-   "files": 9,
-   "lines": 991,
+   "files": 10,
+   "lines": 1076,
    "tables": [],
    "exports": [
     "CustomerAuthContext.tsx: CustomerAuthProvider",
@@ -10560,6 +10565,7 @@
     "quoteCartReducer.ts: CartState, CartAction, loadInitialQuoteCartState, cartReducer"
    ],
    "docs": [
+    "QuoteCartAddNotice.test.tsx: N-031: adicionar produto não abre o painel de seleção a cada clique. O painel interrompe só no primeiro item da seleção e no limite; nos demais casos o visitante recebe uma confirmação discreta no rodapé (`lastAdded`).",
     "QuoteCartFirstSelection.test.tsx: PF-120: `first_selection_made` estava declarado no contrato de analytics (src/lib/analytics.ts), com faixa própria e teste de unidade, mas nenhum chamador de produção — o funil nunca recebeu o evento. Estas asserções cobrem o disparo e, principalmente, os dois casos em que ele NÃO pode sair."
    ],
    "deps": [
@@ -10575,6 +10581,7 @@
    "file_list": [
     "src/context/CustomerAuthContext.test.tsx",
     "src/context/CustomerAuthContext.tsx",
+    "src/context/QuoteCartAddNotice.test.tsx",
     "src/context/QuoteCartContext.test.ts",
     "src/context/QuoteCartContext.tsx",
     "src/context/QuoteCartFirstSelection.test.tsx",
@@ -10586,8 +10593,8 @@
   },
   {
    "module": "src/lib",
-   "files": 131,
-   "lines": 13121,
+   "files": 133,
+   "lines": 13076,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10739,7 +10746,7 @@
   {
    "module": "src/pages",
    "files": 43,
-   "lines": 7525,
+   "lines": 7531,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -13755,6 +13762,10 @@
     "text": "excluímos somente os modificadores/targets que o React Router deixa o"
    },
    {
+    "file": "src/components/Layout.tsx",
+    "text": "N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite."
+   },
+   {
     "file": "src/components/ProductDescription.tsx",
     "text": "Catálogo é conteúdo externo: apenas texto e negrito, nunca HTML executável."
    },
@@ -13793,6 +13804,10 @@
    {
     "file": "src/context/CustomerAuthContext.tsx",
     "text": "mas a falha não pode desaparecer sem telemetria (Etapa 39)."
+   },
+   {
+    "file": "src/context/QuoteCartContext.tsx",
+    "text": "interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s)."
    },
    {
     "file": "src/context/QuoteCartContext.tsx",
@@ -14113,6 +14128,10 @@
    {
     "file": "src/pages/QuotePage.tsx",
     "text": "Uma âncora só desloca a mesma página; ela não pode invalidar uma"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
+    "text": "N-047: o que já foi digitado não pode se perder por uma saída acidental. Um"
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -22861,6 +22880,18 @@
     "name": "clique na trilha emite navegação com origem e destino redigidos"
    },
    {
+    "file": "src/components/Layout.mobileNav.test.tsx",
+    "name": "Layout — fundo do menu de celular (N-035)"
+   },
+   {
+    "file": "src/components/Layout.mobileNav.test.tsx",
+    "name": "toque fora do menu fecha e devolve o foco ao botão"
+   },
+   {
+    "file": "src/components/Layout.mobileNav.test.tsx",
+    "name": "escolher um item do menu também fecha o menu"
+   },
+   {
     "file": "src/components/Layout.scrollLock.test.tsx",
     "name": "Layout — trava de rolagem entre menu do celular e painel de seleção (N-034)"
    },
@@ -23115,6 +23146,26 @@
    {
     "file": "src/context/CustomerAuthContext.test.tsx",
     "name": "Sair sem rede encerra ao menos a sessão local e não rejeita (E-069)"
+   },
+   {
+    "file": "src/context/QuoteCartAddNotice.test.tsx",
+    "name": "confirmação de produto adicionado (N-031)"
+   },
+   {
+    "file": "src/context/QuoteCartAddNotice.test.tsx",
+    "name": "abre o painel no primeiro item sem aviso de rodapé"
+   },
+   {
+    "file": "src/context/QuoteCartAddNotice.test.tsx",
+    "name": "no segundo item não abre o painel e confirma no rodapé"
+   },
+   {
+    "file": "src/context/QuoteCartAddNotice.test.tsx",
+    "name": "fechar a confirmação limpa o aviso"
+   },
+   {
+    "file": "src/context/QuoteCartAddNotice.test.tsx",
+    "name": "seleção retomada do navegador conta como já iniciada: não reabre o painel"
    },
    {
     "file": "src/context/QuoteCartContext.test.ts",
@@ -25054,59 +25105,15 @@
    },
    {
     "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "useCatalogPageState"
+    "name": "filtro de data comemorativa (N-057)"
    },
    {
     "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "preserva a resposta da API quando a ordem explícita é %s"
+    "name": "mostra o nome da data e conta como filtro ativo"
    },
    {
     "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "aplica curadoria somente quando ela é a ordem escolhida"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "sincroniza o contexto da campanha a partir da URL"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "preserva o contexto do carrinho na montagem sem recorte de campanha ativo"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "marca a visualizacao do catalogo como originada de busca quando ha termo"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "marca a visualizacao como navegacao quando nao ha termo de busca"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "marca a busca por SKU exato como busca, e não como navegação"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "nao registra visualizacao enquanto a consulta ainda descreve a busca anterior"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "explica o limite da comparação ao acionar o quarto produto (E-099)"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "histórico do radar (N-016)"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "busca aprovada e SKU exato empilham"
-   },
-   {
-    "file": "src/lib/useCatalogPageState.test.tsx",
-    "name": "refinamento do que está na tela substitui a entrada"
+    "name": "remover a data mantém os outros filtros"
    },
    {
     "file": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -25255,6 +25262,26 @@
    {
     "file": "src/lib/useOnlineStatus.test.ts",
     "name": "le o estado atual ao montar"
+   },
+   {
+    "file": "src/lib/useUnsavedExitGuard.test.ts",
+    "name": "guarda de saída com dados não salvos (N-047)"
+   },
+   {
+    "file": "src/lib/useUnsavedExitGuard.test.ts",
+    "name": "sem conteúdo digitado não interrompe nada"
+   },
+   {
+    "file": "src/lib/useUnsavedExitGuard.test.ts",
+    "name": "pede confirmação ao sair da página com conteúdo digitado"
+   },
+   {
+    "file": "src/lib/useUnsavedExitGuard.test.ts",
+    "name": "confirmação recusada cancela a navegação"
+   },
+   {
+    "file": "src/lib/useUnsavedExitGuard.test.ts",
+    "name": "avisa o navegador ao recarregar"
    },
    {
     "file": "src/lib/whatsappContact.test.ts",
@@ -39738,7 +39765,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 329,
+   "lines": 337,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -44737,7 +44764,7 @@
   },
   "src/components/ConversationForm.tsx": {
    "path": "src/components/ConversationForm.tsx",
-   "lines": 193,
+   "lines": 197,
    "exports": [
     "function ConversationForm"
    ],
@@ -44825,6 +44852,16 @@
     "function InternalBreadcrumbs"
    ]
   },
+  "src/components/Layout.mobileNav.test.tsx": {
+   "path": "src/components/Layout.mobileNav.test.tsx",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "Layout — fundo do menu de celular (N-035)",
+    "toque fora do menu fecha e devolve o foco ao botão",
+    "escolher um item do menu também fecha o menu"
+   ]
+  },
   "src/components/Layout.scrollLock.test.tsx": {
    "path": "src/components/Layout.scrollLock.test.tsx",
    "lines": 40,
@@ -44836,12 +44873,13 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 321,
+   "lines": 341,
    "exports": [
     "function Layout"
    ],
    "rule_comments": [
-    "excluímos somente os modificadores/targets que o React Router deixa o"
+    "excluímos somente os modificadores/targets que o React Router deixa o",
+    "N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite."
    ]
   },
   "src/components/OfflineBanner.test.tsx": {
@@ -45178,6 +45216,22 @@
     "mas a falha não pode desaparecer sem telemetria (Etapa 39)."
    ]
   },
+  "src/context/QuoteCartAddNotice.test.tsx": {
+   "path": "src/context/QuoteCartAddNotice.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "rule_comments": [
+    "interrompe só no primeiro item da seleção e no limite; nos demais casos o"
+   ],
+   "doc": "N-031: adicionar produto não abre o painel de seleção a cada clique. O painel interrompe só no primeiro item da seleção e no limite; nos demais casos o visitante recebe uma confirmação discreta no rodapé (`lastAdded`).",
+   "tests": [
+    "confirmação de produto adicionado (N-031)",
+    "abre o painel no primeiro item sem aviso de rodapé",
+    "no segundo item não abre o painel e confirma no rodapé",
+    "fechar a confirmação limpa o aviso",
+    "seleção retomada do navegador conta como já iniciada: não reabre o painel"
+   ]
+  },
   "src/context/QuoteCartContext.test.ts": {
    "path": "src/context/QuoteCartContext.test.ts",
    "lines": 170,
@@ -45207,7 +45261,7 @@
   },
   "src/context/QuoteCartContext.tsx": {
    "path": "src/context/QuoteCartContext.tsx",
-   "lines": 209,
+   "lines": 222,
    "exports": [
     "const NOTICE_MIN_DURATION_MS",
     "function QuoteCartProvider"
@@ -45316,6 +45370,7 @@
     }
    ],
    "rule_comments": [
+    "interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s).",
     "dele não pode prender os demais avisos, mesmo que outro (ex.: limite) siga ativo.",
     "Private browsing or a full storage quota must not block the quote journey."
    ]
@@ -45367,7 +45422,7 @@
   },
   "src/context/quoteCart.ts": {
    "path": "src/context/quoteCart.ts",
-   "lines": 42,
+   "lines": 45,
    "exports": [
     "interface QuoteCartValue",
     "const QuoteCartContext",
@@ -48064,31 +48119,18 @@
   },
   "src/lib/useCatalogPageState.test.tsx": {
    "path": "src/lib/useCatalogPageState.test.tsx",
-   "lines": 184,
+   "lines": 34,
    "is_test": true,
-   "rule_comments": [
-    "`has_query` da busca nova não pode ser combinado com o total da busca antiga."
-   ],
+   "doc": "N-057: quem chega do filtro de data comemorativa vê a data como filtro aplicado.",
    "tests": [
-    "useCatalogPageState",
-    "preserva a resposta da API quando a ordem explícita é %s",
-    "aplica curadoria somente quando ela é a ordem escolhida",
-    "sincroniza o contexto da campanha a partir da URL",
-    "preserva o contexto do carrinho na montagem sem recorte de campanha ativo",
-    "marca a visualizacao do catalogo como originada de busca quando ha termo",
-    "marca a visualizacao como navegacao quando nao ha termo de busca",
-    "marca a busca por SKU exato como busca, e não como navegação",
-    "nao registra visualizacao enquanto a consulta ainda descreve a busca anterior",
-    "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão",
-    "explica o limite da comparação ao acionar o quarto produto (E-099)",
-    "histórico do radar (N-016)",
-    "busca aprovada e SKU exato empilham",
-    "refinamento do que está na tela substitui a entrada"
+    "filtro de data comemorativa (N-057)",
+    "mostra o nome da data e conta como filtro ativo",
+    "remover a data mantém os outros filtros"
    ]
   },
   "src/lib/useCatalogPageState.ts": {
    "path": "src/lib/useCatalogPageState.ts",
-   "lines": 358,
+   "lines": 361,
    "exports": [
     "type CatalogHistoryPolicy",
     "function catalogHistoryPolicy",
@@ -48251,6 +48293,28 @@
    ],
    "hooks": [
     "useOverlayHistory"
+   ]
+  },
+  "src/lib/useUnsavedExitGuard.test.ts": {
+   "path": "src/lib/useUnsavedExitGuard.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "guarda de saída com dados não salvos (N-047)",
+    "sem conteúdo digitado não interrompe nada",
+    "pede confirmação ao sair da página com conteúdo digitado",
+    "confirmação recusada cancela a navegação",
+    "avisa o navegador ao recarregar"
+   ]
+  },
+  "src/lib/useUnsavedExitGuard.ts": {
+   "path": "src/lib/useUnsavedExitGuard.ts",
+   "lines": 41,
+   "exports": [
+    "function useUnsavedExitGuard"
+   ],
+   "hooks": [
+    "useUnsavedExitGuard"
    ]
   },
   "src/lib/whatsappContact.test.ts": {
@@ -49011,7 +49075,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 739,
+   "lines": 745,
    "exports": [
     "function QuotePage"
    ],
@@ -49078,6 +49142,7 @@
    ],
    "rule_comments": [
     "Uma âncora só desloca a mesma página; ela não pode invalidar uma",
+    "N-047: o que já foi digitado não pode se perder por uma saída acidental. Um",
     "A navegação não pode deixar uma solicitação antiga concluir em segundo",
     "deve invalidar os dados pessoais ativos deste formulário. Sem isto, o",
     "efeitos deste projeto); só a troca de titular deve disparar este reset.",
@@ -51623,10 +51688,35 @@
   }
  },
  "git": {
-  "sha": "b2209b1842103de3b8fc53065287195bb18489c2",
+  "sha": "4aebd4273708906010e45c56341f6615d6d94b4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "4aebd42",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: confirmacao discreta ao adicionar produto e saida protegida com dados nao salvos (N-031, N-035, N-047) (#497)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/components/ConversationForm.tsx",
+     "src/components/Layout.mobileNav.test.tsx",
+     "src/components/Layout.tsx",
+     "src/context/QuoteCartAddNotice.test.tsx",
+     "src/context/QuoteCartContext.tsx",
+     "src/context/quoteCart.ts",
+     "src/lib/useCatalogPageState.test.tsx",
+     "src/lib/useCatalogPageState.ts",
+     "src/lib/useUnsavedExitGuard.test.ts",
+     "src/lib/useUnsavedExitGuard.ts",
+     "src/pages/CatalogPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/styles.css",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "b2209b1",
     "date": "2026-12-06",
@@ -52111,18 +52201,6 @@
      "tests/api/notification-events-resend.test.ts",
      "tests/api/notification-events-whatsapp.test.ts"
     ]
-   },
-   {
-    "sha": "2f43867",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(api): recusa por content-length declarado nos webhooks (E-050) (#461)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "tests/api/notification-events-resend.test.ts",
-     "tests/api/notification-events-whatsapp.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -52132,19 +52210,27 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    20
+    19
    ],
    [
     "src/pages/QuotePage.tsx",
-    6
+    7
    ],
    [
     "src/styles.css",
-    5
+    6
    ],
    [
     "scripts/check-performance-budget.mjs",
-    4
+    5
+   ],
+   [
+    "src/components/Layout.tsx",
+    5
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    5
    ],
    [
     "src/pages/IdeaLandingPage.tsx",
@@ -52159,16 +52245,20 @@
     4
    ],
    [
-    "tests/check-performance-budget.node.mjs",
-    4
-   ],
-   [
-    "src/components/Layout.tsx",
-    4
-   ],
-   [
     "tests/api/contracts/validation-matrix.contract.test.ts",
     4
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    3
+   ],
+   [
+    "src/components/ConversationForm.tsx",
+    3
+   ],
+   [
+    "src/pages/CatalogPage.tsx",
+    3
    ],
    [
     "src/pages/CustomerQuotePage.tsx",
@@ -52191,19 +52281,7 @@
     3
    ],
    [
-    "tests/api/notification-events-whatsapp.test.ts",
-    3
-   ],
-   [
-    "tests/api/notification-events-resend.test.ts",
-    3
-   ],
-   [
-    "api/site-page.ts",
-    2
-   ],
-   [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
+    "src/context/QuoteCartContext.tsx",
     2
    ]
   ]

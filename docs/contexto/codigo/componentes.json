@@ -173,9 +173,11 @@
     "ConversationForm"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 197,
    "dominio": "components",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useUnsavedExitGuard"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -261,7 +263,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 341,
    "dominio": "components",
    "hooks_locais": [
     "useCategories",
@@ -459,7 +461,7 @@
     "QuoteCartProvider"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 222,
    "dominio": "context",
    "hooks_locais": [],
    "tabelas": [],
@@ -742,11 +744,12 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 739,
+   "linhas": 745,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useUnsavedExitGuard"
    ],
    "tabelas": [],
    "edges": [],

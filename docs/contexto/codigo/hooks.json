@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 9,
+ "total": 10,
  "hooks": [
   {
    "arquivo": "src/context/customerAuth.ts",
@@ -37,7 +37,7 @@
    "hooks_exportados": [
     "useQuoteCart"
    ],
-   "linhas": 42,
+   "linhas": 45,
    "dominio": "context",
    "tabelas": [],
    "rpcs": [],
@@ -60,7 +60,7 @@
     "src/pages/QuotePage.tsx",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/lib/hooks.ts",
@@ -89,14 +89,14 @@
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/lib/useCatalogPageState.ts",
    "hooks_exportados": [
     "useCatalogPageState"
    ],
-   "linhas": 358,
+   "linhas": 361,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -230,6 +230,28 @@
     "src/components/Layout.tsx",
     "src/components/ProductGallery.tsx",
     "src/components/QuoteDrawer.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/useUnsavedExitGuard.ts",
+   "hooks_exportados": [
+    "useUnsavedExitGuard"
+   ],
+   "linhas": 41,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/ConversationForm.tsx",
+    "src/pages/QuotePage.tsx"
    ],
    "coberto_por_testes": 1
   }

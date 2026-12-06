@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 280,
+ "total": 283,
  "por_tipo": {
   "contrato": 11,
   "e2e": 21,
   "pytest": 4,
-  "unit": 199
+  "unit": 202
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 106
+   "arquivos": 109
   },
   {
    "padrao": "tests/",
@@ -328,6 +328,17 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/Layout.mobileNav.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/Layout.tsx",
+    "src/context/QuoteCartContext.tsx",
+    "src/lib/hooks.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/Layout.scrollLock.test.tsx",
    "tipo": "unit",
    "linhas": 40,
@@ -436,6 +447,17 @@
     "src/context/customerAuth.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/context/QuoteCartAddNotice.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/context/QuoteCartContext.tsx",
+    "src/context/quoteCart.ts",
+    "src/types.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/context/QuoteCartContext.test.ts",
@@ -1000,12 +1022,12 @@
   {
    "arquivo": "src/lib/useCatalogPageState.test.tsx",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 34,
    "testa": [
-    "src/lib/useCatalogPageState.ts",
-    "src/types.ts"
+    "src/context/QuoteCartContext.tsx",
+    "src/lib/useCatalogPageState.ts"
    ],
-   "casos": 12
+   "casos": 2
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -1033,6 +1055,15 @@
     "src/lib/useOnlineStatus.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/useUnsavedExitGuard.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/lib/useUnsavedExitGuard.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/whatsappContact.test.ts",
@@ -2326,7 +2357,7 @@
   "src/components/ConversationForm.tsx": 1,
   "src/components/GiftLoversSignature.tsx": 1,
   "src/components/InternalBreadcrumbs.tsx": 1,
-  "src/components/Layout.tsx": 1,
+  "src/components/Layout.tsx": 2,
   "src/components/OfflineBanner.tsx": 1,
   "src/components/ProductCard.tsx": 2,
   "src/components/ProductDescription.tsx": 1,
@@ -2337,9 +2368,9 @@
   "src/components/SearchAutocomplete.tsx": 1,
   "src/components/Seo.tsx": 4,
   "src/context/CustomerAuthContext.tsx": 1,
-  "src/context/QuoteCartContext.tsx": 6,
+  "src/context/QuoteCartContext.tsx": 9,
   "src/context/customerAuth.ts": 1,
-  "src/context/quoteCart.ts": 3,
+  "src/context/quoteCart.ts": 4,
   "src/context/quoteCartReducer.ts": 1,
   "src/lib/analytics.ts": 9,
   "src/lib/briefingAssets.ts": 2,
@@ -2368,7 +2399,7 @@
   "src/lib/customerOccasionFavorites.ts": 1,
   "src/lib/customerQuoteContract.ts": 1,
   "src/lib/customerSelections.ts": 1,
-  "src/lib/hooks.ts": 4,
+  "src/lib/hooks.ts": 5,
   "src/lib/http.ts": 4,
   "src/lib/ideaLandings.ts": 1,
   "src/lib/kitBuilder.ts": 1,
@@ -2406,6 +2437,7 @@
   "src/lib/useOccasionFavorites.ts": 1,
   "src/lib/useOnlineStatus.ts": 1,
   "src/lib/useOverlayHistory.ts": 1,
+  "src/lib/useUnsavedExitGuard.ts": 1,
   "src/lib/whatsappContact.ts": 2,
   "src/pages/AuthConfirmPage.tsx": 1,
   "src/pages/BackofficePage.tsx": 2,

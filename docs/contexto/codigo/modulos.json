@@ -238,8 +238,8 @@
   {
    "modulo": "components",
    "arquivos": 29,
-   "testes": 19,
-   "linhas": 3241,
+   "testes": 20,
+   "linhas": 3265,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -252,7 +252,8 @@
     "useOnlineStatus",
     "useOverlayHistory",
     "useProduct",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useUnsavedExitGuard"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -315,8 +316,8 @@
   {
    "modulo": "context",
    "arquivos": 5,
-   "testes": 4,
-   "linhas": 523,
+   "testes": 5,
+   "linhas": 539,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -373,9 +374,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 70,
-   "testes": 61,
-   "linhas": 8039,
+   "arquivos": 71,
+   "testes": 62,
+   "linhas": 8083,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -390,7 +391,8 @@
     "useOnlineStatus",
     "useOverlayHistory",
     "useProduct",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useUnsavedExitGuard"
    ],
    "hooks_definidos": [
     "useAllCategories",
@@ -402,7 +404,8 @@
     "useNearViewport",
     "useOccasionFavorites",
     "useOnlineStatus",
-    "useOverlayHistory"
+    "useOverlayHistory",
+    "useUnsavedExitGuard"
    ],
    "edges": [],
    "tabelas": [],
@@ -515,7 +518,7 @@
    "modulo": "pages",
    "arquivos": 21,
    "testes": 22,
-   "linhas": 5277,
+   "linhas": 5283,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -560,7 +563,8 @@
     "useOccasionFavorites",
     "useOverlayHistory",
     "useProduct",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useUnsavedExitGuard"
    ],
    "hooks_definidos": [],
    "edges": [],
