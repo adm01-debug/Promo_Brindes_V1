@@ -39,6 +39,17 @@ function validSort(value: string | null): 'curadoria' | 'recentes' | 'nome' {
   return value === 'recentes' || value === 'nome' ? value : 'curadoria';
 }
 
+/** N-016: política única de histórico do catálogo. Mudar de lugar (busca, categoria,
+ * página, perfil) empilha uma entrada, para voltar desfazer a decisão; refinar
+ * (ordem, cor, material, embalagem) substitui, para não encher o histórico de ajustes. */
+export type CatalogHistoryPolicy = 'push' | 'replace';
+
+const PLACE_PARAMS = new Set(['q', 'sku', 'categorias', 'categoria', 'nome', 'pagina', 'perfil']);
+
+export function catalogHistoryPolicy(values: Record<string, string | null>): CatalogHistoryPolicy {
+  return Object.keys(values).some((key) => PLACE_PARAMS.has(key)) ? 'push' : 'replace';
+}
+
 /** Estado e efeitos do radar, separado da apresentação para tornar contratos
  * de URL, campanha, comparação e busca verificáveis sem acoplar à marcação. */
 export function useCatalogPageState() {
@@ -268,11 +279,12 @@ export function useCatalogPageState() {
     return () => { releaseScroll(); document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
   }, [mobileFiltersOpen]);
 
-  function updateParams(values: Record<string, string | null>, scroll = false) {
+  function updateParams(values: Record<string, string | null>, scroll = false, policy?: CatalogHistoryPolicy) {
     const next = new URLSearchParams(params);
     Object.entries(values).forEach(([key, value]) => value ? next.set(key, value) : next.delete(key));
     if (!('pagina' in values)) next.delete('pagina');
-    setParams(next);
+    // N-016: mudança de lugar empilha; refinamento substitui.
+    setParams(next, { replace: (policy ?? catalogHistoryPolicy(values)) === 'replace' });
     // E-098: respeita a preferência do sistema por menos movimento.
     if (scroll) window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }

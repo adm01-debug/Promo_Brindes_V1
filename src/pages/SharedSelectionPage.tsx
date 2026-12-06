@@ -192,7 +192,7 @@ export default function SharedSelectionPage() {
   }
 
   if (!visibleLoading && !visiblePayload.length && !visibleError) {
-    return <div className="shared-selection-state container"><Seo title="Seleção não encontrada" path="/selecoes/compartilhada" noIndex /><PackageOpen size={42} /><span>LINK INVÁLIDO</span><h1>Esta seleção não está disponível.</h1><p>Peça um novo link ou comece uma seleção pelo catálogo.</p><ReturnActions fallbackTo="/catalogo" fallbackLabel="Abrir catálogo" /></div>;
+    return <div className="shared-selection-state container"><Seo title="Seleção não encontrada" path="/selecoes/compartilhada" noIndex /><PackageOpen size={42} /><span>LINK INVÁLIDO</span><h1>Esta seleção não está disponível.</h1><p>Peça um novo link ou comece uma seleção pelo catálogo.</p>{/* N-024 */}<ReturnActions fallbackTo="/catalogo" fallbackLabel="Abrir catálogo" backLabel="Voltar à página anterior" /></div>;
   }
 
   // N-013: a seleção compartilhada é página de entrada; a saída para o catálogo

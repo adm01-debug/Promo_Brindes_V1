@@ -44,7 +44,7 @@ export default function IdeaLandingPage() {
   // início no cabeçalho é o que devolve ao visitante o resto do site.
   const breadcrumbLd = useMemo(() => landing ? jsonLdGraph(breadcrumbJsonLd(publicSiteOrigin(), ideaLandingBreadcrumbs(landing.id, landing.title))) : undefined, [landing]);
 
-  if (!landing) return <div className="idea-landing-state container"><Seo title="Ideia não encontrada" path="/ideias" noIndex /><h1>Essa ideia ainda não está publicada.</h1><p>Volte ao catálogo para explorar referências para a sua campanha.</p><ReturnActions fallbackTo="/catalogo" fallbackLabel="Ver o catálogo" /></div>;
+  if (!landing) return <div className="idea-landing-state container"><Seo title="Ideia não encontrada" path="/ideias" noIndex /><h1>Essa ideia ainda não está publicada.</h1><p>Volte ao catálogo para explorar referências para a sua campanha.</p><ReturnActions fallbackTo="/catalogo" fallbackLabel="Ver o catálogo" backLabel="Voltar à página anterior" /></div>;
 
   return <>
     <Seo title={landing.title} description={landing.description} path={`/ideias/${landing.id}`} jsonLd={breadcrumbLd} />

@@ -1,9 +1,9 @@
 import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
-import { ArrowRight, CheckCircle2, Clock3, Mail, MessageCircle, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
@@ -28,13 +28,14 @@ import {
   CAMPAIGN_SCALES,
 } from '../lib/campaignPresets';
 import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
+import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat } from '../lib/quoteRepeat';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
 import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
-import { confirmationDeliveryLabel, quoteAnalysisPromise, quoteConfirmationTitle, type ConfirmationDeliveryStatus } from '../lib/quoteConfirmation';
-import { useInitialSuccessScroll } from '../lib/useInitialSuccessScroll';
+
+import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 
 /** Atraso da gravação do rascunho depois da última edição (E-085). */
@@ -91,14 +92,10 @@ function browserLocationKey(): string {
   return `${window.location.pathname}${window.location.search}`;
 }
 
+// N-007: só aceita origem que o próprio site oferece, nunca um endereço arbitrário
+// vindo do estado da navegação.
 function campaignFieldsCount(brief: CampaignBrief): number {
   return [brief.occasion, brief.moment, brief.audience, brief.scale, brief.mood].filter(Boolean).length;
-}
-
-function ConfirmationStatusIcon({ status }: { status: ConfirmationDeliveryStatus }) {
-  if (status === 'sent') return <CheckCircle2 size={18} aria-hidden="true" />;
-  if (status === 'pending') return <Clock3 size={18} className="sp-confirm__pending" aria-hidden="true" />;
-  return <Minus size={18} className="sp-confirm__pending" aria-hidden="true" />;
 }
 
 export default function QuotePage() {
@@ -106,6 +103,8 @@ export default function QuotePage() {
   const auth = useCustomerAuth();
   const identityKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}`;
   const [params] = useSearchParams();
+  // N-007: origem informada pela página que abriu o orçamento (montar kit).
+  const quoteOrigin = readQuoteOrigin(useLocation().state);
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
   const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
@@ -137,7 +136,10 @@ export default function QuotePage() {
     });
   }, [cart.items]);
   const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
-  const [success, setSuccess] = useState<{ mode: 'endpoint' | 'email'; href?: string; requestId?: string; contactName?: string; itemCount?: number; confirmations?: { email: 'sent' | 'pending' | 'unavailable'; whatsapp: ConfirmationDeliveryStatus }; assets?: { status: 'attached' | 'pending'; count: number } } | null>(null);
+  // N-014: a confirmação deixou de ser estado desta página; aqui só se marca
+  // que o envio concluiu, e a tela de confirmação lê o recibo da sessão.
+  const [sent, setSent] = useState(false);
+  const [successProtocol, setSuccessProtocol] = useState('');
   const [website, setWebsite] = useState('');
   const [confirmClearSelection, setConfirmClearSelection] = useState(false);
   const clearSelection = () => { if (cart.itemCount > 0) setConfirmClearSelection(true); };
@@ -146,7 +148,6 @@ export default function QuotePage() {
   // Ao responder ou recusar, os quatro botões deixam de existir. Sem mover o
   // foco, o teclado perde a posição e a região de status nasce já preenchida,
   // então o leitor de tela não anuncia nada.
-  const feedbackReplyRef = useRef<HTMLParagraphElement>(null);
   const submittingRef = useRef(false);
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
   const cartInitializedRef = useRef(false);
@@ -157,7 +158,6 @@ export default function QuotePage() {
   const lastQuoteFieldRef = useRef<QuoteFormField | 'none'>('none');
   const abandonSnapshotRef = useRef({ filledFields: 0, submitted: false });
   // N-095: o título da confirmação recebe o foco ao chegar.
-  const successTitleRef = useRef<HTMLHeadingElement>(null);
   const identityInitializedRef = useRef(false);
   const submitAbortControllerRef = useRef<AbortController | null>(null);
   const currentIdentityRef = useRef(identityKey);
@@ -199,7 +199,7 @@ export default function QuotePage() {
   const minimumDeadline = localDateInputValue();
   const deadlineNotice = shortDeadlineNotice(contact.deadline);
   const eventDateNotice = shortDeadlineNotice(briefing.eventDate);
-  const hasSuccess = Boolean(success);
+  const hasSuccess = sent;
   // Atualizado no render, como `currentIdentityRef` acima: a limpeza de efeito
   // que dispara o abandono roda depois do último commit e precisa ler o estado
   // daquele commit, não o da montagem.
@@ -209,9 +209,6 @@ export default function QuotePage() {
   };
   // PF-54: a resposta sobre clareza é opcional e só aparece para o envio que
   // acabou de ser confirmado; recusar não altera nada no atendimento.
-  const [feedback, setFeedback] = useState<'sim' | 'parcial' | 'nao' | 'recusado' | null>(null);
-  const [submittedHasCampaign, setSubmittedHasCampaign] = useState(false);
-  useInitialSuccessScroll(hasSuccess, successTitleRef);
 
   useEffect(() => () => {
     // A navegação não pode deixar uma solicitação antiga concluir em segundo
@@ -274,7 +271,7 @@ export default function QuotePage() {
     setQuantityDrafts({});
     setBriefingAssetIds([]);
     setSubmitError('');
-    setSuccess(null);
+    setSent(false);
     setSending(false);
     submittingRef.current = false;
     requestAttemptRef.current = null;
@@ -288,7 +285,7 @@ export default function QuotePage() {
   // E-085: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
   // próprio aviso de rascunho não dispara nova gravação.
   useEffect(() => {
-    if (success) {
+    if (hasSuccess) {
       clearQuoteDraft();
       return;
     }
@@ -302,16 +299,16 @@ export default function QuotePage() {
       }
     }, QUOTE_DRAFT_SAVE_DELAY_MS);
     return () => window.clearTimeout(timeout);
-  }, [briefing, contact, success]);
+  }, [briefing, contact, hasSuccess]);
 
   // O atraso acima não pode perder a última edição: sair da página, recarregar ou
   // trocar de rota grava na hora o que ainda estava esperando.
-  const latestDraftRef = useRef({ contact, briefing, success });
-  latestDraftRef.current = { contact, briefing, success };
+  const latestDraftRef = useRef({ contact, briefing, hasSuccess });
+  latestDraftRef.current = { contact, briefing, hasSuccess };
   useEffect(() => {
     const flush = () => {
       const latest = latestDraftRef.current;
-      if (!latest.success) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing });
+      if (!latest.hasSuccess) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing });
     };
     window.addEventListener('pagehide', flush);
     return () => {
@@ -494,7 +491,6 @@ export default function QuotePage() {
       if (operationIsStale()) return;
       if (result.mode === 'endpoint') {
         trackFunnelEvent('quote_submitted', { item_count: submittedSelection.items.length, has_deadline: Boolean(contact.deadline) });
-        setSubmittedHasCampaign(Boolean(submittedSelection.campaign));
         const shouldAttachAssets = Boolean(result.requestId && briefingAssetIds.length && auth.user);
         const pendingAssets = shouldAttachAssets
           ? { status: 'pending' as const, count: briefingAssetIds.length }
@@ -513,14 +509,21 @@ export default function QuotePage() {
         clearQuoteRepeat();
         setContact(EMPTY_QUOTE_CONTACT);
         setBriefing(EMPTY_QUOTE_BRIEFING);
-        setSuccess({
-          mode: 'endpoint',
-          requestId: result.requestId,
-          contactName: submittedContactName,
-          itemCount: submittedItemCount,
-          confirmations: result.confirmations,
-          assets: pendingAssets,
-        });
+        // N-014: o recibo vai para o armazenamento da sessão e o endereço da
+        // confirmação passa a ser próprio; recarregar não apaga o protocolo.
+        if (result.requestId) {
+          saveQuoteReceipt({
+            protocol: result.requestId,
+            contactName: submittedContactName,
+            itemCount: submittedItemCount,
+            confirmations: result.confirmations,
+            assets: pendingAssets,
+            hasCampaign: Boolean(submittedSelection.campaign),
+            createdAt: new Date().toISOString(),
+          });
+        }
+        setSent(true);
+        setSuccessProtocol(result.requestId ?? '');
         requestAttemptRef.current = null;
         clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
 
@@ -530,20 +533,18 @@ export default function QuotePage() {
             if (operationIsStale()) return;
             const count = await attachMyBriefingAssetsToQuote(result.requestId, briefingAssetIds);
             if (operationIsStale()) return;
-            setSuccess((current) => current?.mode === 'endpoint'
-              ? { ...current, assets: { status: 'attached', count } }
-              : current);
+            updateQuoteReceipt({ assets: { status: 'attached', count } });
           } catch {
             if (operationIsStale()) return;
             // O orçamento já foi persistido. Uma falha de vínculo de arquivo não
             // pode transformar sucesso em retry e criar uma tentativa duplicada.
-            setSuccess((current) => current?.mode === 'endpoint'
-              ? { ...current, assets: { status: 'pending', count: briefingAssetIds.length } }
-              : current);
+            updateQuoteReceipt({ assets: { status: 'pending', count: briefingAssetIds.length } });
           }
         }
       } else {
-        setSuccess({ mode: 'email', href: result.href });
+        // O modo e-mail abre o aplicativo externo: não há confirmação de servidor
+        // para mostrar, e por isso não existe recibo a gravar.
+        setSent(true);
         window.location.href = result.href;
       }
     } catch (error) {
@@ -575,105 +576,9 @@ export default function QuotePage() {
     }
   }
 
-  function focusFeedbackReply() {
-    // O parágrafo entra no mesmo commit que remove os botões; o foco é movido
-    // depois para que o destino já exista no DOM.
-    requestAnimationFrame(() => feedbackReplyRef.current?.focus());
-  }
-
-  function answerFeedback(answer: 'sim' | 'parcial' | 'nao') {
-    setFeedback(answer);
-    focusFeedbackReply();
-    trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: submittedHasCampaign });
-  }
-
-  function declineFeedback() {
-    setFeedback('recusado');
-    focusFeedbackReply();
-    trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: submittedHasCampaign });
-  }
-
-  async function retryAssetAttachment() {    if (!success?.requestId || !briefingAssetIds.length) return;
-    const operationIdentity = identityKey;
-    const requestId = success.requestId;
-    try {
-      await auth.claimHistory();
-      if (currentIdentityRef.current !== operationIdentity) return;
-      const count = await attachMyBriefingAssetsToQuote(requestId, briefingAssetIds);
-      if (currentIdentityRef.current !== operationIdentity) return;
-      setSuccess((current) => current ? { ...current, assets: { status: 'attached', count } } : current);
-    } catch {
-      if (currentIdentityRef.current !== operationIdentity) return;
-      setSuccess((current) => current ? { ...current, assets: { status: 'pending', count: briefingAssetIds.length } } : current);
-    }
-  }
-
-  if (success) {
-    const endpointSuccess = success.mode === 'endpoint';
-    return (
-      <div className="success-page container">
-        <Seo title={endpointSuccess ? 'Briefing enviado' : 'Briefing preparado'} path="/orcamento" noIndex />
-        <div className="sp-panel">
-          <span className="success-page__icon"><CheckCircle2 size={42} /></span>
-          <span className="section-kicker">{endpointSuccess ? 'Briefing enviado' : 'Briefing em movimento'}</span>
-          <h1 ref={successTitleRef} tabIndex={-1}>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
-          <p>{endpointSuccess ? quoteAnalysisPromise(success.confirmations) : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
-          {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
-
-          {endpointSuccess && (
-            <section className="sp-next" aria-labelledby="success-next-title">
-              <h2 id="success-next-title">O que acontece agora</h2>
-              <ol>
-                <li><span>1</span><div><strong>Analisamos sua seleção</strong><small>Entendemos referências, quantidades e contexto.</small></div></li>
-                <li><span>2</span><div><strong>Confirmamos os detalhes</strong><small>Alinhamos personalização, prazo e possibilidades.</small></div></li>
-                <li><span>3</span><div><strong>Preparamos seu orçamento</strong><small>Você recebe o orçamento com valores e prazo.</small></div></li>
-              </ol>
-            </section>
-          )}
-
-          {/* Estas linhas espelham apenas o estado devolvido pela API; não
-          prometem uma cópia integral do briefing nem antecipam um envio. */}
-          {endpointSuccess && success.confirmations && (
-            <section className="sp-confirm" aria-labelledby="success-confirmations-title" role="status">
-              <h2 id="success-confirmations-title">Confirmações</h2>
-              <div><Mail size={19} aria-hidden="true" /><span><strong>E-mail</strong><small>{confirmationDeliveryLabel(success.confirmations.email)}</small></span><ConfirmationStatusIcon status={success.confirmations.email} /></div>
-              <div><MessageCircle size={19} aria-hidden="true" /><span><strong>WhatsApp</strong><small>{confirmationDeliveryLabel(success.confirmations.whatsapp)}</small></span><ConfirmationStatusIcon status={success.confirmations.whatsapp} /></div>
-            </section>
-          )}
-
-          {success.assets && <div className={`sp-asset ${success.assets.status === 'pending' ? 'sp-asset--warning' : ''}`} role={success.assets.status === 'pending' ? 'alert' : 'status'}><strong>{success.assets.status === 'attached' ? 'Arquivos protegidos vinculados' : 'Briefing recebido; vínculo dos arquivos pendente'}</strong><span>{success.assets.status === 'attached' ? `${success.assets.count} ${success.assets.count === 1 ? 'arquivo acompanha' : 'arquivos acompanham'} este briefing.` : 'Os arquivos continuam privados na sua conta. Tente vinculá-los novamente sem reenviar o briefing.'}</span>{success.assets.status === 'pending' && <button type="button" className="text-button" onClick={() => void retryAssetAttachment()}>Tentar vincular novamente</button>}</div>}
-          <div className="success-page__actions">
-            {success.href && <a className="button button--green" href={success.href}><Mail size={18} /> Abrir e-mail novamente</a>}
-            {endpointSuccess && <Link className="button button--green" to="/entrar?next=/minha-conta">Acompanhar meus briefings e orçamentos</Link>}
-            <Link className="button button--outline" to="/catalogo">Voltar ao catálogo</Link>
-          </div>
-          {endpointSuccess && <p className="success-page__account-note">Entre com o mesmo e-mail informado no briefing para ver este envio no seu histórico.</p>}
-          {endpointSuccess && (
-            <section className="sp-feedback" aria-labelledby="success-feedback-title">
-              {feedback ? (
-                <p className="sp-feedback__thanks" role="status" tabIndex={-1} ref={feedbackReplyRef}>
-                  {feedback === 'recusado'
-                    ? 'Sem problema — nada muda no seu atendimento.'
-                    : 'Obrigado. Sua resposta ajuda a melhorar a clareza do próximo briefing.'}
-                </p>
-              ) : (
-                <>
-                  <h2 id="success-feedback-title">O envio ficou claro?</h2>
-                  <p>Uma resposta rápida e opcional. Recusar não altera o atendimento.</p>
-                  <div className="sp-feedback__options">
-                    <button type="button" className="button button--outline button--compact" onClick={() => answerFeedback('sim')}>Ficou claro</button>
-                    <button type="button" className="button button--outline button--compact" onClick={() => answerFeedback('parcial')}>Ficou mais ou menos</button>
-                    <button type="button" className="button button--outline button--compact" onClick={() => answerFeedback('nao')}>Não ficou claro</button>
-                    <button type="button" className="text-button" onClick={() => declineFeedback()}>Prefiro não responder</button>
-                  </div>
-                </>
-              )}
-            </section>
-          )}
-        </div>
-      </div>
-    );
-  }
+  // N-014: depois de o servidor criar o orçamento, a página troca para a rota da
+  // confirmação. A checagem fica antes do carrinho vazio porque o envio reseta a seleção.
+  if (hasSuccess && successProtocol) return <Navigate to={receiptPath(successProtocol)} replace />;
 
   if (cart.items.length === 0) {
     return (
@@ -694,7 +599,7 @@ export default function QuotePage() {
       <div className="quote-page__header" role="group" aria-label="Resumo do seu briefing">
         <div className="container">
           <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção de produtos · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
-          <BackLink to="/catalogo" label="Continuar escolhendo" />
+          <BackLink to="/catalogo" label="Continuar escolhendo" preferred={quoteOrigin?.path ?? null} preferredLabel={quoteOrigin?.label ?? undefined} />
           <span className="section-kicker">Seleção feita. Contexto agora.</span>
           <h1>Transforme sua seleção em briefing.</h1>
           <p>Revise quantidades e compartilhe o essencial. Não há pagamento nem compromisso nesta etapa.</p>

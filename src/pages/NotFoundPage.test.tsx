@@ -36,6 +36,18 @@ describe('página 404 (E-160)', () => {
     expect(screen.getByRole('button', { name: /Voltar/ })).toBeInTheDocument();
   });
 
+  // N-024: o retorno nomeia o destino quando ele e conhecido; "Voltar" puro
+  // fica reservado ao caso em que a origem nao pode ser nomeada.
+  it('nomeia o destino do retorno em vez de so "Voltar"', () => {
+    render(
+      <MemoryRouter initialEntries={['/catalogo', '/nao-existe']} initialIndex={1}>
+        <Routes><Route path="*" element={<NotFoundPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: /Voltar à página anterior/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Voltar' })).not.toBeInTheDocument();
+  });
+
   it('leva a busca para o catálogo com o termo digitado', () => {
     render(<MemoryRouter initialEntries={['/nao-existe']}><Routes><Route path="/catalogo" element={<Destino />} /><Route path="*" element={<NotFoundPage />} /></Routes></MemoryRouter>);
     fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar no catálogo' }), { target: { value: ' squeeze térmico ' } });

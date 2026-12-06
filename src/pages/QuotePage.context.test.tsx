@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
 import { localDateInputValue } from '../lib/quoteCalendar';
@@ -80,10 +80,35 @@ vi.mock('../lib/quoteConfirmation', () => ({
   confirmationDeliveryLabel: () => '', quoteConfirmationTitle: () => '',
   quoteAnalysisPromise: () => 'Nosso time vai analisar a sua solicitacao.',
 }));
+// N-014: a confirmação é lida do recibo gravado no envio; para o teste, o
+// armazenamento da sessão vive só na memória.
+const receiptStore = new Map<string, string>();
+vi.mock('../lib/quoteReceipt', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/quoteReceipt')>()),
+  saveQuoteReceipt: (receipt: object) => { receiptStore.set('promo:quote-receipt', JSON.stringify(receipt)); },
+  loadQuoteReceipt: () => {
+    const raw = receiptStore.get('promo:quote-receipt');
+    if (!raw) return null;
+    const receipt = JSON.parse(raw) as { createdAt: string };
+    return { ...receipt, createdAt: new Date().toISOString() };
+  },
+  clearQuoteReceipt: () => { receiptStore.delete('promo:quote-receipt'); },
+}));
 vi.mock('../lib/useInitialSuccessScroll', () => ({ useInitialSuccessScroll: vi.fn() }));
 import QuotePage from './QuotePage';
+import QuoteSentPage from './QuoteSentPage';
 
-const renderPage = () => render(<MemoryRouter initialEntries={['/orcamento']}><QuotePage /></MemoryRouter>);
+// N-014: depois do envio a tela de confirmação tem rota própria
+// (`/orcamento/enviado/:protocol`), então o teste monta a rota real e renderiza
+// a tela de confirmação junto do formulário no mesmo router.
+const renderPage = () => render(
+  <MemoryRouter initialEntries={['/orcamento']}>
+    <QuotePage />
+    <Routes>
+      <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
+    </Routes>
+  </MemoryRouter>,
+);
 
 describe('data mínima do briefing', () => {
   it('usa o calendário comercial brasileiro em vez de converter o instante para UTC', () => {

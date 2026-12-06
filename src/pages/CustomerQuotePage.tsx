@@ -1,6 +1,6 @@
 import { Check, Download, MessageCircleMore, PackageOpen, RefreshCw, Send } from 'lucide-react';
-import { type FormEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { type FormEvent, type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { BackLink } from '../components/BackLink';
 import { Seo } from '../components/Seo';
@@ -29,6 +29,17 @@ function dateLabel(value: string): string {
 function QuoteContent() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  // N-008: a lista de orçamentos entrega a própria busca no estado da navegação;
+  // só parâmetros conhecidos voltam, para o retorno não virar redirecionamento aberto.
+  const rawListSearch = (useLocation().state as { listSearch?: unknown } | null)?.listSearch;
+  const listReturn = useMemo(() => {
+    if (typeof rawListSearch !== 'string') return null;
+    const source = new URLSearchParams(rawListSearch.slice(0, 400));
+    const kept = new URLSearchParams();
+    ['q', 'status', 'page'].forEach((key) => { const value = source.get(key); if (value) kept.set(key, value); });
+    const search = kept.toString();
+    return search ? `/minha-conta?${search}` : null;
+  }, [rawListSearch]);
   const cart = useQuoteCart();
   const auth = useCustomerAuth();
   const contextKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}:${id}`;
@@ -259,7 +270,7 @@ function QuoteContent() {
 
   return <>
     <Seo title={`Orçamento ${quote.protocol}`} path={`/minha-conta/orcamentos/${quote.id}`} noIndex />
-    <header className="customer-quote-hero"><div className="container"><BackLink to="/minha-conta" label="Meus orçamentos" /><div className="customer-quote-hero__meta"><span className={`customer-status customer-status--${customerStatusTone(quote.status)}`}>{customerStatusLabel(quote.status)}</span><span>Protocolo #{quote.protocol}</span></div><h1>{briefing?.actionName || quote.company}</h1>{briefing?.actionName && <p>{quote.company} · enviado em {dateLabel(quote.submittedAt)}</p>}{!briefing?.actionName && <p>Enviado em {dateLabel(quote.submittedAt)}</p>}<button className="button button--green" type="button" onClick={repeatQuote}><RefreshCw size={17} /> Solicitar novamente</button></div></header>
+    <header className="customer-quote-hero"><div className="container"><BackLink to="/minha-conta" label="Meus orçamentos" preferred={listReturn} preferredLabel={listReturn ? 'Voltar à lista' : undefined} /><div className="customer-quote-hero__meta"><span className={`customer-status customer-status--${customerStatusTone(quote.status)}`}>{customerStatusLabel(quote.status)}</span><span>Protocolo #{quote.protocol}</span></div><h1>{briefing?.actionName || quote.company}</h1>{briefing?.actionName && <p>{quote.company} · enviado em {dateLabel(quote.submittedAt)}</p>}{!briefing?.actionName && <p>Enviado em {dateLabel(quote.submittedAt)}</p>}<button className="button button--green" type="button" onClick={repeatQuote}><RefreshCw size={17} /> Solicitar novamente</button></div></header>
     <div className="container customer-quote-layout">
       <div className="customer-quote-main">
         <section className="customer-detail-section" aria-labelledby="quote-products-title"><div className="customer-detail-section__heading"><span>01</span><div><h2 id="quote-products-title">Seleção enviada</h2><p>Retrato dos produtos e quantidades no momento do briefing.</p></div></div><div className="customer-detail-items">{quote.items.map((item) => <article key={item.key}><img src={item.imageUrl || '/images/product-placeholder.svg'} alt="" width="92" height="92" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><div><h3>{item.name}</h3><p>Cód. {item.sku}{item.colorName ? ` · ${item.colorName}` : ''}</p>{quoteDecisionGroupsEnabled && item.decisionGroup && <small className={item.decisionGroup === 'alternative' ? 'customer-item-priority is-alternative' : 'customer-item-priority'}>{item.decisionGroup === 'alternative' ? 'Alternativa para comparar' : 'Referência principal'}</small>}</div><strong>{item.quantity.toLocaleString('pt-BR')} un.</strong></article>)}</div></section>

@@ -142,7 +142,7 @@ export default function ProductPage() {
     return <><Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
   }
   if (!product) {
-    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><ReturnActions fallbackTo="/catalogo" fallbackLabel="Voltar ao catálogo" /></div></>;
+    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><ReturnActions fallbackTo="/catalogo" fallbackLabel="Voltar ao catálogo" backLabel="Voltar aos resultados" /></div></>;
   }
 
   return (

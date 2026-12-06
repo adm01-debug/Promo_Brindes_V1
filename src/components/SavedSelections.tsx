@@ -34,8 +34,12 @@ export function SavedSelections() {
   const [retryKey, setRetryKey] = useState(0);
   const [pendingAction, setPendingAction] = useState<{ type: 'restore' | 'delete'; selection: SavedSelection } | null>(null);
   const [conflict, setConflict] = useState<{ stale: SavedSelection; latest: SavedSelection } | null>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  // N-044: uma referência por diálogo. Antes os dois compartilhavam
+  // `dialogRef`/`cancelRef`, e o Esc zerava os dois estados de uma vez.
+  const confirmDialogRef = useRef<HTMLDivElement>(null);
+  const confirmCancelRef = useRef<HTMLButtonElement>(null);
+  const conflictDialogRef = useRef<HTMLDivElement>(null);
+  const conflictCancelRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -49,14 +53,21 @@ export function SavedSelections() {
     return () => { active = false; };
   }, [showArchived, retryKey]);
 
+  // N-044: o Esc e a armadilha de foco agem só na camada do topo (a versão da
+  // conta, quando ela existe), em vez de fechar os dois diálogos de uma vez.
+  const conflictOpen = Boolean(conflict);
   useEffect(() => {
     if (!pendingAction && !conflict) return;
     const releaseScroll = lockBodyScroll();
-    cancelRef.current?.focus();
+    (conflictOpen ? conflictCancelRef : confirmCancelRef).current?.focus();
+    const topDialog = conflictOpen ? conflictDialogRef : confirmDialogRef;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); setPendingAction(null); setConflict(null); }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (conflictOpen) setConflict(null); else setPendingAction(null);
+      }
       if (event.key !== 'Tab') return;
-      const focusable = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
+      const focusable = topDialog.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
       if (!focusable?.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -70,7 +81,7 @@ export function SavedSelections() {
       releaseScroll();
       window.requestAnimationFrame(() => restoreFocus(returnFocusRef.current));
     };
-  }, [pendingAction, conflict]);
+  }, [pendingAction, conflict, conflictOpen]);
 
   async function reload() {
     const rows = await listMySelections(showArchived);
@@ -210,15 +221,15 @@ export function SavedSelections() {
       </div>
 
       {pendingAction && <div className="saved-selections__dialog-backdrop">
-        <div ref={dialogRef} className="saved-selections__dialog" role="alertdialog" aria-modal="true" aria-labelledby="selection-confirm-title" aria-describedby="selection-confirm-description">
+        <div ref={confirmDialogRef} className="saved-selections__dialog" role="alertdialog" aria-modal="true" aria-labelledby="selection-confirm-title" aria-describedby="selection-confirm-description">
           <h2 id="selection-confirm-title">{pendingAction.type === 'delete' ? 'Excluir esta seleção?' : 'Trocar a seleção atual?'}</h2>
           <p id="selection-confirm-description">{pendingAction.type === 'delete' ? 'A seleção salva será removida da sua conta. Os produtos que estão no carrinho deste navegador continuarão lá.' : 'Os produtos deste navegador serão substituídos pela seleção salva. Você pode salvá-los antes de continuar.'}</p>
-          <div><button ref={cancelRef} type="button" onClick={() => setPendingAction(null)}>Cancelar</button><button type="button" onClick={() => void confirmAction()}>{pendingAction.type === 'delete' ? 'Excluir seleção' : 'Trocar seleção'}</button></div>
+          <div><button ref={confirmCancelRef} type="button" onClick={() => setPendingAction(null)}>Cancelar</button><button type="button" onClick={() => void confirmAction()}>{pendingAction.type === 'delete' ? 'Excluir seleção' : 'Trocar seleção'}</button></div>
         </div>
       </div>}
 
       {conflict && <div className="saved-selections__dialog-backdrop">
-        <div ref={dialogRef} className="saved-selections__dialog saved-selections__dialog--conflict" role="alertdialog" aria-modal="true" aria-labelledby="selection-conflict-title" aria-describedby="selection-conflict-description">
+        <div ref={conflictDialogRef} className="saved-selections__dialog saved-selections__dialog--conflict" role="alertdialog" aria-modal="true" aria-labelledby="selection-conflict-title" aria-describedby="selection-conflict-description">
           <h2 id="selection-conflict-title">Esta campanha mudou em outro dispositivo.</h2>
           <p id="selection-conflict-description">Compare as versões e escolha conscientemente. Nenhuma delas será apagada sem sua decisão.</p>
           <div className="saved-selections__conflict-compare">
@@ -226,7 +237,7 @@ export function SavedSelections() {
             <section aria-label="Versão salva na conta"><strong>Versão da conta</strong><span>{conflict.latest.references.length} {conflict.latest.references.length === 1 ? 'produto' : 'produtos'}</span><small>{conflict.latest.archivedAt ? 'Arquivada' : 'Atualizada'} em {dateLabel(conflict.latest.updatedAt)} · versão {conflict.latest.version}</small></section>
           </div>
           <div className="saved-selections__conflict-actions">
-            <button ref={cancelRef} type="button" onClick={() => setConflict(null)}>Decidir depois</button>
+            <button ref={conflictCancelRef} type="button" onClick={() => setConflict(null)}>Decidir depois</button>
             <button type="button" onClick={() => void resolveConflict('remote')}>Usar versão da conta</button>
             <button type="button" onClick={() => void resolveConflict('copy')}>Preservar as duas</button>
             {!conflict.latest.archivedAt && <button type="button" className="button button--green" onClick={() => void resolveConflict('overwrite')}>Substituir pela deste navegador</button>}
