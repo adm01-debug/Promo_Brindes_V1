@@ -215,7 +215,7 @@
    "hooks_exportados": [
     "useOverlayHistory"
    ],
-   "linhas": 54,
+   "linhas": 64,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],

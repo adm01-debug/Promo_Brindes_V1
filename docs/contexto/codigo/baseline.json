@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e156ae3e7328c3eeed2aff962ce557a49906bae",
+  "commit": "de9236544740fc9373c63dc8183d596bb4126abb",
   "branch": "main",
-  "data_commit": "2026-12-05T22:56:00Z",
+  "data_commit": "2026-12-05T23:47:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "de92365",
+    "data": "2026-12-05",
+    "assunto": "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)"
+   },
    {
     "sha": "0e156ae",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "554467e",
     "data": "2026-12-04",
     "assunto": "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)"
-   },
-   {
-    "sha": "ff231c3",
-    "data": "2026-12-04",
-    "assunto": "test(contrato): cobre consentimento recusado e acceptedAt fora da janela (E-018) (#464)"
    }
   ],
-  "arquivos_mudados_7d": 554,
+  "arquivos_mudados_7d": 560,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "public/images/og",
@@ -168,16 +168,16 @@
     "mudancas": 28
    },
    {
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 26
+   },
+   {
     "pasta": "analise-prs/funcionalidades.csv",
     "mudancas": 25
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 25
-   },
-   {
     "pasta": "src/styles.css",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,31 +199,31 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": "package.json",
-    "mudancas": 47
+    "mudancas": 49
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 37
+    "mudancas": 39
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 32
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -239,22 +239,30 @@
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 26
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 25
+   },
+   {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 24
+   },
+   {
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 23
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 23
-   },
-   {
-    "arquivo": ".github/workflows/quality.yml",
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 22
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 21
    },
    {
@@ -262,46 +270,38 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "vercel.json",
     "mudancas": 20
+   },
+   {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
+    "arquivo": "src/lib/customerAccount.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 17
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 19
    },
    {
     "arquivo": "api/notifications.ts",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/lib/catalog.ts",
-    "mudancas": 16
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 249
+    "commits": 250
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1101,
-  "arquivos_codigo": 469,
-  "linhas_codigo": 81045,
+  "arquivos_total": 1107,
+  "arquivos_codigo": 475,
+  "linhas_codigo": 81379,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
-  "itens_menu": 11,
+  "itens_menu": 7,
   "modulos": 8,
-  "componentes": 50,
+  "componentes": 51,
   "hooks": 9,
   "edge_functions": 0,
   "tabelas": 27,
   "migrations": 90,
   "cron_jobs": 0,
-  "testes": 273,
+  "testes": 277,
   "workflows": 19,
   "scripts": 44,
   "docs_md": 212
@@ -444,7 +444,7 @@
   },
   "e2e/journey.spec.ts": {
    "arquivos": 1,
-   "linhas": 221
+   "linhas": 222
   },
   "e2e/kit-journeys.spec.ts": {
    "arquivos": 1,
@@ -707,16 +707,16 @@
    "linhas": 161
   },
   "src/components": {
-   "arquivos": 46,
-   "linhas": 4721
+   "arquivos": 48,
+   "linhas": 4838
   },
   "src/context": {
    "arquivos": 9,
    "linhas": 991
   },
   "src/lib": {
-   "arquivos": 126,
-   "linhas": 12742
+   "arquivos": 127,
+   "linhas": 12800
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 41,
-   "linhas": 7324
+   "linhas": 7341
   },
   "src/test": {
    "arquivos": 1,
@@ -839,8 +839,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 16,
-   "linhas": 1249
+   "arquivos": 19,
+   "linhas": 1390
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -930,7 +930,7 @@
   },
   {
    "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 833
+   "linhas": 834
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
@@ -973,16 +973,16 @@
    "linhas": 395
   },
   {
+   "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+   "linhas": 374
+  },
+  {
    "arquivo": "src/pages/HomePage.tsx",
    "linhas": 374
   },
   {
    "arquivo": "src/lib/commemorativeDates.ts",
    "linhas": 373
-  },
-  {
-   "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-   "linhas": 371
   },
   {
    "arquivo": "src/pages/ContactBackofficePage.tsx",

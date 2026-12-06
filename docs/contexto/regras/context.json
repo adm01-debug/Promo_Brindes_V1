@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0e156ae3e7328c3eeed2aff962ce557a49906bae",
+  "sha": "de9236544740fc9373c63dc8183d596bb4126abb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-05 23:11 UTC",
-  "files_total": 926,
-  "code_files": 613,
-  "code_lines": 106317,
+  "generated_at": "2026-12-06 00:00 UTC",
+  "files_total": 932,
+  "code_files": 619,
+  "code_lines": 106651,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1d4d23ea290fbaee",
+ "facts_hash": "4e8f08b5e439b55a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,9 +329,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 271,
+   ".ts": 274,
    ".sql": 143,
-   ".tsx": 113,
+   ".tsx": 116,
    ".mjs": 77,
    ".py": 8,
    ".js": 1
@@ -8932,7 +8932,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 26
+    "deps_count": 28
    },
    {
     "path": "",
@@ -8944,7 +8944,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 26
+    "deps_count": 28
    },
    {
     "path": "",
@@ -8956,7 +8956,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 26
+    "deps_count": 28
    },
    {
     "path": "",
@@ -9043,7 +9043,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -9052,7 +9052,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -9061,7 +9061,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -9088,7 +9088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -9102,7 +9102,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -9120,7 +9120,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "*",
@@ -9205,7 +9205,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/catalogos",
@@ -9214,7 +9214,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/contato",
@@ -9223,7 +9223,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/datas-comemorativas",
@@ -9235,7 +9235,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 27
+    "deps_count": 29
    },
    {
     "path": "/definir-senha",
@@ -9271,7 +9271,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "/minha-conta",
@@ -9320,7 +9320,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "/orcamento",
@@ -9334,7 +9334,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "/privacidade",
@@ -9352,7 +9352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "/selecoes/compartilhada",
@@ -9361,7 +9361,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "/sobre",
@@ -9370,7 +9370,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    }
   ],
   "edge_functions": [],
@@ -9644,7 +9644,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 50,
+  "components_count": 52,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -10035,7 +10035,7 @@
   {
    "module": "e2e",
    "files": 21,
-   "lines": 4304,
+   "lines": 4305,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10259,7 +10259,7 @@
     "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL.",
     "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
     "ideaLandingPages.ts: Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação.",
-    "pageMeta.ts: Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição depois da hidrata …",
+    "pageMeta.ts: Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. N-054 / E-128: o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição de …",
     "privacyNotice.ts: Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa."
    ],
    "deps": [],
@@ -10410,12 +10410,13 @@
   },
   {
    "module": "src/components",
-   "files": 46,
-   "lines": 4721,
+   "files": 48,
+   "lines": 4838,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
     "BackLink.tsx: BackLink",
+    "Breadcrumbs.tsx: BreadcrumbItem, BreadcrumbsProps, Breadcrumbs",
     "BriefingAssetUploader.tsx: BriefingAssetUploader",
     "CampaignFinder.tsx: CampaignFinder",
     "CatalogComparisonTray.tsx: CatalogComparisonTray",
@@ -10465,6 +10466,8 @@
     "src/components/AppErrorBoundary.test.tsx",
     "src/components/AppErrorBoundary.tsx",
     "src/components/BackLink.tsx",
+    "src/components/Breadcrumbs.test.tsx",
+    "src/components/Breadcrumbs.tsx",
     "src/components/BriefingAssetUploader.test.tsx",
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CampaignFinder.test.tsx",
@@ -10549,8 +10552,8 @@
   },
   {
    "module": "src/lib",
-   "files": 126,
-   "lines": 12742,
+   "files": 127,
+   "lines": 12800,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10585,14 +10588,14 @@
     "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding",
     "images.ts: replaceBrokenProductImage",
     "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity",
+    "navigation.ts: NavSection, navSections, navItems, navLabelFor, QUOTE_PAGE_LABEL, CUSTOMER_AREA_LABEL",
     "overlayDismiss.ts: backdropDismissProps, restoreFocus",
     "personalDataReset.ts: clearPersonalQuoteStorage",
     "productApplications.ts: ProductReason, ProductApplications, productMaterialLabels, productReasons, productApplicationIdeas, productHasApplications",
     "productBadges.ts: isWithinNoveltyWindow, isCatalogKit, ProductBadgeKind, resolveProductBadge, productBadgeConfig",
     "productLimits.ts: ProductLimit, productLimits",
     "productSeo.ts: productSeo",
-    "quantityAdjustment.ts: minimumQuantityNotice",
-    "quoteBriefing.ts: EMPTY_QUOTE_BRIEFING, quoteBriefingLabels, QuoteBriefingValidationError, MINIMUM_PRODUCTION_BUSINESS_DAYS, businessDay, addBusinessDays"
+    "quantityAdjustment.ts: minimumQuantityNotice"
    ],
    "docs": [
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
@@ -10600,7 +10603,7 @@
     "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir.",
     "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\".",
     "controllerIdentity.ts: Identidade do controlador de dados do site, em um único lugar. A razão social, o nome fantasia e o número de inscrição fiscal entram pelas variáveis VITE_SITE_CONTROLLER_*, preenchidas no ambiente do deploy: dado cadastral da empresa não fica versionado no código. Sem a variável, a página de privaci …",
-    "overlayDismiss.ts: N-042: o fundo de uma sobreposição só fecha num clique completo nele, ou seja, pressionar e soltar no próprio fundo. Antes, fechava no `mousedown`, e quem selecionava texto num campo do painel e soltava o mouse fora perdia o painel."
+    "navigation.ts: N-058 — fonte única do vocabulário de navegação. Cabeçalho, menu de celular, rodapé, trilha e rótulos de seção das páginas leem daqui. Antes, o mesmo destino tinha nomes diferentes entre menu, rodapé e título da página, e o visitante descobria que dois nomes levavam ao mesmo lugar só depois de clica …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -10682,6 +10685,7 @@
     "src/lib/images.ts",
     "src/lib/kitBuilder.test.ts",
     "src/lib/kitBuilder.ts",
+    "src/lib/navigation.ts",
     "src/lib/overlayDismiss.test.ts",
     "src/lib/overlayDismiss.ts",
     "src/lib/personalDataReset.ts",
@@ -10695,14 +10699,13 @@
     "src/lib/productSeo.ts",
     "src/lib/quantityAdjustment.test.ts",
     "src/lib/quantityAdjustment.ts",
-    "src/lib/quoteBriefing.test.ts",
-    "src/lib/quoteBriefing.ts"
+    "src/lib/quoteBriefing.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 41,
-   "lines": 7324,
+   "lines": 7341,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10804,8 +10807,8 @@
   },
   {
    "module": "tests",
-   "files": 96,
-   "lines": 17706,
+   "files": 99,
+   "lines": 17847,
    "tables": [
     "constructor",
     "quote_requests",
@@ -15706,6 +15709,16 @@
     "file": "src/lib/images.ts",
     "name": "PRODUCT_PLACEHOLDER",
     "value": "'/images/product-placeholder.svg'"
+   },
+   {
+    "file": "src/lib/navigation.ts",
+    "name": "QUOTE_PAGE_LABEL",
+    "value": "'Briefing do orçamento'"
+   },
+   {
+    "file": "src/lib/navigation.ts",
+    "name": "CUSTOMER_AREA_LABEL",
+    "value": "'Meus orçamentos'"
    },
    {
     "file": "src/lib/productBadges.ts",
@@ -22512,6 +22525,30 @@
    {
     "file": "src/components/AppErrorBoundary.test.tsx",
     "name": "gera codigos sem caracteres ambiguos e sempre com 8 simbolos"
+   },
+   {
+    "file": "src/components/Breadcrumbs.test.tsx",
+    "name": "trilha de navegação pública (N-051)"
+   },
+   {
+    "file": "src/components/Breadcrumbs.test.tsx",
+    "name": "usa lista ordenada com Início no primeiro nível"
+   },
+   {
+    "file": "src/components/Breadcrumbs.test.tsx",
+    "name": "marca o último nível como página corrente e sem link"
+   },
+   {
+    "file": "src/components/Breadcrumbs.test.tsx",
+    "name": "separadores ficam escondidos do leitor de tela"
+   },
+   {
+    "file": "src/components/Breadcrumbs.test.tsx",
+    "name": "mostra o retorno preferido antes dos níveis, quando há"
+   },
+   {
+    "file": "src/components/Breadcrumbs.test.tsx",
+    "name": "sem retorno preferido começa em Início"
    },
    {
     "file": "src/components/BriefingAssetUploader.test.tsx",
@@ -29954,6 +29991,26 @@
     "name": "nenhuma tela da jornada volta a usar sinonimo"
    },
    {
+    "file": "tests/ui/menu-ativo-secao.test.tsx",
+    "name": "N-052: menu ativo por seção, não por igualdade de rota"
+   },
+   {
+    "file": "tests/ui/menu-ativo-secao.test.tsx",
+    "name": "deriva a seção pelo prefixo da rota"
+   },
+   {
+    "file": "tests/ui/menu-ativo-secao.test.tsx",
+    "name": "a ficha de produto conta como Radar de produtos"
+   },
+   {
+    "file": "tests/ui/menu-ativo-secao.test.tsx",
+    "name": "os dois menus usam a marcação por seção"
+   },
+   {
+    "file": "tests/ui/menu-ativo-secao.test.tsx",
+    "name": "a área do cliente marca a rota corrente também nas páginas filhas"
+   },
+   {
     "file": "tests/ui/menu-movel-rolagem.test.tsx",
     "name": "E-144: o menu móvel rola dentro da janela"
    },
@@ -30192,6 +30249,50 @@
    {
     "file": "tests/ui/seo-shell-infra.test.tsx",
     "name": "documento base (/) também traz título, descrição e link"
+   },
+   {
+    "file": "tests/ui/trilha-segundo-nivel.test.ts",
+    "name": "N-061 · trilha nas páginas de segundo nível"
+   },
+   {
+    "file": "tests/ui/trilha-segundo-nivel.test.ts",
+    "name": "%s renderiza InternalBreadcrumbs antes do cabeçalho"
+   },
+   {
+    "file": "tests/ui/trilha-segundo-nivel.test.ts",
+    "name": "%s nomeia o nível atual na trilha"
+   },
+   {
+    "file": "tests/ui/trilha-segundo-nivel.test.ts",
+    "name": "a trilha de %s fica acima do título principal"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "vocabulário único de navegação (N-058, N-059)"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "cada seção tem rótulo e descrição, sem repetir caminho"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "o layout não tem rótulo solto para os destinos da fonte única"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "resolve o rótulo de um caminho filho para a trilha"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "N-062 · o kicker de cada seção usa o rótulo do menu"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "%s começa o kicker com o rótulo de %s"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "toda rota de menu tem rótulo único"
    }
   ],
   "webhook_events": [
@@ -39048,7 +39149,7 @@
   },
   "e2e/journey.spec.ts": {
    "path": "e2e/journey.spec.ts",
-   "lines": 221,
+   "lines": 222,
    "is_test": true,
    "rule_comments": [
     "window.localStorage lançar, não apenas a escrita."
@@ -41665,7 +41766,7 @@
    "rule_comments": [
     "deve entrar aqui com o canonical declarado, e os dois lados passam a usá-lo."
    ],
-   "doc": "Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição depois da hidrata …"
+   "doc": "Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. N-054 / E-128: o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição de …"
   },
   "shared/privacyNotice.ts": {
    "path": "shared/privacyNotice.ts",
@@ -44256,6 +44357,28 @@
     "function BackLink"
    ]
   },
+  "src/components/Breadcrumbs.test.tsx": {
+   "path": "src/components/Breadcrumbs.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "trilha de navegação pública (N-051)",
+    "usa lista ordenada com Início no primeiro nível",
+    "marca o último nível como página corrente e sem link",
+    "separadores ficam escondidos do leitor de tela",
+    "mostra o retorno preferido antes dos níveis, quando há",
+    "sem retorno preferido começa em Início"
+   ]
+  },
+  "src/components/Breadcrumbs.tsx": {
+   "path": "src/components/Breadcrumbs.tsx",
+   "lines": 57,
+   "exports": [
+    "interface BreadcrumbItem",
+    "interface BreadcrumbsProps",
+    "function Breadcrumbs"
+   ]
+  },
   "src/components/BriefingAssetUploader.test.tsx": {
    "path": "src/components/BriefingAssetUploader.test.tsx",
    "lines": 140,
@@ -44552,7 +44675,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 306,
+   "lines": 317,
    "exports": [
     "function Layout"
    ],
@@ -46849,6 +46972,29 @@
     }
    ]
   },
+  "src/lib/navigation.ts": {
+   "path": "src/lib/navigation.ts",
+   "lines": 48,
+   "exports": [
+    "interface NavSection",
+    "const navSections",
+    "const navItems",
+    "function navLabelFor",
+    "const QUOTE_PAGE_LABEL",
+    "const CUSTOMER_AREA_LABEL"
+   ],
+   "params": [
+    {
+     "name": "QUOTE_PAGE_LABEL",
+     "value": "'Briefing do orçamento'"
+    },
+    {
+     "name": "CUSTOMER_AREA_LABEL",
+     "value": "'Meus orçamentos'"
+    }
+   ],
+   "doc": "N-058 — fonte única do vocabulário de navegação. Cabeçalho, menu de celular, rodapé, trilha e rótulos de seção das páginas leem daqui. Antes, o mesmo destino tinha nomes diferentes entre menu, rodapé e título da página, e o visitante descobria que dois nomes levavam ao mesmo lugar só depois de clica …"
+  },
   "src/lib/overlayDismiss.test.ts": {
    "path": "src/lib/overlayDismiss.test.ts",
    "lines": 74,
@@ -47841,7 +47987,7 @@
   },
   "src/lib/useOverlayHistory.ts": {
    "path": "src/lib/useOverlayHistory.ts",
-   "lines": 54,
+   "lines": 64,
    "exports": [
     "function useOverlayHistory"
    ],
@@ -47883,7 +48029,7 @@
   },
   "src/pages/AboutPage.tsx": {
    "path": "src/pages/AboutPage.tsx",
-   "lines": 46,
+   "lines": 47,
    "exports": [
     "function AboutPage"
    ]
@@ -48026,14 +48172,14 @@
   },
   "src/pages/CatalogPage.tsx": {
    "path": "src/pages/CatalogPage.tsx",
-   "lines": 113,
+   "lines": 114,
    "exports": [
     "function CatalogPage"
    ]
   },
   "src/pages/CatalogsPage.tsx": {
    "path": "src/pages/CatalogsPage.tsx",
-   "lines": 308,
+   "lines": 309,
    "exports": [
     "function CatalogsPage"
    ],
@@ -48080,7 +48226,7 @@
   },
   "src/pages/CommemorativeDatesPage.tsx": {
    "path": "src/pages/CommemorativeDatesPage.tsx",
-   "lines": 371,
+   "lines": 374,
    "exports": [
     "function CommemorativeDatesPage"
    ],
@@ -48164,7 +48310,7 @@
   },
   "src/pages/ContactPage.tsx": {
    "path": "src/pages/ContactPage.tsx",
-   "lines": 37,
+   "lines": 38,
    "exports": [
     "function ContactPage"
    ]
@@ -48331,7 +48477,7 @@
   },
   "src/pages/IdeaLandingPage.tsx": {
    "path": "src/pages/IdeaLandingPage.tsx",
-   "lines": 57,
+   "lines": 59,
    "exports": [
     "function IdeaLandingPage"
    ],
@@ -48366,7 +48512,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 261,
+   "lines": 262,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -48481,7 +48627,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 243,
+   "lines": 247,
    "exports": [
     "function ProductPage"
    ],
@@ -48569,7 +48715,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 833,
+   "lines": 834,
    "exports": [
     "function QuotePage"
    ],
@@ -48778,7 +48924,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 216,
+   "lines": 218,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -50975,6 +51121,18 @@
     "nenhuma tela da jornada volta a usar sinonimo"
    ]
   },
+  "tests/ui/menu-ativo-secao.test.tsx": {
+   "path": "tests/ui/menu-ativo-secao.test.tsx",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "N-052: menu ativo por seção, não por igualdade de rota",
+    "deriva a seção pelo prefixo da rota",
+    "a ficha de produto conta como Radar de produtos",
+    "os dois menus usam a marcação por seção",
+    "a área do cliente marca a rota corrente também nas páginas filhas"
+   ]
+  },
   "tests/ui/menu-movel-rolagem.test.tsx": {
    "path": "tests/ui/menu-movel-rolagem.test.tsx",
    "lines": 36,
@@ -51137,13 +51295,69 @@
     "E-142: corpo do shell com texto para rastreador sem JavaScript",
     "documento base (/) também traz título, descrição e link"
    ]
+  },
+  "tests/ui/trilha-segundo-nivel.test.ts": {
+   "path": "tests/ui/trilha-segundo-nivel.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "N-061 · trilha nas páginas de segundo nível",
+    "%s renderiza InternalBreadcrumbs antes do cabeçalho",
+    "%s nomeia o nível atual na trilha",
+    "a trilha de %s fica acima do título principal"
+   ]
+  },
+  "tests/ui/vocabulario-navegacao.test.ts": {
+   "path": "tests/ui/vocabulario-navegacao.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "vocabulário único de navegação (N-058, N-059)",
+    "cada seção tem rótulo e descrição, sem repetir caminho",
+    "o layout não tem rótulo solto para os destinos da fonte única",
+    "resolve o rótulo de um caminho filho para a trilha",
+    "N-062 · o kicker de cada seção usa o rótulo do menu",
+    "%s começa o kicker com o rótulo de %s",
+    "toda rota de menu tem rótulo único"
+   ]
   }
  },
  "git": {
-  "sha": "0e156ae3e7328c3eeed2aff962ce557a49906bae",
+  "sha": "de9236544740fc9373c63dc8183d596bb4126abb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "de92365",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/journey.spec.ts",
+     "shared/pageMeta.ts",
+     "src/components/Breadcrumbs.test.tsx",
+     "src/components/Breadcrumbs.tsx",
+     "src/components/Layout.tsx",
+     "src/lib/navigation.ts",
+     "src/lib/useOverlayHistory.ts",
+     "src/pages/AboutPage.tsx",
+     "src/pages/CatalogPage.tsx",
+     "src/pages/CatalogsPage.tsx",
+     "src/pages/CommemorativeDatesPage.tsx",
+     "src/pages/ContactPage.tsx",
+     "src/pages/IdeaLandingPage.tsx",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "src/styles.css",
+     "tests/ui/menu-ativo-secao.test.tsx",
+     "tests/ui/menu-movel-rolagem.test.tsx",
+     "tests/ui/trilha-segundo-nivel.test.ts",
+     "tests/ui/vocabulario-navegacao.test.ts"
+    ]
+   },
    {
     "sha": "0e156ae",
     "date": "2026-12-05",
@@ -51585,18 +51799,6 @@
      "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
      "tests/api/contracts/validation-matrix.contract.test.ts"
     ]
-   },
-   {
-    "sha": "baf1b23",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(paginas): 404 sem cache e sem indexacao, titulo de colecao em fonte unica (E-046, E-129) (#458)",
-    "files": [
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "shared/catalogMeta.ts",
-     "tests/api/site-page.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -51609,16 +51811,36 @@
     22
    ],
    [
-    "tests/api/contracts/validation-matrix.contract.test.ts",
+    "src/pages/QuotePage.tsx",
     5
    ],
    [
     "src/styles.css",
-    4
+    5
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
+    "tests/api/contracts/validation-matrix.contract.test.ts",
+    5
+   ],
+   [
+    "src/components/Layout.tsx",
+    3
+   ],
+   [
+    "src/pages/CatalogsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/IdeaLandingPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    3
+   ],
+   [
+    "src/pages/SharedSelectionPage.tsx",
+    3
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -51649,35 +51871,15 @@
     3
    ],
    [
-    "src/pages/CatalogsPage.tsx",
+    "src/lib/useOverlayHistory.ts",
     2
    ],
    [
-    "src/pages/IdeaLandingPage.tsx",
+    "src/pages/AboutPage.tsx",
     2
    ],
    [
-    "src/pages/SharedSelectionPage.tsx",
-    2
-   ],
-   [
-    "src/components/Layout.tsx",
-    2
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
-    2
-   ],
-   [
-    "src/pages/ProductPage.tsx",
-    2
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    2
-   ],
-   [
-    "src/lib/customerAccount.ts",
+    "src/pages/CatalogPage.tsx",
     2
    ]
   ]

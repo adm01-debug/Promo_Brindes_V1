@@ -237,13 +237,13 @@
   },
   {
    "modulo": "components",
-   "arquivos": 28,
-   "testes": 18,
-   "linhas": 3146,
+   "arquivos": 29,
+   "testes": 19,
+   "linhas": 3214,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 27,
+   "componentes": 28,
    "hooks_locais": [
     "useAllCategories",
     "useCatalog",
@@ -372,9 +372,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 67,
+   "arquivos": 68,
    "testes": 59,
-   "linhas": 7792,
+   "linhas": 7850,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -514,7 +514,7 @@
    "modulo": "pages",
    "arquivos": 20,
    "testes": 21,
-   "linhas": 5220,
+   "linhas": 5237,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

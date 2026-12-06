@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 120,
+ "total": 121,
  "por_camada": {
   "api": 47,
   "context": 3,
-  "lib": 67,
+  "lib": 68,
   "python": 3
  },
  "arquivos": [
@@ -1717,7 +1717,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_modulos": [
     "components",
     "context",
@@ -2764,6 +2764,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/navigation.ts",
+   "camada": "lib",
+   "exports": [
+    "CUSTOMER_AREA_LABEL",
+    "NavSection",
+    "QUOTE_PAGE_LABEL",
+    "navItems",
+    "navLabelFor",
+    "navSections"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/overlayDismiss.ts",
    "camada": "lib",
    "exports": [
@@ -3680,7 +3709,7 @@
     "useOverlayHistory"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 64,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

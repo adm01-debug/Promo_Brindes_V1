@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e156ae3e7` · branch `main` · 2026-12-05 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de92365447` · branch `main` · 2026-12-06 00:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1191,6 +1191,8 @@ _nenhum item encontrado_
 | `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
 | `FIELD_RECUSADO_MESSAGE` | `'Confira os campos destacados e tente novamente.'` | `src/lib/http.ts` |
 | `PRODUCT_PLACEHOLDER` | `'/images/product-placeholder.svg'` | `src/lib/images.ts` |
+| `QUOTE_PAGE_LABEL` | `'Briefing do orçamento'` | `src/lib/navigation.ts` |
+| `CUSTOMER_AREA_LABEL` | `'Meus orçamentos'` | `src/lib/navigation.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
 | `MINIMUM_PRODUCTION_BUSINESS_DAYS` | `10` | `src/lib/quoteBriefing.ts` |
@@ -1595,7 +1597,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3259 testes em 258 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3281 testes em 262 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1743,6 +1745,8 @@ _nenhum item encontrado_
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
+| `tests/ui/vocabulario-navegacao.test.ts` | 7 | vocabulário único de navegação (N-058, N-059) · cada seção tem rótulo e descrição, sem repetir caminho · o layout não tem rótulo solto para os destinos da fonte única · resolve o rótulo de um caminho filho para a trilha … |
+| `src/components/Breadcrumbs.test.tsx` | 6 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Tendências · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
@@ -1776,6 +1780,7 @@ _nenhum item encontrado_
 | `tests/api/contact-parity.test.ts` | 5 | E-166: validação de contato igual nas duas camadas · e-mail %j: veredito igual no front e na função · telefone %j: veredito igual no front e no módulo compartilhado · o canal de resposta é quem exige o telefone, não a regra de formato … |
 | `tests/api/product-page-alert.test.ts` | 5 | alerta de queda do catálogo público · avisa o canal operacional quando o catálogo cai, em vez de só mostrar 503 ao visitante · entrega que falha não compra os cinco minutos de silêncio · duas visitas simultâneas na mesma instância geram um único alerta … |
 | `tests/ui/chaves-armazenamento.test.ts` | 5 | E-171: chaves de armazenamento em um só lugar · a limpeza alcança toda chave marcada como pessoal · as chaves que escapavam da limpeza estão na lista de pessoais · a seleção de produtos continua preservada de propósito … |
+| `tests/ui/menu-ativo-secao.test.tsx` | 5 | N-052: menu ativo por seção, não por igualdade de rota · deriva a seção pelo prefixo da rota · a ficha de produto conta como Radar de produtos · os dois menus usam a marcação por seção … |
 | `tests/ui/ordenacao-chave-catalogo.test.ts` | 5 | E-169 / ordem unica da chave do catalogo · as tres camadas leem a mesma chave, nas mesmas ordens · chave secreta nunca e aceita, venha de qual variavel vier · recursos e origem seguem a mesma regra em todas as camadas … |
 | `tests/ui/reenvio-acesso.test.tsx` | 5 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
@@ -1793,6 +1798,7 @@ _nenhum item encontrado_
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
 | `tests/ui/menu-movel-rolagem.test.tsx` | 4 | E-144: o menu móvel rola dentro da janela · limita a altura pelo tamanho visível · permite rolagem interna e isola o gesto do resto da página · o último item do menu está dentro do diálogo que rola |
 | `tests/ui/retorno-historico-overlay.test.tsx` | 4 | histórico de sobreposição (N-029) · empilha uma entrada ao abrir a sobreposição · fecha a sobreposição quando o visitante volta no histórico · não empilha nada enquanto a sobreposição está fechada |
+| `tests/ui/trilha-segundo-nivel.test.ts` | 4 | N-061 · trilha nas páginas de segundo nível · %s renderiza InternalBreadcrumbs antes do cabeçalho · %s nomeia o nível atual na trilha · a trilha de %s fica acima do título principal |
 | `e2e/favorites.spec.ts` | 3 | favorito sobrevive ao recarregar a pagina, sem conta · favorito salvo numa aba aparece na outra sem recarregar · data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53) |
 | `e2e/kit-journeys.spec.ts` | 3 | kit montado chega inteiro ao briefing enviado e à confirmação (FE049) · kit enviado aparece no histórico, abre no detalhe e volta inteiro ao repetir (FE049) · impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018) |
 | `e2e/performance-network.spec.ts` | 3 | home faz no máximo duas consultas de catálogo antes da primeira rolagem (E-110/E-114) · ficha consulta relacionados só quando a seção chega perto da tela (E-115/E-117) · voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126) |

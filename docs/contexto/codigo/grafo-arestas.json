@@ -278,6 +278,9 @@
   "src/components/BackLink.tsx": [
    "src/lib/analytics.ts"
   ],
+  "src/components/Breadcrumbs.tsx": [
+   "src/lib/analytics.ts"
+  ],
   "src/components/BriefingAssetUploader.tsx": [
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
@@ -340,6 +343,7 @@
    "src/lib/analytics.ts",
    "src/lib/contactChannels.ts",
    "src/lib/hooks.ts",
+   "src/lib/navigation.ts",
    "src/lib/scrollLock.ts",
    "src/lib/siteSupabaseConfig.ts",
    "src/lib/useOnlineStatus.ts",
@@ -640,6 +644,7 @@
    "shared/pageMeta.ts",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
+   "src/lib/navigation.ts",
    "src/pages/about.css"
   ],
   "src/pages/AuthConfirmPage.tsx": [
@@ -665,6 +670,7 @@
    "src/lib/analytics.ts",
    "src/lib/catalogFilters.ts",
    "src/lib/catalogReturn.ts",
+   "src/lib/navigation.ts",
    "src/lib/overlayDismiss.ts",
    "src/lib/useCatalogPageState.ts",
    "src/types.ts"
@@ -681,6 +687,7 @@
    "src/lib/catalogLibrary.ts",
    "src/lib/hooks.ts",
    "src/lib/images.ts",
+   "src/lib/navigation.ts",
    "src/lib/siteOrigin.ts",
    "src/lib/useNearViewport.ts",
    "src/pages/catalogs.css"
@@ -689,11 +696,13 @@
    "shared/campaignYears.ts",
    "shared/pageMeta.ts",
    "shared/socialImages.ts",
+   "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignBrief.ts",
    "src/lib/commemorativeDates.ts",
+   "src/lib/navigation.ts",
    "src/lib/overlayDismiss.ts",
    "src/lib/scrollLock.ts",
    "src/lib/siteOrigin.ts",
@@ -714,6 +723,7 @@
    "src/components/Seo.tsx",
    "src/lib/analytics.ts",
    "src/lib/contactChannels.ts",
+   "src/lib/navigation.ts",
    "src/lib/whatsappContact.ts",
    "src/pages/contact.css"
   ],
@@ -774,6 +784,7 @@
    "src/components/BackLink.tsx",
    "src/components/CatalogFeedback.tsx",
    "src/components/ContextualFaq.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
    "src/components/ProductCard.tsx",
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
@@ -794,6 +805,7 @@
    "src/lib/hooks.ts",
    "src/lib/images.ts",
    "src/lib/kitBuilder.ts",
+   "src/lib/navigation.ts",
    "src/types.ts"
   ],
   "src/pages/NotFoundPage.tsx": [
@@ -807,6 +819,7 @@
    "src/lib/controllerIdentity.ts"
   ],
   "src/pages/ProductPage.tsx": [
+   "src/components/Breadcrumbs.tsx",
    "src/components/CatalogFeedback.tsx",
    "src/components/ContextualFaq.tsx",
    "src/components/ProductApplications.tsx",
@@ -841,6 +854,7 @@
    "src/lib/campaignPresets.ts",
    "src/lib/http.ts",
    "src/lib/images.ts",
+   "src/lib/navigation.ts",
    "src/lib/personalDataReset.ts",
    "src/lib/quantityAdjustment.ts",
    "src/lib/quoteBriefing.ts",
@@ -863,6 +877,7 @@
    "src/lib/siteSupabase.ts"
   ],
   "src/pages/SharedSelectionPage.tsx": [
+   "src/components/InternalBreadcrumbs.tsx",
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
    "src/context/quoteCart.ts",

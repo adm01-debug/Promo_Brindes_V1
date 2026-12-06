@@ -6,7 +6,7 @@
    "src/pages (20)"
   ],
   "componentes": [
-   "src/components (27)",
+   "src/components (28)",
    "src/pages (20)",
    "src/context (2)"
   ],
@@ -15,13 +15,13 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (67)",
+   "src/lib (68)",
    "api/_lib (31)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (102)",
-   "tests/ (96)",
+   "co-localizado (*.test) (103)",
+   "tests/ (99)",
    "e2e/ (21)"
   ],
   "edge_functions": null,
@@ -46,17 +46,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (50)"
+  ".tsx (51)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)",
    "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
    "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)",
    "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)",
-   "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)",
-   "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)"
+   "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

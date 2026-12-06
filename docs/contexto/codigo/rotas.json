@@ -5,7 +5,7 @@
   "urls": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
-  "itens_menu": 11,
+  "itens_menu": 7,
   "lazy": 20
  },
  "urls": [
@@ -803,7 +803,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -843,7 +843,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -869,7 +869,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -911,7 +911,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1028,7 +1028,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1170,7 +1170,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -1218,7 +1218,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": false,
@@ -1291,7 +1291,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -1331,7 +1331,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -1355,7 +1355,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   }
  ],
  "rotas_http_backend": [
@@ -2234,7 +2234,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/CatalogsPage.tsx"
   },
   {
@@ -2243,7 +2243,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/AboutPage.tsx"
   },
   {
@@ -2252,17 +2252,8 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/CommemorativeDatesPage.tsx"
-  },
-  {
-   "rotulo": "Facebook",
-   "destino": "https://facebook.com/PromoBrindesBR",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
-   "resolve_para": null
   },
   {
    "rotulo": "Fale com a gente",
@@ -2270,17 +2261,8 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/ContactPage.tsx"
-  },
-  {
-   "rotulo": "Instagram",
-   "destino": "https://instagram.com/promobrindesBR",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
-   "resolve_para": null
   },
   {
    "rotulo": "Monte seu kit",
@@ -2288,17 +2270,8 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/KitBuilderPage.tsx"
-  },
-  {
-   "rotulo": "Pinterest",
-   "destino": "https://br.pinterest.com/ppromobrindes/",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
-   "resolve_para": null
   },
   {
    "rotulo": "Radar de produtos",
@@ -2306,7 +2279,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/CatalogPage.tsx"
   },
   {
@@ -2315,17 +2288,8 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
+   "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/CatalogPage.tsx"
-  },
-  {
-   "rotulo": "YouTube",
-   "destino": "https://youtube.com/channel/UCqITISXs4OioGbSEVVRGaMw",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/Layout.tsx",
-   "resolve_para": null
   }
  ],
  "lazy": {
