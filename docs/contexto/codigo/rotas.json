@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 36,
+  "urls": 37,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
   "itens_menu": 7,
-  "lazy": 20
+  "lazy": 21
  },
  "urls": [
   {
@@ -1097,6 +1097,7 @@
     "useCustomerAuth",
     "useEffect",
     "useLocation",
+    "useMemo",
     "useNavigate",
     "useParams",
     "useQuoteCart",
@@ -1188,7 +1189,6 @@
     "useContext",
     "useCustomerAuth",
     "useEffect",
-    "useInitialSuccessScroll",
     "useLocation",
     "useMemo",
     "useQuoteCart",
@@ -1198,7 +1198,6 @@
    ],
    "hooks_locais": [
     "useCustomerAuth",
-    "useInitialSuccessScroll",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1218,7 +1217,37 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/orcamento/enviado/:protocol",
+   "componente": "QuoteSentPage",
+   "arquivo": "src/pages/QuoteSentPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useInitialSuccessScroll",
+    "useNavigate",
+    "useParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useInitialSuccessScroll"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -2184,6 +2213,7 @@
     "/montar-kit",
     "/datas-comemorativas",
     "/orcamento",
+    "/orcamento/enviado/:protocol",
     "/selecoes/compartilhada",
     "/ideias/:topic",
     "/sobre",
@@ -2313,6 +2343,7 @@
   "PrivacyPage": "src/pages/PrivacyPage.tsx",
   "ProductPage": "src/pages/ProductPage.tsx",
   "QuotePage": "src/pages/QuotePage.tsx",
+  "QuoteSentPage": "src/pages/QuoteSentPage.tsx",
   "SetPasswordPage": "src/pages/SetPasswordPage.tsx",
   "SharedSelectionPage": "src/pages/SharedSelectionPage.tsx"
  }

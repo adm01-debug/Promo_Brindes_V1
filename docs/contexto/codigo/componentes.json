@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 51,
+ "total": 52,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 161,
+   "linhas": 167,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -386,7 +386,7 @@
     "ReturnActions"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 46,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -414,7 +414,7 @@
     "SavedSelections"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 251,
    "dominio": "components",
    "hooks_locais": [
     "useQuoteCart"
@@ -611,7 +611,7 @@
     "RESEND_COOLDOWN_SECONDS"
    ],
    "export_default": "CustomerLoginPage",
-   "linhas": 194,
+   "linhas": 199,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -627,7 +627,7 @@
     "CustomerQuotePage"
    ],
    "export_default": "CustomerQuotePage",
-   "linhas": 279,
+   "linhas": 290,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -678,7 +678,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 262,
+   "linhas": 264,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -742,12 +742,27 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 834,
+   "linhas": 739,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
-    "useInitialSuccessScroll",
     "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/QuoteSentPage.tsx",
+   "exports": [
+    "QuoteSentPage"
+   ],
+   "export_default": "QuoteSentPage",
+   "linhas": 116,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useInitialSuccessScroll"
    ],
    "tabelas": [],
    "edges": [],
@@ -760,7 +775,7 @@
     "SetPasswordPage"
    ],
    "export_default": "SetPasswordPage",
-   "linhas": 146,
+   "linhas": 147,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"

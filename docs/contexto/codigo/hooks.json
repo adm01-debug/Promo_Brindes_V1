@@ -96,7 +96,7 @@
    "hooks_exportados": [
     "useCatalogPageState"
    ],
-   "linhas": 346,
+   "linhas": 358,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -135,7 +135,7 @@
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
-    "src/pages/QuotePage.tsx"
+    "src/pages/QuoteSentPage.tsx"
    ],
    "coberto_por_testes": 1
   },

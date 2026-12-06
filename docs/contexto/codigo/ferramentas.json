@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (390)",
+   "TypeScript (396)",
    "Markdown (212)",
    "SQL (143)",
    "JavaScript (78)",
@@ -961,7 +961,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 290
+   "linhas": 297
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1388,9 +1388,9 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 21,
+   "rewrites": 22,
    "redirects": 0,
-   "headers": 14,
+   "headers": 15,
    "ignore_command": null,
    "crons": [
     "0 3 * * * /api/retention",
@@ -1533,6 +1533,7 @@
    "/minha-conta/orcamentos/:id",
    "/montar-kit",
    "/orcamento",
+   "/orcamento/enviado/:protocol",
    "/privacidade",
    "/produto/:identifier",
    "/selecoes/compartilhada",

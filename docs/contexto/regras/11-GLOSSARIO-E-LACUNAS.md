@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea7a42a997` · branch `main` · 2026-12-06 00:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2209b1842` · branch `main` · 2026-12-06 03:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -75,6 +75,7 @@
 | `CustomerQuoteStatus` (TS) | new \| triaged \| in_progress \| quoted \| closed |  | `src/lib/customerQuoteContract.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
+| `CatalogHistoryPolicy` (TS) | push \| replace |  | `src/lib/useCatalogPageState.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -91,8 +92,8 @@ _nenhum item encontrado_
 | status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/briefing-assets.ts`<br>`escreve:api/_lib/cronHeartbeats.ts`<br>`escreve:api/briefing-assets.ts` |
 | status | valor `failing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts` |
 | status | valor `late` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts`<br>`compara:src/pages/CommemorativeDatesPage.tsx` |
+| status | valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/quoteReceipt.ts`<br>`compara:src/pages/QuoteSentPage.tsx`<br>`escreve:src/lib/quoteReceipt.ts`<br>`escreve:src/pages/QuotePage.tsx` |
 | status | valor `past` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/CommemorativeDatesPage.tsx` |
-| status | valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/QuotePage.tsx`<br>`escreve:src/pages/QuotePage.tsx` |
 | status | valor `copied` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `shared` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |

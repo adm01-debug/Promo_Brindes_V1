@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea7a42a997` · branch `main` · 2026-12-06 00:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2209b1842` · branch `main` · 2026-12-06 03:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -747,7 +747,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
-| `status` | `attached` | compara, escreve | `src/pages/QuotePage.tsx` |
+| `status` | `attached` | compara, escreve | `src/lib/quoteReceipt.ts`<br>`src/pages/QuotePage.tsx`<br>`src/pages/QuoteSentPage.tsx` |
 | `status` | `closed` | compara | `src/lib/customerAccount.ts` |
 | `status` | `delivered` | compara | `api/notification-events-whatsapp.ts` |
 | `status` | `failed` | compara | `api/notification-events-whatsapp.ts` |
@@ -759,10 +759,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `status` | `new` | compara | `src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
 | `status` | `ok` | compara, escreve | `api/_lib/cronHeartbeats.ts`<br>`api/briefing-assets.ts` |
 | `status` | `past` | compara | `src/pages/CommemorativeDatesPage.tsx` |
-| `status` | `pending` | compara, escreve | `src/lib/quoteConfirmation.ts`<br>`src/pages/QuotePage.tsx` |
+| `status` | `pending` | compara, escreve | `src/lib/quoteConfirmation.ts`<br>`src/lib/quoteReceipt.ts`<br>`src/pages/QuotePage.tsx`<br>`src/pages/QuoteSentPage.tsx` |
 | `status` | `published` | compara, escreve | `shared/catalogEditorial.ts` |
 | `status` | `quoted` | compara | `src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx` |
-| `status` | `sent` | compara, escreve | `api/_lib/commercialTeamAlerts.ts`<br>`api/notifications.ts`<br>`src/lib/quoteConfirmation.ts`<br>`src/pages/QuotePage.tsx` |
+| `status` | `sent` | compara, escreve | `api/_lib/commercialTeamAlerts.ts`<br>`api/notifications.ts`<br>`src/lib/quoteConfirmation.ts`<br>`src/pages/QuoteSentPage.tsx` |
 | `status` | `triaged` | compara, escreve | `src/lib/commercialBackoffice.ts`<br>`src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
 | `status` | `unavailable` | compara | `src/lib/quoteConfirmation.ts` |
 | `type` | `IEND` | compara | `api/_lib/imageMetadata.ts` |
@@ -844,6 +844,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | CustomerQuoteStatus | new \| triaged \| in_progress \| quoted \| closed | `src/lib/customerQuoteContract.ts` |
 | ProductBadgeKind | new \| kit \| personalizable | `src/lib/productBadges.ts` |
 | ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
+| CatalogHistoryPolicy | push \| replace | `src/lib/useCatalogPageState.ts` |
 
 ## F. Validações de entrada
 
@@ -1066,17 +1067,9 @@ _nenhum item encontrado_
   ```
   controller.signal.aborted
   ```
-- **focusFeedbackReply()** — `src/pages/QuotePage.tsx`
+- **answerFeedback(answer: 'sim' | 'parcial' | 'nao' | 'recusado')** — `src/pages/QuoteSentPage.tsx`
   ```
-  // O parágrafo entra no mesmo commit que remove os botões; o foco é movido // depois para que o destino já exista no DOM. requestAnimationFrame(() => feedbackReplyRef.current?.focus());
-  ```
-- **answerFeedback(answer: 'sim' | 'parcial' | 'nao')** — `src/pages/QuotePage.tsx`
-  ```
-  setFeedback(answer); focusFeedbackReply(); trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: submittedHasCampaign });
-  ```
-- **declineFeedback()** — `src/pages/QuotePage.tsx`
-  ```
-  setFeedback('recusado'); focusFeedbackReply(); trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: submittedHasCampaign });
+  if (!confirmed) return; saveQuoteReceipt({ ...confirmed, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.requestAnimationFrame(() => feedbackReplyRef.current?.focus());
   ```
 - **totalUnits(items: QuoteItem[])** — `src/pages/SharedSelectionPage.tsx`
   ```
@@ -1200,12 +1193,14 @@ _nenhum item encontrado_
 | `QUOTE_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/quoteDraft.ts` |
 | `MAX_QUOTE_ITEMS` | `50` | `src/lib/quoteItems.ts` |
 | `MAX_QUANTITY` | `999_999` | `src/lib/quoteItems.ts` |
+| `MAX_AGE_MS` | `7 * 24 * 60 * 60 * 1000` | `src/lib/quoteReceipt.ts` |
 | `MAX_AGE_MS` | `30 * 60 * 1_000` | `src/lib/quoteRepeat.ts` |
 | `DEFAULT_CONTACT_EMAIL` | `'adm01@promobrindes.com.br'` | `src/lib/quoteRequest.ts` |
 | `TITLE_APPLIED_EVENT` | `'promo:title-applied'` | `src/lib/routeAnnouncement.ts` |
 | `TITLE_FALLBACK_MS` | `1_200` | `src/lib/routeAnnouncement.ts` |
 | `DEFAULT_MAX_WAIT_MS` | `1_500` | `src/lib/scrollRestoration.ts` |
 | `POSITION_TOLERANCE_PX` | `2` | `src/lib/scrollRestoration.ts` |
+| `SESSION_LIMIT` | `40` | `src/lib/scrollRestoration.ts` |
 | `VERSION` | `2` | `src/lib/sharedSelection.ts` |
 | `MAX_SHARED_SELECTION_ITEMS` | `50` | `src/lib/sharedSelection.ts` |
 | `MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH` | `8_000` | `src/lib/sharedSelection.ts` |
@@ -1285,6 +1280,7 @@ _nenhum item encontrado_
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/quoteDraft.ts` |
+| `const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;` | `src/lib/quoteReceipt.ts` |
 
 ### H.3 Limites de paginação
 
@@ -1597,7 +1593,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3281 testes em 262 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3309 testes em 265 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1672,6 +1668,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
+| `src/lib/useCatalogPageState.test.tsx` | 14 | useCatalogPageState · preserva a resposta da API quando a ordem explícita é %s · aplica curadoria somente quando ela é a ordem escolhida · sincroniza o contexto da campanha a partir da URL … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
 | `tests/api/site-page.test.ts` | 14 | HTML inicial das páginas estáticas · entrega metadados específicos para catálogo e não indexa o detalhe privado · serve o back-office comercial como rota privada e nao indexavel · preserva 404 real para uma landing editorial desconhecida … |
@@ -1696,7 +1693,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/query_plans.test.sql` | 11 | consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17) · recuperação de leases expiradas usa acesso indexado · reconciliação de webhook pelo identificador do provedor usa acesso indexado · histórico do cliente usa acesso indexado por titular e data … |
 | `src/components/ConversationForm.test.tsx` | 11 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
 | `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
-| `src/lib/useCatalogPageState.test.tsx` | 11 | useCatalogPageState · preserva a resposta da API quando a ordem explícita é %s · aplica curadoria somente quando ela é a ordem escolhida · sincroniza o contexto da campanha a partir da URL … |
 | `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
 | `tests/api/commercial-alerts-cron.test.ts` | 11 | cron do alerta comercial (PF-01) · recusa chamada sem o segredo do agendador · entrega o lote da rodada em paralelo, não um alerta por rodada · um webhook que falha não impede os outros alertas do mesmo lote … |
 | `tests/api/health.test.ts` | 11 | PF-75: /api/health confere a configuração do banco sem expor segredo · responde 200 quando o deployment aponta para o projeto isolado do site · responde 503 backend_not_configured quando falta variável obrigatória · rejeita o banco canônico com unsafe_database_target … |
@@ -1716,6 +1712,7 @@ _nenhum item encontrado_
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
 | `src/pages/KitBuilderPage.test.tsx` | 9 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
+| `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
 | `tests/normalize-vercel-deployment-url.node.mjs` | 9 | adiciona https somente quando a CLI devolve hostname · preserva URL https já completa sem duplicar o protocolo · recusa protocolo, credencial, porta, caminho e domínio inesperados · CLI imprime exatamente uma origem normalizada … |
 | `tests/stage-app-shell.node.mjs` | 9 | copia o HTML do build byte a byte e não deixa arquivo temporário · aceita as variações de marcação que a função serverless aceita · reprova build sem root ou sem script de /assets e não grava o destino · reprova página de proteção da Vercel, que a função recusaria com 503 … |
@@ -1724,9 +1721,10 @@ _nenhum item encontrado_
 | `src/lib/overlayDismiss.test.ts` | 8 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/productLimits.test.ts` | 8 | productLimits · nao inventa limite quando o catalogo nao informou · so mostra quantidade minima quando ela passa de 1 peca · traduz o tipo de gravacao e mostra onde a marca aparece … |
 | `src/lib/quoteConfirmation.test.ts` | 8 | confirmação honesta do orçamento · usa apenas o primeiro nome informado e flexiona produto no singular · mantém uma mensagem neutra quando não há nome e flexiona no plural · não apresenta uma confirmação pendente ou não solicitada como enviada … |
+| `src/lib/quoteReceipt.test.ts` | 8 | recibo do envio do briefing (N-014) · grava e lê o recibo da sessão · recusa recibo sem protocolo, com campo inválido ou que já venceu · corta o nome para exibição e normaliza os números … |
+| `src/lib/scrollRestoration.test.ts` | 8 | restauração de rolagem · aguarda uma rota assíncrona crescer antes de concluir a posição salva · para no limite de tempo quando a página não alcança a altura anterior · cancela frames pendentes quando a rota muda ou a pessoa interage … |
 | `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
 | `src/pages/BackofficePage.test.tsx` | 8 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
-| `src/pages/SetPasswordPage.test.tsx` | 8 | nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho · descreve a força da senha sem bloquear o envio … |
 | `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
 | `tests/validate-site-supabase-target.node.mjs` | 8 | aprova somente o projeto isolado do site, com código 0 e o ref em stdout · independe do diretório de onde é chamado · bloqueia o catálogo canônico e diz como refazer o vínculo · bloqueia qualquer conteúdo que não seja exatamente o ref do site … |
 | `tests/api/page-shell-preload.test.ts` | 8 | documento inicial (index.html) · E-111: pré-carrega a imagem da home sem script síncrono · E-112: pré-carrega os pesos 500 e 700 dos títulos com o mesmo endereço do @font-face · E-119: abre conexão antecipada com o host do catálogo liberado na CSP … |
@@ -1757,6 +1755,7 @@ _nenhum item encontrado_
 | `src/lib/quoteRepeat.test.ts` | 6 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
+| `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e três saídas: catálogo, início e contato · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
 | `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
 | `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
 | `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
@@ -1772,9 +1771,9 @@ _nenhum item encontrado_
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
 | `src/pages/CommemorativeDatesPage.test.tsx` | 5 | favoritos de datas comemorativas por titular · promove favoritos anônimos depois do login sem perdê-los · não exibe cache da conta anterior se o carregamento da nova conta falhar · ignora rollback tardio de uma mutação da conta anterior … |
+| `src/pages/CustomerLoginPage.test.tsx` | 5 | login com motivo (N-012) · link vencido abre a recuperação de senha com a explicação do vencimento · sem motivo a tela abre no acesso por e-mail · redirects da Área do Cliente … |
 | `src/pages/CustomerQuotePage.adjustment.test.tsx` | 5 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) · E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco … |
 | `src/pages/IdeaLandingPage.test.tsx` | 5 | telemetria da landing de ideias · conta as referências que a própria página mostrou, não o total do catalogQuery · emite uma única visualização por tópico, com a contagem do próprio tópico · não grava o tópico revisitado com a contagem do tópico que o visitante deixou … |
-| `src/pages/NotFoundPage.test.tsx` | 5 | página 404 (E-160) · oferece busca e três saídas: catálogo, início e contato · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
 | `src/pages/PrivacyPage.test.tsx` | 5 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/api/consent-server-clock.test.ts` | 5 | recibo de consentimento datado pelo servidor (E-188) · grava o instante do servidor mesmo quando o cliente informa um dia atrás · grava o instante do servidor quando o relógio do visitante está adiantado · data o envio pelo servidor, mantendo a janela retroativa do cliente … |
 | `tests/api/contact-parity.test.ts` | 5 | E-166: validação de contato igual nas duas camadas · e-mail %j: veredito igual no front e na função · telefone %j: veredito igual no front e no módulo compartilhado · o canal de resposta é quem exige o telefone, não a regra de formato … |
@@ -1791,10 +1790,11 @@ _nenhum item encontrado_
 | `src/lib/controllerIdentity.test.ts` | 4 | controllerIdentity · monta a descrição do controlador com razão social e inscrição fiscal quando configuradas · não inventa dado cadastral quando o ambiente não configura a empresa · usa o e-mail geral como canal do encarregado enquanto não houver canal próprio |
 | `src/lib/customerQuoteContract.test.ts` | 4 | contrato runtime do histórico de orçamentos · aceita o formato público da RPC e remove somente imagens opcionais inseguras · rejeita status, identificadores e quantidades fora do contrato em vez de renderizar JSON arbitrário · mantém campanha e briefing legados opacos até a normalização de consumo, sem relaxar o snapshot de produtos |
 | `src/lib/productBadges.test.ts` | 4 | badges de produto · replica a janela de 30 dias do Promo Gifts sem aceitar datas futuras · prioriza is_kit e usa categoria ou prefixo somente como fallback legado · resolve exatamente um badge na ordem Novidade, Kit e Sua marca aqui |
-| `src/lib/scrollRestoration.test.ts` | 4 | restauração de rolagem · aguarda uma rota assíncrona crescer antes de concluir a posição salva · para no limite de tempo quando a página não alcança a altura anterior · cancela frames pendentes quando a rota muda ou a pessoa interage |
+| `src/lib/quoteOrigin.test.ts` | 4 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido |
 | `src/lib/siteRpc.test.ts` | 4 | deadline das RPCs do site · aborta a consulta no deadline padrão · propaga o aborto externo para a consulta · limpa o timer quando a consulta termina |
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
 | `src/pages/CustomerAccountPage.test.tsx` | 4 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) |
+| `src/pages/CustomerQuotePage.return.test.tsx` | 4 | retorno à lista de orçamentos (N-008) · volta para a lista com o termo, o filtro e a página de origem · descarta parâmetro desconhecido em vez de repassá-lo · sem busca válida o retorno cai no destino fixo da conta |
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
 | `tests/ui/menu-movel-rolagem.test.tsx` | 4 | E-144: o menu móvel rola dentro da janela · limita a altura pelo tamanho visível · permite rolagem interna e isola o gesto do resto da página · o último item do menu está dentro do diálogo que rola |
 | `tests/ui/retorno-historico-overlay.test.tsx` | 4 | histórico de sobreposição (N-029) · empilha uma entrada ao abrir a sobreposição · fecha a sobreposição quando o visitante volta no histórico · não empilha nada enquanto a sobreposição está fechada |
@@ -1852,7 +1852,6 @@ _nenhum item encontrado_
 | `src/lib/serverFieldErrors.test.ts` | 2 | contactFieldErrors (E-034/E-035) · mapeia só os campos de contato conhecidos, mantendo o primeiro recado de cada um |
 | `src/pages/CommemorativeDatesPage.calendar.test.tsx` | 2 | calendário de datas acessível (E-100) · nomeia cada evento com dia da semana, dia do mês e tipo, sem depender da cor |
 | `src/pages/CommemorativeDatesPage.today.test.tsx` | 2 | virada do dia da agenda (E-190) · recalcula a próxima data quando vira o dia em São Paulo, mesmo com o aparelho em UTC |
-| `src/pages/CustomerLoginPage.test.tsx` | 2 | redirects da Área do Cliente · mantém links de autenticação na origem pública canônica |
 | `src/pages/HomePage.loadFailure.test.tsx` | 2 | falha de carregamento na home (N-096/N-196) · distingue destaques de categorias em vez de rotular as duas falhas como catálogo |
 | `src/pages/KitBuilderPage.e089.test.tsx` | 2 | busca do kit informa o total e carrega mais (E-089) · mostra quantas referências existem e entrega a segunda página ao clicar |
 | `tests/site-origin-unico.node.mjs` | 2 | o endereço público de produção aparece em um arquivo só no código que resolve origem · a regra de resolução da origem também não é reimplementada |
@@ -2057,7 +2056,7 @@ _nenhum item encontrado_
 | O atraso acima não pode perder a última edição: sair da página, recarregar ou | `src/pages/QuotePage.tsx` |
 | "150" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo. | `src/pages/QuotePage.tsx` |
 | E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local. | `src/pages/QuotePage.tsx` |
-| Estas linhas espelham apenas o estado devolvido pela API; não | `src/pages/QuotePage.tsx` |
 | CA 040: descartar o contexto nao pode depender de abrir o editor. */} | `src/pages/QuotePage.tsx` |
+| Estas linhas espelham apenas o estado devolvido pela API; não | `src/pages/QuoteSentPage.tsx` |
 | * N-148: cada regra com o seu próprio recado, em vez de um erro só para tudo. */ | `src/pages/SetPasswordPage.tsx` |
 | * Força é só orientação local; a regra efetiva continua sendo a do provedor. */ | `src/pages/SetPasswordPage.tsx` |

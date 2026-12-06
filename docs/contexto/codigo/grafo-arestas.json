@@ -269,6 +269,7 @@
    "src/pages/PrivacyPage.tsx",
    "src/pages/ProductPage.tsx",
    "src/pages/QuotePage.tsx",
+   "src/pages/QuoteSentPage.tsx",
    "src/pages/SetPasswordPage.tsx",
    "src/pages/SharedSelectionPage.tsx"
   ],
@@ -581,6 +582,9 @@
   "src/lib/quoteItems.ts": [
    "src/types.ts"
   ],
+  "src/lib/quoteReceipt.ts": [
+   "src/lib/quoteConfirmation.ts"
+  ],
   "src/lib/quoteRepeat.ts": [
    "src/lib/campaignBrief.ts",
    "src/lib/quoteBriefing.ts",
@@ -862,17 +866,24 @@
    "src/lib/quantityAdjustment.ts",
    "src/lib/quoteBriefing.ts",
    "src/lib/quoteCalendar.ts",
-   "src/lib/quoteConfirmation.ts",
    "src/lib/quoteDraft.ts",
+   "src/lib/quoteOrigin.ts",
+   "src/lib/quoteReceipt.ts",
    "src/lib/quoteRepeat.ts",
    "src/lib/quoteRequest.ts",
    "src/lib/quoteSubmission.ts",
    "src/lib/serverFieldErrors.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/storageKeys.ts",
-   "src/lib/useInitialSuccessScroll.ts",
    "src/lib/whatsappContact.ts",
    "src/types.ts"
+  ],
+  "src/pages/QuoteSentPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/quoteConfirmation.ts",
+   "src/lib/quoteReceipt.ts",
+   "src/lib/useInitialSuccessScroll.ts"
   ],
   "src/pages/SetPasswordPage.tsx": [
    "src/components/Seo.tsx",

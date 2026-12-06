@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (20)"
+   "src/pages (21)"
   ],
   "componentes": [
    "src/components (28)",
-   "src/pages (20)",
+   "src/pages (21)",
    "src/context (2)"
   ],
   "hooks": [
@@ -15,12 +15,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (68)",
+   "src/lib (70)",
    "api/_lib (31)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (103)",
+   "co-localizado (*.test) (106)",
    "tests/ (99)",
    "e2e/ (21)"
   ],
@@ -46,17 +46,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (51)"
+  ".tsx (52)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: retorno unico, confirmacao em rota propria e memoria de rolagem (N-007..N-024, N-044) (#495)",
    "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)",
    "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)",
    "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
-   "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)",
-   "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)"
+   "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

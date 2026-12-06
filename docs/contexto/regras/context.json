@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ea7a42a9970f1589832a78aef5de8a5d0a4b63b2",
+  "sha": "b2209b1842103de3b8fc53065287195bb18489c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-06 00:33 UTC",
-  "files_total": 932,
-  "code_files": 619,
-  "code_lines": 106663,
+  "generated_at": "2026-12-06 03:33 UTC",
+  "files_total": 938,
+  "code_files": 625,
+  "code_lines": 107203,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "2ac2ba525174296f",
+ "facts_hash": "86c05ba42ba5b73f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,9 +329,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 274,
+   ".ts": 278,
    ".sql": 143,
-   ".tsx": 116,
+   ".tsx": 118,
    ".mjs": 77,
    ".py": 8,
    ".js": 1
@@ -9029,6 +9029,24 @@
    },
    {
     "path": "",
+    "file": "src/pages/CustomerQuotePage.return.test.tsx",
+    "component": "CustomerQuotePage.return.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "claim_my_quote_requests",
+     "correct_my_data",
+     "delete_my_data",
+     "export_my_data",
+     "get_my_data_access",
+     "get_my_quote_request",
+     "get_my_quote_requests",
+     "request_my_quote_adjustment"
+    ],
+    "deps_count": 39
+   },
+   {
+    "path": "",
     "file": "src/pages/HomePage.loadFailure.test.tsx",
     "component": "HomePage.loadFailure.test",
     "tables_transitive": [],
@@ -9102,7 +9120,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 46
+    "deps_count": 49
    },
    {
     "path": "",
@@ -9334,7 +9352,16 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 45
+    "deps_count": 46
+   },
+   {
+    "path": "/orcamento/enviado/:protocol",
+    "file": "src/pages/QuoteSentPage.tsx",
+    "component": "QuoteSentPage",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 12
    },
    {
     "path": "/privacidade",
@@ -9484,6 +9511,13 @@
    {
     "path": "/orcamento",
     "component": "QuotePage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/orcamento/enviado/:protocol",
+    "component": "QuoteSentPage",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -9861,7 +9895,7 @@
   {
    "module": "api",
    "files": 47,
-   "lines": 6168,
+   "lines": 6171,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10077,7 +10111,7 @@
   {
    "module": "scripts",
    "files": 50,
-   "lines": 23561,
+   "lines": 23571,
    "tables": [
     "a",
     "contacts",
@@ -10377,7 +10411,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 372,
+   "lines": 378,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -10411,7 +10445,7 @@
   {
    "module": "src/components",
    "files": 48,
-   "lines": 4850,
+   "lines": 4865,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10552,8 +10586,8 @@
   },
   {
    "module": "src/lib",
-   "files": 127,
-   "lines": 12800,
+   "files": 131,
+   "lines": 13121,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, LoadSurface, LoadFailureReason, QuoteFormField",
@@ -10704,8 +10738,8 @@
   },
   {
    "module": "src/pages",
-   "files": 41,
-   "lines": 7341,
+   "files": 43,
+   "lines": 7525,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10726,6 +10760,7 @@
     "PrivacyPage.tsx: PrivacyPage",
     "ProductPage.tsx: ProductPage",
     "QuotePage.tsx: QuotePage",
+    "QuoteSentPage.tsx: QuoteSentPage",
     "SetPasswordPage.tsx: SetPasswordPage",
     "SharedSelectionPage.tsx: SharedSelectionPage"
    ],
@@ -10767,6 +10802,7 @@
     "src/pages/CustomerLoginPage.test.tsx",
     "src/pages/CustomerLoginPage.tsx",
     "src/pages/CustomerQuotePage.adjustment.test.tsx",
+    "src/pages/CustomerQuotePage.return.test.tsx",
     "src/pages/CustomerQuotePage.tsx",
     "src/pages/HomePage.loadFailure.test.tsx",
     "src/pages/HomePage.tsx",
@@ -10784,6 +10820,7 @@
     "src/pages/QuotePage.context.test.tsx",
     "src/pages/QuotePage.test.ts",
     "src/pages/QuotePage.tsx",
+    "src/pages/QuoteSentPage.tsx",
     "src/pages/SetPasswordPage.test.tsx",
     "src/pages/SetPasswordPage.tsx",
     "src/pages/SharedSelectionPage.test.tsx",
@@ -10808,7 +10845,7 @@
   {
    "module": "tests",
    "files": 99,
-   "lines": 17847,
+   "lines": 17848,
    "tables": [
     "constructor",
     "quote_requests",
@@ -12217,6 +12254,11 @@
     "file": "src/lib/quoteConfirmation.ts",
     "name": "ConfirmationDeliveryStatus",
     "values": "sent | pending | not_requested | unavailable"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.ts",
+    "name": "CatalogHistoryPolicy",
+    "values": "push | replace"
    }
   ],
   "error_messages": [
@@ -14102,11 +14144,11 @@
    },
    {
     "file": "src/pages/QuotePage.tsx",
-    "text": "Estas linhas espelham apenas o estado devolvido pela API; não"
+    "text": "CA 040: descartar o contexto nao pode depender de abrir o editor. */}"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
-    "text": "CA 040: descartar o contexto nao pode depender de abrir o editor. */}"
+    "file": "src/pages/QuoteSentPage.tsx",
+    "text": "Estas linhas espelham apenas o estado devolvido pela API; não"
    },
    {
     "file": "src/pages/SetPasswordPage.tsx",
@@ -15756,6 +15798,11 @@
     "value": "999_999"
    },
    {
+    "file": "src/lib/quoteReceipt.ts",
+    "name": "MAX_AGE_MS",
+    "value": "7 * 24 * 60 * 60 * 1000"
+   },
+   {
     "file": "src/lib/quoteRepeat.ts",
     "name": "MAX_AGE_MS",
     "value": "30 * 60 * 1_000"
@@ -15784,6 +15831,11 @@
     "file": "src/lib/scrollRestoration.ts",
     "name": "POSITION_TOLERANCE_PX",
     "value": "2"
+   },
+   {
+    "file": "src/lib/scrollRestoration.ts",
+    "name": "SESSION_LIMIT",
+    "value": "40"
    },
    {
     "file": "src/lib/sharedSelection.ts",
@@ -16521,6 +16573,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/quoteReceipt.ts",
+    "field": "status",
+    "value": "attached",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/quoteReceipt.ts",
+    "field": "status",
+    "value": "attached",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/quoteReceipt.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/siteSupabaseConfig.ts",
     "field": "role",
     "value": "anon",
@@ -16607,12 +16677,6 @@
    {
     "file": "src/pages/QuotePage.tsx",
     "field": "status",
-    "value": "attached",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/QuotePage.tsx",
-    "field": "status",
     "value": "pending",
     "kind": "escreve"
    },
@@ -16629,57 +16693,39 @@
     "kind": "escreve"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
-    "field": "status",
-    "value": "attached",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/QuotePage.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "sent",
     "kind": "compara"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "pending",
     "kind": "compara"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "pending",
     "kind": "compara"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "pending",
     "kind": "compara"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "attached",
     "kind": "compara"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "attached",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/QuotePage.tsx",
-    "field": "status",
-    "value": "pending",
     "kind": "compara"
    }
   ],
@@ -16871,22 +16917,10 @@
     "body": "controller.signal.aborted"
    },
    {
-    "file": "src/pages/QuotePage.tsx",
-    "name": "focusFeedbackReply",
-    "params": "",
-    "body": "// O parágrafo entra no mesmo commit que remove os botões; o foco é movido // depois para que o destino já exista no DOM. requestAnimationFrame(() => feedbackReplyRef.current?.focus());"
-   },
-   {
-    "file": "src/pages/QuotePage.tsx",
+    "file": "src/pages/QuoteSentPage.tsx",
     "name": "answerFeedback",
-    "params": "answer: 'sim' | 'parcial' | 'nao'",
-    "body": "setFeedback(answer); focusFeedbackReply(); trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: submittedHasCampaign });"
-   },
-   {
-    "file": "src/pages/QuotePage.tsx",
-    "name": "declineFeedback",
-    "params": "",
-    "body": "setFeedback('recusado'); focusFeedbackReply(); trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: submittedHasCampaign });"
+    "params": "answer: 'sim' | 'parcial' | 'nao' | 'recusado'",
+    "body": "if (!confirmed) return; saveQuoteReceipt({ ...confirmed, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.requestAnimationFrame(() => feedbackReplyRef.current?.focus());"
    },
    {
     "file": "src/pages/SharedSelectionPage.tsx",
@@ -17149,6 +17183,10 @@
    {
     "file": "src/lib/quoteDraft.ts",
     "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
+   },
+   {
+    "file": "src/lib/quoteReceipt.ts",
+    "line": "const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;"
    }
   ],
   "percents": [
@@ -24667,6 +24705,54 @@
     "name": "nao gera aviso quando a quantidade se mantem"
    },
    {
+    "file": "src/lib/quoteOrigin.test.ts",
+    "name": "origem do retorno do briefing (N-007)"
+   },
+   {
+    "file": "src/lib/quoteOrigin.test.ts",
+    "name": "devolve caminho e rótulo para a origem conhecida"
+   },
+   {
+    "file": "src/lib/quoteOrigin.test.ts",
+    "name": "ignora caminho fora da allowlist, inclusive o de outra página do site"
+   },
+   {
+    "file": "src/lib/quoteOrigin.test.ts",
+    "name": "sem estado ou sem objeto de origem não há retorno preferido"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "recibo do envio do briefing (N-014)"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "grava e lê o recibo da sessão"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "recusa recibo sem protocolo, com campo inválido ou que já venceu"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "corta o nome para exibição e normaliza os números"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "ignora estado de anexo e feedback desconhecidos em vez de propagá-los"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "JSON corrompido no armazenamento vira ausência de recibo"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "limpá-lo apaga a confirmação da sessão"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "a URL de confirmação carrega o protocolo escapado"
+   },
+   {
     "file": "src/lib/quoteRepeat.test.ts",
     "name": "repetição de orçamento"
    },
@@ -24785,6 +24871,22 @@
    {
     "file": "src/lib/scrollRestoration.test.ts",
     "name": "cancela frames pendentes quando a rota muda ou a pessoa interage"
+   },
+   {
+    "file": "src/lib/scrollRestoration.test.ts",
+    "name": "memória de rolagem da sessão (N-019)"
+   },
+   {
+    "file": "src/lib/scrollRestoration.test.ts",
+    "name": "guarda e devolve as posições conhecidas"
+   },
+   {
+    "file": "src/lib/scrollRestoration.test.ts",
+    "name": "descarta entradas inválidas sem perder as válidas"
+   },
+   {
+    "file": "src/lib/scrollRestoration.test.ts",
+    "name": "conteúdo corrompido ou ausente começa vazio"
    },
    {
     "file": "src/lib/search.test.ts",
@@ -24993,6 +25095,18 @@
    {
     "file": "src/lib/useCatalogPageState.test.tsx",
     "name": "explica o limite da comparação ao acionar o quarto produto (E-099)"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "histórico do radar (N-016)"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "busca aprovada e SKU exato empilham"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "refinamento do que está na tela substitui a entrada"
    },
    {
     "file": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -25312,6 +25426,18 @@
    },
    {
     "file": "src/pages/CustomerLoginPage.test.tsx",
+    "name": "login com motivo (N-012)"
+   },
+   {
+    "file": "src/pages/CustomerLoginPage.test.tsx",
+    "name": "link vencido abre a recuperação de senha com a explicação do vencimento"
+   },
+   {
+    "file": "src/pages/CustomerLoginPage.test.tsx",
+    "name": "sem motivo a tela abre no acesso por e-mail"
+   },
+   {
+    "file": "src/pages/CustomerLoginPage.test.tsx",
     "name": "redirects da Área do Cliente"
    },
    {
@@ -25337,6 +25463,22 @@
    {
     "file": "src/pages/CustomerQuotePage.adjustment.test.tsx",
     "name": "E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.return.test.tsx",
+    "name": "retorno à lista de orçamentos (N-008)"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.return.test.tsx",
+    "name": "volta para a lista com o termo, o filtro e a página de origem"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.return.test.tsx",
+    "name": "descarta parâmetro desconhecido em vez de repassá-lo"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.return.test.tsx",
+    "name": "sem busca válida o retorno cai no destino fixo da conta"
    },
    {
     "file": "src/pages/HomePage.loadFailure.test.tsx",
@@ -25425,6 +25567,10 @@
    {
     "file": "src/pages/NotFoundPage.test.tsx",
     "name": "oferece voltar quando houve uma tela anterior no site"
+   },
+   {
+    "file": "src/pages/NotFoundPage.test.tsx",
+    "name": "nomeia o destino do retorno em vez de so "
    },
    {
     "file": "src/pages/NotFoundPage.test.tsx",
@@ -25677,6 +25823,10 @@
    {
     "file": "src/pages/QuotePage.test.ts",
     "name": "permanece no dia de São Paulo durante a virada UTC"
+   },
+   {
+    "file": "src/pages/SetPasswordPage.test.tsx",
+    "name": "link vencido devolve a pessoa ao acesso com o motivo (N-012)"
    },
    {
     "file": "src/pages/SetPasswordPage.test.tsx",
@@ -33484,7 +33634,7 @@
      ],
      "sent": [
       "compara:src/lib/quoteConfirmation.ts",
-      "compara:src/pages/QuotePage.tsx",
+      "compara:src/pages/QuoteSentPage.tsx",
       "escreve:api/_lib/commercialTeamAlerts.ts",
       "escreve:api/notifications.ts"
      ],
@@ -33512,11 +33662,18 @@
      ],
      "pending": [
       "compara:src/lib/quoteConfirmation.ts",
-      "compara:src/pages/QuotePage.tsx",
+      "compara:src/lib/quoteReceipt.ts",
+      "compara:src/pages/QuoteSentPage.tsx",
       "escreve:src/pages/QuotePage.tsx"
      ],
      "unavailable": [
       "compara:src/lib/quoteConfirmation.ts"
+     ],
+     "attached": [
+      "compara:src/lib/quoteReceipt.ts",
+      "compara:src/pages/QuoteSentPage.tsx",
+      "escreve:src/lib/quoteReceipt.ts",
+      "escreve:src/pages/QuotePage.tsx"
      ],
      "new": [
       "compara:src/pages/BackofficePage.tsx",
@@ -33524,10 +33681,6 @@
      ],
      "past": [
       "compara:src/pages/CommemorativeDatesPage.tsx"
-     ],
-     "attached": [
-      "compara:src/pages/QuotePage.tsx",
-      "escreve:src/pages/QuotePage.tsx"
      ]
     },
     "type": {
@@ -37364,17 +37517,19 @@
    },
    {
     "kind": "status",
-    "msg": "valor `past` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/pages/CommemorativeDatesPage.tsx"
+     "compara:src/lib/quoteReceipt.ts",
+     "compara:src/pages/QuoteSentPage.tsx",
+     "escreve:src/lib/quoteReceipt.ts",
+     "escreve:src/pages/QuotePage.tsx"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `past` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/pages/QuotePage.tsx",
-     "escreve:src/pages/QuotePage.tsx"
+     "compara:src/pages/CommemorativeDatesPage.tsx"
     ]
    },
    {
@@ -38027,7 +38182,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 170,
+   "lines": 173,
    "exports": [
     "function handler",
     "default async"
@@ -39583,7 +39738,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 319,
+   "lines": 329,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -44114,7 +44269,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 161,
+   "lines": 167,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -44159,6 +44314,12 @@
     {
      "path": "/orcamento",
      "component": "QuotePage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/orcamento/enviado/:protocol",
+     "component": "QuoteSentPage",
      "guard": "",
      "roles": []
     },
@@ -44852,7 +45013,7 @@
   },
   "src/components/ReturnActions.tsx": {
    "path": "src/components/ReturnActions.tsx",
-   "lines": 42,
+   "lines": 46,
    "exports": [
     "function ReturnActions"
    ]
@@ -44921,7 +45082,7 @@
   },
   "src/components/SavedSelections.tsx": {
    "path": "src/components/SavedSelections.tsx",
-   "lines": 240,
+   "lines": 251,
    "exports": [
     "function SavedSelections"
    ],
@@ -45428,7 +45589,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 256,
+   "lines": 258,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -47377,6 +47538,82 @@
     "* PF-43: ao repetir um orçamento, quantidades abaixo do mínimo atual são"
    ]
   },
+  "src/lib/quoteOrigin.test.ts": {
+   "path": "src/lib/quoteOrigin.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "origem do retorno do briefing (N-007)",
+    "devolve caminho e rótulo para a origem conhecida",
+    "ignora caminho fora da allowlist, inclusive o de outra página do site",
+    "sem estado ou sem objeto de origem não há retorno preferido"
+   ]
+  },
+  "src/lib/quoteOrigin.ts": {
+   "path": "src/lib/quoteOrigin.ts",
+   "lines": 19,
+   "exports": [
+    "function readQuoteOrigin"
+   ],
+   "doc": "N-007: o retorno do briefing volta para a tela de onde o visitante veio, mas só para uma origem da lista conhecida — nunca para um caminho arbitrário injetado no histórico do navegador."
+  },
+  "src/lib/quoteReceipt.test.ts": {
+   "path": "src/lib/quoteReceipt.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "rule_comments": [
+    "validado, ter prazo e nunca quebrar a tela quando estiver corrompido."
+   ],
+   "tests": [
+    "recibo do envio do briefing (N-014)",
+    "grava e lê o recibo da sessão",
+    "recusa recibo sem protocolo, com campo inválido ou que já venceu",
+    "corta o nome para exibição e normaliza os números",
+    "ignora estado de anexo e feedback desconhecidos em vez de propagá-los",
+    "JSON corrompido no armazenamento vira ausência de recibo",
+    "limpá-lo apaga a confirmação da sessão",
+    "a URL de confirmação carrega o protocolo escapado"
+   ]
+  },
+  "src/lib/quoteReceipt.ts": {
+   "path": "src/lib/quoteReceipt.ts",
+   "lines": 110,
+   "exports": [
+    "interface QuoteReceipt",
+    "function receiptPath",
+    "function parseQuoteReceipt",
+    "function loadQuoteReceipt",
+    "function saveQuoteReceipt",
+    "function updateQuoteReceipt",
+    "function clearQuoteReceipt"
+   ],
+   "params": [
+    {
+     "name": "MAX_AGE_MS",
+     "value": "7 * 24 * 60 * 60 * 1000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "attached",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "attached",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
+   ],
+   "temporal": [
+    "const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;"
+   ]
+  },
   "src/lib/quoteRepeat.test.ts": {
    "path": "src/lib/quoteRepeat.test.ts",
    "lines": 48,
@@ -47521,22 +47758,28 @@
   },
   "src/lib/scrollRestoration.test.ts": {
    "path": "src/lib/scrollRestoration.test.ts",
-   "lines": 67,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "restauração de rolagem",
     "aguarda uma rota assíncrona crescer antes de concluir a posição salva",
     "para no limite de tempo quando a página não alcança a altura anterior",
-    "cancela frames pendentes quando a rota muda ou a pessoa interage"
+    "cancela frames pendentes quando a rota muda ou a pessoa interage",
+    "memória de rolagem da sessão (N-019)",
+    "guarda e devolve as posições conhecidas",
+    "descarta entradas inválidas sem perder as válidas",
+    "conteúdo corrompido ou ausente começa vazio"
    ]
   },
   "src/lib/scrollRestoration.ts": {
    "path": "src/lib/scrollRestoration.ts",
-   "lines": 56,
+   "lines": 102,
    "exports": [
     "interface ScrollRestorationAdapter",
     "function restoreScrollPosition",
-    "function browserScrollRestorationAdapter"
+    "function browserScrollRestorationAdapter",
+    "function loadScrollPositions",
+    "function saveScrollPositions"
    ],
    "params": [
     {
@@ -47546,6 +47789,10 @@
     {
      "name": "POSITION_TOLERANCE_PX",
      "value": "2"
+    },
+    {
+     "name": "SESSION_LIMIT",
+     "value": "40"
     }
    ],
    "rule_comments": [
@@ -47817,7 +48064,7 @@
   },
   "src/lib/useCatalogPageState.test.tsx": {
    "path": "src/lib/useCatalogPageState.test.tsx",
-   "lines": 165,
+   "lines": 184,
    "is_test": true,
    "rule_comments": [
     "`has_query` da busca nova não pode ser combinado com o total da busca antiga."
@@ -47833,14 +48080,25 @@
     "marca a busca por SKU exato como busca, e não como navegação",
     "nao registra visualizacao enquanto a consulta ainda descreve a busca anterior",
     "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão",
-    "explica o limite da comparação ao acionar o quarto produto (E-099)"
+    "explica o limite da comparação ao acionar o quarto produto (E-099)",
+    "histórico do radar (N-016)",
+    "busca aprovada e SKU exato empilham",
+    "refinamento do que está na tela substitui a entrada"
    ]
   },
   "src/lib/useCatalogPageState.ts": {
    "path": "src/lib/useCatalogPageState.ts",
-   "lines": 346,
+   "lines": 358,
    "exports": [
+    "type CatalogHistoryPolicy",
+    "function catalogHistoryPolicy",
     "function useCatalogPageState"
+   ],
+   "enums": [
+    {
+     "name": "CatalogHistoryPolicy",
+     "values": "push | replace"
+    }
    ],
    "rule_comments": [
     "`exactSku` assume — um código de produto não deve ser reinterpretado como",
@@ -48351,16 +48609,19 @@
   },
   "src/pages/CustomerLoginPage.test.tsx": {
    "path": "src/pages/CustomerLoginPage.test.tsx",
-   "lines": 9,
+   "lines": 46,
    "is_test": true,
    "tests": [
+    "login com motivo (N-012)",
+    "link vencido abre a recuperação de senha com a explicação do vencimento",
+    "sem motivo a tela abre no acesso por e-mail",
     "redirects da Área do Cliente",
     "mantém links de autenticação na origem pública canônica"
    ]
   },
   "src/pages/CustomerLoginPage.tsx": {
    "path": "src/pages/CustomerLoginPage.tsx",
-   "lines": 194,
+   "lines": 199,
    "exports": [
     "const RESEND_COOLDOWN_SECONDS",
     "function CustomerLoginPage"
@@ -48413,9 +48674,28 @@
     "E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe"
    ]
   },
+  "src/pages/CustomerQuotePage.return.test.tsx": {
+   "path": "src/pages/CustomerQuotePage.return.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/minha-conta/orcamentos/:id",
+     "component": "CustomerQuotePage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "retorno à lista de orçamentos (N-008)",
+    "volta para a lista com o termo, o filtro e a página de origem",
+    "descarta parâmetro desconhecido em vez de repassá-lo",
+    "sem busca válida o retorno cai no destino fixo da conta"
+   ]
+  },
   "src/pages/CustomerQuotePage.tsx": {
    "path": "src/pages/CustomerQuotePage.tsx",
-   "lines": 279,
+   "lines": 290,
    "exports": [
     "function CustomerQuotePage"
    ],
@@ -48512,7 +48792,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 262,
+   "lines": 264,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -48533,9 +48813,15 @@
   },
   "src/pages/NotFoundPage.test.tsx": {
    "path": "src/pages/NotFoundPage.test.tsx",
-   "lines": 46,
+   "lines": 58,
    "is_test": true,
    "routes": [
+    {
+     "path": "*",
+     "component": "NotFoundPage",
+     "guard": "",
+     "roles": []
+    },
     {
      "path": "*",
      "component": "NotFoundPage",
@@ -48568,13 +48854,15 @@
     }
    ],
    "rule_comments": [
-    "Quem chega por link externo (primeira entrada) não pode ser mandado para fora."
+    "Quem chega por link externo (primeira entrada) não pode ser mandado para fora.",
+    "fica reservado ao caso em que a origem nao pode ser nomeada."
    ],
    "tests": [
     "página 404 (E-160)",
     "oferece busca e três saídas: catálogo, início e contato",
     "não oferece voltar quando a entrada é a primeira do site",
     "oferece voltar quando houve uma tela anterior no site",
+    "nomeia o destino do retorno em vez de so ",
     "leva a busca para o catálogo com o termo digitado"
    ]
   },
@@ -48640,8 +48928,16 @@
   },
   "src/pages/QuotePage.context.test.tsx": {
    "path": "src/pages/QuotePage.context.test.tsx",
-   "lines": 601,
+   "lines": 626,
    "is_test": true,
+   "routes": [
+    {
+     "path": "/orcamento/enviado/:protocol",
+     "component": "QuoteSentPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
    "rule_comments": [
     "E-184: o nome técnico do campo (`items[0].quantity`) não pode aparecer na"
    ],
@@ -48715,7 +49011,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 834,
+   "lines": 739,
    "exports": [
     "function QuotePage"
    ],
@@ -48766,11 +49062,6 @@
    "status_values": [
     {
      "field": "status",
-     "value": "attached",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "pending",
      "kind": "escreve"
     },
@@ -48783,17 +49074,42 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Uma âncora só desloca a mesma página; ela não pode invalidar uma",
+    "A navegação não pode deixar uma solicitação antiga concluir em segundo",
+    "deve invalidar os dados pessoais ativos deste formulário. Sem isto, o",
+    "efeitos deste projeto); só a troca de titular deve disparar este reset.",
+    "Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.",
+    "O atraso acima não pode perder a última edição: sair da página, recarregar ou",
+    "\"150\" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo.",
+    "E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.",
+    "CA 040: descartar o contexto nao pode depender de abrir o editor. */}"
+   ],
+   "calc_fns": [
+    {
+     "name": "validate",
+     "params": "contact: QuoteContact",
+     "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefon …"
     },
     {
-     "field": "status",
-     "value": "attached",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
+     "name": "operationIsStale",
+     "params": "",
+     "body": "controller.signal.aborted"
+    }
+   ]
+  },
+  "src/pages/QuoteSentPage.tsx": {
+   "path": "src/pages/QuoteSentPage.tsx",
+   "lines": 116,
+   "exports": [
+    "function QuoteSentPage"
+   ],
+   "navigates": [
+    "/orcamento"
+   ],
+   "status_values": [
     {
      "field": "status",
      "value": "sent",
@@ -48823,58 +49139,42 @@
      "field": "status",
      "value": "attached",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
     }
    ],
    "rule_comments": [
-    "Uma âncora só desloca a mesma página; ela não pode invalidar uma",
-    "A navegação não pode deixar uma solicitação antiga concluir em segundo",
-    "deve invalidar os dados pessoais ativos deste formulário. Sem isto, o",
-    "efeitos deste projeto); só a troca de titular deve disparar este reset.",
-    "Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.",
-    "O atraso acima não pode perder a última edição: sair da página, recarregar ou",
-    "\"150\" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo.",
-    "E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.",
-    "Estas linhas espelham apenas o estado devolvido pela API; não",
-    "CA 040: descartar o contexto nao pode depender de abrir o editor. */}"
+    "Estas linhas espelham apenas o estado devolvido pela API; não"
    ],
    "calc_fns": [
     {
-     "name": "validate",
-     "params": "contact: QuoteContact",
-     "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.'; if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.'; if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefon …"
-    },
-    {
-     "name": "operationIsStale",
-     "params": "",
-     "body": "controller.signal.aborted"
-    },
-    {
-     "name": "focusFeedbackReply",
-     "params": "",
-     "body": "// O parágrafo entra no mesmo commit que remove os botões; o foco é movido // depois para que o destino já exista no DOM. requestAnimationFrame(() => feedbackReplyRef.current?.focus());"
-    },
-    {
      "name": "answerFeedback",
-     "params": "answer: 'sim' | 'parcial' | 'nao'",
-     "body": "setFeedback(answer); focusFeedbackReply(); trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: submittedHasCampaign });"
-    },
-    {
-     "name": "declineFeedback",
-     "params": "",
-     "body": "setFeedback('recusado'); focusFeedbackReply(); trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: submittedHasCampaign });"
+     "params": "answer: 'sim' | 'parcial' | 'nao' | 'recusado'",
+     "body": "if (!confirmed) return; saveQuoteReceipt({ ...confirmed, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.requestAnimationFrame(() => feedbackReplyRef.current?.focus());"
     }
    ]
   },
   "src/pages/SetPasswordPage.test.tsx": {
    "path": "src/pages/SetPasswordPage.test.tsx",
-   "lines": 101,
+   "lines": 109,
    "is_test": true,
+   "routes": [
+    {
+     "path": "/definir-senha",
+     "component": "SetPasswordPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/entrar",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "N-012: link de definição de senha sem sessão válida não pode virar tela morta;"
+   ],
    "tests": [
+    "link vencido devolve a pessoa ao acesso com o motivo (N-012)",
     "nova senha com erro por campo (N-148)",
     "mostra a regra de tamanho só depois que a pessoa sai do campo",
     "separa senhas diferentes da regra de tamanho",
@@ -48887,7 +49187,7 @@
   },
   "src/pages/SetPasswordPage.tsx": {
    "path": "src/pages/SetPasswordPage.tsx",
-   "lines": 146,
+   "lines": 147,
    "exports": [
     "function SetPasswordPage"
    ],
@@ -51113,7 +51413,7 @@
   },
   "tests/ui/glossario-jornada.test.ts": {
    "path": "tests/ui/glossario-jornada.test.ts",
-   "lines": 46,
+   "lines": 47,
    "is_test": true,
    "tests": [
     "E-151 · glossario da jornada",
@@ -51323,10 +51623,54 @@
   }
  },
  "git": {
-  "sha": "ea7a42a9970f1589832a78aef5de8a5d0a4b63b2",
+  "sha": "b2209b1842103de3b8fc53065287195bb18489c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b2209b1",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: retorno unico, confirmacao em rota propria e memoria de rolagem (N-007..N-024, N-044) (#495)",
+    "files": [
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "scripts/check-performance-budget.mjs",
+     "src/App.tsx",
+     "src/components/ReturnActions.tsx",
+     "src/components/SavedSelections.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/quoteOrigin.test.ts",
+     "src/lib/quoteOrigin.ts",
+     "src/lib/quoteReceipt.test.ts",
+     "src/lib/quoteReceipt.ts",
+     "src/lib/scrollRestoration.test.ts",
+     "src/lib/scrollRestoration.ts",
+     "src/lib/useCatalogPageState.test.tsx",
+     "src/lib/useCatalogPageState.ts",
+     "src/pages/CustomerAccountPage.tsx",
+     "src/pages/CustomerLoginPage.test.tsx",
+     "src/pages/CustomerLoginPage.tsx",
+     "src/pages/CustomerQuotePage.return.test.tsx",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/IdeaLandingPage.tsx",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/NotFoundPage.test.tsx",
+     "src/pages/NotFoundPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/QuotePage.context.test.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/QuoteSentPage.tsx",
+     "src/pages/SetPasswordPage.test.tsx",
+     "src/pages/SetPasswordPage.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "tests/check-performance-budget.node.mjs",
+     "tests/ui/glossario-jornada.test.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "ea7a42a",
     "date": "2026-12-05",
@@ -51779,22 +52123,6 @@
      "tests/api/notification-events-resend.test.ts",
      "tests/api/notification-events-whatsapp.test.ts"
     ]
-   },
-   {
-    "sha": "0212abe",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(api): separar 400 de forma de 422 de campo nas duas versões (E-004) (#462)",
-    "files": [
-     "api/_lib/apiError.ts",
-     "api/_lib/leadHandler.ts",
-     "docs/CONTRATOS_API.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "tests/api/contracts/backward-compatibility.contract.test.ts",
-     "tests/api/contracts/response-shapes.contract.test.ts",
-     "tests/api/lead-requests.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -51804,15 +52132,35 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    21
+    20
    ],
    [
     "src/pages/QuotePage.tsx",
-    5
+    6
    ],
    [
     "src/styles.css",
     5
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    4
+   ],
+   [
+    "src/pages/IdeaLandingPage.tsx",
+    4
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    4
+   ],
+   [
+    "src/pages/SharedSelectionPage.tsx",
+    4
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    4
    ],
    [
     "src/components/Layout.tsx",
@@ -51823,27 +52171,15 @@
     4
    ],
    [
+    "src/pages/CustomerQuotePage.tsx",
+    3
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    3
+   ],
+   [
     "src/pages/CatalogsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/IdeaLandingPage.tsx",
-    3
-   ],
-   [
-    "src/pages/ProductPage.tsx",
-    3
-   ],
-   [
-    "src/pages/SharedSelectionPage.tsx",
-    3
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    3
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
     3
    ],
    [
@@ -51863,19 +52199,11 @@
     3
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "api/site-page.ts",
     2
    ],
    [
-    "src/lib/useOverlayHistory.ts",
-    2
-   ],
-   [
-    "src/pages/AboutPage.tsx",
-    2
-   ],
-   [
-    "src/pages/CatalogPage.tsx",
+    "docs/inventario-afirmacoes/INVENTARIO.md",
     2
    ]
   ]
