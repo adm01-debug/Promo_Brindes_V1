@@ -704,7 +704,7 @@ test('seletor de ordem anuncia a dica apenas como descrição', async ({ page })
   await page.goto('/catalogo');
   const sort = page.locator('#catalog-sort');
   await expect(sort).toHaveAccessibleName('Ordenar por');
-  await expect(sort).toHaveAccessibleDescription(/Curadoria equilibra relevância e variedade na página carregada/);
+  await expect(sort).toHaveAccessibleDescription(/Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque/);
   const a11y = await new AxeBuilder({ page }).include('.catalog-toolbar').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(a11y.violations, 'Violações no seletor de ordem').toEqual([]);
 });

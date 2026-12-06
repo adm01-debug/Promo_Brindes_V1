@@ -165,7 +165,9 @@ export function useCatalogPageState() {
   const selectedCategoryName = selectedCategoryIds.length === 1 && selectedCategoryId ? categoryNameById.get(selectedCategoryId) || categoryNameParam : '';
   const totalPages = Math.max(1, Math.ceil(catalog.data.total / catalog.data.pageSize));
   const activeFilterCount = Number(Boolean(query)) + selectedCategoryIds.length + selectedColors.length + selectedMaterials.length
-    + Number(profileWasExplicitlySet && profile !== 'todos') + Number(effectivePersonalizable) + Number(giftPackaging) + campaignCount;
+    + Number(profileWasExplicitlySet && profile !== 'todos') + Number(effectivePersonalizable) + Number(giftPackaging) + campaignCount
+    // N-057: a data comemorativa filtra a lista e precisa contar como filtro ativo.
+    + Number(Boolean(occasionCampaign?.occasion?.name));
   const selectedCampaignLabels = campaignLabels(campaignSelection);
   const paramsKey = params.toString();
   const searchCorrection = useMemo(() => suggestSearchCorrection(query), [query]);
@@ -346,11 +348,12 @@ export function useCatalogPageState() {
   };
 
   return {
-    activeFilterCount, campaignCount, campaignSignals, catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
+    activeFilterCount, campaignCount, campaignSignals, occasionLabel: occasionCampaign?.occasion?.name || '', catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
     giftPackaging, isSkuQueryActive: Boolean(query) && isSkuQuery(query) && catalog.data.products.length === 0, mobileCloseRef, mobileDialogRef, mobileFiltersOpen,
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,
-    selectedCampaignLabels, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
+    // N-057: mostra de qual data o visitante veio e devolve o catálogo completo.
+    occasionClear: () => setParams((current) => { const next = new URLSearchParams(current); ['ocasiao', 'ocasiao_nome', 'ocasiao_data'].forEach((key) => next.delete(key)); return next; }), selectedCampaignLabels, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
     exactSku,
   };
