@@ -230,7 +230,7 @@ try {
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
-  // Recalibrado em 06/12/2026 de 303 para 305 KiB (N-014/N-007/N-016): o
+  // Recalibrado em 06/12/2026 de 303 para 305 KiB (etapas de navegação da #495): o
   // retorno unico e o historico de filtros acrescentam ~0,9 KiB real, medidos
   // aqui; o CI (perfil worst-case) mediu 303,4 KiB na mesma arvore. Mesmo
   // criterio: ~2 KiB sobre a medicao observada do runner.
