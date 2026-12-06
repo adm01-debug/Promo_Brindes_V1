@@ -14,24 +14,24 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| site_private.admin_ddl_log | ~620 | 176.0 KB | 64.0 KB | 72.0 KB | ~40 | ~10 | ~300 | 2026-09-27 |
+| site_private.admin_ddl_log | ~620 | 176.0 KB | 64.0 KB | 72.0 KB | ~40 | ~10 | ~310 | 2026-09-27 |
 | site_private.quote_requests | 4 | 168.0 KB | 8.0 KB | 152.0 KB | ~20 | ~210 | ~210 |  |
-| site_private.notification_deliveries | 8 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~27.6k | ~58.7k | 2026-11-11 |
+| site_private.notification_deliveries | 8 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~27.9k | ~59.7k | 2026-11-11 |
 | site_private.contact_requests | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 1 | ~30 | ~90 |  |
 | site_private.customer_briefing_assets | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 1 | ~20 | ~100 |  |
 | site_private.consent_receipts | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 5 | ~20 | 4 |  |
 | site_private.quote_items | 0 | 72.0 KB | 8.0 KB | 56.0 KB | ~10 | ~20 | ~60 |  |
 | site_private.rate_limit_buckets | 2 | 72.0 KB | 8.0 KB | 48.0 KB | ~20 | ~100 | ~30 |  |
-| site_private.cron_heartbeats | 3 | 64.0 KB | 8.0 KB | 16.0 KB | ~10 | ~5.8k | ~5.2k | 2026-12-05 |
+| site_private.cron_heartbeats | 3 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~5.9k | ~5.3k | 2026-12-06 |
 | site_private.quote_request_events | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~20 | 7 |  |
 | site_private.customer_selections | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 1 | ~90 | ~20 |  |
-| site_private.admin_audit_log | 2 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~90 | 0 |  |
+| site_private.admin_audit_log | 2 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~100 | 0 |  |
 | site_private.customer_profiles | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~20 | ~30 |  |
 | site_private.shared_selection_rate_limits | 1 | 48.0 KB | 8.0 KB | 24.0 KB | ~20 | ~100 | ~20 |  |
 | site_private.shared_selections | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~100 | ~20 |  |
 | site_private.subject_right_requests | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 8 | 9 | 3 |  |
 | site_private.commercial_audit_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | 0 |  |
-| site_private.notification_provider_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~30 |  |
+| site_private.notification_provider_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | site_private.proposal_documents | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 7 |  |
 | site_private.quote_adjustment_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~10 |  |
 | site_private.erased_customer_identities | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~10 | 2 |  |
@@ -68,20 +68,20 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~230 | ~47.7k | 210.14 | `SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations` |
+| postgres | ~230 | ~48.6k | 210.55 | `SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations` |
 | authenticator | ~150 | ~46.8k | 320.59 | `SELECT name FROM pg_timezone_names` |
-| service_role | ~4.7k | ~25.4k | 5.39 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_b` |
-| service_role | ~2.3k | ~14.9k | 6.47 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_channels", "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_channels" text[], "p_bat` |
+| service_role | ~4.8k | ~25.8k | 5.39 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_b` |
+| service_role | ~2.3k | ~15k | 6.47 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_channels", "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_channels" text[], "p_bat` |
 | postgres | ~90 | ~13.3k | 142.74 | `select m->>$1 as version, m->>$2 as name, case when pg_catalog.jsonb_typeof(m->$3) = $4 then array(select pg_catalog.jsonb_array_elements_text(m->$5)) else $6 end as statements from pg_catalog.jsonb_array_elements( coale` |
 | postgres | ~50 | ~12.1k | 242.95 | `SELECT e.name, n.nspname AS schema, e.default_version, x.extversion AS installed_version, e.comment, ev.schema AS default_version_schema FROM pg_available_extensions e LEFT JOIN pg_extension x ON e.name = x.extname LEFT ` |
 | postgres | ~30 | ~10.8k | 373.07 | `with f as ( -- CTE with sane arg_modes, arg_names, and arg_types. -- All three are always of the same length. -- All three include all args, including OUT and TABLE args. with functions as ( select *, -- proargmodes is n` |
-| postgres | ~580 | ~7.6k | 13.13 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~580 | ~7.7k | 13.33 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | pgbouncer | ~1k | ~7.2k | 7.03 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
-| postgres | ~580 | ~6.8k | 11.88 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~580 | ~6.9k | 11.89 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
 | postgres | ~580 | ~5.9k | 10.24 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
-| service_role | ~5.1k | ~5.4k | 1.05 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_name", "p_ok", "p_detail" FROM json_to_record(pgrst_payload.json_data) AS _("p_name" text, "p_ok" boole` |
+| service_role | ~5.2k | ~5.5k | 1.05 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_name", "p_ok", "p_detail" FROM json_to_record(pgrst_payload.json_data) AS _("p_name" text, "p_ok" boole` |
 | authenticator | ~140 | ~4.9k | 34.23 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
-| postgres | ~580 | ~4.6k | 8.06 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| postgres | ~580 | ~4.7k | 8.08 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
 | postgres | ~580 | ~4.4k | 7.66 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
 
 
