@@ -1369,6 +1369,18 @@ test('painel de seleção só fecha com clique completo no fundo e o botão anun
 // N-050: o comportamento prometido pelas sobreposições — foco de volta ao
 // gatilho, uma camada por vez e o valor digitado sobrevivendo ao fechar — não
 // pode se perder na próxima alteração.
+test('a seleção vive na URL: abre por link, sobrevive ao recarregamento e fecha tirando o parâmetro (N-046)', async ({ page }) => {
+  await page.goto('/catalogo?selecao=1');
+  const dialog = page.getByRole('dialog', { name: 'Minha seleção' });
+  await expect(dialog).toBeVisible();
+  await page.reload();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/selecao=1/);
+  await page.getByRole('button', { name: 'Fechar seleção' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).not.toHaveURL(/selecao=1/);
+});
+
 test('sobreposições: foco volta ao gatilho e o fundo fica inerte (N-050/N-043)', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'O filtro vira diálogo só no viewport móvel.');
   await page.goto('/catalogo');

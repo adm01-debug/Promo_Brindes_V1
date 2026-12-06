@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 316,
+          "line": 341,
           "snippet": "transforma tudo em um orçamento real"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 315,
+          "line": 340,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {

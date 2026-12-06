@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 
 const trackMock = vi.hoisted(() => vi.fn());
@@ -6,7 +6,7 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
   trackFunnelEvent: trackMock,
 }));
-import { MemoryRouter } from 'react-router-dom';
+import { Link, MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { QuoteDrawer } from './QuoteDrawer';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
@@ -26,6 +26,30 @@ function DrawerWithOutsideField() {
     <>
       <button type="button" onClick={() => cart.setDrawerOpen(true)}>Abrir seleção</button>
       <input aria-label="Campo fora do painel" />
+      <QuoteDrawer />
+    </>
+  );
+}
+
+function UrlProbe() {
+  const location = useLocation();
+  return <output data-testid="url">{`${location.pathname}${location.search}`}</output>;
+}
+
+function DrawerWithUrl() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Mesmo contrato de quem abre o painel hoje: navega com o parâmetro (N-046).
+  function openFromUrl() {
+    const next = new URLSearchParams(location.search);
+    next.set('selecao', '1');
+    void navigate({ pathname: location.pathname, search: next.toString() }, { replace: true });
+  }
+  return (
+    <>
+      <button type="button" onClick={openFromUrl}>Abrir seleção</button>
+      <Link to="/produto/mochila">Ir para o produto</Link>
+      <UrlProbe />
       <QuoteDrawer />
     </>
   );
@@ -150,5 +174,29 @@ describe('QuoteDrawer', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(field).toHaveFocus();
+  });
+
+  // N-046: o painel vive na URL, como o detalhe de datas.
+  it('abrir pela URL mostra a seleção sem depender do estado do carrinho', () => {
+    render(<MemoryRouter initialEntries={['/catalogo?selecao=1']}><QuoteCartProvider><DrawerWithUrl /></QuoteCartProvider></MemoryRouter>);
+    expect(screen.getByRole('dialog', { name: 'Minha seleção' })).toBeInTheDocument();
+  });
+
+  it('abrir e fechar o painel mantém a URL em sincronia', async () => {
+    render(<MemoryRouter initialEntries={['/catalogo?q=mochila']}><QuoteCartProvider><DrawerWithUrl /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir seleção' }));
+    expect(screen.getByRole('dialog', { name: 'Minha seleção' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('url')).toHaveTextContent('/catalogo?q=mochila&selecao=1'));
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar seleção' }));
+    await waitFor(() => expect(screen.getByTestId('url')).toHaveTextContent('/catalogo?q=mochila'));
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+  });
+
+  it('fechar pelo Esc também tira o parâmetro da URL', async () => {
+    render(<MemoryRouter initialEntries={['/catalogo?selecao=1']}><QuoteCartProvider><DrawerWithUrl /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.getByTestId('url')).toHaveTextContent('/catalogo'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });

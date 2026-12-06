@@ -387,7 +387,7 @@ O site tem nove sobreposições (painel de seleção, menu de celular, painel de
 
 ### N-046 · [médio · M] · Alternativa de histórico via URL para o painel de seleção
 - **O que é:** além da entrada no histórico, o painel pode viver na URL, como já faz o painel de datas.
-- **Como fazer:** em `src/components/QuoteDrawer.tsx`, abrir e fechar por parâmetro de consulta, com empilhamento no histórico, espelhando `src/lib/useCatalogPageState.ts:243`.
+- **Como fazer:** em `src/components/QuoteDrawer.tsx`, abrir e fechar por `?selecao=1` com `history.replaceState` via `navigate(..., { replace: true })`: o parâmetro abre o painel ao entrar na URL e o gesto de voltar desfaz a abertura, sem empilhar uma entrada por clique (a entrada do gesto de voltar continua vindo de `useOverlayHistory`, N-029). Fechar (botão, Esc, clique fora) tira o parâmetro; abrir põe.
 - **Benefício:** o estado do painel sobrevive a recarregamento e pode ser compartilhado em link de suporte.
 - **Referência:** Material Design 3, estado em URL.
 - Depende de: N-029.
