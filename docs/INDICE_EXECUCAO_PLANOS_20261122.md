@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-06 01:40 UTC · HEAD em `25b1ad04` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-06 02:16 UTC · HEAD em `8b9197b7` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 66 | 134 |
-| **Total** | **390** | **251** | **139** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 67 | 133 |
+| **Total** | **390** | **252** | **138** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -43,14 +43,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 
 | Etapa | Assunto | Marcador no código (arquivo:linha) |
 |---|---|---|
-| `E-001` | Adicionar Zod como dependência direta e fixar a política de uso | `api/_lib/schemas/lead.ts:1` |
+| `E-001` | Adicionar Zod como dependência direta e fixar a política de uso | `api/_lib/schemas/lead.ts:1`<br>`scripts/__tmp_rows.mjs:2` |
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:81` |
 | `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:41` |
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:390` |
 | `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:114` |
 | `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:424`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:135` |
-| `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
+| `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:51`<br>`scripts/__tmp_rows.mjs:11`<br>`tests/api/shared-selections.test.ts:78` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:4`<br>`api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40` |
@@ -87,7 +87,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:80`<br>`api/notification-events-resend.ts:105` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/contractVersion.ts:13`<br>`api/_lib/leadHandler.ts:100` |
-| `E-045` | Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]** | `vite.config.ts:62`<br>`vitest.node.config.ts:4` |
+| `E-045` | Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]** | `scripts/__tmp_rows.mjs:29`<br>`vite.config.ts:62`<br>`vitest.node.config.ts:4` |
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:106` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
 | `E-048` | Tipo de evento do Resend não pode vir do prototype | `api/notification-events-resend.ts:84`<br>`tests/api/notification-events-resend.test.ts:220` |
@@ -155,7 +155,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:97`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
-| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:234` |
+| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:238` |
 | `E-114` | Tabela de categorias buscada três vezes na home | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`src/lib/catalog.requests.test.ts:71` |
 | `E-115` | Contagem exata pedida em toda consulta, inclusive nas de um item | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:70`<br>`e2e/performance-network.spec.ts:76` |
 | `E-116` | Ficha de produto não pré-carrega a imagem que o servidor já conhece | `api/_lib/pageShell.ts:14`<br>`api/_lib/pageShell.ts:100`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -227,21 +227,21 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:50` |
 | `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:443`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:184`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
-| `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
-| `N-001` | — | `e2e/smoke.spec.ts:1297`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
+| `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `scripts/__tmp_rows.mjs:2`<br>`src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130` |
+| `N-001` | — | `e2e/smoke.spec.ts:1297`<br>`scripts/__tmp_rows.mjs:2`<br>`src/components/BackLink.tsx:9` |
 | `N-002` | — | `e2e/smoke.spec.ts:1297`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-003` | — | `src/components/BackLink.tsx:15` |
 | `N-004` | — | `e2e/smoke.spec.ts:1335`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:278` |
 | `N-005` | — | `e2e/smoke.spec.ts:1335` |
 | `N-006` | — | `src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3`<br>`src/pages/CatalogPage.tsx:26` |
-| `N-007` | — | `src/lib/quoteOrigin.test.ts:5`<br>`src/lib/quoteOrigin.test.ts:9`<br>`src/lib/quoteOrigin.ts:2` |
+| `N-007` | — | `scripts/check-performance-budget.mjs:233`<br>`src/lib/quoteOrigin.test.ts:5`<br>`src/lib/quoteOrigin.test.ts:9` |
 | `N-008` | — | `src/pages/CustomerAccountPage.tsx:124`<br>`src/pages/CustomerQuotePage.return.test.tsx:28`<br>`src/pages/CustomerQuotePage.return.test.tsx:39` |
 | `N-009` | — | `src/components/ReturnActions.tsx:14`<br>`src/pages/NotFoundPage.test.tsx:18`<br>`src/pages/NotFoundPage.test.tsx:23` |
 | `N-010` | — | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:17` |
 | `N-012` | — | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:38` |
 | `N-013` | — | `src/pages/SharedSelectionPage.tsx:198` |
-| `N-014` | — | `api/site-page.ts:52`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:142` |
-| `N-016` | — | `src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.test.tsx:170`<br>`src/lib/useCatalogPageState.ts:42` |
+| `N-014` | — | `api/site-page.ts:52`<br>`scripts/check-performance-budget.mjs:223`<br>`scripts/check-performance-budget.mjs:233` |
+| `N-016` | — | `scripts/check-performance-budget.mjs:233`<br>`src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.test.tsx:170` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
 | `N-019` | — | `src/App.tsx:43`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | — | `e2e/smoke.spec.ts:1297` |
@@ -294,3 +294,4 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-195` | — | `src/lib/analytics.ts:8` |
 | `N-196` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.test.ts:128` |
 | `N-197` | — | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
+| `N-200` | — | `scripts/__tmp_rows.mjs:2` |
