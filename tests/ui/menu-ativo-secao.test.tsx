@@ -26,6 +26,7 @@ describe('N-052: menu ativo por seção, não por igualdade de rota', () => {
 
   it('a área do cliente marca a rota corrente também nas páginas filhas', () => {
     expect(layout).toMatch(/to="\/minha-conta" aria-current=\{location\.pathname\.startsWith\('\/minha-conta'\)/);
-    expect(layout).toMatch(/to="\/orcamento" aria-current=\{location\.pathname\.startsWith\('\/orcamento'\)/);
+    // N-015: o link do briefing também leva a origem da tela em que ela está.
+    expect(layout).toMatch(/to="\/orcamento"(?: state=\{quoteLinkState\(location\)\})? aria-current=\{location\.pathname\.startsWith\('\/orcamento'\)/);
   });
 });

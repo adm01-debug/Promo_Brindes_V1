@@ -45,4 +45,14 @@ describe('trilha de navegação pública (N-051)', () => {
     expect(screen.getAllByRole('link')[0]?.getAttribute('href')).toBe('/');
     fireEvent.click(screen.getAllByRole('link')[0] as HTMLElement);
   });
+
+  it('ficha de produto termina no nome do produto, sem link para si mesma (N-018)', () => {
+    render(<MemoryRouter><Breadcrumbs items={[{ label: 'Catálogo', to: '/catalogo' }, { label: 'Caneca' }]} /></MemoryRouter>);
+    const nav = screen.getByRole('navigation');
+    const levels = [...nav.querySelectorAll('li')];
+    expect(levels).toHaveLength(3);
+    expect(levels[2]?.textContent).toBe('Caneca');
+    expect(levels[2]?.querySelector('a')).toBeNull();
+    expect(levels[2]?.querySelector('[aria-current="page"]')?.tagName).toBe('SPAN');
+  });
 });

@@ -55,6 +55,8 @@ export default function ProductPage() {
   const productState = useProduct(identifier, retryKey);
   const categories = useCategories();
   const cart = useQuoteCart();
+  // N-015: adicionar de novo um item já escolhido só soma quantidade; a pessoa
+  // voltou à ficha para incluir, então o painel reabre (ver botão abaixo).
   const product = productState.data;
   const [selectedColor, setSelectedColor] = useState<ProductColor | undefined>();
   const [quantity, setQuantity] = useState(100);
@@ -149,7 +151,8 @@ export default function ProductPage() {
     <>
       <Seo title={product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
-        {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente. */}
+        {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente.
+            N-018: o nível atual é o nome do produto, sem link, também quando a ficha não tem categoria. */}
         <Breadcrumbs
           returnLink={listReturn && listReturn !== '/catalogo' ? { to: listReturn, label: listReturnLabel(listReturn) } : undefined}
           items={[
@@ -201,7 +204,7 @@ export default function ProductPage() {
               {quantityAdjustment && <p className="product-quantity__adjustment" id="product-quantity-adjustment" role="status">{quantityAdjustment}</p>}
             </div>
 
-            <button className="button button--green button--wide button--large" type="button" onClick={() => { cart.addProduct(product, commitQuantityDraft(), selectedColor); }}><Plus size={19} /> Adicionar à minha seleção</button>
+            <button className="button button--green button--wide button--large" type="button" onClick={() => { const alreadySelected = cart.items.some((item) => item.productId === product.id); cart.addProduct(product, commitQuantityDraft(), selectedColor); if (alreadySelected) cart.setDrawerOpen(true); }}><Plus size={19} /> Adicionar à minha seleção</button>
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}

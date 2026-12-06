@@ -12,6 +12,7 @@ import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '.
 import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
+import { quoteLinkState } from '../lib/quoteOrigin';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -340,7 +341,9 @@ export function QuoteDrawer() {
                 <strong>Zero checkout. Zero compromisso.</strong>
                 <span>A curadoria analisa sua seleção e transforma tudo em um orçamento real.</span>
               </div>
-              <Link className="button button--green button--wide" to="/orcamento">
+              {/* N-015: a origem viaja no link, para o "Continuar escolhendo" do
+                  briefing devolver o visitante à tela onde ele montou a seleção. */}
+              <Link className="button button--green button--wide" to="/orcamento" state={quoteLinkState(location)}>
                 Transformar em briefing <ArrowRight size={18} />
               </Link>
               <button className="text-button" type="button" onClick={() => setDrawerOpen(false)}>Continuar escolhendo</button>

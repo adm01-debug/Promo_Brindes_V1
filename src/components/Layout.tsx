@@ -15,6 +15,7 @@ import { useOnlineStatus } from '../lib/useOnlineStatus';
 import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
+import { quoteLinkState } from '../lib/quoteOrigin';
 
 const navItems = navSections.filter((section) => section.inMenu);
 
@@ -260,7 +261,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   const active = isSectionActive(item);
                   return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); closeMobileNav(); }}>{item.label}</Link>;
                 })}
-                <Link to="/orcamento" aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
+                <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}
               </nav>
             </div>
@@ -280,7 +281,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <h2>Explore</h2>
             {navSections.map((section) => <Link key={section.to} to={section.to}>{section.label}</Link>)}
-            <Link to="/orcamento">{QUOTE_PAGE_LABEL}</Link>
+            <Link to="/orcamento" state={quoteLinkState(location)}>{QUOTE_PAGE_LABEL}</Link>
             {customerAreaEnabled && <Link to="/minha-conta">{CUSTOMER_AREA_LABEL}</Link>}
           </div>
           <div>
