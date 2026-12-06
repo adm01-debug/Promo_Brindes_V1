@@ -352,7 +352,8 @@ export function useCatalogPageState() {
     comparisonControlRefs, comparisonExpanded, comparisonNotice, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
     giftPackaging, isSkuQueryActive: Boolean(query) && isSkuQuery(query) && catalog.data.products.length === 0, mobileCloseRef, mobileDialogRef, mobileFiltersOpen,
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,
-    occasionClear: () => setParams((current) => new URLSearchParams([...current].filter(([key]) => !key.startsWith('ocasiao')))), selectedCampaignLabels, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
+    // N-057: mostra de qual data o visitante veio e devolve o catálogo completo.
+    occasionClear: () => setParams((current) => { const next = new URLSearchParams(current); ['ocasiao', 'ocasiao_nome', 'ocasiao_data'].forEach((key) => next.delete(key)); return next; }), selectedCampaignLabels, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
     exactSku,
   };

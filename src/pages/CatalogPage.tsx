@@ -67,7 +67,7 @@ export default function CatalogPage() {
           }}
         />
         <div className="catalog-quick-searches" role="group" aria-label="Sugestões rápidas"><span>Sugestões rápidas:</span>{quickSearches.map((term) => <button key={term} type="button" onClick={() => { setSearchInput(term); submitSearch(term); }}>{term}</button>)}</div>
-        {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelas suas escolhas.</strong> O radar usou apenas sinais confiáveis. Remova ou combine qualquer filtro abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
+        {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelas suas escolhas.</strong> Só sinais confiáveis foram aplicados; remova ou combine filtros abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
       </div></div>
 
       <div className="container catalog-layout">

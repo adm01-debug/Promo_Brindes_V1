@@ -1,18 +1,22 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 /** N-047: evita perder o que já foi digitado no recarregamento, no fechamento da aba e na navegação interna. */
 const message = 'Você tem dados não enviados. Quer sair e descartar o que digitou?';
 
 export function useUnsavedExitGuard(dirty: boolean) {
+  // Espelha o estado para os ouvintes não se remontarem a cada mudança.
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
+
   useEffect(() => {
-    if (!dirty) return;
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (!dirtyRef.current) return;
       event.preventDefault();
       event.returnValue = message;
       return message;
     };
     const onDocumentClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!dirtyRef.current || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
       const destination = new URL(anchor.href, window.location.href);
@@ -20,7 +24,7 @@ export function useUnsavedExitGuard(dirty: boolean) {
       if (!window.confirm(message)) event.preventDefault();
     };
     const onPopState = () => {
-      if (window.confirm(message)) return;
+      if (!dirtyRef.current || window.confirm(message)) return;
       // Recusou: refaz o avanço que o histórico acabou de desfazer.
       window.history.go(1);
     };
@@ -32,5 +36,5 @@ export function useUnsavedExitGuard(dirty: boolean) {
       document.removeEventListener('click', onDocumentClick, true);
       window.removeEventListener('popstate', onPopState);
     };
-  }, [dirty]);
+  }, []);
 }

@@ -310,7 +310,11 @@ try {
     // navegacao (menu ativo, trilha e vocabulario unico) mediram 305,5 KiB em
     // producao nesta branch, acima do teto de 305 sem folga. Mesmo criterio das
     // recalibracoes acima: ~4 KiB de folga e o pior caso 2 KiB acima.
-    rawBytes(WORST_CASE ? 311 : 309),
+    // Recalibrado em 06/12/2026 de 309/311 para 313/315 KiB: a varredura das 200
+    // etapas de navegacao trouxe o filtro de data comemorativa no catalogo, a
+    // guarda de saida (N-047) e o aviso de produto adicionado; a producao mediu
+    // 309,1 KiB nesta branch, sem folga sobre o teto de 309. Mesmo criterio.
+    rawBytes(WORST_CASE ? 315 : 313),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));

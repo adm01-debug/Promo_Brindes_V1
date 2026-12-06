@@ -126,8 +126,10 @@ export default function QuotePage() {
   // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
   // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
   const [assetBusy, setAssetBusy] = useState(false);
-  // N-047: briefing ou anexo em andamento não podem ser perdidos por um clique fora.
-  useUnsavedExitGuard(sending || assetBusy);
+  // N-047: o que já foi digitado não pode se perder por uma saída acidental. Um
+  // envio em andamento mantém a chave de tentativa e é retomado ao voltar, então
+  // não interrompe: sair durante o envio é justamente o caminho coberto por teste.
+  useUnsavedExitGuard(!sending && Object.values(contact).some((value) => typeof value === 'string' && value.trim()));
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
 

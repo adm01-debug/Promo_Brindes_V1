@@ -316,7 +316,7 @@ export function Layout({ children }: { children: ReactNode }) {
           Fica na região que já agrupa os avisos de ação; fora dela o leitor de tela acusava conteúdo solto. */}
       {cart.lastAdded && !cart.canUndoClear && !cart.canUndoRemoval && !cart.selectionLimitReached && (
         <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-catalog={location.pathname === '/catalogo' ? 'yes' : undefined} data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
-          <span>Produto na seleção</span>
+          <span>na seleção</span>
           <button type="button" onClick={() => { cart.setDrawerOpen(true); cart.dismissLastAdded(); }}>Ver seleção</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastAdded}><X size={16} /></button>
         </div>
