@@ -584,6 +584,15 @@ test('toda entrada editorial da home aponta para a landing certa', async ({ page
   // O card 03 segue no catálogo filtrado de propósito: não existe landing de
   // reconhecimento em src/lib/ideaLandings.ts.
   await expect(page.getByRole('link', { name: /Reconhecimento com desejo/i })).toHaveAttribute('href', '/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium&origem=colecao');
+  // N-063: datas comemorativas e montador de kits têm item no menu, mas a home
+  // não levava a eles — eram as duas seções sem porta na página inicial.
+  const portasDaHome: Array<[RegExp, string]> = [
+    [/Campanha que começa na data certa/i, '/datas-comemorativas'],
+    [/Kit montado item por item/i, '/montar-kit'],
+  ];
+  for (const [rotulo, destino] of portasDaHome) {
+    await expect(page.getByRole('link', { name: rotulo })).toHaveAttribute('href', destino);
+  }
   // Coluna "Ideias" do rodapé: os quatro tópicos, inclusive o que a home não linka.
   const rodape = page.locator('footer');
   const entradasDoRodape: Array<[string, string]> = [
@@ -2141,12 +2150,12 @@ test('quarto produto na comparação explica o limite em vez de desabilitar o bo
 });
 test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
   await page.goto('/');
-  const ingles = ['01 / PEOPLE', '01 / DISCOVERY'];
+  const ingles = ['01 / PEOPLE', '01 / DISCOVERY', '05 / CALENDAR', '06 / COMBO'];
   for (const rotulo of ingles) {
     await expect(page.getByText(rotulo, { exact: true })).toHaveAttribute('lang', 'en');
   }
-  // Os quatro cartões de ocasião e os três passos do processo.
-  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
+  // Os seis cartões de ocasião e os três passos do processo.
+  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(6);
   await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
 });
 

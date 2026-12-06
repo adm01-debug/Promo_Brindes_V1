@@ -514,6 +514,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** quem entra pela home encontra todas as portas do site.
 - **Referência:** NN/g, arquitetura de informação visível na página inicial.
 - **[mockup]**
+- **Entregue:** cartões `05 / CALENDAR` → `/datas-comemorativas` e `06 / COMBO` → `/montar-kit` no bloco de ocasiões de `src/pages/HomePage.tsx`; a numeração vai de 01 a 06 sem salto. Cobertura E2E em `e2e/smoke.spec.ts` ("toda entrada editorial da home" e "rótulos em inglês").
 
 ### N-064 · [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar
 - **O que é:** listas longas ganham retorno ao topo, e paginar ou filtrar leva o foco ao título dos resultados.
@@ -542,6 +543,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** recupera a visita em vez de encerrá-la.
 - **Referência:** NN/g, "404 error pages: 10 guidelines".
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** busca (`mobile-search`) levando o termo a `/catalogo?q=`, atalhos para home, catálogo, datas, ideias e contato em `src/pages/NotFoundPage.tsx`. Cobertura em `e2e/account-journeys.spec.ts` ("rota inexistente mostra a 404 sem indexação e a busca leva ao catálogo").
 
 ### N-068 · [baixo · M] · Página de mapa do site
 - **O que é:** uma página que lista todas as seções, gerada das mesmas fontes do arquivo de sitemap.

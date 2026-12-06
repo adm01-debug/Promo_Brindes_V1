@@ -27,8 +27,13 @@ export default function NotFoundPage() {
         <button type="submit">Buscar</button>
       </form>
       {/* N-024 */}<ReturnActions fallbackTo="/catalogo" fallbackLabel="Ir para o catálogo" backLabel="Voltar à página anterior" />
+      {/* N-067: a 404 precisa ter para onde ir além do catálogo — as seções
+          que mais recebem links antigos e quem chegou por um endereço colado. */}
       <nav className="not-found__shortcuts" aria-label="Atalhos">
         <Link to="/">Página inicial</Link>
+        <Link to="/datas-comemorativas">Datas comemorativas</Link>
+        <Link to="/ideias">Ideias por contexto</Link>
+        <Link to="/montar-kit">Montar um kit</Link>
         <Link to="/contato">Falar com a Promo</Link>
       </nav>
     </div>
