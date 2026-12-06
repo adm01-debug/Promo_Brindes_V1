@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { useOverlayHistory } from '../lib/useOverlayHistory';
 
 export function ProductGallery({ images, name }: { images: string[]; name: string }) {
   const [activeImage, setActiveImage] = useState(0);
@@ -27,6 +28,9 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
       strip.scrollLeft = thumb.offsetLeft + thumb.offsetWidth - strip.clientWidth;
     }
   }, [index]);
+
+  // N-029: o gesto de voltar fecha a foto ampliada.
+  useOverlayHistory(zoomOpen, () => setZoomOpen(false));
 
   useEffect(() => {
     if (!zoomOpen) return;
