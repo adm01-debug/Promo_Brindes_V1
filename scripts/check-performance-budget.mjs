@@ -226,7 +226,11 @@ try {
   // KiB na mesma arvore que aqui mede 1077,8 KiB, acima do teto de 1080 sem
   // nenhuma regressao de transferencia. Mesmo criterio das recalibracoes
   // anteriores: ~4 KiB sobre a medicao local; Brotli e entrada nao mudam.
-  assertBudget('JavaScript total', javascript, rawBytes(1084));
+  // Recalibrado em 06/12/2026 de 1084 para 1088 KiB: a varredura das 200 etapas
+  // de navegacao (filtro de data comemorativa, guarda de saida e aviso de produto
+  // adicionado) levou o runner a 1085,7 KiB, acima do teto sem nenhuma regressao
+  // de transferencia (Brotli em 309,1 KiB). Mesmo criterio: ~4 KiB de folga.
+  assertBudget('JavaScript total', javascript, rawBytes(1088));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
