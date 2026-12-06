@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-06 23:02 UTC · HEAD em `9d984e4f` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-06 23:32 UTC · HEAD em `90f46e4a` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -139,7 +139,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:179`<br>`e2e/smoke.spec.ts:220`<br>`src/pages/QuotePage.context.test.tsx:460` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1280`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1284` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1584`<br>`src/components/Layout.tsx:330` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1584`<br>`src/components/Layout.tsx:333` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:309` |
 | `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2121`<br>`src/lib/useCatalogPageState.ts:338` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:41` |
@@ -257,12 +257,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-028` | — | `docs/agentes/regras-dominio.md:69` |
 | `N-029` | — | `src/components/Layout.tsx:140`<br>`src/components/ProductGallery.tsx:32`<br>`src/components/QuoteDrawer.tsx:115` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:135`<br>`src/components/QuoteDrawer.tsx:41` |
-| `N-031` | — | `src/components/Layout.tsx:333`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
+| `N-031` | — | `src/components/Layout.tsx:336`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:97` |
-| `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:144`<br>`src/components/Layout.tsx:252` |
+| `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:144`<br>`src/components/Layout.tsx:255` |
 | `N-036` | — | `src/components/Layout.tsx:41`<br>`tests/ui/menu-movel-rolagem.test.tsx:21` |
-| `N-037` | — | `src/components/Layout.tsx:335` |
+| `N-037` | — | `src/components/Layout.tsx:338` |
 | `N-038` | — | `src/styles/README.md:6` |
 | `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:34`<br>`src/context/QuoteCartContext.tsx:36` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
@@ -284,7 +284,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-056` | — | `e2e/smoke.spec.ts:573`<br>`e2e/smoke.spec.ts:613`<br>`src/lib/ideaLandings.test.ts:28` |
 | `N-057` | — | `src/lib/useCatalogPageState.test.tsx:1`<br>`src/lib/useCatalogPageState.test.tsx:20`<br>`src/lib/useCatalogPageState.ts:188` |
 | `N-058` | — | `e2e/journey.spec.ts:86`<br>`src/lib/navigation.ts:2`<br>`tests/ui/vocabulario-navegacao.test.ts:9` |
-| `N-059` | — | `src/lib/navigation.ts:45`<br>`tests/ui/vocabulario-navegacao.test.ts:9`<br>`tests/ui/vocabulario-navegacao.test.ts:13` |
+| `N-059` | — | `src/lib/navigation.ts:50`<br>`tests/ui/vocabulario-navegacao.test.ts:9`<br>`tests/ui/vocabulario-navegacao.test.ts:13` |
 | `N-061` | — | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | — | `tests/ui/vocabulario-navegacao.test.ts:42` |
 | `N-065` | — | `api/site-page.ts:79`<br>`api/sitemap.ts:52`<br>`e2e/smoke.spec.ts:622` |

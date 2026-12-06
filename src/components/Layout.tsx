@@ -220,7 +220,10 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav className="desktop-nav" aria-label="Navegação principal">
             {navItems.map((item) => {
               const active = isSectionActive(item);
-              return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}>{item.label}</Link>;
+              // N-065: `data-short-label` é o rótulo usado abaixo de 1360px, onde o
+              // cabeçalho não caberia com o nome completo. O nome acessível não
+              // muda: o texto completo continua no DOM, acessível a leitor de tela.
+              return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} data-short-label={item.shortLabel} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}><span>{item.label}</span></Link>;
             })}
           </nav>
           <SearchAutocomplete
