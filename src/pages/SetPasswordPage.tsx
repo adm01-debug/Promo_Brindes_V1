@@ -79,7 +79,8 @@ export default function SetPasswordPage() {
       setPending(false);
     }
   }
-  if (!auth.loading && !auth.user) return <Navigate to="/entrar" replace />;
+  // N-012: o link vencido chega ao acesso com o motivo, que abre o reenvio.
+  if (!auth.loading && !auth.user) return <Navigate to="/entrar?motivo=link-expirado" replace />;
   // N-149: a Área do Cliente exibe o recibo da troca de senha.
   if (done) return <Navigate to="/minha-conta?senha=alterada" replace />;
   return (

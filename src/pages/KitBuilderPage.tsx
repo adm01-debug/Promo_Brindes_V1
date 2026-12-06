@@ -167,7 +167,9 @@ export default function KitBuilderPage() {
     cart.replaceItems(merged);
     cart.setSelectionTitle(kitName);
     trackFunnelEvent('kit_composition_added', { component_count: items.length, kit_quantity: kitQuantity });
-    void navigate('/orcamento');
+    // N-007: a seleção informa que nasceu no montar kit, para o orçamento
+    // oferecer o retorno à composição em vez do catálogo.
+    void navigate('/orcamento', { state: { quoteOrigin: { path: '/montar-kit', label: 'Voltar ao kit' } } });
   }
 
 

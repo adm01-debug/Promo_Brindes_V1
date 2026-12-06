@@ -35,7 +35,10 @@ export default function CustomerLoginPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = sanitizeCustomerNextPath(params.get('next'));
-  const [mode, setMode] = useState<AccessMode>('email');
+  // N-012: motivo nomeado na URL (ex.: link de acesso vencido) abre o modo certo já
+  // com a explicação, em vez de deixar o visitante no beco sem saída.
+  const reason = params.get('motivo');
+  const [mode, setMode] = useState<AccessMode>(reason === 'link-expirado' ? 'recover' : 'email');
   const [email, setEmail] = useState('');
   const [emailInvalid, setEmailInvalid] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -43,7 +46,9 @@ export default function CustomerLoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(() => reason === 'link-expirado'
+    ? 'Seu link de acesso venceu ou já foi usado. Informe seu e-mail acima e enviaremos um novo.'
+    : '');
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   // E-156: contagem entre reenvios, o destino mostrado e o foco no código.

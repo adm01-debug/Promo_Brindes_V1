@@ -53,3 +53,49 @@ export function browserScrollRestorationAdapter(): ScrollRestorationAdapter {
     now: () => performance.now(),
   };
 }
+
+const SESSION_KEY = 'promo:scroll-positions';
+const SESSION_LIMIT = 40;
+
+function sessionStorageOrNull(): Storage | null {
+  try {
+    return typeof window === 'undefined' ? null : window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * N-019 — memória de rolagem que sobrevive a recarregar a página e a uma volta
+ * de fora do site. O mapa em memória de `ScrollManager` some no recarregamento;
+ * esta cópia por chave de localização mora no armazenamento da sessão e é
+ * apagada quando a aba é fechada.
+ */
+export function loadScrollPositions(): Map<string, number> {
+  const positions = new Map<string, number>();
+  const storage = sessionStorageOrNull();
+  if (!storage) return positions;
+  try {
+    const raw = storage.getItem(SESSION_KEY);
+    if (!raw) return positions;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return positions;
+    Object.entries(parsed as Record<string, unknown>).forEach(([key, value]) => {
+      if (typeof value === 'number' && Number.isFinite(value) && value >= 0) positions.set(key, value);
+    });
+  } catch {
+    // Conteúdo corrompido ou armazenamento bloqueado: começa vazio.
+  }
+  return positions;
+}
+
+export function saveScrollPositions(positions: Map<string, number>): void {
+  const storage = sessionStorageOrNull();
+  if (!storage) return;
+  try {
+    const trimmed = [...positions.entries()].slice(-SESSION_LIMIT);
+    storage.setItem(SESSION_KEY, JSON.stringify(Object.fromEntries(trimmed)));
+  } catch {
+    // Modo privado com cota cheia: perder a memória é aceitável.
+  }
+}

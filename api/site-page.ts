@@ -49,6 +49,9 @@ const pages: Record<string, StaticPage> = {
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
   orcamento: { path: '/orcamento', title: 'Solicitar orçamento | Promo Brindes', description: 'Revise sua seleção e envie seu briefing para receber uma proposta personalizada.', noIndex: true },
+  // N-014: confirmação do briefing. O recibo vive no armazenamento da sessão do
+  // visitante, então o shell só entrega o documento e os metadados da rota.
+  orcamentoEnviado: { path: '/orcamento/enviado', title: 'Briefing enviado | Promo Brindes', description: 'Confirmação do envio do seu briefing para a Promo Brindes.', noIndex: true },
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
   entrar: { path: '/entrar', title: 'Acessar meus orçamentos | Promo Brindes', description: 'Acesse sua Área do Cliente para acompanhar seus briefings.', noIndex: true },
   confirmar: { path: '/auth/confirm', title: 'Confirmar acesso | Promo Brindes', description: 'Conclua seu acesso à Área do Cliente.', noIndex: true },

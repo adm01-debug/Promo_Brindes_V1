@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -16,6 +16,14 @@ vi.mock('../lib/siteSupabase', () => ({ siteSupabase: { auth: { updateUser: mock
 import SetPasswordPage from './SetPasswordPage';
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/definir-senha']}><SetPasswordPage /></MemoryRouter>);
+
+// N-012: link de definição de senha sem sessão válida não pode virar tela morta;
+// volta ao acesso com o motivo, que abre a recuperação com a explicação.
+it('link vencido devolve a pessoa ao acesso com o motivo (N-012)', () => {
+  mocks.user = null;
+  render(<MemoryRouter initialEntries={['/definir-senha']}><Routes><Route path="/definir-senha" element={<SetPasswordPage />} /><Route path="/entrar" element={<div>acesso</div>} /></Routes></MemoryRouter>);
+  expect(screen.getByText('acesso')).toBeInTheDocument();
+});
 
 describe('nova senha com erro por campo (N-148)', () => {
   beforeEach(() => {

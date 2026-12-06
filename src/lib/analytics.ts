@@ -196,6 +196,8 @@ export function redactAnalyticsPathname(pathname: string): string {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '').toLowerCase() || '/' : pathname;
   if (PUBLIC_ANALYTICS_PATHS.has(normalized)) return normalized;
   if (/^\/minha-conta\/orcamentos\/[^/]+\/?$/i.test(pathname)) return '/minha-conta/orcamentos/:id';
+  // N-014: a confirmação tem endereço próprio; o protocolo não vai para o painel.
+  if (/^\/orcamento\/enviado\/[^/]+\/?$/i.test(pathname)) return '/orcamento/enviado/:protocol';
   if (/^\/produto\/[^/]+\/?$/i.test(pathname)) return '/produto/:identifier';
   if (/^\/ideias\/[^/]+\/?$/i.test(pathname)) return '/ideias/:topic';
   if (UNLISTED_APP_PATHS.has(normalized)) return '/rota-nao-listada';

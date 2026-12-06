@@ -9,7 +9,8 @@ import { readFileSync } from 'node:fs';
 const glossary: Array<[string, RegExp, string]> = [
   ['src/components/Layout.tsx', /monte sua seleção e envie o briefing/i, 'Layout deve falar selecao + briefing'],
   ['src/pages/QuotePage.tsx', /Enviar briefing/, 'QuotePage deve ter titulo "Enviar briefing"'],
-  ['src/pages/QuotePage.tsx', /Preparamos seu orçamento/, 'o retorno ao cliente e o orcamento'],
+  // N-014: a confirmacao saiu da QuotePage para a rota propria do recibo.
+  ['src/pages/QuoteSentPage.tsx', /Preparamos seu orçamento/, 'o retorno ao cliente e o orcamento'],
   ['src/components/QuoteDrawer.tsx', /transforma tudo em um orçamento real/i, 'Drawer deve fechar a jornada no orcamento'],
   ['src/pages/HomePage.tsx', /Receba o orçamento/, 'HomePage deve anunciar o orcamento'],
   ['src/lib/quoteRequest.ts', /receber um orçamento desta seleção/i, 'a mensagem enviada a curadoria pede orcamento'],

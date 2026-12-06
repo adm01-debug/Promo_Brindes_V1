@@ -8,7 +8,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
-import { browserScrollRestorationAdapter, restoreScrollPosition } from './lib/scrollRestoration';
+import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
 // estática (import direto), arrastando QuoteDrawer/ConversationForm/
@@ -20,6 +20,7 @@ const CatalogsPage = lazy(() => import('./pages/CatalogsPage'));
 const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
+const QuoteSentPage = lazy(() => import('./pages/QuoteSentPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
@@ -39,7 +40,9 @@ function ScrollManager() {
   const { key, pathname } = useLocation();
   const initialRender = useRef(true);
   const previousPathname = useRef<string | null>(null);
-  const positions = useRef(new Map<string, number>());
+  // N-019: parte do mapa gravado no armazenamento da sessão, para a posição
+  // sobreviver a recarregar a página e a uma volta de fora do site.
+  const positions = useRef(loadScrollPositions());
   useEffect(() => {
     // positions.current nunca é reatribuído (só mutado com set/delete), então
     // capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra,
@@ -81,6 +84,7 @@ function ScrollManager() {
       positionsMap.set(key, window.scrollY);
       // Mantém a memória de navegação curta sem crescer durante longas sessões.
       if (positionsMap.size > 40) positionsMap.delete(positionsMap.keys().next().value as string);
+      saveScrollPositions(positionsMap);
     };
   }, [key, pathname]);
   return null;
@@ -135,6 +139,8 @@ export default function App() {
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
                     <Route path="/orcamento" element={<QuotePage />} />
+                    {/* N-014: confirmação do briefing com endereço próprio. */}
+                    <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     <Route path="/sobre" element={<AboutPage />} />

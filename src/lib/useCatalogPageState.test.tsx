@@ -16,7 +16,7 @@ vi.mock('./hooks', () => ({
 vi.mock('../context/quoteCart', () => ({ useQuoteCart: () => mocks.cart }));
 vi.mock('./analytics', () => ({ trackFunnelEvent: mocks.track }));
 
-import { useCatalogPageState } from './useCatalogPageState';
+import { catalogHistoryPolicy, useCatalogPageState } from './useCatalogPageState';
 
 function product(id: string, name: string, featured: boolean): CatalogProduct {
   return {
@@ -160,5 +160,24 @@ describe('useCatalogPageState', () => {
 
     expect(result.current.comparison.map((item) => item.id)).toEqual(['a', 'b', 'd']);
     expect(result.current.comparisonNotice).toBe('');
+  });
+
+});
+
+// N-016: mudar de lugar (busca aprovada, SKU exato) empilha no histórico para
+// o retorno do navegador devolver o radar anterior; refinar o que já está na
+// tela substitui a entrada, sem encher o histórico de estados intermediários.
+describe('histórico do radar (N-016)', () => {
+  it('busca aprovada e SKU exato empilham', () => {
+    expect(catalogHistoryPolicy({ q: 'mochila', sku: null })).toBe('push');
+    expect(catalogHistoryPolicy({ sku: 'MO-42' })).toBe('push');
+    expect(catalogHistoryPolicy({ categorias: 'c1' })).toBe('push');
+    expect(catalogHistoryPolicy({ nome: 'azul' })).toBe('push');
+  });
+
+  it('refinamento do que está na tela substitui a entrada', () => {
+    expect(catalogHistoryPolicy({ materiais: 'm1,m2' })).toBe('replace');
+    expect(catalogHistoryPolicy({ cores: 'azul' })).toBe('replace');
+    expect(catalogHistoryPolicy({})).toBe('replace');
   });
 });
