@@ -40,6 +40,8 @@ export function ConversationForm() {
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [success, setSuccess] = useState('');
+  // N-048: quem fecha a aba no meio do formulário volta e encontra o rascunho,
+  // com o aviso de que ele foi recuperado e o mesmo prazo mostrado abaixo.
   const [draftNotice, setDraftNotice] = useState('');
   // N-047: sair com o formulário preenchido e não enviado pede confirmação.
   const dirty = !success && Object.entries(lead).some(([key, value]) => (key === 'privacyAccepted' ? value === true : String(value ?? '').trim().length > 0));

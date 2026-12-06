@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Filter, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Filter, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { CatalogComparisonTray } from '../components/CatalogComparisonTray';
 import { CatalogFilterPanel } from '../components/CatalogFilterPanel';
 import { CatalogEmpty, CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
@@ -12,8 +12,9 @@ import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
+import { useBackgroundInert } from '../lib/useBackgroundInert';
 import { useEffect, useMemo, useCallback } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
 import { navLabelFor } from '../lib/navigation';
@@ -23,16 +24,18 @@ const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 export default function CatalogPage() {
   const state = useCatalogPageState();
   const location = useLocation();
+  // N-043: com o diálogo de filtros aberto, conteúdo e cabeçalho ficam inertes.
   // N-006: memória da última lista vista, para o retorno de quem chega à ficha sem estado.
   useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
     activeFilterCount, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
-    giftPackaging, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, occasionLabel, occasionClear, mobileTriggerRef, page, personalizable, profile,
+    giftPackaging, origin, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, occasionLabel, occasionClear, mobileTriggerRef, page, personalizable, profile,
     profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput, selectedCampaignLabels,
     selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
   } = state;
+  useBackgroundInert(mobileFiltersOpen);
 
   // E-125: identidade estável para o que o cartão recebe, senão o `memo` nunca acerta.
   const selectedComparisonIds = useMemo(() => new Set(comparison.map((item) => item.id)), [comparison]);
@@ -54,6 +57,8 @@ export default function CatalogPage() {
       <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
       <div className="catalog-hero"><div className="container">
         <span className="section-kicker">{navLabelFor('/catalogo')} · curadoria humana</span>
+        {/* N-056: quem chega da ideia, da coleção, do kit ou da home volta pelo nome do que trouxe; sem origem, nada é afirmado. */}
+        {origin && <Link className="catalog-origin" to={origin.to}><ArrowLeft size={15} aria-hidden="true" /> {origin.label}</Link>}
         <h1>Sua seleção começa aqui.</h1>
         <p>Explore sem login, adicione o que conversa com a campanha e deixe valores, personalização e prazo para a proposta.</p>
         <SearchAutocomplete

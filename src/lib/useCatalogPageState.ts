@@ -24,6 +24,7 @@ import {
 } from './catalogFilters';
 import { loadCatalogComparison, saveCatalogComparison } from './catalogComparison';
 import { rankCatalogProducts } from './catalogRanking';
+import { getIdeaLanding } from './ideaLandings';
 import { useAllCategories, useCatalog } from './hooks';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
@@ -46,6 +47,21 @@ export type CatalogHistoryPolicy = 'push' | 'replace';
 
 const PLACE_PARAMS = new Set(['q', 'sku', 'categorias', 'categoria', 'nome', 'pagina', 'perfil']);
 
+/** N-056: retorno explícito das páginas que entregam o visitante ao catálogo.
+ * O parâmetro é validado contra os tipos conhecidos, nunca vira link da URL:
+ * rótulo e destino saem daqui, então `origem` não abre redirecionamento. */
+export const catalogOrigin = (value?: string | null): { label: string; to: string } | null => {
+  const [key, slug] = (value || '').split(':');
+  if (key === 'ideia') return { label: slug && getIdeaLanding(slug) ? `Voltar à ideia: ${getIdeaLanding(slug)!.title}` : 'Voltar às ideias', to: (slug && getIdeaLanding(slug) && `/ideias/${slug}`) || '/ideias' };
+  if (key === 'colecao') return slug ? { label: 'Voltar à coleção', to: `/catalogos?colecao=${encodeURIComponent(slug)}` } : null;
+  if (key === 'kit') return { label: 'Voltar ao kit', to: '/montar-kit' };
+  if (key === 'home') return { label: 'Voltar ao início', to: '/' };
+  return null;
+};
+
+/** Origem como valor de `origem` na URL do catálogo (N-056). */
+export const catalogOriginParam = (key: string, slug?: string): string => (slug ? `${key}:${slug}` : key);
+
 export function catalogHistoryPolicy(values: Record<string, string | null>): CatalogHistoryPolicy {
   return Object.keys(values).some((key) => PLACE_PARAMS.has(key)) ? 'push' : 'replace';
 }
@@ -58,6 +74,8 @@ export function useCatalogPageState() {
   const rawQuery = params.get('q') || '';
   const query = sanitizeSearch(rawQuery);
   const rawExactSku = params.get('sku') || '';
+  // N-056: origem vinda da ideia, da coleção, do kit ou da home.
+  const origin = catalogOrigin(params.get('origem'));
   const exactSku = normalizeSku(rawExactSku);
   const skuQueryActive = Boolean(exactSku);
   const legacyCategoryId = params.get('categoria') || '';
@@ -354,7 +372,8 @@ export function useCatalogPageState() {
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,
     // N-057: mostra de qual data o visitante veio e devolve o catálogo completo.
     occasionClear: () => setParams((current) => { const next = new URLSearchParams(current); ['ocasiao', 'ocasiao_nome', 'ocasiao_data'].forEach((key) => next.delete(key)); return next; }), selectedCampaignLabels, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
-    setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
+    // N-056: contexto de origem vindo da ideia, da coleção, do kit ou da home.
+    origin, setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
     exactSku,
   };
 }

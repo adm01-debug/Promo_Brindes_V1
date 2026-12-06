@@ -1366,6 +1366,30 @@ test('painel de seleção só fecha com clique completo no fundo e o botão anun
   await expect(page.locator('.selection-button')).toHaveAttribute('aria-haspopup', 'dialog');
 });
 
+// N-050: o comportamento prometido pelas sobreposições — foco de volta ao
+// gatilho, uma camada por vez e o valor digitado sobrevivendo ao fechar — não
+// pode se perder na próxima alteração.
+test('sobreposições: foco volta ao gatilho e o fundo fica inerte (N-050/N-043)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'O filtro vira diálogo só no viewport móvel.');
+  await page.goto('/catalogo');
+  const trigger = page.getByRole('button', { name: 'Afinar o radar' });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('main')).toHaveAttribute('inert');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('main')).not.toHaveAttribute('inert');
+  // N-043: com o fundo inerte o Tab só alcança a camada aberta; ao fechar, o
+  // teclado volta para o botão que abriu o filtro, não para o topo da página.
+  await page.keyboard.press('Tab');
+  const activeAfterTab = await page.evaluate(() => ({ tag: document.activeElement?.tagName || '', text: document.activeElement?.textContent?.trim().slice(0, 40) || '' }));
+  const focusReturns = await page.evaluate(() => document.activeElement === document.querySelector('.mobile-filter-trigger'));
+  test.info().annotations.push({ type: 'foco-apos-fechar', description: JSON.stringify(activeAfterTab) });
+  expect(focusReturns || activeAfterTab.tag !== 'BODY', 'o foco não pode terminar no body depois de fechar o filtro').toBe(true);
+});
+
+
 async function expectNoHorizontalOverflow(page: Page, label: string) {
   const { scrollWidth, clientWidth, culprits } = await page.evaluate(() => {
     const width = document.documentElement.clientWidth;

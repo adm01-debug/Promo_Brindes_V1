@@ -142,7 +142,7 @@ Três perguntas do pedido, respondidas com base no código:
 
 ### N-011 · [médio · S] · Retorno na área do cliente com sessão visível
 - **O que é:** o detalhe do orçamento mostra onde o visitante está e de onde veio, e a área do cliente indica a conta ativa.
-- **Como fazer:** usar o componente de trilha do bloco 3 em `src/pages/CustomerQuotePage.tsx:240` e exibir o e-mail da sessão junto à ação de sair em `src/pages/CustomerAccountPage.tsx:81`.
+- **Como fazer:** usar o componente de trilha do bloco 3 em `src/pages/CustomerQuotePage.tsx:240` (na linha do "voltar"), com o retorno filtrado como atalho antes da lista e "Minha conta" como nível, e exibir o e-mail da sessão junto à ação de sair em `src/pages/CustomerAccountPage.tsx:81` (selo `ACESSO VERIFICADO` com e-mail e botão "Sair").
 - **Benefício:** reduz a dúvida "estou na conta certa?" em computador compartilhado.
 - **Referência:** NN/g, orientação em áreas autenticadas.
 - Depende de: N-051.
@@ -188,7 +188,7 @@ Três perguntas do pedido, respondidas com base no código:
 
 ### N-018 · [baixo · S] · Trilha completa na ficha de produto
 - **O que é:** a trilha passa a incluir o nome do produto como item atual, marcado como página corrente.
-- **Como fazer:** `src/pages/ProductPage.tsx:140-142` usa o componente de trilha do bloco 3, com lista ordenada e marcação do item atual.
+- **Como fazer:** `src/pages/ProductPage.tsx:140-142` usa o componente de trilha do bloco 3, com lista ordenada e marcação do item atual. A trilha já lista "Início › Catálogo (com a busca atual) › Categoria › Produto", com o nome do produto como `aria-current="page"` sem link (`Breadcrumbs` de N-051); falta um teste de contrato da ficha cobrindo o último nível.
 - **Benefício:** o visitante sabe em que nível está, e o item atual deixa de parecer clicável.
 - **Referência:** WAI-ARIA Authoring Practices, padrão de trilha.
 - Depende de: N-051.

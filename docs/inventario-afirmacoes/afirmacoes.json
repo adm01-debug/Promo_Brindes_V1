@@ -90,7 +90,7 @@
         },
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 58,
+          "line": 63,
           "snippet": "Explore sem login"
         }
       ],
@@ -109,7 +109,7 @@
       "where": [
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 56,
+          "line": 59,
           "snippet": "curadoria humana"
         },
         {

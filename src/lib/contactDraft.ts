@@ -4,7 +4,8 @@ import type { ContactLead } from '../types';
 const STORAGE_KEY = STORAGE_KEYS.contactDraft.name;
 const MAX_AGE_MS = 24 * 60 * 60 * 1_000;
 
-/** O rascunho do contato vive somente nesta aba e expira em 24 horas. */
+/** N-048: o rascunho do contato vive somente nesta aba e expira em 24 horas,
+ * como o do briefing — mesma política de retenção e mesmo descarte. */
 export const CONTACT_DRAFT_RETENTION_LABEL = '24 horas nesta aba do navegador';
 
 export const EMPTY_CONTACT_LEAD: ContactLead = { name: '', email: '', phone: '', message: '', responseChannel: '', privacyAccepted: false };

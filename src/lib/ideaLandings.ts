@@ -51,3 +51,10 @@ export const ideaLandings: IdeaLanding[] = [
 export function getIdeaLanding(id?: string): IdeaLanding | null {
   return ideaLandings.find((landing) => landing.id === id) || null;
 }
+
+/** N-056: destino do catálogo carregando a ideia de origem, para o catálogo
+ * devolver o visitante ao contexto certo em vez de afirmar briefing inexistente. */
+export function ideaCatalogUrl(landing: IdeaLanding): string {
+  const separator = landing.catalogUrl.includes('?') ? '&' : '?';
+  return `${landing.catalogUrl}${separator}origem=${encodeURIComponent(`ideia:${landing.id}`)}`;
+}

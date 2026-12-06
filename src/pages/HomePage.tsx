@@ -347,7 +347,7 @@ export default function HomePage() {
           <div className="occasion-grid">
             <Link className="occasion-card" to="/ideias/onboarding"><span><BriefcaseBusiness /></span><div><p lang="en">01 / PEOPLE</p><h3>Onboarding sem kit genérico</h3><small>Boas-vindas que já apresentam a cultura da empresa.</small></div><ArrowRight aria-hidden="true" /></Link>
             <Link className="occasion-card" to="/ideias/eventos"><span><CalendarHeart /></span><div><p lang="en">02 / LIVE</p><h3>Evento que continua no feed</h3><small>Itens que rendem uso, conversa e memória depois do credenciamento.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium"><span><Trophy /></span><div><p lang="en">03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium&origem=colecao"><span><Trophy /></span><div><p lang="en">03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
             <Link className="occasion-card" to="/ideias/clientes-vip"><span><HeartHandshake /></span><div><p lang="en">04 / COMMUNITY</p><h3>Merch que a comunidade quer usar</h3><small>Qualidade e estilo para a marca circular de verdade.</small></div><ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>

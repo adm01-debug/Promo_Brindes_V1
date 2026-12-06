@@ -14,6 +14,7 @@ import { COMMERCIAL_HOURS, COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from 
 import { useOnlineStatus } from '../lib/useOnlineStatus';
 import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
+import { useBackgroundInert } from '../lib/useBackgroundInert';
 
 const navItems = navSections.filter((section) => section.inMenu);
 
@@ -34,6 +35,9 @@ function SocialIcon({ network }: { network: typeof socialLinks[number]['network'
 export function Layout({ children }: { children: ReactNode }) {
   const cart = useQuoteCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const [menuMaxHeight, setMenuMaxHeight] = useState('');
+  // N-036/N-050: o painel do menu para exatamente no fim da janela, medido, para os últimos links rolarem dentro dele em tela baixa; abrir o menu fecha o painel de seleção.
   const [search, setSearch] = useState('');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
@@ -132,6 +136,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   // N-029: no celular, o gesto de voltar fecha o menu em vez de sair da página.
   useOverlayHistory(menuOpen, () => setMenuOpen(false));
+  useBackgroundInert(menuOpen || cart.drawerOpen);
 
   // N-035: fechar pelo fundo devolve o foco ao botão do menu, como Escape.
   function closeMobileNav() {
@@ -141,6 +146,14 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const measure = () => {
+      const bar = headerRef.current?.firstElementChild as HTMLElement | null;
+      const top = (bar ?? headerRef.current)?.getBoundingClientRect().bottom ?? 0;
+      setMenuMaxHeight(`${Math.max(0, Math.round(window.innerHeight - top))}px`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.visualViewport?.addEventListener('resize', measure);
     const releaseScroll = lockBodyScroll();
     const focusFrame = window.requestAnimationFrame(() => mobileNavRef.current?.querySelector<HTMLInputElement>('input')?.focus());
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -169,6 +182,8 @@ export function Layout({ children }: { children: ReactNode }) {
       window.cancelAnimationFrame(focusFrame);
       releaseScroll();
       window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('resize', measure);
+      window.visualViewport?.removeEventListener('resize', measure);
     };
   }, [menuOpen]);
 
@@ -181,7 +196,7 @@ export function Layout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell${cart.drawerOpen ? ' is-drawer-open' : ''}`}>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       {!online && (
         <div className="offline-banner" role="status" aria-live="polite">
@@ -194,7 +209,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> {CUSTOMER_AREA_LABEL}</Link>}<a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
         </div>
       </aside>
-      <header className="site-header">
+      <header ref={headerRef} className="site-header">
         <div className="container site-header__inner">
           <Link to="/" className="brand" aria-label="Promo Brindes — início">
             <img src="/brand/promo-brindes-logo-v2-800.webp" srcSet="/brand/promo-brindes-logo-v2-400.webp 400w, /brand/promo-brindes-logo-v2-800.webp 800w" sizes="132px" width="800" height="420" alt="Promo Brindes" decoding="async" />
@@ -233,7 +248,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <>
             {/* N-035: fundo escurecido com o mesmo gesto das outras sobreposições — toque fora fecha. */}
             <div className="mobile-nav-backdrop" aria-hidden="true" onClick={closeMobileNav} />
-            <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+            <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" style={menuMaxHeight ? { ['--menu-max' as string]: menuMaxHeight } : undefined} role="dialog" aria-modal="true" aria-label="Menu de navegação">
               <form className="mobile-search" role="search" onSubmit={submitSearch}>
                 <label className="sr-only" htmlFor="mobile-search">Buscar no catálogo</label>
                 <Search size={18} />
@@ -313,23 +328,24 @@ export function Layout({ children }: { children: ReactNode }) {
           */}
       <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
       {/* N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite.
-          Fica na região que já agrupa os avisos de ação; fora dela o leitor de tela acusava conteúdo solto. */}
+          Fica na região que já agrupa os avisos de ação; fora dela o leitor de tela acusava conteúdo solto.
+          N-037/N-050: com o painel aberto (classe `is-drawer-open` no shell) o aviso desce acima do rodapé dele. */}
       {cart.lastAdded && !cart.canUndoClear && !cart.canUndoRemoval && !cart.selectionLimitReached && (
-        <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-catalog={location.pathname === '/catalogo' ? 'yes' : undefined} data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-catalog={location.pathname === '/catalogo' ? 'yes' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>na seleção</span>
           <button type="button" onClick={() => { cart.setDrawerOpen(true); cart.dismissLastAdded(); }}>Ver seleção</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastAdded}><X size={16} /></button>
         </div>
       )}
       {cart.canUndoClear && (
-        <div className="selection-undo" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Seleção limpa.</span>
           <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastClear}><X size={16} /></button>
         </div>
       )}
       {cart.canUndoRemoval && !cart.canUndoClear && (
-        <div className="selection-undo" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Produto removido.</span>
           <button type="button" onClick={cart.restoreLastRemoval}>Desfazer</button>
           <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastRemoval}><X size={16} /></button>
