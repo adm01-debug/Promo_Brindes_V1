@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-06 20:17 UTC · HEAD em `0ef71015` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-06 20:32 UTC · HEAD em `85b31da5` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -116,7 +116,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:397` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:410` |
-| `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:78` |
+| `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:72` |
 | `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:48`<br>`src/pages/CustomerAccountPage.test.tsx:59`<br>`src/pages/CustomerAccountPage.tsx:145` |
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:34`<br>`src/pages/CustomerAccountPage.tsx:45` |
 | `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:55` |
@@ -128,7 +128,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:261` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.test.tsx:156`<br>`src/pages/BackofficePage.tsx:679` |
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:345`<br>`src/pages/QuotePage.tsx:42`<br>`src/pages/QuotePage.tsx:291` |
-| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:69`<br>`src/pages/QuotePage.tsx:136` |
+| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:63`<br>`src/pages/QuotePage.tsx:136` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:207` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:39` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2073`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
@@ -241,7 +241,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-012` | — | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:38` |
 | `N-013` | — | `src/pages/SharedSelectionPage.tsx:198` |
 | `N-014` | — | `api/site-page.ts:52`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:142` |
-| `N-015` | — | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:29` |
+| `N-015` | — | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:344` |
 | `N-016` | — | `src/lib/useCatalogPageState.ts:43`<br>`src/lib/useCatalogPageState.ts:307` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
 | `N-018` | — | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:155` |
@@ -255,8 +255,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-026` | — | `src/components/BackLink.tsx:17` |
 | `N-027` | — | `src/components/BackLink.tsx:20`<br>`src/components/BackLink.tsx:28`<br>`src/lib/analytics.ts:8` |
 | `N-028` | — | `docs/agentes/regras-dominio.md:69` |
-| `N-029` | — | `src/components/Layout.tsx:138`<br>`src/components/ProductGallery.tsx:32`<br>`src/components/QuoteDrawer.tsx:121` |
-| `N-030` | — | `src/components/QuoteDrawer.test.tsx:135`<br>`src/components/QuoteDrawer.tsx:47` |
+| `N-029` | — | `src/components/Layout.tsx:138`<br>`src/components/ProductGallery.tsx:32`<br>`src/components/QuoteDrawer.tsx:115` |
+| `N-030` | — | `src/components/QuoteDrawer.test.tsx:135`<br>`src/components/QuoteDrawer.tsx:41` |
 | `N-031` | — | `src/components/Layout.tsx:331`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:95` |
@@ -266,7 +266,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-038` | — | `src/styles/README.md:6` |
 | `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:34`<br>`src/context/QuoteCartContext.tsx:36` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
-| `N-041` | — | `src/components/QuoteDrawer.tsx:38` |
+| `N-041` | — | `src/components/QuoteDrawer.tsx:32` |
 | `N-042` | — | `e2e/smoke.spec.ts:1340`<br>`src/lib/overlayDismiss.test.ts:4`<br>`src/lib/overlayDismiss.ts:2` |
 | `N-043` | — | `e2e/smoke.spec.ts:1384`<br>`e2e/smoke.spec.ts:1395`<br>`src/lib/useBackgroundInert.test.tsx:22` |
 | `N-044` | — | `src/components/SavedSelections.tsx:37`<br>`src/components/SavedSelections.tsx:56` |
