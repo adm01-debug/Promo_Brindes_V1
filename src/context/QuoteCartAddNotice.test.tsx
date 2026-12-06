@@ -1,6 +1,6 @@
 // N-031: adicionar produto não abre o painel de seleção a cada clique. O painel
 // interrompe só no primeiro item da seleção e no limite; nos demais casos o
-// visitante recebe uma confirmação discreta (`lastAdded`) que o rodapé exibe.
+// visitante recebe uma confirmação discreta no rodapé (`lastAdded`).
 import { act, render } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -34,16 +34,16 @@ describe('confirmação de produto adicionado (N-031)', () => {
     render(<QuoteCartProvider><Probe /></QuoteCartProvider>);
     act(() => api!.addProduct(product(1)));
     expect(api!.drawerOpen).toBe(true);
-    expect(api!.lastAdded).toBeNull();
+    expect(api!.lastAdded).toBe(false);
   });
 
-  it('no segundo item não abre o painel e confirma o produto no rodapé', () => {
+  it('no segundo item não abre o painel e confirma no rodapé', () => {
     render(<QuoteCartProvider><Probe /></QuoteCartProvider>);
     act(() => api!.addProduct(product(1)));
     act(() => api!.setDrawerOpen(false));
     act(() => api!.addProduct(product(2)));
     expect(api!.drawerOpen).toBe(false);
-    expect(api!.lastAdded).toBe('Produto 2');
+    expect(api!.lastAdded).toBe(true);
   });
 
   it('fechar a confirmação limpa o aviso', () => {
@@ -52,7 +52,7 @@ describe('confirmação de produto adicionado (N-031)', () => {
     act(() => api!.setDrawerOpen(false));
     act(() => api!.addProduct(product(2)));
     act(() => api!.dismissLastAdded());
-    expect(api!.lastAdded).toBeNull();
+    expect(api!.lastAdded).toBe(false);
   });
 
   it('seleção retomada do navegador conta como já iniciada: não reabre o painel', () => {
@@ -63,6 +63,6 @@ describe('confirmação de produto adicionado (N-031)', () => {
     render(<QuoteCartProvider><Probe /></QuoteCartProvider>);
     act(() => api!.addProduct(product(8)));
     expect(api!.drawerOpen).toBe(false);
-    expect(api!.lastAdded).toBe('Produto 8');
+    expect(api!.lastAdded).toBe(true);
   });
 });

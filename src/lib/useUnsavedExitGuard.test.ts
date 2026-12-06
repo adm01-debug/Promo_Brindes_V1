@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import { isLeavingPath, useUnsavedExitGuard } from './useUnsavedExitGuard';
+import { useUnsavedExitGuard } from './useUnsavedExitGuard';
 
 function clickAnchor(href: string) {
   const anchor = document.createElement('a');
@@ -38,6 +38,16 @@ describe('guarda de saída com dados não salvos (N-047)', () => {
     const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
     anchor.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
+    // Outra consulta na mesma rota não é saída da página.
+    const samePage = document.createElement('a');
+    // jsdom mantém about:blank como endereço; a origem é ajustada para casar com a página.
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...window.location, href: 'http://localhost/catalogo', origin: 'http://localhost', pathname: '/catalogo' } });
+    samePage.href = 'http://localhost/catalogo?q=kit';
+    document.body.append(samePage);
+    const sameEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    samePage.dispatchEvent(sameEvent);
+    expect(sameEvent.defaultPrevented).toBe(false);
+    samePage.remove();
     anchor.remove();
   });
 
@@ -46,10 +56,5 @@ describe('guarda de saída com dados não salvos (N-047)', () => {
     const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
-  });
-
-  it('mesma rota com outra consulta não conta como saída', () => {
-    expect(isLeavingPath('/contato', '/contato')).toBe(false);
-    expect(isLeavingPath('/contato', '/orcamento')).toBe(true);
   });
 });

@@ -32,7 +32,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   const [selectionLimitReached, setSelectionLimitReached] = useState(false);
   // N-031: produto adicionado confirma no rodapé em vez de abrir o painel, que só
   // interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s).
-  const [lastAdded, setLastAdded] = useState<string | null>(null);
+  const [lastAdded, setLastAdded] = useState(false);
   // N-039 (WCAG 2.2.1): avisos com ação ficam pelo menos 10 s e não expiram
   // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
   const [noticesPaused, setNoticesPaused] = useState(false);
@@ -76,7 +76,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!lastAdded || noticesPaused) return;
-    const timeout = window.setTimeout(() => setLastAdded(null), NOTICE_MIN_DURATION_MS);
+    const timeout = window.setTimeout(() => setLastAdded(false), NOTICE_MIN_DURATION_MS);
     return () => window.clearTimeout(timeout);
   }, [lastAdded, noticesPaused]);
 
@@ -154,7 +154,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       }
       // N-031: abrir o painel a cada produto interrompia quem montava um kit inteiro.
       if (state.items.length === 0) setDrawerOpen(true);
-      else setLastAdded(product.name);
+      else setLastAdded(true);
     },
     [state.items],
   );
@@ -211,7 +211,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       },
       dismissLastRemoval: () => setLastRemoved(null),
       lastAdded,
-      dismissLastAdded: () => setLastAdded(null),
+      dismissLastAdded: () => setLastAdded(false),
       setNoticesPaused,
     }),
     [addProduct, drawerOpen, lastAdded, lastCleared, lastRemoved, selectionLimitReached, state],

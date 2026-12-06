@@ -31,7 +31,7 @@ export interface QuoteCartValue {
   /** Pausa a expiração dos avisos enquanto o ponteiro ou o foco estão neles (N-039). */
   setNoticesPaused: (paused: boolean) => void;
   /** Último produto adicionado, para a confirmação discreta do rodapé (N-031). */
-  lastAdded: string | null;
+  lastAdded: boolean;
   dismissLastAdded: () => void;
 }
 

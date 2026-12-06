@@ -1,17 +1,9 @@
 import { useEffect } from 'react';
 
-/**
- * N-047: confirmação antes de perder o que já foi digitado. Cobre o recarregamento
- * ou fechamento da aba (evento do navegador, sem texto próprio) e a navegação
- * interna feita por link ou pelo histórico, quando o conteúdo ainda não foi enviado.
- */
-export const UNSAVED_EXIT_MESSAGE = 'Você tem dados não enviados. Quer sair e descartar o que digitou?';
+/** N-047: evita perder o que já foi digitado no recarregamento, no fechamento da aba e na navegação interna. */
+const message = 'Você tem dados não enviados. Quer sair e descartar o que digitou?';
 
-export function isLeavingPath(from: string, to: string): boolean {
-  return from !== to;
-}
-
-export function useUnsavedExitGuard(dirty: boolean, message = UNSAVED_EXIT_MESSAGE) {
+export function useUnsavedExitGuard(dirty: boolean) {
   useEffect(() => {
     if (!dirty) return;
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -24,7 +16,7 @@ export function useUnsavedExitGuard(dirty: boolean, message = UNSAVED_EXIT_MESSA
       const anchor = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
       const destination = new URL(anchor.href, window.location.href);
-      if (destination.origin !== window.location.origin || !isLeavingPath(window.location.pathname, destination.pathname)) return;
+      if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
       if (!window.confirm(message)) event.preventDefault();
     };
     const onPopState = () => {
@@ -40,5 +32,5 @@ export function useUnsavedExitGuard(dirty: boolean, message = UNSAVED_EXIT_MESSA
       document.removeEventListener('click', onDocumentClick, true);
       window.removeEventListener('popstate', onPopState);
     };
-  }, [dirty, message]);
+  }, [dirty]);
 }
