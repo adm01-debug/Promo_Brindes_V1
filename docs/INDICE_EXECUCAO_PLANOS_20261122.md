@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-06 02:40 UTC · HEAD em `519ec2fd` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-06 03:24 UTC · HEAD em `b2209b18` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 66 | 134 |
-| **Total** | **390** | **251** | **139** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 68 | 132 |
+| **Total** | **390** | **253** | **137** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -139,7 +139,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:179`<br>`e2e/smoke.spec.ts:220`<br>`src/pages/QuotePage.context.test.tsx:460` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1254`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1258` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1515`<br>`src/components/Layout.tsx:301` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1515`<br>`src/components/Layout.tsx:312` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:288` |
 | `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2052`<br>`src/lib/useCatalogPageState.test.tsx:138`<br>`src/lib/useCatalogPageState.ts:317` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:41` |
@@ -255,11 +255,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-028` | — | `docs/agentes/regras-dominio.md:69` |
 | `N-029` | — | `src/components/Layout.tsx:133`<br>`src/components/ProductGallery.tsx:32`<br>`src/components/QuoteDrawer.tsx:89` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:111`<br>`src/components/QuoteDrawer.tsx:33` |
+| `N-031` | — | `src/components/Layout.tsx:315`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:90` |
-| `N-037` | — | `src/components/Layout.tsx:302` |
+| `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:136`<br>`src/components/Layout.tsx:234` |
+| `N-037` | — | `src/components/Layout.tsx:313` |
 | `N-038` | — | `src/styles/README.md:6` |
-| `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:33`<br>`src/context/QuoteCartNotices.test.tsx:17` |
+| `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:36`<br>`src/context/QuoteCartNotices.test.tsx:17` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
 | `N-041` | — | `src/components/QuoteDrawer.tsx:24` |
 | `N-042` | — | `e2e/smoke.spec.ts:1340`<br>`src/lib/overlayDismiss.test.ts:4`<br>`src/lib/overlayDismiss.ts:2` |

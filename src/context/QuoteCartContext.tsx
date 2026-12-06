@@ -30,6 +30,9 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   // conversão irreversível e o "Desfazer" deixava de restaurar o kit original.
   const [lastRemoved, setLastRemoved] = useState<CartState | null>(null);
   const [selectionLimitReached, setSelectionLimitReached] = useState(false);
+  // N-031: cada produto adicionado gera uma confirmação discreta no rodapé em vez de
+  // abrir o painel. O painel só interrompe no primeiro item da seleção e no limite.
+  const [lastAdded, setLastAdded] = useState<{ name: string; count: number } | null>(null);
   // N-039 (WCAG 2.2.1): avisos com ação ficam pelo menos 10 s e não expiram
   // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
   const [noticesPaused, setNoticesPaused] = useState(false);
@@ -52,6 +55,16 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!selectionLimitReached) setNoticesPaused(false);
   }, [selectionLimitReached]);
+
+  useEffect(() => {
+    if (!lastAdded) setNoticesPaused(false);
+  }, [lastAdded]);
+
+  useEffect(() => {
+    if (!lastAdded || noticesPaused) return;
+    const timeout = window.setTimeout(() => setLastAdded(null), NOTICE_MIN_DURATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [lastAdded, noticesPaused]);
 
   useEffect(() => {
     if (!lastCleared || noticesPaused) return;
@@ -116,6 +129,10 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
         return;
       }
       setSelectionLimitReached(false);
+      // N-031: interromper só no primeiro item da seleção desta visita. Carrinho
+      // restaurado do localStorage conta como contagem, então o visitante que retoma
+      // uma seleção de tamanho 1 já viu o painel antes e não é parado de novo.
+      setLastAdded({ name: product.name, count: state.items.length + 1 });
       dispatch({
         type: 'add',
         item: {
@@ -143,7 +160,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
           elapsed_band: firstSelectionBand(Date.now() - visitStartedAtRef.current),
         });
       }
-      setDrawerOpen(true);
+      if (state.items.length === 0) setDrawerOpen(true);
     },
     [state.items],
   );
@@ -200,8 +217,10 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       },
       dismissLastRemoval: () => setLastRemoved(null),
       setNoticesPaused,
+      lastAdded,
+      dismissLastAdded: () => setLastAdded(null),
     }),
-    [addProduct, drawerOpen, lastCleared, lastRemoved, selectionLimitReached, state],
+    [addProduct, drawerOpen, lastAdded, lastCleared, lastRemoved, selectionLimitReached, state],
   );
 
   return <QuoteCartContext.Provider value={value}>{children}</QuoteCartContext.Provider>;
