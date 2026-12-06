@@ -46,3 +46,25 @@ describe('fundo inerte enquanto há sobreposição (N-043)', () => {
     expect(main.inert).toBe(false);
   });
 });
+
+describe('marco que hospeda a camada aberta (N-043)', () => {
+  it('não bloqueia o marco que contém a camada, mas bloqueia o resto do fundo', () => {
+    document.body.innerHTML = '';
+    const header = document.createElement('header');
+    const main = document.createElement('main');
+    main.innerHTML = '<div class="filter-drawer-backdrop"><div class="filter-drawer" aria-modal="true" role="dialog">filtros</div></div>';
+    const footer = document.createElement('footer');
+    const skip = document.createElement('a');
+    skip.className = 'skip-link';
+    skip.textContent = 'Pular para o conteúdo';
+    document.body.append(skip, header, main, footer);
+
+    const layer = render(<Layer open />);
+    expect([header.inert, main.inert, footer.inert]).toEqual([true, false, true]);
+    expect(skip.inert).toBe(true);
+
+    layer.unmount();
+    expect([header.inert, main.inert, footer.inert]).toEqual([false, false, false]);
+    expect(skip.inert).toBe(false);
+  });
+});

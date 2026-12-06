@@ -570,6 +570,8 @@ test('toda entrada editorial da home aponta para a landing certa', async ({ page
   // Os destinos que a #166 estabeleceu. Sem estas asserções, qualquer um deles
   // pode voltar ao catálogo cru — ou apontar para a landing errada — em silêncio:
   // só o card 01 tinha teste, e nenhum outro arquivo cita estes rótulos.
+  // N-056: do catálogo filtrado o visitante volta pelo nome do que o trouxe, por
+  // isso o card 03 leva `origem=colecao` junto do filtro.
   const entradasDaHome: Array<[RegExp, string]> = [
     [/Ideias de onboarding/i, '/ideias/onboarding'],
     [/Onboarding sem kit genérico/i, '/ideias/onboarding'],
@@ -581,7 +583,7 @@ test('toda entrada editorial da home aponta para a landing certa', async ({ page
   }
   // O card 03 segue no catálogo filtrado de propósito: não existe landing de
   // reconhecimento em src/lib/ideaLandings.ts.
-  await expect(page.getByRole('link', { name: /Reconhecimento com desejo/i })).toHaveAttribute('href', '/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium');
+  await expect(page.getByRole('link', { name: /Reconhecimento com desejo/i })).toHaveAttribute('href', '/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium&origem=colecao');
   // Coluna "Ideias" do rodapé: os quatro tópicos, inclusive o que a home não linka.
   const rodape = page.locator('footer');
   const entradasDoRodape: Array<[string, string]> = [
@@ -608,7 +610,9 @@ test('o card de eventos abre a landing e termina na curadoria do evento', async 
   // URL exata: o regex anterior casava por prefixo nos dois valores (aceitava
   // `eventos-corporativos`) e ainda exigia a ordem dos parametros, que e
   // detalhe incidental de escrita. O destino vem de src/lib/ideaLandings.ts.
-  await expect(page).toHaveURL(/\/catalogo\?momento=evento&publico=publico-evento$/);
+  // N-056: a curadoria carrega `origem=ideia:<id>`, e e isso que faz o catálogo
+  // devolver o visitante ao contexto em vez de afirmar briefing inexistente.
+  await expect(page).toHaveURL(/\/catalogo\?momento=evento&publico=publico-evento&origem=ideia%3Aeventos$/);
   await expect(page).not.toHaveURL(/perfil=kits/);
   await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
 });
@@ -1388,9 +1392,16 @@ test('sobreposições: foco volta ao gatilho e o fundo fica inerte (N-050/N-043)
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
   await expect(dialog).toBeVisible();
-  await expect(page.locator('main')).toHaveAttribute('inert');
+  // N-043: o fundo fora da camada fica inerte — o rodapé do catálogo e o
+  // `skip-link`, que é o primeiro focável da página. O marco que hospeda a
+  // camada aberta (o conteúdo, que carrega o filtro) não pode ficar inerte:
+  // `inert` desce a árvore e tiraria a própria camada da árvore de acessibilidade.
+  await expect(page.locator('footer')).toHaveAttribute('inert');
+  await expect(page.locator('.skip-link')).toHaveAttribute('inert');
+  await expect(page.locator('main')).not.toHaveAttribute('inert');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  await expect(page.locator('footer')).not.toHaveAttribute('inert');
   await expect(page.locator('main')).not.toHaveAttribute('inert');
   // N-043: com o fundo inerte o Tab só alcança a camada aberta; ao fechar, o
   // teclado volta para o botão que abriu o filtro, não para o topo da página.
