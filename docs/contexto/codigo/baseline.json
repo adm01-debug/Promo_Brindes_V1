@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de9236544740fc9373c63dc8183d596bb4126abb",
+  "commit": "ea7a42a9970f1589832a78aef5de8a5d0a4b63b2",
   "branch": "main",
-  "data_commit": "2026-12-05T23:47:10Z",
+  "data_commit": "2026-12-06T00:29:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ea7a42a",
+    "data": "2026-12-05",
+    "assunto": "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)"
+   },
    {
     "sha": "de92365",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "dcc5b70",
     "data": "2026-12-04",
     "assunto": "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)"
-   },
-   {
-    "sha": "554467e",
-    "data": "2026-12-04",
-    "assunto": "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)"
    }
   ],
   "arquivos_mudados_7d": 560,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "docs/audits/planejado-x-implementado-20261120",
+    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
     "mudancas": 68
    },
    {
-    "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 67
+    "pasta": "docs/audits/planejado-x-implementado-20261120",
+    "mudancas": 68
    },
    {
     "pasta": "public/images/og",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 62
+    "mudancas": 60
    },
    {
     "arquivo": "package.json",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 39
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -234,12 +234,8 @@
     "mudancas": 26
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 26
-   },
-   {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "package-lock.json",
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 24
+   },
+   {
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 24
    },
    {
@@ -259,30 +259,18 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 21
+    "mudancas": 23
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 21
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 20
    },
    {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 19
-   },
-   {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "src/lib/customerAccount.ts",
     "mudancas": 19
    },
    {
@@ -290,18 +278,30 @@
     "mudancas": 19
    },
    {
-    "arquivo": "api/notifications.ts",
+    "arquivo": "vercel.json",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "api/site-page.ts",
     "mudancas": 18
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/lib/catalog.ts",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/lib/customerAccount.ts",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 250
+    "commits": 251
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1107,
   "arquivos_codigo": 475,
-  "linhas_codigo": 81379,
+  "linhas_codigo": 81391,
   "rotas": 36,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 48,
-   "linhas": 4838
+   "linhas": 4850
   },
   "src/context": {
    "arquivos": 9,

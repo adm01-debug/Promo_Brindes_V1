@@ -239,7 +239,7 @@
    "modulo": "components",
    "arquivos": 29,
    "testes": 19,
-   "linhas": 3214,
+   "linhas": 3226,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -250,6 +250,7 @@
     "useCategories",
     "useCustomerAuth",
     "useOnlineStatus",
+    "useOverlayHistory",
     "useProduct",
     "useQuoteCart"
    ],
@@ -556,6 +557,7 @@
     "useCustomerAuth",
     "useInitialSuccessScroll",
     "useOccasionFavorites",
+    "useOverlayHistory",
     "useProduct",
     "useQuoteCart"
    ],

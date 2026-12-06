@@ -347,6 +347,7 @@
    "src/lib/scrollLock.ts",
    "src/lib/siteSupabaseConfig.ts",
    "src/lib/useOnlineStatus.ts",
+   "src/lib/useOverlayHistory.ts",
    "src/lib/whatsappContact.ts"
   ],
   "src/components/OfflineBanner.tsx": [
@@ -366,7 +367,8 @@
   ],
   "src/components/ProductGallery.tsx": [
    "src/lib/images.ts",
-   "src/lib/scrollLock.ts"
+   "src/lib/scrollLock.ts",
+   "src/lib/useOverlayHistory.ts"
   ],
   "src/components/ProductLimits.tsx": [
    "src/lib/productLimits.ts",
@@ -382,7 +384,8 @@
    "src/lib/quantityAdjustment.ts",
    "src/lib/scrollLock.ts",
    "src/lib/sharedSelection.ts",
-   "src/lib/siteFeatureFlags.ts"
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/useOverlayHistory.ts"
   ],
   "src/components/ReturnActions.tsx": [
    "src/lib/analytics.ts"

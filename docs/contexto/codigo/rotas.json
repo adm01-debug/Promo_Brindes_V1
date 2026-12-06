@@ -1269,6 +1269,7 @@
     "useLocation",
     "useMemo",
     "useNavigate",
+    "useOverlayHistory",
     "useParams",
     "useProduct",
     "useQuoteCart",
@@ -1279,6 +1280,7 @@
     "useAllCategories",
     "useCatalog",
     "useCategories",
+    "useOverlayHistory",
     "useProduct",
     "useQuoteCart"
    ],
@@ -1291,7 +1293,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,

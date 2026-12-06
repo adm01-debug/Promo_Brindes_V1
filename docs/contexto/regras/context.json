@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "de9236544740fc9373c63dc8183d596bb4126abb",
+  "sha": "ea7a42a9970f1589832a78aef5de8a5d0a4b63b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-06 00:00 UTC",
+  "generated_at": "2026-12-06 00:33 UTC",
   "files_total": 932,
   "code_files": 619,
-  "code_lines": 106651,
+  "code_lines": 106663,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4e8f08b5e439b55a",
+ "facts_hash": "2ac2ba525174296f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -9088,7 +9088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -9352,7 +9352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10411,7 +10411,7 @@
   {
    "module": "src/components",
    "files": 48,
-   "lines": 4838,
+   "lines": 4850,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -44675,7 +44675,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 317,
+   "lines": 321,
    "exports": [
     "function Layout"
    ],
@@ -44774,7 +44774,7 @@
   },
   "src/components/ProductGallery.tsx": {
    "path": "src/components/ProductGallery.tsx",
-   "lines": 100,
+   "lines": 104,
    "exports": [
     "function ProductGallery"
    ],
@@ -44817,7 +44817,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 326,
+   "lines": 330,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -51323,10 +51323,22 @@
   }
  },
  "git": {
-  "sha": "de9236544740fc9373c63dc8183d596bb4126abb",
+  "sha": "ea7a42a9970f1589832a78aef5de8a5d0a4b63b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ea7a42a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/Layout.tsx",
+     "src/components/ProductGallery.tsx",
+     "src/components/QuoteDrawer.tsx"
+    ]
+   },
    {
     "sha": "de92365",
     "date": "2026-12-05",
@@ -51783,22 +51795,6 @@
      "tests/api/contracts/response-shapes.contract.test.ts",
      "tests/api/lead-requests.test.ts"
     ]
-   },
-   {
-    "sha": "53c01c5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(api): descontinuação da v1 com Deprecation/Sunset e contador por versão (E-044) (#460)",
-    "files": [
-     ".env.example",
-     "api/_lib/apiError.ts",
-     "api/_lib/contractVersion.ts",
-     "api/_lib/leadHandler.ts",
-     "docs/CONTRATOS_API.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "tests/api/contracts/validation-matrix.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -51808,7 +51804,7 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    22
+    21
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -51819,12 +51815,12 @@
     5
    ],
    [
-    "tests/api/contracts/validation-matrix.contract.test.ts",
-    5
+    "src/components/Layout.tsx",
+    4
    ],
    [
-    "src/components/Layout.tsx",
-    3
+    "tests/api/contracts/validation-matrix.contract.test.ts",
+    4
    ],
    [
     "src/pages/CatalogsPage.tsx",
@@ -51867,8 +51863,8 @@
     3
    ],
    [
-    "docs/CONTRATOS_API.md",
-    3
+    "src/components/QuoteDrawer.tsx",
+    2
    ],
    [
     "src/lib/useOverlayHistory.ts",

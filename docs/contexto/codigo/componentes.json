@@ -261,11 +261,12 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 321,
    "dominio": "components",
    "hooks_locais": [
     "useCategories",
     "useOnlineStatus",
+    "useOverlayHistory",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -338,9 +339,11 @@
     "ProductGallery"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 104,
    "dominio": "components",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOverlayHistory"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -366,9 +369,10 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 330,
    "dominio": "components",
    "hooks_locais": [
+    "useOverlayHistory",
     "useQuoteCart"
    ],
    "tabelas": [],

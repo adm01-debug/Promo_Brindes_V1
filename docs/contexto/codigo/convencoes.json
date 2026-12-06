@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)",
    "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)",
    "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
    "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)",
-   "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)",
-   "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)"
+   "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

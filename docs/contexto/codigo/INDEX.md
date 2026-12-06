@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `de9236544740fc9373c63dc8183d596bb4126abb` (2026-12-05T23:47:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ea7a42a9970f1589832a78aef5de8a5d0a4b63b2` (2026-12-06T00:29:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1107 |
 | arquivos_codigo | 475 |
-| linhas_codigo | 81379 |
+| linhas_codigo | 81391 |
 | rotas | 36 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -71,10 +71,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | api | 0 | 16 | 16 | 0 | 0 | 0 |
 | api/_lib | 0 | 0 | 31 | 0 | 0 | 0 |
-| components | 0 | 0 | 29 | 7 | 0 | 0 |
+| components | 0 | 0 | 29 | 8 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
 | lib | 0 | 0 | 68 | 10 | 0 | 0 |
-| pages | 7 | 20 | 20 | 9 | 0 | 0 |
+| pages | 7 | 20 | 20 | 10 | 0 | 0 |
 | shared | 0 | 0 | 15 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -178,19 +178,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (67)
-- e2e/smoke.spec.ts (62)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (68)
+- e2e/smoke.spec.ts (60)
 - package.json (49)
-- docs/DATABASE_DICTIONARY.md (39)
-- src/styles.css (39)
+- docs/DATABASE_DICTIONARY.md (38)
+- src/styles.css (37)
 - src/pages/QuotePage.tsx (34)
 - scripts/check-performance-budget.mjs (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (26)
-- docs/DATABASE_SCHEMA.md (26)
+- docs/DATABASE_SCHEMA.md (25)
 - package-lock.json (25)
 - .github/workflows/quality.yml (24)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (24)
 - src/pages/CommemorativeDatesPage.tsx (24)
 - .github/workflows/release.yml (23)
 
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `ea7a42a` feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)
 - 2026-12-05 `de92365` feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)
 - 2026-12-05 `0e156ae` refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)
 - 2026-12-05 `f1ef5e8` perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `9283886` chore: registra auditoria de pendências docs × código × banco (05/12) (#484)
 - 2026-12-05 `73200d6` refactor(storage): chaves de armazenamento centralizadas e limpeza de dados pessoais completa (E-171) (#478)
 - 2026-12-05 `97002ac` refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)
-- 2026-12-05 `03aea48` feat(a11y): anuncia o carregamento como região de status (E-102) (#474)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
