@@ -133,6 +133,12 @@ export function Layout({ children }: { children: ReactNode }) {
   // N-029: no celular, o gesto de voltar fecha o menu em vez de sair da página.
   useOverlayHistory(menuOpen, () => setMenuOpen(false));
 
+  // N-035: fechar pelo fundo devolve o foco ao botão do menu, como Escape.
+  function closeMobileNav() {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  }
+
   useEffect(() => {
     if (!menuOpen) return;
     const releaseScroll = lockBodyScroll();
@@ -168,6 +174,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   const submitSearch = (event: FormEvent) => {
     event.preventDefault();
+    closeMobileNav();
     const value = search.trim();
     trackFunnelEvent('search_started', { source: 'header', query_length: value.length, suggestion: false });
     void navigate(value ? `/catalogo?q=${encodeURIComponent(value)}` : '/catalogo');
@@ -223,22 +230,26 @@ export function Layout({ children }: { children: ReactNode }) {
           </button>
         </div>
         {menuOpen && (
-          <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu de navegação">
-            <form className="mobile-search" role="search" onSubmit={submitSearch}>
-              <label className="sr-only" htmlFor="mobile-search">Buscar no catálogo</label>
-              <Search size={18} />
-              <input id="mobile-search" type="search" enterKeyHint="search" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
-              <button type="submit">Buscar</button>
-            </form>
-            <nav aria-label="Navegação móvel">
-              {navItems.map((item) => {
-                const active = isSectionActive(item);
-                return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}>{item.label}</Link>;
-              })}
-              <Link to="/orcamento" aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined}>{QUOTE_PAGE_LABEL}</Link>
-              {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined}>{CUSTOMER_AREA_LABEL}</Link>}
-            </nav>
-          </div>
+          <>
+            {/* N-035: fundo escurecido com o mesmo gesto das outras sobreposições — toque fora fecha. */}
+            <div className="mobile-nav-backdrop" aria-hidden="true" onClick={closeMobileNav} />
+            <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+              <form className="mobile-search" role="search" onSubmit={submitSearch}>
+                <label className="sr-only" htmlFor="mobile-search">Buscar no catálogo</label>
+                <Search size={18} />
+                <input id="mobile-search" type="search" enterKeyHint="search" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Qual é a ideia?" />
+                <button type="submit">Buscar</button>
+              </form>
+              <nav aria-label="Navegação móvel">
+                {navItems.map((item) => {
+                  const active = isSectionActive(item);
+                  return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); closeMobileNav(); }}>{item.label}</Link>;
+                })}
+                <Link to="/orcamento" aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
+                {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}
+              </nav>
+            </div>
+          </>
         )}
       </header>
 
@@ -300,7 +311,16 @@ export function Layout({ children }: { children: ReactNode }) {
       <QuoteDrawer />
       {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar.
           N-037: `data-drawer` avisa o estilo que o painel de seleção está aberto, para o aviso subir acima do rodapé. */}
-      <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
+      <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : cart.lastAdded ? `${cart.lastAdded} na seleção.` : ''}</p>
+      {/* N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite.
+          Fica na região que já agrupa os avisos de ação; fora dela o leitor de tela acusava conteúdo solto. */}
+      {cart.lastAdded && !cart.canUndoClear && !cart.canUndoRemoval && !cart.selectionLimitReached && (
+        <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+          <span><strong>{cart.lastAdded}</strong> na seleção</span>
+          <button type="button" onClick={() => { cart.setDrawerOpen(true); cart.dismissLastAdded(); }}>Ver seleção</button>
+          <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastAdded}><X size={16} /></button>
+        </div>
+      )}
       {cart.canUndoClear && (
         <div className="selection-undo" data-drawer={cart.drawerOpen ? 'open' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Seleção limpa.</span>

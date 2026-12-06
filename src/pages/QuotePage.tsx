@@ -37,6 +37,7 @@ import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
 
 import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
+import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
 
 /** Atraso da gravação do rascunho depois da última edição (E-085). */
 const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
@@ -118,12 +119,15 @@ export default function QuotePage() {
   // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
   const [sending, setSending] = useState(false);
+
   const [submitError, setSubmitError] = useState('');
   const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
   // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
   // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
   const [assetBusy, setAssetBusy] = useState(false);
+  // N-047: briefing ou anexo em andamento não podem ser perdidos por um clique fora.
+  useUnsavedExitGuard(sending || assetBusy);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
 

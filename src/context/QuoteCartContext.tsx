@@ -30,6 +30,9 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   // conversão irreversível e o "Desfazer" deixava de restaurar o kit original.
   const [lastRemoved, setLastRemoved] = useState<CartState | null>(null);
   const [selectionLimitReached, setSelectionLimitReached] = useState(false);
+  // N-031: produto adicionado confirma no rodapé em vez de abrir o painel, que só
+  // interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s).
+  const [lastAdded, setLastAdded] = useState<string | null>(null);
   // N-039 (WCAG 2.2.1): avisos com ação ficam pelo menos 10 s e não expiram
   // enquanto o ponteiro ou o foco estão neles; a contagem recomeça ao sair.
   const [noticesPaused, setNoticesPaused] = useState(false);
@@ -70,6 +73,12 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
     const timeout = window.setTimeout(() => setSelectionLimitReached(false), NOTICE_MIN_DURATION_MS);
     return () => window.clearTimeout(timeout);
   }, [selectionLimitReached, noticesPaused]);
+
+  useEffect(() => {
+    if (!lastAdded || noticesPaused) return;
+    const timeout = window.setTimeout(() => setLastAdded(null), NOTICE_MIN_DURATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [lastAdded, noticesPaused]);
 
   useEffect(() => {
     try {
@@ -143,7 +152,9 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
           elapsed_band: firstSelectionBand(Date.now() - visitStartedAtRef.current),
         });
       }
-      setDrawerOpen(true);
+      // N-031: abrir o painel a cada produto interrompia quem montava um kit inteiro.
+      if (state.items.length === 0) setDrawerOpen(true);
+      else setLastAdded(product.name);
     },
     [state.items],
   );
@@ -199,9 +210,11 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
         setLastRemoved(null);
       },
       dismissLastRemoval: () => setLastRemoved(null),
+      lastAdded,
+      dismissLastAdded: () => setLastAdded(null),
       setNoticesPaused,
     }),
-    [addProduct, drawerOpen, lastCleared, lastRemoved, selectionLimitReached, state],
+    [addProduct, drawerOpen, lastAdded, lastCleared, lastRemoved, selectionLimitReached, state],
   );
 
   return <QuoteCartContext.Provider value={value}>{children}</QuoteCartContext.Provider>;

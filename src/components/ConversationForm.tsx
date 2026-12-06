@@ -9,6 +9,7 @@ import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, l
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
+import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
 import type { ContactLead, QuoteResponseChannel } from '../types';
 
 const initialLead: ContactLead = EMPTY_CONTACT_LEAD;
@@ -40,6 +41,9 @@ export function ConversationForm() {
   const [submitError, setSubmitError] = useState('');
   const [success, setSuccess] = useState('');
   const [draftNotice, setDraftNotice] = useState('');
+  // N-047: sair com o formulário preenchido e não enviado pede confirmação.
+  const dirty = !success && Object.entries(lead).some(([key, value]) => (key === 'privacyAccepted' ? value === true : String(value ?? '').trim().length > 0));
+  useUnsavedExitGuard(dirty);
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);

@@ -264,7 +264,9 @@ p { text-wrap: pretty; }
 
 /* E-144: a gaveta rola dentro da janela; sem o limite de altura os ?ltimos links ficam inalcan??veis em tela baixa. */
 /* N-036: menu de celular com altura limitada à janela e rolagem interna. */
-.mobile-nav { max-height: calc(100vh - var(--header-height)); max-height: calc(100dvh - var(--header-height)); padding: 18px 24px 28px; overflow-y: auto; overscroll-behavior: contain; background: var(--white); border-top: 1px solid var(--line); }.mobile-nav nav, .quote-items__list{ display: grid; }
+/* N-035: fundo do menu de celular escurece o conteúdo e fecha ao toque fora. */
+.mobile-nav-backdrop { position: fixed; z-index: var(--z-tray); inset: var(--header-height) 0 0; background: rgb(15 17 16 / 0.52); }
+.mobile-nav { position: relative; z-index: var(--z-fab); max-height: calc(100vh - var(--header-height)); max-height: calc(100dvh - var(--header-height)); padding: 18px 24px 28px; overflow-y: auto; overscroll-behavior: contain; background: var(--white); border-top: 1px solid var(--line); }.mobile-nav nav, .quote-items__list{ display: grid; }
 
 .mobile-nav nav a { min-height: 52px; display: flex; align-items:center; justify-content:space-between; border-bottom: 1px solid var(--line); font-weight: 750; }
 
@@ -1047,6 +1049,14 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .selection-undo button { min-height: 32px; display: inline-grid; place-items: center; color: var(--ink); background: var(--acid); border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
 
 .selection-undo button:first-of-type { padding: 0 12px; }
+
+/* N-031: confirmação de produto adicionado no rodapé; o nome do produto não estica a pílula.
+   Mais estreita e acima da bandeja de comparação, para não cobrir "Limpar comparação" (E-147). */
+.selection-undo--added { max-width: min(360px, calc(100vw - 32px)); }
+.selection-undo--added span { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body:has(.compare-tray .compare-tray__header-actions) .selection-undo--added {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 196px);
+}
 .selection-undo button:last-child { width: 32px; color: #fff; background: transparent; }
 
 .empty-quote,
