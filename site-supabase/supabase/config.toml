@@ -1,0 +1,48 @@
+project_id = "site-promo-brindes"
+
+[api]
+enabled = true
+port = 56321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 56322
+shadow_port = 56320
+major_version = 17
+
+[db.pooler]
+enabled = false
+port = 56329
+
+[studio]
+enabled = true
+port = 56323
+
+[local_smtp]
+enabled = true
+port = 56324
+
+[analytics]
+enabled = true
+port = 56327
+backend = "postgres"
+
+[auth]
+site_url = "https://promo-brindes-v1.vercel.app"
+# Login e recuperação sempre retornam à aplicação pública canônica. Previews
+# não recebem códigos de autenticação: eles usam mocks nos testes de interface.
+additional_redirect_urls = [
+  "https://promo-brindes-v1.vercel.app/auth/confirm",
+  "https://promo-brindes-v1.vercel.app/definir-senha",
+]
+enable_signup = true
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+otp_expiry = 3600
+otp_length = 8
