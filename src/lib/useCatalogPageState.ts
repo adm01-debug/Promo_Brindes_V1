@@ -52,7 +52,8 @@ const PLACE_PARAMS = new Set(['q', 'sku', 'categorias', 'categoria', 'nome', 'pa
  * rótulo e destino saem daqui, então `origem` não abre redirecionamento. */
 export const catalogOrigin = (value?: string | null): { label: string; to: string } | null => {
   const [key, slug] = (value || '').split(':');
-  if (key === 'ideia') return { label: slug && getIdeaLanding(slug) ? `Voltar à ideia: ${getIdeaLanding(slug)!.title}` : 'Voltar às ideias', to: (slug && getIdeaLanding(slug) && `/ideias/${slug}`) || '/ideias' };
+  const landing = getIdeaLanding(slug);
+  if (key === 'ideia') return landing ? { label: `Voltar à ideia: ${landing.title}`, to: `/ideias/${landing.id}` } : { label: 'Voltar às ideias', to: '/ideias' };
   if (key === 'colecao') return slug ? { label: 'Voltar à coleção', to: `/catalogos?colecao=${encodeURIComponent(slug)}` } : null;
   if (key === 'kit') return { label: 'Voltar ao kit', to: '/montar-kit' };
   if (key === 'home') return { label: 'Voltar ao início', to: '/' };
