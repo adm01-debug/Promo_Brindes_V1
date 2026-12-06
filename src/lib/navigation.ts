@@ -26,6 +26,8 @@ export const navSections: NavSection[] = [
   { to: '/catalogos', label: 'Catálogos', description: 'Coleções prontas por campanha para começar mais rápido.', inMenu: true, inFooter: true },
   { to: '/datas-comemorativas', label: 'Datas comemorativas', description: 'O que presentear em cada data do calendário.', inMenu: true, inFooter: true },
   { to: '/montar-kit', label: 'Monte seu kit', description: 'Combine itens em um kit com preço por volume.', inMenu: true, inFooter: true },
+  // N-065: as landings de ideias existiam sem índice e só apareciam no rodapé.
+  { to: '/ideias', label: 'Ideias', description: 'Curadorias por contexto de campanha para começar sem folha em branco.', inMenu: true, inFooter: true },
   { to: '/catalogo?perfil=novos', label: 'Tendências', description: 'Lançamentos e itens que estão em alta.', catalogQuery: true, inMenu: true, inFooter: true },
   { to: '/sobre', label: 'Como funciona', description: 'O caminho da ideia ao briefing.', inMenu: true, inFooter: true },
   { to: '/contato', label: 'Fale com a gente', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: true, inFooter: true },

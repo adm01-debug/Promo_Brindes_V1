@@ -43,6 +43,7 @@ describe('sitemap público', () => {
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/catalogos</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/montar-kit</loc>');
+    expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/ideias</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/ideias/onboarding</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/catalogos?colecao=onboarding-com-cultura</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/catalogos?colecao=novas-tendencias</loc>');
@@ -53,7 +54,9 @@ describe('sitemap público', () => {
     expect(fetchMock).toHaveBeenCalledTimes(50);
     const lastCall = fetchMock.mock.calls[fetchMock.mock.calls.length - 1];
     const lastUrl = new URL(String(lastCall?.[0]));
-    expect(lastUrl.searchParams.get('limit')).toBe('945');
+    // 944 = 945 páginas estáticas + o índice de ideias (N-065), menos uma URL
+    // reservada para o produto que ocupa a última vaga do limite de 50 mil.
+    expect(lastUrl.searchParams.get('limit')).toBe('944');
     expect(lastUrl.searchParams.get('order')).toBe('created_at.desc.nullslast,id.asc');
   });
 

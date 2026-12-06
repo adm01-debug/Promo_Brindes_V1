@@ -617,6 +617,28 @@ test('o card de eventos abre a landing e termina na curadoria do evento', async 
   await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
 });
 
+test('o índice de ideias reúne as quatro landings e leva a cada uma', async ({ page }) => {
+  await page.goto('/');
+  // N-065: a seção só existia no rodapé e `IdeaLandingPage` já mandava para
+  // `/ideias`, que respondia 404. O caminho menu → índice → landing é o que
+  // transforma quatro páginas isoladas em uma seção navegável.
+  await page.getByRole('link', { name: 'Ideias', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/ideias$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Não comece pela');
+  // Cada card leva à landing do seu tema; os títulos vêm de shared/ideaLandingPages.ts.
+  const cards: Array<[string, string]> = [
+    ['Onboarding que começa antes do primeiro dia', '/ideias/onboarding'],
+    ['Eventos que continuam depois da credencial', '/ideias/eventos'],
+    ['Presentes para relações que merecem ficar', '/ideias/clientes-vip'],
+    ['Escolhas de menor impacto, sem selo automático', '/ideias/sustentaveis'],
+  ];
+  for (const [rotulo, destino] of cards) {
+    await expect(page.getByRole('link', { name: new RegExp(rotulo, 'i') })).toHaveAttribute('href', destino);
+  }
+  await page.getByRole('link', { name: /Eventos que continuam/i }).click();
+  await expect(page).toHaveURL(/\/ideias\/eventos$/);
+});
+
 test('ache pelo briefing transforma intenção em filtros explicáveis e compartilháveis', async ({ page }) => {
   await page.goto('/');
   const finder = page.locator('#ache-pelo-briefing');

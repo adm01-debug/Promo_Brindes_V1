@@ -488,7 +488,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 
 ### N-060 · [médio · S] · Indicador visível do item ativo no menu de celular
 - **O que é:** no celular o item ativo é invisível: a classe muda a cor para a mesma cor do texto e o sublinhado só existe na versão de desktop.
-- **Como fazer:** no estilo, marcar o item pela própria marcação de página corrente em `src/styles.css:643-645, 744-751`, com cor e marcador próprios.
+- **Como fazer:** no estilo, marcar o item pela própria marcação de página corrente em `src/styles.css` (~268), com cor e marcador próprios. **Entregue:** `.mobile-nav nav a[aria-current='page']` usa `--green-dark` e barra de 3px à esquerda (`box-shadow`), marcador que não depende só de matiz — o realce por `::after` continua valendo porque o mesmo `aria-current` marca o link na versão de desktop.
 - **Benefício:** orientação no dispositivo em que o menu é mais usado.
 - **Referência:** WCAG 1.4.1 (uso de cor); Material Design 3, item ativo.
 - Depende de: N-052.
@@ -528,6 +528,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** transforma páginas isoladas de busca em uma seção navegável.
 - **Referência:** NN/g, páginas de índice de categoria.
 - Depende de: N-058.
+- **Entregue:** `src/pages/IdeaIndexPage.tsx` (lista as quatro ideias, com atalho para a curadoria de cada uma), rota `/ideias` em `src/App.tsx` e em `vercel.json`, mapa `ideias` em `api/site-page.ts`, URL em `api/sitemap.ts`, item `Ideias` em `src/lib/navigation.ts` (menu e rodapé) e evento `idea_index_opened` em `src/lib/analytics.ts`. A trilha da landing ganhou o nível do meio e as trilhas publicadas (shell e página) continuam idênticas — `tests/ui/seo-route-parity.test.tsx`. Cobertura em `tests/ui/indice-ideias.test.tsx`.
 
 ### N-066 · [médio · S] · Atalhos de pular para filtros e resultados
 - **O que é:** além do atalho para o conteúdo, o catálogo oferece pular para os filtros e para os resultados.

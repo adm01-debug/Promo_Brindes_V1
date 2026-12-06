@@ -176,7 +176,8 @@ describe('E-133: trilha publicada nas landings de ideias e nas coleções', () =
     const head = await shellHead({ page: 'ideia', topic: 'eventos' });
     const serverLd = jsonLdOf(head) as { '@graph': Array<{ '@type': string; itemListElement: Array<{ position: number; item: string }> }> };
     const trail = serverLd['@graph'].find((node) => node['@type'] === 'BreadcrumbList');
-    expect(trail?.itemListElement.map((item) => [item.position, item.item])).toEqual([[1, `${ORIGIN}/`], [2, `${ORIGIN}/ideias/eventos`]]);
+    // N-065: o índice `/ideias` passou a existir e é o nível do meio da trilha.
+    expect(trail?.itemListElement.map((item) => [item.position, item.item])).toEqual([[1, `${ORIGIN}/`], [2, `${ORIGIN}/ideias`], [3, `${ORIGIN}/ideias/eventos`]]);
 
     render(<MemoryRouter initialEntries={['/ideias/eventos']}><Routes><Route path="/ideias/:topic" element={<IdeaLandingPage />} /></Routes></MemoryRouter>);
     await waitFor(() => expect(document.getElementById('page-json-ld')).not.toBeNull());

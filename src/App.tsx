@@ -32,6 +32,7 @@ const AuthConfirmPage = lazy(() => import('./pages/AuthConfirmPage'));
 const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
 const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
 const IdeaLandingPage = lazy(() => import('./pages/IdeaLandingPage'));
+const IdeaIndexPage = lazy(() => import('./pages/IdeaIndexPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
@@ -142,6 +143,7 @@ export default function App() {
                     {/* N-014: confirmação do briefing com endereço próprio. */}
                     <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     <Route path="/sobre" element={<AboutPage />} />
                     <Route path="/contato" element={<ContactPage />} />

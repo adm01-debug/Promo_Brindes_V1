@@ -64,6 +64,8 @@ export function Layout({ children }: { children: ReactNode }) {
     if (pathname.startsWith('/catalogos')) return '/catalogos';
     if (pathname.startsWith('/datas-comemorativas')) return '/datas-comemorativas';
     if (pathname.startsWith('/montar-kit')) return '/montar-kit';
+    // N-065: o índice e as landings são a mesma seção do menu.
+    if (pathname === '/ideias' || pathname.startsWith('/ideias/')) return '/ideias';
     if (pathname.startsWith('/sobre')) return '/sobre';
     if (pathname.startsWith('/contato')) return '/contato';
     return null;

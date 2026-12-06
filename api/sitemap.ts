@@ -1,4 +1,4 @@
-import { ideaLandingIds } from '../shared/ideaLandingPages.js';
+import { ideaLandingIds, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { configuredSiteOrigin } from './_lib/publicProductPage.js';
@@ -49,6 +49,8 @@ const STATIC_PAGES = [
   { path: '/', changeFrequency: 'weekly', priority: '1.0' },
   { path: '/catalogo', changeFrequency: 'daily', priority: '0.9' },
   { path: '/catalogos', changeFrequency: 'weekly', priority: '0.8' },
+  // N-065: o índice das ideias é o nível acima das quatro landings abaixo.
+  { path: IDEA_INDEX_PATH, changeFrequency: 'monthly', priority: '0.7' },
   { path: '/montar-kit', changeFrequency: 'weekly', priority: '0.8' },
   { path: '/datas-comemorativas', changeFrequency: 'monthly', priority: '0.8' },
   { path: '/sobre', changeFrequency: 'monthly', priority: '0.6' },

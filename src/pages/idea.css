@@ -14,3 +14,20 @@
 .idea-landing-state { min-height: 560px; display: grid; align-content: center; justify-items: start; gap: 16px; }
 .idea-landing-state h1 { margin: 0; font-size: clamp(3rem, 6vw, 6rem); letter-spacing: -.08em; }
 .idea-landing-state p { max-width: 570px; margin: 0; color: var(--muted); }
+
+/* N-065: índice das ideias. Mesmo vocabulário visual da landing (fundo escuro
+   no herói, cartão com borda de tinta), sem repetir a escala gigante do herói:
+   esta página é porta de entrada, não manifesto. */
+.idea-index-hero { padding-block: clamp(56px, 8vw, 104px); color: var(--white); background: var(--ink); }
+.idea-index-hero h1 { max-width: 900px; margin: 16px 0; font-size: clamp(2.6rem, 6vw, 6rem); letter-spacing: -.08em; line-height: .86; }
+.idea-index-hero p { max-width: 720px; margin: 0; color: #e4e2db; font-size: 1rem; line-height: 1.7; }
+.idea-index__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.idea-index__card { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 24px; color: var(--ink); background: var(--white); border: 1.5px solid var(--ink); border-radius: 18px; transition: box-shadow 180ms ease, transform 180ms ease; }
+.idea-index__card:hover { box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
+.idea-index__card > span:first-child { color: var(--blue); font-size: .67rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.idea-index__card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.045em; line-height: 1.12; }
+.idea-index__card p { flex: 1; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.58; }
+.idea-index__action { display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); font-size: .72rem; font-weight: 850; text-transform: uppercase; letter-spacing: .06em; }
+.idea-index__catalog { margin: 32px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.8; }
+.idea-index__catalog a { color: var(--green-dark); font-weight: 750; }
+@media (prefers-reduced-motion: reduce) { .idea-index__card { transition: none; } .idea-index__card:hover { transform: none; } }

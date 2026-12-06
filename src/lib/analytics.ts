@@ -59,6 +59,9 @@ export interface FunnelEventMap {
   occasion_exported: { occasion_id: string; type: 'occasion' | 'planning' };
   occasion_catalog_opened: { occasion_id: string; idea: string };
   idea_landing_viewed: { topic: string; result_count: number };
+  // N-065: o índice abre a mesma curadoria da landing; separar o evento mantém
+  // a conversão da landing comparável com a do índice.
+  idea_index_opened: { topic: string; placement: 'card' | 'atalho' };
   idea_catalog_opened: { topic: string; placement: 'hero' | 'referencias' };
   contact_submitted: { channel: 'form'; has_message: boolean };
   contact_draft_opened: { has_message: boolean };
@@ -138,6 +141,7 @@ const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof Funne
   occasion_exported: ['occasion_id', 'type'],
   occasion_catalog_opened: ['occasion_id', 'idea'],
   idea_landing_viewed: ['topic', 'result_count'],
+  idea_index_opened: ['topic', 'placement'],
   idea_catalog_opened: ['topic', 'placement'],
   contact_submitted: ['channel', 'has_message'],
   contact_draft_opened: ['has_message'],
@@ -183,7 +187,7 @@ function safeProperties<Name extends FunnelEventName>(name: Name, properties: Fu
 
 const PUBLIC_ANALYTICS_PATHS = new Set([
   '/', '/catalogo', '/catalogos', '/montar-kit', '/datas-comemorativas', '/orcamento',
-  '/selecoes/compartilhada', '/sobre', '/contato', '/privacidade',
+  '/selecoes/compartilhada', '/ideias', '/sobre', '/contato', '/privacidade',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta',
 ]);
 

@@ -269,6 +269,10 @@ p { text-wrap: pretty; }
 .mobile-nav { position: relative; z-index: var(--z-fab); max-height: var(--menu-max, calc(100dvh - var(--header-height))); padding: 18px 24px 28px; overflow-y: auto; overscroll-behavior: contain; background: var(--white); border-top: 1px solid var(--line); }.mobile-nav nav, .quote-items__list{ display: grid; }
 
 .mobile-nav nav a { min-height: 52px; display: flex; align-items:center; justify-content:space-between; border-bottom: 1px solid var(--line); font-weight: 750; }
+/* N-060: no celular o item ativo ganhava `--ink` sobre texto que já é escuro e sublinhado
+   que só existe no desktop (`::after` de 2px) — sumia. Cor de ação e barra à esquerda
+   distinguem sem depender só do matiz (WCAG 1.4.1). */
+.mobile-nav nav a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 3px 0 0 var(--green); padding-left: 12px; }
 
 .mobile-search { height: 50px; display: flex; align-items:center; gap: 10px; margin-bottom: 14px; padding-left: 15px; background: var(--paper); border-radius: 12px; }.mobile-search input, .catalog-search input{ min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; }
 

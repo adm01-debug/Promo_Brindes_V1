@@ -3,12 +3,12 @@ import { configuredSiteOrigin, loadAppShell } from './_lib/publicProductPage.js'
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYears.js';
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
-import { ideaLandingIds, ideaLandingMeta } from '../shared/ideaLandingPages.js';
+import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
 import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { catalogCanonicalPath, publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
-import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 
 interface VercelRequest {
@@ -76,6 +76,16 @@ const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map(
   breadcrumbs: ideaLandingBreadcrumbs(id, ideaLandingMeta[id].title),
 }]));
 
+// N-065: o índice da seção. Entra no mesmo mapa das landings porque as duas rotas
+// são `/ideias` e `/ideias/:topic`; sem ele, `/ideias` respondia 404 com `noindex`
+// enquanto a trilha da landing já apontava para cá.
+const ideaIndexPage: StaticPage = {
+  path: IDEA_INDEX_PATH,
+  title: `${ideaLandingMeta.ideias.title} | ${SITE_NAME}`,
+  description: ideaLandingMeta.ideias.description,
+  breadcrumbs: ideaIndexBreadcrumbs(),
+};
+
 function queryValue(request: VercelRequest, key: Exclude<keyof SitePageQuery, 'page'>): string {
   // E-013: o contrato dos parâmetros vive em `api/_lib/schemas/pages.ts`; valor
   // fora dele vira `''` e cai no 404 do shell, sem chegar em mapa nenhum.
@@ -96,6 +106,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
   const page = pageParam(request.query, 'page');
   if (!page) return null;
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
+  if (page === 'ideias') return ideaIndexPage;
   if (page === 'catalogos') {
     const collectionId = resolveCatalogEditorialId(queryValue(request, 'colecao'));
     const collection = collectionId ? catalogPreviews()[collectionId] : undefined;

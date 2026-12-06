@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 // N-061: as páginas de segundo nível deixam de ser becos sem saída.
 const paginas = [
-  ['IdeaLandingPage', ['Ideias', '/ideias']],
+  // N-065: o nível do meio é o rótulo da fonte única de navegação, não um literal.
+  ['IdeaLandingPage', ["navLabelFor('/ideias')", '/ideias']],
   ['CatalogsPage', ['Catálogos']],
   ['CommemorativeDatesPage', ['Datas comemorativas']],
   ['KitBuilderPage', ['Montar kit']],

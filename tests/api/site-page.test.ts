@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
-import { ideaLandingIds, ideaLandingMeta } from '../../shared/ideaLandingPages.js';
+import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
 import { catalogSocialImages, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
@@ -150,6 +150,28 @@ describe('HTML inicial das páginas estáticas', () => {
       expect(result.body).toContain(`content="${escapeHtml(ideaLandingMeta[id].description)}"`);
       expect(result.body).toContain(`https://promo-brindes-v1.vercel.app/ideias/${id}`);
     }
+  });
+
+  it('publica o índice de ideias com rewrite, título próprio e trilha de três níveis (N-065)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
+    const posicao = (source: string) => config.rewrites?.findIndex((rewrite) => rewrite.source === source) ?? -1;
+    expect(config.rewrites).toContainEqual({ source: IDEA_INDEX_PATH, destination: '/api/site-page?page=ideias' });
+    // Ordem importa: `/ideias` antes de `/ideias/:topic`, senão o tópico
+    // receberia o HTML do índice.
+    expect(posicao(IDEA_INDEX_PATH)).toBeGreaterThanOrEqual(0);
+    expect(posicao(IDEA_INDEX_PATH)).toBeLessThan(posicao('/ideias/:topic'));
+
+    const { result, response } = responseDouble();
+    await handler({ method: 'GET', query: { page: 'ideias' } }, response);
+    expect(result.statusCode).toBe(200);
+    expect(result.headers.get('X-Robots-Tag')).toBeUndefined();
+    expect(result.body).toContain(`<title>${escapeHtml(`${ideaLandingMeta.ideias.title} | ${SITE_NAME}`)}</title>`);
+    expect(result.body).toContain(`content="${escapeHtml(ideaLandingMeta.ideias.description)}"`);
+    expect(result.body).toContain(`https://promo-brindes-v1.vercel.app${IDEA_INDEX_PATH}`);
   });
 
   it('publica o montador de kits com rewrite e metadados indexáveis próprios', async () => {
