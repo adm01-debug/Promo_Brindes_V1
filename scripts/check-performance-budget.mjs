@@ -230,7 +230,11 @@ try {
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
-  assertBudget('Bundle de entrada', entry, rawBytes(303));
+  // Recalibrado em 06/12/2026 de 303 para 305 KiB (N-014/N-007/N-016): o
+  // retorno unico e o historico de filtros acrescentam ~0,9 KiB real, medidos
+  // aqui; o CI (perfil worst-case) mediu 303,4 KiB na mesma arvore. Mesmo
+  // criterio: ~2 KiB sobre a medicao observada do runner.
+  assertBudget('Bundle de entrada', entry, rawBytes(305));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o

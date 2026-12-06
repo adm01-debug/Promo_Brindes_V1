@@ -92,7 +92,7 @@ test('é determinístico e funciona em caminho com espaço e acento', () => {
 
 test('mede a entrada declarada no manifest mesmo quando ela não se chama index-*', () => {
   const result = check({ files: { 'main-0a1b2c3d.js': compressible(320) }, manifest: entryOnly('main-0a1b2c3d.js') });
-  assertRejected(result, /^Bundle de entrada: 320\.0 KiB excede o limite de 303 KiB\.\n$/);
+  assertRejected(result, /^Bundle de entrada: 320\.0 KiB excede o limite de 305 KiB\.\n$/);
 });
 
 test('não confunde um chunk lazy chamado index-* com a entrada', () => {
@@ -103,7 +103,7 @@ test('não confunde um chunk lazy chamado index-* com a entrada', () => {
       'node_modules/pkg/index.js': { file: 'assets/index-aaaa1111.js', isDynamicEntry: true },
     },
   });
-  assertRejected(result, /^Bundle de entrada: 320\.0 KiB excede o limite de 303 KiB\.\n$/);
+  assertRejected(result, /^Bundle de entrada: 320\.0 KiB excede o limite de 305 KiB\.\n$/);
 });
 
 test('falha fechado quando o manifest aponta chunk que não foi medido', () => {
@@ -143,7 +143,7 @@ test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
   for (const [scenario, pattern] of [
     [{ files: { ...entry, 'a.css': compressible(192) }, manifest }, /^CSS total: 192\.0 KiB excede o limite de 191 KiB\.\n$/],
     [{ files: { ...entry, 'a.js': compressible(551), 'b.js': compressible(533) }, manifest }, /^JavaScript total: 1085\.0 KiB excede o limite de 1084 KiB\.\n$/],
-    [{ files: { 'index-0a1b2c3d.js': compressible(304) }, manifest }, /^Bundle de entrada: 304\.0 KiB excede o limite de 303 KiB\.\n$/],
+    [{ files: { 'index-0a1b2c3d.js': compressible(306) }, manifest }, /^Bundle de entrada: 306\.0 KiB excede o limite de 305 KiB\.\n$/],
     [{ files: { ...entry, 'a.css': incompressible(35) }, manifest }, /^CSS total \(Brotli\): 35\.0 KiB excede o limite de 34 KiB\.\n$/],
     [
       { files: { ...entry, ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(44.4)])) }, manifest },
