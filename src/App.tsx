@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { RouteProgress } from './components/RouteProgress';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { QuoteCartProvider } from './context/QuoteCartContext';
@@ -131,6 +132,8 @@ export default function App() {
             {/* E-172: a barreira da rota fica dentro do layout, para que um erro
                 de página não derrube menu e rodapé. */}
             <Layout>
+              {/* N-075: barra no topo quando a troca de rota passa do limiar. */}
+              <RouteProgress />
               <Suspense fallback={<RouteFallback />}>
                 <RouteBoundary>
                   <Routes>

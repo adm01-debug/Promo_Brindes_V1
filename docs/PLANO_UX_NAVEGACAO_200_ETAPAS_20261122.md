@@ -612,6 +612,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** novo `src/components/RouteProgress.tsx` montado ao lado do gerenciador de rolagem em `src/App.tsx:106`, reagindo à mudança de localização com atraso de cerca de 150 milissegundos.
 - **Benefício:** o clique passa a ter resposta imediata, o que elimina o clique repetido por impressão de travamento.
 - **Referência:** Material Design 3, indicadores de progresso lineares.
+- **Entregue:** novo `src/components/RouteProgress.tsx` (atraso de 150 ms, `role="progressbar"`, some a cada troca de rota) montado em `src/App.tsx` antes do `Suspense`; CSS `.route-progress` fixo no topo com `z-index: var(--z-notice)`. Testado em `src/components/RouteProgress.test.tsx`.
 - **[mockup]**
 
 ### N-076 · [alto · M] · Conteúdo inicial no documento em vez de tela branca
@@ -640,6 +641,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** dentro do bloco de preferência de menos movimento em `src/styles.css:3962-3971`, reativar os indicadores com uma animação longa de opacidade, que não envolve deslocamento.
 - **Benefício:** quem usa a preferência (por enxaqueca, vertigem ou escolha) continua sabendo que o site está trabalhando.
 - **Referência:** WCAG 2.3.3 (animação a partir de interação); as diretrizes pedem reduzir movimento, não remover feedback.
+- **Entregue:** com `prefers-reduced-motion: reduce`, o indicador de rota passa de pulo para `loading-pulse` (opacidade) e a barra de progresso usa `route-progress-pulse`; ambos com `!important` para vencer a regra global de 0,01 ms. Contrato em `src/lib/reducedMotionFeedback.test.ts`.
 
 ### N-080 · [alto · S] · Estado pressionado em toda a camada de ação
 - **O que é:** nenhum botão ou link do site tem estado pressionado, e o realce nativo de toque foi removido.
