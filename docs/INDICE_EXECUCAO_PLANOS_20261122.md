@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 01:27 UTC · HEAD em `8a722ecc` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 01:34 UTC · HEAD em `44b788e3` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 93 | 107 |
-| **Total** | **390** | **278** | **112** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 94 | 106 |
+| **Total** | **390** | **279** | **111** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -139,7 +139,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:180`<br>`e2e/smoke.spec.ts:221`<br>`src/pages/QuotePage.context.test.tsx:460` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1312`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1316` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1616`<br>`src/components/Layout.tsx:338` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1616`<br>`src/components/Layout.tsx:339` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:309` |
 | `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2153`<br>`src/lib/useCatalogPageState.ts:338` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:41` |
@@ -255,14 +255,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-026` | — | `src/components/BackLink.tsx:17` |
 | `N-027` | — | `src/components/BackLink.tsx:20`<br>`src/components/BackLink.tsx:28`<br>`src/lib/analytics.ts:8` |
 | `N-028` | — | `docs/agentes/regras-dominio.md:69` |
-| `N-029` | — | `src/components/Layout.tsx:142`<br>`src/components/ProductGallery.tsx:32`<br>`src/components/QuoteDrawer.tsx:115` |
+| `N-029` | — | `src/components/Layout.tsx:143`<br>`src/components/ProductGallery.tsx:32`<br>`src/components/QuoteDrawer.tsx:115` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:135`<br>`src/components/QuoteDrawer.tsx:41` |
-| `N-031` | — | `src/components/Layout.tsx:341`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
+| `N-031` | — | `src/components/Layout.tsx:342`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
-| `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:99` |
-| `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:146`<br>`src/components/Layout.tsx:257` |
-| `N-036` | — | `src/components/Layout.tsx:43`<br>`tests/ui/menu-movel-rolagem.test.tsx:21` |
-| `N-037` | — | `src/components/Layout.tsx:343` |
+| `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:100` |
+| `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:147`<br>`src/components/Layout.tsx:258` |
+| `N-036` | — | `src/components/Layout.tsx:44`<br>`tests/ui/menu-movel-rolagem.test.tsx:21` |
+| `N-037` | — | `src/components/Layout.tsx:344` |
 | `N-038` | — | `src/styles/README.md:6` |
 | `N-039` | — | `src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:34`<br>`src/context/QuoteCartContext.tsx:36` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:33` |
@@ -275,9 +275,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-047` | — | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:319`<br>`src/components/ConversationForm.tsx:46` |
 | `N-048` | — | `src/components/ConversationForm.tsx:43`<br>`src/lib/contactDraft.ts:7` |
 | `N-049` | — | `src/lib/analytics.ts:10` |
-| `N-050` | — | `e2e/smoke.spec.ts:1427`<br>`e2e/smoke.spec.ts:1442`<br>`src/components/Layout.tsx:43` |
+| `N-050` | — | `e2e/smoke.spec.ts:1427`<br>`e2e/smoke.spec.ts:1442`<br>`src/components/Layout.tsx:44` |
 | `N-051` | — | `src/components/Breadcrumbs.test.tsx:7`<br>`src/components/Breadcrumbs.test.tsx:11`<br>`src/components/Breadcrumbs.tsx:5` |
-| `N-052` | — | `src/components/Layout.tsx:61`<br>`tests/ui/menu-ativo-secao.test.tsx:8`<br>`tests/ui/menu-ativo-secao.test.tsx:12` |
+| `N-052` | — | `src/components/Layout.tsx:62`<br>`tests/ui/menu-ativo-secao.test.tsx:8`<br>`tests/ui/menu-ativo-secao.test.tsx:12` |
 | `N-053` | — | `src/components/Breadcrumbs.tsx:31` |
 | `N-054` | — | `shared/pageMeta.ts:5` |
 | `N-055` | — | `src/components/RouteAnnouncer.test.tsx:1`<br>`src/components/RouteAnnouncer.test.tsx:49`<br>`src/components/RouteAnnouncer.test.tsx:66` |
@@ -303,6 +303,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-080` | — | `tests/scripts/reduced-motion-feedback.test.ts:24`<br>`tests/scripts/reduced-motion-feedback.test.ts:27` |
 | `N-081` | — | `tests/scripts/reduced-motion-feedback.test.ts:35` |
 | `N-082` | — | `src/components/ConversationForm.test.tsx:42`<br>`tests/scripts/reduced-motion-feedback.test.ts:35` |
+| `N-083` | — | `src/components/PrefetchLink.test.tsx:10`<br>`src/components/PrefetchLink.test.tsx:11`<br>`src/components/PrefetchLink.tsx:5` |
 | `N-088` | — | `src/App.tsx:96`<br>`src/App.tsx:99`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.ts:14` |

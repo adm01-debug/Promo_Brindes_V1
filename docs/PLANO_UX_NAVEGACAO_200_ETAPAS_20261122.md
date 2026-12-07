@@ -672,6 +672,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **O que é:** nenhuma rota é pré-carregada: todo primeiro clique paga o download do pedaço de código da página.
 - **Como fazer:** novo `src/components/PrefetchLink.tsx` que, ao passar o ponteiro ou receber foco, dispara a mesma importação da rota; usar nos links de menu de `src/components/Layout.tsx:156-159, 194-197`.
 - **Benefício:** o clique de menu passa a abrir quase imediatamente, sem mudar nada no servidor.
+- **Entregue:** `src/components/PrefetchLink.tsx` dispara uma vez ao passar o ponteiro ou receber foco, via `src/lib/routePrefetch.ts` (mesmas importações do `lazy()`); usado nos dois menus de `src/components/Layout.tsx`. Com economia de dados ou rede 2G o download só começa no clique. Testes em `src/lib/routePrefetch.test.ts` e `src/components/PrefetchLink.test.tsx`.
 - **Referência:** padrão de pré-carregamento por intenção.
 
 ### N-084 · [alto · S] · Erro de rota dentro do layout

@@ -8,6 +8,7 @@ import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navSections } from '../lib/navig
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
+import { PrefetchLink } from './PrefetchLink';
 import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
@@ -225,7 +226,7 @@ export function Layout({ children }: { children: ReactNode }) {
               // N-065: `data-short-label` é o rótulo usado abaixo de 1360px, onde o
               // cabeçalho não caberia com o nome completo. O nome acessível não
               // muda: o texto completo continua no DOM, acessível a leitor de tela.
-              return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} data-short-label={item.shortLabel} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('header', item.to); }}><span>{item.label}</span></Link>;
+              return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} data-short-label={item.shortLabel} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('header', item.to); }}><span>{item.label}</span></PrefetchLink>;
             })}
           </nav>
           <SearchAutocomplete
@@ -266,7 +267,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <nav aria-label="Navegação móvel">
                 {navItems.map((item) => {
                   const active = isSectionActive(item);
-                  return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav(); }}>{item.label}</Link>;
+                  return <PrefetchLink key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav(); }}>{item.label}</PrefetchLink>;
                 })}
                 <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}
