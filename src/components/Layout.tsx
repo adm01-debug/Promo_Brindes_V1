@@ -213,7 +213,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <aside className="utility-bar" aria-label="Atendimento rápido">
         <div className="container utility-bar__inner">
           <span><i aria-hidden="true" /> Estratégia de marca em forma de presente</span>
-          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> {CUSTOMER_AREA_LABEL}</Link>}<a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
+          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> {CUSTOMER_AREA_LABEL}</Link>}<a className="utility-bar__urgent" href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
         </div>
       </aside>
       <header ref={headerRef} className="site-header">
@@ -312,6 +312,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Promo Brindes</h2>
+            {/* N-106: institucionais vivem só aqui agora que saíram do topo. */}
             <Link to="/sobre" aria-current={location.pathname === '/sobre' ? 'page' : undefined}>Como funciona</Link>
             <Link to="/contato" aria-current={location.pathname === '/contato' ? 'page' : undefined}>Contato</Link>
             <Link to="/privacidade" aria-current={location.pathname === '/privacidade' ? 'page' : undefined}>Privacidade</Link>

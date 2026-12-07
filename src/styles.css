@@ -1269,7 +1269,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .footer-grid span { color: #b6bbb7; font-size: 0.74rem; line-height: 1.4; }
 /* N-112: alvo de 44px e marcação da página atual nos 17 links secundários. */
 .footer-grid a { min-height: 44px; display: inline-flex; align-items: center; }
-.footer-grid a[aria-current='page'] { color: #fff; }.footer-grid a[aria-current='page'], .footer-grid a:hover, .category-card--photo .category-card__number, .category-card--photo .category-card__label, .category-card--photo .category-card__arrow, .catalog-hero > .container > p, .quote-page__header .back-link, .quote-page__header > .container > p, .content-hero--green .content-hero__grid > p, .quote-steps li, .quote-steps .is-complete, .quote-steps .is-current{ color: #fff; }
+.footer-grid a[aria-current='page'] { color: #fff; }
+/* N-106: com os institucionais fora do topo, o telefone passa a ser o canal do cabeçalho — inclusive no celular. */
+.utility-bar__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+.utility-bar__urgent { justify-self: center; }
+@media (max-width: 900px) {
+  .utility-bar__inner { grid-template-columns: 0 minmax(0, 1fr) auto; gap: 0; }
+  .utility-bar__inner > span { display: none; }
+  .utility-bar__actions { justify-content: space-between; }
+}.footer-grid a[aria-current='page'], .footer-grid a:hover, .category-card--photo .category-card__number, .category-card--photo .category-card__label, .category-card--photo .category-card__arrow, .catalog-hero > .container > p, .quote-page__header .back-link, .quote-page__header > .container > p, .content-hero--green .content-hero__grid > p, .quote-steps li, .quote-steps .is-complete, .quote-steps .is-current{ color: #fff; }
 
 .footer-social { margin-bottom: 24px; color: #fff; background: #32164f; }
 

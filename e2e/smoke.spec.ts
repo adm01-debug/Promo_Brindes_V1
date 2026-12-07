@@ -1701,6 +1701,9 @@ test('templates principais não apresentam violações automáticas WCAG A/AA', 
     await page.goto(path);
     await expect(page.locator('main')).toBeVisible();
     await waitForRoute(page);
+    // Rotas preguiçosas montam depois do primeiro quadro: com `main` visível e sem h1 o axe acusa
+    // `page-has-heading-one` num estado que o usuário nunca lê.
+    await expect(page.locator('#conteudo h1').first()).toBeVisible();
     await expectNoA11yViolations(page, path);
   }
 });
@@ -1733,7 +1736,7 @@ test('agenda transforma uma data em oportunidade salvável e exportável', async
 test('mudança de rota posiciona o foco no conteúdo principal', async ({ page }) => {
   await page.goto('/');
   await waitForRoute(page);
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Como funciona' }).click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Como funciona', exact: true }).first().click();
   await expect(page).toHaveURL(/\/sobre$/);
   await expect(page.locator('#conteudo')).toBeFocused();
 });
