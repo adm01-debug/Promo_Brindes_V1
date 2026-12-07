@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from './support/axe';
+import { mockProducts } from './support/catalog-mocks';
 
 const rootCategoryId = '11111111-1111-4111-8111-111111111111';
 const childCategoryId = '22222222-2222-4222-8222-222222222222';
@@ -2236,3 +2237,31 @@ test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ 
 });
 
 
+
+test('voltar ao topo aparece depois da rolagem e devolve o foco ao conteúdo (N-064)', async ({ page }) => {
+  await page.goto('/catalogo');
+  // O catálogo de teste tem mais de uma tela de cartões; rolar até o fim passa
+  // do limite de exibição em qualquer viewport.
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  const atalho = page.getByRole('button', { name: 'Voltar ao topo e ao início do conteúdo' });
+  // Antes da rolagem mínima o botão não cobre a primeira tela.
+  await expect(atalho).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(atalho).toBeVisible();
+  await atalho.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(40);
+  // WCAG 2.4.3: o foco precisa seguir a rolagem, não ficar no fim do documento.
+  await expect(page.locator('#conteudo')).toBeFocused();
+});
+
+test('paginar o catálogo leva o foco ao título dos resultados (N-064)', async ({ page }) => {
+  // Trinta produtos garantem duas páginas de 24 no catálogo.
+  const muitos = Array.from({ length: 30 }, (_, index) => ({ ...product, id: `${product.id.slice(0, 24)}${String(index + 1).padStart(12, '0')}`, sku: `MO-${index + 1}`, slug: `mochila-${index + 1}`, name: `Mochila ${index + 1}` }));
+  await mockProducts(page, muitos);
+  await page.goto('/catalogo');
+  const proxima = page.getByRole('navigation', { name: 'Paginação do catálogo' }).getByRole('button', { name: /Próxima/ });
+  await expect(proxima).toBeVisible();
+  await proxima.click();
+  await expect(page.locator('#catalog-results-title')).toBeFocused();
+  await expect(page).toHaveURL(/pagina=2/);
+});

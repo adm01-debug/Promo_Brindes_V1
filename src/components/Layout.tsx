@@ -6,6 +6,7 @@ import { trackFunnelEvent } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
 import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navSections } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
+import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
 import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
@@ -276,6 +277,8 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
 
       <main id="conteudo" tabIndex={-1}>{children}</main>
+      {/* N-064: atalho de volta ao topo, fora do fluxo para não deslocar a leitura. */}
+      <BackToTop />
 
       <footer className="site-footer">
         <div className="container footer-grid">

@@ -521,7 +521,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Como fazer:** novo `src/components/BackToTop.tsx` montado no layout, aparecendo após uma rolagem mínima; em `src/pages/CatalogPage.tsx:79`, mover o foco para o título dos resultados após a troca de página.
 - **Benefício:** no celular, a volta ao topo depois de 24 cartões deixa de ser uma rolagem longa.
 - **Referência:** Material Design 3, botão de ação de rolagem; WCAG 2.4.3.
-- **[mockup]**
+- **Entregue:** `src/components/BackToTop.tsx` montado uma vez em `src/components/Layout.tsx` (aparece após 900px de rolagem, respeita `prefers-reduced-motion` e devolve o foco a `#conteudo`); em `src/pages/CatalogPage.tsx` a troca de página move o foco para `#catalog-results-title`. Estilos `.back-to-top` em `src/styles.css`. Testes E2E em `e2e/smoke.spec.ts` (aparece ao rolar, volta ao topo e foca o conteúdo; paginar foca o título com 30 produtos).
 
 ### N-065 · [médio · M] · Índice de ideias e entrada no menu
 - **O que é:** as landings de ideias existem, mas não há índice e a seção só aparece no rodapé.

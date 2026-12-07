@@ -13,7 +13,7 @@ import { useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
-import { useEffect, useMemo, useCallback } from 'react';
+import { useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
@@ -36,6 +36,16 @@ export default function CatalogPage() {
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
   } = state;
   useBackgroundInert(mobileFiltersOpen);
+
+  // N-064: trocar de página devolve o foco ao título dos resultados; sem isso o
+  // teclado continuava no "Próxima" que acabou de perder a posição na lista.
+  const resultsTitleRef = useRef<HTMLHeadingElement>(null);
+  const resultsPageRef = useRef(page);
+  useEffect(() => {
+    if (resultsPageRef.current === page) return;
+    resultsPageRef.current = page;
+    resultsTitleRef.current?.focus();
+  }, [page]);
 
   // E-125: identidade estável para o que o cartão recebe, senão o `memo` nunca acerta.
   const selectedComparisonIds = useMemo(() => new Set(comparison.map((item) => item.id)), [comparison]);
@@ -90,7 +100,7 @@ export default function CatalogPage() {
             </div>
           </div>}
           <div className="catalog-toolbar"><div>
-            <h2 id="catalog-results-title">{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
+            <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
             <p aria-live="polite" aria-atomic="true">{catalogLoading ? 'Buscando produtos…' : catalogError ? 'Não foi possível concluir a busca.' : `${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`}</p>
           </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div></div>
           {activeFilterCount > 0 && <div className="active-filters" role="group" aria-label="Filtros aplicados">
