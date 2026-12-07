@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 01:07 UTC · HEAD em `97e5b1db` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 01:13 UTC · HEAD em `c519a2b0` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -299,7 +299,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-073` | — | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-074` | — | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |
 | `N-075` | — | `src/App.tsx:135`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
-| `N-079` | — | `src/lib/reducedMotionFeedback.test.ts:4`<br>`src/lib/reducedMotionFeedback.test.ts:7`<br>`src/lib/reducedMotionFeedback.test.ts:9` |
+| `N-079` | — | `tests/scripts/reduced-motion-feedback.test.ts:5`<br>`tests/scripts/reduced-motion-feedback.test.ts:8`<br>`tests/scripts/reduced-motion-feedback.test.ts:10` |
 | `N-088` | — | `src/App.tsx:96`<br>`src/App.tsx:99`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.ts:14` |
