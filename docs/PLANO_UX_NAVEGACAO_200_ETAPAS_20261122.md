@@ -574,6 +574,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Como fazer:** igualar rótulo e termo em `src/pages/HomePage.tsx:198-200`, ou passar um nome de exibição que o catálogo mostre no título, como já faz para categorias.
 - **Benefício:** o resultado corresponde ao que foi clicado.
 - **Referência:** NN/g, correspondência entre rótulo e resultado.
+- **Entregue:** os três chips passam a se chamar pelo termo que buscam — "Camisetas" (`q=camiseta`), "Carregadores" (`q=carregador`) e "Reciclados" (`q=reciclado`) — e o título de resultados do catálogo devolve o mesmo termo. Coberto por `e2e/home-labels.spec.ts`.
 - **[190]** mesma etapa do plano técnico.
 
 ### N-072 · [baixo · S] · Rótulo ambíguo de abertura da seleção na home
@@ -581,6 +582,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Como fazer:** renomear em `src/pages/HomePage.tsx:223` para o que a ação realmente faz.
 - **Benefício:** evita o clique que o visitante acha que abre a seleção.
 - **Referência:** NN/g, rótulos que revelam o resultado.
+- **Entregue:** o CTA principal da home virou "Explorar o catálogo" (abre `/catalogo`); "Minha seleção" ficou só no cabeçalho. Coberto por `e2e/home-labels.spec.ts`.
 - Depende de: N-059.
 
 ### N-073 · [médio · S] · Eventos de orientação

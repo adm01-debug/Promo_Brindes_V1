@@ -168,7 +168,7 @@ export default function HomePage() {
           </h1>
           <p className="hero__lead">Explore o que tem potencial, salve suas referências e compartilhe o briefing. A curadoria entra quando você quiser — sem checkout.</p>
           <div className="hero__actions">
-            <Link className="button button--green button--large" to="/catalogo">Montar minha seleção <ArrowRight size={19} /></Link>
+            <Link className="button button--green button--large" to="/catalogo">Explorar o catálogo <ArrowRight size={19} /></Link>
             <a className="button button--glass button--large" href="#tendencias-da-vez">Explorar tendências</a>
           </div>
           <SearchAutocomplete
@@ -190,9 +190,10 @@ export default function HomePage() {
           <nav className="hero__quick-links" aria-label="Sugestões de busca">
             <span>Sugestões:</span>
             <Link to="/ideias/onboarding">Ideias de onboarding</Link>
-            <Link to="/catalogo?q=camiseta" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 8, suggestion: true })}>Wearables</Link>
-            <Link to="/catalogo?q=carregador" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 10, suggestion: true })}>Tech útil</Link>
-            <Link to="/catalogo?q=reciclado" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 9, suggestion: true })}>Menor impacto</Link>
+            {/* N-071: o rótulo é o termo buscado — "Wearables" mandava "camiseta" e o resultado não correspondia. */}
+            <Link to="/catalogo?q=camiseta" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 8, suggestion: true })}>Camisetas</Link>
+            <Link to="/catalogo?q=carregador" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 10, suggestion: true })}>Carregadores</Link>
+            <Link to="/catalogo?q=reciclado" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 9, suggestion: true })}>Reciclados</Link>
           </nav>
         </div>
         <div className="hero__sticker" aria-hidden="true"><Zap /><strong>ideia</strong><span>vira impacto</span></div>
