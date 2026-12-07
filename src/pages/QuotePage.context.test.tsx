@@ -655,4 +655,27 @@ describe('eventos de funil dentro do briefing (N-160)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Apagar rascunho/i }));
     expect(chamadas('quote_draft_discarded')).toEqual([['quote_draft_discarded', { age_band: 'ate-1h' }]]);
   });
+
+// N-143: apagar o rascunho era a unica acao sem volta da tela; agora devolve o
+// que o visitante digitou e regrava o rascunho.
+describe('desfazer ao apagar o rascunho (N-143)', () => {
+  afterEach(() => cleanup());
+
+  it('devolve o que foi digitado e regrava o rascunho', async () => {
+    const draftModule = await import('../lib/quoteDraft');
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.click(screen.getByRole('button', { name: /Apagar rascunho/i }));
+
+    const esvaziado = screen.getByLabelText('Seu nome *') as HTMLInputElement;
+    expect(esvaziado.value).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: /^Desfazer$/i }));
+
+    expect((screen.getByLabelText('Seu nome *') as HTMLInputElement).value).toBe('Ana Souza');
+    expect(screen.queryByRole('button', { name: /^Desfazer$/i })).toBeNull();
+    expect(vi.mocked(draftModule.saveQuoteDraft)).toHaveBeenCalledWith(
+      expect.objectContaining({ contact: expect.objectContaining({ name: 'Ana Souza' }) }),
+    );
+  });
+});
 });

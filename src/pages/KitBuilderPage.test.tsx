@@ -152,3 +152,20 @@ describe('início da composição no funil (N-160)', () => {
     expect(chamadas()).toHaveLength(1);
   });
 });
+
+// N-156: os rótulos numerados também informam o que já foi preenchido.
+describe('etapas do montar kit mostram progresso (N-156)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); });
+
+  it('conta os espaços preenchidos depois da primeira escolha', async () => {
+    renderPage();
+    await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+    expect(screen.getByText(/0 de \d+ espaços preenchidos/)).toBeInTheDocument();
+
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: /Mochila Aurora/ }).find((botao) => botao.closest('.kit-product-grid'))!);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(screen.getByText(/1 de \d+ espaços preenchidos/)).toBeInTheDocument();
+  });
+});

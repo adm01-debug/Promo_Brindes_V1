@@ -1189,13 +1189,13 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Como fazer:** guardar o conteúdo apagado em uma referência em `src/pages/QuotePage.tsx:238-245` e exibir o mesmo aviso de desfazer usado pela seleção.
 - **Benefício:** remove uma ação destrutiva sem volta de uma tela que contém dados pessoais já digitados.
 - **Referência:** NN/g, desfazer em vez de confirmar.
-
+- **Entregue:** `QuotePage.tsx` guarda a cópia em `discardedDraft` antes de limpar e o aviso do rascunho mostra *Desfazer*, que devolve contato, briefing e nome da ação e regrava o rascunho. CSS `.quote-draft-notice__undo`. Vale também para o formulário de contato (`ConversationForm.tsx`, botão *Desfazer* com `.conversation-form__undo`). Coberto por `QuotePage.context.test.tsx` › *desfazer ao apagar o rascunho (N-143)* e `ConversationForm.test.tsx` › *desfazer devolve o que foi apagado*.
 ### N-144 · [alto · M] · Tornar o reenvio do acesso visível, com contagem e foco
 - **O que é:** o reenvio existe, mas ninguém o encontra: submeter com o campo de código vazio reenvia o e-mail, e nada na tela diz isso.
 - **Como fazer:** após o envio em `src/pages/CustomerLoginPage.tsx:64-66`, mover o foco ao campo de código e exibir um bloco "Não recebeu? Reenviar" com contagem mínima entre tentativas, mostrando o e-mail de destino. **Verificado por leitura direta nesta sessão:** `CustomerLoginPage.tsx:50` só valida o código quando ele está preenchido; com o campo vazio o fluxo cai em `:58-66` e reenvia.
 - **Benefício:** quem não recebe o e-mail tem saída dentro da tela, em vez de abandonar o acesso.
 - **Referência:** NN/g, autenticação sem senha.
-
+- **Entregue:** equivalente a E-156 — `CustomerLoginPage.tsx` foca o campo de código ao enviar (`codeRef`, l. 65-67), mostra `customer-auth-resend` com o e-mail de destino e o botão *Reenviar link e código* com contagem `RESEND_COOLDOWN_SECONDS` (30 s); coberto por `tests/ui/reenvio-acesso.test.tsx` e `CustomerLoginPage.test.tsx`.
 ### N-145 · [alto · M] · Diagnóstico correto do link expirado ✔ feito em 2026-11-29
 - **Entrega:** `AuthConfirmPage` lê `error_code`/`error_description` da URL (query ou hash) e mostra três desfechos com ação própria: link expirado, link já usado (leva a entrar com a senha) e link inválido — todos com "Falar com o time" como saída.
 - **Testes:** `src/pages/AuthConfirmPage.test.tsx` (+3).

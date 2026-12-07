@@ -7,8 +7,9 @@ import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
-import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
-import type { CatalogProduct } from '../types';
+import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, type KitComponent, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
+import { MAX_QUOTE_ITEMS } from '../lib/quoteItems';
+import type { CatalogProduct, QuoteItem } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
@@ -94,6 +95,8 @@ export default function KitBuilderPage() {
   const missingSlots = missingRequiredKitSlots(template, components);
   const complete = components.length >= 2 && missingSlots.length === 0;
   const usedProducts = new Set(components.map((item) => item.product.id));
+  // N-156: os rótulos numerados passam a dizer também o que já está concluído.
+  const filledSlots = template.slots.filter((slot) => selected[slot.id]);
   const packaging = kitPackagingAdvice(kitQuantity, components);
 
   useEffect(() => {
@@ -168,13 +171,46 @@ export default function KitBuilderPage() {
     setResultadosVisiveis(12);
   }
 
+  // N-157: as três causas do erro são distintas — produto repetido na composição,
+  // produto que já está avulso na seleção e limite de itens da seleção.
+  function componentesRepetidos(lista: KitComponent[]): string {
+    const vistos = new Set<string>();
+    for (const item of lista) {
+      if (vistos.has(item.product.id)) return item.product.name;
+      vistos.add(item.product.id);
+    }
+    return '';
+  }
+
+  function componentesEmConflito(selecao: typeof cart.items, lista: QuoteItem[]): string {
+    const chaves = new Set(selecao.filter((item) => item.kitGroupId !== lista[0]?.kitGroupId).map((item) => item.key));
+    return lista.find((item) => chaves.has(item.key))?.name || '';
+  }
+
   function addKitToBriefing() {
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
     if (!kitName.trim()) { setError('Dê um nome para reconhecer esta composição.'); return; }
     if (kitQuantity < minimum) { setError(`A composição precisa de pelo menos ${minimum.toLocaleString('pt-BR')} kits para respeitar os mínimos dos componentes.`); return; }
     const items = buildKitQuoteItems({ id: randomUuid(), name: kitName, quantity: kitQuantity, components });
-    const merged = mergeKitIntoSelection(cart.items, items);
-    if (!items.length || !merged) { setError('Confira as quantidades e os produtos: cada componente aceita até 999.999 unidades e não pode repetir um produto já salvo na seleção.'); return; }
+    // N-157: o erro de saída diz o que fazer; cada causa tem a sua frase e o produto.
+    if (!items.length) {
+      const repetido = componentesRepetidos(components);
+      setError(repetido
+        ? `O produto ${repetido} está em mais de um espaço da composição. Cada produto pode ocupar um espaço só.`
+        : 'Confira as quantidades: cada unidade por kit vai de 1 a 100 e a quantidade de kits não pode passar de 999.999.');
+      return;
+    }
+    if (!mergeKitIntoSelection(cart.items, items)) {
+      const conflito = componentesEmConflito(cart.items, items);
+      const limite = cart.items.length + items.length > MAX_QUOTE_ITEMS;
+      setError(conflito
+        ? `A sua seleção já tem ${conflito} fora do kit. Um produto não pode estar no kit e avulso na mesma seleção: remova-o da seleção e tente de novo.`
+        : limite
+          ? `A seleção aceita até ${MAX_QUOTE_ITEMS} itens e este kit levaria para ${cart.items.length + items.length}. Reduza o número de componentes ou envie o que já está selecionado em outro orçamento.`
+          : 'Não foi possível juntar este kit à seleção agora. Tente de novo em instantes.');
+      return;
+    }
+    const merged = mergeKitIntoSelection(cart.items, items)!;
     cart.replaceItems(merged);
     cart.setSelectionTitle(kitName);
     trackFunnelEvent('kit_composition_added', { component_count: items.length, kit_quantity: kitQuantity });
@@ -191,7 +227,7 @@ export default function KitBuilderPage() {
       <header className="kit-builder-hero"><div className="container">{/* N-023 */}<BackLink to="/catalogo?origem=home" label="Voltar ao catálogo" /><span className="section-kicker">{navLabelFor('/montar-kit')} · mix &amp; match</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
       <div className="container kit-builder">
         <section className="kit-builder__config" aria-labelledby="kit-config-title">
-          <div className="section-heading"><span className="section-kicker">01 · Estrutura</span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>
+          <div className="section-heading"><span className="section-kicker"><Check aria-hidden="true" size={13} /> 01 · Estrutura <small className="kit-step-state">{template.name}</small></span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>
           <div className="kit-template-grid">
             {pendingTemplate && (() => {
               const next = kitTemplates.find((item) => item.id === pendingTemplate.id);
@@ -234,7 +270,7 @@ export default function KitBuilderPage() {
         </section>
 
         <section className="kit-builder__catalog" aria-labelledby="kit-catalog-title">
-          <div className="section-heading"><span className="section-kicker">02 · Produtos reais</span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
+          <div className="section-heading"><span className="section-kicker">{filledSlots.length === template.slots.length ? <Check aria-hidden="true" size={13} /> : null} 02 · Produtos reais <small className="kit-step-state">{filledSlots.length} de {template.slots.length} espaços preenchidos</small></span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
           {catalog.error && <div className="kit-builder-state" role="alert">{catalog.error}</div>}

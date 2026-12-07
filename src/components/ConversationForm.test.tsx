@@ -104,6 +104,18 @@ describe('formulário de conversa', () => {
     expect(screen.getByText(/O rascunho foi apagado deste navegador/)).toBeVisible();
   });
 
+  // N-143: apagar o rascunho do contato tem volta, como na seleção de produtos.
+  it('desfazer devolve o que foi apagado e regrava o rascunho', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Apagar rascunho' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+
+    expect(screen.getByLabelText('Seu nome *')).toHaveValue('Ana Souza');
+    expect(loadContactDraft().name).toBe('Ana Souza');
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+  });
+
   it('exige telefone quando o canal escolhido é WhatsApp ou telefone (E-158)', () => {
     render(<MemoryRouter><ConversationForm /></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });

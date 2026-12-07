@@ -42,6 +42,7 @@ export function ConversationForm() {
   const [success, setSuccess] = useState('');
   // N-048: quem fecha a aba no meio do formulário volta e encontra o rascunho,
   // com o aviso de que ele foi recuperado e o mesmo prazo mostrado abaixo.
+  const [discardedLead, setDiscardedLead] = useState<typeof lead | null>(null);
   const [draftNotice, setDraftNotice] = useState('');
   // N-047: sair com o formulário preenchido e não enviado pede confirmação.
   const dirty = !success && Object.entries(lead).some(([key, value]) => (key === 'privacyAccepted' ? value === true : String(value ?? '').trim().length > 0));
@@ -72,11 +73,21 @@ export function ConversationForm() {
     }
   }, [lead, success]);
 
+  // N-143: o formulário de contato também tem dado digitado; apagar o rascunho
+  // guarda a cópia até a próxima ação para o "Desfazer" devolver.
   function discardDraft() {
+    setDiscardedLead(lead);
     clearContactDraft();
     setLead(initialLead);
     setErrors({});
     setDraftNotice('O rascunho foi apagado deste navegador.');
+  }
+
+  function undoDiscardDraft() {
+    if (!discardedLead) return;
+    setLead(discardedLead);
+    setDiscardedLead(null);
+    setDraftNotice('Rascunho recuperado.');
   }
 
   function updateField<Key extends keyof ContactLead>(key: Key, value: ContactLead[Key]) {
@@ -186,6 +197,9 @@ export function ConversationForm() {
           {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
           <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
+          {discardedLead && (
+            <button type="button" className="text-button conversation-form__undo" onClick={undoDiscardDraft}>Desfazer</button>
+          )}
           <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando sua mensagem.' : ''}</span>
           <button className="conversation-form__submit" type="submit" aria-busy={sending}>
             {sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando…</> : <>Falar com a Promo <ArrowRight size={17} /></>}

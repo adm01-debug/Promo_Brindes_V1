@@ -20,7 +20,7 @@ import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttemp
 import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
 import { QUOTE_PAGE_LABEL } from '../lib/navigation';
-import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft } from '../lib/quoteDraft';
+import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft, type QuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import {
@@ -128,6 +128,9 @@ export default function QuotePage() {
   const [submitError, setSubmitError] = useState('');
   const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
+  // N-143: apagar o rascunho tira o que o visitante digitou; a cópia fica aqui
+  // até a próxima ação para que o mesmo "Desfazer" da seleção a devolva.
+  const [discardedDraft, setDiscardedDraft] = useState<{ draft: QuoteDraft; title?: string } | null>(null);
   const [draftDismissed, setDraftDismissed] = useState(false);
   // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
   // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
@@ -418,9 +421,12 @@ export default function QuotePage() {
     // N-160: só este caminho é descarte do visitante. Os outros dois
     // clearQuoteDraft() da tela são limpeza depois do envio confirmado.
     trackFunnelEvent('quote_draft_discarded', { age_band: draftAgeBand(savedDraft.ageMs ?? 0) });
+    saveQuoteDraft({ contact, briefing });
     clearQuoteDraft();
     // E-079: o campo "Como você chama esta ação" grava no nome da seleção; apagar o
     // rascunho limpa os dois, senão o nome volta sozinho no título e ao recarregar.
+    const removedTitle = cart.selectionTitle;
+    setDiscardedDraft({ draft: { contact, briefing }, title: removedTitle });
     cart.setSelectionTitle(undefined);
     setContact(EMPTY_QUOTE_CONTACT);
     setBriefing(EMPTY_QUOTE_BRIEFING);
@@ -429,6 +435,17 @@ export default function QuotePage() {
     setTouchedFields({});
     setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
     setDraftDismissed(true);
+  }
+
+  // N-143: devolve o briefing apagado (e o nome da ação) e regrava o rascunho.
+  function undoDiscardDraft() {
+    if (!discardedDraft) return;
+    setContact(discardedDraft.draft.contact);
+    setBriefing(discardedDraft.draft.briefing);
+    if (discardedDraft.title !== undefined) cart.setSelectionTitle(discardedDraft.title);
+    saveQuoteDraft(discardedDraft.draft);
+    setDiscardedDraft(null);
+    setDraftNotice('');
   }
 
   // N-139: enquanto o visitante não mexer no formulário nem descartar, o aviso
@@ -712,7 +729,9 @@ export default function QuotePage() {
               <button type="button" className="text-button" onClick={dismissDraftNotice}>Descartar aviso</button>
             </aside>
           )}
-          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.</p>
+          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.{discardedDraft && (
+            <> <button type="button" className="text-button quote-draft-notice__undo" onClick={undoDiscardDraft}>Desfazer</button></>
+          )}</p>
           {(campaignLabels.length > 0 || campaignContextOpen) && (
             <aside className="quote-campaign-context" aria-label="Contexto recuperado da sua campanha">
               <div>
