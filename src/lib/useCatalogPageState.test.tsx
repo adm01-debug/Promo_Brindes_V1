@@ -1,5 +1,5 @@
 // N-057: quem chega do filtro de data comemorativa vê a data como filtro aplicado.
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { ReactNode } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -55,5 +55,16 @@ describe('limpar filtros preserva a ordenacao (N-165)', () => {
     expect(result.current.search).toBe('?ordem=nome');
     expect(result.current.state.activeFilterCount).toBe(0);
     expect(result.current.state.sort).toBe('nome');
+  });
+});
+
+describe('painel de filtros no historico (N-168)', () => {
+  it('abrir empilha uma entrada e o voltar fecha o painel', async () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo') });
+    const before = window.history.length;
+    act(() => result.current.setMobileFiltersOpen(true));
+    expect(window.history.length).toBe(before + 1);
+    act(() => { window.history.back(); });
+    await waitFor(() => expect(result.current.mobileFiltersOpen).toBe(false));
   });
 });

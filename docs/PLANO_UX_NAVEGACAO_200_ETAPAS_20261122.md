@@ -1341,6 +1341,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - Equivalente a N-090; executar uma das duas.
 - **[mockup]**
 
+
+- **Entregue:** equivalente a N-090, já entregue (ver evidência em N-090): `src/pages/CatalogPage.tsx` mantém a grade anterior com `is-updating` + `aria-busy` ao refinar e só monta `ProductGridSkeleton` quando não há resultado em tela (`catalogLoading && !catalog.stale`); contrato em `tests/scripts/catalogo-refino-sem-esqueleto.test.ts`.
 ### N-163 · [alto · S] · Compartilhar a busca filtrada
 - **O que é:** não há como compartilhar o catálogo filtrado, embora o padrão exista em coleções, datas, seleção e produto.
 - **Como fazer:** um botão de compartilhar na barra de resultados de `src/pages/CatalogPage.tsx:61`, reaproveitando o fluxo já implementado em `src/pages/CatalogsPage.tsx:161-178`, com cópia para a área de transferência como alternativa e mensagem de status.
@@ -1365,12 +1367,16 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Benefício:** a comparação passa a ser compartilhável e sobrevive a voltar e a abrir em outra aba.
 - **Referência:** Material Design 3, estado em URL.
 
+
+- **Entregue:** `src/lib/catalogComparison.ts` ganhou `loadComparisonIds` (lê `?comparar=id1,id2`, casa com o retrato guardado) e `saveCatalogComparison` passou a gravar o retrato em `localStorage` (fonte do evento `storage` entre abas); `src/lib/useCatalogPageState.ts` inicia a comparação pelo link, escuta `storage` e espelha o parâmetro na URL com `replace`. Teste em `src/lib/catalogComparison.test.ts` (restaura a comparação a partir do link compartilhado).
 ### N-167 · [médio · S] · Foco preservado ao remover um chip de filtro
 - **O que é:** remover um chip perde o foco do teclado; o padrão de devolver o foco existe só na bandeja de comparação.
 - **Como fazer:** replicar o padrão da bandeja na faixa de chips de `src/pages/CatalogPage.tsx:66-72`, focando o chip seguinte ou a ação de limpar quando era o último.
 - **Benefício:** quem filtra por teclado não é jogado para o início da página a cada remoção.
 - **Referência:** WCAG 2.4.3; WAI-ARIA Authoring Practices, gerenciamento de foco.
 
+
+- **Entregue:** os chips de `src/pages/CatalogPage.tsx` têm `data-chip` e, depois de `item.remove()`, devolvem o foco ao chip seguinte, ao anterior quando era o último, ou a `.active-filters__clear`.
 ### N-168 · [médio · M] · Painel de filtros de celular no histórico
 - **O que é:** o painel de filtros não participa do histórico, então o gesto de voltar muda um filtro em vez de fechar o painel.
 - **Como fazer:** abrir o painel com entrada de histórico própria e fechá-lo no evento de retorno, em `src/lib/useCatalogPageState.ts:246-247`.
@@ -1378,6 +1384,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Material Design 3, retorno preditivo.
 - Depende de: N-029.
 
+
+- **Entregue:** o painel de filtros do celular usa `useOverlayHistory(mobileFiltersOpen, …)` em `src/lib/useCatalogPageState.ts`: abrir empilha entrada própria, o gesto de voltar fecha o painel e fechar por botão/escape/clique fora desempilha sem acumular passos. Teste em `src/lib/useCatalogPageState.test.tsx` ("abrir empilha uma entrada e o voltar fecha o painel").
 ### N-169 · [médio · M] · Estado vazio que remove um filtro por vez
 - **O que é:** quando a busca não retorna nada, a única saída oferecida é limpar tudo.
 - **Como fazer:** em `src/components/CatalogFeedback.tsx:32-42`, receber a lista de chips e oferecer a remoção individual, além da limpeza total.
@@ -1385,12 +1393,16 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Baymard, estados sem resultado.
 - Depende de: N-164.
 
+
+- **Entregue:** `CatalogEmpty` em `src/components/CatalogFeedback.tsx` recebe `filters` e lista um botão "Remover {rótulo}" por filtro ativo, além de "Limpar filtros"; `CatalogPage` passa `activeFilters`. Testes em `src/components/CatalogFeedback.test.tsx`.
 ### N-170 · [médio · M] · Buscas recentes no campo de busca
 - **O que é:** não existem buscas recentes em nenhum ponto do site; as sugestões rápidas são uma lista fixa no código.
 - **Como fazer:** novo `src/lib/recentSearches.ts` gravando os últimos termos submetidos, exibidos no campo de sugestões quando o texto digitado é curto, com rótulo próprio e opção de limpar.
 - **Benefício:** quem volta ao site retoma a pesquisa anterior em um toque.
 - **Referência:** NN/g, histórico de busca.
 
+
+- **Entregue:** novo `src/lib/recentSearches.ts` (guarda os últimos 5 termos submetidos em `localStorage`, sem repetição, com `clearRecentSearches`), chave em `src/lib/storageKeys.ts` e exibição em `src/components/SearchAutocomplete.tsx`: com o texto curto a lista abre com os termos rotulados "Busca recente" e o botão "Limpar buscas recentes"; o aviso ao leitor de tela só fala o que está aberto. Teste em `src/components/SearchAutocomplete.recent.test.tsx`.
 ### N-171 · [médio · S] · Primeira sugestão sempre "buscar o termo digitado"
 - **O que é:** a lista de sugestões não oferece a busca literal pelo que foi digitado, então um termo sem correspondência exata parece não ter resultado.
 - **Como fazer:** prefixar a lista em `src/lib/search.ts:195-216` com a opção de buscar o texto digitado.

@@ -92,7 +92,13 @@ export function CatalogError({ message, onRetry, surface }: { message: string; o
   );
 }
 
-export function CatalogEmpty({ onClear, suggestion, onApplySuggestion, skuQuery, onApplySkuQuery, briefingPath }: { onClear?: () => void; suggestion?: string | null; onApplySuggestion?: () => void; skuQuery?: string | null; onApplySkuQuery?: () => void; briefingPath?: string | null }) {
+export interface CatalogEmptyFilter {
+  key: string;
+  label: string;
+  remove: () => void;
+}
+
+export function CatalogEmpty({ onClear, filters, suggestion, onApplySuggestion, skuQuery, onApplySkuQuery, briefingPath }: { onClear?: () => void; filters?: CatalogEmptyFilter[]; suggestion?: string | null; onApplySuggestion?: () => void; skuQuery?: string | null; onApplySkuQuery?: () => void; briefingPath?: string | null }) {
   return (
     // N-138: o bloco vazio recebe foco programático quando aparece.
     <div className="catalog-message" tabIndex={-1} data-catalog-outcome="empty">
@@ -101,6 +107,12 @@ export function CatalogEmpty({ onClear, suggestion, onApplySuggestion, skuQuery,
       <p>Tente um termo mais amplo ou remova alguns filtros da busca.</p>
       {skuQuery && onApplySkuQuery && <button type="button" className="text-button" onClick={onApplySkuQuery}>Buscar pelo SKU exato “{skuQuery}”</button>}
       {suggestion && onApplySuggestion && <button type="button" className="text-button" onClick={onApplySuggestion}>Você quis dizer “{suggestion}”?</button>}
+      {/* N-169: sem resultado dá para desfazer um filtro por vez, sem recomeçar a busca. */}
+      {filters && filters.length > 0 && (
+        <ul className="catalog-message__filters" aria-label="Remover um filtro por vez">
+          {filters.map((item) => <li key={item.key}><button type="button" className="text-button" onClick={item.remove} aria-label={`Remover filtro ${item.label}`}>Remover {item.label}</button></li>)}
+        </ul>
+      )}
       {onClear && <button type="button" className="button button--outline" onClick={onClear}>Limpar filtros</button>}
       {briefingPath && <Link className="text-button" to={briefingPath}>Nao achou? Revise o seu briefing</Link>}
     </div>

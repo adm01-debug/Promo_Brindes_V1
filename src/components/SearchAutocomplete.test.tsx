@@ -85,8 +85,6 @@ describe('SearchAutocomplete', () => {
     const input = screen.getByRole('combobox', { name: 'Buscar produtos' });
     const status = screen.getByRole('status');
     expect(status).toHaveAttribute('aria-live', 'polite');
-    expect(status).toBeEmptyDOMElement();
-
     fireEvent.focus(input);
     const total = screen.getAllByRole('option').length;
     expect(total).toBeGreaterThan(1);

@@ -167,13 +167,31 @@ export default function CatalogPage() {
           {activeFilterCount > 0 && <div className="active-filters" role="group" aria-label="Filtros aplicados">
             <span>Filtros:</span>
             {/* N-164: cada chip diz de onde veio e remove exatamente o que aplicou. */}
-            {activeFilters.map((item) => <button key={item.key} type="button" aria-label={`Remover filtro ${item.label}`} onClick={item.remove}>{item.label} <X size={14} /></button>)}
+            {activeFilters.map((item, index) => (
+              <button
+                key={item.key}
+                type="button"
+                aria-label={`Remover filtro ${item.label}`}
+                onClick={() => {
+                  // N-167: sem isso, quem filtra pelo teclado era jogado ao início da página.
+                  const chips = Array.from(document.querySelectorAll<HTMLElement>('.active-filters button[data-chip]'));
+                  const position = chips.indexOf(document.activeElement as HTMLElement);
+                  item.remove();
+                  // Depois da remoção, a posição já guarda o chip que era o próximo; sobrando
+                  // só o anterior, a posição passa do fim e o código cai no último.
+                  (chips[position] || chips[position - 1] || document.querySelector<HTMLElement>('.active-filters__clear'))?.focus();
+                }}
+                data-chip={index}
+              >
+                {item.label} <X size={14} />
+              </button>
+            ))}
             <button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
           {catalogLoading && !catalog.stale && <ProductGridSkeleton count={12} />}
           {slowCatalog && <p role="status" aria-live="polite" className="catalog-slow-note">Estamos buscando os produtos — a rede está mais lenta que o normal.</p>}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
-          {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
+          {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} filters={activeFilters} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
           {!catalogLoading && !catalogError && catalog.data.products.length > 0 && <>
             {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
                 vez de virar esqueleto — o visitante não perde a referência. */}

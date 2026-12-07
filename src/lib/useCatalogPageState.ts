@@ -24,7 +24,8 @@ import {
   serializeFilterIds,
   type ProfileParam,
 } from './catalogFilters';
-import { loadCatalogComparison, saveCatalogComparison } from './catalogComparison';
+import { loadCatalogComparison, loadComparisonIds, saveCatalogComparison } from './catalogComparison';
+import { STORAGE_KEYS } from './storageKeys';
 import { rankCatalogProducts } from './catalogRanking';
 import { getIdeaLanding } from './ideaLandings';
 import { useAllCategories, useCatalog } from './hooks';
@@ -34,6 +35,7 @@ import type { CatalogProduct } from '../types';
 import { scrollToTop } from './scrollBehavior';
 import { lockBodyScroll } from './scrollLock';
 import { restoreFocus } from './overlayDismiss';
+import { useOverlayHistory } from './useOverlayHistory';
 
 /** N-164: um filtro ativo com rótulo, origem e a remoção que o undo dele. */
 export interface ActiveFilter {
@@ -119,7 +121,8 @@ export function useCatalogPageState() {
   const [searchInput, setSearchInput] = useState(query);
   const [retryKey, setRetryKey] = useState(0);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [comparison, setComparison] = useState<CatalogProduct[]>(loadCatalogComparison);
+  // N-166: a comparação chega por `?comparar=`, o que a torna compartilhável.
+  const [comparison, setComparison] = useState<CatalogProduct[]>(() => loadComparisonIds(new URLSearchParams(window.location.search)));
   const [comparisonExpanded, setComparisonExpanded] = useState(() => typeof window === 'undefined' || window.innerWidth > 760);
   const [comparisonNotice, setComparisonNotice] = useState('');
   const comparisonControlRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -238,6 +241,28 @@ export function useCatalogPageState() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [campaignKey, cart, occasionCampaign]);
   useEffect(() => { saveCatalogComparison(comparison); }, [comparison]);
+  // N-166: comparação marcada em outra aba aparece aqui; o retrato vem daquela aba.
+  useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key !== STORAGE_KEYS.catalogComparison.name) return;
+      setComparison(loadCatalogComparison());
+    }
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  // N-166: o que está comparado fica na URL; o retorno do navegador a atualiza.
+  const comparisonKey = useMemo(() => comparison.map((product) => product.id).join(','), [comparison]);
+  useEffect(() => {
+    const current = new URLSearchParams(window.location.search).get('comparar') || '';
+    if (current === comparisonKey) return;
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (comparisonKey) next.set('comparar', comparisonKey); else next.delete('comparar');
+      return next;
+    }, { replace: true });
+    // setParams é estável; a troca só precisa reagir à própria comparação.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [comparisonKey]);
   useEffect(() => {
     if (!comparisonIds) return;
     const controller = new AbortController();
@@ -305,6 +330,9 @@ export function useCatalogPageState() {
     // o evento classificado como busca sairia com `has_query: false`.
     trackFunnelEvent('catalog_result_viewed', { result_count: catalog.data.total, page: catalog.data.page, active_filters: activeFilterCount, campaign: campaignCount > 0, has_query: Boolean(query) || skuQueryActive });
   }, [activeFilterCount, campaignCount, catalog.data.page, catalog.data.total, catalog.stale, catalogError, catalogLoading, paramsKey, query, skuQueryActive]);
+  // N-168: o painel de filtros do celular entra no histórico, então o gesto de
+  // voltar fecha o painel em vez de desfazer um filtro sem querer.
+  useOverlayHistory(mobileFiltersOpen, () => setMobileFiltersOpen(false));
   useEffect(() => {
     if (!mobileFiltersOpen) return;
     const triggerButton = mobileTriggerRef.current;

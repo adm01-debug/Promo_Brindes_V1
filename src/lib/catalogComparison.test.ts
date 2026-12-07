@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_COMPARISON_ITEMS, normalizeComparison, loadCatalogComparison, saveCatalogComparison } from './catalogComparison';
+import { MAX_COMPARISON_ITEMS, normalizeComparison, loadCatalogComparison, loadComparisonIds, saveCatalogComparison } from './catalogComparison';
 import type { CatalogProduct } from '../types';
 
 const product = (id: string): CatalogProduct => ({
@@ -18,5 +18,12 @@ describe('comparação persistente', () => {
     const stored = JSON.parse(window.sessionStorage.getItem('promo-brindes:catalog-comparison:v1') || '{}');
     expect(stored.productIds).toEqual(['a', 'b']);
     expect(loadCatalogComparison()).toEqual([product('a'), product('b')]);
+  });
+
+  it('restaura a comparação a partir do link compartilhado (N-166)', () => {
+    saveCatalogComparison([product('a'), product('b'), product('c')]);
+    expect(loadComparisonIds(new URLSearchParams('comparar=b,c'))).toEqual([product('b'), product('c')]);
+    expect(loadComparisonIds(new URLSearchParams(''))).toEqual([product('a'), product('b'), product('c')]);
+    expect(loadComparisonIds(new URLSearchParams('comparar=inexistente'))).toEqual([]);
   });
 });
