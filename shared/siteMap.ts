@@ -5,7 +5,7 @@
  * `api/sitemap.ts` leem daqui: a lista de seções publicadas não pode divergir
  * entre o que o visitante vê e o que o buscador recebe.
  */
-import { ideaLandingIds, IDEA_INDEX_PATH } from './ideaLandingPages.js';
+import { IDEA_INDEX_PATH } from './ideaLandingPages.js';
 
 export const SITE_MAP_PATH = '/mapa-do-site';
 

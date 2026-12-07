@@ -2890,7 +2890,10 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .route-transition > * { grid-area: 1 / 1; }
 @keyframes route-transition-in { from { opacity: .65; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .route-transition { animation: none; } }
-.route-skeleton { padding-top: clamp(24px, 4vw, 48px); }
+/* N-076/N-077: a silhueta ocupa a janela inteira enquanto a rota carrega. Sem
+   isso o rodapé ficava dentro da primeira tela curta e saltava para fora assim
+   que a página real montava — 0,57 de CLS na home e 0,2 na ficha (N-100). */
+.route-skeleton { padding-top: clamp(24px, 4vw, 48px); min-height: 100vh; }
 .route-skeleton__surface { display: grid; gap: 20px; }
 .route-skeleton__bar,
 .route-skeleton__card,

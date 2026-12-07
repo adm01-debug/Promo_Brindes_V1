@@ -7,7 +7,7 @@ let irPara = (_: string) => {};
 
 function Destinos() {
   const navigate = useNavigate();
-  irPara = (rota) => navigate(rota);
+  irPara = (rota) => { void navigate(rota); };
   return <span>conteúdo</span>;
 }
 

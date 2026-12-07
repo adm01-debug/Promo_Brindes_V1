@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { Seo } from '../components/Seo';
-import { IDEA_INDEX_PATH } from '../../shared/ideaLandingPages';
 import { ideaLandings } from '../lib/ideaLandings';
 import { navSections } from '../lib/navigation';
 import { catalogPreviews, occasionPreviews } from '../../api/_lib/curatedPagePreviews';
