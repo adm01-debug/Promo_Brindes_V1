@@ -82,6 +82,15 @@ export function catalogHistoryPolicy(values: Record<string, string | null>): Cat
 
 /** Estado e efeitos do radar, separado da apresentação para tornar contratos
  * de URL, campanha, comparação e busca verificáveis sem acoplar à marcação. */
+/** N-172: texto anunciado do total de resultados, com a contagem de filtros. */
+export function catalogResultsSummary(input: { loading: boolean; error: unknown; total: number; activeFilterCount: number }): string {
+  if (input.loading) return 'Buscando produtos…';
+  if (input.error) return 'Não foi possível concluir a busca.';
+  const total = `${input.total.toLocaleString('pt-BR')} ${input.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+  const filters = input.activeFilterCount;
+  return filters > 0 ? `${total} com ${filters} ${filters === 1 ? 'filtro ativo' : 'filtros ativos'}` : total;
+}
+
 export function useCatalogPageState() {
   const cart = useQuoteCart();
   const [params, setParams] = useSearchParams();

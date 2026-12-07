@@ -5,7 +5,7 @@ import { ReactNode } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { QuoteCartProvider } from '../context/QuoteCartContext';
-import { useCatalogPageState } from './useCatalogPageState';
+import { catalogResultsSummary, useCatalogPageState } from './useCatalogPageState';
 
 function wrapper(initial: string) {
   return ({ children }: { children: ReactNode }) => (
@@ -66,5 +66,14 @@ describe('painel de filtros no historico (N-168)', () => {
     expect(window.history.length).toBe(before + 1);
     act(() => { window.history.back(); });
     await waitFor(() => expect(result.current.mobileFiltersOpen).toBe(false));
+  });
+});
+
+describe('total anunciado com filtros (N-172)', () => {
+  it('acrescenta a contagem de filtros e usa singular quando é um', () => {
+    expect(catalogResultsSummary({ loading: false, error: null, total: 1, activeFilterCount: 1 })).toBe('1 produto encontrado com 1 filtro ativo');
+    expect(catalogResultsSummary({ loading: false, error: null, total: 32, activeFilterCount: 3 })).toBe('32 produtos encontrados com 3 filtros ativos');
+    expect(catalogResultsSummary({ loading: false, error: null, total: 32, activeFilterCount: 0 })).toBe('32 produtos encontrados');
+    expect(catalogResultsSummary({ loading: true, error: null, total: 0, activeFilterCount: 3 })).toBe('Buscando produtos…');
   });
 });

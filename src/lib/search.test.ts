@@ -45,6 +45,12 @@ describe('busca assistida', () => {
     expect(suggestions.some((item) => item.kind === 'category' && item.label === 'Tecnologia & Áudio')).toBe(true);
   });
 
+  it('abre a lista com a busca literal pelo termo digitado (N-171)', () => {
+    const first = buildSearchSuggestions('xyzabc', [])[0];
+    expect(first).toMatchObject({ kind: 'query', value: 'xyzabc' });
+    expect(buildSearchSuggestions('tec', [])[0]?.kind).toBe('query');
+  });
+
   it('sugere correção apenas para termos inequívocos, sem mexer em códigos', async () => {
     const { suggestSearchCorrection } = await import('./search');
     expect(suggestSearchCorrection('squese')).toBe('squeeze');

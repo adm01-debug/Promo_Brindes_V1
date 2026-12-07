@@ -8,7 +8,7 @@ import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
 import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
-import { useCatalogPageState } from '../lib/useCatalogPageState';
+import { catalogResultsSummary, useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
@@ -65,6 +65,9 @@ export default function CatalogPage() {
   } = state;
   useBackgroundInert(mobileFiltersOpen);
 
+  // N-172: quem usa leitor de tela ouve o total e quantos filtros o explicam.
+  const resultsSummary = catalogResultsSummary({ loading: catalogLoading, error: catalogError, total: catalog.data.total, activeFilterCount });
+
   // N-064: trocar de página devolve o foco ao título dos resultados; sem isso o
   // teclado continuava no "Próxima" que acabou de perder a posição na lista.
   // N-092: espera longa deixa de ser silenciosa.
@@ -74,7 +77,10 @@ export default function CatalogPage() {
   useEffect(() => {
     if (resultsPageRef.current === page) return;
     resultsPageRef.current = page;
-    resultsTitleRef.current?.focus();
+    // N-173: rola até o título dos resultados (não até o topo absoluto), então o
+    // cabeçalho e os filtros saem da tela e a pessoa continua onde estava lendo.
+    resultsTitleRef.current?.focus({ preventScroll: true });
+    resultsTitleRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [page]);
 
   // N-138: nova busca ou nova consulta leva o foco ao título dos resultados, mesmo que a
@@ -154,7 +160,7 @@ export default function CatalogPage() {
           </div>}
           <div className="catalog-toolbar"><div>
             <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
-            <p aria-live="polite" aria-atomic="true">{catalogLoading ? 'Buscando produtos…' : catalogError ? 'Não foi possível concluir a busca.' : `${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`}</p>
+            <p aria-live="polite" aria-atomic="true">{resultsSummary}</p>
           </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div>
             {!catalogLoading && !catalogError && catalog.data.total > 0 && (
               <button type="button" className="catalog-share" onClick={() => void shareResults()} aria-label="Compartilhar esta busca">
@@ -196,7 +202,7 @@ export default function CatalogPage() {
             {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
                 vez de virar esqueleto — o visitante não perde a referência. */}
             <div className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
-            {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo"><button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
+            {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo">{totalPages <= 7 ? Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => (<button key={numero} type="button" className="pagination__jump" aria-current={numero === page ? 'page' : undefined} aria-label={`Ir para a página ${numero}`} onClick={() => updateParams({ pagina: numero === 1 ? null : String(numero) }, true)}>{numero}</button>)) : (<label className="pagination__select"><span className="sr-only">Ir para a página</span><select value={page} onChange={(event) => { const numero = Number(event.target.value); updateParams({ pagina: numero === 1 ? null : String(numero) }, true); }} aria-label="Ir para a página">{Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => <option key={numero} value={numero}>Página {numero}</option>)}</select></label>)}<button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
           </>}
         </section>
       </div>

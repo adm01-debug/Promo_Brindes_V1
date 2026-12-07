@@ -564,6 +564,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .pagination button:disabled { color: #8a8e8b; background: #dfddd5; cursor: not-allowed; }
 
 .pagination span { color: var(--muted); font-size: 0.76rem; }
+.pagination__jump.is-active, .pagination__jump[aria-current='page'] { color: var(--ink); background: var(--acid); }
+.pagination__select select { min-height: 46px; padding-inline: 14px; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 999px; font-size: 0.76rem; font-weight: 750; }
 
 /* Loading and feedback */
 .product-skeleton { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 18px; }

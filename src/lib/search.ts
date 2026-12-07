@@ -52,7 +52,7 @@ export interface SearchSuggestion {
   id: string;
   label: string;
   value: string;
-  kind: 'idea' | 'category';
+  kind: 'query' | 'idea' | 'category';
   categoryId?: string;
 }
 
@@ -205,6 +205,9 @@ export function buildSearchSuggestions(input: string, categories: Category[], li
   const query = normalizeSearchText(input);
   if (query.length < 2) return [];
 
+  // N-171: a busca literal pelo texto digitado vem primeiro, para nenhum termo
+  // ficar sem caminho quando não há sugestão correspondente.
+  const literal: SearchSuggestion[] = [{ id: 'query-literal', label: `Buscar “${input.trim()}”`, value: input.trim(), kind: 'query' as const }];
   const ideas: SearchSuggestion[] = CURATED_SUGGESTIONS
     .filter((item) => normalizeSearchText(`${item.label} ${item.value} ${item.keywords}`).includes(query))
     .map((item) => ({ id: `idea-${item.value}`, label: item.label, value: item.value, kind: 'idea' as const }));
@@ -219,7 +222,7 @@ export function buildSearchSuggestions(input: string, categories: Category[], li
       categoryId: category.id,
     }));
 
-  return [...ideas, ...categorySuggestions]
+  return [...literal, ...ideas, ...categorySuggestions]
     .filter((item, index, all) => all.findIndex((candidate) => candidate.id === item.id) === index)
     .slice(0, limit);
 }

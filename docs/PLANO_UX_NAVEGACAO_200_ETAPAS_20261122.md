@@ -1409,6 +1409,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Benefício:** nenhum termo digitado fica sem caminho.
 - **Referência:** WAI-ARIA Authoring Practices, caixa de combinação com valor livre.
 
+
+- **Entregue:** `buildSearchSuggestions` em `src/lib/search.ts` prefixa a lista com a opção `kind: "query"` (`Buscar “termo”`), rotulada "Busca" em `SearchAutocomplete`; escolhê-la cai no mesmo `onSubmit` da busca livre. Teste em `src/lib/search.test.ts` e em `SearchAutocomplete.test.tsx`.
 ### N-172 · [médio · S] · Anunciar a contagem de filtros junto ao total de resultados
 - **O que é:** a região que anuncia o total de produtos não menciona quantos filtros estão ativos.
 - **Como fazer:** compor o texto da região já existente em `src/pages/CatalogPage.tsx:63` com a contagem de filtros.
@@ -1416,6 +1418,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** WCAG 4.1.3.
 - Depende de: N-164.
 
+
+- **Entregue:** o total anunciado passou a ser montado por `catalogResultsSummary` (`src/lib/useCatalogPageState.ts`), que acrescenta "com N filtros ativos" (singular em 1); `CatalogPage` usa a função na região `aria-live` do total. Teste em `src/lib/useCatalogPageState.test.tsx`.
 ### N-173 · [médio · M] · Paginar com âncora nos resultados
 - **O que é:** trocar de página rola para o topo da janela, acima do cabeçalho e dos filtros.
 - **Como fazer:** rolar e mover o foco para o título dos resultados em `src/pages/CatalogPage.tsx:79`, em vez do topo absoluto, e oferecer salto direto de página.
@@ -1423,6 +1427,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** NN/g, paginação.
 - Depende de: N-064.
 
+
+- **Entregue:** trocar de página rola até o título dos resultados (`scrollIntoView` com foco `preventScroll`) em vez do topo absoluto, e a paginação oferece salto direto: botões numerados com `aria-current="page"` até 7 páginas, seletor "Ir para a página" acima disso. `src/pages/CatalogPage.tsx` e `.pagination__jump/.pagination__select` em `src/styles.css`.
 ### N-174 · [médio · M] · Sinais do briefing como chips removíveis
 - **O que é:** os sinais aplicados pelo briefing aparecem como texto explicativo, não como filtros que o visitante pode remover.
 - **Como fazer:** transformar cada sinal de `src/pages/CatalogPage.tsx:44` em chip removível, usando a lista única de chips.

@@ -193,7 +193,7 @@ export function SearchAutocomplete({
             onClick={() => choose(suggestion)}
           >
             <span>{suggestion.label}</span>
-            <small>{suggestion.kind === 'category' ? 'Categoria' : 'Ideia'}</small>
+            <small>{suggestion.kind === 'category' ? 'Categoria' : suggestion.kind === 'query' ? 'Busca' : 'Ideia'}</small>
           </button>
         ))}
       </div>
