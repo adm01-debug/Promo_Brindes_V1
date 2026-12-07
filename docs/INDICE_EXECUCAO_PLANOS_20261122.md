@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 12:46 UTC · HEAD em `7efe2926` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 13:19 UTC · HEAD em `b35160e5` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -155,7 +155,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:97`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
-| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:265` |
+| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:271` |
 | `E-114` | Tabela de categorias buscada três vezes na home | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`src/lib/catalog.requests.test.ts:71` |
 | `E-115` | Contagem exata pedida em toda consulta, inclusive nas de um item | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:70`<br>`e2e/performance-network.spec.ts:76` |
 | `E-116` | Ficha de produto não pré-carrega a imagem que o servidor já conhece | `api/_lib/pageShell.ts:14`<br>`api/_lib/pageShell.ts:100`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -213,7 +213,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:9`<br>`api/sitemap.ts:145` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:5` |
-| `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:249`<br>`src/lib/personalDataReset.ts:28`<br>`src/lib/personalDataReset.ts:31` |
+| `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:255`<br>`src/lib/personalDataReset.ts:28`<br>`src/lib/personalDataReset.ts:31` |
 | `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:148`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
 | `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
@@ -279,7 +279,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-044` | — | `src/components/SavedSelections.tsx:37`<br>`src/components/SavedSelections.tsx:56`<br>`src/components/SavedSelections.tsx:61` |
 | `N-045` | — | `e2e/smoke.spec.ts:1432` |
 | `N-046` | — | `e2e/smoke.spec.ts:1464`<br>`src/components/QuoteDrawer.test.tsx:42`<br>`src/components/QuoteDrawer.test.tsx:179` |
-| `N-047` | — | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:346`<br>`src/components/ConversationForm.tsx:47` |
+| `N-047` | — | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:352`<br>`src/components/ConversationForm.tsx:47` |
 | `N-048` | — | `src/components/ConversationForm.tsx:43`<br>`src/lib/contactDraft.ts:7` |
 | `N-049` | — | `src/lib/analytics.ts:12` |
 | `N-050` | — | `e2e/smoke.spec.ts:1461`<br>`e2e/smoke.spec.ts:1476`<br>`src/components/Layout.tsx:49` |
