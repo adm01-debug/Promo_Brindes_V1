@@ -45,8 +45,9 @@ describe('camadas fixas do catálogo (N-186)', () => {
     expect(faixa).toContain('.selection-undo { right: max(12px, env(safe-area-inset-right)); bottom: 76px; }');
   });
 
-  it('o botão flutuante sobe quando a bandeja de comparação está na página', () => {
-    expect(css).toContain('body:has(.compare-tray) .mobile-selection-fab { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }');
+  it('a bandeja reserva a faixa do botão flutuante em vez de deslocá-lo', () => {
+    // E-147: subir o botão para dentro da bandeja o colocava sobre "Limpar comparação".
+    expect(css).not.toContain('body:has(.compare-tray) .mobile-selection-fab');
     expect(css).toContain('body:has(.mobile-selection-fab) .compare-tray { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }');
   });
 });

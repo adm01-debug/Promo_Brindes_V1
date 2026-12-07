@@ -208,7 +208,7 @@ p { text-wrap: pretty; }
 
 .button--green { color: var(--ink); background: var(--green); box-shadow: 0 8px 22px rgb(0 200 83 / 0.2); }
 
-.button--dark, .badge--ink, /* Occasion and process */ .occasion-section, .quote-steps .is-current > span, .principles-section, .contact-prompt{ color: #fff; background: var(--ink); }
+.button--dark, .badge--ink, /* Occasion and process */ .occasion-section, .quote-steps .is-current > span:not(.quote-steps__label), .principles-section, .contact-prompt{ color: #fff; background: var(--ink); }
 
 .button--outline { color: var(--ink); background: transparent; border-color: #a9aaa4; }
 
@@ -944,15 +944,14 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .quote-steps li > .quote-steps__label { width: auto; height: auto; display: block; z-index: auto; font-size: inherit; color: inherit; background: transparent; border-radius: 0; }
 
-/* E-154/N-140: os rótulos das etapas precisam contrastar com o fundo da página
-   e com o círculo da etapa atual (azul). */
-.quote-steps .is-complete > .quote-steps__label, .quote-steps .is-pending > .quote-steps__label { color: var(--ink); }
+/* E-154/N-140: o rótulo não herda a cor do círculo da etapa. O cabeçalho do briefing
+   é azul (var(--blue)), então o texto e a legenda ficam brancos: tinta escura sobre o
+   azul dava 3,34:1 e reprovava o axe no /orcamento. */
+.quote-steps .is-complete > .quote-steps__label, .quote-steps .is-pending > .quote-steps__label { color: #fff; }
 
-.quote-steps .is-current > .quote-steps__label { color: var(--ink); }
+.quote-steps .is-current > .quote-steps__label { color: #fff; }
 
-.quote-steps .is-pending > .quote-steps__label { color: #454a47; }
-
-.quote-steps small { display: block; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: #454a47; }
+.quote-steps small { display: block; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
 
 .quote-steps { max-width: 680px; display: grid; grid-template-columns: repeat(3, 1fr); margin: 34px 0 0; padding: 0; list-style: none; }
 
@@ -963,7 +962,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-steps li > span { z-index: 1; width: 31px; height: 31px; display: grid; place-items: center; background: #e4e2db; border-radius: 50%; font-size: 0.68rem; }
 
 .quote-steps li > span svg { width: 16px; }
-.quote-steps .is-complete > span { background: #a8f3c5; }
+/* O `span` do estado é o círculo; sem o `:not`, o rótulo (também filho direto) herdava
+   o fundo claro e o texto branco ficava em 1,28:1 (E-154/N-140). */
+.quote-steps .is-complete > span:not(.quote-steps__label) { background: #a8f3c5; }
 
 .quote-layout { display: grid; gap: 26px; padding-block: 52px 110px; }
 
@@ -1449,8 +1450,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .mobile-selection-fab { display: flex; }
   /* E-146/E-147: o botão flutuante aparece a partir daqui; o aviso de desfazer e a bandeja de comparação sobem acima dele. */
   .selection-undo { right: max(12px, env(safe-area-inset-right)); bottom: 76px; }
-  /* N-186: com a bandeja aberta o botão flutuante sobe para não cobrir os botões dela. */
-  body:has(.compare-tray) .mobile-selection-fab { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
+  /* N-186/E-147: a bandeja reserva a faixa do botão flutuante no próprio rodapé; subir o
+     botão (regra anterior) o colocava em cima dos botões da bandeja. */
   body:has(.mobile-selection-fab) .compare-tray { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
   /* E-145: campos abaixo de 16px fazem o Safari do iPhone ampliar a página ao receber foco. */
   .header-search input, .mobile-search input, .sort-control select, .quantity-control input, .quote-drawer__campaign input,
@@ -1487,7 +1488,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 @media (min-width: 47.5625em) and (max-width: 61.25em) {
   .mobile-selection-fab { display: flex; }
   .selection-undo { right: max(16px, env(safe-area-inset-right)); bottom: 76px; }
-  body:has(.compare-tray) .mobile-selection-fab { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
+  /* N-186/E-147: a bandeja reserva a faixa do botão flutuante no próprio rodapé. */
   body:has(.mobile-selection-fab) .compare-tray { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
 }
 

@@ -176,7 +176,7 @@ export default function CatalogPage() {
             <p aria-live="polite" aria-atomic="true">{resultsSummary}</p>
           </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div>
             {!catalogLoading && !catalogError && catalog.data.total > 0 && (
-              <button type="button" className="catalog-share" onClick={() => void shareResults()} aria-label="Compartilhar esta busca">
+              <button type="button" className="catalog-share" onClick={() => void shareResults()}>
                 {shareState === 'shared' || shareState === 'copied' ? <Check size={16} aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
                 {shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? 'Link copiado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar busca'}
               </button>

@@ -174,7 +174,7 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await category.scrollIntoViewIfNeeded();
   await expect(category.locator('img.category-card__photo')).toHaveAttribute('src', product.primary_image_url);
   await expect(category.getByText('Ver produtos')).toBeVisible();
-  await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));
+  await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categorias=${rootCategoryId}`));
 });
 
 // E-094: o passo futuro do briefing ficava em 2,75:1 sobre o fundo claro, abaixo
@@ -723,7 +723,9 @@ test('ache pelo briefing transforma intenção em filtros explicáveis e compart
   expect(requestUrl.searchParams.get('and')).toContain('materials.cs."[\\"Reciclado\\"]"');
   await expect(page).toHaveURL(/momento=onboarding.*publico=colaboradores.*escala=51-200.*clima=sustentavel/);
   await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Momento: Onboarding/ })).toBeVisible();
+  // O chip do momento e o preset de campanha carregam o mesmo rótulo: o primeiro é o
+  // que veio do briefing respondido nesta tela.
+  await expect(page.locator('.active-filters').getByRole('button', { name: /Momento: Onboarding/ }).first()).toBeVisible();
 });
 
 // Extrai o grupo `or(...)` do parâmetro `and` que contém `needle`. Uma lista de
@@ -853,7 +855,10 @@ test('busca sugere linguagem do comprador e aceita teclado', async ({ page }) =>
   const search = page.locator('#hero-search');
   await search.fill('onbo');
   await expect(page.getByRole('option', { name: /Kits de onboarding/i })).toBeVisible();
+  // N-171: a busca literal pelo texto digitado ocupa a primeira opção; a ideia vem depois.
   await search.press('ArrowDown');
+  await search.press('ArrowDown');
+  await expect(page.getByRole('option', { name: /Kits de onboarding/i })).toHaveAttribute('aria-selected', 'true');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/catalogo\?q=kit(?:\+|%20)boas-vindas/);
 });
@@ -2063,6 +2068,9 @@ test('navegação de catálogo por query fecha menu e reposiciona resultados', a
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
   await page.goto('/catalogo');
   await page.evaluate(() => {
+    // Rolagem instantânea: com `scroll-behavior: smooth` o scrollTo() retorna antes de
+    // terminar e a posição medida depois seria a do início, não a do fim da página.
+    document.documentElement.style.scrollBehavior = 'auto';
     const spacer = document.createElement('div');
     spacer.id = 'catalog-filter-scroll-fixture';
     spacer.style.height = '3000px';

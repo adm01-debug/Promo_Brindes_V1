@@ -5,7 +5,8 @@ test('o painel de filtros usa o mesmo título e a mesma ação de reinício (N-0
   await expect(page.getByText('Filtros', { exact: true }).first()).toBeAttached();
 
   // Acima de 1268px o painel é a coluna lateral; abaixo, a gaveta "Superfiltro".
-  const painel = page.getByRole('complementary', { name: 'Filtros do catálogo' });
+  // N-126: `aside` não aceita `role="group"`; o painel expõe role="region" com nome.
+  const painel = page.getByRole('region', { name: 'Filtros do catálogo' });
   if (await page.getByRole('button', { name: /^Filtros/ }).isVisible()) {
     await page.getByRole('button', { name: /^Filtros/ }).click();
   }
