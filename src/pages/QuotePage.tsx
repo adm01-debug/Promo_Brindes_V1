@@ -2,6 +2,8 @@ import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRul
 import { ArrowRight, CheckCircle2, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
+
+const EMAIL_SUCCESS_MESSAGE = 'Seu e-mail foi preparado. Revise a mensagem aberta e envie para concluir.';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -145,6 +147,10 @@ export default function QuotePage() {
   // N-014: a confirmação deixou de ser estado desta página; aqui só se marca
   // que o envio concluiu, e a tela de confirmação lê o recibo da sessão.
   const [sent, setSent] = useState(false);
+  // N-095: confirmação visível e focável quando o envio cai no modo e-mail.
+  const [emailSuccess, setEmailSuccess] = useState<{ message: string; href: string } | null>(null);
+  const emailLinkRef = useRef<HTMLAnchorElement>(null);
+  const emailSuccessTitleRef = useRef<HTMLHeadingElement>(null);
   const [successProtocol, setSuccessProtocol] = useState('');
   const [website, setWebsite] = useState('');
   const [confirmClearSelection, setConfirmClearSelection] = useState(false);
@@ -551,7 +557,15 @@ export default function QuotePage() {
         // O modo e-mail abre o aplicativo externo: não há confirmação de servidor
         // para mostrar, e por isso não existe recibo a gravar.
         setSent(true);
-        window.location.href = result.href;
+        setSuccessProtocol('');
+        // N-095: no modo e-mail não há rota de confirmação. Em vez de sair sem
+        // aviso, a página mostra o status e leva o foco ao título do painel.
+        setEmailSuccess({ message: EMAIL_SUCCESS_MESSAGE, href: result.href });
+        window.requestAnimationFrame(() => {
+          emailLinkRef.current?.click();
+          emailSuccessTitleRef.current?.focus({ preventScroll: true });
+        });
+        return;
       }
     } catch (error) {
       // A troca de titular já assumiu o estado da UI (efeito de identityEpoch);
@@ -585,6 +599,26 @@ export default function QuotePage() {
   // N-014: depois de o servidor criar o orçamento, a página troca para a rota da
   // confirmação. A checagem fica antes do carrinho vazio porque o envio reseta a seleção.
   if (hasSuccess && successProtocol) return <Navigate to={receiptPath(successProtocol)} replace />;
+
+  if (emailSuccess) {
+    return (
+      <div className="success-page container">
+        <Seo title="Briefing preparado" path="/orcamento" noIndex />
+        <div className="sp-panel">
+          <span className="success-page__icon"><CheckCircle2 size={42} /></span>
+          <span className="section-kicker">Briefing preparado</span>
+          <h1 ref={emailSuccessTitleRef} tabIndex={-1}>Falta só o envio do e-mail.</h1>
+          <p role="status" aria-live="polite">{emailSuccess.message}</p>
+          <a ref={emailLinkRef} className="sr-only" href={emailSuccess.href} tabIndex={-1} aria-hidden="true">Abrir e-mail</a>
+          <div className="success-page__actions">
+            <a className="button button--green" href={emailSuccess.href}>Abrir e-mail novamente</a>
+            <button type="button" className="button button--outline" onClick={() => setEmailSuccess(null)}>Voltar ao briefing</button>
+            <Link className="button button--outline" to="/catalogo">Voltar ao catálogo</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (cart.items.length === 0) {
     return (

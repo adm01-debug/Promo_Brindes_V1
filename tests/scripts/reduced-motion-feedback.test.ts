@@ -48,3 +48,14 @@ describe('indicador de envio nos formulários (N-081, N-082)', () => {
     });
   }
 });
+
+// N-098: passagem do mouse só onde há ponteiro de precisão.
+describe('hover apenas com ponteiro (N-098)', () => {
+  it('o cartão de produto muda de estado apenas em aparelho com mouse', () => {
+    const bloco = css.slice(css.indexOf('N-098: passagem do mouse'));
+    expect(bloco).toMatch(/@media \(hover: hover\) and \(pointer: fine\)/);
+    expect(bloco).toMatch(/\.product-card:hover/);
+    const foraDoBloco = css.slice(0, css.indexOf('N-098: passagem do mouse'));
+    expect(foraDoBloco).not.toMatch(/\.product-card:hover/);
+  });
+});

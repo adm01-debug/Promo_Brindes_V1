@@ -361,13 +361,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card { position: relative; min-width: 0; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
 
-.product-card:hover { transform: translateY(-5px); border-color: #b5b7ae; box-shadow: 0 18px 46px rgb(23 26 24 / 0.12); }.product-card__image-link, .product-quantity label, .product-quantity > div > span, .briefing-assets--locked strong, .briefing-assets--locked p, .briefing-assets--locked a, .boolean-filter strong, .boolean-filter small, .customer-timeline strong, .customer-timeline time, .occasion-detail__planning strong, .occasion-detail__planning span, .kit-builder-summary > div:first-child span, .kit-builder-summary strong, .kit-builder-summary small{ display: block; }
+.product-card__image-link, .product-quantity label, .product-quantity > div > span, .briefing-assets--locked strong, .briefing-assets--locked p, .briefing-assets--locked a, .boolean-filter strong, .boolean-filter small, .customer-timeline strong, .customer-timeline time, .occasion-detail__planning strong, .occasion-detail__planning span, .kit-builder-summary > div:first-child span, .kit-builder-summary strong, .kit-builder-summary small{ display: block; }
 
 .product-card__image-wrap { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #f2f1ed; }
 
 .product-card__image { width: 100%; height: 100%; object-fit: contain; padding: 18px; mix-blend-mode: multiply; transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-.product-card:hover .product-card__image { transform: scale(1.045); }
 
 .product-card__badges { position: absolute; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 65px); }
 
@@ -377,7 +376,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card__view { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; background: rgb(255 255 255 / 0.9); border-radius: 50%; box-shadow: var(--shadow-sm); transform: translateY(-5px); opacity: 0; transition: opacity 180ms ease, transform 180ms ease; }
 
-.product-card:hover .product-card__view { transform: translateY(0); opacity: 1; }
 
 .product-card__body { padding: 17px; }
 
@@ -1636,7 +1634,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card { position: relative; border: 1.5px solid var(--ink); border-radius: 17px; box-shadow: 4px 4px 0 #d4d0c4; }
 
-.product-card:hover { transform: translate(-3px, -3px); border-color: var(--ink); box-shadow: 8px 8px 0 var(--blue); }
 
 .product-card__image-wrap { background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); }
 
@@ -2701,4 +2698,13 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   .is-active,
   .is-selected,
   .is-different { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+/* N-098: passagem do mouse só onde há ponteiro de precisão. No toque, o
+   :hover do cartão fica preso depois do toque e obriga o navegador a
+   recompor a sombra. Foco e estado ativo continuam valendo em todo aparelho. */
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover { transform: translate(-3px, -3px); border-color: var(--ink); box-shadow: 8px 8px 0 var(--blue); }
+  .product-card:hover .product-card__image { transform: scale(1.045); }
+  .product-card:hover .product-card__view { transform: translateY(0); opacity: 1; }
 }

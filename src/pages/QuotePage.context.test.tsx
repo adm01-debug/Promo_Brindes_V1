@@ -252,6 +252,39 @@ describe('feedback de clareza do envio (PF-54)', () => {
   });
 });
 
+describe('confirmação visível no modo e-mail (N-095)', () => {
+  const fillContact = () => {
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+  };
+
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.submitQuoteRequest.mockReset();
+    // Sem endpoint configurado, o envio cai no modo e-mail: ninguém redireciona.
+    mocks.submitQuoteRequest.mockResolvedValue({ mode: 'email', href: 'mailto:orcamento@promobrindes.com.br?subject=Orcamento' });
+  });
+  afterEach(() => { cleanup(); });
+
+  it('avisa que o e-mail foi preparado e leva o foco ao título', async () => {
+    renderPage();
+    fillContact();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const titulo = await screen.findByRole('heading', { name: 'Falta só o envio do e-mail.' });
+    await waitFor(() => expect(titulo).toHaveFocus());
+    expect(screen.getByRole('status')).toHaveTextContent(/e-mail foi preparado/);
+    expect(screen.getByRole('link', { name: 'Abrir e-mail novamente' }))
+      .toHaveAttribute('href', expect.stringContaining('mailto:'));
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar ao briefing' }));
+    expect(screen.queryByRole('heading', { name: 'Falta só o envio do e-mail.' })).toBeNull();
+    expect(screen.getByLabelText('Seu nome *')).toBeInTheDocument();
+  });
+});
+
 describe('e-mail da conta no formulario', () => {
   afterEach(() => { mocks.user = null; });
 

@@ -754,12 +754,14 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** especificação de HTML, dimensões intrínsecas de imagem.
 - **[190]** mesma etapa do plano técnico.
 
+- **Entregue:** a imagem ampliada e a principal declaram `width="760" height="760"` em `src/components/ProductGallery.tsx`; contrato em `tests/scripts/galeria-dimensoes.test.ts`.
 ### N-095 · [médio · S] · Foco no título ao chegar à confirmação
 - **O que é:** a tela de sucesso rola para o topo mas não recebe foco nem é anunciada.
 - **Como fazer:** dar foco programático ao título do painel de sucesso em `src/pages/QuotePage.tsx:402`, no mesmo efeito que rola para o topo, seguindo o padrão já usado no questionário de campanha.
 - **Benefício:** quem usa leitor de tela sabe que o envio foi concluído.
 - **Referência:** WCAG 2.4.3; WAI-ARIA, mensagens de status.
 
+- **Entregue:** no modo e-mail o envio não sai da página: `src/pages/QuotePage.tsx: o estado `emailSuccess` mostra "Falta só o envio do e-mail.", leva o foco ao título e reabre o link `mailto`; teste em `src/pages/QuotePage.context.test.tsx`.
 ### N-096 · [médio · S] · Instrumentar falha de carregamento
 - **O que é:** falhas de carregamento de catálogo, ficha, relacionados e pedaços de código não são registradas.
 - **Como fazer:** acrescentar o evento com superfície e motivo ao mapa de `src/lib/analytics.ts:4-46` e disparar em `src/lib/useCatalogPageState.ts:228-239` e `src/pages/ProductPage.tsx:129`.
@@ -782,6 +784,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** consultas de mídia de ponteiro.
 - **[190]** relacionado à etapa de modo de mesclagem nos cartões.
 
+- **Entregue:** as regras de passagem de `.product-card` mudaram para `@media (hover: hover) and (pointer: fine)` no fim de `src/styles.css`; contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 ### N-099 · [médio · S] · Testes de feedback de navegação
 - **O que é:** cobertura de barra de progresso, esqueleto por rota, estado de envio e anúncio de rota.
 - **Como fazer:** casos em `e2e/smoke.spec.ts` com rede desacelerada: conferir a barra de progresso visível na troca de rota, o esqueleto correspondente à rota, o botão de envio em estado de envio e o anúncio da nova página.
