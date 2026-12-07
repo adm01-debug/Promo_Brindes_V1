@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 00:50 UTC · HEAD em `2a732542` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 01:01 UTC · HEAD em `ba3f1af2` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 87 | 113 |
-| **Total** | **390** | **272** | **118** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 88 | 112 |
+| **Total** | **390** | **273** | **117** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -278,7 +278,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-050` | — | `e2e/smoke.spec.ts:1427`<br>`e2e/smoke.spec.ts:1442`<br>`src/components/Layout.tsx:43` |
 | `N-051` | — | `src/components/Breadcrumbs.test.tsx:7`<br>`src/components/Breadcrumbs.test.tsx:11`<br>`src/components/Breadcrumbs.tsx:5` |
 | `N-052` | — | `src/components/Layout.tsx:61`<br>`tests/ui/menu-ativo-secao.test.tsx:8`<br>`tests/ui/menu-ativo-secao.test.tsx:12` |
-| `N-053` | — | `src/components/Breadcrumbs.tsx:29` |
+| `N-053` | — | `src/components/Breadcrumbs.tsx:31` |
 | `N-054` | — | `shared/pageMeta.ts:5` |
 | `N-055` | — | `src/components/RouteAnnouncer.test.tsx:1`<br>`src/components/RouteAnnouncer.test.tsx:49`<br>`src/components/RouteAnnouncer.test.tsx:66` |
 | `N-056` | — | `e2e/smoke.spec.ts:579`<br>`e2e/smoke.spec.ts:628`<br>`src/lib/ideaLandings.test.ts:28` |
@@ -297,6 +297,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-071` | — | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:193` |
 | `N-072` | — | `e2e/home-labels.spec.ts:21` |
 | `N-073` | — | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
+| `N-074` | — | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |
 | `N-088` | — | `src/App.tsx:95`<br>`src/App.tsx:98`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.ts:14` |
@@ -313,5 +314,5 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-193` | — | `src/lib/analytics.ts:17` |
 | `N-194` | — | `src/lib/analytics.ts:19`<br>`src/lib/analytics.ts:234` |
 | `N-195` | — | `src/lib/analytics.ts:8` |
-| `N-196` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.test.ts:128` |
+| `N-196` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.test.ts:145` |
 | `N-197` | — | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
