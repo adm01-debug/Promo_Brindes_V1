@@ -881,6 +881,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** Material Design 3, botão de ação flutuante.
 - **[mockup]**
 
+- **Entregue:** `src/components/Layout.tsx:246` renderiza o `selection-button` sempre e acrescenta `selection-button--empty` quando `cart.itemCount === 0`; `src/styles.css` (bloco ≤1360px) reduz o estado vazio para 44×44 mantendo-o no cabeçalho, ensinando o mecanismo antes de precisar dele. Contrato `tests/ui/selecao-visivel.test.ts`.
+
 ### N-108 · [médio · S] · Estado ativo e foco próprios nos botões
 - **O que é:** o botão não tem estado pressionado nem anel de foco próprio.
 - **Como fazer:** completar os estados em `src/styles.css:426-520`, com variante sem deslocamento sob a preferência de menos movimento.
@@ -913,12 +915,16 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** WCAG 2.5.8; Apple HIG e Material Design 3, tamanho de alvo.
 - **[mockup]**
 
+- **Entregue:** `src/styles.css:435-436` (dentro do `@media (max-width: 760px)`, junto ao rodapé do cartão) eleva `.product-card__actions > .button` a `min-height: 44px` sem alterar o `button--compact` global. Contrato `tests/ui/alvos-e-rodape.test.ts`.
+
 ### N-112 · [médio · S] · Navegação secundária do rodapé com alvo e estado
 - **O que é:** 17 links de rodapé sem altura mínima e sem indicação de página atual.
 - **Como fazer:** altura mínima e espaçamento em `src/styles.css:3702-3712`, e marcação de página corrente nos links de `src/components/Layout.tsx:214-243`.
 - **Benefício:** o rodapé passa a ser navegável no celular e orienta como o menu.
 - **Referência:** WCAG 2.5.8 e 3.2.3.
 - **[mockup]** acrescentado em revisão: muda altura e espaçamento de 17 links visíveis.
+
+- **Entregue:** `src/styles.css:1266-1267` dá `min-height: 44px` e `inline-flex` aos 17 links do rodapé e marca `[aria-current=page]`; `src/components/Layout.tsx:293-307` passa `aria-current={location.pathname === ... ? 'page' : undefined}` no bloco "Explore" e em Como funciona/Contato/Privacidade. Contrato `tests/ui/alvos-e-rodape.test.ts` (2 casos).
 
 ### N-113 · [médio · S] · Contato acessível no celular
 - **O que é:** telefone e contato por mensagem desaparecem por completo no celular.

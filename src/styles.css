@@ -432,6 +432,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 @media (max-width: 760px) {
   .product-card__actions { width: 100%; }
+  /* N-111: alvo de 44px na ação mais repetida do catálogo, sem mudar a aparência. */
+  .product-card__actions > .button { min-height: 44px; }
   .product-card__compare { min-height: 42px; }
   .compare-tray { padding-block: 10px 12px; }
   .compare-tray__header { align-items: start; }
@@ -1259,7 +1261,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .footer-grid h2 { margin-bottom: 8px; color: #8df6b8; font-size: 0.68rem; letter-spacing: 0.11em; text-transform: uppercase; }
 
 .footer-grid a,
-.footer-grid span { color: #b6bbb7; font-size: 0.74rem; line-height: 1.4; }.footer-grid a:hover, .category-card--photo .category-card__number, .category-card--photo .category-card__label, .category-card--photo .category-card__arrow, .catalog-hero > .container > p, .quote-page__header .back-link, .quote-page__header > .container > p, .content-hero--green .content-hero__grid > p, .quote-steps li, .quote-steps .is-complete, .quote-steps .is-current{ color: #fff; }
+.footer-grid span { color: #b6bbb7; font-size: 0.74rem; line-height: 1.4; }
+/* N-112: alvo de 44px e marcação da página atual nos 17 links secundários. */
+.footer-grid a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer-grid a[aria-current='page'] { color: #fff; }.footer-grid a[aria-current='page'], .footer-grid a:hover, .category-card--photo .category-card__number, .category-card--photo .category-card__label, .category-card--photo .category-card__arrow, .catalog-hero > .container > p, .quote-page__header .back-link, .quote-page__header > .container > p, .content-hero--green .content-hero__grid > p, .quote-steps li, .quote-steps .is-complete, .quote-steps .is-current{ color: #fff; }
 
 .footer-social { margin-bottom: 24px; color: #fff; background: #32164f; }
 
@@ -1354,6 +1359,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .brand img { width: 112px; height: 58px; }
   .selection-button__label { display: none; }
   .selection-button { min-width: 48px; height: 48px; padding: 0 6px 0 12px; }
+  /* N-107: sem itens o botão continua no topo, reduzido, para ensinar o mecanismo de seleção. */
+  .selection-button--empty { min-width: 44px; height: 44px; padding: 0 10px; }
   .selection-button__count { min-width: 27px; height: 27px; }
   .hero { min-height: 720px; }
   .hero__media img { object-position: 67% center; opacity: 0.55; }

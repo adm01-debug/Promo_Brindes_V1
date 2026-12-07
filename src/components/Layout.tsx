@@ -243,7 +243,8 @@ export function Layout({ children }: { children: ReactNode }) {
               void navigate(suggestion.kind === 'category' && suggestion.categoryId ? `/catalogo?categoria=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}` : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
             }}
           />
-          <button className="selection-button" type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true)}>
+          {/* N-107: no celular o botão fica sempre visível; sem itens entra em estado educativo e reduzido. */}
+          <button className={`selection-button${cart.itemCount === 0 ? ' selection-button--empty' : ''}`} type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true)}>
             <ShoppingBag size={20} />
             <span className="selection-button__label">Minha seleção</span>
             <span className="selection-button__count" aria-hidden="true">{cart.itemCount}</span>
@@ -292,7 +293,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Explore</h2>
-            {navSections.map((section) => <Link key={section.to} to={section.to}>{section.label}</Link>)}
+            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : undefined}>{section.label}</Link>)}
             <Link to="/orcamento" state={quoteLinkState(location)}>{QUOTE_PAGE_LABEL}</Link>
             {customerAreaEnabled && <Link to="/minha-conta">{CUSTOMER_AREA_LABEL}</Link>}
           </div>
@@ -305,9 +306,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Promo Brindes</h2>
-            <Link to="/sobre">Como funciona</Link>
-            <Link to="/contato">Contato</Link>
-            <Link to="/privacidade">Privacidade</Link>
+            <Link to="/sobre" aria-current={location.pathname === '/sobre' ? 'page' : undefined}>Como funciona</Link>
+            <Link to="/contato" aria-current={location.pathname === '/contato' ? 'page' : undefined}>Contato</Link>
+            <Link to="/privacidade" aria-current={location.pathname === '/privacidade' ? 'page' : undefined}>Privacidade</Link>
           </div>
           <div>
             <h2>Vamos conversar?</h2>
