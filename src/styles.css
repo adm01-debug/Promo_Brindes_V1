@@ -202,6 +202,16 @@ p { text-wrap: pretty; }
 
 .button:hover:not(:disabled) { transform: translateY(-2px); }
 
+/* N-080: o realce nativo do toque foi removido acima; sem estado pressionado o
+   toque no celular não confirma nada. Só escurece, sem deslocar (N-079). */
+.button:active:not(:disabled),
+.nav-link:active,
+.text-link:active,
+.mobile-filter-trigger:active,
+.selection-button:active,
+.hero__quick-links a:active,
+.product-card__actions :is(a, button):active { transform: none; filter: brightness(0.9); }
+
 .button:disabled, .button[aria-disabled='true'] { cursor: wait; opacity: 0.65; }
 
 .button--large { min-height: 54px; padding-inline: 26px; font-size: 0.93rem; }
@@ -1073,6 +1083,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-submit strong { font-family: var(--font-display); font-size: 1.18rem; font-weight: 400; }
 
 .quote-submit span { color: var(--muted); font-size: 0.66rem; }
+
+/* N-081/N-082: indicador circular dentro do botão de envio, sem mudar a largura. */
+.submit-spinner { width: 15px; height: 15px; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: submit-spin 700ms linear infinite; }
+
+@keyframes submit-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-spinner { animation: submit-spin 1.2s linear infinite !important; }
+}
 
 /* N-037: aviso acima da sobreposição (--z-notice) e deslocado para cima do rodapé do painel de seleção, para o botão de enviar briefing não ficar coberto. */
 .selection-undo { position: fixed; z-index: var(--z-notice); right: 22px; bottom: 22px; display: flex; align-items:center; gap: 11px; min-height: 50px; padding: 9px 10px 9px 15px; color: #fff; background: var(--ink); border: 1px solid #fff; border-radius: 999px; box-shadow: 5px 5px 0 var(--blue); font-size: 0.72rem; font-weight: 700; }

@@ -648,6 +648,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** um bloco de estado ativo para as classes de ação existentes, próximo à definição de botão em `src/styles.css:439`, revertendo a remoção do realce em `:285-287` ou substituindo-a por um estado próprio.
 - **Benefício:** no celular, cada toque passa a ter confirmação imediata, o que reduz toques repetidos.
 - **Referência:** Material Design 3, estados de interação; Apple HIG, feedback de toque.
+- **Entregue:** realce nativo mantido removido (`src/styles.css`), com estado próprio em `.button:active`, `.nav-link:active`, `.text-link:active`, `.mobile-filter-trigger:active`, `.selection-button:active`, atalhos da home e ações do cartão de produto: só escurece (`filter: brightness(0.9)`) e zera o deslocamento, sem violar o menos movimento. Contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 - **[mockup]**
 
 ### N-081 · [alto · S] · Indicador de envio no botão do briefing
@@ -655,6 +656,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** indicador circular dentro do próprio botão, mantendo largura e texto, em `src/pages/QuotePage.tsx:549`, mais uma região de status anunciando o envio. **Corrigido na verificação:** a premissa anterior, de que o estilo anulava a pista de bloqueio, é falsa. O conjunto de campos em `src/pages/QuotePage.tsx:526` realmente desabilita o botão durante o envio, e `src/styles.css:446-449` aplica cursor de espera e opacidade reduzida. O que falta é só o indicador de progresso e o anúncio.
 - **Benefício:** reduz envio duplicado e a dúvida "clicou ou não?" no momento mais importante do funil.
 - **Referência:** NN/g, feedback de envio de formulário; WCAG 4.1.3.
+- **Entregue:** o botão passa a ter `aria-busy` e um indicador circular (`.submit-spinner`, `@keyframes submit-spin`) ao lado de "Enviando o briefing…", mantendo largura e texto; região `role="status"` anuncia "Enviando o briefing." para leitor de tela. E2E de `e2e/smoke.spec.ts` ajustados para o novo rótulo.
 - **[mockup]** acrescentado em revisão: o indicador é elemento visual novo no botão principal.
 
 ### N-082 · [alto · S] · Mesmo indicador no formulário de contato
@@ -663,6 +665,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Benefício:** consistência entre os dois formulários de conversão.
 - **Referência:** NN/g, consistência de feedback.
 - Depende de: N-081.
+- **Entregue:** mesmo padrão do briefing em `src/components/ConversationForm.tsx` (indicador, `aria-busy` e anúncio "Enviando sua mensagem."). O aviso de rascunho virou `aria-live="polite"` para a região de envio ter status identificável; contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 - **[mockup]** mesma razão de N-081.
 
 ### N-083 · [alto · M] · Pré-carregar a rota pela intenção

@@ -37,7 +37,11 @@ describe('formulário de conversa', () => {
     expect(screen.getByLabelText('Seu nome *')).toBeDisabled();
     expect(screen.getByLabelText('E-mail *')).toBeDisabled();
     expect(screen.getByLabelText(/Li o aviso de privacidade/)).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Enviando…' })).toBeDisabled();
+    const enviando = screen.getByRole('button', { name: 'Enviando…' });
+    expect(enviando).toBeDisabled();
+    // N-082: o envio é anunciado e o botão se marca como ocupado.
+    expect(enviando).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByText('Enviando sua mensagem.')).toBeInTheDocument();
   });
 
   it('registra contact_submitted no canal do formulário quando a API aceita', async () => {
@@ -84,7 +88,7 @@ describe('formulário de conversa', () => {
 
     expect(screen.getByLabelText('Seu nome *')).toHaveValue('Ana Souza');
     expect(screen.getByLabelText(/O que você quer fazer acontecer/)).toHaveValue('Kit para 200 pessoas');
-    expect(screen.getByRole('status')).toHaveTextContent('Recuperamos o que você estava escrevendo');
+    expect(screen.getByText(/Recuperamos o que você estava escrevendo/)).toBeVisible();
     expect(screen.getByLabelText(/Li o aviso de privacidade/)).not.toBeChecked();
   });
 
@@ -97,7 +101,7 @@ describe('formulário de conversa', () => {
 
     expect(screen.getByLabelText('Seu nome *')).toHaveValue('');
     expect(loadContactDraft().name).toBe('');
-    expect(screen.getByRole('status')).toHaveTextContent('O rascunho foi apagado deste navegador.');
+    expect(screen.getByText(/O rascunho foi apagado deste navegador/)).toBeVisible();
   });
 
   it('exige telefone quando o canal escolhido é WhatsApp ou telefone (E-158)', () => {

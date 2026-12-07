@@ -20,3 +20,31 @@ describe('feedback preservado com movimento reduzido (N-079)', () => {
     expect(css).toMatch(/@keyframes route-progress-pulse \{ from \{ opacity[^}]*\} to \{ opacity/);
   });
 });
+
+describe('estado pressionado da camada de ação (N-080)', () => {
+  it('o realce nativo removido é substituído por um estado próprio, sem deslocar', () => {
+    expect(css).toMatch(/-webkit-tap-highlight-color: transparent/);
+    const regra = css.slice(css.indexOf('N-080: o realce nativo do toque'));
+    expect(regra).toMatch(/\.button:active:not\(:disabled\)/);
+    expect(regra).toMatch(/\.nav-link:active/);
+    expect(regra).toMatch(/filter: brightness/);
+    expect(regra.split('\n').find((linha) => linha.includes('filter: brightness'))).not.toMatch(/translate|scale/);
+  });
+});
+
+describe('indicador de envio nos formulários (N-081, N-082)', () => {
+  it('o botão de envio anuncia o estado e mostra um indicador que não some com menos movimento', () => {
+    expect(css).toMatch(/\.submit-spinner \{/);
+    const blocoReduzido = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce) {\n  .submit-spinner'));
+    expect(blocoReduzido).toMatch(/animation: submit-spin 1\.2s linear infinite !important/);
+  });
+
+  for (const arquivo of ['src/pages/QuotePage.tsx', 'src/components/ConversationForm.tsx']) {
+    it(`${arquivo} marca o botão como ocupado e anuncia o envio`, () => {
+      const fonte = readFileSync(arquivo, 'utf8');
+      expect(fonte).toMatch(/aria-busy=\{sending\}/);
+      expect(fonte).toMatch(/className="submit-spinner"/);
+      expect(fonte).toMatch(/role="status" aria-live="polite">\{sending \?/);
+    });
+  }
+});

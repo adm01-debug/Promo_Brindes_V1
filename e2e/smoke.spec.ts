@@ -1009,7 +1009,7 @@ test('edição feita no drawer durante o envio permanece para a próxima solicit
   await page.goto('/orcamento');
   await fillRequiredQuoteContact(page);
   await page.getByRole('button', { name: 'Enviar briefing' }).click();
-  await expect(page.getByRole('button', { name: 'Enviando…' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Enviando o briefing/ })).toBeVisible();
 
   await page.getByRole('button', { name: /Abrir seleção/ }).click();
   const drawerQuantity = page.getByRole('spinbutton', { name: `Quantidade desejada de ${product.name}` });
@@ -1212,7 +1212,7 @@ test('logout durante envio em andamento não mostra sucesso nem erro de outra pe
   await page.locator('#phone').fill('11999999999');
   await page.getByRole('checkbox', { name: /Li o aviso de privacidade/ }).check();
   await page.getByRole('button', { name: 'Enviar briefing' }).click();
-  await expect(page.getByRole('button', { name: 'Enviando…' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Enviando o briefing/ })).toBeVisible();
 
   const account = await context.newPage();
   await mockCatalog(account);
