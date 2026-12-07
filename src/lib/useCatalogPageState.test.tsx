@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 import { catalogResultsSummary, useCatalogPageState } from './useCatalogPageState';
+import { writeSearchDraft } from './searchDraft';
 
 function wrapper(initial: string) {
   return ({ children }: { children: ReactNode }) => (
@@ -96,5 +97,15 @@ describe('vocabulario unico de categoria (N-175)', () => {
   it('migra o parametro antigo categoria para categorias', async () => {
     const { result } = renderHook(() => ({ state: useCatalogPageState(), search: useLocation().search }), { wrapper: wrapper('/catalogo?categoria=cat-1') });
     await waitFor(() => expect(result.current.search).toBe('?categorias=cat-1'));
+  });
+});
+
+describe('rascunho do termo de busca (N-176)', () => {
+  it('reidrata o campo com o rascunho quando a URL nao tem termo', async () => {
+    writeSearchDraft('garrafa');
+    const { result } = renderHook(() => ({ state: useCatalogPageState(), search: useLocation().search }), { wrapper: wrapper('/catalogo') });
+    expect(result.current.search).toBe('');
+    expect(result.current.state.searchInput).toBe('garrafa');
+    writeSearchDraft('');
   });
 });

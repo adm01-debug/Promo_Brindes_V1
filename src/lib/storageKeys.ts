@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   lastList: { name: 'promo-brindes:last-list:v1', storage: 'session', personal: false },
   catalogComparison: { name: 'promo-brindes:catalog-comparison:v1', storage: 'session', personal: false },
   recentSearches: { name: 'promo-brindes:recent-searches:v1', storage: 'local', personal: false },
+  searchDraft: { name: 'promo-brindes:search-draft:v1', storage: 'session', personal: false },
   occasionFavorites: { name: 'promo-brindes:occasion-favorites:v1', storage: 'local', personal: false },
   occasionFavoritesOwner: { name: 'promo-brindes:occasion-favorites:local-owner', storage: 'local', personal: false },
 } as const satisfies Record<string, StorageKey>;

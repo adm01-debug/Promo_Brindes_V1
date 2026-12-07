@@ -404,6 +404,7 @@ O site tem nove sobreposições (painel de seleção, menu de celular, painel de
 - **Como fazer:** reaproveitar as funções de rascunho usadas em `src/pages/QuotePage.tsx:184` para o lead de contato em `src/components/ConversationForm.tsx`, com aviso de rascunho recuperado.
 - **Benefício:** quem fecha a aba por acidente volta e continua.
 - **Referência:** NN/g, salvamento automático.
+- **Entregue:** `src/lib/searchDraft.ts` guarda o termo no `sessionStorage` (`promo-brindes:search-draft:v1`), com gravação adiada em 400 ms para não escrever a cada tecla; `useCatalogPageState` reidrata só quando a URL não traz `q` (leitura única via `useRef`) e zera o rascunho ao submeter, limpar ou remover o chip da busca. Testes em `src/lib/searchDraft.test.ts` e `src/lib/useCatalogPageState.test.tsx`.
 - Depende de: N-047.
 
 ### N-049 · [médio · S] · Instrumentar abertura e fechamento de sobreposição

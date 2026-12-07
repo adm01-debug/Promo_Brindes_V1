@@ -35,6 +35,7 @@ import type { CatalogProduct } from '../types';
 import { scrollToTop } from './scrollBehavior';
 import { lockBodyScroll } from './scrollLock';
 import { restoreFocus } from './overlayDismiss';
+import { readSearchDraft, scheduleSearchDraft, writeSearchDraft } from './searchDraft';
 import { useOverlayHistory } from './useOverlayHistory';
 
 /** N-164: um filtro ativo com rótulo, origem e a remoção que o undo dele. */
@@ -127,7 +128,10 @@ export function useCatalogPageState() {
     if (!parsed.occasion) return normalizeCampaignBrief({ source: 'finder', moment: parsed.moment, audience: parsed.audience });
     return parsed;
   }, [params]);
-  const [searchInput, setSearchInput] = useState(query);
+  // N-176: sem termo na URL, o campo volta com o rascunho da sessão. Lido uma vez,
+  // antes do efeito que zera o campo quando a URL não tem busca.
+  const persistedDraftRef = useRef(readSearchDraft());
+  const [searchInput, setSearchInput] = useState(() => query || persistedDraftRef.current);
   const [retryKey, setRetryKey] = useState(0);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   // N-166: a comparação chega por `?comparar=`, o que a torna compartilhável.
@@ -227,7 +231,7 @@ export function useCatalogPageState() {
   // campanha e o painel mostrava um chip por sinal, então número e lista divergiam.
   const activeFilters: ActiveFilter[] = useMemo(() => [
     occasionLabel && { key: 'ocasiao', label: occasionLabel, origin: 'Data comemorativa', remove: clearOccasion },
-    query && { key: 'q', label: `Busca: ${query}`, origin: 'Busca', remove: () => { setSearchInput(''); updateParams({ q: null }); } },
+    query && { key: 'q', label: `Busca: ${query}`, origin: 'Busca', remove: () => { setSearchInput(''); writeSearchDraft(''); updateParams({ q: null }); } },
     ...selectedCampaignLabels.map((item) => ({ key: `campanha-${item.key}`, label: item.label, origin: 'Briefing', remove: () => removeCampaignFilter(item.key) })),
     ...campaignSignalChips,
     ...selectedCategoryIds.map((id) => ({ key: `categoria-${id}`, label: categoryNameById.get(id) || 'Categoria', origin: 'Categoria', remove: () => toggleCategory(id) })),
@@ -245,7 +249,15 @@ export function useCatalogPageState() {
   const searchCorrection = useMemo(() => suggestSearchCorrection(query), [query]);
   const comparisonIds = useMemo(() => comparison.map((product) => product.id).sort().join(','), [comparison]);
 
-  useEffect(() => setSearchInput(query), [query]);
+  // Só um termo novo na URL reescreve o campo: ao montar sem `q`, o rascunho da
+  // sessão (N-176) é quem preenche.
+  const queryRef = useRef(query);
+  useEffect(() => {
+    if (queryRef.current === query) return;
+    queryRef.current = query;
+    setSearchInput(query);
+  }, [query]);
+  useEffect(() => scheduleSearchDraft(searchInput), [searchInput]);
   // Guarda se havia campanha ativa na última execução do efeito. Em montagem
   // nova do /catalogo (ex.: "Adicionar mais produtos" vindo do orçamento) não há
   // estado anterior, então o contexto do carrinho é preservado — só limpamos em
@@ -399,12 +411,15 @@ export function useCatalogPageState() {
   function submitSearch(value: string, suggestion = false) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion });
     updateParams({ q: value || null, sku: null }, true);
+    // Submetido, o termo vive na URL: o rascunho deixa de existir.
+    scheduleSearchDraft('');
   }
   // Fallback do NOVO-CA-22: quando a busca textual não encontrou correspondência
   // e o termo parece um código de produto, oferece a busca por SKU exato.
   function submitSkuExact(value: string) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion: false });
     updateParams({ q: null, sku: value || null }, true);
+    scheduleSearchDraft('');
   }
   // N-165: limpar filtros não apaga a ordenação — filtrar e ordenar são controles distintos.
   // N-057: mostra de qual data o visitante veio e devolve o catálogo completo.
@@ -413,6 +428,7 @@ export function useCatalogPageState() {
   }
   function clearAll() {
     setSearchInput('');
+    writeSearchDraft('');
     setParams((current) => {
       const next = new URLSearchParams();
       const sort = current.get('ordem');
