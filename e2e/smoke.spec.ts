@@ -721,8 +721,8 @@ test('escolha manual de cor mantém o sinal de cor do briefing (PF-40)', async (
       && (url.searchParams.get('and') ?? '').includes('Vermelho');
   });
   const botaoVermelho = page.getByRole('button', { name: /^Cor Vermelho/ });
-  // No mobile o filtro mora no painel "Afine seu radar".
-  if (await page.getByRole('button', { name: 'Afinar o radar' }).isVisible()) await page.getByRole('button', { name: 'Afinar o radar' }).click();
+  // No mobile o filtro mora no painel "Filtros".
+  if (await page.getByRole('button', { name: /^Filtros/ }).isVisible()) await page.getByRole('button', { name: /^Filtros/ }).click();
   await expect(botaoVermelho).toBeVisible();
   await botaoVermelho.click();
   // A consulta soma as opções (OR): a cor do painel não desativa a do briefing.
@@ -738,8 +738,8 @@ test('escolha manual de cor no drawer móvel também preserva o sinal do briefin
   await page.goto('/catalogo?momento=onboarding&clima=divertido');
   const signals = page.locator('.campaign-signals');
   await expect(signals).toContainText('Cor colorido');
-  await page.getByRole('button', { name: 'Afinar o radar' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
   const colorRequest = page.waitForRequest((request) => {
     const url = new URL(request.url());
@@ -1442,9 +1442,9 @@ test('a seleção vive na URL: abre por link, sobrevive ao recarregamento e fech
 test('sobreposições: foco volta ao gatilho e o fundo fica inerte (N-050/N-043)', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'O filtro vira diálogo só no viewport móvel.');
   await page.goto('/catalogo');
-  const trigger = page.getByRole('button', { name: 'Afinar o radar' });
+  const trigger = page.getByRole('button', { name: /^Filtros/ });
   await trigger.click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
   // N-043: o fundo fora da camada fica inerte — o rodapé do catálogo e o
   // `skip-link`, que é o primeiro focável da página. O marco que hospeda a
@@ -1621,9 +1621,9 @@ test('seleção com cinquenta produtos bloqueia a próxima inclusão de forma vi
 test('superfiltro móvel combina critérios, preserva a URL e devolve o foco', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao drawer móvel.');
   await page.goto('/catalogo');
-  const trigger = page.getByRole('button', { name: 'Afinar o radar' });
+  const trigger = page.getByRole('button', { name: /^Filtros/ });
   await trigger.click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
 
   await dialog.getByRole('button', { name: 'Expandir Tecnologia' }).click();
@@ -1676,8 +1676,8 @@ test('sobreposições abertas e rotas secundárias passam na varredura de acessi
   await page.getByRole('button', { name: 'Fechar seleção' }).click();
 
   if (mobile) {
-    await page.getByRole('button', { name: 'Afinar o radar' }).click();
-    await expect(page.getByRole('dialog', { name: 'Afine seu radar' })).toBeVisible();
+    await page.getByRole('button', { name: /^Filtros/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible();
     await expectNoA11yViolations(page, 'painel de filtros aberto');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Abrir menu' }).click();
@@ -2059,7 +2059,7 @@ test('navegação de catálogo por query fecha menu e reposiciona resultados', a
     if (!trigger) throw new Error('Gatilho de filtros ausente');
     trigger.click();
   });
-  const filterDialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  const filterDialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(filterDialog).toBeVisible();
   await filterDialog.getByRole('checkbox', { name: /Personalizável/ }).click();
   await expect(page).toHaveURL(/personalizavel=1/);
@@ -2183,10 +2183,10 @@ test('rótulos em inglês da home são declarados como inglês (E-104)', async (
 });
 
 test('cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Afine seu radar".');
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Filtros".');
   await page.goto('/catalogo');
-  await page.getByRole('button', { name: 'Afinar o radar' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
   // O estado "selecionada" já vem do aria-pressed; repetir no nome faz o leitor
   // de tela anunciar a mesma informação duas vezes.
@@ -2220,7 +2220,7 @@ test('título com efeito glitch aparece uma vez na árvore de acessibilidade (E-
 
 test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ page }, testInfo) => {
   await page.emulateMedia({ forcedColors: 'active' });
-  // No mobile os filtros só existem no drawer "Afine seu radar".
+  // No mobile os filtros só existem no drawer "Filtros".
   test.skip(testInfo.project.name.startsWith('mobile'), 'Filtros de cor ficam no drawer no mobile.');
   await page.goto('/catalogo');
   const azul = page.getByRole('button', { name: /^Cor Azul/ });

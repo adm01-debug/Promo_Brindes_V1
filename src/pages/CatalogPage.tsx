@@ -92,16 +92,16 @@ export default function CatalogPage() {
       </nav>
       <div className="container catalog-layout">
         <aside className="catalog-filters" id="catalog-filters" aria-label="Filtros do catálogo">
-          <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong>Afine o radar</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar tudo</button>}</div>
+          <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong className="catalog-filters__label">Filtros</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar filtros</button>}</div>
           <CatalogFilterPanel instanceId="desktop" {...filterPanelProps} />
         </aside>
         <section className="catalog-results" id="catalog-results" aria-labelledby="catalog-results-title">
-          <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Afinar o radar{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
+          <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Filtros{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
           {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
-              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Afine seu radar</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></div>
+              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Filtros</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></div>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>
-              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar tudo</button>}<button className="filter-drawer__apply" type="button" onClick={() => setMobileFiltersOpen(false)}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
+              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => setMobileFiltersOpen(false)}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
             </div>
           </div>}
           <div className="catalog-toolbar"><div>
@@ -115,7 +115,7 @@ export default function CatalogPage() {
             {profileWasExplicitlySet && profile !== 'todos' && <button type="button" aria-label={`Remover filtro ${PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil'}`} onClick={() => updateParams({ perfil: null })}>{PROFILE_OPTIONS.find((item) => item.value === profile)?.label} <X size={14} /></button>}
             {selectedColors.map((id) => <button key={id} type="button" aria-label={`Remover filtro Cor: ${filterLabel('color', id)}`} onClick={() => toggleParamValue('cores', selectedColors, id)}>Cor: {filterLabel('color', id)} <X size={14} /></button>)}
             {selectedMaterials.map((id) => <button key={id} type="button" aria-label={`Remover filtro Material: ${filterLabel('material', id)}`} onClick={() => toggleParamValue('materiais', selectedMaterials, id)}>Material: {filterLabel('material', id)} <X size={14} /></button>)}
-            {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar todos</button>
+            {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
           {catalogLoading && <ProductGridSkeleton count={12} />}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}

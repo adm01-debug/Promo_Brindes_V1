@@ -567,6 +567,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** o visitante não precisa reinterpretar o mesmo controle em cada tela.
 - **Referência:** NN/g, consistência de rótulos.
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** o painel, a gaveta do celular, o gatilho e a faixa de filtros aplicados usam o mesmo vocabulário: título/gatilho "Filtros" e toda ação de reinício "Limpar filtros" (a única "Limpar" que sobra é a de subgrupo em Categorias, que limpa só aquele grupo). Coberto por `e2e/filter-labels.spec.ts`.
 
 ### N-071 · [baixo · S] · Rótulo do destino nos chips da home
 - **O que é:** os chips de busca da home mostram um rótulo e buscam outro termo.
