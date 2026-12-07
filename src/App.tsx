@@ -6,6 +6,7 @@ import { Layout } from './components/Layout';
 import { RouteProgress } from './components/RouteProgress';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
+import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
@@ -116,7 +117,7 @@ export function RouteFallback() {
 // a tela de erro global.
 function RouteBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  return <AppErrorBoundary key={pathname}>{children}</AppErrorBoundary>;
+  return <AppErrorBoundary key={pathname} onError={reportChunkFailure}>{children}</AppErrorBoundary>;
 }
 
 export default function App() {

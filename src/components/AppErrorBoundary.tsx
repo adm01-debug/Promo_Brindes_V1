@@ -3,6 +3,8 @@ import { reportClientError } from '../lib/clientObservability';
 
 interface Props {
   children: ReactNode;
+  /** N-096: a barreira avisa quem a montou antes de registrar a falha. */
+  onError?: (error: unknown) => void;
 }
 
 interface State {
@@ -32,6 +34,9 @@ export class AppErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error) {
+    // N-096: classificar a falha (pedaço de código versus erro de página) é
+    // responsabilidade de quem envolveu a barreira, não dela.
+    this.props.onError?.(error);
     const incidentId = this.state.incidentId || createIncidentId();
     if (!this.state.incidentId) this.setState({ incidentId });
     // O stack completo pode conter texto de dados renderizados: o coletor

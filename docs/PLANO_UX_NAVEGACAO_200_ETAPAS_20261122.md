@@ -769,6 +769,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** prática de observabilidade de cliente.
 - Depende de: N-191.
 
+- **Entregue:** catálogo, ficha, relacionados e home já emitem `load_failed`/`load_retried` via `CatalogError`; faltava o pedaço de código. Novo `src/lib/chunkFailure.ts` (chamado pela barreira de rota em `src/App.tsx`) registra `surface: 'chunk'` com `reason: network` quando o navegador está offline e evita contar a mesma falha repetida pelo `lazy()`. Teste em `src/lib/chunkFailure.test.ts`.
 ### N-097 · [baixo · S] · Transição de entrada do painel respeitando a preferência
 - **O que é:** as sobreposições entram sem transição declarada e sem alternativa para quem reduz movimento.
 - **Como fazer:** declarar a transição de entrada e saída no componente único de sobreposição, com variante sem deslocamento sob a preferência de menos movimento.
