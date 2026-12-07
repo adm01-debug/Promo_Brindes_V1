@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 02:11 UTC · HEAD em `a5201756` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 02:17 UTC · HEAD em `53a7704c` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -213,9 +213,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:9`<br>`api/sitemap.ts:145` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:5` |
 | `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:234`<br>`src/lib/personalDataReset.ts:28`<br>`src/lib/personalDataReset.ts:31` |
-| `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:132`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
+| `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:133`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
-| `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:38`<br>`tests/api/architecture-boundaries.test.ts:134` |
+| `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
 | `E-175` | Camada de funções importa tipos do front | `api/_lib/siteRpcContract.ts:1` |
 | `E-176` | Quatro arquivos acima de 500 linhas concentram responsabilidades distintas | `api/_lib/notificationProviders.ts:3`<br>`api/_lib/notificationTypes.ts:2`<br>`src/lib/catalogTransport.test.ts:4` |
 | `E-178` | Verificação pós-deploy não cobre a rota de produto **[regra 8]** | `scripts/smoke-deployment.mjs:103`<br>`scripts/smoke-deployment.mjs:113` |
@@ -240,12 +240,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-010` | — | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:17` |
 | `N-012` | — | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:38` |
 | `N-013` | — | `src/pages/SharedSelectionPage.tsx:198` |
-| `N-014` | — | `api/site-page.ts:60`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:147` |
+| `N-014` | — | `api/site-page.ts:60`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:148` |
 | `N-015` | — | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:344` |
 | `N-016` | — | `src/lib/useCatalogPageState.ts:43`<br>`src/lib/useCatalogPageState.ts:307` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
 | `N-018` | — | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:156` |
-| `N-019` | — | `src/App.tsx:46`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
+| `N-019` | — | `src/App.tsx:47`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | — | `e2e/smoke.spec.ts:1355` |
 | `N-021` | — | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | — | `src/pages/CatalogsPage.tsx:201` |
@@ -298,21 +298,21 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-072` | — | `e2e/home-labels.spec.ts:21` |
 | `N-073` | — | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-074` | — | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |
-| `N-075` | — | `src/App.tsx:135`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
+| `N-075` | — | `src/App.tsx:136`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
 | `N-079` | — | `tests/scripts/reduced-motion-feedback.test.ts:5`<br>`tests/scripts/reduced-motion-feedback.test.ts:8`<br>`tests/scripts/reduced-motion-feedback.test.ts:10` |
 | `N-080` | — | `tests/scripts/reduced-motion-feedback.test.ts:24`<br>`tests/scripts/reduced-motion-feedback.test.ts:27` |
 | `N-081` | — | `tests/scripts/reduced-motion-feedback.test.ts:35` |
 | `N-082` | — | `src/components/ConversationForm.test.tsx:42`<br>`tests/scripts/reduced-motion-feedback.test.ts:35` |
 | `N-083` | — | `src/components/PrefetchLink.test.tsx:10`<br>`src/components/PrefetchLink.test.tsx:11`<br>`src/components/PrefetchLink.tsx:5` |
-| `N-084` | — | `src/components/AppErrorBoundary.test.tsx:26`<br>`src/components/AppErrorBoundary.tsx:45`<br>`src/components/AppErrorBoundary.tsx:59` |
+| `N-084` | — | `src/components/AppErrorBoundary.test.tsx:26`<br>`src/components/AppErrorBoundary.tsx:50`<br>`src/components/AppErrorBoundary.tsx:64` |
 | `N-085` | — | `src/components/CatalogFeedback.tsx:25`<br>`src/pages/ProductPage.tsx:141` |
 | `N-086` | — | `src/components/CatalogFeedback.test.tsx:6`<br>`src/pages/ProductPage.tsx:141` |
 | `N-087` | — | `src/components/CatalogFeedback.test.tsx:6`<br>`src/components/CatalogFeedback.tsx:14`<br>`src/components/CatalogFeedback.tsx:25` |
-| `N-088` | — | `src/App.tsx:96`<br>`src/App.tsx:99`<br>`src/components/RouteFallback.test.tsx:1` |
+| `N-088` | — | `src/App.tsx:97`<br>`src/App.tsx:100`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-089` | — | `src/components/ProductCard.tsx:45`<br>`src/components/ProductGallery.tsx:75` |
 | `N-094` | — | `src/components/ProductGallery.tsx:94`<br>`tests/scripts/galeria-dimensoes.test.ts:5`<br>`tests/scripts/galeria-dimensoes.test.ts:8` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
-| `N-096` | — | `src/components/CatalogFeedback.tsx:59`<br>`src/lib/analytics.ts:14`<br>`src/pages/HomePage.loadFailure.test.tsx:20` |
+| `N-096` | — | `src/components/AppErrorBoundary.tsx:6`<br>`src/components/AppErrorBoundary.tsx:37`<br>`src/components/CatalogFeedback.tsx:59` |
 | `N-098` | — | `tests/scripts/reduced-motion-feedback.test.ts:52`<br>`tests/scripts/reduced-motion-feedback.test.ts:53`<br>`tests/scripts/reduced-motion-feedback.test.ts:55` |
 | `N-121` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:70` |
 | `N-122` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:99` |
