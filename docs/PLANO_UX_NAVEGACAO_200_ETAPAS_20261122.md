@@ -536,6 +536,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Como fazer:** acrescentar os destinos em `src/pages/CatalogPage.tsx:29, 48, 62` e os atalhos no bloco de `src/styles.css:344-359`.
 - **Benefício:** quem usa teclado alcança o que importa sem percorrer o cabeçalho e a busca.
 - **Referência:** WCAG 2.4.1 (ignorar blocos).
+- **Entregue:** `nav.section-skip-links` em `src/pages/CatalogPage.tsx`, com os destinos `#catalog-filters` e `#catalog-results` ancorados nos dois blocos; estilos `.section-skip-links` em `src/styles.css` (visíveis só no foco). Teste E2E em `e2e/skip-links.spec.ts` (Tab → Enter → URL com a âncora e bloco no topo da tela em todos os projetos).
 
 ### N-067 · [médio · S] · 404 com busca e caminhos populares
 - **O que é:** a página de não encontrado oferece uma única saída; passa a oferecer busca, home, contato e catálogo.

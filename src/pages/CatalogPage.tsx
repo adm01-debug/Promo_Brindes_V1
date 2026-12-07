@@ -85,12 +85,17 @@ export default function CatalogPage() {
         {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelas suas escolhas.</strong> Só sinais confiáveis foram aplicados; remova ou combine filtros abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
       </div></div>
 
+      {/* N-066: WCAG 2.4.1 — pular o cabeçalho e a busca e cair direto nos filtros ou nos resultados. */}
+      <nav className="section-skip-links" aria-label="Atalhos desta página">
+        <a href="#catalog-filters">Pular para os filtros</a>
+        <a href="#catalog-results">Pular para os resultados</a>
+      </nav>
       <div className="container catalog-layout">
-        <aside className="catalog-filters" aria-label="Filtros do catálogo">
+        <aside className="catalog-filters" id="catalog-filters" aria-label="Filtros do catálogo">
           <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong>Afine o radar</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar tudo</button>}</div>
           <CatalogFilterPanel instanceId="desktop" {...filterPanelProps} />
         </aside>
-        <section className="catalog-results" aria-labelledby="catalog-results-title">
+        <section className="catalog-results" id="catalog-results" aria-labelledby="catalog-results-title">
           <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Afinar o radar{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
           {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
