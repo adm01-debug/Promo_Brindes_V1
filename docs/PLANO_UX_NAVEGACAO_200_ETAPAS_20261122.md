@@ -851,6 +851,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - Depende de: N-052.
 - **[mockup]**
 
+- **Entregue:** `src/components/Layout.tsx:268-273` usa `className={`nav-link ${active ? 'nav-link--active' : ''}`}` com `aria-current`, a mesma expressão de estado do desktop; `src/styles.css` (após a regra de `.mobile-nav nav a[aria-current=page]`) desliga o sublinhado vertical e mantém a barra `inset 3px 0 0 var(--green)`. Contrato `tests/ui/menu-celular-ativo.test.ts` (2 casos).
+
 ### N-105 · [alto · S] · Glossário de rótulos em um só arquivo
 - **O que é:** cinco palavras nomeiam o mesmo objeto de negócio: orçamento, briefing, proposta, pedido e solicitação. E "minha seleção" nomeia dois destinos.
 - **Como fazer:** um arquivo de rótulos consumido por `src/components/Layout.tsx:14, 147, 177, 198, 216, 221`, `src/components/QuoteDrawer.tsx:267`, `src/pages/HomePage.tsx:211`, `src/pages/CatalogsPage.tsx:285`, `src/pages/BackofficePage.tsx:179` e `src/pages/ProductPage.tsx:141`.

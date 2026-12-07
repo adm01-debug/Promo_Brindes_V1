@@ -288,6 +288,9 @@ p { text-wrap: pretty; }
    que só existe no desktop (`::after` de 2px) — sumia. Cor de ação e barra à esquerda
    distinguem sem depender só do matiz (WCAG 1.4.1). */
 .mobile-nav nav a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 3px 0 0 var(--green); padding-left: 12px; }
+/* N-104: na lista vertical o sublinhado do desktop não se aplica; o indicador é a barra à esquerda. */
+.mobile-nav nav .nav-link::after { display: none; }
+.mobile-nav nav .nav-link { width: 100%; }
 
 .mobile-search { height: 50px; display: flex; align-items:center; gap: 10px; margin-bottom: 14px; padding-left: 15px; background: var(--paper); border-radius: 12px; }.mobile-search input, .catalog-search input{ min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; }
 

@@ -267,7 +267,9 @@ export function Layout({ children }: { children: ReactNode }) {
               <nav aria-label="Navegação móvel">
                 {navItems.map((item) => {
                   const active = isSectionActive(item);
-                  return <PrefetchLink key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav(); }}>{item.label}</PrefetchLink>;
+                  // N-104: mesma expressão de estado ativo do desktop, com a classe base
+                  // para o indicador vertical da lista (barra à esquerda).
+                  return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav(); }}>{item.label}</PrefetchLink>;
                 })}
                 <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}
