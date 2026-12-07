@@ -787,6 +787,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - Depende de: N-032.
 - **[mockup]**
 
+- **Entregue:** `src/styles.css` declara a entrada do fundo (`backdrop-in`) e do painel (`drawer-in`) e, sob `prefers-reduced-motion: reduce`, troca o deslocamento por esmaecimento (`drawer-fade-in`). Contrato `tests/scripts/sobreposicao-transicao.test.ts`; E2E de sobreposição verde.
 ### N-098 · [baixo · S] · Transição de hover e foco somente onde há ponteiro
 - **O que é:** transições e estados de passagem aplicados em dispositivos de toque criam camadas e efeitos que não fazem sentido.
 - **Como fazer:** condicionar as regras de passagem do mouse ao suporte real a ponteiro, começando pelos cartões de produto.
@@ -802,6 +803,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** prática de teste de jornada.
 - Depende de: N-075, N-077, N-081, N-055.
 
+- **Entregue:** três casos ao fim de `e2e/smoke.spec.ts` (`N-099`): barra de progresso sob rede lenta sem piscar o esqueleto, anúncio da nova página na região viva e botão de envio com `aria-busy`/`disabled` durante a solicitação.
 ### N-100 · [médio · S] · Orçamento de deslocamento de layout nas rotas principais
 - **O que é:** um teto declarado de deslocamento de layout para home, catálogo e ficha, verificado no CI.
 - **Como fazer:** acrescentar a medição ao gate de performance em `.github/workflows/quality.yml` e `scripts/check-performance-budget.mjs`, nas três rotas.

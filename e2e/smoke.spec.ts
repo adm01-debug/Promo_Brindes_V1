@@ -2265,3 +2265,48 @@ test('paginar o catálogo leva o foco ao título dos resultados (N-064)', async 
   await expect(page.locator('#catalog-results-title')).toBeFocused();
   await expect(page).toHaveURL(/pagina=2/);
 });
+
+// N-099: o feedback de navegação (barra, esqueleto da rota, estado de envio e
+// anúncio da nova página) precisa sobreviver à próxima mudança. Os casos abaixo
+// desaceleram a rede de propósito para que o estado seja observável.
+test('troca de rota sob rede lenta mostra a barra e não pisca o esqueleto (N-099)', async ({ page }) => {
+  await page.goto('/');
+  // A página de catálogo só é baixada ao navegar; segurar a resposta deixa a
+  // rota sem o pedaço de código por tempo suficiente para observar a espera.
+  await page.route(/\/assets\/CatalogPage[^/]*\.js/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await route.continue();
+  });
+  const jaCarregado = await page.evaluate(() => performance.getEntriesByType('resource').some((entry) => /CatalogPage/.test(entry.name)));
+  expect(jaCarregado).toBe(false);
+  // Com o Suspense do React Router a página anterior fica montada até o pedaço
+  // chegar; a barra do topo e o anúncio são o que existe durante a espera.
+  await page.getByRole('link', { name: /Ver o catálogo|Explorar o catálogo|catálogo completo/i }).first().click();
+  await expect(page.getByRole('progressbar', { name: 'Carregando a próxima página' })).toBeVisible();
+  await expect(page.locator('.route-skeleton--grid')).toHaveCount(0);
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  await expect(page.locator('.route-skeleton')).toHaveCount(0);
+});
+
+test('a nova página é anunciada a quem usa leitor de tela (N-099)', async ({ page }) => {
+  await page.goto('/catalogo');
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  await page.getByRole('link', { name: /Datas comemorativas/i }).first().click();
+  await expect(page).toHaveTitle(/Datas comemorativas/);
+  const anuncio = page.locator('p.sr-only[role="status"][aria-live="polite"]').filter({ hasText: /Datas comemorativas/ });
+  await expect(anuncio).toHaveCount(1);
+});
+
+test('o botão de envio anuncia o estado de envio enquanto a solicitação está em curso (N-099)', async ({ page }) => {
+  await seedQuoteSelection(page);
+  const releaseSubmission = await holdQuoteSubmission(page, 'quote-feedback-n099');
+  await page.goto('/orcamento');
+  await fillRequiredQuoteContact(page);
+  await page.getByRole('button', { name: 'Enviar briefing' }).click();
+  const botao = page.getByRole('button', { name: /Enviando o briefing/ });
+  await expect(botao).toBeVisible();
+  await expect(botao).toBeDisabled();
+  await expect(botao).toHaveAttribute('aria-busy', 'true');
+  releaseSubmission();
+  await expect(page.getByRole('heading', { name: /recebemos sua seleção/i })).toBeVisible();
+});
