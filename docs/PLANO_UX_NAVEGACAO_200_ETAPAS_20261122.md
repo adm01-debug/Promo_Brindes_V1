@@ -681,6 +681,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Benefício:** o visitante sempre tem como sair da tela de erro.
 - **Referência:** NN/g, recuperação de erro.
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** a barreira já ficava dentro do layout (E-172); agora `src/components/AppErrorBoundary.tsx` devolve um `section` com `aria-labelledby` em vez de tomar o lugar do conteúdo principal, o `h1` tem `id` e há a saída "Voltar ao início" ao lado de recarregar. O `min-height` do bloco deixa de forçar 100svh dentro do layout. Teste em `src/components/AppErrorBoundary.test.tsx`.
 
 ### N-085 · [alto · S] · Esqueleto do produto alinhado ao layout real
 - **O que é:** o esqueleto da ficha não corresponde ao layout final, o que garante deslocamento de layout em toda abertura de produto.
