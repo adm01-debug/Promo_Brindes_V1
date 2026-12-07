@@ -1460,7 +1460,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   }
 }
 
-.app-error { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 18px; padding: clamp(28px, 8vw, 96px); color: var(--ink); background: var(--paper); }
+.app-error { min-height: min(100svh, 70vh); display: grid; place-content: center; justify-items: start; gap: 18px; padding: clamp(28px, 8vw, 96px); color: var(--ink); background: var(--paper); }
 .app-error__incident { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; letter-spacing: .06em; }
 .app-error__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 

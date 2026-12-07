@@ -42,10 +42,13 @@ export class AppErrorBoundary extends Component<Props, State> {
 
   render() {
     if (!this.state.failed) return this.props.children;
+    // N-084: o erro acontece dentro do layout, que segue de pé. O bloco ocupa o
+    // lugar do conteúdo e não se declara `main`: substituir o conteúdo
+    // principal inteiro deixava a pessoa sem menu, sem rodapé e sem saída.
     return (
-      <main className="app-error" role="alert">
+      <section className="app-error" aria-labelledby="app-error-title" role="alert">
         <span className="section-kicker">Pausa técnica</span>
-        <h1>Essa página não carregou como deveria.</h1>
+        <h1 id="app-error-title">Essa página não carregou como deveria.</h1>
         <p>Sua seleção continua salva neste navegador. Recarregue para tentar novamente. Se o problema voltar, é uma <strong>manutenção programada</strong> ou uma falha nossa — avise a equipe com o código abaixo e não é preciso reenviar nada.</p>
         <p className="app-error__incident">Código do incidente: <strong>{this.state.incidentId || '—'}</strong></p>
         <div className="app-error__actions">
@@ -53,8 +56,10 @@ export class AppErrorBoundary extends Component<Props, State> {
             Recarregar página
           </button>
           <a className="button button--outline" href={`/contato?incidente=${encodeURIComponent(this.state.incidentId)}`}>Falar com a equipe</a>
+          {/* N-084: recarregar pode devolver o mesmo erro; a volta é a saída. */}
+          <a className="button button--outline" href="/">Voltar ao início</a>
         </div>
-      </main>
+      </section>
     );
   }
 }

@@ -23,6 +23,17 @@ describe('padrao de manutencao do erro de interface (CA 089)', () => {
     errorSpy.mockRestore();
   });
 
+  it('N-084: fica dentro do layout, sem assumir o papel de conteudo principal, e oferece a volta', () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(<AppErrorBoundary><Explode /></AppErrorBoundary>);
+
+    const bloco = screen.getByRole('alert');
+    expect(bloco.tagName).toBe('SECTION');
+    expect(screen.getByRole('heading', { level: 1, name: 'Essa página não carregou como deveria.' })).toHaveAttribute('id', 'app-error-title');
+    expect(screen.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/');
+    errorSpy.mockRestore();
+  });
+
   it('gera codigos sem caracteres ambiguos e sempre com 8 simbolos', () => {
     const id = createIncidentId(() => 0.5);
     expect(id).toHaveLength(8);
