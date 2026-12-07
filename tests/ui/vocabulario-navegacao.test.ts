@@ -93,7 +93,7 @@ describe('N-106 · telefone do cabeçalho quando os institucionais saem do topo'
   it('no celular a faixa esconde a frase e mantém atendimento', () => {
     const css = readFileSync(join(root, 'src/styles.css'), 'utf8');
     expect(css).toContain('.utility-bar__urgent { justify-self: center; }');
-    expect(css).toMatch(/@media \(max-width: 900px\) \{\s*\.utility-bar__inner \{ grid-template-columns: 0 minmax\(0, 1fr\) auto;/);
-    expect(css).toMatch(/@media \(max-width: 900px\) \{\s*\.utility-bar__inner \{[^}]*\}\s*\.utility-bar__inner > span \{ display: none; \}/);
+    expect(css).toMatch(/@media \(max-width: 56.25em\) \{\s*\.utility-bar__inner \{ grid-template-columns: 0 minmax\(0, 1fr\) auto;/);
+    expect(css).toMatch(/@media \(max-width: 56.25em\) \{\s*\.utility-bar__inner \{[^}]*\}\s*\.utility-bar__inner > span \{ display: none; \}/);
   });
 });

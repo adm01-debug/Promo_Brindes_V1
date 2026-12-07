@@ -77,7 +77,7 @@ export function CatalogError({ message, onRetry, surface }: { message: string; o
     setRetrying(true);
   }
   return (
-    <div className="catalog-message" role="alert">
+    <div className="catalog-message" role="alert" tabIndex={-1} data-catalog-outcome="error">
       <span className="catalog-message__icon"><AlertCircle size={26} /></span>
       <h2>O catálogo fez uma pausa.</h2>
       <p>{message}</p>
@@ -94,7 +94,8 @@ export function CatalogError({ message, onRetry, surface }: { message: string; o
 
 export function CatalogEmpty({ onClear, suggestion, onApplySuggestion, skuQuery, onApplySkuQuery, briefingPath }: { onClear?: () => void; suggestion?: string | null; onApplySuggestion?: () => void; skuQuery?: string | null; onApplySkuQuery?: () => void; briefingPath?: string | null }) {
   return (
-    <div className="catalog-message">
+    // N-138: o bloco vazio recebe foco programático quando aparece.
+    <div className="catalog-message" tabIndex={-1} data-catalog-outcome="empty">
       <span className="catalog-message__icon"><PackageSearch size={28} /></span>
       <h2>Nenhum produto por aqui.</h2>
       <p>Tente um termo mais amplo ou remova alguns filtros da busca.</p>

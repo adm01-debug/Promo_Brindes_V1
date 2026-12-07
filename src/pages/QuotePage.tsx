@@ -128,6 +128,7 @@ export default function QuotePage() {
   const [submitError, setSubmitError] = useState('');
   const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
+  const [draftDismissed, setDraftDismissed] = useState(false);
   // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
   // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
   const [assetBusy, setAssetBusy] = useState(false);
@@ -427,7 +428,21 @@ export default function QuotePage() {
     setBriefingErrors({});
     setTouchedFields({});
     setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
+    setDraftDismissed(true);
   }
+
+  // N-139: enquanto o visitante não mexer no formulário nem descartar, o aviso
+  // do rascunho recuperado fica visível com a data e a saída.
+  function dismissDraftNotice() {
+    setDraftDismissed(true);
+  }
+
+  // N-139: a data do rascunho aparece junto ao aviso, no formato que o visitante
+  // reconhece; a mensagem só existe quando algo de fato foi recuperado.
+  const draftResumeLabel = savedDraft.updatedAt
+    ? `Recuperamos o que você preencheu em ${new Date(savedDraft.updatedAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}.`
+    : '';
+  const showDraftResume = Boolean(draftResumeLabel) && !draftDismissed;
 
   const accountEmail = auth.user?.email?.trim() || '';
   useEffect(() => {
@@ -647,7 +662,9 @@ export default function QuotePage() {
           <h1>Transforme sua seleção em briefing.</h1>
           <p>Revise quantidades e compartilhe o essencial. Não há pagamento nem compromisso nesta etapa.</p>
           <button className="quote-print-button" type="button" onClick={() => { trackFunnelEvent('selection_printed', { item_count: cart.items.length }); window.print(); }}><Printer size={17} /> Imprimir / salvar em PDF</button>
-          <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span><CheckCircle2 /></span>Seleção</li><li className="is-current"><span>2</span>Briefing</li><li className="is-pending"><span>3</span>Curadoria</li></ol>
+          {/* N-140: a barra de etapas também é lida em texto, e a etapa atual é identificada. */}
+          <p className="quote-steps__count">Passo 2 de 3 · Briefing</p>
+          <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span aria-hidden="true"><CheckCircle2 /></span><span className="quote-steps__label">Seleção<small>Concluído</small></span></li><li className="is-current" aria-current="step"><span aria-hidden="true">2</span><span className="quote-steps__label">Briefing<small>Etapa atual</small></span></li><li className="is-pending"><span aria-hidden="true">3</span><span className="quote-steps__label">Curadoria</span></li></ol>
         </div>
       </div>
 
@@ -687,6 +704,12 @@ export default function QuotePage() {
                 ))}
               </ul>
               <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
+            </aside>
+          )}
+          {showDraftResume && (
+            <aside className="quote-draft-resume" role="status" aria-label="Rascunho recuperado">
+              <span>{draftResumeLabel} Neste navegador, o rascunho fica por {QUOTE_DRAFT_RETENTION_LABEL}.</span>
+              <button type="button" className="text-button" onClick={dismissDraftNotice}>Descartar aviso</button>
             </aside>
           )}
           <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.</p>

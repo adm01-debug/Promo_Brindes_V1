@@ -250,7 +250,7 @@ export function useCatalogPageState() {
     });
   }, [catalog.data.products]);
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 760px)');
+    const media = window.matchMedia('(max-width: 47.5em)');
     const update = () => setComparisonExpanded(!media.matches);
     update();
     media.addEventListener('change', update);

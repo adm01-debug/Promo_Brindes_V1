@@ -11,7 +11,7 @@ const layout = readFileSync(join(process.cwd(), 'src/components/Layout.tsx'), 'u
  */
 describe('N-111 · alvo de adicionar no cartão', () => {
   it('sobe para 44px só na tela pequena', () => {
-    const bloco = styles.slice(styles.indexOf('@media (max-width: 760px)'));
+    const bloco = styles.slice(styles.indexOf('@media (max-width: 47.5em)'));
     expect(bloco).toMatch(/\.product-card__actions > \.button \{ min-height: 44px; \}/);
     expect(styles).toMatch(/\.button--compact \{ min-height: 40px/);
   });

@@ -21,6 +21,8 @@ export interface QuoteDraft {
    * O evento de funil publica a faixa (`draftAgeBand`), nunca o instante.
    */
   ageMs?: number;
+  /** N-139: instante em que o rascunho recuperado foi salvo, para o aviso com data. */
+  updatedAt?: string;
 }
 
 interface StoredQuoteDraft {
@@ -62,7 +64,7 @@ export function loadQuoteDraft(now = Date.now()): QuoteDraft {
     }
     // N-160: a idade sai junto porque o evento de funil a reporta em faixa, e
     // só aqui ela existe sem reabrir o sessionStorage.
-    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing), ageMs: now - updatedAt };
+    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing), ageMs: now - updatedAt, updatedAt: stored.updatedAt };
   } catch {
     return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
   }

@@ -1101,11 +1101,15 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WAI-ARIA Authoring Practices, padrão de trilha.
 - Equivalente a N-051; executar uma das duas.
 
+- **Entregue:** equivalente a N-051, resolvido junto: `src/components/Breadcrumbs.tsx` publica `ol`/`li` por nível, separadores decorativos e o último nível como `aria-current="page"` sem link, usado na ficha de produto; testes em `src/components/Breadcrumbs.test.tsx`.
+- **Entregue:** `src/components/Breadcrumbs.tsx` usa `nav > ol > li`, separadores marcados com `aria-hidden="true"` e o último nível como texto com `aria-current="page"` (sem link repetido). Contrato em `tests/ui/trilha-e-cabecalho.test.ts`.
+
 ### N-134 · [baixo · L] · Pontos de quebra e alturas em unidades relativas
 - **O que é:** os 38 pontos de quebra estão em pixels, e as alturas de controle são fixas, então aumentar o tamanho da fonte do sistema não reorganiza o layout.
 - **Como fazer:** converter os pontos de quebra para unidades relativas e trocar altura fixa por altura mínima nos campos de busca em `src/styles.css`.
 - **Benefício:** quem aumenta a fonte do navegador passa a receber o layout de tela menor, em vez de texto cortado.
 - **Referência:** WCAG 1.4.4 (redimensionar texto) e 1.4.10.
+- **Entregue:** as 30 media queries de largura de `src/styles.css` passaram de `px` para `em` (mesmos cortes: `35em`, `42.5em`, `47.5em`, `56.25em`, `61.25em`, `68.75em`, `85em` e as variantes), e `useCatalogPageState.ts` consulta `(max-width: 47.5em)`, a mesma unidade. Contrato em `tests/ui/pontos-de-quebra-relativos.test.ts` (impede volta para px).
 
 ### N-135 · [baixo · S] · Miniaturas da galeria navegáveis por teclado
 - **O que é:** a faixa de miniaturas rola horizontalmente sem alternativa de teclado, embora o projeto já tenha esse padrão em outro lugar.
@@ -1113,11 +1117,17 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Benefício:** quem usa teclado alcança todas as fotos do produto.
 - **Referência:** WCAG 2.1.1 (teclado).
 
+- **Entregue:** a faixa de miniaturas recebe foco, nome e anel de foco (`ProductGallery.tsx`, `.product-gallery__thumbs:focus-visible`), além do deslocamento automático já existente; testes em `tests/ui/galeria-e-trilha.test.tsx`.
+- **Entregue:** `ProductGallery.tsx` — a faixa de miniaturas recebeu `tabIndex={0}` e `handleStripKeys` (setas ← → movem a imagem com `preventDefault`); `.product-gallery__thumbs:focus-visible` em `src/styles.css`. Contrato em `tests/ui/galeria-e-trilha.test.tsx`.
+
 ### N-136 · [baixo · S] · Setas de navegação também na galeria em linha
 - **O que é:** as setas do teclado trocam a foto apenas na ampliação, não na galeria da página.
 - **Como fazer:** extrair o tratador de teclas de `src/components/ProductGallery.tsx:38-53` e aplicá-lo também à galeria em linha.
 - **Benefício:** mesma interação dentro e fora da ampliação.
 - **Referência:** WAI-ARIA Authoring Practices, carrossel.
+
+- **Entregue:** as setas esquerda/direita trocam a foto também na galeria da página, com o mesmo tratador da ampliação (`handleStripKeys` em `src/components/ProductGallery.tsx`); testes em `tests/ui/galeria-e-trilha.test.tsx`.
+- **Entregue:** o mesmo `handleStripKeys` serve à faixa de miniaturas e à navegação em linha (uma única implementação `moveImage(±1)`), coberto em `tests/ui/galeria-e-trilha.test.tsx`.
 
 ### N-137 · [médio · M] · Testes de acessibilidade da navegação
 - **O que é:** cobertura de atalho de pular, sobreposições abertas e tela estreita, hoje ausente.
@@ -1126,6 +1136,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** prática de teste de acessibilidade.
 - **[190]** complementa as etapas de varredura em sobreposições.
 - Depende de: N-119, N-121, N-123, N-124.
+- **Entregue:** `e2e/smoke.spec.ts` → *“navegação continua acessível em tela estreita, atalhos e sobreposições (N-137)”*: viewport 360×740, varredura `axe` no catálogo, no menu móvel aberto, nos filtros e na barra de seleção.
 
 ### N-138 · [médio · M] · Foco programático nos estados vazio e de erro
 - **O que é:** submeter uma busca ou cair em erro não move o foco, então quem usa leitor de tela não percebe o resultado.
@@ -1141,18 +1152,21 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 ## O problema central
 
 O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam preenchidos sem nenhum aviso de onde vieram. A barra de etapas não diz em que passo o visitante está. A confirmação e o número de protocolo existem só na memória da aplicação: recarregar apaga a prova do envio. A composição do montar kit não é persistida em lugar nenhum. E apagar o rascunho é irreversível, embora remover um produto tenha desfazer.
+- **Entregue:** `CatalogPage.tsx` — efeito que observa `query|exactSku|catalogLoading` e foca o resultado de cada nova consulta (`preventScroll`), escolhendo o bloco `[data-catalog-outcome]` quando a busca veio vazia ou com erro. `CatalogFeedback.tsx` — os blocos vazio e de erro ganharam `tabIndex={-1}` e `data-catalog-outcome`. Contrato em `tests/ui/foco-em-resultados.test.ts`.
 
 ### N-139 · [alto · S] · Aviso de rascunho recuperado, com data e saída
 - **O que é:** quando o briefing volta preenchido, o visitante é avisado de quando aquele rascunho foi salvo e pode descartá-lo.
 - **Como fazer:** `src/lib/quoteDraft.ts` já grava o instante da última alteração; expor esse valor no carregamento e exibir um aviso em `src/pages/QuotePage.tsx:71, 82, 497` com a data e a ação de descartar.
 - **Benefício:** acaba a confusão de "quem preencheu isso?", que faz o visitante apagar tudo por desconfiança.
 - **Referência:** NN/g, salvamento automático e transparência de estado.
+- **Entregue:** `src/lib/quoteDraft.ts` devolve `updatedAt` junto com `ageMs`; `QuotePage.tsx` monta o aviso `aside.quote-draft-resume` (`role="status"`, rótulo “Rascunho recuperado”) com a data em `pt-BR` e a ação “Descartar aviso”, que só fecha o aviso (`draftDismissed`) sem apagar o formulário. Estilo `.quote-draft-resume` em `src/styles.css`. Coberto em `src/lib/quoteDraft.test.ts` e `tests/ui/aviso-de-rascunho.test.ts`.
 
 ### N-140 · [alto · S] · Progresso textual e etapa atual marcada
 - **O que é:** a barra de etapas passa a dizer "Passo 2 de 3" em texto e a marcar a etapa atual para leitor de tela.
 - **Como fazer:** em `src/pages/QuotePage.tsx:466`, acrescentar a contagem acima da lista, marcar o item atual como etapa corrente e tornar o ícone de concluído decorativo.
 - **Benefício:** o visitante sabe quanto falta, o que é o principal determinante de conclusão em formulário longo.
 - **Referência:** NN/g, indicadores de progresso; WAI-ARIA, etapa atual.
+- **Entregue:** `QuotePage.tsx` — `.quote-steps__count` diz “Passo 2 de 3 · Briefing”, o item corrente recebe `aria-current="step"`, o ícone de concluído é `aria-hidden` e cada etapa leva o rótulo textual (“Concluído”, “Etapa atual”); `.quote-steps li > .quote-steps__label` desfaz o estilo do círculo numerado. Coberto em `tests/ui/aviso-de-rascunho.test.ts`.
 
 ### N-141 · [alto · M] · Protocolo com endereço próprio, sobrevivente a recarregar
 - **O que é:** a confirmação do envio ganha URL própria e um registro que sobrevive a recarregar a página.

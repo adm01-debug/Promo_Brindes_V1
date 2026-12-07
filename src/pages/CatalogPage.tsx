@@ -50,6 +50,23 @@ export default function CatalogPage() {
     resultsTitleRef.current?.focus();
   }, [page]);
 
+  // N-138: nova busca ou nova consulta leva o foco ao título dos resultados, mesmo que a
+  // paginação não tenha mudado — quem usa leitor de tela precisa saber que a lista mudou.
+  const resultsQueryRef = useRef(`${query}|${exactSku}|${catalogLoading}`);
+  useEffect(() => {
+    const key = `${query}|${exactSku}|${catalogLoading}`;
+    if (resultsQueryRef.current === key) return;
+    resultsQueryRef.current = key;
+    if (catalogLoading) return;
+    const title = resultsTitleRef.current;
+    if (!title) return;
+    // N-138: quando a busca termina vazia ou com erro, o foco vai para o bloco que
+    // explica o resultado, não para um título de lista que não existe.
+    const container = title.closest('.catalog-results') ?? title.parentElement;
+    const outcome = container?.querySelector<HTMLElement>('[data-catalog-outcome]');
+    (outcome ?? title).focus({ preventScroll: true });
+  }, [query, exactSku, catalogLoading]);
+
   // E-125: identidade estável para o que o cartão recebe, senão o `memo` nunca acerta.
   const selectedComparisonIds = useMemo(() => new Set(comparison.map((item) => item.id)), [comparison]);
   const comparisonLimitReached = comparison.length >= 3;
@@ -94,7 +111,6 @@ export default function CatalogPage() {
         <a href="#catalog-results">Pular para os resultados</a>
       </nav>
       <div className="container catalog-layout">
-        {/* N-126: `aside` só recebe o nome com papel compatível, senão a interface de acessibilidade o descarta. */}
         {/* N-126: `aside` não aceita `role="group"`; o "Região" que o axe exige já vem de role="region" com nome. */}
         <aside className="catalog-filters" id="catalog-filters" role="region" aria-label="Filtros do catálogo">
           <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong className="catalog-filters__label">Filtros</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar filtros</button>}</div>

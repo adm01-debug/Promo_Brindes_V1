@@ -1,5 +1,5 @@
 import {ChevronLeft, ChevronRight, Maximize2} from 'lucide-react';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
 import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
@@ -18,6 +18,13 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
   }, [images.length]);
 
   useLayoutEffect(() => { setActiveImage(0); }, [images]);
+
+  // N-136: as mesmas setas da ampliação trocam a foto na galeria da página.
+  const handleStripKeys = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    moveImage(event.key === 'ArrowLeft' ? -1 : 1);
+  }, [moveImage]);
 
   useEffect(() => {
     const strip = thumbsRef.current;
@@ -84,7 +91,8 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         </div>
         <button className="product-gallery__zoom" type="button" aria-haspopup="dialog" onClick={() => setZoomOpen(true)} aria-label={`Ampliar foto de ${name}`}><Maximize2 size={17} /><span>Ampliar</span></button>
       </div>
-      {images.length > 1 && <div ref={thumbsRef} className="product-gallery__thumbs" role="group" aria-label="Escolher foto">
+      {/* N-135: a faixa rola na horizontal, então recebe foco e nome para teclado e leitor de tela. */}
+      {images.length > 1 && <div ref={thumbsRef} className="product-gallery__thumbs" role="group" aria-label="Escolher foto" tabIndex={0} onKeyDown={handleStripKeys}>
         {images.map((image, imageIndex) => <button key={image} type="button" className={index === imageIndex ? 'is-active' : ''} onClick={() => setActiveImage(imageIndex)} aria-label={`Ver foto ${imageIndex + 1}`} aria-pressed={index === imageIndex}>
           <img src={image} alt="" width="100" height="100" loading="lazy" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
         </button>)}

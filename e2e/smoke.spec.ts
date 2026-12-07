@@ -294,6 +294,35 @@ test('rotas públicas essenciais não introduzem violações automáticas de ace
   }
 });
 
+test('navegação continua acessível em tela estreita, atalhos e sobreposições (N-137)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('chromium'), 'Axe é executado uma vez no Chromium; a matriz cobre os fluxos nos demais motores.');
+  await page.setViewportSize({ width: 360, height: 740 });
+  await mockThreeProducts(page);
+  await page.goto('/catalogo');
+  await waitForRoute(page);
+
+  // Atalho de pular por teclado: o primeiro Tab alcança o atalho global e o leva para a tela.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Pular para o conteúdo' })).toBeFocused();
+  await expectNoA11yViolations(page, 'tela estreita com o atalho em foco');
+
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu de navegação' });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Fechar menu' })).toBeVisible();
+  await expectNoA11yViolations(page, 'menu móvel aberto em tela estreita');
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible();
+  await expectNoA11yViolations(page, 'filtros abertos em tela estreita');
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Adicionar Mochila Executiva Sustentável à seleção' }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await expectNoA11yViolations(page, 'seleção aberta em tela estreita');
+});
+
 test('montador de kits preserva componentes e calcula a quantidade completa', async ({ page }) => {
   const products = [
     product,

@@ -32,7 +32,7 @@ describe('N-131 · página atual nas três superfícies', () => {
 /** N-132 (WCAG 2.5.8): os atalhos da barra de atendimento precisam de alvo de toque. */
 describe('N-132 · alvo de toque da barra de atendimento', () => {
   it('no celular e no tablet os links e a barra têm pelo menos 44px', () => {
-    expect(css).toContain('@media (max-width: 1279px) { .utility-bar a { min-height: 44px; } .utility-bar, .utility-bar__inner > span { min-height: 44px; } }');
+    expect(css).toContain('@media (max-width: 79.9375em) { .utility-bar a { min-height: 44px; } .utility-bar, .utility-bar__inner > span { min-height: 44px; } }');
   });
 
   it('no desktop o link ocupa a altura da barra, sem salto visual', () => {
