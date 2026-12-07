@@ -94,7 +94,9 @@ export default function CatalogPage() {
         <a href="#catalog-results">Pular para os resultados</a>
       </nav>
       <div className="container catalog-layout">
-        <aside className="catalog-filters" id="catalog-filters" aria-label="Filtros do catálogo">
+        {/* N-126: `aside` só recebe o nome com papel compatível, senão a interface de acessibilidade o descarta. */}
+        {/* N-126: `aside` não aceita `role="group"`; o "Região" que o axe exige já vem de role="region" com nome. */}
+        <aside className="catalog-filters" id="catalog-filters" role="region" aria-label="Filtros do catálogo">
           <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong className="catalog-filters__label">Filtros</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar filtros</button>}</div>
           <CatalogFilterPanel instanceId="desktop" {...filterPanelProps} />
         </aside>

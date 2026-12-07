@@ -14,6 +14,12 @@ function Probe() {
   return <p>{cart.canUndoRemoval ? 'aviso visível' : 'sem aviso'}</p>;
 }
 
+function ClearProbe() {
+  const cart = useQuoteCart();
+  useEffect(() => { api = cart; });
+  return <p>{cart.canUndoClear ? 'limpeza reversível' : 'sem limpeza pendente'}</p>;
+}
+
 describe('avisos de desfazer com pausa e piso de 10 s (N-039)', () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -42,6 +48,29 @@ describe('avisos de desfazer com pausa e piso de 10 s (N-039)', () => {
     expect(screen.getByText('aviso visível')).toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(200); });
     expect(screen.getByText('sem aviso')).toBeInTheDocument();
+  });
+});
+
+describe('aviso da limpeza total (N-129)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: [{
+      key: '11111111-1111-4111-8111-111111111111::sem-cor', productId: '11111111-1111-4111-8111-111111111111',
+      slug: 'mochila', name: 'Mochila', sku: 'MO-42', imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
+    }] }));
+    render(<QuoteCartProvider><ClearProbe /></QuoteCartProvider>);
+    act(() => api!.clear());
+  });
+  afterEach(() => { vi.useRealTimers(); window.localStorage.removeItem(STORAGE_KEY); api = null; });
+
+  it('continua disponível para desfazer depois de qualquer espera', () => {
+    act(() => { vi.advanceTimersByTime(120_000); });
+    expect(screen.getByText('limpeza reversível')).toBeInTheDocument();
+  });
+
+  it('desaparece só quando a pessoa fecha ou desfaz', () => {
+    act(() => { vi.advanceTimersByTime(120_000); api!.dismissLastClear(); });
+    expect(screen.getByText('sem limpeza pendente')).toBeInTheDocument();
   });
 });
 

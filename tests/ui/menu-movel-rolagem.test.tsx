@@ -19,7 +19,8 @@ describe('E-144: o menu móvel rola dentro da janela', () => {
   it('limita a altura pelo tamanho visível', () => {
     const body = rulesFor('mobile-nav');
     // N-036: a altura medida na janela (--menu-max) prevalece; o calc fica de reserva.
-    expect(body).toMatch(/max-height:\s*var\(--menu-max,\s*calc\(100d?vh - var\(--header-height\)\)\)/);
+    // N-128: a reserva do calc passou a preferir a altura medida do cabeçalho.
+    expect(body).toMatch(/max-height:\s*var\(--menu-max,\s*calc\(100d?vh - var\(--header-measured,\s*var\(--header-height\)\)\)\)/);
   });
 
   it('permite rolagem interna e isola o gesto do resto da página', () => {

@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, trackNavigationUsed } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
-import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navSections } from '../lib/navigation';
+import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, isCurrentNavPath, navSections } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
@@ -41,11 +41,17 @@ export function Layout({ children }: { children: ReactNode }) {
   const cart = useQuoteCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  // A limpeza total parte do painel de seleção; o foco volta para o botão que a
+  // disparou (onde quer que ele esteja) ao desfazer ou fechar o aviso.
+  const clearTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const clearNoticeActionRef = useRef<HTMLButtonElement>(null);
   const [menuMaxHeight, setMenuMaxHeight] = useState('');
   // N-036/N-050: o painel do menu para exatamente no fim da janela, medido, para os últimos links rolarem dentro dele em tela baixa; abrir o menu fecha o painel de seleção.
   const [search, setSearch] = useState('');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
+  // N-125: o fechar do painel é a primeira parada de tabulação dentro do diálogo.
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
   const catalogProfileNavigationRef = useRef<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -140,6 +146,49 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.cancelAnimationFrame(resultsFrame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
+
+  // N-128/N-028: a altura do cabeçalho no CSS é uma estimativa; em zoom ou com
+  // texto maior ela não bate com a barra fixa, e a âncora deixa de parar no lugar
+  // certo. Publicamos a medida real em `--header-measured`, usada pelo deslocamento
+  // de rolagem e pelas colunas fixas.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === 'undefined') return;
+    const publish = () => {
+      const height = Math.round(header.getBoundingClientRect().height);
+      if (height > 0) document.documentElement.style.setProperty('--header-measured', `${height}px`);
+    };
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    window.addEventListener('resize', publish);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', publish);
+    };
+  }, []);
+
+  useEffect(() => {
+    const remember = (event: FocusEvent) => {
+      const trigger = (event.target as Element | null)?.closest?.('button');
+      if (trigger) clearTriggerRef.current = trigger as HTMLButtonElement;
+    };
+    document.addEventListener('focusin', remember);
+    return () => document.removeEventListener('focusin', remember);
+  }, []);
+
+  // N-129 (WCAG 2.2.1, equivalente a N-039): o aviso só tem ação de desfazer, então a
+  // limpeza total não se descarta sozinha nem em silêncio para o teclado. Os outros
+  // avisos seguem expirando depois do piso de 10 s.
+  useEffect(() => {
+    if (!cart.canUndoClear) return;
+    const frame = window.requestAnimationFrame(() => clearNoticeActionRef.current?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [cart.canUndoClear]);
+  useEffect(() => {
+    if (cart.canUndoClear) return;
+    clearTriggerRef.current?.focus?.({ preventScroll: true });
+  }, [cart.canUndoClear]);
 
   // N-029: no celular, o gesto de voltar fecha o menu em vez de sair da página.
   useOverlayHistory(menuOpen, () => setMenuOpen(false));
@@ -259,7 +308,13 @@ export function Layout({ children }: { children: ReactNode }) {
           <>
             {/* N-035: fundo escurecido com o mesmo gesto das outras sobreposições — toque fora fecha. */}
             <div className="mobile-nav-backdrop" aria-hidden="true" onClick={closeMobileNav} />
-            <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" style={menuMaxHeight ? { ['--menu-max' as string]: menuMaxHeight } : undefined} role="dialog" aria-modal="true" aria-label="Menu de navegação">
+            <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" style={menuMaxHeight ? { ['--menu-max' as string]: menuMaxHeight } : undefined} role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title">
+              {/* N-125: o painel se declara modal, então tem título (nome do diálogo) e botão de fechar como
+                  primeira parada do teclado, em vez de depender do botão do cabeçalho, que fica fora da armadilha. */}
+              <div className="mobile-nav__header">
+                <h2 id="mobile-nav-title">Menu de navegação</h2>
+                <OverlayCloseButton ref={menuCloseRef} onClick={closeMobileNav} aria-label="Fechar menu" />
+              </div>
               <form className="mobile-search" role="search" onSubmit={submitSearch}>
                 <label className="sr-only" htmlFor="mobile-search">Buscar no catálogo</label>
                 <Search size={18} />
@@ -299,23 +354,23 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Explore</h2>
-            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : undefined}>{section.label}</Link>)}
-            <Link to="/orcamento" state={quoteLinkState(location)}>{QUOTE_PAGE_LABEL}</Link>
-            {customerAreaEnabled && <Link to="/minha-conta">{CUSTOMER_AREA_LABEL}</Link>}
+            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined}>{section.label}</Link>)}
+            <Link to="/orcamento" state={quoteLinkState(location)} aria-current={isCurrentNavPath(location.pathname, '/orcamento') ? 'page' : undefined}>{QUOTE_PAGE_LABEL}</Link>
+            {customerAreaEnabled && <Link to="/minha-conta" aria-current={isCurrentNavPath(location.pathname, '/minha-conta') ? 'page' : undefined}>{CUSTOMER_AREA_LABEL}</Link>}
           </div>
           <div>
             <h2>Ideias</h2>
-            <Link to="/ideias/onboarding">Onboarding</Link>
-            <Link to="/ideias/eventos">Eventos</Link>
-            <Link to="/ideias/clientes-vip">Clientes e parceiros</Link>
-            <Link to="/ideias/sustentaveis">Menor impacto</Link>
+            <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined}>Onboarding</Link>
+            <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined}>Eventos</Link>
+            <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined}>Clientes e parceiros</Link>
+            <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined}>Menor impacto</Link>
           </div>
           <div>
             <h2>Promo Brindes</h2>
             {/* N-106: institucionais vivem só aqui agora que saíram do topo. */}
-            <Link to="/sobre" aria-current={location.pathname === '/sobre' ? 'page' : undefined}>Como funciona</Link>
-            <Link to="/contato" aria-current={location.pathname === '/contato' ? 'page' : undefined}>Contato</Link>
-            <Link to="/privacidade" aria-current={location.pathname === '/privacidade' ? 'page' : undefined}>Privacidade</Link>
+            <Link to="/sobre" aria-current={isCurrentNavPath(location.pathname, '/sobre') ? 'page' : undefined}>Como funciona</Link>
+            <Link to="/contato" aria-current={isCurrentNavPath(location.pathname, '/contato') ? 'page' : undefined}>Contato</Link>
+            <Link to="/privacidade" aria-current={isCurrentNavPath(location.pathname, '/privacidade') ? 'page' : undefined}>Privacidade</Link>
           </div>
           <div>
             <h2>Vamos conversar?</h2>
@@ -360,9 +415,9 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
       {cart.canUndoClear && (
-        <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
+        <div className="selection-undo" role="region" aria-label="Seleção limpa" onFocus={() => cart.setNoticesPaused(true)} onBlur={() => cart.setNoticesPaused(false)}>
           <span>Seleção limpa.</span>
-          <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
+          <button ref={clearNoticeActionRef} type="button" onClick={cart.restoreLastClear}>Desfazer</button>
           <OverlayCloseButton size={16} aria-label="Fechar aviso" onClick={cart.dismissLastClear} />
         </div>
       )}

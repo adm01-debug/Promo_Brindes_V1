@@ -56,11 +56,9 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
     if (!selectionLimitReached) setNoticesPaused(false);
   }, [selectionLimitReached]);
 
-  useEffect(() => {
-    if (!lastCleared || noticesPaused) return;
-    const timeout = window.setTimeout(() => setLastCleared(null), NOTICE_MIN_DURATION_MS);
-    return () => window.clearTimeout(timeout);
-  }, [lastCleared, noticesPaused]);
+  // N-129: o aviso de limpeza só tem "Desfazer". Expirá-lo sozinho tirava a única saída
+  // de quem lê devagar ou usa teclado; ele agora fica até o fechar explícito ou a próxima
+  // ação na seleção (desfazer, adicionar, remover ou limpar de novo).
 
   useEffect(() => {
     if (!lastRemoved || noticesPaused) return;

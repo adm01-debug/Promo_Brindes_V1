@@ -462,6 +462,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** quem usa leitor de tela sabe que a navegação aconteceu e para onde foi.
 - **Referência:** WCAG 4.1.3 (mensagens de status); padrão de anunciador de rota em aplicações de página única.
 
+- **Entregue:** `src/components/RouteAnnouncer.tsx` (registro em `src/App.tsx`) mantém região `role="status"` que recebe o título somente após `Seo.tsx` disparar `TITLE_APPLIED_EVENT` (`src/lib/routeAnnouncement.ts`); cobertura em `src/components/RouteAnnouncer.test.tsx`.
 ### N-056 · [alto · M] · Contexto de origem no catálogo
 - **O que é:** chegar ao catálogo por uma ideia, uma coleção ou a home passa a mostrar de onde o visitante veio, com retorno. Hoje o catálogo exibe "Curadoria iniciada pelo seu briefing" mesmo sem briefing nenhum.
 - **Como fazer:** acrescentar um parâmetro de origem aos destinos de `src/lib/ideaLandings.ts:25, 32, 39, 46`, `src/lib/catalogLibrary.ts:44-126` e `src/pages/HomePage.tsx:356`; em `src/lib/useCatalogPageState.ts` expor a origem e, em `src/pages/CatalogPage.tsx:44, 62`, exibir o rótulo correto com link de volta.
@@ -1003,6 +1004,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Benefício:** a busca passa a ser utilizável por leitor de tela, hoje o caminho mais rápido para o produto.
 - **Referência:** WAI-ARIA Authoring Practices, padrão de caixa de combinação.
 
+
+- **Entregue:** sugestões já saíam como `role="option"` com `tabIndex={-1}` e `aria-selected` (`src/components/SearchAutocomplete.tsx`); contrato de markup em `tests/ui/busca-sugestoes-padrao.test.ts` (listbox/option/itens fora da ordem de tabulação) e cobertura de fluxo em `src/components/SearchAutocomplete.test.tsx` e `e2e/smoke.spec.ts`.
 ### N-122 · [alto · S] · Anunciar quantas sugestões apareceram
 - **O que é:** a lista de sugestões aparece sem anúncio, então quem não vê a tela não sabe que ela existe.
 - **Como fazer:** uma região de status ao lado da lista em `src/components/SearchAutocomplete.tsx`, informando a contagem, e restaurar o termo digitado ao pressionar a tecla de escape.
@@ -1010,6 +1013,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 4.1.3.
 - Depende de: N-121.
 
+
+- **Entregue:** região `role="status" aria-live="polite"` fora do `listbox` anuncia a contagem de sugestões (`src/components/SearchAutocomplete.tsx`); contrato em `tests/ui/busca-sugestoes-padrao.test.ts` e caso de leitura em `src/components/SearchAutocomplete.test.tsx`.
 ### N-123 · [alto · M] · Neutralizar o fundo das sobreposições
 - **O que é:** as sobreposições declaram ser modais sem tornar o resto da página inerte, então leitor de tela e busca do navegador continuam alcançando o conteúdo de trás.
 - **Como fazer:** aplicar a propriedade de inércia ao conteúdo principal e ao cabeçalho enquanto houver camada aberta, em `src/components/Layout.tsx:142, 205`, `src/components/QuoteDrawer.tsx:172` e `src/pages/CatalogPage.tsx:55`.
@@ -1017,6 +1022,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WAI-ARIA Authoring Practices, diálogo modal.
 - Equivalente a N-043; executar uma das duas.
 
+
+- **Entregue:** hook compartilhado `src/lib/useBackgroundInert.ts` (cabeçalho, conteúdo e rodapé inertes enquanto há camada `aria-modal`), usado no menu de celular e na gaveta do carrinho (`src/components/Layout.tsx`) e nos filtros móveis (`src/pages/CatalogPage.tsx`); contrato em `tests/ui/roles-e-nomes-de-navegacao.test.ts` e verificação de `inert` em `e2e/smoke.spec.ts`.
 ### N-124 · [alto · S] · Rolagem interna no painel do menu de celular
 - **O que é:** com a rolagem do corpo travada, o menu não rola e corta os últimos destinos.
 - **Como fazer:** altura máxima e rolagem interna em `src/styles.css:734-738`, com contenção de rolagem.
@@ -1024,19 +1031,23 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 1.4.10 (refluxo).
 - Equivalente a N-036 e à etapa correspondente do plano técnico; executar uma só.
 
+
+- **Entregue:** `.mobile-nav` com `max-height` vindo de `--menu-max`, `overflow-y: auto` e `overscroll-behavior: contain`; a alça mede `visualViewport` e a altura do cabeçalho em `src/components/Layout.tsx`. Contrato em `tests/ui/menu-celular-modal.test.ts`.
 ### N-125 · [médio · S] · Menu de celular: escolher entre revelação e modal
 - **O que é:** o painel declara ser modal e ao mesmo tempo se comporta como revelação simples, sem botão de fechar dentro da armadilha de foco.
 - **Como fazer:** ou remover a declaração de modal em `src/components/Layout.tsx:186`, mantendo-o como revelação com o botão do cabeçalho como alternância, ou acrescentar um botão de fechar como primeiro filho do painel e um título ligado por identificador.
 - **Benefício:** o comportamento passa a ser o que o leitor de tela anuncia.
 - **Referência:** WAI-ARIA Authoring Practices, revelação e diálogo.
 
+
+- **Entregue:** mantido como modal e completado: título `<h2 id="mobile-nav-title">` ligado por `aria-labelledby` e botão "Fechar menu" como primeira parada de tabulação dentro da armadilha de foco (`src/components/Layout.tsx`, `.mobile-nav__header` em `src/styles.css`); contrato em `tests/ui/menu-celular-modal.test.ts`.
 ### N-126 · [médio · S] · Papel nos contêineres que hoje têm nome ignorado
 - **O que é:** o nome acessível aplicado a elementos sem papel é descartado pela interface de acessibilidade, em três pontos de navegação.
 - **Como fazer:** acrescentar papel de grupo em `src/pages/CatalogPage.tsx:43, 65` e `src/components/QuoteDrawer.tsx:237`, ou trocar por título oculto com ligação por identificador.
 - **Benefício:** os agrupamentos de busca rápida e de filtros ativos passam a ter nome.
 - **Referência:** WAI-ARIA, nomes proibidos em papel genérico.
 - **[190]** mesma etapa do plano técnico.
-
+- **Entregue:** `aside.catalog-filters` recebeu papel nomeado próprio (`role="region"` — o axe recusa `group` em `aside`), somando-se aos contêineres nomeados que já o tinham (`catalog-quick-searches`, `active-filters`, `quote-drawer__campaign-context`); contrato em `tests/ui/roles-e-nomes-de-navegacao.test.ts`.
 ### N-127 · [médio · S] · Anunciar a nova página na troca de rota
 - **O que é:** a troca de rota move o foco, mas não anuncia nada.
 - **Como fazer:** uma região de status no layout alimentada após a troca de caminho, lendo o título da página.
@@ -1044,12 +1055,14 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 4.1.3.
 - Equivalente a N-055; executar uma das duas.
 
+- **Entregue:** equivalente a N-055, resolvido junto: o mesmo anunciador anuncia a rota nova e a tela atual mostra a página atual no menu (N-104, `aria-current`); cobertura em `src/components/RouteAnnouncer.test.tsx`.
 ### N-128 · [médio · M] · Altura do cabeçalho medida de verdade
 - **O que é:** o deslocamento de rolagem usa uma altura de cabeçalho fixa em pixels, então em zoom ou com texto maior o alvo da âncora fica atrás do cabeçalho.
 - **Como fazer:** medir o cabeçalho e publicar a altura como variável em `src/components/Layout.tsx:150`, usada por `src/styles.css:258, 265-268`.
 - **Benefício:** com zoom de 200 por cento, o conteúdo apontado por uma âncora deixa de ficar encoberto.
 - **Referência:** WCAG 2.4.11 (foco não obscurecido).
 
+- **Entregue:** o layout publica a altura real da barra fixa em `--header-measured` (medida inicial + `ResizeObserver` + `resize`, `src/components/Layout.tsx`) e o CSS passou a usá-la no `scroll-padding-top`, nas colunas fixas e nas camadas móveis, mantendo a estimativa como reserva; contrato em `tests/ui/altura-do-cabecalho.test.ts`.
 ### N-129 · [médio · S] · Aviso de desfazer com tempo suficiente e foco gerenciado
 - **O que é:** o aviso desaparece em oito segundos, embora contenha uma ação.
 - **Como fazer:** elevar o prazo ou remover o descarte automático em `src/context/QuoteCartContext.tsx:29-39`, deixando o fechamento no botão que já existe, e mover o foco para a ação quando a limpeza for total.
@@ -1057,6 +1070,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 2.2.1 (ajuste de tempo).
 - Equivalente a N-039; executar uma das duas.
 
+- **Entregue:** equivalente a N-039, resolvido junto: o aviso de limpeza total não tem mais descarte automático (fica até o fechar explícito ou a próxima ação na seleção), virou região nomeada e o foco vai para "Desfazer" e volta ao gatilho (`src/components/Layout.tsx`, `src/context/QuoteCartContext.tsx`); testes em `src/context/QuoteCartNotices.test.tsx` e `tests/ui/pagina-atual-e-aviso.test.ts`.
 ### N-130 · [médio · S] · Segundo atalho para os resultados do catálogo
 - **O que é:** o site tem um único atalho de pular, para o conteúdo; os filtros e os resultados não têm.
 - **Como fazer:** um atalho para o título dos resultados em `src/pages/CatalogPage.tsx:27, 62`, com o estilo de atalho já existente em `src/styles.css:344`.
@@ -1064,6 +1078,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 2.4.1 (ignorar blocos).
 - Equivalente a N-066; executar uma das duas.
 
+- **Entregue:** equivalente a N-066, resolvido junto: o catálogo publica o atalho de pular direto para os resultados, com o mesmo estilo do atalho global; contrato em `tests/ui/atalho-de-resultados.test.ts`.
 ### N-131 · [médio · M] · Marcação de página atual além do menu principal
 - **O que é:** a marcação de página corrente existe só nos itens do menu principal.
 - **Como fazer:** exportar a função de comparação de caminho para um módulo de navegação e aplicá-la também no rodapé e na barra de atendimento, tratando as rotas filhas (ficha de produto conta como catálogo, orçamento conta como seleção).
@@ -1071,12 +1086,14 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 3.2.3.
 - Depende de: N-052, N-105.
 
+- **Entregue:** regra compartilhada de página atual em `src/lib/navigation.ts` (`navSectionForPath`/`isCurrentNavPath`), aplicada ao menu, ao rodapé (incluindo ideias, orçamento e área do cliente) e à barra de atendimento; testes em `tests/ui/pagina-atual-e-aviso.test.ts` e nos testes de vocabulário.
 ### N-132 · [médio · S] · Alvo de toque dos atalhos de atendimento
 - **O que é:** os links da barra de atendimento têm cerca de 17 pixels de altura de área de toque.
 - **Como fazer:** altura mínima nos links e na própria barra em `src/styles.css:556-564, 4099-4100`, sem mudança visual perceptível.
 - **Benefício:** telefone e contato por mensagem ficam acionáveis no celular.
 - **Referência:** WCAG 2.5.8.
 
+- **Entregue:** links, texto e barra de atendimento com alvo de 44px abaixo de 1280px e altura cheia da barra no desktop (`src/styles.css`); contrato em `tests/ui/pagina-atual-e-aviso.test.ts`.
 ### N-133 · [médio · S] · Trilha como lista ordenada
 - **O que é:** a trilha do produto não é uma lista, então o leitor de tela não informa a posição nem o total de níveis.
 - **Como fazer:** envolver em lista ordenada com um item por nível e marcar o último como página corrente em `src/pages/ProductPage.tsx:140-142`; o estilo atual continua valendo.

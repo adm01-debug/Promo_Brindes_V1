@@ -23,9 +23,10 @@ describe('N-112 · rodapé com alvo e página atual', () => {
   });
 
   it('a página atual fica marcada no rodapé', () => {
-    expect(layout).toMatch(/navSections\.map\(\(section\) => <Link[^>]*aria-current=\{location\.pathname === section\.to \? 'page'/);
+    // N-131: a regra de página atual passou a ser compartilhada (navSectionForPath).
+    expect(layout).toMatch(/navSections\.map\(\(section\) => <Link[^>]*aria-current=\{isCurrentNavPath\(location\.pathname, section\.to\) \? 'page'/);
     for (const rota of ['/sobre', '/contato', '/privacidade']) {
-      expect(layout).toContain(`location.pathname === '${rota}' ? 'page'`);
+      expect(layout).toContain(`isCurrentNavPath(location.pathname, '${rota}') ? 'page'`);
     }
     expect(styles).toMatch(/\.footer-grid a\[aria-current='page'\]/);
   });

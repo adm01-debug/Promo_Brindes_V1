@@ -53,3 +53,22 @@ export const QUOTE_PAGE_LABEL = 'Briefing do orçamento';
 
 /** Rótulo da área do cliente, usado no menu e no rodapé. */
 export const CUSTOMER_AREA_LABEL = 'Meus orçamentos';
+
+/**
+ * N-131 — seção dona de um caminho, para marcar a página atual fora do menu principal.
+ * A ficha de produto conta como Radar de produtos e as rotas filhas contam como a
+ * seção; `null` quando o caminho não pertence a nenhuma seção do vocabulário.
+ */
+export function navSectionForPath(pathname: string): string | null {
+  if (pathname === '/catalogo' || pathname.startsWith('/produto/')) return '/catalogo';
+  const section = navSections.find((item) => !item.catalogQuery && (pathname === item.to || pathname.startsWith(`${item.to}/`)));
+  return section?.to ?? null;
+}
+
+/** N-131: marca em `aria-current="page"` o link de navegação que representa o caminho atual. */
+export function isCurrentNavPath(pathname: string, to: string): boolean {
+  if (navSectionForPath(pathname) === to) return true;
+  if (to === '/orcamento') return pathname.startsWith('/orcamento');
+  if (to === '/minha-conta') return pathname.startsWith('/minha-conta');
+  return pathname === to;
+}

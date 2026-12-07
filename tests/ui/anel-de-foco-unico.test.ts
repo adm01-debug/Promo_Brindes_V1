@@ -13,7 +13,7 @@ describe('N-120 · token único de anel de foco', () => {
   });
 
   it('o foco global usa o token', () => {
-    expect(css).toMatch(/:focus-visible \{\n  outline: var\(--focus-ring\);/);
+    expect(css).toMatch(/:focus-visible \{\n {2}outline: var\(--focus-ring\);/);
   });
 
   it('nenhum campo redeclara o próprio halo azul', () => {
