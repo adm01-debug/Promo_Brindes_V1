@@ -40,6 +40,7 @@ import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
 import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
+import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
 
 /** Atraso da gravação do rascunho depois da última edição (E-085). */
 const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
@@ -121,6 +122,8 @@ export default function QuotePage() {
   // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
   const [sending, setSending] = useState(false);
+  // N-092: envio demorado ganha explicação em vez de silêncio.
+  const slowSending = useSlowLoadingNotice(sending);
 
   const [submitError, setSubmitError] = useState('');
   const [uncertainSubmission, setUncertainSubmission] = useState(false);
@@ -767,6 +770,7 @@ export default function QuotePage() {
             <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste briefing.</span></label>
             {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a> — sua seleção continua salva aqui.</p>}{uncertainSubmission && <p className="submit-error__recovery">Já enviamos um protocolo para esta seleção. <Link to="/entrar?next=/minha-conta">Confira seus pedidos em Minha conta</Link> antes de enviar de novo — se o briefing já estiver lá, não reenvie.</p>}</div>}
             <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
+            {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
             </fieldset>
           </form>

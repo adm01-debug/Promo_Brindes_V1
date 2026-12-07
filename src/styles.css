@@ -2708,3 +2708,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   .product-card:hover .product-card__image { transform: scale(1.045); }
   .product-card:hover .product-card__view { transform: translateY(0); opacity: 1; }
 }
+
+/* N-092/N-093: espera e nova tentativa explicadas, sem depender de cor isolada. */
+.catalog-slow-note,
+.quote-submit-note { margin: 0.75rem 0; font-size: 0.9rem; line-height: 1.45; }
+.catalog-message .button[aria-busy='true'] { cursor: progress; }

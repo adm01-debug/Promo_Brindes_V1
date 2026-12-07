@@ -29,6 +29,7 @@ import { useAllCategories, useCatalog } from './hooks';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
+import { scrollToTop } from './scrollBehavior';
 import { lockBodyScroll } from './scrollLock';
 import { restoreFocus } from './overlayDismiss';
 
@@ -306,8 +307,8 @@ export function useCatalogPageState() {
     if (!('pagina' in values)) next.delete('pagina');
     // N-016: mudança de lugar empilha; refinamento substitui.
     setParams(next, { replace: (policy ?? catalogHistoryPolicy(values)) === 'replace' });
-    // E-098: respeita a preferência do sistema por menos movimento.
-    if (scroll) window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // E-098/N-091: a preferência por menos movimento é decidida em scrollBehavior.
+    if (scroll) scrollToTop();
   }
   function submitSearch(value: string, suggestion = false) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion });

@@ -738,18 +738,21 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** WCAG 2.3.3.
 - **[190]** mesma etapa do plano técnico.
 
+- **Entregue:** `src/lib/scrollBehavior.ts` centraliza a decisão (`scrollBehavior`/`scrollToTop` com `prefers-reduced-motion`), usado em `src/lib/useCatalogPageState.ts` e `src/components/BackToTop.tsx`. Teste `src/lib/scrollBehavior.test.ts`.
 ### N-092 · [médio · S] · Mensagem escalonada para espera longa
 - **O que é:** entre o início da espera e o tempo limite não há comunicação; o visitante conclui que travou.
 - **Como fazer:** novo `src/lib/useSlowLoadingNotice.ts` que, após alguns segundos, mostra uma linha de explicação em `src/pages/CatalogPage.tsx:63` e no envio de `src/pages/QuotePage.tsx:549`.
 - **Benefício:** transforma espera silenciosa em espera explicada, que é tolerada por muito mais tempo.
 - **Referência:** NN/g, limites de tempo de resposta.
 
+- **Entregue:** `src/lib/useSlowLoadingNotice.ts` (6 s); aviso em `src/pages/CatalogPage.tsx` (`.catalog-slow-note`) e no envio de `src/pages/QuotePage.tsx` (`.quote-submit-note`), com CSS em `src/styles.css`. Teste `src/lib/useSlowLoadingNotice.test.tsx`.
 ### N-093 · [médio · S] · Nova tentativa com estado próprio
 - **O que é:** o botão de tentar novamente não mostra que está tentando, então o visitante clica várias vezes.
 - **Como fazer:** aceitar um estado de tentativa em `src/components/CatalogFeedback.tsx:21-30`, usado por `src/pages/CatalogPage.tsx:75` e `src/pages/ProductPage.tsx:130`.
 - **Benefício:** menos chamadas repetidas e menos impressão de falha.
 - **Referência:** NN/g, feedback de ação.
 
+- **Entregue:** `CatalogError` em `src/components/CatalogFeedback.tsx` passa a mostrar "Tentando novamente…", `disabled`, `aria-busy` e região `role="status"` enquanto a nova consulta corre. Teste `src/components/CatalogFeedback.test.tsx`.
 ### N-094 · [baixo · S] · Declarar as dimensões da imagem ampliada
 - **O que é:** a ampliação de foto não declara dimensões no elemento, ao contrário da imagem principal e da miniatura.
 - **Como fazer:** declarar largura e altura em `src/components/ProductGallery.tsx:89`, espelhando o que já existe em `:71` e `:83`.

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, PackageSearch, RefreshCw } from 'lucide-react';
 import { trackFunnelEvent, type LoadSurface } from '../lib/analytics';
@@ -58,7 +58,11 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 export function CatalogError({ message, onRetry, surface }: { message: string; onRetry?: () => void; surface?: LoadSurface }) {
   // N-096/N-196: só falha recuperável (com nova tentativa) conta como falha de
   // carregamento; "produto não encontrado" usa o mesmo bloco sem `onRetry`.
+  const [retrying, setRetrying] = useState(false);
   const recoverable = Boolean(onRetry);
+  useEffect(() => {
+    if (!recoverable) setRetrying(false);
+  }, [recoverable, message]);
   useEffect(() => {
     if (!recoverable) return;
     const route = window.location.pathname;
@@ -68,13 +72,22 @@ export function CatalogError({ message, onRetry, surface }: { message: string; o
     const route = window.location.pathname;
     trackFunnelEvent('load_retried', { surface: surface ?? loadSurfaceFor(route), route });
     onRetry?.();
+    // N-093: enquanto a nova consulta não termina, o bloco mostra que está
+    // tentando — sem isso o visitante clica várias vezes na mesma ação.
+    setRetrying(true);
   }
   return (
     <div className="catalog-message" role="alert">
       <span className="catalog-message__icon"><AlertCircle size={26} /></span>
       <h2>O catálogo fez uma pausa.</h2>
       <p>{message}</p>
-      {onRetry && <button type="button" className="button button--outline" onClick={retry}><RefreshCw size={17} /> Tentar novamente</button>}
+      {onRetry && (
+        <button type="button" className="button button--outline" onClick={retry} disabled={retrying} aria-busy={retrying || undefined}>
+          <RefreshCw size={17} aria-hidden="true" />
+          {retrying ? 'Tentando novamente…' : 'Tentar novamente'}
+        </button>
+      )}
+      {retrying && <p role="status" aria-live="polite" className="sr-only">Tentando novamente…</p>}
     </div>
   );
 }

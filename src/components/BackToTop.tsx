@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { scrollToTop } from '../lib/scrollBehavior';
 
 /** Rolagem a partir da qual o atalho compensa a viagem de volta. */
 const REVEAL_AT = 900;
@@ -29,8 +30,7 @@ export function BackToTop() {
       className="back-to-top"
       aria-label="Voltar ao topo e ao início do conteúdo"
       onClick={() => {
-        const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        scrollToTop();
         document.getElementById('conteudo')?.focus({ preventScroll: true });
       }}
     >

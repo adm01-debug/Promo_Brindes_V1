@@ -18,6 +18,7 @@ import { Link, useLocation } from 'react-router-dom';
 import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
 import { navLabelFor } from '../lib/navigation';
+import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
@@ -39,6 +40,8 @@ export default function CatalogPage() {
 
   // N-064: trocar de página devolve o foco ao título dos resultados; sem isso o
   // teclado continuava no "Próxima" que acabou de perder a posição na lista.
+  // N-092: espera longa deixa de ser silenciosa.
+  const slowCatalog = useSlowLoadingNotice(catalogLoading);
   const resultsTitleRef = useRef<HTMLHeadingElement>(null);
   const resultsPageRef = useRef(page);
   useEffect(() => {
@@ -118,6 +121,7 @@ export default function CatalogPage() {
             {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
           {catalogLoading && !catalog.stale && <ProductGridSkeleton count={12} />}
+          {slowCatalog && <p role="status" aria-live="polite" className="catalog-slow-note">Estamos buscando os produtos — a rede está mais lenta que o normal.</p>}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
           {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
           {!catalogLoading && !catalogError && catalog.data.products.length > 0 && <>
