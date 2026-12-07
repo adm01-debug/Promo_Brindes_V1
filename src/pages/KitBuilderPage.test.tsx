@@ -173,6 +173,20 @@ describe('etapas do montar kit mostram progresso (N-156)', () => {
   });
 });
 
+// N-155: remover um componente da composição tem volta pelo resumo.
+it('devolve o componente removido pelo desfazer (N-155)', async () => {
+  renderPage();
+  await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((resolve) => setTimeout(resolve, 0)); }); };
+  const escolher = (nome: RegExp) => screen.getAllByRole('button', { name: nome }).find((b) => b.closest('.kit-product-grid'))!;
+  await comAct(() => fireEvent.click(escolher(/Mochila Aurora/)));
+  await comAct(() => fireEvent.click(screen.getByRole('button', { name: 'Remover Mochila Aurora' })));
+  expect(document.querySelector('.kit-builder-summary__undo')?.textContent).toContain('Mochila Aurora saiu da composição');
+  await comAct(() => fireEvent.click(screen.getByRole('button', { name: 'Desfazer' })));
+  expect(document.querySelector('.kit-builder-summary__undo')).toBeNull();
+  expect(document.querySelector('.kit-builder-summary')?.textContent).toContain('1 componentes');
+});
+
 // N-157: as três causas do erro de saída têm frase própria — o produto repetido
 // na composição, o produto que já está avulso na seleção e o limite de itens.
 describe('causas do erro ao levar o kit para a seleção (N-157)', () => {

@@ -139,6 +139,13 @@ describe('editor do contexto da campanha no orçamento (PF-41)', () => {
     expect(mocks.setCampaign).toHaveBeenCalledWith(expect.objectContaining({ mood: 'premium', moment: 'evento', source: 'finder' }));
   });
 
+  it('distingue a retenção do rascunho e da seleção (N-159)', () => {
+    renderPage();
+    const aviso = document.querySelector('.quote-draft-notice');
+    expect(aviso?.textContent).toContain('salvos por 24 horas nesta aba do navegador');
+    expect(aviso?.textContent).toContain('a seleção de produtos acima fica guardada separadamente');
+  });
+
   it('permite remover o contexto recuperado do carrinho sem abrir o editor (CA 040)', () => {
     renderPage();
     // O botao tem de estar na superficie visivel, nao atras de "Ajustar contexto".

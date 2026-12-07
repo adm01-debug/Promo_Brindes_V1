@@ -1273,6 +1273,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** simetria com a seleção de produtos, que já tem desfazer.
 - **Referência:** NN/g, desfazer.
 - Depende de: N-142.
+- **Entregue:** remover um componente guarda o item e o resumo mostra `Nome saiu da composição` com *Desfazer*, que devolve produto e unidades ao mesmo espaço (`.kit-builder-summary__undo`). Coberto por `KitBuilderPage.test.tsx` › *devolve o componente removido pelo desfazer (N-155)*.
 
 ### N-156 · [médio · S] · Etapas reais no montar kit
 - **O que é:** os rótulos "01 estrutura" e "02 produtos" são decorativos; passam a indicar estado de conclusão.
@@ -1293,12 +1294,14 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** menos escrita no armazenamento e menos trabalho por tecla em aparelho modesto.
 - **Referência:** prática de salvamento com atraso.
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** a gravação com atraso de 400 ms e o aviso fora das dependências já estavam em `QuotePage.tsx` (E-085); a etapa fica coberta pela evidência de E-085.
 
 ### N-159 · [baixo · S] · Explicar a diferença entre seleção e rascunho na retenção
 - **O que é:** o aviso de retenção trata seleção de produtos e dados pessoais do formulário como a mesma coisa, mas as regras de validade são diferentes.
 - **Como fazer:** ajustar o texto de `src/pages/QuotePage.tsx:497` para distinguir os dois, com o prazo de cada um.
 - **Benefício:** o visitante entende por que a seleção continua e os dados pessoais não.
 - **Referência:** transparência de retenção.
+- **Entregue:** o aviso do briefing diz que os dados ficam por 24 horas nesta aba e que a seleção de produtos fica guardada separadamente, sem expirar sozinha (`QuotePage.tsx`, `.quote-draft-notice`). Coberto por `QuotePage.context.test.tsx` › *distingue a retenção do rascunho e da seleção (N-159)*.
 
 ### N-160 · [médio · S] · Eventos de funil dentro dos fluxos de várias etapas
 - **O que é:** o funil não vê nada dentro do briefing: não há como saber onde as pessoas desistem.

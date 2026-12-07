@@ -729,7 +729,7 @@ export default function QuotePage() {
               <button type="button" className="text-button" onClick={dismissDraftNotice}>Descartar aviso</button>
             </aside>
           )}
-          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.{discardedDraft && (
+          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho; a seleção de produtos acima fica guardada separadamente e não expira sozinha (você a limpa com “Limpar seleção”).`} Não use este campo para dados sensíveis.{discardedDraft && (
             <> <button type="button" className="text-button quote-draft-notice__undo" onClick={undoDiscardDraft}>Desfazer</button></>
           )}</p>
           {(campaignLabels.length > 0 || campaignContextOpen) && (

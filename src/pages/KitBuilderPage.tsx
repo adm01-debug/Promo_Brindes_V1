@@ -76,6 +76,8 @@ export default function KitBuilderPage() {
   // por clique e o total da consulta diz se ainda há mais.
   const [resultadosVisiveis, setResultadosVisiveis] = useState(12);
   const [error, setError] = useState('');
+  // N-155: remover um componente tem volta, como a seleção de produtos.
+  const [removido, setRemovido] = useState<{ slotId: string; product: SelectedComponent['product']; unitsPerKit: number } | null>(null);
   const slotButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const components = template.slots.flatMap((slot) => {
     const choice = selected[slot.id];
@@ -248,7 +250,7 @@ export default function KitBuilderPage() {
                   {choice ? <img src={choice.product.imageUrl} alt="" width="90" height="90" onError={replaceBrokenProductImage} referrerPolicy="no-referrer" /> : <PackagePlus aria-hidden="true" />}
                   <div><small>{slot.label}{slot.optional ? ' · opcional' : ''}</small><strong>{choice?.product.name || (slot.optional ? 'Adicionar se fizer sentido' : 'Escolher produto')}</strong>{choice && <em>Cód. {choice.product.sku} · mín. {choice.product.minQuantity.toLocaleString('pt-BR')}</em>}</div>
                 </button>
-                {choice && <div className="kit-slot__controls"><label><span>Un. por kit</span><input aria-label={`Unidades por kit de ${choice.product.name}`} type="number" step="1" min="1" max="100" value={choice.unitsPerKit} onChange={(event) => updateSelected((current) => ({ ...current, [slot.id]: { ...choice, unitsPerKit: Math.max(1, Math.min(100, Math.round(Number(event.target.value)) || 1)) } }))} /></label><button type="button" onClick={() => { updateSelected((current) => { const next = { ...current }; delete next[slot.id]; return next; }); patchKit({ activeSlotId: slot.id }); }} aria-label={`Remover ${choice.product.name}`}><Trash2 /></button></div>}
+                {choice && <div className="kit-slot__controls"><label><span>Un. por kit</span><input aria-label={`Unidades por kit de ${choice.product.name}`} type="number" step="1" min="1" max="100" value={choice.unitsPerKit} onChange={(event) => updateSelected((current) => ({ ...current, [slot.id]: { ...choice, unitsPerKit: Math.max(1, Math.min(100, Math.round(Number(event.target.value)) || 1)) } }))} /></label><button type="button" onClick={() => { updateSelected((current) => { const next = { ...current }; delete next[slot.id]; return next; }); patchKit({ activeSlotId: slot.id }); setRemovido({ slotId: slot.id, product: choice.product, unitsPerKit: choice.unitsPerKit }); setError(''); }} aria-label={`Remover ${choice.product.name}`}><Trash2 /></button></div>}
               </article>;
             })}
           </div>
@@ -274,6 +276,17 @@ export default function KitBuilderPage() {
         </section>
 
         <aside className="kit-builder-summary" aria-label="Resumo da composição">
+          {removido && (
+            <p className="kit-builder-summary__undo" role="status">
+              {removido.product.name} saiu da composição.{' '}
+              <button type="button" className="text-button" onClick={() => {
+                const alvo = removido;
+                updateSelected((current) => ({ ...current, [alvo.slotId]: { product: alvo.product, unitsPerKit: alvo.unitsPerKit } }));
+                setRemovido(null);
+                setError('');
+              }}>Desfazer</button>
+            </p>
+          )}
           {draftRestoredAt && Object.keys(selected).length > 0 && (
             <p className="kit-builder-summary__draft" role="status">
               Retomamos a composição que você deixou em {new Date(draftRestoredAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.{' '}
