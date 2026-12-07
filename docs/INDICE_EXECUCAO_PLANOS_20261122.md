@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 03:50 UTC · HEAD em `2eed1c92` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 04:07 UTC · HEAD em `5782b328` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 122 | 78 |
-| **Total** | **390** | **307** | **83** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 128 | 72 |
+| **Total** | **390** | **313** | **77** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -180,7 +180,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:62`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
 | `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:137`<br>`src/pages/CommemorativeDatesPage.tsx:303`<br>`tests/api/site-page.test.ts:240` |
-| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:123`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
+| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:124`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:85`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:83`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:81` |
 | `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:41`<br>`tests/ui/seo-shell-infra.test.tsx:164` |
@@ -288,14 +288,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-059` | — | `src/lib/navigation.ts:51`<br>`tests/ui/vocabulario-navegacao.test.ts:10`<br>`tests/ui/vocabulario-navegacao.test.ts:14` |
 | `N-061` | — | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | — | `tests/ui/vocabulario-navegacao.test.ts:43` |
-| `N-063` | — | `e2e/smoke.spec.ts:593`<br>`src/pages/HomePage.tsx:355` |
+| `N-063` | — | `e2e/smoke.spec.ts:593`<br>`src/pages/HomePage.tsx:356` |
 | `N-064` | — | `e2e/smoke.spec.ts:2244`<br>`e2e/smoke.spec.ts:2260`<br>`src/components/BackToTop.tsx:9` |
 | `N-065` | — | `api/site-page.ts:87`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:637` |
 | `N-066` | — | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:91` |
 | `N-067` | — | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
 | `N-068` | — | `api/site-page.ts:56`<br>`api/sitemap.ts:60`<br>`e2e/smoke.spec.ts:657` |
 | `N-070` | — | `e2e/filter-labels.spec.ts:3` |
-| `N-071` | — | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:193` |
+| `N-071` | — | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:194` |
 | `N-072` | — | `e2e/home-labels.spec.ts:21` |
 | `N-073` | — | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-074` | — | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |
@@ -335,6 +335,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-112` | — | `tests/ui/alvos-e-rodape.test.ts:10`<br>`tests/ui/alvos-e-rodape.test.ts:20` |
 | `N-113` | — | `src/components/Layout.tsx:279`<br>`tests/ui/contato-no-celular.test.ts:9`<br>`tests/ui/contato-no-celular.test.ts:12` |
 | `N-114` | — | `src/components/OverlayCloseButton.tsx:5`<br>`tests/ui/fechar-unico.test.ts:9`<br>`tests/ui/fechar-unico.test.ts:12` |
+| `N-115` | — | `tests/ui/chip-de-filtro-unico.test.ts:11`<br>`tests/ui/chip-de-filtro-unico.test.ts:14` |
+| `N-116` | — | `src/pages/CatalogsPage.tsx:209`<br>`tests/ui/ancoras-de-rolagem.test.ts:12`<br>`tests/ui/ancoras-de-rolagem.test.ts:13` |
+| `N-117` | — | `tests/ui/foco-e-variantes-de-link.test.ts:25`<br>`tests/ui/foco-e-variantes-de-link.test.ts:26` |
+| `N-118` | — | `tests/ui/documentacao-de-navegacao.test.ts:9`<br>`tests/ui/documentacao-de-navegacao.test.ts:10` |
+| `N-119` | — | `tests/ui/foco-e-variantes-de-link.test.ts:13`<br>`tests/ui/foco-e-variantes-de-link.test.ts:14` |
+| `N-120` | — | `tests/ui/anel-de-foco-unico.test.ts:7`<br>`tests/ui/anel-de-foco-unico.test.ts:8` |
 | `N-121` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:70` |
 | `N-122` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:99` |
 | `N-146` | — | `src/pages/KitBuilderPage.test.tsx:39`<br>`src/pages/KitBuilderPage.tsx:19`<br>`src/pages/KitBuilderPage.tsx:30` |

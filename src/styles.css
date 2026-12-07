@@ -20,7 +20,7 @@
 .catalog-search input { min-width: 0; height: 46px; padding: 0 10px; border: 0; outline: 0; background: transparent; font: inherit; }
 .catalog-search button { min-height: 44px; margin-right: 5px; padding: 0 17px; border: 0; border-radius: 999px; font-size: 0.75rem; font-weight: 850; cursor: pointer; }
 .catalog-search button[type='button'] { width: 44px; min-width: 44px; padding: 0; background: transparent; }.catalog-search button[type='submit'], .customer-auth-tabs button[aria-pressed='true'], .customer-dashboard-hero, .dates-view button.is-active, .dates-calendar__day.is-today .dates-calendar__number{ color: var(--white); background: var(--ink); }.catalog-theme-filter > div, .color-picker__options{ display: flex; flex-wrap: wrap; gap: 8px; }
-.catalog-theme-filter button { min-height: 40px; padding: 8px 14px; border: 1.5px solid #aba99f; border-radius: 999px; color: var(--ink); background: transparent; font-size: 0.73rem; font-weight: 780; cursor: pointer; }.catalog-theme-filter button:hover, .catalog-theme-filter button.is-active, .dates-audiences button.is-active{ border-color: var(--ink); background: var(--acid); box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+.catalog-theme-filter button, .dates-audiences button, .profile-filter button { min-height: 40px; padding: 8px 14px; border: 1.5px solid #aba99f; border-radius: 999px; color: var(--ink); background: transparent; font-size: 0.73rem; font-weight: 780; cursor: pointer; }.catalog-theme-filter button:hover, .catalog-theme-filter button.is-active, .dates-audiences button:hover, .dates-audiences button.is-active, .profile-filter button:hover, .profile-filter button.is-active { border-color: var(--ink); background: var(--acid); box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
 
 .catalog-results-summary { display: flex; align-items: baseline; gap: 6px; margin: 30px 0 22px; color: var(--muted); font-size: 0.78rem; font-weight: 720; letter-spacing: 0.04em; text-transform: uppercase; }.catalog-results-summary strong, .dates-results-meta strong{ color: var(--ink); font-size: 1.2rem; }
 .catalog-results-summary button { margin-left: auto; border: 0; color: var(--ink); background: transparent; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
@@ -146,7 +146,7 @@ p { text-wrap: pretty; }
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -256,7 +256,7 @@ p { text-wrap: pretty; }
 
 .header-search { min-width: 220px; max-width: 360px; height: 44px; flex: 1; display: flex; align-items:center; gap: 10px; margin-left: auto; padding: 0 15px; background: #efede6; border: 1px solid transparent; border-radius: 999px; }
 
-.header-search:focus-within { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(0 133 202 / 0.13); }
+.header-search:focus-within { background: #fff; border-color: var(--blue); box-shadow: var(--focus-halo); }
 
 .header-search input { min-width: 0; width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 0.76rem; }
 
@@ -326,7 +326,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .hero-search { width: min(100%, 650px); height: 64px; display: flex; align-items:center; gap: 13px; padding-left: 20px; background: #fff; border: 1px solid rgb(23 26 24 / 0.15); border-radius: 14px; box-shadow: 0 12px 38px rgb(23 26 24 / 0.12); }
 
-.hero-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px rgb(0 133 202 / 0.13), 0 12px 38px rgb(23 26 24 / 0.12); }
+.hero-search:focus-within { border-color: var(--blue); box-shadow: var(--focus-halo), 0 12px 38px rgb(23 26 24 / 0.12); }
 
 .hero-search input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 0.9rem; }
 
@@ -502,7 +502,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .catalog-search { width: min(100%, 770px); height: 62px; display: flex; align-items:center; gap: 12px; margin-top: 30px; padding-left: 20px; color: var(--ink); background: #fff; border-radius: 13px; }
 
-.catalog-search:focus-within { box-shadow: 0 0 0 4px rgb(0 133 202 / 0.4); }
+.catalog-search:focus-within { box-shadow: var(--focus-halo); }
 
 .catalog-search__clear { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 50%; cursor: pointer; }
 
@@ -525,10 +525,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .profile-filter { display: flex; flex-wrap: wrap; gap: 7px; }
 
-.profile-filter button { min-height: 38px; padding-inline: 12px; background: transparent; border: 1px solid #868a83; border-radius: 999px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
-
-.profile-filter button:hover,
-.profile-filter button.is-active { color: #fff; background: var(--ink); border-color: var(--ink); }
 
 .filter-reassurance { display: flex; gap: 11px; margin-top: 24px; padding: 14px; background: #e9e6dd; border-radius: 12px; }
 
@@ -1053,7 +1049,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .form-field input:focus,
 .form-field textarea:focus,
-.form-field select:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(0 133 202 / 0.14); }.form-field input[aria-invalid='true'], .privacy-check.has-error{ border-color: var(--danger); }
+.form-field select:focus { background: #fff; border-color: var(--blue); box-shadow: var(--focus-halo); }.form-field input[aria-invalid='true'], .privacy-check.has-error{ border-color: var(--danger); }
 
 .field-error { color: var(--danger); font-size: 0.66rem; font-weight: 650; }
 
@@ -1271,8 +1267,20 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .footer-grid a { min-height: 44px; display: inline-flex; align-items: center; }
 .footer-grid a[aria-current='page'] { color: #fff; }
 /* N-106: com os institucionais fora do topo, o telefone passa a ser o canal do cabeçalho — inclusive no celular. */
+/* N-116: âncora de rolagem tem ícone para baixo e sublinha tracejada; a seta para a direita fica só na navegação. */
+.button--scroll svg { transition: transform 160ms ease; }
+.button--scroll:hover svg, .button--scroll:focus-visible svg { transform: translateY(3px); }
+.button--scroll { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .button--scroll svg { transition: none; } }
+
 .utility-bar__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
 .utility-bar__urgent { justify-self: center; }
+/* N-119: a busca do menu, o campo de quantidade e as demais caixas de texto anulavam o contorno sem
+   devolver nada. O anel passa a ser do contêiner (o contorno do input seria cortado pelo overflow). */
+.mobile-search:focus-within, .catalog-search:focus-within, .filter-search:focus-within,
+.customer-dashboard__filters:focus-within, .kit-builder-search:focus-within { outline: var(--focus-ring); outline-offset: 2px; }
+.quantity-control:focus-within { outline: var(--focus-ring); outline-offset: 2px; }
+
 @media (max-width: 900px) {
   .utility-bar__inner { grid-template-columns: 0 minmax(0, 1fr) auto; gap: 0; }
   .utility-bar__inner > span { display: none; }
@@ -1295,7 +1303,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .footer-social a:hover { color: #241034; background: #d7ff51; transform: translateY(-2px); }
 
-.footer-social a:focus-visible { outline: 3px solid #d7ff51; outline-offset: 3px; }
+.footer-social a:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 
 .footer-social svg { width: 20px; height: 20px; fill: currentColor; }
 
@@ -1541,7 +1549,14 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   --shadow-lg: 0 25px 70px rgb(17 20 16 / 0.18);
   --radius: 18px;
   --radius-lg: 30px;
+  /* N-120: anel de foco único; no escuro vale a versão clara (--focus-ring).
+     Traço sólido de 3px fica acima do contraste mínimo 3:1 sobre paper e ink. */
+  --focus-ring-color: var(--blue);
+  --focus-ring: 3px solid var(--focus-ring-color);
+  --focus-halo: 0 0 0 3px var(--focus-ring-color);
 }
+.site-shell { --focus-ring-color: var(--blue); }
+.site-shell :is(.own-date, .final-cta, .dates-hero, .site-footer, .footer-social) { --focus-ring-color: var(--white); }
 
 .site-shell h1,
 .site-shell h2,
@@ -1952,7 +1967,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .filter-search { min-height: 42px; display: flex; align-items:center; gap: 8px; margin-bottom: 10px; padding: 0 10px; background: #fff; border: 1px solid #868a83; border-radius: 9px; }
 
-.filter-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgb(27 76 255 / 0.14); }
+.filter-search:focus-within { border-color: var(--blue); box-shadow: var(--focus-halo); }
 
 .filter-search input { min-width: 0; flex: 1; padding: 0; border: 0; outline: 0; font-size: 0.72rem; }
 
@@ -2545,6 +2560,9 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .own-date h2 { max-width: 900px; margin: 18px 0; font-size: clamp(3rem, 6vw, 6.4rem); letter-spacing: -.08em; line-height: .88; }
 .own-date p { max-width: 720px; color: #d0d5d1; line-height: 1.7; }
 .own-date__grid > div:last-child > div { display: flex; align-items:center; flex-wrap: wrap; gap: 25px; margin-top: 30px; }
+/* N-117: variante do link em fundo escuro, declarada junto das demais em vez de herdar o verde sobre o ink. */
+.text-link--light { color: var(--white); text-decoration-color: var(--acid); }
+.text-link--light:hover { color: var(--acid); text-decoration-color: var(--acid); }
 .dates-method .section-heading { max-width: 1000px; }
 .dates-method .section-heading > p { max-width: 690px; margin: 0; color: var(--muted); line-height: 1.65; }
 .dates-sources .container { display: flex; align-items: flex-start; gap: 13px; }

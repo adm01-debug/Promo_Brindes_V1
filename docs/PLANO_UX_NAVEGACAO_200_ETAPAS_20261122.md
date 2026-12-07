@@ -950,18 +950,21 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Benefício:** o visitante reconhece o que é filtro e o que está ativo em qualquer tela.
 - **Referência:** Material Design 3, chips de filtro.
 - **[mockup]**
+- **Entregue:** `src/styles.css:23` define a base única do chip (`.catalog-theme-filter button, .dates-audiences button, .profile-filter button`) e a regra de ativo nas três famílias; `.profile-filter button` e `.dates-audiences button` em `src/pages/commemorative.css` deixaram de redeclarar altura, borda e ativo. Contrato: `tests/ui/chip-de-filtro-unico.test.ts`.
 
 ### N-116 · [baixo · S] · Âncoras de rolagem diferentes de troca de rota
 - **O que é:** âncoras que rolam na mesma página têm exatamente a aparência dos chamados que trocam de rota.
 - **Como fazer:** ícone de direção para baixo e um modificador próprio nas âncoras de `src/pages/CatalogsPage.tsx:204`, `src/pages/CommemorativeDatesPage.tsx:292` e `src/pages/HomePage.tsx:177`, reservando a seta para a direita para navegação.
 - **Benefício:** o visitante sabe se o clique troca de página ou desce na mesma.
 - **Referência:** Material Design 3, ícones de direção.
+- **Entregue:** âncoras de mesma página em `HomePage.tsx` (2), `CatalogsPage.tsx` e `CommemorativeDatesPage.tsx` usam `button--scroll` e `ArrowDown` com `aria-hidden`; a seta da direita ficou só em `<Link>`. CSS com deslocamento no hover e `prefers-reduced-motion`. Contrato: `tests/ui/ancoras-de-rolagem.test.ts` (4 âncoras verificadas).
 
 ### N-117 · [baixo · S] · Variante de link declarada de fato
 - **O que é:** uma variante de link é usada em uma página mas nunca definida no estilo, e há regras mortas no ponto de quebra de celular.
 - **Como fazer:** definir a variante junto das demais em `src/styles.css:533` e remover as regras mortas de `:6410-6412`.
 - **Benefício:** o link em fundo escuro deixa de herdar a cor errada.
 - **Referência:** prática de sistema de design.
+- **Entregue:** `.text-link--light` declarada em `src/styles.css` (branco com sublinhado ácido, hover ácido) e aplicada em `CommemorativeDatesPage.tsx` no bloco escuro; as linhas citadas no plano não existem mais (arquivo com 2770 linhas), então não havia regra morta a remover. Contrato: `tests/ui/foco-e-variantes-de-link.test.ts`.
 
 ### N-118 · [médio · S] · Documentar o sistema de navegação no próprio repositório
 - **O que é:** registrar as variantes válidas de botão, o glossário de rótulos e a política de retorno onde quem implementa vai ler.
@@ -977,12 +980,14 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 ## O problema central
 
 A navegação por teclado quebra em três pontos: campos de busca que perdem o indicador de foco por completo, opções de sugestão que são botões focáveis dentro de um padrão que não admite isso, e sobreposições que declaram ser modais sem neutralizar o resto da página. A troca de rota move o foco, mas não anuncia nada.
+- **Entregue:** seção "Sistema de navegação" em `.claude/skills/promo-brindes-v1/SKILL.md` e cópia idêntica em `.agents/skills/` com as três tabelas (papéis de botão, âncoras/foco, retorno). `npm run agents:instructions:check` OK. Contrato: `tests/ui/documentacao-de-navegacao.test.ts`.
 
 ### N-119 · [alto · S] · Devolver o indicador de foco aos campos de busca
 - **O que é:** a busca de celular e o controle de quantidade removem o contorno de foco sem colocar nada no lugar.
 - **Como fazer:** remover a anulação do contorno em `src/styles.css:764-769` e `:2240-2249`, deixando o padrão global agir, ou espelhar o anel já usado nos outros campos.
 - **Benefício:** quem navega por teclado volta a ver onde está nos dois controles mais usados.
 - **Referência:** WCAG 2.4.7 (foco visível).
+- **Entregue:** `src/styles.css` devolve o anel a `mobile-search`, `catalog-search`, `filter-search`, `customer-dashboard__filters` e `kit-builder-search` via `:focus-within`, e a `.quantity-control`. Contrato em `tests/ui/foco-e-variantes-de-link.test.ts`.
 
 ### N-120 · [alto · S] · Token único de anel de foco
 - **O que é:** o anel de foco dos campos muda de intensidade entre telas e em uma delas fica abaixo do contraste mínimo.
@@ -990,6 +995,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Benefício:** o foco fica igualmente visível em fundo claro e escuro.
 - **Referência:** WCAG 2.4.11 e 1.4.11 (contraste não textual).
 - Depende de: N-119.
+- **Entregue:** tokens `--focus-ring-color`, `--focus-ring` e `--focus-halo` no `:root`; `:focus-visible` global e as cinco regras de halo azul (`rgb(0 133 202 / …)` e `rgb(27 76 255 / 0.14)`) passam a usar o token; variante branca em `.own-date`, `.final-cta`, `.dates-hero`, `.site-footer` e `.footer-social`. Contrato: `tests/ui/anel-de-foco-unico.test.ts`.
 
 ### N-121 · [alto · M] · Sugestões de busca no padrão correto
 - **O que é:** as opções de sugestão são botões focáveis, o que quebra o padrão de caixa de combinação: o leitor de tela anuncia a lista de forma errada e a tabulação entra na lista.

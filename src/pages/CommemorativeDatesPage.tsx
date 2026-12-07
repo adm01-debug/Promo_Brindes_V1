@@ -1,4 +1,4 @@
-import { ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
@@ -313,7 +313,7 @@ export default function CommemorativeDatesPage() {
             <span className="section-kicker">{navLabelFor('/datas-comemorativas')} · {currentYear}/{currentYear + 1}</span>
             <h1>Marque a data.<br /><em>Deixe sua marca.</em></h1>
             <p>Um calendário para transformar ocasiões em histórias, presentes em vínculos e briefings em campanhas que as pessoas lembram.</p>
-            <a className="button button--green button--large" href="#agenda">Explorar oportunidades <ArrowRight size={19} /></a>
+            <a className="button button--green button--large button--scroll" href="#agenda">Explorar oportunidades <ArrowDown size={19} aria-hidden="true" /></a>
           </div>
           <div className="dates-hero__calendar" aria-hidden="true">
             <span className="dates-hero__pin dates-hero__pin--one" /><span className="dates-hero__pin dates-hero__pin--two" />

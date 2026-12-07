@@ -1,4 +1,5 @@
 import {
+  ArrowDown,
   ArrowRight,
   BadgeCheck,
   BookOpen,
@@ -169,7 +170,7 @@ export default function HomePage() {
           <p className="hero__lead">Explore o que tem potencial, salve suas referências e compartilhe o briefing. A curadoria entra quando você quiser — sem checkout.</p>
           <div className="hero__actions">
             <Link className="button button--green button--large" to="/catalogo">Explorar o catálogo <ArrowRight size={19} /></Link>
-            <a className="button button--glass button--large" href="#tendencias-da-vez">Explorar tendências</a>
+            <a className="button button--glass button--large button--scroll" href="#tendencias-da-vez">Explorar tendências <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
           <SearchAutocomplete
             variant="hero"
@@ -290,7 +291,7 @@ export default function HomePage() {
                 <p>É isso que nos move</p>
                 <h3>Encantar pessoas, <em>somos bons nisso!</em></h3>
               </div>
-              <a className="button button--light button--large" href="#conversa">Criar algo memorável <ArrowRight size={18} /></a>
+              <a className="button button--light button--large button--scroll" href="#conversa">Criar algo memorável <ArrowDown size={18} aria-hidden="true" /></a>
             </article>
           </div>
         </div>
