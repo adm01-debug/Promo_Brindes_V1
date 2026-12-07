@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, PackageSearch, RefreshCw } from 'lucide-react';
 import { trackFunnelEvent, type LoadSurface } from '../lib/analytics';
@@ -11,11 +11,37 @@ function loadSurfaceFor(pathname: string): LoadSurface {
   return 'catalog';
 }
 
+// N-087: todo esqueleto nasce anunciado pelo mesmo contrato. Os quadros internos
+// são decorativos; a região carrega o texto que o leitor de tela lê.
+export function LoadingSurface({ label, busy = true, className, children }: { label: string; busy?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <div className={className} role="status" aria-live="polite" aria-busy={busy} aria-label={label}>
+      <span className="sr-only">{label}…</span>
+      <div aria-hidden="true" className="loading-surface__frames">{children}</div>
+    </div>
+  );
+}
+
+// N-085..N-087: esqueleto da ficha com as três colunas reais e a linha da trilha
+// reservada; o contrato de anúncio vem da superfície única acima.
+export function ProductDetailSkeleton() {
+  return (
+    <div className="container product-loading-wrap">
+      <div className="skeleton product-loading__trail" aria-hidden="true" />
+      <LoadingSurface label="Carregando produto" className="product-loading">
+        <div className="skeleton product-loading__heading" />
+        <div className="skeleton product-loading__gallery" />
+        <div className="skeleton product-loading__panel" />
+      </LoadingSurface>
+    </div>
+  );
+}
+
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="product-grid" role="status" aria-label="Carregando produtos" aria-busy="true">
+    <LoadingSurface label="Carregando produtos" className="product-grid product-grid--loading">
       {Array.from({ length: count }, (_, index) => (
-        <div className="product-skeleton" key={index} aria-hidden="true">
+        <div className="product-skeleton" key={index}>
           <div className="skeleton skeleton--image" />
           <div className="product-skeleton__body">
             <div className="skeleton skeleton--eyebrow" />
@@ -25,7 +51,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
           </div>
         </div>
       ))}
-    </div>
+    </LoadingSurface>
   );
 }
 

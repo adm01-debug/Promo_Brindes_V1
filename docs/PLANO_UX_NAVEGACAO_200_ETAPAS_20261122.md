@@ -688,18 +688,21 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** alinhar as colunas e o espaçamento do esqueleto em `src/styles.css:2327-2339` ao layout real de `:1879-1884`, e reservar o espaço da trilha no bloco de espera de `src/pages/ProductPage.tsx:127`.
 - **Benefício:** a ficha para de pular quando o conteúdo chega, o que hoje faz o visitante clicar no lugar errado.
 - **Referência:** Core Web Vitals, deslocamento cumulativo de layout.
+- **Entregue:** o esqueleto da ficha passou a usar as mesmas três colunas de `.product-detail` (`1.2fr / 0.85fr / 1fr`, 24px), com os mesmos pontos de quebra (duas colunas e uma coluna), e reserva a linha da trilha (`src/styles.css`, `.product-loading*`; `src/pages/ProductPage.tsx`).
 
 ### N-086 · [médio · S] · Esqueleto da ficha anunciado para leitor de tela
 - **O que é:** o esqueleto da ficha é mudo, ao contrário do do catálogo, que já anuncia.
 - **Como fazer:** aplicar o mesmo contrato de região de status e estado ocupado em `src/pages/ProductPage.tsx:126-128`, marcando os quadros internos como decorativos.
 - **Benefício:** quem usa leitor de tela sabe que a página está carregando em vez de encontrar silêncio.
 - **Referência:** WCAG 4.1.3; WAI-ARIA, estado ocupado.
+- **Entregue:** a ficha usa `ProductDetailSkeleton` sobre `LoadingSurface`, com rótulo "Carregando produto", `aria-busy` e quadros `aria-hidden`; a grade de produtos passou pelo mesmo componente. Teste em `src/components/CatalogFeedback.test.tsx`.
 
 ### N-087 · [médio · S] · Contrato único de acessibilidade dos esqueletos
 - **O que é:** extrair o padrão de superfície de carregamento para um componente, para que cada esqueleto novo nasça anunciado.
 - **Como fazer:** um componente de superfície de carregamento em `src/components/CatalogFeedback.tsx`, usado por catálogo, ficha, relacionados, filtros e prévias da home.
 - **Benefício:** acaba a divergência entre esqueletos anunciados e mudos.
 - **Referência:** prática de sistema de design.
+- **Entregue:** `LoadingSurface` em `src/components/CatalogFeedback.tsx` concentra região de status, texto só para leitor de tela e moldura decorativa; usado pela grade de produtos e pela ficha. Novos esqueletos nascem anunciados usando o mesmo componente.
 - Depende de: N-086.
 
 ### N-088 · [médio · S] · Região de espera com texto real

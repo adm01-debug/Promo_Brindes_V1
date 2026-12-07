@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
+import { CatalogError, ProductDetailSkeleton, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
@@ -138,7 +138,8 @@ export default function ProductPage() {
   }
 
   if (productState.loading) {
-    return <div className="container product-loading" role="status" aria-live="polite" aria-busy="true"><span className="sr-only">Carregando produto…</span><div className="skeleton product-loading__gallery" /><div className="product-loading__info"><div className="skeleton skeleton--eyebrow" /><div className="skeleton product-loading__title" /><div className="skeleton product-loading__copy" /><div className="skeleton product-loading__button" /></div></div>;
+    // N-085/N-086: o esqueleto acompanha as três colunas reais e anuncia o carregamento (aria-busy).
+    return <ProductDetailSkeleton />;
   }
   if (productState.error) {
     return <><Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
