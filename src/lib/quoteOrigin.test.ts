@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readQuoteOrigin } from './quoteOrigin';
+import { quoteLinkState, readQuoteOrigin } from './quoteOrigin';
 
 /**
  * N-007: o retorno do briefing volta para a tela de onde o visitante veio, mas
@@ -21,5 +21,21 @@ describe('origem do retorno do briefing (N-007)', () => {
     expect(readQuoteOrigin(undefined)).toBeNull();
     expect(readQuoteOrigin({})).toBeNull();
     expect(readQuoteOrigin({ quoteOrigin: 'montar-kit' })).toBeNull();
+  });
+
+  // N-015: a ficha do produto também é origem conhecida — sair do briefing e
+  // voltar devolve o visitante ao item que ele acabou de escolher.
+  it('a ficha de produto é origem conhecida e leva o rótulo do produto (N-015)', () => {
+    expect(readQuoteOrigin({ quoteOrigin: { path: '/produto/mochila-executiva' } }))
+      .toEqual({ path: '/produto/mochila-executiva', label: 'Voltar ao produto' });
+    expect(readQuoteOrigin({ quoteOrigin: { path: '/produto/../../admin' } })).toBeNull();
+  });
+
+  it('o link para o briefing carrega a origem da tela atual (N-015)', () => {
+    expect(quoteLinkState({ pathname: '/produto/mochila', search: '?cor=azul' }))
+      .toEqual({ quoteOrigin: { path: '/produto/mochila?cor=azul' } });
+    expect(quoteLinkState('/ideias/eventos')).toEqual({ quoteOrigin: { path: '/ideias/eventos' } });
+    expect(quoteLinkState('/orcamento')).toBeUndefined();
+    expect(quoteLinkState('https://exemplo.invalido/x')).toBeUndefined();
   });
 });

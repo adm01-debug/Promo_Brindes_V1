@@ -28,12 +28,12 @@ Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `Quote
 
 | ID | Afirmação | Onde vive | Dono | Status |
 | --- | --- | --- | --- | --- |
-| AC-01 | "Receba o orçamento" | `HomePage.tsx:204`, `QuoteDrawer.tsx:316` | negócio | confirmada |
-| AC-02 | "Zero checkout. Zero compromisso." / "não é uma loja virtual" | `QuoteDrawer.tsx:315`, `ContextualFaq.tsx:8`, `AboutPage.tsx:18` | negócio | confirmada |
+| AC-01 | "Receba o orçamento" | `HomePage.tsx:208`, `QuoteDrawer.tsx:306` | negócio | confirmada |
+| AC-02 | "Zero checkout. Zero compromisso." / "não é uma loja virtual" | `QuoteDrawer.tsx:340`, `ContextualFaq.tsx:8`, `AboutPage.tsx:18` | negócio | confirmada |
 | AC-03 | "Você não paga nada pelo site" | `ProductPage.tsx:157` | negócio | confirmada |
-| AC-04 | "Explore sem login" | `HomePage.tsx:363`, `CatalogPage.tsx:32` | negócio | confirmada |
+| AC-04 | "Explore sem login" | `HomePage.tsx:371`, `CatalogPage.tsx:32` | negócio | confirmada |
 | AC-05 | "curadoria humana" / "time de especialistas" | `CatalogPage.tsx:30`, `ContactPage.tsx:15`, `ProductPage.tsx:157` | negócio | ajustar-texto |
-| AC-06 | "Estas referências não representam preço, estoque ou prazo" | `IdeaLandingPage.tsx:54` | negócio | confirmada |
+| AC-06 | "Estas referências não representam preço, estoque ou prazo" | `IdeaLandingPage.tsx:55` | negócio | confirmada |
 | AC-07 | Disponibilidade, cor e prazo confirmados na proposta | `ContextualFaq.tsx:9` | negócio | confirmada |
 | AC-08 | Contato continua pelo e-mail ou WhatsApp informado | `ContextualFaq.tsx:18` | negócio | confirmada |
 | AC-09 | Amostra, variantes e prazo dependem do produto | `ContextualFaq.tsx:15` | negócio | confirmada |

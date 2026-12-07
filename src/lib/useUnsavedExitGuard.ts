@@ -16,11 +16,16 @@ export function useUnsavedExitGuard(dirty: boolean) {
       return message;
     };
     const onDocumentClick = (event: MouseEvent) => {
-      if (!dirtyRef.current || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // N-015: `defaultPrevented` não entra nesta condição. O react-router em
+      // modo dados cancela o clique antes da fase de bolha, e a guarda pulava a
+      // ida ao briefing e a volta dele — o rascunho saía sem aviso. Origem e
+      // rota iguais, abaixo, já descartam o clique que não muda de página.
+      if (!dirtyRef.current || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
       const destination = new URL(anchor.href, window.location.href);
       if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
+      // Um `confirm()` nativo bloqueia a página, como o `beforeunload`.
       if (!window.confirm(message)) event.preventDefault();
     };
     const onPopState = () => {

@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, Copy, FileText, Search, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, BookOpen, Check, Copy, FileText, Search, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -206,7 +206,8 @@ export default function CatalogsPage() {
             <span className="section-kicker">{navLabelFor('/catalogos')} · inspiração aplicada</span>
             <h1 id="catalogs-title">Catálogos para tirar seu briefing <em>do branco.</em></h1>
             <p>Escolha uma ocasião, encontre uma direção e abra uma curadoria de produtos reais. Sem cadastro, sem preço genérico e sem cinquenta abas abertas.</p>
-            <a className="button button--green button--large" href="#biblioteca">Explorar catálogos <ArrowRight size={19} aria-hidden="true" /></a>
+            {/* N-116: seta para baixo = rola nesta página; seta para a direita continua reservada a troca de rota. */}
+            <a className="button button--green button--large button--scroll" href="#biblioteca">Explorar catálogos <ArrowDown size={19} aria-hidden="true" /></a>
           </div>
           <div className="catalogs-hero__visual" aria-hidden="true">
             <div className="catalogs-hero__book catalogs-hero__book--back"><span>PB—07</span><strong>Tech<br />útil</strong></div>

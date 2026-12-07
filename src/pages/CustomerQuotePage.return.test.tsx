@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -43,8 +43,20 @@ describe('retorno à lista de orçamentos (N-008)', () => {
 
   it('volta para a lista com o termo, o filtro e a página de origem', async () => {
     renderWithListSearch('q=mochila&status=novo&page=2');
+    // N-011: a trilha situa a página e oferece a lista como atalho antes do retorno.
     const back = await screen.findByRole('link', { name: /Voltar à lista/ });
+    const trilha = screen.getByRole('navigation', { name: 'Navegação estrutural' });
+    expect(trilha).toHaveTextContent('Minha conta');
+    expect(within(trilha).getByRole('link', { name: 'Resultados' }))
+      .toHaveAttribute('href', '/minha-conta?q=mochila&status=novo&page=2');
     expect(back).toHaveAttribute('href', '/minha-conta?q=mochila&status=novo&page=2');
+  });
+
+  it('mostra a conta ativa com saída no detalhe do orçamento (N-069)', async () => {
+    renderWithListSearch('');
+    const sessao = await screen.findByRole('group', { name: 'Sessão ativa' });
+    expect(sessao).toHaveTextContent('Conectado como ana@empresa.test');
+    expect(within(sessao).getByRole('button', { name: 'Sair' })).toBeInTheDocument();
   });
 
   it('descarta parâmetro desconhecido em vez de repassá-lo', async () => {

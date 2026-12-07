@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react';
 import { defaultQuoteQuantity } from '../lib/catalog';
-import { firstSelectionBand, trackFunnelEvent } from '../lib/analytics';
+import { firstSelectionBand, trackFunnelEvent, type OverlayCloseVia, type OverlayTrigger } from '../lib/analytics';
 import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems } from '../lib/quoteItems';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
 import type { CatalogProduct, ProductColor } from '../types';
@@ -23,7 +23,27 @@ const STORAGE_KEY = STORAGE_KEYS.quoteSelection.name;
 
 export function QuoteCartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, undefined, loadInitialQuoteCartState);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerOpen, setDrawerOpenState] = useState(false);
+  // N-192: abrir a seleção é a micro-conversão central; o gatilho de origem só
+  // pode ser lido no momento da abertura, então o estado e a referência andam juntos.
+  const drawerOpenRef = useRef(false);
+  const itemCountRef = useRef(state.items.length);
+  itemCountRef.current = state.items.length;
+  const setDrawerOpen = useCallback((open: boolean, trigger: OverlayTrigger = 'button') => {
+    if (open && !drawerOpenRef.current) {
+      trackFunnelEvent('selection_opened', { trigger, item_count: itemCountRef.current });
+      trackFunnelEvent('overlay_opened', { overlay: 'selection', trigger });
+    }
+    drawerOpenRef.current = open;
+    setDrawerOpenState(open);
+  }, []);
+  // N-192: a via de fechamento (botão, fundo, Escape, gesto de voltar) só existe
+  // no ponto do clique; o provider guarda o estado e o evento.
+  const closeDrawer = useCallback((via: OverlayCloseVia = 'action') => {
+    if (drawerOpenRef.current) trackFunnelEvent('overlay_closed', { overlay: 'selection', via });
+    drawerOpenRef.current = false;
+    setDrawerOpenState(false);
+  }, []);
   const [lastCleared, setLastCleared] = useState<CartState | null>(null);
   // O undo precisa guardar o estado inteiro: remover um componente pode converter o
   // último componente do kit em item avulso. Guardar só a linha removida tornava essa
@@ -56,11 +76,9 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
     if (!selectionLimitReached) setNoticesPaused(false);
   }, [selectionLimitReached]);
 
-  useEffect(() => {
-    if (!lastCleared || noticesPaused) return;
-    const timeout = window.setTimeout(() => setLastCleared(null), NOTICE_MIN_DURATION_MS);
-    return () => window.clearTimeout(timeout);
-  }, [lastCleared, noticesPaused]);
+  // N-129: o aviso de limpeza só tem "Desfazer". Expirá-lo sozinho tirava a única saída
+  // de quem lê devagar ou usa teclado; ele agora fica até o fechar explícito ou a próxima
+  // ação na seleção (desfazer, adicionar, remover ou limpar de novo).
 
   useEffect(() => {
     if (!lastRemoved || noticesPaused) return;
@@ -120,7 +138,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       const key = `${product.id}::${color?.variantId ? `variante-${color.variantId}` : colorKey}`;
       if (!state.items.some((item) => item.key === key) && state.items.length >= MAX_QUOTE_ITEMS) {
         setSelectionLimitReached(true);
-        setDrawerOpen(true);
+        setDrawerOpen(true, 'auto');
         trackFunnelEvent('selection_limit_reached', { item_count: state.items.length });
         return;
       }
@@ -153,10 +171,10 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
         });
       }
       // N-031: abrir o painel a cada produto interrompia quem montava um kit inteiro.
-      if (state.items.length === 0) setDrawerOpen(true);
+      if (state.items.length === 0) setDrawerOpen(true, 'auto');
       else setLastAdded(true);
     },
-    [state.items],
+    [setDrawerOpen, state.items],
   );
 
   const value = useMemo<QuoteCartValue>(
@@ -168,6 +186,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       drawerOpen,
       selectionLimitReached,
       setDrawerOpen,
+      closeDrawer,
       dismissSelectionLimit: () => setSelectionLimitReached(false),
       addProduct,
       removeItem: (key) => {
@@ -214,7 +233,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       dismissLastAdded: () => setLastAdded(false),
       setNoticesPaused,
     }),
-    [addProduct, drawerOpen, lastAdded, lastCleared, lastRemoved, selectionLimitReached, state],
+    [addProduct, closeDrawer, drawerOpen, lastAdded, lastCleared, lastRemoved, selectionLimitReached, setDrawerOpen, state],
   );
 
   return <QuoteCartContext.Provider value={value}>{children}</QuoteCartContext.Provider>;

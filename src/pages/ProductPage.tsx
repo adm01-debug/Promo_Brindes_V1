@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
+import { CatalogError, ProductDetailSkeleton, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
@@ -55,6 +55,8 @@ export default function ProductPage() {
   const productState = useProduct(identifier, retryKey);
   const categories = useCategories();
   const cart = useQuoteCart();
+  // N-015: adicionar de novo um item já escolhido só soma quantidade; a pessoa
+  // voltou à ficha para incluir, então o painel reabre (ver botão abaixo).
   const product = productState.data;
   const [selectedColor, setSelectedColor] = useState<ProductColor | undefined>();
   const [quantity, setQuantity] = useState(100);
@@ -136,7 +138,8 @@ export default function ProductPage() {
   }
 
   if (productState.loading) {
-    return <div className="container product-loading" role="status" aria-live="polite" aria-busy="true"><span className="sr-only">Carregando produto…</span><div className="skeleton product-loading__gallery" /><div className="product-loading__info"><div className="skeleton skeleton--eyebrow" /><div className="skeleton product-loading__title" /><div className="skeleton product-loading__copy" /><div className="skeleton product-loading__button" /></div></div>;
+    // N-085/N-086: o esqueleto acompanha as três colunas reais e anuncia o carregamento (aria-busy).
+    return <ProductDetailSkeleton />;
   }
   if (productState.error) {
     return <><Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
@@ -149,12 +152,13 @@ export default function ProductPage() {
     <>
       <Seo title={product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
-        {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente. */}
+        {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente.
+            N-018: o nível atual é o nome do produto, sem link, também quando a ficha não tem categoria. */}
         <Breadcrumbs
           returnLink={listReturn && listReturn !== '/catalogo' ? { to: listReturn, label: listReturnLabel(listReturn) } : undefined}
           items={[
             { label: 'Catálogo', to: catalogTarget },
-            ...(categoryName ? [{ label: categoryName.replaceAll(' | ', ' & '), to: `/catalogo?categoria=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}` }] : []),
+            ...(categoryName ? [{ label: categoryName.replaceAll(' | ', ' & '), to: `/catalogo?categorias=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}` }] : []),
             { label: product.name },
           ]}
         />
@@ -201,7 +205,7 @@ export default function ProductPage() {
               {quantityAdjustment && <p className="product-quantity__adjustment" id="product-quantity-adjustment" role="status">{quantityAdjustment}</p>}
             </div>
 
-            <button className="button button--green button--wide button--large" type="button" onClick={() => { cart.addProduct(product, commitQuantityDraft(), selectedColor); }}><Plus size={19} /> Adicionar à minha seleção</button>
+            <button className="button button--green button--wide button--large" type="button" onClick={() => { const alreadySelected = cart.items.some((item) => item.productId === product.id); cart.addProduct(product, commitQuantityDraft(), selectedColor); if (alreadySelected) cart.setDrawerOpen(true, 'product'); }}><Plus size={19} /> Adicionar à minha seleção</button>
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}

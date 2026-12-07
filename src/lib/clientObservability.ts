@@ -1,3 +1,5 @@
+// N-200: a recusa de medição (GPC/DNT/recusa do visitante) é aplicada dentro
+// de trackFunnelEvent, por onde esta função passa — não há segundo caminho.
 import { trackFunnelEvent } from './analytics';
 
 function errorClass(error: unknown): string {

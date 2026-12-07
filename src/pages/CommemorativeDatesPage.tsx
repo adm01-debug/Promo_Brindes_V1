@@ -1,4 +1,4 @@
-import { ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
@@ -26,12 +26,13 @@ import {
   type OccasionKind,
 } from '../lib/commemorativeDates';
 import { occasionSocialImage } from '../../shared/socialImages.js';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { publicSiteOrigin } from '../lib/siteOrigin';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { navLabelFor } from '../lib/navigation';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import './commemorative.css';
+import { OverlayCloseButton } from '../components/OverlayCloseButton';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -194,35 +195,16 @@ export default function CommemorativeDatesPage() {
     return () => window.clearTimeout(timeout);
   }, [lastRemovedFavorite]);
 
-  useEffect(() => {
-    if (!selected) return;
-    const releaseScroll = lockBodyScroll();
-    closeRef.current?.focus();
-    function handleKeyboard(event: KeyboardEvent) {
-      if (event.key === 'Escape') closeDetail();
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    window.addEventListener('keydown', handleKeyboard);
-    return () => {
-      releaseScroll();
-      window.removeEventListener('keydown', handleKeyboard);
-      returnFocusRef.current?.focus();
-    };
-  // closeDetail é recriada a cada render, mas só limpa o parâmetro `data` da
-  // URL — não lê nem captura `selected`, então é seguro chamá-la via closure
-  // sem incluí-la aqui. O corpo do efeito só verifica a presença de `selected`
-  // (guard no início); nunca lê seu conteúdo, então o id já é suficiente para
-  // saber quando reabrir o painel — incluir o objeto inteiro dispararia o
-  // efeito por qualquer mudança de referência, não só por troca de ocasião.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected?.id]);
+  // N-032: papel de diálogo, escape, armadilha e devolução de foco vêm do hook
+  // único; o corpo do efeito só depende da ocasião aberta.
+  useDialogLayer({
+    open: Boolean(selected),
+    layerRef: panelRef,
+    onEscape: closeDetail,
+    focusOnOpen: () => closeRef.current?.focus(),
+    focusable: 'a[href], button:not([disabled])',
+    onClosedFocus: () => returnFocusRef.current?.focus(),
+  });
 
   function updateParams(updates: Record<string, string | number | null>, replace = true) {
     const nextParams = new URLSearchParams(params);
@@ -312,7 +294,7 @@ export default function CommemorativeDatesPage() {
             <span className="section-kicker">{navLabelFor('/datas-comemorativas')} · {currentYear}/{currentYear + 1}</span>
             <h1>Marque a data.<br /><em>Deixe sua marca.</em></h1>
             <p>Um calendário para transformar ocasiões em histórias, presentes em vínculos e briefings em campanhas que as pessoas lembram.</p>
-            <a className="button button--green button--large" href="#agenda">Explorar oportunidades <ArrowRight size={19} /></a>
+            <a className="button button--green button--large button--scroll" href="#agenda">Explorar oportunidades <ArrowDown size={19} aria-hidden="true" /></a>
           </div>
           <div className="dates-hero__calendar" aria-hidden="true">
             <span className="dates-hero__pin dates-hero__pin--one" /><span className="dates-hero__pin dates-hero__pin--two" />
@@ -355,7 +337,7 @@ export default function CommemorativeDatesPage() {
           <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to={`/entrar?next=${encodeURIComponent(`${location.pathname}${location.search}`)}`}>Entre para sincronizar.</Link></>}</p></div>
           <div className="saved-dates__content">
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
-            {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><button type="button" aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)}><X size={15} /></button></div>}
+            {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><OverlayCloseButton size={15} aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)} /></div>}
             {favoriteOccasions.length ? <ul>{favoriteOccasions.map((occasion) => <li key={occasion.id}><button type="button" onClick={() => openDetail(occasion)}><span>{formatDate(occasion.date, { day: '2-digit', month: 'short' })}</span><strong>{occasion.name}</strong><ArrowRight size={17} /></button><button type="button" aria-label={`Remover ${occasion.name} de Minhas datas`} onClick={() => toggleFavorite(occasion)}><X size={16} /></button></li>)}</ul> : <div className="saved-dates__empty"><Bookmark size={27} /><p>Use “Salvar” nas ocasiões que merecem entrar no seu radar.</p></div>}
           </div>
         </div>
@@ -367,7 +349,7 @@ export default function CommemorativeDatesPage() {
 
       <aside className="dates-sources"><div className="container"><Sparkles size={18} /><p>Curadoria editorial baseada em calendários de referência do <a href="https://cliente.sebraees.com.br/calendario-promocional" target="_blank" rel="noreferrer">Sebrae</a> e de observâncias da <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noreferrer">ONU</a>. Datas sazonais próprias estão identificadas pelo contexto.</p></div></aside>
 
-      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><button ref={closeRef} type="button" className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes"><X /></button><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {leadWeeksWindow(selected)} antes. Orientação de planejamento — prazo, personalização e disponibilidade são confirmados na proposta.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
+      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><OverlayCloseButton ref={closeRef} className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes" /><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {leadWeeksWindow(selected)} antes. Orientação de planejamento — prazo, personalização e disponibilidade são confirmados na proposta.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
     </>
   );
 }

@@ -14,7 +14,7 @@ describe('rascunho do briefing', () => {
     saveQuoteDraft({ contact, briefing }, new Date('2026-09-10T12:00:00.000Z'));
     // N-160: a idade do rascunho sai junto, para o evento de funil publicar a
     // faixa. Trinta minutos entre a gravação e a leitura.
-    expect(loadQuoteDraft(Date.parse('2026-09-10T12:30:00.000Z'))).toEqual({ contact, briefing, ageMs: 1_800_000 });
+    expect(loadQuoteDraft(Date.parse('2026-09-10T12:30:00.000Z'))).toEqual({ contact, briefing, ageMs: 1_800_000, updatedAt: '2026-09-10T12:00:00.000Z' });
   });
 
   it('confirma que o rascunho foi persistido e que o navegador aceitou o storage', () => {
@@ -35,5 +35,24 @@ describe('rascunho do briefing', () => {
   it('N-160: rascunho ausente também não tem idade', () => {
     clearQuoteDraft();
     expect(loadQuoteDraft(Date.parse('2026-09-10T12:00:00.000Z')).ageMs).toBeUndefined();
+  });
+
+  it('N-139: o rascunho recuperado expõe o instante em que foi salvo', () => {
+    saveQuoteDraft({ contact, briefing: EMPTY_QUOTE_BRIEFING }, new Date('2026-09-10T12:00:00.000Z'));
+    expect(loadQuoteDraft(Date.parse('2026-09-10T20:00:00.000Z')).updatedAt).toBe('2026-09-10T12:00:00.000Z');
+    expect(loadQuoteDraft(Date.parse('2026-09-12T20:00:00.000Z')).updatedAt).toBeUndefined();
+  });
+
+  it('N-152: guarda só os identificadores dos anexos, para retomar sem reenviar', () => {
+    saveQuoteDraft({ contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING, assetIds: ['a1', 'a1', 'a2', '  ', 'x'.repeat(80)] });
+    expect(loadQuoteDraft().assetIds).toEqual(['a1', 'a2']);
+    const bruto = JSON.parse(window.sessionStorage.getItem('promo-brindes:quote-draft:v1') || '{}');
+    expect(bruto.assetIds).toEqual(['a1', 'a2']);
+    expect(JSON.stringify(bruto)).not.toContain('content');
+  });
+
+  it('N-152: rascunho só com anexo continua válido', () => {
+    expect(saveQuoteDraft({ contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING, assetIds: ['a1'] })).toBe(true);
+    expect(loadQuoteDraft().assetIds).toEqual(['a1']);
   });
 });

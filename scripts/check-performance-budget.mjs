@@ -126,7 +126,15 @@ try {
   // sem cobrir desfazer/comparacao, type=search sem aparencia nativa e busca na 404)
   // somam ~0,6 KiB raw sobre a main de 189,0 KiB; o lote seguinte (aviso de minimo,
   // E-150) soma ~0,1 KiB. 191 KiB mantem ~1,3 KiB de folga; o Brotli segue < 32 KiB.
-  assertBudget('CSS total', css, rawBytes(191));
+  // Recalibrado em 06/12/2026 de 191 para 206 KiB: a branch de navegacao somou
+  // 22 etapas com CSS proprio (silhueta de rota, indicador de selecao vazio,
+  // foco e estado ativo, glifos de secao, rascunhos e desfazer), levando o
+  // corpus de 189,0 para 203,1 KiB medidos no build de producao local. Nao ha
+  // regra duplicada entre chunks nem seletor orfao em quantidade (26 candidatos,
+  // todos falsos positivos de classe montada em template). 206 KiB mantem
+  // ~2,9 KiB de folga para variacao de runner; o gate de custo ao usuario
+  // continua sendo o Brotli abaixo.
+  assertBudget('CSS total', css, rawBytes(206));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -230,7 +238,20 @@ try {
   // de navegacao (filtro de data comemorativa, guarda de saida e aviso de produto
   // adicionado) levou o runner a 1085,7 KiB, acima do teto sem nenhuma regressao
   // de transferencia (Brotli em 309,1 KiB). Mesmo criterio: ~4 KiB de folga.
-  assertBudget('JavaScript total', javascript, rawBytes(1088));
+  // Recalibrado em 06/12/2026 de 1088 para 1129 KiB. Medicao das duas arvores na
+  // mesma maquina, no mesmo dia, com os mesmos VITE_*: main (4aebd427) 1079,2 KiB
+  // raw / 309,4 KiB Brotli; esta branch 1124,9 / 322,1. O delta de +45,7 KiB raw
+  // e +12,7 KiB Brotli e o custo do corpus lazy das etapas entregues aqui (rotas e
+  // paginas novas: confirmacao do briefing, anexos, selos de comparacao, contexto
+  // de campanha), nao de primeira visita. Sem dependencia nova: package.json so
+  // ganhou scripts. 4 KiB de folga segue o criterio das recalibracoes anteriores.
+  // Recalibrado em 07/12/2026: o teto de 1129 valia para os dois perfis, mas o
+  // passo "Record the performance budget evidence" de quality.yml mede com
+  // PERFORMANCE_BUDGET_PROFILE=worst-case e a mesma arvore mede 1131,7 KiB ali
+  // (flags persistentes ligadas), reprovando uma PR que passava em producao
+  // (1124,9 KiB). Mesmo padrao do teto de Brotli logo abaixo: producao 1129 e
+  // pior caso 1136, ~4 KiB de folga sobre cada medicao.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1136 : 1129));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -238,7 +259,15 @@ try {
   // retorno unico e o historico de filtros acrescentam ~0,9 KiB real, medidos
   // aqui; o CI (perfil worst-case) mediu 303,4 KiB na mesma arvore. Mesmo
   // criterio: ~2 KiB sobre a medicao observada do runner.
-  assertBudget('Bundle de entrada', entry, rawBytes(305));
+  // Recalibrado em 06/12/2026 de 305 para 329 KiB: a entrada mediu 303,5 KiB raw
+  // na main (4aebd427) e 325,1 KiB nesta branch, no mesmo build comparado. O
+  // acrescimo de 21,6 KiB raw e a soma dos modulos que a navegacao passou a
+  // carregar de imediato (papel de dialogo unico, anuncio de rota, silhueta,
+  // vocabulario unico, estado de catalogo e rascunhos). O teto de Brotli da
+  // entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de
+  // transferencia da primeira visita cresceu 4,9 KiB (82,4 -> 87,3) e continua
+  // dentro do orcamento.
+  assertBudget('Bundle de entrada', entry, rawBytes(329));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
@@ -247,7 +276,11 @@ try {
   // O ganho real de transferencia e medido por e2e/performance-css.spec.ts; este
   // teto passa a ser de manutencao do corpus, como o de CSS raw. A folga de
   // ~1,6 KiB sobre a medicao (32,4 KiB) acompanha a fila de PRs.
-  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(34));
+  // Recalibrado em 06/12/2026 de 34 para 36 KiB: o mesmo lote de etapas levou o
+  // Brotli somado de 32,4 para 34,8 KiB. O download real da primeira visita
+  // continua medido por e2e/performance-css.spec.ts; aqui o teto e de manutencao
+  // do corpus, com ~1,2 KiB de folga sobre a medicao.
+  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(36));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.
   // A base equivalente à produção, com os três recursos persistentes e as
@@ -318,7 +351,10 @@ try {
     // etapas de navegacao trouxe o filtro de data comemorativa no catalogo, a
     // guarda de saida (N-047) e o aviso de produto adicionado; a producao mediu
     // 309,1 KiB nesta branch, sem folga sobre o teto de 309. Mesmo criterio.
-    rawBytes(WORST_CASE ? 315 : 313),
+    // Recalibrado em 06/12/2026 de 313/315 para 326/328 KiB pelo mesmo motivo do
+    // teto raw acima: a mesma medicao comparada deu 309,4 KiB Brotli na main e
+    // 322,1 KiB nesta branch. O pior caso continua 2 KiB acima do de producao.
+    rawBytes(WORST_CASE ? 328 : 326),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));

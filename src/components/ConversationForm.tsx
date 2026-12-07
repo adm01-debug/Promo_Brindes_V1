@@ -40,6 +40,9 @@ export function ConversationForm() {
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [success, setSuccess] = useState('');
+  // N-048: quem fecha a aba no meio do formulário volta e encontra o rascunho,
+  // com o aviso de que ele foi recuperado e o mesmo prazo mostrado abaixo.
+  const [discardedLead, setDiscardedLead] = useState<typeof lead | null>(null);
   const [draftNotice, setDraftNotice] = useState('');
   // N-047: sair com o formulário preenchido e não enviado pede confirmação.
   const dirty = !success && Object.entries(lead).some(([key, value]) => (key === 'privacyAccepted' ? value === true : String(value ?? '').trim().length > 0));
@@ -70,11 +73,21 @@ export function ConversationForm() {
     }
   }, [lead, success]);
 
+  // N-143: o formulário de contato também tem dado digitado; apagar o rascunho
+  // guarda a cópia até a próxima ação para o "Desfazer" devolver.
   function discardDraft() {
+    setDiscardedLead(lead);
     clearContactDraft();
     setLead(initialLead);
     setErrors({});
     setDraftNotice('O rascunho foi apagado deste navegador.');
+  }
+
+  function undoDiscardDraft() {
+    if (!discardedLead) return;
+    setLead(discardedLead);
+    setDiscardedLead(null);
+    setDraftNotice('Rascunho recuperado.');
   }
 
   function updateField<Key extends keyof ContactLead>(key: Key, value: ContactLead[Key]) {
@@ -142,7 +155,7 @@ export function ConversationForm() {
         <p className="conversation-section__lead">Traga a intenção da campanha. A gente ajuda a transformar contexto, prazo e verba em uma curadoria com personalidade.</p>
 
         <form ref={formRef} className="conversation-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
-          <p className="conversation-form__draft" role="status">{draftNotice || `O que você escrever fica salvo por ${CONTACT_DRAFT_RETENTION_LABEL} para evitar perda de trabalho. Não use este campo para dados sensíveis.`}</p>
+          <p className="conversation-form__draft" role="status" aria-live="polite">{draftNotice || `O que você escrever fica salvo por ${CONTACT_DRAFT_RETENTION_LABEL} para evitar perda de trabalho. Não use este campo para dados sensíveis.`}</p>
           <fieldset className="submission-lock" disabled={sending}>
           <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
           <div className="conversation-form__fields">
@@ -184,8 +197,12 @@ export function ConversationForm() {
           {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
           <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
-          <button className="conversation-form__submit" type="submit">
-            {sending ? 'Enviando…' : <>Falar com a Promo <ArrowRight size={17} /></>}
+          {discardedLead && (
+            <button type="button" className="text-button conversation-form__undo" onClick={undoDiscardDraft}>Desfazer</button>
+          )}
+          <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando sua mensagem.' : ''}</span>
+          <button className="conversation-form__submit" type="submit" aria-busy={sending}>
+            {sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando…</> : <>Falar com a Promo <ArrowRight size={17} /></>}
           </button>
           </fieldset>
         </form>

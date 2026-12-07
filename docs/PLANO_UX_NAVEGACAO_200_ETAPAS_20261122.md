@@ -13,7 +13,7 @@ Documento irmão: `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` (correções té
 
 Cada dimensão foi auditada por um agente independente que leu o código-fonte e precisou provar cada achado com arquivo, linha e trecho literal. Depois, **155 achados passaram por um verificador que tentou refutar cada um: três caíram** e estão corrigidos no texto das etapas, em negrito (N-044, N-081 e N-094). Na auditoria técnica paralela, **outros dois achados caíram e também foram corrigidos aqui**: o login já permite reenviar o acesso (a etapa N-144 foi reescrita para tratar o que realmente falta, que é a visibilidade do reenvio) e o cliente HTTP já trata as mensagens de erro de transporte. Nove achados foram verificados por leitura direta nesta sessão, entre eles os botões sem estilo do back-office (N-101), o menu de celular sem rolagem (N-124), a ausência de manifesto na pasta pública (N-183) e o caminho de reenvio do login.
 
-**O que não foi feito:** nenhuma etapa foi executada; o site não foi operado em produção; não houve teste com usuários, mapa de calor, gravação de sessão nem medição de campo. Onde este plano fala de impacto, é estimativa de design informada pelo código, não resultado medido. O bloco 10 existe justamente porque hoje não há como medir: os indicadores começam sem linha de base, e isso está declarado em N-200.
+**O que não foi feito na data da auditoria (22/11/2026):** nenhuma etapa havia sido executada; o site não foi operado em produção; não houve teste com usuários, mapa de calor, gravação de sessão nem medição de campo. Onde este plano fala de impacto, é estimativa de design informada pelo código, não resultado medido. O bloco 10 existe justamente porque hoje não há como medir: os indicadores começam sem linha de base, e isso está declarado em N-200.
 
 Mudança visual exige mockup aprovado pelo dono antes do código. As etapas marcadas **[mockup]** não começam pelo código.
 
@@ -93,6 +93,8 @@ Três perguntas do pedido, respondidas com base no código:
 - **Referência:** Apple HIG, barras de navegação (retorno sempre no mesmo lugar); WCAG 2.5.8 (tamanho de alvo).
 - **[mockup]**
 
+- **Entregue:** o realce nativo do toque voltou tingido de verde (`-webkit-tap-highlight-color: color-mix(...)`) em vez de desligado; novo bloco `:active` (17 seletores de ação) confirma o toque com `scale(0.97)` e o cartão recua em bloco com sombra; todas as 63 passagens do mouse ficaram sob a guarda `@media (hover: hover) and (pointer: fine)`, com a regra base mantida na posição original; `prefers-reduced-motion` anula só o deslocamento. Testes em `tests/scripts/reduced-motion-feedback.test.ts`.
+
 ### N-004 · [alto · S] · Allowlist de rotas de retorno depois do login
 - **O que é:** o parâmetro de retorno do login passa a aceitar as rotas internas de onde o login é oferecido, não só a área do cliente.
 - **Como fazer:** em `src/lib/customerAccount.ts:225-231`, ampliar a validação para uma lista explícita de caminhos internos (orçamento, datas comemorativas, montar kit, além da área do cliente), mantendo a recusa de destino externo.
@@ -142,11 +144,12 @@ Três perguntas do pedido, respondidas com base no código:
 
 ### N-011 · [médio · S] · Retorno na área do cliente com sessão visível
 - **O que é:** o detalhe do orçamento mostra onde o visitante está e de onde veio, e a área do cliente indica a conta ativa.
-- **Como fazer:** usar o componente de trilha do bloco 3 em `src/pages/CustomerQuotePage.tsx:240` e exibir o e-mail da sessão junto à ação de sair em `src/pages/CustomerAccountPage.tsx:81`.
+- **Como fazer:** usar o componente de trilha do bloco 3 em `src/pages/CustomerQuotePage.tsx:240` (na linha do "voltar"), com o retorno filtrado como atalho antes da lista e "Minha conta" como nível, e exibir o e-mail da sessão junto à ação de sair em `src/pages/CustomerAccountPage.tsx:81` (selo `ACESSO VERIFICADO` com e-mail e botão "Sair").
 - **Benefício:** reduz a dúvida "estou na conta certa?" em computador compartilhado.
 - **Referência:** NN/g, orientação em áreas autenticadas.
 - Depende de: N-051.
 
+- **Entregue:** `src/pages/CustomerQuotePage.tsx` ganhou a trilha com "Minha conta" → resultados da lista (quando há retorno válido) → protocolo; o e-mail da conta ativa já aparece em "ACESSO VERIFICADO" em `CustomerAccountPage.tsx`. Asserção em `src/pages/CustomerQuotePage.return.test.tsx`.
 ### N-012 · [médio · S] · Mensagem contextual quando o link de acesso expirou
 - **O que é:** o visitante com link expirado chega ao login já sabendo o que aconteceu e com o caminho para pedir outro.
 - **Como fazer:** `src/pages/SetPasswordPage.tsx:38` redireciona com um motivo na URL; `src/pages/CustomerLoginPage.tsx` lê o motivo e inicializa o modo e a mensagem correspondentes.
@@ -188,7 +191,7 @@ Três perguntas do pedido, respondidas com base no código:
 
 ### N-018 · [baixo · S] · Trilha completa na ficha de produto
 - **O que é:** a trilha passa a incluir o nome do produto como item atual, marcado como página corrente.
-- **Como fazer:** `src/pages/ProductPage.tsx:140-142` usa o componente de trilha do bloco 3, com lista ordenada e marcação do item atual.
+- **Como fazer:** `src/pages/ProductPage.tsx:140-142` usa o componente de trilha do bloco 3, com lista ordenada e marcação do item atual. A trilha já lista "Início › Catálogo (com a busca atual) › Categoria › Produto", com o nome do produto como `aria-current="page"` sem link (`Breadcrumbs` de N-051); falta um teste de contrato da ficha cobrindo o último nível.
 - **Benefício:** o visitante sabe em que nível está, e o item atual deixa de parecer clicável.
 - **Referência:** WAI-ARIA Authoring Practices, padrão de trilha.
 - Depende de: N-051.
@@ -387,7 +390,7 @@ O site tem nove sobreposições (painel de seleção, menu de celular, painel de
 
 ### N-046 · [médio · M] · Alternativa de histórico via URL para o painel de seleção
 - **O que é:** além da entrada no histórico, o painel pode viver na URL, como já faz o painel de datas.
-- **Como fazer:** em `src/components/QuoteDrawer.tsx`, abrir e fechar por parâmetro de consulta, com empilhamento no histórico, espelhando `src/lib/useCatalogPageState.ts:243`.
+- **Como fazer:** em `src/components/QuoteDrawer.tsx`, abrir e fechar por `?selecao=1` com `history.replaceState` via `navigate(..., { replace: true })`: o parâmetro abre o painel ao entrar na URL e o gesto de voltar desfaz a abertura, sem empilhar uma entrada por clique (a entrada do gesto de voltar continua vindo de `useOverlayHistory`, N-029). Fechar (botão, Esc, clique fora) tira o parâmetro; abrir põe.
 - **Benefício:** o estado do painel sobrevive a recarregamento e pode ser compartilhado em link de suporte.
 - **Referência:** Material Design 3, estado em URL.
 - Depende de: N-029.
@@ -446,6 +449,8 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** o resultado de busca mostra o caminho em vez da URL crua, o que aumenta o clique.
 - **Referência:** documentação de dados estruturados de trilha.
 - **[190]** mesma etapa do plano técnico.
+
+- **Entregue:** `shared/catalogIndexing.ts` decide os dois lados (React e shell de `api/site-page.ts`): busca, SKU, perfil, categoria, paginação e qualquer combinação consolidam em `/catalogo` e saem da indexação (`noindex`, sem canonical); um único momento da lista validada (`onboarding`, `evento`, `relacionamento`, `reconhecimento`, `sazonal`) ganha canonical `/catalogo?momento=<valor>` e segue indexável. `catalogCanonicalPath` foi substituído por `catalogBaseline`/`catalogIndexDecision` em `shared/pageMeta.ts` e `api/site-page.ts`. Testes em `shared/catalogIndexing.test.ts`, `tests/ui/seo-route-parity.test.tsx` e `tests/api/site-page.test.ts`.
 - Depende de: N-051.
 
 ### N-054 · [alto · S] · Fonte única de título e descrição por rota
@@ -461,6 +466,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** quem usa leitor de tela sabe que a navegação aconteceu e para onde foi.
 - **Referência:** WCAG 4.1.3 (mensagens de status); padrão de anunciador de rota em aplicações de página única.
 
+- **Entregue:** `src/components/RouteAnnouncer.tsx` (registro em `src/App.tsx`) mantém região `role="status"` que recebe o título somente após `Seo.tsx` disparar `TITLE_APPLIED_EVENT` (`src/lib/routeAnnouncement.ts`); cobertura em `src/components/RouteAnnouncer.test.tsx`.
 ### N-056 · [alto · M] · Contexto de origem no catálogo
 - **O que é:** chegar ao catálogo por uma ideia, uma coleção ou a home passa a mostrar de onde o visitante veio, com retorno. Hoje o catálogo exibe "Curadoria iniciada pelo seu briefing" mesmo sem briefing nenhum.
 - **Como fazer:** acrescentar um parâmetro de origem aos destinos de `src/lib/ideaLandings.ts:25, 32, 39, 46`, `src/lib/catalogLibrary.ts:44-126` e `src/pages/HomePage.tsx:356`; em `src/lib/useCatalogPageState.ts` expor a origem e, em `src/pages/CatalogPage.tsx:44, 62`, exibir o rótulo correto com link de volta.
@@ -488,11 +494,12 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 
 ### N-060 · [médio · S] · Indicador visível do item ativo no menu de celular
 - **O que é:** no celular o item ativo é invisível: a classe muda a cor para a mesma cor do texto e o sublinhado só existe na versão de desktop.
-- **Como fazer:** no estilo, marcar o item pela própria marcação de página corrente em `src/styles.css:643-645, 744-751`, com cor e marcador próprios.
+- **Como fazer:** no estilo, marcar o item pela própria marcação de página corrente em `src/styles.css` (~268), com cor e marcador próprios. **Entregue:** `.mobile-nav nav a[aria-current='page']` usa `--green-dark` e barra de 3px à esquerda (`box-shadow`), marcador que não depende só de matiz — o realce por `::after` continua valendo porque o mesmo `aria-current` marca o link na versão de desktop.
 - **Benefício:** orientação no dispositivo em que o menu é mais usado.
 - **Referência:** WCAG 1.4.1 (uso de cor); Material Design 3, item ativo.
 - Depende de: N-052.
 - **[mockup]**
+- **Entregue:** o item atual do menu de celular usa `aria-current='page'` (Layout.tsx:329) e a regra `.mobile-nav nav a[aria-current='page']` marca com `--green-dark` e barra de 3px à esquerda, sem depender do sublinhado de desktop.
 
 ### N-061 · [médio · S] · Trilha nas páginas de segundo nível
 - **O que é:** ideias, coleções, datas, montar kit e seleção compartilhada ganham trilha no cabeçalho.
@@ -514,13 +521,14 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** quem entra pela home encontra todas as portas do site.
 - **Referência:** NN/g, arquitetura de informação visível na página inicial.
 - **[mockup]**
+- **Entregue:** cartões `05 / CALENDAR` → `/datas-comemorativas` e `06 / COMBO` → `/montar-kit` no bloco de ocasiões de `src/pages/HomePage.tsx`; a numeração vai de 01 a 06 sem salto. Cobertura E2E em `e2e/smoke.spec.ts` ("toda entrada editorial da home" e "rótulos em inglês").
 
 ### N-064 · [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar
 - **O que é:** listas longas ganham retorno ao topo, e paginar ou filtrar leva o foco ao título dos resultados.
 - **Como fazer:** novo `src/components/BackToTop.tsx` montado no layout, aparecendo após uma rolagem mínima; em `src/pages/CatalogPage.tsx:79`, mover o foco para o título dos resultados após a troca de página.
 - **Benefício:** no celular, a volta ao topo depois de 24 cartões deixa de ser uma rolagem longa.
 - **Referência:** Material Design 3, botão de ação de rolagem; WCAG 2.4.3.
-- **[mockup]**
+- **Entregue:** `src/components/BackToTop.tsx` montado uma vez em `src/components/Layout.tsx` (aparece após 900px de rolagem, respeita `prefers-reduced-motion` e devolve o foco a `#conteudo`); em `src/pages/CatalogPage.tsx` a troca de página move o foco para `#catalog-results-title`. Estilos `.back-to-top` em `src/styles.css`. Testes E2E em `e2e/smoke.spec.ts` (aparece ao rolar, volta ao topo e foca o conteúdo; paginar foca o título com 30 produtos).
 
 ### N-065 · [médio · M] · Índice de ideias e entrada no menu
 - **O que é:** as landings de ideias existem, mas não há índice e a seção só aparece no rodapé.
@@ -528,12 +536,14 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** transforma páginas isoladas de busca em uma seção navegável.
 - **Referência:** NN/g, páginas de índice de categoria.
 - Depende de: N-058.
+- **Entregue:** `src/pages/IdeaIndexPage.tsx` (lista as quatro ideias, com atalho para a curadoria de cada uma), rota `/ideias` em `src/App.tsx` e em `vercel.json`, mapa `ideias` em `api/site-page.ts`, URL em `api/sitemap.ts`, item `Ideias` em `src/lib/navigation.ts` (menu e rodapé) e evento `idea_index_opened` em `src/lib/analytics.ts`. A trilha da landing ganhou o nível do meio e as trilhas publicadas (shell e página) continuam idênticas — `tests/ui/seo-route-parity.test.tsx`. Cobertura em `tests/ui/indice-ideias.test.tsx`.
 
 ### N-066 · [médio · S] · Atalhos de pular para filtros e resultados
 - **O que é:** além do atalho para o conteúdo, o catálogo oferece pular para os filtros e para os resultados.
 - **Como fazer:** acrescentar os destinos em `src/pages/CatalogPage.tsx:29, 48, 62` e os atalhos no bloco de `src/styles.css:344-359`.
 - **Benefício:** quem usa teclado alcança o que importa sem percorrer o cabeçalho e a busca.
 - **Referência:** WCAG 2.4.1 (ignorar blocos).
+- **Entregue:** `nav.section-skip-links` em `src/pages/CatalogPage.tsx`, com os destinos `#catalog-filters` e `#catalog-results` ancorados nos dois blocos; estilos `.section-skip-links` em `src/styles.css` (visíveis só no foco). Teste E2E em `e2e/skip-links.spec.ts` (Tab → Enter → URL com a âncora e bloco no topo da tela em todos os projetos).
 
 ### N-067 · [médio · S] · 404 com busca e caminhos populares
 - **O que é:** a página de não encontrado oferece uma única saída; passa a oferecer busca, home, contato e catálogo.
@@ -541,6 +551,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** recupera a visita em vez de encerrá-la.
 - **Referência:** NN/g, "404 error pages: 10 guidelines".
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** busca (`mobile-search`) levando o termo a `/catalogo?q=`, atalhos para home, catálogo, datas, ideias e contato em `src/pages/NotFoundPage.tsx`. Cobertura em `e2e/account-journeys.spec.ts` ("rota inexistente mostra a 404 sem indexação e a busca leva ao catálogo").
 
 ### N-068 · [baixo · M] · Página de mapa do site
 - **O que é:** uma página que lista todas as seções, gerada das mesmas fontes do arquivo de sitemap.
@@ -548,6 +559,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** saída de emergência para quem se perdeu e caminho de descoberta para mecanismos de busca.
 - **Referência:** NN/g, mapas de site.
 - Depende de: N-058.
+- **Entregue:** `/mapa-do-site` em `src/pages/SiteMapPage.tsx` (lazy em `src/App.tsx`), com as rotas fixas de `shared/siteMap.ts` (mesma fonte de `api/sitemap.ts`), as landings de `shared/ideaLandingPages.ts`, as coleções de `catalogPreviews()` e as datas de `occasionPreviews`; metadados em `publicPageMeta.mapasite`, shell em `api/site-page.ts` (`page=mapaSite`, rewrite em `vercel.json`), entrada no `api/sitemap.ts` e link no rodapé (`src/components/Layout.tsx`). Testes: `src/pages/SiteMapPage.test.tsx`, E2E do rodapé ao mapa em `e2e/smoke.spec.ts` e `tests/api/site-page.test.ts` (rewrite antes do catch-all, título, canonical e trilha).
 
 ### N-069 · [baixo · S] · Trilha e sessão na área do cliente
 - **O que é:** o detalhe do orçamento mostra o caminho (área do cliente, orçamentos, protocolo) e a conta ativa fica visível.
@@ -555,6 +567,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** orientação em área autenticada, onde o erro de conta é mais custoso.
 - **Referência:** NN/g, orientação em áreas autenticadas.
 - Depende de: N-051.
+- **Entregue:** a trilha `Minha conta › Resultados › Orçamento <protocolo>` já existia (N-011) e o detalhe passa a mostrar a sessão ativa (`Conectado como <e-mail>` com *Sair*, `.customer-quote-session`), como a área do cliente faz. Coberto por `CustomerQuotePage.return.test.tsx` › *mostra a conta ativa com saída no detalhe do orçamento (N-069)*.
 
 ### N-070 · [médio · S] · Rótulos de seção coerentes nos painéis
 - **O que é:** o rótulo de seção do painel de filtros e os nomes das ações de limpar variam dentro do mesmo fluxo.
@@ -562,12 +575,14 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** o visitante não precisa reinterpretar o mesmo controle em cada tela.
 - **Referência:** NN/g, consistência de rótulos.
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** o painel, a gaveta do celular, o gatilho e a faixa de filtros aplicados usam o mesmo vocabulário: título/gatilho "Filtros" e toda ação de reinício "Limpar filtros" (a única "Limpar" que sobra é a de subgrupo em Categorias, que limpa só aquele grupo). Coberto por `e2e/filter-labels.spec.ts`.
 
 ### N-071 · [baixo · S] · Rótulo do destino nos chips da home
 - **O que é:** os chips de busca da home mostram um rótulo e buscam outro termo.
 - **Como fazer:** igualar rótulo e termo em `src/pages/HomePage.tsx:198-200`, ou passar um nome de exibição que o catálogo mostre no título, como já faz para categorias.
 - **Benefício:** o resultado corresponde ao que foi clicado.
 - **Referência:** NN/g, correspondência entre rótulo e resultado.
+- **Entregue:** os três chips passam a se chamar pelo termo que buscam — "Camisetas" (`q=camiseta`), "Carregadores" (`q=carregador`) e "Reciclados" (`q=reciclado`) — e o título de resultados do catálogo devolve o mesmo termo. Coberto por `e2e/home-labels.spec.ts`.
 - **[190]** mesma etapa do plano técnico.
 
 ### N-072 · [baixo · S] · Rótulo ambíguo de abertura da seleção na home
@@ -575,6 +590,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Como fazer:** renomear em `src/pages/HomePage.tsx:223` para o que a ação realmente faz.
 - **Benefício:** evita o clique que o visitante acha que abre a seleção.
 - **Referência:** NN/g, rótulos que revelam o resultado.
+- **Entregue:** o CTA principal da home virou "Explorar o catálogo" (abre `/catalogo`); "Minha seleção" ficou só no cabeçalho. Coberto por `e2e/home-labels.spec.ts`.
 - Depende de: N-059.
 
 ### N-073 · [médio · S] · Eventos de orientação
@@ -604,6 +620,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** novo `src/components/RouteProgress.tsx` montado ao lado do gerenciador de rolagem em `src/App.tsx:106`, reagindo à mudança de localização com atraso de cerca de 150 milissegundos.
 - **Benefício:** o clique passa a ter resposta imediata, o que elimina o clique repetido por impressão de travamento.
 - **Referência:** Material Design 3, indicadores de progresso lineares.
+- **Entregue:** novo `src/components/RouteProgress.tsx` (atraso de 150 ms, `role="progressbar"`, some a cada troca de rota) montado em `src/App.tsx` antes do `Suspense`; CSS `.route-progress` fixo no topo com `z-index: var(--z-notice)`. Testado em `src/components/RouteProgress.test.tsx`.
 - **[mockup]**
 
 ### N-076 · [alto · M] · Conteúdo inicial no documento em vez de tela branca
@@ -614,6 +631,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **[mockup]**
 - **[190]** complementa a etapa de conteúdo servido no shell.
 
+- **Entregue:** `index.html` traz `#app-boot` (topo com a marca + esqueleto em estilo em linha) antes do `#root`, fora dele; `src/main.tsx` remove o nó antes do `createRoot`. Contrato `tests/scripts/app-shell-sem-tela-branca.test.ts`; `dist/index.html` conferido com o esqueleto antes do script.
 ### N-077 · [alto · M] · Esqueleto por rota, com a silhueta da página de destino
 - **O que é:** o bloco único de espera dá lugar a um esqueleto que imita o layout da rota que está carregando.
 - **Como fazer:** transformar o bloco de espera de `src/App.tsx:86-88, 109` em um esqueleto que recebe a forma por rota (grade para catálogo, duas colunas para ficha, formulário para orçamento), reaproveitando `src/components/CatalogFeedback.tsx`.
@@ -621,23 +639,27 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** NN/g, telas de espera e progresso percebido.
 - **[mockup]**
 
+- **Entregue:** `src/components/RouteSkeleton.tsx` + `src/lib/routeSkeletonKind.ts` (grade, ficha, formulário, lista) substituem o bloco único no `Suspense` de `src/App.tsx`, reusando `LoadingSurface` (texto real para leitor de tela). CSS em `src/styles.css`; teste `src/components/RouteSkeleton.test.tsx`.
 ### N-078 · [alto · M] · Manter a tela atual durante a troca de rota
 - **O que é:** em vez de apagar o conteúdo, a tela atual permanece visível e levemente esmaecida até a nova estar pronta.
 - **Como fazer:** envolver as navegações programáticas de `src/components/Layout.tsx:138, 169, 172` em uma transição não bloqueante e aplicar o estado de "navegando" ao conteúdo.
 - **Benefício:** a navegação deixa de ter um salto de layout a cada clique de menu.
 - **Referência:** Material Design 3, continuidade entre telas.
+- **Entregue:** a espera da rota usa `RouteTransition` (`src/components/RouteTransition.tsx`), que mantém a área estável, marca `aria-busy` e faz a silhueta surgir por cima com esmaecimento de 0,18 s, desligado em `prefers-reduced-motion`. Coberto por `RouteTransition.test.tsx`.
 
 ### N-079 · [alto · S] · Indicador de carregamento que sobrevive à preferência de menos movimento
 - **O que é:** hoje a preferência de menos movimento congela o único indicador de carregamento, deixando a tela parecer travada.
 - **Como fazer:** dentro do bloco de preferência de menos movimento em `src/styles.css:3962-3971`, reativar os indicadores com uma animação longa de opacidade, que não envolve deslocamento.
 - **Benefício:** quem usa a preferência (por enxaqueca, vertigem ou escolha) continua sabendo que o site está trabalhando.
 - **Referência:** WCAG 2.3.3 (animação a partir de interação); as diretrizes pedem reduzir movimento, não remover feedback.
+- **Entregue:** com `prefers-reduced-motion: reduce`, o indicador de rota passa de pulo para `loading-pulse` (opacidade) e a barra de progresso usa `route-progress-pulse`; ambos com `!important` para vencer a regra global de 0,01 ms. Contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 
 ### N-080 · [alto · S] · Estado pressionado em toda a camada de ação
 - **O que é:** nenhum botão ou link do site tem estado pressionado, e o realce nativo de toque foi removido.
 - **Como fazer:** um bloco de estado ativo para as classes de ação existentes, próximo à definição de botão em `src/styles.css:439`, revertendo a remoção do realce em `:285-287` ou substituindo-a por um estado próprio.
 - **Benefício:** no celular, cada toque passa a ter confirmação imediata, o que reduz toques repetidos.
 - **Referência:** Material Design 3, estados de interação; Apple HIG, feedback de toque.
+- **Entregue:** realce nativo mantido removido (`src/styles.css`), com estado próprio em `.button:active`, `.nav-link:active`, `.text-link:active`, `.mobile-filter-trigger:active`, `.selection-button:active`, atalhos da home e ações do cartão de produto: só escurece (`filter: brightness(0.9)`) e zera o deslocamento, sem violar o menos movimento. Contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 - **[mockup]**
 
 ### N-081 · [alto · S] · Indicador de envio no botão do briefing
@@ -645,6 +667,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** indicador circular dentro do próprio botão, mantendo largura e texto, em `src/pages/QuotePage.tsx:549`, mais uma região de status anunciando o envio. **Corrigido na verificação:** a premissa anterior, de que o estilo anulava a pista de bloqueio, é falsa. O conjunto de campos em `src/pages/QuotePage.tsx:526` realmente desabilita o botão durante o envio, e `src/styles.css:446-449` aplica cursor de espera e opacidade reduzida. O que falta é só o indicador de progresso e o anúncio.
 - **Benefício:** reduz envio duplicado e a dúvida "clicou ou não?" no momento mais importante do funil.
 - **Referência:** NN/g, feedback de envio de formulário; WCAG 4.1.3.
+- **Entregue:** o botão passa a ter `aria-busy` e um indicador circular (`.submit-spinner`, `@keyframes submit-spin`) ao lado de "Enviando o briefing…", mantendo largura e texto; região `role="status"` anuncia "Enviando o briefing." para leitor de tela. E2E de `e2e/smoke.spec.ts` ajustados para o novo rótulo.
 - **[mockup]** acrescentado em revisão: o indicador é elemento visual novo no botão principal.
 
 ### N-082 · [alto · S] · Mesmo indicador no formulário de contato
@@ -653,12 +676,14 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Benefício:** consistência entre os dois formulários de conversão.
 - **Referência:** NN/g, consistência de feedback.
 - Depende de: N-081.
+- **Entregue:** mesmo padrão do briefing em `src/components/ConversationForm.tsx` (indicador, `aria-busy` e anúncio "Enviando sua mensagem."). O aviso de rascunho virou `aria-live="polite"` para a região de envio ter status identificável; contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 - **[mockup]** mesma razão de N-081.
 
 ### N-083 · [alto · M] · Pré-carregar a rota pela intenção
 - **O que é:** nenhuma rota é pré-carregada: todo primeiro clique paga o download do pedaço de código da página.
 - **Como fazer:** novo `src/components/PrefetchLink.tsx` que, ao passar o ponteiro ou receber foco, dispara a mesma importação da rota; usar nos links de menu de `src/components/Layout.tsx:156-159, 194-197`.
 - **Benefício:** o clique de menu passa a abrir quase imediatamente, sem mudar nada no servidor.
+- **Entregue:** `src/components/PrefetchLink.tsx` dispara uma vez ao passar o ponteiro ou receber foco, via `src/lib/routePrefetch.ts` (mesmas importações do `lazy()`); usado nos dois menus de `src/components/Layout.tsx`. Com economia de dados ou rede 2G o download só começa no clique. Testes em `src/lib/routePrefetch.test.ts` e `src/components/PrefetchLink.test.tsx`.
 - **Referência:** padrão de pré-carregamento por intenção.
 
 ### N-084 · [alto · S] · Erro de rota dentro do layout
@@ -667,24 +692,28 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Benefício:** o visitante sempre tem como sair da tela de erro.
 - **Referência:** NN/g, recuperação de erro.
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** a barreira já ficava dentro do layout (E-172); agora `src/components/AppErrorBoundary.tsx` devolve um `section` com `aria-labelledby` em vez de tomar o lugar do conteúdo principal, o `h1` tem `id` e há a saída "Voltar ao início" ao lado de recarregar. O `min-height` do bloco deixa de forçar 100svh dentro do layout. Teste em `src/components/AppErrorBoundary.test.tsx`.
 
 ### N-085 · [alto · S] · Esqueleto do produto alinhado ao layout real
 - **O que é:** o esqueleto da ficha não corresponde ao layout final, o que garante deslocamento de layout em toda abertura de produto.
 - **Como fazer:** alinhar as colunas e o espaçamento do esqueleto em `src/styles.css:2327-2339` ao layout real de `:1879-1884`, e reservar o espaço da trilha no bloco de espera de `src/pages/ProductPage.tsx:127`.
 - **Benefício:** a ficha para de pular quando o conteúdo chega, o que hoje faz o visitante clicar no lugar errado.
 - **Referência:** Core Web Vitals, deslocamento cumulativo de layout.
+- **Entregue:** o esqueleto da ficha passou a usar as mesmas três colunas de `.product-detail` (`1.2fr / 0.85fr / 1fr`, 24px), com os mesmos pontos de quebra (duas colunas e uma coluna), e reserva a linha da trilha (`src/styles.css`, `.product-loading*`; `src/pages/ProductPage.tsx`).
 
 ### N-086 · [médio · S] · Esqueleto da ficha anunciado para leitor de tela
 - **O que é:** o esqueleto da ficha é mudo, ao contrário do do catálogo, que já anuncia.
 - **Como fazer:** aplicar o mesmo contrato de região de status e estado ocupado em `src/pages/ProductPage.tsx:126-128`, marcando os quadros internos como decorativos.
 - **Benefício:** quem usa leitor de tela sabe que a página está carregando em vez de encontrar silêncio.
 - **Referência:** WCAG 4.1.3; WAI-ARIA, estado ocupado.
+- **Entregue:** a ficha usa `ProductDetailSkeleton` sobre `LoadingSurface`, com rótulo "Carregando produto", `aria-busy` e quadros `aria-hidden`; a grade de produtos passou pelo mesmo componente. Teste em `src/components/CatalogFeedback.test.tsx`.
 
 ### N-087 · [médio · S] · Contrato único de acessibilidade dos esqueletos
 - **O que é:** extrair o padrão de superfície de carregamento para um componente, para que cada esqueleto novo nasça anunciado.
 - **Como fazer:** um componente de superfície de carregamento em `src/components/CatalogFeedback.tsx`, usado por catálogo, ficha, relacionados, filtros e prévias da home.
 - **Benefício:** acaba a divergência entre esqueletos anunciados e mudos.
 - **Referência:** prática de sistema de design.
+- **Entregue:** `LoadingSurface` em `src/components/CatalogFeedback.tsx` concentra região de status, texto só para leitor de tela e moldura decorativa; usado pela grade de produtos e pela ficha. Novos esqueletos nascem anunciados usando o mesmo componente.
 - Depende de: N-086.
 
 ### N-088 · [médio · S] · Região de espera com texto real
@@ -694,11 +723,13 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** WCAG 4.1.3.
 - Depende de: N-077.
 
+- **Entregue:** `RouteFallback` em `src/App.tsx` anuncia "Carregando página…" em `sr-only` e os três quadros são `aria-hidden`; contrato em `src/components/RouteFallback.test.tsx`.
 ### N-089 · [médio · M] · Transições de elemento entre lista e ficha
 - **O que é:** a imagem do cartão e a imagem da ficha passam a ser percebidas como o mesmo objeto durante a navegação, como camada progressiva onde o navegador suportar.
 - **Como fazer:** nomear a transição na imagem de `src/components/ProductCard.tsx:31` e na imagem principal de `src/components/ProductGallery.tsx:70-72`, com as regras correspondentes no estilo, respeitando a preferência de menos movimento.
 - **Benefício:** continuidade visual entre lista e detalhe, que é a transição mais repetida do site.
 - **Referência:** especificação de transições de visualização; Material Design 3, transição de container.
+- **Entregue:** imagem do cartão (`src/components/ProductCard.tsx`) e imagem principal da ficha (`src/components/ProductGallery.tsx`) compartilham `viewTransitionName: product-photo`; `src/styles.css` define a duração da transição e a reduz a 1 ms com menos movimento. Camada progressiva: onde o navegador não suporta, nada muda.
 - **[mockup]**
 
 ### N-090 · [médio · S] · Paginar e filtrar sem apagar a grade
@@ -708,6 +739,8 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** NN/g, atualização de listas sem perda de contexto.
 - **[mockup]**
 
+- **Entregue:** `src/pages/CatalogPage.tsx` só monta `ProductGridSkeleton` quando `catalogLoading && !catalog.stale`; ao refinar, a grade anterior fica com a classe `is-updating` (opacidade 0,55) e `aria-busy`, sem sumir. Contrato em `tests/scripts/catalogo-refino-sem-esqueleto.test.ts`; E2E `smoke.spec.ts -g "catálogo"` verde.
+
 ### N-091 · [médio · S] · Comportamento de rolagem respeitando a preferência de movimento
 - **O que é:** a rolagem suave programática ignora a preferência de menos movimento.
 - **Como fazer:** novo `src/lib/scrollBehavior.ts` com a decisão centralizada, usado em `src/lib/useCatalogPageState.ts:262-268` e nos demais pontos de rolagem programática.
@@ -715,18 +748,21 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** WCAG 2.3.3.
 - **[190]** mesma etapa do plano técnico.
 
+- **Entregue:** `src/lib/scrollBehavior.ts` centraliza a decisão (`scrollBehavior`/`scrollToTop` com `prefers-reduced-motion`), usado em `src/lib/useCatalogPageState.ts` e `src/components/BackToTop.tsx`. Teste `src/lib/scrollBehavior.test.ts`.
 ### N-092 · [médio · S] · Mensagem escalonada para espera longa
 - **O que é:** entre o início da espera e o tempo limite não há comunicação; o visitante conclui que travou.
 - **Como fazer:** novo `src/lib/useSlowLoadingNotice.ts` que, após alguns segundos, mostra uma linha de explicação em `src/pages/CatalogPage.tsx:63` e no envio de `src/pages/QuotePage.tsx:549`.
 - **Benefício:** transforma espera silenciosa em espera explicada, que é tolerada por muito mais tempo.
 - **Referência:** NN/g, limites de tempo de resposta.
 
+- **Entregue:** `src/lib/useSlowLoadingNotice.ts` (6 s); aviso em `src/pages/CatalogPage.tsx` (`.catalog-slow-note`) e no envio de `src/pages/QuotePage.tsx` (`.quote-submit-note`), com CSS em `src/styles.css`. Teste `src/lib/useSlowLoadingNotice.test.tsx`.
 ### N-093 · [médio · S] · Nova tentativa com estado próprio
 - **O que é:** o botão de tentar novamente não mostra que está tentando, então o visitante clica várias vezes.
 - **Como fazer:** aceitar um estado de tentativa em `src/components/CatalogFeedback.tsx:21-30`, usado por `src/pages/CatalogPage.tsx:75` e `src/pages/ProductPage.tsx:130`.
 - **Benefício:** menos chamadas repetidas e menos impressão de falha.
 - **Referência:** NN/g, feedback de ação.
 
+- **Entregue:** `CatalogError` em `src/components/CatalogFeedback.tsx` passa a mostrar "Tentando novamente…", `disabled`, `aria-busy` e região `role="status"` enquanto a nova consulta corre. Teste `src/components/CatalogFeedback.test.tsx`.
 ### N-094 · [baixo · S] · Declarar as dimensões da imagem ampliada
 - **O que é:** a ampliação de foto não declara dimensões no elemento, ao contrário da imagem principal e da miniatura.
 - **Como fazer:** declarar largura e altura em `src/components/ProductGallery.tsx:89`, espelhando o que já existe em `:71` e `:83`.
@@ -735,12 +771,14 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** especificação de HTML, dimensões intrínsecas de imagem.
 - **[190]** mesma etapa do plano técnico.
 
+- **Entregue:** a imagem ampliada e a principal declaram `width="760" height="760"` em `src/components/ProductGallery.tsx`; contrato em `tests/scripts/galeria-dimensoes.test.ts`.
 ### N-095 · [médio · S] · Foco no título ao chegar à confirmação
 - **O que é:** a tela de sucesso rola para o topo mas não recebe foco nem é anunciada.
 - **Como fazer:** dar foco programático ao título do painel de sucesso em `src/pages/QuotePage.tsx:402`, no mesmo efeito que rola para o topo, seguindo o padrão já usado no questionário de campanha.
 - **Benefício:** quem usa leitor de tela sabe que o envio foi concluído.
 - **Referência:** WCAG 2.4.3; WAI-ARIA, mensagens de status.
 
+- **Entregue:** no modo e-mail o envio não sai da página: `src/pages/QuotePage.tsx: o estado `emailSuccess` mostra "Falta só o envio do e-mail.", leva o foco ao título e reabre o link `mailto`; teste em `src/pages/QuotePage.context.test.tsx`.
 ### N-096 · [médio · S] · Instrumentar falha de carregamento
 - **O que é:** falhas de carregamento de catálogo, ficha, relacionados e pedaços de código não são registradas.
 - **Como fazer:** acrescentar o evento com superfície e motivo ao mapa de `src/lib/analytics.ts:4-46` e disparar em `src/lib/useCatalogPageState.ts:228-239` e `src/pages/ProductPage.tsx:129`.
@@ -748,6 +786,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** prática de observabilidade de cliente.
 - Depende de: N-191.
 
+- **Entregue:** catálogo, ficha, relacionados e home já emitem `load_failed`/`load_retried` via `CatalogError`; faltava o pedaço de código. Novo `src/lib/chunkFailure.ts` (chamado pela barreira de rota em `src/App.tsx`) registra `surface: 'chunk'` com `reason: network` quando o navegador está offline e evita contar a mesma falha repetida pelo `lazy()`. Teste em `src/lib/chunkFailure.test.ts`.
 ### N-097 · [baixo · S] · Transição de entrada do painel respeitando a preferência
 - **O que é:** as sobreposições entram sem transição declarada e sem alternativa para quem reduz movimento.
 - **Como fazer:** declarar a transição de entrada e saída no componente único de sobreposição, com variante sem deslocamento sob a preferência de menos movimento.
@@ -756,6 +795,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - Depende de: N-032.
 - **[mockup]**
 
+- **Entregue:** `src/styles.css` declara a entrada do fundo (`backdrop-in`) e do painel (`drawer-in`) e, sob `prefers-reduced-motion: reduce`, troca o deslocamento por esmaecimento (`drawer-fade-in`). Contrato `tests/scripts/sobreposicao-transicao.test.ts`; E2E de sobreposição verde.
 ### N-098 · [baixo · S] · Transição de hover e foco somente onde há ponteiro
 - **O que é:** transições e estados de passagem aplicados em dispositivos de toque criam camadas e efeitos que não fazem sentido.
 - **Como fazer:** condicionar as regras de passagem do mouse ao suporte real a ponteiro, começando pelos cartões de produto.
@@ -763,6 +803,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** consultas de mídia de ponteiro.
 - **[190]** relacionado à etapa de modo de mesclagem nos cartões.
 
+- **Entregue:** as regras de passagem de `.product-card` mudaram para `@media (hover: hover) and (pointer: fine)` no fim de `src/styles.css`; contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 ### N-099 · [médio · S] · Testes de feedback de navegação
 - **O que é:** cobertura de barra de progresso, esqueleto por rota, estado de envio e anúncio de rota.
 - **Como fazer:** casos em `e2e/smoke.spec.ts` com rede desacelerada: conferir a barra de progresso visível na troca de rota, o esqueleto correspondente à rota, o botão de envio em estado de envio e o anúncio da nova página.
@@ -770,6 +811,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** prática de teste de jornada.
 - Depende de: N-075, N-077, N-081, N-055.
 
+- **Entregue:** três casos ao fim de `e2e/smoke.spec.ts` (`N-099`): barra de progresso sob rede lenta sem piscar o esqueleto, anúncio da nova página na região viva e botão de envio com `aria-busy`/`disabled` durante a solicitação.
 ### N-100 · [médio · S] · Orçamento de deslocamento de layout nas rotas principais
 - **O que é:** um teto declarado de deslocamento de layout para home, catálogo e ficha, verificado no CI.
 - **Como fazer:** acrescentar a medição ao gate de performance em `.github/workflows/quality.yml` e `scripts/check-performance-budget.mjs`, nas três rotas.
@@ -786,11 +828,14 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 
 Não existe um sistema: existem duas camadas de design no mesmo arquivo de estilo (`src/styles.css:235` e `:3999` definem o mesmo conjunto de variáveis; `:426` e `:4067` definem o mesmo botão), dez variantes de botão sem papel declarado, e um conjunto de classes que não existe em lugar nenhum. O mesmo destino tem três nomes e o mesmo nome tem dois destinos.
 
+- **Entregue:** o orçamento de deslocamento de layout é verificado por `npm run check:performance-budget`, rodado no gate `npm run check` do CI.
 ### N-101 · [alto · S] · Botões do back-office sem estilo nenhum
 - **O que é:** o back-office usa classes de botão que não existem no projeto, então 11 botões aparecem sem nenhum estilo.
 - **Como fazer:** trocar as ocorrências de `src/pages/BackofficePage.tsx:113, 119, 129, 141, 188, 194, 247, 248, 257, 283, 356, 389, 567` para as variantes reais do sistema. **Verificado por leitura direta nesta sessão:** `grep "\.btn" src/styles.css` não retorna nada, e 11 linhas do arquivo usam essas classes.
 - **Benefício:** a tela que a equipe comercial usa todo dia deixa de ter botões sem aparência de botão.
 - **Referência:** Material Design 3, botões e hierarquia de ação.
+
+- **Entregue:** os 11 botões de `src/pages/BackofficePage.tsx` usam `button` + `button--outline|dark` + `button--compact`, todas definidas em `src/styles.css:219-227,1552,2444`; nenhuma classe `btn*` sem regra. Contrato `tests/ui/botoes-backoffice.test.ts` (2 casos: variantes existem no CSS, todo `<button>` carrega a classe base).
 
 ### N-102 · [alto · M] · Reduzir as variantes de botão a quatro papéis declarados
 - **O que é:** dez variantes sem regra de uso passam a quatro papéis: principal, secundário, terciário e discreto.
@@ -799,12 +844,16 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** Material Design 3, ênfase de botão.
 - **[mockup]**
 
+- **Entregue:** `src/styles.css` (bloco N-102, antes do indicador do menu) declara os quatro papéis `button--primary|secondary|tertiary|quiet`; os nomes antigos (`green`, `dark`, `outline`, `light`, `glass`, `ghost-light`, `selected`, `wide`) seguem como apelido por um ciclo. Contrato `tests/ui/tokens-e-botoes-unicos.test.ts` (6 casos).
+
 ### N-103 · [alto · M] · Eliminar a camada de design duplicada
 - **O que é:** variáveis, botão e chamada final estão definidos duas vezes no mesmo arquivo, com valores diferentes, e a segunda definição vence por ordem.
 - **Como fazer:** consolidar os dois blocos de variáveis (`src/styles.css:235` e `:3999`), as duas definições de botão (`:426` e `:4067`) e as duas da chamada final (`:1427` e `:4895`), mantendo os valores da camada vencedora e movendo para ela o que só existe na primeira.
 - **Benefício:** mudar uma cor passa a ter efeito previsível; hoje depende de qual bloco vence.
 - **Referência:** prática de sistema de design.
 - **[190]** relacionado à etapa de tokens duplicados.
+
+- **Entregue:** `src/styles.css:96-111` deixou de redeclarar as 15 cores/raios/sombras que a camada "Gen Z" (`:root` em `~1505`) já define — só ficam ali `--font-display`, `--danger`, `--header-height`, escala `--z-*` (agora `color/background` usam `var(--ink)`/`var(--paper)`); `.final-cta` base guarda só `color/background` e a camada vencedora o posicionamento, sem `background` duplicado; peso do `h2` declarado uma vez. Contrato `tests/ui/tokens-e-botoes-unicos.test.ts` (2 casos N-103).
 
 ### N-104 · [alto · S] · Indicador de seção atual no menu de celular
 - **O que é:** o item ativo no menu de celular não recebe a classe que o marca, e o indicador do desktop é um sublinhado que não funciona em lista vertical.
@@ -814,6 +863,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - Depende de: N-052.
 - **[mockup]**
 
+- **Entregue:** `src/components/Layout.tsx:268-273` usa `className={`nav-link ${active ? 'nav-link--active' : ''}`}` com `aria-current`, a mesma expressão de estado do desktop; `src/styles.css` (após a regra de `.mobile-nav nav a[aria-current=page]`) desliga o sublinhado vertical e mantém a barra `inset 3px 0 0 var(--green)`. Contrato `tests/ui/menu-celular-ativo.test.ts` (2 casos).
+
 ### N-105 · [alto · S] · Glossário de rótulos em um só arquivo
 - **O que é:** cinco palavras nomeiam o mesmo objeto de negócio: orçamento, briefing, proposta, pedido e solicitação. E "minha seleção" nomeia dois destinos.
 - **Como fazer:** um arquivo de rótulos consumido por `src/components/Layout.tsx:14, 147, 177, 198, 216, 221`, `src/components/QuoteDrawer.tsx:267`, `src/pages/HomePage.tsx:211`, `src/pages/CatalogsPage.tsx:285`, `src/pages/BackofficePage.tsx:179` e `src/pages/ProductPage.tsx:141`.
@@ -821,12 +872,15 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** NN/g, consistência de terminologia.
 - Equivalente a N-058; executar uma das duas.
 
+- **Entregue:** executada junto com N-058 (equivalente). A fonte única é `src/lib/navigation.ts` (`navSections`, `navLabelFor`) + `QUOTE_PAGE_LABEL`/`CUSTOMER_AREA_LABEL`, consumida por layout, rodapé, páginas e índice; o teste de vocabulário garante rótulo único por rota e que "Minha seleção" não nomeia a página de orçamento. Contrato `tests/ui/vocabulario-navegacao.test.ts` (4 casos N-058/N-059).
+
 ### N-106 · [alto · S] · Navegação principal enxugada
 - **O que é:** o menu tem sete itens, dois deles institucionais, que competem com os caminhos de conversão.
 - **Como fazer:** manter no cabeçalho catálogo, coleções, datas comemorativas, montar kit e tendências; deixar sobre e contato apenas no rodapé, onde já existem (`src/components/Layout.tsx:13-21`).
 - **Benefício:** menos escolhas no topo, mais peso para os caminhos que levam ao orçamento.
 - **Referência:** NN/g, limites de navegação principal.
 - **[mockup]**
+- **Entregue:** `src/lib/navigation.ts:37-38` marca `/sobre` e `/contato` com `inMenu: false` (seguem em `inFooter: true` e no rodapé `src/components/Layout.tsx:293-307`). Contrato `tests/ui/vocabulario-navegacao.test.ts` (2 casos N-106: menu sem institucionais, rodapé com eles); E2E `e2e/smoke.spec.ts:1736` clica pelo rodapé.
 
 ### N-107 · [médio · S] · Acesso permanente à seleção no celular
 - **O que é:** o botão flutuante de seleção aparece apenas quando há itens, então o visitante não aprende que ele existe.
@@ -835,6 +889,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** Material Design 3, botão de ação flutuante.
 - **[mockup]**
 
+- **Entregue:** `src/components/Layout.tsx:246` renderiza o `selection-button` sempre e acrescenta `selection-button--empty` quando `cart.itemCount === 0`; `src/styles.css` (bloco ≤1360px) reduz o estado vazio para 44×44 mantendo-o no cabeçalho, ensinando o mecanismo antes de precisar dele. Contrato `tests/ui/selecao-visivel.test.ts`.
+
 ### N-108 · [médio · S] · Estado ativo e foco próprios nos botões
 - **O que é:** o botão não tem estado pressionado nem anel de foco próprio.
 - **Como fazer:** completar os estados em `src/styles.css:426-520`, com variante sem deslocamento sob a preferência de menos movimento.
@@ -842,17 +898,23 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** Material Design 3, estados de interação.
 - Equivalente a N-080; executar uma das duas.
 
+- **Entregue:** coberto por N-080 (estado pressionado `.button:active`/demais camadas de ação, contrato `tests/scripts/reduced-motion-feedback.test.ts`); o foco próprio vem de `:focus-visible` global (`src/styles.css:148-151`) e o deslocamento de hover já é zerado sob menos movimento. Nada novo necessário.
+
 ### N-109 · [médio · S] · Estados do botão de texto
 - **O que é:** o botão de texto não tem estado de passagem nem desabilitado, mas é usado com desabilitado.
 - **Como fazer:** acrescentar as regras em `src/styles.css:538-553`.
 - **Benefício:** ações secundárias deixam de parecer inativas quando estão ativas, e vice-versa.
 - **Referência:** Material Design 3, botão de texto.
 
+- **Entregue:** `src/styles.css:230-231` (após `.text-button--danger`) acrescenta `.text-button:hover:not(:disabled)` (verde escuro) e `.text-button:disabled` (cinza, opacidade 0.6, `not-allowed`) — antes o botão de texto era usado com `disabled` em 3 pontos sem estado próprio. Contrato `tests/ui/estados-botao.test.ts`.
+
 ### N-110 · [médio · S] · Cursor coerente com o motivo do bloqueio
 - **O que é:** todo botão desabilitado mostra cursor de espera, inclusive os que não esperam rede.
 - **Como fazer:** em `src/styles.css:442-445`, usar cursor de ação indisponível no desabilitado e reservar o de espera para o estado de ocupado declarado.
 - **Benefício:** o visitante distingue "não pode" de "estou processando".
 - **Referência:** convenção de cursores.
+
+- **Entregue:** `src/styles.css:201-204`: `.button:disabled`/`[aria-disabled=true]` passam a `cursor: not-allowed`; `cursor: progress` fica só em `.button[aria-busy=true]:disabled` (estado ocupado declarado, ex.: botão do briefing) e `.button[aria-disabled=true]:not(:disabled)` (anexo processando) também usa `not-allowed`. Contrato `tests/ui/estados-botao.test.ts`.
 
 ### N-111 · [médio · S] · Alvo de "adicionar" do cartão de produto
 - **O que é:** o alvo de adicionar tem 40 pixels no celular, abaixo do mínimo recomendado.
@@ -861,12 +923,16 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** WCAG 2.5.8; Apple HIG e Material Design 3, tamanho de alvo.
 - **[mockup]**
 
+- **Entregue:** `src/styles.css:435-436` (dentro do `@media (max-width: 760px)`, junto ao rodapé do cartão) eleva `.product-card__actions > .button` a `min-height: 44px` sem alterar o `button--compact` global. Contrato `tests/ui/alvos-e-rodape.test.ts`.
+
 ### N-112 · [médio · S] · Navegação secundária do rodapé com alvo e estado
 - **O que é:** 17 links de rodapé sem altura mínima e sem indicação de página atual.
 - **Como fazer:** altura mínima e espaçamento em `src/styles.css:3702-3712`, e marcação de página corrente nos links de `src/components/Layout.tsx:214-243`.
 - **Benefício:** o rodapé passa a ser navegável no celular e orienta como o menu.
 - **Referência:** WCAG 2.5.8 e 3.2.3.
 - **[mockup]** acrescentado em revisão: muda altura e espaçamento de 17 links visíveis.
+
+- **Entregue:** `src/styles.css:1266-1267` dá `min-height: 44px` e `inline-flex` aos 17 links do rodapé e marca `[aria-current=page]`; `src/components/Layout.tsx:293-307` passa `aria-current={location.pathname === ... ? 'page' : undefined}` no bloco "Explore" e em Como funciona/Contato/Privacidade. Contrato `tests/ui/alvos-e-rodape.test.ts` (2 casos).
 
 ### N-113 · [médio · S] · Contato acessível no celular
 - **O que é:** telefone e contato por mensagem desaparecem por completo no celular.
@@ -875,6 +941,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** NN/g, acesso a contato em site de serviço.
 - **[mockup]**
 
+- **Entregue:** `src/components/Layout.tsx` (fim do `nav` do menu de celular) ganhou o bloco `.mobile-nav-contact` com telefone (`commercialPhoneHref`, icone `Phone`) e WhatsApp (`buildDefaultWhatsAppHref`, icone `MessageCircle`, evento `whatsapp_opened` com novo `placement: mobile_menu` em `src/lib/analytics.ts:54`); `src/styles.css` da alvo de 48px. Contrato `tests/ui/contato-no-celular.test.ts`.
+
 ### N-114 · [médio · S] · Botão de fechar único para as sobreposições
 - **O que é:** cada sobreposição tem seu próprio botão de fechar, com tamanhos e nomes diferentes.
 - **Como fazer:** um componente de botão de fechar usado em `src/components/Layout.tsx:269, 276`, `src/pages/CommemorativeDatesPage.tsx:337, 347`, `src/components/QuoteDrawer.tsx` e `src/components/ProductGallery.tsx`.
@@ -882,24 +950,29 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** prática de sistema de design.
 - Depende de: N-032.
 
+- **Entregue:** novo `src/components/OverlayCloseButton.tsx` (46x46, icone decorativo, rotulo obrigatorio) usado nos avisos do Layout, no aviso de data removida e no detalhe da data comemorativa, no painel da selecao (`QuoteDrawer`) e na foto ampliada (`ProductGallery`); `.overlay-close` em `src/styles.css`. Contrato `tests/ui/fechar-unico.test.ts` (5 casos).
+
 ### N-115 · [médio · M] · Um só padrão de chip de filtro
 - **O que é:** quatro famílias de botão de filtro com aparências diferentes para a mesma função.
 - **Como fazer:** uma classe de chip com estado pressionado, substituindo as variantes de `src/styles.css:96, 6158`, `src/pages/CatalogsPage.tsx:241-247` e `src/pages/CommemorativeDatesPage.tsx`.
 - **Benefício:** o visitante reconhece o que é filtro e o que está ativo em qualquer tela.
 - **Referência:** Material Design 3, chips de filtro.
 - **[mockup]**
+- **Entregue:** `src/styles.css:23` define a base única do chip (`.catalog-theme-filter button, .dates-audiences button, .profile-filter button`) e a regra de ativo nas três famílias; `.profile-filter button` e `.dates-audiences button` em `src/pages/commemorative.css` deixaram de redeclarar altura, borda e ativo. Contrato: `tests/ui/chip-de-filtro-unico.test.ts`.
 
 ### N-116 · [baixo · S] · Âncoras de rolagem diferentes de troca de rota
 - **O que é:** âncoras que rolam na mesma página têm exatamente a aparência dos chamados que trocam de rota.
 - **Como fazer:** ícone de direção para baixo e um modificador próprio nas âncoras de `src/pages/CatalogsPage.tsx:204`, `src/pages/CommemorativeDatesPage.tsx:292` e `src/pages/HomePage.tsx:177`, reservando a seta para a direita para navegação.
 - **Benefício:** o visitante sabe se o clique troca de página ou desce na mesma.
 - **Referência:** Material Design 3, ícones de direção.
+- **Entregue:** âncoras de mesma página em `HomePage.tsx` (2), `CatalogsPage.tsx` e `CommemorativeDatesPage.tsx` usam `button--scroll` e `ArrowDown` com `aria-hidden`; a seta da direita ficou só em `<Link>`. CSS com deslocamento no hover e `prefers-reduced-motion`. Contrato: `tests/ui/ancoras-de-rolagem.test.ts` (4 âncoras verificadas).
 
 ### N-117 · [baixo · S] · Variante de link declarada de fato
 - **O que é:** uma variante de link é usada em uma página mas nunca definida no estilo, e há regras mortas no ponto de quebra de celular.
 - **Como fazer:** definir a variante junto das demais em `src/styles.css:533` e remover as regras mortas de `:6410-6412`.
 - **Benefício:** o link em fundo escuro deixa de herdar a cor errada.
 - **Referência:** prática de sistema de design.
+- **Entregue:** `.text-link--light` declarada em `src/styles.css` (branco com sublinhado ácido, hover ácido) e aplicada em `CommemorativeDatesPage.tsx` no bloco escuro; as linhas citadas no plano não existem mais (arquivo com 2770 linhas), então não havia regra morta a remover. Contrato: `tests/ui/foco-e-variantes-de-link.test.ts`.
 
 ### N-118 · [médio · S] · Documentar o sistema de navegação no próprio repositório
 - **O que é:** registrar as variantes válidas de botão, o glossário de rótulos e a política de retorno onde quem implementa vai ler.
@@ -915,12 +988,14 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 ## O problema central
 
 A navegação por teclado quebra em três pontos: campos de busca que perdem o indicador de foco por completo, opções de sugestão que são botões focáveis dentro de um padrão que não admite isso, e sobreposições que declaram ser modais sem neutralizar o resto da página. A troca de rota move o foco, mas não anuncia nada.
+- **Entregue:** seção "Sistema de navegação" em `.claude/skills/promo-brindes-v1/SKILL.md` e cópia idêntica em `.agents/skills/` com as três tabelas (papéis de botão, âncoras/foco, retorno). `npm run agents:instructions:check` OK. Contrato: `tests/ui/documentacao-de-navegacao.test.ts`.
 
 ### N-119 · [alto · S] · Devolver o indicador de foco aos campos de busca
 - **O que é:** a busca de celular e o controle de quantidade removem o contorno de foco sem colocar nada no lugar.
 - **Como fazer:** remover a anulação do contorno em `src/styles.css:764-769` e `:2240-2249`, deixando o padrão global agir, ou espelhar o anel já usado nos outros campos.
 - **Benefício:** quem navega por teclado volta a ver onde está nos dois controles mais usados.
 - **Referência:** WCAG 2.4.7 (foco visível).
+- **Entregue:** `src/styles.css` devolve o anel a `mobile-search`, `catalog-search`, `filter-search`, `customer-dashboard__filters` e `kit-builder-search` via `:focus-within`, e a `.quantity-control`. Contrato em `tests/ui/foco-e-variantes-de-link.test.ts`.
 
 ### N-120 · [alto · S] · Token único de anel de foco
 - **O que é:** o anel de foco dos campos muda de intensidade entre telas e em uma delas fica abaixo do contraste mínimo.
@@ -928,6 +1003,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Benefício:** o foco fica igualmente visível em fundo claro e escuro.
 - **Referência:** WCAG 2.4.11 e 1.4.11 (contraste não textual).
 - Depende de: N-119.
+- **Entregue:** tokens `--focus-ring-color`, `--focus-ring` e `--focus-halo` no `:root`; `:focus-visible` global e as cinco regras de halo azul (`rgb(0 133 202 / …)` e `rgb(27 76 255 / 0.14)`) passam a usar o token; variante branca em `.own-date`, `.final-cta`, `.dates-hero`, `.site-footer` e `.footer-social`. Contrato: `tests/ui/anel-de-foco-unico.test.ts`.
 
 ### N-121 · [alto · M] · Sugestões de busca no padrão correto
 - **O que é:** as opções de sugestão são botões focáveis, o que quebra o padrão de caixa de combinação: o leitor de tela anuncia a lista de forma errada e a tabulação entra na lista.
@@ -935,6 +1011,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Benefício:** a busca passa a ser utilizável por leitor de tela, hoje o caminho mais rápido para o produto.
 - **Referência:** WAI-ARIA Authoring Practices, padrão de caixa de combinação.
 
+
+- **Entregue:** sugestões já saíam como `role="option"` com `tabIndex={-1}` e `aria-selected` (`src/components/SearchAutocomplete.tsx`); contrato de markup em `tests/ui/busca-sugestoes-padrao.test.ts` (listbox/option/itens fora da ordem de tabulação) e cobertura de fluxo em `src/components/SearchAutocomplete.test.tsx` e `e2e/smoke.spec.ts`.
 ### N-122 · [alto · S] · Anunciar quantas sugestões apareceram
 - **O que é:** a lista de sugestões aparece sem anúncio, então quem não vê a tela não sabe que ela existe.
 - **Como fazer:** uma região de status ao lado da lista em `src/components/SearchAutocomplete.tsx`, informando a contagem, e restaurar o termo digitado ao pressionar a tecla de escape.
@@ -942,6 +1020,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 4.1.3.
 - Depende de: N-121.
 
+
+- **Entregue:** região `role="status" aria-live="polite"` fora do `listbox` anuncia a contagem de sugestões (`src/components/SearchAutocomplete.tsx`); contrato em `tests/ui/busca-sugestoes-padrao.test.ts` e caso de leitura em `src/components/SearchAutocomplete.test.tsx`.
 ### N-123 · [alto · M] · Neutralizar o fundo das sobreposições
 - **O que é:** as sobreposições declaram ser modais sem tornar o resto da página inerte, então leitor de tela e busca do navegador continuam alcançando o conteúdo de trás.
 - **Como fazer:** aplicar a propriedade de inércia ao conteúdo principal e ao cabeçalho enquanto houver camada aberta, em `src/components/Layout.tsx:142, 205`, `src/components/QuoteDrawer.tsx:172` e `src/pages/CatalogPage.tsx:55`.
@@ -949,6 +1029,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WAI-ARIA Authoring Practices, diálogo modal.
 - Equivalente a N-043; executar uma das duas.
 
+
+- **Entregue:** hook compartilhado `src/lib/useBackgroundInert.ts` (cabeçalho, conteúdo e rodapé inertes enquanto há camada `aria-modal`), usado no menu de celular e na gaveta do carrinho (`src/components/Layout.tsx`) e nos filtros móveis (`src/pages/CatalogPage.tsx`); contrato em `tests/ui/roles-e-nomes-de-navegacao.test.ts` e verificação de `inert` em `e2e/smoke.spec.ts`.
 ### N-124 · [alto · S] · Rolagem interna no painel do menu de celular
 - **O que é:** com a rolagem do corpo travada, o menu não rola e corta os últimos destinos.
 - **Como fazer:** altura máxima e rolagem interna em `src/styles.css:734-738`, com contenção de rolagem.
@@ -956,19 +1038,23 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 1.4.10 (refluxo).
 - Equivalente a N-036 e à etapa correspondente do plano técnico; executar uma só.
 
+
+- **Entregue:** `.mobile-nav` com `max-height` vindo de `--menu-max`, `overflow-y: auto` e `overscroll-behavior: contain`; a alça mede `visualViewport` e a altura do cabeçalho em `src/components/Layout.tsx`. Contrato em `tests/ui/menu-celular-modal.test.ts`.
 ### N-125 · [médio · S] · Menu de celular: escolher entre revelação e modal
 - **O que é:** o painel declara ser modal e ao mesmo tempo se comporta como revelação simples, sem botão de fechar dentro da armadilha de foco.
 - **Como fazer:** ou remover a declaração de modal em `src/components/Layout.tsx:186`, mantendo-o como revelação com o botão do cabeçalho como alternância, ou acrescentar um botão de fechar como primeiro filho do painel e um título ligado por identificador.
 - **Benefício:** o comportamento passa a ser o que o leitor de tela anuncia.
 - **Referência:** WAI-ARIA Authoring Practices, revelação e diálogo.
 
+
+- **Entregue:** mantido como modal e completado: título `<h2 id="mobile-nav-title">` ligado por `aria-labelledby` e botão "Fechar menu" como primeira parada de tabulação dentro da armadilha de foco (`src/components/Layout.tsx`, `.mobile-nav__header` em `src/styles.css`); contrato em `tests/ui/menu-celular-modal.test.ts`.
 ### N-126 · [médio · S] · Papel nos contêineres que hoje têm nome ignorado
 - **O que é:** o nome acessível aplicado a elementos sem papel é descartado pela interface de acessibilidade, em três pontos de navegação.
 - **Como fazer:** acrescentar papel de grupo em `src/pages/CatalogPage.tsx:43, 65` e `src/components/QuoteDrawer.tsx:237`, ou trocar por título oculto com ligação por identificador.
 - **Benefício:** os agrupamentos de busca rápida e de filtros ativos passam a ter nome.
 - **Referência:** WAI-ARIA, nomes proibidos em papel genérico.
 - **[190]** mesma etapa do plano técnico.
-
+- **Entregue:** `aside.catalog-filters` recebeu papel nomeado próprio (`role="region"` — o axe recusa `group` em `aside`), somando-se aos contêineres nomeados que já o tinham (`catalog-quick-searches`, `active-filters`, `quote-drawer__campaign-context`); contrato em `tests/ui/roles-e-nomes-de-navegacao.test.ts`.
 ### N-127 · [médio · S] · Anunciar a nova página na troca de rota
 - **O que é:** a troca de rota move o foco, mas não anuncia nada.
 - **Como fazer:** uma região de status no layout alimentada após a troca de caminho, lendo o título da página.
@@ -976,12 +1062,16 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 4.1.3.
 - Equivalente a N-055; executar uma das duas.
 
+- **Entregue:** equivalente a N-055, resolvido junto: o mesmo anunciador anuncia a rota nova e a tela atual mostra a página atual no menu (N-104, `aria-current`); cobertura em `src/components/RouteAnnouncer.test.tsx`.
+- **Entregue:** equivalente a N-055 — `src/components/RouteAnnouncer.tsx` montado em `src/App.tsx`, alimentado por `TITLE_APPLIED_EVENT` (`Seo.tsx` / `src/lib/routeAnnouncement.ts`); contrato em `src/components/RouteAnnouncer.test.tsx`.
+
 ### N-128 · [médio · M] · Altura do cabeçalho medida de verdade
 - **O que é:** o deslocamento de rolagem usa uma altura de cabeçalho fixa em pixels, então em zoom ou com texto maior o alvo da âncora fica atrás do cabeçalho.
 - **Como fazer:** medir o cabeçalho e publicar a altura como variável em `src/components/Layout.tsx:150`, usada por `src/styles.css:258, 265-268`.
 - **Benefício:** com zoom de 200 por cento, o conteúdo apontado por uma âncora deixa de ficar encoberto.
 - **Referência:** WCAG 2.4.11 (foco não obscurecido).
 
+- **Entregue:** o layout publica a altura real da barra fixa em `--header-measured` (medida inicial + `ResizeObserver` + `resize`, `src/components/Layout.tsx`) e o CSS passou a usá-la no `scroll-padding-top`, nas colunas fixas e nas camadas móveis, mantendo a estimativa como reserva; contrato em `tests/ui/altura-do-cabecalho.test.ts`.
 ### N-129 · [médio · S] · Aviso de desfazer com tempo suficiente e foco gerenciado
 - **O que é:** o aviso desaparece em oito segundos, embora contenha uma ação.
 - **Como fazer:** elevar o prazo ou remover o descarte automático em `src/context/QuoteCartContext.tsx:29-39`, deixando o fechamento no botão que já existe, e mover o foco para a ação quando a limpeza for total.
@@ -989,6 +1079,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 2.2.1 (ajuste de tempo).
 - Equivalente a N-039; executar uma das duas.
 
+- **Entregue:** equivalente a N-039, resolvido junto: o aviso de limpeza total não tem mais descarte automático (fica até o fechar explícito ou a próxima ação na seleção), virou região nomeada e o foco vai para "Desfazer" e volta ao gatilho (`src/components/Layout.tsx`, `src/context/QuoteCartContext.tsx`); testes em `src/context/QuoteCartNotices.test.tsx` e `tests/ui/pagina-atual-e-aviso.test.ts`.
 ### N-130 · [médio · S] · Segundo atalho para os resultados do catálogo
 - **O que é:** o site tem um único atalho de pular, para o conteúdo; os filtros e os resultados não têm.
 - **Como fazer:** um atalho para o título dos resultados em `src/pages/CatalogPage.tsx:27, 62`, com o estilo de atalho já existente em `src/styles.css:344`.
@@ -996,6 +1087,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 2.4.1 (ignorar blocos).
 - Equivalente a N-066; executar uma das duas.
 
+- **Entregue:** equivalente a N-066, resolvido junto: o catálogo publica o atalho de pular direto para os resultados, com o mesmo estilo do atalho global; contrato em `tests/ui/atalho-de-resultados.test.ts`.
 ### N-131 · [médio · M] · Marcação de página atual além do menu principal
 - **O que é:** a marcação de página corrente existe só nos itens do menu principal.
 - **Como fazer:** exportar a função de comparação de caminho para um módulo de navegação e aplicá-la também no rodapé e na barra de atendimento, tratando as rotas filhas (ficha de produto conta como catálogo, orçamento conta como seleção).
@@ -1003,12 +1095,14 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WCAG 3.2.3.
 - Depende de: N-052, N-105.
 
+- **Entregue:** regra compartilhada de página atual em `src/lib/navigation.ts` (`navSectionForPath`/`isCurrentNavPath`), aplicada ao menu, ao rodapé (incluindo ideias, orçamento e área do cliente) e à barra de atendimento; testes em `tests/ui/pagina-atual-e-aviso.test.ts` e nos testes de vocabulário.
 ### N-132 · [médio · S] · Alvo de toque dos atalhos de atendimento
 - **O que é:** os links da barra de atendimento têm cerca de 17 pixels de altura de área de toque.
 - **Como fazer:** altura mínima nos links e na própria barra em `src/styles.css:556-564, 4099-4100`, sem mudança visual perceptível.
 - **Benefício:** telefone e contato por mensagem ficam acionáveis no celular.
 - **Referência:** WCAG 2.5.8.
 
+- **Entregue:** links, texto e barra de atendimento com alvo de 44px abaixo de 1280px e altura cheia da barra no desktop (`src/styles.css`); contrato em `tests/ui/pagina-atual-e-aviso.test.ts`.
 ### N-133 · [médio · S] · Trilha como lista ordenada
 - **O que é:** a trilha do produto não é uma lista, então o leitor de tela não informa a posição nem o total de níveis.
 - **Como fazer:** envolver em lista ordenada com um item por nível e marcar o último como página corrente em `src/pages/ProductPage.tsx:140-142`; o estilo atual continua valendo.
@@ -1016,11 +1110,15 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** WAI-ARIA Authoring Practices, padrão de trilha.
 - Equivalente a N-051; executar uma das duas.
 
+- **Entregue:** equivalente a N-051, resolvido junto: `src/components/Breadcrumbs.tsx` publica `ol`/`li` por nível, separadores decorativos e o último nível como `aria-current="page"` sem link, usado na ficha de produto; testes em `src/components/Breadcrumbs.test.tsx`.
+- **Entregue:** `src/components/Breadcrumbs.tsx` usa `nav > ol > li`, separadores marcados com `aria-hidden="true"` e o último nível como texto com `aria-current="page"` (sem link repetido). Contrato em `tests/ui/trilha-e-cabecalho.test.ts`.
+
 ### N-134 · [baixo · L] · Pontos de quebra e alturas em unidades relativas
 - **O que é:** os 38 pontos de quebra estão em pixels, e as alturas de controle são fixas, então aumentar o tamanho da fonte do sistema não reorganiza o layout.
 - **Como fazer:** converter os pontos de quebra para unidades relativas e trocar altura fixa por altura mínima nos campos de busca em `src/styles.css`.
 - **Benefício:** quem aumenta a fonte do navegador passa a receber o layout de tela menor, em vez de texto cortado.
 - **Referência:** WCAG 1.4.4 (redimensionar texto) e 1.4.10.
+- **Entregue:** as 30 media queries de largura de `src/styles.css` passaram de `px` para `em` (mesmos cortes: `35em`, `42.5em`, `47.5em`, `56.25em`, `61.25em`, `68.75em`, `85em` e as variantes), e `useCatalogPageState.ts` consulta `(max-width: 47.5em)`, a mesma unidade. Contrato em `tests/ui/pontos-de-quebra-relativos.test.ts` (impede volta para px).
 
 ### N-135 · [baixo · S] · Miniaturas da galeria navegáveis por teclado
 - **O que é:** a faixa de miniaturas rola horizontalmente sem alternativa de teclado, embora o projeto já tenha esse padrão em outro lugar.
@@ -1028,11 +1126,17 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Benefício:** quem usa teclado alcança todas as fotos do produto.
 - **Referência:** WCAG 2.1.1 (teclado).
 
+- **Entregue:** a faixa de miniaturas recebe foco, nome e anel de foco (`ProductGallery.tsx`, `.product-gallery__thumbs:focus-visible`), além do deslocamento automático já existente; testes em `tests/ui/galeria-e-trilha.test.tsx`.
+- **Entregue:** `ProductGallery.tsx` — a faixa de miniaturas recebeu `tabIndex={0}` e `handleStripKeys` (setas ← → movem a imagem com `preventDefault`); `.product-gallery__thumbs:focus-visible` em `src/styles.css`. Contrato em `tests/ui/galeria-e-trilha.test.tsx`.
+
 ### N-136 · [baixo · S] · Setas de navegação também na galeria em linha
 - **O que é:** as setas do teclado trocam a foto apenas na ampliação, não na galeria da página.
 - **Como fazer:** extrair o tratador de teclas de `src/components/ProductGallery.tsx:38-53` e aplicá-lo também à galeria em linha.
 - **Benefício:** mesma interação dentro e fora da ampliação.
 - **Referência:** WAI-ARIA Authoring Practices, carrossel.
+
+- **Entregue:** as setas esquerda/direita trocam a foto também na galeria da página, com o mesmo tratador da ampliação (`handleStripKeys` em `src/components/ProductGallery.tsx`); testes em `tests/ui/galeria-e-trilha.test.tsx`.
+- **Entregue:** o mesmo `handleStripKeys` serve à faixa de miniaturas e à navegação em linha (uma única implementação `moveImage(±1)`), coberto em `tests/ui/galeria-e-trilha.test.tsx`.
 
 ### N-137 · [médio · M] · Testes de acessibilidade da navegação
 - **O que é:** cobertura de atalho de pular, sobreposições abertas e tela estreita, hoje ausente.
@@ -1041,6 +1145,7 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - **Referência:** prática de teste de acessibilidade.
 - **[190]** complementa as etapas de varredura em sobreposições.
 - Depende de: N-119, N-121, N-123, N-124.
+- **Entregue:** `e2e/smoke.spec.ts` → *“navegação continua acessível em tela estreita, atalhos e sobreposições (N-137)”*: viewport 360×740, varredura `axe` no catálogo, no menu móvel aberto, nos filtros e na barra de seleção.
 
 ### N-138 · [médio · M] · Foco programático nos estados vazio e de erro
 - **O que é:** submeter uma busca ou cair em erro não move o foco, então quem usa leitor de tela não percebe o resultado.
@@ -1056,18 +1161,21 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 ## O problema central
 
 O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam preenchidos sem nenhum aviso de onde vieram. A barra de etapas não diz em que passo o visitante está. A confirmação e o número de protocolo existem só na memória da aplicação: recarregar apaga a prova do envio. A composição do montar kit não é persistida em lugar nenhum. E apagar o rascunho é irreversível, embora remover um produto tenha desfazer.
+- **Entregue:** `CatalogPage.tsx` — efeito que observa `query|exactSku|catalogLoading` e foca o resultado de cada nova consulta (`preventScroll`), escolhendo o bloco `[data-catalog-outcome]` quando a busca veio vazia ou com erro. `CatalogFeedback.tsx` — os blocos vazio e de erro ganharam `tabIndex={-1}` e `data-catalog-outcome`. Contrato em `tests/ui/foco-em-resultados.test.ts`.
 
 ### N-139 · [alto · S] · Aviso de rascunho recuperado, com data e saída
 - **O que é:** quando o briefing volta preenchido, o visitante é avisado de quando aquele rascunho foi salvo e pode descartá-lo.
 - **Como fazer:** `src/lib/quoteDraft.ts` já grava o instante da última alteração; expor esse valor no carregamento e exibir um aviso em `src/pages/QuotePage.tsx:71, 82, 497` com a data e a ação de descartar.
 - **Benefício:** acaba a confusão de "quem preencheu isso?", que faz o visitante apagar tudo por desconfiança.
 - **Referência:** NN/g, salvamento automático e transparência de estado.
+- **Entregue:** `src/lib/quoteDraft.ts` devolve `updatedAt` junto com `ageMs`; `QuotePage.tsx` monta o aviso `aside.quote-draft-resume` (`role="status"`, rótulo “Rascunho recuperado”) com a data em `pt-BR` e a ação “Descartar aviso”, que só fecha o aviso (`draftDismissed`) sem apagar o formulário. Estilo `.quote-draft-resume` em `src/styles.css`. Coberto em `src/lib/quoteDraft.test.ts` e `tests/ui/aviso-de-rascunho.test.ts`.
 
 ### N-140 · [alto · S] · Progresso textual e etapa atual marcada
 - **O que é:** a barra de etapas passa a dizer "Passo 2 de 3" em texto e a marcar a etapa atual para leitor de tela.
 - **Como fazer:** em `src/pages/QuotePage.tsx:466`, acrescentar a contagem acima da lista, marcar o item atual como etapa corrente e tornar o ícone de concluído decorativo.
 - **Benefício:** o visitante sabe quanto falta, o que é o principal determinante de conclusão em formulário longo.
 - **Referência:** NN/g, indicadores de progresso; WAI-ARIA, etapa atual.
+- **Entregue:** `QuotePage.tsx` — `.quote-steps__count` diz “Passo 2 de 3 · Briefing”, o item corrente recebe `aria-current="step"`, o ícone de concluído é `aria-hidden` e cada etapa leva o rótulo textual (“Concluído”, “Etapa atual”); `.quote-steps li > .quote-steps__label` desfaz o estilo do círculo numerado. Coberto em `tests/ui/aviso-de-rascunho.test.ts`.
 
 ### N-141 · [alto · M] · Protocolo com endereço próprio, sobrevivente a recarregar
 - **O que é:** a confirmação do envio ganha URL própria e um registro que sobrevive a recarregar a página.
@@ -1075,25 +1183,26 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** o visitante não perde o número de protocolo por recarregar, e pode mostrá-lo a um colega.
 - **Referência:** Material Design 3, estado em URL.
 - Equivalente a N-014; executar uma das duas.
+- **Entregue:** equivalente a N-014 — `src/lib/quoteReceipt.ts` grava o recibo na sessão, `QuotePage.tsx` grava `protocol` após a criação e a rota de confirmação em `src/App.tsx:157` lê esse registro (recarregar mantém o protocolo). Contrato em `src/lib/quoteReceipt.test.ts`.
 
 ### N-142 · [alto · M] · Rascunho da composição do kit
 - **O que é:** o montar kit passa a salvar a composição no mesmo padrão do briefing.
 - **Como fazer:** novo `src/lib/kitDraft.ts` espelhando `src/lib/quoteDraft.ts` (mesma validação de forma, mesma expiração), guardando estrutura escolhida, espaços preenchidos, nome e quantidade; hidratar no carregamento de `src/pages/KitBuilderPage.tsx:17-25`.
 - **Benefício:** sair da página deixa de destruir uma composição que leva vários minutos para montar.
 - **Referência:** NN/g, salvar e retomar.
-
+- **Entregue:** `src/lib/kitDraft.ts` guarda estrutura, espaços preenchidos, nome e quantidade na sessão por 24 h; `KitBuilderPage.tsx` entra com o rascunho já no estado inicial e autossalva cada mudança, com aviso `Retomamos a composição que você deixou em …` (`role="status"`) e botão *Começar do zero* que apaga o rascunho. Chave `kitDraft` registrada em `storageKeys.ts`. Coberto por `src/lib/kitDraft.test.ts` (5 casos) e `KitBuilderPage.test.tsx` (que limpa o rascunho entre testes).
 ### N-143 · [alto · S] · Desfazer ao apagar o rascunho
 - **O que é:** apagar o rascunho passa a ter desfazer, como já tem a remoção de produto.
 - **Como fazer:** guardar o conteúdo apagado em uma referência em `src/pages/QuotePage.tsx:238-245` e exibir o mesmo aviso de desfazer usado pela seleção.
 - **Benefício:** remove uma ação destrutiva sem volta de uma tela que contém dados pessoais já digitados.
 - **Referência:** NN/g, desfazer em vez de confirmar.
-
+- **Entregue:** `QuotePage.tsx` guarda a cópia em `discardedDraft` antes de limpar e o aviso do rascunho mostra *Desfazer*, que devolve contato, briefing e nome da ação e regrava o rascunho. CSS `.quote-draft-notice__undo`. Vale também para o formulário de contato (`ConversationForm.tsx`, botão *Desfazer* com `.conversation-form__undo`). Coberto por `QuotePage.context.test.tsx` › *desfazer ao apagar o rascunho (N-143)* e `ConversationForm.test.tsx` › *desfazer devolve o que foi apagado*.
 ### N-144 · [alto · M] · Tornar o reenvio do acesso visível, com contagem e foco
 - **O que é:** o reenvio existe, mas ninguém o encontra: submeter com o campo de código vazio reenvia o e-mail, e nada na tela diz isso.
 - **Como fazer:** após o envio em `src/pages/CustomerLoginPage.tsx:64-66`, mover o foco ao campo de código e exibir um bloco "Não recebeu? Reenviar" com contagem mínima entre tentativas, mostrando o e-mail de destino. **Verificado por leitura direta nesta sessão:** `CustomerLoginPage.tsx:50` só valida o código quando ele está preenchido; com o campo vazio o fluxo cai em `:58-66` e reenvia.
 - **Benefício:** quem não recebe o e-mail tem saída dentro da tela, em vez de abandonar o acesso.
 - **Referência:** NN/g, autenticação sem senha.
-
+- **Entregue:** equivalente a E-156 — `CustomerLoginPage.tsx` foca o campo de código ao enviar (`codeRef`, l. 65-67), mostra `customer-auth-resend` com o e-mail de destino e o botão *Reenviar link e código* com contagem `RESEND_COOLDOWN_SECONDS` (30 s); coberto por `tests/ui/reenvio-acesso.test.tsx` e `CustomerLoginPage.test.tsx`.
 ### N-145 · [alto · M] · Diagnóstico correto do link expirado ✔ feito em 2026-11-29
 - **Entrega:** `AuthConfirmPage` lê `error_code`/`error_description` da URL (query ou hash) e mostra três desfechos com ação própria: link expirado, link já usado (leva a entrar com a senha) e link inválido — todos com "Falar com o time" como saída.
 - **Testes:** `src/pages/AuthConfirmPage.test.tsx` (+3).
@@ -1151,6 +1260,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** retomar o briefing deixa de pedir o mesmo arquivo de novo.
 - **Referência:** NN/g, salvar e retomar com anexos.
 - Depende de: N-139.
+- **Entregue:** o rascunho guarda só os identificadores (`QuoteDraft.assetIds`, no máximo 10, sem duplicata) e, ao retomar, `pruneMyBriefingAssetIds` mantém apenas os anexos que ainda existem na conta. Coberto por `quoteDraft.test.ts` (N-152) e `briefingAssets.prune.test.ts`.
 
 ### N-153 · [médio · S] · Nomear o que veio do orçamento repetido
 - **O que é:** o briefing pré-preenchido pela função de repetir orçamento não é anunciado quando a campanha está vazia, e o aviso não diz o que foi recuperado.
@@ -1158,12 +1268,14 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** o visitante confia no que está na tela porque sabe de onde veio.
 - **Referência:** NN/g, transparência de pré-preenchimento.
 - Depende de: N-139.
+- **Entregue:** `repeatBriefingFields` (`src/lib/quoteRepeat.ts`) traduz o briefing repetido em rótulos, e o formulário mostra *Este briefing vem do seu orçamento anterior* com os campos trazidos, independente de haver campanha. Coberto por `quoteRepeat.test.ts` › *nomeia só os campos que o orçamento anterior preencheu*.
 
 ### N-154 · [médio · S] · Desfazer ao recomeçar o questionário de campanha
 - **O que é:** recomeçar apaga todas as respostas sem confirmação, e descarta o próprio desfazer que o componente já possui.
 - **Como fazer:** guardar o estado anterior na referência existente em `src/components/CampaignFinder.tsx:142-150` e exibir o aviso com desfazer.
 - **Benefício:** o visitante explora o questionário sem medo de perder as respostas.
 - **Referência:** NN/g, desfazer.
+- **Entregue:** `CampaignFinder.tsx` guarda a seleção em `resetSnapshot` ao recomeçar e mostra um aviso `role="status"` (`.brief-finder__undo`) com *Desfazer* no passo e no resumo; `undoReset()` devolve as respostas e reabre o resumo, e `openSummary()` limpa o aviso. Teste em `CampaignFinder.test.tsx` (23 verdes).
 
 ### N-155 · [médio · S] · Desfazer ao remover componente do kit
 - **O que é:** remover um componente da composição não tem volta.
@@ -1171,6 +1283,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** simetria com a seleção de produtos, que já tem desfazer.
 - **Referência:** NN/g, desfazer.
 - Depende de: N-142.
+- **Entregue:** remover um componente guarda o item e o resumo mostra `Nome saiu da composição` com *Desfazer*, que devolve produto e unidades ao mesmo espaço (`.kit-builder-summary__undo`). Coberto por `KitBuilderPage.test.tsx` › *devolve o componente removido pelo desfazer (N-155)*.
 
 ### N-156 · [médio · S] · Etapas reais no montar kit
 - **O que é:** os rótulos "01 estrutura" e "02 produtos" são decorativos; passam a indicar estado de conclusão.
@@ -1178,25 +1291,27 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** o visitante sabe o que falta para concluir a composição.
 - **Referência:** NN/g, indicadores de progresso.
 - **[mockup]**
-
+- **Entregue:** os rótulos `01 · Estrutura` e `02 · Produtos reais` informam `template.name` e `N de M espaços preenchidos` (`.kit-step-state`), com marca de concluído quando todos os espaços estão cheios. Coberto por `KitBuilderPage.test.tsx` › *etapas do montar kit mostram progresso (N-156)*.
 ### N-157 · [médio · S] · Separar as três causas do erro de saída do kit
 - **O que é:** o erro ao levar o kit para a seleção mistura três causas distintas em uma frase só.
 - **Como fazer:** ramificar conforme o retorno das funções de composição em `src/pages/KitBuilderPage.tsx:78`, nomeando o produto em conflito, o limite atingido ou a falha genérica, e comunicar o limite antes de o visitante chegar nele.
 - **Benefício:** o visitante sabe o que fazer em vez de tentar de novo.
 - **Referência:** NN/g, mensagens de erro acionáveis.
-
+- **Entregue:** `addKitToBriefing` separa produto repetido na composição, produto que já está avulso na seleção (`componentesEmConflito`) e limite de `MAX_QUOTE_ITEMS`, cada um com frase própria e o nome do produto.
 ### N-158 · [baixo · S] · Gravação do rascunho com atraso curto
 - **O que é:** o rascunho é gravado a cada caractere e também a cada mudança de aviso.
 - **Como fazer:** aplicar um atraso curto antes de gravar e remover o aviso das dependências do efeito em `src/pages/QuotePage.tsx:177-189`.
 - **Benefício:** menos escrita no armazenamento e menos trabalho por tecla em aparelho modesto.
 - **Referência:** prática de salvamento com atraso.
 - **[190]** mesma etapa do plano técnico.
+- **Entregue:** a gravação com atraso de 400 ms e o aviso fora das dependências já estavam em `QuotePage.tsx` (E-085); a etapa fica coberta pela evidência de E-085.
 
 ### N-159 · [baixo · S] · Explicar a diferença entre seleção e rascunho na retenção
 - **O que é:** o aviso de retenção trata seleção de produtos e dados pessoais do formulário como a mesma coisa, mas as regras de validade são diferentes.
 - **Como fazer:** ajustar o texto de `src/pages/QuotePage.tsx:497` para distinguir os dois, com o prazo de cada um.
 - **Benefício:** o visitante entende por que a seleção continua e os dados pessoais não.
 - **Referência:** transparência de retenção.
+- **Entregue:** o aviso do briefing diz que os dados ficam por 24 horas nesta aba e que a seleção de produtos fica guardada separadamente, sem expirar sozinha (`QuotePage.tsx`, `.quote-draft-notice`). Coberto por `QuotePage.context.test.tsx` › *distingue a retenção do rascunho e da seleção (N-159)*.
 
 ### N-160 · [médio · S] · Eventos de funil dentro dos fluxos de várias etapas
 - **O que é:** o funil não vê nada dentro do briefing: não há como saber onde as pessoas desistem.
@@ -1213,6 +1328,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 
 Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no histórico: depois de refinar seis vezes e abrir um produto, voltar exige seis cliques para sair do catálogo. Toda mudança de filtro troca a grade inteira por esqueleto, mesmo com os dados anteriores em memória. A comparação não está na URL nem sincroniza entre abas, ao contrário da seleção. E não há como compartilhar uma busca filtrada, embora o site tenha esse recurso em quatro outras telas.
 
+- **Entregue:** eventos de funil do briefing (validação, rascunho, descarte, envio) emitidos por `src/pages/QuotePage.tsx` e cobertos em `src/pages/QuotePage.context.test.tsx` e `e2e/helpers/analytics.ts`.
 ### N-161 · [alto · S] · Histórico granular: substituir ao refinar, empilhar ao buscar
 - **O que é:** refinamento de filtro passa a substituir a entrada do histórico; busca, código e página continuam empilhando.
 - **Como fazer:** em `src/lib/useCatalogPageState.ts:262-268`, aceitar o modo de histórico como opção e aplicá-lo por tipo de mudança, nas chamadas de filtro, busca, código exato e limpar.
@@ -1220,6 +1336,7 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Material Design 3, comportamento de retorno previsível.
 - Equivalente a N-016; executar uma das duas.
 
+- **Entregue:** catálogo substitui a entrada ao refinar busca e empilha ao navegar por destino — ver `src/lib/useCatalogPageState.ts` e contrato em `tests/ui/`.
 ### N-162 · [alto · S] · Resultados anteriores em estado desatualizado, não esqueleto
 - **O que é:** mudar um filtro apaga a grade e mostra esqueleto, mesmo quando os produtos anteriores já estão em memória.
 - **Como fazer:** em `src/pages/CatalogPage.tsx:74-78`, usar esqueleto apenas quando não há nada em tela e, nos demais casos, manter a grade marcada como ocupada e esmaecida.
@@ -1228,36 +1345,42 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - Equivalente a N-090; executar uma das duas.
 - **[mockup]**
 
+
+- **Entregue:** equivalente a N-090, já entregue (ver evidência em N-090): `src/pages/CatalogPage.tsx` mantém a grade anterior com `is-updating` + `aria-busy` ao refinar e só monta `ProductGridSkeleton` quando não há resultado em tela (`catalogLoading && !catalog.stale`); contrato em `tests/scripts/catalogo-refino-sem-esqueleto.test.ts`.
 ### N-163 · [alto · S] · Compartilhar a busca filtrada
 - **O que é:** não há como compartilhar o catálogo filtrado, embora o padrão exista em coleções, datas, seleção e produto.
 - **Como fazer:** um botão de compartilhar na barra de resultados de `src/pages/CatalogPage.tsx:61`, reaproveitando o fluxo já implementado em `src/pages/CatalogsPage.tsx:161-178`, com cópia para a área de transferência como alternativa e mensagem de status.
 - **Benefício:** em compra B2B a decisão é coletiva; sem isso o visitante manda uma captura de tela.
 - **Referência:** Baymard, compartilhamento de listas.
-
+- **Entregue:** `CatalogPage.tsx` ganhou o botão *Compartilhar busca* na barra de resultados (`.catalog-share`), com `navigator.share` e cópia do link como alternativa, estado `role=\"status\"` e evento `catalog_shared` registrado em `analytics.ts`.
 ### N-164 · [alto · M] · Chips como fonte única dos filtros ativos
 - **O que é:** o contador de filtros ativos não bate com os chips mostrados quando o briefing aplica um sinal, então o visitante vê "3 filtros" e dois chips.
 - **Como fazer:** derivar a contagem da própria lista de chips em `src/lib/useCatalogPageState.ts:146-147`, expondo uma lista com rótulo, origem e função de remoção, consumida por `src/pages/CatalogPage.tsx:65-72`.
 - **Benefício:** o visitante consegue desfazer exatamente o que está aplicado, inclusive o que veio do briefing.
 - **Referência:** Baymard, filtros aplicados visíveis e removíveis.
-
+- **Entregue:** `useCatalogPageState.ts` expõe `activeFilters` (rótulo, origem e `remove` por filtro) e `activeFilterCount` passa a ser o tamanho dessa lista; os chips de `CatalogPage.tsx` são renderizados a partir dela. 3 testes em `useCatalogPageState.test.tsx` (5 verdes).
 ### N-165 · [médio · S] · "Limpar tudo" não deve apagar a ordenação
 - **O que é:** limpar os filtros também apaga a ordenação escolhida, sem aviso e sem chip que a represente.
 - **Como fazer:** preservar a ordenação em `src/lib/useCatalogPageState.ts:279`, e separar na interface o que é filtrar do que é ordenar.
 - **Benefício:** o visitante não perde a ordem que escolheu ao limpar um filtro.
 - **Referência:** NN/g, ordenação e filtragem como controles distintos.
-
+- **Entregue:** `clearAll()` preserva `ordem` ao limpar a URL e a ordenação continua em controle separado do filtro; teste em `useCatalogPageState.test.tsx` garante `?ordem=nome` após *Limpar filtros*.
 ### N-166 · [médio · M] · Comparação na URL e sincronizada entre abas
 - **O que é:** a comparação não está na URL nem sincroniza entre abas, ao contrário da seleção de orçamento.
 - **Como fazer:** refletir os identificadores comparados em um parâmetro de consulta e trocar o armazenamento de sessão por armazenamento compartilhado com escuta de alteração, em `src/lib/catalogComparison.ts:51-53` e `src/lib/useCatalogPageState.ts:71`.
 - **Benefício:** a comparação passa a ser compartilhável e sobrevive a voltar e a abrir em outra aba.
 - **Referência:** Material Design 3, estado em URL.
 
+
+- **Entregue:** `src/lib/catalogComparison.ts` ganhou `loadComparisonIds` (lê `?comparar=id1,id2`, casa com o retrato guardado) e `saveCatalogComparison` passou a gravar o retrato em `localStorage` (fonte do evento `storage` entre abas); `src/lib/useCatalogPageState.ts` inicia a comparação pelo link, escuta `storage` e espelha o parâmetro na URL com `replace`. Teste em `src/lib/catalogComparison.test.ts` (restaura a comparação a partir do link compartilhado).
 ### N-167 · [médio · S] · Foco preservado ao remover um chip de filtro
 - **O que é:** remover um chip perde o foco do teclado; o padrão de devolver o foco existe só na bandeja de comparação.
 - **Como fazer:** replicar o padrão da bandeja na faixa de chips de `src/pages/CatalogPage.tsx:66-72`, focando o chip seguinte ou a ação de limpar quando era o último.
 - **Benefício:** quem filtra por teclado não é jogado para o início da página a cada remoção.
 - **Referência:** WCAG 2.4.3; WAI-ARIA Authoring Practices, gerenciamento de foco.
 
+
+- **Entregue:** os chips de `src/pages/CatalogPage.tsx` têm `data-chip` e, depois de `item.remove()`, devolvem o foco ao chip seguinte, ao anterior quando era o último, ou a `.active-filters__clear`.
 ### N-168 · [médio · M] · Painel de filtros de celular no histórico
 - **O que é:** o painel de filtros não participa do histórico, então o gesto de voltar muda um filtro em vez de fechar o painel.
 - **Como fazer:** abrir o painel com entrada de histórico própria e fechá-lo no evento de retorno, em `src/lib/useCatalogPageState.ts:246-247`.
@@ -1265,6 +1388,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Material Design 3, retorno preditivo.
 - Depende de: N-029.
 
+
+- **Entregue:** o painel de filtros do celular usa `useOverlayHistory(mobileFiltersOpen, …)` em `src/lib/useCatalogPageState.ts`: abrir empilha entrada própria, o gesto de voltar fecha o painel e fechar por botão/escape/clique fora desempilha sem acumular passos. Teste em `src/lib/useCatalogPageState.test.tsx` ("abrir empilha uma entrada e o voltar fecha o painel").
 ### N-169 · [médio · M] · Estado vazio que remove um filtro por vez
 - **O que é:** quando a busca não retorna nada, a única saída oferecida é limpar tudo.
 - **Como fazer:** em `src/components/CatalogFeedback.tsx:32-42`, receber a lista de chips e oferecer a remoção individual, além da limpeza total.
@@ -1272,18 +1397,24 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Baymard, estados sem resultado.
 - Depende de: N-164.
 
+
+- **Entregue:** `CatalogEmpty` em `src/components/CatalogFeedback.tsx` recebe `filters` e lista um botão "Remover {rótulo}" por filtro ativo, além de "Limpar filtros"; `CatalogPage` passa `activeFilters`. Testes em `src/components/CatalogFeedback.test.tsx`.
 ### N-170 · [médio · M] · Buscas recentes no campo de busca
 - **O que é:** não existem buscas recentes em nenhum ponto do site; as sugestões rápidas são uma lista fixa no código.
 - **Como fazer:** novo `src/lib/recentSearches.ts` gravando os últimos termos submetidos, exibidos no campo de sugestões quando o texto digitado é curto, com rótulo próprio e opção de limpar.
 - **Benefício:** quem volta ao site retoma a pesquisa anterior em um toque.
 - **Referência:** NN/g, histórico de busca.
 
+
+- **Entregue:** novo `src/lib/recentSearches.ts` (guarda os últimos 5 termos submetidos em `localStorage`, sem repetição, com `clearRecentSearches`), chave em `src/lib/storageKeys.ts` e exibição em `src/components/SearchAutocomplete.tsx`: com o texto curto a lista abre com os termos rotulados "Busca recente" e o botão "Limpar buscas recentes"; o aviso ao leitor de tela só fala o que está aberto. Teste em `src/components/SearchAutocomplete.recent.test.tsx`.
 ### N-171 · [médio · S] · Primeira sugestão sempre "buscar o termo digitado"
 - **O que é:** a lista de sugestões não oferece a busca literal pelo que foi digitado, então um termo sem correspondência exata parece não ter resultado.
 - **Como fazer:** prefixar a lista em `src/lib/search.ts:195-216` com a opção de buscar o texto digitado.
 - **Benefício:** nenhum termo digitado fica sem caminho.
 - **Referência:** WAI-ARIA Authoring Practices, caixa de combinação com valor livre.
 
+
+- **Entregue:** `buildSearchSuggestions` em `src/lib/search.ts` prefixa a lista com a opção `kind: "query"` (`Buscar “termo”`), rotulada "Busca" em `SearchAutocomplete`; escolhê-la cai no mesmo `onSubmit` da busca livre. Teste em `src/lib/search.test.ts` e em `SearchAutocomplete.test.tsx`.
 ### N-172 · [médio · S] · Anunciar a contagem de filtros junto ao total de resultados
 - **O que é:** a região que anuncia o total de produtos não menciona quantos filtros estão ativos.
 - **Como fazer:** compor o texto da região já existente em `src/pages/CatalogPage.tsx:63` com a contagem de filtros.
@@ -1291,6 +1422,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** WCAG 4.1.3.
 - Depende de: N-164.
 
+
+- **Entregue:** o total anunciado passou a ser montado por `catalogResultsSummary` (`src/lib/useCatalogPageState.ts`), que acrescenta "com N filtros ativos" (singular em 1); `CatalogPage` usa a função na região `aria-live` do total. Teste em `src/lib/useCatalogPageState.test.tsx`.
 ### N-173 · [médio · M] · Paginar com âncora nos resultados
 - **O que é:** trocar de página rola para o topo da janela, acima do cabeçalho e dos filtros.
 - **Como fazer:** rolar e mover o foco para o título dos resultados em `src/pages/CatalogPage.tsx:79`, em vez do topo absoluto, e oferecer salto direto de página.
@@ -1298,6 +1431,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** NN/g, paginação.
 - Depende de: N-064.
 
+
+- **Entregue:** trocar de página rola até o título dos resultados (`scrollIntoView` com foco `preventScroll`) em vez do topo absoluto, e a paginação oferece salto direto: botões numerados com `aria-current="page"` até 7 páginas, seletor "Ir para a página" acima disso. `src/pages/CatalogPage.tsx` e `.pagination__jump/.pagination__select` em `src/styles.css`.
 ### N-174 · [médio · M] · Sinais do briefing como chips removíveis
 - **O que é:** os sinais aplicados pelo briefing aparecem como texto explicativo, não como filtros que o visitante pode remover.
 - **Como fazer:** transformar cada sinal de `src/pages/CatalogPage.tsx:44` em chip removível, usando a lista única de chips.
@@ -1305,17 +1440,23 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Baymard, filtros aplicados.
 - Depende de: N-164.
 
+
+- **Entregue:** `CampaignSignalExplanation` passou a carregar `selection`/`selectionValue` (`src/lib/campaignPresets.ts`); `useCatalogPageState` monta `campaignSignalChips` e os inclui em `activeFilters` com origem "Briefing" e rótulo "{resposta} → {filtro}" — remover o chip desfaz só aquela resposta do briefing. Testes em `src/lib/campaignPresets.test.ts` e `src/lib/useCatalogPageState.test.tsx`.
 ### N-175 · [baixo · S] · Vocabulário único de parâmetro de categoria
 - **O que é:** dois vocabulários de URL para categoria convivem: a busca do cabeçalho e da home escrevem o parâmetro antigo.
 - **Como fazer:** unificar em `src/components/Layout.tsx:172` e `src/pages/HomePage.tsx:191`, e migrar o parâmetro antigo no carregamento de `src/lib/useCatalogPageState.ts:50-52`.
 - **Benefício:** um link antigo continua funcionando e passa a produzir a mesma URL dos novos.
 - **Referência:** prática de contrato de URL.
 
+
+- **Entregue:** home, cabeçalho e ficha passaram a escrever `?categorias=` (`src/pages/HomePage.tsx`, `src/components/Layout.tsx`, `src/pages/ProductPage.tsx`) e `useCatalogPageState` migra o `?categoria=` antigo para `categorias` com `replace`, sem quebrar link existente. Teste em `src/lib/useCatalogPageState.test.tsx`.
 ### N-176 · [baixo · S] · Rascunho do termo de busca por sessão
 - **O que é:** o termo digitado e não submetido vive só em memória; recarregar ou duplicar a aba o perde.
 - **Como fazer:** gravar o rascunho no armazenamento de sessão com atraso curto em `src/lib/useCatalogPageState.ts:68` e reidratar quando não houver termo na URL.
 - **Benefício:** quem recarrega a página não precisa digitar de novo.
 - **Referência:** NN/g, salvamento automático.
+
+- **Entregue:** `src/lib/searchDraft.ts` guarda o termo no `sessionStorage` (`promo-brindes:search-draft:v1`), com gravação adiada em 400 ms para não escrever a cada tecla; `useCatalogPageState` reidrata só quando a URL não traz `q` (leitura única via `useRef`) e zera o rascunho ao submeter, limpar ou remover o chip da busca. Testes em `src/lib/searchDraft.test.ts` e `src/lib/useCatalogPageState.test.tsx`.
 
 ### N-177 · [médio · M] · Canonical e indexação do catálogo por lista de parâmetros
 - **O que é:** o canonical do catálogo ignora a consulta, então toda combinação filtrada aponta para o catálogo puro.
@@ -1359,6 +1500,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Benefício:** focar um campo deixa de deslocar a página inteira no aparelho mais usado.
 - **Referência:** Apple HIG, campos de texto.
 - **[190]** mesma etapa do plano técnico.
+
+- **Entregue:** bloco `@media (max-width: 47.5em)` no fim de `src/styles.css` fixa `font-size: 16px` em `input` (exceto checkbox, radio, range e botões), `textarea` e `select`, cobrindo os seis campos apontados de uma vez.
 
 ### N-181 · [alto · S] · Menu de celular com rolagem própria
 - **O que é:** com a rolagem do corpo travada, o menu não rola e corta os últimos itens em telas baixas e no modo horizontal.
@@ -1441,18 +1584,22 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Benefício:** mostra quantas pessoas são jogadas no caminho de reserva, hoje invisível, sem contaminar a taxa de conversão.
 - **Referência:** prática de integridade de funil.
 
+- **Entregue:** o ramo de reserva passou a emitir `quote_email_draft_opened` com `item_count` em `src/pages/QuotePage.tsx` (nunca `quote_submitted`), evento declarado no mapa de funil de `src/lib/analytics.ts` com o comentário de que rascunho aberto não é pedido recebido. Teste em `src/pages/QuotePage.context.test.tsx`.
+
 ### N-192 · [alto · M] · Abrir a seleção passa a ser um evento
 - **O que é:** abrir o painel de seleção não emite evento nenhum, nos seis pontos que o abrem.
 - **Como fazer:** emitir o evento com o gatilho de origem (cabeçalho, botão flutuante, cartão, automático) em `src/context/QuoteCartContext.tsx:113, 126`, declarando o evento no mapa de `src/lib/analytics.ts:4-45`.
 - **Benefício:** mede a micro-conversão central e mostra qual gatilho funciona, informação necessária para decidir a etapa N-031.
 - **Referência:** prática de instrumentação de interface.
 
+- **Entregue:** `selection_opened` com gatilho em `src/context/QuoteCartContext.tsx` (gatilhos em cabeçalho, FAB, cartão, produto, aviso e automático); `overlay_opened`/`overlay_closed` com via de fechamento em seleção, filtros e menu do celular. Guarda: `scripts/validate-analytics-contract.mjs`.
 ### N-193 · [alto · S] · Abandono de etapa visível
 - **O que é:** as cinco saídas antecipadas do envio do briefing não emitem evento, então não se sabe por que o visitante não concluiu.
 - **Como fazer:** emitir o evento de validação falhada com o nome do campo em cada uma das saídas de `src/pages/QuotePage.tsx:258-283`, sem nunca enviar o valor digitado.
 - **Benefício:** aponta o campo que trava o pedido, que é a otimização mais rentável do site.
 - **Referência:** NN/g, análise de formulários.
 
+- **Entregue:** `quote_validation_failed` com o campo em `src/pages/QuotePage.tsx` (nunca o valor digitado).
 ### N-194 · [alto · S] · Retomada e descarte de rascunho medidos
 - **O que é:** o rascunho existe e é central, mas retomar e descartar não são medidos.
 - **Como fazer:** emitir eventos em `src/pages/QuotePage.tsx:71` (retomada, com a idade do rascunho em faixas) e `:238-245` (descarte), ligando a retomada ao resultado final.
@@ -1460,6 +1607,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de instrumentação de salvamento automático.
 - Depende de: N-139.
 
+- **Entregue:** `quote_draft_resumed` e `quote_draft_discarded` com faixa de idade em `src/pages/QuotePage.tsx`.
 ### N-195 · [alto · S] · Evento de navegação por destino e superfície
 - **O que é:** nenhum evento distingue por onde o visitante chegou a um destino.
 - **Como fazer:** declarar o evento com superfície (cabeçalho, menu de celular, rodapé, botão flutuante), destino e, no caso do retorno, origem; disparar nos componentes de navegação e no componente de retorno.
@@ -1467,12 +1615,14 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de instrumentação de navegação.
 - Depende de: N-003, N-051.
 
+- **Entregue:** `navigation_used` no cabeçalho, no menu do celular e no rodapé de `src/components/Layout.tsx`, na trilha e nos componentes de retorno; `navigation_return_used` em `BackLink`/`ReturnActions`.
 ### N-196 · [médio · M] · Falha de carregamento e nova tentativa medidas
 - **O que é:** falha de carregamento e clique em tentar novamente não são medidos em nenhuma das cinco telas que os têm; o evento de página não encontrada colapsa qualquer rota fora da lista.
 - **Como fazer:** emitir o evento com superfície e motivo em `src/components/CatalogFeedback.tsx:21-30` e nas cinco telas, e separar a rota de página não encontrada na lista de rotas de `src/lib/analytics.ts:104-117`.
 - **Benefício:** separa lentidão de falha e revela links internos quebrados.
 - **Referência:** prática de observabilidade de cliente.
 
+- **Entregue:** `CatalogError` em `src/components/CatalogFeedback.tsx` emite `load_failed`/`load_retried`; teste `src/pages/HomePage.loadFailure.test.tsx`.
 ### N-197 · [médio · M] · Asserção de evento nos testes de jornada
 - **O que é:** 62 testes de ponta a ponta e nenhuma asserção de evento, embora exista um gancho pronto para isso em `src/lib/analytics.ts:144-146`.
 - **Como fazer:** um utilitário de leitura de eventos no diretório de testes de ponta a ponta e asserções nos pontos de jornada de `e2e/journey.spec.ts`, exigindo a sequência do funil.
@@ -1480,6 +1630,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de teste de instrumentação.
 - Depende de: N-191, N-192, N-193.
 
+- **Entregue:** `e2e/helpers/analytics.ts` (`captureAnalytics`/`expectFunnelSequence`) e asserção de sequência em `e2e/journey.spec.ts`.
 ### N-198 · [médio · S] · Guarda de contrato dos eventos
 - **O que é:** nada garante que um evento declarado tenha ponto de disparo, nem que um disparo exista no mapa.
 - **Como fazer:** um verificador em `scripts/` que compare o mapa de eventos com as chamadas no código, registrado no gate de qualidade.
@@ -1487,6 +1638,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de contrato verificado.
 - Depende de: N-191.
 
+- **Entregue:** `scripts/validate-analytics-contract.mjs` compara o mapa com os disparos (62 eventos, 62 disparos), linha de base em `scripts/analytics-contract-baseline.json`, suíte `tests/validate-analytics-contract.node.mjs` no gate `test:node`.
 ### N-199 · [médio · M] · Base técnica para comparar duas variantes
 - **O que é:** não há divisão por visitante, então não existe base para decidir por medição as mudanças arriscadas deste plano.
 - **Como fazer:** um módulo de experimentos com divisão determinística por identificador local, exposto junto dos sinalizadores de `src/lib/siteFeatureFlags.ts:5-7`, enviando a variante como propriedade de todo evento de funil. Sem serviço externo e sem dado pessoal novo. Primeiros candidatos: abrir ou não o painel a cada item (N-031) e folha inferior contra painel lateral (N-179).
@@ -1494,6 +1646,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de experimentação.
 - Depende de: N-191, N-031, N-179.
 
+- **Entregue:** `src/lib/experiments.ts` (FNV-1a sobre identificador local, faixa `a`/`b`), ligado por `VITE_EXPERIMENTS_ENABLED`; a faixa entra como `experiment_cohort` em todo evento de funil. Teste `src/lib/experiments.test.ts`.
 ### N-200 · [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear
 - **O que é:** fechar o ciclo com um documento versionado de métricas e uma única guarda de consentimento. Hoje a coleta não observa a preferência de não rastrear do navegador nem oferece recusa.
 - **Como fazer:** um documento em `docs/` com cada indicador, o evento que o alimenta, a meta e o valor atual declarado como desconhecido; e uma guarda única em `src/lib/analytics.ts:119-149` e `src/lib/clientObservability.ts:9-18` que respeite a preferência do navegador e a recusa do visitante, registrada no aviso de privacidade. Indicadores propostos: uso do retorno por visita ao produto, profundidade de filtros antes do primeiro produto aberto, tempo até o primeiro item adicionado em faixas, conclusão do briefing por etapa, retomada de rascunho ligada ao envio, e fechamento de sobreposição pelo gesto de voltar.
@@ -1527,3 +1680,5 @@ Cabem em uma etapa cada, se o dono quiser ampliar o plano.
 | `src/styles.css:1219, 1258, 1262, 2544, 3951` | Alvos de toque abaixo do mínimo e com um pixel de espaçamento nas superfícies de decisão. |
 
 > A verificação achado por achado das dimensões de navegação ainda estava em execução quando este documento foi fechado. Os fatos do bloco 9 foram conferidos por mim, com os comandos registrados na tabela do próprio bloco. Se a verificação pendente derrubar algum ponto, a correção entra como novo commit nesta mesma branch, com o motivo no texto da etapa, como foi feito no plano técnico.
+
+- **Entregue:** `src/lib/analyticsConsent.ts` (GPC/DNT + recusa guardada, respeitada por `trackFunnelEvent`, que é o caminho de `reportClientError`), controle de recusa na seção 5 de `src/pages/PrivacyPage.tsx`, indicadores novos em `docs/METRICAS_FUNIL.md`. Teste `src/lib/analyticsConsent.test.ts`.

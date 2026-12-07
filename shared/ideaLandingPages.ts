@@ -12,7 +12,11 @@ export interface IdeaLandingMeta {
   description: string;
 }
 
-export const ideaLandingMeta: Record<IdeaLandingId, IdeaLandingMeta> = {
+export const ideaLandingMeta: Record<IdeaLandingId | 'ideias', IdeaLandingMeta> = {
+  ideias: {
+    title: 'Ideias para começar a ação.',
+    description: 'Curadorias por contexto de campanha: onboarding, eventos, relacionamento e menor impacto.',
+  },
   onboarding: {
     title: 'Onboarding que começa antes do primeiro dia.',
     description: 'Referências para transformar boas-vindas em pertencimento, utilidade e memória de marca.',
@@ -31,4 +35,12 @@ export const ideaLandingMeta: Record<IdeaLandingId, IdeaLandingMeta> = {
   },
 };
 
-export const ideaLandingIds = Object.keys(ideaLandingMeta) as IdeaLandingId[];
+/** Só as quatro landings: o índice é a chave `ideias` do mapa acima. */
+export const ideaLandingIds: IdeaLandingId[] = (Object.keys(ideaLandingMeta) as Array<IdeaLandingId | 'ideias'>).filter((id): id is IdeaLandingId => id !== 'ideias');
+
+/**
+ * N-065 — o índice `/ideias` já era navegado (trilha da landing) mas não tinha
+ * rota nem shell próprio. Título e descrição vivem aqui, junto das landings, para
+ * o servidor e a página React escreverem o mesmo par.
+ */
+export const IDEA_INDEX_PATH = '/ideias';

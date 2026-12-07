@@ -1,0 +1,24 @@
+/**
+ * N-068 — fonte única do mapa do site.
+ *
+ * A página `/mapa-do-site`, o shell pré-renderizado (`api/site-page.ts`) e o
+ * `api/sitemap.ts` leem daqui: a lista de seções publicadas não pode divergir
+ * entre o que o visitante vê e o que o buscador recebe.
+ */
+import { IDEA_INDEX_PATH } from './ideaLandingPages.js';
+
+export const SITE_MAP_PATH = '/mapa-do-site';
+
+/** Rotas fixas publicadas, na ordem em que o site apresenta as seções. */
+export const siteMapFixedLinks: Array<{ path: string; label: string }> = [
+  { path: '/', label: 'Página inicial' },
+  { path: '/catalogo', label: 'Radar de produtos' },
+  { path: '/catalogos', label: 'Catálogos' },
+  { path: '/datas-comemorativas', label: 'Datas comemorativas' },
+  { path: '/montar-kit', label: 'Monte seu kit' },
+  { path: IDEA_INDEX_PATH, label: 'Ideias' },
+  { path: '/sobre', label: 'Como funciona' },
+  { path: '/contato', label: 'Fale com a gente' },
+  { path: '/privacidade', label: 'Privacidade' },
+  { path: SITE_MAP_PATH, label: 'Mapa do site' },
+];

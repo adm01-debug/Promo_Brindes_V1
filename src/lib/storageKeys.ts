@@ -14,14 +14,21 @@ export interface StorageKey {
 export const STORAGE_KEYS = {
   quoteSelection: { name: 'promo-brindes:quote-selection:v1', storage: 'local', personal: false },
   quoteDraft: { name: 'promo-brindes:quote-draft:v1', storage: 'session', personal: true },
+  kitDraft: { name: 'promo-brindes:kit-draft:v1', storage: 'session', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
   quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },
   contactDraft: { name: 'promo-brindes:contact-draft:v1', storage: 'session', personal: true },
   lastList: { name: 'promo-brindes:last-list:v1', storage: 'session', personal: false },
   catalogComparison: { name: 'promo-brindes:catalog-comparison:v1', storage: 'session', personal: false },
+  recentSearches: { name: 'promo-brindes:recent-searches:v1', storage: 'local', personal: false },
+  searchDraft: { name: 'promo-brindes:search-draft:v1', storage: 'session', personal: false },
   occasionFavorites: { name: 'promo-brindes:occasion-favorites:v1', storage: 'local', personal: false },
   occasionFavoritesOwner: { name: 'promo-brindes:occasion-favorites:local-owner', storage: 'local', personal: false },
+  // N-200/L20: a recusa vale para todas as visitas seguintes deste navegador.
+  analyticsOptOut: { name: 'promo-brindes:analytics-opt-out:v1', storage: 'local', personal: false },
+  // N-199: identificador local só para sortear a faixa do experimento.
+  experimentVisitor: { name: 'promo-brindes:experiment-visitor:v1', storage: 'local', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */

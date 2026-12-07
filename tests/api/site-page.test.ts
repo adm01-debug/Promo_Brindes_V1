@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
-import { ideaLandingIds, ideaLandingMeta } from '../../shared/ideaLandingPages.js';
+import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
 import { catalogSocialImages, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
+import { publicPageMeta } from '../../shared/pageMeta.js';
+import { SITE_MAP_PATH } from '../../shared/siteMap.js';
 import { currentCampaignYear } from '../../shared/campaignYears.js';
 
 function escapeHtml(value: string) {
@@ -50,9 +52,19 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'catalogo', perfil: 'novos', q: 'ecobag' } }, catalog.response);
     expect(catalog.result.statusCode).toBe(200);
     expect(catalog.result.body).toContain('<title>Radar de brindes corporativos | Promo Brindes</title>');
-    expect(catalog.result.body).toContain('https://promo-brindes-v1.vercel.app/catalogo');
+    // N-177: recorte de busca + perfil não disputa indexação e não publica canonical.
     expect(catalog.result.body).not.toContain('perfil=novos');
-    expect(catalog.result.headers.get('Cache-Control')).toBe('public, s-maxage=300, stale-while-revalidate=3600');
+    expect(catalog.result.body).not.toContain('rel="canonical"');
+    expect(catalog.result.body).toContain('noindex,nofollow');
+    expect(catalog.result.headers.get('X-Robots-Tag')).toContain('noindex');
+    expect(catalog.result.headers.get('Cache-Control')).toBe('no-store');
+
+    const moment = responseDouble();
+    await handler({ method: 'GET', query: { page: 'catalogo', momento: 'evento' } }, moment.response);
+    expect(moment.result.statusCode).toBe(200);
+    expect(moment.result.body).toContain('https://promo-brindes-v1.vercel.app/catalogo?momento=evento');
+    expect(moment.result.body).toContain('index,follow');
+    expect(moment.result.headers.get('Cache-Control')).toBe('public, s-maxage=300, stale-while-revalidate=3600');
 
     const privatePage = responseDouble();
     await handler({ method: 'GET', query: { page: 'detalheOrcamento' } }, privatePage.response);
@@ -150,6 +162,52 @@ describe('HTML inicial das páginas estáticas', () => {
       expect(result.body).toContain(`content="${escapeHtml(ideaLandingMeta[id].description)}"`);
       expect(result.body).toContain(`https://promo-brindes-v1.vercel.app/ideias/${id}`);
     }
+  });
+
+  it('publica o índice de ideias com rewrite, título próprio e trilha de três níveis (N-065)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
+    const posicao = (source: string) => config.rewrites?.findIndex((rewrite) => rewrite.source === source) ?? -1;
+    expect(config.rewrites).toContainEqual({ source: IDEA_INDEX_PATH, destination: '/api/site-page?page=ideias' });
+    // Ordem importa: `/ideias` antes de `/ideias/:topic`, senão o tópico
+    // receberia o HTML do índice.
+    expect(posicao(IDEA_INDEX_PATH)).toBeGreaterThanOrEqual(0);
+    expect(posicao(IDEA_INDEX_PATH)).toBeLessThan(posicao('/ideias/:topic'));
+
+    const { result, response } = responseDouble();
+    await handler({ method: 'GET', query: { page: 'ideias' } }, response);
+    expect(result.statusCode).toBe(200);
+    expect(result.headers.get('X-Robots-Tag')).toBeUndefined();
+    expect(result.body).toContain(`<title>${escapeHtml(`${ideaLandingMeta.ideias.title} | ${SITE_NAME}`)}</title>`);
+    expect(result.body).toContain(`content="${escapeHtml(ideaLandingMeta.ideias.description)}"`);
+    expect(result.body).toContain(`https://promo-brindes-v1.vercel.app${IDEA_INDEX_PATH}`);
+  });
+
+  it('publica o mapa do site com rewrite, título próprio e trilha de dois níveis (N-068)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
+    expect(config.rewrites).toContainEqual({ source: SITE_MAP_PATH, destination: '/api/site-page?page=mapaSite' });
+    // O catch-all (`/(.*)`) precisa ficar por último para não engolir o mapa.
+    // O catch-all para `/api/not-found` é a última regra: o mapa precisa vir antes.
+    const posicao = (source: string) => config.rewrites?.findIndex((rewrite) => rewrite.source === source) ?? -1;
+    const destino = (target: string) => config.rewrites?.findIndex((rewrite) => rewrite.destination === target) ?? -1;
+    expect(posicao(SITE_MAP_PATH)).toBeGreaterThanOrEqual(0);
+    expect(posicao(SITE_MAP_PATH)).toBeLessThan(destino('/api/not-found'));
+
+    const { result, response } = responseDouble();
+    await handler({ method: 'GET', query: { page: 'mapaSite' } }, response);
+    expect(result.statusCode).toBe(200);
+    expect(result.headers.get('X-Robots-Tag')).toBeUndefined();
+    expect(result.body).toContain(`<title>${escapeHtml(`${publicPageMeta.mapasite.title} | ${SITE_NAME}`)}</title>`);
+    expect(result.body).toContain(`content="${escapeHtml(publicPageMeta.mapasite.description)}"`);
+    expect(result.body).toContain(`https://promo-brindes-v1.vercel.app${SITE_MAP_PATH}`);
+    expect(result.body).toContain('BreadcrumbList');
   });
 
   it('publica o montador de kits com rewrite e metadados indexáveis próprios', async () => {

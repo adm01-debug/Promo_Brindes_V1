@@ -15,6 +15,11 @@ export interface NavSection {
   description: string;
   /** Perfil do catálogo pré-selecionado, quando o item é uma visão do catálogo. */
   catalogQuery?: boolean;
+  /**
+   * N-065: rótulo compacto para cabeçalhos estreitos. O nome acessível continua
+   * sendo `label`; este texto só reduz a largura ocupada abaixo de 1360px.
+   */
+  shortLabel?: string;
   /** Aparece no menu principal. */
   inMenu: boolean;
   /** Aparece no rodapé. */
@@ -22,13 +27,16 @@ export interface NavSection {
 }
 
 export const navSections: NavSection[] = [
-  { to: '/catalogo', label: 'Radar de produtos', description: 'Todos os brindes, filtráveis por categoria, orçamento e prazo.', inMenu: true, inFooter: true },
+  { to: '/catalogo', label: 'Radar de produtos', shortLabel: 'Radar', description: 'Todos os brindes, filtráveis por categoria, orçamento e prazo.', inMenu: true, inFooter: true },
   { to: '/catalogos', label: 'Catálogos', description: 'Coleções prontas por campanha para começar mais rápido.', inMenu: true, inFooter: true },
-  { to: '/datas-comemorativas', label: 'Datas comemorativas', description: 'O que presentear em cada data do calendário.', inMenu: true, inFooter: true },
-  { to: '/montar-kit', label: 'Monte seu kit', description: 'Combine itens em um kit com preço por volume.', inMenu: true, inFooter: true },
+  { to: '/datas-comemorativas', label: 'Datas comemorativas', shortLabel: 'Datas', description: 'O que presentear em cada data do calendário.', inMenu: true, inFooter: true },
+  { to: '/montar-kit', label: 'Monte seu kit', shortLabel: 'Kit', description: 'Combine itens em um kit com preço por volume.', inMenu: true, inFooter: true },
+  // N-065: as landings de ideias existiam sem índice e só apareciam no rodapé.
+  { to: '/ideias', label: 'Ideias', description: 'Curadorias por contexto de campanha para começar sem folha em branco.', inMenu: true, inFooter: true },
   { to: '/catalogo?perfil=novos', label: 'Tendências', description: 'Lançamentos e itens que estão em alta.', catalogQuery: true, inMenu: true, inFooter: true },
-  { to: '/sobre', label: 'Como funciona', description: 'O caminho da ideia ao briefing.', inMenu: true, inFooter: true },
-  { to: '/contato', label: 'Fale com a gente', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: true, inFooter: true },
+  // Institucionais ficam só no rodapé (bloco "Promo Brindes") para não competir com os caminhos de conversão.
+  { to: '/sobre', label: 'Como funciona', shortLabel: 'Como funciona', description: 'O caminho da ideia ao briefing.', inMenu: false, inFooter: true },
+  { to: '/contato', label: 'Fale com a gente', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: false, inFooter: true },
 ];
 
 /** Itens que aparecem no menu principal, na ordem. */
@@ -40,8 +48,29 @@ export function navLabelFor(pathname: string): string | null {
   return section?.label ?? null;
 }
 
+/** N-105: este arquivo é também o glossário de rótulos (equivalente a N-058). */
+
 /** N-059: "Minha seleção" é o painel lateral; esta é a página de briefing. */
 export const QUOTE_PAGE_LABEL = 'Briefing do orçamento';
 
 /** Rótulo da área do cliente, usado no menu e no rodapé. */
 export const CUSTOMER_AREA_LABEL = 'Meus orçamentos';
+
+/**
+ * N-131 — seção dona de um caminho, para marcar a página atual fora do menu principal.
+ * A ficha de produto conta como Radar de produtos e as rotas filhas contam como a
+ * seção; `null` quando o caminho não pertence a nenhuma seção do vocabulário.
+ */
+export function navSectionForPath(pathname: string): string | null {
+  if (pathname === '/catalogo' || pathname.startsWith('/produto/')) return '/catalogo';
+  const section = navSections.find((item) => !item.catalogQuery && (pathname === item.to || pathname.startsWith(`${item.to}/`)));
+  return section?.to ?? null;
+}
+
+/** N-131: marca em `aria-current="page"` o link de navegação que representa o caminho atual. */
+export function isCurrentNavPath(pathname: string, to: string): boolean {
+  if (navSectionForPath(pathname) === to) return true;
+  if (to === '/orcamento') return pathname.startsWith('/orcamento');
+  if (to === '/minha-conta') return pathname.startsWith('/minha-conta');
+  return pathname === to;
+}

@@ -37,7 +37,11 @@ describe('formulário de conversa', () => {
     expect(screen.getByLabelText('Seu nome *')).toBeDisabled();
     expect(screen.getByLabelText('E-mail *')).toBeDisabled();
     expect(screen.getByLabelText(/Li o aviso de privacidade/)).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Enviando…' })).toBeDisabled();
+    const enviando = screen.getByRole('button', { name: 'Enviando…' });
+    expect(enviando).toBeDisabled();
+    // N-082: o envio é anunciado e o botão se marca como ocupado.
+    expect(enviando).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByText('Enviando sua mensagem.')).toBeInTheDocument();
   });
 
   it('registra contact_submitted no canal do formulário quando a API aceita', async () => {
@@ -84,7 +88,7 @@ describe('formulário de conversa', () => {
 
     expect(screen.getByLabelText('Seu nome *')).toHaveValue('Ana Souza');
     expect(screen.getByLabelText(/O que você quer fazer acontecer/)).toHaveValue('Kit para 200 pessoas');
-    expect(screen.getByRole('status')).toHaveTextContent('Recuperamos o que você estava escrevendo');
+    expect(screen.getByText(/Recuperamos o que você estava escrevendo/)).toBeVisible();
     expect(screen.getByLabelText(/Li o aviso de privacidade/)).not.toBeChecked();
   });
 
@@ -97,7 +101,19 @@ describe('formulário de conversa', () => {
 
     expect(screen.getByLabelText('Seu nome *')).toHaveValue('');
     expect(loadContactDraft().name).toBe('');
-    expect(screen.getByRole('status')).toHaveTextContent('O rascunho foi apagado deste navegador.');
+    expect(screen.getByText(/O rascunho foi apagado deste navegador/)).toBeVisible();
+  });
+
+  // N-143: apagar o rascunho do contato tem volta, como na seleção de produtos.
+  it('desfazer devolve o que foi apagado e regrava o rascunho', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Apagar rascunho' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+
+    expect(screen.getByLabelText('Seu nome *')).toHaveValue('Ana Souza');
+    expect(loadContactDraft().name).toBe('Ana Souza');
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
   });
 
   it('exige telefone quando o canal escolhido é WhatsApp ou telefone (E-158)', () => {

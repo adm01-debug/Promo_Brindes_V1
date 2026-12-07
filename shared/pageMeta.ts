@@ -37,22 +37,9 @@ export const publicPageMeta = {
     title: 'Aviso de privacidade',
     description: 'Entenda como a Promo Brindes trata os dados usados em solicitações e na Área do Cliente.',
   },
+  // N-068: o mapa do site lê o par daqui, como as demais rotas públicas fixas.
+  mapasite: {
+    title: 'Mapa do site',
+    description: 'Todas as seções publicadas: catálogo, coleções, datas comemorativas, ideias e contato.',
+  },
 } as const satisfies Record<string, PageMeta>;
-
-/**
- * Política de indexação do catálogo com parâmetros (E-143).
- *
- * Busca (`q`, `sku`), perfil (`perfil`), categoria (`categoria`, `nome`),
- * momento/público/clima de campanha e os demais filtros são recortes da mesma
- * listagem: nenhum tem título, texto ou capa próprios, e o conteúdo muda com o
- * catálogo vivo. Todas as combinações consolidam no catálogo sem parâmetros,
- * que é o único canonical publicado e a única URL do catálogo no sitemap. Os
- * links internos para variantes continuam rastreáveis (`follow`), mas não
- * disputam a indexação com `/catalogo`.
- *
- * Quando uma variante ganhar página própria (título e texto editoriais), ela
- * deve entrar aqui com o canonical declarado, e os dois lados passam a usá-lo.
- */
-export function catalogCanonicalPath(_params?: URLSearchParams | Record<string, unknown>): string {
-  return '/catalogo';
-}

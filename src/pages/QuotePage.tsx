@@ -2,11 +2,14 @@ import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRul
 import { ArrowRight, CheckCircle2, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
+
+const EMAIL_SUCCESS_MESSAGE = 'Seu e-mail foi preparado. Revise a mensagem aberta e envie para concluir.';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
+import { pruneMyBriefingAssetIds } from '../lib/briefingAssets';
 import { BackLink } from '../components/BackLink';
 import { ClearSelectionConfirm } from '../components/ClearSelectionConfirm';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
@@ -18,7 +21,7 @@ import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttemp
 import { contactFieldErrors } from '../lib/serverFieldErrors';
 import { replaceBrokenProductImage } from '../lib/images';
 import { QUOTE_PAGE_LABEL } from '../lib/navigation';
-import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft } from '../lib/quoteDraft';
+import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft, type QuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import {
@@ -29,7 +32,7 @@ import {
 } from '../lib/campaignPresets';
 import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
-import { clearQuoteRepeat, loadQuoteRepeat } from '../lib/quoteRepeat';
+import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
@@ -38,8 +41,9 @@ import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
 import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
+import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
 
-/** Atraso da gravação do rascunho depois da última edição (E-085). */
+/** Atraso da gravação do rascunho depois da última edição (E-085, mesma etapa de N-158). */
 const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 
 
@@ -109,6 +113,8 @@ export default function QuotePage() {
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
   const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
+  // N-153: mesmo sem campanha, o briefing repetido é anunciado com os campos que vieram.
+  const repeatFields = useState(() => repeatBriefingFields(repeatContext?.briefing))[0];
   const [contact, setContact] = useState(savedDraft.contact);
   const [briefing, setBriefing] = useState(() => {
     const restored = repeatContext?.briefing ? { ...EMPTY_QUOTE_BRIEFING, ...repeatContext.briefing } : savedDraft.briefing;
@@ -119,10 +125,16 @@ export default function QuotePage() {
   // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
   const [sending, setSending] = useState(false);
+  // N-092: envio demorado ganha explicação em vez de silêncio.
+  const slowSending = useSlowLoadingNotice(sending);
 
   const [submitError, setSubmitError] = useState('');
   const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
+  // N-143: apagar o rascunho tira o que o visitante digitou; a cópia fica aqui
+  // até a próxima ação para que o mesmo "Desfazer" da seleção a devolva.
+  const [discardedDraft, setDiscardedDraft] = useState<{ draft: QuoteDraft; title?: string } | null>(null);
+  const [draftDismissed, setDraftDismissed] = useState(false);
   // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
   // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
   const [assetBusy, setAssetBusy] = useState(false);
@@ -141,10 +153,30 @@ export default function QuotePage() {
       return kept.length === Object.keys(drafts).length ? drafts : Object.fromEntries(kept);
     });
   }, [cart.items]);
-  const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
+  // N-152: os anexos do rascunho retomado voltam marcados; na retomada só ficam
+  // os que ainda existem na conta.
+  const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>(() => savedDraft.assetIds ?? []);
+  useEffect(() => {
+    if (!savedDraft.assetIds?.length) return;
+    let cancelado = false;
+    void pruneMyBriefingAssetIds(savedDraft.assetIds)
+      .then((vivos) => {
+        if (cancelado) return;
+        // Só poda o que veio do rascunho; anexo escolhido depois não é afetado.
+        setBriefingAssetIds((current) => current.filter((id) => vivos.includes(id) || !savedDraft.assetIds!.includes(id)));
+      })
+      .catch(() => undefined);
+    return () => { cancelado = true; };
+    // Só na montagem: a lista que vem do rascunho não muda depois.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // N-014: a confirmação deixou de ser estado desta página; aqui só se marca
   // que o envio concluiu, e a tela de confirmação lê o recibo da sessão.
   const [sent, setSent] = useState(false);
+  // N-095: confirmação visível e focável quando o envio cai no modo e-mail.
+  const [emailSuccess, setEmailSuccess] = useState<{ message: string; href: string } | null>(null);
+  const emailLinkRef = useRef<HTMLAnchorElement>(null);
+  const emailSuccessTitleRef = useRef<HTMLHeadingElement>(null);
   const [successProtocol, setSuccessProtocol] = useState('');
   const [website, setWebsite] = useState('');
   const [confirmClearSelection, setConfirmClearSelection] = useState(false);
@@ -288,7 +320,7 @@ export default function QuotePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityKey]);
 
-  // E-085: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
+  // E-085/N-158: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
   // próprio aviso de rascunho não dispara nova gravação.
   useEffect(() => {
     if (hasSuccess) {
@@ -296,7 +328,7 @@ export default function QuotePage() {
       return;
     }
     const timeout = window.setTimeout(() => {
-      const saved = saveQuoteDraft({ contact, briefing });
+      const saved = saveQuoteDraft({ contact, briefing, assetIds: briefingAssetIds });
       if (saved) {
         // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
         setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
@@ -305,16 +337,16 @@ export default function QuotePage() {
       }
     }, QUOTE_DRAFT_SAVE_DELAY_MS);
     return () => window.clearTimeout(timeout);
-  }, [briefing, contact, hasSuccess]);
+  }, [briefing, briefingAssetIds, contact, hasSuccess]);
 
   // O atraso acima não pode perder a última edição: sair da página, recarregar ou
   // trocar de rota grava na hora o que ainda estava esperando.
-  const latestDraftRef = useRef({ contact, briefing, hasSuccess });
-  latestDraftRef.current = { contact, briefing, hasSuccess };
+  const latestDraftRef = useRef({ contact, briefing, assetIds: briefingAssetIds, hasSuccess });
+  latestDraftRef.current = { contact, briefing, assetIds: briefingAssetIds, hasSuccess };
   useEffect(() => {
     const flush = () => {
       const latest = latestDraftRef.current;
-      if (!latest.hasSuccess) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing });
+      if (!latest.hasSuccess) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing, assetIds: latest.assetIds });
     };
     window.addEventListener('pagehide', flush);
     return () => {
@@ -408,9 +440,12 @@ export default function QuotePage() {
     // N-160: só este caminho é descarte do visitante. Os outros dois
     // clearQuoteDraft() da tela são limpeza depois do envio confirmado.
     trackFunnelEvent('quote_draft_discarded', { age_band: draftAgeBand(savedDraft.ageMs ?? 0) });
+    saveQuoteDraft({ contact, briefing, assetIds: briefingAssetIds });
     clearQuoteDraft();
     // E-079: o campo "Como você chama esta ação" grava no nome da seleção; apagar o
     // rascunho limpa os dois, senão o nome volta sozinho no título e ao recarregar.
+    const removedTitle = cart.selectionTitle;
+    setDiscardedDraft({ draft: { contact, briefing }, title: removedTitle });
     cart.setSelectionTitle(undefined);
     setContact(EMPTY_QUOTE_CONTACT);
     setBriefing(EMPTY_QUOTE_BRIEFING);
@@ -418,7 +453,32 @@ export default function QuotePage() {
     setBriefingErrors({});
     setTouchedFields({});
     setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
+    setDraftDismissed(true);
   }
+
+  // N-143: devolve o briefing apagado (e o nome da ação) e regrava o rascunho.
+  function undoDiscardDraft() {
+    if (!discardedDraft) return;
+    setContact(discardedDraft.draft.contact);
+    setBriefing(discardedDraft.draft.briefing);
+    if (discardedDraft.title !== undefined) cart.setSelectionTitle(discardedDraft.title);
+    saveQuoteDraft(discardedDraft.draft);
+    setDiscardedDraft(null);
+    setDraftNotice('');
+  }
+
+  // N-139: enquanto o visitante não mexer no formulário nem descartar, o aviso
+  // do rascunho recuperado fica visível com a data e a saída.
+  function dismissDraftNotice() {
+    setDraftDismissed(true);
+  }
+
+  // N-139: a data do rascunho aparece junto ao aviso, no formato que o visitante
+  // reconhece; a mensagem só existe quando algo de fato foi recuperado.
+  const draftResumeLabel = savedDraft.updatedAt
+    ? `Recuperamos o que você preencheu em ${new Date(savedDraft.updatedAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}.`
+    : '';
+  const showDraftResume = Boolean(draftResumeLabel) && !draftDismissed;
 
   const accountEmail = auth.user?.email?.trim() || '';
   useEffect(() => {
@@ -550,8 +610,18 @@ export default function QuotePage() {
       } else {
         // O modo e-mail abre o aplicativo externo: não há confirmação de servidor
         // para mostrar, e por isso não existe recibo a gravar.
+        // N-191: o evento é próprio — o rascunho aberto não é pedido recebido.
+        trackFunnelEvent('quote_email_draft_opened', { item_count: submittedSelection.items.length });
         setSent(true);
-        window.location.href = result.href;
+        setSuccessProtocol('');
+        // N-095: no modo e-mail não há rota de confirmação. Em vez de sair sem
+        // aviso, a página mostra o status e leva o foco ao título do painel.
+        setEmailSuccess({ message: EMAIL_SUCCESS_MESSAGE, href: result.href });
+        window.requestAnimationFrame(() => {
+          emailLinkRef.current?.click();
+          emailSuccessTitleRef.current?.focus({ preventScroll: true });
+        });
+        return;
       }
     } catch (error) {
       // A troca de titular já assumiu o estado da UI (efeito de identityEpoch);
@@ -586,6 +656,26 @@ export default function QuotePage() {
   // confirmação. A checagem fica antes do carrinho vazio porque o envio reseta a seleção.
   if (hasSuccess && successProtocol) return <Navigate to={receiptPath(successProtocol)} replace />;
 
+  if (emailSuccess) {
+    return (
+      <div className="success-page container">
+        <Seo title="Briefing preparado" path="/orcamento" noIndex />
+        <div className="sp-panel">
+          <span className="success-page__icon"><CheckCircle2 size={42} /></span>
+          <span className="section-kicker">Briefing preparado</span>
+          <h1 ref={emailSuccessTitleRef} tabIndex={-1}>Falta só o envio do e-mail.</h1>
+          <p role="status" aria-live="polite">{emailSuccess.message}</p>
+          <a ref={emailLinkRef} className="sr-only" href={emailSuccess.href} tabIndex={-1} aria-hidden="true">Abrir e-mail</a>
+          <div className="success-page__actions">
+            <a className="button button--green" href={emailSuccess.href}>Abrir e-mail novamente</a>
+            <button type="button" className="button button--outline" onClick={() => setEmailSuccess(null)}>Voltar ao briefing</button>
+            <Link className="button button--outline" to="/catalogo">Voltar ao catálogo</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (cart.items.length === 0) {
     return (
       <div className="empty-quote container">
@@ -610,7 +700,9 @@ export default function QuotePage() {
           <h1>Transforme sua seleção em briefing.</h1>
           <p>Revise quantidades e compartilhe o essencial. Não há pagamento nem compromisso nesta etapa.</p>
           <button className="quote-print-button" type="button" onClick={() => { trackFunnelEvent('selection_printed', { item_count: cart.items.length }); window.print(); }}><Printer size={17} /> Imprimir / salvar em PDF</button>
-          <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span><CheckCircle2 /></span>Seleção</li><li className="is-current"><span>2</span>Briefing</li><li className="is-pending"><span>3</span>Curadoria</li></ol>
+          {/* N-140: a barra de etapas também é lida em texto, e a etapa atual é identificada. */}
+          <p className="quote-steps__count">Passo 2 de 3 · Briefing</p>
+          <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span aria-hidden="true"><CheckCircle2 /></span><span className="quote-steps__label">Seleção<small>Concluído</small></span></li><li className="is-current" aria-current="step"><span aria-hidden="true">2</span><span className="quote-steps__label">Briefing<small>Etapa atual</small></span></li><li className="is-pending"><span aria-hidden="true">3</span><span className="quote-steps__label">Curadoria</span></li></ol>
         </div>
       </div>
 
@@ -641,6 +733,12 @@ export default function QuotePage() {
 
         <section className="quote-form-section" aria-labelledby="briefing-title">
           <div className="quote-section-heading"><div><span>02</span><div><h2 id="briefing-title">Seu briefing</h2><p>Campos com * são obrigatórios</p></div></div><button type="button" className="text-button" disabled={sending} onClick={discardDraft}>Apagar rascunho</button></div>
+          {repeatFields.length > 0 && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Briefing repetido do orçamento anterior">
+              <strong>Este briefing vem do seu orçamento anterior.</strong>
+              <p>Preenchemos {repeatFields.join(', ')}. Confira e ajuste antes de enviar; você pode mudar qualquer campo abaixo.</p>
+            </aside>
+          )}
           {repeatQuantityChanges.length > 0 && (
             <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o briefing">
               <strong>O catálogo mudou desde o briefing original.</strong>
@@ -652,7 +750,15 @@ export default function QuotePage() {
               <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
             </aside>
           )}
-          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho.`} Não use este campo para dados sensíveis.</p>
+          {showDraftResume && (
+            <aside className="quote-draft-resume" role="status" aria-label="Rascunho recuperado">
+              <span>{draftResumeLabel} Neste navegador, o rascunho fica por {QUOTE_DRAFT_RETENTION_LABEL}.</span>
+              <button type="button" className="text-button" onClick={dismissDraftNotice}>Descartar aviso</button>
+            </aside>
+          )}
+          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho; a seleção de produtos acima fica guardada separadamente e não expira sozinha (você a limpa com “Limpar seleção”).`} Não use este campo para dados sensíveis.{discardedDraft && (
+            <> <button type="button" className="text-button quote-draft-notice__undo" onClick={undoDiscardDraft}>Desfazer</button></>
+          )}</p>
           {(campaignLabels.length > 0 || campaignContextOpen) && (
             <aside className="quote-campaign-context" aria-label="Contexto recuperado da sua campanha">
               <div>
@@ -732,7 +838,9 @@ export default function QuotePage() {
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
             <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste briefing.</span></label>
             {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a> — sua seleção continua salva aqui.</p>}{uncertainSubmission && <p className="submit-error__recovery">Já enviamos um protocolo para esta seleção. <Link to="/entrar?next=/minha-conta">Confira seus pedidos em Minha conta</Link> antes de enviar de novo — se o briefing já estiver lá, não reenvie.</p>}</div>}
-            <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy}>{sending ? 'Enviando…' : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
+            <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
+            {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
+            <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
             </fieldset>
           </form>
         </section>

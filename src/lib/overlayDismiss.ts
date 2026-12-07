@@ -4,6 +4,7 @@
  * selecionava texto num campo do painel e soltava o mouse fora perdia o painel.
  */
 const pressedOnBackdrop = new WeakSet<EventTarget>();
+const dismissedByPointer = new WeakSet<EventTarget>();
 
 interface BackdropEvent {
   target: EventTarget;
@@ -21,7 +22,22 @@ export function backdropDismissProps(onDismiss: () => void) {
       // clique no fundo (ancestral comum), mas não foi um clique no fundo.
       if (event.target !== event.currentTarget) pressedOnBackdrop.delete(event.currentTarget);
     },
+    // N-187: no iOS o `click` em elemento sem indicação de clique não é
+    // confiável; o par de eventos de ponteiro no próprio fundo é.
+    onPointerDown(event: BackdropEvent) {
+      if (event.target === event.currentTarget) pressedOnBackdrop.add(event.currentTarget);
+      else pressedOnBackdrop.delete(event.currentTarget);
+    },
+    onPointerUp(event: BackdropEvent) {
+      const startedHere = pressedOnBackdrop.has(event.currentTarget);
+      pressedOnBackdrop.delete(event.currentTarget);
+      if (!startedHere || event.target !== event.currentTarget) return;
+      dismissedByPointer.add(event.currentTarget);
+      onDismiss();
+    },
     onClick(event: BackdropEvent) {
+      // O `click` que segue o gesto de ponteiro já foi tratado; não fecha duas vezes.
+      if (dismissedByPointer.has(event.currentTarget)) { dismissedByPointer.delete(event.currentTarget); return; }
       const startedHere = pressedOnBackdrop.has(event.currentTarget);
       pressedOnBackdrop.delete(event.currentTarget);
       if (startedHere && event.target === event.currentTarget) onDismiss();

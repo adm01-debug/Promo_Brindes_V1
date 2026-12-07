@@ -51,6 +51,27 @@ describe('guarda de saída com dados não salvos (N-047)', () => {
     anchor.remove();
   });
 
+  it('clique que outra camada já cancelou ainda pede confirmação (N-015)', () => {
+    // O react-router em modo dados cancela o clique antes de a guarda vê-lo.
+    // A guarda lia "já cancelado" como "já tratado" e deixava o rascunho sair
+    // sem aviso ao voltar do briefing.
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    renderHook(() => useUnsavedExitGuard(true));
+    // jsdom mantém about:blank como endereço; a origem é ajustada para casar com a página.
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...window.location, href: 'http://localhost/catalogo', origin: 'http://localhost', pathname: '/catalogo' } });
+    const anchor = document.createElement('a');
+    // jsdom resolve âncoras relativas pelo `baseURI`, que continua :3000.
+    anchor.href = 'http://localhost/produto/mochila';
+    document.body.append(anchor);
+    // Captura no documento: roda antes da guarda, que escuta na fase de bolha.
+    const routerCancels = (event: MouseEvent) => event.preventDefault();
+    document.addEventListener('click', routerCancels, true);
+    anchor.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    document.removeEventListener('click', routerCancels, true);
+    anchor.remove();
+    expect(confirm).toHaveBeenCalledTimes(1);
+  });
+
   it('avisa o navegador ao recarregar', () => {
     renderHook(() => useUnsavedExitGuard(true));
     const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;

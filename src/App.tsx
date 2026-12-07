@@ -3,8 +3,12 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { RouteProgress } from './components/RouteProgress';
+import { RouteTransition } from './components/RouteTransition';
+import { RouteSkeleton } from './components/RouteSkeleton';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
+import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
@@ -32,6 +36,8 @@ const AuthConfirmPage = lazy(() => import('./pages/AuthConfirmPage'));
 const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
 const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
 const IdeaLandingPage = lazy(() => import('./pages/IdeaLandingPage'));
+const IdeaIndexPage = lazy(() => import('./pages/IdeaIndexPage'));
+const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
@@ -111,9 +117,22 @@ export function RouteFallback() {
 // Reseta o error boundary a cada troca de rota: se um lazy chunk falhar ao
 // carregar, navegar para outra rota mostra a nova página em vez de manter
 // a tela de erro global.
+// N-077: a silhueta da espera segue a rota de destino; a localização é lida
+// fora do roteador porque o fallback do Suspense fica acima de <Routes>.
+function RouteSkeletonForLocation() {
+  const { pathname } = useLocation();
+  // N-078: a tela da rota anterior fica visível e esmaecida até a próxima estar
+  // pronta; a silhueta surge por cima dela em vez de substituí-la.
+  return (
+    <RouteTransition pathname={pathname}>
+      <RouteSkeleton pathname={pathname} />
+    </RouteTransition>
+  );
+}
+
 function RouteBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  return <AppErrorBoundary key={pathname}>{children}</AppErrorBoundary>;
+  return <AppErrorBoundary key={pathname} onError={reportChunkFailure}>{children}</AppErrorBoundary>;
 }
 
 export default function App() {
@@ -129,7 +148,10 @@ export default function App() {
             {/* E-172: a barreira da rota fica dentro do layout, para que um erro
                 de página não derrube menu e rodapé. */}
             <Layout>
-              <Suspense fallback={<RouteFallback />}>
+              {/* N-075: barra no topo quando a troca de rota passa do limiar. */}
+              <RouteProgress />
+              {/* N-077: a espera mostra a silhueta da rota de destino. */}
+              <Suspense fallback={<RouteSkeletonForLocation />}>
                 <RouteBoundary>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
@@ -142,10 +164,12 @@ export default function App() {
                     {/* N-014: confirmação do briefing com endereço próprio. */}
                     <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     <Route path="/sobre" element={<AboutPage />} />
                     <Route path="/contato" element={<ContactPage />} />
                     <Route path="/privacidade" element={<PrivacyPage />} />
+                    <Route path="/mapa-do-site" element={<SiteMapPage />} />
                     <Route path="/entrar" element={<CustomerLoginPage />} />
                     <Route path="/auth/confirm" element={<AuthConfirmPage />} />
                     <Route path="/definir-senha" element={<SetPasswordPage />} />

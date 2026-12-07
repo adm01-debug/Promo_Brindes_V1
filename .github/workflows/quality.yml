@@ -58,6 +58,8 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin main
           AGENT_INSTRUCTIONS_BASE=FETCH_HEAD node scripts/validate-agent-instructions.mjs
+      # E-177: o cache guarda só o download dos navegadores; a preparação do runner
+      # continua no passo próprio abaixo.
       - name: Cache Playwright browsers
         uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v6.1.0
         with:

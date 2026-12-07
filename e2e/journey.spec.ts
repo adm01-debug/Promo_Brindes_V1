@@ -126,6 +126,43 @@ test('jornada completa: home, catálogos, catálogo, produto, briefing enviado',
   expect(JSON.stringify(events)).not.toMatch(/Pessoa de teste|Empresa de teste|pessoa@example\.invalid|11999999999/);
 });
 
+// N-015: sair do briefing para ajustar a seleção e voltar não pode apagar o que
+// a pessoa escreveu. A memória da lista (N-006) e o rascunho da aba já existem;
+// este caso prova que o ciclo ida e volta os preserva sem enviar nada.
+test('retorno do briefing para a seleção não perde o que foi escrito (N-015)', async ({ page }) => {
+  await mockCatalog(page);
+  const submission = await mockQuoteSubmission(page);
+
+  await walkDiscoveryToSelection(page);
+  await fillRequiredQuoteContact(page);
+  const idea = 'Ação de onboarding para 300 pessoas com materiais reciclados.';
+  await page.locator('#notes').fill(idea);
+  // A origem chega em `state.quoteOrigin`: o retorno leva de volta à ficha do
+  // item escolhido, e o clique na página seguinte precisa navegar de verdade —
+  // antes, a entrada de histórico do painel de seleção engolia o clique.
+  const back = page.getByRole('link', { name: /Voltar ao produto/i }).first();
+  await expect(back).toBeVisible();
+  // O briefing pede confirmação para sair com dados não enviados (N-047): o
+  // aceite libera a ida ao produto e o rascunho continua guardado.
+  page.once('dialog', (dialog) => dialog.accept());
+  await back.click();
+  await expect(page).toHaveURL(/\/produto\/mochila-executiva-sustentavel$/);
+  // Voltar ao mesmo item e seguir para o briefing outra vez: o caminho real de
+  // quem saiu para trocar a cor ou a quantidade e voltou.
+  await page.getByRole('button', { name: /Adicionar à minha seleção/i }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await page.getByRole('link', { name: /^Transformar em briefing$/i }).click();
+  await expect(page).toHaveURL(/\/orcamento$/);
+
+  await expect(page.locator('#name')).toHaveValue('Pessoa de teste');
+  await expect(page.locator('#company')).toHaveValue('Empresa de teste');
+  await expect(page.locator('#email')).toHaveValue('pessoa@example.invalid');
+  await expect(page.locator('#notes')).toHaveValue(idea);
+  await expect(page.getByText(product.name).first()).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Li o aviso de privacidade/ })).toBeChecked();
+  expect(submission.submissions).toBe(0);
+});
+
 test('falha do catálogo e nova tentativa entram no funil com a rota redigida', async ({ page }) => {
   await captureAnalytics(page);
   // O catálogo tenta mais de uma consulta antes de desistir: a falha vale até a

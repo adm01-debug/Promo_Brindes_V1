@@ -43,6 +43,9 @@ describe('sitemap público', () => {
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/catalogos</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/montar-kit</loc>');
+    expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/ideias</loc>');
+    // N-068: o mapa do site entra no sitemap como rota fixa publicada.
+    expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/mapa-do-site</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/ideias/onboarding</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/catalogos?colecao=onboarding-com-cultura</loc>');
     expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/catalogos?colecao=novas-tendencias</loc>');
@@ -53,7 +56,9 @@ describe('sitemap público', () => {
     expect(fetchMock).toHaveBeenCalledTimes(50);
     const lastCall = fetchMock.mock.calls[fetchMock.mock.calls.length - 1];
     const lastUrl = new URL(String(lastCall?.[0]));
-    expect(lastUrl.searchParams.get('limit')).toBe('945');
+    // 943 = 945 páginas estáticas + o índice de ideias (N-065) + o mapa do site
+    // (N-068), menos uma URL reservada para o produto que ocupa a última vaga.
+    expect(lastUrl.searchParams.get('limit')).toBe('943');
     expect(lastUrl.searchParams.get('order')).toBe('created_at.desc.nullslast,id.asc');
   });
 

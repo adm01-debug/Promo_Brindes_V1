@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import type { OverlayCloseVia, OverlayTrigger } from '../lib/analytics';
 import type { CampaignBrief, CatalogProduct, ProductColor, QuoteItem } from '../types';
 
 export interface QuoteCartValue {
@@ -8,7 +9,9 @@ export interface QuoteCartValue {
   itemCount: number;
   drawerOpen: boolean;
   selectionLimitReached: boolean;
-  setDrawerOpen: (open: boolean) => void;
+  /** N-192: o gatilho de origem é gravado no evento de abertura da seleção. */
+  setDrawerOpen: (open: boolean, trigger?: OverlayTrigger) => void;
+  closeDrawer: (via?: OverlayCloseVia) => void;
   dismissSelectionLimit: () => void;
   addProduct: (product: CatalogProduct, quantity?: number, color?: ProductColor) => void;
   removeItem: (key: string) => void;

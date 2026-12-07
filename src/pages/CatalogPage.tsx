@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Filter, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Filter, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { CatalogComparisonTray } from '../components/CatalogComparisonTray';
 import { CatalogFilterPanel } from '../components/CatalogFilterPanel';
 import { CatalogEmpty, CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
@@ -6,33 +6,111 @@ import { ContextualFaq } from '../components/ContextualFaq';
 import { ProductCard } from '../components/ProductCard';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
-import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
+import { catalogIndexDecision } from '../../shared/catalogIndexing';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
-import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
-import { useCatalogPageState } from '../lib/useCatalogPageState';
+import { catalogResultsSummary, useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
-import { useEffect, useMemo, useCallback } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useBackgroundInert } from '../lib/useBackgroundInert';
+import { useEffect, useMemo, useCallback, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
 import { navLabelFor } from '../lib/navigation';
+import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
 export default function CatalogPage() {
   const state = useCatalogPageState();
   const location = useLocation();
+  // N-192: abrir/fechar o superfiltro é sobreposição como as demais; a via de
+  // fechamento vem do ponto do clique.
+  function openFilters() {
+    state.setMobileFiltersOpen(true);
+    trackFunnelEvent('overlay_opened', { overlay: 'filters', trigger: 'button' });
+  }
+  function closeFilters(via: 'close_button' | 'backdrop' | 'escape' | 'navigation' | 'action') {
+    if (state.mobileFiltersOpen) trackFunnelEvent('overlay_closed', { overlay: 'filters', via });
+    state.setMobileFiltersOpen(false);
+  }
+  // N-163: compra B2B é coletiva — o link do recorte filtrado precisa ser enviável.
+  const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied' | 'error'>('idle');
+  const [shareStatus, setShareStatus] = useState('');
+  const catalogIndex = catalogIndexDecision(location.search);
+  async function shareResults() {
+    const url = `${window.location.origin}${location.pathname}${location.search}`;
+    const count = state.catalog.data.total;
+    let usedNativeShare = false;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Catálogo Promo Brindes', text: count === 1 ? '1 produto encontrado no catálogo.' : `${count} produtos encontrados no catálogo.`, url });
+        usedNativeShare = true;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        usedNativeShare = false;
+      }
+    }
+    if (!usedNativeShare) {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        setShareState('error');
+        setShareStatus('Não foi possível compartilhar agora.');
+        return;
+      }
+    }
+    setShareState(usedNativeShare ? 'shared' : 'copied');
+    setShareStatus(usedNativeShare ? 'Recorte compartilhado.' : 'Link do recorte copiado.');
+    trackFunnelEvent('catalog_shared', { result_count: count, active_filters: activeFilterCount, has_query: Boolean(query) });
+  }
+  // N-043: com o diálogo de filtros aberto, conteúdo e cabeçalho ficam inertes.
   // N-006: memória da última lista vista, para o retorno de quem chega à ficha sem estado.
   useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
-    activeFilterCount, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
+    activeFilterCount, activeFilters, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
-    giftPackaging, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, occasionLabel, occasionClear, mobileTriggerRef, page, personalizable, profile,
-    profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput, selectedCampaignLabels,
-    selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
-    setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
+    origin, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, mobileTriggerRef, page,
+    query, removeComparison, searchCorrection, searchInput, selectedCategoryIds, selectedCategoryName, setComparisonExpanded,
+    setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleComparison, totalPages, updateParams,
   } = state;
+  useBackgroundInert(mobileFiltersOpen);
+
+  // N-172: quem usa leitor de tela ouve o total e quantos filtros o explicam.
+  const resultsSummary = catalogResultsSummary({ loading: catalogLoading, error: catalogError, total: catalog.data.total, activeFilterCount });
+
+  // N-064: trocar de página devolve o foco ao título dos resultados; sem isso o
+  // teclado continuava no "Próxima" que acabou de perder a posição na lista.
+  // N-092: espera longa deixa de ser silenciosa.
+  const slowCatalog = useSlowLoadingNotice(catalogLoading);
+  const resultsTitleRef = useRef<HTMLHeadingElement>(null);
+  const resultsPageRef = useRef(page);
+  useEffect(() => {
+    if (resultsPageRef.current === page) return;
+    resultsPageRef.current = page;
+    // N-173: rola até o título dos resultados (não até o topo absoluto), então o
+    // cabeçalho e os filtros saem da tela e a pessoa continua onde estava lendo.
+    resultsTitleRef.current?.focus({ preventScroll: true });
+    resultsTitleRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [page]);
+
+  // N-138: nova busca ou nova consulta leva o foco ao título dos resultados, mesmo que a
+  // paginação não tenha mudado — quem usa leitor de tela precisa saber que a lista mudou.
+  const resultsQueryRef = useRef(`${query}|${exactSku}|${catalogLoading}`);
+  useEffect(() => {
+    const key = `${query}|${exactSku}|${catalogLoading}`;
+    if (resultsQueryRef.current === key) return;
+    resultsQueryRef.current = key;
+    if (catalogLoading) return;
+    const title = resultsTitleRef.current;
+    if (!title) return;
+    // N-138: quando a busca termina vazia ou com erro, o foco vai para o bloco que
+    // explica o resultado, não para um título de lista que não existe.
+    const container = title.closest('.catalog-results') ?? title.parentElement;
+    const outcome = container?.querySelector<HTMLElement>('[data-catalog-outcome]');
+    (outcome ?? title).focus({ preventScroll: true });
+  }, [query, exactSku, catalogLoading]);
 
   // E-125: identidade estável para o que o cartão recebe, senão o `memo` nunca acerta.
   const selectedComparisonIds = useMemo(() => new Set(comparison.map((item) => item.id)), [comparison]);
@@ -51,9 +129,12 @@ export default function CatalogPage() {
 
   return (
     <>
-      <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
+      {/* N-177: só a combinação validada para tráfego tem canonical próprio; o resto consolida e não indexa. */}
+      <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogIndex.canonicalPath} noIndex={catalogIndex.noIndex} />
       <div className="catalog-hero"><div className="container">
         <span className="section-kicker">{navLabelFor('/catalogo')} · curadoria humana</span>
+        {/* N-056: quem chega da ideia, da coleção, do kit ou da home volta pelo nome do que trouxe; sem origem, nada é afirmado. */}
+        {origin && <Link className="catalog-origin" to={origin.to}><ArrowLeft size={15} aria-hidden="true" /> {origin.label}</Link>}
         <h1>Sua seleção começa aqui.</h1>
         <p>Explore sem login, adicione o que conversa com a campanha e deixe valores, personalização e prazo para a proposta.</p>
         <SearchAutocomplete
@@ -70,39 +151,71 @@ export default function CatalogPage() {
         {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelas suas escolhas.</strong> Só sinais confiáveis foram aplicados; remova ou combine filtros abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
       </div></div>
 
+      {/* N-066: WCAG 2.4.1 — pular o cabeçalho e a busca e cair direto nos filtros ou nos resultados. */}
+      <nav className="section-skip-links" aria-label="Atalhos desta página">
+        <a href="#catalog-filters">Pular para os filtros</a>
+        <a href="#catalog-results">Pular para os resultados</a>
+      </nav>
       <div className="container catalog-layout">
-        <aside className="catalog-filters" aria-label="Filtros do catálogo">
-          <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong>Afine o radar</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar tudo</button>}</div>
+        {/* N-126: `aside` não aceita `role="group"`; o "Região" que o axe exige já vem de role="region" com nome. */}
+        <aside className="catalog-filters" id="catalog-filters" role="region" aria-label="Filtros do catálogo">
+          <div className="catalog-filters__title"><SlidersHorizontal size={18} /><strong className="catalog-filters__label">Filtros</strong>{activeFilterCount > 0 && <button type="button" onClick={clearAll}>Limpar filtros</button>}</div>
           <CatalogFilterPanel instanceId="desktop" {...filterPanelProps} />
         </aside>
-        <section className="catalog-results" aria-labelledby="catalog-results-title">
-          <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Afinar o radar{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
-          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
+        <section className="catalog-results" id="catalog-results" aria-labelledby="catalog-results-title">
+          <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={openFilters}><Filter size={18} /> Filtros{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
+          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => closeFilters('backdrop'))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
-              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Afine seu radar</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></div>
+              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Filtros</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => closeFilters('close_button')}><X /></button></div>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>
-              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar tudo</button>}<button className="filter-drawer__apply" type="button" onClick={() => setMobileFiltersOpen(false)}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
+              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => closeFilters('action')}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
             </div>
           </div>}
           <div className="catalog-toolbar"><div>
-            <h2 id="catalog-results-title">{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
-            <p aria-live="polite" aria-atomic="true">{catalogLoading ? 'Buscando produtos…' : catalogError ? 'Não foi possível concluir a busca.' : `${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`}</p>
-          </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div></div>
+            <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
+            <p aria-live="polite" aria-atomic="true">{resultsSummary}</p>
+          </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div>
+            {!catalogLoading && !catalogError && catalog.data.total > 0 && (
+              <button type="button" className="catalog-share" onClick={() => void shareResults()}>
+                {shareState === 'shared' || shareState === 'copied' ? <Check size={16} aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
+                {shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? 'Link copiado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar busca'}
+              </button>
+            )}
+          </div>
+          <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
           {activeFilterCount > 0 && <div className="active-filters" role="group" aria-label="Filtros aplicados">
-            <span>Filtros:</span>{occasionLabel && <button type="button" aria-label={`Remover filtro Data comemorativa: ${occasionLabel}`} onClick={occasionClear}>{occasionLabel} <X size={14} /></button>}{query && <button type="button" aria-label={`Remover filtro Busca: ${query}`} onClick={() => { setSearchInput(''); updateParams({ q: null }); }}>Busca: {query} <X size={14} /></button>}
-            {selectedCampaignLabels.map((item) => <button key={item.key} type="button" aria-label={`Remover filtro ${item.label}`} onClick={() => removeCampaignFilter(item.key)}>{item.label} <X size={14} /></button>)}
-            {selectedCategoryIds.map((id) => <button key={id} type="button" aria-label={`Remover filtro ${categoryNameById.get(id) || 'Categoria'}`} onClick={() => toggleCategory(id)}>{categoryNameById.get(id) || 'Categoria'} <X size={14} /></button>)}
-            {profileWasExplicitlySet && profile !== 'todos' && <button type="button" aria-label={`Remover filtro ${PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil'}`} onClick={() => updateParams({ perfil: null })}>{PROFILE_OPTIONS.find((item) => item.value === profile)?.label} <X size={14} /></button>}
-            {selectedColors.map((id) => <button key={id} type="button" aria-label={`Remover filtro Cor: ${filterLabel('color', id)}`} onClick={() => toggleParamValue('cores', selectedColors, id)}>Cor: {filterLabel('color', id)} <X size={14} /></button>)}
-            {selectedMaterials.map((id) => <button key={id} type="button" aria-label={`Remover filtro Material: ${filterLabel('material', id)}`} onClick={() => toggleParamValue('materiais', selectedMaterials, id)}>Material: {filterLabel('material', id)} <X size={14} /></button>)}
-            {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar todos</button>
+            <span>Filtros:</span>
+            {/* N-164: cada chip diz de onde veio e remove exatamente o que aplicou. */}
+            {activeFilters.map((item, index) => (
+              <button
+                key={item.key}
+                type="button"
+                aria-label={`Remover filtro ${item.label}`}
+                onClick={() => {
+                  // N-167: sem isso, quem filtra pelo teclado era jogado ao início da página.
+                  const chips = Array.from(document.querySelectorAll<HTMLElement>('.active-filters button[data-chip]'));
+                  const position = chips.indexOf(document.activeElement as HTMLElement);
+                  item.remove();
+                  // Depois da remoção, a posição já guarda o chip que era o próximo; sobrando
+                  // só o anterior, a posição passa do fim e o código cai no último.
+                  (chips[position] || chips[position - 1] || document.querySelector<HTMLElement>('.active-filters__clear'))?.focus();
+                }}
+                data-chip={index}
+              >
+                {item.label} <X size={14} />
+              </button>
+            ))}
+            <button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
-          {catalogLoading && <ProductGridSkeleton count={12} />}
+          {catalogLoading && !catalog.stale && <ProductGridSkeleton count={12} />}
+          {slowCatalog && <p role="status" aria-live="polite" className="catalog-slow-note">Estamos buscando os produtos — a rede está mais lenta que o normal.</p>}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
-          {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
+          {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} filters={activeFilters} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
           {!catalogLoading && !catalogError && catalog.data.products.length > 0 && <>
-            <div className="product-grid">{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
-            {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo"><button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
+            {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
+                vez de virar esqueleto — o visitante não perde a referência. */}
+            <div className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
+            {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo">{totalPages <= 7 ? Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => (<button key={numero} type="button" className="pagination__jump" aria-current={numero === page ? 'page' : undefined} aria-label={`Ir para a página ${numero}`} onClick={() => updateParams({ pagina: numero === 1 ? null : String(numero) }, true)}>{numero}</button>)) : (<label className="pagination__select"><span className="sr-only">Ir para a página</span><select value={page} onChange={(event) => { const numero = Number(event.target.value); updateParams({ pagina: numero === 1 ? null : String(numero) }, true); }} aria-label="Ir para a página">{Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => <option key={numero} value={numero}>Página {numero}</option>)}</select></label>)}<button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
           </>}
         </section>
       </div>

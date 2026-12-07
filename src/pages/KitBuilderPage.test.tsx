@@ -32,6 +32,10 @@ vi.mock('../lib/hooks', () => ({
 }));
 
 import KitBuilderPage from './KitBuilderPage';
+import { clearKitDraft } from '../lib/kitDraft';
+import { componentesEmConflito, componentesRepetidos } from '../lib/quoteItems';
+import type { KitComponent } from '../lib/kitBuilder';
+import type { QuoteItem } from '../types';
 
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
@@ -50,6 +54,8 @@ describe('aviso ao trocar a estrutura do kit (N-146)', () => {
 
   async function montarTrioComSurpresa() {
     cleanup();
+    // N-142: a composição sobrevive na aba; um teste não pode herdar o rascunho do anterior.
+    clearKitDraft();
     renderPage();
     await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
     await clique(() => fireEvent.click(produto(/Mochila Aurora/)));
@@ -147,5 +153,54 @@ describe('início da composição no funil (N-160)', () => {
     await comAct(() => fireEvent.click(slots[1] ?? slots[0]!));
     await comAct(() => fireEvent.click(escolher(/Caneca Lume/)));
     expect(chamadas()).toHaveLength(1);
+  });
+});
+
+// N-156: os rótulos numerados também informam o que já foi preenchido.
+describe('etapas do montar kit mostram progresso (N-156)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); });
+
+  it('conta os espaços preenchidos depois da primeira escolha', async () => {
+    renderPage();
+    await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+    expect(screen.getByText(/0 de \d+ espaços preenchidos/)).toBeInTheDocument();
+
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: /Mochila Aurora/ }).find((botao) => botao.closest('.kit-product-grid'))!);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(screen.getByText(/1 de \d+ espaços preenchidos/)).toBeInTheDocument();
+  });
+});
+
+// N-155: remover um componente da composição tem volta pelo resumo.
+it('devolve o componente removido pelo desfazer (N-155)', async () => {
+  renderPage();
+  await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((resolve) => setTimeout(resolve, 0)); }); };
+  const escolher = (nome: RegExp) => screen.getAllByRole('button', { name: nome }).find((b) => b.closest('.kit-product-grid'))!;
+  await comAct(() => fireEvent.click(escolher(/Mochila Aurora/)));
+  await comAct(() => fireEvent.click(screen.getByRole('button', { name: 'Remover Mochila Aurora' })));
+  expect(document.querySelector('.kit-builder-summary__undo')?.textContent).toContain('Mochila Aurora saiu da composição');
+  await comAct(() => fireEvent.click(screen.getByRole('button', { name: 'Desfazer' })));
+  expect(document.querySelector('.kit-builder-summary__undo')).toBeNull();
+  expect(document.querySelector('.kit-builder-summary')?.textContent).toContain('1 componentes');
+});
+
+// N-157: as três causas do erro de saída têm frase própria — o produto repetido
+// na composição, o produto que já está avulso na seleção e o limite de itens.
+describe('causas do erro ao levar o kit para a seleção (N-157)', () => {
+  const produto = (id: string, name: string) => ({ product: { id, name }, quantity: 1 }) as unknown as KitComponent;
+  const item = (key: string, name: string, extra: Partial<QuoteItem> = {}) => ({ key, name, ...extra }) as QuoteItem;
+
+  it('nomeia o produto que ocupa mais de um espaço', () => {
+    expect(componentesRepetidos([produto('p1', 'Mochila Aurora'), produto('p1', 'Mochila Aurora')])).toBe('Mochila Aurora');
+    expect(componentesRepetidos([produto('p1', 'Mochila Aurora'), produto('p2', 'Caneca Lume')])).toBe('');
+  });
+
+  it('nomeia o produto do kit que já está avulso na seleção', () => {
+    const doKit = [item('p2', 'Caneca Lume', { kitGroupId: 'k1' })];
+    expect(componentesEmConflito([item('p1', 'Mochila Aurora')], doKit)).toBe('');
+    expect(componentesEmConflito([item('p1', 'Mochila Aurora'), item('p2', 'Caneca Lume')], doKit)).toBe('Caneca Lume');
   });
 });

@@ -664,6 +664,21 @@
       "reason": "Etapa 009 do plano Carnegie: guard dos 6 limites de persuasão. Roda via alias persuasion:check no npm run check e via tests/validate-persuasion-limits.node.mjs nos hooks; referências literais: package.json:scripts."
     },
     {
+      "id": "legacy-validate-analytics-contract",
+      "kind": "legacy",
+      "files": [
+        "scripts/validate-analytics-contract.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-analytics-contract.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "N-198 do plano de navegação: guard do contrato de analytics (eventos declarados x disparados). Roda via alias analytics:contract:check e via tests/validate-analytics-contract.node.mjs nos hooks; referências literais: package.json:scripts."
+    },
+    {
       "id": "legacy-2c3ea3d0a0479ea0",
       "kind": "legacy",
       "files": [

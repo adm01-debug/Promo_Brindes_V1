@@ -1,8 +1,11 @@
 import {
+  ArrowDown,
   ArrowRight,
   BadgeCheck,
   BookOpen,
+  Boxes,
   BriefcaseBusiness,
+  CalendarDays,
   CalendarHeart,
   ChevronRight,
   Gift,
@@ -84,7 +87,7 @@ function CategoryPhotoCard({
     <Link
       ref={cardRef}
       className={`category-card category-card--photo category-card--${(index % 4) + 1}`}
-      to={`/catalogo?categoria=${category.id}&nome=${encodeURIComponent(label)}`}
+      to={`/catalogo?categorias=${category.id}&nome=${encodeURIComponent(label)}`}
     >
       {product && <img className="category-card__photo" src={product.imageUrl} alt="" width="560" height="560" loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
       <span className="category-card__photo-veil" aria-hidden="true" />
@@ -166,8 +169,8 @@ export default function HomePage() {
           </h1>
           <p className="hero__lead">Explore o que tem potencial, salve suas referências e compartilhe o briefing. A curadoria entra quando você quiser — sem checkout.</p>
           <div className="hero__actions">
-            <Link className="button button--green button--large" to="/catalogo">Montar minha seleção <ArrowRight size={19} /></Link>
-            <a className="button button--glass button--large" href="#tendencias-da-vez">Explorar tendências</a>
+            <Link className="button button--green button--large" to="/catalogo">Explorar o catálogo <ArrowRight size={19} /></Link>
+            <a className="button button--glass button--large button--scroll" href="#tendencias-da-vez">Explorar tendências <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
           <SearchAutocomplete
             variant="hero"
@@ -181,16 +184,17 @@ export default function HomePage() {
             onSelect={(suggestion) => {
               trackFunnelEvent('search_started', { source: 'home', query_length: suggestion.value.length, suggestion: true });
               void navigate(suggestion.kind === 'category' && suggestion.categoryId
-                ? `/catalogo?categoria=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}`
+                ? `/catalogo?categorias=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}`
                 : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
             }}
           />
           <nav className="hero__quick-links" aria-label="Sugestões de busca">
             <span>Sugestões:</span>
             <Link to="/ideias/onboarding">Ideias de onboarding</Link>
-            <Link to="/catalogo?q=camiseta" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 8, suggestion: true })}>Wearables</Link>
-            <Link to="/catalogo?q=carregador" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 10, suggestion: true })}>Tech útil</Link>
-            <Link to="/catalogo?q=reciclado" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 9, suggestion: true })}>Menor impacto</Link>
+            {/* N-071: o rótulo é o termo buscado — "Wearables" mandava "camiseta" e o resultado não correspondia. */}
+            <Link to="/catalogo?q=camiseta" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 8, suggestion: true })}>Camisetas</Link>
+            <Link to="/catalogo?q=carregador" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 10, suggestion: true })}>Carregadores</Link>
+            <Link to="/catalogo?q=reciclado" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 9, suggestion: true })}>Reciclados</Link>
           </nav>
         </div>
         <div className="hero__sticker" aria-hidden="true"><Zap /><strong>ideia</strong><span>vira impacto</span></div>
@@ -287,7 +291,7 @@ export default function HomePage() {
                 <p>É isso que nos move</p>
                 <h3>Encantar pessoas, <em>somos bons nisso!</em></h3>
               </div>
-              <a className="button button--light button--large" href="#conversa">Criar algo memorável <ArrowRight size={18} /></a>
+              <a className="button button--light button--large button--scroll" href="#conversa">Criar algo memorável <ArrowDown size={18} aria-hidden="true" /></a>
             </article>
           </div>
         </div>
@@ -347,8 +351,12 @@ export default function HomePage() {
           <div className="occasion-grid">
             <Link className="occasion-card" to="/ideias/onboarding"><span><BriefcaseBusiness /></span><div><p lang="en">01 / PEOPLE</p><h3>Onboarding sem kit genérico</h3><small>Boas-vindas que já apresentam a cultura da empresa.</small></div><ArrowRight aria-hidden="true" /></Link>
             <Link className="occasion-card" to="/ideias/eventos"><span><CalendarHeart /></span><div><p lang="en">02 / LIVE</p><h3>Evento que continua no feed</h3><small>Itens que rendem uso, conversa e memória depois do credenciamento.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium"><span><Trophy /></span><div><p lang="en">03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium&origem=colecao"><span><Trophy /></span><div><p lang="en">03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
             <Link className="occasion-card" to="/ideias/clientes-vip"><span><HeartHandshake /></span><div><p lang="en">04 / COMMUNITY</p><h3>Merch que a comunidade quer usar</h3><small>Qualidade e estilo para a marca circular de verdade.</small></div><ArrowRight aria-hidden="true" /></Link>
+            {/* N-063: datas comemorativas e montador de kits estão no menu, mas a
+                home não levava a eles e a numeração saltava de 02 para 04. */}
+            <Link className="occasion-card" to="/datas-comemorativas"><span><CalendarDays /></span><div><p lang="en">05 / CALENDAR</p><h3>Campanha que começa na data certa</h3><small>O calendário mostra o que presentear em cada ocasião, com antecedência.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/montar-kit"><span><Boxes /></span><div><p lang="en">06 / COMBO</p><h3>Kit montado item por item</h3><small>Combine produtos do catálogo e envie a composição no mesmo briefing.</small></div><ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

@@ -44,6 +44,8 @@ jobs:
     env:
       SUPABASE_PROJECT_REF: xlzmclcjdncjfdrjxclt
     steps:
+      # E-181: este é o único clone do job que instala ferramenta de terceiros depois;
+      # não persiste a credencial do Actions na configuração do git.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

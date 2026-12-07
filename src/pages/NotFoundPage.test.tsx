@@ -9,12 +9,13 @@ function Destino() {
 }
 
 describe('página 404 (E-160)', () => {
-  it('oferece busca e três saídas: catálogo, início e contato', () => {
+  it('oferece busca e as seções de maior tráfego na página 404', () => {
     render(<MemoryRouter initialEntries={['/nao-existe']}><Routes><Route path="*" element={<NotFoundPage />} /></Routes></MemoryRouter>);
     expect(screen.getByRole('searchbox', { name: 'Buscar no catálogo' })).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'Atalhos' });
     const hrefs = Array.from(nav.querySelectorAll('a')).map((link) => link.getAttribute('href'));
-    expect(hrefs).toEqual(['/', '/contato']);
+    // N-067: a lista virou os destinos de maior tráfego em vez de só início e contato.
+    expect(hrefs).toEqual(['/', '/datas-comemorativas', '/ideias', '/montar-kit', '/contato']);
     // N-009: a saída fixa vive no componente de retorno, fora da lista de atalhos.
     const returns = screen.getByRole('navigation', { name: 'Caminhos a partir daqui' });
     expect(Array.from(returns.querySelectorAll('a')).map((link) => link.getAttribute('href'))).toEqual(['/catalogo']);

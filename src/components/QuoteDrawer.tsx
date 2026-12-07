@@ -1,22 +1,31 @@
-import { ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2, X } from 'lucide-react';
+import {ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
-import { trackFunnelEvent } from '../lib/analytics';
+import { trackFunnelEvent, type OverlayCloseVia } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
-import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
+import { useDialogLayer } from '../lib/dialogLayer';
+import { backdropDismissProps } from '../lib/overlayDismiss';
+import { quoteLinkState } from '../lib/quoteOrigin';
+import { OverlayCloseButton } from './OverlayCloseButton';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
   const campaignLabels = campaignBriefLabels(cart.campaign);
   const location = useLocation();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  // N-046: o painel vive na URL (`?selecao=1`), como o detalhe de datas. Assim
+  // sobrevive ao recarregamento, abre por link e o gesto de voltar desfaz a
+  // abertura em vez de abandonar a página — sem entrada extra no histórico.
+  const selectionInUrl = searchParams.get('selecao') === '1';
+  const drawerOpen = cart.drawerOpen || selectionInUrl;
   const closeRef = useRef<HTMLButtonElement>(null);
   const clearTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -67,9 +76,9 @@ export function QuoteDrawer() {
   }, [cart.items]);
 
   useEffect(() => {
-    if (cart.drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
+    if (drawerOpen) setManagedShareTokens(managedSharedSelectionTokens());
     else commitDraftsOnCloseRef.current();
-  }, [cart.drawerOpen]);
+  }, [drawerOpen]);
 
   const closeClearConfirmation = useCallback(() => {
     setConfirmClear(false);
@@ -77,67 +86,50 @@ export function QuoteDrawer() {
   }, []);
 
   useEffect(() => {
-    cart.setDrawerOpen(false);
+    cart.setDrawerOpen(selectionInUrl, 'auto');
     // A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável
     // por vir de useState). `cart` é o valor memoizado do contexto e ganha
     // nova referência a cada mudança de estado do carrinho — incluí-lo faria
     // este efeito fechar o drawer a cada edição de item, mesmo sem navegação.
-    // Só a rota deve fechar o drawer.
+    // Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
+  }, [location.pathname, selectionInUrl]);
+
+  // N-046: fechar tira o parâmetro da URL; abrir põe. `replace` para não
+  // empilhar uma entrada por clique com o painel já aberto.
+  function setDrawerOpen(open: boolean, via: OverlayCloseVia = 'action') {
+    if (open) cart.setDrawerOpen(open); else cart.closeDrawer(via);
+    const current = new URLSearchParams(location.search);
+    const hasParam = current.get('selecao') === '1';
+    if (open === hasParam) return;
+    if (open) current.set('selecao', '1'); else current.delete('selecao');
+    void navigate({ pathname: location.pathname, search: current.toString(), hash: location.hash }, { replace: true });
+  }
+
+  useEffect(() => {
+    // Voltar a uma URL com `?selecao=1` precisa reabrir o painel mesmo sem o
+    // estado do carrinho; sair da URL fecha.
+    if (selectionInUrl !== cart.drawerOpen) cart.setDrawerOpen(selectionInUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectionInUrl]);
 
   // N-029: o gesto de voltar fecha o painel, em vez de abandonar a página.
-  useOverlayHistory(cart.drawerOpen, () => cart.setDrawerOpen(false));
+  useOverlayHistory(drawerOpen, () => setDrawerOpen(false, 'navigation'));
+
+  // N-032: o papel de diálogo (trava de rolagem, escape, armadilha de foco e
+  // devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel.
+  useDialogLayer({
+    open: drawerOpen,
+    layerRef: dialogRef,
+    onEscape: () => setDrawerOpen(false, 'escape'),
+    focusOnOpen: () => { if (!confirmClearRef.current) closeRef.current?.focus(); },
+    restoreWhen: 'inside',
+    suspended: () => confirmClearRef.current,
+  });
 
   useEffect(() => {
-    if (!cart.drawerOpen) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const releaseScroll = lockBodyScroll();
-    if (!confirmClearRef.current) closeRef.current?.focus();
-
-    const handleKey = (event: KeyboardEvent) => {
-      if (confirmClearRef.current) return;
-      if (event.key === 'Escape') cart.setDrawerOpen(false);
-      if (event.key !== 'Tab' || !dialogRef.current) return;
-      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
-        'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
-      )];
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    const dialog = dialogRef.current;
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      releaseScroll();
-      window.removeEventListener('keydown', handleKey);
-      // Só devolve o foco se ele ainda está no painel ou caiu no body. Ao trocar de
-      // rota pelo painel, este cleanup pode rodar depois que a nova página já está
-      // na tela; sem a guarda, ele tirava o foco do campo em que a pessoa entrou
-      // (no Safari, o texto digitado em seguida se perdia).
-      const active = document.activeElement;
-      if (!active || active === document.body || dialog?.contains(active)) restoreFocus(previousFocus);
-    };
-    // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
-    // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
-    // campanha, limite...) — uma nova referência a cada edição de item. Incluí-lo
-    // reexecutaria este efeito a cada mudança de quantidade com o drawer aberto,
-    // roubando o foco de volta para closeRef enquanto a pessoa ainda digita.
-    // cart.drawerOpen e cart.setDrawerOpen já cobrem o que o efeito de fato lê.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cart.drawerOpen, cart.setDrawerOpen]);
-
-  useEffect(() => {
-    if (cart.drawerOpen && cart.itemCount === 0) closeRef.current?.focus();
-  }, [cart.drawerOpen, cart.itemCount]);
+    if (drawerOpen && cart.itemCount === 0) closeRef.current?.focus();
+  }, [drawerOpen, cart.itemCount]);
 
   async function shareSelection() {
     if (shareState === 'preparing') return;
@@ -211,13 +203,13 @@ export function QuoteDrawer() {
     updateItemQuantity(item, requested);
   }
 
-  if (!cart.drawerOpen) return null;
+  if (!drawerOpen) return null;
 
   return (
     <div
       className="drawer-backdrop"
       role="presentation"
-      {...backdropDismissProps(() => cart.setDrawerOpen(false))}
+      {...backdropDismissProps(() => setDrawerOpen(false, 'backdrop'))}
     >
       <div
         ref={dialogRef}
@@ -231,9 +223,7 @@ export function QuoteDrawer() {
             <span className="section-kicker">Sua seleção de produtos</span>
             <h2 id="quote-drawer-title">Minha seleção</h2>
           </div>
-          <button ref={closeRef} className="icon-button" onClick={() => cart.setDrawerOpen(false)} aria-label="Fechar seleção">
-            <X size={22} />
-          </button>
+          <OverlayCloseButton ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false, 'close_button')} aria-label="Fechar seleção" />
         </div>
 
         {cart.items.length === 0 ? (
@@ -315,10 +305,12 @@ export function QuoteDrawer() {
                 <strong>Zero checkout. Zero compromisso.</strong>
                 <span>A curadoria analisa sua seleção e transforma tudo em um orçamento real.</span>
               </div>
-              <Link className="button button--green button--wide" to="/orcamento">
+              {/* N-015: a origem viaja no link, para o "Continuar escolhendo" do
+                  briefing devolver o visitante à tela onde ele montou a seleção. */}
+              <Link className="button button--green button--wide" to="/orcamento" state={quoteLinkState(location)}>
                 Transformar em briefing <ArrowRight size={18} />
               </Link>
-              <button className="text-button" type="button" onClick={() => cart.setDrawerOpen(false)}>Continuar escolhendo</button>
+              <button className="text-button" type="button" onClick={() => setDrawerOpen(false)}>Continuar escolhendo</button>
             </div>
           </>
         )}

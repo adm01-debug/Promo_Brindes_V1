@@ -33,6 +33,8 @@ export function CampaignFinder() {
   // edicao" restaura, para o titular nao descobrir depois que mexeu na
   // selecao sem querer (F-37/PF-37).
   const editSnapshotRef = useRef<CampaignSelection | null>(null);
+  // N-154: recomeçar apaga tudo; a cópia das respostas permite desfazer.
+  const [resetSnapshot, setResetSnapshot] = useState<CampaignSelection | null>(null);
 
   function beginEditFromSummary() {
     if (editSnapshotRef.current === null) editSnapshotRef.current = selection;
@@ -42,6 +44,7 @@ export function CampaignFinder() {
   // escolhas que o titular ja tinha confirmado (F-37/PF-37).
   function openSummary() {
     editSnapshotRef.current = null;
+    setResetSnapshot(null);
     setReturnToSummary(false);
     setSequentialReview(false);
     setSummaryVisible(true);
@@ -139,8 +142,16 @@ export function CampaignFinder() {
     editStep(index);
   }
 
+  function undoReset() {
+    if (!resetSnapshot) return;
+    setSelection(resetSnapshot);
+    setResetSnapshot(null);
+    openSummary();
+  }
+
   function reset() {
     editSnapshotRef.current = null;
+    setResetSnapshot(selectedCount ? selection : null);
     setSelection({});
     setStepIndex(0);
     setSummaryVisible(false);
@@ -203,6 +214,12 @@ export function CampaignFinder() {
                 <h3 ref={summaryHeadingRef} tabIndex={-1}>O que entendemos da sua campanha</h3>
                 <p>Confira antes de continuar. Você pode ajustar qualquer resposta.</p>
               </div>
+              {resetSnapshot && (
+                <p className="brief-finder__undo" role="status">
+                  Recomeçamos o questionário e apagamos {Object.keys(resetSnapshot).length === 1 ? '1 resposta' : `${Object.keys(resetSnapshot).length} respostas`}.{' '}
+                  <button type="button" onClick={undoReset}>Desfazer</button>
+                </p>
+              )}
               <div className="bf-grid">
                 {summaryItems.map((item) => {
                   const Icon = item.icon;
@@ -215,6 +232,12 @@ export function CampaignFinder() {
                   );
                 })}
               </div>
+              {resetSnapshot && (
+                <p className="brief-finder__undo" role="status">
+                  Recomeçamos o questionário e apagamos {Object.keys(resetSnapshot).length === 1 ? '1 resposta' : `${Object.keys(resetSnapshot).length} respostas`}.{' '}
+                  <button type="button" onClick={undoReset}>Desfazer</button>
+                </p>
+              )}
               <div className="bf-actions">
                 <button type="button" className="button button--outline" onClick={reviewAll}>Ajustar respostas</button>
                 <button type="button" className="button button--green" onClick={showResults}>Ver minha curadoria <ArrowRight size={17} /></button>
@@ -273,6 +296,12 @@ export function CampaignFinder() {
                 <button className="brief-finder__reset" type="button" onClick={reset}>
                   <RotateCcw size={14} /> Recomeçar · {selectedCount} {selectedCount === 1 ? 'escolha feita' : 'escolhas feitas'}
                 </button>
+              )}
+              {resetSnapshot && (
+                <p className="brief-finder__undo" role="status">
+                  Recomeçamos o questionário e apagamos {Object.keys(resetSnapshot).length === 1 ? '1 resposta' : `${Object.keys(resetSnapshot).length} respostas`}.{' '}
+                  <button type="button" onClick={undoReset}>Desfazer</button>
+                </p>
               )}
             </>
           )}

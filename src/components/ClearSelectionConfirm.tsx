@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 
 export interface ClearSelectionConfirmProps {
@@ -18,22 +19,13 @@ export function ClearSelectionConfirm({ open, itemCount, onCancel, onConfirm, id
   const dialogRef = useRef<HTMLElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    cancelRef.current?.focus();
-    const keepFocus = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); onCancel(); return; }
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])') || []);
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    window.addEventListener('keydown', keepFocus);
-    return () => window.removeEventListener('keydown', keepFocus);
-  }, [onCancel, open]);
+  useDialogLayer({
+    open,
+    layerRef: dialogRef,
+    onEscape: onCancel,
+    focusOnOpen: () => cancelRef.current?.focus(),
+    focusable: 'button:not([disabled])',
+  });
 
   if (!open) return null;
 

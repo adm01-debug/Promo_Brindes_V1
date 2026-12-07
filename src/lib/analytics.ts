@@ -1,6 +1,8 @@
 import { track } from '@vercel/analytics';
 import type { BeforeSendEvent } from '@vercel/analytics/react';
 import type { QuoteBriefingForm, QuoteContact } from '../types';
+import { measurementRefused } from './analyticsConsent';
+import { experimentProperties } from './experiments';
 
 // Contrato dos eventos de navegação, sobreposição, falha e briefing (lote L02).
 // Os tipos abaixo só aceitam nomes de superfície, campo ou faixa: nunca o texto
@@ -11,6 +13,8 @@ export type NavigationSurface = 'header' | 'mobile_menu' | 'footer' | 'floating'
 export type OverlayName = 'selection' | 'mobile_menu' | 'filters' | 'comparison' | 'dialog';
 /** O que abriu a sobreposição; para a seleção, o gatilho de origem (N-192). */
 export type OverlayTrigger = 'header' | 'floating' | 'card' | 'product' | 'kit' | 'auto' | 'button';
+// N-192: fechar sem saber por onde perde a diferença entre gesto, Escape e botão.
+export type OverlayCloseVia = 'close_button' | 'backdrop' | 'escape' | 'navigation' | 'action';
 /** Bloco cujo carregamento falhou ou foi tentado de novo (N-096, N-196). */
 export type LoadSurface = 'catalog' | 'featured' | 'categories' | 'product' | 'related' | 'idea' | 'chunk';
 export type LoadFailureReason = 'network' | 'timeout' | 'server' | 'not_found' | 'unknown';
@@ -22,7 +26,9 @@ export type DraftAgeBand = 'ate-1h' | 'ate-1d' | 'ate-7d' | 'acima-7d';
 export type FirstSelectionBand = 'ate-30s' | 'ate-2min' | 'ate-10min' | 'acima-10min';
 /** Origem editorial de uma visita ou seleção (NOVO-UX-06). */
 export type EditorialSource = 'idea' | 'occasion' | 'catalog_library' | 'campaign_finder';
-export type CatalogFilterDimension = 'categoria' | 'cor' | 'material' | 'campanha' | 'destaque' | 'personalizavel' | 'ordem';
+export type CatalogFilterDimension = 'categoria' | 'cor' | 'material' | 'campanha' | 'destaque' | 'personalizavel' | 'embalagem' | 'ocasiao' | 'ordem';
+/** N-178: `todos` identifica a limpeza que apaga várias dimensões de uma vez. */
+export type CatalogFilterChangeScope = CatalogFilterDimension | 'todos';
 
 export interface FunnelEventMap {
   search_started: { source: 'home' | 'catalog' | 'header'; query_length: number; suggestion: boolean };
@@ -37,10 +43,15 @@ export interface FunnelEventMap {
   catalog_library_filtered: { theme: string; has_query: boolean; result_count: number };
   catalog_collection_opened: { catalog_id: string; format: 'online' | 'pdf' | 'digital' };
   catalog_collection_shared: { catalog_id: string; format: 'online' | 'pdf' | 'digital' };
+  catalog_shared: { result_count: number; active_filters: number; has_query: boolean };
   catalog_briefing_started: { source: 'library' };
   kit_composition_added: { component_count: number; kit_quantity: number };
   briefing_started: { item_count: number };
   quote_submitted: { item_count: number; has_deadline: boolean };
+  // N-191: caminho de reserva. Abrir o rascunho de e-mail não é pedido enviado —
+  // o visitante pode fechar o cliente de e-mail — e por isso tem evento próprio,
+  // etapa intermediária do funil. O número de pedidos recebidos vem do banco.
+  quote_email_draft_opened: { item_count: number };
   quote_submission_failed: { item_count: number; reason: 'network' | 'rate_limited' | 'conflict' | 'validation' | 'timeout' | 'unknown' };
   selection_printed: { item_count: number };
   selection_shared: { item_count: number; mode: 'native' | 'copy' };
@@ -51,7 +62,7 @@ export interface FunnelEventMap {
   customer_adjustment_requested: { item_count: number };
   customer_proposal_opened: { version: number };
   social_link_opened: { network: 'instagram' | 'facebook' | 'pinterest' | 'youtube' };
-  whatsapp_opened: { placement: 'contact' | 'utility' | 'footer' | 'catalog' };
+  whatsapp_opened: { placement: 'contact' | 'utility' | 'footer' | 'catalog' | 'mobile_menu' };
   occasion_filtered: { has_query: boolean; audience: 'todos' | 'clientes' | 'colaboradores' | 'eventos' | 'comunidade'; month: number; result_count: number };
   occasion_opened: { occasion_id: string; year: number };
   occasion_saved: { occasion_id: string; saved: boolean };
@@ -59,6 +70,9 @@ export interface FunnelEventMap {
   occasion_exported: { occasion_id: string; type: 'occasion' | 'planning' };
   occasion_catalog_opened: { occasion_id: string; idea: string };
   idea_landing_viewed: { topic: string; result_count: number };
+  // N-065: o índice abre a mesma curadoria da landing; separar o evento mantém
+  // a conversão da landing comparável com a do índice.
+  idea_index_opened: { topic: string; placement: 'card' | 'atalho' };
   idea_catalog_opened: { topic: string; placement: 'hero' | 'referencias' };
   contact_submitted: { channel: 'form'; has_message: boolean };
   contact_draft_opened: { has_message: boolean };
@@ -81,13 +95,10 @@ export interface FunnelEventMap {
   // overlay_* cobre as demais sobreposições e o fechamento de todas.
   selection_opened: { trigger: OverlayTrigger; item_count: number };
   overlay_opened: { overlay: OverlayName; trigger: OverlayTrigger };
-  overlay_closed: { overlay: OverlayName; via: 'close_button' | 'backdrop' | 'escape' | 'navigation' | 'action' };
+  overlay_closed: { overlay: OverlayName; via: OverlayCloseVia };
   load_failed: { surface: LoadSurface; route: string; reason?: LoadFailureReason };
   load_retried: { surface: LoadSurface; route: string };
-  filter_changed: { dimension: CatalogFilterDimension; action: 'applied' | 'removed' | 'cleared'; active_filters: number };
-  // Abrir o cliente de e-mail não é pedido recebido: etapa intermediária,
-  // nunca somada a quote_submitted (N-191).
-  quote_email_draft_opened: { item_count: number };
+  filter_changed: { dimension: CatalogFilterChangeScope; action: 'applied' | 'removed' | 'cleared'; active_filters: number };
   quote_validation_failed: { field: QuoteFormField };
   quote_draft_resumed: { age_band: DraftAgeBand; item_count: number };
   quote_draft_discarded: { age_band: DraftAgeBand };
@@ -116,6 +127,7 @@ const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof Funne
   catalog_library_filtered: ['theme', 'has_query', 'result_count'],
   catalog_collection_opened: ['catalog_id', 'format'],
   catalog_collection_shared: ['catalog_id', 'format'],
+  catalog_shared: ['result_count', 'active_filters', 'has_query'],
   catalog_briefing_started: ['source'],
   kit_composition_added: ['component_count', 'kit_quantity'],
   briefing_started: ['item_count'],
@@ -138,6 +150,7 @@ const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof Funne
   occasion_exported: ['occasion_id', 'type'],
   occasion_catalog_opened: ['occasion_id', 'idea'],
   idea_landing_viewed: ['topic', 'result_count'],
+  idea_index_opened: ['topic', 'placement'],
   idea_catalog_opened: ['topic', 'placement'],
   contact_submitted: ['channel', 'has_message'],
   contact_draft_opened: ['has_message'],
@@ -183,7 +196,7 @@ function safeProperties<Name extends FunnelEventName>(name: Name, properties: Fu
 
 const PUBLIC_ANALYTICS_PATHS = new Set([
   '/', '/catalogo', '/catalogos', '/montar-kit', '/datas-comemorativas', '/orcamento',
-  '/selecoes/compartilhada', '/sobre', '/contato', '/privacidade',
+  '/selecoes/compartilhada', '/ideias', '/sobre', '/contato', '/privacidade', '/mapa-do-site',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta',
 ]);
 
@@ -244,9 +257,23 @@ export function firstSelectionBand(elapsedMs: number): FirstSelectionBand {
   return 'acima-10min';
 }
 
+/**
+ * N-073 — uso da orientação: item de menu ativo clicado, trilha e retorno à lista.
+ * Origem sai da rota atual (redigida pelo contrato); destino é o link escolhido.
+ */
+export function trackNavigationUsed(surface: NavigationSurface, destination: string): void {
+  const origin = typeof window === 'undefined' ? '/' : `${window.location.pathname}${window.location.search}`;
+  trackFunnelEvent('navigation_used', { surface, destination, origin });
+}
+
 export function trackFunnelEvent<Name extends FunnelEventName>(name: Name, properties: FunnelEventMap[Name]): void {
+  // N-200/L20: a recusa do visitante e os sinais GPC/DNT bloqueiam tudo — funil
+  // e erro de frontend saem pelo mesmo caminho.
+  if (measurementRefused()) return;
   try {
-    const safe = safeProperties(name, properties);
+    // A faixa do experimento entra depois da lista branca: é um valor próprio
+    // ('a' | 'b'), não dado do titular, e não pode ser descartado pelo filtro.
+    const safe = { ...safeProperties(name, properties), ...experimentProperties() };
     track(name, safe);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('promo:analytics', { detail: { name, properties: safe } }));

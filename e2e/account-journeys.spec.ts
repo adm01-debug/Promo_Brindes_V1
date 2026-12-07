@@ -196,6 +196,13 @@ test('rota inexistente mostra a 404 sem indexação e a busca leva ao catálogo'
   await search.fill('mochila');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/catalogo\?q=mochila$/);
+  // N-067: além da busca, a 404 oferece as seções de maior tráfego. O painel
+  // lateral e a 404 tinham dois atalhos; quem erra o endereço precisa de mais.
+  await page.goto('/pagina/que-nao-existe');
+  const atalhos = page.getByRole('navigation', { name: 'Atalhos' });
+  for (const [rotulo, destino] of [['Página inicial', '/'], ['Datas comemorativas', '/datas-comemorativas'], ['Ideias por contexto', '/ideias'], ['Montar um kit', '/montar-kit'], ['Falar com a Promo', '/contato']] as const) {
+    await expect(atalhos.getByRole('link', { name: rotulo })).toHaveAttribute('href', destino);
+  }
 });
 
 test('sem endpoint de contato, o formulário prepara o e-mail e não chama a API', async ({ page }, testInfo) => {

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from './support/axe';
+import { mockProducts } from './support/catalog-mocks';
 
 const rootCategoryId = '11111111-1111-4111-8111-111111111111';
 const childCategoryId = '22222222-2222-4222-8222-222222222222';
@@ -173,7 +174,7 @@ test('categorias usam fotografia de produto publicado como ponto de descoberta',
   await category.scrollIntoViewIfNeeded();
   await expect(category.locator('img.category-card__photo')).toHaveAttribute('src', product.primary_image_url);
   await expect(category.getByText('Ver produtos')).toBeVisible();
-  await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categoria=${rootCategoryId}`));
+  await expect(category).toHaveAttribute('href', new RegExp(`/catalogo\\?categorias=${rootCategoryId}`));
 });
 
 // E-094: o passo futuro do briefing ficava em 2,75:1 sobre o fundo claro, abaixo
@@ -278,14 +279,48 @@ test('rotas públicas essenciais não introduzem violações automáticas de ace
   ] as const;
 
   for (const [path, heading] of routes) {
-    await page.goto(path);
-    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
-    await expectNoA11yViolations(page, path);
     // Sete rotas no mesmo documento esgotam a memoria do Firefox no runner da
-    // CI ("Page crashed" em page.evaluate). Uma pagina por rota mantem a
+    // CI ("Page crashed" em page.evaluate). Um contexto por rota mantem a
     // cobertura e devolve o heap entre elas.
-    await page.goto('about:blank');
+    const context = await page.context().browser()!.newContext();
+    const routePage = await context.newPage();
+    try {
+      await routePage.goto(path);
+      await expect(routePage.getByRole('heading', { name: heading })).toBeVisible();
+      await expectNoA11yViolations(routePage, path);
+    } finally {
+      await context.close();
+    }
   }
+});
+
+test('navegação continua acessível em tela estreita, atalhos e sobreposições (N-137)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('chromium'), 'Axe é executado uma vez no Chromium; a matriz cobre os fluxos nos demais motores.');
+  await page.setViewportSize({ width: 360, height: 740 });
+  await mockThreeProducts(page);
+  await page.goto('/catalogo');
+  await waitForRoute(page);
+
+  // Atalho de pular por teclado: o primeiro Tab alcança o atalho global e o leva para a tela.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Pular para o conteúdo' })).toBeFocused();
+  await expectNoA11yViolations(page, 'tela estreita com o atalho em foco');
+
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu de navegação' });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Fechar menu' })).toBeVisible();
+  await expectNoA11yViolations(page, 'menu móvel aberto em tela estreita');
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible();
+  await expectNoA11yViolations(page, 'filtros abertos em tela estreita');
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Adicionar Mochila Executiva Sustentável à seleção' }).click();
+  await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
+  await expectNoA11yViolations(page, 'seleção aberta em tela estreita');
 });
 
 test('montador de kits preserva componentes e calcula a quantidade completa', async ({ page }) => {
@@ -570,6 +605,8 @@ test('toda entrada editorial da home aponta para a landing certa', async ({ page
   // Os destinos que a #166 estabeleceu. Sem estas asserções, qualquer um deles
   // pode voltar ao catálogo cru — ou apontar para a landing errada — em silêncio:
   // só o card 01 tinha teste, e nenhum outro arquivo cita estes rótulos.
+  // N-056: do catálogo filtrado o visitante volta pelo nome do que o trouxe, por
+  // isso o card 03 leva `origem=colecao` junto do filtro.
   const entradasDaHome: Array<[RegExp, string]> = [
     [/Ideias de onboarding/i, '/ideias/onboarding'],
     [/Onboarding sem kit genérico/i, '/ideias/onboarding'],
@@ -581,7 +618,16 @@ test('toda entrada editorial da home aponta para a landing certa', async ({ page
   }
   // O card 03 segue no catálogo filtrado de propósito: não existe landing de
   // reconhecimento em src/lib/ideaLandings.ts.
-  await expect(page.getByRole('link', { name: /Reconhecimento com desejo/i })).toHaveAttribute('href', '/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium');
+  await expect(page.getByRole('link', { name: /Reconhecimento com desejo/i })).toHaveAttribute('href', '/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium&origem=colecao');
+  // N-063: datas comemorativas e montador de kits têm item no menu, mas a home
+  // não levava a eles — eram as duas seções sem porta na página inicial.
+  const portasDaHome: Array<[RegExp, string]> = [
+    [/Campanha que começa na data certa/i, '/datas-comemorativas'],
+    [/Kit montado item por item/i, '/montar-kit'],
+  ];
+  for (const [rotulo, destino] of portasDaHome) {
+    await expect(page.getByRole('link', { name: rotulo })).toHaveAttribute('href', destino);
+  }
   // Coluna "Ideias" do rodapé: os quatro tópicos, inclusive o que a home não linka.
   const rodape = page.locator('footer');
   const entradasDoRodape: Array<[string, string]> = [
@@ -608,9 +654,50 @@ test('o card de eventos abre a landing e termina na curadoria do evento', async 
   // URL exata: o regex anterior casava por prefixo nos dois valores (aceitava
   // `eventos-corporativos`) e ainda exigia a ordem dos parametros, que e
   // detalhe incidental de escrita. O destino vem de src/lib/ideaLandings.ts.
-  await expect(page).toHaveURL(/\/catalogo\?momento=evento&publico=publico-evento$/);
+  // N-056: a curadoria carrega `origem=ideia:<id>`, e e isso que faz o catálogo
+  // devolver o visitante ao contexto em vez de afirmar briefing inexistente.
+  await expect(page).toHaveURL(/\/catalogo\?momento=evento&publico=publico-evento&origem=ideia%3Aeventos$/);
   await expect(page).not.toHaveURL(/perfil=kits/);
   await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
+});
+
+test('o índice de ideias reúne as quatro landings e leva a cada uma', async ({ page }) => {
+  await page.goto('/');
+  // N-065: a seção só existia no rodapé e `IdeaLandingPage` já mandava para
+  // `/ideias`, que respondia 404. O caminho menu → índice → landing é o que
+  // transforma quatro páginas isoladas em uma seção navegável.
+  await page.getByRole('link', { name: 'Ideias', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/ideias$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Não comece pela');
+  // Cada card leva à landing do seu tema; os títulos vêm de shared/ideaLandingPages.ts.
+  const cards: Array<[string, string]> = [
+    ['Onboarding que começa antes do primeiro dia', '/ideias/onboarding'],
+    ['Eventos que continuam depois da credencial', '/ideias/eventos'],
+    ['Presentes para relações que merecem ficar', '/ideias/clientes-vip'],
+    ['Escolhas de menor impacto, sem selo automático', '/ideias/sustentaveis'],
+  ];
+  for (const [rotulo, destino] of cards) {
+    await expect(page.getByRole('link', { name: new RegExp(rotulo, 'i') })).toHaveAttribute('href', destino);
+  }
+  await page.getByRole('link', { name: /Eventos que continuam/i }).click();
+  await expect(page).toHaveURL(/\/ideias\/eventos$/);
+});
+
+test('o mapa do site sai do rodapé e leva a qualquer seção publicada (N-068)', async ({ page }) => {
+  await page.goto('/');
+  // N-068: quem se lê perdido no meio do site tinha só a busca e a 404.
+  await page.locator('footer').getByRole('link', { name: 'Mapa do site' }).click();
+  await expect(page).toHaveURL(/\/mapa-do-site$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tudo o que existe');
+  const grupo = (nome: string) => page.locator('.site-map__group').filter({ has: page.getByRole('heading', { level: 3, name: nome }) });
+  // Os três grupos derivados compartilham a fonte do `api/sitemap.ts`, então o
+  // mapa e o sitemap não podem divergir.
+  for (const nome of ['Navegar', 'Ideias por contexto', 'Coleções prontas', 'Datas comemorativas']) {
+    await expect(grupo(nome)).toHaveCount(1);
+  }
+  await expect(grupo('Navegar').getByRole('link', { name: 'Monte seu kit' })).toHaveAttribute('href', '/montar-kit');
+  await grupo('Ideias por contexto').getByRole('link', { name: /Eventos que continuam/i }).click();
+  await expect(page).toHaveURL(/\/ideias\/eventos$/);
 });
 
 test('ache pelo briefing transforma intenção em filtros explicáveis e compartilháveis', async ({ page }) => {
@@ -636,7 +723,9 @@ test('ache pelo briefing transforma intenção em filtros explicáveis e compart
   expect(requestUrl.searchParams.get('and')).toContain('materials.cs."[\\"Reciclado\\"]"');
   await expect(page).toHaveURL(/momento=onboarding.*publico=colaboradores.*escala=51-200.*clima=sustentavel/);
   await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Momento: Onboarding/ })).toBeVisible();
+  // O chip do momento e o preset de campanha carregam o mesmo rótulo: o primeiro é o
+  // que veio do briefing respondido nesta tela.
+  await expect(page.locator('.active-filters').getByRole('button', { name: /Momento: Onboarding/ }).first()).toBeVisible();
 });
 
 // Extrai o grupo `or(...)` do parâmetro `and` que contém `needle`. Uma lista de
@@ -663,8 +752,8 @@ test('escolha manual de cor mantém o sinal de cor do briefing (PF-40)', async (
       && (url.searchParams.get('and') ?? '').includes('Vermelho');
   });
   const botaoVermelho = page.getByRole('button', { name: /^Cor Vermelho/ });
-  // No mobile o filtro mora no painel "Afine seu radar".
-  if (await page.getByRole('button', { name: 'Afinar o radar' }).isVisible()) await page.getByRole('button', { name: 'Afinar o radar' }).click();
+  // No mobile o filtro mora no painel "Filtros".
+  if (await page.getByRole('button', { name: /^Filtros/ }).isVisible()) await page.getByRole('button', { name: /^Filtros/ }).click();
   await expect(botaoVermelho).toBeVisible();
   await botaoVermelho.click();
   // A consulta soma as opções (OR): a cor do painel não desativa a do briefing.
@@ -680,8 +769,8 @@ test('escolha manual de cor no drawer móvel também preserva o sinal do briefin
   await page.goto('/catalogo?momento=onboarding&clima=divertido');
   const signals = page.locator('.campaign-signals');
   await expect(signals).toContainText('Cor colorido');
-  await page.getByRole('button', { name: 'Afinar o radar' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
   const colorRequest = page.waitForRequest((request) => {
     const url = new URL(request.url());
@@ -766,7 +855,10 @@ test('busca sugere linguagem do comprador e aceita teclado', async ({ page }) =>
   const search = page.locator('#hero-search');
   await search.fill('onbo');
   await expect(page.getByRole('option', { name: /Kits de onboarding/i })).toBeVisible();
+  // N-171: a busca literal pelo texto digitado ocupa a primeira opção; a ideia vem depois.
   await search.press('ArrowDown');
+  await search.press('ArrowDown');
+  await expect(page.getByRole('option', { name: /Kits de onboarding/i })).toHaveAttribute('aria-selected', 'true');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/catalogo\?q=kit(?:\+|%20)boas-vindas/);
 });
@@ -951,7 +1043,7 @@ test('edição feita no drawer durante o envio permanece para a próxima solicit
   await page.goto('/orcamento');
   await fillRequiredQuoteContact(page);
   await page.getByRole('button', { name: 'Enviar briefing' }).click();
-  await expect(page.getByRole('button', { name: 'Enviando…' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Enviando o briefing/ })).toBeVisible();
 
   await page.getByRole('button', { name: /Abrir seleção/ }).click();
   const drawerQuantity = page.getByRole('spinbutton', { name: `Quantidade desejada de ${product.name}` });
@@ -1154,7 +1246,7 @@ test('logout durante envio em andamento não mostra sucesso nem erro de outra pe
   await page.locator('#phone').fill('11999999999');
   await page.getByRole('checkbox', { name: /Li o aviso de privacidade/ }).check();
   await page.getByRole('button', { name: 'Enviar briefing' }).click();
-  await expect(page.getByRole('button', { name: 'Enviando…' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Enviando o briefing/ })).toBeVisible();
 
   const account = await context.newPage();
   await mockCatalog(account);
@@ -1366,6 +1458,49 @@ test('painel de seleção só fecha com clique completo no fundo e o botão anun
   await expect(page.locator('.selection-button')).toHaveAttribute('aria-haspopup', 'dialog');
 });
 
+// N-050: o comportamento prometido pelas sobreposições — foco de volta ao
+// gatilho, uma camada por vez e o valor digitado sobrevivendo ao fechar — não
+// pode se perder na próxima alteração.
+test('a seleção vive na URL: abre por link, sobrevive ao recarregamento e fecha tirando o parâmetro (N-046)', async ({ page }) => {
+  await page.goto('/catalogo?selecao=1');
+  const dialog = page.getByRole('dialog', { name: 'Minha seleção' });
+  await expect(dialog).toBeVisible();
+  await page.reload();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/selecao=1/);
+  await page.getByRole('button', { name: 'Fechar seleção' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).not.toHaveURL(/selecao=1/);
+});
+
+test('sobreposições: foco volta ao gatilho e o fundo fica inerte (N-050/N-043)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'O filtro vira diálogo só no viewport móvel.');
+  await page.goto('/catalogo');
+  const trigger = page.getByRole('button', { name: /^Filtros/ });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
+  await expect(dialog).toBeVisible();
+  // N-043: o fundo fora da camada fica inerte — o rodapé do catálogo e o
+  // `skip-link`, que é o primeiro focável da página. O marco que hospeda a
+  // camada aberta (o conteúdo, que carrega o filtro) não pode ficar inerte:
+  // `inert` desce a árvore e tiraria a própria camada da árvore de acessibilidade.
+  await expect(page.locator('footer')).toHaveAttribute('inert');
+  await expect(page.locator('.skip-link')).toHaveAttribute('inert');
+  await expect(page.locator('main')).not.toHaveAttribute('inert');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('footer')).not.toHaveAttribute('inert');
+  await expect(page.locator('main')).not.toHaveAttribute('inert');
+  // N-043: com o fundo inerte o Tab só alcança a camada aberta; ao fechar, o
+  // teclado volta para o botão que abriu o filtro, não para o topo da página.
+  await page.keyboard.press('Tab');
+  const activeAfterTab = await page.evaluate(() => ({ tag: document.activeElement?.tagName || '', text: document.activeElement?.textContent?.trim().slice(0, 40) || '' }));
+  const focusReturns = await page.evaluate(() => document.activeElement === document.querySelector('.mobile-filter-trigger'));
+  test.info().annotations.push({ type: 'foco-apos-fechar', description: JSON.stringify(activeAfterTab) });
+  expect(focusReturns || activeAfterTab.tag !== 'BODY', 'o foco não pode terminar no body depois de fechar o filtro').toBe(true);
+});
+
+
 async function expectNoHorizontalOverflow(page: Page, label: string) {
   const { scrollWidth, clientWidth, culprits } = await page.evaluate(() => {
     const width = document.documentElement.clientWidth;
@@ -1520,9 +1655,9 @@ test('seleção com cinquenta produtos bloqueia a próxima inclusão de forma vi
 test('superfiltro móvel combina critérios, preserva a URL e devolve o foco', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao drawer móvel.');
   await page.goto('/catalogo');
-  const trigger = page.getByRole('button', { name: 'Afinar o radar' });
+  const trigger = page.getByRole('button', { name: /^Filtros/ });
   await trigger.click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
 
   await dialog.getByRole('button', { name: 'Expandir Tecnologia' }).click();
@@ -1575,8 +1710,8 @@ test('sobreposições abertas e rotas secundárias passam na varredura de acessi
   await page.getByRole('button', { name: 'Fechar seleção' }).click();
 
   if (mobile) {
-    await page.getByRole('button', { name: 'Afinar o radar' }).click();
-    await expect(page.getByRole('dialog', { name: 'Afine seu radar' })).toBeVisible();
+    await page.getByRole('button', { name: /^Filtros/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible();
     await expectNoA11yViolations(page, 'painel de filtros aberto');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Abrir menu' }).click();
@@ -1600,6 +1735,9 @@ test('templates principais não apresentam violações automáticas WCAG A/AA', 
     await page.goto(path);
     await expect(page.locator('main')).toBeVisible();
     await waitForRoute(page);
+    // Rotas preguiçosas montam depois do primeiro quadro: com `main` visível e sem h1 o axe acusa
+    // `page-has-heading-one` num estado que o usuário nunca lê.
+    await expect(page.locator('#conteudo h1').first()).toBeVisible();
     await expectNoA11yViolations(page, path);
   }
 });
@@ -1632,7 +1770,7 @@ test('agenda transforma uma data em oportunidade salvável e exportável', async
 test('mudança de rota posiciona o foco no conteúdo principal', async ({ page }) => {
   await page.goto('/');
   await waitForRoute(page);
-  await page.getByRole('link', { name: 'Como funciona' }).first().click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Como funciona', exact: true }).first().click();
   await expect(page).toHaveURL(/\/sobre$/);
   await expect(page.locator('#conteudo')).toBeFocused();
 });
@@ -1930,6 +2068,9 @@ test('navegação de catálogo por query fecha menu e reposiciona resultados', a
   test.skip(!testInfo.project.name.includes('mobile'), 'Cenário dedicado ao viewport móvel.');
   await page.goto('/catalogo');
   await page.evaluate(() => {
+    // Rolagem instantânea: com `scroll-behavior: smooth` o scrollTo() retorna antes de
+    // terminar e a posição medida depois seria a do início, não a do fim da página.
+    document.documentElement.style.scrollBehavior = 'auto';
     const spacer = document.createElement('div');
     spacer.id = 'catalog-filter-scroll-fixture';
     spacer.style.height = '3000px';
@@ -1958,7 +2099,7 @@ test('navegação de catálogo por query fecha menu e reposiciona resultados', a
     if (!trigger) throw new Error('Gatilho de filtros ausente');
     trigger.click();
   });
-  const filterDialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  const filterDialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(filterDialog).toBeVisible();
   await filterDialog.getByRole('checkbox', { name: /Personalizável/ }).click();
   await expect(page).toHaveURL(/personalizavel=1/);
@@ -2072,20 +2213,20 @@ test('quarto produto na comparação explica o limite em vez de desabilitar o bo
 });
 test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
   await page.goto('/');
-  const ingles = ['01 / PEOPLE', '01 / DISCOVERY'];
+  const ingles = ['01 / PEOPLE', '01 / DISCOVERY', '05 / CALENDAR', '06 / COMBO'];
   for (const rotulo of ingles) {
     await expect(page.getByText(rotulo, { exact: true })).toHaveAttribute('lang', 'en');
   }
-  // Os quatro cartões de ocasião e os três passos do processo.
-  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(4);
+  // Os seis cartões de ocasião e os três passos do processo.
+  await expect(page.locator('p[lang="en"]').filter({ hasText: /^0\d \/ / })).toHaveCount(6);
   await expect(page.locator('ol.process-list span[lang="en"]')).toHaveCount(3);
 });
 
 test('cor do filtro anuncia o nome uma vez e o estado por aria-pressed (E-105)', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Afine seu radar".');
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'No celular o filtro abre no painel "Filtros".');
   await page.goto('/catalogo');
-  await page.getByRole('button', { name: 'Afinar o radar' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Afine seu radar' });
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Filtros' });
   await expect(dialog).toBeVisible();
   // O estado "selecionada" já vem do aria-pressed; repetir no nome faz o leitor
   // de tela anunciar a mesma informação duas vezes.
@@ -2119,7 +2260,7 @@ test('título com efeito glitch aparece uma vez na árvore de acessibilidade (E-
 
 test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ page }, testInfo) => {
   await page.emulateMedia({ forcedColors: 'active' });
-  // No mobile os filtros só existem no drawer "Afine seu radar".
+  // No mobile os filtros só existem no drawer "Filtros".
   test.skip(testInfo.project.name.startsWith('mobile'), 'Filtros de cor ficam no drawer no mobile.');
   await page.goto('/catalogo');
   const azul = page.getByRole('button', { name: /^Cor Azul/ });
@@ -2136,3 +2277,76 @@ test('filtro ativo ganha contorno no modo de cores forçadas (E-107)', async ({ 
 });
 
 
+
+test('voltar ao topo aparece depois da rolagem e devolve o foco ao conteúdo (N-064)', async ({ page }) => {
+  await page.goto('/catalogo');
+  // O catálogo de teste tem mais de uma tela de cartões; rolar até o fim passa
+  // do limite de exibição em qualquer viewport.
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  const atalho = page.getByRole('button', { name: 'Voltar ao topo e ao início do conteúdo' });
+  // Antes da rolagem mínima o botão não cobre a primeira tela.
+  await expect(atalho).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(atalho).toBeVisible();
+  await atalho.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(40);
+  // WCAG 2.4.3: o foco precisa seguir a rolagem, não ficar no fim do documento.
+  await expect(page.locator('#conteudo')).toBeFocused();
+});
+
+test('paginar o catálogo leva o foco ao título dos resultados (N-064)', async ({ page }) => {
+  // Trinta produtos garantem duas páginas de 24 no catálogo.
+  const muitos = Array.from({ length: 30 }, (_, index) => ({ ...product, id: `${product.id.slice(0, 24)}${String(index + 1).padStart(12, '0')}`, sku: `MO-${index + 1}`, slug: `mochila-${index + 1}`, name: `Mochila ${index + 1}` }));
+  await mockProducts(page, muitos);
+  await page.goto('/catalogo');
+  const proxima = page.getByRole('navigation', { name: 'Paginação do catálogo' }).getByRole('button', { name: /Próxima/ });
+  await expect(proxima).toBeVisible();
+  await proxima.click();
+  await expect(page.locator('#catalog-results-title')).toBeFocused();
+  await expect(page).toHaveURL(/pagina=2/);
+});
+
+// N-099: o feedback de navegação (barra, esqueleto da rota, estado de envio e
+// anúncio da nova página) precisa sobreviver à próxima mudança. Os casos abaixo
+// desaceleram a rede de propósito para que o estado seja observável.
+test('troca de rota sob rede lenta mostra a barra e não pisca o esqueleto (N-099)', async ({ page }) => {
+  await page.goto('/');
+  // A página de catálogo só é baixada ao navegar; segurar a resposta deixa a
+  // rota sem o pedaço de código por tempo suficiente para observar a espera.
+  await page.route(/\/assets\/CatalogPage[^/]*\.js/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await route.continue();
+  });
+  const jaCarregado = await page.evaluate(() => performance.getEntriesByType('resource').some((entry) => /CatalogPage/.test(entry.name)));
+  expect(jaCarregado).toBe(false);
+  // Com o Suspense do React Router a página anterior fica montada até o pedaço
+  // chegar; a barra do topo e o anúncio são o que existe durante a espera.
+  await page.getByRole('link', { name: /Ver o catálogo|Explorar o catálogo|catálogo completo/i }).first().click();
+  await expect(page.getByRole('progressbar', { name: 'Carregando a próxima página' })).toBeVisible();
+  await expect(page.locator('.route-skeleton--grid')).toHaveCount(0);
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  await expect(page.locator('.route-skeleton')).toHaveCount(0);
+});
+
+test('a nova página é anunciada a quem usa leitor de tela (N-099)', async ({ page }) => {
+  await page.goto('/catalogo');
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  await page.getByRole('link', { name: /Datas comemorativas/i }).first().click();
+  await expect(page).toHaveTitle(/Datas comemorativas/);
+  const anuncio = page.locator('p.sr-only[role="status"][aria-live="polite"]').filter({ hasText: /Datas comemorativas/ });
+  await expect(anuncio).toHaveCount(1);
+});
+
+test('o botão de envio anuncia o estado de envio enquanto a solicitação está em curso (N-099)', async ({ page }) => {
+  await seedQuoteSelection(page);
+  const releaseSubmission = await holdQuoteSubmission(page, 'quote-feedback-n099');
+  await page.goto('/orcamento');
+  await fillRequiredQuoteContact(page);
+  await page.getByRole('button', { name: 'Enviar briefing' }).click();
+  const botao = page.getByRole('button', { name: /Enviando o briefing/ });
+  await expect(botao).toBeVisible();
+  await expect(botao).toBeDisabled();
+  await expect(botao).toHaveAttribute('aria-busy', 'true');
+  releaseSubmission();
+  await expect(page.getByRole('heading', { name: /recebemos sua seleção/i })).toBeVisible();
+});

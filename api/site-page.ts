@@ -3,12 +3,14 @@ import { configuredSiteOrigin, loadAppShell } from './_lib/publicProductPage.js'
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYears.js';
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
-import { ideaLandingIds, ideaLandingMeta } from '../shared/ideaLandingPages.js';
+import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
 import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
-import { catalogCanonicalPath, publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
-import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
+import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
+import { catalogBaseline, catalogIndexDecision } from '../shared/catalogIndexing.js';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
+import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 
 interface VercelRequest {
@@ -41,13 +43,21 @@ function publicPage(path: string, meta: PageMeta): StaticPage {
 }
 
 const pages: Record<string, StaticPage> = {
-  catalogo: publicPage(catalogCanonicalPath(), publicPageMeta.catalogo),
+  // N-177: canonical e indexação do catálogo vêm da lista branca, nos dois lados.
+  catalogo: { ...publicPage(catalogBaseline(), publicPageMeta.catalogo), noIndex: false },
   catalogos: { path: '/catalogos', title: `${CATALOGS_INDEX_TITLE} | ${SITE_NAME}`, description: CATALOGS_INDEX_DESCRIPTION },
   montarKit: publicPage('/montar-kit', publicPageMeta.montarKit),
   datas: publicPage('/datas-comemorativas', publicPageMeta.datas),
   sobre: publicPage('/sobre', publicPageMeta.sobre),
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
+  mapaSite: {
+    path: SITE_MAP_PATH,
+    title: `${publicPageMeta.mapasite.title} | ${SITE_NAME}`,
+    description: publicPageMeta.mapasite.description,
+    // N-068: as migalhas listam as mesmas seções fixas que a página mostra.
+    breadcrumbs: [{ name: siteMapFixedLinks[0]?.label ?? 'Página inicial', path: '/' }, { name: publicPageMeta.mapasite.title, path: SITE_MAP_PATH }],
+  },
   orcamento: { path: '/orcamento', title: 'Solicitar orçamento | Promo Brindes', description: 'Revise sua seleção e envie seu briefing para receber uma proposta personalizada.', noIndex: true },
   // N-014: confirmação do briefing. O recibo vive no armazenamento da sessão do
   // visitante, então o shell só entrega o documento e os metadados da rota.
@@ -76,6 +86,16 @@ const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map(
   breadcrumbs: ideaLandingBreadcrumbs(id, ideaLandingMeta[id].title),
 }]));
 
+// N-065: o índice da seção. Entra no mesmo mapa das landings porque as duas rotas
+// são `/ideias` e `/ideias/:topic`; sem ele, `/ideias` respondia 404 com `noindex`
+// enquanto a trilha da landing já apontava para cá.
+const ideaIndexPage: StaticPage = {
+  path: IDEA_INDEX_PATH,
+  title: `${ideaLandingMeta.ideias.title} | ${SITE_NAME}`,
+  description: ideaLandingMeta.ideias.description,
+  breadcrumbs: ideaIndexBreadcrumbs(),
+};
+
 function queryValue(request: VercelRequest, key: Exclude<keyof SitePageQuery, 'page'>): string {
   // E-013: o contrato dos parâmetros vive em `api/_lib/schemas/pages.ts`; valor
   // fora dele vira `''` e cai no 404 do shell, sem chegar em mapa nenhum.
@@ -96,6 +116,7 @@ function pageFrom(request: VercelRequest): StaticPage | null {
   const page = pageParam(request.query, 'page');
   if (!page) return null;
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
+  if (page === 'ideias') return ideaIndexPage;
   if (page === 'catalogos') {
     const collectionId = resolveCatalogEditorialId(queryValue(request, 'colecao'));
     const collection = collectionId ? catalogPreviews()[collectionId] : undefined;
@@ -108,6 +129,19 @@ function pageFrom(request: VercelRequest): StaticPage | null {
       image: catalogSocialImage(collectionId),
       breadcrumbs: catalogCollectionBreadcrumbs(collectionId, collection.title),
     };
+  }
+  if (page === 'catalogo' && request.query) {
+    // N-177: a página React decide canonical pelo `location.search`; o shell
+    // precisa da mesma decisão, inclusive `noindex` para recorte fora da lista.
+    const search = new URLSearchParams();
+    for (const name of Object.keys(request.query)) {
+      if (name === 'page') continue;
+      const raw = request.query[name];
+      for (const value of Array.isArray(raw) ? raw : [raw]) if (typeof value === 'string') search.append(name, value);
+    }
+    const decision = catalogIndexDecision(search.toString());
+    const staticPage = own(pages, 'catalogo');
+    if (staticPage) return { ...staticPage, path: decision.canonicalPath, noIndex: decision.noIndex };
   }
   if (page === 'datas') {
     const occasionId = queryValue(request, 'data');

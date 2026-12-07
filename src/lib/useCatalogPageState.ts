@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+
 import { useSearchParams } from 'react-router-dom';
-import { trackFunnelEvent } from './analytics';
+import { type CatalogFilterDimension, trackFunnelEvent } from './analytics';
 import { fetchProductsByIds, sanitizeSearch } from './catalog';
 import {
   campaignBriefFromSelection,
@@ -12,6 +13,7 @@ import {
   type CampaignSelection,
 } from './campaignPresets';
 import { normalizeCampaignBrief } from './campaignBrief';
+import { filterLabel, PROFILE_OPTIONS } from './catalogFilters';
 import {
   categoryQueryIds,
   colorFilterIds,
@@ -22,14 +24,27 @@ import {
   serializeFilterIds,
   type ProfileParam,
 } from './catalogFilters';
-import { loadCatalogComparison, saveCatalogComparison } from './catalogComparison';
+import { loadCatalogComparison, loadComparisonIds, saveCatalogComparison } from './catalogComparison';
+import { STORAGE_KEYS } from './storageKeys';
 import { rankCatalogProducts } from './catalogRanking';
+import { getIdeaLanding } from './ideaLandings';
 import { useAllCategories, useCatalog } from './hooks';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
-import { lockBodyScroll } from './scrollLock';
+import { scrollToTop } from './scrollBehavior';
 import { restoreFocus } from './overlayDismiss';
+import { useDialogLayer } from './dialogLayer';
+import { readSearchDraft, scheduleSearchDraft, writeSearchDraft } from './searchDraft';
+import { useOverlayHistory } from './useOverlayHistory';
+
+/** N-164: um filtro ativo com rótulo, origem e a remoção que o undo dele. */
+export interface ActiveFilter {
+  key: string;
+  label: string;
+  origin: string;
+  remove: () => void;
+}
 
 function validProfile(value: string | null): ProfileParam {
   return value === 'destaques' || value === 'novos' || value === 'kits' ? value : 'todos';
@@ -39,6 +54,8 @@ function validSort(value: string | null): 'curadoria' | 'recentes' | 'nome' {
   return value === 'recentes' || value === 'nome' ? value : 'curadoria';
 }
 
+/** N-161: refinar substitui a entrada, mudar de lugar (busca) empilha — ver abaixo. */
+
 /** N-016: política única de histórico do catálogo. Mudar de lugar (busca, categoria,
  * página, perfil) empilha uma entrada, para voltar desfazer a decisão; refinar
  * (ordem, cor, material, embalagem) substitui, para não encher o histórico de ajustes. */
@@ -46,18 +63,45 @@ export type CatalogHistoryPolicy = 'push' | 'replace';
 
 const PLACE_PARAMS = new Set(['q', 'sku', 'categorias', 'categoria', 'nome', 'pagina', 'perfil']);
 
+/** N-056: retorno explícito das páginas que entregam o visitante ao catálogo.
+ * O parâmetro é validado contra os tipos conhecidos, nunca vira link da URL:
+ * rótulo e destino saem daqui, então `origem` não abre redirecionamento. */
+export const catalogOrigin = (value?: string | null): { label: string; to: string } | null => {
+  const [key, slug] = (value || '').split(':');
+  const landing = getIdeaLanding(slug);
+  if (key === 'ideia') return landing ? { label: `Voltar à ideia: ${landing.title}`, to: `/ideias/${landing.id}` } : { label: 'Voltar às ideias', to: '/ideias' };
+  if (key === 'colecao') return slug ? { label: 'Voltar à coleção', to: `/catalogos?colecao=${encodeURIComponent(slug)}` } : null;
+  if (key === 'kit') return { label: 'Voltar ao kit', to: '/montar-kit' };
+  if (key === 'home') return { label: 'Voltar ao início', to: '/' };
+  return null;
+};
+
+/** Origem como valor de `origem` na URL do catálogo (N-056). */
+export const catalogOriginParam = (key: string, slug?: string): string => (slug ? `${key}:${slug}` : key);
+
 export function catalogHistoryPolicy(values: Record<string, string | null>): CatalogHistoryPolicy {
   return Object.keys(values).some((key) => PLACE_PARAMS.has(key)) ? 'push' : 'replace';
 }
 
 /** Estado e efeitos do radar, separado da apresentação para tornar contratos
  * de URL, campanha, comparação e busca verificáveis sem acoplar à marcação. */
+/** N-172: texto anunciado do total de resultados, com a contagem de filtros. */
+export function catalogResultsSummary(input: { loading: boolean; error: unknown; total: number; activeFilterCount: number }): string {
+  if (input.loading) return 'Buscando produtos…';
+  if (input.error) return 'Não foi possível concluir a busca.';
+  const total = `${input.total.toLocaleString('pt-BR')} ${input.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+  const filters = input.activeFilterCount;
+  return filters > 0 ? `${total} com ${filters} ${filters === 1 ? 'filtro ativo' : 'filtros ativos'}` : total;
+}
+
 export function useCatalogPageState() {
   const cart = useQuoteCart();
   const [params, setParams] = useSearchParams();
   const rawQuery = params.get('q') || '';
   const query = sanitizeSearch(rawQuery);
   const rawExactSku = params.get('sku') || '';
+  // N-056: origem vinda da ideia, da coleção, do kit ou da home.
+  const origin = catalogOrigin(params.get('origem'));
   const exactSku = normalizeSku(rawExactSku);
   const skuQueryActive = Boolean(exactSku);
   const legacyCategoryId = params.get('categoria') || '';
@@ -86,10 +130,14 @@ export function useCatalogPageState() {
     if (!parsed.occasion) return normalizeCampaignBrief({ source: 'finder', moment: parsed.moment, audience: parsed.audience });
     return parsed;
   }, [params]);
-  const [searchInput, setSearchInput] = useState(query);
+  // N-176: sem termo na URL, o campo volta com o rascunho da sessão. Lido uma vez,
+  // antes do efeito que zera o campo quando a URL não tem busca.
+  const persistedDraftRef = useRef(readSearchDraft());
+  const [searchInput, setSearchInput] = useState(() => query || persistedDraftRef.current);
   const [retryKey, setRetryKey] = useState(0);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [comparison, setComparison] = useState<CatalogProduct[]>(loadCatalogComparison);
+  // N-166: a comparação chega por `?comparar=`, o que a torna compartilhável.
+  const [comparison, setComparison] = useState<CatalogProduct[]>(() => loadComparisonIds(new URLSearchParams(window.location.search)));
   const [comparisonExpanded, setComparisonExpanded] = useState(() => typeof window === 'undefined' || window.innerWidth > 760);
   const [comparisonNotice, setComparisonNotice] = useState('');
   const comparisonControlRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -131,6 +179,20 @@ export function useCatalogPageState() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [campaignKey, categories.data, effectiveProfile, selectedCategoryIds, query, exactSku, skuQueryActive],
   );
+  const campaignSignalChips = useMemo(
+    // N-174: cada sinal que o briefing aplicou vira chip removível — tirar o chip
+    // desfaz só a resposta que o gerou, sem abandonar a curadoria inteira.
+    () => campaignSignals.filter((signal) => signal.selection).map((signal, index) => ({
+      key: `sinal-${index}-${signal.selection}`,
+      label: `${signal.source} → ${signal.target}`,
+      origin: 'Briefing' as const,
+      remove: () => { if (signal.selection) removeCampaignFilter(signal.selection); },
+    })),
+    // `removeCampaignFilter` depende de `updateParams` (recriada a cada render) e
+    // a lista acompanha apenas os sinais calculados.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [campaignSignals],
+  );
   const filterPanelProfile: ProfileParam = effectiveProfile === 'featured' ? 'destaques' : effectiveProfile === 'new' ? 'novos' : effectiveProfile === 'kits' ? 'kits' : 'todos';
   const catalog = useCatalog({
     // A busca digitada vence o termo da campanha: quem escreve na barra está
@@ -164,16 +226,73 @@ export function useCatalogPageState() {
   const selectedCategoryId = selectedCategoryIds[0];
   const selectedCategoryName = selectedCategoryIds.length === 1 && selectedCategoryId ? categoryNameById.get(selectedCategoryId) || categoryNameParam : '';
   const totalPages = Math.max(1, Math.ceil(catalog.data.total / catalog.data.pageSize));
-  const activeFilterCount = Number(Boolean(query)) + selectedCategoryIds.length + selectedColors.length + selectedMaterials.length
-    + Number(profileWasExplicitlySet && profile !== 'todos') + Number(effectivePersonalizable) + Number(giftPackaging) + campaignCount
-    // N-057: a data comemorativa filtra a lista e precisa contar como filtro ativo.
-    + Number(Boolean(occasionCampaign?.occasion?.name));
   const selectedCampaignLabels = campaignLabels(campaignSelection);
+  const profileLabel = PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil';
+  const occasionLabel = occasionCampaign?.occasion?.name || '';
+  // N-164: os chips são a fonte única da contagem — antes, o contador somava a
+  // campanha e o painel mostrava um chip por sinal, então número e lista divergiam.
+  const activeFilters: ActiveFilter[] = useMemo(() => [
+    occasionLabel && { key: 'ocasiao', label: occasionLabel, origin: 'Data comemorativa', remove: clearOccasion },
+    query && { key: 'q', label: `Busca: ${query}`, origin: 'Busca', remove: () => { setSearchInput(''); writeSearchDraft(''); updateParams({ q: null }); } },
+    ...selectedCampaignLabels.map((item) => ({ key: `campanha-${item.key}`, label: item.label, origin: 'Briefing', remove: () => removeCampaignFilter(item.key) })),
+    ...campaignSignalChips,
+    ...selectedCategoryIds.map((id) => ({ key: `categoria-${id}`, label: categoryNameById.get(id) || 'Categoria', origin: 'Categoria', remove: () => toggleCategory(id) })),
+    profileWasExplicitlySet && profile !== 'todos' && { key: 'perfil', label: profileLabel, origin: 'Perfil', remove: () => updateParams({ perfil: null }) },
+    ...selectedColors.map((id) => ({ key: `cor-${id}`, label: `Cor: ${filterLabel('color', id)}`, origin: 'Cor', remove: () => toggleParamValue('cores', selectedColors, id) })),
+    ...selectedMaterials.map((id) => ({ key: `material-${id}`, label: `Material: ${filterLabel('material', id)}`, origin: 'Material', remove: () => toggleParamValue('materiais', selectedMaterials, id) })),
+    effectivePersonalizable && { key: 'personalizavel', label: 'Personalizável', origin: 'Personalização', remove: () => updateParams({ personalizavel: null }) },
+    giftPackaging && { key: 'embalagem', label: 'Com embalagem', origin: 'Embalagem', remove: () => updateParams({ embalagem: null }) },
+  ].filter((item): item is ActiveFilter => Boolean(item)),
+  // A lista é derivada da URL a cada render; as dependências cobrem só o que a compõe.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [occasionLabel, query, campaignSelection, campaignSignalChips, selectedCategoryIds, categoryNameById, profileWasExplicitlySet, profile, selectedColors, selectedMaterials, effectivePersonalizable, giftPackaging]);
+  const activeFilterCount = activeFilters.length;
   const paramsKey = params.toString();
+  // N-178: só o total de filtros (`catalog_result_viewed.active_filters`) não diz
+  // qual dimensão o visitante usou. A comparação é feita sobre a URL, então o
+  // mesmo evento cobre chip, painel, link compartilhado e o botão voltar.
+  const occasionId = params.get('ocasiao') || '';
+  const filterSnapshot = useMemo<Record<CatalogFilterDimension, string>>(() => ({
+    categoria: selectedCategoryIds.join(','),
+    cor: selectedColors.join(','),
+    material: selectedMaterials.join(','),
+    campanha: campaignCount ? campaignKey : '',
+    destaque: profileWasExplicitlySet ? profile : '',
+    personalizavel: personalizable ? '1' : '',
+    embalagem: giftPackaging ? '1' : '',
+    ocasiao: occasionId,
+    ordem: sort,
+  }), [campaignCount, campaignKey, giftPackaging, occasionId, personalizable, profile, profileWasExplicitlySet, selectedCategoryIds, selectedColors, selectedMaterials, sort]);
+  const previousFilterSnapshotRef = useRef(filterSnapshot);
+  useEffect(() => {
+    const previous = previousFilterSnapshotRef.current;
+    previousFilterSnapshotRef.current = filterSnapshot;
+    const dimensions = Object.keys(filterSnapshot) as CatalogFilterDimension[];
+    const changed = dimensions.filter((dimension) => previous[dimension] !== filterSnapshot[dimension]);
+    if (!changed.length) return;
+    // Limpeza de vários filtros de uma vez (botão "limpar") vira um evento único:
+    // emitir um por dimensão inflaria a contagem de limpezas. Ordenação não é
+    // filtro — sai no evento da própria dimensão, mas não conta como filtro ativo.
+    const removed = changed.filter((dimension) => dimension !== 'ordem' && previous[dimension]);
+    const activeAfter = dimensions.some((dimension) => dimension !== 'ordem' && filterSnapshot[dimension]);
+    if (!activeAfter && removed.length > 1) {
+      trackFunnelEvent('filter_changed', { dimension: 'todos', action: 'cleared', active_filters: 0 });
+      return;
+    }
+    changed.forEach((dimension) => trackFunnelEvent('filter_changed', { dimension, action: filterSnapshot[dimension] ? 'applied' : 'removed', active_filters: activeFilterCount }));
+  }, [activeFilterCount, filterSnapshot]);
   const searchCorrection = useMemo(() => suggestSearchCorrection(query), [query]);
   const comparisonIds = useMemo(() => comparison.map((product) => product.id).sort().join(','), [comparison]);
 
-  useEffect(() => setSearchInput(query), [query]);
+  // Só um termo novo na URL reescreve o campo: ao montar sem `q`, o rascunho da
+  // sessão (N-176) é quem preenche.
+  const queryRef = useRef(query);
+  useEffect(() => {
+    if (queryRef.current === query) return;
+    queryRef.current = query;
+    setSearchInput(query);
+  }, [query]);
+  useEffect(() => scheduleSearchDraft(searchInput), [searchInput]);
   // Guarda se havia campanha ativa na última execução do efeito. Em montagem
   // nova do /catalogo (ex.: "Adicionar mais produtos" vindo do orçamento) não há
   // estado anterior, então o contexto do carrinho é preservado — só limpamos em
@@ -193,6 +312,28 @@ export function useCatalogPageState() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [campaignKey, cart, occasionCampaign]);
   useEffect(() => { saveCatalogComparison(comparison); }, [comparison]);
+  // N-166: comparação marcada em outra aba aparece aqui; o retrato vem daquela aba.
+  useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key !== STORAGE_KEYS.catalogComparison.name) return;
+      setComparison(loadCatalogComparison());
+    }
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  // N-166: o que está comparado fica na URL; o retorno do navegador a atualiza.
+  const comparisonKey = useMemo(() => comparison.map((product) => product.id).join(','), [comparison]);
+  useEffect(() => {
+    const current = new URLSearchParams(window.location.search).get('comparar') || '';
+    if (current === comparisonKey) return;
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (comparisonKey) next.set('comparar', comparisonKey); else next.delete('comparar');
+      return next;
+    }, { replace: true });
+    // setParams é estável; a troca só precisa reagir à própria comparação.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [comparisonKey]);
   useEffect(() => {
     if (!comparisonIds) return;
     const controller = new AbortController();
@@ -230,7 +371,7 @@ export function useCatalogPageState() {
     });
   }, [catalog.data.products]);
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 760px)');
+    const media = window.matchMedia('(max-width: 47.5em)');
     const update = () => setComparisonExpanded(!media.matches);
     update();
     media.addEventListener('change', update);
@@ -249,6 +390,16 @@ export function useCatalogPageState() {
     setParams(next, { replace: true });
   }, [catalogError, catalogLoading, page, params, setParams, totalPages]);
   useEffect(() => {
+    // N-175: o parâmetro antigo `categoria` (link de home, cabeçalho e ficha) é
+    // migrado para `categorias`, para toda URL gerada daqui em diante ser a mesma.
+    if (!params.has('categoria')) return;
+    const next = new URLSearchParams(params);
+    if (!next.get('categorias')) next.set('categorias', next.get('categoria') || '');
+    next.delete('categoria');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
+  useEffect(() => {
+    // N-162: resultados anteriores ficam como desatualizados, não como esqueleto.
     // `stale` é o intervalo em que a consulta já mudou e o estado ainda descreve
     // a anterior: sem esta guarda o evento sairia com `has_query` da busca nova e
     // a contagem de resultados da busca antiga.
@@ -260,26 +411,21 @@ export function useCatalogPageState() {
     // o evento classificado como busca sairia com `has_query: false`.
     trackFunnelEvent('catalog_result_viewed', { result_count: catalog.data.total, page: catalog.data.page, active_filters: activeFilterCount, campaign: campaignCount > 0, has_query: Boolean(query) || skuQueryActive });
   }, [activeFilterCount, campaignCount, catalog.data.page, catalog.data.total, catalog.stale, catalogError, catalogLoading, paramsKey, query, skuQueryActive]);
-  useEffect(() => {
-    if (!mobileFiltersOpen) return;
-    const triggerButton = mobileTriggerRef.current;
-    const releaseScroll = lockBodyScroll();
-    mobileCloseRef.current?.focus();
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') { setMobileFiltersOpen(false); return; }
-      if (event.key !== 'Tab' || !mobileDialogRef.current) return;
-      const focusable = [...mobileDialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')]
-        .filter((element) => element.offsetParent !== null);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => { releaseScroll(); document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
-  }, [mobileFiltersOpen]);
+  // N-168: o painel de filtros do celular entra no histórico, então o gesto de
+  // voltar fecha o painel em vez de desfazer um filtro sem querer.
+  useOverlayHistory(mobileFiltersOpen, () => setMobileFiltersOpen(false));
+  // N-032: o painel de filtros usa o mesmo papel de diálogo das outras
+  // sobreposições. O gatilho é lido na hora de fechar, porque o botão pode ter
+  // sido trocado por outro render.
+  useDialogLayer({
+    open: mobileFiltersOpen,
+    layerRef: mobileDialogRef,
+    onEscape: () => setMobileFiltersOpen(false),
+    focusOnOpen: () => mobileCloseRef.current?.focus(),
+    focusable: 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+    visibleOnly: true,
+    onClosedFocus: () => restoreFocus(mobileTriggerRef.current),
+  });
 
   function updateParams(values: Record<string, string | null>, scroll = false, policy?: CatalogHistoryPolicy) {
     const next = new URLSearchParams(params);
@@ -287,20 +433,37 @@ export function useCatalogPageState() {
     if (!('pagina' in values)) next.delete('pagina');
     // N-016: mudança de lugar empilha; refinamento substitui.
     setParams(next, { replace: (policy ?? catalogHistoryPolicy(values)) === 'replace' });
-    // E-098: respeita a preferência do sistema por menos movimento.
-    if (scroll) window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // E-098/N-091: a preferência por menos movimento é decidida em scrollBehavior.
+    if (scroll) scrollToTop();
   }
   function submitSearch(value: string, suggestion = false) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion });
     updateParams({ q: value || null, sku: null }, true);
+    // Submetido, o termo vive na URL: o rascunho deixa de existir.
+    scheduleSearchDraft('');
   }
   // Fallback do NOVO-CA-22: quando a busca textual não encontrou correspondência
   // e o termo parece um código de produto, oferece a busca por SKU exato.
   function submitSkuExact(value: string) {
     trackFunnelEvent('search_started', { source: 'catalog', query_length: value.length, suggestion: false });
     updateParams({ q: null, sku: value || null }, true);
+    scheduleSearchDraft('');
   }
-  function clearAll() { setSearchInput(''); setParams({}); }
+  // N-165: limpar filtros não apaga a ordenação — filtrar e ordenar são controles distintos.
+  // N-057: mostra de qual data o visitante veio e devolve o catálogo completo.
+  function clearOccasion() {
+    setParams((current) => { const next = new URLSearchParams(current); ['ocasiao', 'ocasiao_nome', 'ocasiao_data'].forEach((key) => next.delete(key)); return next; });
+  }
+  function clearAll() {
+    setSearchInput('');
+    writeSearchDraft('');
+    setParams((current) => {
+      const next = new URLSearchParams();
+      const sort = current.get('ordem');
+      if (sort) next.set('ordem', sort);
+      return next;
+    });
+  }
   function toggleParamValue(key: 'cores' | 'materiais', current: string[], value: string) {
     updateParams({ [key]: serializeFilterIds(current.includes(value) ? current.filter((item) => item !== value) : [...current, value]) });
   }
@@ -352,9 +515,9 @@ export function useCatalogPageState() {
     comparisonControlRefs, comparisonExpanded, comparisonNotice, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
     giftPackaging, isSkuQueryActive: Boolean(query) && isSkuQuery(query) && catalog.data.products.length === 0, mobileCloseRef, mobileDialogRef, mobileFiltersOpen,
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,
-    // N-057: mostra de qual data o visitante veio e devolve o catálogo completo.
-    occasionClear: () => setParams((current) => { const next = new URLSearchParams(current); ['ocasiao', 'ocasiao_nome', 'ocasiao_data'].forEach((key) => next.delete(key)); return next; }), selectedCampaignLabels, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
-    setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
+    selectedCampaignLabels, activeFilters, occasionClear: clearOccasion, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
+    // N-056: contexto de origem vindo da ideia, da coleção, do kit ou da home.
+    origin, setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
     exactSku,
   };
 }

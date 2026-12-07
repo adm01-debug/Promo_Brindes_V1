@@ -163,6 +163,10 @@ export interface CampaignSignalExplanation {
   source: string;
   /** O filtro efetivo aplicado, ex.: "Material reciclado". */
   target: string;
+  /** Resposta do briefing que sustenta o sinal (N-174: remover o chip a desfaz). */
+  selection?: keyof CampaignSelection;
+  /** Valor da resposta, usado no rótulo do chip ("Clima: Sustentável → …"). */
+  selectionValue?: string;
 }
 
 /**
@@ -234,24 +238,24 @@ export function campaignSignalExplanations(selection: CampaignSelection, categor
   // Cor e material do briefing somam-se às escolhas do painel na consulta
   // (união). Por isso só o SKU exato, que descarta ambos, suprime o sinal.
   if (filters.materials.length && !exactSkuOverrides) {
-    result.push({ source: `Clima: ${moodLabel}`, target: `Material ${filters.materials.join(', ')}` });
+    result.push({ source: `Clima: ${moodLabel}`, target: `Material ${filters.materials.join(', ')}`, selection: 'mood', selectionValue: moodLabel });
   }
   if (filters.colors.length && !exactSkuOverrides) {
-    result.push({ source: `Clima: ${moodLabel}`, target: `Cor ${filters.colors.join(', ')}` });
+    result.push({ source: `Clima: ${moodLabel}`, target: `Cor ${filters.colors.join(', ')}`, selection: 'mood', selectionValue: moodLabel });
   }
   if (filters.categoryIds.length && !exactSkuOverrides && !categoryOverridden) {
     const names = filters.categoryIds.map((id) => categories.find((category) => category.id === id)?.name).filter(Boolean);
-    result.push({ source: `Clima: ${moodLabel}`, target: `Categoria ${names.join(', ') || 'Tecnologia'}` });
+    result.push({ source: `Clima: ${moodLabel}`, target: `Categoria ${names.join(', ') || 'Tecnologia'}`, selection: 'mood', selectionValue: moodLabel });
   }
-  if (filters.personalizable) result.push({ source: `Público: ${audienceLabel}`, target: 'Personalizável' });
-  if (filters.profile === 'kits' && !profileOverridden) result.push({ source: `Clima: ${moodLabel}`, target: 'Coleção Kits & combos' });
+  if (filters.personalizable) result.push({ source: `Público: ${audienceLabel}`, target: 'Personalizável', selection: 'audience', selectionValue: audienceLabel });
+  if (filters.profile === 'kits' && !profileOverridden) result.push({ source: `Clima: ${moodLabel}`, target: 'Coleção Kits & combos', selection: 'mood', selectionValue: moodLabel });
   if (filters.profile === 'featured' && !profileOverridden) {
     const source = featuredSource(selection);
-    if (source) result.push({ source, target: 'Coleção Em alta' });
+    if (source) result.push({ source, target: 'Coleção Em alta', selection: 'mood', selectionValue: moodLabel });
   }
   // O SKU exato descarta o termo editorial na consulta (buildCatalogParams),
   // então a curadoria de boas-vindas deixa de influenciar o resultado.
-  if (filters.search && !queryOverrides && !exactSkuOverrides) result.push({ source: `Momento: ${momentLabel}`, target: 'Curadoria de boas-vindas' });
-  if (filters.maxMinQuantity) result.push({ source: `Escala: ${scaleLabel}`, target: `Mínimo até ${filters.maxMinQuantity} un.` });
+  if (filters.search && !queryOverrides && !exactSkuOverrides) result.push({ source: `Momento: ${momentLabel}`, target: 'Curadoria de boas-vindas', selection: 'moment', selectionValue: momentLabel });
+  if (filters.maxMinQuantity) result.push({ source: `Escala: ${scaleLabel}`, target: `Mínimo até ${filters.maxMinQuantity} un.`, selection: 'scale', selectionValue: scaleLabel });
   return result;
 }

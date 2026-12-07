@@ -39,10 +39,12 @@
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
+    { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
     { "source": "/sobre", "destination": "/api/site-page?page=sobre" },
     { "source": "/contato", "destination": "/api/site-page?page=contato" },
     { "source": "/privacidade", "destination": "/api/site-page?page=privacidade" },
+    { "source": "/mapa-do-site", "destination": "/api/site-page?page=mapaSite" },
     { "source": "/entrar", "destination": "/api/site-page?page=entrar" },
     { "source": "/auth/confirm", "destination": "/api/site-page?page=confirmar" },
     { "source": "/definir-senha", "destination": "/api/site-page?page=senha" },
@@ -50,7 +52,7 @@
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
     { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
     { "source": "/admin/contatos", "destination": "/api/site-page?page=contatos" },
-    { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$).*)", "destination": "/api/not-found" }
+    { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|manifest\\.webmanifest$|icons/).*)", "destination": "/api/not-found" }
   ],
   "headers": [
     {

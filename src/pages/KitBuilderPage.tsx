@@ -8,11 +8,13 @@ import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
+import { componentesEmConflito, componentesRepetidos, MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
 import { navLabelFor } from '../lib/navigation';
+import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -29,9 +31,11 @@ export default function KitBuilderPage() {
   const [pendingTemplate, setPendingTemplateState] = useState<{ id: string; lostSlotIds: string[] } | null>(null);
   // N-146: o estado e unico (estrutura + espacos + produtos) para o clique do produto e a troca
   // de estrutura nao se perderem entre lotes de eventos.
+  // N-142: a composição volta do rascunho de sessão quando existe e ainda cabe na estrutura.
+  const [restoredDraft] = useState(loadKitDraft);
   const [{ templateId, activeSlotId, selected }, setKitState] = useState(() => ({
-    templateId: kitTemplates[1]!.id,
-    activeSlotId: kitTemplates[1]!.slots[0]!.id,
+    templateId: restoredDraft?.templateId ?? kitTemplates[1]!.id,
+    activeSlotId: restoredDraft?.activeSlotId ?? kitTemplates[1]!.slots[0]!.id,
     selected: {} as Record<string, SelectedComponent>,
   }));
   const template = kitTemplates.find((item) => item.id === templateId) || kitTemplates[1]!;
@@ -60,8 +64,8 @@ export default function KitBuilderPage() {
       return next;
     });
   };
-  const [kitName, setKitName] = useState('Minha composição');
-  const [kitQuantity, setKitQuantity] = useState(100);
+  const [kitName, setKitName] = useState(restoredDraft?.kitName ?? 'Minha composição');
+  const [kitQuantity, setKitQuantity] = useState(restoredDraft?.kitQuantity ?? 100);
   // N-160: o início da composição é anunciado uma vez por visita à tela.
   const compositionStartedRef = useRef(false);
   // E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.
@@ -72,17 +76,29 @@ export default function KitBuilderPage() {
   // por clique e o total da consulta diz se ainda há mais.
   const [resultadosVisiveis, setResultadosVisiveis] = useState(12);
   const [error, setError] = useState('');
+  // N-155: remover um componente tem volta, como a seleção de produtos.
+  const [removido, setRemovido] = useState<{ slotId: string; product: SelectedComponent['product']; unitsPerKit: number } | null>(null);
   const slotButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const components = template.slots.flatMap((slot) => {
     const choice = selected[slot.id];
     return choice ? [{ slotId: slot.id, slotLabel: slot.label, ...choice }] : [];
   });
   const catalog = useCatalog({ search: query || undefined, pageSize: resultadosVisiveis, sort: 'curated' });
+  // N-142: o rascunho já entra no estado inicial (acima); o catálogo atual completa
+  // os campos do produto e o que saiu de linha é descartado no carregamento.
+  const [draftRestoredAt, setDraftRestoredAt] = useState(restoredDraft?.updatedAt);
+  useEffect(() => {
+    const draft = kitDraftFromState({ templateId, activeSlotId, selected, kitName, kitQuantity });
+    // Apagar a composição também apaga o rascunho e o aviso de retomada.
+    if (saveKitDraft(draft) && Object.keys(draft.selected).length === 0) setDraftRestoredAt(undefined);
+  }, [templateId, activeSlotId, selected, kitName, kitQuantity]);
   const minimum = minimumKitQuantity(components);
   const maximum = components.reduce((value, component) => Math.min(value, Math.floor(999_999 / Math.max(1, component.unitsPerKit))), 999_999);
   const missingSlots = missingRequiredKitSlots(template, components);
   const complete = components.length >= 2 && missingSlots.length === 0;
   const usedProducts = new Set(components.map((item) => item.product.id));
+  // N-156: os rótulos numerados passam a dizer também o que já está concluído.
+  const filledSlots = template.slots.filter((slot) => selected[slot.id]);
   const packaging = kitPackagingAdvice(kitQuantity, components);
 
   useEffect(() => {
@@ -158,12 +174,30 @@ export default function KitBuilderPage() {
   }
 
   function addKitToBriefing() {
+
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
     if (!kitName.trim()) { setError('Dê um nome para reconhecer esta composição.'); return; }
     if (kitQuantity < minimum) { setError(`A composição precisa de pelo menos ${minimum.toLocaleString('pt-BR')} kits para respeitar os mínimos dos componentes.`); return; }
     const items = buildKitQuoteItems({ id: randomUuid(), name: kitName, quantity: kitQuantity, components });
-    const merged = mergeKitIntoSelection(cart.items, items);
-    if (!items.length || !merged) { setError('Confira as quantidades e os produtos: cada componente aceita até 999.999 unidades e não pode repetir um produto já salvo na seleção.'); return; }
+    // N-157: o erro de saída diz o que fazer; cada causa tem a sua frase e o produto.
+    if (!items.length) {
+      const repetido = componentesRepetidos(components);
+      setError(repetido
+        ? `O produto ${repetido} está em mais de um espaço da composição. Cada produto pode ocupar um espaço só.`
+        : 'Confira as quantidades: cada unidade por kit vai de 1 a 100 e a quantidade de kits não pode passar de 999.999.');
+      return;
+    }
+    if (!mergeKitIntoSelection(cart.items, items)) {
+      const conflito = componentesEmConflito(cart.items, items);
+      const limite = cart.items.length + items.length > MAX_QUOTE_ITEMS;
+      setError(conflito
+        ? `A sua seleção já tem ${conflito} fora do kit. Um produto não pode estar no kit e avulso na mesma seleção: remova-o da seleção e tente de novo.`
+        : limite
+          ? `A seleção aceita até ${MAX_QUOTE_ITEMS} itens e este kit levaria para ${cart.items.length + items.length}. Reduza o número de componentes ou envie o que já está selecionado em outro orçamento.`
+          : 'Não foi possível juntar este kit à seleção agora. Tente de novo em instantes.');
+      return;
+    }
+    const merged = mergeKitIntoSelection(cart.items, items)!;
     cart.replaceItems(merged);
     cart.setSelectionTitle(kitName);
     trackFunnelEvent('kit_composition_added', { component_count: items.length, kit_quantity: kitQuantity });
@@ -177,10 +211,10 @@ export default function KitBuilderPage() {
     <>
       <Seo title={publicPageMeta.montarKit.title} description={publicPageMeta.montarKit.description} path="/montar-kit" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Montar kit" }]} /></div>
-      <header className="kit-builder-hero"><div className="container">{/* N-023 */}<BackLink to="/catalogo" label="Voltar ao catálogo" /><span className="section-kicker">{navLabelFor('/montar-kit')} · mix &amp; match</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
+      <header className="kit-builder-hero"><div className="container">{/* N-023 */}<BackLink to="/catalogo?origem=home" label="Voltar ao catálogo" /><span className="section-kicker">{navLabelFor('/montar-kit')} · mix &amp; match</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
       <div className="container kit-builder">
         <section className="kit-builder__config" aria-labelledby="kit-config-title">
-          <div className="section-heading"><span className="section-kicker">01 · Estrutura</span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>
+          <div className="section-heading"><span className="section-kicker"><Check aria-hidden="true" size={13} /> 01 · Estrutura <small className="kit-step-state">{template.name}</small></span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>
           <div className="kit-template-grid">
             {pendingTemplate && (() => {
               const next = kitTemplates.find((item) => item.id === pendingTemplate.id);
@@ -216,14 +250,14 @@ export default function KitBuilderPage() {
                   {choice ? <img src={choice.product.imageUrl} alt="" width="90" height="90" onError={replaceBrokenProductImage} referrerPolicy="no-referrer" /> : <PackagePlus aria-hidden="true" />}
                   <div><small>{slot.label}{slot.optional ? ' · opcional' : ''}</small><strong>{choice?.product.name || (slot.optional ? 'Adicionar se fizer sentido' : 'Escolher produto')}</strong>{choice && <em>Cód. {choice.product.sku} · mín. {choice.product.minQuantity.toLocaleString('pt-BR')}</em>}</div>
                 </button>
-                {choice && <div className="kit-slot__controls"><label><span>Un. por kit</span><input aria-label={`Unidades por kit de ${choice.product.name}`} type="number" step="1" min="1" max="100" value={choice.unitsPerKit} onChange={(event) => updateSelected((current) => ({ ...current, [slot.id]: { ...choice, unitsPerKit: Math.max(1, Math.min(100, Math.round(Number(event.target.value)) || 1)) } }))} /></label><button type="button" onClick={() => { updateSelected((current) => { const next = { ...current }; delete next[slot.id]; return next; }); patchKit({ activeSlotId: slot.id }); }} aria-label={`Remover ${choice.product.name}`}><Trash2 /></button></div>}
+                {choice && <div className="kit-slot__controls"><label><span>Un. por kit</span><input aria-label={`Unidades por kit de ${choice.product.name}`} type="number" step="1" min="1" max="100" value={choice.unitsPerKit} onChange={(event) => updateSelected((current) => ({ ...current, [slot.id]: { ...choice, unitsPerKit: Math.max(1, Math.min(100, Math.round(Number(event.target.value)) || 1)) } }))} /></label><button type="button" onClick={() => { updateSelected((current) => { const next = { ...current }; delete next[slot.id]; return next; }); patchKit({ activeSlotId: slot.id }); setRemovido({ slotId: slot.id, product: choice.product, unitsPerKit: choice.unitsPerKit }); setError(''); }} aria-label={`Remover ${choice.product.name}`}><Trash2 /></button></div>}
               </article>;
             })}
           </div>
         </section>
 
         <section className="kit-builder__catalog" aria-labelledby="kit-catalog-title">
-          <div className="section-heading"><span className="section-kicker">02 · Produtos reais</span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
+          <div className="section-heading"><span className="section-kicker">{filledSlots.length === template.slots.length ? <Check aria-hidden="true" size={13} /> : null} 02 · Produtos reais <small className="kit-step-state">{filledSlots.length} de {template.slots.length} espaços preenchidos</small></span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
           {catalog.error && <div className="kit-builder-state" role="alert">{catalog.error}</div>}
@@ -242,6 +276,23 @@ export default function KitBuilderPage() {
         </section>
 
         <aside className="kit-builder-summary" aria-label="Resumo da composição">
+          {removido && (
+            <p className="kit-builder-summary__undo" role="status">
+              {removido.product.name} saiu da composição.{' '}
+              <button type="button" className="text-button" onClick={() => {
+                const alvo = removido;
+                updateSelected((current) => ({ ...current, [alvo.slotId]: { product: alvo.product, unitsPerKit: alvo.unitsPerKit } }));
+                setRemovido(null);
+                setError('');
+              }}>Desfazer</button>
+            </p>
+          )}
+          {draftRestoredAt && Object.keys(selected).length > 0 && (
+            <p className="kit-builder-summary__draft" role="status">
+              Retomamos a composição que você deixou em {new Date(draftRestoredAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.{' '}
+              <button type="button" className="text-button" onClick={() => patchKit({ selected: {} })}>Começar do zero</button>
+            </p>
+          )}
           <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${missingSlots.length} espaços obrigatórios para completar`}</strong><small>{components.length} componentes · mínimo calculado: {minimum.toLocaleString('pt-BR')} kits</small></span></div>
           <dl><div><dt>Kits</dt><dd>{kitQuantity.toLocaleString('pt-BR')}</dd></div><div><dt>Unidades totais</dt><dd>{kitTotalUnits(kitQuantity, components).toLocaleString('pt-BR')}</dd></div></dl>
           {kitQuantity < minimum && <p>Aumente para pelo menos {minimum.toLocaleString('pt-BR')} kits para respeitar todos os mínimos.</p>}

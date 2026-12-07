@@ -3,6 +3,7 @@ import { type FormEvent, type MouseEvent, useEffect, useMemo, useRef, useState }
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { BackLink } from '../components/BackLink';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { Seo } from '../components/Seo';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
@@ -17,6 +18,7 @@ import { customerAdjustmentsEnabled, quoteDecisionGroupsEnabled } from '../lib/s
 import { fetchProductsByIds } from '../lib/catalog';
 import { describeRepeatQuantityChanges, reconcileHistoricalQuoteItems } from '../lib/quoteItems';
 import { replaceBrokenProductImage } from '../lib/images';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 
 function dateLabel(value: string): string {
@@ -111,31 +113,14 @@ function QuoteContent() {
     };
   }, [contextKey, id, retryKey]);
 
-  useEffect(() => {
-    if (!repeatConfirmationOpen) return;
-    cancelRepeatRef.current?.focus();
-    function keepFocusInConfirmation(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeRepeatConfirmation();
-      }
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(repeatConfirmationRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])') || []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-    window.addEventListener('keydown', keepFocusInConfirmation);
-    return () => window.removeEventListener('keydown', keepFocusInConfirmation);
-  }, [repeatConfirmationOpen]);
+  // N-032: a confirmação de repetir usa o papel de diálogo único.
+  useDialogLayer({
+    open: repeatConfirmationOpen,
+    layerRef: repeatConfirmationRef,
+    onEscape: closeRepeatConfirmation,
+    focusOnOpen: () => cancelRepeatRef.current?.focus(),
+    focusable: 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+  });
 
   async function continueRepeatQuote() {
     if (!quote || repeating) return;
@@ -270,7 +255,8 @@ function QuoteContent() {
 
   return <>
     <Seo title={`Orçamento ${quote.protocol}`} path={`/minha-conta/orcamentos/${quote.id}`} noIndex />
-    <header className="customer-quote-hero"><div className="container"><BackLink to="/minha-conta" label="Meus orçamentos" preferred={listReturn} preferredLabel={listReturn ? 'Voltar à lista' : undefined} /><div className="customer-quote-hero__meta"><span className={`customer-status customer-status--${customerStatusTone(quote.status)}`}>{customerStatusLabel(quote.status)}</span><span>Protocolo #{quote.protocol}</span></div><h1>{briefing?.actionName || quote.company}</h1>{briefing?.actionName && <p>{quote.company} · enviado em {dateLabel(quote.submittedAt)}</p>}{!briefing?.actionName && <p>Enviado em {dateLabel(quote.submittedAt)}</p>}<button className="button button--green" type="button" onClick={repeatQuote}><RefreshCw size={17} /> Solicitar novamente</button></div></header>
+    <header className="customer-quote-hero"><div className="container"><InternalBreadcrumbs steps={[{ label: 'Minha conta', to: '/minha-conta' }, ...(listReturn ? [{ label: 'Resultados', to: listReturn }] : []), { label: `Orçamento ${quote.protocol}` }]} /><BackLink to="/minha-conta" label="Meus orçamentos" preferred={listReturn} preferredLabel={listReturn ? 'Voltar à lista' : undefined} /><div className="customer-quote-hero__meta"><span className={`customer-status customer-status--${customerStatusTone(quote.status)}`}>{customerStatusLabel(quote.status)}</span><span>Protocolo #{quote.protocol}</span></div><h1>{briefing?.actionName || quote.company}</h1>{briefing?.actionName && <p>{quote.company} · enviado em {dateLabel(quote.submittedAt)}</p>}{!briefing?.actionName && <p>Enviado em {dateLabel(quote.submittedAt)}</p>}<button className="button button--green" type="button" onClick={repeatQuote}><RefreshCw size={17} /> Solicitar novamente</button></div></header>
+    <div className="container customer-quote-session" role="group" aria-label="Sessão ativa"><span>Conectado como <strong>{auth.user?.email}</strong></span><button type="button" onClick={() => void auth.signOut()}>Sair</button></div>
     <div className="container customer-quote-layout">
       <div className="customer-quote-main">
         <section className="customer-detail-section" aria-labelledby="quote-products-title"><div className="customer-detail-section__heading"><span>01</span><div><h2 id="quote-products-title">Seleção enviada</h2><p>Retrato dos produtos e quantidades no momento do briefing.</p></div></div><div className="customer-detail-items">{quote.items.map((item) => <article key={item.key}><img src={item.imageUrl || '/images/product-placeholder.svg'} alt="" width="92" height="92" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><div><h3>{item.name}</h3><p>Cód. {item.sku}{item.colorName ? ` · ${item.colorName}` : ''}</p>{quoteDecisionGroupsEnabled && item.decisionGroup && <small className={item.decisionGroup === 'alternative' ? 'customer-item-priority is-alternative' : 'customer-item-priority'}>{item.decisionGroup === 'alternative' ? 'Alternativa para comparar' : 'Referência principal'}</small>}</div><strong>{item.quantity.toLocaleString('pt-BR')} un.</strong></article>)}</div></section>

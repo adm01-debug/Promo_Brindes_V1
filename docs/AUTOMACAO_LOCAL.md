@@ -94,6 +94,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/supabase_snapshot/snapshot.py`       | `python3 scripts/supabase_snapshot/snapshot.py`      | .github/workflows/contexto.yml                                                       |
 | `scripts/supabase_snapshot/test_snapshot.py`  | `python3 scripts/supabase_snapshot/test_snapshot.py` | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/validate-agent-instructions.mjs`     | `node scripts/validate-agent-instructions.mjs`       | package.json:scripts                                                                 |
+| `scripts/validate-analytics-contract.mjs`     | `node scripts/validate-analytics-contract.mjs`       | package.json:scripts (`npm run analytics:contract:check`)                            |
 | `scripts/validate-closure-ledger.mjs`         | `node scripts/validate-closure-ledger.mjs`           | package.json:scripts                                                                 |
 | `scripts/validate-commercial-claims.mjs`      | `node scripts/validate-commercial-claims.mjs`        | package.json:scripts (`npm run claims:check`)                                        |
 | `scripts/validate-env-example.mjs`            | `node scripts/validate-env-example.mjs`              | package.json:scripts (`npm run env:example:check`)                                   |

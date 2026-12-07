@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockCatalog } from './support/catalog-mocks';
 
-// R12: teto de CLS e LCP nas três telas de entrada, medido pelo próprio
-// navegador (PerformanceObserver), sem dependência nova — o Lighthouse CI foi
-// recusado por isso. Limites "bom" do Google; INP fica fora.
+// R12/N-100/E-127: teto de CLS, LCP e INP nas três telas de entrada, medido
+// pelo próprio navegador (PerformanceObserver), sem dependência nova — o
+// Lighthouse CI foi recusado por isso. Limites "bom" do Google: CLS 0,1,
+// LCP 2.500 ms e INP 200 ms.
 // Só Chromium: 'largest-contentful-paint' e 'layout-shift' não existem no
 // Firefox nem no WebKit.
 // Sem nova tentativa: um teto estourado de vez em quando passaria como "flaky"
@@ -12,6 +13,11 @@ test.describe.configure({ retries: 0 });
 
 const CLS_LIMIT = 0.1;
 const LCP_LIMIT_MS = 2_500;
+// INP é o pior atraso de interação. Só entram eventos acima do mínimo que a API
+// aceita (16 ms), então uma página sem interação lenta mede 0 — o teto existe
+// para pegar o manipulador que trava a resposta ao toque. Por isso não se exige
+// interação contada: 0 é o melhor resultado possível, não falta de dado.
+const INP_LIMIT_MS = 200;
 
 const image = '/images/product-placeholder.svg';
 const product = {
@@ -30,13 +36,13 @@ const categories = [
   { id: '22222222-2222-4222-8222-222222222222', name: 'Áudio', parent_id: '11111111-1111-4111-8111-111111111111' },
 ];
 
-type WebVitals = { lcp: number; cls: number };
+type WebVitals = { lcp: number; cls: number; inp: number; interactions: number };
 
 async function measure(page: Page, path: string): Promise<WebVitals> {
   // O observador entra antes de qualquer script da página: com buffered: true
   // ele ainda recebe as entradas anteriores ao próprio registro.
   await page.addInitScript(() => {
-    const store: WebVitals = { lcp: 0, cls: 0 };
+    const store: WebVitals = { lcp: 0, cls: 0, inp: 0, interactions: 0 };
     (window as unknown as { __webVitals: WebVitals }).__webVitals = store;
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) store.lcp = Math.max(store.lcp, entry.startTime);
@@ -47,12 +53,31 @@ async function measure(page: Page, path: string): Promise<WebVitals> {
         if (!shift.hadRecentInput) store.cls += shift.value;
       }
     }).observe({ type: 'layout-shift', buffered: true });
+    // Event Timing: a base do INP. `interactionId` filtra só entradas geradas
+    // por interação real do usuário, e não por eventos sintéticos da página.
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const event = entry as PerformanceEntry & { duration: number; interactionId?: number };
+        if (!event.interactionId) continue;
+        store.interactions += 1;
+        store.inp = Math.max(store.inp, event.duration);
+      }
+    // 16 é o menor `durationThreshold` que a API aceita; `PerformanceObserverInit`
+    // do TypeScript não declara o campo, por isso o objeto vai tipado na chamada.
+    }).observe({ type: 'event', buffered: true, durationThreshold: 16 } as PerformanceObserverInit);
   });
   await page.goto(path);
   // O LCP só é definitivo quando a página para de desenhar. Espera a rede
   // ociosa e dá folga para fontes e imagens assentarem antes de ler.
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1_000);
+  // Interação real e inofensiva para o INP: um clique no título da rota, que não
+  // navega nem abre nada. Sem interação não há entrada de Event Timing, e a
+  // medição do atraso de resposta ficaria sem dado.
+  const heading = page.locator('h1').first();
+  const box = (await heading.count()) ? await heading.boundingBox() : null;
+  if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(500);
   return page.evaluate(() => (window as unknown as { __webVitals: WebVitals }).__webVitals);
 }
 
@@ -72,13 +97,18 @@ for (const [label, path] of pages) {
     const vitals = await measure(page, path);
     // O número medido fica no relatório do CI mesmo quando passa: é o histórico
     // que mostra uma piora se aproximando do teto antes de estourar.
-    testInfo.annotations.push({ type: 'web-vitals', description: `${path} CLS ${vitals.cls.toFixed(4)} · LCP ${Math.round(vitals.lcp)} ms` });
+    testInfo.annotations.push({ type: 'web-vitals', description: `${path} CLS ${vitals.cls.toFixed(4)} · LCP ${Math.round(vitals.lcp)} ms · INP ${Math.round(vitals.inp)} ms (${vitals.interactions} interacao(oes) medidas)` });
     // Teto estourado em um dos dois ainda mostra o número do outro: o relatório
     // do CI precisa dizer quanto foi, não só que passou do limite.
     expect.soft(vitals.cls, `CLS de ${label}`).toBeLessThanOrEqual(CLS_LIMIT);
     expect.soft(vitals.lcp, `LCP de ${label} em ms`).toBeLessThanOrEqual(LCP_LIMIT_MS);
+    expect.soft(vitals.inp, `INP de ${label} em ms`).toBeLessThanOrEqual(INP_LIMIT_MS);
     // Sem esta linha, um observador que parasse de receber entradas deixaria o
     // caso passar com 0 e o teto viraria enfeite.
     expect(vitals.lcp, `LCP de ${label} em ms`).toBeGreaterThan(0);
+    // A API só registra interação acima de 16 ms: 0 significa "nenhuma resposta
+    // lenta", não "sem medição". O número finito garante que o observador
+    // entregou o valor em vez de deixar o campo indefinido.
+    expect(Number.isFinite(vitals.inp), `INP medido em ${label}`).toBe(true);
   });
 }

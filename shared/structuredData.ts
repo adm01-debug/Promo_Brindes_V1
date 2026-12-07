@@ -1,3 +1,4 @@
+import { ideaLandingMeta, IDEA_INDEX_PATH } from './ideaLandingPages.js';
 import { CATALOGS_INDEX_TITLE } from './catalogMeta.js';
 import { SITE_NAME } from './siteName.js';
 
@@ -49,9 +50,18 @@ export function breadcrumbJsonLd(origin: string, items: BreadcrumbItem[]): Recor
   };
 }
 
-/** Trilha das landings `/ideias/*`: não existe índice de ideias publicado. */
+/** Trilha das landings `/ideias/*`: o índice da seção é o nível do meio. */
 export function ideaLandingBreadcrumbs(id: string, title: string): BreadcrumbItem[] {
-  return [{ name: 'Início', path: '/' }, { name: title, path: `/ideias/${id}` }];
+  return [
+    { name: 'Início', path: '/' },
+    { name: ideaLandingMeta.ideias.title, path: IDEA_INDEX_PATH },
+    { name: title, path: `/ideias/${id}` },
+  ];
+}
+
+/** Trilha do índice de ideias (N-065). */
+export function ideaIndexBreadcrumbs(): BreadcrumbItem[] {
+  return [{ name: 'Início', path: '/' }, { name: ideaLandingMeta.ideias.title, path: IDEA_INDEX_PATH }];
 }
 
 /** Trilha de uma coleção compartilhada, igual à navegação Início › Catálogos. */

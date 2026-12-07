@@ -3,8 +3,8 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { deleteMySelection, hydrateMySelection, listMySelections, saveMySelection, setMySelectionArchived, type SavedSelection } from '../lib/customerSelections';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { restoreFocus } from '../lib/overlayDismiss';
+import { useDialogLayer } from '../lib/dialogLayer';
 
 function dateLabel(value: string): string {
   // E-080: data inválida mostra "—" em vez de derrubar a lista (RangeError).
@@ -56,32 +56,18 @@ export function SavedSelections() {
   // N-044: o Esc e a armadilha de foco agem só na camada do topo (a versão da
   // conta, quando ela existe), em vez de fechar os dois diálogos de uma vez.
   const conflictOpen = Boolean(conflict);
-  useEffect(() => {
-    if (!pendingAction && !conflict) return;
-    const releaseScroll = lockBodyScroll();
-    (conflictOpen ? conflictCancelRef : confirmCancelRef).current?.focus();
-    const topDialog = conflictOpen ? conflictDialogRef : confirmDialogRef;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        if (conflictOpen) setConflict(null); else setPendingAction(null);
-      }
-      if (event.key !== 'Tab') return;
-      const focusable = topDialog.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      releaseScroll();
-      window.requestAnimationFrame(() => restoreFocus(returnFocusRef.current));
-    };
-  }, [pendingAction, conflict, conflictOpen]);
+  // N-032: o papel de diálogo vem de um lugar só. `layerKey` remonta o papel
+  // quando a confirmação dá lugar ao aviso de conflito, então a armadilha e o
+  // foco seguem o diálogo do topo — a camada de baixo nunca fecha junto (N-044).
+  useDialogLayer({
+    open: Boolean(pendingAction || conflict),
+    layerKey: conflictOpen ? 'conflict' : 'confirm',
+    layerRef: conflictOpen ? conflictDialogRef : confirmDialogRef,
+    onEscape: () => { if (conflictOpen) setConflict(null); else setPendingAction(null); },
+    focusOnOpen: () => (conflictOpen ? conflictCancelRef : confirmCancelRef).current?.focus(),
+    focusable: 'button:not([disabled])',
+    onClosedFocus: () => window.requestAnimationFrame(() => restoreFocus(returnFocusRef.current)),
+  });
 
   async function reload() {
     const rows = await listMySelections(showArchived);
@@ -170,7 +156,7 @@ export function SavedSelections() {
     await act(async () => {
       const items = await hydrateMySelection(selection);
       cart.restoreSavedSelection(items, selection.campaign, selection.title);
-      cart.setDrawerOpen(true);
+      cart.setDrawerOpen(true, 'button');
       setTitle(selection.title);
     }, 'Seleção restaurada. Confira os produtos antes de solicitar orçamento.');
   }

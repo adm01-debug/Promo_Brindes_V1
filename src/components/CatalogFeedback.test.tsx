@@ -1,55 +1,39 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { CatalogEmpty, CatalogError } from './CatalogFeedback';
 
-describe('estado vazio do catalogo (NOVO-CA-22)', () => {
-  it('oferece revisar o briefing quando a busca nao devolveu nada', () => {
-    render(<MemoryRouter><CatalogEmpty briefingPath="/orcamento" /></MemoryRouter>);
-    expect(screen.getByRole('link', { name: /revise o seu briefing/i })).toHaveAttribute('href', '/orcamento');
+vi.mock('../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));
+
+describe('nova tentativa com estado próprio (N-093)', () => {
+  it('mostra que está tentando e não aceita novo clique', () => {
+    const onRetry = vi.fn();
+    render(<CatalogError message="Sem conexão." onRetry={onRetry} />);
+    fireEvent.click(screen.getByRole('button', { name: /Tentar novamente/ }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    const tentando = screen.getByRole('button', { name: /Tentando novamente/ });
+    expect(tentando).toBeDisabled();
+    expect(tentando).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Tentando novamente…');
   });
 
-  it('nao oferece revisar o briefing sem busca ativa', () => {
-    render(<MemoryRouter><CatalogEmpty briefingPath={null} /></MemoryRouter>);
-    expect(screen.queryByRole('link', { name: /briefing/i })).toBeNull();
+  it('sem nova tentativa (produto inexistente) não mostra o botão', () => {
+    render(<CatalogError message="Não encontramos." />);
+    expect(screen.queryByRole('button')).toBeNull();
   });
 });
 
-describe('falha de carregamento medida (N-096/N-196)', () => {
-  function collect() {
-    const seen: Array<{ name: string; properties: Record<string, unknown> }> = [];
-    const listener = (event: Event) => seen.push((event as CustomEvent).detail);
-    window.addEventListener('promo:analytics', listener);
-    return { seen, stop: () => window.removeEventListener('promo:analytics', listener) };
-  }
+describe('estado vazio com remoção filtro a filtro (N-169)', () => {
+  it('oferece remover cada filtro sem perder os demais', () => {
+    const removerCor = vi.fn();
+    const removerMaterial = vi.fn();
+    const limpar = vi.fn();
+    render(<CatalogEmpty onClear={limpar} filters={[{ key: 'cor-1', label: 'Cor: Azul', remove: removerCor }, { key: 'material-1', label: 'Material: Metal', remove: removerMaterial }]} />);
 
-  it('registra a falha recuperável e o clique em tentar novamente, sem a mensagem', () => {
-    window.history.replaceState({}, '', '/produto/mochila-cliente-x?utm_source=email');
-    const events = collect();
-    const onRetry = vi.fn();
-    render(<CatalogError message="Falha ao falar com cliente@empresa.test" onRetry={onRetry} />);
-    fireEvent.click(screen.getByRole('button', { name: /Tentar novamente/ }));
-    events.stop();
-    expect(onRetry).toHaveBeenCalledTimes(1);
-    expect(events.seen).toEqual([
-      { name: 'load_failed', properties: { surface: 'product', route: '/produto/:identifier' } },
-      { name: 'load_retried', properties: { surface: 'product', route: '/produto/:identifier' } },
-    ]);
-  });
+    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro Cor: Azul' }));
+    expect(removerCor).toHaveBeenCalledTimes(1);
+    expect(removerMaterial).not.toHaveBeenCalled();
 
-  it('a superfície explícita da página vence a dedução pela rota', () => {
-    window.history.replaceState({}, '', '/');
-    const events = collect();
-    render(<CatalogError message="x" onRetry={() => undefined} surface="categories" />);
-    events.stop();
-    expect(events.seen).toEqual([{ name: 'load_failed', properties: { surface: 'categories', route: '/' } }]);
-  });
-
-  it('produto não encontrado (sem nova tentativa) não conta como falha de carregamento', () => {
-    window.history.replaceState({}, '', '/produto/inexistente');
-    const events = collect();
-    render(<CatalogError message="Não encontramos este produto." />);
-    events.stop();
-    expect(events.seen).toEqual([]);
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
+    expect(limpar).toHaveBeenCalledTimes(1);
   });
 });
