@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 01:43 UTC · HEAD em `76f05493` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 01:53 UTC · HEAD em `d7f378ca` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 95 | 105 |
-| **Total** | **390** | **280** | **110** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 98 | 102 |
+| **Total** | **390** | **283** | **107** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -244,7 +244,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-015` | — | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:344` |
 | `N-016` | — | `src/lib/useCatalogPageState.ts:43`<br>`src/lib/useCatalogPageState.ts:307` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
-| `N-018` | — | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:155` |
+| `N-018` | — | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:156` |
 | `N-019` | — | `src/App.tsx:46`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | — | `e2e/smoke.spec.ts:1355` |
 | `N-021` | — | `src/pages/IdeaLandingPage.tsx:44` |
@@ -305,9 +305,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-082` | — | `src/components/ConversationForm.test.tsx:42`<br>`tests/scripts/reduced-motion-feedback.test.ts:35` |
 | `N-083` | — | `src/components/PrefetchLink.test.tsx:10`<br>`src/components/PrefetchLink.test.tsx:11`<br>`src/components/PrefetchLink.tsx:5` |
 | `N-084` | — | `src/components/AppErrorBoundary.test.tsx:26`<br>`src/components/AppErrorBoundary.tsx:45`<br>`src/components/AppErrorBoundary.tsx:59` |
+| `N-085` | — | `src/components/CatalogFeedback.tsx:25`<br>`src/pages/ProductPage.tsx:141` |
+| `N-086` | — | `src/components/CatalogFeedback.test.tsx:6`<br>`src/pages/ProductPage.tsx:141` |
+| `N-087` | — | `src/components/CatalogFeedback.test.tsx:6`<br>`src/components/CatalogFeedback.tsx:14`<br>`src/components/CatalogFeedback.tsx:25` |
 | `N-088` | — | `src/App.tsx:96`<br>`src/App.tsx:99`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
-| `N-096` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.ts:14` |
+| `N-096` | — | `src/components/CatalogFeedback.tsx:59`<br>`src/lib/analytics.ts:14`<br>`src/pages/HomePage.loadFailure.test.tsx:20` |
 | `N-121` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:70` |
 | `N-122` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:99` |
 | `N-146` | — | `src/pages/KitBuilderPage.test.tsx:39`<br>`src/pages/KitBuilderPage.tsx:19`<br>`src/pages/KitBuilderPage.tsx:30` |
@@ -321,5 +324,5 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-193` | — | `src/lib/analytics.ts:17` |
 | `N-194` | — | `src/lib/analytics.ts:19`<br>`src/lib/analytics.ts:234` |
 | `N-195` | — | `src/lib/analytics.ts:8` |
-| `N-196` | — | `src/components/CatalogFeedback.test.tsx:18`<br>`src/components/CatalogFeedback.tsx:33`<br>`src/lib/analytics.test.ts:145` |
+| `N-196` | — | `src/components/CatalogFeedback.tsx:59`<br>`src/lib/analytics.test.ts:145`<br>`src/lib/analytics.ts:14` |
 | `N-197` | — | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
