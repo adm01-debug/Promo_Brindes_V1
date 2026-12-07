@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2, X } from 'lucide-react';
+import {ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
@@ -13,6 +13,7 @@ import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { quoteLinkState } from '../lib/quoteOrigin';
+import { OverlayCloseButton } from './OverlayCloseButton';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -257,9 +258,7 @@ export function QuoteDrawer() {
             <span className="section-kicker">Sua seleção de produtos</span>
             <h2 id="quote-drawer-title">Minha seleção</h2>
           </div>
-          <button ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false)} aria-label="Fechar seleção">
-            <X size={22} />
-          </button>
+          <OverlayCloseButton ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false)} aria-label="Fechar seleção" />
         </div>
 
         {cart.items.length === 0 ? (

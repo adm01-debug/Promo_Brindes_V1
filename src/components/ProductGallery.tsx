@@ -1,8 +1,9 @@
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import {ChevronLeft, ChevronRight, Maximize2} from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
 import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
+import { OverlayCloseButton } from './OverlayCloseButton';
 
 export function ProductGallery({ images, name }: { images: string[]; name: string }) {
   const [activeImage, setActiveImage] = useState(0);
@@ -90,7 +91,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
       </div>}
       {zoomOpen && <dialog ref={dialogRef} className="product-image-dialog" aria-label={`Foto ampliada de ${name}`} onCancel={(event) => { event.preventDefault(); setZoomOpen(false); }}>
         <div className="product-image-dialog__content">
-          <button ref={closeRef} className="product-image-dialog__close" type="button" onClick={() => setZoomOpen(false)} aria-label="Fechar foto ampliada"><X size={22} /></button>
+          <OverlayCloseButton ref={closeRef} className="product-image-dialog__close" onClick={() => setZoomOpen(false)} aria-label="Fechar foto ampliada" />
           {/* N-094: mesmas dimensões da imagem principal e da miniatura. */}
           <img src={currentImage} alt={name} width="760" height="760" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
           <div className="product-image-dialog__navigation">

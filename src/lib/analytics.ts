@@ -51,7 +51,7 @@ export interface FunnelEventMap {
   customer_adjustment_requested: { item_count: number };
   customer_proposal_opened: { version: number };
   social_link_opened: { network: 'instagram' | 'facebook' | 'pinterest' | 'youtube' };
-  whatsapp_opened: { placement: 'contact' | 'utility' | 'footer' | 'catalog' };
+  whatsapp_opened: { placement: 'contact' | 'utility' | 'footer' | 'catalog' | 'mobile_menu' };
   occasion_filtered: { has_query: boolean; audience: 'todos' | 'clientes' | 'colaboradores' | 'eventos' | 'comunidade'; month: number; result_count: number };
   occasion_opened: { occasion_id: string; year: number };
   occasion_saved: { occasion_id: string; saved: boolean };

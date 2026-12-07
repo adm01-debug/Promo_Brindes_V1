@@ -933,12 +933,16 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** NN/g, acesso a contato em site de serviço.
 - **[mockup]**
 
+- **Entregue:** `src/components/Layout.tsx` (fim do `nav` do menu de celular) ganhou o bloco `.mobile-nav-contact` com telefone (`commercialPhoneHref`, icone `Phone`) e WhatsApp (`buildDefaultWhatsAppHref`, icone `MessageCircle`, evento `whatsapp_opened` com novo `placement: mobile_menu` em `src/lib/analytics.ts:54`); `src/styles.css` da alvo de 48px. Contrato `tests/ui/contato-no-celular.test.ts`.
+
 ### N-114 · [médio · S] · Botão de fechar único para as sobreposições
 - **O que é:** cada sobreposição tem seu próprio botão de fechar, com tamanhos e nomes diferentes.
 - **Como fazer:** um componente de botão de fechar usado em `src/components/Layout.tsx:269, 276`, `src/pages/CommemorativeDatesPage.tsx:337, 347`, `src/components/QuoteDrawer.tsx` e `src/components/ProductGallery.tsx`.
 - **Benefício:** o visitante encontra o fechar no mesmo lugar e com o mesmo tamanho em toda sobreposição.
 - **Referência:** prática de sistema de design.
 - Depende de: N-032.
+
+- **Entregue:** novo `src/components/OverlayCloseButton.tsx` (46x46, icone decorativo, rotulo obrigatorio) usado nos avisos do Layout, no aviso de data removida e no detalhe da data comemorativa, no painel da selecao (`QuoteDrawer`) e na foto ampliada (`ProductGallery`); `.overlay-close` em `src/styles.css`. Contrato `tests/ui/fechar-unico.test.ts` (5 casos).
 
 ### N-115 · [médio · M] · Um só padrão de chip de filtro
 - **O que é:** quatro famílias de botão de filtro com aparências diferentes para a mesma função.

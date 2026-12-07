@@ -280,6 +280,8 @@ p { text-wrap: pretty; }
    que só existe no desktop (`::after` de 2px) — sumia. Cor de ação e barra à esquerda
    distinguem sem depender só do matiz (WCAG 1.4.1). */
 .mobile-nav nav a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 3px 0 0 var(--green); padding-left: 12px; }
+.mobile-nav-contact { display: grid; gap: 8px; margin-top: 18px; }
+.mobile-nav-contact a { min-height: 48px; display: flex; align-items: center; gap: 9px; padding-inline: 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
 /* N-102: quatro papéis declarados. Aliases por um ciclo; `green/dark/light/glass/ghost-light/selected/wide` seguem válidos. */
 .button--primary { background: var(--green); border-color: transparent; }
 .button--secondary { color: var(--ink); background: transparent; border-color: #a9aaa4; }
@@ -851,6 +853,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .quote-drawer__header h2 { margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 400; }
 
+/* N-114: fechar de sobreposição com um só tamanho e alvo. */
+.overlay-close { width: 46px; height: 46px; display: grid; place-items: center; flex: none; padding: 0; background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.overlay-close:hover:not(:disabled) { background: var(--paper-deep); }
 .icon-button { width: 46px; height: 46px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 
 .quote-drawer__intro { min-height: 54px; display: flex; align-items:center; justify-content:space-between; padding: 6px 24px; border-bottom: 1px solid var(--line); }

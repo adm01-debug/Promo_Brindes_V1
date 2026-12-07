@@ -1,4 +1,4 @@
-import { Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
+import { Menu, MessageCircle, Phone, Search, ShoppingBag, UserRound, X } from 'lucide-react';
 import { type FormEvent, type MouseEvent as ReactMouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
@@ -8,6 +8,7 @@ import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navSections } from '../lib/navig
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
+import { OverlayCloseButton } from './OverlayCloseButton';
 import { PrefetchLink } from './PrefetchLink';
 import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
@@ -275,6 +276,11 @@ export function Layout({ children }: { children: ReactNode }) {
                 <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}
               </nav>
+              {/* N-113: telefone e WhatsApp continuam acessíveis no celular, no fim do menu. */}
+              <div className="mobile-nav-contact">
+                <a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS}`} onClick={closeMobileNav}><Phone size={18} aria-hidden="true" /> {COMMERCIAL_PHONE_DISPLAY}</a>
+                <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => { trackFunnelEvent('whatsapp_opened', { placement: 'mobile_menu' }); closeMobileNav(); }}><MessageCircle size={18} aria-hidden="true" /> WhatsApp</a>
+              </div>
             </div>
           </>
         )}
@@ -349,21 +355,21 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-catalog={location.pathname === '/catalogo' ? 'yes' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>na seleção</span>
           <button type="button" onClick={() => { cart.setDrawerOpen(true); cart.dismissLastAdded(); }}>Ver seleção</button>
-          <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastAdded}><X size={16} /></button>
+          <OverlayCloseButton size={16} aria-label="Fechar aviso" onClick={cart.dismissLastAdded} />
         </div>
       )}
       {cart.canUndoClear && (
         <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Seleção limpa.</span>
           <button type="button" onClick={cart.restoreLastClear}>Desfazer</button>
-          <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastClear}><X size={16} /></button>
+          <OverlayCloseButton size={16} aria-label="Fechar aviso" onClick={cart.dismissLastClear} />
         </div>
       )}
       {cart.canUndoRemoval && !cart.canUndoClear && (
         <div className="selection-undo" onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>Produto removido.</span>
           <button type="button" onClick={cart.restoreLastRemoval}>Desfazer</button>
-          <button type="button" aria-label="Fechar aviso" onClick={cart.dismissLastRemoval}><X size={16} /></button>
+          <OverlayCloseButton size={16} aria-label="Fechar aviso" onClick={cart.dismissLastRemoval} />
         </div>
       )}
     </div>
