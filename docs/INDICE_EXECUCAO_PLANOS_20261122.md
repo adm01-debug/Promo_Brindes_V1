@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 02:55 UTC · HEAD em `bf21c6bf` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 03:05 UTC · HEAD em `eba965a1` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 108 | 92 |
-| **Total** | **390** | **293** | **97** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 110 | 90 |
+| **Total** | **390** | **295** | **95** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -320,7 +320,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-094` | — | `src/components/ProductGallery.tsx:94`<br>`tests/scripts/galeria-dimensoes.test.ts:5`<br>`tests/scripts/galeria-dimensoes.test.ts:8` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/AppErrorBoundary.tsx:6`<br>`src/components/AppErrorBoundary.tsx:37`<br>`src/components/CatalogFeedback.tsx:59` |
+| `N-097` | — | `tests/scripts/sobreposicao-transicao.test.ts:5`<br>`tests/scripts/sobreposicao-transicao.test.ts:8` |
 | `N-098` | — | `tests/scripts/reduced-motion-feedback.test.ts:52`<br>`tests/scripts/reduced-motion-feedback.test.ts:53`<br>`tests/scripts/reduced-motion-feedback.test.ts:55` |
+| `N-099` | — | `e2e/smoke.spec.ts:2269`<br>`e2e/smoke.spec.ts:2272`<br>`e2e/smoke.spec.ts:2291` |
 | `N-121` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:70` |
 | `N-122` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:99` |
 | `N-146` | — | `src/pages/KitBuilderPage.test.tsx:39`<br>`src/pages/KitBuilderPage.tsx:19`<br>`src/pages/KitBuilderPage.tsx:30` |
