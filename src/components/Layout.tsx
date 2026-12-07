@@ -16,6 +16,7 @@ import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
 import { quoteLinkState } from '../lib/quoteOrigin';
+import { SITE_MAP_PATH } from '../../shared/siteMap';
 
 const navItems = navSections.filter((section) => section.inMenu);
 
@@ -320,7 +321,8 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
         <div className="container footer-bottom">
           <span>© {new Date().getFullYear()} Promo Brindes.</span>
-          <span>Explore, monte sua seleção e envie o briefing · Sem venda online.</span>
+          {/* N-068: mapa do site no rodapé, ao lado do copyright. */}
+          <span>Explore, monte sua seleção e envie o briefing · Sem venda online · <Link to={SITE_MAP_PATH}>Mapa do site</Link></span>
         </div>
       </footer>
 

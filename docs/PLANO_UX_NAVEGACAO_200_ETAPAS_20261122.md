@@ -551,6 +551,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** saída de emergência para quem se perdeu e caminho de descoberta para mecanismos de busca.
 - **Referência:** NN/g, mapas de site.
 - Depende de: N-058.
+- **Entregue:** `/mapa-do-site` em `src/pages/SiteMapPage.tsx` (lazy em `src/App.tsx`), com as rotas fixas de `shared/siteMap.ts` (mesma fonte de `api/sitemap.ts`), as landings de `shared/ideaLandingPages.ts`, as coleções de `catalogPreviews()` e as datas de `occasionPreviews`; metadados em `publicPageMeta.mapasite`, shell em `api/site-page.ts` (`page=mapaSite`, rewrite em `vercel.json`), entrada no `api/sitemap.ts` e link no rodapé (`src/components/Layout.tsx`). Testes: `src/pages/SiteMapPage.test.tsx`, E2E do rodapé ao mapa em `e2e/smoke.spec.ts` e `tests/api/site-page.test.ts` (rewrite antes do catch-all, título, canonical e trilha).
 
 ### N-069 · [baixo · S] · Trilha e sessão na área do cliente
 - **O que é:** o detalhe do orçamento mostra o caminho (área do cliente, orçamentos, protocolo) e a conta ativa fica visível.

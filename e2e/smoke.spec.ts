@@ -278,13 +278,18 @@ test('rotas públicas essenciais não introduzem violações automáticas de ace
   ] as const;
 
   for (const [path, heading] of routes) {
-    await page.goto(path);
-    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
-    await expectNoA11yViolations(page, path);
     // Sete rotas no mesmo documento esgotam a memoria do Firefox no runner da
-    // CI ("Page crashed" em page.evaluate). Uma pagina por rota mantem a
+    // CI ("Page crashed" em page.evaluate). Um contexto por rota mantem a
     // cobertura e devolve o heap entre elas.
-    await page.goto('about:blank');
+    const context = await page.context().browser()!.newContext();
+    const routePage = await context.newPage();
+    try {
+      await routePage.goto(path);
+      await expect(routePage.getByRole('heading', { name: heading })).toBeVisible();
+      await expectNoA11yViolations(routePage, path);
+    } finally {
+      await context.close();
+    }
   }
 });
 
@@ -645,6 +650,23 @@ test('o índice de ideias reúne as quatro landings e leva a cada uma', async ({
     await expect(page.getByRole('link', { name: new RegExp(rotulo, 'i') })).toHaveAttribute('href', destino);
   }
   await page.getByRole('link', { name: /Eventos que continuam/i }).click();
+  await expect(page).toHaveURL(/\/ideias\/eventos$/);
+});
+
+test('o mapa do site sai do rodapé e leva a qualquer seção publicada (N-068)', async ({ page }) => {
+  await page.goto('/');
+  // N-068: quem se lê perdido no meio do site tinha só a busca e a 404.
+  await page.locator('footer').getByRole('link', { name: 'Mapa do site' }).click();
+  await expect(page).toHaveURL(/\/mapa-do-site$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tudo o que existe');
+  const grupo = (nome: string) => page.locator('.site-map__group').filter({ has: page.getByRole('heading', { level: 3, name: nome }) });
+  // Os três grupos derivados compartilham a fonte do `api/sitemap.ts`, então o
+  // mapa e o sitemap não podem divergir.
+  for (const nome of ['Navegar', 'Ideias por contexto', 'Coleções prontas', 'Datas comemorativas']) {
+    await expect(grupo(nome)).toHaveCount(1);
+  }
+  await expect(grupo('Navegar').getByRole('link', { name: 'Monte seu kit' })).toHaveAttribute('href', '/montar-kit');
+  await grupo('Ideias por contexto').getByRole('link', { name: /Eventos que continuam/i }).click();
   await expect(page).toHaveURL(/\/ideias\/eventos$/);
 });
 

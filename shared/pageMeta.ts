@@ -37,6 +37,11 @@ export const publicPageMeta = {
     title: 'Aviso de privacidade',
     description: 'Entenda como a Promo Brindes trata os dados usados em solicitações e na Área do Cliente.',
   },
+  // N-068: o mapa do site lê o par daqui, como as demais rotas públicas fixas.
+  mapasite: {
+    title: 'Mapa do site',
+    description: 'Todas as seções publicadas: catálogo, coleções, datas comemorativas, ideias e contato.',
+  },
 } as const satisfies Record<string, PageMeta>;
 
 /**

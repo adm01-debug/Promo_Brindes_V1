@@ -1,4 +1,5 @@
 import { ideaLandingIds, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
+import { SITE_MAP_PATH } from '../shared/siteMap.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { configuredSiteOrigin } from './_lib/publicProductPage.js';
@@ -56,6 +57,8 @@ const STATIC_PAGES = [
   { path: '/sobre', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/contato', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/privacidade', changeFrequency: 'yearly', priority: '0.2' },
+  // N-068: o mapa do site lista as mesmas rotas fixas de STATIC_PAGES.
+  { path: SITE_MAP_PATH, changeFrequency: 'monthly', priority: '0.3' },
   // E-136: derivado de shared/ideaLandingPages.ts; uma landing nova entra aqui sem edição manual.
   ...ideaLandingIds.map((id) => ({ path: `/ideias/${id}`, changeFrequency: 'monthly', priority: '0.7' }) as const),
 ] as const;

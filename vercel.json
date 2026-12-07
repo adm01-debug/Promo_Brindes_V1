@@ -44,6 +44,7 @@
     { "source": "/sobre", "destination": "/api/site-page?page=sobre" },
     { "source": "/contato", "destination": "/api/site-page?page=contato" },
     { "source": "/privacidade", "destination": "/api/site-page?page=privacidade" },
+    { "source": "/mapa-do-site", "destination": "/api/site-page?page=mapaSite" },
     { "source": "/entrar", "destination": "/api/site-page?page=entrar" },
     { "source": "/auth/confirm", "destination": "/api/site-page?page=confirmar" },
     { "source": "/definir-senha", "destination": "/api/site-page?page=senha" },

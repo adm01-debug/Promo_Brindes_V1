@@ -9,6 +9,7 @@ import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.
 import { SITE_NAME } from '../shared/siteName.js';
 import { catalogCanonicalPath, publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
+import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 
 interface VercelRequest {
@@ -48,6 +49,13 @@ const pages: Record<string, StaticPage> = {
   sobre: publicPage('/sobre', publicPageMeta.sobre),
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
+  mapaSite: {
+    path: SITE_MAP_PATH,
+    title: `${publicPageMeta.mapasite.title} | ${SITE_NAME}`,
+    description: publicPageMeta.mapasite.description,
+    // N-068: as migalhas listam as mesmas seções fixas que a página mostra.
+    breadcrumbs: [{ name: siteMapFixedLinks[0]?.label ?? 'Página inicial', path: '/' }, { name: publicPageMeta.mapasite.title, path: SITE_MAP_PATH }],
+  },
   orcamento: { path: '/orcamento', title: 'Solicitar orçamento | Promo Brindes', description: 'Revise sua seleção e envie seu briefing para receber uma proposta personalizada.', noIndex: true },
   // N-014: confirmação do briefing. O recibo vive no armazenamento da sessão do
   // visitante, então o shell só entrega o documento e os metadados da rota.

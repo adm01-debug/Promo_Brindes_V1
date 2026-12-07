@@ -33,6 +33,7 @@ const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
 const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
 const IdeaLandingPage = lazy(() => import('./pages/IdeaLandingPage'));
 const IdeaIndexPage = lazy(() => import('./pages/IdeaIndexPage'));
+const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
@@ -148,6 +149,7 @@ export default function App() {
                     <Route path="/sobre" element={<AboutPage />} />
                     <Route path="/contato" element={<ContactPage />} />
                     <Route path="/privacidade" element={<PrivacyPage />} />
+                    <Route path="/mapa-do-site" element={<SiteMapPage />} />
                     <Route path="/entrar" element={<CustomerLoginPage />} />
                     <Route path="/auth/confirm" element={<AuthConfirmPage />} />
                     <Route path="/definir-senha" element={<SetPasswordPage />} />

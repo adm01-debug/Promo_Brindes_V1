@@ -31,3 +31,12 @@
 .idea-index__catalog { margin: 32px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.8; }
 .idea-index__catalog a { color: var(--green-dark); font-weight: 750; }
 @media (prefers-reduced-motion: reduce) { .idea-index__card { transition: none; } .idea-index__card:hover { transform: none; } }
+
+/* N-068 — mapa do site: colunas de links com a descrição curta de cada porta. */
+.site-map__group { padding: 24px 0; border-top: 1.5px solid var(--ink); }
+.site-map__group h3 { margin: 0 0 14px; color: var(--blue); font-size: .67rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.site-map__group ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px 24px; margin: 0; padding: 0; list-style: none; }
+.site-map__group li { display: flex; flex-direction: column; gap: 4px; }
+.site-map__group a { color: var(--ink); font-size: .95rem; font-weight: 800; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--blue); }
+.site-map__group a:hover { color: var(--green-dark); }
+.site-map__group span { color: var(--muted); font-size: .8rem; line-height: 1.5; }
