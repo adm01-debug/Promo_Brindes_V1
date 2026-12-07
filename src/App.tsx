@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { RouteProgress } from './components/RouteProgress';
+import { RouteTransition } from './components/RouteTransition';
 import { RouteSkeleton } from './components/RouteSkeleton';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
@@ -120,7 +121,13 @@ export function RouteFallback() {
 // fora do roteador porque o fallback do Suspense fica acima de <Routes>.
 function RouteSkeletonForLocation() {
   const { pathname } = useLocation();
-  return <RouteSkeleton pathname={pathname} />;
+  // N-078: a tela da rota anterior fica visível e esmaecida até a próxima estar
+  // pronta; a silhueta surge por cima dela em vez de substituí-la.
+  return (
+    <RouteTransition pathname={pathname}>
+      <RouteSkeleton pathname={pathname} />
+    </RouteTransition>
+  );
 }
 
 function RouteBoundary({ children }: { children: ReactNode }) {

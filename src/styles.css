@@ -2703,6 +2703,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 
 .kit-builder-summary .kit-builder-summary__draft { margin: 0 0 12px; font-size: .74rem; line-height: 1.55; color: #454a47; }
 .kit-builder-summary .kit-builder-summary__undo { margin: 0 0 12px; font-size: .74rem; line-height: 1.55; color: #454a47; }
+.customer-quote-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px; margin-top: 18px; font-size: .74rem; color: #454a47; }
+.customer-quote-session button { border: 0; background: none; padding: 4px 0; font: inherit; font-weight: 700; color: var(--green-dark); cursor: pointer; text-decoration: underline; }
 
 @media (max-width: 61.25em) {
   .kit-builder { grid-template-columns: 1fr; }
@@ -2800,6 +2802,12 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .catalog-message .button[aria-busy='true'] { cursor: progress; }
 
 /* N-077: silhueta da rota de destino durante a espera do chunk. */
+/* N-078: durante a troca de rota a tela anterior continua no lugar e só esmaece,
+   enquanto a silhueta da rota de destino aparece por cima dela. */
+.route-transition { position: relative; display: grid; animation: route-transition-in .18s ease-out; }
+.route-transition > * { grid-area: 1 / 1; }
+@keyframes route-transition-in { from { opacity: .65; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .route-transition { animation: none; } }
 .route-skeleton { padding-top: clamp(24px, 4vw, 48px); }
 .route-skeleton__surface { display: grid; gap: 20px; }
 .route-skeleton__bar,

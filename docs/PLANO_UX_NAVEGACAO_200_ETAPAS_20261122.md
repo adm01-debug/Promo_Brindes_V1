@@ -495,6 +495,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Referência:** WCAG 1.4.1 (uso de cor); Material Design 3, item ativo.
 - Depende de: N-052.
 - **[mockup]**
+- **Entregue:** o item atual do menu de celular usa `aria-current='page'` (Layout.tsx:329) e a regra `.mobile-nav nav a[aria-current='page']` marca com `--green-dark` e barra de 3px à esquerda, sem depender do sublinhado de desktop.
 
 ### N-061 · [médio · S] · Trilha nas páginas de segundo nível
 - **O que é:** ideias, coleções, datas, montar kit e seleção compartilhada ganham trilha no cabeçalho.
@@ -562,6 +563,7 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** orientação em área autenticada, onde o erro de conta é mais custoso.
 - **Referência:** NN/g, orientação em áreas autenticadas.
 - Depende de: N-051.
+- **Entregue:** a trilha `Minha conta › Resultados › Orçamento <protocolo>` já existia (N-011) e o detalhe passa a mostrar a sessão ativa (`Conectado como <e-mail>` com *Sair*, `.customer-quote-session`), como a área do cliente faz. Coberto por `CustomerQuotePage.return.test.tsx` › *mostra a conta ativa com saída no detalhe do orçamento (N-069)*.
 
 ### N-070 · [médio · S] · Rótulos de seção coerentes nos painéis
 - **O que é:** o rótulo de seção do painel de filtros e os nomes das ações de limpar variam dentro do mesmo fluxo.
@@ -639,6 +641,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** envolver as navegações programáticas de `src/components/Layout.tsx:138, 169, 172` em uma transição não bloqueante e aplicar o estado de "navegando" ao conteúdo.
 - **Benefício:** a navegação deixa de ter um salto de layout a cada clique de menu.
 - **Referência:** Material Design 3, continuidade entre telas.
+- **Entregue:** a espera da rota usa `RouteTransition` (`src/components/RouteTransition.tsx`), que mantém a área estável, marca `aria-busy` e faz a silhueta surgir por cima com esmaecimento de 0,18 s, desligado em `prefers-reduced-motion`. Coberto por `RouteTransition.test.tsx`.
 
 ### N-079 · [alto · S] · Indicador de carregamento que sobrevive à preferência de menos movimento
 - **O que é:** hoje a preferência de menos movimento congela o único indicador de carregamento, deixando a tela parecer travada.

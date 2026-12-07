@@ -52,6 +52,13 @@ describe('retorno à lista de orçamentos (N-008)', () => {
     expect(back).toHaveAttribute('href', '/minha-conta?q=mochila&status=novo&page=2');
   });
 
+  it('mostra a conta ativa com saída no detalhe do orçamento (N-069)', async () => {
+    renderWithListSearch('');
+    const sessao = await screen.findByRole('group', { name: 'Sessão ativa' });
+    expect(sessao).toHaveTextContent('Conectado como ana@empresa.test');
+    expect(within(sessao).getByRole('button', { name: 'Sair' })).toBeInTheDocument();
+  });
+
   it('descarta parâmetro desconhecido em vez de repassá-lo', async () => {
     renderWithListSearch('q=mochila&next=https%3A%2F%2Fexemplo.invalido');
     const back = await screen.findByRole('link', { name: /Voltar à lista/ });

@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 06:11 UTC · HEAD em `9430b110` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 06:19 UTC · HEAD em `3a58ba2d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 151 | 49 |
-| **Total** | **390** | **336** | **54** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 153 | 47 |
+| **Total** | **390** | **338** | **52** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -213,7 +213,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:9`<br>`api/sitemap.ts:145` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:5` |
 | `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:234`<br>`src/lib/personalDataReset.ts:28`<br>`src/lib/personalDataReset.ts:31` |
-| `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:141`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
+| `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:148`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
 | `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
 | `E-175` | Camada de funções importa tipos do front | `api/_lib/siteRpcContract.ts:1` |
@@ -241,12 +241,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-011` | — | `src/pages/CustomerQuotePage.return.test.tsx:46` |
 | `N-012` | — | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:38` |
 | `N-013` | — | `src/pages/SharedSelectionPage.tsx:198` |
-| `N-014` | — | `api/site-page.ts:60`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:157` |
+| `N-014` | — | `api/site-page.ts:60`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:164` |
 | `N-015` | — | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:343` |
 | `N-016` | — | `src/lib/useCatalogPageState.ts:44`<br>`src/lib/useCatalogPageState.ts:308` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
 | `N-018` | — | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:156` |
-| `N-019` | — | `src/App.tsx:48`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
+| `N-019` | — | `src/App.tsx:49`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | — | `e2e/smoke.spec.ts:1384` |
 | `N-021` | — | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | — | `src/pages/CatalogsPage.tsx:201` |
@@ -294,14 +294,16 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-066` | — | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:108`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | — | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
 | `N-068` | — | `api/site-page.ts:56`<br>`api/sitemap.ts:60`<br>`e2e/smoke.spec.ts:686` |
+| `N-069` | — | `src/pages/CustomerQuotePage.return.test.tsx:55` |
 | `N-070` | — | `e2e/filter-labels.spec.ts:3` |
 | `N-071` | — | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:194` |
 | `N-072` | — | `e2e/home-labels.spec.ts:21` |
 | `N-073` | — | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-074` | — | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |
-| `N-075` | — | `src/App.tsx:144`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
+| `N-075` | — | `src/App.tsx:151`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
 | `N-076` | — | `src/main.tsx:9`<br>`tests/scripts/app-shell-sem-tela-branca.test.ts:5`<br>`tests/scripts/app-shell-sem-tela-branca.test.ts:9` |
-| `N-077` | — | `src/App.tsx:119`<br>`src/App.tsx:146`<br>`src/components/RouteSkeleton.test.tsx:6` |
+| `N-077` | — | `src/App.tsx:120`<br>`src/App.tsx:153`<br>`src/components/RouteSkeleton.test.tsx:6` |
+| `N-078` | — | `src/App.tsx:124`<br>`src/components/RouteTransition.test.tsx:6`<br>`src/components/RouteTransition.tsx:5` |
 | `N-079` | — | `tests/scripts/reduced-motion-feedback.test.ts:5`<br>`tests/scripts/reduced-motion-feedback.test.ts:8`<br>`tests/scripts/reduced-motion-feedback.test.ts:10` |
 | `N-080` | — | `tests/scripts/reduced-motion-feedback.test.ts:24`<br>`tests/scripts/reduced-motion-feedback.test.ts:27` |
 | `N-081` | — | `tests/scripts/reduced-motion-feedback.test.ts:35` |
@@ -311,7 +313,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-085` | — | `src/components/CatalogFeedback.tsx:25`<br>`src/pages/ProductPage.tsx:141` |
 | `N-086` | — | `src/pages/ProductPage.tsx:141` |
 | `N-087` | — | `src/components/CatalogFeedback.tsx:14`<br>`src/components/CatalogFeedback.tsx:25` |
-| `N-088` | — | `src/App.tsx:98`<br>`src/App.tsx:101`<br>`src/components/RouteFallback.test.tsx:1` |
+| `N-088` | — | `src/App.tsx:99`<br>`src/App.tsx:102`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-089` | — | `src/components/ProductCard.tsx:45`<br>`src/components/ProductGallery.tsx:83` |
 | `N-090` | — | `src/pages/CatalogPage.tsx:146`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:5`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:8` |
 | `N-091` | — | `src/lib/scrollBehavior.test.ts:8`<br>`src/lib/scrollBehavior.ts:1`<br>`src/lib/useCatalogPageState.ts:310` |
