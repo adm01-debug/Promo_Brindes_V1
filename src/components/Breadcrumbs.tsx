@@ -28,7 +28,8 @@ export interface BreadcrumbsProps {
  *
  * Lista ordenada (`ol`) com separadores decorativos (`aria-hidden`), o último
  * nível marcado como `aria-current="page"` e sem link: mesmo padrão que os
- * leitores de tela reconhecem no dado estruturado (N-053).
+ * leitores de tela reconhecem no dado estruturado (N-053). A lista ordenada
+ * (`ol`/`li`) e os separadores decorativos são a leitura de N-133.
  */
 export function Breadcrumbs({ items, returnLink, label = 'Navegação estrutural', className }: BreadcrumbsProps) {
   const levels: BreadcrumbItem[] = [{ label: 'Início', to: '/' }, ...items];

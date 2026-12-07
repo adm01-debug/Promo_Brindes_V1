@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 04:55 UTC · HEAD em `cb3d8081` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 05:16 UTC · HEAD em `3930ccda` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 144 | 56 |
-| **Total** | **390** | **329** | **61** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 145 | 55 |
+| **Total** | **390** | **330** | **60** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -352,6 +352,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-130` | — | `tests/ui/atalho-de-resultados.test.ts:8`<br>`tests/ui/atalho-de-resultados.test.ts:9` |
 | `N-131` | — | `src/lib/navigation.ts:58`<br>`src/lib/navigation.ts:68`<br>`tests/ui/alvos-e-rodape.test.ts:26` |
 | `N-132` | — | `tests/ui/pagina-atual-e-aviso.test.ts:32`<br>`tests/ui/pagina-atual-e-aviso.test.ts:33` |
+| `N-133` | — | `src/components/Breadcrumbs.tsx:32` |
 | `N-134` | — | `tests/ui/pontos-de-quebra-relativos.test.ts:8`<br>`tests/ui/pontos-de-quebra-relativos.test.ts:9` |
 | `N-135` | — | `src/components/ProductGallery.tsx:94`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
 | `N-136` | — | `src/components/ProductGallery.tsx:22`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
