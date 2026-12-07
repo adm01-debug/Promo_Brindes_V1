@@ -624,6 +624,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **[mockup]**
 - **[190]** complementa a etapa de conteúdo servido no shell.
 
+- **Entregue:** `index.html` traz `#app-boot` (topo com a marca + esqueleto em estilo em linha) antes do `#root`, fora dele; `src/main.tsx` remove o nó antes do `createRoot`. Contrato `tests/scripts/app-shell-sem-tela-branca.test.ts`; `dist/index.html` conferido com o esqueleto antes do script.
 ### N-077 · [alto · M] · Esqueleto por rota, com a silhueta da página de destino
 - **O que é:** o bloco único de espera dá lugar a um esqueleto que imita o layout da rota que está carregando.
 - **Como fazer:** transformar o bloco de espera de `src/App.tsx:86-88, 109` em um esqueleto que recebe a forma por rota (grade para catálogo, duas colunas para ficha, formulário para orçamento), reaproveitando `src/components/CatalogFeedback.tsx`.
@@ -631,6 +632,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** NN/g, telas de espera e progresso percebido.
 - **[mockup]**
 
+- **Entregue:** `src/components/RouteSkeleton.tsx` + `src/lib/routeSkeletonKind.ts` (grade, ficha, formulário, lista) substituem o bloco único no `Suspense` de `src/App.tsx`, reusando `LoadingSurface` (texto real para leitor de tela). CSS em `src/styles.css`; teste `src/components/RouteSkeleton.test.tsx`.
 ### N-078 · [alto · M] · Manter a tela atual durante a troca de rota
 - **O que é:** em vez de apagar o conteúdo, a tela atual permanece visível e levemente esmaecida até a nova estar pronta.
 - **Como fazer:** envolver as navegações programáticas de `src/components/Layout.tsx:138, 169, 172` em uma transição não bloqueante e aplicar o estado de "navegando" ao conteúdo.

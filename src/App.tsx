@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { RouteProgress } from './components/RouteProgress';
+import { RouteSkeleton } from './components/RouteSkeleton';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { reportChunkFailure } from './lib/chunkFailure';
@@ -115,6 +116,13 @@ export function RouteFallback() {
 // Reseta o error boundary a cada troca de rota: se um lazy chunk falhar ao
 // carregar, navegar para outra rota mostra a nova página em vez de manter
 // a tela de erro global.
+// N-077: a silhueta da espera segue a rota de destino; a localização é lida
+// fora do roteador porque o fallback do Suspense fica acima de <Routes>.
+function RouteSkeletonForLocation() {
+  const { pathname } = useLocation();
+  return <RouteSkeleton pathname={pathname} />;
+}
+
 function RouteBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   return <AppErrorBoundary key={pathname} onError={reportChunkFailure}>{children}</AppErrorBoundary>;
@@ -135,7 +143,8 @@ export default function App() {
             <Layout>
               {/* N-075: barra no topo quando a troca de rota passa do limiar. */}
               <RouteProgress />
-              <Suspense fallback={<RouteFallback />}>
+              {/* N-077: a espera mostra a silhueta da rota de destino. */}
+              <Suspense fallback={<RouteSkeletonForLocation />}>
                 <RouteBoundary>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
