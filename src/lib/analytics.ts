@@ -37,6 +37,7 @@ export interface FunnelEventMap {
   catalog_library_filtered: { theme: string; has_query: boolean; result_count: number };
   catalog_collection_opened: { catalog_id: string; format: 'online' | 'pdf' | 'digital' };
   catalog_collection_shared: { catalog_id: string; format: 'online' | 'pdf' | 'digital' };
+  catalog_shared: { result_count: number; active_filters: number; has_query: boolean };
   catalog_briefing_started: { source: 'library' };
   kit_composition_added: { component_count: number; kit_quantity: number };
   briefing_started: { item_count: number };
@@ -119,6 +120,7 @@ const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof Funne
   catalog_library_filtered: ['theme', 'has_query', 'result_count'],
   catalog_collection_opened: ['catalog_id', 'format'],
   catalog_collection_shared: ['catalog_id', 'format'],
+  catalog_shared: ['result_count', 'active_filters', 'has_query'],
   catalog_briefing_started: ['source'],
   kit_composition_added: ['component_count', 'kit_quantity'],
   briefing_started: ['item_count'],

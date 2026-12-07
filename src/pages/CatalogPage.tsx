@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Filter, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Filter, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { CatalogComparisonTray } from '../components/CatalogComparisonTray';
 import { CatalogFilterPanel } from '../components/CatalogFilterPanel';
 import { CatalogEmpty, CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
@@ -8,12 +8,11 @@ import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
 import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
-import { filterLabel, PROFILE_OPTIONS } from '../lib/catalogFilters';
 import { useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
-import { useEffect, useMemo, useCallback, useRef } from 'react';
+import { useEffect, useMemo, useCallback, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
@@ -25,16 +24,44 @@ const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 export default function CatalogPage() {
   const state = useCatalogPageState();
   const location = useLocation();
+  // N-163: compra B2B é coletiva — o link do recorte filtrado precisa ser enviável.
+  const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied' | 'error'>('idle');
+  const [shareStatus, setShareStatus] = useState('');
+  async function shareResults() {
+    const url = `${window.location.origin}${location.pathname}${location.search}`;
+    const count = state.catalog.data.total;
+    let usedNativeShare = false;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Catálogo Promo Brindes', text: count === 1 ? '1 produto encontrado no catálogo.' : `${count} produtos encontrados no catálogo.`, url });
+        usedNativeShare = true;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        usedNativeShare = false;
+      }
+    }
+    if (!usedNativeShare) {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        setShareState('error');
+        setShareStatus('Não foi possível compartilhar agora.');
+        return;
+      }
+    }
+    setShareState(usedNativeShare ? 'shared' : 'copied');
+    setShareStatus(usedNativeShare ? 'Recorte compartilhado.' : 'Link do recorte copiado.');
+    trackFunnelEvent('catalog_shared', { result_count: count, active_filters: activeFilterCount, has_query: Boolean(query) });
+  }
   // N-043: com o diálogo de filtros aberto, conteúdo e cabeçalho ficam inertes.
   // N-006: memória da última lista vista, para o retorno de quem chega à ficha sem estado.
   useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
-    activeFilterCount, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
+    activeFilterCount, activeFilters, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
-    giftPackaging, origin, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, occasionLabel, occasionClear, mobileTriggerRef, page, personalizable, profile,
-    profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput, selectedCampaignLabels,
-    selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,
-    setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
+    origin, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, mobileTriggerRef, page,
+    query, removeComparison, searchCorrection, searchInput, selectedCategoryIds, selectedCategoryName, setComparisonExpanded, setMobileFiltersOpen,
+    setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleComparison, totalPages, updateParams,
   } = state;
   useBackgroundInert(mobileFiltersOpen);
 
@@ -128,15 +155,20 @@ export default function CatalogPage() {
           <div className="catalog-toolbar"><div>
             <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
             <p aria-live="polite" aria-atomic="true">{catalogLoading ? 'Buscando produtos…' : catalogError ? 'Não foi possível concluir a busca.' : `${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto encontrado' : 'produtos encontrados'}`}</p>
-          </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div></div>
+          </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div>
+            {!catalogLoading && !catalogError && catalog.data.total > 0 && (
+              <button type="button" className="catalog-share" onClick={() => void shareResults()} aria-label="Compartilhar esta busca">
+                {shareState === 'shared' || shareState === 'copied' ? <Check size={16} aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
+                {shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? 'Link copiado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar busca'}
+              </button>
+            )}
+          </div>
+          <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
           {activeFilterCount > 0 && <div className="active-filters" role="group" aria-label="Filtros aplicados">
-            <span>Filtros:</span>{occasionLabel && <button type="button" aria-label={`Remover filtro Data comemorativa: ${occasionLabel}`} onClick={occasionClear}>{occasionLabel} <X size={14} /></button>}{query && <button type="button" aria-label={`Remover filtro Busca: ${query}`} onClick={() => { setSearchInput(''); updateParams({ q: null }); }}>Busca: {query} <X size={14} /></button>}
-            {selectedCampaignLabels.map((item) => <button key={item.key} type="button" aria-label={`Remover filtro ${item.label}`} onClick={() => removeCampaignFilter(item.key)}>{item.label} <X size={14} /></button>)}
-            {selectedCategoryIds.map((id) => <button key={id} type="button" aria-label={`Remover filtro ${categoryNameById.get(id) || 'Categoria'}`} onClick={() => toggleCategory(id)}>{categoryNameById.get(id) || 'Categoria'} <X size={14} /></button>)}
-            {profileWasExplicitlySet && profile !== 'todos' && <button type="button" aria-label={`Remover filtro ${PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil'}`} onClick={() => updateParams({ perfil: null })}>{PROFILE_OPTIONS.find((item) => item.value === profile)?.label} <X size={14} /></button>}
-            {selectedColors.map((id) => <button key={id} type="button" aria-label={`Remover filtro Cor: ${filterLabel('color', id)}`} onClick={() => toggleParamValue('cores', selectedColors, id)}>Cor: {filterLabel('color', id)} <X size={14} /></button>)}
-            {selectedMaterials.map((id) => <button key={id} type="button" aria-label={`Remover filtro Material: ${filterLabel('material', id)}`} onClick={() => toggleParamValue('materiais', selectedMaterials, id)}>Material: {filterLabel('material', id)} <X size={14} /></button>)}
-            {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
+            <span>Filtros:</span>
+            {/* N-164: cada chip diz de onde veio e remove exatamente o que aplicou. */}
+            {activeFilters.map((item) => <button key={item.key} type="button" aria-label={`Remover filtro ${item.label}`} onClick={item.remove}>{item.label} <X size={14} /></button>)}
+            <button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
           {catalogLoading && !catalog.stale && <ProductGridSkeleton count={12} />}
           {slowCatalog && <p role="status" aria-live="polite" className="catalog-slow-note">Estamos buscando os produtos — a rede está mais lenta que o normal.</p>}

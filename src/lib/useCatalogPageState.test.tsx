@@ -31,3 +31,29 @@ describe('filtro de data comemorativa (N-057)', () => {
     expect(result.current.search).toBe('?q=caneca');
   });
 });
+
+describe('chips como fonte unica da contagem (N-164)', () => {
+  it('o numero de filtros ativos e o tamanho da lista de chips', () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo?q=caneca&cores=v1&personalizavel=1&mood=util&embalagem=1') });
+    expect(result.current.activeFilters).toHaveLength(result.current.activeFilterCount);
+    expect(result.current.activeFilters.map((item) => item.label)).toEqual(expect.arrayContaining(['Busca: caneca', 'Personalizável', 'Com embalagem']));
+  });
+
+  it('cada chip declara a origem e remove exatamente o proprio filtro', () => {
+    const { result } = renderHook(() => ({ state: useCatalogPageState(), search: useLocation().search }), { wrapper: wrapper('/catalogo?q=caneca&personalizavel=1') });
+    const chip = result.current.state.activeFilters.find((item) => item.key === 'personalizavel');
+    expect(chip?.origin).toBe('Personalização');
+    act(() => chip?.remove());
+    expect(result.current.search).toBe('?q=caneca');
+  });
+});
+
+describe('limpar filtros preserva a ordenacao (N-165)', () => {
+  it('mantem a ordem escolhida e apaga so os filtros', () => {
+    const { result } = renderHook(() => ({ state: useCatalogPageState(), search: useLocation().search }), { wrapper: wrapper('/catalogo?q=caneca&personalizavel=1&ordem=nome&pagina=2') });
+    act(() => result.current.state.clearAll());
+    expect(result.current.search).toBe('?ordem=nome');
+    expect(result.current.state.activeFilterCount).toBe(0);
+    expect(result.current.state.sort).toBe('nome');
+  });
+});

@@ -1346,19 +1346,19 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Como fazer:** um botão de compartilhar na barra de resultados de `src/pages/CatalogPage.tsx:61`, reaproveitando o fluxo já implementado em `src/pages/CatalogsPage.tsx:161-178`, com cópia para a área de transferência como alternativa e mensagem de status.
 - **Benefício:** em compra B2B a decisão é coletiva; sem isso o visitante manda uma captura de tela.
 - **Referência:** Baymard, compartilhamento de listas.
-
+- **Entregue:** `CatalogPage.tsx` ganhou o botão *Compartilhar busca* na barra de resultados (`.catalog-share`), com `navigator.share` e cópia do link como alternativa, estado `role=\"status\"` e evento `catalog_shared` registrado em `analytics.ts`.
 ### N-164 · [alto · M] · Chips como fonte única dos filtros ativos
 - **O que é:** o contador de filtros ativos não bate com os chips mostrados quando o briefing aplica um sinal, então o visitante vê "3 filtros" e dois chips.
 - **Como fazer:** derivar a contagem da própria lista de chips em `src/lib/useCatalogPageState.ts:146-147`, expondo uma lista com rótulo, origem e função de remoção, consumida por `src/pages/CatalogPage.tsx:65-72`.
 - **Benefício:** o visitante consegue desfazer exatamente o que está aplicado, inclusive o que veio do briefing.
 - **Referência:** Baymard, filtros aplicados visíveis e removíveis.
-
+- **Entregue:** `useCatalogPageState.ts` expõe `activeFilters` (rótulo, origem e `remove` por filtro) e `activeFilterCount` passa a ser o tamanho dessa lista; os chips de `CatalogPage.tsx` são renderizados a partir dela. 3 testes em `useCatalogPageState.test.tsx` (5 verdes).
 ### N-165 · [médio · S] · "Limpar tudo" não deve apagar a ordenação
 - **O que é:** limpar os filtros também apaga a ordenação escolhida, sem aviso e sem chip que a represente.
 - **Como fazer:** preservar a ordenação em `src/lib/useCatalogPageState.ts:279`, e separar na interface o que é filtrar do que é ordenar.
 - **Benefício:** o visitante não perde a ordem que escolheu ao limpar um filtro.
 - **Referência:** NN/g, ordenação e filtragem como controles distintos.
-
+- **Entregue:** `clearAll()` preserva `ordem` ao limpar a URL e a ordenação continua em controle separado do filtro; teste em `useCatalogPageState.test.tsx` garante `?ordem=nome` após *Limpar filtros*.
 ### N-166 · [médio · M] · Comparação na URL e sincronizada entre abas
 - **O que é:** a comparação não está na URL nem sincroniza entre abas, ao contrário da seleção de orçamento.
 - **Como fazer:** refletir os identificadores comparados em um parâmetro de consulta e trocar o armazenamento de sessão por armazenamento compartilhado com escuta de alteração, em `src/lib/catalogComparison.ts:51-53` e `src/lib/useCatalogPageState.ts:71`.
