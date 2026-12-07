@@ -1256,6 +1256,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** retomar o briefing deixa de pedir o mesmo arquivo de novo.
 - **Referência:** NN/g, salvar e retomar com anexos.
 - Depende de: N-139.
+- **Entregue:** o rascunho guarda só os identificadores (`QuoteDraft.assetIds`, no máximo 10, sem duplicata) e, ao retomar, `pruneMyBriefingAssetIds` mantém apenas os anexos que ainda existem na conta. Coberto por `quoteDraft.test.ts` (N-152) e `briefingAssets.prune.test.ts`.
 
 ### N-153 · [médio · S] · Nomear o que veio do orçamento repetido
 - **O que é:** o briefing pré-preenchido pela função de repetir orçamento não é anunciado quando a campanha está vazia, e o aviso não diz o que foi recuperado.

@@ -9,6 +9,7 @@ import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
+import { pruneMyBriefingAssetIds } from '../lib/briefingAssets';
 import { BackLink } from '../components/BackLink';
 import { ClearSelectionConfirm } from '../components/ClearSelectionConfirm';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
@@ -150,7 +151,23 @@ export default function QuotePage() {
       return kept.length === Object.keys(drafts).length ? drafts : Object.fromEntries(kept);
     });
   }, [cart.items]);
-  const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
+  // N-152: os anexos do rascunho retomado voltam marcados; na retomada só ficam
+  // os que ainda existem na conta.
+  const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>(() => savedDraft.assetIds ?? []);
+  useEffect(() => {
+    if (!savedDraft.assetIds?.length) return;
+    let cancelado = false;
+    void pruneMyBriefingAssetIds(savedDraft.assetIds)
+      .then((vivos) => {
+        if (cancelado) return;
+        // Só poda o que veio do rascunho; anexo escolhido depois não é afetado.
+        setBriefingAssetIds((current) => current.filter((id) => vivos.includes(id) || !savedDraft.assetIds!.includes(id)));
+      })
+      .catch(() => undefined);
+    return () => { cancelado = true; };
+    // Só na montagem: a lista que vem do rascunho não muda depois.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // N-014: a confirmação deixou de ser estado desta página; aqui só se marca
   // que o envio concluiu, e a tela de confirmação lê o recibo da sessão.
   const [sent, setSent] = useState(false);
@@ -309,7 +326,7 @@ export default function QuotePage() {
       return;
     }
     const timeout = window.setTimeout(() => {
-      const saved = saveQuoteDraft({ contact, briefing });
+      const saved = saveQuoteDraft({ contact, briefing, assetIds: briefingAssetIds });
       if (saved) {
         // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
         setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
@@ -318,16 +335,16 @@ export default function QuotePage() {
       }
     }, QUOTE_DRAFT_SAVE_DELAY_MS);
     return () => window.clearTimeout(timeout);
-  }, [briefing, contact, hasSuccess]);
+  }, [briefing, briefingAssetIds, contact, hasSuccess]);
 
   // O atraso acima não pode perder a última edição: sair da página, recarregar ou
   // trocar de rota grava na hora o que ainda estava esperando.
-  const latestDraftRef = useRef({ contact, briefing, hasSuccess });
-  latestDraftRef.current = { contact, briefing, hasSuccess };
+  const latestDraftRef = useRef({ contact, briefing, assetIds: briefingAssetIds, hasSuccess });
+  latestDraftRef.current = { contact, briefing, assetIds: briefingAssetIds, hasSuccess };
   useEffect(() => {
     const flush = () => {
       const latest = latestDraftRef.current;
-      if (!latest.hasSuccess) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing });
+      if (!latest.hasSuccess) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing, assetIds: latest.assetIds });
     };
     window.addEventListener('pagehide', flush);
     return () => {
@@ -421,7 +438,7 @@ export default function QuotePage() {
     // N-160: só este caminho é descarte do visitante. Os outros dois
     // clearQuoteDraft() da tela são limpeza depois do envio confirmado.
     trackFunnelEvent('quote_draft_discarded', { age_band: draftAgeBand(savedDraft.ageMs ?? 0) });
-    saveQuoteDraft({ contact, briefing });
+    saveQuoteDraft({ contact, briefing, assetIds: briefingAssetIds });
     clearQuoteDraft();
     // E-079: o campo "Como você chama esta ação" grava no nome da seleção; apagar o
     // rascunho limpa os dois, senão o nome volta sozinho no título e ao recarregar.

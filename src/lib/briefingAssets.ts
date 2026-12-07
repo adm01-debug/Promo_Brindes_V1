@@ -83,6 +83,16 @@ export async function listMyBriefingAssets(): Promise<BriefingAsset[]> {
   return (Array.isArray(data) ? data : []).map(normalizeAsset).filter((asset): asset is BriefingAsset => Boolean(asset));
 }
 
+/**
+ * N-152: o rascunho guarda só ids. Ao retomar, o que ainda existe na conta
+ * continua marcado; o que foi apagado em outra aba sai em silêncio.
+ */
+export async function pruneMyBriefingAssetIds(ids: string[]): Promise<string[]> {
+  if (!ids.length) return [];
+  const atuais = new Set((await listMyBriefingAssets()).map((asset) => asset.id));
+  return ids.filter((id) => atuais.has(id));
+}
+
 export async function uploadMyBriefingAsset(file: File, kind: BriefingAssetKind): Promise<BriefingAsset> {
   const validationError = briefingAssetValidationError(file);
   if (validationError) throw new Error(validationError);

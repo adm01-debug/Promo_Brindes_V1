@@ -23,12 +23,27 @@ export interface QuoteDraft {
   ageMs?: number;
   /** N-139: instante em que o rascunho recuperado foi salvo, para o aviso com data. */
   updatedAt?: string;
+  /** N-152: anexos já enviados que o briefing retomado deve continuar usando. */
+  assetIds?: string[];
 }
 
 interface StoredQuoteDraft {
   contact: QuoteContact;
   briefing?: QuoteBriefingForm;
+  assetIds?: string[];
   updatedAt: string;
+}
+
+const MAX_DRAFT_ASSETS = 10;
+
+/** N-152: só identificadores de anexo entram no rascunho, nunca o arquivo. */
+function normalizeAssetIds(assetIds: string[] | undefined): string[] {
+  if (!Array.isArray(assetIds)) return [];
+  const vistos = new Set<string>();
+  for (const id of assetIds) {
+    if (typeof id === 'string' && id.trim() && id.length <= 64) vistos.add(id);
+  }
+  return [...vistos].slice(0, MAX_DRAFT_ASSETS);
 }
 
 function isQuoteContact(value: unknown): value is QuoteContact {
@@ -64,7 +79,8 @@ export function loadQuoteDraft(now = Date.now()): QuoteDraft {
     }
     // N-160: a idade sai junto porque o evento de funil a reporta em faixa, e
     // só aqui ela existe sem reabrir o sessionStorage.
-    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing), ageMs: now - updatedAt, updatedAt: stored.updatedAt };
+    const assetIds = normalizeAssetIds(stored.assetIds);
+    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing), ageMs: now - updatedAt, updatedAt: stored.updatedAt, ...(assetIds.length ? { assetIds } : {}) };
   } catch {
     return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
   }
@@ -75,7 +91,9 @@ export function saveQuoteDraft(draft: QuoteDraft, now = new Date()): boolean {
   try {
     const normalizedContact = normalizeContact(draft.contact);
     const normalizedBriefing = quoteBriefingForm(draft.briefing);
-    const hasContent = Object.values(normalizedContact).some((value) => typeof value === 'string' && Boolean(value.trim()))
+    const assetIds = normalizeAssetIds(draft.assetIds);
+    const hasContent = assetIds.length > 0
+      || Object.values(normalizedContact).some((value) => typeof value === 'string' && Boolean(value.trim()))
       || normalizedContact.privacyAccepted
       || normalizedContact.whatsappCopyAccepted
       || Object.values(normalizedBriefing).some((value) => typeof value === 'string' && Boolean(value.trim()));
@@ -86,6 +104,7 @@ export function saveQuoteDraft(draft: QuoteDraft, now = new Date()): boolean {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
       contact: normalizedContact,
       briefing: normalizedBriefing,
+      ...(assetIds.length ? { assetIds } : {}),
       updatedAt: now.toISOString(),
     } satisfies StoredQuoteDraft));
     return true;

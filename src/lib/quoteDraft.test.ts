@@ -42,4 +42,17 @@ describe('rascunho do briefing', () => {
     expect(loadQuoteDraft(Date.parse('2026-09-10T20:00:00.000Z')).updatedAt).toBe('2026-09-10T12:00:00.000Z');
     expect(loadQuoteDraft(Date.parse('2026-09-12T20:00:00.000Z')).updatedAt).toBeUndefined();
   });
+
+  it('N-152: guarda só os identificadores dos anexos, para retomar sem reenviar', () => {
+    saveQuoteDraft({ contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING, assetIds: ['a1', 'a1', 'a2', '  ', 'x'.repeat(80)] });
+    expect(loadQuoteDraft().assetIds).toEqual(['a1', 'a2']);
+    const bruto = JSON.parse(window.sessionStorage.getItem('promo-brindes:quote-draft:v1') || '{}');
+    expect(bruto.assetIds).toEqual(['a1', 'a2']);
+    expect(JSON.stringify(bruto)).not.toContain('content');
+  });
+
+  it('N-152: rascunho só com anexo continua válido', () => {
+    expect(saveQuoteDraft({ contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING, assetIds: ['a1'] })).toBe(true);
+    expect(loadQuoteDraft().assetIds).toEqual(['a1']);
+  });
 });
