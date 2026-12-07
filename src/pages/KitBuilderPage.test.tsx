@@ -33,6 +33,9 @@ vi.mock('../lib/hooks', () => ({
 
 import KitBuilderPage from './KitBuilderPage';
 import { clearKitDraft } from '../lib/kitDraft';
+import { componentesEmConflito, componentesRepetidos } from '../lib/quoteItems';
+import type { KitComponent } from '../lib/kitBuilder';
+import type { QuoteItem } from '../types';
 
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
@@ -167,5 +170,23 @@ describe('etapas do montar kit mostram progresso (N-156)', () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(screen.getByText(/1 de \d+ espaços preenchidos/)).toBeInTheDocument();
+  });
+});
+
+// N-157: as três causas do erro de saída têm frase própria — o produto repetido
+// na composição, o produto que já está avulso na seleção e o limite de itens.
+describe('causas do erro ao levar o kit para a seleção (N-157)', () => {
+  const produto = (id: string, name: string) => ({ product: { id, name }, quantity: 1 }) as unknown as KitComponent;
+  const item = (key: string, name: string, extra: Partial<QuoteItem> = {}) => ({ key, name, ...extra }) as QuoteItem;
+
+  it('nomeia o produto que ocupa mais de um espaço', () => {
+    expect(componentesRepetidos([produto('p1', 'Mochila Aurora'), produto('p1', 'Mochila Aurora')])).toBe('Mochila Aurora');
+    expect(componentesRepetidos([produto('p1', 'Mochila Aurora'), produto('p2', 'Caneca Lume')])).toBe('');
+  });
+
+  it('nomeia o produto do kit que já está avulso na seleção', () => {
+    const doKit = [item('p2', 'Caneca Lume', { kitGroupId: 'k1' })];
+    expect(componentesEmConflito([item('p1', 'Mochila Aurora')], doKit)).toBe('');
+    expect(componentesEmConflito([item('p1', 'Mochila Aurora'), item('p2', 'Caneca Lume')], doKit)).toBe('Caneca Lume');
   });
 });

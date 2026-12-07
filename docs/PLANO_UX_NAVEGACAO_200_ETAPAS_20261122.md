@@ -1280,13 +1280,13 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** o visitante sabe o que falta para concluir a composição.
 - **Referência:** NN/g, indicadores de progresso.
 - **[mockup]**
-
+- **Entregue:** os rótulos `01 · Estrutura` e `02 · Produtos reais` informam `template.name` e `N de M espaços preenchidos` (`.kit-step-state`), com marca de concluído quando todos os espaços estão cheios. Coberto por `KitBuilderPage.test.tsx` › *etapas do montar kit mostram progresso (N-156)*.
 ### N-157 · [médio · S] · Separar as três causas do erro de saída do kit
 - **O que é:** o erro ao levar o kit para a seleção mistura três causas distintas em uma frase só.
 - **Como fazer:** ramificar conforme o retorno das funções de composição em `src/pages/KitBuilderPage.tsx:78`, nomeando o produto em conflito, o limite atingido ou a falha genérica, e comunicar o limite antes de o visitante chegar nele.
 - **Benefício:** o visitante sabe o que fazer em vez de tentar de novo.
 - **Referência:** NN/g, mensagens de erro acionáveis.
-
+- **Entregue:** `addKitToBriefing` separa produto repetido na composição, produto que já está avulso na seleção (`componentesEmConflito`) e limite de `MAX_QUOTE_ITEMS`, cada um com frase própria e o nome do produto.
 ### N-158 · [baixo · S] · Gravação do rascunho com atraso curto
 - **O que é:** o rascunho é gravado a cada caractere e também a cada mudança de aviso.
 - **Como fazer:** aplicar um atraso curto antes de gravar e remover o aviso das dependências do efeito em `src/pages/QuotePage.tsx:177-189`.

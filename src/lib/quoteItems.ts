@@ -1,3 +1,4 @@
+import type { KitComponent } from './kitBuilder';
 import type { CatalogProduct, QuoteItem } from '../types';
 
 export const MAX_QUOTE_ITEMS = 50;
@@ -194,4 +195,20 @@ export function reconcileHistoricalQuoteItems(items: QuoteItem[], products: Cata
       productUnavailable: false,
     };
   }));
+}
+
+// N-157: as três causas do erro são distintas — produto repetido na composição,
+// produto que já está avulso na seleção e limite de itens da seleção.
+export function componentesRepetidos(lista: KitComponent[]): string {
+  const vistos = new Set<string>();
+  for (const item of lista) {
+    if (vistos.has(item.product.id)) return item.product.name;
+    vistos.add(item.product.id);
+  }
+  return '';
+}
+
+export function componentesEmConflito(selecao: QuoteItem[], lista: QuoteItem[]): string {
+  const chaves = new Set(selecao.filter((item) => item.kitGroupId !== lista[0]?.kitGroupId).map((item) => item.key));
+  return lista.find((item) => chaves.has(item.key))?.name || '';
 }

@@ -7,9 +7,9 @@ import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
-import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, type KitComponent, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
-import { MAX_QUOTE_ITEMS } from '../lib/quoteItems';
-import type { CatalogProduct, QuoteItem } from '../types';
+import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
+import { componentesEmConflito, componentesRepetidos, MAX_QUOTE_ITEMS } from '../lib/quoteItems';
+import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
@@ -171,23 +171,8 @@ export default function KitBuilderPage() {
     setResultadosVisiveis(12);
   }
 
-  // N-157: as três causas do erro são distintas — produto repetido na composição,
-  // produto que já está avulso na seleção e limite de itens da seleção.
-  function componentesRepetidos(lista: KitComponent[]): string {
-    const vistos = new Set<string>();
-    for (const item of lista) {
-      if (vistos.has(item.product.id)) return item.product.name;
-      vistos.add(item.product.id);
-    }
-    return '';
-  }
-
-  function componentesEmConflito(selecao: typeof cart.items, lista: QuoteItem[]): string {
-    const chaves = new Set(selecao.filter((item) => item.kitGroupId !== lista[0]?.kitGroupId).map((item) => item.key));
-    return lista.find((item) => chaves.has(item.key))?.name || '';
-  }
-
   function addKitToBriefing() {
+
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
     if (!kitName.trim()) { setError('Dê um nome para reconhecer esta composição.'); return; }
     if (kitQuantity < minimum) { setError(`A composição precisa de pelo menos ${minimum.toLocaleString('pt-BR')} kits para respeitar os mínimos dos componentes.`); return; }
