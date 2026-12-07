@@ -641,7 +641,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** dentro do bloco de preferência de menos movimento em `src/styles.css:3962-3971`, reativar os indicadores com uma animação longa de opacidade, que não envolve deslocamento.
 - **Benefício:** quem usa a preferência (por enxaqueca, vertigem ou escolha) continua sabendo que o site está trabalhando.
 - **Referência:** WCAG 2.3.3 (animação a partir de interação); as diretrizes pedem reduzir movimento, não remover feedback.
-- **Entregue:** com `prefers-reduced-motion: reduce`, o indicador de rota passa de pulo para `loading-pulse` (opacidade) e a barra de progresso usa `route-progress-pulse`; ambos com `!important` para vencer a regra global de 0,01 ms. Contrato em `src/lib/reducedMotionFeedback.test.ts`.
+- **Entregue:** com `prefers-reduced-motion: reduce`, o indicador de rota passa de pulo para `loading-pulse` (opacidade) e a barra de progresso usa `route-progress-pulse`; ambos com `!important` para vencer a regra global de 0,01 ms. Contrato em `tests/scripts/reduced-motion-feedback.test.ts`.
 
 ### N-080 · [alto · S] · Estado pressionado em toda a camada de ação
 - **O que é:** nenhum botão ou link do site tem estado pressionado, e o realce nativo de toque foi removido.
