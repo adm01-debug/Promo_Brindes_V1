@@ -2,7 +2,7 @@ import { Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
 import { type FormEvent, type MouseEvent as ReactMouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
-import { trackFunnelEvent } from '../lib/analytics';
+import { trackFunnelEvent, trackNavigationUsed } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
 import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navSections } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
@@ -225,7 +225,7 @@ export function Layout({ children }: { children: ReactNode }) {
               // N-065: `data-short-label` é o rótulo usado abaixo de 1360px, onde o
               // cabeçalho não caberia com o nome completo. O nome acessível não
               // muda: o texto completo continua no DOM, acessível a leitor de tela.
-              return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} data-short-label={item.shortLabel} onClick={(event) => rememberCatalogProfileNavigation(event, item.catalogQuery)}><span>{item.label}</span></Link>;
+              return <Link key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} data-short-label={item.shortLabel} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('header', item.to); }}><span>{item.label}</span></Link>;
             })}
           </nav>
           <SearchAutocomplete
@@ -266,7 +266,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <nav aria-label="Navegação móvel">
                 {navItems.map((item) => {
                   const active = isSectionActive(item);
-                  return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); closeMobileNav(); }}>{item.label}</Link>;
+                  return <Link key={item.to} to={item.to} className={active ? 'nav-link--active' : undefined} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav(); }}>{item.label}</Link>;
                 })}
                 <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}

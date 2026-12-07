@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { trackFunnelEvent } from '../lib/analytics';
+import { type NavigationSurface, trackFunnelEvent } from '../lib/analytics';
 
-// N-051/N-073: mede o uso da trilha; origem e destino saem redigidos pelo contrato.
-function trackBreadcrumb(destination: string) {
-  trackFunnelEvent('navigation_used', { surface: 'breadcrumb', destination, origin: window.location.pathname });
+// N-051/N-073: mede o uso da trilha e do retorno à lista; origem e destino saem
+// redigidos pelo contrato. O retorno usa `back_to_results` para separá-lo do
+// nível anterior da trilha quando se mede se a orientação é usada.
+function trackBreadcrumb(destination: string, surface: NavigationSurface = 'breadcrumb') {
+  trackFunnelEvent('navigation_used', { surface, destination, origin: window.location.pathname });
 }
 
 export interface BreadcrumbItem {
@@ -34,7 +36,7 @@ export function Breadcrumbs({ items, returnLink, label = 'Navegação estrutural
     <nav className={className ? `breadcrumbs ${className}` : 'breadcrumbs'} aria-label={label}>
       {returnLink && (
         <>
-          <Link to={returnLink.to} className="breadcrumbs__return" onClick={() => trackBreadcrumb(returnLink.to)}>{returnLink.label}</Link>
+          <Link to={returnLink.to} className="breadcrumbs__return" onClick={() => trackBreadcrumb(returnLink.to, 'back_to_results')}>{returnLink.label}</Link>
           <span className="breadcrumbs__divider" aria-hidden="true">·</span>
         </>
       )}

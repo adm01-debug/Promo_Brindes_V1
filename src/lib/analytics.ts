@@ -248,6 +248,15 @@ export function firstSelectionBand(elapsedMs: number): FirstSelectionBand {
   return 'acima-10min';
 }
 
+/**
+ * N-073 — uso da orientação: item de menu ativo clicado, trilha e retorno à lista.
+ * Origem sai da rota atual (redigida pelo contrato); destino é o link escolhido.
+ */
+export function trackNavigationUsed(surface: NavigationSurface, destination: string): void {
+  const origin = typeof window === 'undefined' ? '/' : `${window.location.pathname}${window.location.search}`;
+  trackFunnelEvent('navigation_used', { surface, destination, origin });
+}
+
 export function trackFunnelEvent<Name extends FunnelEventName>(name: Name, properties: FunnelEventMap[Name]): void {
   try {
     const safe = safeProperties(name, properties);

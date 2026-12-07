@@ -4,7 +4,7 @@ const { trackMock } = vi.hoisted(() => ({ trackMock: vi.fn() }));
 vi.mock('@vercel/analytics', () => ({ track: trackMock }));
 
 import appSource from '../App.tsx?raw';
-import { briefingAssetSizeBand, draftAgeBand, firstSelectionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactTelemetryUrl, trackFunnelEvent } from './analytics';
+import { briefingAssetSizeBand, draftAgeBand, firstSelectionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactTelemetryUrl, trackFunnelEvent, trackNavigationUsed } from './analytics';
 
 describe('instrumentação segura', () => {
   beforeEach(() => trackMock.mockClear());
@@ -81,6 +81,23 @@ describe('instrumentação segura', () => {
   it('mede a área do cliente sem enviar identidade ou protocolo', () => {
     trackFunnelEvent('customer_history_viewed', { result_count: 3, has_filter: true, email: 'cliente@empresa.com' } as never);
     expect(trackMock).toHaveBeenCalledWith('customer_history_viewed', { result_count: 3, has_filter: true });
+  });
+});
+
+describe('uso da orientacao (N-073)', () => {
+  it('mede o item de menu ativo e a trilha com origem e destino redigidos', () => {
+    window.history.pushState({}, '', '/catalogo?q=caneca&cor=preto');
+    trackNavigationUsed('header', '/catalogo');
+    expect(trackMock).toHaveBeenCalledWith('navigation_used', { surface: 'header', destination: '/catalogo', origin: '/catalogo' });
+    trackMock.mockClear();
+    trackNavigationUsed('breadcrumb', '/ideias/eventos');
+    expect(trackMock).toHaveBeenCalledWith('navigation_used', { surface: 'breadcrumb', destination: '/ideias/:topic', origin: '/catalogo' });
+    window.history.pushState({}, '', '/');
+  });
+
+  it('distingue o retorno aos resultados do nivel anterior da trilha', () => {
+    trackNavigationUsed('back_to_results', '/catalogo');
+    expect(trackMock).toHaveBeenCalledWith('navigation_used', expect.objectContaining({ surface: 'back_to_results', destination: '/catalogo' }));
   });
 });
 
