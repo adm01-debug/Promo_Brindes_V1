@@ -13,6 +13,7 @@ import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
 import { navLabelFor } from '../lib/navigation';
+import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -29,9 +30,11 @@ export default function KitBuilderPage() {
   const [pendingTemplate, setPendingTemplateState] = useState<{ id: string; lostSlotIds: string[] } | null>(null);
   // N-146: o estado e unico (estrutura + espacos + produtos) para o clique do produto e a troca
   // de estrutura nao se perderem entre lotes de eventos.
+  // N-142: a composição volta do rascunho de sessão quando existe e ainda cabe na estrutura.
+  const [restoredDraft] = useState(loadKitDraft);
   const [{ templateId, activeSlotId, selected }, setKitState] = useState(() => ({
-    templateId: kitTemplates[1]!.id,
-    activeSlotId: kitTemplates[1]!.slots[0]!.id,
+    templateId: restoredDraft?.templateId ?? kitTemplates[1]!.id,
+    activeSlotId: restoredDraft?.activeSlotId ?? kitTemplates[1]!.slots[0]!.id,
     selected: {} as Record<string, SelectedComponent>,
   }));
   const template = kitTemplates.find((item) => item.id === templateId) || kitTemplates[1]!;
@@ -60,8 +63,8 @@ export default function KitBuilderPage() {
       return next;
     });
   };
-  const [kitName, setKitName] = useState('Minha composição');
-  const [kitQuantity, setKitQuantity] = useState(100);
+  const [kitName, setKitName] = useState(restoredDraft?.kitName ?? 'Minha composição');
+  const [kitQuantity, setKitQuantity] = useState(restoredDraft?.kitQuantity ?? 100);
   // N-160: o início da composição é anunciado uma vez por visita à tela.
   const compositionStartedRef = useRef(false);
   // E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.
@@ -78,6 +81,14 @@ export default function KitBuilderPage() {
     return choice ? [{ slotId: slot.id, slotLabel: slot.label, ...choice }] : [];
   });
   const catalog = useCatalog({ search: query || undefined, pageSize: resultadosVisiveis, sort: 'curated' });
+  // N-142: o rascunho já entra no estado inicial (acima); o catálogo atual completa
+  // os campos do produto e o que saiu de linha é descartado no carregamento.
+  const [draftRestoredAt, setDraftRestoredAt] = useState(restoredDraft?.updatedAt);
+  useEffect(() => {
+    const draft = kitDraftFromState({ templateId, activeSlotId, selected, kitName, kitQuantity });
+    // Apagar a composição também apaga o rascunho e o aviso de retomada.
+    if (saveKitDraft(draft) && Object.keys(draft.selected).length === 0) setDraftRestoredAt(undefined);
+  }, [templateId, activeSlotId, selected, kitName, kitQuantity]);
   const minimum = minimumKitQuantity(components);
   const maximum = components.reduce((value, component) => Math.min(value, Math.floor(999_999 / Math.max(1, component.unitsPerKit))), 999_999);
   const missingSlots = missingRequiredKitSlots(template, components);
@@ -242,6 +253,12 @@ export default function KitBuilderPage() {
         </section>
 
         <aside className="kit-builder-summary" aria-label="Resumo da composição">
+          {draftRestoredAt && Object.keys(selected).length > 0 && (
+            <p className="kit-builder-summary__draft" role="status">
+              Retomamos a composição que você deixou em {new Date(draftRestoredAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.{' '}
+              <button type="button" className="text-button" onClick={() => patchKit({ selected: {} })}>Começar do zero</button>
+            </p>
+          )}
           <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${missingSlots.length} espaços obrigatórios para completar`}</strong><small>{components.length} componentes · mínimo calculado: {minimum.toLocaleString('pt-BR')} kits</small></span></div>
           <dl><div><dt>Kits</dt><dd>{kitQuantity.toLocaleString('pt-BR')}</dd></div><div><dt>Unidades totais</dt><dd>{kitTotalUnits(kitQuantity, components).toLocaleString('pt-BR')}</dd></div></dl>
           {kitQuantity < minimum && <p>Aumente para pelo menos {minimum.toLocaleString('pt-BR')} kits para respeitar todos os mínimos.</p>}

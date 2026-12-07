@@ -32,6 +32,7 @@ vi.mock('../lib/hooks', () => ({
 }));
 
 import KitBuilderPage from './KitBuilderPage';
+import { clearKitDraft } from '../lib/kitDraft';
 
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
@@ -50,6 +51,8 @@ describe('aviso ao trocar a estrutura do kit (N-146)', () => {
 
   async function montarTrioComSurpresa() {
     cleanup();
+    // N-142: a composição sobrevive na aba; um teste não pode herdar o rascunho do anterior.
+    clearKitDraft();
     renderPage();
     await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
     await clique(() => fireEvent.click(produto(/Mochila Aurora/)));

@@ -1056,6 +1056,8 @@ A navegação por teclado quebra em três pontos: campos de busca que perdem o i
 - Equivalente a N-055; executar uma das duas.
 
 - **Entregue:** equivalente a N-055, resolvido junto: o mesmo anunciador anuncia a rota nova e a tela atual mostra a página atual no menu (N-104, `aria-current`); cobertura em `src/components/RouteAnnouncer.test.tsx`.
+- **Entregue:** equivalente a N-055 — `src/components/RouteAnnouncer.tsx` montado em `src/App.tsx`, alimentado por `TITLE_APPLIED_EVENT` (`Seo.tsx` / `src/lib/routeAnnouncement.ts`); contrato em `src/components/RouteAnnouncer.test.tsx`.
+
 ### N-128 · [médio · M] · Altura do cabeçalho medida de verdade
 - **O que é:** o deslocamento de rolagem usa uma altura de cabeçalho fixa em pixels, então em zoom ou com texto maior o alvo da âncora fica atrás do cabeçalho.
 - **Como fazer:** medir o cabeçalho e publicar a altura como variável em `src/components/Layout.tsx:150`, usada por `src/styles.css:258, 265-268`.
@@ -1174,13 +1176,14 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** o visitante não perde o número de protocolo por recarregar, e pode mostrá-lo a um colega.
 - **Referência:** Material Design 3, estado em URL.
 - Equivalente a N-014; executar uma das duas.
+- **Entregue:** equivalente a N-014 — `src/lib/quoteReceipt.ts` grava o recibo na sessão, `QuotePage.tsx` grava `protocol` após a criação e a rota de confirmação em `src/App.tsx:157` lê esse registro (recarregar mantém o protocolo). Contrato em `src/lib/quoteReceipt.test.ts`.
 
 ### N-142 · [alto · M] · Rascunho da composição do kit
 - **O que é:** o montar kit passa a salvar a composição no mesmo padrão do briefing.
 - **Como fazer:** novo `src/lib/kitDraft.ts` espelhando `src/lib/quoteDraft.ts` (mesma validação de forma, mesma expiração), guardando estrutura escolhida, espaços preenchidos, nome e quantidade; hidratar no carregamento de `src/pages/KitBuilderPage.tsx:17-25`.
 - **Benefício:** sair da página deixa de destruir uma composição que leva vários minutos para montar.
 - **Referência:** NN/g, salvar e retomar.
-
+- **Entregue:** `src/lib/kitDraft.ts` guarda estrutura, espaços preenchidos, nome e quantidade na sessão por 24 h; `KitBuilderPage.tsx` entra com o rascunho já no estado inicial e autossalva cada mudança, com aviso `Retomamos a composição que você deixou em …` (`role="status"`) e botão *Começar do zero* que apaga o rascunho. Chave `kitDraft` registrada em `storageKeys.ts`. Coberto por `src/lib/kitDraft.test.ts` (5 casos) e `KitBuilderPage.test.tsx` (que limpa o rascunho entre testes).
 ### N-143 · [alto · S] · Desfazer ao apagar o rascunho
 - **O que é:** apagar o rascunho passa a ter desfazer, como já tem a remoção de produto.
 - **Como fazer:** guardar o conteúdo apagado em uma referência em `src/pages/QuotePage.tsx:238-245` e exibir o mesmo aviso de desfazer usado pela seleção.

@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 05:16 UTC · HEAD em `3930ccda` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 05:38 UTC · HEAD em `6ea5f0a2` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 145 | 55 |
-| **Total** | **390** | **330** | **60** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 146 | 54 |
+| **Total** | **390** | **331** | **59** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -107,7 +107,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:81` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:141`<br>`tests/api/sitemap.test.ts:91` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:116` |
-| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:96`<br>`src/pages/KitBuilderPage.tsx:67`<br>`src/pages/QuotePage.tsx:384` |
+| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:99`<br>`src/pages/KitBuilderPage.tsx:70`<br>`src/pages/QuotePage.tsx:384` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:251` |
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:60`<br>`src/lib/customerAccount.ts:114`<br>`src/lib/customerAccount.ts:129` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:230` |
@@ -250,7 +250,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-020` | — | `e2e/smoke.spec.ts:1384` |
 | `N-021` | — | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | — | `src/pages/CatalogsPage.tsx:201` |
-| `N-023` | — | `src/pages/KitBuilderPage.tsx:180` |
+| `N-023` | — | `src/pages/KitBuilderPage.tsx:191` |
 | `N-024` | — | `src/components/BackLink.tsx:18`<br>`src/components/ReturnActions.tsx:9`<br>`src/components/ReturnActions.tsx:18` |
 | `N-025` | — | `src/components/BackLink.tsx:18` |
 | `N-026` | — | `src/components/BackLink.tsx:17` |
@@ -360,7 +360,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-138` | — | `src/components/CatalogFeedback.tsx:97`<br>`src/pages/CatalogPage.tsx:53`<br>`src/pages/CatalogPage.tsx:63` |
 | `N-139` | — | `src/lib/quoteDraft.test.ts:40`<br>`src/lib/quoteDraft.ts:24`<br>`src/pages/QuotePage.tsx:434` |
 | `N-140` | — | `src/pages/QuotePage.tsx:665`<br>`tests/ui/aviso-de-rascunho.test.ts:31`<br>`tests/ui/aviso-de-rascunho.test.ts:32` |
-| `N-146` | — | `src/pages/KitBuilderPage.test.tsx:39`<br>`src/pages/KitBuilderPage.tsx:19`<br>`src/pages/KitBuilderPage.tsx:30` |
+| `N-142` | — | `src/lib/kitDraft.test.ts:25`<br>`src/lib/kitDraft.ts:9`<br>`src/pages/KitBuilderPage.test.tsx:54` |
+| `N-146` | — | `src/pages/KitBuilderPage.test.tsx:40`<br>`src/pages/KitBuilderPage.tsx:20`<br>`src/pages/KitBuilderPage.tsx:31` |
 | `N-147` | — | `src/pages/QuotePage.tsx:122`<br>`src/pages/QuotePage.tsx:344` |
 | `N-148` | — | `src/pages/SetPasswordPage.test.tsx:28`<br>`src/pages/SetPasswordPage.tsx:10` |
 | `N-149` | — | `src/pages/SetPasswordPage.tsx:84` |

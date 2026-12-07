@@ -14,6 +14,7 @@ export interface StorageKey {
 export const STORAGE_KEYS = {
   quoteSelection: { name: 'promo-brindes:quote-selection:v1', storage: 'local', personal: false },
   quoteDraft: { name: 'promo-brindes:quote-draft:v1', storage: 'session', personal: true },
+  kitDraft: { name: 'promo-brindes:kit-draft:v1', storage: 'session', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
   quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },
