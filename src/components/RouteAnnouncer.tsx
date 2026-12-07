@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { TITLE_APPLIED_EVENT, TITLE_FALLBACK_MS } from '../lib/routeAnnouncement';
 
 /**
+ * N-127 (WCAG 4.1.3), equivalente a N-055.
+ *
  * N-055 (WCAG 4.1.3): numa aplicação de página única o navegador não anuncia a
  * navegação. Quem usa leitor de tela só ouvia o aviso de carregamento da rota
  * (`RouteFallback` em src/App.tsx) e nunca soube para onde foi: o foco ia para

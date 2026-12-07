@@ -27,7 +27,9 @@ import { writeFileSync, readFileSync } from 'node:fs';
 const OUT = 'docs/INDICE_EXECUCAO_PLANOS_20261122.md';
 // `vitest.node.config.ts` e `vite.config.ts` ficam na raiz e também citam ids:
 // sem eles a E-045, que mora ali, nunca aparecia no índice.
-const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'site-supabase', 'docs/contexto/regras/manual', 'docs/agentes', 'vitest.node.config.ts', 'vite.config.ts'];
+// `.github` entra porque etapas de CI (E-177, E-180, E-181, E-183) são entregues
+// em workflow, e o marcador precisa apontar o arquivo onde a entrega aconteceu.
+const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'site-supabase', 'docs/contexto/regras/manual', 'docs/agentes', '.github', 'vitest.node.config.ts', 'vite.config.ts'];
 const TOTAL = { E: 190, N: 200 };
 const PLANS = {
   E: 'docs/PLANO_CORRECOES_190_ETAPAS_20261122.md',

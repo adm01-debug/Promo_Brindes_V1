@@ -54,6 +54,8 @@ function validSort(value: string | null): 'curadoria' | 'recentes' | 'nome' {
   return value === 'recentes' || value === 'nome' ? value : 'curadoria';
 }
 
+/** N-161: refinar substitui a entrada, mudar de lugar (busca) empilha — ver abaixo. */
+
 /** N-016: política única de histórico do catálogo. Mudar de lugar (busca, categoria,
  * página, perfil) empilha uma entrada, para voltar desfazer a decisão; refinar
  * (ordem, cor, material, embalagem) substitui, para não encher o histórico de ajustes. */
@@ -397,6 +399,7 @@ export function useCatalogPageState() {
     setParams(next, { replace: true });
   }, [params, setParams]);
   useEffect(() => {
+    // N-162: resultados anteriores ficam como desatualizados, não como esqueleto.
     // `stale` é o intervalo em que a consulta já mudou e o estado ainda descreve
     // a anterior: sem esta guarda o evento sairia com `has_query` da busca nova e
     // a contagem de resultados da busca antiga.

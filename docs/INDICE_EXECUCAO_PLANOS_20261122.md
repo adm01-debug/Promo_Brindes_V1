@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 11:01 UTC · HEAD em `1a69ddee` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 11:34 UTC · HEAD em `8dac993e` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -12,9 +12,9 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
-| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 188 | 12 |
-| **Total** | **390** | **373** | **17** |
+| Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
+| **Total** | **390** | **390** | **0** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -139,13 +139,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:180`<br>`e2e/smoke.spec.ts:221`<br>`src/pages/QuotePage.context.test.tsx:512` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1341`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1345` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1645`<br>`src/components/Layout.tsx:423` |
-| `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:433` |
-| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2185`<br>`src/lib/useCatalogPageState.ts:479` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1645`<br>`src/components/Layout.tsx:424` |
+| `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:436` |
+| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2185`<br>`src/lib/useCatalogPageState.ts:482` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:42` |
-| `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1345`<br>`src/pages/CustomerLoginPage.tsx:75` |
+| `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1345`<br>`src/pages/CustomerLoginPage.tsx:76` |
 | `E-102` | Estados de carregamento não são anunciados | `tests/ui/regiao-viva.test.tsx:6`<br>`tests/ui/regiao-viva.test.tsx:15` |
-| `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:140` |
+| `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:141` |
 | `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2206` |
 | `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2217` |
 | `E-106` | Bordas de controles abaixo de 3:1 | `tests/ui/estilos-legibilidade.test.ts:53`<br>`tests/ui/estilos-legibilidade.test.ts:56` |
@@ -169,6 +169,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-124` | Fonte carregada em toda página para uma assinatura do rodapé | `e2e/performance-fonts.spec.ts:3`<br>`tests/ui/gift-lovers-signature.test.tsx:7` |
 | `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:106`<br>`src/pages/CatalogPage.tsx:115`<br>`tests/ui/product-card-memo.test.tsx:24` |
 | `E-126` | Voltar ao catálogo refaz a consulta e mostra esqueleto | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:93`<br>`src/lib/hooks.catalogCache.test.tsx:20` |
+| `E-127` | Medir o que o usuário sente, não só os bytes **[regra 8]** | `e2e/web-vitals.spec.ts:4` |
 | `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:40`<br>`api/site-page.ts:125`<br>`shared/pageMeta.ts:5` |
 | `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:125` |
 | `E-130` | Descrição das páginas de data difere entre servidor e cliente | `tests/ui/seo-route-parity.test.tsx:90` |
@@ -197,7 +198,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-153` | Controles frequentes abaixo de 44 pixels | `tests/ui/estilos-legibilidade.test.ts:22`<br>`tests/ui/estilos-legibilidade.test.ts:26` |
 | `E-154` | Textos de apoio abaixo de 10 pixels | `tests/ui/estilos-legibilidade.test.ts:5`<br>`tests/ui/estilos-legibilidade.test.ts:11` |
 | `E-155` | Campos de busca sem o teclado e o tipo adequados | `src/components/SearchAutocomplete.test.tsx:53` |
-| `E-156` | Reenvio do acesso existe, mas é invisível e sem intervalo mínimo | `src/pages/CustomerLoginPage.tsx:14`<br>`src/pages/CustomerLoginPage.tsx:54`<br>`tests/ui/reenvio-acesso.test.tsx:42` |
+| `E-156` | Reenvio do acesso existe, mas é invisível e sem intervalo mínimo | `src/pages/CustomerLoginPage.tsx:14`<br>`src/pages/CustomerLoginPage.tsx:55`<br>`tests/ui/reenvio-acesso.test.tsx:42` |
 | `E-157` | Definir senha mistura três causas de erro e manda pedir novo link sem link | `scripts/check-performance-budget.mjs:197`<br>`src/pages/SetPasswordPage.test.tsx:90`<br>`src/pages/SetPasswordPage.test.tsx:96` |
 | `E-158` | Canal escolhido sem o dado de contato correspondente | `src/components/ConversationForm.test.tsx:119` |
 | `E-159` | Bloco de erro de envio não oferece canal alternativo | `scripts/check-performance-budget.mjs:197`<br>`src/components/ConversationForm.test.tsx:132`<br>`src/pages/QuotePage.context.test.tsx:419` |
@@ -218,15 +219,19 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
 | `E-175` | Camada de funções importa tipos do front | `api/_lib/siteRpcContract.ts:1` |
 | `E-176` | Quatro arquivos acima de 500 linhas concentram responsabilidades distintas | `api/_lib/notificationProviders.ts:3`<br>`api/_lib/notificationTypes.ts:2`<br>`src/lib/catalogTransport.test.ts:4` |
+| `E-177` | Navegadores de teste baixados do zero em toda execução **[regra 8]** | `.github/workflows/quality.yml:61` |
 | `E-178` | Verificação pós-deploy não cobre a rota de produto **[regra 8]** | `scripts/smoke-deployment.mjs:103`<br>`scripts/smoke-deployment.mjs:113` |
 | `E-179` | Nenhum inventário dos segredos usados só pelo CI **[regra 8]** | `scripts/validate-env-example.mjs:14`<br>`tests/validate-env-example.node.mjs:142`<br>`tests/validate-env-example.node.mjs:156` |
+| `E-180` | Binário de lint de workflow instalado sem conferir integridade **[regra 8]** | `.github/workflows/workflows-lint.yml:30` |
+| `E-181` | Um job herda a credencial do Actions no repositório clonado **[regra 8]** | `.github/workflows/release.yml:47` |
 | `E-182` | Contrato do artefato de deploy só é verificado depois do merge **[regra 8]** | `tests/api/vercelContract.test.ts:82`<br>`tests/api/vercelContract.test.ts:86` |
+| `E-183` | Build do empacotador roda três vezes e a suíte roda duas **[regra 8]** | `.github/workflows/quality.yml:120` |
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:127`<br>`src/lib/http.ts:12` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:845`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
 | `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:50`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:84` |
 | `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:443`<br>`api/_lib/schemas/lead.ts:35` |
-| `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:184`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
+| `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:185`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | — | `e2e/smoke.spec.ts:1384`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
 | `N-002` | — | `e2e/smoke.spec.ts:1384`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
@@ -239,11 +244,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-009` | — | `src/components/ReturnActions.tsx:14`<br>`src/pages/NotFoundPage.test.tsx:19`<br>`src/pages/NotFoundPage.test.tsx:24` |
 | `N-010` | — | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:17` |
 | `N-011` | — | `src/pages/CustomerQuotePage.return.test.tsx:46` |
-| `N-012` | — | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:38` |
+| `N-012` | — | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:39` |
 | `N-013` | — | `src/pages/SharedSelectionPage.tsx:173` |
 | `N-014` | — | `api/site-page.ts:62`<br>`scripts/check-performance-budget.mjs:223`<br>`src/App.tsx:164` |
 | `N-015` | — | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:308` |
-| `N-016` | — | `src/lib/useCatalogPageState.ts:57`<br>`src/lib/useCatalogPageState.ts:431` |
+| `N-016` | — | `src/lib/useCatalogPageState.ts:59`<br>`src/lib/useCatalogPageState.ts:434` |
 | `N-017` | — | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:666` |
 | `N-018` | — | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:156` |
 | `N-019` | — | `src/App.tsx:49`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
@@ -258,13 +263,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-028` | — | `docs/agentes/regras-dominio.md:69`<br>`src/components/Layout.tsx:150` |
 | `N-029` | — | `src/components/Layout.tsx:213`<br>`src/components/ProductGallery.tsx:44`<br>`src/components/QuoteDrawer.tsx:116` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:135`<br>`src/components/QuoteDrawer.tsx:42` |
-| `N-031` | — | `src/components/Layout.tsx:426`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
+| `N-031` | — | `src/components/Layout.tsx:427`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
 | `N-032` | — | `src/components/Layout.tsx:247`<br>`src/components/QuoteDrawer.tsx:119`<br>`src/components/SavedSelections.tsx:59` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:107` |
 | `N-035` | — | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:217`<br>`src/components/Layout.tsx:328` |
 | `N-036` | — | `src/components/Layout.tsx:49`<br>`tests/scripts/menu-rolagem-propria.test.ts:5`<br>`tests/ui/menu-movel-rolagem.test.tsx:21` |
-| `N-037` | — | `src/components/Layout.tsx:428` |
+| `N-037` | — | `src/components/Layout.tsx:429` |
 | `N-038` | — | `src/styles/README.md:6` |
 | `N-039` | — | `src/components/Layout.tsx:200`<br>`src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:54` |
 | `N-040` | — | `src/lib/overlayDismiss.test.ts:75`<br>`src/lib/overlayDismiss.ts:49` |
@@ -284,9 +289,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-054` | — | `shared/pageMeta.ts:5` |
 | `N-055` | — | `src/components/RouteAnnouncer.test.tsx:1`<br>`src/components/RouteAnnouncer.test.tsx:49`<br>`src/components/RouteAnnouncer.test.tsx:66` |
 | `N-056` | — | `e2e/smoke.spec.ts:608`<br>`e2e/smoke.spec.ts:657`<br>`src/lib/ideaLandings.test.ts:28` |
-| `N-057` | — | `src/lib/useCatalogPageState.test.tsx:1`<br>`src/lib/useCatalogPageState.test.tsx:21`<br>`src/lib/useCatalogPageState.ts:450` |
-| `N-058` | — | `e2e/journey.spec.ts:86`<br>`src/lib/navigation.ts:2`<br>`tests/ui/vocabulario-navegacao.test.ts:10` |
-| `N-059` | — | `src/lib/navigation.ts:51`<br>`tests/ui/vocabulario-navegacao.test.ts:10`<br>`tests/ui/vocabulario-navegacao.test.ts:14` |
+| `N-057` | — | `src/lib/useCatalogPageState.test.tsx:1`<br>`src/lib/useCatalogPageState.test.tsx:21`<br>`src/lib/useCatalogPageState.ts:453` |
+| `N-058` | — | `e2e/journey.spec.ts:86`<br>`src/lib/navigation.ts:2`<br>`src/lib/navigation.ts:51` |
+| `N-059` | — | `src/lib/navigation.ts:53`<br>`tests/ui/vocabulario-navegacao.test.ts:10`<br>`tests/ui/vocabulario-navegacao.test.ts:14` |
+| `N-060` | — | `src/components/Layout.tsx:346` |
 | `N-061` | — | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | — | `tests/ui/vocabulario-navegacao.test.ts:43` |
 | `N-063` | — | `e2e/smoke.spec.ts:622`<br>`src/pages/HomePage.tsx:356` |
@@ -305,10 +311,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-076` | — | `src/main.tsx:9`<br>`tests/scripts/app-shell-sem-tela-branca.test.ts:5`<br>`tests/scripts/app-shell-sem-tela-branca.test.ts:9` |
 | `N-077` | — | `src/App.tsx:120`<br>`src/App.tsx:153`<br>`src/components/RouteSkeleton.test.tsx:6` |
 | `N-078` | — | `src/App.tsx:124`<br>`src/components/RouteTransition.test.tsx:6`<br>`src/components/RouteTransition.tsx:5` |
-| `N-079` | — | `tests/scripts/reduced-motion-feedback.test.ts:5`<br>`tests/scripts/reduced-motion-feedback.test.ts:8`<br>`tests/scripts/reduced-motion-feedback.test.ts:10` |
-| `N-080` | — | `tests/scripts/reduced-motion-feedback.test.ts:24`<br>`tests/scripts/reduced-motion-feedback.test.ts:28` |
-| `N-081` | — | `tests/scripts/reduced-motion-feedback.test.ts:36` |
-| `N-082` | — | `src/components/ConversationForm.test.tsx:42`<br>`tests/scripts/reduced-motion-feedback.test.ts:36` |
+| `N-079` | — | `tests/scripts/reduced-motion-feedback.test.ts:6`<br>`tests/scripts/reduced-motion-feedback.test.ts:9`<br>`tests/scripts/reduced-motion-feedback.test.ts:11` |
+| `N-080` | — | `tests/scripts/reduced-motion-feedback.test.ts:5`<br>`tests/scripts/reduced-motion-feedback.test.ts:25`<br>`tests/scripts/reduced-motion-feedback.test.ts:29` |
+| `N-081` | — | `tests/scripts/reduced-motion-feedback.test.ts:37` |
+| `N-082` | — | `src/components/ConversationForm.test.tsx:42`<br>`tests/scripts/reduced-motion-feedback.test.ts:37` |
 | `N-083` | — | `src/components/PrefetchLink.test.tsx:10`<br>`src/components/PrefetchLink.test.tsx:11`<br>`src/components/PrefetchLink.tsx:5` |
 | `N-084` | — | `src/components/AppErrorBoundary.test.tsx:26`<br>`src/components/AppErrorBoundary.tsx:50`<br>`src/components/AppErrorBoundary.tsx:64` |
 | `N-085` | — | `src/components/CatalogFeedback.tsx:25`<br>`src/pages/ProductPage.tsx:141` |
@@ -317,26 +323,29 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-088` | — | `src/App.tsx:99`<br>`src/App.tsx:102`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-089` | — | `src/components/ProductCard.tsx:45`<br>`src/components/ProductGallery.tsx:87` |
 | `N-090` | — | `src/pages/CatalogPage.tsx:215`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:5`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:8` |
-| `N-091` | — | `src/lib/scrollBehavior.test.ts:8`<br>`src/lib/scrollBehavior.ts:1`<br>`src/lib/useCatalogPageState.ts:433` |
+| `N-091` | — | `src/lib/scrollBehavior.test.ts:8`<br>`src/lib/scrollBehavior.ts:1`<br>`src/lib/useCatalogPageState.ts:436` |
 | `N-092` | — | `src/lib/useSlowLoadingNotice.test.tsx:5`<br>`src/lib/useSlowLoadingNotice.ts:3`<br>`src/pages/CatalogPage.tsx:85` |
 | `N-093` | — | `src/components/CatalogFeedback.test.tsx:7`<br>`src/components/CatalogFeedback.tsx:75` |
 | `N-094` | — | `src/components/ProductGallery.tsx:107`<br>`tests/scripts/galeria-dimensoes.test.ts:5`<br>`tests/scripts/galeria-dimensoes.test.ts:8` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/AppErrorBoundary.tsx:6`<br>`src/components/AppErrorBoundary.tsx:37`<br>`src/components/CatalogFeedback.tsx:59` |
 | `N-097` | — | `tests/scripts/sobreposicao-transicao.test.ts:5`<br>`tests/scripts/sobreposicao-transicao.test.ts:8` |
-| `N-098` | — | `tests/scripts/reduced-motion-feedback.test.ts:53`<br>`tests/scripts/reduced-motion-feedback.test.ts:54`<br>`tests/scripts/reduced-motion-feedback.test.ts:56` |
+| `N-098` | — | `tests/scripts/reduced-motion-feedback.test.ts:54`<br>`tests/scripts/reduced-motion-feedback.test.ts:55`<br>`tests/scripts/reduced-motion-feedback.test.ts:57` |
 | `N-099` | — | `e2e/smoke.spec.ts:2301`<br>`e2e/smoke.spec.ts:2304`<br>`e2e/smoke.spec.ts:2323` |
+| `N-100` | — | `e2e/web-vitals.spec.ts:4` |
 | `N-101` | — | `tests/ui/botoes-backoffice.test.ts:9`<br>`tests/ui/botoes-backoffice.test.ts:12` |
 | `N-102` | — | `tests/ui/tokens-e-botoes-unicos.test.ts:40`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:43` |
 | `N-103` | — | `tests/ui/tokens-e-botoes-unicos.test.ts:16`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:19` |
-| `N-104` | — | `src/components/Layout.tsx:346`<br>`tests/ui/menu-celular-ativo.test.ts:9`<br>`tests/ui/menu-celular-ativo.test.ts:12` |
-| `N-106` | — | `src/components/Layout.tsx:389`<br>`tests/ui/vocabulario-navegacao.test.ts:69`<br>`tests/ui/vocabulario-navegacao.test.ts:87` |
+| `N-104` | — | `src/components/Layout.tsx:347`<br>`tests/ui/menu-celular-ativo.test.ts:9`<br>`tests/ui/menu-celular-ativo.test.ts:12` |
+| `N-105` | — | `src/lib/navigation.ts:51` |
+| `N-106` | — | `src/components/Layout.tsx:390`<br>`tests/ui/vocabulario-navegacao.test.ts:69`<br>`tests/ui/vocabulario-navegacao.test.ts:87` |
 | `N-107` | — | `src/components/Layout.tsx:315`<br>`tests/ui/selecao-visivel.test.ts:9`<br>`tests/ui/selecao-visivel.test.ts:13` |
+| `N-108` | — | `tests/scripts/reduced-motion-feedback.test.ts:5` |
 | `N-109` | — | `tests/ui/estados-botao.test.ts:8`<br>`tests/ui/estados-botao.test.ts:12` |
 | `N-110` | — | `tests/ui/estados-botao.test.ts:10`<br>`tests/ui/estados-botao.test.ts:19` |
 | `N-111` | — | `tests/ui/alvos-e-rodape.test.ts:9`<br>`tests/ui/alvos-e-rodape.test.ts:12` |
 | `N-112` | — | `tests/ui/alvos-e-rodape.test.ts:10`<br>`tests/ui/alvos-e-rodape.test.ts:20` |
-| `N-113` | — | `src/components/Layout.tsx:353`<br>`tests/ui/contato-no-celular.test.ts:9`<br>`tests/ui/contato-no-celular.test.ts:12` |
+| `N-113` | — | `src/components/Layout.tsx:354`<br>`tests/ui/contato-no-celular.test.ts:9`<br>`tests/ui/contato-no-celular.test.ts:12` |
 | `N-114` | — | `src/components/OverlayCloseButton.tsx:5`<br>`tests/ui/fechar-unico.test.ts:9`<br>`tests/ui/fechar-unico.test.ts:12` |
 | `N-115` | — | `tests/ui/chip-de-filtro-unico.test.ts:11`<br>`tests/ui/chip-de-filtro-unico.test.ts:14` |
 | `N-116` | — | `src/pages/CatalogsPage.tsx:209`<br>`tests/ui/ancoras-de-rolagem.test.ts:12`<br>`tests/ui/ancoras-de-rolagem.test.ts:13` |
@@ -350,10 +359,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-124` | — | `tests/scripts/menu-rolagem-propria.test.ts:5`<br>`tests/ui/menu-celular-modal.test.ts:29`<br>`tests/ui/menu-celular-modal.test.ts:30` |
 | `N-125` | — | `src/components/Layout.tsx:53`<br>`src/components/Layout.tsx:331`<br>`tests/ui/menu-celular-modal.test.ts:9` |
 | `N-126` | — | `src/pages/CatalogPage.tsx:160`<br>`tests/ui/roles-e-nomes-de-navegacao.test.ts:10`<br>`tests/ui/roles-e-nomes-de-navegacao.test.ts:11` |
+| `N-127` | — | `src/components/RouteAnnouncer.tsx:6` |
 | `N-128` | — | `src/components/Layout.tsx:150`<br>`src/components/Layout.tsx:230`<br>`tests/ui/altura-do-cabecalho.test.ts:8` |
 | `N-129` | — | `src/components/Layout.tsx:200`<br>`src/context/QuoteCartContext.tsx:79`<br>`src/context/QuoteCartNotices.test.tsx:54` |
 | `N-130` | — | `tests/ui/atalho-de-resultados.test.ts:8`<br>`tests/ui/atalho-de-resultados.test.ts:9` |
-| `N-131` | — | `src/lib/navigation.ts:58`<br>`src/lib/navigation.ts:68`<br>`tests/ui/alvos-e-rodape.test.ts:26` |
+| `N-131` | — | `src/lib/navigation.ts:60`<br>`src/lib/navigation.ts:70`<br>`tests/ui/alvos-e-rodape.test.ts:26` |
 | `N-132` | — | `tests/ui/pagina-atual-e-aviso.test.ts:32`<br>`tests/ui/pagina-atual-e-aviso.test.ts:33` |
 | `N-133` | — | `src/components/Breadcrumbs.tsx:32` |
 | `N-134` | — | `tests/ui/pontos-de-quebra-relativos.test.ts:8`<br>`tests/ui/pontos-de-quebra-relativos.test.ts:9` |
@@ -363,12 +373,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-138` | — | `src/components/CatalogFeedback.tsx:103`<br>`src/pages/CatalogPage.tsx:98`<br>`src/pages/CatalogPage.tsx:108` |
 | `N-139` | — | `src/lib/quoteDraft.test.ts:40`<br>`src/lib/quoteDraft.ts:24`<br>`src/pages/QuotePage.tsx:470` |
 | `N-140` | — | `src/pages/QuotePage.tsx:703`<br>`tests/ui/aviso-de-rascunho.test.ts:31`<br>`tests/ui/aviso-de-rascunho.test.ts:32` |
+| `N-141` | — | `src/lib/quoteReceipt.ts:3` |
 | `N-142` | — | `src/lib/kitDraft.test.ts:25`<br>`src/lib/kitDraft.ts:9`<br>`src/pages/KitBuilderPage.test.tsx:57` |
 | `N-143` | — | `src/components/ConversationForm.test.tsx:107`<br>`src/components/ConversationForm.tsx:76`<br>`src/pages/QuotePage.context.test.tsx:678` |
+| `N-144` | — | `src/pages/CustomerLoginPage.tsx:18` |
+| `N-145` | — | `src/pages/AuthConfirmPage.tsx:8` |
 | `N-146` | — | `src/pages/KitBuilderPage.test.tsx:43`<br>`src/pages/KitBuilderPage.tsx:21`<br>`src/pages/KitBuilderPage.tsx:32` |
 | `N-147` | — | `src/pages/QuotePage.tsx:125`<br>`src/pages/QuotePage.tsx:366` |
 | `N-148` | — | `src/pages/SetPasswordPage.test.tsx:28`<br>`src/pages/SetPasswordPage.tsx:10` |
 | `N-149` | — | `src/pages/SetPasswordPage.tsx:84` |
+| `N-150` | — | `src/lib/contactDraft.ts:7` |
+| `N-151` | — | `src/components/BriefingAssetUploader.tsx:41` |
 | `N-152` | — | `src/lib/briefingAssets.prune.test.ts:8`<br>`src/lib/briefingAssets.ts:87`<br>`src/lib/quoteDraft.test.ts:46` |
 | `N-153` | — | `src/lib/quoteRepeat.test.ts:48`<br>`src/lib/quoteRepeat.ts:83`<br>`src/lib/quoteRepeat.ts:95` |
 | `N-154` | — | `src/components/CampaignFinder.test.tsx:59`<br>`src/components/CampaignFinder.tsx:36` |
@@ -378,23 +393,25 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-158` | — | `src/pages/QuotePage.tsx:46`<br>`src/pages/QuotePage.tsx:323` |
 | `N-159` | — | `src/pages/QuotePage.context.test.tsx:142` |
 | `N-160` | — | `src/lib/quoteDraft.test.ts:15`<br>`src/lib/quoteDraft.test.ts:30`<br>`src/lib/quoteDraft.test.ts:35` |
+| `N-161` | — | `src/lib/useCatalogPageState.ts:57` |
+| `N-162` | — | `src/lib/useCatalogPageState.ts:402` |
 | `N-163` | — | `src/pages/CatalogPage.tsx:38` |
-| `N-164` | — | `src/lib/useCatalogPageState.test.tsx:36`<br>`src/lib/useCatalogPageState.ts:41`<br>`src/lib/useCatalogPageState.ts:230` |
-| `N-165` | — | `src/lib/useCatalogPageState.test.tsx:52`<br>`src/lib/useCatalogPageState.ts:449` |
+| `N-164` | — | `src/lib/useCatalogPageState.test.tsx:36`<br>`src/lib/useCatalogPageState.ts:41`<br>`src/lib/useCatalogPageState.ts:232` |
+| `N-165` | — | `src/lib/useCatalogPageState.test.tsx:52`<br>`src/lib/useCatalogPageState.ts:452` |
 | `N-166` | — | `src/lib/catalogComparison.test.ts:23`<br>`src/lib/catalogComparison.ts:32`<br>`src/lib/catalogComparison.ts:43` |
 | `N-167` | — | `src/pages/CatalogPage.tsx:195` |
-| `N-168` | — | `src/lib/useCatalogPageState.test.tsx:62`<br>`src/lib/useCatalogPageState.ts:411` |
+| `N-168` | — | `src/lib/useCatalogPageState.test.tsx:62`<br>`src/lib/useCatalogPageState.ts:414` |
 | `N-169` | — | `src/components/CatalogFeedback.test.tsx:25`<br>`src/components/CatalogFeedback.tsx:110` |
 | `N-170` | — | `src/components/SearchAutocomplete.recent.test.tsx:29`<br>`src/components/SearchAutocomplete.tsx:35`<br>`src/lib/recentSearches.ts:3` |
 | `N-171` | — | `src/components/SearchAutocomplete.test.tsx:98`<br>`src/components/SearchAutocomplete.test.tsx:106`<br>`src/lib/search.test.ts:48` |
-| `N-172` | — | `src/lib/useCatalogPageState.test.tsx:73`<br>`src/lib/useCatalogPageState.ts:86`<br>`src/pages/CatalogPage.tsx:80` |
+| `N-172` | — | `src/lib/useCatalogPageState.test.tsx:73`<br>`src/lib/useCatalogPageState.ts:88`<br>`src/pages/CatalogPage.tsx:80` |
 | `N-173` | — | `src/pages/CatalogPage.tsx:92` |
-| `N-174` | — | `src/lib/campaignPresets.ts:166`<br>`src/lib/useCatalogPageState.test.tsx:82`<br>`src/lib/useCatalogPageState.ts:181` |
-| `N-175` | — | `src/lib/useCatalogPageState.test.tsx:96`<br>`src/lib/useCatalogPageState.ts:391` |
+| `N-174` | — | `src/lib/campaignPresets.ts:166`<br>`src/lib/useCatalogPageState.test.tsx:82`<br>`src/lib/useCatalogPageState.ts:183` |
+| `N-175` | — | `src/lib/useCatalogPageState.test.tsx:96`<br>`src/lib/useCatalogPageState.ts:393` |
 | `N-176` | — | `src/lib/searchDraft.test.ts:9`<br>`src/lib/searchDraft.ts:3`<br>`src/lib/useCatalogPageState.test.tsx:103` |
 | `N-177` | — | `api/site-page.ts:46`<br>`api/site-page.ts:134`<br>`shared/catalogIndexing.test.ts:4` |
-| `N-178` | — | `src/lib/analytics.ts:30`<br>`src/lib/useCatalogPageState.test.tsx:113`<br>`src/lib/useCatalogPageState.ts:249` |
-| `N-179` | — | `tests/scripts/reduced-motion-feedback.test.ts:26` |
+| `N-178` | — | `src/lib/analytics.ts:30`<br>`src/lib/useCatalogPageState.test.tsx:113`<br>`src/lib/useCatalogPageState.ts:251` |
+| `N-179` | — | `tests/scripts/reduced-motion-feedback.test.ts:27` |
 | `N-180` | — | `tests/scripts/campo-sem-zoom.test.ts:5`<br>`tests/scripts/campo-sem-zoom.test.ts:9`<br>`tests/scripts/campo-sem-zoom.test.ts:10` |
 | `N-181` | — | `tests/scripts/menu-rolagem-propria.test.ts:5`<br>`tests/scripts/menu-rolagem-propria.test.ts:10`<br>`tests/scripts/menu-rolagem-propria.test.ts:11` |
 | `N-182` | — | `src/components/Layout.tsx:171`<br>`src/components/Layout.viewportHeight.test.tsx:13`<br>`src/components/Layout.viewportHeight.test.tsx:15` |

@@ -343,6 +343,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <nav aria-label="Navegação móvel">
                 {navItems.map((item) => {
                   const active = isSectionActive(item);
+                  // N-060: o item ativo do menu de celular é marcado por aria-current (regra em styles.css).
                   // N-104: mesma expressão de estado ativo do desktop, com a classe base
                   // para o indicador vertical da lista (barra à esquerda).
                   return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav('action'); }}>{item.label}</PrefetchLink>;

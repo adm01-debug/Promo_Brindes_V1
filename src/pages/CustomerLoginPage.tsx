@@ -15,6 +15,7 @@ type AccessMode = 'email' | 'password' | 'create' | 'recover';
  * e-mail), mas nada dizia isso e nada impedia dez cliques seguidos. Além disso
  * o provedor limita pedidos por e-mail, então insistir só gasta a cota.
  */
+// N-144: reenvio visível, com contagem entre tentativas e foco no código.
 export const RESEND_COOLDOWN_SECONDS = 30;
 
 function cooldownLabel(seconds: number): string {

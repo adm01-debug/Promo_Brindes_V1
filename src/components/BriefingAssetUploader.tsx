@@ -38,6 +38,7 @@ export function BriefingAssetUploader({ value, onChange, contactEmail, onBusyCha
   const [kind, setKind] = useState<BriefingAssetKind>('logo');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // N-151: progresso nomeado por arquivo e envio bloqueado enquanto o anexo sobe.
   const [progress, setProgress] = useState<{ name: string; percent: number } | null>(null);
   const [removendo, setRemovendo] = useState('');
   const accountEmail = auth.user?.email?.trim().toLowerCase() || '';

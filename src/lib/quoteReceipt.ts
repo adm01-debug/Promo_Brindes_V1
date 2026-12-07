@@ -1,6 +1,6 @@
 import type { ConfirmationDeliveryStatus } from './quoteConfirmation';
 
-/** N-014: o recibo da solicitação, gravado quando o servidor cria o orçamento. */
+/** N-141 (equivalente a N-014): o recibo da solicitação, gravado quando o servidor cria o orçamento. */
 export interface QuoteReceipt {
   protocol: string;
   contactName: string;

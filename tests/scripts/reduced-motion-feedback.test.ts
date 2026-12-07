@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+// N-108 (equivalente a N-080): estados ativos com feedback sob menos movimento.
 // N-079: a preferência por menos movimento reduz deslocamento, não feedback.
 const css = readFileSync('src/styles.css', 'utf8');
 

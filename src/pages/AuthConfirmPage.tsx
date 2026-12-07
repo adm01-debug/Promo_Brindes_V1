@@ -5,6 +5,7 @@ import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { sanitizeCustomerNextPath } from '../lib/customerAccount';
 
+// N-145: diagnóstico do link expirado separado do usado e do inválido.
 type LinkProblem = 'expirado' | 'usado' | 'invalido';
 
 /**

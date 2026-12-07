@@ -48,6 +48,8 @@ export function navLabelFor(pathname: string): string | null {
   return section?.label ?? null;
 }
 
+/** N-105: este arquivo é também o glossário de rótulos (equivalente a N-058). */
+
 /** N-059: "Minha seleção" é o painel lateral; esta é a página de briefing. */
 export const QUOTE_PAGE_LABEL = 'Briefing do orçamento';
 
