@@ -836,12 +836,16 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** Material Design 3, ênfase de botão.
 - **[mockup]**
 
+- **Entregue:** `src/styles.css` (bloco N-102, antes do indicador do menu) declara os quatro papéis `button--primary|secondary|tertiary|quiet`; os nomes antigos (`green`, `dark`, `outline`, `light`, `glass`, `ghost-light`, `selected`, `wide`) seguem como apelido por um ciclo. Contrato `tests/ui/tokens-e-botoes-unicos.test.ts` (6 casos).
+
 ### N-103 · [alto · M] · Eliminar a camada de design duplicada
 - **O que é:** variáveis, botão e chamada final estão definidos duas vezes no mesmo arquivo, com valores diferentes, e a segunda definição vence por ordem.
 - **Como fazer:** consolidar os dois blocos de variáveis (`src/styles.css:235` e `:3999`), as duas definições de botão (`:426` e `:4067`) e as duas da chamada final (`:1427` e `:4895`), mantendo os valores da camada vencedora e movendo para ela o que só existe na primeira.
 - **Benefício:** mudar uma cor passa a ter efeito previsível; hoje depende de qual bloco vence.
 - **Referência:** prática de sistema de design.
 - **[190]** relacionado à etapa de tokens duplicados.
+
+- **Entregue:** `src/styles.css:96-111` deixou de redeclarar as 15 cores/raios/sombras que a camada "Gen Z" (`:root` em `~1505`) já define — só ficam ali `--font-display`, `--danger`, `--header-height`, escala `--z-*` (agora `color/background` usam `var(--ink)`/`var(--paper)`); `.final-cta` base guarda só `color/background` e a camada vencedora o posicionamento, sem `background` duplicado; peso do `h2` declarado uma vez. Contrato `tests/ui/tokens-e-botoes-unicos.test.ts` (2 casos N-103).
 
 ### N-104 · [alto · S] · Indicador de seção atual no menu de celular
 - **O que é:** o item ativo no menu de celular não recebe a classe que o marca, e o indicador do desktop é um sublinhado que não funciona em lista vertical.

@@ -96,27 +96,13 @@
 :root {
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #171a18;
-  background: #f5f2ea;
+  /* N-103: a camada "Gen Z" (segundo :root) é a única que define cores; aqui só tipografia. */
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --ink: #171a18;
-  --ink-soft: #2d322f;
-  --paper: #f5f2ea;
-  --paper-deep: #ebe7dc;
-  --white: #fffefa;
-  --green: #00c853;
-  --green-dark: #007e39;
-  --blue: #0085ca;
-  --muted: #676d68;
-  --line: #d7d4ca;
-  --line-dark: #373c39;
   --danger: #a32c24;
-  --shadow-sm: 0 1px 2px rgb(23 26 24 / 0.06), 0 7px 22px rgb(23 26 24 / 0.05);
-  --shadow-lg: 0 24px 70px rgb(23 26 24 / 0.16);
-  --radius: 14px;
-  --radius-lg: 24px;
   --header-height: 76px;
   /* N-038: escala única de camadas; número solto não entra. */
   --z-base: 0; --z-raised: 1; --z-content: 2; --z-suggestions: 30; --z-tray: 35;
@@ -288,6 +274,11 @@ p { text-wrap: pretty; }
    que só existe no desktop (`::after` de 2px) — sumia. Cor de ação e barra à esquerda
    distinguem sem depender só do matiz (WCAG 1.4.1). */
 .mobile-nav nav a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 3px 0 0 var(--green); padding-left: 12px; }
+/* N-102: quatro papéis declarados. Aliases por um ciclo; `green/dark/light/glass/ghost-light/selected/wide` seguem válidos. */
+.button--primary { background: var(--green); border-color: transparent; }
+.button--secondary { color: var(--ink); background: transparent; border-color: #a9aaa4; }
+.button--tertiary { color: var(--ink); background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.button--quiet { color: var(--muted); background: transparent; border-color: transparent; }
 /* N-104: na lista vertical o sublinhado do desktop não se aplica; o indicador é a barra à esquerda. */
 .mobile-nav nav .nav-link::after { display: none; }
 .mobile-nav nav .nav-link { width: 100%; }
@@ -485,11 +476,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .process-list p { max-width: 320px; margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
 
-.final-cta { color: #fff; background: #232724; }
+/* N-103: valores da camada vencedora; o bloco base não redefine mais cor/fundo. */
+.final-cta { color: #fff; background: var(--blue); }
 
 .final-cta__inner { min-height: 330px; display: flex; align-items:center; justify-content:space-between; gap: 45px; padding-block: 65px; }
 
-.final-cta h2 { max-width: 900px; margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 5.2rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.95; }
+.final-cta h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 5.2rem); line-height: 0.95; }
 
 /* Catalog */
 .catalog-hero { padding-block: clamp(58px, 7vw, 100px); color: #fff; background: var(--ink); }
@@ -1799,7 +1791,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .brand-statement--delight .button { width: 100%; margin: 20px 0 0; white-space: normal; }
 }
 
-.final-cta { position: relative; overflow: hidden; color: #fff; background: var(--blue); border-top: 2px solid var(--ink); }
+.final-cta { position: relative; overflow: hidden; border-top: 2px solid var(--ink); }
 
 .final-cta::after { position: absolute; right: -70px; bottom: -120px; width: 360px; height: 360px; background: var(--acid); border: 2px solid var(--ink); border-radius: 50%; content: ''; }
 
