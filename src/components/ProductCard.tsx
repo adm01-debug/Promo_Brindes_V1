@@ -42,6 +42,8 @@ function ProductCardBase({ product, categoryName, priority = false, comparison }
             decoding="async"
             referrerPolicy="no-referrer"
             className="product-card__image"
+            // N-089: a mesma imagem ganha o mesmo nome na ficha, o que permite ao navegador animar a troca.
+            style={{ viewTransitionName: 'product-photo' }}
             onError={replaceBrokenProductImage}
           />
           <span className="product-card__view" aria-hidden="true"><ArrowUpRight size={18} /></span>

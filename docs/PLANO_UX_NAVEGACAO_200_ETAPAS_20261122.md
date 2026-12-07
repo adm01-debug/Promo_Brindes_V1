@@ -717,6 +717,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Como fazer:** nomear a transição na imagem de `src/components/ProductCard.tsx:31` e na imagem principal de `src/components/ProductGallery.tsx:70-72`, com as regras correspondentes no estilo, respeitando a preferência de menos movimento.
 - **Benefício:** continuidade visual entre lista e detalhe, que é a transição mais repetida do site.
 - **Referência:** especificação de transições de visualização; Material Design 3, transição de container.
+- **Entregue:** imagem do cartão (`src/components/ProductCard.tsx`) e imagem principal da ficha (`src/components/ProductGallery.tsx`) compartilham `viewTransitionName: product-photo`; `src/styles.css` define a duração da transição e a reduz a 1 ms com menos movimento. Camada progressiva: onde o navegador não suporta, nada muda.
 - **[mockup]**
 
 ### N-090 · [médio · S] · Paginar e filtrar sem apagar a grade

@@ -72,7 +72,8 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
   return (
     <section className="product-gallery" aria-label={`Fotos de ${name}`}>
       <div className="product-gallery__main">
-        <img src={currentImage} alt={name} width="760" height="760" fetchPriority="high" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
+        {/* N-089: mesmo nome da imagem do cartão; a transição só acontece onde o navegador suporta. */}
+        <img src={currentImage} alt={name} width="760" height="760" fetchPriority="high" referrerPolicy="no-referrer" style={{ viewTransitionName: 'product-photo' }} onError={replaceBrokenProductImage} />
       </div>
       <div className="product-gallery__toolbar">
         <div className="product-gallery__navigation">

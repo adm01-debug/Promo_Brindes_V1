@@ -804,6 +804,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-loading-wrap { padding-block: 54px 110px; }
 
+/* N-089: as duas imagens têm o mesmo nome de transição. A animação só roda quando o
+   navegador cria a transição — como o roteamento é interno, isso é o comportamento
+   esperado aqui: sem custo, com ganho automático onde houver suporte. */
+::view-transition-group(product-photo) { animation-duration: 260ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(product-photo) { animation-duration: 1ms !important; }
+}
+
 /* N-085: mesmas colunas da ficha real (`.product-detail`), com a trilha reservada. */
 .product-loading__trail { width: 40%; max-width: 320px; height: 14px; margin: 24px 0; }
 
