@@ -198,7 +198,10 @@ p { text-wrap: pretty; }
 .hero__quick-links a:active,
 .product-card__actions :is(a, button):active { transform: none; filter: brightness(0.9); }
 
-.button:disabled, .button[aria-disabled='true'] { cursor: wait; opacity: 0.65; }
+.button:disabled, .button[aria-disabled='true'] { cursor: not-allowed; opacity: 0.65; }
+/* N-110: espera só para o estado ocupado declarado (aria-busy), não para todo bloqueio. */
+.button[aria-busy='true']:disabled, .button[aria-busy='true'][aria-disabled='true'] { cursor: progress; }
+.button[aria-disabled='true']:not(:disabled) { cursor: not-allowed; }
 
 .button--large { min-height: 54px; padding-inline: 26px; font-size: 0.93rem; }
 
@@ -224,6 +227,9 @@ p { text-wrap: pretty; }
 .text-button { min-height: 44px; padding: 6px; border: 0; color: var(--ink); background: transparent; font-size: 0.8rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 .text-button--danger { color: var(--danger); }
+/* N-109: botão de texto com passagem e desabilitado próprios. */
+.text-button:hover:not(:disabled) { color: var(--green-dark); }
+.text-button:disabled { color: var(--muted); text-decoration-color: currentColor; opacity: 0.6; cursor: not-allowed; }
 
 /* Header */
 .utility-bar { min-height: 34px; display: flex; align-items:center; color: #f3f4f0; background: var(--ink); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; }

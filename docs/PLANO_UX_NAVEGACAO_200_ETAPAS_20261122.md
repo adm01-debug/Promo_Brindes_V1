@@ -864,6 +864,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** NN/g, consistência de terminologia.
 - Equivalente a N-058; executar uma das duas.
 
+- **Entregue:** executada junto com N-058 (equivalente). A fonte única é `src/lib/navigation.ts` (`navSections`, `navLabelFor`) + `QUOTE_PAGE_LABEL`/`CUSTOMER_AREA_LABEL`, consumida por layout, rodapé, páginas e índice; o teste de vocabulário garante rótulo único por rota e que "Minha seleção" não nomeia a página de orçamento. Contrato `tests/ui/vocabulario-navegacao.test.ts` (4 casos N-058/N-059).
+
 ### N-106 · [alto · S] · Navegação principal enxugada
 - **O que é:** o menu tem sete itens, dois deles institucionais, que competem com os caminhos de conversão.
 - **Como fazer:** manter no cabeçalho catálogo, coleções, datas comemorativas, montar kit e tendências; deixar sobre e contato apenas no rodapé, onde já existem (`src/components/Layout.tsx:13-21`).
@@ -886,17 +888,23 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** Material Design 3, estados de interação.
 - Equivalente a N-080; executar uma das duas.
 
+- **Entregue:** coberto por N-080 (estado pressionado `.button:active`/demais camadas de ação, contrato `tests/scripts/reduced-motion-feedback.test.ts`); o foco próprio vem de `:focus-visible` global (`src/styles.css:148-151`) e o deslocamento de hover já é zerado sob menos movimento. Nada novo necessário.
+
 ### N-109 · [médio · S] · Estados do botão de texto
 - **O que é:** o botão de texto não tem estado de passagem nem desabilitado, mas é usado com desabilitado.
 - **Como fazer:** acrescentar as regras em `src/styles.css:538-553`.
 - **Benefício:** ações secundárias deixam de parecer inativas quando estão ativas, e vice-versa.
 - **Referência:** Material Design 3, botão de texto.
 
+- **Entregue:** `src/styles.css:230-231` (após `.text-button--danger`) acrescenta `.text-button:hover:not(:disabled)` (verde escuro) e `.text-button:disabled` (cinza, opacidade 0.6, `not-allowed`) — antes o botão de texto era usado com `disabled` em 3 pontos sem estado próprio. Contrato `tests/ui/estados-botao.test.ts`.
+
 ### N-110 · [médio · S] · Cursor coerente com o motivo do bloqueio
 - **O que é:** todo botão desabilitado mostra cursor de espera, inclusive os que não esperam rede.
 - **Como fazer:** em `src/styles.css:442-445`, usar cursor de ação indisponível no desabilitado e reservar o de espera para o estado de ocupado declarado.
 - **Benefício:** o visitante distingue "não pode" de "estou processando".
 - **Referência:** convenção de cursores.
+
+- **Entregue:** `src/styles.css:201-204`: `.button:disabled`/`[aria-disabled=true]` passam a `cursor: not-allowed`; `cursor: progress` fica só em `.button[aria-busy=true]:disabled` (estado ocupado declarado, ex.: botão do briefing) e `.button[aria-disabled=true]:not(:disabled)` (anexo processando) também usa `not-allowed`. Contrato `tests/ui/estados-botao.test.ts`.
 
 ### N-111 · [médio · S] · Alvo de "adicionar" do cartão de produto
 - **O que é:** o alvo de adicionar tem 40 pixels no celular, abaixo do mínimo recomendado.
