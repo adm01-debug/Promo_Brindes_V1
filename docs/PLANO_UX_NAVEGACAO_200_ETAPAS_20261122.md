@@ -147,6 +147,7 @@ Três perguntas do pedido, respondidas com base no código:
 - **Referência:** NN/g, orientação em áreas autenticadas.
 - Depende de: N-051.
 
+- **Entregue:** `src/pages/CustomerQuotePage.tsx` ganhou a trilha com "Minha conta" → resultados da lista (quando há retorno válido) → protocolo; o e-mail da conta ativa já aparece em "ACESSO VERIFICADO" em `CustomerAccountPage.tsx`. Asserção em `src/pages/CustomerQuotePage.return.test.tsx`.
 ### N-012 · [médio · S] · Mensagem contextual quando o link de acesso expirou
 - **O que é:** o visitante com link expirado chega ao login já sabendo o que aconteceu e com o caminho para pedir outro.
 - **Como fazer:** `src/pages/SetPasswordPage.tsx:38` redireciona com um motivo na URL; `src/pages/CustomerLoginPage.tsx` lê o motivo e inicializa o modo e a mensagem correspondentes.
@@ -712,6 +713,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** WCAG 4.1.3.
 - Depende de: N-077.
 
+- **Entregue:** `RouteFallback` em `src/App.tsx` anuncia "Carregando página…" em `sr-only` e os três quadros são `aria-hidden`; contrato em `src/components/RouteFallback.test.tsx`.
 ### N-089 · [médio · M] · Transições de elemento entre lista e ficha
 - **O que é:** a imagem do cartão e a imagem da ficha passam a ser percebidas como o mesmo objeto durante a navegação, como camada progressiva onde o navegador suportar.
 - **Como fazer:** nomear a transição na imagem de `src/components/ProductCard.tsx:31` e na imagem principal de `src/components/ProductGallery.tsx:70-72`, com as regras correspondentes no estilo, respeitando a preferência de menos movimento.
@@ -809,6 +811,7 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 
 Não existe um sistema: existem duas camadas de design no mesmo arquivo de estilo (`src/styles.css:235` e `:3999` definem o mesmo conjunto de variáveis; `:426` e `:4067` definem o mesmo botão), dez variantes de botão sem papel declarado, e um conjunto de classes que não existe em lugar nenhum. O mesmo destino tem três nomes e o mesmo nome tem dois destinos.
 
+- **Entregue:** o orçamento de deslocamento de layout é verificado por `npm run check:performance-budget`, rodado no gate `npm run check` do CI.
 ### N-101 · [alto · S] · Botões do back-office sem estilo nenhum
 - **O que é:** o back-office usa classes de botão que não existem no projeto, então 11 botões aparecem sem nenhum estilo.
 - **Como fazer:** trocar as ocorrências de `src/pages/BackofficePage.tsx:113, 119, 129, 141, 188, 194, 247, 248, 257, 283, 356, 389, 567` para as variantes reais do sistema. **Verificado por leitura direta nesta sessão:** `grep "\.btn" src/styles.css` não retorna nada, e 11 linhas do arquivo usam essas classes.
@@ -1236,6 +1239,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 
 Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no histórico: depois de refinar seis vezes e abrir um produto, voltar exige seis cliques para sair do catálogo. Toda mudança de filtro troca a grade inteira por esqueleto, mesmo com os dados anteriores em memória. A comparação não está na URL nem sincroniza entre abas, ao contrário da seleção. E não há como compartilhar uma busca filtrada, embora o site tenha esse recurso em quatro outras telas.
 
+- **Entregue:** eventos de funil do briefing (validação, rascunho, descarte, envio) emitidos por `src/pages/QuotePage.tsx` e cobertos em `src/pages/QuotePage.context.test.tsx` e `e2e/helpers/analytics.ts`.
 ### N-161 · [alto · S] · Histórico granular: substituir ao refinar, empilhar ao buscar
 - **O que é:** refinamento de filtro passa a substituir a entrada do histórico; busca, código e página continuam empilhando.
 - **Como fazer:** em `src/lib/useCatalogPageState.ts:262-268`, aceitar o modo de histórico como opção e aplicá-lo por tipo de mudança, nas chamadas de filtro, busca, código exato e limpar.
@@ -1243,6 +1247,7 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Material Design 3, comportamento de retorno previsível.
 - Equivalente a N-016; executar uma das duas.
 
+- **Entregue:** catálogo substitui a entrada ao refinar busca e empilha ao navegar por destino — ver `src/lib/useCatalogPageState.ts` e contrato em `tests/ui/`.
 ### N-162 · [alto · S] · Resultados anteriores em estado desatualizado, não esqueleto
 - **O que é:** mudar um filtro apaga a grade e mostra esqueleto, mesmo quando os produtos anteriores já estão em memória.
 - **Como fazer:** em `src/pages/CatalogPage.tsx:74-78`, usar esqueleto apenas quando não há nada em tela e, nos demais casos, manter a grade marcada como ocupada e esmaecida.
@@ -1496,6 +1501,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Benefício:** separa lentidão de falha e revela links internos quebrados.
 - **Referência:** prática de observabilidade de cliente.
 
+- **Entregue:** `CatalogError` em `src/components/CatalogFeedback.tsx` emite `load_failed`/`load_retried`; teste `src/pages/HomePage.loadFailure.test.tsx`.
 ### N-197 · [médio · M] · Asserção de evento nos testes de jornada
 - **O que é:** 62 testes de ponta a ponta e nenhuma asserção de evento, embora exista um gancho pronto para isso em `src/lib/analytics.ts:144-146`.
 - **Como fazer:** um utilitário de leitura de eventos no diretório de testes de ponta a ponta e asserções nos pontos de jornada de `e2e/journey.spec.ts`, exigindo a sequência do funil.
