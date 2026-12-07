@@ -26,8 +26,8 @@ import {
   type OccasionKind,
 } from '../lib/commemorativeDates';
 import { occasionSocialImage } from '../../shared/socialImages.js';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { publicSiteOrigin } from '../lib/siteOrigin';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { navLabelFor } from '../lib/navigation';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -195,35 +195,16 @@ export default function CommemorativeDatesPage() {
     return () => window.clearTimeout(timeout);
   }, [lastRemovedFavorite]);
 
-  useEffect(() => {
-    if (!selected) return;
-    const releaseScroll = lockBodyScroll();
-    closeRef.current?.focus();
-    function handleKeyboard(event: KeyboardEvent) {
-      if (event.key === 'Escape') closeDetail();
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    window.addEventListener('keydown', handleKeyboard);
-    return () => {
-      releaseScroll();
-      window.removeEventListener('keydown', handleKeyboard);
-      returnFocusRef.current?.focus();
-    };
-  // closeDetail é recriada a cada render, mas só limpa o parâmetro `data` da
-  // URL — não lê nem captura `selected`, então é seguro chamá-la via closure
-  // sem incluí-la aqui. O corpo do efeito só verifica a presença de `selected`
-  // (guard no início); nunca lê seu conteúdo, então o id já é suficiente para
-  // saber quando reabrir o painel — incluir o objeto inteiro dispararia o
-  // efeito por qualquer mudança de referência, não só por troca de ocasião.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected?.id]);
+  // N-032: papel de diálogo, escape, armadilha e devolução de foco vêm do hook
+  // único; o corpo do efeito só depende da ocasião aberta.
+  useDialogLayer({
+    open: Boolean(selected),
+    layerRef: panelRef,
+    onEscape: closeDetail,
+    focusOnOpen: () => closeRef.current?.focus(),
+    focusable: 'a[href], button:not([disabled])',
+    onClosedFocus: () => returnFocusRef.current?.focus(),
+  });
 
   function updateParams(updates: Record<string, string | number | null>, replace = true) {
     const nextParams = new URLSearchParams(params);

@@ -18,6 +18,7 @@ import { customerAdjustmentsEnabled, quoteDecisionGroupsEnabled } from '../lib/s
 import { fetchProductsByIds } from '../lib/catalog';
 import { describeRepeatQuantityChanges, reconcileHistoricalQuoteItems } from '../lib/quoteItems';
 import { replaceBrokenProductImage } from '../lib/images';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 
 function dateLabel(value: string): string {
@@ -112,31 +113,14 @@ function QuoteContent() {
     };
   }, [contextKey, id, retryKey]);
 
-  useEffect(() => {
-    if (!repeatConfirmationOpen) return;
-    cancelRepeatRef.current?.focus();
-    function keepFocusInConfirmation(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeRepeatConfirmation();
-      }
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(repeatConfirmationRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])') || []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-    window.addEventListener('keydown', keepFocusInConfirmation);
-    return () => window.removeEventListener('keydown', keepFocusInConfirmation);
-  }, [repeatConfirmationOpen]);
+  // N-032: a confirmação de repetir usa o papel de diálogo único.
+  useDialogLayer({
+    open: repeatConfirmationOpen,
+    layerRef: repeatConfirmationRef,
+    onEscape: closeRepeatConfirmation,
+    focusOnOpen: () => cancelRepeatRef.current?.focus(),
+    focusable: 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+  });
 
   async function continueRepeatQuote() {
     if (!quote || repeating) return;

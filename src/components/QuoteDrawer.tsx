@@ -9,9 +9,9 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { trackFunnelEvent, type OverlayCloseVia } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
-import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
+import { useDialogLayer } from '../lib/dialogLayer';
+import { backdropDismissProps } from '../lib/overlayDismiss';
 import { quoteLinkState } from '../lib/quoteOrigin';
 import { OverlayCloseButton } from './OverlayCloseButton';
 
@@ -116,51 +116,16 @@ export function QuoteDrawer() {
   // N-029: o gesto de voltar fecha o painel, em vez de abandonar a página.
   useOverlayHistory(drawerOpen, () => setDrawerOpen(false, 'navigation'));
 
-  useEffect(() => {
-    if (!drawerOpen) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const releaseScroll = lockBodyScroll();
-    if (!confirmClearRef.current) closeRef.current?.focus();
-
-    const handleKey = (event: KeyboardEvent) => {
-      if (confirmClearRef.current) return;
-      if (event.key === 'Escape') setDrawerOpen(false, 'escape');
-      if (event.key !== 'Tab' || !dialogRef.current) return;
-      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
-        'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
-      )];
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    const dialog = dialogRef.current;
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      releaseScroll();
-      window.removeEventListener('keydown', handleKey);
-      // Só devolve o foco se ele ainda está no painel ou caiu no body. Ao trocar de
-      // rota pelo painel, este cleanup pode rodar depois que a nova página já está
-      // na tela; sem a guarda, ele tirava o foco do campo em que a pessoa entrou
-      // (no Safari, o texto digitado em seguida se perdia).
-      const active = document.activeElement;
-      if (!active || active === document.body || dialog?.contains(active)) restoreFocus(previousFocus);
-    };
-    // A sugestão automática da regra é incluir o objeto `cart` inteiro. Ele vem
-    // de um useMemo cuja dependência cobre todo o estado do carrinho (itens,
-    // campanha, limite...) — uma nova referência a cada edição de item. Incluí-lo
-    // reexecutaria este efeito a cada mudança de quantidade com o drawer aberto,
-    // roubando o foco de volta para closeRef enquanto a pessoa ainda digita.
-    // cart.drawerOpen e cart.setDrawerOpen já cobrem o que o efeito de fato lê.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drawerOpen]);
+  // N-032: o papel de diálogo (trava de rolagem, escape, armadilha de foco e
+  // devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel.
+  useDialogLayer({
+    open: drawerOpen,
+    layerRef: dialogRef,
+    onEscape: () => setDrawerOpen(false, 'escape'),
+    focusOnOpen: () => { if (!confirmClearRef.current) closeRef.current?.focus(); },
+    restoreWhen: 'inside',
+    suspended: () => confirmClearRef.current,
+  });
 
   useEffect(() => {
     if (drawerOpen && cart.itemCount === 0) closeRef.current?.focus();

@@ -9,9 +9,9 @@ import { fetchProductsByIds } from '../lib/catalog';
 import { decodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken, type SharedSelectionItem } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import type { QuoteItem } from '../types';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { replaceBrokenProductImage } from '../lib/images';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import './sharedselection.css';
 
@@ -140,41 +140,16 @@ export default function SharedSelectionPage() {
     }
   }
 
-  useEffect(() => {
-    if (!duplicateConfirmationOpen) return;
-    const releaseScroll = lockBodyScroll();
-    duplicateCancelRef.current?.focus();
-    const restoreTriggerFocus = () => window.requestAnimationFrame(() => restoreFocus(duplicateTriggerRef.current));
-    const close = () => {
-      setDuplicateConfirmationOpen(false);
-      restoreTriggerFocus();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        close();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      const focusable = duplicateDialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      releaseScroll();
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [duplicateConfirmationOpen]);
+  // N-032: mesma armadilha e mesma trava de rolagem das outras sobreposições.
+  // A devolução de foco continua nas mãos de quem fecha (Manter minha seleção,
+  // clique fora, escape): ao substituir, o painel de seleção assume o foco.
+  useDialogLayer({
+    open: duplicateConfirmationOpen,
+    layerRef: duplicateDialogRef,
+    onEscape: () => { setDuplicateConfirmationOpen(false); window.requestAnimationFrame(() => restoreFocus(duplicateTriggerRef.current)); },
+    focusOnOpen: () => duplicateCancelRef.current?.focus(),
+    onClosedFocus: () => undefined,
+  });
 
   function applyDuplicate() {
     if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return;

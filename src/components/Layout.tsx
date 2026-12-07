@@ -15,8 +15,8 @@ import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { COMMERCIAL_HOURS, COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
-import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
+import { useDialogLayer } from '../lib/dialogLayer';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
 import { quoteLinkState } from '../lib/quoteOrigin';
 import { SITE_MAP_PATH } from '../../shared/siteMap';
@@ -227,6 +227,7 @@ export function Layout({ children }: { children: ReactNode }) {
     trackFunnelEvent('overlay_opened', { overlay: 'mobile_menu', trigger: 'header' });
   }, [closeMobileNav, menuOpen]);
 
+  // N-128: a altura máxima do painel acompanha a barra do navegador e o teclado.
   useEffect(() => {
     if (!menuOpen) return;
     const measure = () => {
@@ -237,37 +238,25 @@ export function Layout({ children }: { children: ReactNode }) {
     measure();
     window.addEventListener('resize', measure);
     window.visualViewport?.addEventListener('resize', measure);
-    const releaseScroll = lockBodyScroll();
-    const focusFrame = window.requestAnimationFrame(() => mobileNavRef.current?.querySelector<HTMLInputElement>('input')?.focus());
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeMobileNav('escape');
-        return;
-      }
-      if (event.key !== 'Tab' || !mobileNavRef.current) return;
-      const focusable = Array.from(mobileNavRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener('keydown', closeOnEscape);
     return () => {
-      window.cancelAnimationFrame(focusFrame);
-      releaseScroll();
-      window.removeEventListener('keydown', closeOnEscape);
       window.removeEventListener('resize', measure);
       window.visualViewport?.removeEventListener('resize', measure);
     };
-  }, [closeMobileNav, menuOpen]);
+  }, [menuOpen]);
+
+  // N-032: escape, trava de rolagem e armadilha de foco vêm do mesmo lugar para
+  // todas as sobreposições; o menu só diz o que é dele (foco no campo de busca e
+  // o fechamento por escape com a via certa).
+  useDialogLayer({
+    open: menuOpen,
+    layerRef: mobileNavRef,
+    onEscape: () => closeMobileNav('escape'),
+    focusOnOpen: () => window.requestAnimationFrame(() => mobileNavRef.current?.querySelector<HTMLInputElement>('input')?.focus()),
+    focusable: 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    // O foco volta pelo `closeMobileNav` (botão do cabeçalho); devolver de novo
+    // aqui competiria com ele na troca de rota.
+    onClosedFocus: () => undefined,
+  });
 
   // N-195: o rodapé é a navegação de quem já leu a página; sem isto o clique
   // saía sem superfície e o funil não distinguia topo de rodapé.

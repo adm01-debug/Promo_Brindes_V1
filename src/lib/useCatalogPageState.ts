@@ -33,8 +33,8 @@ import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
 import { scrollToTop } from './scrollBehavior';
-import { lockBodyScroll } from './scrollLock';
 import { restoreFocus } from './overlayDismiss';
+import { useDialogLayer } from './dialogLayer';
 import { readSearchDraft, scheduleSearchDraft, writeSearchDraft } from './searchDraft';
 import { useOverlayHistory } from './useOverlayHistory';
 
@@ -411,26 +411,18 @@ export function useCatalogPageState() {
   // N-168: o painel de filtros do celular entra no histórico, então o gesto de
   // voltar fecha o painel em vez de desfazer um filtro sem querer.
   useOverlayHistory(mobileFiltersOpen, () => setMobileFiltersOpen(false));
-  useEffect(() => {
-    if (!mobileFiltersOpen) return;
-    const triggerButton = mobileTriggerRef.current;
-    const releaseScroll = lockBodyScroll();
-    mobileCloseRef.current?.focus();
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') { setMobileFiltersOpen(false); return; }
-      if (event.key !== 'Tab' || !mobileDialogRef.current) return;
-      const focusable = [...mobileDialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')]
-        .filter((element) => element.offsetParent !== null);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => { releaseScroll(); document.removeEventListener('keydown', handleKeyDown); restoreFocus(triggerButton); };
-  }, [mobileFiltersOpen]);
+  // N-032: o painel de filtros usa o mesmo papel de diálogo das outras
+  // sobreposições. O gatilho é lido na hora de fechar, porque o botão pode ter
+  // sido trocado por outro render.
+  useDialogLayer({
+    open: mobileFiltersOpen,
+    layerRef: mobileDialogRef,
+    onEscape: () => setMobileFiltersOpen(false),
+    focusOnOpen: () => mobileCloseRef.current?.focus(),
+    focusable: 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+    visibleOnly: true,
+    onClosedFocus: () => restoreFocus(mobileTriggerRef.current),
+  });
 
   function updateParams(values: Record<string, string | null>, scroll = false, policy?: CatalogHistoryPolicy) {
     const next = new URLSearchParams(params);
