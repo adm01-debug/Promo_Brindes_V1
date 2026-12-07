@@ -52,9 +52,19 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'catalogo', perfil: 'novos', q: 'ecobag' } }, catalog.response);
     expect(catalog.result.statusCode).toBe(200);
     expect(catalog.result.body).toContain('<title>Radar de brindes corporativos | Promo Brindes</title>');
-    expect(catalog.result.body).toContain('https://promo-brindes-v1.vercel.app/catalogo');
+    // N-177: recorte de busca + perfil não disputa indexação e não publica canonical.
     expect(catalog.result.body).not.toContain('perfil=novos');
-    expect(catalog.result.headers.get('Cache-Control')).toBe('public, s-maxage=300, stale-while-revalidate=3600');
+    expect(catalog.result.body).not.toContain('rel="canonical"');
+    expect(catalog.result.body).toContain('noindex,nofollow');
+    expect(catalog.result.headers.get('X-Robots-Tag')).toContain('noindex');
+    expect(catalog.result.headers.get('Cache-Control')).toBe('no-store');
+
+    const moment = responseDouble();
+    await handler({ method: 'GET', query: { page: 'catalogo', momento: 'evento' } }, moment.response);
+    expect(moment.result.statusCode).toBe(200);
+    expect(moment.result.body).toContain('https://promo-brindes-v1.vercel.app/catalogo?momento=evento');
+    expect(moment.result.body).toContain('index,follow');
+    expect(moment.result.headers.get('Cache-Control')).toBe('public, s-maxage=300, stale-while-revalidate=3600');
 
     const privatePage = responseDouble();
     await handler({ method: 'GET', query: { page: 'detalheOrcamento' } }, privatePage.response);

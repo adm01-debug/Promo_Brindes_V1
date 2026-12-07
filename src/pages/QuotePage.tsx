@@ -610,6 +610,8 @@ export default function QuotePage() {
       } else {
         // O modo e-mail abre o aplicativo externo: não há confirmação de servidor
         // para mostrar, e por isso não existe recibo a gravar.
+        // N-191: o evento é próprio — o rascunho aberto não é pedido recebido.
+        trackFunnelEvent('quote_email_draft_opened', { item_count: submittedSelection.items.length });
         setSent(true);
         setSuccessProtocol('');
         // N-095: no modo e-mail não há rota de confirmação. Em vez de sair sem

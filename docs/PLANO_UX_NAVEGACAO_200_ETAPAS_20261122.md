@@ -93,6 +93,8 @@ Três perguntas do pedido, respondidas com base no código:
 - **Referência:** Apple HIG, barras de navegação (retorno sempre no mesmo lugar); WCAG 2.5.8 (tamanho de alvo).
 - **[mockup]**
 
+- **Entregue:** o realce nativo do toque voltou tingido de verde (`-webkit-tap-highlight-color: color-mix(...)`) em vez de desligado; novo bloco `:active` (17 seletores de ação) confirma o toque com `scale(0.97)` e o cartão recua em bloco com sombra; todas as 63 passagens do mouse ficaram sob a guarda `@media (hover: hover) and (pointer: fine)`, com a regra base mantida na posição original; `prefers-reduced-motion` anula só o deslocamento. Testes em `tests/scripts/reduced-motion-feedback.test.ts`.
+
 ### N-004 · [alto · S] · Allowlist de rotas de retorno depois do login
 - **O que é:** o parâmetro de retorno do login passa a aceitar as rotas internas de onde o login é oferecido, não só a área do cliente.
 - **Como fazer:** em `src/lib/customerAccount.ts:225-231`, ampliar a validação para uma lista explícita de caminhos internos (orçamento, datas comemorativas, montar kit, além da área do cliente), mantendo a recusa de destino externo.
@@ -404,7 +406,6 @@ O site tem nove sobreposições (painel de seleção, menu de celular, painel de
 - **Como fazer:** reaproveitar as funções de rascunho usadas em `src/pages/QuotePage.tsx:184` para o lead de contato em `src/components/ConversationForm.tsx`, com aviso de rascunho recuperado.
 - **Benefício:** quem fecha a aba por acidente volta e continua.
 - **Referência:** NN/g, salvamento automático.
-- **Entregue:** `src/lib/searchDraft.ts` guarda o termo no `sessionStorage` (`promo-brindes:search-draft:v1`), com gravação adiada em 400 ms para não escrever a cada tecla; `useCatalogPageState` reidrata só quando a URL não traz `q` (leitura única via `useRef`) e zera o rascunho ao submeter, limpar ou remover o chip da busca. Testes em `src/lib/searchDraft.test.ts` e `src/lib/useCatalogPageState.test.tsx`.
 - Depende de: N-047.
 
 ### N-049 · [médio · S] · Instrumentar abertura e fechamento de sobreposição
@@ -448,6 +449,8 @@ O visitante não sabe onde está. O menu só marca a seção quando a rota é ex
 - **Benefício:** o resultado de busca mostra o caminho em vez da URL crua, o que aumenta o clique.
 - **Referência:** documentação de dados estruturados de trilha.
 - **[190]** mesma etapa do plano técnico.
+
+- **Entregue:** `shared/catalogIndexing.ts` decide os dois lados (React e shell de `api/site-page.ts`): busca, SKU, perfil, categoria, paginação e qualquer combinação consolidam em `/catalogo` e saem da indexação (`noindex`, sem canonical); um único momento da lista validada (`onboarding`, `evento`, `relacionamento`, `reconhecimento`, `sazonal`) ganha canonical `/catalogo?momento=<valor>` e segue indexável. `catalogCanonicalPath` foi substituído por `catalogBaseline`/`catalogIndexDecision` em `shared/pageMeta.ts` e `api/site-page.ts`. Testes em `shared/catalogIndexing.test.ts`, `tests/ui/seo-route-parity.test.tsx` e `tests/api/site-page.test.ts`.
 - Depende de: N-051.
 
 ### N-054 · [alto · S] · Fonte única de título e descrição por rota
@@ -1453,6 +1456,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Benefício:** quem recarrega a página não precisa digitar de novo.
 - **Referência:** NN/g, salvamento automático.
 
+- **Entregue:** `src/lib/searchDraft.ts` guarda o termo no `sessionStorage` (`promo-brindes:search-draft:v1`), com gravação adiada em 400 ms para não escrever a cada tecla; `useCatalogPageState` reidrata só quando a URL não traz `q` (leitura única via `useRef`) e zera o rascunho ao submeter, limpar ou remover o chip da busca. Testes em `src/lib/searchDraft.test.ts` e `src/lib/useCatalogPageState.test.tsx`.
+
 ### N-177 · [médio · M] · Canonical e indexação do catálogo por lista de parâmetros
 - **O que é:** o canonical do catálogo ignora a consulta, então toda combinação filtrada aponta para o catálogo puro.
 - **Como fazer:** canonical derivado de uma lista branca de parâmetros em ordem estável, e marcação de não indexar para combinações fora dessa lista ou páginas profundas, em `src/pages/CatalogPage.tsx:28` e `src/components/Seo.tsx:37`.
@@ -1495,6 +1500,8 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Benefício:** focar um campo deixa de deslocar a página inteira no aparelho mais usado.
 - **Referência:** Apple HIG, campos de texto.
 - **[190]** mesma etapa do plano técnico.
+
+- **Entregue:** bloco `@media (max-width: 47.5em)` no fim de `src/styles.css` fixa `font-size: 16px` em `input` (exceto checkbox, radio, range e botões), `textarea` e `select`, cobrindo os seis campos apontados de uma vez.
 
 ### N-181 · [alto · S] · Menu de celular com rolagem própria
 - **O que é:** com a rolagem do corpo travada, o menu não rola e corta os últimos itens em telas baixas e no modo horizontal.
@@ -1576,6 +1583,8 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Atenção, apontado em revisão e confirmado por leitura:** aquele ramo só faz `window.location.href = result.href` com um endereço de e-mail. Abrir o cliente de e-mail **não é** um pedido recebido: o visitante pode fechar o rascunho sem enviar. Contar como enviado inflaria a conversão, que é o erro oposto ao de hoje. O funil de N-192 deve tratar esse evento como etapa intermediária, não como conclusão, e o número de pedidos recebidos continua vindo do banco.
 - **Benefício:** mostra quantas pessoas são jogadas no caminho de reserva, hoje invisível, sem contaminar a taxa de conversão.
 - **Referência:** prática de integridade de funil.
+
+- **Entregue:** o ramo de reserva passou a emitir `quote_email_draft_opened` com `item_count` em `src/pages/QuotePage.tsx` (nunca `quote_submitted`), evento declarado no mapa de funil de `src/lib/analytics.ts` com o comentário de que rascunho aberto não é pedido recebido. Teste em `src/pages/QuotePage.context.test.tsx`.
 
 ### N-192 · [alto · M] · Abrir a seleção passa a ser um evento
 - **O que é:** abrir o painel de seleção não emite evento nenhum, nos seis pontos que o abrem.

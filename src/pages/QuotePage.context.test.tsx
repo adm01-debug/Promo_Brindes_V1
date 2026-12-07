@@ -290,6 +290,18 @@ describe('confirmação visível no modo e-mail (N-095)', () => {
     expect(screen.queryByRole('heading', { name: 'Falta só o envio do e-mail.' })).toBeNull();
     expect(screen.getByLabelText('Seu nome *')).toBeInTheDocument();
   });
+
+  it('registra o rascunho aberto como etapa própria, nunca como pedido recebido (N-191)', async () => {
+    renderPage();
+    mocks.track.mockClear();
+    fillContact();
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    await screen.findByRole('heading', { name: 'Falta só o envio do e-mail.' });
+    expect(mocks.track.mock.calls.filter(([name]) => name === 'quote_email_draft_opened'))
+      .toEqual([['quote_email_draft_opened', { item_count: 1 }]]);
+    expect(mocks.track.mock.calls.filter(([name]) => name === 'quote_submitted')).toEqual([]);
+  });
 });
 
 describe('e-mail da conta no formulario', () => {

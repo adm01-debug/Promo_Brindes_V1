@@ -7,7 +7,8 @@ import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/idea
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
 import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
-import { catalogCanonicalPath, publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
+import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
+import { catalogBaseline, catalogIndexDecision } from '../shared/catalogIndexing.js';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
 import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
@@ -42,7 +43,8 @@ function publicPage(path: string, meta: PageMeta): StaticPage {
 }
 
 const pages: Record<string, StaticPage> = {
-  catalogo: publicPage(catalogCanonicalPath(), publicPageMeta.catalogo),
+  // N-177: canonical e indexação do catálogo vêm da lista branca, nos dois lados.
+  catalogo: { ...publicPage(catalogBaseline(), publicPageMeta.catalogo), noIndex: false },
   catalogos: { path: '/catalogos', title: `${CATALOGS_INDEX_TITLE} | ${SITE_NAME}`, description: CATALOGS_INDEX_DESCRIPTION },
   montarKit: publicPage('/montar-kit', publicPageMeta.montarKit),
   datas: publicPage('/datas-comemorativas', publicPageMeta.datas),
@@ -127,6 +129,19 @@ function pageFrom(request: VercelRequest): StaticPage | null {
       image: catalogSocialImage(collectionId),
       breadcrumbs: catalogCollectionBreadcrumbs(collectionId, collection.title),
     };
+  }
+  if (page === 'catalogo' && request.query) {
+    // N-177: a página React decide canonical pelo `location.search`; o shell
+    // precisa da mesma decisão, inclusive `noindex` para recorte fora da lista.
+    const search = new URLSearchParams();
+    for (const name of Object.keys(request.query)) {
+      if (name === 'page') continue;
+      const raw = request.query[name];
+      for (const value of Array.isArray(raw) ? raw : [raw]) if (typeof value === 'string') search.append(name, value);
+    }
+    const decision = catalogIndexDecision(search.toString());
+    const staticPage = own(pages, 'catalogo');
+    if (staticPage) return { ...staticPage, path: decision.canonicalPath, noIndex: decision.noIndex };
   }
   if (page === 'datas') {
     const occasionId = queryValue(request, 'data');

@@ -7,7 +7,8 @@ import handler from '../../api/site-page.js';
 import { productMetadata, type PublicProductRow } from '../../api/_lib/publicProductPage.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { currentCampaignYear } from '../../shared/campaignYears';
-import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
+import { catalogIndexDecision } from '../../shared/catalogIndexing';
+import { publicPageMeta } from '../../shared/pageMeta';
 import {
   META_DESCRIPTION_MAX_LENGTH,
   PRODUCT_DESCRIPTION_FALLBACK,
@@ -192,19 +193,37 @@ describe('E-133: trilha publicada nas landings de ideias e nas coleções', () =
   });
 });
 
-describe('E-143: política do catálogo com parâmetros', () => {
+describe('E-143: política do catálogo com parâmetros (N-177)', () => {
   it.each([
     ['busca', { q: 'ecobag' }],
     ['SKU', { sku: 'SQ-01' }],
     ['perfil', { perfil: 'novos' }],
     ['categoria', { categoria: '7f9d2d9e-1111-4a4a-8b8b-123456789abc', nome: 'Garrafas' }],
-    ['momento', { momento: 'reconhecimento', publico: 'colaboradores', clima: 'premium' }],
-  ])('%s consolida no catálogo sem parâmetros, nos dois lados', async (_label, params) => {
-    expect(catalogCanonicalPath(new URLSearchParams(params))).toBe('/catalogo');
+    ['paginação', { pageNumber: '2' }],
+    ['momento com público e clima', { momento: 'reconhecimento', publico: 'colaboradores', clima: 'premium' }],
+    ['momento fora da lista validada', { momento: 'liquidacao' }],
+  ])('%s consolida no catálogo e sai da indexação, nos dois lados', async (_label, params) => {
+    const decision = catalogIndexDecision(new URLSearchParams(params).toString());
+    expect(decision).toEqual({ canonicalPath: '/catalogo', noIndex: true });
+
     const head = await shellHead({ page: 'catalogo', ...params });
-    expect(canonical(head)).toBe(`${ORIGIN}/catalogo`);
+    expect(canonical(head)).toBeUndefined();
+    expect(head.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content).toContain('noindex');
+
+    render(<Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={decision.canonicalPath} noIndex={decision.noIndex} />);
+    expect(canonical(document.head)).toBeUndefined();
+    expect(document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content).toContain('noindex');
+  });
+
+  it('um único momento da lista validada ganha canonical próprio e continua indexável', async () => {
+    const decision = catalogIndexDecision('momento=evento');
+    expect(decision).toEqual({ canonicalPath: '/catalogo?momento=evento', noIndex: false });
+
+    const head = await shellHead({ page: 'catalogo', momento: 'evento' });
+    expect(canonical(head)).toBe(`${ORIGIN}/catalogo?momento=evento`);
     expect(head.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content).toContain('index,follow');
-    render(<Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath(new URLSearchParams(params))} />);
+
+    render(<Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={decision.canonicalPath} noIndex={decision.noIndex} />);
     expect(canonical(document.head)).toBe(canonical(head));
   });
 });

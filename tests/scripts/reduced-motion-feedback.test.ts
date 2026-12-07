@@ -22,9 +22,10 @@ describe('feedback preservado com movimento reduzido (N-079)', () => {
 });
 
 describe('estado pressionado da camada de ação (N-080)', () => {
-  it('o realce nativo removido é substituído por um estado próprio, sem deslocar', () => {
-    expect(css).toMatch(/-webkit-tap-highlight-color: transparent/);
-    const regra = css.slice(css.indexOf('N-080: o realce nativo do toque'));
+  it('o realce nativo é próprio do produto e há estado pressionado, sem deslocar', () => {
+    // N-179: o realce do sistema volta tingido de verde em vez de sumir.
+    expect(css).toMatch(/-webkit-tap-highlight-color: color-mix\(in srgb, var\(--green\) 22%, transparent\)/);
+    const regra = css.slice(css.indexOf('N-080: sem estado pressionado'));
     expect(regra).toMatch(/\.button:active:not\(:disabled\)/);
     expect(regra).toMatch(/\.nav-link:active/);
     expect(regra).toMatch(/filter: brightness/);

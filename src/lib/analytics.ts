@@ -42,6 +42,10 @@ export interface FunnelEventMap {
   kit_composition_added: { component_count: number; kit_quantity: number };
   briefing_started: { item_count: number };
   quote_submitted: { item_count: number; has_deadline: boolean };
+  // N-191: caminho de reserva. Abrir o rascunho de e-mail não é pedido enviado —
+  // o visitante pode fechar o cliente de e-mail — e por isso tem evento próprio,
+  // etapa intermediária do funil. O número de pedidos recebidos vem do banco.
+  quote_email_draft_opened: { item_count: number };
   quote_submission_failed: { item_count: number; reason: 'network' | 'rate_limited' | 'conflict' | 'validation' | 'timeout' | 'unknown' };
   selection_printed: { item_count: number };
   selection_shared: { item_count: number; mode: 'native' | 'copy' };
@@ -89,9 +93,6 @@ export interface FunnelEventMap {
   load_failed: { surface: LoadSurface; route: string; reason?: LoadFailureReason };
   load_retried: { surface: LoadSurface; route: string };
   filter_changed: { dimension: CatalogFilterDimension; action: 'applied' | 'removed' | 'cleared'; active_filters: number };
-  // Abrir o cliente de e-mail não é pedido recebido: etapa intermediária,
-  // nunca somada a quote_submitted (N-191).
-  quote_email_draft_opened: { item_count: number };
   quote_validation_failed: { field: QuoteFormField };
   quote_draft_resumed: { age_band: DraftAgeBand; item_count: number };
   quote_draft_discarded: { age_band: DraftAgeBand };

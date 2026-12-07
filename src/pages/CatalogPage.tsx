@@ -6,7 +6,8 @@ import { ContextualFaq } from '../components/ContextualFaq';
 import { ProductCard } from '../components/ProductCard';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
-import { catalogCanonicalPath, publicPageMeta } from '../../shared/pageMeta';
+import { catalogIndexDecision } from '../../shared/catalogIndexing';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { catalogResultsSummary, useCatalogPageState } from '../lib/useCatalogPageState';
 import { backdropDismissProps } from '../lib/overlayDismiss';
@@ -27,6 +28,7 @@ export default function CatalogPage() {
   // N-163: compra B2B é coletiva — o link do recorte filtrado precisa ser enviável.
   const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied' | 'error'>('idle');
   const [shareStatus, setShareStatus] = useState('');
+  const catalogIndex = catalogIndexDecision(location.search);
   async function shareResults() {
     const url = `${window.location.origin}${location.pathname}${location.search}`;
     const count = state.catalog.data.total;
@@ -117,7 +119,8 @@ export default function CatalogPage() {
 
   return (
     <>
-      <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogCanonicalPath()} />
+      {/* N-177: só a combinação validada para tráfego tem canonical próprio; o resto consolida e não indexa. */}
+      <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogIndex.canonicalPath} noIndex={catalogIndex.noIndex} />
       <div className="catalog-hero"><div className="container">
         <span className="section-kicker">{navLabelFor('/catalogo')} · curadoria humana</span>
         {/* N-056: quem chega da ideia, da coleção, do kit ou da home volta pelo nome do que trouxe; sem origem, nada é afirmado. */}
