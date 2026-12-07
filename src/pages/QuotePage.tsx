@@ -32,7 +32,7 @@ import {
 } from '../lib/campaignPresets';
 import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
-import { clearQuoteRepeat, loadQuoteRepeat } from '../lib/quoteRepeat';
+import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
@@ -113,6 +113,8 @@ export default function QuotePage() {
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
   const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
+  // N-153: mesmo sem campanha, o briefing repetido é anunciado com os campos que vieram.
+  const repeatFields = useState(() => repeatBriefingFields(repeatContext?.briefing))[0];
   const [contact, setContact] = useState(savedDraft.contact);
   const [briefing, setBriefing] = useState(() => {
     const restored = repeatContext?.briefing ? { ...EMPTY_QUOTE_BRIEFING, ...repeatContext.briefing } : savedDraft.briefing;
@@ -729,6 +731,12 @@ export default function QuotePage() {
 
         <section className="quote-form-section" aria-labelledby="briefing-title">
           <div className="quote-section-heading"><div><span>02</span><div><h2 id="briefing-title">Seu briefing</h2><p>Campos com * são obrigatórios</p></div></div><button type="button" className="text-button" disabled={sending} onClick={discardDraft}>Apagar rascunho</button></div>
+          {repeatFields.length > 0 && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Briefing repetido do orçamento anterior">
+              <strong>Este briefing vem do seu orçamento anterior.</strong>
+              <p>Preenchemos {repeatFields.join(', ')}. Confira e ajuste antes de enviar; você pode mudar qualquer campo abaixo.</p>
+            </aside>
+          )}
           {repeatQuantityChanges.length > 0 && (
             <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o briefing">
               <strong>O catálogo mudou desde o briefing original.</strong>

@@ -74,7 +74,7 @@ vi.mock('../lib/quoteDraft', () => ({
   loadQuoteDraft: () => ({ contact: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false }, briefing: { actionName: '', budgetRange: '', budgetScope: '', eventDate: '', deadlineFlexibility: '', responseChannel: '', brandAssetStatus: '' }, ageMs: mocks.draftAgeMs }),
   saveQuoteDraft: vi.fn(), clearQuoteDraft: vi.fn(),
 }));
-vi.mock('../lib/quoteRepeat', () => ({ loadQuoteRepeat: () => undefined, clearQuoteRepeat: vi.fn() }));
+vi.mock('../lib/quoteRepeat', async (importOriginal) => ({ ...(await importOriginal<typeof import('../lib/quoteRepeat')>()), loadQuoteRepeat: () => undefined, clearQuoteRepeat: vi.fn() }));
 vi.mock('../lib/personalDataReset', () => ({ clearPersonalQuoteStorage: vi.fn() }));
 vi.mock('../lib/quoteConfirmation', () => ({
   confirmationDeliveryLabel: () => '', quoteConfirmationTitle: () => '',

@@ -1264,6 +1264,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Benefício:** o visitante confia no que está na tela porque sabe de onde veio.
 - **Referência:** NN/g, transparência de pré-preenchimento.
 - Depende de: N-139.
+- **Entregue:** `repeatBriefingFields` (`src/lib/quoteRepeat.ts`) traduz o briefing repetido em rótulos, e o formulário mostra *Este briefing vem do seu orçamento anterior* com os campos trazidos, independente de haver campanha. Coberto por `quoteRepeat.test.ts` › *nomeia só os campos que o orçamento anterior preencheu*.
 
 ### N-154 · [médio · S] · Desfazer ao recomeçar o questionário de campanha
 - **O que é:** recomeçar apaga todas as respostas sem confirmação, e descarta o próprio desfazer que o componente já possui.

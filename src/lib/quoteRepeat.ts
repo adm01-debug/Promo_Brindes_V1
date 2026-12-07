@@ -79,3 +79,25 @@ export function clearQuoteRepeat(): void {
     // Nothing else is required when browser storage is unavailable.
   }
 }
+
+/** Rótulos do briefing repetido (N-153): o visitante sabe o que veio do orçamento anterior. */
+const ROTULOS_BRIEFING: Record<keyof QuoteBriefingDetails, string> = {
+  actionName: 'nome da ação',
+  budgetRange: 'verba',
+  budgetScope: 'abrangência da verba',
+  eventDate: 'data do evento',
+  deadlineFlexibility: 'flexibilidade de prazo',
+  responseChannel: 'canal de resposta',
+  brandAssetStatus: 'material de marca',
+};
+
+/**
+ * N-153 — lista, em texto, só os campos que o orçamento anterior preencheu.
+ * Campo vazio não entra: o aviso não promete o que não foi trazido.
+ */
+export function repeatBriefingFields(briefing: QuoteBriefingDetails | undefined): string[] {
+  if (!briefing) return [];
+  return (Object.keys(ROTULOS_BRIEFING) as (keyof QuoteBriefingDetails)[])
+    .filter((campo) => typeof briefing[campo] === 'string' && Boolean(briefing[campo]!.trim()))
+    .map((campo) => ROTULOS_BRIEFING[campo]);
+}

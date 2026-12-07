@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { clearQuoteRepeat, loadQuoteRepeat, saveQuoteRepeat } from './quoteRepeat';
+import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields, saveQuoteRepeat } from './quoteRepeat';
 import { clearPersonalQuoteStorage } from './personalDataReset';
 
 describe('repetição de orçamento', () => {
@@ -43,5 +43,11 @@ describe('mudancas de quantidade na repeticao (PF-43)', () => {
     }));
     expect(loadQuoteRepeat('quote-10')?.quantityChanges ?? []).toEqual([]);
     expect(loadQuoteRepeat('quote-10')?.quoteId).toBe('quote-10');
+  });
+
+  it('N-153: nomeia só os campos que o orçamento anterior preencheu', () => {
+    expect(repeatBriefingFields({ budgetRange: '26-50', responseChannel: 'email', eventDate: '2027-01-15', actionName: '  ' }))
+      .toEqual(['verba', 'data do evento', 'canal de resposta']);
+    expect(repeatBriefingFields(undefined)).toEqual([]);
   });
 });
