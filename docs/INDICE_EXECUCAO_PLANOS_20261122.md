@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 00:45 UTC · HEAD em `7c1e1c66` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 00:50 UTC · HEAD em `2a732542` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 85 | 115 |
-| **Total** | **390** | **270** | **120** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 87 | 113 |
+| **Total** | **390** | **272** | **118** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -287,13 +287,15 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-059` | — | `src/lib/navigation.ts:50`<br>`tests/ui/vocabulario-navegacao.test.ts:9`<br>`tests/ui/vocabulario-navegacao.test.ts:13` |
 | `N-061` | — | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | — | `tests/ui/vocabulario-navegacao.test.ts:42` |
-| `N-063` | — | `e2e/smoke.spec.ts:593`<br>`src/pages/HomePage.tsx:354` |
+| `N-063` | — | `e2e/smoke.spec.ts:593`<br>`src/pages/HomePage.tsx:355` |
 | `N-064` | — | `e2e/smoke.spec.ts:2241`<br>`e2e/smoke.spec.ts:2257`<br>`src/components/BackToTop.tsx:8` |
 | `N-065` | — | `api/site-page.ts:87`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:637` |
 | `N-066` | — | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:88` |
 | `N-067` | — | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
 | `N-068` | — | `api/site-page.ts:56`<br>`api/sitemap.ts:60`<br>`e2e/smoke.spec.ts:657` |
 | `N-070` | — | `e2e/filter-labels.spec.ts:3` |
+| `N-071` | — | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:193` |
+| `N-072` | — | `e2e/home-labels.spec.ts:21` |
 | `N-073` | — | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-088` | — | `src/App.tsx:95`<br>`src/App.tsx:98`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
