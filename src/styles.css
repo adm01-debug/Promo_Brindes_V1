@@ -2277,6 +2277,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .brief-finder__skip:disabled,
 .brief-finder__actions .button:disabled { cursor: not-allowed; opacity: 0.45; }
 .brief-finder__reset { margin-top: 12px; color: var(--green-dark); }
+.brief-finder__undo { margin: 8px 0 0; font-size: .76rem; line-height: 1.5; color: var(--muted); }
+.brief-finder__undo button { border: 0; background: none; padding: 2px 0; font: inherit; font-weight: 750; color: var(--green-dark); text-decoration: underline; cursor: pointer; }
 
 .bf-head > span { color: var(--blue); font-size: .66rem; font-weight: 900; letter-spacing: .11em; }
 .bf-head h3 { max-width: 650px; margin: 7px 0 8px; font-size: clamp(1.8rem, 3vw, 3rem); letter-spacing: -.055em; line-height: 1; }

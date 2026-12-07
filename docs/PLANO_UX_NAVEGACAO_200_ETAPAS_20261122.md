@@ -1271,6 +1271,7 @@ O briefing tem rascunho, mas ele é recuperado em silêncio: os campos voltam pr
 - **Como fazer:** guardar o estado anterior na referência existente em `src/components/CampaignFinder.tsx:142-150` e exibir o aviso com desfazer.
 - **Benefício:** o visitante explora o questionário sem medo de perder as respostas.
 - **Referência:** NN/g, desfazer.
+- **Entregue:** `CampaignFinder.tsx` guarda a seleção em `resetSnapshot` ao recomeçar e mostra um aviso `role="status"` (`.brief-finder__undo`) com *Desfazer* no passo e no resumo; `undoReset()` devolve as respostas e reabre o resumo, e `openSummary()` limpa o aviso. Teste em `CampaignFinder.test.tsx` (23 verdes).
 
 ### N-155 · [médio · S] · Desfazer ao remover componente do kit
 - **O que é:** remover um componente da composição não tem volta.

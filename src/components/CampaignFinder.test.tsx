@@ -56,6 +56,27 @@ describe('resumo editável do briefing', () => {
   });
 });
 
+describe('recomecar o questionario (N-154)', () => {
+  afterEach(cleanup);
+
+  it('desfaz o recomeço devolvendo todas as respostas', () => {
+    render(<MemoryRouter><CampaignFinder /></MemoryRouter>);
+    completeBriefing();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar respostas' }));
+    fireEvent.click(screen.getByRole('button', { name: /Recomeçar/ }));
+    expect(screen.getByText(/apagamos 4 respostas/)).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+
+    expect(screen.queryByText(/apagamos/)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'O que entendemos da sua campanha' })).toBeVisible();
+    expect(screen.getByText('Colaboradores')).toBeVisible();
+    expect(screen.getByText('51–200')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Ver minha curadoria' })).toBeEnabled();
+  });
+});
+
 describe('resumo antes das quatro respostas e cancelamento da edicao', () => {
   afterEach(cleanup);
 

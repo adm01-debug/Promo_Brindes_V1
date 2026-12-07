@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 06:34 UTC · HEAD em `755c88f5` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 06:50 UTC · HEAD em `503229f4` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 155 | 45 |
-| **Total** | **390** | **340** | **50** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 156 | 44 |
+| **Total** | **390** | **341** | **49** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -370,6 +370,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-149` | — | `src/pages/SetPasswordPage.tsx:84` |
 | `N-152` | — | `src/lib/briefingAssets.prune.test.ts:8`<br>`src/lib/briefingAssets.ts:87`<br>`src/lib/quoteDraft.test.ts:46` |
 | `N-153` | — | `src/lib/quoteRepeat.test.ts:48`<br>`src/lib/quoteRepeat.ts:83`<br>`src/lib/quoteRepeat.ts:95` |
+| `N-154` | — | `src/components/CampaignFinder.test.tsx:59`<br>`src/components/CampaignFinder.tsx:36` |
 | `N-155` | — | `src/pages/KitBuilderPage.test.tsx:176`<br>`src/pages/KitBuilderPage.test.tsx:177`<br>`src/pages/KitBuilderPage.tsx:79` |
 | `N-156` | — | `src/pages/KitBuilderPage.test.tsx:159`<br>`src/pages/KitBuilderPage.test.tsx:160`<br>`src/pages/KitBuilderPage.tsx:100` |
 | `N-157` | — | `src/lib/quoteItems.ts:200`<br>`src/pages/KitBuilderPage.test.tsx:190`<br>`src/pages/KitBuilderPage.test.tsx:192` |
