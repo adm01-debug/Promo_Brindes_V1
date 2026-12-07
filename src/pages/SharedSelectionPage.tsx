@@ -180,7 +180,7 @@ export default function SharedSelectionPage() {
     if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return;
     cart.replaceSelection(visibleItems);
     setDuplicateConfirmationOpen(false);
-    cart.setDrawerOpen(true);
+    cart.setDrawerOpen(true, 'auto');
   }
 
   function duplicate() {

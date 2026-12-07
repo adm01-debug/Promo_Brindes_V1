@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
@@ -9,6 +10,39 @@ import {
   describeDataProtectionOfficer,
   isControllerIdentityComplete,
 } from '../lib/controllerIdentity';
+import { measurementRefused, navigationRefusesMeasurement, setMeasurementRefused } from '../lib/analyticsConsent';
+
+// N-200/L20: a recusa precisa ser decidível na própria página que a explica.
+// Quando o navegador já sinaliza GPC/DNT, o controle informa que a medição está
+// bloqueada pelo navegador e não promete um botão que não mudaria nada.
+function MeasurementPreference() {
+  const [refused, setRefused] = useState(() => measurementRefused());
+  const [blockedByBrowser] = useState(() => navigationRefusesMeasurement());
+  if (blockedByBrowser) {
+    return (
+      <div className="customer-data-note" data-testid="measurement-preference">
+        <strong>Medição desativada pelo seu navegador.</strong> O navegador enviou um sinal de “não rastrear” (GPC ou Do Not Track) e nenhum evento de uso é enviado.
+      </div>
+    );
+  }
+  return (
+    <div className="customer-data-note" data-testid="measurement-preference">
+      <strong>Você decide.</strong> {refused ? 'A medição de uso está desativada neste navegador.' : 'A medição de uso está ativa neste navegador.'}
+      {' '}
+      <button
+        type="button"
+        className="text-button"
+        onClick={() => {
+          const next = !refused;
+          setMeasurementRefused(next);
+          setRefused(next);
+        }}
+      >
+        {refused ? 'Voltar a permitir a medição de uso' : 'Recusar a medição de uso'}
+      </button>
+    </div>
+  );
+}
 
 export default function PrivacyPage() {
   const location = useLocation();
@@ -45,7 +79,7 @@ export default function PrivacyPage() {
         <section><h2>2. Finalidade</h2><p>Usamos essas informações para analisar a solicitação, preparar uma proposta, esclarecer detalhes e manter a comunicação comercial relacionada ao seu pedido.</p></section>
         <section><h2>3. Catálogo e armazenamento local</h2><p>A sua seleção pode ser salva no armazenamento local do navegador para que ela não seja perdida ao fechar ou atualizar a página. Ela não contém preço, mas o nome livre da campanha pode conter informação inserida por você; por isso, evite incluir nomes de pessoas, e-mails ou dados sensíveis. Você pode remover a seleção a qualquer momento em “Minha seleção”.</p><p>O rascunho do formulário de orçamento, incluindo dados de contato, fica somente na sessão desta aba por até 24 horas para evitar perda de trabalho. Você pode apagá-lo no próprio formulário; ele também é apagado após envio confirmado ou ao sair da Área do Cliente.</p></section>
         <section><h2>4. Área do Cliente</h2><p>Para criar e manter a conta, a base legal é a <strong>execução de contrato</strong> (LGPD, art. 7º, V); para registrar o consentimento e manter prova de auditoria, o <strong>cumprimento de obrigação legal</strong> (art. 7º, II).</p><p>O acesso ao histórico usa uma conta vinculada a um e-mail confirmado. Depois da verificação, solicitações anteriores ainda sem titular podem ser associadas a essa conta quando tiverem o mesmo e-mail. Cada pessoa autenticada visualiza somente os registros vinculados ao seu identificador de usuário. Dados de sessão permanecem no navegador para manter o acesso e podem ser removidos ao sair da conta.</p><p>Se você escolher “Salvar na minha conta”, guardamos o nome da seleção, referências e quantidades de até 50 produtos, variantes e preferências do briefing para retomá-la em outro dispositivo. Não guardamos preço nem estoque nessa seleção. Você pode atualizar, arquivar ou excluir esses rascunhos na Área do Cliente; seleções arquivadas são eliminadas após 90 dias. Ao excluir a conta ou solicitar o apagamento de seus dados de acesso, as seleções salvas também são removidas. Solicitações de orçamento já enviadas seguem as regras próprias de conservação.</p><p>Contas autenticadas podem enviar logo e referências em PNG, JPG ou WebP. O bucket é privado, cada arquivo tem limite de 10 MB e somente o titular pode selecionar, consultar ou excluir arquivos ainda não enviados. Arquivos sem vínculo expiram após 30 dias; quando fazem parte de um briefing, acompanham o prazo de conservação daquela solicitação.</p></section>
-        <section><h2>5. Métricas de uso</h2><p>A base legal aqui é o <strong>legítimo interesse</strong> em melhorar o site (LGPD, art. 7º, IX), com dado agregado e sem identificação individual. Usamos o Vercel Web Analytics para entender, de forma agregada e sem cookies, quais páginas e etapas da jornada funcionam melhor. Antes do envio, removemos parâmetros e fragmentos das URLs. Eventos do funil aceitam somente dados operacionais predefinidos, como quantidade de resultados, número de filtros e identificador público do produto; não enviamos nomes, e-mails, telefones, observações, protocolos nem o texto pesquisado. Consulte a <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">documentação de privacidade da Vercel</a>.</p></section>
+        <section><h2>5. Métricas de uso</h2><p>A base legal aqui é o <strong>legítimo interesse</strong> em melhorar o site (LGPD, art. 7º, IX), com dado agregado e sem identificação individual. Usamos o Vercel Web Analytics para entender, de forma agregada e sem cookies, quais páginas e etapas da jornada funcionam melhor. Antes do envio, removemos parâmetros e fragmentos das URLs. Eventos do funil aceitam somente dados operacionais predefinidos, como quantidade de resultados, número de filtros e identificador público do produto; não enviamos nomes, e-mails, telefones, observações, protocolos nem o texto pesquisado. Consulte a <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">documentação de privacidade da Vercel</a>.</p><MeasurementPreference /></section>
         <section><h2>6. Armazenamento e segurança</h2><p>As solicitações são mantidas em ambiente separado do sistema interno e protegidas por autenticação e controles de acesso no servidor e no banco de dados. Conservamos os dados somente pelo período necessário ao atendimento, ao relacionamento decorrente da solicitação e ao cumprimento de obrigações aplicáveis; depois, eles devem ser eliminados ou anonimizados.</p></section>
         {/* E-187: LGPD art. 33 — a transferência internacional precisa ser declarada. */}
         <section><h2>7. Compartilhamento e transferência internacional</h2><p>Os dados não são comercializados. Eles podem ser processados por fornecedores de infraestrutura estritamente necessários à operação, autenticação, mensuração e atendimento, em três categorias de operadores:</p><ul><li><strong>Hospedagem do site e execução das funções de servidor:</strong> o endereço de IP e os registros técnicos de acesso passam por essa plataforma.</li><li><strong>Banco de dados e autenticação das contas:</strong> guarda os dados de cadastro de solicitação, de conta, as seleções salvas e os arquivos do briefing.</li><li><strong>Mensuração de audiência e atendimento:</strong> recebe apenas os eventos agregados descritos na seção 5 e as mensagens de confirmação descritas na seção 8.</li></ul><p>O banco de dados e a hospedagem ficam em servidores <strong>fora do Brasil</strong>, o que caracteriza transferência internacional de dados. Essa transferência é feita para <strong>prestar o serviço contratado por você</strong> e para <strong>cumprir obrigações legais</strong> — hipóteses do art. 33 da LGPD — e com as salvaguardas: os operadores são contratados por instrumento com cláusulas de proteção de dados, o acesso é restrito por autenticação e controle de permissão, os dados trafegam por conexão criptografada e conservamos apenas o necessário ao atendimento, conforme a seção 6.</p></section>

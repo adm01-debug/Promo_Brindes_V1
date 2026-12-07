@@ -25,6 +25,10 @@ export const STORAGE_KEYS = {
   searchDraft: { name: 'promo-brindes:search-draft:v1', storage: 'session', personal: false },
   occasionFavorites: { name: 'promo-brindes:occasion-favorites:v1', storage: 'local', personal: false },
   occasionFavoritesOwner: { name: 'promo-brindes:occasion-favorites:local-owner', storage: 'local', personal: false },
+  // N-200/L20: a recusa vale para todas as visitas seguintes deste navegador.
+  analyticsOptOut: { name: 'promo-brindes:analytics-opt-out:v1', storage: 'local', personal: false },
+  // N-199: identificador local só para sortear a faixa do experimento.
+  experimentVisitor: { name: 'promo-brindes:experiment-visitor:v1', storage: 'local', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */

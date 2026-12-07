@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useSearchParams } from 'react-router-dom';
-import { trackFunnelEvent } from './analytics';
+import { type CatalogFilterDimension, trackFunnelEvent } from './analytics';
 import { fetchProductsByIds, sanitizeSearch } from './catalog';
 import {
   campaignBriefFromSelection,
@@ -246,6 +246,39 @@ export function useCatalogPageState() {
   [occasionLabel, query, campaignSelection, campaignSignalChips, selectedCategoryIds, categoryNameById, profileWasExplicitlySet, profile, selectedColors, selectedMaterials, effectivePersonalizable, giftPackaging]);
   const activeFilterCount = activeFilters.length;
   const paramsKey = params.toString();
+  // N-178: só o total de filtros (`catalog_result_viewed.active_filters`) não diz
+  // qual dimensão o visitante usou. A comparação é feita sobre a URL, então o
+  // mesmo evento cobre chip, painel, link compartilhado e o botão voltar.
+  const occasionId = params.get('ocasiao') || '';
+  const filterSnapshot = useMemo<Record<CatalogFilterDimension, string>>(() => ({
+    categoria: selectedCategoryIds.join(','),
+    cor: selectedColors.join(','),
+    material: selectedMaterials.join(','),
+    campanha: campaignCount ? campaignKey : '',
+    destaque: profileWasExplicitlySet ? profile : '',
+    personalizavel: personalizable ? '1' : '',
+    embalagem: giftPackaging ? '1' : '',
+    ocasiao: occasionId,
+    ordem: sort,
+  }), [campaignCount, campaignKey, giftPackaging, occasionId, personalizable, profile, profileWasExplicitlySet, selectedCategoryIds, selectedColors, selectedMaterials, sort]);
+  const previousFilterSnapshotRef = useRef(filterSnapshot);
+  useEffect(() => {
+    const previous = previousFilterSnapshotRef.current;
+    previousFilterSnapshotRef.current = filterSnapshot;
+    const dimensions = Object.keys(filterSnapshot) as CatalogFilterDimension[];
+    const changed = dimensions.filter((dimension) => previous[dimension] !== filterSnapshot[dimension]);
+    if (!changed.length) return;
+    // Limpeza de vários filtros de uma vez (botão "limpar") vira um evento único:
+    // emitir um por dimensão inflaria a contagem de limpezas. Ordenação não é
+    // filtro — sai no evento da própria dimensão, mas não conta como filtro ativo.
+    const removed = changed.filter((dimension) => dimension !== 'ordem' && previous[dimension]);
+    const activeAfter = dimensions.some((dimension) => dimension !== 'ordem' && filterSnapshot[dimension]);
+    if (!activeAfter && removed.length > 1) {
+      trackFunnelEvent('filter_changed', { dimension: 'todos', action: 'cleared', active_filters: 0 });
+      return;
+    }
+    changed.forEach((dimension) => trackFunnelEvent('filter_changed', { dimension, action: filterSnapshot[dimension] ? 'applied' : 'removed', active_filters: activeFilterCount }));
+  }, [activeFilterCount, filterSnapshot]);
   const searchCorrection = useMemo(() => suggestSearchCorrection(query), [query]);
   const comparisonIds = useMemo(() => comparison.map((product) => product.id).sort().join(','), [comparison]);
 

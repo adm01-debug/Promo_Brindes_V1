@@ -43,7 +43,7 @@ import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionCo
 import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
 import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
 
-/** Atraso da gravação do rascunho depois da última edição (E-085). */
+/** Atraso da gravação do rascunho depois da última edição (E-085, mesma etapa de N-158). */
 const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 
 
@@ -320,7 +320,7 @@ export default function QuotePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityKey]);
 
-  // E-085: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
+  // E-085/N-158: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
   // próprio aviso de rascunho não dispara nova gravação.
   useEffect(() => {
     if (hasSuccess) {

@@ -89,7 +89,7 @@ function ProductCardBase({ product, categoryName, priority = false, comparison }
             <button
               className={`button button--compact ${selected ? 'button--selected' : 'button--dark'}`}
               type="button"
-              onClick={() => selected ? cart.setDrawerOpen(true) : cart.addProduct(product)}
+              onClick={() => selected ? cart.setDrawerOpen(true, 'card') : cart.addProduct(product)}
               // O nome acessível começa pelo texto visível (WCAG 2.5.3).
               aria-label={selected ? `Na seleção: revisar ${product.name}` : `Adicionar ${product.name} à seleção`}
             >

@@ -40,6 +40,38 @@ describe('fechamento pelo fundo (N-042)', () => {
   });
 });
 
+describe('fechamento por ponteiro no fundo (N-187)', () => {
+  const backdrop = document.createElement('div');
+  const panel = document.createElement('div');
+  backdrop.append(panel);
+
+  it('fecha ao pressionar e soltar no fundo, antes de qualquer clique', () => {
+    const dismiss = vi.fn();
+    const props = backdropDismissProps(dismiss);
+    props.onPointerDown({ target: backdrop, currentTarget: backdrop });
+    props.onPointerUp({ target: backdrop, currentTarget: backdrop });
+    expect(dismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('o clique que segue o gesto de ponteiro nao fecha uma segunda vez', () => {
+    const dismiss = vi.fn();
+    const props = backdropDismissProps(dismiss);
+    props.onPointerDown({ target: backdrop, currentTarget: backdrop });
+    props.onPointerUp({ target: backdrop, currentTarget: backdrop });
+    props.onMouseDown({ target: backdrop, currentTarget: backdrop });
+    props.onClick({ target: backdrop, currentTarget: backdrop });
+    expect(dismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('nao fecha quando o gesto comeca no painel e solta no fundo', () => {
+    const dismiss = vi.fn();
+    const props = backdropDismissProps(dismiss);
+    props.onPointerDown({ target: panel, currentTarget: backdrop });
+    props.onPointerUp({ target: backdrop, currentTarget: backdrop });
+    expect(dismiss).not.toHaveBeenCalled();
+  });
+});
+
 describe('devolução de foco (N-040)', () => {
   it('volta ao gatilho quando ele ainda existe e ao conteúdo quando ele sumiu', () => {
     const main = document.createElement('main');

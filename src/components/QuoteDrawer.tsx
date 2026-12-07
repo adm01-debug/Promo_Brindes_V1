@@ -7,7 +7,7 @@ import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
-import { trackFunnelEvent } from '../lib/analytics';
+import { trackFunnelEvent, type OverlayCloseVia } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { lockBodyScroll } from '../lib/scrollLock';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
@@ -86,7 +86,7 @@ export function QuoteDrawer() {
   }, []);
 
   useEffect(() => {
-    cart.setDrawerOpen(selectionInUrl);
+    cart.setDrawerOpen(selectionInUrl, 'auto');
     // A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável
     // por vir de useState). `cart` é o valor memoizado do contexto e ganha
     // nova referência a cada mudança de estado do carrinho — incluí-lo faria
@@ -97,8 +97,8 @@ export function QuoteDrawer() {
 
   // N-046: fechar tira o parâmetro da URL; abrir põe. `replace` para não
   // empilhar uma entrada por clique com o painel já aberto.
-  function setDrawerOpen(open: boolean) {
-    cart.setDrawerOpen(open);
+  function setDrawerOpen(open: boolean, via: OverlayCloseVia = 'action') {
+    if (open) cart.setDrawerOpen(open); else cart.closeDrawer(via);
     const current = new URLSearchParams(location.search);
     const hasParam = current.get('selecao') === '1';
     if (open === hasParam) return;
@@ -114,7 +114,7 @@ export function QuoteDrawer() {
   }, [selectionInUrl]);
 
   // N-029: o gesto de voltar fecha o painel, em vez de abandonar a página.
-  useOverlayHistory(drawerOpen, () => setDrawerOpen(false));
+  useOverlayHistory(drawerOpen, () => setDrawerOpen(false, 'navigation'));
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -124,7 +124,7 @@ export function QuoteDrawer() {
 
     const handleKey = (event: KeyboardEvent) => {
       if (confirmClearRef.current) return;
-      if (event.key === 'Escape') setDrawerOpen(false);
+      if (event.key === 'Escape') setDrawerOpen(false, 'escape');
       if (event.key !== 'Tab' || !dialogRef.current) return;
       const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
         'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
@@ -244,7 +244,7 @@ export function QuoteDrawer() {
     <div
       className="drawer-backdrop"
       role="presentation"
-      {...backdropDismissProps(() => setDrawerOpen(false))}
+      {...backdropDismissProps(() => setDrawerOpen(false, 'backdrop'))}
     >
       <div
         ref={dialogRef}
@@ -258,7 +258,7 @@ export function QuoteDrawer() {
             <span className="section-kicker">Sua seleção de produtos</span>
             <h2 id="quote-drawer-title">Minha seleção</h2>
           </div>
-          <OverlayCloseButton ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false)} aria-label="Fechar seleção" />
+          <OverlayCloseButton ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false, 'close_button')} aria-label="Fechar seleção" />
         </div>
 
         {cart.items.length === 0 ? (

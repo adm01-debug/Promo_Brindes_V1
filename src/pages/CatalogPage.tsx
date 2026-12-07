@@ -25,6 +25,16 @@ const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 export default function CatalogPage() {
   const state = useCatalogPageState();
   const location = useLocation();
+  // N-192: abrir/fechar o superfiltro é sobreposição como as demais; a via de
+  // fechamento vem do ponto do clique.
+  function openFilters() {
+    state.setMobileFiltersOpen(true);
+    trackFunnelEvent('overlay_opened', { overlay: 'filters', trigger: 'button' });
+  }
+  function closeFilters(via: 'close_button' | 'backdrop' | 'escape' | 'navigation' | 'action') {
+    if (state.mobileFiltersOpen) trackFunnelEvent('overlay_closed', { overlay: 'filters', via });
+    state.setMobileFiltersOpen(false);
+  }
   // N-163: compra B2B é coletiva — o link do recorte filtrado precisa ser enviável.
   const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied' | 'error'>('idle');
   const [shareStatus, setShareStatus] = useState('');
@@ -62,7 +72,7 @@ export default function CatalogPage() {
     activeFilterCount, activeFilters, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
     origin, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, mobileTriggerRef, page,
-    query, removeComparison, searchCorrection, searchInput, selectedCategoryIds, selectedCategoryName, setComparisonExpanded, setMobileFiltersOpen,
+    query, removeComparison, searchCorrection, searchInput, selectedCategoryIds, selectedCategoryName, setComparisonExpanded,
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleComparison, totalPages, updateParams,
   } = state;
   useBackgroundInert(mobileFiltersOpen);
@@ -153,12 +163,12 @@ export default function CatalogPage() {
           <CatalogFilterPanel instanceId="desktop" {...filterPanelProps} />
         </aside>
         <section className="catalog-results" id="catalog-results" aria-labelledby="catalog-results-title">
-          <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={() => setMobileFiltersOpen(true)}><Filter size={18} /> Filtros{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
-          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => setMobileFiltersOpen(false))}>
+          <button ref={mobileTriggerRef} className="mobile-filter-trigger" type="button" aria-haspopup="dialog" onClick={openFilters}><Filter size={18} /> Filtros{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
+          {mobileFiltersOpen && <div className="filter-drawer-backdrop" role="presentation" {...backdropDismissProps(() => closeFilters('backdrop'))}>
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
-              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Filtros</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => setMobileFiltersOpen(false)}><X /></button></div>
+              <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Filtros</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => closeFilters('close_button')}><X /></button></div>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>
-              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => setMobileFiltersOpen(false)}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
+              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => closeFilters('action')}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
             </div>
           </div>}
           <div className="catalog-toolbar"><div>

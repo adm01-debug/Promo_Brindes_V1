@@ -1,6 +1,8 @@
 import { track } from '@vercel/analytics';
 import type { BeforeSendEvent } from '@vercel/analytics/react';
 import type { QuoteBriefingForm, QuoteContact } from '../types';
+import { measurementRefused } from './analyticsConsent';
+import { experimentProperties } from './experiments';
 
 // Contrato dos eventos de navegação, sobreposição, falha e briefing (lote L02).
 // Os tipos abaixo só aceitam nomes de superfície, campo ou faixa: nunca o texto
@@ -11,6 +13,8 @@ export type NavigationSurface = 'header' | 'mobile_menu' | 'footer' | 'floating'
 export type OverlayName = 'selection' | 'mobile_menu' | 'filters' | 'comparison' | 'dialog';
 /** O que abriu a sobreposição; para a seleção, o gatilho de origem (N-192). */
 export type OverlayTrigger = 'header' | 'floating' | 'card' | 'product' | 'kit' | 'auto' | 'button';
+// N-192: fechar sem saber por onde perde a diferença entre gesto, Escape e botão.
+export type OverlayCloseVia = 'close_button' | 'backdrop' | 'escape' | 'navigation' | 'action';
 /** Bloco cujo carregamento falhou ou foi tentado de novo (N-096, N-196). */
 export type LoadSurface = 'catalog' | 'featured' | 'categories' | 'product' | 'related' | 'idea' | 'chunk';
 export type LoadFailureReason = 'network' | 'timeout' | 'server' | 'not_found' | 'unknown';
@@ -22,7 +26,9 @@ export type DraftAgeBand = 'ate-1h' | 'ate-1d' | 'ate-7d' | 'acima-7d';
 export type FirstSelectionBand = 'ate-30s' | 'ate-2min' | 'ate-10min' | 'acima-10min';
 /** Origem editorial de uma visita ou seleção (NOVO-UX-06). */
 export type EditorialSource = 'idea' | 'occasion' | 'catalog_library' | 'campaign_finder';
-export type CatalogFilterDimension = 'categoria' | 'cor' | 'material' | 'campanha' | 'destaque' | 'personalizavel' | 'ordem';
+export type CatalogFilterDimension = 'categoria' | 'cor' | 'material' | 'campanha' | 'destaque' | 'personalizavel' | 'embalagem' | 'ocasiao' | 'ordem';
+/** N-178: `todos` identifica a limpeza que apaga várias dimensões de uma vez. */
+export type CatalogFilterChangeScope = CatalogFilterDimension | 'todos';
 
 export interface FunnelEventMap {
   search_started: { source: 'home' | 'catalog' | 'header'; query_length: number; suggestion: boolean };
@@ -89,10 +95,10 @@ export interface FunnelEventMap {
   // overlay_* cobre as demais sobreposições e o fechamento de todas.
   selection_opened: { trigger: OverlayTrigger; item_count: number };
   overlay_opened: { overlay: OverlayName; trigger: OverlayTrigger };
-  overlay_closed: { overlay: OverlayName; via: 'close_button' | 'backdrop' | 'escape' | 'navigation' | 'action' };
+  overlay_closed: { overlay: OverlayName; via: OverlayCloseVia };
   load_failed: { surface: LoadSurface; route: string; reason?: LoadFailureReason };
   load_retried: { surface: LoadSurface; route: string };
-  filter_changed: { dimension: CatalogFilterDimension; action: 'applied' | 'removed' | 'cleared'; active_filters: number };
+  filter_changed: { dimension: CatalogFilterChangeScope; action: 'applied' | 'removed' | 'cleared'; active_filters: number };
   quote_validation_failed: { field: QuoteFormField };
   quote_draft_resumed: { age_band: DraftAgeBand; item_count: number };
   quote_draft_discarded: { age_band: DraftAgeBand };
@@ -261,8 +267,13 @@ export function trackNavigationUsed(surface: NavigationSurface, destination: str
 }
 
 export function trackFunnelEvent<Name extends FunnelEventName>(name: Name, properties: FunnelEventMap[Name]): void {
+  // N-200/L20: a recusa do visitante e os sinais GPC/DNT bloqueiam tudo — funil
+  // e erro de frontend saem pelo mesmo caminho.
+  if (measurementRefused()) return;
   try {
-    const safe = safeProperties(name, properties);
+    // A faixa do experimento entra depois da lista branca: é um valor próprio
+    // ('a' | 'b'), não dado do titular, e não pode ser descartado pelo filtro.
+    const safe = { ...safeProperties(name, properties), ...experimentProperties() };
     track(name, safe);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('promo:analytics', { detail: { name, properties: safe } }));

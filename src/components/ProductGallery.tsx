@@ -1,7 +1,8 @@
 import {ChevronLeft, ChevronRight, Maximize2} from 'lucide-react';
-import { type KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { createSwipeTracker } from '../lib/swipeGesture';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { OverlayCloseButton } from './OverlayCloseButton';
 
@@ -19,8 +20,11 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   useLayoutEffect(() => { setActiveImage(0); }, [images]);
 
+  // N-185: o mesmo passo das setas atende o deslize horizontal, na galeria e na ampliação.
+  const swipe = useMemo(() => createSwipeTracker(moveImage), [moveImage]);
+
   // N-136: as mesmas setas da ampliação trocam a foto na galeria da página.
-  const handleStripKeys = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+  const handleStripKeys = useCallback((event: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     moveImage(event.key === 'ArrowLeft' ? -1 : 1);
@@ -79,7 +83,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <section className="product-gallery" aria-label={`Fotos de ${name}`}>
-      <div className="product-gallery__main">
+      <div className="product-gallery__main" {...swipe}>
         {/* N-089: mesmo nome da imagem do cartão; a transição só acontece onde o navegador suporta. */}
         <img src={currentImage} alt={name} width="760" height="760" fetchPriority="high" referrerPolicy="no-referrer" style={{ viewTransitionName: 'product-photo' }} onError={replaceBrokenProductImage} />
       </div>
@@ -91,14 +95,14 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         </div>
         <button className="product-gallery__zoom" type="button" aria-haspopup="dialog" onClick={() => setZoomOpen(true)} aria-label={`Ampliar foto de ${name}`}><Maximize2 size={17} /><span>Ampliar</span></button>
       </div>
-      {/* N-135: a faixa rola na horizontal, então recebe foco e nome para teclado e leitor de tela. */}
-      {images.length > 1 && <div ref={thumbsRef} className="product-gallery__thumbs" role="group" aria-label="Escolher foto" tabIndex={0} onKeyDown={handleStripKeys}>
-        {images.map((image, imageIndex) => <button key={image} type="button" className={index === imageIndex ? 'is-active' : ''} onClick={() => setActiveImage(imageIndex)} aria-label={`Ver foto ${imageIndex + 1}`} aria-pressed={index === imageIndex}>
+      {/* N-135: a faixa rola na horizontal e tem nome; o teclado chega pelas próprias miniaturas. */}
+      {images.length > 1 && <div ref={thumbsRef} className="product-gallery__thumbs" role="group" aria-label="Escolher foto">
+        {images.map((image, imageIndex) => <button key={image} type="button" className={index === imageIndex ? 'is-active' : ''} onClick={() => setActiveImage(imageIndex)} onKeyDown={handleStripKeys} aria-label={`Ver foto ${imageIndex + 1}`} aria-pressed={index === imageIndex}>
           <img src={image} alt="" width="100" height="100" loading="lazy" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
         </button>)}
       </div>}
       {zoomOpen && <dialog ref={dialogRef} className="product-image-dialog" aria-label={`Foto ampliada de ${name}`} onCancel={(event) => { event.preventDefault(); setZoomOpen(false); }}>
-        <div className="product-image-dialog__content">
+        <div className="product-image-dialog__content" {...swipe}>
           <OverlayCloseButton ref={closeRef} className="product-image-dialog__close" onClick={() => setZoomOpen(false)} aria-label="Fechar foto ampliada" />
           {/* N-094: mesmas dimensões da imagem principal e da miniatura. */}
           <img src={currentImage} alt={name} width="760" height="760" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />

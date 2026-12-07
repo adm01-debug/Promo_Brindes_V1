@@ -170,7 +170,7 @@ export function SavedSelections() {
     await act(async () => {
       const items = await hydrateMySelection(selection);
       cart.restoreSavedSelection(items, selection.campaign, selection.title);
-      cart.setDrawerOpen(true);
+      cart.setDrawerOpen(true, 'button');
       setTitle(selection.title);
     }, 'Seleção restaurada. Confira os produtos antes de solicitar orçamento.');
   }

@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f2ea" />
+    <!-- N-183: a barra do navegador segue o tema do aparelho, não o tema claro fixo de antes. -->
+    <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151816" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Brindes corporativos personalizados para campanhas, eventos, reconhecimento e relacionamento." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:locale" content="pt_BR" />
@@ -23,6 +26,9 @@
     <meta name="twitter:image:alt" content="Promo Brindes | Brindes corporativos personalizados" />
     <link rel="canonical" href="https://promo-brindes-v1.vercel.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- N-183: atalho de tela inicial com nome, ícone e cor próprios. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://doufsxqlfjyuvxuezpln.supabase.co" crossorigin />
     <link rel="preload" as="image" href="/images/hero-gen-z-v2-828.webp" imagesrcset="/images/hero-gen-z-v2-640.webp 640w, /images/hero-gen-z-v2-828.webp 828w, /images/hero-gen-z-v2-1024.webp 1024w, /images/hero-gen-z-v2.webp 1672w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-latin-500-normal.woff2" crossorigin />

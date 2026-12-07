@@ -1592,12 +1592,14 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Benefício:** mede a micro-conversão central e mostra qual gatilho funciona, informação necessária para decidir a etapa N-031.
 - **Referência:** prática de instrumentação de interface.
 
+- **Entregue:** `selection_opened` com gatilho em `src/context/QuoteCartContext.tsx` (gatilhos em cabeçalho, FAB, cartão, produto, aviso e automático); `overlay_opened`/`overlay_closed` com via de fechamento em seleção, filtros e menu do celular. Guarda: `scripts/validate-analytics-contract.mjs`.
 ### N-193 · [alto · S] · Abandono de etapa visível
 - **O que é:** as cinco saídas antecipadas do envio do briefing não emitem evento, então não se sabe por que o visitante não concluiu.
 - **Como fazer:** emitir o evento de validação falhada com o nome do campo em cada uma das saídas de `src/pages/QuotePage.tsx:258-283`, sem nunca enviar o valor digitado.
 - **Benefício:** aponta o campo que trava o pedido, que é a otimização mais rentável do site.
 - **Referência:** NN/g, análise de formulários.
 
+- **Entregue:** `quote_validation_failed` com o campo em `src/pages/QuotePage.tsx` (nunca o valor digitado).
 ### N-194 · [alto · S] · Retomada e descarte de rascunho medidos
 - **O que é:** o rascunho existe e é central, mas retomar e descartar não são medidos.
 - **Como fazer:** emitir eventos em `src/pages/QuotePage.tsx:71` (retomada, com a idade do rascunho em faixas) e `:238-245` (descarte), ligando a retomada ao resultado final.
@@ -1605,6 +1607,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de instrumentação de salvamento automático.
 - Depende de: N-139.
 
+- **Entregue:** `quote_draft_resumed` e `quote_draft_discarded` com faixa de idade em `src/pages/QuotePage.tsx`.
 ### N-195 · [alto · S] · Evento de navegação por destino e superfície
 - **O que é:** nenhum evento distingue por onde o visitante chegou a um destino.
 - **Como fazer:** declarar o evento com superfície (cabeçalho, menu de celular, rodapé, botão flutuante), destino e, no caso do retorno, origem; disparar nos componentes de navegação e no componente de retorno.
@@ -1612,6 +1615,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de instrumentação de navegação.
 - Depende de: N-003, N-051.
 
+- **Entregue:** `navigation_used` no cabeçalho, no menu do celular e no rodapé de `src/components/Layout.tsx`, na trilha e nos componentes de retorno; `navigation_return_used` em `BackLink`/`ReturnActions`.
 ### N-196 · [médio · M] · Falha de carregamento e nova tentativa medidas
 - **O que é:** falha de carregamento e clique em tentar novamente não são medidos em nenhuma das cinco telas que os têm; o evento de página não encontrada colapsa qualquer rota fora da lista.
 - **Como fazer:** emitir o evento com superfície e motivo em `src/components/CatalogFeedback.tsx:21-30` e nas cinco telas, e separar a rota de página não encontrada na lista de rotas de `src/lib/analytics.ts:104-117`.
@@ -1626,6 +1630,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de teste de instrumentação.
 - Depende de: N-191, N-192, N-193.
 
+- **Entregue:** `e2e/helpers/analytics.ts` (`captureAnalytics`/`expectFunnelSequence`) e asserção de sequência em `e2e/journey.spec.ts`.
 ### N-198 · [médio · S] · Guarda de contrato dos eventos
 - **O que é:** nada garante que um evento declarado tenha ponto de disparo, nem que um disparo exista no mapa.
 - **Como fazer:** um verificador em `scripts/` que compare o mapa de eventos com as chamadas no código, registrado no gate de qualidade.
@@ -1633,6 +1638,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de contrato verificado.
 - Depende de: N-191.
 
+- **Entregue:** `scripts/validate-analytics-contract.mjs` compara o mapa com os disparos (62 eventos, 62 disparos), linha de base em `scripts/analytics-contract-baseline.json`, suíte `tests/validate-analytics-contract.node.mjs` no gate `test:node`.
 ### N-199 · [médio · M] · Base técnica para comparar duas variantes
 - **O que é:** não há divisão por visitante, então não existe base para decidir por medição as mudanças arriscadas deste plano.
 - **Como fazer:** um módulo de experimentos com divisão determinística por identificador local, exposto junto dos sinalizadores de `src/lib/siteFeatureFlags.ts:5-7`, enviando a variante como propriedade de todo evento de funil. Sem serviço externo e sem dado pessoal novo. Primeiros candidatos: abrir ou não o painel a cada item (N-031) e folha inferior contra painel lateral (N-179).
@@ -1640,6 +1646,7 @@ Há um mapa de eventos de funil tipado em `src/lib/analytics.ts` com lista branc
 - **Referência:** prática de experimentação.
 - Depende de: N-191, N-031, N-179.
 
+- **Entregue:** `src/lib/experiments.ts` (FNV-1a sobre identificador local, faixa `a`/`b`), ligado por `VITE_EXPERIMENTS_ENABLED`; a faixa entra como `experiment_cohort` em todo evento de funil. Teste `src/lib/experiments.test.ts`.
 ### N-200 · [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear
 - **O que é:** fechar o ciclo com um documento versionado de métricas e uma única guarda de consentimento. Hoje a coleta não observa a preferência de não rastrear do navegador nem oferece recusa.
 - **Como fazer:** um documento em `docs/` com cada indicador, o evento que o alimenta, a meta e o valor atual declarado como desconhecido; e uma guarda única em `src/lib/analytics.ts:119-149` e `src/lib/clientObservability.ts:9-18` que respeite a preferência do navegador e a recusa do visitante, registrada no aviso de privacidade. Indicadores propostos: uso do retorno por visita ao produto, profundidade de filtros antes do primeiro produto aberto, tempo até o primeiro item adicionado em faixas, conclusão do briefing por etapa, retomada de rascunho ligada ao envio, e fechamento de sobreposição pelo gesto de voltar.
@@ -1673,3 +1680,5 @@ Cabem em uma etapa cada, se o dono quiser ampliar o plano.
 | `src/styles.css:1219, 1258, 1262, 2544, 3951` | Alvos de toque abaixo do mínimo e com um pixel de espaçamento nas superfícies de decisão. |
 
 > A verificação achado por achado das dimensões de navegação ainda estava em execução quando este documento foi fechado. Os fatos do bloco 9 foram conferidos por mim, com os comandos registrados na tabela do próprio bloco. Se a verificação pendente derrubar algum ponto, a correção entra como novo commit nesta mesma branch, com o motivo no texto da etapa, como foi feito no plano técnico.
+
+- **Entregue:** `src/lib/analyticsConsent.ts` (GPC/DNT + recusa guardada, respeitada por `trackFunnelEvent`, que é o caminho de `reportClientError`), controle de recusa na seção 5 de `src/pages/PrivacyPage.tsx`, indicadores novos em `docs/METRICAS_FUNIL.md`. Teste `src/lib/analyticsConsent.test.ts`.

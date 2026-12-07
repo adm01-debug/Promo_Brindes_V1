@@ -109,3 +109,56 @@ describe('rascunho do termo de busca (N-176)', () => {
     writeSearchDraft('');
   });
 });
+
+describe('evento por dimensao de filtro (N-178)', () => {
+  function collect() {
+    const events: Array<{ name: string; properties: Record<string, unknown> }> = [];
+    const listener = (event: Event) => {
+      const detail = (event as CustomEvent<{ name: string; properties: Record<string, unknown> }>).detail;
+      if (detail?.name === 'filter_changed') events.push(detail);
+    };
+    window.addEventListener('promo:analytics', listener);
+    return { events, stop: () => window.removeEventListener('promo:analytics', listener) };
+  }
+
+  it('abrir o catalogo ja filtrado nao gera evento de mudanca', () => {
+    const spy = collect();
+    renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo?personalizavel=1') });
+    expect(spy.events).toEqual([]);
+    spy.stop();
+  });
+
+  it('remover o ultimo chip informa a dimensao e o total restante', () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo?personalizavel=1') });
+    const spy = collect();
+    const chip = result.current.activeFilters.find((item) => item.key === 'personalizavel');
+    act(() => chip?.remove());
+    expect(spy.events).toEqual([{ name: 'filter_changed', properties: { dimension: 'personalizavel', action: 'removed', active_filters: 0 } }]);
+    spy.stop();
+  });
+
+  it('aplicar uma categoria informa dimensao aplicada e total', async () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo') });
+    const spy = collect();
+    act(() => result.current.toggleCategory('11111111-1111-1111-1111-111111111111'));
+    // Navegar com `setParams` é assíncrono: o evento sai no render seguinte.
+    await waitFor(() => expect(spy.events).toEqual([{ name: 'filter_changed', properties: { dimension: 'categoria', action: 'applied', active_filters: 1 } }]));
+    spy.stop();
+  });
+
+  it('limpar varios filtros de uma vez vira um evento unico', () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo?q=caneca&personalizavel=1&embalagem=1') });
+    const spy = collect();
+    act(() => result.current.clearAll());
+    expect(spy.events).toEqual([{ name: 'filter_changed', properties: { dimension: 'todos', action: 'cleared', active_filters: 0 } }]);
+    spy.stop();
+  });
+
+  it('ordenar nao conta como filtro ativo', () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo') });
+    const spy = collect();
+    act(() => result.current.updateParams({ ordem: 'nome' }));
+    expect(spy.events).toEqual([{ name: 'filter_changed', properties: { dimension: 'ordem', action: 'applied', active_filters: 0 } }]);
+    spy.stop();
+  });
+});

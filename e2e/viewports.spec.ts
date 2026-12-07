@@ -50,6 +50,49 @@ test('rotas principais não rolam na horizontal no perfil atual (N-190)', async 
   }
 });
 
+test('estados de decisão em 360px não rolam na horizontal (N-190)', async ({ page }) => {
+  await mockCatalog(page);
+  await page.addInitScript(({ key, product }) => {
+    localStorage.setItem(key, JSON.stringify({ items: [{ key: `${product.id}::sem-cor`, productId: product.id, slug: product.slug, name: product.name, sku: product.sku, imageUrl: product.primary_image_url, quantity: 100, minQuantity: 50 }] }));
+  }, { key: SELECTION_STORAGE_KEY, product: catalogProduct });
+  // Tela estreita real: o perfil padrão do projeto é mais largo que 360px.
+  await page.setViewportSize({ width: 360, height: 720 });
+
+  await page.goto('/catalogo');
+  await expect(page.locator('main h1').first()).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'catálogo a 360px');
+
+  // Bandeja de comparação: a tabela rola dentro dela, não na página.
+  const compareButtons = page.locator('.product-card__compare');
+  if (await compareButtons.count() >= 2) {
+    await compareButtons.nth(0).click();
+    await compareButtons.nth(1).click();
+    await expect(page.locator('.compare-tray')).toBeVisible();
+    await expectNoHorizontalOverflow(page, 'catálogo com bandeja de comparação a 360px');
+  }
+
+  // Painel de filtros aberto sobre a listagem.
+  const filterTrigger = page.locator('.mobile-filter-trigger');
+  if (await filterTrigger.isVisible()) {
+    await filterTrigger.click();
+    await expect(page.locator('.filter-drawer')).toBeVisible();
+    await expectNoHorizontalOverflow(page, 'painel de filtros a 360px');
+    await page.keyboard.press('Escape');
+  }
+
+  await page.goto('/orcamento');
+  await expect(page.locator('main h1').first()).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'briefing com item a 360px');
+
+  // Painel de seleção aberto sobre o briefing.
+  const openSelection = page.locator('.utility-bar, .site-header').getByRole('button', { name: /Abrir seleção/ }).first();
+  if (await openSelection.isVisible()) {
+    await openSelection.click();
+    await expect(page.locator('.quote-drawer')).toBeVisible();
+    await expectNoHorizontalOverflow(page, 'painel de seleção a 360px');
+  }
+});
+
 test('a navegação principal alcança o último link no perfil atual (N-190)', async ({ page }) => {
   await mockCatalog(page);
   await page.goto('/');

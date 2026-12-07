@@ -1,8 +1,8 @@
 import { Menu, MessageCircle, Phone, Search, ShoppingBag, UserRound, X } from 'lucide-react';
-import { type FormEvent, type MouseEvent as ReactMouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FormEvent, type MouseEvent as ReactMouseEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
-import { trackFunnelEvent, trackNavigationUsed } from '../lib/analytics';
+import { trackFunnelEvent, trackNavigationUsed, type OverlayCloseVia } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
 import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, isCurrentNavPath, navSections } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
@@ -168,9 +168,29 @@ export function Layout({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // N-182: o teclado virtual não encolhe a janela de layout no iOS nem no Android, então
+  // o rodapé do painel de seleção saía da tela. Publicamos a altura da janela visual em
+  // `--app-viewport-height`, usada pelo fundo e pelo painel; sem `visualViewport` o estilo
+  // continua caindo em `100dvh`.
   useEffect(() => {
-    const remember = (event: FocusEvent) => {
-      const trigger = (event.target as Element | null)?.closest?.('button');
+    const root = document.documentElement;
+    const measure = () => {
+      const height = Math.round(window.visualViewport?.height ?? window.innerHeight);
+      if (height > 0) root.style.setProperty('--app-viewport-height', `${height}px`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.visualViewport?.addEventListener('resize', measure);
+    window.visualViewport?.addEventListener('scroll', measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.visualViewport?.removeEventListener('resize', measure);
+      window.visualViewport?.removeEventListener('scroll', measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    const remember = (event: FocusEvent) => {      const trigger = (event.target as Element | null)?.closest?.('button');
       if (trigger) clearTriggerRef.current = trigger as HTMLButtonElement;
     };
     document.addEventListener('focusin', remember);
@@ -191,14 +211,21 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [cart.canUndoClear]);
 
   // N-029: no celular, o gesto de voltar fecha o menu em vez de sair da página.
-  useOverlayHistory(menuOpen, () => setMenuOpen(false));
+  useOverlayHistory(menuOpen, () => closeMobileNav('navigation'));
   useBackgroundInert(menuOpen || cart.drawerOpen);
 
   // N-035: fechar pelo fundo devolve o foco ao botão do menu, como Escape.
-  function closeMobileNav() {
+  // N-192: o menu do celular é sobreposição; a via de fechamento vem do clique.
+  const closeMobileNav = useCallback((via: OverlayCloseVia = 'close_button') => {
+    if (menuOpen) trackFunnelEvent('overlay_closed', { overlay: 'mobile_menu', via });
     setMenuOpen(false);
     menuButtonRef.current?.focus();
-  }
+  }, [menuOpen]);
+  const toggleMobileNav = useCallback(() => {
+    if (menuOpen) return closeMobileNav('close_button');
+    setMenuOpen(true);
+    trackFunnelEvent('overlay_opened', { overlay: 'mobile_menu', trigger: 'header' });
+  }, [closeMobileNav, menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -215,8 +242,7 @@ export function Layout({ children }: { children: ReactNode }) {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        closeMobileNav('escape');
         return;
       }
       if (event.key !== 'Tab' || !mobileNavRef.current) return;
@@ -241,7 +267,11 @@ export function Layout({ children }: { children: ReactNode }) {
       window.removeEventListener('resize', measure);
       window.visualViewport?.removeEventListener('resize', measure);
     };
-  }, [menuOpen]);
+  }, [closeMobileNav, menuOpen]);
+
+  // N-195: o rodapé é a navegação de quem já leu a página; sem isto o clique
+  // saía sem superfície e o funil não distinguia topo de rodapé.
+  const footerNav = (to: string) => ({ onClick: () => trackNavigationUsed('footer', to) });
 
   const submitSearch = (event: FormEvent) => {
     event.preventDefault();
@@ -294,26 +324,26 @@ export function Layout({ children }: { children: ReactNode }) {
             }}
           />
           {/* N-107: no celular o botão fica sempre visível; sem itens entra em estado educativo e reduzido. */}
-          <button className={`selection-button${cart.itemCount === 0 ? ' selection-button--empty' : ''}`} type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true)}>
+          <button className={`selection-button${cart.itemCount === 0 ? ' selection-button--empty' : ''}`} type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true, 'header')}>
             <ShoppingBag size={20} />
             <span className="selection-button__label">Minha seleção</span>
             <span className="selection-button__count" aria-hidden="true">{cart.itemCount}</span>
             <span className="sr-only">{cart.itemCount} {cart.itemCount === 1 ? 'produto' : 'produtos'} · Abrir seleção</span>
           </button>
-          <button ref={menuButtonRef} className="menu-button" type="button" aria-haspopup="dialog" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>
+          <button ref={menuButtonRef} className="menu-button" type="button" aria-haspopup="dialog" onClick={toggleMobileNav} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
         </div>
         {menuOpen && (
           <>
             {/* N-035: fundo escurecido com o mesmo gesto das outras sobreposições — toque fora fecha. */}
-            <div className="mobile-nav-backdrop" aria-hidden="true" onClick={closeMobileNav} />
+            <div className="mobile-nav-backdrop" aria-hidden="true" onClick={() => closeMobileNav('backdrop')} />
             <div ref={mobileNavRef} id="mobile-navigation" className="mobile-nav" style={menuMaxHeight ? { ['--menu-max' as string]: menuMaxHeight } : undefined} role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title">
               {/* N-125: o painel se declara modal, então tem título (nome do diálogo) e botão de fechar como
                   primeira parada do teclado, em vez de depender do botão do cabeçalho, que fica fora da armadilha. */}
               <div className="mobile-nav__header">
                 <h2 id="mobile-nav-title">Menu de navegação</h2>
-                <OverlayCloseButton ref={menuCloseRef} onClick={closeMobileNav} aria-label="Fechar menu" />
+                <OverlayCloseButton ref={menuCloseRef} onClick={() => closeMobileNav('close_button')} aria-label="Fechar menu" />
               </div>
               <form className="mobile-search" role="search" onSubmit={submitSearch}>
                 <label className="sr-only" htmlFor="mobile-search">Buscar no catálogo</label>
@@ -326,15 +356,15 @@ export function Layout({ children }: { children: ReactNode }) {
                   const active = isSectionActive(item);
                   // N-104: mesma expressão de estado ativo do desktop, com a classe base
                   // para o indicador vertical da lista (barra à esquerda).
-                  return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav(); }}>{item.label}</PrefetchLink>;
+                  return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav('action'); }}>{item.label}</PrefetchLink>;
                 })}
-                <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={closeMobileNav}>{QUOTE_PAGE_LABEL}</Link>
-                {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={closeMobileNav}>{CUSTOMER_AREA_LABEL}</Link>}
+                <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={() => closeMobileNav('action')}>{QUOTE_PAGE_LABEL}</Link>
+                {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={() => closeMobileNav('action')}>{CUSTOMER_AREA_LABEL}</Link>}
               </nav>
               {/* N-113: telefone e WhatsApp continuam acessíveis no celular, no fim do menu. */}
               <div className="mobile-nav-contact">
-                <a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS}`} onClick={closeMobileNav}><Phone size={18} aria-hidden="true" /> {COMMERCIAL_PHONE_DISPLAY}</a>
-                <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => { trackFunnelEvent('whatsapp_opened', { placement: 'mobile_menu' }); closeMobileNav(); }}><MessageCircle size={18} aria-hidden="true" /> WhatsApp</a>
+                <a href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS}`} onClick={() => closeMobileNav('action')}><Phone size={18} aria-hidden="true" /> {COMMERCIAL_PHONE_DISPLAY}</a>
+                <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => { trackFunnelEvent('whatsapp_opened', { placement: 'mobile_menu' }); closeMobileNav('action'); }}><MessageCircle size={18} aria-hidden="true" /> WhatsApp</a>
               </div>
             </div>
           </>
@@ -354,23 +384,23 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2>Explore</h2>
-            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined}>{section.label}</Link>)}
-            <Link to="/orcamento" state={quoteLinkState(location)} aria-current={isCurrentNavPath(location.pathname, '/orcamento') ? 'page' : undefined}>{QUOTE_PAGE_LABEL}</Link>
-            {customerAreaEnabled && <Link to="/minha-conta" aria-current={isCurrentNavPath(location.pathname, '/minha-conta') ? 'page' : undefined}>{CUSTOMER_AREA_LABEL}</Link>}
+            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined} {...footerNav(section.to)}>{section.label}</Link>)}
+            <Link to="/orcamento" state={quoteLinkState(location)} aria-current={isCurrentNavPath(location.pathname, '/orcamento') ? 'page' : undefined} {...footerNav('/orcamento')}>{QUOTE_PAGE_LABEL}</Link>
+            {customerAreaEnabled && <Link to="/minha-conta" aria-current={isCurrentNavPath(location.pathname, '/minha-conta') ? 'page' : undefined} {...footerNav('/minha-conta')}>{CUSTOMER_AREA_LABEL}</Link>}
           </div>
           <div>
             <h2>Ideias</h2>
-            <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined}>Onboarding</Link>
-            <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined}>Eventos</Link>
-            <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined}>Clientes e parceiros</Link>
-            <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined}>Menor impacto</Link>
+            <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined} {...footerNav('/ideias/onboarding')}>Onboarding</Link>
+            <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined} {...footerNav('/ideias/eventos')}>Eventos</Link>
+            <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined} {...footerNav('/ideias/clientes-vip')}>Clientes e parceiros</Link>
+            <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined} {...footerNav('/ideias/sustentaveis')}>Menor impacto</Link>
           </div>
           <div>
             <h2>Promo Brindes</h2>
             {/* N-106: institucionais vivem só aqui agora que saíram do topo. */}
-            <Link to="/sobre" aria-current={isCurrentNavPath(location.pathname, '/sobre') ? 'page' : undefined}>Como funciona</Link>
-            <Link to="/contato" aria-current={isCurrentNavPath(location.pathname, '/contato') ? 'page' : undefined}>Contato</Link>
-            <Link to="/privacidade" aria-current={isCurrentNavPath(location.pathname, '/privacidade') ? 'page' : undefined}>Privacidade</Link>
+            <Link to="/sobre" aria-current={isCurrentNavPath(location.pathname, '/sobre') ? 'page' : undefined} {...footerNav('/sobre')}>Como funciona</Link>
+            <Link to="/contato" aria-current={isCurrentNavPath(location.pathname, '/contato') ? 'page' : undefined} {...footerNav('/contato')}>Contato</Link>
+            <Link to="/privacidade" aria-current={isCurrentNavPath(location.pathname, '/privacidade') ? 'page' : undefined} {...footerNav('/privacidade')}>Privacidade</Link>
           </div>
           <div>
             <h2>Vamos conversar?</h2>
@@ -391,12 +421,12 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="container footer-bottom">
           <span>© {new Date().getFullYear()} Promo Brindes.</span>
           {/* N-068: mapa do site no rodapé, ao lado do copyright. */}
-          <span>Explore, monte sua seleção e envie o briefing · Sem venda online · <Link to={SITE_MAP_PATH}>Mapa do site</Link></span>
+          <span>Explore, monte sua seleção e envie o briefing · Sem venda online · <Link to={SITE_MAP_PATH} {...footerNav(SITE_MAP_PATH)}>Mapa do site</Link></span>
         </div>
       </footer>
 
       {cart.itemCount > 0 && location.pathname !== '/orcamento' && (
-        <button className="mobile-selection-fab" type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true)}>
+        <button className="mobile-selection-fab" type="button" aria-haspopup="dialog" onClick={() => cart.setDrawerOpen(true, 'floating')}>
           <ShoppingBag size={18} /> Minha seleção <span>{cart.itemCount}</span>
         </button>
       )}
@@ -410,7 +440,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {cart.lastAdded && !cart.canUndoClear && !cart.canUndoRemoval && !cart.selectionLimitReached && (
         <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-catalog={location.pathname === '/catalogo' ? 'yes' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
           <span>na seleção</span>
-          <button type="button" onClick={() => { cart.setDrawerOpen(true); cart.dismissLastAdded(); }}>Ver seleção</button>
+          <button type="button" onClick={() => { cart.setDrawerOpen(true, 'button'); cart.dismissLastAdded(); }}>Ver seleção</button>
           <OverlayCloseButton size={16} aria-label="Fechar aviso" onClick={cart.dismissLastAdded} />
         </div>
       )}
