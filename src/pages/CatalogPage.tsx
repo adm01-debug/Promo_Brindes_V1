@@ -117,11 +117,13 @@ export default function CatalogPage() {
             {selectedMaterials.map((id) => <button key={id} type="button" aria-label={`Remover filtro Material: ${filterLabel('material', id)}`} onClick={() => toggleParamValue('materiais', selectedMaterials, id)}>Material: {filterLabel('material', id)} <X size={14} /></button>)}
             {personalizable && <button type="button" aria-label="Remover filtro Personalizável" onClick={() => updateParams({ personalizavel: null })}>Personalizável <X size={14} /></button>}{giftPackaging && <button type="button" aria-label="Remover filtro Com embalagem" onClick={() => updateParams({ embalagem: null })}>Com embalagem <X size={14} /></button>}<button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
-          {catalogLoading && <ProductGridSkeleton count={12} />}
+          {catalogLoading && !catalog.stale && <ProductGridSkeleton count={12} />}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
           {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
           {!catalogLoading && !catalogError && catalog.data.products.length > 0 && <>
-            <div className="product-grid">{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
+            {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
+                vez de virar esqueleto — o visitante não perde a referência. */}
+            <div className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
             {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo"><button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
           </>}
         </section>

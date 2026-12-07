@@ -729,6 +729,8 @@ A navegação parece travar porque não há feedback nenhum entre a intenção e
 - **Referência:** NN/g, atualização de listas sem perda de contexto.
 - **[mockup]**
 
+- **Entregue:** `src/pages/CatalogPage.tsx` só monta `ProductGridSkeleton` quando `catalogLoading && !catalog.stale`; ao refinar, a grade anterior fica com a classe `is-updating` (opacidade 0,55) e `aria-busy`, sem sumir. Contrato em `tests/scripts/catalogo-refino-sem-esqueleto.test.ts`; E2E `smoke.spec.ts -g "catálogo"` verde.
+
 ### N-091 · [médio · S] · Comportamento de rolagem respeitando a preferência de movimento
 - **O que é:** a rolagem suave programática ignora a preferência de menos movimento.
 - **Como fazer:** novo `src/lib/scrollBehavior.ts` com a decisão centralizada, usado em `src/lib/useCatalogPageState.ts:262-268` e nos demais pontos de rolagem programática.
