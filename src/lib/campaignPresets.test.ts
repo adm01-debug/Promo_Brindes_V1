@@ -85,26 +85,26 @@ describe('ache pelo briefing', () => {
   it('liga cada resposta do briefing ao filtro efetivo que ela gerou', () => {
     const categories = [{ id: 'tech', name: 'Tecnologia', parentId: null }];
     expect(campaignSignalExplanations({ mood: 'sustentavel' }, categories)).toEqual([
-      { source: 'Clima: Sustentável', target: 'Material reciclado' },
+      expect.objectContaining({ source: 'Clima: Sustentável', target: 'Material reciclado' }),
     ]);
     expect(campaignSignalExplanations({ mood: 'tech' }, categories)).toEqual([
-      { source: 'Clima: Tech', target: 'Categoria Tecnologia' },
+      expect.objectContaining({ source: 'Clima: Tech', target: 'Categoria Tecnologia' }),
     ]);
     expect(campaignSignalExplanations({ mood: 'divertido' }, categories)).toEqual([
-      { source: 'Clima: Divertido', target: 'Cor colorido' },
+      expect.objectContaining({ source: 'Clima: Divertido', target: 'Cor colorido' }),
     ]);
     expect(campaignSignalExplanations({ audience: 'publico-evento' }, categories)).toEqual([
-      { source: 'Público: Público de evento', target: 'Personalizável' },
+      expect.objectContaining({ source: 'Público: Público de evento', target: 'Personalizável' }),
     ]);
   });
 
   it('não inventa sinais para uma escolha sem filtro estrutural', () => {
     const categories: { id: string; name: string; parentId: null }[] = [];
     expect(campaignSignalExplanations({ moment: 'onboarding', audience: 'colaboradores' }, categories)).toEqual([
-      { source: 'Momento: Onboarding', target: 'Curadoria de boas-vindas' },
+      expect.objectContaining({ source: 'Momento: Onboarding', target: 'Curadoria de boas-vindas' }),
     ]);
     expect(campaignSignalExplanations({ moment: 'evento' }, categories)).toEqual([
-      { source: 'Momento: Evento', target: 'Coleção Em alta' },
+      expect.objectContaining({ source: 'Momento: Evento', target: 'Coleção Em alta' }),
     ]);
   });
 
@@ -112,11 +112,11 @@ describe('ache pelo briefing', () => {
     const categories: { id: string; name: string; parentId: null }[] = [];
     // Público isolado ativa Em alta -> origem Público, nunca "Clima/Momento: undefined".
     expect(campaignSignalExplanations({ audience: 'clientes' }, categories)).toEqual([
-      { source: 'Público: Clientes', target: 'Coleção Em alta' },
+      expect.objectContaining({ source: 'Público: Clientes', target: 'Coleção Em alta' }),
     ]);
     // Clima premium ativa Em alta -> origem Clima.
     expect(campaignSignalExplanations({ mood: 'premium' }, categories)).toEqual([
-      { source: 'Clima: Premium', target: 'Coleção Em alta' },
+      expect.objectContaining({ source: 'Clima: Premium', target: 'Coleção Em alta' }),
     ]);
   });
 
@@ -138,14 +138,14 @@ describe('ache pelo briefing', () => {
     const signals = campaignSignalExplanations({ mood: 'divertido' }, categories);
     // buildCatalogParams aceita qualquer valor do grupo (OR), então escolher
     // uma cor ou material no painel não desativa os derivados do briefing.
-    expect(signals).toContainEqual({ source: 'Clima: Divertido', target: 'Cor colorido' });
+    expect(signals).toContainEqual(expect.objectContaining({ source: 'Clima: Divertido', target: 'Cor colorido' }));
     expect(campaignSignalExplanations({ mood: 'divertido' }, categories, {})).toEqual(signals);
   });
 
   it('suprime a curadoria de boas-vindas quando a busca por SKU exato assume (PF-40)', () => {
     const categories = [{ id: 'tech', name: 'Tecnologia', parentId: null }];
     const withoutSku = campaignSignalExplanations({ moment: 'onboarding' }, categories);
-    expect(withoutSku).toContainEqual({ source: 'Momento: Onboarding', target: 'Curadoria de boas-vindas' });
+    expect(withoutSku).toContainEqual(expect.objectContaining({ source: 'Momento: Onboarding', target: 'Curadoria de boas-vindas' }));
     expect(campaignSignalExplanations({ moment: 'onboarding' }, categories, { exactSku: 'PB-100' })).toEqual([]);
   });
 });

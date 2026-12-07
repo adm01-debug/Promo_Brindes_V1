@@ -290,7 +290,7 @@ export function Layout({ children }: { children: ReactNode }) {
             onSubmit={(value) => { trackFunnelEvent('search_started', { source: 'header', query_length: value.length, suggestion: false }); void navigate(value ? `/catalogo?q=${encodeURIComponent(value)}` : '/catalogo'); }}
             onSelect={(suggestion) => {
               trackFunnelEvent('search_started', { source: 'header', query_length: suggestion.value.length, suggestion: true });
-              void navigate(suggestion.kind === 'category' && suggestion.categoryId ? `/catalogo?categoria=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}` : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
+              void navigate(suggestion.kind === 'category' && suggestion.categoryId ? `/catalogo?categorias=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}` : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
             }}
           />
           {/* N-107: no celular o botão fica sempre visível; sem itens entra em estado educativo e reduzido. */}

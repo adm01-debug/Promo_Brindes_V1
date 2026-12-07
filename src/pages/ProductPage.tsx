@@ -158,7 +158,7 @@ export default function ProductPage() {
           returnLink={listReturn && listReturn !== '/catalogo' ? { to: listReturn, label: listReturnLabel(listReturn) } : undefined}
           items={[
             { label: 'Catálogo', to: catalogTarget },
-            ...(categoryName ? [{ label: categoryName.replaceAll(' | ', ' & '), to: `/catalogo?categoria=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}` }] : []),
+            ...(categoryName ? [{ label: categoryName.replaceAll(' | ', ' & '), to: `/catalogo?categorias=${product.mainCategoryId}&nome=${encodeURIComponent(categoryName)}` }] : []),
             { label: product.name },
           ]}
         />

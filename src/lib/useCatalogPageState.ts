@@ -173,6 +173,20 @@ export function useCatalogPageState() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [campaignKey, categories.data, effectiveProfile, selectedCategoryIds, query, exactSku, skuQueryActive],
   );
+  const campaignSignalChips = useMemo(
+    // N-174: cada sinal que o briefing aplicou vira chip removível — tirar o chip
+    // desfaz só a resposta que o gerou, sem abandonar a curadoria inteira.
+    () => campaignSignals.filter((signal) => signal.selection).map((signal, index) => ({
+      key: `sinal-${index}-${signal.selection}`,
+      label: `${signal.source} → ${signal.target}`,
+      origin: 'Briefing' as const,
+      remove: () => { if (signal.selection) removeCampaignFilter(signal.selection); },
+    })),
+    // `removeCampaignFilter` depende de `updateParams` (recriada a cada render) e
+    // a lista acompanha apenas os sinais calculados.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [campaignSignals],
+  );
   const filterPanelProfile: ProfileParam = effectiveProfile === 'featured' ? 'destaques' : effectiveProfile === 'new' ? 'novos' : effectiveProfile === 'kits' ? 'kits' : 'todos';
   const catalog = useCatalog({
     // A busca digitada vence o termo da campanha: quem escreve na barra está
@@ -215,6 +229,7 @@ export function useCatalogPageState() {
     occasionLabel && { key: 'ocasiao', label: occasionLabel, origin: 'Data comemorativa', remove: clearOccasion },
     query && { key: 'q', label: `Busca: ${query}`, origin: 'Busca', remove: () => { setSearchInput(''); updateParams({ q: null }); } },
     ...selectedCampaignLabels.map((item) => ({ key: `campanha-${item.key}`, label: item.label, origin: 'Briefing', remove: () => removeCampaignFilter(item.key) })),
+    ...campaignSignalChips,
     ...selectedCategoryIds.map((id) => ({ key: `categoria-${id}`, label: categoryNameById.get(id) || 'Categoria', origin: 'Categoria', remove: () => toggleCategory(id) })),
     profileWasExplicitlySet && profile !== 'todos' && { key: 'perfil', label: profileLabel, origin: 'Perfil', remove: () => updateParams({ perfil: null }) },
     ...selectedColors.map((id) => ({ key: `cor-${id}`, label: `Cor: ${filterLabel('color', id)}`, origin: 'Cor', remove: () => toggleParamValue('cores', selectedColors, id) })),
@@ -224,7 +239,7 @@ export function useCatalogPageState() {
   ].filter((item): item is ActiveFilter => Boolean(item)),
   // A lista é derivada da URL a cada render; as dependências cobrem só o que a compõe.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [occasionLabel, query, campaignSelection, selectedCategoryIds, categoryNameById, profileWasExplicitlySet, profile, selectedColors, selectedMaterials, effectivePersonalizable, giftPackaging]);
+  [occasionLabel, query, campaignSelection, campaignSignalChips, selectedCategoryIds, categoryNameById, profileWasExplicitlySet, profile, selectedColors, selectedMaterials, effectivePersonalizable, giftPackaging]);
   const activeFilterCount = activeFilters.length;
   const paramsKey = params.toString();
   const searchCorrection = useMemo(() => suggestSearchCorrection(query), [query]);
@@ -327,6 +342,15 @@ export function useCatalogPageState() {
     if (totalPages > 1) next.set('pagina', String(totalPages)); else next.delete('pagina');
     setParams(next, { replace: true });
   }, [catalogError, catalogLoading, page, params, setParams, totalPages]);
+  useEffect(() => {
+    // N-175: o parâmetro antigo `categoria` (link de home, cabeçalho e ficha) é
+    // migrado para `categorias`, para toda URL gerada daqui em diante ser a mesma.
+    if (!params.has('categoria')) return;
+    const next = new URLSearchParams(params);
+    if (!next.get('categorias')) next.set('categorias', next.get('categoria') || '');
+    next.delete('categoria');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
   useEffect(() => {
     // `stale` é o intervalo em que a consulta já mudou e o estado ainda descreve
     // a anterior: sem esta guarda o evento sairia com `has_query` da busca nova e

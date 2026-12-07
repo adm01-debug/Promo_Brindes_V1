@@ -87,7 +87,7 @@ function CategoryPhotoCard({
     <Link
       ref={cardRef}
       className={`category-card category-card--photo category-card--${(index % 4) + 1}`}
-      to={`/catalogo?categoria=${category.id}&nome=${encodeURIComponent(label)}`}
+      to={`/catalogo?categorias=${category.id}&nome=${encodeURIComponent(label)}`}
     >
       {product && <img className="category-card__photo" src={product.imageUrl} alt="" width="560" height="560" loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
       <span className="category-card__photo-veil" aria-hidden="true" />
@@ -184,7 +184,7 @@ export default function HomePage() {
             onSelect={(suggestion) => {
               trackFunnelEvent('search_started', { source: 'home', query_length: suggestion.value.length, suggestion: true });
               void navigate(suggestion.kind === 'category' && suggestion.categoryId
-                ? `/catalogo?categoria=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}`
+                ? `/catalogo?categorias=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}`
                 : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
             }}
           />

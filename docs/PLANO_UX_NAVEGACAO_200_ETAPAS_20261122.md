@@ -1436,12 +1436,16 @@ Os filtros vivem na URL, o que é correto, mas cada toque empilha uma entrada no
 - **Referência:** Baymard, filtros aplicados.
 - Depende de: N-164.
 
+
+- **Entregue:** `CampaignSignalExplanation` passou a carregar `selection`/`selectionValue` (`src/lib/campaignPresets.ts`); `useCatalogPageState` monta `campaignSignalChips` e os inclui em `activeFilters` com origem "Briefing" e rótulo "{resposta} → {filtro}" — remover o chip desfaz só aquela resposta do briefing. Testes em `src/lib/campaignPresets.test.ts` e `src/lib/useCatalogPageState.test.tsx`.
 ### N-175 · [baixo · S] · Vocabulário único de parâmetro de categoria
 - **O que é:** dois vocabulários de URL para categoria convivem: a busca do cabeçalho e da home escrevem o parâmetro antigo.
 - **Como fazer:** unificar em `src/components/Layout.tsx:172` e `src/pages/HomePage.tsx:191`, e migrar o parâmetro antigo no carregamento de `src/lib/useCatalogPageState.ts:50-52`.
 - **Benefício:** um link antigo continua funcionando e passa a produzir a mesma URL dos novos.
 - **Referência:** prática de contrato de URL.
 
+
+- **Entregue:** home, cabeçalho e ficha passaram a escrever `?categorias=` (`src/pages/HomePage.tsx`, `src/components/Layout.tsx`, `src/pages/ProductPage.tsx`) e `useCatalogPageState` migra o `?categoria=` antigo para `categorias` com `replace`, sem quebrar link existente. Teste em `src/lib/useCatalogPageState.test.tsx`.
 ### N-176 · [baixo · S] · Rascunho do termo de busca por sessão
 - **O que é:** o termo digitado e não submetido vive só em memória; recarregar ou duplicar a aba o perde.
 - **Como fazer:** gravar o rascunho no armazenamento de sessão com atraso curto em `src/lib/useCatalogPageState.ts:68` e reidratar quando não houver termo na URL.

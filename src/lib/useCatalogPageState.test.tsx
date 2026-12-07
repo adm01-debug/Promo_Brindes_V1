@@ -77,3 +77,24 @@ describe('total anunciado com filtros (N-172)', () => {
     expect(catalogResultsSummary({ loading: true, error: null, total: 0, activeFilterCount: 3 })).toBe('Buscando produtos…');
   });
 });
+
+describe('sinais do briefing como chips (N-174)', () => {
+  it('cada sinal aplicado aparece como chip com origem Briefing e some ao remover', () => {
+    const { result } = renderHook(() => ({ state: useCatalogPageState(), search: useLocation().search }), {
+      wrapper: wrapper('/catalogo?clima=sustentavel&publico=equipe'),
+    });
+    const sinais = result.current.state.activeFilters.filter((item) => item.origin === 'Briefing' && item.key.startsWith('sinal-'));
+    expect(sinais.length).toBeGreaterThan(0);
+    const clima = sinais.find((item) => item.key.includes('mood'));
+    expect(clima?.label).toContain('Clima');
+    act(() => clima?.remove());
+    expect(result.current.search).not.toContain('clima=');
+  });
+});
+
+describe('vocabulario unico de categoria (N-175)', () => {
+  it('migra o parametro antigo categoria para categorias', async () => {
+    const { result } = renderHook(() => ({ state: useCatalogPageState(), search: useLocation().search }), { wrapper: wrapper('/catalogo?categoria=cat-1') });
+    await waitFor(() => expect(result.current.search).toBe('?categorias=cat-1'));
+  });
+});
