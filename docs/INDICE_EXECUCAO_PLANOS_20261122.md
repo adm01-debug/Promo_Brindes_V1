@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-07 01:53 UTC · HEAD em `d7f378ca` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-07 01:58 UTC · HEAD em `6e8e7509` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -13,8 +13,8 @@ ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os ane
 | Plano | Etapas | Com evidência de entrega | Sem evidência |
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 185 | 5 |
-| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 98 | 102 |
-| **Total** | **390** | **283** | **107** |
+| Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 99 | 101 |
+| **Total** | **390** | **284** | **106** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -167,7 +167,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-122` | Imagem ampliada sem dimensão declarada no elemento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:52` |
 | `E-123` | Logotipo de 800 por 420 pixels servido em tamanho pequeno | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:41`<br>`e2e/smoke.spec.ts:143` |
 | `E-124` | Fonte carregada em toda página para uma assinatura do rodapé | `e2e/performance-fonts.spec.ts:3`<br>`tests/ui/gift-lovers-signature.test.tsx:7` |
-| `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:104`<br>`src/pages/CatalogPage.tsx:50`<br>`tests/ui/product-card-memo.test.tsx:24` |
+| `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:106`<br>`src/pages/CatalogPage.tsx:50`<br>`tests/ui/product-card-memo.test.tsx:24` |
 | `E-126` | Voltar ao catálogo refaz a consulta e mostra esqueleto | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:93`<br>`src/lib/hooks.catalogCache.test.tsx:20` |
 | `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:39`<br>`api/site-page.ts:123`<br>`shared/pageMeta.ts:5` |
 | `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:123` |
@@ -309,6 +309,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-086` | — | `src/components/CatalogFeedback.test.tsx:6`<br>`src/pages/ProductPage.tsx:141` |
 | `N-087` | — | `src/components/CatalogFeedback.test.tsx:6`<br>`src/components/CatalogFeedback.tsx:14`<br>`src/components/CatalogFeedback.tsx:25` |
 | `N-088` | — | `src/App.tsx:96`<br>`src/App.tsx:99`<br>`src/components/RouteFallback.test.tsx:1` |
+| `N-089` | — | `src/components/ProductCard.tsx:45`<br>`src/components/ProductGallery.tsx:75` |
 | `N-095` | — | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
 | `N-096` | — | `src/components/CatalogFeedback.tsx:59`<br>`src/lib/analytics.ts:14`<br>`src/pages/HomePage.loadFailure.test.tsx:20` |
 | `N-121` | — | `e2e/smoke.spec.ts:832`<br>`src/components/SearchAutocomplete.test.tsx:70` |
