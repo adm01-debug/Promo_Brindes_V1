@@ -827,6 +827,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Benefício:** a tela que a equipe comercial usa todo dia deixa de ter botões sem aparência de botão.
 - **Referência:** Material Design 3, botões e hierarquia de ação.
 
+- **Entregue:** os 11 botões de `src/pages/BackofficePage.tsx` usam `button` + `button--outline|dark` + `button--compact`, todas definidas em `src/styles.css:219-227,1552,2444`; nenhuma classe `btn*` sem regra. Contrato `tests/ui/botoes-backoffice.test.ts` (2 casos: variantes existem no CSS, todo `<button>` carrega a classe base).
+
 ### N-102 · [alto · M] · Reduzir as variantes de botão a quatro papéis declarados
 - **O que é:** dez variantes sem regra de uso passam a quatro papéis: principal, secundário, terciário e discreto.
 - **Como fazer:** renomear por papel no bloco de variantes de `src/styles.css:451-520`, mantendo os nomes antigos como apelido por um ciclo, e fundir a camada duplicada de `:4067-4096`.
@@ -862,8 +864,7 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Benefício:** menos escolhas no topo, mais peso para os caminhos que levam ao orçamento.
 - **Referência:** NN/g, limites de navegação principal.
 - **[mockup]**
-
-- **Entregue:** `src/lib/navigation.ts:37-38` marca `/sobre` e `/contato` com `inMenu: false` (seguem em `inFooter: true` e no rodapé `src/components/Layout.tsx:293-307`). Contrato `tests/ui/vocabulario-navegacao.test.ts` (2 casos N-106: menu sem institucionais, rodapé com eles).
+- **Entregue:** `src/lib/navigation.ts:37-38` marca `/sobre` e `/contato` com `inMenu: false` (seguem em `inFooter: true` e no rodapé `src/components/Layout.tsx:293-307`). Contrato `tests/ui/vocabulario-navegacao.test.ts` (2 casos N-106: menu sem institucionais, rodapé com eles); E2E `e2e/smoke.spec.ts:1736` clica pelo rodapé.
 
 ### N-107 · [médio · S] · Acesso permanente à seleção no celular
 - **O que é:** o botão flutuante de seleção aparece apenas quando há itens, então o visitante não aprende que ele existe.
