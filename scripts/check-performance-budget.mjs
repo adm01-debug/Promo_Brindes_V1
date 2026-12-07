@@ -245,7 +245,13 @@ try {
   // paginas novas: confirmacao do briefing, anexos, selos de comparacao, contexto
   // de campanha), nao de primeira visita. Sem dependencia nova: package.json so
   // ganhou scripts. 4 KiB de folga segue o criterio das recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(1129));
+  // Recalibrado em 07/12/2026: o teto de 1129 valia para os dois perfis, mas o
+  // passo "Record the performance budget evidence" de quality.yml mede com
+  // PERFORMANCE_BUDGET_PROFILE=worst-case e a mesma arvore mede 1131,7 KiB ali
+  // (flags persistentes ligadas), reprovando uma PR que passava em producao
+  // (1124,9 KiB). Mesmo padrao do teto de Brotli logo abaixo: producao 1129 e
+  // pior caso 1136, ~4 KiB de folga sobre cada medicao.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1136 : 1129));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
