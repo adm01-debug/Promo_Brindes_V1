@@ -863,6 +863,8 @@ Não existe um sistema: existem duas camadas de design no mesmo arquivo de estil
 - **Referência:** NN/g, limites de navegação principal.
 - **[mockup]**
 
+- **Entregue:** `src/lib/navigation.ts:37-38` marca `/sobre` e `/contato` com `inMenu: false` (seguem em `inFooter: true` e no rodapé `src/components/Layout.tsx:293-307`). Contrato `tests/ui/vocabulario-navegacao.test.ts` (2 casos N-106: menu sem institucionais, rodapé com eles).
+
 ### N-107 · [médio · S] · Acesso permanente à seleção no celular
 - **O que é:** o botão flutuante de seleção aparece apenas quando há itens, então o visitante não aprende que ele existe.
 - **Como fazer:** manter o botão em estado educativo e reduzido quando a seleção está vazia, em `src/components/Layout.tsx:259-263` e `src/styles.css:2656-2682`.

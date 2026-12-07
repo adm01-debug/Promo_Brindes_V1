@@ -1733,7 +1733,7 @@ test('agenda transforma uma data em oportunidade salvável e exportável', async
 test('mudança de rota posiciona o foco no conteúdo principal', async ({ page }) => {
   await page.goto('/');
   await waitForRoute(page);
-  await page.getByRole('link', { name: 'Como funciona' }).first().click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Como funciona' }).click();
   await expect(page).toHaveURL(/\/sobre$/);
   await expect(page.locator('#conteudo')).toBeFocused();
 });

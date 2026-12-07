@@ -64,3 +64,21 @@ describe('N-062 · o kicker de cada seção usa o rótulo do menu', () => {
     for (const rotulo of rotulos) expect(rotulo.trim()).not.toBe('');
   });
 });
+
+describe('N-106 · navegação principal enxugada', () => {
+  it('traz só os caminhos de conversão no menu do topo', () => {
+    const noMenu = navSections.filter((section) => section.inMenu).map((section) => section.to);
+    expect(noMenu).toEqual(expect.arrayContaining(['/catalogo', '/catalogos', '/datas-comemorativas', '/montar-kit']));
+    expect(noMenu).not.toContain('/sobre');
+    expect(noMenu).not.toContain('/contato');
+  });
+
+  it('os institucionais continuam no rodapé', () => {
+    for (const rota of ['/sobre', '/contato']) {
+      const secao = navSections.find((section) => section.to === rota);
+      expect(secao?.inFooter).toBe(true);
+      expect(readFileSync(join(process.cwd(), 'src/components/Layout.tsx'), 'utf8')).toContain(`to="${rota}"`);
+    }
+    expect(layout).toContain('navSections.map');
+  });
+});

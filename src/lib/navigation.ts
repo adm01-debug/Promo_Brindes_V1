@@ -34,8 +34,9 @@ export const navSections: NavSection[] = [
   // N-065: as landings de ideias existiam sem índice e só apareciam no rodapé.
   { to: '/ideias', label: 'Ideias', description: 'Curadorias por contexto de campanha para começar sem folha em branco.', inMenu: true, inFooter: true },
   { to: '/catalogo?perfil=novos', label: 'Tendências', description: 'Lançamentos e itens que estão em alta.', catalogQuery: true, inMenu: true, inFooter: true },
-  { to: '/sobre', label: 'Como funciona', shortLabel: 'Como funciona', description: 'O caminho da ideia ao briefing.', inMenu: true, inFooter: true },
-  { to: '/contato', label: 'Fale com a gente', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: true, inFooter: true },
+  // Institucionais ficam só no rodapé (bloco "Promo Brindes") para não competir com os caminhos de conversão.
+  { to: '/sobre', label: 'Como funciona', shortLabel: 'Como funciona', description: 'O caminho da ideia ao briefing.', inMenu: false, inFooter: true },
+  { to: '/contato', label: 'Fale com a gente', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: false, inFooter: true },
 ];
 
 /** Itens que aparecem no menu principal, na ordem. */
