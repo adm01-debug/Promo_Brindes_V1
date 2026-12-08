@@ -427,8 +427,11 @@ class IssueCollector {
  */
 function shapeIssues(kind: LeadKind, body: unknown): FieldIssue[] {
   const shape = checkLeadShape(kind, body);
+  // O build da Vercel compila a função isolada e não estreita a união aqui;
+  // o cast só nomeia o ramo de falha, que `ok: true` já descartou.
   if (shape.ok) return [];
-  const fields: FieldIssue[] = [{ field: shape.field, code: 'invalid_value', message: shape.message }];
+  const failure = shape as { field: string; message: string };
+  const fields: FieldIssue[] = [{ field: failure.field, code: 'invalid_value', message: failure.message }];
   if (process.env.LEAD_SCHEMA_STRICT === '1') {
     throw new RequestValidationError('O payload da solicitação é inválido.', 400, 'invalid_request', fields);
   }

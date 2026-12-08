@@ -101,9 +101,10 @@ async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion)
   if (!eventType || !status.id) return 'ignored';
 
   let occurredAt = new Date().toISOString();
-  if (status.timestamp !== undefined) {
-    if (!/^\d{1,12}$/.test(status.timestamp)) return 'ignored';
-    const milliseconds = Number(status.timestamp) * 1000;
+  const rawTimestamp = status.timestamp;
+  if (rawTimestamp !== undefined) {
+    if (typeof rawTimestamp !== 'string' || !/^\d{1,12}$/.test(rawTimestamp)) return 'ignored';
+    const milliseconds = Number(rawTimestamp) * 1000;
     const parsed = new Date(milliseconds);
     if (!Number.isFinite(milliseconds) || Number.isNaN(parsed.getTime())) return 'ignored';
     occurredAt = parsed.toISOString();
