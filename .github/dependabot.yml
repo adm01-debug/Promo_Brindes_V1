@@ -1,0 +1,71 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+    commit-message:
+      prefix: "chore(deps)"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+      npm-major:
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+    commit-message:
+      prefix: "chore(deps)"
+    # github-actions só aceita default-days: as chaves semver-*-days não valem
+    # para este ecossistema (options reference, tabela de cooldown). Majors de
+    # actions esperam os mesmos 7 dias, mas chegam agrupados numa PR só.
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
+      actions-major:
+        update-types: [major]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+    commit-message:
+      prefix: "chore(deps)"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 7
+    groups:
+      pip-major:
+        update-types: [major]
+    ignore:
+      # Pin homologado: só sobe com avaliação documentada e precisa casar com
+      # graphifyVersion em .graphify.project.json (docs/GRAPHIFY.md).
+      # ATENÇÃO: `ignore` também vale para security updates. Uma CVE do
+      # graphifyy NÃO vira PR automática; aparece só como alerta na aba
+      # Security, e a correção segue a homologação manual do pin.
+      - dependency-name: graphifyy

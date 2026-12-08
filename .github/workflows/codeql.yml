@@ -1,0 +1,55 @@
+name: CodeQL security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * 1'
+
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  # O CodeQL consulta o workflow atual ao finalizar o upload do SARIF.
+  # Sem esta leitura, a análise termina mas o resultado não é publicado.
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    # Repositórios privados exigem Code Scanning/Advanced Security habilitado
+    # pela conta. Enquanto o recurso não existir, o GitHub rejeita o SARIF
+    # após uma análise bem-sucedida. Ao habilitá-lo, defina a variável de
+    # repositório CODE_SCANNING_ENABLED=true; repositórios públicos rodam
+    # automaticamente.
+    if: github.event.repository.visibility == 'public' || vars.CODE_SCANNING_ENABLED == 'true'
+    name: Analyze JavaScript and TypeScript
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-extended
+          # Input de action e string, nao lista: mantem o block scalar e a action parseia por linha.
+          # Antes havia aspas em '**/*.md' aqui dentro, e no block scalar elas sao caracteres literais,
+          # entao aquele padrao nunca casava e docs/ seguia sendo analisado — prova disso era o alerta
+          # js/incomplete-url-substring-sanitization aberto em docs/audits/, que e um mock de teste.
+          paths-ignore: |
+            docs/**
+            **/*.md
+            graphify-out/**
+      - name: Analyze
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5

@@ -1,0 +1,37 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const port = Number(process.env.PLAYWRIGHT_PORT || 4175);
+const baseURL = `http://127.0.0.1:${port}`;
+
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  // A suíte usa rotas lazy, imagens e dois viewports. Dois workers mantêm os
+  // tempos determinísticos no CI sem criar falsos negativos por saturação.
+  workers: 2,
+  retries: process.env.CI ? 2 : 0,
+  reporter: process.env.CI
+    ? [['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
+    : 'list',
+  use: {
+    baseURL,
+    trace: 'on-first-retry',
+  },
+  webServer: {
+    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
+    url: baseURL,
+    // Em paralelo, use PLAYWRIGHT_PORT=4176 (ou outro valor) para isolar cada
+    // execução. Reaproveitar um preview desconhecido mascara o build testado.
+    reuseExistingServer: false,
+  },
+  projects: [
+    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'desktop-webkit', use: { ...devices['Desktop Safari'] } },
+    // N-190: tablet na vertical e celular na horizontal. Cada perfil roda só
+    // e2e/viewports.spec.ts (largura e navegação), para não dobrar o tempo de CI.
+    { name: 'tablet-chromium', testMatch: /viewports\.spec\.ts$/, use: { ...devices['Galaxy Tab S4'] } },
+    { name: 'mobile-landscape-chromium', testMatch: /viewports\.spec\.ts$/, use: { ...devices['Pixel 7 landscape'] } },
+  ],
+});

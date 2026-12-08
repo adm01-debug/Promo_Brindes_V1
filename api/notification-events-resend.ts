@@ -1,0 +1,135 @@
+// Etapa 30 (R07): webhook de entrega/devolução do Resend.
+//
+// Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente
+// dos outros endpoints em api/ (estilo clássico (request, response), com
+// request.body já parseado). Verificação de assinatura HMAC exige os bytes
+// BRUTOS do corpo — reserializar request.body não reproduz o que o provedor
+// assinou. Os helpers clássicos só podem ser desligados via NODEJS_HELPERS=0,
+// uma env var de projeto inteiro (quebraria os outros 10 endpoints), então
+// não é uma opção viável para isolar só este arquivo. `request.text()` no
+// estilo Web API dá os bytes brutos garantidos, sem afetar o resto do
+// diretório.
+
+import { readRawBodyWithLimit } from './_lib/httpRequest.js';
+import { verifySvixSignature } from './_lib/webhookSignature.js';
+import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
+import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
+
+export const REQUEST_TIMEOUT_MS = 10_000;
+export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
+
+type ResendEventType = 'delivered' | 'bounced' | 'complained';
+
+const EVENT_TYPE_MAP: Record<string, ResendEventType> = {
+  'email.delivered': 'delivered',
+  'email.bounced': 'bounced',
+  'email.complained': 'complained',
+};
+
+interface ResendWebhookPayload {
+  type?: string;
+  created_at?: string;
+  data?: {
+    email_id?: string;
+    bounce?: { type?: string };
+  };
+}
+
+function parsePayload(value: unknown): ResendWebhookPayload | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const payload = value as Record<string, unknown>;
+  if (payload.type !== undefined && typeof payload.type !== 'string') return null;
+  if (payload.created_at !== undefined && typeof payload.created_at !== 'string') return null;
+  if (payload.data !== undefined && (!payload.data || typeof payload.data !== 'object' || Array.isArray(payload.data))) return null;
+  const data = payload.data as Record<string, unknown> | undefined;
+  if (data?.email_id !== undefined && typeof data.email_id !== 'string') return null;
+  if (data?.bounce !== undefined && (!data.bounce || typeof data.bounce !== 'object' || Array.isArray(data.bounce))) return null;
+  const bounce = data?.bounce as Record<string, unknown> | undefined;
+  if (bounce?.type !== undefined && typeof bounce.type !== 'string') return null;
+  return value as ResendWebhookPayload;
+}
+
+function json(status: number, body: unknown, extraHeaders?: Record<string, string>): Response {
+  // E-056: resposta de webhook nunca deve ser guardada em cache intermediário.
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extraHeaders } });
+}
+
+export default {
+  async fetch(request: Request): Promise<Response> {
+    if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' }, { Allow: 'POST' });
+
+    const secret = process.env.RESEND_WEBHOOK_SECRET?.trim();
+    if (!secret) return json(503, { error: 'webhook_not_configured' });
+
+    // E-049: o teto é conferido pelo content-length declarado ANTES de materializar
+    // os bytes; a medição real continua decidindo quando o cliente não declara ou
+    // declara menos do que manda.
+    const body = await readRawBodyWithLimit(request, MAX_WEBHOOK_BODY_BYTES);
+    if (body.oversized) return json(413, { error: 'payload_too_large' });
+    const rawBody = body.rawBody;
+    const svixId = request.headers.get('svix-id') || '';
+    const svixTimestamp = request.headers.get('svix-timestamp') || '';
+    const svixSignature = request.headers.get('svix-signature') || '';
+
+    if (!verifySvixSignature({ id: svixId, timestamp: svixTimestamp, signatureHeader: svixSignature, rawBody, secret })) {
+      return json(401, { error: 'invalid_signature' });
+    }
+
+    let payload: ResendWebhookPayload | null;
+    try {
+      payload = parsePayload(JSON.parse(rawBody));
+    } catch {
+      return json(400, { error: 'invalid_json' });
+    }
+    if (!payload) return json(400, { error: 'invalid_payload' });
+
+    // E-048: só tipo declarado no próprio mapa vira evento. Sem esta guarda,
+    // `type: 'constructor'` devolvia a função herdada do prototype: ela passa o
+    // `if (!eventType)` abaixo, JSON.stringify a descarta do corpo da RPC e o
+    // endpoint passa a responder 500 permanente para aquele evento — o Svix
+    // reentrega em backoff para sempre. Mesmo padrão de api/_lib/fileSignatures.ts:24.
+    const declaredType = payload.type || '';
+    const eventType = Object.hasOwn(EVENT_TYPE_MAP, declaredType) ? EVENT_TYPE_MAP[declaredType] : undefined;
+    const emailId = payload.data?.email_id;
+    // O Resend envia tipos que não acompanhamos (email.sent, email.opened,
+    // email.clicked, email.delivery_delayed, ...) — não é erro, só não há
+    // ação a tomar. Responder 200 evita reentregas desnecessárias.
+    if (!eventType || !emailId) {
+      logServerInfo('site_notification_event_ignored', { provider: 'resend', type: payload.type || null });
+      return json(200, { ok: true, applied: false });
+    }
+    let occurredAt = new Date().toISOString();
+    if (payload.created_at !== undefined) {
+      const parsed = new Date(payload.created_at);
+      if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' });
+      occurredAt = parsed.toISOString();
+    }
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_event', {
+        p_provider: 'resend',
+        p_provider_message_id: emailId,
+        p_event_type: eventType,
+        p_provider_event_id: svixId,
+        p_occurred_at: occurredAt,
+        p_bounce_reason: eventType === 'bounced' ? ((payload.data?.bounce?.type || '').slice(0, 200) || undefined) : undefined,
+      }, controller.signal);
+      const result = parseProviderEventApplyResponse(rawResult);
+      logServerInfo('site_notification_event_applied', { provider: 'resend', eventType, applied: result.applied, reason: result.reason });
+      return json(200, { ok: true, applied: result.applied });
+    } catch (error) {
+      // Ao contrário do padrão best-effort da Etapa 29 (onde havia trabalho
+      // já concluído a proteger), aqui persistir o evento É o trabalho — um
+      // 500 propositalmente aciona a reentrega em backoff do Svix.
+      // E-055: só a classe do erro. A mensagem do provedor pode trazer o e-mail
+      // do destinatário, e o log da Vercel não é lugar de dado pessoal
+      // (política em api/_lib/observability.ts:3-7).
+      logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error) });
+      return json(500, { error: 'apply_failed' });
+    } finally {
+      clearTimeout(timeout);
+    }
+  },
+};
