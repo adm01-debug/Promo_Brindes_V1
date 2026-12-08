@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)",
+   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)",
+   "chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)",
    "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)",
-   "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)",
-   "fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)",
-   "chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)",
-   "chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)"
+   "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

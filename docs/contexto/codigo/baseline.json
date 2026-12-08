@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bdb59898b3adc965f6bbf5f449362f7690ebb21",
+  "commit": "89b77444d0cabe140295ad4da5815b24237d0cd2",
   "branch": "main",
-  "data_commit": "2026-12-08T13:55:47Z",
+  "data_commit": "2026-12-08T22:34:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "89b7744",
+    "data": "2026-12-08",
+    "assunto": "fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)"
+   },
+   {
+    "sha": "6bbe051",
+    "data": "2026-12-08",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)"
+   },
+   {
+    "sha": "3fc7b47",
+    "data": "2026-12-08",
+    "assunto": "chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)"
+   },
    {
     "sha": "4bdb598",
     "data": "2026-12-08",
@@ -116,28 +131,13 @@
     "sha": "73200d6",
     "data": "2026-12-05",
     "assunto": "refactor(storage): chaves de armazenamento centralizadas e limpeza de dados pessoais completa (E-171) (#478)"
-   },
-   {
-    "sha": "97002ac",
-    "data": "2026-12-05",
-    "assunto": "refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)"
-   },
-   {
-    "sha": "03aea48",
-    "data": "2026-12-05",
-    "assunto": "feat(a11y): anuncia o carregamento como região de status (E-102) (#474)"
-   },
-   {
-    "sha": "1101add",
-    "data": "2026-12-05",
-    "assunto": "fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)"
    }
   ],
-  "arquivos_mudados_7d": 410,
+  "arquivos_mudados_7d": 406,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,31 +199,31 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 56
+    "mudancas": 53
    },
    {
     "arquivo": "package.json",
-    "mudancas": 48
-   },
-   {
-    "arquivo": "src/styles.css",
-    "mudancas": 35
+    "mudancas": 46
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 32
+   },
+   {
+    "arquivo": "src/styles.css",
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 33
+    "mudancas": 30
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 32
+    "mudancas": 30
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -238,31 +238,23 @@
     "mudancas": 25
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 24
-   },
-   {
     "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 24
    },
    {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 22
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 22
+   },
+   {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 21
    },
    {
@@ -270,38 +262,46 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 18
    },
    {
-    "arquivo": "src/lib/useCatalogPageState.ts",
+    "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "src/pages/CatalogPage.tsx",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "vercel.json",
     "mudancas": 16
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/lib/catalog.ts",
+    "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 256
+    "commits": 257
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1210,
+  "arquivos_total": 1212,
   "arquivos_codigo": 569,
-  "linhas_codigo": 87543,
+  "linhas_codigo": 87547,
   "rotas": 39,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -335,12 +335,12 @@
   "testes": 343,
   "workflows": 19,
   "scripts": 46,
-  "docs_md": 213
+  "docs_md": 214
  },
  "por_pasta": {
   "api/_lib": {
    "arquivos": 31,
-   "linhas": 3600
+   "linhas": 3603
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "arquivos": 1,
-   "linhas": 208
+   "linhas": 209
   },
   "api/notifications.ts": {
    "arquivos": 1,
@@ -982,7 +982,7 @@
   },
   {
    "arquivo": "api/_lib/contracts.ts",
-   "linhas": 554
+   "linhas": 557
   },
   {
    "arquivo": "api/notifications.ts",
