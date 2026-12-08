@@ -4,7 +4,7 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 
 | O que | Valor |
 |---|---|
-| Projeto | `promo-brindes-v1` (team/scope `juca1`) — IDs reais em `.github/workflows/release.yml` (`VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) |
+| Projeto | `promo-brindes-v1` (team/scope `tipromos-projects`) — IDs reais em `.github/workflows/release.yml` (`VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) |
 | Domínio de produção | https://promo-brindes-v1.vercel.app |
 | Alias da `main` | `promo-brindes-v1-git-main-juca1.vercel.app` (sincronizado pelo release) |
 | Framework / build / output | Vite + React 19 · `npm run build` (`tsc -b` + `vite build` + `scripts/stage-app-shell.mjs`) · `dist/` · Node 24 |
@@ -31,7 +31,7 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 1. Run do `release.yml` para o SHA do merge: verde até "Smoke the public production domain after promotion".
 2. SHA em produção: `production-drift.yml` compara diariamente (`0 7 * * *`) o deployment de
    `promo-brindes-v1.vercel.app` com o HEAD da `main` e abre alerta na divergência; para checar na hora, use
-   `mcp__Vercel__list_deployments` / `get_deployment` no scope `juca1`.
+   `mcp__Vercel__list_deployments` / `get_deployment` no scope `tipromos-projects`.
 3. Comportamento: `npm run smoke:deployment` com `SMOKE_BASE_URL=https://promo-brindes-v1.vercel.app`, ou
    um request real na rota afetada. "Deveria funcionar" não conta.
 

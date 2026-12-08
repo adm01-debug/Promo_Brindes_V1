@@ -78,7 +78,7 @@ Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`** (o padrão dá 403 em write;
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 
-- Repo `adm01-debug/Promo_Brindes_V1`. Site público B2B de catálogo e orçamento, sem preço nem pedido. Produção https://promo-brindes-v1.vercel.app (Vercel `juca1/promo-brindes-v1`).
+- Repo `adm01-debug/Promo_Brindes_V1`. Site público B2B de catálogo e orçamento, sem preço nem pedido. Produção https://promo-brindes-v1.vercel.app (Vercel `tipromos-projects/promo-brindes-v1`).
 - Stack: React 19 + Vite + TypeScript, supabase-js. Backend = funções serverless Vercel em `api/*.ts` (sem Supabase Edge Functions). Node 24.15.0 / npm 11.17.0. Vitest, Playwright.
 - Pastas: `src/`, `api/`, `shared/`, `site-supabase/`, `scripts/`, `tests/`, `e2e/`; `vercel.json`; `.env.example`; `docs/RUNBOOK_*`, `docs/DATABASE_*`; `graphify-out/` ignorado. Onde fica o quê: `docs/agentes/mapa-repo.md`.
 - Convenções de código e commit: `.claude/skills/promo-brindes-v1/SKILL.md` (cópia idêntica em `.agents/skills/promo-brindes-v1/SKILL.md` para o Codex). Hooks de sessão e guardas do grafo: `.claude/settings.json` + `.claude/hooks/session-start.sh`; baseline do Codex em `.codex/`.
