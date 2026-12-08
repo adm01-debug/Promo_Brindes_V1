@@ -1,0 +1,172 @@
+name: Branches e refs órfãs (semanal)
+
+# R9 (c) / CRIT-4-3 / WF93 / WF94 / PC-19: vigia semanal, só leitura do repositório.
+# - Roda scripts/check-orphan-refs.mjs (o próprio script busca refs/autosave/*).
+# - Lista branches sem commit há mais de 60 dias e SEM PR aberta.
+# Mantém UMA issue 'Branches e refs órfãs', com o corpo atualizado a cada semana,
+# e a fecha quando a lista zera. NUNCA apaga branch nem ref: apagar é destrutivo
+# e fica para o dono pedir.
+
+on:
+  schedule:
+    # Toda segunda-feira às 11:17 UTC (08:17 de Brasília)
+    - cron: '17 11 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: stale-branches
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  report:
+    name: Relatar branches paradas e refs órfãs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Refs órfãs (scripts/check-orphan-refs.mjs)
+        id: orphans
+        run: |
+          # O script sai com código ≠ 0 quando acha órfão; o passo seguinte monta a
+          # issue com qualquer código, então a saída e o código são só capturados.
+          set +e
+          node scripts/check-orphan-refs.mjs > orfaos.txt 2>&1
+          rc=$?
+          set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          cat orfaos.txt
+
+      - name: Branches sem commit há mais de 60 dias
+        run: |
+          set -euo pipefail
+          git for-each-ref \
+            --sort=committerdate \
+            --format='%(refname:lstrip=3)%09%(committerdate:iso-strict)%09%(committerdate:unix)%09%(authorname)' \
+            refs/remotes/origin/ \
+            | awk -F '\t' '$1 != "HEAD" && $1 != "main"' > branches.tsv
+          wc -l < branches.tsv
+
+      - name: Atualizar a issue 'Branches e refs órfãs'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ORPHANS_RC: ${{ steps.orphans.outputs.rc }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const title = 'Branches e refs órfãs';
+            const cutoff = Math.floor(Date.now() / 1000) - 60 * 24 * 60 * 60;
+            const now = new Date().toISOString();
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const withOpenPr = new Set(
+              pulls
+                .filter((pull) => pull.head?.repo?.full_name === `${context.repo.owner}/${context.repo.repo}`)
+                .map((pull) => pull.head.ref),
+            );
+
+            const stale = fs.readFileSync('branches.tsv', 'utf8')
+              .split('\n')
+              .filter(Boolean)
+              .map((line) => {
+                const [name, date, unix, author] = line.split('\t');
+                return { name, date, unix: Number(unix), author };
+              })
+              .filter((branch) => branch.unix < cutoff && !withOpenPr.has(branch.name));
+
+            const orphansRc = process.env.ORPHANS_RC ?? 'desconhecido';
+            const orphansOut = fs.existsSync('orfaos.txt') ? fs.readFileSync('orfaos.txt', 'utf8').trim() : '(sem saída)';
+            const orphansPending = orphansRc !== '0';
+
+            const lines = [
+              '## Branches e refs órfãs — relatório semanal',
+              '',
+              'Este vigia só relata. **Nada é apagado automaticamente**: apagar branch ou ref fica para o dono pedir.',
+              '',
+              `### Branches sem commit há mais de 60 dias e sem PR aberta (${stale.length})`,
+              '',
+            ];
+            if (stale.length) {
+              lines.push('| Branch | Último commit | Autor |', '|---|---|---|');
+              for (const branch of stale) lines.push(`| \`${branch.name}\` | ${branch.date} | ${branch.author} |`);
+            } else {
+              lines.push('Nenhuma.');
+            }
+            lines.push(
+              '',
+              `### Refs órfãs (\`scripts/check-orphan-refs.mjs\`, código de saída ${orphansRc})`,
+              '',
+              '```text',
+              orphansOut.slice(0, 50000),
+              '```',
+              '',
+              'Cada órfão: ou o trabalho entra por PR, ou o blob entra em `scripts/orphan-refs-baseline.json` com o motivo.',
+              '',
+              `_Atualizado em ${now} — ${run}_`,
+            );
+            const body = lines.join('\n');
+
+            core.summary.addRaw(body);
+            await core.summary.write();
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
+
+            if (!stale.length && !orphansPending) {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body: `Lista zerada em ${now}: nenhuma branch parada sem PR e nenhum ref órfão. Fechando.\n\nRodada: ${run}`,
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  state: 'closed',
+                  state_reason: 'completed',
+                });
+              }
+              return;
+            }
+
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['maintenance'],
+              });
+            }

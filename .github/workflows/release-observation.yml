@@ -1,0 +1,146 @@
+name: Observação pós-release (60 min)
+
+# D22 (ajustado pela objeção): a janela de observação NÃO é passo do release.yml.
+# Lá o job deploy-vercel tem timeout de 20 min e o concurrency group
+# 'production-release' seguraria qualquer hotfix por 60 min. Aqui ela roda à parte,
+# disparada quando o release conclui com sucesso na main: consulta /api/health a
+# cada 5 min por 60 min. Falha marca a run e abre/comenta a issue
+# 'Observação pós-release falhou — <sha7>' (label release). Sem rollback automático.
+# Runtime errors da Vercel ficam para quando houver acesso ao projeto (C5).
+
+on:
+  workflow_run:
+    workflows: ['Release isolated database then Vercel']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  observe:
+    name: Observar /api/health por 60 min
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    # Concurrency no JOB, não no workflow: a de workflow vale ao criar a run, antes deste
+    # `if`. Um release com falha ou cancelado criaria uma run que cancelaria a observação
+    # em curso e depois pularia o próprio job, deixando a produção sem observação. Aqui só
+    # entra no grupo a run cujo job passou no `if`, e um release verde novo substitui o anterior.
+    concurrency:
+      group: release-observation
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      HEALTH_URL: https://promo-brindes-v1.vercel.app/api/health
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: Consultar /api/health a cada 5 min por 60 min
+        id: probe
+        run: |
+          set -uo pipefail
+          checks=13 # t = 0, 5, ..., 60 min, ancorado no início para não passar do timeout
+          start="$(date +%s)"
+          for i in $(seq 1 "$checks"); do
+            target=$(( start + (i - 1) * 300 ))
+            now="$(date +%s)"
+            if [ "$now" -lt "$target" ]; then sleep $(( target - now )); fi
+            ok=false
+            status=000
+            for attempt in 1 2 3; do
+              rm -f health.json
+              status="$(curl -sS --max-time 20 -o health.json -w '%{http_code}' "$HEALTH_URL")" || true
+              [ -n "$status" ] || status=000
+              if [ "$status" = 200 ] && jq -e '.ok == true' health.json > /dev/null 2>&1; then
+                ok=true
+                break
+              fi
+              if [ "$attempt" -lt 3 ]; then sleep 10; fi
+            done
+            stamp="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+            if [ "$ok" != true ]; then
+              detail="$(head -c 300 health.json 2>/dev/null | tr -d '\r\n' || true)"
+              echo "::error::Checagem $i/$checks em $stamp: HTTP $status após 3 tentativas — $detail"
+              {
+                echo "failed_at=$stamp"
+                echo "check=$i/$checks"
+                echo "http_status=$status"
+                echo "detail=$detail"
+              } >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            echo "Checagem $i/$checks em $stamp: ok"
+          done
+          echo "Janela de 60 min concluída sem falha para $RELEASE_SHA."
+
+      - name: Abrir ou comentar a issue da observação
+        if: failure() && steps.probe.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          FAILED_AT: ${{ steps.probe.outputs.failed_at }}
+          CHECK: ${{ steps.probe.outputs.check }}
+          HTTP_STATUS: ${{ steps.probe.outputs.http_status }}
+          DETAIL: ${{ steps.probe.outputs.detail }}
+        with:
+          script: |
+            const sha = process.env.RELEASE_SHA;
+            const title = `Observação pós-release falhou — ${sha.slice(0, 7)}`;
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              `## /api/health falhou durante a janela de observação do release \`${sha}\``,
+              '',
+              `- URL: ${process.env.HEALTH_URL}`,
+              `- checagem: ${process.env.CHECK || '?'} (a cada 5 min por 60 min, 3 tentativas cada)`,
+              `- quando: ${process.env.FAILED_AT || '?'}`,
+              `- HTTP: ${process.env.HTTP_STATUS || '?'}`,
+              `- resposta: \`${(process.env.DETAIL || '—').replace(/`/g, "'")}\``,
+              '',
+              'Sem rollback automático. Decidir com `docs/RUNBOOK_RELEASE.md` (rollback manual pela Vercel, se for o caso).',
+              '',
+              `Rodada: ${run}`,
+            ].join('\n');
+
+            try {
+              await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: 'release' });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: 'release',
+                color: 'B60205',
+                description: 'Release e observação pós-release',
+              });
+            }
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'release',
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['release'],
+              });
+            }

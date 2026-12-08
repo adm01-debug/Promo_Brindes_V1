@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+type VercelConfig = {
+  crons?: Array<{ path: string; schedule: string }>;
+  headers?: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+};
+
+const repoRoot = process.cwd();
+const config = JSON.parse(readFileSync(join(repoRoot, 'vercel.json'), 'utf8')) as VercelConfig;
+
+function handlerPath(route: string): string {
+  return join(repoRoot, `${route.replace(/^\//, '')}.ts`);
+}
+
+function routeSource(source: string): string {
+  return readFileSync(handlerPath(source), 'utf8');
+}
+
+/**
+ * FE 089: o cron e a unica coisa que mantem fila, retencao e watchdog vivos.
+ * Um caminho errado ou um job que nao valida CRON_SECRET falha em silencio
+ * no painel da Vercel; este contrato transforma isso em erro de CI.
+ */
+describe('contrato de crons da Vercel (FE 089)', () => {
+  const crons = config.crons ?? [];
+
+  it('declara pelo menos um cron e nunca duplica o mesmo caminho', () => {
+    expect(crons.length).toBeGreaterThan(0);
+    const paths = crons.map((cron) => cron.path);
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it.each([
+    ['/api/retention', '0 3 * * *'],
+    ['/api/notifications', '*/15 * * * *'],
+    ['/api/commercial-alerts', '*/5 * * * *'],
+    ['/api/cron-watchdog', '*/30 * * * *'],
+  ])('%s existe no repositorio e mantem a cadencia esperada', (path, schedule) => {
+    const cron = crons.find((candidate) => candidate.path === path);
+    expect(cron, `cron ${path} ausente em vercel.json`).toBeDefined();
+    expect(cron?.schedule).toBe(schedule);
+    expect(existsSync(handlerPath(path))).toBe(true);
+  });
+
+  it('todo cron protegido valida CRON_SECRET no proprio handler', () => {
+    const semAuth = crons
+      .map((cron) => cron.path)
+      .filter((path) => !routeSource(path).includes('CRON_SECRET'));
+    expect(semAuth).toEqual([]);
+  });
+
+  it('nenhum cron aponta para rota que so aceita requisicao de navegador', () => {
+    for (const cron of crons) {
+      const source = routeSource(cron.path);
+      expect(source).toMatch(/export default async function handler/);
+    }
+  });
+});
+
+describe('contrato de headers da Vercel (FE 089)', () => {
+  const headers = config.headers ?? [];
+  const robotsValueOf = (source: string) => headers
+    .find((entry) => entry.source === source)
+    ?.headers.find((header) => header.key === 'X-Robots-Tag')?.value;
+
+  it.each(['/minha-conta', '/minha-conta/(.*)', '/admin/orcamentos', '/admin/contatos', '/entrar', '/auth/confirm', '/definir-senha'])(
+    '%s fica fora dos buscadores',
+    (source) => {
+      expect(robotsValueOf(source)).toBe('noindex, nofollow, noarchive');
+    },
+  );
+
+  it('nenhum header declara chave vazia ou valor vazio', () => {
+    const invalidos = headers.flatMap((entry) => entry.headers.filter((header) => !header.key.trim() || !header.value.trim()));
+    expect(invalidos).toEqual([]);
+  });
+});
+
+/**
+ * E-182: scripts/verify-vercel-artifact.mjs só roda no release, depois do merge.
+ * A parte do contrato que não depende do artefato de build fica aqui, no gate da
+ * PR: renomear uma função sem atualizar vercel.json reprova a PR, não o release.
+ */
+describe('contrato estático de funções da Vercel (E-182)', () => {
+  const full = config as VercelConfig & {
+    functions?: Record<string, { maxDuration?: number }>;
+    rewrites?: Array<{ source: string; destination: string }>;
+  };
+  const functions = full.functions ?? {};
+  // Rewrites e crons citam a função sem extensão: /api/site-page?page=x → api/site-page.ts.
+  const citedFunctions = [...new Set([
+    ...(full.rewrites ?? []).map((rewrite) => rewrite.destination),
+    ...(full.crons ?? []).map((cron) => cron.path),
+  ]
+    .filter((target) => target.startsWith('/api/'))
+    .map((target) => `${(target.split('?')[0] ?? target).replace(/^\//, '')}.ts`))];
+
+  it('cada caminho em functions corresponde a um arquivo existente em api/', () => {
+    const ausentes = Object.keys(functions).filter((source) => !existsSync(join(repoRoot, source)));
+    expect(ausentes).toEqual([]);
+  });
+
+  it('cada função declarada tem maxDuration numérico positivo', () => {
+    const semDuracao = Object.entries(functions)
+      .filter(([, entry]) => !(typeof entry.maxDuration === 'number' && entry.maxDuration > 0))
+      .map(([source]) => source);
+    expect(semDuracao).toEqual([]);
+  });
+
+  it('cada função citada por rewrite ou cron existe e tem maxDuration declarado', () => {
+    expect(citedFunctions.length).toBeGreaterThan(0);
+    expect(citedFunctions.filter((source) => !existsSync(join(repoRoot, source)))).toEqual([]);
+    expect(citedFunctions.filter((source) => typeof functions[source]?.maxDuration !== 'number')).toEqual([]);
+  });
+});

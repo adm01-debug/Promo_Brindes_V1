@@ -1,0 +1,304 @@
+## Bloco G — Kit, caixa e revista (Z-171..Z-205)
+
+### Z-171 · Modelos de kit por ocasião
+Origem: V4 `src/components/kit-builder/{KitTemplates,KitOccasionSelector}.tsx`, `kit-library/*` (lógica de modelo e categorias) · Toca: `src/lib/kitBuilder.ts` (`KIT_TEMPLATES` ganha onboarding, press kit, evento, fim de ano, home office, boas-vindas de cliente, item base + customizáveis), testes · Depende: Z-040, D22 · Gate: C, T
+- [ ] Cada modelo lista categorias, não SKUs; itens sugeridos vêm dos 40 por categoria; textos no guia de voz
+
+### Z-172 · Seletor de caixa
+Origem: V4 `kit-builder/{BoxSelector.tsx,BoxSelector.types.ts,BoxComparisonDialog.tsx}` → `src/lib/pg4/kit/` · Toca: `KitBuilderPage.tsx`, `content/caixas.json` (caixas reais da Promo: dimensões internas, material, foto; conteúdo) · Depende: ZD-01, Z-027 · Gate: C, T
+- [ ] Caixas reais cadastradas por conteúdo (não inventadas); recomendação por volume dos itens (`kitPackagingAdvice` + volume)
+
+### Z-173 · Caixa isométrica: cabe ou não cabe
+Origem: V4 `kit-builder/{KitIsometricPreview.tsx,VolumeIndicator.tsx,kitMockupDimensions.ts}` · Toca: `src/lib/pg4/kit/*`, `KitBuilderPage.tsx` · Depende: Z-172 · Gate: C
+- [ ] Dimensões dos itens vêm de `v_site_products_public` (quando houver) ou de `content`; sem dimensão, item aparece "sem medida" e não conta no volume; indicador semântico (cabe, apertado, não cabe)
+- [ ] Nenhuma caixa padrão serve → "nosso time monta a embalagem" + sugestão de dividir em dois kits (F01)
+
+### Z-174 · Embalagem e mensagem no kit (CA067)
+Toca: `KitBuilderPage.tsx`, `kitBuilder.ts`, `quoteBriefing.ts` (kit com embalagem e múltiplos no briefing; contrato `preserve_kits_in_*` já guarda kit) · Depende: Z-172 · Gate: C
+- [ ] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
+- [ ] Campo "quero embalagem personalizada" vai no briefing como texto (F14)
+
+### Z-175 · Abertura da caixa (animação)
+Origem: `gsap` (já no projeto), mockup Z-040 · Toca: `src/components/kit/BoxOpening.tsx` · Depende: Z-173 · Gate: C, V
+- [ ] Caixa fechada → toque → tampa → itens um a um → mensagem; 4 s no total; pulável; `prefers-reduced-motion` mostra o estado final direto; `aria-live` descreve
+
+### Z-176 · Link compartilhado do kit mostra a abertura
+Toca: `SharedSelectionPage.tsx` · Depende: Z-175, `preserve_kits_in_shared_selections` · Gate: C
+- [ ] Seleção compartilhada com kit abre com a animação; OG do link = caixa fechada com nome do kit (`api/og-card.ts` tipo `kit`)
+- [ ] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17)
+
+### Z-177 · Kit por uma frase: função `api/kit-ai.ts`
+Origem: V4 `supabase/functions/kit-ai-builder/index.ts` (prompt, esquema Zod de saída: box keywords, item keywords, kit_type, justificativa) · Toca: `api/kit-ai.ts`, `tests/api/kit-ai.test.ts` · Depende: Z-029, ZD-02 · Gate: C, S
+- [ ] Saída mapeada para categorias dos 40 e caixas de `content/caixas.json`; nunca cita preço ou prazo (prompt proíbe; teste com casos adversos); limite de uso; log sem texto da pessoa
+
+### Z-178 · Identidade do kit (nome, cor, ícone)
+Origem: V4 `kit-identity-suggest/index.ts` · Toca: `api/kit-ai.ts` (segundo modo), `src/components/kit/KitIdentity.tsx` · Depende: Z-177 · Gate: C, T
+- [ ] Sugestão de tag, cor e ícone (lucide) a partir do nome que a pessoa deu; a pessoa pode trocar tudo; limite 8 (nenhum rótulo negativo)
+
+### Z-179 · Tela "monte seu kit em uma frase"
+Toca: `KitBuilderPage.tsx`, `src/components/kit/KitPrompt.tsx` · Depende: Z-177, Z-178, Z-047 · Gate: C, V
+- [ ] Campo com exemplo; resultado = modelo + itens sugeridos; "é só uma sugestão: mude o que quiser" (limite de autonomia); saída para o catálogo
+
+### Z-180 · Kit no feed e no quiz
+Depende: Z-059, Z-091, Z-171 · Gate: C
+- [ ] Item kit do feed usa o modelo mais próximo do `campaignBrief`; resultado do quiz oferece "montar kit com este estilo"
+
+### Z-181 · Eventos do kit
+Depende: Z-008 · Gate: C
+- [ ] `kit_template_pick`, `kit_box_pick`, `kit_open_box` (`pulou: sim|nao`), `kit_ai_request`, `kit_share`
+
+### Z-182 · e2e do kit
+Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
+- [ ] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing
+
+### Z-183 · Verificador cobre o kit
+Depende: Z-171, Z-178 · Gate: T
+- [ ] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**`
+
+### Z-184 · Teste com os 5 analistas: kit
+Depende: Z-182 · Gate: T
+- [ ] Tarefa 2 do roteiro; "a abertura ajudou a imaginar quem recebe?"
+
+### Z-185 · Ajustes do teste do kit
+Depende: Z-184 · Gate: C, V (se visual)
+- [ ] Registrados ou "sem ajustes"
+
+### Z-186 · Relatório parcial: kit
+Depende: Z-185 · Gate: —
+- [ ] Estado das etapas Z-171..Z-185
+
+### Z-187 · Porte dos modelos de revista
+Origem: V4 `src/pages/magazine/components/templates/{TemplateRegistry.ts,shared.ts,chrome.tsx}`, `corporate/CorporateHeroTemplate.tsx`, `catalog/Grid2x3Template.tsx`, `catalog/GiftSetShowcaseTemplate.tsx`, `editorial/HeroGridTemplate.tsx`; `components/MagazinePageRenderer.tsx`; `pagination.ts`; `magazine.css` · Toca: `src/lib/pg4/magazine/*` · Depende: ZD-01, Z-027, Z-005 · Gate: C
+- [ ] 4 modelos portados com cabeçalho de origem; `PriceTag` e `SkuChip` removidos ou desligados por `content_settings.showPrice=false`; `formatPrice`/`itemPrice` só com ZD-03; testes do V4 adaptados (`pagination.test.ts`, `MagazinePageRenderer.editorial.test.tsx`)
+- [ ] Fontes serifadas dos modelos via `@fontsource/<serif escolhida>` (CSP `font-src 'self'`); descobrir a fonte real em `magazine.css` (`--mag-heading`, `--mag-body`) antes de escolher
+- [ ] Dependências internas do V4 que os modelos importam (`cn` de `@/lib/utils`, ícones `lucide-react`, componentes de `chrome.tsx`) resolvidas: `cn` portado como helper mínimo (`clsx` + `tailwind-merge`) em `src/lib/pg4/utils.ts`; nenhum import de `@/` sobra
+- [ ] Testes de renderização com 1, 2, 7 e 40 itens (G07)
+
+### Z-188 · Conversor seleção → revista
+Objetivo: `magazine_items.product_snapshot` a partir do contrato público · Toca: `src/lib/magazineFromSelection.ts`, teste · Depende: Z-187, `src/lib/quoteItems.ts` · Gate: C
+- [ ] Mapeia `v_site_products_public` + `content` (vídeo como mídia, "por que" como texto) para o `MagazineItem` do V4; `branding` = kit de marca (Z-243) ou nome/cores padrão; sem campo vazio quebrar o modelo
+
+### Z-189 · Leitor público da revista no site
+Origem: V4 `PublicMagazineView.tsx`, `hooks/{useMagazineReaderState,useMagazineBookmarks,usePageZoom,usePresentationMode}.ts` (lógica); pele própria · Toca: `src/pages/MagazinePage.tsx` (`/revista/:token`), `src/lib/pg4/magazine/reader/*` · Depende: Z-188, Z-042 · Gate: C, V
+- [ ] Celular: uma página por tela com `scroll-snap`; última página lida lembrada; favoritar página; compartilhar (WhatsApp, copiar); imprimir
+- [ ] Token = token da seleção compartilhada já existente (`api/shared-selections.ts`), sem DDL; a revista anônima vive e morre com a seleção (retenção e revogação de `expand_shared_selection_retention`), e isso fica escrito na tela; a versão da conta (Z-249) guarda cópia própria
+- [ ] Rota `/revista/:token` e `/revista/:token/imprimir`: rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG dinâmico
+- [ ] CTA "monte a sua" para quem chega pelo link (A02)
+
+### Z-190 · Capa e última página
+Toca: `src/lib/pg4/magazine/templates/cover.tsx`, `approvalPage.tsx` · Depende: Z-189 · Gate: C, T
+- [ ] Capa: "Catálogo exclusivo para [Empresa]" (texto do V4) com logo quando houver, nome da campanha dado pela pessoa, data; última página: o que aprovar (itens, quantidades, prazo pretendido, contato do vendedor)
+
+### Z-191 · OG da revista
+Toca: `api/og-card.ts` (tipo `revista`), `api/site-page.ts` · Depende: Z-092, Z-190 · Gate: C
+- [ ] Preview do link = capa; teste manual com captura no WhatsApp
+
+### Z-192 · Impressão/PDF da revista
+Origem: V4 `MagazinePrintPage.tsx`, `printReadiness.ts` · Toca: `src/pages/MagazinePrintPage.tsx` (`/revista/:token/imprimir`) · Depende: Z-189 · Gate: C
+- [ ] A4 por página, imagens carregadas antes de `window.print()` (readiness portado), sem menus; CA066 (PDF com objetivo e especificações) absorvido
+
+### Z-193 · Escolha de modelo na seleção
+Toca: `QuoteDrawer.tsx`, `SharedSelectionPage.tsx` · Depende: Z-189 · Gate: C, V
+- [ ] "Ver como revista" com 4 miniaturas (renderizadas do próprio modelo com 1 item, como o `MagazineCardThumbnail` do V4); escolha lembrada localmente
+- [ ] Reordenar itens (mover para cima/baixo) e ocultar item só na revista, sem tirar da seleção (G14, G24)
+- [ ] Tela do link lembra: "o link é um retrato de <data>; alterou? gere outro" (S17)
+
+### Z-194 · Logo na revista exige consentimento no compartilhar
+Toca: `src/components/share/ConsentLogo.tsx`, `api/briefing-assets.ts` (reuso do bucket) · Depende: Z-189, LGPD 3.5 · Gate: C, T
+- [ ] Checkbox desmarcado por padrão (sem consentimento disfarçado); texto diz onde o logo fica e como apagar; sem marcar, a capa sai sem logo
+- [ ] Declaração "tenho direito de usar esta marca" no consentimento (G11)
+- [ ] Logo em página pública só com conta e consentimento marcado; a revista pública traz link "denunciar uso indevido" (abre e-mail com o token); o operador do back-office revoga qualquer seleção compartilhada pela revogação já existente, e a revista some junto (T07, T09)
+
+### Z-195 · Revista no feed e no fim do swipe/quiz
+Depende: Z-193, Z-116, Z-090 · Gate: C
+- [ ] "Ver como revista" em todo lugar que termina com seleção
+
+### Z-196 · Eventos da revista
+Depende: Z-008 · Gate: C
+- [ ] `magazine_create` (`modelo`), `magazine_open` (`origem: 'link'|'propria'`), `magazine_share`, `magazine_print`
+
+### Z-197 · Acessibilidade da revista
+Depende: Z-189 · Gate: C
+- [ ] Leitor de tela lê página a página; `alt` de cada item; zoom por teclado; contraste dos modelos revisado (o V4 tem `blue-premium.css` com fundos escuros)
+
+### Z-198 · Desempenho da revista
+Depende: Z-197 · Gate: C
+- [ ] Chunk ≤ 120 kB; imagens por página carregadas sob demanda; LCP da capa ≤ 2,5 s
+
+### Z-199 · e2e da revista
+Toca: `e2e/magazine.mobile.spec.ts`, `e2e/magazine.print.spec.ts` · Depende: Z-192..Z-194 · Gate: C
+- [ ] Seleção → modelo → revista → compartilhar → abrir link anônimo → imprimir
+
+### Z-200 · Teste com os 5 analistas: revista e aprovação
+Depende: Z-199, Z-220 · Gate: T
+- [ ] Tarefa 3 do roteiro ("mande para o chefe"): revista ou página de aprovação, qual escolhem e por quê
+
+### Z-201 · Ajustes do teste
+Depende: Z-200 · Gate: C, V (se visual)
+- [ ] Registrados ou "sem ajustes"
+
+### Z-202 · Verificador cobre a revista
+Depende: Z-190 · Gate: T
+- [ ] `persuasion:check` e `claims:check` sobre `src/lib/pg4/magazine/**`
+
+### Z-203 · Ligar `VITE_MAGAZINE`
+Depende: Z-201, Z-202 · Gate: C
+- [ ] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+
+### Z-204 · Pedido de RPC de importação para o V4 (ZD-10)
+Origem: V4 `magazine-import-local`, RPCs `magazine_*_v2` · Toca: `docs/decisoes/` · Depende: ZD-10 · Gate: G, D
+- [ ] Especificação: `magazine_import_from_site(p_payload jsonb)` SECURITY DEFINER, chamada pelo back-office do site com JWT de operador quando o briefing chega; dono do Promo Gifts aplica
+
+### Z-205 · Importação da revista no envio do briefing (fase 2)
+Toca: `api/quote-requests.ts` (gancho após persistir), `api/_lib/magazineExport.ts` · Depende: Z-204 (RPC existente) · Gate: C, B (se precisar de coluna no site)
+- [ ] Revista do cliente vira revista do vendedor no V4 com `organization_id` da Promo; link de volta no Promo Champions; sem RPC, etapa `bloqueada`
+
+## Bloco H — Aprovação, apresentação, conversa, calendário (Z-206..Z-235)
+
+### Z-206 · Página de aprovação a partir da seleção compartilhada (CA061)
+Origem: `SharedSelectionPage.tsx`, `api/shared-selections.ts`, mockup Z-041 · Toca: `src/pages/ApprovalPage.tsx` (`/aprovar/:token`), `src/components/approval/*` · Depende: Z-049, Z-073 · Gate: C, V
+- [ ] Capa com resumo de 30 s: nome da campanha, ideia em uma frase (escritos pela pessoa), nº de itens, quantidade, prazo pretendido, o que precisa ser aprovado; mobile-first
+- [ ] Itens com foto/vídeo, "por que" (motivo de Z-073 ou `content.vidaDoBrinde.resumo`), quantidade; sem preço até ZD-03
+- [ ] Token = o mesmo da seleção compartilhada (sem DDL)
+- [ ] Rota `/aprovar/:token` (e `/imprimir`): rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG dinâmico
+- [ ] Toda página por token (`/aprovar`, `/revista`, `/presente`, seleção compartilhada) traz CTA "monte a sua campanha" para o feed/quiz: quem recebe o link é o próximo visitante (cenário A02)
+- [ ] Capa mostra "gerada em <data e hora>" e "versão N" (contador local por campanha); quem recebe dois links sabe qual é o mais novo (S03)
+- [ ] Capa traz "montado por <primeiro nome, opcional>" e "por que escolhi" em primeira pessoa: a página é a proposta de quem montou, não um catálogo (G23)
+
+### Z-207 · Nome da campanha e ideia como campos da seleção
+Toca: `src/lib/quoteItems.ts` / `customerSelections.ts` (campos `campaignName`, `campaignIdea` ≤ 140 caracteres no JSON já aceito pelo contrato de seleção compartilhada; confirmar em `tests/verify-shared-selection-contract.node.mjs`) · Depende: Z-206 · Gate: C
+- [ ] Se o contrato não aceitar, abrir etapa de DDL no lote ZD-07 e marcar `bloqueada`
+- [ ] Campos da capa não entram em `create_site_shared_selection` (contrato sem campos livres): viajam no token `?c=` (Z-098) e, com conta, ficam em `magazines` (Z-249) (S01, Z15)
+
+### Z-208 · Modo apresentação
+Origem: V4 `src/components/presentation/PresentationMode.tsx`, `hooks/usePresentationMode.ts` → `src/lib/pg4/presentation/` · Toca: `ApprovalPage.tsx` · Depende: Z-206, ZD-01 · Gate: C, V
+- [ ] Tela cheia, um item por slide, setas e toque, sem menus, sem preço; sai com Esc; funciona em TV via celular (viewport grande)
+
+### Z-209 · PDF da aprovação
+Toca: `src/pages/ApprovalPrintPage.tsx` · Depende: Z-206, Z-192 (readiness) · Gate: C
+- [ ] A4 com capa e itens; mesmo readiness da revista
+
+### Z-210 · Motivos e índice de uso na aprovação
+Depende: Z-073, Z-122, Z-206 · Gate: C, T
+- [ ] "Por que cada um funciona" = motivo da pessoa + índice de uso com fonte; sem elogio automático
+
+### Z-211 · Prazo honesto na aprovação
+Depende: Z-159, Z-206 · Gate: C
+- [ ] "Pedindo até X, chega até Y" quando houver regra; ausente sem D13/view
+
+### Z-212 · OG da página de aprovação
+Toca: `api/og-card.ts` (tipo `aprovacao`) · Depende: Z-092, Z-206 · Gate: C
+- [ ] Preview = capa com nome da campanha e 3 itens; sem nome de pessoa
+
+### Z-213 · "Aprovo" v1: sem persistência (respeita D17)
+Toca: `src/components/approval/ApproveActions.tsx` · Depende: Z-206, ZD-08 · Gate: C, T
+- [ ] Botão "aprovo" abre `https://wa.me/?text=...` (sem número: o WhatsApp abre o seletor de contato; nada é guardado) com a mensagem "Aprovei a campanha X — itens…"; botão "pedir ajuste" idem com campo de texto que vai no corpo da mensagem
+- [ ] Evento `approval_marked` (`acao: 'aprovo'|'ajuste'`) sem conteúdo
+- [ ] Sem WhatsApp (desktop) → "copiar mensagem de aprovação" (G23)
+
+### Z-214 · "Pedir orçamento oficial" para quem recebe o link
+Toca: `ApprovalPage.tsx`, `whatsappContact.ts` · Depende: Z-213 · Gate: C, T
+- [ ] Leva ao `/orcamento` com a seleção importada (como Z-098) ou ao WhatsApp da Promo com o contexto; quem aprova pode virar quem pede
+- [ ] Botão "Juntar com a minha seleção" ao lado de "Substituir" (Z-098) (S08)
+- [ ] Rótulo visível segue o glossário de Z-010: "Pedir preço" (G01); o nome interno da rota e dos eventos não muda
+
+### Z-215 · Pré-requisito do "aprovo" persistido: métrica
+Depende: Z-213, Z-203 · Gate: —
+- [ ] 30 páginas de aprovação abertas por terceiros na linha de base (critério de ZD-08) registradas; sem isso, Z-216..Z-218 ficam `adiadas por decisão`
+
+### Z-216 · DDL: eventos de aprovação (lote ZD-07)
+Origem: V4 `favorite_item_reactions` (modelo) · Toca: `site-supabase/supabase/migrations/<ts>_add_approval_events.sql`, pgTAP, RPC `record_approval_event(token, acao, nome_opcional)` com limite por token · Depende: ZD-08, ZD-07 · Gate: B
+- [ ] Sem dado pessoal obrigatório; nome opcional ≤ 60 caracteres; retenção declarada (aviso D8)
+
+### Z-217 · "Aprovo" persistido e reação por item
+Toca: `ApproveActions.tsx`, `api/shared-selections.ts` · Depende: Z-216 aplicada · Gate: C
+- [ ] Marcação aparece para quem enviou (na seleção salva) e no briefing
+
+### Z-218 · Aprovação chega ao vendedor
+Toca: `api/quote-requests.ts`, `quoteBriefing.ts`, `BackofficePage.tsx` · Depende: Z-217 · Gate: C
+- [ ] Briefing traz "aprovado por <nome opcional> em <data>"; back-office mostra; Promo Champions recebe pelo canal já existente (campo livre; confirmar em Z-224)
+
+### Z-219 · Conversa com contexto: mensagem pré-preenchida (CA088)
+Origem: `src/lib/whatsappContact.ts`, `quoteBriefing.ts` · Toca: `whatsappContact.ts`, `ContactPage.tsx`, `QuoteDrawer.tsx` · Depende: Z-091, Z-116 · Gate: C, T
+- [ ] WhatsApp abre com nome da campanha, público, verba (faixa), prazo, itens (até 8) e link da seleção; texto no guia de voz; nada que a pessoa não tenha digitado
+- [ ] Chip opcional "quero uma amostra" na mensagem (sem promessa de gratuidade) (E17)
+- [ ] Mensagem limitada a 8 itens e ~1.500 caracteres; excedente vira "…(mais N itens no link)" (H16)
+
+### Z-220 · Quem atende: rosto, nome, horário, prazo de resposta
+Toca: `ContactPage.tsx`, `src/components/contact/WhoAnswers.tsx`, `content/atendimento.json` · Depende: D12, D4, Z-043 · Gate: C, T, D
+- [ ] Foto real e nome (autorização por escrito no `content`), horário oficial (D12), "respondemos em até 4 horas úteis" (D4 respondida em 02/12); sem as decisões, bloco mostra só "nosso time de especialistas"
+- [ ] Texto "quem atende você" no lugar de "nosso time de especialistas" onde a regra herdada não exigir a frase aprovada (G03)
+- [ ] Nota e contagem de avaliações do perfil do Google da Promo lidas por `scripts/google-rating.mjs` (Places API, semanal, grava `content/atendimento.json → google`), com link para o perfil; nunca digitada à mão; se a leitura falhar ou a nota tiver mais de 30 dias, o bloco some (G19)
+
+### Z-221 · Confirmação automática no WhatsApp
+Origem: `api/notification-events-whatsapp.ts`, fila `add_quote_notification_outbox` · Toca: `api/notification-events-whatsapp.ts`, texto da confirmação (D5) · Depende: D7 (função ligada), D5, Z-219 · Gate: C, T, D
+- [ ] Ao receber briefing com telefone e consentimento, mensagem "recebemos, <nome> responde até <prazo>" pela Evolution API já configurada; sem D7, `bloqueada`
+- [ ] Fora do horário oficial (D12), a confirmação diz quando a resposta começa (A15)
+
+### Z-222 · SLA visível no back-office
+Toca: `BackofficePage.tsx`, `commercialBackofficeContract.ts` · Depende: D4 · Gate: C
+- [ ] Idade do pedido e prazo (D4) na lista; alerta já existente (`commercial-alerts`) usa o mesmo prazo
+- [ ] SLA contado em dias úteis com o calendário de feriados do site (`shared/holidays.ts`, mesma fonte de Z-227); feriado prolongado não vira atraso (Q07)
+- [ ] D4 respondida (02/12): SLA = 4 horas úteis; alerta no back-office em 3 h
+
+### Z-223 · Roteiro do vendedor para briefing com contexto
+Toca: `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md` · Depende: Z-219 · Gate: T
+- [ ] Como responder sem perguntar de novo o que o quiz já disse; o que confirmar; tom alinhado ao guia de voz
+- [ ] Cinco frases-modelo de resposta no guia de voz (H17)
+- [ ] Glossário de 1 linha para cada mecânica de experiência (unboxing, QR, votação, missão, foto) e para "veio de: quiz | swipe | ideia IA | feed | revista" (S14, W10)
+
+### Z-224 · Campos novos no briefing e no Promo Champions
+Toca: `api/quote-requests.ts`, `api/_lib/contracts.ts`, `quoteBriefing.ts` · Depende: Z-091 · Gate: C (ou B se precisar de coluna)
+- [ ] Estilo, ideia, resultado do quiz, nome da campanha entram em `contact.notes` (texto livre já aceito por `api/_lib/contracts.ts`, máximo 800 caracteres) num formato compacto com ordem de prioridade (nome da campanha, público, verba, prazo, ideia, estilo) e corte com reticências; `campaign.source` continua `finder`/`commemorative_date` (enum do contrato) até haver decisão de ampliar o contrato; teste de contrato
+- [ ] Pedido ao dono do Promo Champions para exibir o bloco ao vendedor (`docs/decisoes/`)
+- [ ] Aviso "você enviou um briefing parecido há N minutos", sem bloquear (H08)
+- [ ] Link da seleção/revista entra no `contact.notes` para o vendedor abrir (H11)
+- [ ] `contact.notes` começa com "veio de: <quiz | swipe | ideia IA | feed | revista | presente>" (mesmo enum de `share_landing`) (W10)
+- [ ] Campo "como prefere a resposta": WhatsApp (padrão) / e-mail / pode ligar; vai em `contact.notes` como "responder por: <opção>"; o roteiro do vendedor (Z-223) obedece — ligar sem pedido é proibido (G20)
+
+### Z-225 · Calendário de momentos da relação (CA030)
+Origem: `CommemorativeDatesPage.tsx`, `commemorativeDates.ts`, `customer_occasion_favorites` · Toca: `CommemorativeDatesPage.tsx`, `src/lib/relationshipMoments.ts` · Depende: Z-049 · Gate: C, T
+- [ ] Além das datas públicas, momentos da empresa (aniversário de contrato, meta batida, aniversário de casa) adicionados pela pessoa; anônimo = `localStore`; logado = tabela `customer_moments` do lote ZD-07 (Z-239), porque `customer_occasion_favorites` só aceita `occasion_id` das datas públicas (slug com check constraint) e não guarda data própria
+
+### Z-226 · Lembrete por `.ics` e por WhatsApp
+Toca: `src/lib/ics.ts`, `CommemorativeDatesPage.tsx` · Depende: Z-225, Z-158 · Gate: C
+- [ ] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
+- [ ] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08)
+
+### Z-227 · Datas comemorativas: mesma fonte do V4
+Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) · Toca: `content/datas/<ano>.json`, `commemorativeDates.ts` · Depende: ZD-09 · Gate: C
+- [ ] Se a fonte do V4 for exportável, importar por script anual; senão, manter a lista do site
+- [ ] Validador avisa (não falha) quando faltam menos de 60 dias para o fim do ano e `content/datas/<ano+1>.json` não existe (Q11)
+
+### Z-228 · Celebração com limite
+Origem: V4 `src/components/effects/{SuccessCelebration,MiniConfetti}.tsx` (ideia) → `canvas-confetti` sob demanda · Toca: `QuotePage.tsx` (confirmação), `ApproveActions.tsx` · Depende: Z-213 · Gate: C
+- [ ] Só em "briefing enviado" e "aprovo"; `prefers-reduced-motion` desliga; nunca em salvar/clicar
+
+### Z-229 · Eventos de aprovação e conversa
+Depende: Z-008 · Gate: C
+- [ ] `approval_open` (`origem: 'link'|'propria'`), `approval_marked`, `approval_present`, `contact_whatsapp_prefilled`, `calendar_ics`, `calendar_whatsapp`
+
+### Z-230 · e2e da aprovação e da conversa
+Toca: `e2e/approval.mobile.spec.ts`, `e2e/contact-context.mobile.spec.ts` · Depende: Z-206..Z-214, Z-219 · Gate: C
+- [ ] Seleção → aprovação → apresentação → PDF → "aprovo" (link do WhatsApp conferido) → "pedir orçamento oficial" → `/orcamento` com itens
+
+### Z-231 · Acessibilidade do bloco
+Depende: Z-230 · Gate: C
+- [ ] `axe` sem violações sérias em `/aprovar/:token`, `/contato`, `/datas-comemorativas`
+
+### Z-232 · Verificador cobre o bloco
+Depende: Z-206..Z-226 · Gate: T
+- [ ] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts`
+
+### Z-233 · Teste com os 5 analistas: conversa
+Depende: Z-230 · Gate: T
+- [ ] "Você mandaria essa mensagem para o vendedor como está?"; ajustes de texto
+
+### Z-234 · Ajustes do teste
+Depende: Z-233 · Gate: C
+- [ ] Registrados ou "sem ajustes"
+
+### Z-235 · Relatório do bloco H
+Depende: Z-234 · Gate: —
+- [ ] Estado; decisões D4/D5/D7/D12/D13/ZD-08 com situação
+
