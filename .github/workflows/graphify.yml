@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: pull_request e push em main
+#   prova: que o mapa estrutural do Graphify (graphify-out/graph.json) bate com o codigo do commit
+#   falha: o mapa fica defasado e bloqueia a PR
+#   avisa: aba Actions e o resumo do job
 name: Graphify structural map
 
 on:

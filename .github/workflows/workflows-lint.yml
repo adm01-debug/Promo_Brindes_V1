@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: pull_request que toca .github/workflows
+#   prova: que os workflows passam no actionlint (sintaxe, expressoes e nomes de contexto validos)
+#   falha: a PR fica vermelha e o workflow quebrado nao entra na main
+#   avisa: aba Actions e o resumo do job
 name: Workflow lint
 
 on:

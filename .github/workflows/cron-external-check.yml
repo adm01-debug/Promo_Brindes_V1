@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado de hora em hora (minuto 41) e dispatch manual
+#   prova: de fora da Vercel, que os heartbeats dos crons do site no banco isolado continuam frescos e sem status 'late'/'failing' (inclusive o cron-watchdog)
+#   falha: cron atrasado mantem UMA issue 'Crons do site atrasados' com o conjunto atual
+#   avisa: issue 'Crons do site atrasados', comentada so quando o conjunto muda e fechada quando tudo normaliza
 name: Vigia externo dos crons (de hora em hora)
 
 # R9 (a) / PF-87: refaz de fora da Vercel a mesma checagem do /api/cron-watchdog,

@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado e dispatch manual
+#   prova: a taxa de falha e o custo dos ultimos runs por workflow, para achar CI que gasta sem provar nada
+#   falha: o relatorio nao e publicado; nao bloqueia nada
+#   avisa: job summary com a tabela e a issue de saude do CI
 name: CI health report
 
 on:

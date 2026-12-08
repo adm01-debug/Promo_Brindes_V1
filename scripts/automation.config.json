@@ -752,6 +752,23 @@
         "manual"
       ],
       "reason": "Renderiza os cards og de public/images/og com Playwright/Chromium fora do build; referências literais: package.json:scripts (assets:social-cards). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-00c7a1f0e5d34b28",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/render-workflow-docs.mjs",
+        "tests/render-workflow-docs.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/render-workflow-docs.mjs",
+        "--check"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "CRIT-3-2: projecao dos blocos '# docs:' dos workflows em docs/ci/README.md; referencias literais: package.json:scripts (ci:docs, ci:docs:check, test:ci-docs) e .github/workflows/quality.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
