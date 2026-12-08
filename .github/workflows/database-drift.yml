@@ -208,6 +208,24 @@ jobs:
       - name: Subir o Supabase local com as migrations da main
         run: SUPABASE_WORKDIR=site-supabase supabase start
 
+      # `supabase start` imprime "Started supabase local development setup" e
+      # retorna antes do Postgres aceitar consultas. Em 08/12/2026 o snapshot
+      # conectou 0,7 s depois e levou "Connection refused" em 127.0.0.1:54322;
+      # o job falhou assim todo dia desde 02/12 sem comparar nada.
+      - name: Aguardar o Postgres local aceitar consultas
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          for i in $(seq 1 60); do
+            if python3 -c 'import os, psycopg; psycopg.connect(os.environ["SUPABASE_DB_URL"], connect_timeout=3).execute("SELECT 1")' 2>/dev/null; then
+              echo "Postgres local pronto na tentativa $i"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Postgres local nao aceitou consultas em 120 s"
+          exit 1
+
       - name: Snapshot do banco local (grants e policies)
         env:
           SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
