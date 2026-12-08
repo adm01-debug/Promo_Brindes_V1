@@ -7,7 +7,7 @@
    "modulo": "api",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2571,
+   "linhas": 2610,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -222,7 +222,8 @@
     ]
    },
    "importado_por_outros_modulos": [
-    "api"
+    "api",
+    "pages"
    ],
    "depende_de_modulos": [
     "api",
@@ -237,22 +238,27 @@
   },
   {
    "modulo": "components",
-   "arquivos": 29,
-   "testes": 20,
-   "linhas": 3265,
+   "arquivos": 35,
+   "testes": 26,
+   "linhas": 3726,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 28,
+   "componentes": 34,
    "hooks_locais": [
     "useAllCategories",
+    "useBackgroundInert",
     "useCatalog",
+    "useCatalogPageState",
     "useCategories",
     "useCustomerAuth",
+    "useDialogLayer",
+    "useOccasionFavorites",
     "useOnlineStatus",
     "useOverlayHistory",
     "useProduct",
     "useQuoteCart",
+    "useSlowLoadingNotice",
     "useUnsavedExitGuard"
    ],
    "hooks_definidos": [],
@@ -264,8 +270,10 @@
     "delete_my_briefing_asset",
     "delete_my_selection",
     "list_my_briefing_assets",
+    "list_my_occasion_favorites",
     "list_my_selections",
     "save_my_selection",
+    "set_my_occasion_favorite",
     "set_my_selection_archived"
    ],
    "buckets": [],
@@ -287,6 +295,7 @@
    ],
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
@@ -317,7 +326,7 @@
    "modulo": "context",
    "arquivos": 5,
    "testes": 5,
-   "linhas": 539,
+   "linhas": 561,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -351,7 +360,9 @@
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
@@ -374,37 +385,44 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 71,
-   "testes": 62,
-   "linhas": 8083,
+   "arquivos": 84,
+   "testes": 73,
+   "linhas": 9115,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useAllCategories",
+    "useBackgroundInert",
     "useCatalog",
     "useCatalogPageState",
     "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
     "useInitialSuccessScroll",
     "useOccasionFavorites",
     "useOnlineStatus",
     "useOverlayHistory",
     "useProduct",
     "useQuoteCart",
+    "useSlowLoadingNotice",
     "useUnsavedExitGuard"
    ],
    "hooks_definidos": [
+    "useDialogLayer",
     "useAllCategories",
     "useCatalog",
     "useCategories",
     "useProduct",
+    "useBackgroundInert",
     "useCatalogPageState",
     "useInitialSuccessScroll",
     "useNearViewport",
     "useOccasionFavorites",
     "useOnlineStatus",
     "useOverlayHistory",
+    "useSlowLoadingNotice",
     "useUnsavedExitGuard"
    ],
    "edges": [],
@@ -458,6 +476,7 @@
    ],
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
@@ -506,6 +525,7 @@
    ],
    "depende_de_modulos": [
     "context",
+    "pages",
     "shared"
    ],
    "pacotes_externos": [
@@ -516,14 +536,15 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 21,
-   "testes": 22,
-   "linhas": 5283,
+   "arquivos": 23,
+   "testes": 23,
+   "linhas": 5663,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
     "Datas comemorativas",
     "Fale com a gente",
+    "Ideias",
     "Monte seu kit",
     "Radar de produtos",
     "Tendências"
@@ -540,7 +561,9 @@
     "/datas-comemorativas",
     "/definir-senha",
     "/entrar",
+    "/ideias",
     "/ideias/:topic",
+    "/mapa-do-site",
     "/minha-conta",
     "/minha-conta/orcamentos/:id",
     "/montar-kit",
@@ -552,18 +575,21 @@
     "/sobre"
    ],
    "rotas_http": [],
-   "componentes": 21,
+   "componentes": 23,
    "hooks_locais": [
     "useAllCategories",
+    "useBackgroundInert",
     "useCatalog",
     "useCatalogPageState",
     "useCategories",
     "useCustomerAuth",
+    "useDialogLayer",
     "useInitialSuccessScroll",
     "useOccasionFavorites",
     "useOverlayHistory",
     "useProduct",
     "useQuoteCart",
+    "useSlowLoadingNotice",
     "useUnsavedExitGuard"
    ],
    "hooks_definidos": [],
@@ -618,6 +644,7 @@
    ],
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
@@ -630,8 +657,11 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [],
+   "importado_por_outros_modulos": [
+    "lib"
+   ],
    "depende_de_modulos": [
+    "api/_lib",
     "components",
     "context",
     "lib",
@@ -644,9 +674,9 @@
   },
   {
    "modulo": "shared",
-   "arquivos": 15,
-   "testes": 0,
-   "linhas": 2243,
+   "arquivos": 17,
+   "testes": 1,
+   "linhas": 2318,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 44,
+ "total": 45,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -118,7 +118,7 @@
   {
    "arquivo": "scripts/check-performance-budget.mjs",
    "descricao": "Dois artefatos distintos passam por este script e por isso cada um tem o seu teto, em vez de compartilharem um numero:",
-   "linhas": 337,
+   "linhas": 373,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -200,7 +200,7 @@
   {
    "arquivo": "scripts/gerar-indice-etapas.mjs",
    "descricao": "Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste",
-   "linhas": 161,
+   "linhas": 163,
    "env": [],
    "npm_scripts": [
     "planos:indice"
@@ -468,6 +468,17 @@
    "workflows": [
     "quality.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-analytics-contract.mjs",
+   "descricao": "N-198: `FunnelEventMap` é o contrato, mas nada impedia divergir — evento declarado sem disparo (ou disparo fora do mapa) só aparecia em produção,",
+   "linhas": 79,
+   "env": [],
+   "npm_scripts": [
+    "analytics:contract:check"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {

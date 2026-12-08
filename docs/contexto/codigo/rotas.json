@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 37,
+  "urls": 39,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
-  "itens_menu": 7,
-  "lazy": 21
+  "itens_menu": 8,
+  "lazy": 23
  },
  "urls": [
   {
@@ -50,11 +50,13 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -79,9 +81,11 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [],
-   "arquivos_puxados": 10
+   "arquivos_puxados": 13
   },
   {
    "protegida": false,
@@ -417,7 +421,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -550,7 +554,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "protegida": false,
@@ -692,7 +696,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -715,7 +719,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 14
   },
   {
    "protegida": false,
@@ -758,7 +762,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,
@@ -774,38 +778,48 @@
    "redireciona": null,
    "hooks": [
     "useAllCategories",
+    "useBackgroundInert",
     "useCallback",
     "useCatalog",
     "useCatalogPageState",
     "useCategories",
     "useContext",
+    "useDialogLayer",
     "useEffect",
     "useId",
     "useLocation",
     "useMemo",
+    "useOverlayHistory",
     "useProduct",
     "useQuoteCart",
     "useRef",
     "useSearchParams",
+    "useSlowLoadingNotice",
     "useState"
    ],
    "hooks_locais": [
     "useAllCategories",
+    "useBackgroundInert",
     "useCatalog",
     "useCatalogPageState",
     "useCategories",
+    "useDialogLayer",
+    "useOverlayHistory",
     "useProduct",
-    "useQuoteCart"
+    "useQuoteCart",
+    "useSlowLoadingNotice"
    ],
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -841,11 +855,13 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -872,9 +888,11 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -892,6 +910,7 @@
     "useCallback",
     "useContext",
     "useCustomerAuth",
+    "useDialogLayer",
     "useEffect",
     "useLayoutEffect",
     "useLocation",
@@ -903,6 +922,7 @@
    ],
    "hooks_locais": [
     "useCustomerAuth",
+    "useDialogLayer",
     "useOccasionFavorites"
    ],
    "tabelas": [],
@@ -912,11 +932,13 @@
    ],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -986,11 +1008,42 @@
    ],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/ideias",
+   "componente": "IdeaIndexPage",
+   "arquivo": "src/pages/IdeaIndexPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useMemo"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -1016,7 +1069,8 @@
     "useParams",
     "useProduct",
     "useQuoteCart",
-    "useRef"
+    "useRef",
+    "useState"
    ],
    "hooks_locais": [
     "useAllCategories",
@@ -1029,11 +1083,41 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 36
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/mapa-do-site",
+   "componente": "SiteMapPage",
+   "arquivo": "src/pages/SiteMapPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1050,6 +1134,7 @@
    "hooks": [
     "useContext",
     "useCustomerAuth",
+    "useDialogLayer",
     "useEffect",
     "useLocation",
     "useNavigate",
@@ -1060,6 +1145,7 @@
    ],
    "hooks_locais": [
     "useCustomerAuth",
+    "useDialogLayer",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1079,11 +1165,13 @@
    ],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,
@@ -1100,6 +1188,7 @@
    "hooks": [
     "useContext",
     "useCustomerAuth",
+    "useDialogLayer",
     "useEffect",
     "useLocation",
     "useMemo",
@@ -1111,6 +1200,7 @@
    ],
    "hooks_locais": [
     "useCustomerAuth",
+    "useDialogLayer",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1128,13 +1218,14 @@
    "canais_realtime": [],
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 44
   },
   {
    "protegida": false,
@@ -1172,11 +1263,13 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1193,18 +1286,22 @@
    "hooks": [
     "useContext",
     "useCustomerAuth",
+    "useDialogLayer",
     "useEffect",
     "useLocation",
     "useMemo",
     "useQuoteCart",
     "useRef",
     "useSearchParams",
+    "useSlowLoadingNotice",
     "useState",
     "useUnsavedExitGuard"
    ],
    "hooks_locais": [
     "useCustomerAuth",
+    "useDialogLayer",
     "useQuoteCart",
+    "useSlowLoadingNotice",
     "useUnsavedExitGuard"
    ],
    "tabelas": [],
@@ -1218,13 +1315,14 @@
    "canais_realtime": [],
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 53
   },
   {
    "protegida": false,
@@ -1252,9 +1350,11 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 15
   },
   {
    "protegida": false,
@@ -1270,16 +1370,19 @@
    "redireciona": null,
    "hooks": [
     "useEffect",
-    "useLocation"
+    "useLocation",
+    "useState"
    ],
    "hooks_locais": [],
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 15
   },
   {
    "protegida": false,
@@ -1324,12 +1427,14 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 46
   },
   {
    "protegida": false,
@@ -1345,6 +1450,7 @@
    "redireciona": null,
    "hooks": [
     "useContext",
+    "useDialogLayer",
     "useEffect",
     "useLocation",
     "useMemo",
@@ -1355,6 +1461,7 @@
     "useState"
    ],
    "hooks_locais": [
+    "useDialogLayer",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1363,13 +1470,14 @@
    "canais_realtime": [],
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -1391,9 +1499,11 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 16
   }
  ],
  "rotas_http_backend": [
@@ -1776,7 +1886,7 @@
    },
    "origem": "vercel/api",
    "rewrites_de": [
-    "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$).*)"
+    "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|manifest\\.webmanifest$|icons/).*)"
    ],
    "cron": null,
    "max_duration": 15,
@@ -2222,10 +2332,12 @@
     "/orcamento",
     "/orcamento/enviado/:protocol",
     "/selecoes/compartilhada",
+    "/ideias",
     "/ideias/:topic",
     "/sobre",
     "/contato",
     "/privacidade",
+    "/mapa-do-site",
     "/entrar",
     "/auth/confirm",
     "/definir-senha",
@@ -2304,6 +2416,15 @@
    "resolve_para": "src/pages/ContactPage.tsx"
   },
   {
+   "rotulo": "Ideias",
+   "destino": "/ideias",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/IdeaIndexPage.tsx"
+  },
+  {
    "rotulo": "Monte seu kit",
    "destino": "/montar-kit",
    "grupo": null,
@@ -2344,6 +2465,7 @@
   "CustomerLoginPage": "src/pages/CustomerLoginPage.tsx",
   "CustomerQuotePage": "src/pages/CustomerQuotePage.tsx",
   "HomePage": "src/pages/HomePage.tsx",
+  "IdeaIndexPage": "src/pages/IdeaIndexPage.tsx",
   "IdeaLandingPage": "src/pages/IdeaLandingPage.tsx",
   "KitBuilderPage": "src/pages/KitBuilderPage.tsx",
   "NotFoundPage": "src/pages/NotFoundPage.tsx",
@@ -2352,6 +2474,7 @@
   "QuotePage": "src/pages/QuotePage.tsx",
   "QuoteSentPage": "src/pages/QuoteSentPage.tsx",
   "SetPasswordPage": "src/pages/SetPasswordPage.tsx",
-  "SharedSelectionPage": "src/pages/SharedSelectionPage.tsx"
+  "SharedSelectionPage": "src/pages/SharedSelectionPage.tsx",
+  "SiteMapPage": "src/pages/SiteMapPage.tsx"
  }
 }

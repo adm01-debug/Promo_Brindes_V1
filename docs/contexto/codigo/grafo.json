@@ -1,20 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 247,
- "arestas": 614,
+ "nos": 271,
+ "arestas": 697,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 60
+   "importado_por": 63
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 38
+   "importado_por": 42
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 26
+   "importado_por": 28
+  },
+  {
+   "arquivo": "src/lib/storageKeys.ts",
+   "importado_por": 20
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -37,19 +41,31 @@
    "importado_por": 15
   },
   {
+   "arquivo": "src/lib/navigation.ts",
+   "importado_por": 14
+  },
+  {
    "arquivo": "src/lib/campaignBrief.ts",
    "importado_por": 13
   },
   {
    "arquivo": "src/lib/hooks.ts",
+   "importado_por": 13
+  },
+  {
+   "arquivo": "src/components/InternalBreadcrumbs.tsx",
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/storageKeys.ts",
+   "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 12
   },
   {
    "arquivo": "src/context/customerAuth.ts",
+   "importado_por": 11
+  },
+  {
+   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 11
   },
   {
@@ -65,7 +81,11 @@
    "importado_por": 10
   },
   {
-   "arquivo": "src/context/QuoteCartContext.tsx",
+   "arquivo": "shared/ideaLandingPages.ts",
+   "importado_por": 10
+  },
+  {
+   "arquivo": "shared/pageMeta.ts",
    "importado_por": 10
   },
   {
@@ -73,24 +93,12 @@
    "importado_por": 10
   },
   {
-   "arquivo": "src/lib/quoteItems.ts",
+   "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 10
   },
   {
    "arquivo": "src/lib/search.ts",
    "importado_por": 10
-  },
-  {
-   "arquivo": "src/components/InternalBreadcrumbs.tsx",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/navigation.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/overlayDismiss.ts",
-   "importado_por": 9
   },
   {
    "arquivo": "src/lib/siteSupabase.ts",
@@ -101,15 +109,15 @@
    "importado_por": 8
   },
   {
-   "arquivo": "shared/pageMeta.ts",
+   "arquivo": "shared/campaignYears.ts",
+   "importado_por": 8
+  },
+  {
+   "arquivo": "src/lib/dialogLayer.ts",
    "importado_por": 8
   },
   {
    "arquivo": "src/lib/quoteBriefing.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/lib/scrollLock.ts",
    "importado_por": 8
   },
   {
@@ -133,10 +141,6 @@
    "importado_por": 7
   },
   {
-   "arquivo": "shared/campaignYears.ts",
-   "importado_por": 7
-  },
-  {
    "arquivo": "shared/catalogEditorial.ts",
    "importado_por": 7
   },
@@ -145,28 +149,24 @@
    "importado_por": 7
   },
   {
-   "arquivo": "api/_lib/pageShell.ts",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "shared/catalogAccess.ts",
-   "importado_por": 6
-  },
-  {
    "arquivo": "shared/structuredData.ts",
+   "importado_por": 7
+  },
+  {
+   "arquivo": "src/lib/siteOrigin.ts",
+   "importado_por": 7
+  },
+  {
+   "arquivo": "api/_lib/curatedPagePreviews.ts",
    "importado_por": 6
   },
   {
-   "arquivo": "src/components/ProductCard.tsx",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "src/lib/catalogFilters.ts",
+   "arquivo": "api/_lib/pageShell.ts",
    "importado_por": 6
   }
  ],
  "ciclos": {
-  "total": 1,
+  "total": 2,
   "maiores": [
    {
     "tamanho": 9,
@@ -181,6 +181,13 @@
      "api/_lib/siteDatabase.ts",
      "api/notifications.ts"
     ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/kitBuilder.ts",
+     "src/lib/quoteItems.ts"
+    ]
    }
   ]
  },
@@ -191,13 +198,23 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 2,
+   "depende_de": 3,
    "importado_por": 3
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 5,
+   "importado_por": 1
   },
   {
    "modulo": "shared",
    "depende_de": 0,
    "importado_por": 5
+  },
+  {
+   "modulo": "api/_lib",
+   "depende_de": 2,
+   "importado_por": 2
   },
   {
    "modulo": "components",
@@ -210,17 +227,7 @@
    "importado_por": 3
   },
   {
-   "modulo": "pages",
-   "depende_de": 4,
-   "importado_por": 0
-  },
-  {
    "modulo": "api",
-   "depende_de": 2,
-   "importado_por": 1
-  },
-  {
-   "modulo": "api/_lib",
    "depende_de": 2,
    "importado_por": 1
   },

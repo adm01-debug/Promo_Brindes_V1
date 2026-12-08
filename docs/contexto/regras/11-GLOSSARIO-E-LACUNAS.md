@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4aebd42737` · branch `main` · 2026-12-06 06:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8fb200b4f` · branch `main` · 2026-12-08 02:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -55,12 +55,13 @@
 | `NavigationSurface` (TS) | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results |  | `src/lib/analytics.ts` |
 | `OverlayName` (TS) | selection \| mobile_menu \| filters \| comparison \| dialog |  | `src/lib/analytics.ts` |
 | `OverlayTrigger` (TS) | header \| floating \| card \| product \| kit \| auto \| button |  | `src/lib/analytics.ts` |
+| `OverlayCloseVia` (TS) | close_button \| backdrop \| escape \| navigation \| action |  | `src/lib/analytics.ts` |
 | `LoadSurface` (TS) | catalog \| featured \| categories \| product \| related \| idea \| chunk |  | `src/lib/analytics.ts` |
 | `LoadFailureReason` (TS) | network \| timeout \| server \| not_found \| unknown |  | `src/lib/analytics.ts` |
 | `DraftAgeBand` (TS) | ate-1h \| ate-1d \| ate-7d \| acima-7d |  | `src/lib/analytics.ts` |
 | `FirstSelectionBand` (TS) | ate-30s \| ate-2min \| ate-10min \| acima-10min |  | `src/lib/analytics.ts` |
 | `EditorialSource` (TS) | idea \| occasion \| catalog_library \| campaign_finder |  | `src/lib/analytics.ts` |
-| `CatalogFilterDimension` (TS) | categoria \| cor \| material \| campanha \| destaque \| personalizavel \| ordem |  | `src/lib/analytics.ts` |
+| `CatalogFilterDimension` (TS) | categoria \| cor \| material \| campanha \| destaque \| personalizavel \| embalagem \| ocasiao \| ordem |  | `src/lib/analytics.ts` |
 | `BriefingAssetKind` (TS) | logo \| reference |  | `src/lib/briefingAssets.ts` |
 | `BRIEFING_ASSET_MIME_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/webp' |  | `src/lib/briefingAssets.ts` |
 | `ProfileParam` (TS) | todos \| destaques \| novos \| kits |  | `src/lib/catalogFilters.ts` |
@@ -73,8 +74,10 @@
 | `SITE_CONTACT_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'closed', 'spam' |  | `src/lib/contactBackofficeContract.ts` |
 | `SITE_CONTACT_CHANNELS` (TS) | 'email', 'telefone', 'whatsapp' |  | `src/lib/contactBackofficeContract.ts` |
 | `CustomerQuoteStatus` (TS) | new \| triaged \| in_progress \| quoted \| closed |  | `src/lib/customerQuoteContract.ts` |
+| `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
+| `RouteSkeletonKind` (TS) | grid \| detail \| form \| list |  | `src/lib/routeSkeletonKind.ts` |
 | `CatalogHistoryPolicy` (TS) | push \| replace |  | `src/lib/useCatalogPageState.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)

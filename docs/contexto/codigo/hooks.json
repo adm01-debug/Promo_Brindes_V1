@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 10,
+ "total": 13,
  "hooks": [
   {
    "arquivo": "src/context/customerAuth.ts",
@@ -37,7 +37,7 @@
    "hooks_exportados": [
     "useQuoteCart"
    ],
-   "linhas": 45,
+   "linhas": 48,
    "dominio": "context",
    "tabelas": [],
    "rpcs": [],
@@ -61,6 +61,34 @@
     "src/pages/SharedSelectionPage.tsx"
    ],
    "coberto_por_testes": 4
+  },
+  {
+   "arquivo": "src/lib/dialogLayer.ts",
+   "hooks_exportados": [
+    "useDialogLayer"
+   ],
+   "linhas": 104,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 8,
+   "usado_por_arquivos": [
+    "src/components/ClearSelectionConfirm.tsx",
+    "src/components/Layout.tsx",
+    "src/components/QuoteDrawer.tsx",
+    "src/components/SavedSelections.tsx",
+    "src/lib/useCatalogPageState.ts",
+    "src/pages/CommemorativeDatesPage.tsx",
+    "src/pages/CustomerQuotePage.tsx",
+    "src/pages/SharedSelectionPage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/lib/hooks.ts",
@@ -89,14 +117,35 @@
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
+  },
+  {
+   "arquivo": "src/lib/useBackgroundInert.ts",
+   "hooks_exportados": [
+    "useBackgroundInert"
+   ],
+   "linhas": 49,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/Layout.tsx",
+    "src/pages/CatalogPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/lib/useCatalogPageState.ts",
    "hooks_exportados": [
     "useCatalogPageState"
    ],
-   "linhas": 361,
+   "linhas": 524,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -104,8 +153,10 @@
    "hooks_internos": [
     "useAllCategories",
     "useCatalog",
+    "useDialogLayer",
     "useEffect",
     "useMemo",
+    "useOverlayHistory",
     "useQuoteCart",
     "useRef",
     "useSearchParams",
@@ -117,7 +168,7 @@
     "docs/audits/plan-review-20260923/findings.probe.tsx",
     "src/pages/CatalogPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.ts",
@@ -225,11 +276,34 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductGallery.tsx",
-    "src/components/QuoteDrawer.tsx"
+    "src/components/QuoteDrawer.tsx",
+    "src/lib/useCatalogPageState.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/useSlowLoadingNotice.ts",
+   "hooks_exportados": [
+    "useSlowLoadingNotice"
+   ],
+   "linhas": 20,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/CatalogPage.tsx",
+    "src/pages/QuotePage.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -238,7 +312,7 @@
    "hooks_exportados": [
     "useUnsavedExitGuard"
    ],
-   "linhas": 41,
+   "linhas": 46,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],

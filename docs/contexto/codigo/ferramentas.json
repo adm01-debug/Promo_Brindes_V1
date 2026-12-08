@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (400)",
+   "TypeScript (480)",
    "Markdown (212)",
    "SQL (143)",
-   "JavaScript (78)",
-   "JSON (33)",
+   "JavaScript (80)",
+   "JSON (34)",
    "YAML (23)",
    "CSS (11)",
    "Python (8)"
@@ -45,6 +45,7 @@
   "versao": "1.0.0",
   "scripts": {
    "agents:instructions:check": "node scripts/validate-agent-instructions.mjs",
+   "analytics:contract:check": "node scripts/validate-analytics-contract.mjs",
    "approvals:visual:check": "node scripts/validate-visual-approvals.mjs",
    "assets:social-cards": "node scripts/generate-social-cards.mjs",
    "automation:check": "node scripts/automation.mjs check --ref HEAD",
@@ -114,6 +115,7 @@
    "smoke:deployment": "node scripts/smoke-deployment.mjs",
    "test": "vitest run",
    "test:agent-instructions": "node --test tests/validate-agent-instructions.node.mjs",
+   "test:analytics-contract": "node --test tests/validate-analytics-contract.node.mjs",
    "test:approvals-visual": "node --test tests/validate-visual-approvals.node.mjs",
    "test:catalog-contract": "node --test tests/catalog-public-contract.node.mjs",
    "test:ci-health": "node --test tests/ci-health-metrics.node.mjs",
@@ -841,7 +843,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 133
+   "linhas": 134
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -961,7 +963,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 300
+   "linhas": 436
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -981,7 +983,7 @@
   {
    "arquivo": "docs/METRICAS_FUNIL.md",
    "titulo": "Métricas do funil — dicionário dos indicadores",
-   "linhas": 36
+   "linhas": 51
   },
   {
    "arquivo": "docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md",
@@ -1041,7 +1043,7 @@
   {
    "arquivo": "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md",
    "titulo": "Plano de navegação e fluidez em 200 etapas — Promo Brindes V1",
-   "linhas": 1530
+   "linhas": 1684
   },
   {
    "arquivo": "docs/PLANO_WORKFLOWS_100_ETAPAS_20260927.md",
@@ -1388,7 +1390,7 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 22,
+   "rewrites": 24,
    "redirects": 0,
    "headers": 15,
    "ignore_command": null,
@@ -1528,7 +1530,9 @@
    "/datas-comemorativas",
    "/definir-senha",
    "/entrar",
+   "/ideias",
    "/ideias/:topic",
+   "/mapa-do-site",
    "/minha-conta",
    "/minha-conta/orcamentos/:id",
    "/montar-kit",
@@ -1543,10 +1547,14 @@
   "tabelas_sem_rls": []
  },
  "feature_flags": {
-  "total": 3,
+  "total": 4,
   "flags": [
    {
     "flag": "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "arquivos": 1
+   },
+   {
+    "flag": "EXPERIMENTS_ENABLED",
     "arquivos": 1
    },
    {
