@@ -48,6 +48,12 @@ Fatos que custam retrabalho:
   estar vermelhos sem travar o merge — leia o resumo da falha antes de decidir se é seu.
 - Revisão automática do Copilot já falhou com HTTP 402 (limite da conta), não com erro de código:
   `PENDENCIAS.md`.
+- **`Supabase Preview` aparece `skipped` em toda PR — isso não é cobertura de banco.** A integração do
+  dashboard procura mudanças em `supabase/` (workdir padrão), mas aqui as migrations vivem em
+  `site-supabase/supabase`; quando o caminho acerta (ex.: PR #373, que só mexia em migration), o check
+  responde "This git branch is not associated with any Supabase Branch". O gate real de banco é
+  `Migrations and pgTAP` (`database.yml`), que reconstrói o Postgres isolado do zero e roda as suites
+  pgTAP em toda PR. Não trate `skipped` como "banco validado".
 
 ## Workflows (todos os arquivos de `.github/workflows/`)
 
