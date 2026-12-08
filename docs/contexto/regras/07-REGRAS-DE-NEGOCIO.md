@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `321da98b46` · branch `main` · 2026-12-08 11:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a504747a8` · branch `main` · 2026-12-08 12:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -629,9 +629,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `finalize_site_storage_retention` | invalid_site_storage_retention_input | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `list_my_occasion_favorites` | authentication_required | `site-supabase/supabase/migrations/20260923130000_add_customer_occasion_favorites.sql` |
-| `create_my_briefing_asset` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
-| `create_my_briefing_asset` | invalid_briefing_asset | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
-| `create_my_briefing_asset` | briefing_asset_limit_reached | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
 | `get_my_briefing_asset_verification` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
 | `get_my_proposal_document` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
 | `set_my_occasion_favorite` | authentication_required | `site-supabase/supabase/migrations/20260928174000_reject_null_occasion_favorite_state.sql` |
@@ -704,6 +701,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `erase_customer_data` | invalid_erasure_email | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
 | `confirm_site_briefing_asset_sanitized` | invalid_briefing_asset_verification | `site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql` |
 | `confirm_site_briefing_asset_sanitized` | briefing_asset_verification_conflict | `site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql` |
+| `create_my_briefing_asset` | authentication_required | `site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql` |
+| `create_my_briefing_asset` | invalid_briefing_asset | `site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql` |
+| `create_my_briefing_asset` | briefing_asset_limit_reached | `site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1295,6 +1295,7 @@ _nenhum item encontrado_
 | `'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
 | `'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
 | `'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
+| `'expiresAt', now() + interval '30 days'` | `site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql` |
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/kitDraft.ts` |
@@ -1612,7 +1613,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3637 testes em 327 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3642 testes em 328 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1795,6 +1796,7 @@ _nenhum item encontrado_
 | `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
 | `tests/ui/foco-e-variantes-de-link.test.ts` | 6 | N-119 · foco visível nas caixas de texto · o contêiner de cada campo devolve o anel ao receber foco · o anel do contêiner é declarado depois da regra que zera o input · N-117 · variante de link em fundo escuro … |
 | `tests/ui/tokens-e-botoes-unicos.test.ts` | 6 | N-103 · camada de design sem duplicata · cada token de cor é declarado em um único bloco :root · a chamada final é definida uma vez · N-102 · quatro papéis de botão … |
+| `site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql` | 5 | os proximos anexos continuam entrando depois da confirmacao (o codigo antigo recusava aqui) · anexo de novo upload no teto de 10 MB por arquivo continua reservado · a conta fica com as quatro fotos, a logo nova e a reserva nova · a conta soma o que existe no Storage mais o que a reserva nova vai enviar … |
 | `site-supabase/supabase/tests/database/shared_selection_priorities.test.sql` | 5 | criar e ler preserva prioridade alternativa · referência sem prioridade continua compatível como principal · recusa prioridade desconhecida · recusa null explícito … |
 | `src/components/CatalogFeedback.test.tsx` | 5 | nova tentativa com estado próprio (N-093) · mostra que está tentando e não aceita novo clique · sem nova tentativa (produto inexistente) não mostra o botão · estado vazio com remoção filtro a filtro (N-169) … |
 | `src/components/ContextualFaq.test.tsx` | 5 | FAQ contextual de minimos (CA 049) · responde sobre pedido minimo no catalogo · explica o que acontece quando a quantidade fica abaixo do minimo · nao abre a resposta de amostra com um  … |
@@ -1915,8 +1917,7 @@ _nenhum item encontrado_
 | `tests/ui/regiao-viva.test.tsx` | 3 | E-102: estados de carregamento anunciados · o painel de filtros anuncia  · os três pontos de carga marcam a região como ocupada e viva |
 | `tests/ui/selecao-visivel.test.ts` | 3 | N-107 · acesso permanente à seleção no celular · o botão é sempre renderizado, com o estado vazio declarado · o estado vazio tem alvo reduzido mas ainda tocável |
 | `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |
-| `e2e/account-switch.spec.ts` | 2 | troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03) · troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03) |
-| … +27 linhas — lista completa em `context.json` | | |
+| … +28 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

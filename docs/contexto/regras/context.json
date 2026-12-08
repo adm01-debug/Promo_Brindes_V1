@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "321da98b4612991b4956ee9d5f57fa20c5de39bb",
+  "sha": "5a504747a87366560a6c9d25ec524db377d027c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-08 11:54 UTC",
-  "files_total": 1029,
-  "code_files": 713,
-  "code_lines": 112817,
+  "generated_at": "2026-12-08 12:02 UTC",
+  "files_total": 1031,
+  "code_files": 715,
+  "code_lines": 112978,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "50e41a49d101ed3c",
+ "facts_hash": "dd26b16ba329690b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -335,7 +335,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 341,
-   ".sql": 143,
+   ".sql": 145,
    ".tsx": 139,
    ".mjs": 81,
    ".py": 8,
@@ -3120,7 +3120,7 @@
     "args": "p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text default 'reference'",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_user_id uuid := auth.uid(); v_id uuid := gen_random_uuid(); v_name text := btrim(pg_catalog.regexp_replace(coalesce(p_original_name, ''), '[[:cntrl:]/\\\\]+', ' ', 'g')); v_extension text; v_path text; begin if v_user_id is null then raise exception using errcode = '42501', message = 'authentication_required'; end if; if length(v_name) not between 1 and 160 or coalesce(p_mime_type, '') not in ('image/png', 'image/jpeg', 'image/webp') or coalesce(p_size_bytes, 0) not between 1 and 10485760 or coalesce(p_kind, '') not in ('logo', 'reference') then raise exception using errcode = '22023', message = 'invalid_briefing_asset'; end if; perform pg_catalog.pg_advisory_xact_lock(pg_catalog.has …",
@@ -4757,7 +4757,8 @@
    "site-supabase/supabase/migrations/20261201142500_erase_past_commercial_audit_responses.sql",
    "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
    "site-supabase/supabase/migrations/20261202150000_revoke_legacy_briefing_asset_retention.sql",
-   "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
+   "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql",
+   "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -7899,6 +7900,54 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "public",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "site_api",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
    }
   ],
   "raises": [
@@ -8206,21 +8255,6 @@
     "function": "list_my_occasion_favorites",
     "msg": "authentication_required",
     "src": "site-supabase/supabase/migrations/20260923130000_add_customer_occasion_favorites.sql"
-   },
-   {
-    "function": "create_my_briefing_asset",
-    "msg": "authentication_required",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
-   },
-   {
-    "function": "create_my_briefing_asset",
-    "msg": "invalid_briefing_asset",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
-   },
-   {
-    "function": "create_my_briefing_asset",
-    "msg": "briefing_asset_limit_reached",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
    },
    {
     "function": "get_my_briefing_asset_verification",
@@ -8581,6 +8615,21 @@
     "function": "confirm_site_briefing_asset_sanitized",
     "msg": "briefing_asset_verification_conflict",
     "src": "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
+   },
+   {
+    "function": "create_my_briefing_asset",
+    "msg": "authentication_required",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "function": "create_my_briefing_asset",
+    "msg": "invalid_briefing_asset",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "function": "create_my_briefing_asset",
+    "msg": "briefing_asset_limit_reached",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
    }
   ],
   "seed": [],
@@ -10395,8 +10444,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 135,
-   "lines": 24508,
+   "files": 137,
+   "lines": 24669,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -17405,6 +17454,10 @@
     "line": "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
+    "line": "'expiresAt', now() + interval '30 days'"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
    },
@@ -18395,6 +18448,26 @@
    {
     "file": "site-supabase/supabase/tests/database/briefing_assets.test.sql",
     "name": "apagamento enfileira o blob para exclusão"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
+    "name": "os proximos anexos continuam entrando depois da confirmacao (o codigo antigo recusava aqui)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
+    "name": "anexo de novo upload no teto de 10 MB por arquivo continua reservado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
+    "name": "a conta fica com as quatro fotos, a logo nova e a reserva nova"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
+    "name": "a conta soma o que existe no Storage mais o que a reserva nova vai enviar"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
+    "name": "o anexo confirmado mantem o tamanho do arquivo limpo"
    },
    {
     "file": "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",
@@ -32952,7 +33025,7 @@
     "args": "p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text default 'reference'",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_user_id uuid := auth.uid(); v_id uuid := gen_random_uuid(); v_name text := btrim(pg_catalog.regexp_replace(coalesce(p_original_name, ''), '[[:cntrl:]/\\\\]+', ' ', 'g')); v_extension text; v_path text; begin if v_user_id is null then raise exception using errcode = '42501', message = 'authentication_required'; end if; if length(v_name) not between 1 and 160 or coalesce(p_mime_type, '') not in ('image/png', 'image/jpeg', 'image/webp') or coalesce(p_size_bytes, 0) not between 1 and 10485760 or coalesce(p_kind, '') not in ('logo', 'reference') then raise exception using errcode = '22023', message = 'invalid_briefing_asset'; end if; perform pg_catalog.pg_advisory_xact_lock(pg_catalog.has …",
@@ -34450,21 +34523,6 @@
     "src": "site-supabase/supabase/migrations/20260923130000_add_customer_occasion_favorites.sql"
    },
    {
-    "function": "create_my_briefing_asset",
-    "msg": "authentication_required",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
-   },
-   {
-    "function": "create_my_briefing_asset",
-    "msg": "invalid_briefing_asset",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
-   },
-   {
-    "function": "create_my_briefing_asset",
-    "msg": "briefing_asset_limit_reached",
-    "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
-   },
-   {
     "function": "get_my_briefing_asset_verification",
     "msg": "authentication_required",
     "src": "site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql"
@@ -34823,6 +34881,21 @@
     "function": "confirm_site_briefing_asset_sanitized",
     "msg": "briefing_asset_verification_conflict",
     "src": "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
+   },
+   {
+    "function": "create_my_briefing_asset",
+    "msg": "authentication_required",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "function": "create_my_briefing_asset",
+    "msg": "invalid_briefing_asset",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "function": "create_my_briefing_asset",
+    "msg": "briefing_asset_limit_reached",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
    }
   ],
   "db_generated": [],
@@ -38914,6 +38987,54 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "public",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "site_api",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_my_briefing_asset",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
    }
   ],
   "guards": [],
@@ -44252,6 +44373,14 @@
    "lines": 94,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql": {
+   "path": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
+   "lines": 83,
+   "temporal": [
+    "'expiresAt', now() + interval '30 days'"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql": {
    "path": "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
    "lines": 119,
@@ -44385,6 +44514,18 @@
     "apagamento enfileira o blob para exclusão"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql": {
+   "path": "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "os proximos anexos continuam entrando depois da confirmacao (o codigo antigo recusava aqui)",
+    "anexo de novo upload no teto de 10 MB por arquivo continua reservado",
+    "a conta fica com as quatro fotos, a logo nova e a reserva nova",
+    "a conta soma o que existe no Storage mais o que a reserva nova vai enviar",
+    "o anexo confirmado mantem o tamanho do arquivo limpo"
+   ]
   },
   "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql": {
    "path": "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",
@@ -54392,10 +54533,22 @@
   }
  },
  "git": {
-  "sha": "321da98b4612991b4956ee9d5f57fa20c5de39bb",
+  "sha": "5a504747a87366560a6c9d25ec524db377d027c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5a50474",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
+     "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql"
+    ]
+   },
    {
     "sha": "321da98",
     "date": "2026-12-08",
@@ -55100,29 +55253,16 @@
      "tests/api/product-page.test.ts",
      "tests/api/site-page.test.ts"
     ]
-   },
-   {
-    "sha": "dcc5b70",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(contratos): schema Zod do webhook do WhatsApp (E-012) (#466)",
-    "files": [
-     "api/_lib/schemas/whatsappEvent.ts",
-     "api/notification-events-whatsapp.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "tests/api/notification-events-whatsapp.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    27
+    26
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    16
+    15
    ],
    [
     "src/pages/QuotePage.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `321da98b4612991b4956ee9d5f57fa20c5de39bb` (2026-12-08T11:48:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a504747a87366560a6c9d25ec524db377d027c7` (2026-12-08T11:48:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (480), Markdown (213), SQL (143), JavaScript (82), JSON (34), YAML (23), CSS (11), Python (8)
+- linguagens: TypeScript (480), Markdown (213), SQL (145), JavaScript (82), JSON (34), YAML (23), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1208 |
+| arquivos_total | 1210 |
 | arquivos_codigo | 569 |
 | linhas_codigo | 87543 |
 | rotas | 39 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 13 |
 | edge_functions | 0 |
 | tabelas | 27 |
-| migrations | 90 |
+| migrations | 91 |
 | cron_jobs | 0 |
-| testes | 342 |
+| testes | 343 |
 | workflows | 19 |
 | scripts | 46 |
 | docs_md | 213 |
@@ -183,19 +183,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (71)
 - e2e/smoke.spec.ts (57)
-- package.json (48)
+- package.json (49)
 - src/styles.css (36)
-- src/pages/QuotePage.tsx (34)
-- docs/DATABASE_DICTIONARY.md (32)
-- scripts/check-performance-budget.mjs (32)
+- src/pages/QuotePage.tsx (35)
+- docs/DATABASE_DICTIONARY.md (34)
+- scripts/check-performance-budget.mjs (33)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
+- .github/workflows/quality.yml (25)
 - .github/workflows/release.yml (25)
-- .github/workflows/quality.yml (24)
-- package-lock.json (24)
+- docs/DATABASE_SCHEMA.md (25)
+- package-lock.json (25)
+- src/components/Layout.tsx (24)
 - tests/check-performance-budget.node.mjs (24)
-- docs/DATABASE_SCHEMA.md (23)
-- src/components/Layout.tsx (23)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `5a50474` fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)
 - 2026-12-08 `321da98` chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)
 - 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
 - 2026-12-07 `253f181` feat: etapas de navegacao restantes, contraste do briefing e contratos de e2e (#498)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `db6993e` feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)
 - 2026-12-05 `063431e` test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)
 - 2026-12-05 `3f659c0` feat(ux): glossario unico da jornada (E-151) (#481)
-- 2026-12-05 `c248454` fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
