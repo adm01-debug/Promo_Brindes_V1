@@ -6420,12 +6420,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Titular reserva um anexo de briefing (logo ou referencia). Limite por conta: 10 arquivos e 50 MB somando o tamanho que existe no Storage com o que sera enviado nesta tentativa; a confirmacao D11/PF-35 regrava o arquivo limpo e abate size_bytes, e a reserva nao pode voltar a cobrar o original. Caminho, MIME e nome sao normalizados aqui. Erros: invalid_briefing_asset, briefing_asset_limit_reached.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "ee45b6c6f8d64327",
+        "definition_sha": "fdd7d08d660d16e1",
         "execute_api_roles": "authenticated",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -12872,6 +12872,12 @@
         "statements": 5,
         "statements_sha": "ace1abfa9c848071",
         "version": "20261202160000"
+      },
+      {
+        "name": "relieve_briefing_asset_reservation_on_confirm",
+        "statements": 8,
+        "statements_sha": "c3a707feed804daf",
+        "version": "20261203170000"
       }
     ],
     "policies": [

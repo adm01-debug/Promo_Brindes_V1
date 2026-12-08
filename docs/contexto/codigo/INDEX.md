@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a504747a87366560a6c9d25ec524db377d027c7` (2026-12-08T11:48:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4bdb59898b3adc965f6bbf5f449362f7690ebb21` (2026-12-08T13:55:47Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -181,21 +181,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (71)
-- e2e/smoke.spec.ts (57)
-- package.json (49)
-- src/styles.css (36)
-- src/pages/QuotePage.tsx (35)
-- docs/DATABASE_DICTIONARY.md (34)
-- scripts/check-performance-budget.mjs (33)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (72)
+- e2e/smoke.spec.ts (56)
+- package.json (48)
+- src/styles.css (35)
+- src/pages/QuotePage.tsx (34)
+- docs/DATABASE_DICTIONARY.md (33)
+- scripts/check-performance-budget.mjs (32)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
-- .github/workflows/quality.yml (25)
 - .github/workflows/release.yml (25)
-- docs/DATABASE_SCHEMA.md (25)
-- package-lock.json (25)
-- src/components/Layout.tsx (24)
+- .github/workflows/quality.yml (24)
+- docs/DATABASE_SCHEMA.md (24)
+- package-lock.json (24)
 - tests/check-performance-budget.node.mjs (24)
+- src/components/Layout.tsx (23)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -425,6 +425,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `4bdb598` docs(ci): Supabase Preview skipped nao e coverage de banco (#503)
+- 2026-12-08 `25051a4` chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)
 - 2026-12-08 `5a50474` fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)
 - 2026-12-08 `321da98` chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)
 - 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
@@ -438,8 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `5688e5a` refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)
 - 2026-12-05 `d62c05e` feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)
 - 2026-12-05 `db6993e` feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)
-- 2026-12-05 `063431e` test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)
-- 2026-12-05 `3f659c0` feat(ux): glossario unico da jornada (E-151) (#481)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

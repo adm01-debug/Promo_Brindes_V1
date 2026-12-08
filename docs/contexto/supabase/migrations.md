@@ -94,3 +94,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261202140000 | [erasure_quote_backlog_via_core](migrations/20261202140000_erasure_quote_backlog_via_core.sql) | 4 |
 | 20261202150000 | [revoke_legacy_briefing_asset_retention](migrations/20261202150000_revoke_legacy_briefing_asset_retention.sql) | 2 |
 | 20261202160000 | [confirm_sanitized_briefing_asset](migrations/20261202160000_confirm_sanitized_briefing_asset.sql) | 5 |
+| 20261203170000 | [relieve_briefing_asset_reservation_on_confirm](migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql) | 8 |

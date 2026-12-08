@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5a504747a87366560a6c9d25ec524db377d027c7",
+  "sha": "4bdb59898b3adc965f6bbf5f449362f7690ebb21",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-08 12:02 UTC",
+  "generated_at": "2026-12-08 14:07 UTC",
   "files_total": 1031,
   "code_files": 715,
   "code_lines": 112978,
@@ -54533,10 +54533,28 @@
   }
  },
  "git": {
-  "sha": "5a504747a87366560a6c9d25ec524db377d027c7",
+  "sha": "4bdb59898b3adc965f6bbf5f449362f7690ebb21",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "4bdb598",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)",
+    "files": [
+     "docs/agentes/github-ci.md"
+    ]
+   },
+   {
+    "sha": "25051a4",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
    {
     "sha": "5a50474",
     "date": "2026-12-08",
@@ -55226,43 +55244,16 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
     ]
-   },
-   {
-    "sha": "f0f92b7",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(contratos): schema do corpo do ativo de briefing (E-009) (#469)",
-    "files": [
-     "api/_lib/schemas/briefingAsset.ts",
-     "api/briefing-assets.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md"
-    ]
-   },
-   {
-    "sha": "42aa3da",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(contratos): schema dos parametros das rotas de HTML (E-013) (#467)",
-    "files": [
-     "api/_lib/schemas/pages.ts",
-     "api/product-page.ts",
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "tests/api/product-page.test.ts",
-     "tests/api/site-page.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    26
+    25
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    15
+    13
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -55325,15 +55316,15 @@
     3
    ],
    [
-    "api/site-page.ts",
-    3
-   ],
-   [
     "docs/inventario-afirmacoes/INVENTARIO.md",
     3
    ],
    [
     "docs/inventario-afirmacoes/afirmacoes.json",
+    3
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
     3
    ]
   ]

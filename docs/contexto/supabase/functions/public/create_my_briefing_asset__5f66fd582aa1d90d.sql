@@ -22,8 +22,11 @@ begin
   end if;
 
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user_id::text, 150922));
+  -- size_bytes e o tamanho do arquivo que existe no Storage, ja saneado pela
+  -- confirmacao D11/PF-35; nao pode ser somado de novo. A tentativa nova ainda
+  -- vai enviar p_size_bytes, que entra uma unica vez na conta.
   if (select count(*) from site_private.customer_briefing_assets where customer_user_id = v_user_id) >= 10
-    or coalesce((select sum(size_bytes) from site_private.customer_briefing_assets where customer_user_id = v_user_id), 0) + p_size_bytes > 52428800 then
+    or coalesce((select coalesce(sum(size_bytes), 0) + coalesce(p_size_bytes, 0) from site_private.customer_briefing_assets where customer_user_id = v_user_id), 0) > 52428800 then
     raise exception using errcode = 'P0001', message = 'briefing_asset_limit_reached';
   end if;
 
