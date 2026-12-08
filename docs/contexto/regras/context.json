@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f8fb200b4f1a2ca02b809c0df9e1eb9718d33626",
+  "sha": "321da98b4612991b4956ee9d5f57fa20c5de39bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-08 02:52 UTC",
-  "files_total": 1026,
-  "code_files": 711,
-  "code_lines": 112500,
+  "generated_at": "2026-12-08 11:54 UTC",
+  "files_total": 1029,
+  "code_files": 713,
+  "code_lines": 112817,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "0af76ce7cefcd6b0",
+ "facts_hash": "50e41a49d101ed3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -117,6 +117,9 @@
    "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts",
    "db:site:stop": "SUPABASE_WORKDIR=site-supabase supabase stop",
    "ledger:check": "node scripts/validate-closure-ledger.mjs && node --test tests/closure-ledger.node.mjs",
+   "ci:docs": "node scripts/ci/render-workflow-docs.mjs",
+   "ci:docs:check": "node scripts/ci/render-workflow-docs.mjs --check",
+   "test:ci-docs": "node --test tests/render-workflow-docs.node.mjs",
    "graph:doctor": "node scripts/graphify.mjs doctor",
    "graph:build": "node scripts/graphify.mjs build",
    "graph:update": "node scripts/graphify.mjs update",
@@ -334,7 +337,7 @@
    ".ts": 341,
    ".sql": 143,
    ".tsx": 139,
-   ".mjs": 79,
+   ".mjs": 81,
    ".py": 8,
    ".js": 1
   },
@@ -10173,8 +10176,8 @@
   },
   {
    "module": "scripts",
-   "files": 51,
-   "lines": 23696,
+   "files": 52,
+   "lines": 23932,
    "tables": [
     "a",
     "contacts",
@@ -10218,6 +10221,7 @@
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
     "gerar.unit.mjs: AppRoutes, useContacts",
+    "render-workflow-docs.mjs: extrairDocs, extrairNaoEBug, gerar",
     "gerar-banco.mjs: PROJETO_SITE, PROJETO_CATALOGO_CANONICO, LIMIARES, PARECE_CREDENCIAL, CODIGO_DE_ERRO, extrairInventario",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
@@ -10314,6 +10318,7 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/ci/render-workflow-docs.mjs",
     "scripts/inventario/banco.sql",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/mudou-conteudo.mjs",
@@ -10943,8 +10948,8 @@
   },
   {
    "module": "tests",
-   "files": 134,
-   "lines": 19150,
+   "files": 135,
+   "lines": 19231,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11004,6 +11009,7 @@
     "tests/orphan-refs.node.mjs",
     "tests/planos-indice.node.mjs",
     "tests/queue-concurrency.node.mjs",
+    "tests/render-workflow-docs.node.mjs",
     "tests/run-node-tests.node.mjs",
     "tests/session-start-hook.node.mjs",
     "tests/site-origin-unico.node.mjs",
@@ -11067,8 +11073,7 @@
     "tests/api/contracts/validation-matrix.contract.test.ts",
     "tests/scripts/app-shell-sem-tela-branca.test.ts",
     "tests/scripts/areas-seguras-e-camadas.test.ts",
-    "tests/scripts/campo-sem-zoom.test.ts",
-    "tests/scripts/catalogo-refino-sem-esqueleto.test.ts"
+    "tests/scripts/campo-sem-zoom.test.ts"
    ]
   }
  ],
@@ -27632,6 +27637,30 @@
     "name": "exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo"
    },
    {
+    "file": "tests/render-workflow-docs.node.mjs",
+    "name": "extrai o bloco # docs: com as quatro chaves"
+   },
+   {
+    "file": "tests/render-workflow-docs.node.mjs",
+    "name": "linha mais indentada continua o valor da chave anterior"
+   },
+   {
+    "file": "tests/render-workflow-docs.node.mjs",
+    "name": "workflow sem bloco devolve null"
+   },
+   {
+    "file": "tests/render-workflow-docs.node.mjs",
+    "name": "extrai itens de # nao-e-bug: e junta a continuação indentada"
+   },
+   {
+    "file": "tests/render-workflow-docs.node.mjs",
+    "name": "todo workflow tem # docs: com gatilho, prova, falha e avisa"
+   },
+   {
+    "file": "tests/render-workflow-docs.node.mjs",
+    "name": "docs/ci/README.md está regerado para os workflows atuais"
+   },
+   {
     "file": "tests/run-node-tests.node.mjs",
     "name": "E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada"
    },
@@ -42609,6 +42638,23 @@
    ],
    "uses_service_role": true
   },
+  "scripts/ci/render-workflow-docs.mjs": {
+   "path": "scripts/ci/render-workflow-docs.mjs",
+   "lines": 236,
+   "exports": [
+    "function extrairDocs",
+    "function extrairNaoEBug",
+    "function gerar"
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "",
+     "body": "let kpi = {}; try { kpi = JSON.parse(await readFile(KPI_PATH, 'utf8')); } catch { // sem KPI → colunas ficam \"—\" } const arquivos = (await readdir(DIR_WF)).filter((f) => f.endsWith('.yml')).sort(); const docs = []; const semBloco = []; const naoEBugGlobal = []; for (const arquivo of arquivos) { const texto = await readFile(join(DIR_WF, arquivo), 'utf8'); const bloco = extrairDocs(texto); if (!bloco) { semBloco.push(arquivo); continue; } const faltando = CAMPOS.filter((c) => !bloco[c]); if (falta …"
+    }
+   ]
+  },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
    "lines": 275,
@@ -51987,6 +52033,19 @@
     "exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo"
    ]
   },
+  "tests/render-workflow-docs.node.mjs": {
+   "path": "tests/render-workflow-docs.node.mjs",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "extrai o bloco # docs: com as quatro chaves",
+    "linha mais indentada continua o valor da chave anterior",
+    "workflow sem bloco devolve null",
+    "extrai itens de # nao-e-bug: e junta a continuação indentada",
+    "todo workflow tem # docs: com gatilho, prova, falha e avisa",
+    "docs/ci/README.md está regerado para os workflows atuais"
+   ]
+  },
   "tests/run-node-tests.node.mjs": {
    "path": "tests/run-node-tests.node.mjs",
    "lines": 35,
@@ -54333,10 +54392,40 @@
   }
  },
  "git": {
-  "sha": "f8fb200b4f1a2ca02b809c0df9e1eb9718d33626",
+  "sha": "321da98b4612991b4956ee9d5f57fa20c5de39bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "321da98",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)",
+    "files": [
+     ".github/workflows/catalog-contract.yml",
+     ".github/workflows/ci-health.yml",
+     ".github/workflows/codeql.yml",
+     ".github/workflows/cron-external-check.yml",
+     ".github/workflows/database.yml",
+     ".github/workflows/dependency-review.yml",
+     ".github/workflows/graphify.yml",
+     ".github/workflows/monthly-database-review.yml",
+     ".github/workflows/production-drift.yml",
+     ".github/workflows/quality.yml",
+     ".github/workflows/release-observation.yml",
+     ".github/workflows/release.yml",
+     ".github/workflows/secrets-rotation-reminder.yml",
+     ".github/workflows/stale-branches.yml",
+     ".github/workflows/workflows-lint.yml",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/agentes/contexto-agentes.md",
+     "docs/ci/README.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/ci/render-workflow-docs.mjs",
+     "tests/render-workflow-docs.node.mjs"
+    ]
+   },
    {
     "sha": "f8fb200",
     "date": "2026-12-07",
@@ -55024,29 +55113,16 @@
      "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
      "tests/api/notification-events-whatsapp.test.ts"
     ]
-   },
-   {
-    "sha": "554467e",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(api): valida o evento do Resend com schema Zod (E-011) (#465)",
-    "files": [
-     "api/_lib/schemas/resendEvent.ts",
-     "api/notification-events-resend.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "tests/api/notification-events-resend.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    28
+    27
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    17
+    16
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -55105,6 +55181,10 @@
     4
    ],
    [
+    "package.json",
+    3
+   ],
+   [
     "api/site-page.ts",
     3
    ],
@@ -55114,10 +55194,6 @@
    ],
    [
     "docs/inventario-afirmacoes/afirmacoes.json",
-    3
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
     3
    ]
   ]

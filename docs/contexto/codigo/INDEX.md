@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8fb200b4f1a2ca02b809c0df9e1eb9718d33626` (2026-12-07T13:42:03Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `321da98b4612991b4956ee9d5f57fa20c5de39bb` (2026-12-08T11:48:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (480), Markdown (212), SQL (143), JavaScript (80), JSON (34), YAML (23), CSS (11), Python (8)
+- linguagens: TypeScript (480), Markdown (213), SQL (143), JavaScript (82), JSON (34), YAML (23), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1205 |
-| arquivos_codigo | 567 |
-| linhas_codigo | 87226 |
+| arquivos_total | 1208 |
+| arquivos_codigo | 569 |
+| linhas_codigo | 87543 |
 | rotas | 39 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 27 |
 | migrations | 90 |
 | cron_jobs | 0 |
-| testes | 341 |
+| testes | 342 |
 | workflows | 19 |
-| scripts | 45 |
-| docs_md | 212 |
+| scripts | 46 |
+| docs_md | 213 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23)
 - componentes: src/components (34), src/pages (23), src/context (2)
 - hooks: src/lib (11), src/context (2)
 - servicos_logica: src/lib (84), api/_lib (31), src/context (3)
-- testes: tests/ (134), co-localizado (*.test) (128), e2e/ (25)
+- testes: tests/ (135), co-localizado (*.test) (128), e2e/ (25)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -182,20 +182,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (71)
-- e2e/smoke.spec.ts (58)
+- e2e/smoke.spec.ts (57)
 - package.json (48)
-- src/styles.css (37)
-- src/pages/QuotePage.tsx (35)
-- docs/DATABASE_DICTIONARY.md (33)
-- scripts/check-performance-budget.mjs (33)
+- src/styles.css (36)
+- src/pages/QuotePage.tsx (34)
+- docs/DATABASE_DICTIONARY.md (32)
+- scripts/check-performance-budget.mjs (32)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
-- package-lock.json (25)
+- .github/workflows/release.yml (25)
 - .github/workflows/quality.yml (24)
-- .github/workflows/release.yml (24)
-- docs/DATABASE_SCHEMA.md (24)
-- src/components/Layout.tsx (24)
+- package-lock.json (24)
 - tests/check-performance-budget.node.mjs (24)
+- docs/DATABASE_SCHEMA.md (23)
+- src/components/Layout.tsx (23)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -277,6 +277,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `db:site:types`: `SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts`
 - `db:site:stop`: `SUPABASE_WORKDIR=site-supabase supabase stop`
 - `ledger:check`: `node scripts/validate-closure-ledger.mjs && node --test tests/closure-ledger.node.mjs`
+- `ci:docs`: `node scripts/ci/render-workflow-docs.mjs`
+- `ci:docs:check`: `node scripts/ci/render-workflow-docs.mjs --check`
+- `test:ci-docs`: `node --test tests/render-workflow-docs.node.mjs`
 - `graph:doctor`: `node scripts/graphify.mjs doctor`
 - `graph:build`: `node scripts/graphify.mjs build`
 - `graph:update`: `node scripts/graphify.mjs update`
@@ -342,7 +345,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md` — Auditoria planejado × implementado — 20/11/2026 (535 linhas)
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (134 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (135 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (96 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (488 linhas)
@@ -418,10 +421,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (70), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/pendencias (4), docs/homologacao (3), docs/decisoes (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1)
+- subpastas de docs/: docs/audits (70), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/pendencias (4), docs/homologacao (3), docs/decisoes (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/ci (1)
 
 
 ## Últimos commits
+- 2026-12-08 `321da98` chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)
 - 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
 - 2026-12-07 `253f181` feat: etapas de navegacao restantes, contraste do briefing e contratos de e2e (#498)
 - 2026-12-06 `4aebd42` feat: confirmacao discreta ao adicionar produto e saida protegida com dados nao salvos (N-031, N-035, N-047) (#497)
@@ -436,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `063431e` test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)
 - 2026-12-05 `3f659c0` feat(ux): glossario unico da jornada (E-151) (#481)
 - 2026-12-05 `c248454` fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)
-- 2026-12-05 `1f47de8` feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8fb200b4f` · branch `main` · 2026-12-08 02:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `321da98b46` · branch `main` · 2026-12-08 11:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1612,7 +1612,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3631 testes em 326 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3637 testes em 327 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1788,6 +1788,7 @@ _nenhum item encontrado_
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
 | `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e as seções de maior tráfego na página 404 · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
+| `tests/render-workflow-docs.node.mjs` | 6 | extrai o bloco # docs: com as quatro chaves · linha mais indentada continua o valor da chave anterior · workflow sem bloco devolve null · extrai itens de # nao-e-bug: e junta a continuação indentada … |
 | `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
 | `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
 | `tests/scripts/manifesto-aplicativo.test.ts` | 6 | manifesto de aplicativo (N-183) · o documento referencia o manifesto e o ícone de toque · declara a cor de tema por esquema de cor, não uma só clara · tem nome, início, modo de exibição e cores … |
@@ -1915,8 +1916,7 @@ _nenhum item encontrado_
 | `tests/ui/selecao-visivel.test.ts` | 3 | N-107 · acesso permanente à seleção no celular · o botão é sempre renderizado, com o estado vazio declarado · o estado vazio tem alvo reduzido mas ainda tocável |
 | `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |
 | `e2e/account-switch.spec.ts` | 2 | troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03) · troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03) |
-| `e2e/briefing-upload.spec.ts` | 2 | cliente anexa um PNG: reserva, transferência, verificação e arquivo disponível no briefing · verificação recusa o conteúdo: o cliente é avisado e o arquivo não fica para trás |
-| … +26 linhas — lista completa em `context.json` | | |
+| … +27 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
