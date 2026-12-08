@@ -427,9 +427,10 @@ class IssueCollector {
  */
 function shapeIssues(kind: LeadKind, body: unknown): FieldIssue[] {
   const shape = checkLeadShape(kind, body);
-  if (shape.ok) return [];
-  const fields: FieldIssue[] = [{ field: shape.field, code: 'invalid_value', message: shape.message }];
-  if (process.env.LEAD_SCHEMA_STRICT === '1') {
+  const fields: FieldIssue[] = shape.ok
+    ? []
+    : [{ field: shape.field, code: 'invalid_value', message: shape.message }];
+  if (!shape.ok && process.env.LEAD_SCHEMA_STRICT === '1') {
     throw new RequestValidationError('O payload da solicitação é inválido.', 400, 'invalid_request', fields);
   }
   return fields;
