@@ -1,6 +1,7 @@
 {
   "extends": "../tsconfig.node.json",
   "compilerOptions": {
+    "composite": false,
     "lib": ["ES2023"]
   },
   "include": ["./**/*.ts"]
