@@ -39,8 +39,23 @@ describe('instruções de agente batem com os workflows e o vercel.json', () => 
     const crons = (JSON.parse(read('vercel.json')) as { crons: Array<{ path: string; schedule: string }> }).crons;
     const row = read('docs/agentes/vercel-deploy.md').split('\n').find((line) => line.startsWith('| Crons da Vercel'));
     expect(row).toBeDefined();
-    expect(crons.length).toBeGreaterThanOrEqual(4);
+    expect(crons.length).toBeGreaterThanOrEqual(2);
     for (const cron of crons) expect(row).toContain(`\`${cron.path}\` \`${cron.schedule}\``);
+  });
+
+  it('mantém no GitHub Actions as cadências que o plano Hobby da Vercel recusa', () => {
+    // O Hobby rejeita cron com mais de uma execução por dia; se uma cadência curta
+    // sair do workflow sem voltar para o vercel.json, o job deixa de existir em silêncio.
+    const crons = (JSON.parse(read('vercel.json')) as { crons: Array<{ schedule: string }> }).crons;
+    for (const cron of crons) expect(cron.schedule).toMatch(/^\d+ \d+ \* \* \*$/);
+    const esperado: Array<[string, string]> = [
+      ['cron-notifications.yml', '*/15 * * * *'],
+      ['cron-commercial-alerts.yml', '*/5 * * * *'],
+      ['cron-cron-watchdog.yml', '*/30 * * * *'],
+    ];
+    for (const [file, schedule] of esperado) {
+      expect(read(`.github/workflows/${file}`), file).toContain(`- cron: '${schedule}'`);
+    }
   });
 });
 
