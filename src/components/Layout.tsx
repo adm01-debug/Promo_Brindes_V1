@@ -423,7 +423,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <QuoteDrawer />
       {/* E-097: região de aviso sempre montada; só o texto muda, para o leitor de tela anunciar.
           */}
-      <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : ''}</p>
+      <p className="sr-only" role="status" aria-live="polite">{cart.canUndoClear ? 'Seleção limpa.' : cart.canUndoRemoval ? 'Produto removido.' : cart.lastAdded ? `${cart.lastAdded.name} na seleção.` : ''}</p>
       {/* N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite.
           Fica na região que já agrupa os avisos de ação; fora dela o leitor de tela acusava conteúdo solto.
           N-037/N-050: com o painel aberto (classe `is-drawer-open` no shell) o aviso desce acima do rodapé dele. */}

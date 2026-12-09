@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { CatalogEmpty, CatalogError } from './CatalogFeedback';
 
@@ -35,5 +36,17 @@ describe('estado vazio com remoção filtro a filtro (N-169)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
     expect(limpar).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('estado vazio do catálogo (NOVO-CA-22)', () => {
+  it('oferece revisar o briefing quando a busca não devolveu nada', () => {
+    render(<MemoryRouter><CatalogEmpty briefingPath="/orcamento" /></MemoryRouter>);
+    expect(screen.getByRole('link', { name: /revise o seu briefing/i })).toHaveAttribute('href', '/orcamento');
+  });
+
+  it('não oferece revisar o briefing sem busca ativa', () => {
+    render(<MemoryRouter><CatalogEmpty briefingPath={null} /></MemoryRouter>);
+    expect(screen.queryByRole('link', { name: /briefing/i })).toBeNull();
   });
 });
