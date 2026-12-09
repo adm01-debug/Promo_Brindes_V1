@@ -184,18 +184,40 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$VERCEL_TOKEN" || { echo '::error::VERCEL_TOKEN ausente'; exit 1; }
-          PREVIOUS_META="$(curl --silent --show-error --fail \
-            -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v13/deployments/$VERCEL_PRODUCTION_DOMAIN?teamId=$VERCEL_ORG_ID")"
+          # Falha fechada, mas diz qual alias nao resolveu e o que a Vercel lista,
+          # em vez de apenas "curl: (22) 404" sem contexto.
+          lookup() {
+            local alias="$1" out="$2" code
+            code="$(curl --silent --show-error -o "$out" -w '%{http_code}' \
+              -H "Authorization: Bearer $VERCEL_TOKEN" \
+              "https://api.vercel.com/v13/deployments/$alias?teamId=$VERCEL_ORG_ID")"
+            if [ "$code" != "200" ]; then
+              echo "::error::Vercel respondeu $code para o alias $alias"
+              jq -c '{error}' "$out" 2>/dev/null || true
+              echo "Deploys de producao do projeto (ultimos 5):"
+              curl --silent --show-error \
+                -H "Authorization: Bearer $VERCEL_TOKEN" \
+                "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID&teamId=$VERCEL_ORG_ID&target=production&limit=5" \
+                | jq -c '.deployments[]? | {uid,url,state,created,sha:.meta.githubCommitSha}' || true
+              echo "Dominios do projeto:"
+              curl --silent --show-error \
+                -H "Authorization: Bearer $VERCEL_TOKEN" \
+                "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/domains?teamId=$VERCEL_ORG_ID" \
+                | jq -c '.domains[]? | {name,gitBranch,redirect,verified}' || true
+              return 1
+            fi
+          }
+          lookup "$VERCEL_PRODUCTION_DOMAIN" previous-meta.json
+          PREVIOUS_META="$(cat previous-meta.json)"
           PREVIOUS_ID="$(jq -er '.id // .uid | select(type == "string" and length > 0)' <<<"$PREVIOUS_META")"
           jq '{id:(.id // .uid),url,readyState,target,createdAt,meta:{githubCommitSha:.meta.githubCommitSha}}' \
             <<<"$PREVIOUS_META" > previous-deployment.json
-          PREVIOUS_BRANCH_META="$(curl --silent --show-error --fail \
-            -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v13/deployments/$VERCEL_BRANCH_ALIAS?teamId=$VERCEL_ORG_ID")"
+          lookup "$VERCEL_BRANCH_ALIAS" previous-branch-meta.json
+          PREVIOUS_BRANCH_META="$(cat previous-branch-meta.json)"
           PREVIOUS_BRANCH_ID="$(jq -er '.id // .uid | select(type == "string" and length > 0)' <<<"$PREVIOUS_BRANCH_META")"
           jq '{id:(.id // .uid),url,readyState,target,createdAt,meta:{githubCommitSha:.meta.githubCommitSha}}' \
             <<<"$PREVIOUS_BRANCH_META" > previous-branch-alias-deployment.json
+          rm -f previous-meta.json previous-branch-meta.json
           printf 'id=%s\nbranch_alias_id=%s\n' "$PREVIOUS_ID" "$PREVIOUS_BRANCH_ID" >> "$GITHUB_OUTPUT"
       - name: Build and create an unpromoted production candidate
         id: candidate
