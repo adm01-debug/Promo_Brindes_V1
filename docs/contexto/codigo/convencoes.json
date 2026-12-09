@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)",
+   "docs: registra aprovação visual das telas do titular e da supressão (#512)",
    "feat: liga funções órfãs — telas do titular e consulta de supressão (#511)",
    "fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)",
-   "chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)",
-   "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)"
+   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

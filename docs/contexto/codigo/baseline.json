@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c3658c48c20b0f74dc18583d73d457c8bf5c22c",
+  "commit": "9c361bf0e30700b836f8800114d4c453ba355dda",
   "branch": "main",
-  "data_commit": "2026-12-09T10:04:15Z",
+  "data_commit": "2026-12-09T10:48:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "9c361bf",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)"
+   },
+   {
+    "sha": "6ac9d26",
+    "data": "2026-12-09",
+    "assunto": "docs: registra aprovação visual das telas do titular e da supressão (#512)"
+   },
    {
     "sha": "9c3658c",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "1f47de8",
     "data": "2026-12-05",
     "assunto": "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)"
-   },
-   {
-    "sha": "81b22a6",
-    "data": "2026-12-05",
-    "assunto": "test(contrato): registra os casos de coerção da seleção compartilhada (E-008) (#468)"
-   },
-   {
-    "sha": "9283886",
-    "data": "2026-12-05",
-    "assunto": "chore: registra auditoria de pendências docs × código × banco (05/12) (#484)"
    }
   ],
-  "arquivos_mudados_7d": 418,
+  "arquivos_mudados_7d": 426,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -203,27 +203,27 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": "package.json",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 35
-   },
-   {
-    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 34
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 33
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 33
+    "mudancas": 32
+   },
+   {
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 31
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -243,26 +243,22 @@
    },
    {
     "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 20
    },
    {
@@ -270,38 +266,42 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/CatalogPage.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "vercel.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 17
+    "mudancas": 16
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 256
+    "commits": 257
    },
    {
     "autor": "Claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1218,
+  "arquivos_total": 1224,
   "arquivos_codigo": 573,
   "linhas_codigo": 88617,
   "rotas": 39,

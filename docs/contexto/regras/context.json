@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9c3658c48c20b0f74dc18583d73d457c8bf5c22c",
+  "sha": "9c361bf0e30700b836f8800114d4c453ba355dda",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-09 10:13 UTC",
+  "generated_at": "2026-12-09 10:51 UTC",
   "files_total": 1039,
   "code_files": 721,
   "code_lines": 114283,
@@ -55189,10 +55189,36 @@
   }
  },
  "git": {
-  "sha": "9c3658c48c20b0f74dc18583d73d457c8bf5c22c",
+  "sha": "9c361bf0e30700b836f8800114d4c453ba355dda",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "9c361bf",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)",
+    "files": [
+     ".github/workflows/production-drift.yml",
+     ".github/workflows/release.yml"
+    ]
+   },
+   {
+    "sha": "6ac9d26",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: registra aprovação visual das telas do titular e da supressão (#512)",
+    "files": [
+     "docs/aprovacoes-visuais/REGISTRO.md",
+     "docs/aprovacoes-visuais/registro.json",
+     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-pedido-seus-dados-celular-390.png",
+     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-pedido-seus-dados-desktop-1280.png",
+     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-privacidade-comunicacoes-celular-390.png",
+     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-privacidade-comunicacoes-desktop-1280.png",
+     "docs/mockups-titular-mg6-mg7-20261209/backoffice-consulta-supressao-celular-390.png",
+     "docs/mockups-titular-mg6-mg7-20261209/backoffice-consulta-supressao-desktop-1280.png"
+    ]
+   },
    {
     "sha": "9c3658c",
     "date": "2026-12-09",
@@ -55883,56 +55909,19 @@
      "src/pages/ProductPage.tsx",
      "tests/ui/regiao-viva.test.tsx"
     ]
-   },
-   {
-    "sha": "1101add",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): ordem unica de resolucao da chave, do recurso e da origem do catalogo (E-169) (#480)",
-    "files": [
-     "api/_lib/catalogValidation.ts",
-     "api/_lib/publicProductPage.ts",
-     "api/sitemap.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "shared/catalogAccess.ts",
-     "src/lib/catalog.ts",
-     "tests/ui/ordenacao-chave-catalogo.test.ts"
-    ]
-   },
-   {
-    "sha": "89f0468",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(a11y,contratos): menu movel rola na janela e validacao de contato vira fonte unica (E-144, E-166) (#476)",
-    "files": [
-     "api/_lib/schemas/lead.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "shared/contactRules.ts",
-     "src/components/ConversationForm.tsx",
-     "src/lib/customerAccount.ts",
-     "src/pages/QuotePage.tsx",
-     "tests/api/contact-parity.test.ts",
-     "tests/ui/menu-movel-rolagem.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
-   ],
-   [
-    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    10
+    21
    ],
    [
     "src/styles.css",
     8
    ],
    [
-    "src/pages/QuotePage.tsx",
+    "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     8
    ],
    [
@@ -55941,6 +55930,10 @@
    ],
    [
     "tests/check-performance-budget.node.mjs",
+    7
+   ],
+   [
+    "src/pages/QuotePage.tsx",
     7
    ],
    [
@@ -55968,10 +55961,6 @@
     4
    ],
    [
-    "src/components/ConversationForm.tsx",
-    4
-   ],
-   [
     "src/pages/CatalogsPage.tsx",
     4
    ],
@@ -55980,7 +55969,7 @@
     4
    ],
    [
-    "src/lib/customerAccount.ts",
+    ".github/workflows/release.yml",
     3
    ],
    [
@@ -55997,6 +55986,10 @@
    ],
    [
     "docs/inventario-afirmacoes/afirmacoes.json",
+    3
+   ],
+   [
+    "src/components/ConversationForm.tsx",
     3
    ]
   ]
