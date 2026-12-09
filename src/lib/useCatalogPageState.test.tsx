@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 import { catalogResultsSummary, useCatalogPageState } from './useCatalogPageState';
 import { writeSearchDraft } from './searchDraft';
+import type { CatalogProduct } from '../types';
 
 function wrapper(initial: string) {
   return ({ children }: { children: ReactNode }) => (
@@ -160,5 +161,30 @@ describe('evento por dimensao de filtro (N-178)', () => {
     act(() => result.current.updateParams({ ordem: 'nome' }));
     expect(spy.events).toEqual([{ name: 'filter_changed', properties: { dimension: 'ordem', action: 'applied', active_filters: 0 } }]);
     spy.stop();
+  });
+});
+
+describe('limite da comparação (E-099)', () => {
+  const item = (id: string) => ({ id, name: id.toUpperCase() } as unknown as CatalogProduct);
+
+  it('explica o limite ao acionar o quarto produto e limpa o aviso ao liberar vaga', () => {
+    const { result } = renderHook(() => useCatalogPageState(), { wrapper: wrapper('/catalogo') });
+
+    act(() => {
+      result.current.toggleComparison(item('a'));
+      result.current.toggleComparison(item('b'));
+      result.current.toggleComparison(item('c'));
+    });
+    expect(result.current.comparison).toHaveLength(3);
+    expect(result.current.comparisonNotice).toBe('');
+
+    act(() => result.current.toggleComparison(item('d')));
+    expect(result.current.comparison).toHaveLength(3);
+    expect(result.current.comparisonNotice).toMatch(/até três produtos/);
+
+    act(() => result.current.toggleComparison(item('c')));
+    act(() => result.current.toggleComparison(item('d')));
+    expect(result.current.comparison.map((entry) => entry.id)).toEqual(['a', 'b', 'd']);
+    expect(result.current.comparisonNotice).toBe('');
   });
 });

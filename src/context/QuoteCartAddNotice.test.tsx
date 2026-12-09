@@ -34,7 +34,7 @@ describe('confirmação de produto adicionado (N-031)', () => {
     render(<QuoteCartProvider><Probe /></QuoteCartProvider>);
     act(() => api!.addProduct(product(1)));
     expect(api!.drawerOpen).toBe(true);
-    expect(api!.lastAdded).toBe(false);
+    expect(api!.lastAdded).toBeNull();
   });
 
   it('no segundo item não abre o painel e confirma no rodapé', () => {
@@ -43,7 +43,7 @@ describe('confirmação de produto adicionado (N-031)', () => {
     act(() => api!.setDrawerOpen(false));
     act(() => api!.addProduct(product(2)));
     expect(api!.drawerOpen).toBe(false);
-    expect(api!.lastAdded).toBe(true);
+    expect(api!.lastAdded).toEqual({ name: 'Produto 2', count: 2 });
   });
 
   it('fechar a confirmação limpa o aviso', () => {
@@ -52,7 +52,7 @@ describe('confirmação de produto adicionado (N-031)', () => {
     act(() => api!.setDrawerOpen(false));
     act(() => api!.addProduct(product(2)));
     act(() => api!.dismissLastAdded());
-    expect(api!.lastAdded).toBe(false);
+    expect(api!.lastAdded).toBeNull();
   });
 
   it('seleção retomada do navegador conta como já iniciada: não reabre o painel', () => {
@@ -63,6 +63,6 @@ describe('confirmação de produto adicionado (N-031)', () => {
     render(<QuoteCartProvider><Probe /></QuoteCartProvider>);
     act(() => api!.addProduct(product(8)));
     expect(api!.drawerOpen).toBe(false);
-    expect(api!.lastAdded).toBe(true);
+    expect(api!.lastAdded).toEqual({ name: 'Produto 8', count: 2 });
   });
 });
