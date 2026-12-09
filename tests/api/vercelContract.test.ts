@@ -34,14 +34,25 @@ describe('contrato de crons da Vercel (FE 089)', () => {
 
   it.each([
     ['/api/retention', '0 3 * * *'],
-    ['/api/notifications', '*/15 * * * *'],
-    ['/api/commercial-alerts', '*/5 * * * *'],
-    ['/api/cron-watchdog', '*/30 * * * *'],
+    ['/api/notifications', '0 4 * * *'],
   ])('%s existe no repositorio e mantem a cadencia esperada', (path, schedule) => {
     const cron = crons.find((candidate) => candidate.path === path);
     expect(cron, `cron ${path} ausente em vercel.json`).toBeDefined();
     expect(cron?.schedule).toBe(schedule);
     expect(existsSync(handlerPath(path))).toBe(true);
+  });
+
+  // O plano Hobby da Vercel recusa cron com mais de uma execucao por dia, entao as
+  // cadencias curtas vivem em workflows do GitHub Actions. A garantia que importa
+  // continua a mesma: a rota existe, aceita cron e valida o CRON_SECRET.
+  it.each([
+    ['/api/notifications', '*/15 * * * *', 'cron-notifications.yml'],
+    ['/api/commercial-alerts', '*/5 * * * *', 'cron-commercial-alerts.yml'],
+    ['/api/cron-watchdog', '*/30 * * * *', 'cron-cron-watchdog.yml'],
+  ])('%s mantem a cadencia curta no workflow %s', (path, schedule, workflow) => {
+    expect(readFileSync(join(repoRoot, '.github', 'workflows', workflow), 'utf8')).toContain(`- cron: '${schedule}'`);
+    expect(existsSync(handlerPath(path))).toBe(true);
+    expect(routeSource(path)).toContain('CRON_SECRET');
   });
 
   it('todo cron protegido valida CRON_SECRET no proprio handler', () => {
