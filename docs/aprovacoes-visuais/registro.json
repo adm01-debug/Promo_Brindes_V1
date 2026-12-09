@@ -3,7 +3,8 @@
   "roots": [
     "docs/mockups-carnegie-20261005",
     "docs/mockups-gift-lovers-20261005",
-    "docs/mockups-flags-d7-20261201"
+    "docs/mockups-flags-d7-20261201",
+    "docs/mockups-titular-mg6-mg7-20261209"
   ],
   "approvals": [
     {
@@ -54,6 +55,19 @@
       "screen": "Versionamento dos 16 PNGs de mockup ja aprovados",
       "decision": "aprovado",
       "evidence": "Commit 4c60959 importa os PNGs que viviam fora do repositorio, byte a byte iguais aos originais.",
+      "documentedIn": [
+        "docs/aprovacoes-visuais/REGISTRO.md"
+      ]
+    },
+    {
+      "id": "AV-2026-12-09-telas-titular-supressao",
+      "pr": 511,
+      "mergeCommit": "9c3658c48c20b0f74dc18583d73d457c8bf5c22c",
+      "approvedBy": "adm01-debug",
+      "approvedAt": "2026-12-09",
+      "screen": "Telas do titular (telefone, consentimento, cópia por WhatsApp) e consulta de supressão no back-office",
+      "decision": "aprovado",
+      "evidence": "Dono aprovou os 6 PNGs na sessão de 2026-12-09 (\"Aprovado como está\" e \"Aprovados todas\"); implementados e mergeados na PR #511 (commit 9c3658c).",
       "documentedIn": [
         "docs/aprovacoes-visuais/REGISTRO.md"
       ]
@@ -356,6 +370,60 @@
       "width": 1280,
       "height": 1409,
       "bytes": 454754
+    },
+    {
+      "path": "docs/mockups-titular-mg6-mg7-20261209/area-cliente-pedido-seus-dados-celular-390.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-09-telas-titular-supressao",
+      "sha256": "27d63140d6b733c30e58394fbb102161dba70022d0647faa0b75576df0f368d1",
+      "width": 780,
+      "height": 2970,
+      "bytes": 342527
+    },
+    {
+      "path": "docs/mockups-titular-mg6-mg7-20261209/area-cliente-pedido-seus-dados-desktop-1280.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-09-telas-titular-supressao",
+      "sha256": "7f95c5c7e14540e8a5d3fbe9474758468ff475bec483b20df33f1130148f6011",
+      "width": 2560,
+      "height": 2526,
+      "bytes": 413745
+    },
+    {
+      "path": "docs/mockups-titular-mg6-mg7-20261209/area-cliente-privacidade-comunicacoes-celular-390.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-09-telas-titular-supressao",
+      "sha256": "80e7200bd066b77437be1e5195417900b17bf120c80542c4cf14eb857ff74405",
+      "width": 780,
+      "height": 1688,
+      "bytes": 189893
+    },
+    {
+      "path": "docs/mockups-titular-mg6-mg7-20261209/area-cliente-privacidade-comunicacoes-desktop-1280.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-09-telas-titular-supressao",
+      "sha256": "998864f90d6dff0599aae580b50febc84a4c24e66e9e93f7fa24a73de29c31e6",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 261605
+    },
+    {
+      "path": "docs/mockups-titular-mg6-mg7-20261209/backoffice-consulta-supressao-celular-390.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-09-telas-titular-supressao",
+      "sha256": "4a168461754f9ff34666a4b26f7cb0b8a9ac16334b5b92c3f712922b6053b52e",
+      "width": 780,
+      "height": 1688,
+      "bytes": 214638
+    },
+    {
+      "path": "docs/mockups-titular-mg6-mg7-20261209/backoffice-consulta-supressao-desktop-1280.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-09-telas-titular-supressao",
+      "sha256": "00a93a059ae6b763f0dfd5b5d928784cf261ba3f089dc0f468e4ce8170283f96",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 254872
     }
   ]
 }
