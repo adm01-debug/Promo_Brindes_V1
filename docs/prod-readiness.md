@@ -35,7 +35,7 @@ Status: **OK** (registradas em `functions` + rewrites no `vercel.json`).
 
 ### Rotas/rewrites e crons — `vercel.json`
 Rewrites: sitemap.xml, / → /index.html (SPA estático, não passa por `site-page`), /catalogo, /catalogos, /montar-kit, /datas-comemorativas, /produto/:identifier, /orcamento, /selecoes/compartilhada, /ideias/:topic, /sobre, /contato, /privacidade (site-page), + fallback `api/not-found`.
-Crons: `/api/retention` (0 3 * * *), `/api/notifications` (*/15), `/api/commercial-alerts` (*/5), `/api/cron-watchdog` (*/30).
+Crons: a Vercel (plano Hobby) só aceita cron diário, então `vercel.json` declara `/api/retention` (0 3 * * *) e `/api/notifications` (0 4 * * *). As cadências curtas vêm do GitHub Actions, que invoca as rotas com `CRON_SECRET`: `/api/notifications` (*/15), `/api/commercial-alerts` (*/5) e `/api/cron-watchdog` (*/30), em `.github/workflows/cron-notifications.yml`, `cron-commercial-alerts.yml` e `cron-cron-watchdog.yml`.
 Status: **OK**.
 
 ### Workflows (15) — `.github/workflows`

@@ -4,7 +4,7 @@
 > `--check` e falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**19 workflows.**
+**22 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -13,7 +13,10 @@
 | CI health report | [`ci-health.yml`](../../.github/workflows/ci-health.yml) | agendado e dispatch manual | a taxa de falha e o custo dos ultimos runs por workflow, para achar CI que gasta sem provar nada | o relatorio nao e publicado; nao bloqueia nada | job summary com a tabela e a issue de saude do CI | — | — |
 | CodeQL security | [`codeql.yml`](../../.github/workflows/codeql.yml) | pull_request, push em main e varredura semanal agendada | que nao entrou padrao de injecao/segredo conhecido no JavaScript e TypeScript | achado de severidade alta aparece na aba Security e a PR fica vermelha | aba Security (alertas CodeQL) | — | — |
 | Contexto para agentes de IA (1x/hora) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; de hora em hora (minuto 7); dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco do site, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação | ninguém (a branch contexto é a prova; errors.md em supabase/ e erros_do_gerador em codigo/ listam seções com falha) | — | — |
+| Cron comercial-alerts | [`cron-commercial-alerts.yml`](../../.github/workflows/cron-commercial-alerts.yml) | agendado a cada 5 minutos e dispatch manual | que `/api/commercial-alerts` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario | o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503 | aba Actions e o resumo do job, com o status HTTP e o corpo da resposta | — | — |
+| Cron watchdog | [`cron-cron-watchdog.yml`](../../.github/workflows/cron-cron-watchdog.yml) | agendado a cada 30 minutos e dispatch manual | que `/api/cron-watchdog` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario | o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503 | aba Actions e o resumo do job, com o status HTTP e o corpo da resposta | — | — |
 | Vigia externo dos crons (de hora em hora) | [`cron-external-check.yml`](../../.github/workflows/cron-external-check.yml) | agendado de hora em hora (minuto 41) e dispatch manual | de fora da Vercel, que os heartbeats dos crons do site no banco isolado continuam frescos e sem status 'late'/'failing' (inclusive o cron-watchdog) | cron atrasado mantem UMA issue 'Crons do site atrasados' com o conjunto atual | issue 'Crons do site atrasados', comentada so quando o conjunto muda e fechada quando tudo normaliza | — | — |
+| Cron notifications | [`cron-notifications.yml`](../../.github/workflows/cron-notifications.yml) | agendado a cada 15 minutos e dispatch manual | que `/api/notifications` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario | o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503 | aba Actions e o resumo do job, com o status HTTP e o corpo da resposta | — | — |
 | Database drift (Advisor + grants/policies) | [`database-drift.yml`](../../.github/workflows/database-drift.yml) | diário às 05:37 UTC e workflow_dispatch, só na main; SEM gatilho de PR (decisão R8: segredo fora de job de PR) | resumo do run com o Security Advisor (segurança e performance) do banco do site e o diff de grants, policies (public, site_private, storage.objects, realtime.messages) e EXECUTE/security definer de funções entre o banco montado só com as migrations da main e produção (branch contexto); artefato database-drift-<run> | SUPABASE_ACCESS_TOKEN ausente no Environment automacao-main ou recusado (HTTP 401/403) deixa o job 1 vermelho; Supabase local que não sobe ou snapshot local que não roda deixam o job 2 vermelho | issue 'Banco do site: alerta do Security Advisor' (ERROR/WARN de segurança), fechada quando o Advisor zerar; issue 'Banco do site: produção diverge das migrations' só com scripts/database-drift-allowlist.json em modo abre-issue e retrato de produção confiável, fechada quando a diferença sumir | — | — |
 | Isolated site database | [`database.yml`](../../.github/workflows/database.yml) | pull_request e push em main | que todas as migrations aplicam do zero no Postgres isolado e que as suites pgTAP do site passam | migration invalida ou pgTAP vermelho bloqueiam a PR | aba Actions e o resumo do job | — | — |
 | Dependency review | [`dependency-review.yml`](../../.github/workflows/dependency-review.yml) | pull_request que altera manifesto de dependencia | que a mudanca de dependencia nao introduz vulnerabilidade conhecida nem licenca incompativel | a PR e bloqueada com o relatorio da dependencia culpada | comentario na PR | — | — |
@@ -65,12 +68,33 @@
 - **Quando falha:** falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação
 - **Quem é avisado:** ninguém (a branch contexto é a prova; errors.md em supabase/ e erros_do_gerador em codigo/ listam seções com falha)
 
+### Cron comercial-alerts (`cron-commercial-alerts.yml`)
+
+- **Gatilho:** agendado a cada 5 minutos e dispatch manual
+- **O que prova:** que `/api/commercial-alerts` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
+- **Quando falha:** o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
+- **Quem é avisado:** aba Actions e o resumo do job, com o status HTTP e o corpo da resposta
+
+### Cron watchdog (`cron-cron-watchdog.yml`)
+
+- **Gatilho:** agendado a cada 30 minutos e dispatch manual
+- **O que prova:** que `/api/cron-watchdog` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
+- **Quando falha:** o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
+- **Quem é avisado:** aba Actions e o resumo do job, com o status HTTP e o corpo da resposta
+
 ### Vigia externo dos crons (de hora em hora) (`cron-external-check.yml`)
 
 - **Gatilho:** agendado de hora em hora (minuto 41) e dispatch manual
 - **O que prova:** de fora da Vercel, que os heartbeats dos crons do site no banco isolado continuam frescos e sem status 'late'/'failing' (inclusive o cron-watchdog)
 - **Quando falha:** cron atrasado mantem UMA issue 'Crons do site atrasados' com o conjunto atual
 - **Quem é avisado:** issue 'Crons do site atrasados', comentada so quando o conjunto muda e fechada quando tudo normaliza
+
+### Cron notifications (`cron-notifications.yml`)
+
+- **Gatilho:** agendado a cada 15 minutos e dispatch manual
+- **O que prova:** que `/api/notifications` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
+- **Quando falha:** o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
+- **Quem é avisado:** aba Actions e o resumo do job, com o status HTTP e o corpo da resposta
 
 ### Database drift (Advisor + grants/policies) (`database-drift.yml`)
 
