@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-09 12:35 UTC · HEAD em `d5dd663` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-09 13:16 UTC · HEAD em `f6a5f07` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -131,27 +131,27 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:64`<br>`src/pages/QuotePage.tsx:148` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:239` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:39` |
-| `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2178`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
-| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2240` |
+| `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2191`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
+| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2253` |
 | `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:247` |
 | `E-092` | Campo de arquivo oculto continua na ordem de tabulação | `src/components/BriefingAssetUploader.test.tsx:128` |
 | `E-093` | Alerta de indisponibilidade recebe foco sem indicador visível | `src/pages/QuotePage.context.test.tsx:528` |
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:180`<br>`e2e/smoke.spec.ts:221`<br>`src/pages/QuotePage.context.test.tsx:512` |
 | `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1346`<br>`src/components/CatalogComparisonTray.tsx:65` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1350` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1650`<br>`src/components/Layout.tsx:424` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1663`<br>`src/components/Layout.tsx:424` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:436` |
-| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2193`<br>`src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.ts:482` |
+| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2206`<br>`src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.ts:482` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:42` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1350`<br>`src/pages/CustomerLoginPage.tsx:76` |
 | `E-102` | Estados de carregamento não são anunciados | `tests/ui/regiao-viva.test.tsx:6`<br>`tests/ui/regiao-viva.test.tsx:15` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:141` |
-| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2214` |
-| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2225` |
+| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2227` |
+| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2238` |
 | `E-106` | Bordas de controles abaixo de 3:1 | `tests/ui/estilos-legibilidade.test.ts:53`<br>`tests/ui/estilos-legibilidade.test.ts:56` |
-| `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:2261` |
+| `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:2274` |
 | `E-108` | Varredura automática não cobre tamanho de alvo nem casos indeterminados | `e2e/smoke.spec.ts:234`<br>`tests/ui/estilos-legibilidade.test.ts:24` |
-| `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1689` |
+| `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1702` |
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:97`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -188,9 +188,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-143` | Política explícita para o catálogo com parâmetros | `shared/catalogIndexing.ts:4`<br>`tests/ui/seo-route-parity.test.tsx:196` |
 | `E-144` | Menu móvel não rola e esconde os últimos links | `tests/ui/menu-movel-rolagem.test.tsx:14`<br>`tests/ui/menu-movel-rolagem.test.tsx:18` |
 | `E-145` | Campos com fonte pequena fazem o iOS dar zoom | `scripts/check-performance-budget.mjs:124` |
-| `E-146` | Botão flutuante cobre o aviso de desfazer | `e2e/smoke.spec.ts:1605` |
-| `E-147` | Botão flutuante cobre as ações da comparação | `e2e/smoke.spec.ts:1620`<br>`tests/scripts/areas-seguras-e-camadas.test.ts:49` |
-| `E-148` | Indicador de etapas do briefing perde os rótulos no celular | `e2e/smoke.spec.ts:196` |
+| `E-146` | Botão flutuante cobre o aviso de desfazer | `e2e/smoke.spec.ts:1618` |
+| `E-147` | Botão flutuante cobre as ações da comparação | `e2e/smoke.spec.ts:1633`<br>`tests/scripts/areas-seguras-e-camadas.test.ts:49` |
+| `E-148` | Indicador de etapas do briefing perde os rótulos no celular | `e2e/smoke.spec.ts:196`<br>`e2e/smoke.spec.ts:1551` |
 | `E-149` | "Limpar seleção" apaga sem confirmar em uma das telas | `scripts/check-performance-budget.mjs:211` |
 | `E-150` | Quantidade abaixo do mínimo é corrigida em silêncio | `scripts/check-performance-budget.mjs:128`<br>`scripts/check-performance-budget.mjs:211`<br>`src/components/QuoteDrawer.test.tsx:143` |
 | `E-151` | Cinco nomes para a mesma coisa | `tests/ui/glossario-jornada.test.ts:5`<br>`tests/ui/glossario-jornada.test.ts:34` |
@@ -296,7 +296,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-061` | — | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | — | `tests/ui/vocabulario-navegacao.test.ts:43` |
 | `N-063` | — | `e2e/smoke.spec.ts:622`<br>`src/pages/HomePage.tsx:356` |
-| `N-064` | — | `e2e/smoke.spec.ts:2281`<br>`e2e/smoke.spec.ts:2297`<br>`src/components/BackToTop.tsx:9` |
+| `N-064` | — | `e2e/smoke.spec.ts:2294`<br>`e2e/smoke.spec.ts:2310`<br>`src/components/BackToTop.tsx:9` |
 | `N-065` | — | `api/site-page.ts:89`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:666` |
 | `N-066` | — | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:154`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | — | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
@@ -331,7 +331,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-096` | — | `src/components/AppErrorBoundary.tsx:6`<br>`src/components/AppErrorBoundary.tsx:37`<br>`src/components/CatalogFeedback.tsx:59` |
 | `N-097` | — | `tests/scripts/sobreposicao-transicao.test.ts:5`<br>`tests/scripts/sobreposicao-transicao.test.ts:8` |
 | `N-098` | — | `tests/scripts/reduced-motion-feedback.test.ts:54`<br>`tests/scripts/reduced-motion-feedback.test.ts:55`<br>`tests/scripts/reduced-motion-feedback.test.ts:57` |
-| `N-099` | — | `e2e/smoke.spec.ts:2309`<br>`e2e/smoke.spec.ts:2312`<br>`e2e/smoke.spec.ts:2331` |
+| `N-099` | — | `e2e/smoke.spec.ts:2322`<br>`e2e/smoke.spec.ts:2325`<br>`e2e/smoke.spec.ts:2344` |
 | `N-100` | — | `e2e/web-vitals.spec.ts:4` |
 | `N-101` | — | `tests/ui/botoes-backoffice.test.ts:9`<br>`tests/ui/botoes-backoffice.test.ts:12` |
 | `N-102` | — | `tests/ui/tokens-e-botoes-unicos.test.ts:40`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:43` |
