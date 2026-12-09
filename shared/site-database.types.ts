@@ -223,6 +223,10 @@ export type Database = {
         }
         Returns: Json
       }
+      lookup_site_notification_suppression: {
+        Args: { p_email_hash: string }
+        Returns: Json
+      }
       matches_my_briefing_asset_upload: {
         Args: { p_metadata: Json; p_path: string }
         Returns: boolean

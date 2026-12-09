@@ -425,6 +425,42 @@ export function parseSiteNotificationDeliveryReport(data: unknown): SiteNotifica
   };
 }
 
+/**
+ * Consulta de supressão por e-mail (`lookup_site_notification_suppression`).
+ * O banco responde só com o pseudônimo (sha256), nunca com o e-mail em claro.
+ */
+export interface SiteNotificationSuppression {
+  emailHash: string;
+  suppressed: boolean;
+  bouncedAt: string | null;
+  complainedAt: string | null;
+  lastBounceReason: string | null;
+  channels: string[];
+  matchedDeliveries: number;
+}
+
+/**
+ * Fronteira estrita: `suppressed` precisa ser booleano e o hash precisa ser sha256 hex.
+ * Resposta fora do contrato não pode virar "sem restrição" — o operador concluiria que
+ * o endereço está livre para receber quando, na verdade, a leitura falhou.
+ */
+export function parseSiteNotificationSuppression(data: unknown): SiteNotificationSuppression {
+  if (!isRecord(data)) throw new Error('commercial_backoffice_invalid_suppression');
+  const emailHash = readString(data.emailHash);
+  if (!/^[0-9a-f]{64}$/.test(emailHash) || typeof data.suppressed !== 'boolean') {
+    throw new Error('commercial_backoffice_invalid_suppression');
+  }
+  return {
+    emailHash,
+    suppressed: data.suppressed,
+    bouncedAt: readNullableString(data.bouncedAt),
+    complainedAt: readNullableString(data.complainedAt),
+    lastBounceReason: readNullableString(data.lastBounceReason),
+    channels: readArray(data.channels).filter((channel): channel is string => typeof channel === 'string' && channel.length > 0),
+    matchedDeliveries: readCount(data.matchedDeliveries),
+  };
+}
+
 export function parseSiteNotificationSkipReason(value: unknown): SiteNotificationSkipReason {
   const reason = readString(value);
   // Motivo novo do banco não pode virar "not_exhausted": os dois têm efeitos
@@ -510,6 +546,7 @@ export function siteOperatorErrorMessage(error: unknown): string {
   if (message.includes('quote_request_not_found')) return 'Pedido não encontrado.';
   if (message.includes('adjustment_not_found')) return 'Ajuste não encontrado.';
   if (message.includes('invalid_notification_reprocessing_input')) return 'Selecione de 1 a 100 entregas e informe um motivo de 3 a 200 caracteres.';
+  if (message.includes('invalid_notification_suppression_input')) return 'Informe um e-mail válido para consultar.';
   if (message.includes('not_exhausted')) return 'Essas entregas não estão mais esgotadas — recarregue a fila.';
   return 'Não foi possível concluir a operação.';
 }

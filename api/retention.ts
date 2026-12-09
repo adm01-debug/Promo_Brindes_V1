@@ -119,6 +119,7 @@ type RetentionPass = {
   storageQueueEntriesFinalized: number;
   adminWriteAuditLogsPurged: number;
   adminDdlAuditLogsPurged: number;
+  piiReadAuditLogsPurged: number;
   orphanNotificationEventsPurged: number;
   orphanNotificationEventsReconciled: number;
   backlogSaturated: string[];
@@ -193,6 +194,15 @@ async function runRetentionPass(config: SiteDatabaseConfig, deadlineAt: number):
       { p_retention_days: 400, p_batch_size: AUDIT_LOG_BATCH_SIZE },
       budgetedSignal(),
     );
+    // PF-34: a trilha de leitura de PII tem a mesma janela da trilha de escritas e
+    // nunca era expurgada — crescia sem limite com cada leitura do titular.
+    const piiReadsPurged = await rpc<'purge_site_pii_read_audit_log', { readsDeleted?: number }>(
+      config.url,
+      config.serviceCredential,
+      'purge_site_pii_read_audit_log',
+      { p_retention_days: 400, p_batch_size: AUDIT_LOG_BATCH_SIZE },
+      budgetedSignal(),
+    );
     // F-12: evento de webhook que chegou antes do aceite ficou com delivery_id NULL e
     // nunca mais foi olhado. Reconciliar ANTES de expurgar e o que separa "orfao que
     // ainda da para religar" de "orfao que ninguem vai ler".
@@ -223,6 +233,7 @@ async function runRetentionPass(config: SiteDatabaseConfig, deadlineAt: number):
       storageObjects.length >= RETENTION_BATCH_SIZE ? 'briefing_assets' : '',
       Number(auditLogsPurged.writesDeleted || 0) >= AUDIT_LOG_BATCH_SIZE ? 'admin_write_audit_logs' : '',
       Number(auditLogsPurged.ddlDeleted || 0) >= AUDIT_LOG_BATCH_SIZE ? 'admin_ddl_audit_logs' : '',
+      Number(piiReadsPurged.readsDeleted || 0) >= AUDIT_LOG_BATCH_SIZE ? 'pii_read_audit_logs' : '',
       Number(orphanEventsPurged.orphanEventsDeleted || 0) >= ORPHAN_EVENT_BATCH_SIZE ? 'orphan_notification_events' : '',
     ].filter(Boolean);
     return {
@@ -235,6 +246,7 @@ async function runRetentionPass(config: SiteDatabaseConfig, deadlineAt: number):
       storageQueueEntriesFinalized: Number(storageFinalized.queueEntriesDeleted || 0),
       adminWriteAuditLogsPurged: Number(auditLogsPurged.writesDeleted || 0),
       adminDdlAuditLogsPurged: Number(auditLogsPurged.ddlDeleted || 0),
+      piiReadAuditLogsPurged: Number(piiReadsPurged.readsDeleted || 0),
       orphanNotificationEventsPurged: Number(orphanEventsPurged.orphanEventsDeleted || 0),
       orphanNotificationEventsReconciled: Number(reconciled.linked || 0),
       backlogSaturated,
@@ -268,7 +280,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     const total = {
       quotesDeleted: 0, proposalDocumentsDeleted: 0, contactsDeleted: 0, notificationsDeleted: 0,
       archivedSelectionsDeleted: 0, briefingAssetsFinalized: 0, storageQueueEntriesFinalized: 0,
-      adminWriteAuditLogsPurged: 0, adminDdlAuditLogsPurged: 0,
+      adminWriteAuditLogsPurged: 0, adminDdlAuditLogsPurged: 0, piiReadAuditLogsPurged: 0,
       orphanNotificationEventsPurged: 0, orphanNotificationEventsReconciled: 0,
     };
     let passes = 0;
@@ -290,6 +302,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       total.storageQueueEntriesFinalized += pass.storageQueueEntriesFinalized;
       total.adminWriteAuditLogsPurged += pass.adminWriteAuditLogsPurged;
       total.adminDdlAuditLogsPurged += pass.adminDdlAuditLogsPurged;
+      total.piiReadAuditLogsPurged += pass.piiReadAuditLogsPurged;
       total.orphanNotificationEventsPurged += pass.orphanNotificationEventsPurged;
       total.orphanNotificationEventsReconciled += pass.orphanNotificationEventsReconciled;
       backlogSaturated = pass.backlogSaturated;

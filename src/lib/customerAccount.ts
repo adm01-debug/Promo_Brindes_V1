@@ -1,4 +1,4 @@
-import { emailIsValid } from '../../shared/contactRules';
+import { emailIsValid, phoneDigits } from '../../shared/contactRules';
 import { localDateInputValue } from './quoteCalendar';
 import { siteSupabase } from './siteSupabase';
 import {
@@ -119,6 +119,9 @@ const CUSTOMER_AREA_MESSAGES: Record<string, string> = {
   unavailable: CUSTOMER_AREA_GENERIC_MESSAGE,
   not_configured: 'A área de acompanhamento está temporariamente indisponível. Fale com a equipe para consultar seu orçamento.',
   too_many_pending_adjustments: ADJUSTMENT_PENDING_LIMIT_MESSAGE,
+  quote_request_not_found: 'Não encontramos este pedido na sua conta.',
+  quote_request_not_open: 'Este pedido já foi encerrado ou respondido e não aceita mais alterações por aqui. Fale com a equipe.',
+  invalid_phone: 'Informe um telefone válido, com DDD (10 a 15 dígitos).',
 };
 
 function customerAreaError(reason: string, originalMessage = ''): CustomerAreaError {
@@ -133,7 +136,12 @@ export function customerAreaErrorMessage(error: unknown): string {
   return error instanceof CustomerAreaError ? error.message : CUSTOMER_AREA_GENERIC_MESSAGE;
 }
 
-const KNOWN_RPC_ERRORS: Array<[string, string]> = [['too_many_pending_adjustments', 'too_many_pending_adjustments']];
+const KNOWN_RPC_ERRORS: Array<[string, string]> = [
+  ['too_many_pending_adjustments', 'too_many_pending_adjustments'],
+  ['quote_request_not_found', 'quote_request_not_found'],
+  ['quote_request_not_open', 'quote_request_not_open'],
+  ['invalid_phone', 'invalid_phone'],
+];
 
 function rpcError(error: { message?: string } | null): never {
   const message = error?.message ?? '';
@@ -253,6 +261,48 @@ export async function correctMyData(displayName: string, company: string): Promi
   const payload = parseCustomerPayload<CustomerProfileCorrection>(data);
   if (payload.updated !== true) throw customerAreaError('unavailable');
   return payload;
+}
+
+/** MG7: o titular corrige o telefone de um pedido seu ainda em aberto. Mesma regra do servidor (api/_lib/contracts.ts). */
+export async function correctMyQuotePhone(requestId: string, phone: string): Promise<string> {
+  if (!isCustomerQuoteId(requestId)) throw customerAreaError('quote_request_not_found');
+  const normalized = phone.trim();
+  const digits = phoneDigits(normalized).length;
+  if (normalized.length < 10 || normalized.length > 24 || !/^\+?[0-9\s().-]+$/.test(normalized) || digits < 10 || digits > 15) {
+    throw customerAreaError('invalid_phone');
+  }
+  const { data, error } = await runSiteRpc(requireClient().rpc('correct_my_quote_phone', { p_request_id: requestId, p_phone: normalized }));
+  if (error) rpcError(error);
+  const payload = parseCustomerPayload<{ updated?: unknown; phone?: unknown }>(data);
+  if (payload.updated !== true || typeof payload.phone !== 'string') throw customerAreaError('unavailable');
+  return payload.phone;
+}
+
+/** MG6: retira o consentimento de contato comercial de um pedido em aberto; o pedido passa a `closed`. */
+export async function withdrawMyQuoteContactConsent(requestId: string): Promise<{ notificationsCancelled: number }> {
+  if (!isCustomerQuoteId(requestId)) throw customerAreaError('quote_request_not_found');
+  const { data, error } = await runSiteRpc(requireClient().rpc('withdraw_my_quote_contact_consent', { p_request_id: requestId }));
+  if (error) rpcError(error);
+  const payload = parseCustomerPayload<{ status?: unknown; notificationsCancelled?: unknown }>(data);
+  const cancelled = readCount(payload.notificationsCancelled);
+  if (payload.status !== 'closed' || Number.isNaN(cancelled)) throw customerAreaError('unavailable');
+  return { notificationsCancelled: cancelled };
+}
+
+/**
+ * MG6: retira a cópia por WhatsApp de um pedido (`requestId`) ou de todos (`null`).
+ * `requests` = total de pedidos do titular; `preferencesUpdated` = pedidos realmente alterados.
+ */
+export async function withdrawMyWhatsappConsent(requestId: string | null = null): Promise<{ requests: number; preferencesUpdated: number; notificationsCancelled: number }> {
+  if (requestId !== null && !isCustomerQuoteId(requestId)) throw customerAreaError('quote_request_not_found');
+  const { data, error } = await runSiteRpc(requireClient().rpc('withdraw_my_whatsapp_consent', requestId === null ? {} : { p_request_id: requestId }));
+  if (error) rpcError(error);
+  const payload = parseCustomerPayload<{ requests?: unknown; preferencesUpdated?: unknown; notificationsCancelled?: unknown }>(data);
+  const requests = readCount(payload.requests);
+  const preferencesUpdated = readCount(payload.preferencesUpdated);
+  const cancelled = readCount(payload.notificationsCancelled);
+  if (Number.isNaN(requests) || Number.isNaN(preferencesUpdated) || Number.isNaN(cancelled)) throw customerAreaError('unavailable');
+  return { requests, preferencesUpdated, notificationsCancelled: cancelled };
 }
 
 export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {

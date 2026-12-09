@@ -134,7 +134,13 @@ try {
   // todos falsos positivos de classe montada em template). 206 KiB mantem
   // ~2,9 KiB de folga para variacao de runner; o gate de custo ao usuario
   // continua sendo o Brotli abaixo.
-  assertBudget('CSS total', css, rawBytes(206));
+  // Recalibrado em 09/12/2026 de 206 para 209 KiB: as telas do titular (telefone,
+  // consentimento e cópia por WhatsApp no pedido e na conta) e a consulta de
+  // supressao do back-office somam ~4,0 KiB raw (main 202,9 -> 206,9 KiB medidos
+  // no build de producao). So ha prefixos novos (customer-quote-data*,
+  // customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB
+  // mantem ~2,1 KiB de folga; o gate de custo ao usuario segue sendo o Brotli.
+  assertBudget('CSS total', css, rawBytes(209));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -251,7 +257,11 @@ try {
   // (flags persistentes ligadas), reprovando uma PR que passava em producao
   // (1124,9 KiB). Mesmo padrao do teto de Brotli logo abaixo: producao 1129 e
   // pior caso 1136, ~4 KiB de folga sobre cada medicao.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1136 : 1129));
+  // Recalibrado em 09/12/2026 de 1129/1136 para 1147/1154 KiB: as mesmas telas do
+  // titular e a consulta de supressao somam ~19 KiB raw em chunks lazy (main
+  // 1124,9 -> 1144,0 KiB em producao; entrada inalterada em 325,1 KiB). Folga de
+  // ~3 KiB sobre a medicao, como nas calibragens anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1154 : 1147));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -354,7 +364,9 @@ try {
     // Recalibrado em 06/12/2026 de 313/315 para 326/328 KiB pelo mesmo motivo do
     // teto raw acima: a mesma medicao comparada deu 309,4 KiB Brotli na main e
     // 322,1 KiB nesta branch. O pior caso continua 2 KiB acima do de producao.
-    rawBytes(WORST_CASE ? 328 : 326),
+    // Recalibrado em 09/12/2026 de 326/328 para 330/332 KiB: telas do titular e
+    // consulta de supressao (main 324,1 -> 327,0 KiB Brotli em producao), ~3 KiB de folga.
+    rawBytes(WORST_CASE ? 332 : 330),
   );
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));

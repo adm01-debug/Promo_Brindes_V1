@@ -1,11 +1,11 @@
-import { ArrowRight, CalendarDays, FileDown, LogOut, PackageOpen, Search, ShieldCheck, Sparkles, UserPen, UserX } from 'lucide-react';
+import { ArrowRight, CalendarDays, FileDown, LogOut, MessageCircleOff, PackageOpen, Search, ShieldCheck, Sparkles, UserPen, UserX } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { SavedSelections } from '../components/SavedSelections';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
-import { correctMyData, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
+import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
 import { trackFunnelEvent } from '../lib/analytics';
 import { replaceBrokenProductImage } from '../lib/images';
 
@@ -105,6 +105,7 @@ function AccountContent() {
       </div>
       {/* Chaves distintas entre irmãos: repetidas, a troca de titular deixava a seção de A montada ao lado da de B (NOVO-UX-03). */}
       <SavedSelections key={`selections:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      <CustomerPrivacySection key={`privacy:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerDataSection key={`data:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       {params.get('senha') === 'alterada' && (
         <div className="container">
@@ -126,6 +127,85 @@ function AccountContent() {
         </div>
       </section>
     </>
+  );
+}
+
+function countLabel(count: number, singular: string, plural: string): string {
+  return `${count.toLocaleString('pt-BR')} ${count === 1 ? singular : plural}`;
+}
+
+function CustomerPrivacySection() {
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [result, setResult] = useState<{ preferencesUpdated: number; notificationsCancelled: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef(false);
+
+  // Ao abrir a confirmação, o foco vai para "Cancelar" (ação segura); ao fechá-la sem confirmar, volta ao gatilho.
+  useEffect(() => {
+    if (confirming) cancelRef.current?.focus();
+    else if (restoreFocusRef.current) { restoreFocusRef.current = false; triggerRef.current?.focus(); }
+  }, [confirming]);
+
+  function cancelConfirmation() {
+    restoreFocusRef.current = true;
+    setConfirming(false);
+  }
+
+  useEffect(() => {
+    if (!confirming || busy) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      restoreFocusRef.current = true;
+      setConfirming(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [confirming, busy]);
+
+  function stopWhatsappCopies() {
+    setBusy(true);
+    setError('');
+    setResult(null);
+    void withdrawMyWhatsappConsent(null)
+      .then((outcome) => { setResult(outcome); restoreFocusRef.current = true; setConfirming(false); })
+      .catch((failure: unknown) => setError(customerAreaErrorMessage(failure)))
+      .finally(() => setBusy(false));
+  }
+
+  const resultText = !result ? '' : [
+    result.preferencesUpdated === 0
+      ? 'Nenhum pedido seu tinha cópia por WhatsApp ativa.'
+      : `✓ ${countLabel(result.preferencesUpdated, 'pedido atualizado', 'pedidos atualizados')}`,
+    result.notificationsCancelled > 0 ? countLabel(result.notificationsCancelled, 'mensagem pendente cancelada', 'mensagens pendentes canceladas') : '',
+  ].filter(Boolean).join(' · ');
+
+  return (
+    <section className="customer-dashboard section" aria-labelledby="customer-privacy-title">
+      <div className="container">
+        <div className="customer-dashboard__heading"><div><span className="section-kicker">Privacidade</span><h2 id="customer-privacy-title">Privacidade e comunicações</h2><p>Controle como falamos com você em todos os seus pedidos.</p></div></div>
+        <div className="customer-privacy-grid">
+          <article className="customer-privacy-card">
+            <h3 className="customer-privacy-card__title"><MessageCircleOff size={20} aria-hidden="true" /> Cópia por WhatsApp</h3>
+            <p className="customer-privacy-card__text">Se você autorizou a cópia da confirmação por WhatsApp, pode parar de recebê-la em todos os seus pedidos. As mensagens ainda não enviadas são canceladas e a confirmação por e-mail continua valendo.</p>
+            {confirming
+              ? <div className="customer-privacy-card__actions" role="group" aria-label="Confirmar interrupção das cópias por WhatsApp">
+                  <button className="button button--dark" type="button" disabled={busy} onClick={stopWhatsappCopies}>{busy ? 'Parando cópias…' : 'Sim, parar as cópias'}</button>
+                  <button ref={cancelRef} className="button" type="button" disabled={busy} onClick={cancelConfirmation}>Cancelar</button>
+                </div>
+              : <div className="customer-privacy-card__actions"><button ref={triggerRef} className="button button--dark" type="button" disabled={busy} onClick={() => { setResult(null); setError(''); setConfirming(true); }}>Parar cópias por WhatsApp em todos os pedidos</button></div>}
+            {error && <div className="customer-privacy-card__message is-error" role="alert">{error}</div>}
+            <p className="customer-privacy-card__message is-success" role="status">{resultText}</p>
+          </article>
+          <article className="customer-privacy-card">
+            <h3 className="customer-privacy-card__title"><ShieldCheck size={20} aria-hidden="true" /> Seus dados (LGPD)</h3>
+            <p className="customer-privacy-card__text">Para baixar, corrigir ou excluir seus dados, use os botões da seção <a href="#customer-data-title">Meus dados e direitos</a>, logo abaixo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   );
 }
 
