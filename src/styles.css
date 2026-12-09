@@ -2485,6 +2485,24 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .customer-adjustment__message { display: flex; align-items:center; gap: 7px; margin: 0; padding: 11px 12px; border-radius: 10px; font-size: .75rem; font-weight: 700; }
 .customer-adjustment__message.is-success { color: #153c26; background: #ddf7e5; }
 .customer-adjustment__message.is-error { color: #75300e; background: #fff0e9; }
+.customer-quote-data__list { display: grid; gap: 14px; }
+.customer-quote-data-card { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.customer-quote-data-card h3 { margin: 0; font-size: 1rem; }
+.customer-quote-data-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.customer-quote-data-card form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.customer-quote-data-card label { display: grid; flex: 1; gap: 6px; min-width: 200px; font-size: .85rem; font-weight: 700; }
+.customer-quote-data-card input { min-height: 44px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; font: inherit; }
+.customer-quote-data-card .button { min-height: 44px; }
+.customer-quote-data-card__note { color: var(--muted); font-size: .8rem; }
+.customer-quote-data-card__message { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 700; }
+.customer-quote-data-card__live:empty { margin-top: -10px; }
+.customer-quote-data-card__message.is-success { color: #17613a; }
+.customer-quote-data-card__message.is-error { color: #75300e; }
+.customer-quote-data-card--danger { border-color: var(--danger); background: #fff5f3; }
+.customer-quote-data-card .customer-quote-data-card__danger-button, .customer-confirmation .customer-quote-data-card__danger-button { min-height: 44px; color: #fff; background: var(--danger); }
+@media (max-width: 35em) {
+  .customer-quote-data-card form > .button, .customer-quote-data-card > div > .button { width: 100%; }
+}
 
 .customer-confirmation-backdrop { position: fixed; z-index: var(--z-dialog); inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(9 13 10 / 76%); }
 .customer-confirmation { width: min(100%, 540px); padding: clamp(24px, 5vw, 42px); border: 2px solid var(--ink); border-radius: 22px; background: var(--paper); box-shadow: 9px 9px 0 var(--lime); }
@@ -2735,6 +2753,17 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .customer-data-actions { display: flex; align-items:center; gap: 12px; }
 .customer-data-card .button { align-self: flex-start; }
 .customer-data-card .form-field { margin-bottom: 10px; }
+.customer-privacy-grid { display: grid; gap: 16px; }
+.customer-privacy-card { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: none; }
+.customer-privacy-card__title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 1rem; }
+.customer-privacy-card__text { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.customer-privacy-card__text a { font-weight: 750; text-decoration: underline; }
+.customer-privacy-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.customer-privacy-card__actions .button { min-height: 44px; }
+.customer-privacy-card__message { margin: 0; font-size: .88rem; font-weight: 700; }
+.customer-privacy-card__message:empty { display: none; }
+.customer-privacy-card__message.is-success { color: #17613a; }
+.customer-privacy-card__message.is-error { color: #75300e; }
 @media (max-width: 47.5em) {
   .customer-data-grid { grid-template-columns: 1fr; }
 }
@@ -2921,4 +2950,34 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='submit']):not([type='button']):not([type='reset']),
   textarea,
   select { font-size: 16px; }
+}
+
+/* Back-office: consulta de supressão de e-mail (BackofficeSuppressionLookup). */
+.suppression-lookup { display: grid; gap: 16px; }
+.suppression-lookup h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.suppression-lookup .customer-data-note,
+.suppression-lookup .customer-data-error { margin: 0; }
+.suppression-card { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.suppression-card h3 { margin: 0; font-size: 1rem; }
+.suppression-card__email { margin: 0; overflow-wrap: anywhere; color: var(--muted); font-size: .9rem; }
+.suppression-note { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.suppression-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.suppression-form__field { display: grid; flex: 1 1 220px; gap: 6px; min-width: 0; }
+.suppression-form__field label { font-size: .85rem; font-weight: 700; }
+.suppression-form__field input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.suppression-form__field input[aria-invalid='true'] { border-color: var(--danger); }
+.suppression-form .button { min-height: 44px; }
+.suppression-form__error { flex-basis: 100%; margin: 0; color: var(--danger); font-size: .8rem; font-weight: 700; }
+.suppression-results { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.suppression-table-wrap { overflow-x: auto; }
+.suppression-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.suppression-table th,
+.suppression-table td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.suppression-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 760; vertical-align: middle; }
+.suppression-tag--bad { color: #7b1e17; background: #ffd9d3; }
+.suppression-tag--ok { color: #17613a; background: #dcf6e6; }
+.suppression-tag--warn { color: #6b4a00; background: #fff0c2; }
+@media (max-width: 37.5em) {
+  .suppression-card { padding: 16px 14px; }
+  .suppression-form .button { flex: 1 1 100%; }
 }

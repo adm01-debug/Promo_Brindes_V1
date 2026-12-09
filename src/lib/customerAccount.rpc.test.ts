@@ -90,10 +90,17 @@ describe('RPCs da Área do Cliente', () => {
 
   it('retira a cópia por WhatsApp de um pedido ou de todos', async () => {
     rpc.mockReturnValue(response({ data: { requests: 3, preferencesUpdated: 3, notificationsCancelled: 1 }, error: null }));
-    await expect(withdrawMyWhatsappConsent()).resolves.toEqual({ requests: 3, notificationsCancelled: 1 });
+    await expect(withdrawMyWhatsappConsent()).resolves.toEqual({ requests: 3, preferencesUpdated: 3, notificationsCancelled: 1 });
     expect(rpc).toHaveBeenCalledWith('withdraw_my_whatsapp_consent', {});
     await withdrawMyWhatsappConsent(quoteId);
     expect(rpc).toHaveBeenLastCalledWith('withdraw_my_whatsapp_consent', { p_request_id: quoteId });
     await expect(withdrawMyWhatsappConsent('x')).rejects.toThrow('Não encontramos este pedido');
+  });
+
+  it('distingue pedidos do titular de pedidos realmente alterados e rejeita resposta sem preferencesUpdated', async () => {
+    rpc.mockReturnValueOnce(response({ data: { requests: 3, preferencesUpdated: 0, notificationsCancelled: 0 }, error: null }))
+      .mockReturnValueOnce(response({ data: { requests: 3, notificationsCancelled: 0 }, error: null }));
+    await expect(withdrawMyWhatsappConsent()).resolves.toEqual({ requests: 3, preferencesUpdated: 0, notificationsCancelled: 0 });
+    await expect(withdrawMyWhatsappConsent()).rejects.toThrow(CUSTOMER_AREA_GENERIC_MESSAGE);
   });
 });

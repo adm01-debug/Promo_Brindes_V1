@@ -6,6 +6,7 @@ import {
   isSiteQuoteConflict,
   parseSiteNotificationDeliveryReport,
   parseSiteNotificationReprocessingResult,
+  parseSiteNotificationSuppression,
   parseSiteQuoteDetail,
   parseSiteQuoteListPage,
   parseSiteNotificationBacklogCut,
@@ -287,5 +288,37 @@ describe('contrato do back-office comercial', () => {
 
   it('traduz a recusa por lote ou motivo inválido no reprocessamento', () => {
     expect(siteOperatorErrorMessage({ message: 'invalid_notification_reprocessing_input' })).toContain('motivo de 3 a 200 caracteres');
+  });
+});
+describe('parseSiteNotificationSuppression', () => {
+  const emailHash = 'b'.repeat(64);
+
+  it('lê o resultado de endereço suprimido', () => {
+    expect(parseSiteNotificationSuppression({
+      emailHash, suppressed: true, bouncedAt: '2026-12-02T14:08:00+00:00', complainedAt: '2026-11-28T09:41:00+00:00',
+      lastBounceReason: 'MailboxFull', channels: ['email', 7, ''], matchedDeliveries: 2,
+    })).toEqual({
+      emailHash, suppressed: true, bouncedAt: '2026-12-02T14:08:00+00:00', complainedAt: '2026-11-28T09:41:00+00:00',
+      lastBounceReason: 'MailboxFull', channels: ['email'], matchedDeliveries: 2,
+    });
+  });
+
+  it('lê o resultado de endereço sem restrição com campos nulos', () => {
+    expect(parseSiteNotificationSuppression({
+      emailHash, suppressed: false, bouncedAt: null, complainedAt: null, lastBounceReason: null, channels: [], matchedDeliveries: 0,
+    })).toEqual({
+      emailHash, suppressed: false, bouncedAt: null, complainedAt: null, lastBounceReason: null, channels: [], matchedDeliveries: 0,
+    });
+  });
+
+  it('recusa resposta fora do contrato em vez de tratá-la como "sem restrição"', () => {
+    expect(() => parseSiteNotificationSuppression(null)).toThrow('commercial_backoffice_invalid_suppression');
+    expect(() => parseSiteNotificationSuppression({ emailHash, suppressed: 'false' })).toThrow('commercial_backoffice_invalid_suppression');
+    expect(() => parseSiteNotificationSuppression({ emailHash, matchedDeliveries: 0 })).toThrow('commercial_backoffice_invalid_suppression');
+    expect(() => parseSiteNotificationSuppression({ emailHash: 'curto', suppressed: false })).toThrow('commercial_backoffice_invalid_suppression');
+  });
+
+  it('traduz a recusa de hash inválido', () => {
+    expect(siteOperatorErrorMessage({ message: 'invalid_notification_suppression_input' })).toBe('Informe um e-mail válido para consultar.');
   });
 });

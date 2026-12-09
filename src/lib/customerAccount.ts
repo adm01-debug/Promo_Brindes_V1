@@ -289,16 +289,20 @@ export async function withdrawMyQuoteContactConsent(requestId: string): Promise<
   return { notificationsCancelled: cancelled };
 }
 
-/** MG6: retira a cópia por WhatsApp de um pedido (`requestId`) ou de todos (`null`). */
-export async function withdrawMyWhatsappConsent(requestId: string | null = null): Promise<{ requests: number; notificationsCancelled: number }> {
+/**
+ * MG6: retira a cópia por WhatsApp de um pedido (`requestId`) ou de todos (`null`).
+ * `requests` = total de pedidos do titular; `preferencesUpdated` = pedidos realmente alterados.
+ */
+export async function withdrawMyWhatsappConsent(requestId: string | null = null): Promise<{ requests: number; preferencesUpdated: number; notificationsCancelled: number }> {
   if (requestId !== null && !isCustomerQuoteId(requestId)) throw customerAreaError('quote_request_not_found');
   const { data, error } = await runSiteRpc(requireClient().rpc('withdraw_my_whatsapp_consent', requestId === null ? {} : { p_request_id: requestId }));
   if (error) rpcError(error);
-  const payload = parseCustomerPayload<{ requests?: unknown; notificationsCancelled?: unknown }>(data);
+  const payload = parseCustomerPayload<{ requests?: unknown; preferencesUpdated?: unknown; notificationsCancelled?: unknown }>(data);
   const requests = readCount(payload.requests);
+  const preferencesUpdated = readCount(payload.preferencesUpdated);
   const cancelled = readCount(payload.notificationsCancelled);
-  if (Number.isNaN(requests) || Number.isNaN(cancelled)) throw customerAreaError('unavailable');
-  return { requests, notificationsCancelled: cancelled };
+  if (Number.isNaN(requests) || Number.isNaN(preferencesUpdated) || Number.isNaN(cancelled)) throw customerAreaError('unavailable');
+  return { requests, preferencesUpdated, notificationsCancelled: cancelled };
 }
 
 export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {

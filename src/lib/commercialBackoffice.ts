@@ -13,6 +13,7 @@ import {
   parseSiteNotificationBacklogCut,
   parseSiteNotificationDeliveryReport,
   parseSiteNotificationReprocessingResult,
+  parseSiteNotificationSuppression,
   parseSiteQuoteDetail,
   parseSiteQuoteListPage,
   parseSiteQuoteProposalPublication,
@@ -20,6 +21,7 @@ import {
   type SiteNotificationBacklogCut,
   type SiteNotificationDeliveryReport,
   type SiteNotificationReprocessingResult,
+  type SiteNotificationSuppression,
   type SiteQuoteDetail,
   type SiteQuoteListPage,
   type SiteQuoteProposalPublication,
@@ -179,4 +181,35 @@ export async function reprocessSiteNotificationDeliveries(
   );
   if (error) throw error;
   return parseSiteNotificationReprocessingResult(data);
+}
+/**
+ * sha256 hex do e-mail normalizado. A normalização é a mesma de
+ * `site_private.normalize_email` (trim + lower), senão o hash não casa com o que o banco
+ * guardou. A equivalência vale para ASCII: `toLowerCase()` do JS e `lower()` do Postgres
+ * (conforme o locale do banco) podem divergir em caractere não-ASCII, e então o hash não casa.
+ * Por isso a UI avisa, para endereço com acento, que a consulta exata é só para ASCII em vez de
+ * afirmar "Sem restrição". O e-mail digitado nunca sai do navegador: só o hash vai à RPC.
+ */
+export async function hashSiteEmail(email: string): Promise<string> {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error('commercial_backoffice_hash_unavailable');
+  const digest = await subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Consulta se o endereço já deu bounce ou reclamou de spam. Exige operador ativo (a
+ * leitura é registrada na trilha de PII pelo banco); o 42501 segue o mesmo caminho do
+ * restante do back-office.
+ */
+export async function lookupSiteNotificationSuppression(email: string): Promise<SiteNotificationSuppression> {
+  const emailHash = await hashSiteEmail(email);
+  const { data, error } = await runSiteRpc(
+    siteClient().rpc('lookup_site_notification_suppression', { p_email_hash: emailHash }),
+  );
+  if (error) throw error;
+  const result = parseSiteNotificationSuppression(data);
+  // O banco ecoa o hash consultado: resposta de outro endereço seria atribuída ao e-mail digitado.
+  if (result.emailHash !== emailHash) throw new Error('commercial_backoffice_invalid_suppression');
+  return result;
 }

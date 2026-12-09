@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, BellRing, Clock, FileText, Mail, PackageOpen, RefreshCw, Search, ShieldAlert, ShieldCheck, Truck, UserRound } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { BackofficeSuppressionLookup } from '../components/BackofficeSuppressionLookup';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { Seo } from '../components/Seo';
 import {
@@ -924,6 +925,7 @@ function BackofficeContent() {
             onReprocess={() => { void handleReprocess(); }}
             onRetry={() => setReportKey((key) => key + 1)}
           />
+          <BackofficeSuppressionLookup onOperatorError={() => setOperatorError(true)} />
         </>
       )}
     </section>
