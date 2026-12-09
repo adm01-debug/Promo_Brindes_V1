@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c361bf0e30700b836f8800114d4c453ba355dda",
+  "commit": "0f7fd9f133ec87855eadeea8c36442e5cc42686f",
   "branch": "main",
-  "data_commit": "2026-12-09T10:48:30Z",
+  "data_commit": "2026-12-09T11:36:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "0f7fd9f",
+    "data": "2026-12-09",
+    "assunto": "fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)"
+   },
    {
     "sha": "9c361bf",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "c248454",
     "data": "2026-12-05",
     "assunto": "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)"
-   },
-   {
-    "sha": "1f47de8",
-    "data": "2026-12-05",
-    "assunto": "feat(contratos): schema Zod do pedido de proposta do cliente (E-010) (#471)"
    }
   ],
-  "arquivos_mudados_7d": 426,
+  "arquivos_mudados_7d": 423,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "package.json",
@@ -242,6 +242,10 @@
     "mudancas": 25
    },
    {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 24
+   },
+   {
     "arquivo": ".github/workflows/quality.yml",
     "mudancas": 23
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
     "mudancas": 23
    },
    {
@@ -274,15 +274,7 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 17
-   },
-   {
     "arquivo": "src/pages/CatalogPage.tsx",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 17
    },
    {
@@ -296,12 +288,20 @@
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": "src/lib/catalog.ts",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/lib/customerAccount.ts",
+    "mudancas": 16
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 257
+    "commits": 258
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1224,
   "arquivos_codigo": 573,
-  "linhas_codigo": 88617,
+  "linhas_codigo": 88656,
   "rotas": 39,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "src/components": {
    "arquivos": 63,
-   "linhas": 6057
+   "linhas": 6070
   },
   "src/context": {
    "arquivos": 10,
@@ -752,7 +752,7 @@
   },
   "src/lib": {
    "arquivos": 158,
-   "linhas": 15090
+   "linhas": 15116
   },
   "src/main.tsx": {
    "arquivos": 1,

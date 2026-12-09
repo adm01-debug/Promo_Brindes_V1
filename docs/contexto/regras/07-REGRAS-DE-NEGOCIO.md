@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c361bf0e3` · branch `main` · 2026-12-09 10:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f7fd9f133` · branch `main` · 2026-12-09 11:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1620,7 +1620,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3712 testes em 332 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3717 testes em 332 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1656,10 +1656,10 @@ _nenhum item encontrado_
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/commercialBackofficeContract.test.ts` | 26 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
+| `src/lib/useCatalogPageState.test.tsx` | 26 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `tests/api/notification-events-resend.test.ts` | 26 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
-| `src/lib/useCatalogPageState.test.tsx` | 24 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
@@ -1755,6 +1755,7 @@ _nenhum item encontrado_
 | `tests/stage-app-shell.node.mjs` | 9 | copia o HTML do build byte a byte e não deixa arquivo temporário · aceita as variações de marcação que a função serverless aceita · reprova build sem root ou sem script de /assets e não grava o destino · reprova página de proteção da Vercel, que a função recusaria com 503 … |
 | `tests/ui/aviso-de-rascunho.test.ts` | 9 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
+| `src/components/CatalogFeedback.test.tsx` | 8 | nova tentativa com estado próprio (N-093) · mostra que está tentando e não aceita novo clique · sem nova tentativa (produto inexistente) não mostra o botão · estado vazio com remoção filtro a filtro (N-169) … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
 | `src/context/QuoteCartNotices.test.tsx` | 8 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · aviso da limpeza total (N-129) … |
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
@@ -1809,7 +1810,6 @@ _nenhum item encontrado_
 | `tests/ui/tokens-e-botoes-unicos.test.ts` | 6 | N-103 · camada de design sem duplicata · cada token de cor é declarado em um único bloco :root · a chamada final é definida uma vez · N-102 · quatro papéis de botão … |
 | `site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql` | 5 | os proximos anexos continuam entrando depois da confirmacao (o codigo antigo recusava aqui) · anexo de novo upload no teto de 10 MB por arquivo continua reservado · a conta fica com as quatro fotos, a logo nova e a reserva nova · a conta soma o que existe no Storage mais o que a reserva nova vai enviar … |
 | `site-supabase/supabase/tests/database/shared_selection_priorities.test.sql` | 5 | criar e ler preserva prioridade alternativa · referência sem prioridade continua compatível como principal · recusa prioridade desconhecida · recusa null explícito … |
-| `src/components/CatalogFeedback.test.tsx` | 5 | nova tentativa com estado próprio (N-093) · mostra que está tentando e não aceita novo clique · sem nova tentativa (produto inexistente) não mostra o botão · estado vazio com remoção filtro a filtro (N-169) … |
 | `src/components/ContextualFaq.test.tsx` | 5 | FAQ contextual de minimos (CA 049) · responde sobre pedido minimo no catalogo · explica o que acontece quando a quantidade fica abaixo do minimo · nao abre a resposta de amostra com um  … |
 | `src/components/InternalBreadcrumbs.test.tsx` | 5 | trilha nomeada das paginas internas (NOVO-UX-02) · liga as etapas anteriores e deixa a pagina atual como texto · nao oferece link para a propria pagina, mesmo com destino declarado · uso da trilha medido (N-073) … |
 | `src/components/SavedSelections.test.tsx` | 5 | seleções salvas na Área do Cliente · mostra as seleções sem copiar automaticamente o carrinho para a conta · exige confirmação antes de substituir o carrinho e preserva a seleção ao cancelar · compara conflito entre dispositivos e permite preservar as duas versões … |

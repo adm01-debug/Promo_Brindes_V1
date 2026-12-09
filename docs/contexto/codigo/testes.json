@@ -329,11 +329,11 @@
   {
    "arquivo": "src/components/CatalogFeedback.test.tsx",
    "tipo": "unit",
-   "linhas": 40,
+   "linhas": 53,
    "testa": [
     "src/components/CatalogFeedback.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/ClearSelectionConfirm.test.tsx",
@@ -1231,13 +1231,14 @@
   {
    "arquivo": "src/lib/useCatalogPageState.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 191,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/searchDraft.ts",
-    "src/lib/useCatalogPageState.ts"
+    "src/lib/useCatalogPageState.ts",
+    "src/types.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -2994,7 +2995,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 19
+  "src/types.ts": 20
  },
  "sem_teste": {
   "telas": [
