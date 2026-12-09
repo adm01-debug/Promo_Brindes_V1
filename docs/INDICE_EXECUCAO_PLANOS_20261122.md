@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-09 11:18 UTC · HEAD em `9c361bf` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-09 12:35 UTC · HEAD em `d5dd663` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -263,7 +263,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-028` | — | `docs/agentes/regras-dominio.md:69`<br>`src/components/Layout.tsx:150` |
 | `N-029` | — | `src/components/Layout.tsx:213`<br>`src/components/ProductGallery.tsx:44`<br>`src/components/QuoteDrawer.tsx:116` |
 | `N-030` | — | `src/components/QuoteDrawer.test.tsx:135`<br>`src/components/QuoteDrawer.tsx:42` |
-| `N-031` | — | `src/components/Layout.tsx:427`<br>`src/context/QuoteCartAddNotice.test.tsx:1`<br>`src/context/QuoteCartAddNotice.test.tsx:27` |
+| `N-031` | — | `src/components/Layout.addNotice.test.tsx:29`<br>`src/components/Layout.tsx:427`<br>`src/context/QuoteCartAddNotice.test.tsx:1` |
 | `N-032` | — | `src/components/Layout.tsx:247`<br>`src/components/QuoteDrawer.tsx:119`<br>`src/components/SavedSelections.tsx:59` |
 | `N-033` | — | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | — | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:107` |

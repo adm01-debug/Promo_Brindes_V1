@@ -429,7 +429,7 @@ export function Layout({ children }: { children: ReactNode }) {
           N-037/N-050: com o painel aberto (classe `is-drawer-open` no shell) o aviso desce acima do rodapé dele. */}
       {cart.lastAdded && !cart.canUndoClear && !cart.canUndoRemoval && !cart.selectionLimitReached && (
         <div className="selection-undo selection-undo--added" role="region" aria-label="Produto adicionado" data-catalog={location.pathname === '/catalogo' ? 'yes' : undefined} onMouseEnter={() => cart.setNoticesPaused(true)} onMouseLeave={() => cart.setNoticesPaused(false)} onFocus={() => cart.setNoticesPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) cart.setNoticesPaused(false); }}>
-          <span>na seleção</span>
+          <span><strong>{cart.lastAdded.name}</strong> na seleção · {cart.lastAdded.count}</span>
           <button type="button" onClick={() => { cart.setDrawerOpen(true, 'button'); cart.dismissLastAdded(); }}>Ver seleção</button>
           <OverlayCloseButton size={16} aria-label="Fechar aviso" onClick={cart.dismissLastAdded} />
         </div>
