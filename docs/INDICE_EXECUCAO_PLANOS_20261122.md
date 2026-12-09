@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-09 13:16 UTC · HEAD em `f6a5f07` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-09 14:18 UTC · HEAD em `f560031` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -224,7 +224,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-179` | Nenhum inventário dos segredos usados só pelo CI **[regra 8]** | `scripts/validate-env-example.mjs:14`<br>`tests/validate-env-example.node.mjs:142`<br>`tests/validate-env-example.node.mjs:156` |
 | `E-180` | Binário de lint de workflow instalado sem conferir integridade **[regra 8]** | `.github/workflows/workflows-lint.yml:35` |
 | `E-181` | Um job herda a credencial do Actions no repositório clonado **[regra 8]** | `.github/workflows/release.yml:54` |
-| `E-182` | Contrato do artefato de deploy só é verificado depois do merge **[regra 8]** | `tests/api/vercelContract.test.ts:82`<br>`tests/api/vercelContract.test.ts:86` |
+| `E-182` | Contrato do artefato de deploy só é verificado depois do merge **[regra 8]** | `tests/api/vercelContract.test.ts:93`<br>`tests/api/vercelContract.test.ts:97` |
 | `E-183` | Build do empacotador roda três vezes e a suíte roda duas **[regra 8]** | `.github/workflows/quality.yml:132` |
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:127`<br>`src/lib/http.ts:12` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:847`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
