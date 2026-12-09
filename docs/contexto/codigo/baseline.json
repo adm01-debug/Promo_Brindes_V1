@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46487885557fd1d909b642427b84ecda604e8207",
+  "commit": "3a2f18f0dda8987c60fd9334c489933a6a696478",
   "branch": "main",
-  "data_commit": "2026-12-09T14:56:55Z",
+  "data_commit": "2026-12-09T16:38:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3a2f18f",
+    "data": "2026-12-09",
+    "assunto": "fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)"
+   },
    {
     "sha": "4648788",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "f1ef5e8",
     "data": "2026-12-05",
     "assunto": "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)"
-   },
-   {
-    "sha": "5688e5a",
-    "data": "2026-12-05",
-    "assunto": "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)"
    }
   ],
   "arquivos_mudados_7d": 423,
@@ -226,12 +226,12 @@
     "mudancas": 31
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "arquivo": ".github/workflows/release.yml",
     "mudancas": 28
    },
    {
-    "arquivo": ".github/workflows/release.yml",
-    "mudancas": 27
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 28
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
@@ -266,10 +266,6 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 18
-   },
-   {
     "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 18
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/pages/CatalogPage.tsx",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 17
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 263
+    "commits": 264
    },
    {
     "autor": "Claude",

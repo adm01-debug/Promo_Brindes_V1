@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "46487885557fd1d909b642427b84ecda604e8207",
+  "sha": "3a2f18f0dda8987c60fd9334c489933a6a696478",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-09 15:08 UTC",
+  "generated_at": "2026-12-09 16:44 UTC",
   "files_total": 1043,
   "code_files": 722,
   "code_lines": 114404,
@@ -55271,10 +55271,19 @@
   }
  },
  "git": {
-  "sha": "46487885557fd1d909b642427b84ecda604e8207",
+  "sha": "3a2f18f0dda8987c60fd9334c489933a6a696478",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3a2f18f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)",
+    "files": [
+     ".github/workflows/release.yml"
+    ]
+   },
    {
     "sha": "4648788",
     "date": "2026-12-09",
@@ -55964,22 +55973,12 @@
      "src/pages/QuotePage.tsx",
      "tests/ui/glossario-jornada.test.ts"
     ]
-   },
-   {
-    "sha": "c248454",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(e2e,perf): Firefox sem estourar memoria no teste de acessibilidade e teto de JS recalibrado (#482)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    20
+    19
    ],
    [
     "src/styles.css",
@@ -56002,10 +56001,6 @@
     6
    ],
    [
-    "e2e/smoke.spec.ts",
-    5
-   ],
-   [
     "src/pages/CustomerQuotePage.tsx",
     5
    ],
@@ -56016,6 +56011,14 @@
    [
     "src/pages/SharedSelectionPage.tsx",
     5
+   ],
+   [
+    ".github/workflows/release.yml",
+    4
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    4
    ],
    [
     "src/lib/useCatalogPageState.test.tsx",
@@ -56047,10 +56050,6 @@
    ],
    [
     "src/context/quoteCart.ts",
-    3
-   ],
-   [
-    ".github/workflows/release.yml",
     3
    ],
    [

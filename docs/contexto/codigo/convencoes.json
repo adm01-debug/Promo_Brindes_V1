@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)",
    "fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)",
    "test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)",
    "feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)",
-   "fix(ci): espera o Postgres local antes do snapshot do drift (#508)",
-   "fix(ci): cross-browser em container Playwright com HOME=/root (#510)"
+   "fix(ci): espera o Postgres local antes do snapshot do drift (#508)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
