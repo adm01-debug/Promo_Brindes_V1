@@ -172,14 +172,23 @@ jobs:
   cross-browser:
     needs: validate
     runs-on: ubuntu-24.04
-    # 20 minutos nao davam conta: em 17-18/11/2026 este job foi cancelado no
-    # teto tres vezes sem rodar um unico teste, sempre ainda dentro do apt-get
-    # de `playwright install --with-deps` (a execucao 44205830066 estava no
-    # pacote 130 de ~130 quando o teto chegou, com o mirror da Ubuntu a
-    # ~65 KB/s). O custo normal do job e de 258 a 360 segundos, entao 35
-    # minutos nao afrouxam o gate: so impedem que um mirror lento reprove PR
-    # sem relacao com o diff.
-    timeout-minutes: 35
+    # 08/12/2026 (run 48109670300): o passo de dependencias de sistema consumiu
+    # 34 dos 35 minutos do teto baixando ~130 pacotes do mirror da Ubuntu a
+    # ~65 KB/s, e o job terminou `cancelled` sem rodar um teste — o mesmo
+    # aconteceu em 17-18/11/2026 (execucao 44205830066). Gate `cancelled` nao e
+    # gate verde: o `Release` recusa publicar producao por causa disso.
+    # A imagem oficial do Playwright ja traz Firefox e WebKit com todas as
+    # bibliotecas de sistema na mesma versao do `package-lock.json`, entao o
+    # job deixa de depender do apt e do cache de navegadores.
+    timeout-minutes: 25
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    # O container do job roda como root, mas o Actions monta /github/home com
+    # dono `pwuser`; o Firefox recusa iniciar nessa combinacao ("Firefox is
+    # unable to launch if the $HOME folder isn't owned by the current user",
+    # run 48162799372: 150 falhas de launch). HOME=/root e o workaround oficial.
+    env:
+      HOME: /root
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -188,25 +197,9 @@ jobs:
         with:
           node-version: 24.15.0
           npm-version: 11.17.0
-      - name: Cache Playwright browsers
-        uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-firefox-webkit-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-playwright-firefox-webkit-
-      # Separado em dois passos de proposito: `--with-deps` junta a instalacao de
-      # ~130 pacotes de sistema com o download dos navegadores, e no log do job
-      # as duas aparecem como um passo so. Separadas, o relatorio diz qual das
-      # duas gastou o tempo quando este job voltar a estourar.
-      - name: Dependencias de sistema do Firefox e do WebKit
-        run: npx playwright install-deps firefox webkit
-      # Navegadores e a matriz em si so entram quando o escopo e completo:
-      # em `validacao-rapida` este job termina aqui, marcado como aprovado,
-      # porque o comportamento essencial ja passou no `validate`.
-      - name: Navegadores Firefox e WebKit
-        if: needs.validate.outputs.completa == '1'
-        run: npx playwright install firefox webkit
+      # A matriz so entra quando o escopo e completo: em `validacao-rapida` este
+      # job termina aprovado, porque o comportamento essencial ja passou no
+      # `validate`.
       - run: npm run test:e2e:cross-browser
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
