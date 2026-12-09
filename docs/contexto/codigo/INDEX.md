@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a2f18f0dda8987c60fd9334c489933a6a696478` (2026-12-09T16:38:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `02330b9c6a4872bbaf05a6802a828bc9290db7c1` (2026-12-09T16:43:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -186,7 +186,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/QuotePage.tsx (33)
 - scripts/check-performance-budget.mjs (32)
 - docs/DATABASE_DICTIONARY.md (31)
-- .github/workflows/release.yml (28)
+- .github/workflows/release.yml (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
 - src/components/Layout.tsx (25)
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `02330b9` ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)
 - 2026-12-09 `3a2f18f` fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)
 - 2026-12-09 `4648788` fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)
 - 2026-12-09 `9faf6b8` test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `6bbe051` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)
 - 2026-12-08 `3fc7b47` chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)
 - 2026-12-08 `4bdb598` docs(ci): Supabase Preview skipped nao e coverage de banco (#503)
-- 2026-12-08 `25051a4` chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

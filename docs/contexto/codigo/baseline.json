@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a2f18f0dda8987c60fd9334c489933a6a696478",
+  "commit": "02330b9c6a4872bbaf05a6802a828bc9290db7c1",
   "branch": "main",
-  "data_commit": "2026-12-09T16:38:45Z",
+  "data_commit": "2026-12-09T16:43:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "02330b9",
+    "data": "2026-12-09",
+    "assunto": "ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)"
+   },
    {
     "sha": "3a2f18f",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "0e156ae",
     "data": "2026-12-05",
     "assunto": "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)"
-   },
-   {
-    "sha": "f1ef5e8",
-    "data": "2026-12-05",
-    "assunto": "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)"
    }
   ],
-  "arquivos_mudados_7d": 423,
+  "arquivos_mudados_7d": 422,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".github/workflows/release.yml",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 264
+    "commits": 265
    },
    {
     "autor": "Claude",
