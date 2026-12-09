@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c5cfe19cb82af0b70d48cb94397087f5844babf` (2026-12-09T12:30:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5dd66365aa3ca21f6d61509e962920f80bd2b4c` (2026-12-09T12:30:30Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `d5dd663` fix(ci): espera o Postgres local antes do snapshot do drift (#508)
 - 2026-12-09 `8c5cfe1` fix(ci): cross-browser em container Playwright com HOME=/root (#510)
 - 2026-12-09 `0f7fd9f` fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)
 - 2026-12-09 `9c361bf` fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `321da98` chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)
 - 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
 - 2026-12-07 `253f181` feat: etapas de navegacao restantes, contraste do briefing e contratos de e2e (#498)
-- 2026-12-06 `4aebd42` feat: confirmacao discreta ao adicionar produto e saida protegida com dados nao salvos (N-031, N-035, N-047) (#497)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

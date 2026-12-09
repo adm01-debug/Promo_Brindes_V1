@@ -6377,9 +6377,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql",
               "hits": 1
+            },
+            {
+              "file": "src/lib/customerAccount.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -7134,10 +7138,17 @@
       {
         "args": "p_email_hash text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.lookup_site_notification_suppression"
+          ],
           "triggers": [],
           "views": []
         },
@@ -7407,6 +7418,41 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "list_site_quote_requests",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_email_hash text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/commercialBackoffice.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Back-office: consulta de supressão por sha256 do e-mail normalizado para operador ativo (42501 nos demais; 22023 para hash inválido). Devolve o mesmo jsonb de get_site_notification_suppression, sem o e-mail em claro, e registra a leitura em pii_read_audit_log.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e4b6d2dc105a5f9d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lookup_site_notification_suppression",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -8256,9 +8302,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql",
               "hits": 1
+            },
+            {
+              "file": "src/lib/customerAccount.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -8291,9 +8341,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql",
               "hits": 1
+            },
+            {
+              "file": "src/lib/customerAccount.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -8352,11 +8406,15 @@
               "hits": 2
             },
             {
+              "file": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+              "hits": 1
+            },
+            {
               "file": "src/lib/commercialBackoffice.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.cancel_site_notification_backlog",
@@ -8364,6 +8422,7 @@
             "public.get_site_quote_request",
             "public.list_site_contact_requests",
             "public.list_site_quote_requests",
+            "public.lookup_site_notification_suppression",
             "public.publish_site_quote_proposal",
             "public.reply_site_quote_adjustment",
             "public.reprocess_site_notification_deliveries",
@@ -9608,9 +9667,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.export_my_data",
@@ -9619,7 +9682,8 @@
             "public.get_my_quote_requests",
             "public.get_site_quote_request",
             "public.list_site_contact_requests",
-            "public.list_site_quote_requests"
+            "public.list_site_quote_requests",
+            "public.lookup_site_notification_suppression"
           ],
           "triggers": [],
           "views": []
@@ -12878,6 +12942,12 @@
         "statements": 8,
         "statements_sha": "c3a707feed804daf",
         "version": "20261203170000"
+      },
+      {
+        "name": "add_operator_notification_suppression_lookup",
+        "statements": 4,
+        "statements_sha": "436bb0fcea22d38d",
+        "version": "20261209120000"
       }
     ],
     "policies": [
