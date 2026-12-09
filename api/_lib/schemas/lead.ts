@@ -1,7 +1,7 @@
 /** E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */
 import { z } from 'zod';
 import { allowedSiteOrigins } from '../siteOrigin.js';
-import { PRIVACY_NOTICE_VERSION } from '../../../shared/privacyNotice.js';
+import { PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION } from '../../../shared/privacyNotice.js';
 import { emailIsValid } from '../../../shared/contactRules.js';
 
 /**
@@ -37,7 +37,9 @@ const instanteEnviado = z.string().trim().min(20).max(40).refine((value) => !Num
 
 export const leadConsentSchema = z.object({
   accepted: z.literal(true),
-  noticeVersion: z.literal(PRIVACY_NOTICE_VERSION),
+  // D8: a forma aceita a vigente e a anterior; a data-limite da anterior é
+  // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema.
+  noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION]),
   acceptedAt: instanteEnviado.optional(),
 });
 
