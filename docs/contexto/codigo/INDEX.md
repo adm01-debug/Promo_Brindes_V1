@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f7fd9f133ec87855eadeea8c36442e5cc42686f` (2026-12-09T11:36:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c5cfe19cb82af0b70d48cb94397087f5844babf` (2026-12-09T12:30:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -192,8 +192,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/release.yml (27)
 - analise-prs/funcionalidades.csv (26)
 - tests/check-performance-budget.node.mjs (25)
+- .github/workflows/quality.yml (24)
 - src/components/Layout.tsx (24)
-- .github/workflows/quality.yml (23)
 - docs/DATABASE_SCHEMA.md (23)
 - package-lock.json (23)
 
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `8c5cfe1` fix(ci): cross-browser em container Playwright com HOME=/root (#510)
 - 2026-12-09 `0f7fd9f` fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)
 - 2026-12-09 `9c361bf` fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)
 - 2026-12-09 `6ac9d26` docs: registra aprovação visual das telas do titular e da supressão (#512)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
 - 2026-12-07 `253f181` feat: etapas de navegacao restantes, contraste do briefing e contratos de e2e (#498)
 - 2026-12-06 `4aebd42` feat: confirmacao discreta ao adicionar produto e saida protegida com dados nao salvos (N-031, N-035, N-047) (#497)
-- 2026-12-06 `b2209b1` feat: retorno unico, confirmacao em rota propria e memoria de rolagem (N-007..N-024, N-044) (#495)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

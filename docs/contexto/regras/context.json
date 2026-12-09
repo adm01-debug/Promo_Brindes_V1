@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0f7fd9f133ec87855eadeea8c36442e5cc42686f",
+  "sha": "8c5cfe19cb82af0b70d48cb94397087f5844babf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-09 11:46 UTC",
+  "generated_at": "2026-12-09 12:48 UTC",
   "files_total": 1039,
   "code_files": 721,
   "code_lines": 114322,
@@ -55214,10 +55214,19 @@
   }
  },
  "git": {
-  "sha": "0f7fd9f133ec87855eadeea8c36442e5cc42686f",
+  "sha": "8c5cfe19cb82af0b70d48cb94397087f5844babf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8c5cfe1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): cross-browser em container Playwright com HOME=/root (#510)",
+    "files": [
+     ".github/workflows/quality.yml"
+    ]
+   },
    {
     "sha": "0f7fd9f",
     "date": "2026-12-09",
@@ -55917,30 +55926,12 @@
      "tests/check-performance-budget.node.mjs",
      "tests/ui/chaves-armazenamento.test.ts"
     ]
-   },
-   {
-    "sha": "97002ac",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "refactor(tipos): tipos gerados do banco vao para shared e as funcoes deixam de importar do front (E-175) (#477)",
-    "files": [
-     ".github/workflows/database.yml",
-     "ai-context.config.json",
-     "api/_lib/siteRpcContract.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "package.json",
-     "shared/site-database.types.ts",
-     "src/lib/customerSelections.ts",
-     "src/lib/siteSupabase.ts",
-     "tsconfig.node.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    21
+    20
    ],
    [
     "src/styles.css",
@@ -55964,7 +55955,7 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    7
+    6
    ],
    [
     "src/pages/CustomerQuotePage.tsx",
@@ -56003,6 +55994,10 @@
     4
    ],
    [
+    ".github/workflows/quality.yml",
+    3
+   ],
+   [
     "src/context/quoteCart.ts",
     3
    ],
@@ -56012,10 +56007,6 @@
    ],
    [
     "src/pages/PrivacyPage.tsx",
-    3
-   ],
-   [
-    "package.json",
     3
    ]
   ]
