@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89b77444d0` · branch `main` · 2026-12-08 22:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c3658c48c` · branch `main` · 2026-12-09 10:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -748,7 +748,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
 | `status` | `attached` | compara, escreve | `src/lib/quoteReceipt.ts`<br>`src/pages/QuotePage.tsx`<br>`src/pages/QuoteSentPage.tsx` |
-| `status` | `closed` | compara | `src/lib/customerAccount.ts` |
+| `status` | `closed` | compara, escreve | `src/lib/customerAccount.ts`<br>`src/pages/CustomerQuotePage.tsx` |
 | `status` | `delivered` | compara | `api/notification-events-whatsapp.ts` |
 | `status` | `failed` | compara | `api/notification-events-whatsapp.ts` |
 | `status` | `failing` | compara | `api/cron-watchdog.ts` |
@@ -911,6 +911,7 @@ _nenhum item encontrado_
 
 | Campo | Restrições | Arquivo |
 |---|---|---|
+| `inputId` | type=email, max | `src/components/BackofficeSuppressionLookup.tsx` |
 | `conversation-name` | max | `src/components/ConversationForm.tsx` |
 | `conversation-email` | type=email, max | `src/components/ConversationForm.tsx` |
 | `conversation-phone` | type=tel, max | `src/components/ConversationForm.tsx` |
@@ -921,6 +922,7 @@ _nenhum item encontrado_
 | `customer-password` | type=passwordVisible ? , min, required | `src/pages/CustomerLoginPage.tsx` |
 | `customer-code` | max | `src/pages/CustomerLoginPage.tsx` |
 | `customer-adjustment-message` | disabled=adjustmentState === , max | `src/pages/CustomerQuotePage.tsx` |
+| `customer-phone-input` | type=tel, max, disabled=phoneState ===  | `src/pages/CustomerQuotePage.tsx` |
 | `product-quantity` | type=number, min=product.minQuantity, max=999999, min | `src/pages/ProductPage.tsx` |
 | `name` | max | `src/pages/QuotePage.tsx` |
 | `company` | max | `src/pages/QuotePage.tsx` |
@@ -1172,6 +1174,8 @@ _nenhum item encontrado_
 | `META_DESCRIPTION_MAX_LENGTH` | `160` | `shared/structuredData.ts` |
 | `PRODUCT_DESCRIPTION_FALLBACK` | `'Um brinde pensado para valorizar a presença da sua marca.'` | `shared/structuredData.ts` |
 | `REVEAL_AT` | `900` | `src/components/BackToTop.tsx` |
+| `MAX_EMAIL_LENGTH` | `254` | `src/components/BackofficeSuppressionLookup.tsx` |
+| `MAX_RESULTS` | `5` | `src/components/BackofficeSuppressionLookup.tsx` |
 | `CONFIRMATION_MS` | `2_000` | `src/components/BriefingAssetUploader.tsx` |
 | `NOTICE_MIN_DURATION_MS` | `10_000` | `src/context/QuoteCartContext.tsx` |
 | `BRIEFING_ASSET_BUCKET` | `'customer-briefing-assets'` | `src/lib/briefingAssets.ts` |
@@ -1566,6 +1570,8 @@ _nenhum item encontrado_
 | Não foi possível consultar o catálogo. | `src/lib/catalogTransport.ts` |
 | O catálogo demorou além do esperado. Tente novamente. | `src/lib/catalogTransport.ts` |
 | Agenda de datas comemorativas indisponível. | `src/lib/commemorativeDates.ts` |
+| commercial_backoffice_hash_unavailable | `src/lib/commercialBackoffice.ts` |
+| commercial_backoffice_invalid_suppression | `src/lib/commercialBackoffice.ts` |
 | commercial_backoffice_unavailable | `src/lib/commercialBackoffice.ts` |
 | commercial_backoffice_invalid_adjustment | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_audit | `src/lib/commercialBackofficeContract.ts` |
@@ -1578,6 +1584,7 @@ _nenhum item encontrado_
 | commercial_backoffice_invalid_proposal_publication | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_reprocessing_result | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_status_change | `src/lib/commercialBackofficeContract.ts` |
+| commercial_backoffice_invalid_suppression | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_unavailable | `src/lib/commercialBackofficeContract.ts` |
 | contact_backoffice_invalid_row | `src/lib/contactBackofficeContract.ts` |
 | contact_backoffice_invalid_status_change | `src/lib/contactBackofficeContract.ts` |
@@ -1613,7 +1620,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3642 testes em 328 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3712 testes em 332 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1648,13 +1655,14 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 28 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
+| `src/lib/commercialBackofficeContract.test.ts` | 26 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `tests/api/notification-events-resend.test.ts` | 26 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
 | `src/lib/useCatalogPageState.test.tsx` | 24 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
+| `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
-| `src/lib/commercialBackofficeContract.test.ts` | 21 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
 | `tests/smoke-deployment.node.mjs` | 21 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
 | `tests/validate-commercial-claims.node.mjs` | 21 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
 | `site-supabase/supabase/tests/database/lead_preflight_rate_limit.test.sql` | 20 | preflight distribuído existe · anon não executa preflight · authenticated não executa preflight · service_role executa preflight … |
@@ -1699,6 +1707,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/kit_composition.test.sql` | 13 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
 | `src/lib/campaignPresets.test.ts` | 13 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
+| `src/pages/CustomerQuotePage.dados.test.tsx` | 13 | Seus dados neste pedido (Área do Cliente) · mostra a seção com o pedido em aberto (%s) · esconde a seção quando o pedido está encerrado · telefone inválido mostra a frase do contrato e a página não recarrega … |
 | `tests/closure-ledger.node.mjs` | 13 | ledger atual contém todos os IDs, commits e fontes locais · não aceita trocar uma referência por um ID inexistente mantendo o total · fontes inexistentes e caminhos fora do site não passam como evidência · fonte atual que não existia no commit auditado não passa como evidência histórica … |
 | `tests/session-start-hook.node.mjs` | 13 | hook: fora da sessão remota sai com 0 sem saída e sem criar nada · hook: grafo já carimbado no commit atual responde async e não instala nem gera · hook: grafo de outro commit dispara o build e carimba o commit novo · hook: carimbo sem o mapa de banco não conta como grafo pronto … |
 | `tests/validate-error-catalog.node.mjs` | 13 | extrai mensagens literais (message = \ · extrai o prefixo de mensagens via format() (message = format(\ · extrai a forma curta raise exception \ · raise exception com texto livre ou format string não vira token … |
@@ -1710,14 +1719,17 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/admin_write_audit.test.sql` | 12 | anon não lê a trilha de auditoria · authenticated não lê a trilha de auditoria · site_api não lê a própria trilha de auditoria (não precisa para operar) · service_role lê a trilha de auditoria … |
 | `site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql` | 12 | confirmação do anexo saneado existe com a assinatura do contrato · API limitada confirma o anexo saneado · service_role confirma o anexo saneado · cliente não confirma o próprio anexo: a limpeza é server-side … |
 | `site-supabase/supabase/tests/database/kit_persistence_guards.test.sql` | 12 | guarda estrutural de kits existe no schema privado · rascunho valida kits no insert · rascunho valida kits no update · link compartilhado valida kits no insert … |
+| `src/components/BackofficeSuppressionLookup.test.tsx` | 12 | consulta de supressão de e-mail no back-office · mostra o estado vazio antes da primeira consulta · recusa e-mail inválido sem chamar o banco · consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data … |
 | `src/components/ConversationForm.test.tsx` | 12 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
 | `src/components/QuoteDrawer.test.tsx` | 12 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · mostra o briefing da campanha junto da selecao … |
+| `src/lib/customerAccount.rpc.test.ts` | 12 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/kitBuilder.test.ts` | 12 | composição de kits · permite omitir extras, mas exige os dois componentes obrigatórios · recusa estouro de unidades sem degradar o kit para itens avulsos · calcula o mínimo pelo componente mais restritivo … |
 | `src/lib/overlayDismiss.test.ts` | 12 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
 | `site-supabase/supabase/tests/database/query_plans.test.sql` | 11 | consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17) · recuperação de leases expiradas usa acesso indexado · reconciliação de webhook pelo identificador do provedor usa acesso indexado · histórico do cliente usa acesso indexado por titular e data … |
 | `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
+| `src/pages/CustomerAccountPage.test.tsx` | 11 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
 | `tests/api/commercial-alerts-cron.test.ts` | 11 | cron do alerta comercial (PF-01) · recusa chamada sem o segredo do agendador · entrega o lote da rodada em paralelo, não um alerta por rodada · um webhook que falha não impede os outros alertas do mesmo lote … |
 | `tests/api/health.test.ts` | 11 | PF-75: /api/health confere a configuração do banco sem expor segredo · responde 200 quando o deployment aponta para o projeto isolado do site · responde 503 backend_not_configured quando falta variável obrigatória · rejeita o banco canônico com unsafe_database_target … |
@@ -1767,7 +1779,6 @@ _nenhum item encontrado_
 | `src/lib/clientObservability.test.ts` | 7 | telemetria de erro da interface · envia apenas classe do erro e pathname, nunca mensagem ou query pessoal · não envia o identificador privado nem rotas arbitrárias ao reportar erros · passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92) … |
 | `src/lib/contactDraft.test.ts` | 7 | rascunho do contato · devolve o que o visitante digitou · nao guarda a autorizacao de contato sozinha · descarta rascunho com mais de 24 horas … |
 | `src/lib/contactRequest.test.ts` | 7 | contato rápido · separa o consentimento do contato e registra sua versão · não transmite query ou fragmento da página de contato · prepara fallback de e-mail sem depender de infraestrutura … |
-| `src/lib/customerAccount.rpc.test.ts` | 7 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/hooks.catalogCache.test.tsx` | 7 | E-126: useCatalog guarda o último resultado por consulta · ao voltar para a mesma consulta mostra a lista guardada e revalida em segundo plano · falha na revalidação não troca a lista exibida por erro · consulta nova continua passando pelo carregamento … |
 | `src/lib/quoteRepeat.test.ts` | 7 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
@@ -1805,6 +1816,7 @@ _nenhum item encontrado_
 | `src/context/QuoteCartAddNotice.test.tsx` | 5 | confirmação de produto adicionado (N-031) · abre o painel no primeiro item sem aviso de rodapé · no segundo item não abre o painel e confirma no rodapé · fechar a confirmação limpa o aviso … |
 | `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
 | `src/lib/catalogTransport.test.ts` | 5 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
+| `src/lib/commercialBackoffice.suppression.test.ts` | 5 | consulta de supressão (cliente) · calcula o sha256 hex do e-mail normalizado como o banco (trim + lower) · envia só o hash à RPC e devolve o resultado validado · propaga o erro da RPC para o chamador tratar (42501 etc.) … |
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
@@ -1840,7 +1852,6 @@ _nenhum item encontrado_
 | `src/lib/routePrefetch.test.ts` | 4 | pre-carregamento de rota por intencao (N-083) · carrega cada rota do menu e ignora caminhos desconhecidos · normaliza a barra final antes de procurar a rota · nao baixa nada com economia de dados ligada |
 | `src/lib/siteRpc.test.ts` | 4 | deadline das RPCs do site · aborta a consulta no deadline padrão · propaga o aborto externo para a consulta · limpa o timer quando a consulta termina |
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
-| `src/pages/CustomerAccountPage.test.tsx` | 4 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) |
 | `tests/validate-analytics-contract.node.mjs` | 4 | extrai os eventos declarados no mapa, ignorando comentários · extrai disparos em aspas simples, duplas e ignora o nome fora de chamada · repo atual: nenhum disparo fora do mapa e nenhuma dívida pendente · linha de base antiga é reportada como desatualizada |
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
 | `tests/ui/altura-do-cabecalho.test.ts` | 4 | N-128 · altura do cabeçalho medida · o layout publica a medida real da barra fixa · a rolagem de âncoras usa a medida, com a estimativa só como reserva · as colunas fixas e as camadas móveis acompanham a mesma medida |
@@ -1913,11 +1924,7 @@ _nenhum item encontrado_
 | `tests/ui/glossario-jornada.test.ts` | 3 | E-151 · glossario da jornada · cada tela usa o termo combinado · nenhuma tela da jornada volta a usar sinonimo |
 | `tests/ui/indice-ideias.test.tsx` | 3 | índice de ideias (N-065) · o item do menu leva ao índice e a seção tem rótulo único · lista as quatro ideias com o título de cada landing |
 | `tests/ui/menu-celular-ativo.test.ts` | 3 | N-104 · indicador de seção atual no menu de celular · a lista vertical usa a mesma classe e o mesmo estado ativo do desktop · o sublinhado do desktop é desligado na lista vertical e a barra fica à esquerda |
-| `tests/ui/product-card-memo.test.tsx` | 3 | E-125: o cartão é memoizado · exporta um componente memo, não a função crua · pai re-renderizado com as mesmas props mantém o cartão vivo e funcional |
-| `tests/ui/regiao-viva.test.tsx` | 3 | E-102: estados de carregamento anunciados · o painel de filtros anuncia  · os três pontos de carga marcam a região como ocupada e viva |
-| `tests/ui/selecao-visivel.test.ts` | 3 | N-107 · acesso permanente à seleção no celular · o botão é sempre renderizado, com o estado vazio declarado · o estado vazio tem alvo reduzido mas ainda tocável |
-| `tests/ui/seo-catalog-parity.test.tsx` | 3 | paridade entre o shell prerenderizado e a hidratacao em /catalogos · o indice entrega o mesmo titulo e descricao nas duas camadas · a colecao compartilhada entrega o mesmo titulo, descricao e capa |
-| … +28 linhas — lista completa em `context.json` | | |
+| … +32 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -1966,6 +1973,7 @@ _nenhum item encontrado_
 | não concluiu a finalização. Não reenvia a mensagem — apenas finaliza. | `api/notifications.ts` |
 | chamada. `console.error` funciona como o sinal mínimo (visível em log); | `api/notifications.ts` |
 | um e-mail lento não pode consumir o tempo do WhatsApp até zero, como | `api/notifications.ts` |
+| nunca era expurgada — crescia sem limite com cada leitura do titular. | `api/retention.ts` |
 | (20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size` | `api/retention.ts` |
 | Cinquenta referências válidas com variantes e nomes de kit no limite ocupam | `api/shared-selections.ts` |
 | * Formato mínimo de requisição e resposta HTTP usado pelas funções de api/. | `api/_lib/apiTypes.ts` |
@@ -2012,6 +2020,8 @@ _nenhum item encontrado_
 | capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra, | `src/App.tsx` |
 | * A variante referenciada pelo link não está mais publicada; não deve ser enviada sem revisão. */ | `src/types.ts` |
 | recebe apenas classe e rota. Sem registro próprio no console (E-174): o | `src/components/AppErrorBoundary.tsx` |
+| O banco pode registrar o bounce sem data: a restrição existe e não pode sumir da tela. | `src/components/BackofficeSuppressionLookup.tsx` |
+| Os resultados ficam apenas em memória — nada é gravado no navegador. | `src/components/BackofficeSuppressionLookup.tsx` |
 | * Tempo mínimo do aviso de conclusão, para o visitante ver que o arquivo entrou. */ | `src/components/BriefingAssetUploader.tsx` |
 | Quem chega sem intenção definida não deve ficar preso no briefing: este | `src/components/CampaignFinder.tsx` |
 | com o aviso de que ele foi recuperado e o mesmo prazo mostrado abaixo. | `src/components/ConversationForm.tsx` |
@@ -2054,8 +2064,10 @@ _nenhum item encontrado_
 | o back-office não pode ficar com spinner pendurado se o PostgREST travar. | `src/lib/commercialBackoffice.ts` |
 | máquina de estados não pode virar 'new' aqui: isso ofereceria ao operador um | `src/lib/commercialBackofficeContract.ts` |
 | * A RPC devolve a fila já filtrada por operador. Um item sem `deliveryId` não pode | `src/lib/commercialBackofficeContract.ts` |
+| Resposta fora do contrato não pode virar "sem restrição" — o operador concluiria que | `src/lib/commercialBackofficeContract.ts` |
 | Motivo novo do banco não pode virar "not_exhausted": os dois têm efeitos | `src/lib/commercialBackofficeContract.ts` |
 | * N-150 (equivalente a N-048): o rascunho do contato vive somente nesta aba e expira em 24 horas, | `src/lib/contactDraft.ts` |
+| * MG7: o titular corrige o telefone de um pedido seu ainda em aberto. Mesma regra do servidor (api/_lib/contracts.ts). */ | `src/lib/customerAccount.ts` |
 | Uma leitura remota inválida não deve ser confundida com erro de digitação | `src/lib/customerOccasionFavorites.ts` |
 | * Lista somente IDs editoriais; título e descrição continuam no catálogo estático do site. */ | `src/lib/customerOccasionFavorites.ts` |
 | consumidor deve normalizá-los antes de usar. Itens, status e identificadores | `src/lib/customerQuoteContract.ts` |

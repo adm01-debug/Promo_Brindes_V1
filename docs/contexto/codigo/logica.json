@@ -1257,7 +1257,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 317,
+   "linhas": 330,
    "tabelas": [],
    "rpcs": [
     "finalize_site_data_retention",
@@ -1267,6 +1267,7 @@
     "purge_archived_customer_selections",
     "purge_site_admin_audit_logs",
     "purge_site_notification_provider_events",
+    "purge_site_pii_read_audit_log",
     "reconcile_site_notification_provider_events"
    ],
    "edges": [],
@@ -2225,8 +2226,10 @@
     "cancelNotificationBacklog",
     "fetchSiteNotificationDeliveryReport",
     "fetchSiteQuoteDetail",
+    "hashSiteEmail",
     "listContactRequests",
     "listSiteQuoteRequests",
+    "lookupSiteNotificationSuppression",
     "publishSiteQuoteProposal",
     "replySiteQuoteAdjustment",
     "reprocessSiteNotificationDeliveries",
@@ -2234,7 +2237,7 @@
     "updateSiteQuoteStatus"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 216,
    "tabelas": [],
    "rpcs": [
     "cancel_site_notification_backlog",
@@ -2242,6 +2245,7 @@
     "get_site_quote_request",
     "list_site_contact_requests",
     "list_site_quote_requests",
+    "lookup_site_notification_suppression",
     "publish_site_quote_proposal",
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
@@ -2254,11 +2258,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -2274,6 +2279,7 @@
     "SiteNotificationReprocessingResult",
     "SiteNotificationReprocessingSkipped",
     "SiteNotificationSkipReason",
+    "SiteNotificationSuppression",
     "SiteQuoteAdjustment",
     "SiteQuoteAuditEntry",
     "SiteQuoteDetail",
@@ -2293,6 +2299,7 @@
     "parseSiteNotificationDeliveryReport",
     "parseSiteNotificationReprocessingResult",
     "parseSiteNotificationSkipReason",
+    "parseSiteNotificationSuppression",
     "parseSiteQuoteDetail",
     "parseSiteQuoteListPage",
     "parseSiteQuoteProposalPublication",
@@ -2300,7 +2307,7 @@
     "siteOperatorErrorMessage"
    ],
    "export_default": null,
-   "linhas": 515,
+   "linhas": 552,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2309,12 +2316,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -2508,6 +2516,7 @@
     "CustomerProfileCorrection",
     "claimMyQuoteRequests",
     "correctMyData",
+    "correctMyQuotePhone",
     "customerAreaErrorMessage",
     "customerNextStep",
     "customerStatusLabel",
@@ -2522,20 +2531,25 @@
     "isProposalExpired",
     "normalizeCustomerHistoryPage",
     "requestMyQuoteAdjustment",
-    "sanitizeCustomerNextPath"
+    "sanitizeCustomerNextPath",
+    "withdrawMyQuoteContactConsent",
+    "withdrawMyWhatsappConsent"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 340,
    "tabelas": [],
    "rpcs": [
     "claim_my_quote_requests",
     "correct_my_data",
+    "correct_my_quote_phone",
     "delete_my_data",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
-    "request_my_quote_adjustment"
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
    ],
    "edges": [],
    "env": [],
@@ -2548,7 +2562,7 @@
     "context",
     "pages"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

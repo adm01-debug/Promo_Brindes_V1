@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 343,
+ "total": 347,
  "por_tipo": {
   "contrato": 12,
   "e2e": 25,
   "pytest": 4,
-  "unit": 256
+  "unit": 259
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 128
+   "arquivos": 131
   },
   {
    "padrao": "e2e/",
@@ -286,6 +286,16 @@
     "src/components/AppErrorBoundary.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/BackofficeSuppressionLookup.test.tsx",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "src/components/BackofficeSuppressionLookup.tsx",
+    "src/lib/commercialBackofficeContract.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/components/Breadcrumbs.test.tsx",
@@ -764,13 +774,22 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/commercialBackoffice.suppression.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/commercialBackoffice.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/commercialBackofficeContract.test.ts",
    "tipo": "unit",
-   "linhas": 291,
+   "linhas": 325,
    "testa": [
     "src/lib/commercialBackofficeContract.ts"
    ],
-   "casos": 20
+   "casos": 24
   },
   {
    "arquivo": "src/lib/contactBackofficeContract.test.ts",
@@ -830,11 +849,11 @@
   {
    "arquivo": "src/lib/customerAccount.rpc.test.ts",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 107,
    "testa": [
     "src/lib/customerAccount.ts"
    ],
-   "casos": 6
+   "casos": 11
   },
   {
    "arquivo": "src/lib/customerAccount.test.ts",
@@ -1343,12 +1362,12 @@
   {
    "arquivo": "src/pages/CustomerAccountPage.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 144,
    "testa": [
     "src/lib/customerAccount.ts",
     "src/pages/CustomerAccountPage.tsx"
    ],
-   "casos": 3
+   "casos": 9
   },
   {
    "arquivo": "src/pages/CustomerLoginPage.test.tsx",
@@ -1369,6 +1388,16 @@
     "src/pages/CustomerQuotePage.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/pages/CustomerQuotePage.dados.test.tsx",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/lib/customerAccount.ts",
+    "src/pages/CustomerQuotePage.tsx"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/pages/CustomerQuotePage.return.test.tsx",
@@ -1854,7 +1883,7 @@
   {
    "arquivo": "tests/api/retention.test.ts",
    "tipo": "unit",
-   "linhas": 442,
+   "linhas": 454,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/retention.ts"
@@ -2746,6 +2775,7 @@
   "site-supabase/supabase/tests/database/notification_provider_events.test.sql",
   "site-supabase/supabase/tests/database/notification_queue_policy.test.sql",
   "site-supabase/supabase/tests/database/notification_suppression.test.sql",
+  "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
   "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
   "site-supabase/supabase/tests/database/query_plans.test.sql",
   "site-supabase/supabase/tests/database/quote_protocol.test.sql",
@@ -2836,6 +2866,7 @@
   "shared/supplierText.ts": 1,
   "src/App.tsx": 2,
   "src/components/AppErrorBoundary.tsx": 2,
+  "src/components/BackofficeSuppressionLookup.tsx": 1,
   "src/components/Breadcrumbs.tsx": 1,
   "src/components/BriefingAssetUploader.tsx": 1,
   "src/components/CampaignFinder.tsx": 1,
@@ -2882,15 +2913,15 @@
   "src/lib/chunkFailure.ts": 1,
   "src/lib/clientObservability.ts": 1,
   "src/lib/commemorativeDates.ts": 3,
-  "src/lib/commercialBackoffice.ts": 1,
-  "src/lib/commercialBackofficeContract.ts": 2,
+  "src/lib/commercialBackoffice.ts": 2,
+  "src/lib/commercialBackofficeContract.ts": 3,
   "src/lib/connection.ts": 1,
   "src/lib/contactBackofficeContract.ts": 2,
   "src/lib/contactChannels.ts": 1,
   "src/lib/contactDraft.ts": 3,
   "src/lib/contactRequest.ts": 2,
   "src/lib/controllerIdentity.ts": 1,
-  "src/lib/customerAccount.ts": 6,
+  "src/lib/customerAccount.ts": 7,
   "src/lib/customerAuthRedirect.ts": 1,
   "src/lib/customerOccasionFavorites.ts": 1,
   "src/lib/customerQuoteContract.ts": 1,
@@ -2950,7 +2981,7 @@
   "src/pages/ContactBackofficePage.tsx": 1,
   "src/pages/CustomerAccountPage.tsx": 1,
   "src/pages/CustomerLoginPage.tsx": 2,
-  "src/pages/CustomerQuotePage.tsx": 2,
+  "src/pages/CustomerQuotePage.tsx": 3,
   "src/pages/HomePage.tsx": 1,
   "src/pages/IdeaIndexPage.tsx": 1,
   "src/pages/IdeaLandingPage.tsx": 2,

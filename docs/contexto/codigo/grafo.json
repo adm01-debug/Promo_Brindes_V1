@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 272,
- "arestas": 697,
+ "nos": 273,
+ "arestas": 700,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -57,6 +57,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/lib/customerAccount.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 12
   },
@@ -66,10 +70,6 @@
   },
   {
    "arquivo": "src/context/QuoteCartContext.tsx",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/customerAccount.ts",
    "importado_por": 11
   },
   {
@@ -110,6 +110,10 @@
   },
   {
    "arquivo": "shared/campaignYears.ts",
+   "importado_por": 8
+  },
+  {
+   "arquivo": "src/lib/commercialBackofficeContract.ts",
    "importado_por": 8
   },
   {
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "api/_lib/curatedPagePreviews.ts",
-   "importado_por": 6
-  },
-  {
-   "arquivo": "api/_lib/pageShell.ts",
    "importado_por": 6
   }
  ],

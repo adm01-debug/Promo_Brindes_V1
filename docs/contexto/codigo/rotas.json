@@ -119,6 +119,7 @@
     "get_site_quote_request",
     "list_site_contact_requests",
     "list_site_quote_requests",
+    "lookup_site_notification_suppression",
     "publish_site_quote_proposal",
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
@@ -150,8 +151,10 @@
     "useContext",
     "useCustomerAuth",
     "useEffect",
+    "useId",
     "useLocation",
     "useMemo",
+    "useRef",
     "useSearchParams",
     "useState"
    ],
@@ -165,6 +168,7 @@
     "get_site_quote_request",
     "list_site_contact_requests",
     "list_site_quote_requests",
+    "lookup_site_notification_suppression",
     "publish_site_quote_proposal",
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
@@ -177,7 +181,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": false,
@@ -622,6 +626,7 @@
     "purge_archived_customer_selections",
     "purge_site_admin_audit_logs",
     "purge_site_notification_provider_events",
+    "purge_site_pii_read_audit_log",
     "reconcile_site_notification_provider_events",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
@@ -749,12 +754,15 @@
    "rpcs": [
     "claim_my_quote_requests",
     "correct_my_data",
+    "correct_my_quote_phone",
     "delete_my_data",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
-    "request_my_quote_adjustment"
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -999,12 +1007,15 @@
    "rpcs": [
     "claim_my_quote_requests",
     "correct_my_data",
+    "correct_my_quote_phone",
     "delete_my_data",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
-    "request_my_quote_adjustment"
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -1152,6 +1163,7 @@
    "rpcs": [
     "claim_my_quote_requests",
     "correct_my_data",
+    "correct_my_quote_phone",
     "delete_my_data",
     "delete_my_selection",
     "export_my_data",
@@ -1161,7 +1173,9 @@
     "list_my_selections",
     "request_my_quote_adjustment",
     "save_my_selection",
-    "set_my_selection_archived"
+    "set_my_selection_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -1207,12 +1221,15 @@
    "rpcs": [
     "claim_my_quote_requests",
     "correct_my_data",
+    "correct_my_quote_phone",
     "delete_my_data",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
-    "request_my_quote_adjustment"
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -2217,6 +2234,7 @@
     "purge_archived_customer_selections",
     "purge_site_admin_audit_logs",
     "purge_site_notification_provider_events",
+    "purge_site_pii_read_audit_log",
     "reconcile_site_notification_provider_events",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
@@ -2233,6 +2251,7 @@
      "purge_archived_customer_selections",
      "purge_site_admin_audit_logs",
      "purge_site_notification_provider_events",
+     "purge_site_pii_read_audit_log",
      "reconcile_site_notification_provider_events"
     ],
     "env": [

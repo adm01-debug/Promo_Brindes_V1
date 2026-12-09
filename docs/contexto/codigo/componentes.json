@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 60,
+ "total": 61,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -46,6 +46,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BackofficeSuppressionLookup.tsx",
+   "exports": [
+    "BackofficeSuppressionLookup"
+   ],
+   "export_default": null,
+   "linhas": 207,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -599,7 +613,7 @@
     "BackofficePage"
    ],
    "export_default": "BackofficePage",
-   "linhas": 939,
+   "linhas": 941,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -693,7 +707,7 @@
     "CustomerAccountPage"
    ],
    "export_default": "CustomerAccountPage",
-   "linhas": 264,
+   "linhas": 344,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -726,7 +740,7 @@
     "CustomerQuotePage"
    ],
    "export_default": "CustomerQuotePage",
-   "linhas": 276,
+   "linhas": 397,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 91,
+ "migrations": 92,
  "seeds": [],
  "avisos": [
   "5 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -58,6 +58,7 @@
   "list_my_selections",
   "list_site_contact_requests",
   "list_site_quote_requests",
+  "lookup_site_notification_suppression",
   "matches_my_briefing_asset_upload",
   "owns_my_briefing_asset_path",
   "preflight_site_lead_request",
@@ -3066,6 +3067,11 @@
    "usada_em": 1
   },
   {
+   "nome": "correct_my_quote_phone",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "create_my_briefing_asset",
    "definida": true,
    "usada_em": 1
@@ -3196,6 +3202,11 @@
    "usada_em": 1
   },
   {
+   "nome": "lookup_site_notification_suppression",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "preflight_site_lead_request",
    "definida": true,
    "usada_em": 1
@@ -3217,6 +3228,11 @@
   },
   {
    "nome": "purge_site_notification_provider_events",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "purge_site_pii_read_audit_log",
    "definida": true,
    "usada_em": 1
   },
@@ -3292,6 +3308,16 @@
   },
   {
    "nome": "update_site_quote_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "withdraw_my_quote_contact_consent",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "withdraw_my_whatsapp_consent",
    "definida": true,
    "usada_em": 1
   }

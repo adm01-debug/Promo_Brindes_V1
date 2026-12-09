@@ -6,7 +6,7 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (34)",
+   "src/components (35)",
    "src/pages (23)",
    "src/context (2)"
   ],
@@ -21,7 +21,7 @@
   ],
   "testes": [
    "tests/ (135)",
-   "co-localizado (*.test) (128)",
+   "co-localizado (*.test) (131)",
    "e2e/ (25)"
   ],
   "edge_functions": null,
@@ -46,17 +46,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (60)"
+  ".tsx (61)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: liga funções órfãs — telas do titular e consulta de supressão (#511)",
    "fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)",
    "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)",
    "chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)",
-   "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)",
-   "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)"
+   "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

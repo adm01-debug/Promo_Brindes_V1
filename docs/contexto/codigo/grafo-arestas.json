@@ -295,6 +295,10 @@
   "src/components/BackToTop.tsx": [
    "src/lib/scrollBehavior.ts"
   ],
+  "src/components/BackofficeSuppressionLookup.tsx": [
+   "src/lib/commercialBackoffice.ts",
+   "src/lib/commercialBackofficeContract.ts"
+  ],
   "src/components/Breadcrumbs.tsx": [
    "src/lib/analytics.ts"
   ],
@@ -740,6 +744,7 @@
    "src/lib/customerAccount.ts"
   ],
   "src/pages/BackofficePage.tsx": [
+   "src/components/BackofficeSuppressionLookup.tsx",
    "src/components/CustomerRoute.tsx",
    "src/components/Seo.tsx",
    "src/lib/commercialBackoffice.ts",

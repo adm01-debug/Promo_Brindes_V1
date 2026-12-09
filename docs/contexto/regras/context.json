@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "89b77444d0cabe140295ad4da5815b24237d0cd2",
+  "sha": "9c3658c48c20b0f74dc18583d73d457c8bf5c22c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-08 22:42 UTC",
-  "files_total": 1033,
-  "code_files": 715,
-  "code_lines": 112982,
+  "generated_at": "2026-12-09 10:13 UTC",
+  "files_total": 1039,
+  "code_files": 721,
+  "code_lines": 114283,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "d6c48aa110ea6423",
+ "facts_hash": "211b0beb4c796f53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -334,9 +334,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 341,
-   ".sql": 145,
-   ".tsx": 139,
+   ".ts": 342,
+   ".sql": 147,
+   ".tsx": 142,
    ".mjs": 81,
    ".py": 8,
    ".js": 1
@@ -4308,6 +4308,17 @@
      "storage",
      "v_verified_at"
     ]
+   },
+   "lookup_site_notification_suppression": {
+    "args": "p_email_hash text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_result jsonb; begin perform site_private.assert_site_operator(); v_result := public.get_site_notification_suppression(p_email_hash); perform site_private.log_pii_read( 'notification_deliveries', null, (v_result ->> 'matchedDeliveries')::integer, 'suppression_lookup', 'operador' ); return v_result; end;",
+    "raises": [],
+    "tables": []
    }
   },
   "enums": {},
@@ -4758,7 +4769,8 @@
    "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
    "site-supabase/supabase/migrations/20261202150000_revoke_legacy_briefing_asset_retention.sql",
    "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql",
-   "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
+   "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -7948,6 +7960,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lookup_site_notification_suppression",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lookup_site_notification_suppression",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
    }
   ],
   "raises": [
@@ -8927,12 +8955,15 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
-     "request_my_quote_adjustment"
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 18
    },
@@ -8948,13 +8979,14 @@
      "get_site_quote_request",
      "list_site_contact_requests",
      "list_site_quote_requests",
+     "lookup_site_notification_suppression",
      "publish_site_quote_proposal",
      "reply_site_quote_adjustment",
      "reprocess_site_notification_deliveries",
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -8968,13 +9000,14 @@
      "get_site_quote_request",
      "list_site_contact_requests",
      "list_site_quote_requests",
+     "lookup_site_notification_suppression",
      "publish_site_quote_proposal",
      "reply_site_quote_adjustment",
      "reprocess_site_notification_deliveries",
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -9024,6 +9057,7 @@
      "get_site_quote_request",
      "list_site_contact_requests",
      "list_site_quote_requests",
+     "lookup_site_notification_suppression",
      "publish_site_quote_proposal",
      "reply_site_quote_adjustment",
      "reprocess_site_notification_deliveries",
@@ -9041,6 +9075,7 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "delete_my_selection",
      "export_my_data",
@@ -9050,7 +9085,9 @@
      "list_my_selections",
      "request_my_quote_adjustment",
      "save_my_selection",
-     "set_my_selection_archived"
+     "set_my_selection_archived",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 34
    },
@@ -9072,12 +9109,36 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
-     "request_my_quote_adjustment"
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
+    ],
+    "deps_count": 45
+   },
+   {
+    "path": "",
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "component": "CustomerQuotePage.dados.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "claim_my_quote_requests",
+     "correct_my_data",
+     "correct_my_quote_phone",
+     "delete_my_data",
+     "export_my_data",
+     "get_my_data_access",
+     "get_my_quote_request",
+     "get_my_quote_requests",
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 45
    },
@@ -9090,12 +9151,15 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
-     "request_my_quote_adjustment"
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 45
    },
@@ -9233,6 +9297,7 @@
      "get_site_quote_request",
      "list_site_contact_requests",
      "list_site_quote_requests",
+     "lookup_site_notification_suppression",
      "publish_site_quote_proposal",
      "reply_site_quote_adjustment",
      "reprocess_site_notification_deliveries",
@@ -9253,13 +9318,14 @@
      "get_site_quote_request",
      "list_site_contact_requests",
      "list_site_quote_requests",
+     "lookup_site_notification_suppression",
      "publish_site_quote_proposal",
      "reply_site_quote_adjustment",
      "reprocess_site_notification_deliveries",
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "/auth/confirm",
@@ -9270,12 +9336,15 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
-     "request_my_quote_adjustment"
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 19
    },
@@ -9336,12 +9405,15 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
-     "request_my_quote_adjustment"
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 24
    },
@@ -9381,6 +9453,7 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "delete_my_selection",
      "export_my_data",
@@ -9390,7 +9463,9 @@
      "list_my_selections",
      "request_my_quote_adjustment",
      "save_my_selection",
-     "set_my_selection_archived"
+     "set_my_selection_archived",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 40
    },
@@ -9403,12 +9478,15 @@
     "rpc_transitive": [
      "claim_my_quote_requests",
      "correct_my_data",
+     "correct_my_quote_phone",
      "delete_my_data",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
-     "request_my_quote_adjustment"
+     "request_my_quote_adjustment",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
     ],
     "deps_count": 44
    },
@@ -9773,7 +9851,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 65,
+  "components_count": 67,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -10006,7 +10084,7 @@
   {
    "module": "api",
    "files": 47,
-   "lines": 6214,
+   "lines": 6227,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10226,7 +10304,7 @@
   {
    "module": "scripts",
    "files": 52,
-   "lines": 23932,
+   "lines": 23944,
    "tables": [
     "a",
     "contacts",
@@ -10388,7 +10466,7 @@
   {
    "module": "shared",
    "files": 18,
-   "lines": 2341,
+   "lines": 2345,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10444,8 +10522,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 137,
-   "lines": 24669,
+   "files": 139,
+   "lines": 24900,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -10570,13 +10648,14 @@
   },
   {
    "module": "src/components",
-   "files": 61,
-   "lines": 5696,
+   "files": 63,
+   "lines": 6057,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
     "BackLink.tsx: BackLink",
     "BackToTop.tsx: BackToTop",
+    "BackofficeSuppressionLookup.tsx: BackofficeSuppressionLookup",
     "Breadcrumbs.tsx: BreadcrumbItem, BreadcrumbsProps, Breadcrumbs",
     "BriefingAssetUploader.tsx: BriefingAssetUploader",
     "CampaignFinder.tsx: CampaignFinder",
@@ -10633,6 +10712,8 @@
     "src/components/AppErrorBoundary.tsx",
     "src/components/BackLink.tsx",
     "src/components/BackToTop.tsx",
+    "src/components/BackofficeSuppressionLookup.test.tsx",
+    "src/components/BackofficeSuppressionLookup.tsx",
     "src/components/Breadcrumbs.test.tsx",
     "src/components/Breadcrumbs.tsx",
     "src/components/BriefingAssetUploader.test.tsx",
@@ -10733,8 +10814,8 @@
   },
   {
    "module": "src/lib",
-   "files": 157,
-   "lines": 14843,
+   "files": 158,
+   "lines": 15090,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -10836,6 +10917,7 @@
     "src/lib/commemorativeDates.test.ts",
     "src/lib/commemorativeDates.ts",
     "src/lib/commercialBackoffice.contacts.test.ts",
+    "src/lib/commercialBackoffice.suppression.test.ts",
     "src/lib/commercialBackoffice.ts",
     "src/lib/commercialBackofficeContract.test.ts",
     "src/lib/commercialBackofficeContract.ts",
@@ -10879,14 +10961,13 @@
     "src/lib/navigation.ts",
     "src/lib/overlayDismiss.test.ts",
     "src/lib/overlayDismiss.ts",
-    "src/lib/personalDataReset.ts",
-    "src/lib/privacyNotice.test.ts"
+    "src/lib/personalDataReset.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 46,
-   "lines": 8082,
+   "files": 47,
+   "lines": 8503,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -10952,6 +11033,7 @@
     "src/pages/CustomerLoginPage.test.tsx",
     "src/pages/CustomerLoginPage.tsx",
     "src/pages/CustomerQuotePage.adjustment.test.tsx",
+    "src/pages/CustomerQuotePage.dados.test.tsx",
     "src/pages/CustomerQuotePage.return.test.tsx",
     "src/pages/CustomerQuotePage.tsx",
     "src/pages/HomePage.loadFailure.test.tsx",
@@ -10998,7 +11080,7 @@
   {
    "module": "tests",
    "files": 135,
-   "lines": 19231,
+   "lines": 19243,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11734,6 +11816,9 @@
    "correct_my_data": [
     "src/lib/customerAccount.ts"
    ],
+   "correct_my_quote_phone": [
+    "src/lib/customerAccount.ts"
+   ],
    "create_my_briefing_asset": [
     "src/lib/briefingAssets.ts"
    ],
@@ -11805,6 +11890,9 @@
    "list_site_quote_requests": [
     "src/lib/commercialBackoffice.ts"
    ],
+   "lookup_site_notification_suppression": [
+    "src/lib/commercialBackoffice.ts"
+   ],
    "nome": [
     "scripts/inventario/gerar-banco.mjs",
     "scripts/supabase_snapshot/snapshot.py"
@@ -11851,6 +11939,12 @@
    ],
    "update_site_quote_status": [
     "src/lib/commercialBackoffice.ts"
+   ],
+   "withdraw_my_quote_contact_consent": [
+    "src/lib/customerAccount.ts"
+   ],
+   "withdraw_my_whatsapp_consent": [
+    "src/lib/customerAccount.ts"
    ]
   },
   "invokes": {
@@ -12087,6 +12181,11 @@
   "rhf": [],
   "html_constraints": [
    {
+    "file": "src/components/BackofficeSuppressionLookup.tsx",
+    "field": "inputId",
+    "rules": "type=email, max"
+   },
+   {
     "file": "src/components/ConversationForm.tsx",
     "field": "conversation-name",
     "rules": "max"
@@ -12135,6 +12234,11 @@
     "file": "src/pages/CustomerQuotePage.tsx",
     "field": "customer-adjustment-message",
     "rules": "disabled=adjustmentState === , max"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.tsx",
+    "field": "customer-phone-input",
+    "rules": "type=tel, max, disabled=phoneState === "
    },
    {
     "file": "src/pages/ProductPage.tsx",
@@ -13456,6 +13560,14 @@
    },
    {
     "file": "src/lib/commercialBackoffice.ts",
+    "msg": "commercial_backoffice_hash_unavailable"
+   },
+   {
+    "file": "src/lib/commercialBackoffice.ts",
+    "msg": "commercial_backoffice_invalid_suppression"
+   },
+   {
+    "file": "src/lib/commercialBackoffice.ts",
     "msg": "commercial_backoffice_unavailable"
    },
    {
@@ -13501,6 +13613,10 @@
    {
     "file": "src/lib/commercialBackofficeContract.ts",
     "msg": "commercial_backoffice_invalid_status_change"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.ts",
+    "msg": "commercial_backoffice_invalid_suppression"
    },
    {
     "file": "src/lib/commercialBackofficeContract.ts",
@@ -13724,6 +13840,10 @@
    },
    {
     "file": "api/retention.ts",
+    "text": "nunca era expurgada — crescia sem limite com cada leitura do titular."
+   },
+   {
+    "file": "api/retention.ts",
     "text": "(20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size`"
    },
    {
@@ -13907,6 +14027,14 @@
     "text": "recebe apenas classe e rota. Sem registro próprio no console (E-174): o"
    },
    {
+    "file": "src/components/BackofficeSuppressionLookup.tsx",
+    "text": "O banco pode registrar o bounce sem data: a restrição existe e não pode sumir da tela."
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.tsx",
+    "text": "Os resultados ficam apenas em memória — nada é gravado no navegador."
+   },
+   {
     "file": "src/components/BriefingAssetUploader.tsx",
     "text": "* Tempo mínimo do aviso de conclusão, para o visitante ver que o arquivo entrou. */"
    },
@@ -14076,11 +14204,19 @@
    },
    {
     "file": "src/lib/commercialBackofficeContract.ts",
+    "text": "Resposta fora do contrato não pode virar \"sem restrição\" — o operador concluiria que"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.ts",
     "text": "Motivo novo do banco não pode virar \"not_exhausted\": os dois têm efeitos"
    },
    {
     "file": "src/lib/contactDraft.ts",
     "text": "* N-150 (equivalente a N-048): o rascunho do contato vive somente nesta aba e expira em 24 horas,"
+   },
+   {
+    "file": "src/lib/customerAccount.ts",
+    "text": "* MG7: o titular corrige o telefone de um pedido seu ainda em aberto. Mesma regra do servidor (api/_lib/contracts.ts). */"
    },
    {
     "file": "src/lib/customerOccasionFavorites.ts",
@@ -15878,6 +16014,16 @@
     "value": "900"
    },
    {
+    "file": "src/components/BackofficeSuppressionLookup.tsx",
+    "name": "MAX_EMAIL_LENGTH",
+    "value": "254"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.tsx",
+    "name": "MAX_RESULTS",
+    "value": "5"
+   },
+   {
     "file": "src/components/BriefingAssetUploader.tsx",
     "name": "CONFIRMATION_MS",
     "value": "2_000"
@@ -16830,6 +16976,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/customerAccount.ts",
+    "field": "status",
+    "value": "closed",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/quoteConfirmation.ts",
     "field": "status",
     "value": "sent",
@@ -16947,6 +17099,18 @@
     "file": "src/pages/CustomerLoginPage.tsx",
     "field": "type",
     "value": "email",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.tsx",
+    "field": "status",
+    "value": "closed",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.tsx",
+    "field": "status",
+    "value": "closed",
     "kind": "escreve"
    },
    {
@@ -21774,6 +21938,98 @@
     "name": "com a supressão ativa, a linha do aviso ao cliente aparece suprimida"
    },
    {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "consulta de supressão do operador existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "anon não consulta a supressão pela porta do operador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "site_api não usa a porta do operador (ele tem a RPC de backend)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "authenticated chama a consulta (a checagem de operador fica dentro)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "service_role tem o grant de execução (paridade com as RPCs irmãs; a checagem de operador ainda recusa sem JWT)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "a RPC de backend continua sem grant para authenticated: a porta nova não a reabre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "a RPC de backend continua concedida a site_api"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "consulta recusa chamador sem autenticação"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "consulta recusa usuário autenticado que não é operador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "não operador recebe 42501 mesmo com hash inválido (sem oráculo de formato)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "tentativa recusada não grava leitura de PII"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "operador com hash fora do formato recebe 22023"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "operador sem hash recebe 22023"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "endereço com bounce e reclamação aparece como suprimido (e-mail normalizado: caixa e espaços)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "consulta devolve o último motivo do bounce"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "consulta devolve o canal em que o endereço falhou"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "consulta devolve quando houve o bounce e quando houve a reclamação"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "endereço só com entrega confirmada não está suprimido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "endereço desconhecido não tem entrega suprimida"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "a porta do operador devolve exatamente o jsonb da RPC de backend"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "a resposta nunca traz o e-mail em claro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "cada consulta bem-sucedida grava um registro de leitura de operador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+    "name": "o registro guarda o volume de entregas, sem o hash consultado"
+   },
+   {
     "file": "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
     "name": "anon não lê a trilha de leitura de PII"
    },
@@ -22924,6 +23180,54 @@
    {
     "file": "src/components/AppErrorBoundary.test.tsx",
     "name": "gera codigos sem caracteres ambiguos e sempre com 8 simbolos"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "consulta de supressão de e-mail no back-office"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "mostra o estado vazio antes da primeira consulta"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "recusa e-mail inválido sem chamar o banco"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "mostra motivo desconhecido do provedor como veio"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "mantém a região aria-live montada desde o início, para anunciar o resultado"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "avisa que a consulta é exata só para ASCII em vez de afirmar "
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "não esconde a restrição quando o banco não traz data"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "desabilita o botão durante a consulta e mostra o carregamento"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "traduz falha do banco e não mostra resultado como se estivesse livre"
+   },
+   {
+    "file": "src/components/BackofficeSuppressionLookup.test.tsx",
+    "name": "avisa a página quando a conta não é de operador"
    },
    {
     "file": "src/components/Breadcrumbs.test.tsx",
@@ -24454,6 +24758,26 @@
     "name": "propaga o conflito de concorrência"
    },
    {
+    "file": "src/lib/commercialBackoffice.suppression.test.ts",
+    "name": "consulta de supressão (cliente)"
+   },
+   {
+    "file": "src/lib/commercialBackoffice.suppression.test.ts",
+    "name": "calcula o sha256 hex do e-mail normalizado como o banco (trim + lower)"
+   },
+   {
+    "file": "src/lib/commercialBackoffice.suppression.test.ts",
+    "name": "envia só o hash à RPC e devolve o resultado validado"
+   },
+   {
+    "file": "src/lib/commercialBackoffice.suppression.test.ts",
+    "name": "propaga o erro da RPC para o chamador tratar (42501 etc.)"
+   },
+   {
+    "file": "src/lib/commercialBackoffice.suppression.test.ts",
+    "name": "recusa resposta que não é do endereço consultado"
+   },
+   {
     "file": "src/lib/commercialBackofficeContract.test.ts",
     "name": "contrato do back-office comercial"
    },
@@ -24536,6 +24860,26 @@
    {
     "file": "src/lib/commercialBackofficeContract.test.ts",
     "name": "traduz a recusa por lote ou motivo inválido no reprocessamento"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "parseSiteNotificationSuppression"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "lê o resultado de endereço suprimido"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "lê o resultado de endereço sem restrição com campos nulos"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "recusa resposta fora do contrato em vez de tratá-la como "
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "traduz a recusa de hash inválido"
    },
    {
     "file": "src/lib/contactBackofficeContract.test.ts",
@@ -24704,6 +25048,26 @@
    {
     "file": "src/lib/customerAccount.rpc.test.ts",
     "name": "E-067: recusa desconhecida vira frase gen?rica e o texto do banco n?o chega ? tela"
+   },
+   {
+    "file": "src/lib/customerAccount.rpc.test.ts",
+    "name": "corrige o telefone do pedido validando antes de chamar o banco"
+   },
+   {
+    "file": "src/lib/customerAccount.rpc.test.ts",
+    "name": "traduz pedido encerrado ao corrigir o telefone"
+   },
+   {
+    "file": "src/lib/customerAccount.rpc.test.ts",
+    "name": "retira o consentimento de contato e exige o pedido encerrado na resposta"
+   },
+   {
+    "file": "src/lib/customerAccount.rpc.test.ts",
+    "name": "retira a cópia por WhatsApp de um pedido ou de todos"
+   },
+   {
+    "file": "src/lib/customerAccount.rpc.test.ts",
+    "name": "distingue pedidos do titular de pedidos realmente alterados e rejeita resposta sem preferencesUpdated"
    },
    {
     "file": "src/lib/customerAccount.test.ts",
@@ -26258,6 +26622,34 @@
     "name": "falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075)"
    },
    {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "Privacidade e comunicações"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "pede confirmação e não chama a RPC ao cancelar"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "confirma, mostra enviando e informa pedidos atualizados e mensagens canceladas"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "avisa quando nenhum pedido tinha cópia ativa"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "sem pedido alterado, ainda informa as mensagens pendentes canceladas"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "foca Cancelar ao abrir a confirmação, devolve o foco ao gatilho ao cancelar e Escape também cancela"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "falha mostra erro traduzido e permite tentar de novo"
+   },
+   {
     "file": "src/pages/CustomerLoginPage.test.tsx",
     "name": "login com motivo (N-012)"
    },
@@ -26296,6 +26688,58 @@
    {
     "file": "src/pages/CustomerQuotePage.adjustment.test.tsx",
     "name": "E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "Seus dados neste pedido (Área do Cliente)"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "mostra a seção com o pedido em aberto (%s)"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "esconde a seção quando o pedido está encerrado"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "telefone inválido mostra a frase do contrato e a página não recarrega"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "telefone salvo atualiza o Briefing original sem recarregar"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "pedido fechado no servidor mostra a mensagem traduzida de quote_request_not_open"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "mantém as regiões de status de telefone e WhatsApp montadas e vazias antes do sucesso"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "o subtítulo do briefing admite a correção do telefone"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "o cartão de WhatsApp não presume que o cliente autorizou a cópia"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "parar cópias por WhatsApp chama o pedido atual e confirma"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "retirar consentimento exige confirmação e cancelar não chama o servidor"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "confirmar encerra o pedido, recarrega o detalhe e a seção some"
+   },
+   {
+    "file": "src/pages/CustomerQuotePage.dados.test.tsx",
+    "name": "erro ao encerrar mantém o diálogo aberto com a mensagem"
    },
    {
     "file": "src/pages/CustomerQuotePage.return.test.tsx",
@@ -34213,6 +34657,17 @@
      "storage",
      "v_verified_at"
     ]
+   },
+   "lookup_site_notification_suppression": {
+    "args": "p_email_hash text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_result jsonb; begin perform site_private.assert_site_operator(); v_result := public.get_site_notification_suppression(p_email_hash); perform site_private.log_pii_read( 'notification_deliveries', null, (v_result ->> 'matchedDeliveries')::integer, 'suppression_lookup', 'operador' ); return v_result; end;",
+    "raises": [],
+    "tables": []
    }
   },
   "db_enums": {},
@@ -35278,7 +35733,8 @@
       "compara:src/pages/BackofficePage.tsx"
      ],
      "closed": [
-      "compara:src/lib/customerAccount.ts"
+      "compara:src/lib/customerAccount.ts",
+      "escreve:src/pages/CustomerQuotePage.tsx"
      ],
      "in_progress": [
       "compara:src/lib/customerAccount.ts",
@@ -35840,6 +36296,7 @@
    "log_admin_ddl",
    "log_admin_write",
    "log_pii_read",
+   "lookup_site_notification_suppression",
    "matches_my_briefing_asset_upload",
    "notification_consent_withdrawn",
    "notification_delivery_is_claimable",
@@ -39035,6 +39492,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lookup_site_notification_suppression",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lookup_site_notification_suppression",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
    }
   ],
   "guards": [],
@@ -39762,7 +40235,7 @@
   },
   "api/retention.ts": {
    "path": "api/retention.ts",
-   "lines": 317,
+   "lines": 330,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const TOTAL_TIME_BUDGET_MS",
@@ -39825,6 +40298,7 @@
     }
    ],
    "rule_comments": [
+    "nunca era expurgada — crescia sem limite com cada leitura do titular.",
     "(20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size`"
    ]
   },
@@ -41455,7 +41929,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 373,
+   "lines": 385,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -41473,6 +41947,7 @@
     "variacao de runner sem mascarar regressao acima disso; o limite de",
     "somam ~0,6 KiB raw sobre a main de 189,0 KiB; o lote seguinte (aviso de minimo,",
     "regra duplicada entre chunks nem seletor orfao em quantidade (26 candidatos,",
+    "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
     "(back-office minimo em /admin/orcamentos) adicionou uma rota lazy inteira",
     "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de"
    ]
@@ -43707,7 +44182,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 1664,
+   "lines": 1668,
    "exports": [
     "type Json",
     "type Database",
@@ -44379,6 +44854,11 @@
    "temporal": [
     "'expiresAt', now() + interval '30 days'"
    ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql": {
+   "path": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+   "lines": 48,
    "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql": {
@@ -45663,6 +46143,37 @@
    ],
    "uses_service_role": true
   },
+  "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql": {
+   "path": "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+   "lines": 183,
+   "is_test": true,
+   "tests": [
+    "consulta de supressão do operador existe",
+    "anon não consulta a supressão pela porta do operador",
+    "site_api não usa a porta do operador (ele tem a RPC de backend)",
+    "authenticated chama a consulta (a checagem de operador fica dentro)",
+    "service_role tem o grant de execução (paridade com as RPCs irmãs; a checagem de operador ainda recusa sem JWT)",
+    "a RPC de backend continua sem grant para authenticated: a porta nova não a reabre",
+    "a RPC de backend continua concedida a site_api",
+    "consulta recusa chamador sem autenticação",
+    "consulta recusa usuário autenticado que não é operador",
+    "não operador recebe 42501 mesmo com hash inválido (sem oráculo de formato)",
+    "tentativa recusada não grava leitura de PII",
+    "operador com hash fora do formato recebe 22023",
+    "operador sem hash recebe 22023",
+    "endereço com bounce e reclamação aparece como suprimido (e-mail normalizado: caixa e espaços)",
+    "consulta devolve o último motivo do bounce",
+    "consulta devolve o canal em que o endereço falhou",
+    "consulta devolve quando houve o bounce e quando houve a reclamação",
+    "endereço só com entrega confirmada não está suprimido",
+    "endereço desconhecido não tem entrega suprimida",
+    "a porta do operador devolve exatamente o jsonb da RPC de backend",
+    "a resposta nunca traz o e-mail em claro",
+    "cada consulta bem-sucedida grava um registro de leitura de operador",
+    "o registro guarda o volume de entregas, sem o hash consultado"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/pii_read_audit.test.sql": {
    "path": "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
    "lines": 391,
@@ -46345,6 +46856,55 @@
      "name": "REVEAL_AT",
      "value": "900"
     }
+   ]
+  },
+  "src/components/BackofficeSuppressionLookup.test.tsx": {
+   "path": "src/components/BackofficeSuppressionLookup.test.tsx",
+   "lines": 154,
+   "is_test": true,
+   "errors": [
+    "invalid_notification_suppression_input"
+   ],
+   "tests": [
+    "consulta de supressão de e-mail no back-office",
+    "mostra o estado vazio antes da primeira consulta",
+    "recusa e-mail inválido sem chamar o banco",
+    "consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data",
+    "mostra motivo desconhecido do provedor como veio",
+    "mantém a região aria-live montada desde o início, para anunciar o resultado",
+    "avisa que a consulta é exata só para ASCII em vez de afirmar ",
+    "mostra ",
+    "não esconde a restrição quando o banco não traz data",
+    "desabilita o botão durante a consulta e mostra o carregamento",
+    "traduz falha do banco e não mostra resultado como se estivesse livre",
+    "avisa a página quando a conta não é de operador"
+   ]
+  },
+  "src/components/BackofficeSuppressionLookup.tsx": {
+   "path": "src/components/BackofficeSuppressionLookup.tsx",
+   "lines": 207,
+   "exports": [
+    "function BackofficeSuppressionLookup"
+   ],
+   "html_constraints": [
+    {
+     "field": "inputId",
+     "rules": "type=email, max"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_EMAIL_LENGTH",
+     "value": "254"
+    },
+    {
+     "name": "MAX_RESULTS",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "O banco pode registrar o bounce sem data: a restrição existe e não pode sumir da tela.",
+    "Os resultados ficam apenas em memória — nada é gravado no navegador."
    ]
   },
   "src/components/Breadcrumbs.test.tsx": {
@@ -48369,9 +48929,21 @@
     "propaga o conflito de concorrência"
    ]
   },
+  "src/lib/commercialBackoffice.suppression.test.ts": {
+   "path": "src/lib/commercialBackoffice.suppression.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "consulta de supressão (cliente)",
+    "calcula o sha256 hex do e-mail normalizado como o banco (trim + lower)",
+    "envia só o hash à RPC e devolve o resultado validado",
+    "propaga o erro da RPC para o chamador tratar (42501 etc.)",
+    "recusa resposta que não é do endereço consultado"
+   ]
+  },
   "src/lib/commercialBackoffice.ts": {
    "path": "src/lib/commercialBackoffice.ts",
-   "lines": 182,
+   "lines": 216,
    "exports": [
     "interface SiteQuoteListQuery",
     "function listSiteQuoteRequests",
@@ -48384,7 +48956,9 @@
     "function replySiteQuoteAdjustment",
     "function publishSiteQuoteProposal",
     "function fetchSiteNotificationDeliveryReport",
-    "function reprocessSiteNotificationDeliveries"
+    "function reprocessSiteNotificationDeliveries",
+    "function hashSiteEmail",
+    "function lookupSiteNotificationSuppression"
    ],
    "rpc": [
     "cancel_site_notification_backlog",
@@ -48392,6 +48966,7 @@
     "get_site_quote_request",
     "list_site_contact_requests",
     "list_site_quote_requests",
+    "lookup_site_notification_suppression",
     "publish_site_quote_proposal",
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
@@ -48399,6 +48974,8 @@
     "update_site_quote_status"
    ],
    "errors": [
+    "commercial_backoffice_hash_unavailable",
+    "commercial_backoffice_invalid_suppression",
     "commercial_backoffice_unavailable"
    ],
    "status_values": [
@@ -48416,7 +48993,7 @@
   },
   "src/lib/commercialBackofficeContract.test.ts": {
    "path": "src/lib/commercialBackofficeContract.test.ts",
-   "lines": 291,
+   "lines": 325,
    "is_test": true,
    "tests": [
     "contrato do back-office comercial",
@@ -48439,12 +49016,17 @@
     "lê o relatório da fila e descarta linha sem deliveryId",
     "lê o resultado do reprocessamento normalizando o motivo de skip",
     "preserva os motivos específicos de recusa do banco",
-    "traduz a recusa por lote ou motivo inválido no reprocessamento"
+    "traduz a recusa por lote ou motivo inválido no reprocessamento",
+    "parseSiteNotificationSuppression",
+    "lê o resultado de endereço suprimido",
+    "lê o resultado de endereço sem restrição com campos nulos",
+    "recusa resposta fora do contrato em vez de tratá-la como ",
+    "traduz a recusa de hash inválido"
    ]
   },
   "src/lib/commercialBackofficeContract.ts": {
    "path": "src/lib/commercialBackofficeContract.ts",
-   "lines": 515,
+   "lines": 552,
    "exports": [
     "const SITE_QUOTE_STATUSES",
     "type SiteQuoteStatus",
@@ -48472,6 +49054,8 @@
     "function parseSiteNotificationBacklogCut",
     "function parseSiteQuoteProposalPublication",
     "function parseSiteNotificationDeliveryReport",
+    "interface SiteNotificationSuppression",
+    "function parseSiteNotificationSuppression",
     "function parseSiteNotificationSkipReason",
     "function describeSiteNotificationSkipReasons",
     "function parseSiteNotificationReprocessingResult",
@@ -48492,6 +49076,7 @@
     "commercial_backoffice_invalid_proposal_publication",
     "commercial_backoffice_invalid_reprocessing_result",
     "commercial_backoffice_invalid_status_change",
+    "commercial_backoffice_invalid_suppression",
     "commercial_backoffice_unavailable"
    ],
    "enums": [
@@ -48507,6 +49092,7 @@
    "rule_comments": [
     "máquina de estados não pode virar 'new' aqui: isso ofereceria ao operador um",
     "* A RPC devolve a fila já filtrada por operador. Um item sem `deliveryId` não pode",
+    "Resposta fora do contrato não pode virar \"sem restrição\" — o operador concluiria que",
     "Motivo novo do banco não pode virar \"not_exhausted\": os dois têm efeitos"
    ]
   },
@@ -48733,7 +49319,7 @@
   },
   "src/lib/customerAccount.rpc.test.ts": {
    "path": "src/lib/customerAccount.rpc.test.ts",
-   "lines": 68,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "RPCs da Área do Cliente",
@@ -48742,7 +49328,12 @@
     "rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas",
     "traduz o limite de 3 ajustes pendentes em mensagem acionável",
     "não transforma uma resposta de claim inesperada em sucesso",
-    "E-067: recusa desconhecida vira frase gen?rica e o texto do banco n?o chega ? tela"
+    "E-067: recusa desconhecida vira frase gen?rica e o texto do banco n?o chega ? tela",
+    "corrige o telefone do pedido validando antes de chamar o banco",
+    "traduz pedido encerrado ao corrigir o telefone",
+    "retira o consentimento de contato e exige o pedido encerrado na resposta",
+    "retira a cópia por WhatsApp de um pedido ou de todos",
+    "distingue pedidos do titular de pedidos realmente alterados e rejeita resposta sem preferencesUpdated"
    ]
   },
   "src/lib/customerAccount.test.ts": {
@@ -48762,7 +49353,7 @@
   },
   "src/lib/customerAccount.ts": {
    "path": "src/lib/customerAccount.ts",
-   "lines": 290,
+   "lines": 340,
    "exports": [
     "interface CustomerAccessReport",
     "interface CustomerDataExport",
@@ -48784,6 +49375,9 @@
     "function exportMyData",
     "function downloadMyData",
     "function correctMyData",
+    "function correctMyQuotePhone",
+    "function withdrawMyQuoteContactConsent",
+    "function withdrawMyWhatsappConsent",
     "function deleteMyData",
     "function sanitizeCustomerNextPath",
     "function normalizeCustomerHistoryPage"
@@ -48791,12 +49385,15 @@
    "rpc": [
     "claim_my_quote_requests",
     "correct_my_data",
+    "correct_my_quote_phone",
     "delete_my_data",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
-    "request_my_quote_adjustment"
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
    ],
    "errors": [
     "adjustment_message_required",
@@ -48830,7 +49427,15 @@
      "field": "status",
      "value": "in_progress",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "* MG7: o titular corrige o telefone de um pedido seu ainda em aberto. Mesma regra do servidor (api/_lib/contracts.ts). */"
    ]
   },
   "src/lib/customerAuthRedirect.ts": {
@@ -50753,7 +51358,7 @@
   },
   "src/pages/BackofficePage.tsx": {
    "path": "src/pages/BackofficePage.tsx",
-   "lines": 939,
+   "lines": 941,
    "exports": [
     "function BackofficePage"
    ],
@@ -50966,18 +51571,25 @@
   },
   "src/pages/CustomerAccountPage.test.tsx": {
    "path": "src/pages/CustomerAccountPage.test.tsx",
-   "lines": 73,
+   "lines": 144,
    "is_test": true,
    "tests": [
     "Área do Cliente",
     "reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076)",
     "falha no resumo dos dados mostra erro com nova tentativa, sem ",
-    "falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075)"
+    "falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075)",
+    "Privacidade e comunicações",
+    "pede confirmação e não chama a RPC ao cancelar",
+    "confirma, mostra enviando e informa pedidos atualizados e mensagens canceladas",
+    "avisa quando nenhum pedido tinha cópia ativa",
+    "sem pedido alterado, ainda informa as mensagens pendentes canceladas",
+    "foca Cancelar ao abrir a confirmação, devolve o foco ao gatilho ao cancelar e Escape também cancela",
+    "falha mostra erro traduzido e permite tentar de novo"
    ]
   },
   "src/pages/CustomerAccountPage.tsx": {
    "path": "src/pages/CustomerAccountPage.tsx",
-   "lines": 264,
+   "lines": 344,
    "exports": [
     "function CustomerAccountPage"
    ],
@@ -51065,6 +51677,34 @@
     "E-067: limite de 3 ajustes pendentes mant?m a frase espec?fica e o caminho para falar com a equipe"
    ]
   },
+  "src/pages/CustomerQuotePage.dados.test.tsx": {
+   "path": "src/pages/CustomerQuotePage.dados.test.tsx",
+   "lines": 147,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/minha-conta/orcamentos/:id",
+     "component": "CustomerQuotePage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Seus dados neste pedido (Área do Cliente)",
+    "mostra a seção com o pedido em aberto (%s)",
+    "esconde a seção quando o pedido está encerrado",
+    "telefone inválido mostra a frase do contrato e a página não recarrega",
+    "telefone salvo atualiza o Briefing original sem recarregar",
+    "pedido fechado no servidor mostra a mensagem traduzida de quote_request_not_open",
+    "mantém as regiões de status de telefone e WhatsApp montadas e vazias antes do sucesso",
+    "o subtítulo do briefing admite a correção do telefone",
+    "o cartão de WhatsApp não presume que o cliente autorizou a cópia",
+    "parar cópias por WhatsApp chama o pedido atual e confirma",
+    "retirar consentimento exige confirmação e cancelar não chama o servidor",
+    "confirmar encerra o pedido, recarrega o detalhe e a seção some",
+    "erro ao encerrar mantém o diálogo aberto com a mensagem"
+   ]
+  },
   "src/pages/CustomerQuotePage.return.test.tsx": {
    "path": "src/pages/CustomerQuotePage.return.test.tsx",
    "lines": 74,
@@ -51087,7 +51727,7 @@
   },
   "src/pages/CustomerQuotePage.tsx": {
    "path": "src/pages/CustomerQuotePage.tsx",
-   "lines": 276,
+   "lines": 397,
    "exports": [
     "function CustomerQuotePage"
    ],
@@ -51098,6 +51738,22 @@
     {
      "field": "customer-adjustment-message",
      "rules": "disabled=adjustmentState === , max"
+    },
+    {
+     "field": "customer-phone-input",
+     "rules": "type=tel, max, disabled=phoneState === "
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -53234,7 +53890,7 @@
   },
   "tests/api/retention.test.ts": {
    "path": "tests/api/retention.test.ts",
-   "lines": 442,
+   "lines": 454,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -54533,10 +55189,44 @@
   }
  },
  "git": {
-  "sha": "89b77444d0cabe140295ad4da5815b24237d0cd2",
+  "sha": "9c3658c48c20b0f74dc18583d73d457c8bf5c22c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "9c3658c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: liga funções órfãs — telas do titular e consulta de supressão (#511)",
+    "files": [
+     "api/retention.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+     "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
+     "src/components/BackofficeSuppressionLookup.test.tsx",
+     "src/components/BackofficeSuppressionLookup.tsx",
+     "src/lib/commercialBackoffice.suppression.test.ts",
+     "src/lib/commercialBackoffice.ts",
+     "src/lib/commercialBackofficeContract.test.ts",
+     "src/lib/commercialBackofficeContract.ts",
+     "src/lib/customerAccount.rpc.test.ts",
+     "src/lib/customerAccount.ts",
+     "src/pages/BackofficePage.tsx",
+     "src/pages/CustomerAccountPage.test.tsx",
+     "src/pages/CustomerAccountPage.tsx",
+     "src/pages/CustomerQuotePage.dados.test.tsx",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "src/styles.css",
+     "tests/api/retention.test.ts",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "89b7744",
     "date": "2026-12-08",
@@ -55226,19 +55916,6 @@
      "tests/api/contact-parity.test.ts",
      "tests/ui/menu-movel-rolagem.test.tsx"
     ]
-   },
-   {
-    "sha": "ec88801",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "perf(catalogo): memoiza o cartao da busca e estabiliza as props da lista (E-125) (#475)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "src/components/ProductCard.tsx",
-     "src/pages/CatalogPage.tsx",
-     "tests/ui/product-card-memo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -55248,27 +55925,31 @@
    ],
    [
     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    11
+    10
+   ],
+   [
+    "src/styles.css",
+    8
    ],
    [
     "src/pages/QuotePage.tsx",
     8
    ],
    [
-    "src/styles.css",
+    "scripts/check-performance-budget.mjs",
     7
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    6
+    "tests/check-performance-budget.node.mjs",
+    7
    ],
    [
     "src/components/Layout.tsx",
     6
    ],
    [
-    "tests/check-performance-budget.node.mjs",
-    6
+    "src/pages/CustomerQuotePage.tsx",
+    5
    ],
    [
     "src/pages/IdeaLandingPage.tsx",
@@ -55291,20 +55972,20 @@
     4
    ],
    [
-    "src/pages/CatalogPage.tsx",
-    4
-   ],
-   [
     "src/pages/CatalogsPage.tsx",
-    4
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
     4
    ],
    [
     "src/pages/KitBuilderPage.tsx",
     4
+   ],
+   [
+    "src/lib/customerAccount.ts",
+    3
+   ],
+   [
+    "src/pages/PrivacyPage.tsx",
+    3
    ],
    [
     "package.json",
@@ -55316,10 +55997,6 @@
    ],
    [
     "docs/inventario-afirmacoes/afirmacoes.json",
-    3
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
     3
    ]
   ]
