@@ -164,9 +164,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      VERCEL_ORG_ID: team_QyN41X0q8hrqhW80AwokbFLv
+      VERCEL_ORG_ID: team_RYtxTa2SnebW6ylLtaurvM2K
       VERCEL_PROJECT_ID: prj_LVKX7uhs1VhTjDDznD7KinvjgHXU
-      VERCEL_SCOPE: juca1
+      VERCEL_SCOPE: tipromos-projects
       VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-juca1.vercel.app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -34,7 +34,7 @@ jobs:
         continue-on-error: true
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: team_QyN41X0q8hrqhW80AwokbFLv
+          VERCEL_ORG_ID: team_RYtxTa2SnebW6ylLtaurvM2K
           VERCEL_PRODUCTION_DOMAIN: promo-brindes-v1.vercel.app
         run: |
           set -euo pipefail
