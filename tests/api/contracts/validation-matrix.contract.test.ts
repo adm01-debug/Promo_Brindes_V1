@@ -31,6 +31,7 @@ const EXPECTED_V2: Record<string, Expected> = {
   'telefone-ausente-orcamento': { status: 422, error: 'validation_failed', fields: [['contact.phone', 'required']] },
   'mensagem-longa': { status: 422, error: 'validation_failed', fields: [['contact.message', 'out_of_range']] },
   'canal-desconhecido': { status: 422, error: 'validation_failed', fields: [['contact.responseChannel', 'invalid_value']] },
+  'canal-exige-telefone': { status: 422, error: 'validation_failed', fields: [['contact.phone', 'required']] },
   'origem-payload-errada': { status: 422, error: 'validation_failed', fields: [['source', 'invalid_value']] },
   'submitted-at-ausente': { status: 422, error: 'validation_failed', fields: [['submittedAt', 'required']] },
   'submitted-at-futuro': { status: 422, error: 'validation_failed', fields: [['submittedAt', 'out_of_range']] },

@@ -142,7 +142,11 @@ export const contactPayloadSchema = z.looseObject({
     ...contactFields,
     message: z.string().trim().max(MAX.message).optional(),
     responseChannel: z.enum(['whatsapp', 'email', 'telefone', 'sem-preferencia']).optional(),
-  }),
+  }).refine(
+    // D6: telefone passa a ser obrigatório quando o canal escolhido é WhatsApp ou telefone.
+    (contact) => !(['whatsapp', 'telefone'] as const).includes(contact.responseChannel as never) || Boolean(contact.phone),
+    { path: ['phone'], message: 'Informe um telefone com DDD para o canal escolhido, ou escolha outro canal.' },
+  ),
 });
 
 /** Resultado do parse da forma: `ok: false` traz o caminho do primeiro campo inválido. */

@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-09 23:24 UTC · HEAD em `b2d32b4` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-09 23:44 UTC · HEAD em `148102a` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -56,13 +56,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:100` |
-| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:278`<br>`tests/api/contracts/validation-matrix.contract.test.ts:394` |
-| `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:137` |
-| `E-016` | Casos de tipo incorreto por campo | `tests/api/contracts/validation-matrix.contract.test.ts:67`<br>`tests/api/contracts/validation-matrix.contract.test.ts:212`<br>`tests/api/contracts/validation-matrix.contract.test.ts:215` |
-| `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:137` |
-| `E-018` | Caso do consentimento recusado (422 `consent_required`) | `tests/api/contracts/validation-matrix.contract.test.ts:144`<br>`tests/api/contracts/validation-matrix.contract.test.ts:149`<br>`tests/api/contracts/validation-matrix.contract.test.ts:156` |
-| `E-019` | Caso do item duplicado e do limite de itens | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:182` |
-| `E-020` | Caso de `pageUrl` hostil que hoje não é exercitado | `tests/api/lead-requests.test.ts:572` |
+| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:279`<br>`tests/api/contracts/validation-matrix.contract.test.ts:395` |
+| `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:138` |
+| `E-016` | Casos de tipo incorreto por campo | `tests/api/contracts/validation-matrix.contract.test.ts:68`<br>`tests/api/contracts/validation-matrix.contract.test.ts:213`<br>`tests/api/contracts/validation-matrix.contract.test.ts:216` |
+| `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:138` |
+| `E-018` | Caso do consentimento recusado (422 `consent_required`) | `tests/api/contracts/validation-matrix.contract.test.ts:145`<br>`tests/api/contracts/validation-matrix.contract.test.ts:150`<br>`tests/api/contracts/validation-matrix.contract.test.ts:157` |
+| `E-019` | Caso do item duplicado e do limite de itens | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:183` |
+| `E-020` | Caso de `pageUrl` hostil que hoje não é exercitado | `tests/api/lead-requests.test.ts:635` |
 | `E-021` | Caso de JSON inválido em todos os POST | `tests/api/contracts/invalid-json.contract.test.ts:7`<br>`tests/api/contracts/invalid-json.contract.test.ts:45` |
 | `E-022` | Caso de método não permitido com header `Allow` | `tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-023` | Caso de `content-type` incompatível (415) | `tests/api/contracts/media-type.contract.test.ts:6`<br>`tests/api/contracts/media-type.contract.test.ts:20` |
@@ -73,13 +73,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:300`<br>`tests/api/notification-events-resend.test.ts:301`<br>`tests/api/notification-events-resend.test.ts:311` |
 | `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:76`<br>`tests/api/shared-selections.test.ts:233`<br>`tests/api/shared-selections.test.ts:246` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:293`<br>`tests/api/customer-proposals.test.ts:128` |
-| `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:741`<br>`tests/api/lead-requests.test.ts:753` |
+| `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:804`<br>`tests/api/lead-requests.test.ts:816` |
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
 | `E-033` | Consumir `fields` no cliente HTTP do front | `src/lib/http.test.ts:111` |
 | `E-034` | Marcar o campo com erro no formulário de orçamento a partir de `fields` | `src/lib/serverFieldErrors.test.ts:4`<br>`src/lib/serverFieldErrors.ts:4`<br>`src/pages/QuotePage.context.test.tsx:545` |
 | `E-035` | Marcar o campo com erro no formulário de contato | `src/components/ConversationForm.test.tsx:152`<br>`src/components/ConversationForm.tsx:136`<br>`src/lib/serverFieldErrors.test.ts:4` |
 | `E-036` | Definir a política de versão dos contratos | `api/_lib/contractVersion.ts:5` |
-| `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:5`<br>`tests/api/contracts/validation-matrix.contract.test.ts:268` |
+| `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:5`<br>`tests/api/contracts/validation-matrix.contract.test.ts:269` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
 | `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:364` |

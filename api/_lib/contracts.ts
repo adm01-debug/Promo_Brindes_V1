@@ -471,6 +471,13 @@ export function normalizeLeadPayload(kind: LeadKind, body: unknown): NormalizedL
     const name = issues.run(() => text(contact.name, 'nome', 2, 100));
     const normalizedEmail = issues.run(() => email(contact.email));
     const normalizedPhone = issues.run(() => phone(contact.phone, false));
+    // D6: telefone passa a ser obrigatório quando o canal escolhido é WhatsApp ou telefone.
+    issues.run(() => {
+      const phoneProvided = typeof contact.phone === 'string' && contact.phone.trim().length > 0;
+      if (!phoneProvided && (responseChannel === 'whatsapp' || responseChannel === 'telefone')) {
+        throw fieldError('telefone', 'required', 'Informe um telefone com DDD para o canal escolhido, ou escolha outro canal.');
+      }
+    });
     const message = issues.run(() => text(contact.message, 'mensagem', 0, 800, true));
     issues.throwIfAny();
     return {

@@ -142,6 +142,69 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_request_meta).not.toHaveProperty('ip');
   });
 
+  it('exige telefone quando o canal escolhido é WhatsApp (D6)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn());
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, phone: '', responseChannel: 'whatsapp' } }), response);
+
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({
+      error: 'validation_failed',
+      fields: [{ field: 'contact.phone', code: 'required' }],
+    });
+  });
+
+  it('exige telefone quando o canal escolhido é telefone (D6)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn());
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, phone: '', responseChannel: 'telefone' } }), response);
+
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({
+      error: 'validation_failed',
+      fields: [{ field: 'contact.phone', code: 'required' }],
+    });
+  });
+
+  it('aceita contato sem telefone quando o canal escolhido é e-mail (D6)', async () => {
+    configureSiteDatabase();
+    const fetchMock = leadFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, phone: '', responseChannel: 'email' } }), response);
+
+    expect(result.statusCode).toBe(201);
+  });
+
+  it('aceita contato por WhatsApp quando o telefone foi informado (D6)', async () => {
+    configureSiteDatabase();
+    const fetchMock = leadFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, responseChannel: 'whatsapp' } }), response);
+
+    expect(result.statusCode).toBe(201);
+  });
+
+  it('acumula nome inválido e telefone ausente para WhatsApp em um único erro (D6)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn());
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, name: '', phone: '', responseChannel: 'whatsapp' } }), response);
+
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ error: 'validation_failed' });
+    const fields = (result.body as { fields: Array<{ field: string }> }).fields;
+    expect(fields.map((field) => field.field).sort()).toEqual(['contact.name', 'contact.phone']);
+  });
+
   it.each([
     ['protocolo fora do formato UUID', { requestId: 'lead-42', duplicate: false }],
     ['sinal de duplicidade que não é booleano', { requestId: REQUEST_ID, duplicate: 'false' }],
