@@ -208,13 +208,26 @@ jobs:
       - name: Subir o Supabase local com as migrations da main
         run: SUPABASE_WORKDIR=site-supabase supabase start
 
+      # A porta do Postgres local vem de site-supabase/supabase/config.toml
+      # ([db] port = 56322), nao do padrao 54322 da CLI. Com o 54322 fixo o job
+      # esperou 120 s por um banco que nunca existiria e falhou todo dia desde
+      # 02/12/2026 sem comparar nada.
+      - name: Descobrir a porta do Postgres local
+        run: |
+          port="$(awk '/^\[db\]/{flag=1;next} /^\[/{flag=0} flag && /^port *=/{gsub(/[^0-9]/,"");print;exit}' site-supabase/supabase/config.toml)"
+          if [ -z "$port" ]; then
+            echo "::error::[db] port ausente em site-supabase/supabase/config.toml"
+            exit 1
+          fi
+          echo "SITE_DB_URL=postgresql://postgres:postgres@127.0.0.1:${port}/postgres" >> "$GITHUB_ENV"
+          echo "Postgres local em 127.0.0.1:${port}"
+
       # `supabase start` imprime "Started supabase local development setup" e
-      # retorna antes do Postgres aceitar consultas. Em 08/12/2026 o snapshot
-      # conectou 0,7 s depois e levou "Connection refused" em 127.0.0.1:54322;
-      # o job falhou assim todo dia desde 02/12 sem comparar nada.
+      # retorna antes do Postgres aceitar consultas; em 08/12/2026 o snapshot
+      # conectou 0,7 s depois e levou "Connection refused".
       - name: Aguardar o Postgres local aceitar consultas
         env:
-          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          SUPABASE_DB_URL: ${{ env.SITE_DB_URL }}
         run: |
           for i in $(seq 1 60); do
             if python3 -c 'import os, psycopg; psycopg.connect(os.environ["SUPABASE_DB_URL"], connect_timeout=3).execute("SELECT 1")' 2>/dev/null; then
@@ -228,7 +241,7 @@ jobs:
 
       - name: Snapshot do banco local (grants e policies)
         env:
-          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          SUPABASE_DB_URL: ${{ env.SITE_DB_URL }}
           PGDUMP: 'false'
           GEN_TYPES: 'false'
           REPO_ROOT: ''
