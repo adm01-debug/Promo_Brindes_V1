@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6a5f07057` · branch `main` · 2026-12-09 13:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4648788555` · branch `main` · 2026-12-09 15:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -150,15 +150,15 @@ _nenhuma declarada em config.toml_
 | Rota | Arquivo | Métodos citados no código | Cron (vercel.json) |
 |---|---|---|---|
 | /api/briefing-assets | `api/briefing-assets.ts` | POST |  |
-| /api/commercial-alerts | `api/commercial-alerts.ts` | GET | `*/5 * * * *` |
+| /api/commercial-alerts | `api/commercial-alerts.ts` | GET |  |
 | /api/contact-requests | `api/contact-requests.ts` |  |  |
-| /api/cron-watchdog | `api/cron-watchdog.ts` | GET | `*/30 * * * *` |
+| /api/cron-watchdog | `api/cron-watchdog.ts` | GET |  |
 | /api/customer-proposals | `api/customer-proposals.ts` | POST |  |
 | /api/health | `api/health.ts` |  |  |
 | /api/not-found | `api/not-found.ts` | HEAD |  |
 | /api/notification-events-resend | `api/notification-events-resend.ts` | POST |  |
 | /api/notification-events-whatsapp | `api/notification-events-whatsapp.ts` | GET, POST |  |
-| /api/notifications | `api/notifications.ts` | GET | `*/15 * * * *` |
+| /api/notifications | `api/notifications.ts` | GET | `0 4 * * *` |
 | /api/product-page | `api/product-page.ts` | HEAD |  |
 | /api/quote-requests | `api/quote-requests.ts` |  |  |
 | /api/retention | `api/retention.ts` | GET | `0 3 * * *` |

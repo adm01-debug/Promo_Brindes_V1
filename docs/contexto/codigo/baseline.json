@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6a5f0705738c1c5346982a446599d256fb82d18",
+  "commit": "46487885557fd1d909b642427b84ecda604e8207",
   "branch": "main",
-  "data_commit": "2026-12-09T13:09:21Z",
+  "data_commit": "2026-12-09T14:56:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4648788",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)"
+   },
+   {
+    "sha": "9faf6b8",
+    "data": "2026-12-09",
+    "assunto": "test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)"
+   },
    {
     "sha": "f6a5f07",
     "data": "2026-12-09",
@@ -121,23 +131,13 @@
     "sha": "5688e5a",
     "data": "2026-12-05",
     "assunto": "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)"
-   },
-   {
-    "sha": "d62c05e",
-    "data": "2026-12-05",
-    "assunto": "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)"
-   },
-   {
-    "sha": "db6993e",
-    "data": "2026-12-05",
-    "assunto": "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)"
    }
   ],
-  "arquivos_mudados_7d": 425,
+  "arquivos_mudados_7d": 423,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 76
+    "mudancas": 78
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 76
+    "mudancas": 78
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "package.json",
@@ -274,15 +274,15 @@
     "mudancas": 18
    },
    {
+    "arquivo": "vercel.json",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/pages/CatalogPage.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "vercel.json",
     "mudancas": 17
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 261
+    "commits": 263
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1225,
+  "arquivos_total": 1228,
   "arquivos_codigo": 574,
-  "linhas_codigo": 88699,
+  "linhas_codigo": 88738,
   "rotas": 39,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -333,7 +333,7 @@
   "migrations": 92,
   "cron_jobs": 0,
   "testes": 348,
-  "workflows": 19,
+  "workflows": 22,
   "scripts": 46,
   "docs_md": 214
  },
@@ -488,7 +488,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2353
+   "linhas": 2366
   },
   "e2e/support": {
    "arquivos": 2,
@@ -772,7 +772,7 @@
   },
   "tests/api": {
    "arquivos": 42,
-   "linhas": 8043
+   "linhas": 8054
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -844,7 +844,7 @@
   },
   "tests/scripts": {
    "arquivos": 14,
-   "linhas": 1357
+   "linhas": 1372
   },
   "tests/session-start-hook.node.mjs": {
    "arquivos": 1,

@@ -174,9 +174,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2353,
+   "linhas": 2366,
    "testa": [],
-   "casos": 107
+   "casos": 108
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -1975,9 +1975,9 @@
   {
    "arquivo": "tests/api/vercelContract.test.ts",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 129,
    "testa": [],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "tests/api/webhookSignature.test.ts",
@@ -2194,9 +2194,9 @@
   {
    "arquivo": "tests/scripts/operational-docs.test.ts",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 182,
    "testa": [],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "tests/scripts/reduced-motion-feedback.test.ts",

@@ -1647,7 +1647,7 @@
    },
    "origem": "vercel/api",
    "rewrites_de": [],
-   "cron": "*/5 * * * *",
+   "cron": null,
    "max_duration": 15,
    "chamada_por": []
   },
@@ -1764,7 +1764,7 @@
    },
    "origem": "vercel/api",
    "rewrites_de": [],
-   "cron": "*/30 * * * *",
+   "cron": null,
    "max_duration": 15,
    "chamada_por": []
   },
@@ -2097,7 +2097,7 @@
    },
    "origem": "vercel/api",
    "rewrites_de": [],
-   "cron": "*/15 * * * *",
+   "cron": "0 4 * * *",
    "max_duration": 30,
    "chamada_por": []
   },

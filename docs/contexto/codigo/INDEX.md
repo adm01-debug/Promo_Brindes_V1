@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6a5f0705738c1c5346982a446599d256fb82d18` (2026-12-09T13:09:21Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46487885557fd1d909b642427b84ecda604e8207` (2026-12-09T14:56:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (485), Markdown (214), SQL (147), JavaScript (82), JSON (35), YAML (23), CSS (11), Python (8)
+- linguagens: TypeScript (485), Markdown (214), SQL (147), JavaScript (82), JSON (35), YAML (26), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1225 |
+| arquivos_total | 1228 |
 | arquivos_codigo | 574 |
-| linhas_codigo | 88699 |
+| linhas_codigo | 88738 |
 | rotas | 39 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 92 |
 | cron_jobs | 0 |
 | testes | 348 |
-| workflows | 19 |
+| workflows | 22 |
 | scripts | 46 |
 | docs_md | 214 |
 
@@ -120,15 +120,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Rotas HTTP de backend
 - `POST /api/briefing-assets` → api/briefing-assets.ts
-- `GET /api/commercial-alerts` → api/commercial-alerts.ts (cron */5 * * * *)
+- `GET /api/commercial-alerts` → api/commercial-alerts.ts
 - `POST /api/contact-requests` → api/contact-requests.ts
-- `GET /api/cron-watchdog` → api/cron-watchdog.ts (cron */30 * * * *)
+- `GET /api/cron-watchdog` → api/cron-watchdog.ts
 - `POST /api/customer-proposals` → api/customer-proposals.ts
 - `GET,HEAD /api/health` → api/health.ts
 - `GET,HEAD /api/not-found` → api/not-found.ts (rewrites: /:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\.xml$|robots\.txt$|favicon\.svg$|manifest\.webmanifest$|icons/).*))
 - `POST /api/notification-events-resend` → api/notification-events-resend.ts
 - `GET,POST /api/notification-events-whatsapp` → api/notification-events-whatsapp.ts
-- `GET /api/notifications` → api/notifications.ts (cron */15 * * * *)
+- `GET /api/notifications` → api/notifications.ts (cron 0 4 * * *)
 - `GET,HEAD /api/product-page` → api/product-page.ts (rewrites: /produto/:identifier)
 - `POST /api/quote-requests` → api/quote-requests.ts
 - `GET /api/retention` → api/retention.ts (cron 0 3 * * *)
@@ -144,9 +144,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Cron jobs (pg_cron / vercel)
 - 0 3 * * * /api/retention
-- */15 * * * * /api/notifications
-- */5 * * * * /api/commercial-alerts
-- */30 * * * * /api/cron-watchdog
+- 0 4 * * * /api/notifications
 
 ## Integrações externas
 - SDKs: Supabase, Vercel Analytics, zod
@@ -181,8 +179,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (76)
-- e2e/smoke.spec.ts (53)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (78)
+- e2e/smoke.spec.ts (54)
 - package.json (47)
 - src/styles.css (35)
 - src/pages/QuotePage.tsx (33)
@@ -203,7 +201,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ci-health.yml` — CI health report (schedule, workflow_dispatch; cron 0 6 * * *)
 - `codeql.yml` — CodeQL security (pull_request, push, schedule; cron 23 4 * * 1)
 - `contexto.yml` — Contexto para agentes de IA (1x/hora) (push, schedule, workflow_dispatch; cron 7 * * * *)
+- `cron-commercial-alerts.yml` — Cron comercial-alerts (schedule, workflow_dispatch; cron */5 * * * *)
+- `cron-cron-watchdog.yml` — Cron watchdog (schedule, workflow_dispatch; cron */30 * * * *)
 - `cron-external-check.yml` — Vigia externo dos crons (de hora em hora) (schedule, workflow_dispatch; cron 41 * * * *)
+- `cron-notifications.yml` — Cron notifications (schedule, workflow_dispatch; cron */15 * * * *)
 - `database-drift.yml` — Database drift (Advisor + grants/policies) (schedule, workflow_dispatch; cron 37 5 * * *)
 - `database.yml` — Isolated site database (pull_request, push)
 - `dependency-review.yml` — Dependency review (pull_request)
@@ -335,7 +336,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CLAUDE.md` (2 linhas)
 - `PENDENCIAS.md` — Pendências de integração — Promo Brindes V1 (30 linhas)
 - `PLANO_100.md` — Plano de correções — Promo Brindes V1 (254 linhas)
-- `README.md` — Site Promo Brindes (60 linhas)
+- `README.md` — Site Promo Brindes (63 linhas)
 - `RELATORIO_CI.md` — Relatório de CI — Promo Brindes V1 (140 linhas)
 - `THIRD_PARTY_NOTICES.md` — Créditos de terceiros (14 linhas)
 - `UX_AUDIT_REPORT.md` — Auditoria total de design, layout e UX (409 linhas)
@@ -425,6 +426,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `4648788` fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)
+- 2026-12-09 `9faf6b8` test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)
 - 2026-12-09 `f6a5f07` feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)
 - 2026-12-09 `d5dd663` fix(ci): espera o Postgres local antes do snapshot do drift (#508)
 - 2026-12-09 `8c5cfe1` fix(ci): cross-browser em container Playwright com HOME=/root (#510)
@@ -438,8 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `4bdb598` docs(ci): Supabase Preview skipped nao e coverage de banco (#503)
 - 2026-12-08 `25051a4` chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)
 - 2026-12-08 `5a50474` fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)
-- 2026-12-08 `321da98` chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)
-- 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

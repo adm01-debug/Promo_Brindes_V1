@@ -8,7 +8,7 @@
    "SQL (147)",
    "JavaScript (82)",
    "JSON (35)",
-   "YAML (23)",
+   "YAML (26)",
    "CSS (11)",
    "Python (8)"
   ],
@@ -350,6 +350,54 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/cron-commercial-alerts.yml",
+   "nome": "Cron comercial-alerts",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "*/5 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "invocar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "CRON_SECRET"
+   ],
+   "actions": []
+  },
+  {
+   "arquivo": ".github/workflows/cron-cron-watchdog.yml",
+   "nome": "Cron watchdog",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "*/30 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "invocar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "CRON_SECRET"
+   ],
+   "actions": []
+  },
+  {
    "arquivo": ".github/workflows/cron-external-check.yml",
    "nome": "Vigia externo dos crons (de hora em hora)",
    "gatilhos": [
@@ -375,6 +423,30 @@
    "actions": [
     "actions/github-script"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/cron-notifications.yml",
+   "nome": "Cron notifications",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "*/15 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "invocar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "CRON_SECRET"
+   ],
+   "actions": []
   },
   {
    "arquivo": ".github/workflows/database-drift.yml",
@@ -797,7 +869,7 @@
   {
    "arquivo": "README.md",
    "titulo": "Site Promo Brindes",
-   "linhas": 60
+   "linhas": 63
   },
   {
    "arquivo": "RELATORIO_CI.md",
@@ -1387,6 +1459,7 @@
    "SITE_TEST_APP_SHELL"
   ],
   "secrets_em_workflows": [
+   "CRON_SECRET",
    "GITHUB_TOKEN",
    "SITE_SUPABASE_DB_URL",
    "SUPABASE_ACCESS_TOKEN",
@@ -1408,9 +1481,7 @@
    "ignore_command": null,
    "crons": [
     "0 3 * * * /api/retention",
-    "*/15 * * * * /api/notifications",
-    "*/5 * * * * /api/commercial-alerts",
-    "*/30 * * * * /api/cron-watchdog"
+    "0 4 * * * /api/notifications"
    ]
   }
  },
