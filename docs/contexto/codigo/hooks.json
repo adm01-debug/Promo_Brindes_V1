@@ -60,7 +60,7 @@
     "src/pages/QuotePage.tsx",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/lib/dialogLayer.ts",
@@ -117,7 +117,7 @@
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/lib/useBackgroundInert.ts",

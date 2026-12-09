@@ -21,7 +21,7 @@
   ],
   "testes": [
    "tests/ (135)",
-   "co-localizado (*.test) (131)",
+   "co-localizado (*.test) (132)",
    "e2e/ (25)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)",
    "fix(ci): espera o Postgres local antes do snapshot do drift (#508)",
    "fix(ci): cross-browser em container Playwright com HOME=/root (#510)",
    "fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)",
-   "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)",
-   "docs: registra aprovação visual das telas do titular e da supressão (#512)"
+   "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

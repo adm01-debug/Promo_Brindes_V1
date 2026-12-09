@@ -6,7 +6,7 @@
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 64
+   "importado_por": 65
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -29,6 +29,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/context/quoteCart.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "api/_lib/leadHandler.ts",
    "importado_por": 15
   },
@@ -37,8 +41,8 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 15
+   "arquivo": "src/lib/hooks.ts",
+   "importado_por": 14
   },
   {
    "arquivo": "src/lib/navigation.ts",
@@ -49,11 +53,11 @@
    "importado_por": 13
   },
   {
-   "arquivo": "src/lib/hooks.ts",
-   "importado_por": 13
+   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "importado_por": 12
   },
   {
-   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 12
   },
   {
@@ -66,10 +70,6 @@
   },
   {
    "arquivo": "src/context/customerAuth.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 11
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5dd66365a` · branch `main` · 2026-12-09 13:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6a5f07057` · branch `main` · 2026-12-09 13:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1620,7 +1620,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3717 testes em 332 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3719 testes em 333 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1924,7 +1924,7 @@ _nenhum item encontrado_
 | `tests/ui/glossario-jornada.test.ts` | 3 | E-151 · glossario da jornada · cada tela usa o termo combinado · nenhuma tela da jornada volta a usar sinonimo |
 | `tests/ui/indice-ideias.test.tsx` | 3 | índice de ideias (N-065) · o item do menu leva ao índice e a seção tem rótulo único · lista as quatro ideias com o título de cada landing |
 | `tests/ui/menu-celular-ativo.test.ts` | 3 | N-104 · indicador de seção atual no menu de celular · a lista vertical usa a mesma classe e o mesmo estado ativo do desktop · o sublinhado do desktop é desligado na lista vertical e a barra fica à esquerda |
-| … +32 linhas — lista completa em `context.json` | | |
+| … +33 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

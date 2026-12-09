@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5dd66365aa3ca21f6d61509e962920f80bd2b4c",
+  "commit": "f6a5f0705738c1c5346982a446599d256fb82d18",
   "branch": "main",
-  "data_commit": "2026-12-09T12:30:30Z",
+  "data_commit": "2026-12-09T13:09:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f6a5f07",
+    "data": "2026-12-09",
+    "assunto": "feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)"
+   },
    {
     "sha": "d5dd663",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "db6993e",
     "data": "2026-12-05",
     "assunto": "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)"
-   },
-   {
-    "sha": "063431e",
-    "data": "2026-12-05",
-    "assunto": "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 425,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -164,15 +164,15 @@
     "mudancas": 29
    },
    {
+    "pasta": "src/styles.css",
+    "mudancas": 29
+   },
+   {
     "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
     "pasta": "package.json",
-    "mudancas": 28
-   },
-   {
-    "pasta": "src/styles.css",
     "mudancas": 28
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -238,15 +238,15 @@
     "mudancas": 26
    },
    {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 25
+   },
+   {
     "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
     "mudancas": 24
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 260
+    "commits": 261
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1224,
-  "arquivos_codigo": 573,
-  "linhas_codigo": 88656,
+  "arquivos_total": 1225,
+  "arquivos_codigo": 574,
+  "linhas_codigo": 88699,
   "rotas": 39,
   "rotas_http_backend": 16,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 27,
   "migrations": 92,
   "cron_jobs": 0,
-  "testes": 347,
+  "testes": 348,
   "workflows": 19,
   "scripts": 46,
   "docs_md": 214
@@ -743,8 +743,8 @@
    "linhas": 191
   },
   "src/components": {
-   "arquivos": 63,
-   "linhas": 6070
+   "arquivos": 64,
+   "linhas": 6113
   },
   "src/context": {
    "arquivos": 10,

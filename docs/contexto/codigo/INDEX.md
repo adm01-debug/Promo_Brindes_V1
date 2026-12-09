@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5dd66365aa3ca21f6d61509e962920f80bd2b4c` (2026-12-09T12:30:30Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6a5f0705738c1c5346982a446599d256fb82d18` (2026-12-09T13:09:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (484), Markdown (214), SQL (147), JavaScript (82), JSON (35), YAML (23), CSS (11), Python (8)
+- linguagens: TypeScript (485), Markdown (214), SQL (147), JavaScript (82), JSON (35), YAML (23), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1224 |
-| arquivos_codigo | 573 |
-| linhas_codigo | 88656 |
+| arquivos_total | 1225 |
+| arquivos_codigo | 574 |
+| linhas_codigo | 88699 |
 | rotas | 39 |
 | rotas_http_backend | 16 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 27 |
 | migrations | 92 |
 | cron_jobs | 0 |
-| testes | 347 |
+| testes | 348 |
 | workflows | 19 |
 | scripts | 46 |
 | docs_md | 214 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (35), src/pages (23), src/context (2)
 - hooks: src/lib (11), src/context (2)
 - servicos_logica: src/lib (84), api/_lib (31), src/context (3)
-- testes: tests/ (135), co-localizado (*.test) (131), e2e/ (25)
+- testes: tests/ (135), co-localizado (*.test) (132), e2e/ (25)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -181,19 +181,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (75)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (76)
 - e2e/smoke.spec.ts (53)
 - package.json (47)
-- src/styles.css (34)
+- src/styles.css (35)
 - src/pages/QuotePage.tsx (33)
 - scripts/check-performance-budget.mjs (32)
 - docs/DATABASE_DICTIONARY.md (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - .github/workflows/release.yml (27)
 - analise-prs/funcionalidades.csv (26)
+- src/components/Layout.tsx (25)
 - tests/check-performance-budget.node.mjs (25)
 - .github/workflows/quality.yml (24)
-- src/components/Layout.tsx (24)
 - docs/DATABASE_SCHEMA.md (23)
 - package-lock.json (23)
 
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `f6a5f07` feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)
 - 2026-12-09 `d5dd663` fix(ci): espera o Postgres local antes do snapshot do drift (#508)
 - 2026-12-09 `8c5cfe1` fix(ci): cross-browser em container Playwright com HOME=/root (#510)
 - 2026-12-09 `0f7fd9f` fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `5a50474` fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)
 - 2026-12-08 `321da98` chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)
 - 2026-12-07 `f8fb200` chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)
-- 2026-12-07 `253f181` feat: etapas de navegacao restantes, contraste do briefing e contratos de e2e (#498)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
