@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `02330b9c6a4872bbaf05a6802a828bc9290db7c1` (2026-12-09T16:43:33Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b31100359447eaa6cc0bc10fbcb5a789cfe3318e` (2026-12-09T19:48:52Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -180,20 +180,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (78)
-- e2e/smoke.spec.ts (54)
-- package.json (47)
-- src/styles.css (35)
-- src/pages/QuotePage.tsx (33)
-- scripts/check-performance-budget.mjs (32)
+- e2e/smoke.spec.ts (56)
+- package.json (48)
+- src/styles.css (37)
+- src/pages/QuotePage.tsx (35)
+- scripts/check-performance-budget.mjs (33)
 - docs/DATABASE_DICTIONARY.md (31)
 - .github/workflows/release.yml (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
+- src/components/Layout.tsx (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (25)
+- package-lock.json (25)
 - tests/check-performance-budget.node.mjs (25)
 - .github/workflows/quality.yml (24)
 - docs/DATABASE_SCHEMA.md (23)
-- package-lock.json (23)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -426,6 +426,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `b311003` fix(ci): drift do banco descobre a porta real do Postgres local (#522)
+- 2026-12-09 `46489ae` docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)
 - 2026-12-09 `02330b9` ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)
 - 2026-12-09 `3a2f18f` fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)
 - 2026-12-09 `4648788` fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)
@@ -439,8 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `9c3658c` feat: liga funções órfãs — telas do titular e consulta de supressão (#511)
 - 2026-12-08 `89b7744` fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)
 - 2026-12-08 `6bbe051` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)
-- 2026-12-08 `3fc7b47` chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)
-- 2026-12-08 `4bdb598` docs(ci): Supabase Preview skipped nao e coverage de banco (#503)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

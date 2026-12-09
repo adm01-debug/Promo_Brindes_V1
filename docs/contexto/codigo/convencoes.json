@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): drift do banco descobre a porta real do Postgres local (#522)",
+   "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)",
    "ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)",
    "fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)",
-   "fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)",
-   "test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)",
-   "feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)"
+   "fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

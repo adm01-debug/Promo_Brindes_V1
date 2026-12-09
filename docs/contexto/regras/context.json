@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "02330b9c6a4872bbaf05a6802a828bc9290db7c1",
+  "sha": "b31100359447eaa6cc0bc10fbcb5a789cfe3318e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-09 16:49 UTC",
+  "generated_at": "2026-12-09 20:13 UTC",
   "files_total": 1043,
   "code_files": 722,
   "code_lines": 114404,
@@ -55271,10 +55271,29 @@
   }
  },
  "git": {
-  "sha": "02330b9c6a4872bbaf05a6802a828bc9290db7c1",
+  "sha": "b31100359447eaa6cc0bc10fbcb5a789cfe3318e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b311003",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): drift do banco descobre a porta real do Postgres local (#522)",
+    "files": [
+     ".github/workflows/database-drift.yml"
+    ]
+   },
+   {
+    "sha": "46489ae",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/vercel-deploy.md"
+    ]
+   },
    {
     "sha": "02330b9",
     "date": "2026-12-09",
@@ -55909,77 +55928,19 @@
      "src/styles.css",
      "tests/ui/estilos-legibilidade.test.ts"
     ]
-   },
-   {
-    "sha": "db6993e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): escala de camadas e aviso de desfazer sobre o painel (N-037, N-038) (#486)",
-    "files": [
-     "api/_lib/schemas/lead.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/agentes/regras-dominio.md",
-     "scripts/check-performance-budget.mjs",
-     "scripts/gerar-indice-etapas.mjs",
-     "shell.png",
-     "src/components/BackLink.tsx",
-     "src/components/Layout.tsx",
-     "src/components/ReturnActions.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/catalog.ts",
-     "src/lib/images.ts",
-     "src/lib/useOverlayHistory.ts",
-     "src/pages/CatalogsPage.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/IdeaLandingPage.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/NotFoundPage.test.tsx",
-     "src/pages/NotFoundPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/styles.css",
-     "src/styles/README.md",
-     "tests/check-performance-budget.node.mjs",
-     "tests/ui/retorno-historico-overlay.test.tsx"
-    ]
-   },
-   {
-    "sha": "063431e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "test(resiliencia): barreira de erro por rota coberta e E-172 registrada (#479)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "src/pages/CustomerLoginPage.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "src/styles.css",
-     "tests/ui/aviso-privacidade.test.tsx",
-     "tests/ui/barreira-erro-por-rota.test.tsx",
-     "tests/ui/reenvio-acesso.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    18
+    16
    ],
    [
     "src/styles.css",
-    9
-   ],
-   [
-    "src/components/Layout.tsx",
     7
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    6
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
+    "src/components/Layout.tsx",
     6
    ],
    [
@@ -55987,15 +55948,11 @@
     5
    ],
    [
-    "src/pages/IdeaLandingPage.tsx",
+    "scripts/check-performance-budget.mjs",
     5
    ],
    [
-    "src/pages/QuotePage.tsx",
-    5
-   ],
-   [
-    "src/pages/SharedSelectionPage.tsx",
+    "tests/check-performance-budget.node.mjs",
     5
    ],
    [
@@ -56003,20 +55960,20 @@
     4
    ],
    [
-    "src/pages/CustomerQuotePage.tsx",
+    "src/pages/IdeaLandingPage.tsx",
     4
    ],
    [
-    "src/pages/CatalogsPage.tsx",
+    "src/pages/QuotePage.tsx",
     4
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "src/pages/SharedSelectionPage.tsx",
     4
    ],
    [
-    "src/pages/ProductPage.tsx",
-    4
+    "docs/agentes/vercel-deploy.md",
+    3
    ],
    [
     ".github/workflows/production-drift.yml",
@@ -56040,6 +55997,18 @@
    ],
    [
     "src/context/quoteCart.ts",
+    3
+   ],
+   [
+    "src/pages/CustomerQuotePage.tsx",
+    3
+   ],
+   [
+    "src/lib/useCatalogPageState.ts",
+    3
+   ],
+   [
+    "src/pages/CatalogPage.tsx",
     3
    ]
   ]

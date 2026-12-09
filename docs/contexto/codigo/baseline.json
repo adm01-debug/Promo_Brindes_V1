@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "02330b9c6a4872bbaf05a6802a828bc9290db7c1",
+  "commit": "b31100359447eaa6cc0bc10fbcb5a789cfe3318e",
   "branch": "main",
-  "data_commit": "2026-12-09T16:43:33Z",
+  "data_commit": "2026-12-09T19:48:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "b311003",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): drift do banco descobre a porta real do Postgres local (#522)"
+   },
+   {
+    "sha": "46489ae",
+    "data": "2026-12-09",
+    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)"
+   },
    {
     "sha": "02330b9",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "ea7a42a",
     "data": "2026-12-05",
     "assunto": "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)"
-   },
-   {
-    "sha": "de92365",
-    "data": "2026-12-05",
-    "assunto": "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)"
-   },
-   {
-    "sha": "0e156ae",
-    "data": "2026-12-05",
-    "assunto": "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)"
    }
   ],
-  "arquivos_mudados_7d": 422,
+  "arquivos_mudados_7d": 406,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -203,23 +203,23 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "arquivo": "package.json",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 35
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 33
+    "mudancas": 35
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -234,11 +234,15 @@
     "mudancas": 28
    },
    {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 27
+   },
+   {
     "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 26
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "package-lock.json",
     "mudancas": 25
    },
    {
@@ -254,11 +258,11 @@
     "mudancas": 23
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 23
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "vercel.json",
     "mudancas": 20
    },
    {
@@ -266,42 +270,38 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "vercel.json",
-    "mudancas": 18
-   },
-   {
     "arquivo": "src/pages/CatalogPage.tsx",
-    "mudancas": 17
+    "mudancas": 19
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 17
+    "mudancas": 19
+   },
+   {
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 19
    },
    {
     "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 17
+    "mudancas": 19
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 18
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/lib/catalog.ts",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 16
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 265
+    "commits": 267
    },
    {
     "autor": "Claude",
