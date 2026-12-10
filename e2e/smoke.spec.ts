@@ -882,7 +882,11 @@ test('mostra produto sem estoque confiável e leva o cliente ao briefing sem che
   await page.goto('/catalogo');
   await expect(page.getByRole('heading', { name: 'Sua seleção começa aqui.' })).toBeVisible();
   await expect(page.getByText('1 produto encontrado')).toBeVisible();
-  await expect(page.getByText('Novidade').first()).toBeVisible();
+  // Escopo no grid de produtos: D1 renomeou "Tendências" para "Novidades" no menu,
+  // que fica sempre no DOM (só oculto por CSS no mobile) e colide por substring
+  // com o badge "Novidade" do produto — sem escopo, .first() pega o item de menu.
+  const productGrid = page.locator('.product-grid');
+  await expect(productGrid.getByText('Novidade').first()).toBeVisible();
   await expect(page.getByText('Mín. 50 un.').first()).toBeVisible();
   await page.getByRole('link', { name: /Mochila Executiva Sustentável/i }).first().click();
   await expect(page.getByRole('heading', { name: product.name })).toBeVisible();
