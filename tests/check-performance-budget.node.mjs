@@ -142,7 +142,7 @@ test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
   const manifest = entryOnly('index-0a1b2c3d.js');
   for (const [scenario, pattern] of [
     [{ files: { ...entry, 'a.css': compressible(210) }, manifest }, /^CSS total: 210\.0 KiB excede o limite de 209 KiB\.\n$/],
-    [{ files: { ...entry, 'a.js': compressible(574), 'b.js': compressible(574) }, manifest }, /^JavaScript total: 1149\.0 KiB excede o limite de 1147 KiB\.\n$/],
+    [{ files: { ...entry, 'a.js': compressible(577), 'b.js': compressible(577) }, manifest }, /^JavaScript total: 1155\.0 KiB excede o limite de 1152 KiB\.\n$/],
     [{ files: { 'index-0a1b2c3d.js': compressible(330) }, manifest }, /^Bundle de entrada: 330\.0 KiB excede o limite de 329 KiB\.\n$/],
     [{ files: { ...entry, 'a.css': incompressible(37) }, manifest }, /^CSS total \(Brotli\): 37\.0 KiB excede o limite de 36 KiB\.\n$/],
     [

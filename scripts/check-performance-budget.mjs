@@ -261,7 +261,16 @@ try {
   // titular e a consulta de supressao somam ~19 KiB raw em chunks lazy (main
   // 1124,9 -> 1144,0 KiB em producao; entrada inalterada em 325,1 KiB). Folga de
   // ~3 KiB sobre a medicao, como nas calibragens anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1154 : 1147));
+  // Recalibrado em 10/12/2026 de 1147/1154 para 1152/1159 KiB: a tabela unica de
+  // traducao de erro para o visitante (D29, src/lib/visitorErrors.ts) e a
+  // depreciacao fixa da v1 somam ~1,6 KiB raw nos chunks lazy que ja usam essas
+  // libs (QuotePage, ConversationForm, CustomerAccountPage, SavedSelections,
+  // useOccasionFavorites, sharedSelection, briefingAssets, CustomerQuotePage).
+  // Medicao local (build de producao): 1148,6 KiB raw / 328,2 KiB Brotli — o teto
+  // Brotli de transferencia segue inalterado e com folga; so o teto raw (mais
+  // frouxo, so para pegar regressao grosseira) precisou subir. Folga de ~3 KiB,
+  // mesmo criterio das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1159 : 1152));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
