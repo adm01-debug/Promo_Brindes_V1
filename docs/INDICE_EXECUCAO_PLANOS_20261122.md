@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-10 21:37 UTC · HEAD em `b3110035` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-10 23:27 UTC · HEAD em `f8e05f8f` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -132,27 +132,27 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:64`<br>`src/pages/QuotePage.tsx:148` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:239` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:39` |
-| `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2191`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
-| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2253` |
-| `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:247` |
+| `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2211`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
+| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2273` |
+| `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:267` |
 | `E-092` | Campo de arquivo oculto continua na ordem de tabulação | `src/components/BriefingAssetUploader.test.tsx:128` |
 | `E-093` | Alerta de indisponibilidade recebe foco sem indicador visível | `src/pages/QuotePage.context.test.tsx:528` |
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:180`<br>`e2e/smoke.spec.ts:221`<br>`src/pages/QuotePage.context.test.tsx:512` |
-| `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1346`<br>`src/components/CatalogComparisonTray.tsx:65` |
-| `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1350` |
-| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1663`<br>`src/components/Layout.tsx:424` |
+| `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1366`<br>`src/components/CatalogComparisonTray.tsx:65` |
+| `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1370` |
+| `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1683`<br>`src/components/Layout.tsx:424` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:436` |
-| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2206`<br>`src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.ts:482` |
+| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2226`<br>`src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.ts:482` |
 | `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:42` |
-| `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1350`<br>`src/pages/CustomerLoginPage.tsx:76` |
+| `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1370`<br>`src/pages/CustomerLoginPage.tsx:76` |
 | `E-102` | Estados de carregamento não são anunciados | `tests/ui/regiao-viva.test.tsx:6`<br>`tests/ui/regiao-viva.test.tsx:15` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:141` |
-| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2227` |
-| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2238` |
+| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2247` |
+| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2258` |
 | `E-106` | Bordas de controles abaixo de 3:1 | `tests/ui/estilos-legibilidade.test.ts:53`<br>`tests/ui/estilos-legibilidade.test.ts:56` |
-| `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:2274` |
+| `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:2294` |
 | `E-108` | Varredura automática não cobre tamanho de alvo nem casos indeterminados | `e2e/smoke.spec.ts:234`<br>`tests/ui/estilos-legibilidade.test.ts:24` |
-| `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:1702` |
+| `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:241`<br>`e2e/smoke.spec.ts:1722` |
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:97`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -189,9 +189,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-143` | Política explícita para o catálogo com parâmetros | `shared/catalogIndexing.ts:4`<br>`tests/ui/seo-route-parity.test.tsx:196` |
 | `E-144` | Menu móvel não rola e esconde os últimos links | `tests/ui/menu-movel-rolagem.test.tsx:14`<br>`tests/ui/menu-movel-rolagem.test.tsx:18` |
 | `E-145` | Campos com fonte pequena fazem o iOS dar zoom | `scripts/check-performance-budget.mjs:124` |
-| `E-146` | Botão flutuante cobre o aviso de desfazer | `e2e/smoke.spec.ts:1618` |
-| `E-147` | Botão flutuante cobre as ações da comparação | `e2e/smoke.spec.ts:1633`<br>`tests/scripts/areas-seguras-e-camadas.test.ts:49` |
-| `E-148` | Indicador de etapas do briefing perde os rótulos no celular | `e2e/smoke.spec.ts:196`<br>`e2e/smoke.spec.ts:1551` |
+| `E-146` | Botão flutuante cobre o aviso de desfazer | `e2e/smoke.spec.ts:1638` |
+| `E-147` | Botão flutuante cobre as ações da comparação | `e2e/smoke.spec.ts:1653`<br>`tests/scripts/areas-seguras-e-camadas.test.ts:49` |
+| `E-148` | Indicador de etapas do briefing perde os rótulos no celular | `e2e/smoke.spec.ts:196`<br>`e2e/smoke.spec.ts:1571` |
 | `E-149` | "Limpar seleção" apaga sem confirmar em uma das telas | `scripts/check-performance-budget.mjs:211` |
 | `E-150` | Quantidade abaixo do mínimo é corrigida em silêncio | `scripts/check-performance-budget.mjs:128`<br>`scripts/check-performance-budget.mjs:211`<br>`src/components/QuoteDrawer.test.tsx:143` |
 | `E-151` | Cinco nomes para a mesma coisa | `tests/ui/glossario-jornada.test.ts:5`<br>`tests/ui/glossario-jornada.test.ts:34` |
@@ -204,7 +204,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-158` | Canal escolhido sem o dado de contato correspondente | `src/components/ConversationForm.test.tsx:119` |
 | `E-159` | Bloco de erro de envio não oferece canal alternativo | `scripts/check-performance-budget.mjs:211`<br>`src/components/ConversationForm.test.tsx:132`<br>`src/pages/QuotePage.context.test.tsx:419` |
 | `E-160` | 404 sem busca e com uma única saída | `src/pages/NotFoundPage.test.tsx:11` |
-| `E-161` | Nenhum teste cobre estouro horizontal nas rotas de conversão | `e2e/smoke.spec.ts:1523` |
+| `E-161` | Nenhum teste cobre estouro horizontal nas rotas de conversão | `e2e/smoke.spec.ts:1543` |
 | `E-162` | Dependência circular entre o tratador de lead e o cron de notificações | `api/_lib/apiTypes.ts:3`<br>`api/_lib/leadHandler.ts:17`<br>`tests/api/architecture-boundaries.test.ts:38` |
 | `E-163` | Quatro implementações diferentes de chamada ao banco isolado | `api/_lib/siteDatabase.ts:300`<br>`tests/api/architecture-boundaries.test.ts:50` |
 | `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:188`<br>`api/_lib/sharedSelections.ts:11`<br>`api/_lib/siteDatabase.ts:300` |
@@ -228,17 +228,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-182` | Contrato do artefato de deploy só é verificado depois do merge **[regra 8]** | `tests/api/vercelContract.test.ts:93`<br>`tests/api/vercelContract.test.ts:97` |
 | `E-183` | Build do empacotador roda três vezes e a suíte roda duas **[regra 8]** | `.github/workflows/quality.yml:132` |
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:127`<br>`src/lib/http.ts:12` |
-| `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:847`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
+| `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:867`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
 | `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:50`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:84` |
 | `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:325`<br>`api/_lib/contracts.ts:446`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:185`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
-| `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1389`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
-| `N-002` | [alto · S] · "Voltar aos resultados" na ficha de produto | `e2e/smoke.spec.ts:1389`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
+| `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1409`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
+| `N-002` | [alto · S] · "Voltar aos resultados" na ficha de produto | `e2e/smoke.spec.ts:1409`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-003` | [alto · S] · Componente único de retorno | `src/components/BackLink.tsx:15` |
-| `N-004` | [alto · S] · Allowlist de rotas de retorno depois do login | `e2e/smoke.spec.ts:1427`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:328` |
-| `N-005` | [alto · S] · Propagar o destino de retorno em todos os convites de login | `e2e/smoke.spec.ts:1427` |
+| `N-004` | [alto · S] · Allowlist de rotas de retorno depois do login | `e2e/smoke.spec.ts:1447`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:328` |
+| `N-005` | [alto · S] · Propagar o destino de retorno em todos os convites de login | `e2e/smoke.spec.ts:1447` |
 | `N-006` | [alto · S] · Memória da última lista vista | `e2e/journey.spec.ts:130`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3` |
 | `N-007` | [alto · S] · "Voltar ao kit" quando a seleção nasceu no montar kit | `src/lib/quoteOrigin.test.ts:5`<br>`src/lib/quoteOrigin.test.ts:9`<br>`src/lib/quoteOrigin.ts:2` |
 | `N-008` | [médio · S] · Preservar os filtros da lista ao abrir e voltar do detalhe do orçamento | `src/pages/CustomerAccountPage.tsx:125`<br>`src/pages/CustomerQuotePage.return.test.tsx:28`<br>`src/pages/CustomerQuotePage.return.test.tsx:39` |
@@ -253,7 +253,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:667` |
 | `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:156` |
 | `N-019` | [baixo · S] · Persistir a posição de rolagem entre recarregamentos | `src/App.tsx:50`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
-| `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1389` |
+| `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1409` |
 | `N-021` | [médio · S] · Retorno visível no cabeçalho das landings de ideias | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | [médio · S] · Retorno no cabeçalho das coleções e das datas | `src/pages/CatalogsPage.tsx:201` |
 | `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:214` |
@@ -275,33 +275,33 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-039` | [médio · S] · Avisos com pausa e duração mínima | `src/components/Layout.tsx:200`<br>`src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:54` |
 | `N-040` | [médio · S] · Retorno de foco com verificação de existência | `src/lib/overlayDismiss.test.ts:75`<br>`src/lib/overlayDismiss.ts:49` |
 | `N-041` | [médio · S] · Tirar a confirmação de limpar do ciclo do painel | `src/components/QuoteDrawer.tsx:33` |
-| `N-042` | [baixo · S] · Fechar o fundo no clique completo, não no pressionar | `e2e/smoke.spec.ts:1432`<br>`src/lib/overlayDismiss.test.ts:4`<br>`src/lib/overlayDismiss.ts:2` |
-| `N-043` | [médio · M] · Marcar o fundo como inerte enquanto há sobreposição | `e2e/smoke.spec.ts:1476`<br>`e2e/smoke.spec.ts:1483`<br>`e2e/smoke.spec.ts:1494` |
+| `N-042` | [baixo · S] · Fechar o fundo no clique completo, não no pressionar | `e2e/smoke.spec.ts:1452`<br>`src/lib/overlayDismiss.test.ts:4`<br>`src/lib/overlayDismiss.ts:2` |
+| `N-043` | [médio · M] · Marcar o fundo como inerte enquanto há sobreposição | `e2e/smoke.spec.ts:1496`<br>`e2e/smoke.spec.ts:1503`<br>`e2e/smoke.spec.ts:1514` |
 | `N-044` | [baixo · S] · Dois diálogos de seleções salvas compartilham a mesma referência | `src/components/SavedSelections.tsx:37`<br>`src/components/SavedSelections.tsx:56`<br>`src/components/SavedSelections.tsx:61` |
-| `N-045` | [baixo · S] · Gatilhos declarando que abrem diálogo | `e2e/smoke.spec.ts:1432` |
-| `N-046` | [médio · M] · Alternativa de histórico via URL para o painel de seleção | `e2e/smoke.spec.ts:1464`<br>`src/components/QuoteDrawer.test.tsx:42`<br>`src/components/QuoteDrawer.test.tsx:179` |
+| `N-045` | [baixo · S] · Gatilhos declarando que abrem diálogo | `e2e/smoke.spec.ts:1452` |
+| `N-046` | [médio · M] · Alternativa de histórico via URL para o painel de seleção | `e2e/smoke.spec.ts:1484`<br>`src/components/QuoteDrawer.test.tsx:42`<br>`src/components/QuoteDrawer.test.tsx:179` |
 | `N-047` | [médio · S] · Guarda de saída com dados não salvos | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:372`<br>`src/components/ConversationForm.tsx:47` |
 | `N-048` | [médio · S] · Rascunho do formulário de contato | `src/components/ConversationForm.tsx:43`<br>`src/lib/contactDraft.ts:7` |
 | `N-049` | [médio · S] · Instrumentar abertura e fechamento de sobreposição | `src/lib/analytics.ts:12` |
-| `N-050` | [médio · S] · Testes de sobreposição: retorno, foco e empilhamento | `e2e/smoke.spec.ts:1461`<br>`e2e/smoke.spec.ts:1476`<br>`src/components/Layout.tsx:49` |
+| `N-050` | [médio · S] · Testes de sobreposição: retorno, foco e empilhamento | `e2e/smoke.spec.ts:1481`<br>`e2e/smoke.spec.ts:1496`<br>`src/components/Layout.tsx:49` |
 | `N-051` | [alto · S] · Componente de trilha reutilizável | `src/components/Breadcrumbs.test.tsx:7`<br>`src/components/Breadcrumbs.test.tsx:11`<br>`src/components/Breadcrumbs.tsx:5` |
 | `N-052` | [alto · S] · Menu ativo por seção, não por igualdade de rota | `src/components/Layout.tsx:69`<br>`tests/ui/menu-ativo-secao.test.tsx:8`<br>`tests/ui/menu-ativo-secao.test.tsx:12` |
 | `N-053` | [alto · S] · Trilha publicada também como dado estruturado | `src/components/Breadcrumbs.tsx:31` |
 | `N-054` | [alto · S] · Fonte única de título e descrição por rota | `shared/pageMeta.ts:5` |
 | `N-055` | [alto · S] · Anunciar a mudança de página para leitor de tela | `src/components/RouteAnnouncer.test.tsx:1`<br>`src/components/RouteAnnouncer.test.tsx:49`<br>`src/components/RouteAnnouncer.test.tsx:66` |
-| `N-056` | [alto · M] · Contexto de origem no catálogo | `e2e/smoke.spec.ts:608`<br>`e2e/smoke.spec.ts:657`<br>`src/lib/ideaLandings.test.ts:28` |
+| `N-056` | [alto · M] · Contexto de origem no catálogo | `e2e/smoke.spec.ts:628`<br>`e2e/smoke.spec.ts:677`<br>`src/lib/ideaLandings.test.ts:28` |
 | `N-057` | [alto · M] · Nome da data comemorativa visível no catálogo | `src/lib/useCatalogPageState.test.tsx:1`<br>`src/lib/useCatalogPageState.test.tsx:22`<br>`src/lib/useCatalogPageState.ts:453` |
 | `N-058` | [médio · S] · Vocabulário único de navegação | `e2e/journey.spec.ts:86`<br>`src/lib/navigation.ts:2`<br>`src/lib/navigation.ts:51` |
 | `N-059` | [médio · S] · Desambiguar "minha seleção" | `src/lib/navigation.ts:53`<br>`tests/ui/vocabulario-navegacao.test.ts:10`<br>`tests/ui/vocabulario-navegacao.test.ts:14` |
 | `N-060` | [médio · S] · Indicador visível do item ativo no menu de celular | `src/components/Layout.tsx:346` |
 | `N-061` | [médio · S] · Trilha nas páginas de segundo nível | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | [médio · S] · Primeiro título único e coerente com o menu | `tests/ui/vocabulario-navegacao.test.ts:43` |
-| `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:622`<br>`src/pages/HomePage.tsx:356` |
-| `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/smoke.spec.ts:2294`<br>`e2e/smoke.spec.ts:2310`<br>`src/components/BackToTop.tsx:9` |
-| `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:89`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:666` |
+| `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:642`<br>`src/pages/HomePage.tsx:356` |
+| `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/smoke.spec.ts:2314`<br>`e2e/smoke.spec.ts:2330`<br>`src/components/BackToTop.tsx:9` |
+| `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:89`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:686` |
 | `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:154`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | [médio · S] · 404 com busca e caminhos populares | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
-| `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:58`<br>`api/sitemap.ts:60`<br>`e2e/smoke.spec.ts:686` |
+| `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:58`<br>`api/sitemap.ts:60`<br>`e2e/smoke.spec.ts:706` |
 | `N-069` | [baixo · S] · Trilha e sessão na área do cliente | `src/pages/CustomerQuotePage.return.test.tsx:55` |
 | `N-070` | [médio · S] · Rótulos de seção coerentes nos painéis | `e2e/filter-labels.spec.ts:3` |
 | `N-071` | [baixo · S] · Rótulo do destino nos chips da home | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:194` |
@@ -332,7 +332,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-096` | [médio · S] · Instrumentar falha de carregamento | `src/components/AppErrorBoundary.tsx:6`<br>`src/components/AppErrorBoundary.tsx:37`<br>`src/components/CatalogFeedback.tsx:59` |
 | `N-097` | [baixo · S] · Transição de entrada do painel respeitando a preferência | `tests/scripts/sobreposicao-transicao.test.ts:5`<br>`tests/scripts/sobreposicao-transicao.test.ts:8` |
 | `N-098` | [baixo · S] · Transição de hover e foco somente onde há ponteiro | `tests/scripts/reduced-motion-feedback.test.ts:54`<br>`tests/scripts/reduced-motion-feedback.test.ts:55`<br>`tests/scripts/reduced-motion-feedback.test.ts:57` |
-| `N-099` | [médio · S] · Testes de feedback de navegação | `e2e/smoke.spec.ts:2322`<br>`e2e/smoke.spec.ts:2325`<br>`e2e/smoke.spec.ts:2344` |
+| `N-099` | [médio · S] · Testes de feedback de navegação | `e2e/smoke.spec.ts:2342`<br>`e2e/smoke.spec.ts:2345`<br>`e2e/smoke.spec.ts:2364` |
 | `N-100` | [médio · S] · Orçamento de deslocamento de layout nas rotas principais | `e2e/web-vitals.spec.ts:4` |
 | `N-101` | [alto · S] · Botões do back-office sem estilo nenhum | `tests/ui/botoes-backoffice.test.ts:9`<br>`tests/ui/botoes-backoffice.test.ts:12` |
 | `N-102` | [alto · M] · Reduzir as variantes de botão a quatro papéis declarados | `tests/ui/tokens-e-botoes-unicos.test.ts:40`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:43` |
@@ -354,8 +354,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-118` | [médio · S] · Documentar o sistema de navegação no próprio repositório | `tests/ui/documentacao-de-navegacao.test.ts:9`<br>`tests/ui/documentacao-de-navegacao.test.ts:10` |
 | `N-119` | [alto · S] · Devolver o indicador de foco aos campos de busca | `tests/ui/foco-e-variantes-de-link.test.ts:13`<br>`tests/ui/foco-e-variantes-de-link.test.ts:14` |
 | `N-120` | [alto · S] · Token único de anel de foco | `tests/ui/anel-de-foco-unico.test.ts:7`<br>`tests/ui/anel-de-foco-unico.test.ts:8` |
-| `N-121` | [alto · M] · Sugestões de busca no padrão correto | `e2e/smoke.spec.ts:866`<br>`src/components/SearchAutocomplete.test.tsx:70`<br>`tests/ui/busca-sugestoes-padrao.test.ts:8` |
-| `N-122` | [alto · S] · Anunciar quantas sugestões apareceram | `e2e/smoke.spec.ts:866`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:97` |
+| `N-121` | [alto · M] · Sugestões de busca no padrão correto | `e2e/smoke.spec.ts:886`<br>`src/components/SearchAutocomplete.test.tsx:70`<br>`tests/ui/busca-sugestoes-padrao.test.ts:8` |
+| `N-122` | [alto · S] · Anunciar quantas sugestões apareceram | `e2e/smoke.spec.ts:886`<br>`src/components/SearchAutocomplete.test.tsx:81`<br>`src/components/SearchAutocomplete.test.tsx:97` |
 | `N-123` | [alto · M] · Neutralizar o fundo das sobreposições | `tests/ui/roles-e-nomes-de-navegacao.test.ts:27`<br>`tests/ui/roles-e-nomes-de-navegacao.test.ts:28` |
 | `N-124` | [alto · S] · Rolagem interna no painel do menu de celular | `tests/scripts/menu-rolagem-propria.test.ts:5`<br>`tests/ui/menu-celular-modal.test.ts:29`<br>`tests/ui/menu-celular-modal.test.ts:30` |
 | `N-125` | [médio · S] · Menu de celular: escolher entre revelação e modal | `src/components/Layout.tsx:53`<br>`src/components/Layout.tsx:331`<br>`tests/ui/menu-celular-modal.test.ts:9` |
@@ -370,7 +370,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-134` | [baixo · L] · Pontos de quebra e alturas em unidades relativas | `tests/ui/pontos-de-quebra-relativos.test.ts:8`<br>`tests/ui/pontos-de-quebra-relativos.test.ts:9` |
 | `N-135` | [baixo · S] · Miniaturas da galeria navegáveis por teclado | `src/components/ProductGallery.tsx:98`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
 | `N-136` | [baixo · S] · Setas de navegação também na galeria em linha | `src/components/ProductGallery.tsx:26`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
-| `N-137` | [médio · M] · Testes de acessibilidade da navegação | `e2e/smoke.spec.ts:297` |
+| `N-137` | [médio · M] · Testes de acessibilidade da navegação | `e2e/smoke.spec.ts:317` |
 | `N-138` | [médio · M] · Foco programático nos estados vazio e de erro | `src/components/CatalogFeedback.tsx:103`<br>`src/pages/CatalogPage.tsx:98`<br>`src/pages/CatalogPage.tsx:108` |
 | `N-139` | [alto · S] · Aviso de rascunho recuperado, com data e saída | `src/lib/quoteDraft.test.ts:40`<br>`src/lib/quoteDraft.ts:24`<br>`src/pages/QuotePage.tsx:470` |
 | `N-140` | [alto · S] · Progresso textual e etapa atual marcada | `src/pages/QuotePage.tsx:703`<br>`tests/ui/aviso-de-rascunho.test.ts:31`<br>`tests/ui/aviso-de-rascunho.test.ts:32` |
@@ -404,7 +404,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-168` | [médio · M] · Painel de filtros de celular no histórico | `src/lib/useCatalogPageState.test.tsx:63`<br>`src/lib/useCatalogPageState.ts:414` |
 | `N-169` | [médio · M] · Estado vazio que remove um filtro por vez | `src/components/CatalogFeedback.test.tsx:26`<br>`src/components/CatalogFeedback.tsx:110` |
 | `N-170` | [médio · M] · Buscas recentes no campo de busca | `src/components/SearchAutocomplete.recent.test.tsx:29`<br>`src/components/SearchAutocomplete.tsx:35`<br>`src/lib/recentSearches.ts:3` |
-| `N-171` | [médio · S] · Primeira sugestão sempre "buscar o termo digitado" | `e2e/smoke.spec.ts:858`<br>`src/components/SearchAutocomplete.test.tsx:98`<br>`src/components/SearchAutocomplete.test.tsx:106` |
+| `N-171` | [médio · S] · Primeira sugestão sempre "buscar o termo digitado" | `e2e/smoke.spec.ts:878`<br>`src/components/SearchAutocomplete.test.tsx:98`<br>`src/components/SearchAutocomplete.test.tsx:106` |
 | `N-172` | [médio · S] · Anunciar a contagem de filtros junto ao total de resultados | `src/lib/useCatalogPageState.test.tsx:74`<br>`src/lib/useCatalogPageState.ts:88`<br>`src/pages/CatalogPage.tsx:80` |
 | `N-173` | [médio · M] · Paginar com âncora nos resultados | `src/pages/CatalogPage.tsx:92` |
 | `N-174` | [médio · M] · Sinais do briefing como chips removíveis | `src/lib/campaignPresets.ts:166`<br>`src/lib/useCatalogPageState.test.tsx:83`<br>`src/lib/useCatalogPageState.ts:183` |

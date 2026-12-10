@@ -40,6 +40,9 @@ Fonte: `testSuites` em `scripts/automation.config.json`.
 - `tests/validate-visual-approvals.node.mjs` (guarda do registro de aprovação visual)
 - `tests/validate-commercial-claims.node.mjs` (guarda do inventário de afirmações)
 - `tests/validate-persuasion-limits.node.mjs` (guarda dos limites de persuasão)
+- `tests/validate-voice.node.mjs` (guarda de `scripts/validate-voice.mjs`, o guia de voz)
+- `tests/metrics-weekly.node.mjs` (guarda de `scripts/metrics/weekly.mjs`, a linha de base semanal)
+- `tests/content-import-sheet.node.mjs` (guarda de `scripts/content/import-sheet.mjs`, o importador de planilha)
 
 As três primeiras usam fixtures descartáveis e não executam os scripts operacionais do inventário. O motor mantém isolamento de rede, validações obrigatórias, escopo e quotas; um gate herdado vermelho bloqueia o patch. Nenhuma referência, tipo gerado, configuração de produção ou regra de negócio é alterada para forçar verde. O grafo usa o perfil específico `graphify.local.json`; seu estado local fica em `.tools/graphify/local-state/`.
 

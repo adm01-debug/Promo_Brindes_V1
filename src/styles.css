@@ -629,6 +629,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .breadcrumbs__return { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 750; }
 
+/* E-109: cada nível é alvo de toque de 24 px; o texto da trilha continua com o
+   mesmo tamanho e a caixa cresce só na vertical. */
+.breadcrumbs a { display: inline-flex; align-items: center; min-width: 24px; min-height: 24px; }
+.breadcrumbs__step { display: inline-flex; align-items: center; gap: 7px; }
+.breadcrumbs__step svg { flex: 0 0 auto; opacity: 0.5; }
+
 .product-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .product-gallery__thumbs { max-width: 100%; overscroll-behavior-inline: contain; }
 
