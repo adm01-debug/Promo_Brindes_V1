@@ -1,10 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { trackMock } = vi.hoisted(() => ({ trackMock: vi.fn() }));
 vi.mock('@vercel/analytics', () => ({ track: trackMock }));
 
 import appSource from '../App.tsx?raw';
-import { briefingAssetSizeBand, draftAgeBand, firstSelectionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactTelemetryUrl, trackFunnelEvent, trackNavigationUsed } from './analytics';
+import { briefingAssetSizeBand, draftAgeBand, firstSelectionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactSpeedInsightsUrl, redactTelemetryUrl, trackFunnelEvent, trackNavigationUsed } from './analytics';
 
 describe('instrumentação segura', () => {
   beforeEach(() => trackMock.mockClear());
@@ -237,5 +237,27 @@ describe('faixas de idade do rascunho e de tempo até a primeira seleção', () 
     expect(firstSelectionBand(30_000)).toBe('ate-30s');
     expect(firstSelectionBand(120_001)).toBe('ate-10min');
     expect(firstSelectionBand(600_001)).toBe('acima-10min');
+  });
+});
+
+describe('D18: GPC/DNT bloqueia pageview e Speed Insights igual ao funil', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('page view e medida de desempenho saem normalmente sem o sinal', () => {
+    vi.stubGlobal('navigator', { ...navigator, doNotTrack: null });
+    expect(redactAnalyticsUrl({ type: 'pageview', url: 'https://promo.test/catalogo' })).toMatchObject({ url: 'https://promo.test/catalogo' });
+    expect(redactSpeedInsightsUrl({ url: 'https://promo.test/catalogo' })).toMatchObject({ url: 'https://promo.test/catalogo' });
+  });
+
+  it('Global Privacy Control bloqueia o page view e a medida de desempenho', () => {
+    vi.stubGlobal('navigator', { ...navigator, doNotTrack: null, globalPrivacyControl: true });
+    expect(redactAnalyticsUrl({ type: 'pageview', url: 'https://promo.test/catalogo' })).toBeNull();
+    expect(redactSpeedInsightsUrl({ url: 'https://promo.test/catalogo' })).toBeNull();
+  });
+
+  it('Do Not Track bloqueia o page view e a medida de desempenho', () => {
+    vi.stubGlobal('navigator', { ...navigator, doNotTrack: '1' });
+    expect(redactAnalyticsUrl({ type: 'pageview', url: 'https://promo.test/catalogo' })).toBeNull();
+    expect(redactSpeedInsightsUrl({ url: 'https://promo.test/catalogo' })).toBeNull();
   });
 });

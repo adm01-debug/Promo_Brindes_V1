@@ -229,6 +229,15 @@ export function redactTelemetryUrl<Event extends { url: string }>(event: Event):
 }
 
 export function redactAnalyticsUrl(event: BeforeSendEvent): BeforeSendEvent | null {
+  // D18: GPC/DNT (ou a recusa manual na página de privacidade) bloqueia o
+  // page view igual ao evento de funil — nenhum dado sai para o provedor.
+  if (measurementRefused()) return null;
+  return redactTelemetryUrl(event);
+}
+
+/** D18: mesma recusa bloqueia as medidas de desempenho do Speed Insights. */
+export function redactSpeedInsightsUrl<Event extends { url: string }>(event: Event): Event | null {
+  if (measurementRefused()) return null;
   return redactTelemetryUrl(event);
 }
 

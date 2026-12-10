@@ -11,7 +11,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
-import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
+import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
@@ -142,7 +142,7 @@ export default function App() {
         <QuoteCartProvider>
           <CustomerAuthProvider>
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
-            <SpeedInsights beforeSend={redactTelemetryUrl} />
+            <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
             <ScrollManager />
             <RouteAnnouncer />
             {/* E-172: a barreira da rota fica dentro do layout, para que um erro

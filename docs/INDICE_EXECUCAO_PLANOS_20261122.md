@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-10 00:02 UTC · HEAD em `69d1dc2` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-10 00:11 UTC · HEAD em `544c3ba` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -426,10 +426,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-191` | — | `src/lib/analytics.ts:51`<br>`src/pages/QuotePage.context.test.tsx:294`<br>`src/pages/QuotePage.tsx:613` |
 | `N-192` | — | `src/components/Layout.tsx:218`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | — | `src/lib/analytics.ts:21` |
-| `N-194` | — | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:243` |
+| `N-194` | — | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:252` |
 | `N-195` | — | `src/components/Layout.tsx:261`<br>`src/lib/analytics.ts:10` |
 | `N-196` | — | `src/components/CatalogFeedback.tsx:59`<br>`src/lib/analytics.test.ts:145`<br>`src/lib/analytics.ts:18` |
 | `N-197` | — | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
 | `N-198` | — | `scripts/validate-analytics-contract.mjs:2` |
 | `N-199` | — | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:30` |
-| `N-200` | — | `src/lib/analytics.ts:270`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
+| `N-200` | — | `src/lib/analytics.ts:279`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
