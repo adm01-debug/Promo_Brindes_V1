@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-09 23:44 UTC · HEAD em `148102a` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-10 00:02 UTC · HEAD em `69d1dc2` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única
 pergunta — **quais delas já têm evidência de entrega** — e é regerado por
@@ -56,7 +56,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:100` |
-| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:279`<br>`tests/api/contracts/validation-matrix.contract.test.ts:395` |
+| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:280`<br>`tests/api/contracts/validation-matrix.contract.test.ts:396` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:138` |
 | `E-016` | Casos de tipo incorreto por campo | `tests/api/contracts/validation-matrix.contract.test.ts:68`<br>`tests/api/contracts/validation-matrix.contract.test.ts:213`<br>`tests/api/contracts/validation-matrix.contract.test.ts:216` |
 | `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:138` |
@@ -78,15 +78,15 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-033` | Consumir `fields` no cliente HTTP do front | `src/lib/http.test.ts:111` |
 | `E-034` | Marcar o campo com erro no formulário de orçamento a partir de `fields` | `src/lib/serverFieldErrors.test.ts:4`<br>`src/lib/serverFieldErrors.ts:4`<br>`src/pages/QuotePage.context.test.tsx:545` |
 | `E-035` | Marcar o campo com erro no formulário de contato | `src/components/ConversationForm.test.tsx:152`<br>`src/components/ConversationForm.tsx:136`<br>`src/lib/serverFieldErrors.test.ts:4` |
-| `E-036` | Definir a política de versão dos contratos | `api/_lib/contractVersion.ts:5` |
-| `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:5`<br>`tests/api/contracts/validation-matrix.contract.test.ts:269` |
+| `E-036` | Definir a política de versão dos contratos | `api/_lib/contractVersion.ts:4` |
+| `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:4`<br>`tests/api/contracts/validation-matrix.contract.test.ts:255` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
 | `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:364` |
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:80`<br>`api/notification-events-resend.ts:105` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
-| `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/contractVersion.ts:13`<br>`api/_lib/leadHandler.ts:100` |
+| `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/validation-matrix.contract.test.ts:235` |
 | `E-045` | Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]** | `vite.config.ts:62`<br>`vitest.node.config.ts:4` |
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:118` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
