@@ -12,6 +12,7 @@ import {
   type CustomerQuoteStatus,
 } from './customerQuoteContract';
 import { runSiteRpc } from './siteRpc';
+import { SiteRpcError } from './visitorErrors';
 
 export type { CustomerProposal, CustomerQuoteDetail, CustomerQuotePage, CustomerQuoteStatus } from './customerQuoteContract';
 
@@ -250,9 +251,9 @@ export async function downloadMyData(): Promise<void> {
 export async function correctMyData(displayName: string, company: string): Promise<CustomerProfileCorrection> {
   const normalizedName = displayName.trim().slice(0, 100);
   const normalizedCompany = company.trim().slice(0, 150);
-  if (!normalizedName && !normalizedCompany) throw new Error('invalid_profile_fields');
-  if (normalizedName.length > 0 && normalizedName.length < 2) throw new Error('invalid_profile_fields');
-  if (normalizedCompany.length > 0 && normalizedCompany.length < 2) throw new Error('invalid_profile_fields');
+  if (!normalizedName && !normalizedCompany) throw new SiteRpcError('invalid_profile_fields');
+  if (normalizedName.length > 0 && normalizedName.length < 2) throw new SiteRpcError('invalid_profile_fields');
+  if (normalizedCompany.length > 0 && normalizedCompany.length < 2) throw new SiteRpcError('invalid_profile_fields');
   const { data, error } = await runSiteRpc(requireClient().rpc('correct_my_data', {
     p_display_name: normalizedName,
     p_company: normalizedCompany,
@@ -307,9 +308,9 @@ export async function withdrawMyWhatsappConsent(requestId: string | null = null)
 
 export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {
   const normalizedConfirmation = confirmationEmail.trim().toLowerCase();
-  if (!emailIsValid(normalizedConfirmation)) throw new Error('invalid_email_confirmation');
+  if (!emailIsValid(normalizedConfirmation)) throw new SiteRpcError('invalid_email_confirmation');
   // E-083: maiúscula não impede a exclusão prevista na política de privacidade.
-  if (normalizedConfirmation !== accountEmail.trim().toLowerCase()) throw new Error('invalid_email_confirmation');
+  if (normalizedConfirmation !== accountEmail.trim().toLowerCase()) throw new SiteRpcError('invalid_email_confirmation');
   const { data, error } = await runSiteRpc(requireClient().rpc('delete_my_data'));
   if (error) rpcError(error);
   const payload = parseCustomerPayload<Record<string, unknown>>(data);

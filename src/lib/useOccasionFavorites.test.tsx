@@ -2,6 +2,7 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { Suspense, useLayoutEffect, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useOccasionFavorites } from './useOccasionFavorites';
+import { SiteRpcError } from './visitorErrors';
 
 const rpc = vi.hoisted(() => ({ list: vi.fn(), save: vi.fn() }));
 vi.mock('./customerOccasionFavorites', () => ({
@@ -439,7 +440,7 @@ describe('useOccasionFavorites', () => {
     localStorage.setItem(anonymousKey, JSON.stringify([date]));
     localStorage.setItem(legacyOwnerKey, 'anonymous');
     rpc.list.mockResolvedValue([]);
-    rpc.save.mockRejectedValue(new Error('occasion_favorite_limit_reached'));
+    rpc.save.mockRejectedValue(new SiteRpcError('occasion_favorite_limit_reached'));
     const { result } = renderHook(() => useOccasionFavorites(options));
     await act(async () => {});
 
