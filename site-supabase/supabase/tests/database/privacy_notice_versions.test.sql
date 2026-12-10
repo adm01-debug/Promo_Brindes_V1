@@ -17,7 +17,7 @@ select ok(
 insert into site_private.privacy_notice_versions (version, accepted_until)
 values ('2000-01-01', now() - interval '1 day');
 
-select ok(
+select is(
   (public.create_site_quote_request(
     jsonb_build_object(
       'source', 'site-promo-brindes', 'clientRequestId', 'privacy-notice-new-0001', 'submittedAt', now(),
@@ -32,7 +32,7 @@ select ok(
   'RPC aceita a versão nova do aviso'
 );
 
-select ok(
+select is(
   (public.create_site_quote_request(
     jsonb_build_object(
       'source', 'site-promo-brindes', 'clientRequestId', 'privacy-notice-prev-0001', 'submittedAt', now(),

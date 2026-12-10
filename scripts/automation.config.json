@@ -769,6 +769,22 @@
         "manual"
       ],
       "reason": "CRIT-3-2: projecao dos blocos '# docs:' dos workflows em docs/ci/README.md; referencias literais: package.json:scripts (ci:docs, ci:docs:check, test:ci-docs) e .github/workflows/quality.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-site-operator",
+      "kind": "legacy",
+      "files": [
+        "scripts/site-operator.mjs",
+        "tests/site-operator.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/site-operator.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "D3: cadastro/desativacao de operador do back-office contra o banco isolado do site. Roda via alias db:site:operator (package.json:scripts); testado em tests/site-operator.node.mjs. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
