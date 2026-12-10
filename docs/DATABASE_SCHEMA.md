@@ -19,6 +19,7 @@ erDiagram
   notification_deliveries
   notification_provider_events
   pii_read_audit_log
+  privacy_notice_versions
   proposal_documents
   quote_adjustment_requests
   quote_items

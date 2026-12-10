@@ -242,6 +242,16 @@ PF-34: audita leituras (SELECT) de colunas de contato do titular em tabelas de P
 | `application_name` | `text` | — |
 | `occurred_at` | `timestamp with time zone` | — |
 
+### `site_private.privacy_notice_versions`
+
+Versões do aviso de privacidade aceitas em create_site_quote_request/create_site_contact_request (D8). accepted_until nulo = vigente, sem prazo; preenchido = aceita só até essa data.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `version` | `text` | — |
+| `accepted_until` | `timestamp with time zone` | — |
+| `created_at` | `timestamp with time zone` | — |
+
 ### `site_private.proposal_documents`
 
 _Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
