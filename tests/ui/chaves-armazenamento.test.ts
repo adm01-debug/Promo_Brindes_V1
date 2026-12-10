@@ -8,11 +8,14 @@ import { clearContactDraft } from '../../src/lib/contactDraft';
 import { clearQuoteDraft } from '../../src/lib/quoteDraft';
 import { clearQuoteRepeat } from '../../src/lib/quoteRepeat';
 import { clearSubmissionAttempt } from '../../src/lib/http';
+import { clearReturning } from '../../src/lib/session';
 
 vi.mock('../../src/lib/contactDraft', () => ({ clearContactDraft: vi.fn() }));
 vi.mock('../../src/lib/quoteDraft', () => ({ clearQuoteDraft: vi.fn() }));
 vi.mock('../../src/lib/quoteRepeat', () => ({ clearQuoteRepeat: vi.fn() }));
 vi.mock('../../src/lib/http', () => ({ clearSubmissionAttempt: vi.fn() }));
+// Z-019: a marca de retorno também é dado do navegador e sai na troca de titular.
+vi.mock('../../src/lib/session', () => ({ clearReturning: vi.fn() }));
 
 /**
  * E-171: as chaves estavam copiadas em onze arquivos e a limpeza de dados
@@ -37,6 +40,7 @@ describe('E-171: chaves de armazenamento em um só lugar', () => {
     expect(attemptKeys).toContain(STORAGE_KEYS.quoteAttempt.name);
     expect(attemptKeys).toContain(STORAGE_KEYS.contactAttempt.name);
     expect(vi.mocked(clearContactDraft)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(clearReturning)).toHaveBeenCalledTimes(1);
     for (const key of PERSONAL_STORAGE_KEYS) expect(key.personal).toBe(true);
   });
 

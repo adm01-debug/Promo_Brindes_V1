@@ -1,6 +1,15 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import {
+  EXPERIENCE_ATTRIBUTE,
+  EXPERIENCE_EXIT_ATTRIBUTE,
+  EXPERIENCE_EXIT_LIMIT,
+  EXPERIENCE_EXIT_VALUES,
+  NEGATIVE_RESULT_LABELS,
+  NEGATIVE_RESULT_LIMIT,
+  TEXT_LIMITS,
+} from '../shared/persuasionLimits.ts';
 
 // Etapa 009 do plano Carnegie (limites de persuasao). O site nao pode usar urgencia
 // ficticia, culpa ao recusar, elogio automatico, dado presumido, prova social
@@ -9,75 +18,18 @@ import path from 'node:path';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
 
-export const LIMITS = [
-  {
-    id: 'urgencia-ficticia',
-    title: 'urgencia ficticia',
-    why: 'prazo ou escassez inventados pressionam uma decisao que o negocio nao impoe',
-    patterns: [
-      /ultimas unidades/i,
-      /so hoje/i,
-      /ultima chance/i,
-      /oferta acaba/i,
-      /vagas limitadas/i,
-      /tempo restante/i,
-      /expira em/i,
-    ],
-  },
-  {
-    id: 'culpa-ao-recusar',
-    title: 'culpa ao recusar',
-    why: 'sair, pular ou escolher outro produto nao pode gerar mensagem depreciativa',
-    patterns: [
-      /vai se arrepender/i,
-      /nao deixe para depois/i,
-      /vai perder (essa|a) (chance|oportunidade)/i,
-      /voce esta deixando/i,
-    ],
-  },
-  {
-    id: 'elogio-automatico',
-    title: 'elogio automatico exagerado',
-    why: 'elogiar a escolha do visitante sem conhecer o pedido e adulacao vazia',
-    patterns: [
-      /excelente escolha/i,
-      /otima escolha/i,
-      /perfeita escolha/i,
-      /voce tem bom gosto/i,
-      /escolha inteligente/i,
-    ],
-  },
-  {
-    id: 'prova-social-inventada',
-    title: 'prova social inventada',
-    why: 'numero de clientes, nota e depoimento so podem aparecer se forem reais e verificaveis',
-    patterns: [
-      // "9 mil clientes" e "1.000 empresas" tambem sao numero inventado: o padrao antigo
-      // exigia dois digitos e deixava passar contagem escrita por extenso/milhar.
-      /\d{1,3}(?:\.\d{3})*\s*mil clientes/i,
-      /mais de \d{1,3}(?:\.\d{3})* (clientes|empresas)/i,
-      // Nota pode vir com ponto (4.9) ou virgula (4,9) e com decimais variaveis.
-      /nota \d{1,2}([.,]\d{1,2})? de 5/i,
-      /5 estrelas/i,
-      /melhor do mercado/i,
-    ],
-  },
-  {
-    id: 'dado-presumido',
-    title: 'dado presumido',
-    why: 'campo de formulario so pode vir do visitante ou da conta dele, nunca de suposicao',
-    patterns: [/supomos que/i, /provavelmente voce/i, /sabemos que voce/i, /como voce sempre/i],
-  },
-  {
-    id: 'consentimento-disfarcado',
-    title: 'consentimento disfarcado',
-    why: 'aceite de contato ou marketing precisa de acao explicita do visitante',
-    patterns: [
-      /ao continuar voce (aceita|concorda) receber/i,
-      /ja aceitou/i,
-    ],
-  },
-];
+// Z-009: as regras saem daqui e passam a morar em `shared/persuasionLimits.ts`,
+// porque o verificador varre `src/`, `api/` e `content/` e a funcao de IA (Z-269)
+// precisa das mesmas regras sem importar um script de linha de comando. `LIMITS`
+// continua exportado para quem ja importava daqui (teste e outros guards).
+export const LIMITS = TEXT_LIMITS;
+
+/** Os dois limites estruturais (7 e 8) nao tem padrao de texto: tem forma. */
+export const STRUCTURAL_LIMIT_IDS = [EXPERIENCE_EXIT_LIMIT.id, NEGATIVE_RESULT_LIMIT.id];
+
+// Limite 8 vale para o arquivo de resultado de quiz/swipe, em qualquer ordem
+// no nome do caminho ("quiz/resultado.tsx", "swipe/ResultCard.tsx").
+const RESULT_FILE = /(quiz|swipe).*(resultado|result)|(resultado|result).*(quiz|swipe)/i;
 
 const SKIP = /[\\/](node_modules|dist|build|coverage)[\\/]/;
 
@@ -87,13 +39,22 @@ export function foldText(line) {
   return line.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-export function listInterfaceFiles(dir = SRC, files = []) {
+// Z-009: `content/` entra na varredura porque texto de marketing tambem aparece
+// na tela; `.json` porque o conteudo por SKU e JSON, nao componente.
+const SCANNED_ROOTS = [SRC, path.join(ROOT, 'api'), path.join(ROOT, 'content')];
+const INTERFACE_FILE = /\.(tsx?|jsx?|json)$/;
+
+export function listInterfaceFiles(dir = null, files = []) {
+  if (dir === null) {
+    for (const root of SCANNED_ROOTS) listInterfaceFiles(root, files);
+    return files;
+  }
   if (!existsSync(dir)) return files;
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const absolute = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (!SKIP.test(absolute)) listInterfaceFiles(absolute, files);
-    } else if (/\.(tsx?|jsx?)$/.test(entry.name) && !/\.test\.(tsx?|jsx?)$/.test(entry.name)) {
+    } else if (INTERFACE_FILE.test(entry.name) && !/\.test\.(tsx?|jsx?)$/.test(entry.name)) {
       files.push(absolute);
     }
   }
@@ -260,6 +221,41 @@ export function findDefaultCheckedConsentInputs(source, relative) {
   return errors;
 }
 
+/**
+ * Limite 7 (Z-009): componente com `data-experiencia` precisa de um link de saida
+ * visivel para o catalogo ou para o contato. Sem o par, a experiencia nova vira
+ * armadilha de navegacao — foi o achado do plano Z que gerou a regra.
+ */
+export function findMissingExperienceExits(source, relative) {
+  const stripped = stripJsComments(source);
+  if (!stripped.includes(EXPERIENCE_ATTRIBUTE)) return [];
+  const exits = EXPERIENCE_EXIT_VALUES.join('|');
+  const hasExit = new RegExp(`${EXPERIENCE_EXIT_ATTRIBUTE}\\s*=\\s*[\"'](${exits})`, 'i').test(stripped);
+  if (hasExit) return [];
+  return stripped
+    .split('\n')
+    .map((line, index) => ({ line, index }))
+    .filter(({ line }) => line.includes(EXPERIENCE_ATTRIBUTE))
+    .map(({ line, index }) => `${relative}:${index + 1} viola "${EXPERIENCE_EXIT_LIMIT.title}" (${EXPERIENCE_EXIT_LIMIT.id}): ${EXPERIENCE_EXIT_LIMIT.why} | ${line.trim().slice(0, 120)}`);
+}
+
+/**
+ * Limite 8 (Z-009): resultado de quiz/swipe nao classifica a escolha do visitante.
+ * "basico", "sem graca", "errado" dizem que ele escolheu pior; a regra e dizer o
+ * que combina, nunca o que falhou.
+ */
+export function findNegativeResultLabels(source, relative) {
+  const errors = [];
+  source.split('\n').forEach((line, index) => {
+    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+    const folded = foldText(line);
+    const hit = NEGATIVE_RESULT_LABELS.find((pattern) => pattern.test(folded));
+    if (!hit) return;
+    errors.push(`${relative}:${index + 1} viola "${NEGATIVE_RESULT_LIMIT.title}" (${NEGATIVE_RESULT_LIMIT.id}): ${NEGATIVE_RESULT_LIMIT.why} | ${line.trim().slice(0, 120)}`);
+  });
+  return errors;
+}
+
 /** Reprovacoes da etapa 009 nos arquivos informados (por padrao, toda a interface). */
 export function findPersuasionViolations(files = listInterfaceFiles()) {
   const errors = [];
@@ -286,12 +282,16 @@ export function findPersuasionViolations(files = listInterfaceFiles()) {
     if (/\.jsx$/i.test(absolute) || /\.tsx$/i.test(absolute)) {
       errors.push(...findDefaultCheckedConsentInputs(lines.join('\n'), relative));
     }
+    if (/\.tsx$/i.test(absolute)) {
+      errors.push(...findMissingExperienceExits(lines.join('\n'), relative));
+      if (RESULT_FILE.test(relative)) errors.push(...findNegativeResultLabels(lines.join('\n'), relative));
+    }
   }
   return errors;
 }
 
 export function persuasionSummary() {
-  return LIMITS.map((limit) => limit.title).join(', ');
+  return [...LIMITS.map((limit) => limit.title), EXPERIENCE_EXIT_LIMIT.title, NEGATIVE_RESULT_LIMIT.title].join(', ');
 }
 
 function main() {
@@ -307,7 +307,7 @@ function main() {
     process.exit(1);
   }
   console.log(
-    `Limites de persuasao aprovados: 6 regras em ${files.length} arquivos de interface (${persuasionSummary()}).`,
+    `Limites de persuasao aprovados: ${LIMITS.length + STRUCTURAL_LIMIT_IDS.length} regras (${LIMITS.length} de texto + ${STRUCTURAL_LIMIT_IDS.length} estruturais) em ${files.length} arquivos de interface (${persuasionSummary()}).`,
   );
 }
 

@@ -12,6 +12,7 @@ import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
+import { markSessionActivity, trackSessionStartOnce } from './lib/session';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
@@ -135,12 +136,30 @@ function RouteBoundary({ children }: { children: ReactNode }) {
   return <AppErrorBoundary key={pathname} onError={reportChunkFailure}>{children}</AppErrorBoundary>;
 }
 
+// Z-019: `session_start` sai uma vez por sessão de aba (nova aba ou 30 min sem
+// interação) e a atividade apenas alimenta o relógio da sessão — gravar a cada
+// toque encheria o storage sem mudar o resultado.
+function SessionStartTracker() {
+  useEffect(() => {
+    trackSessionStartOnce();
+    const onActivity = () => markSessionActivity();
+    document.addEventListener('pointerdown', onActivity, { passive: true });
+    document.addEventListener('keydown', onActivity);
+    return () => {
+      document.removeEventListener('pointerdown', onActivity);
+      document.removeEventListener('keydown', onActivity);
+    };
+  }, []);
+  return null;
+}
+
 export default function App() {
   return (
     <StrictMode>
       <BrowserRouter>
         <QuoteCartProvider>
           <CustomerAuthProvider>
+            <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactTelemetryUrl} />
             <ScrollManager />

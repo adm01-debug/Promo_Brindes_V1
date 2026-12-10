@@ -3,6 +3,7 @@ import { clearSubmissionAttempt } from './http';
 import { clearQuoteRepeat } from './quoteRepeat';
 import { clearContactDraft } from './contactDraft';
 import { STORAGE_KEYS } from './storageKeys';
+import { clearReturning } from './session';
 
 const QUOTE_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.quoteAttempt.name;
 const CONTACT_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.contactAttempt.name;
@@ -29,4 +30,7 @@ export function clearPersonalQuoteStorage(): void {
   clearContactDraft();
   clearSubmissionAttempt(CONTACT_ATTEMPT_STORAGE_KEY);
   // E-171: chaves que existiam no navegador e esta rotina não alcançava.
+  // Z-019: o `clearLocalPrefix()` inteiro apagaria a seleção de produtos, que o
+  // contrato acima preserva de propósito; só a marca de retorno sai.
+  clearReturning();
 }

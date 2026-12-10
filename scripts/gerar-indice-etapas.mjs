@@ -22,18 +22,24 @@
 // citar o id (o envelope de erro do bloco 1 é o caso conhecido). O arquivo diz
 // isso em vez de fingir precisão que não tem.
 import { execFileSync } from 'node:child_process';
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 const OUT = 'docs/INDICE_EXECUCAO_PLANOS_20261122.md';
 // `vitest.node.config.ts` e `vite.config.ts` ficam na raiz e também citam ids:
 // sem eles a E-045, que mora ali, nunca aparecia no índice.
 // `.github` entra porque etapas de CI (E-177, E-180, E-181, E-183) são entregues
 // em workflow, e o marcador precisa apontar o arquivo onde a entrega aconteceu.
-const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'site-supabase', 'docs/contexto/regras/manual', 'docs/agentes', '.github', 'vitest.node.config.ts', 'vite.config.ts'];
-const TOTAL = { E: 190, N: 200 };
+// `content` entra porque etapa do plano Z entrega conteúdo e é lá que o marcador
+// fica; `src/vendor` porque código portado de outro repositório recebe o id na
+// própria nota de porte. Pasta que ainda não existe é descartada antes do grep.
+const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'content', 'src/vendor', 'site-supabase', 'docs/contexto/regras/manual', 'docs/agentes', '.github', 'vitest.node.config.ts', 'vite.config.ts'];
+const TOTAL = { E: 190, N: 200, Z: 300 };
+// Plano Z vive numa pasta: o script aceita pasta e concatena `0*.md` em ordem.
 const PLANS = {
   E: 'docs/PLANO_CORRECOES_190_ETAPAS_20261122.md',
   N: 'docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md',
+  Z: 'docs/plano-z/',
 };
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -48,14 +54,14 @@ function markersFromCode() {
       '--exclude=gerar-indice-etapas.mjs', `--exclude=${OUT.split('/').pop()}`,
       // `\b` do grep -P é ASCII: em arquivo UTF-8 ele conta byte e não acha
       // `E-045` ao lado de um acento. Lookaround por classe explícita resolve.
-      '(?<![A-Za-z0-9_-])[EN]-\\d{3}(?![0-9])', ...DIRS],
+      '(?<![A-Za-z0-9_-])[ENZ]-\\d{3}(?![0-9])', ...DIRS.filter((dir) => existsSync(dir))],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   } catch (error) {
     if (error.status !== 1) throw error; // 1 = nenhuma ocorrência, não é falha
     out = error.stdout || '';
   }
   for (const line of out.split('\n').filter(Boolean)) {
-    const match = line.match(/^(.+?):(\d+):([EN]-\d{3})$/);
+    const match = line.match(/^(.+?):(\d+):([ENZ]-\d{3})$/);
     if (!match) continue;
     const [, file, lineNo, code] = match;
     if (!byCode.has(code)) byCode.set(code, []);
@@ -72,16 +78,33 @@ function markersFromCode() {
   return byCode;
 }
 
+/** Texto do plano: arquivo único, ou pasta com os `0*.md` concatenados em ordem. */
+function planText(path) {
+  if (!path.endsWith('/')) {
+    try { return readFileSync(path, 'utf8'); } catch { return ''; }
+  }
+  if (!existsSync(path)) return '';
+  return readdirSync(path)
+    .filter((name) => /^0\d.*\.md$/.test(name))
+    .sort()
+    .map((name) => readFileSync(join(path, name), 'utf8'))
+    .join('\n');
+}
+
 /** Título da etapa, lido do próprio plano, para a linha não ser só um código. */
 function titlesFromPlans() {
   const titles = new Map();
-  for (const [prefix, path] of Object.entries(PLANS)) {
-    let text;
-    try { text = readFileSync(path, 'utf8'); } catch { continue; }
-    for (const m of text.matchAll(/^### ([EN]-\d{3})[^\n]*?—\s*(.+)$/gm)) {
-      titles.set(m[1], m[2].trim().replace(/\s*\[mockup\]\s*/g, ' ').trim());
+  for (const path of Object.values(PLANS)) {
+    // Formato dos planos E/N: `### E-001 · [P2] · contratos — Título`.
+    // Formato do plano Z:     `### Z-001 · Título` (sem travessão).
+    for (const line of planText(path).split('\n')) {
+      const head = /^### ([ENZ]-\d{3})\s+(.*)$/.exec(line);
+      if (!head) continue;
+      const rest = head[2].trim();
+      const dash = rest.lastIndexOf('—');
+      const title = dash >= 0 ? rest.slice(dash + 1) : rest.replace(/^·\s*/, '');
+      titles.set(head[1], title.trim().replace(/\s*\[mockup\]\s*/g, ' ').replace(/\s+/g, ' ').trim());
     }
-    void prefix;
   }
   return titles;
 }
@@ -92,8 +115,8 @@ const head = git('rev-parse', '--short', 'HEAD').trim();
 const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 const rows = [];
-const tally = { E: { done: 0, none: 0 }, N: { done: 0, none: 0 } };
-for (const prefix of ['E', 'N']) {
+const tally = { E: { done: 0, none: 0 }, N: { done: 0, none: 0 }, Z: { done: 0, none: 0 } };
+for (const prefix of ['E', 'N', 'Z']) {
   for (let i = 1; i <= TOTAL[prefix]; i += 1) {
     const id = `${prefix}-${String(i).padStart(3, '0')}`;
     const inCode = code.get(id);
@@ -113,11 +136,11 @@ const lines = [
   '',
   `> Gerado por \`npm run planos:indice\` · ${now} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
   '',
-  'Os dois planos de 22/11/2026 descrevem 390 etapas. Este arquivo responde uma única',
-  'pergunta — **quais delas já têm evidência de entrega** — e é regerado por',
-  'comando, porque inventário mantido à mão apodrece: os cabeçalhos dos dois planos',
-  'ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os anexos',
-  '11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.',
+  'Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este',
+  'arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e',
+  'é regerado por comando, porque inventário mantido à mão apodrece: os cabeçalhos dos',
+  'planos ainda diziam "nenhuma etapa foi executada" com dezenas delas entregues, e os',
+  'anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.',
   '',
   '## Placar',
   '',
@@ -125,7 +148,8 @@ const lines = [
   '|---|---:|---:|---:|',
   `| Correções (E) — \`${PLANS.E}\` | ${TOTAL.E} | ${tally.E.done} | ${tally.E.none} |`,
   `| Navegação (N) — \`${PLANS.N}\` | ${TOTAL.N} | ${tally.N.done} | ${tally.N.none} |`,
-  `| **Total** | **390** | **${tally.E.done + tally.N.done}** | **${tally.E.none + tally.N.none}** |`,
+  `| Plano Z — \`${PLANS.Z}\` | ${TOTAL.Z} | ${tally.Z.done} | ${tally.Z.none} |`,
+  `| **Total** | **690** | **${tally.E.done + tally.N.done + tally.Z.done}** | **${tally.E.none + tally.N.none + tally.Z.none}** |`,
   '',
   '## Como ler, e o que este arquivo NÃO afirma',
   '',
@@ -159,4 +183,4 @@ const lines = [
 ];
 
 writeFileSync(OUT, `${lines.join('\n')}`);
-console.log(`${OUT}: ${rows.length} etapas com evidência (E ${tally.E.done}/${TOTAL.E}, N ${tally.N.done}/${TOTAL.N}) @ ${head}`);
+console.log(`${OUT}: ${rows.length} etapas com evidência (E ${tally.E.done}/${TOTAL.E}, N ${tally.N.done}/${TOTAL.N}, Z ${tally.Z.done}/${TOTAL.Z}) @ ${head}`);

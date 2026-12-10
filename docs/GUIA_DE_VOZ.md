@@ -9,7 +9,7 @@ Diretriz editorial de implementação, 22/09/2026. A aprovação das quatro fras
 | Produtos para descobrir | Catálogo | Menu, busca e retorno após seleção vazia |
 | Produtos guardados no navegador | Minha seleção | Card, painel e orçamento |
 | Referências guardadas na conta | Seleção salva | Conta, arquivar e retomar |
-| Envio do briefing | Solicitar orçamento | Ação final; nunca comprar, pagar ou finalizar compra |
+| Envio do briefing | Solicitar orçamento → **Pedir preço** (Z-010) | Ação final; nunca comprar, pagar ou finalizar compra. O rótulo visível troca quando Z-214 aplicar o glossário |
 | Pedidos já enviados | Meus orçamentos | Conta e histórico |
 | Composição de vários produtos | Montar kit | Navegação e composição |
 | Atendimento humano | nosso time de especialistas | Adaptar artigo e concordância: “com o nosso time de especialistas” |
@@ -35,7 +35,36 @@ Diretriz editorial de implementação, 22/09/2026. A aprovação das quatro fras
 - “Conectando Marcas e Pessoas”: propósito e relacionamento.
 - “Encantar pessoas, somos bons nisso!”: personalidade e convite à conversa.
 
-Preservar as frases aprovadas. Evitar repetir todas em cada tela; o manifesto da home é a referência principal.
+Preservar as frases aprovadas. Evitar repetir todas em cada tela; o manifesto da home é a referência principal. “Gift Lovers by Promo” é a assinatura da marca (rodapé) e entra aqui como assinatura, não como frase de venda.
+
+## Princípios de voz (Z-010)
+
+- Seca, específica, confiante: a frase diz o que acontece e qual é a próxima ação possível.
+- Sem gíria forçada e sem emoji decorativo; emoji não entra em rótulo de botão.
+- Reconhecimento só quando é específico (“a seleção de 12 itens ficou salva”), nunca elogio automático à escolha.
+- Nunca “você errou”: o estado é descrito pelo que o sistema não conseguiu fazer, seguido da ação que resolve.
+- Pergunta em vez de ordem quando a decisão é da pessoa (“Quantos itens você precisa?”).
+- Nunca pressupor idade, renda, cargo ou conhecimento de jargão.
+
+## Glossário: termo interno → texto visível
+
+| Interno | Texto visível | Onde |
+| --- | --- | --- |
+| `briefing` (código, rota, evento) | pedido | Tela, e-mail e confirmação |
+| pedir orçamento oficial | **Pedir preço** antes do “aprovo”; **Fechar com a Promo** depois | CTA final e e-mails |
+| mandar para mim | **Me manda no WhatsApp** | Compartilhar seleção |
+| `nosso time de especialistas` | **mantido** — termo aprovado pelo dono | Atendimento humano |
+| `quote`, `lead`, `sku`, `payload` | nunca visível | — |
+
+O nome interno de rota, tabela e evento não muda: o glossário vale para texto que a pessoa lê. Exceção registrada em `docs/decisoes/`: o plano Z-010 propunha trocar “nosso time de especialistas” por “quem atende você”; o termo é aprovado pela marca desde os planos Carnegie, então permanece e o validador não o reprova.
+
+## Proibido em texto visível (G05, G06)
+
+Gíria de rede (“bora”, “topzera”, “sussa”), “geração Z”, “jovem”, “descolado”, “incrível”, “imperdível”, emoji em rótulo de botão e exclamação dupla. Humor só pela situação, nunca pelo vocabulário.
+
+Gênero: “quem decide”, “seu time”, “a pessoa que aprova” e “você” sempre; nunca “x”, “@” ou “e” neutro; nunca “senhor”/“senhora”.
+
+`npm run voz:check` (Z-010) reprova essas palavras e o emoji em botão em todo texto visível de `src/`, `api/` e `content/`. Vinte exemplos que passam e vinte que falham estão em [docs/voz/exemplos-passa-falha.md](voz/exemplos-passa-falha.md).
 
 ## Revisão e limites
 
