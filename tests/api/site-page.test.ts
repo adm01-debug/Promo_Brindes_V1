@@ -51,7 +51,7 @@ describe('HTML inicial das páginas estáticas', () => {
     const catalog = responseDouble();
     await handler({ method: 'GET', query: { page: 'catalogo', perfil: 'novos', q: 'ecobag' } }, catalog.response);
     expect(catalog.result.statusCode).toBe(200);
-    expect(catalog.result.body).toContain('<title>Radar de brindes corporativos | Promo Brindes</title>');
+    expect(catalog.result.body).toContain('<title>Produtos | Promo Brindes</title>');
     // N-177: recorte de busca + perfil não disputa indexação e não publica canonical.
     expect(catalog.result.body).not.toContain('perfil=novos');
     expect(catalog.result.body).not.toContain('rel="canonical"');
@@ -223,7 +223,7 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'montarKit' } }, response);
     expect(result.statusCode).toBe(200);
     expect(result.headers.get('X-Robots-Tag')).toBeUndefined();
-    expect(result.body).toContain('<title>Monte seu kit | Promo Brindes</title>');
+    expect(result.body).toContain('<title>Montar kit | Promo Brindes</title>');
     expect(result.body).toContain('https://promo-brindes-v1.vercel.app/montar-kit');
   });
 
@@ -240,7 +240,7 @@ describe('HTML inicial das páginas estáticas', () => {
     const renamedCollection = responseDouble();
     await handler({ method: 'GET', query: { page: 'catalogos', colecao: 'novos-drops' } }, renamedCollection.response);
     expect(renamedCollection.result.statusCode).toBe(200);
-    expect(renamedCollection.result.body).toContain('<title>Tendências | Catálogos | Promo Brindes</title>');
+    expect(renamedCollection.result.body).toContain('<title>Novidades | Catálogos | Promo Brindes</title>');
     expect(renamedCollection.result.body).toContain('/catalogos?colecao=novas-tendencias');
 
     const occasion = responseDouble();
@@ -315,7 +315,7 @@ describe('HTML inicial das páginas estáticas', () => {
     await handler({ method: 'GET', query: { page: 'catalogo' } }, response);
 
     expect(result.statusCode).toBe(200);
-    expect(result.body).toContain('Radar de brindes corporativos | Promo Brindes');
+    expect(result.body).toContain('Produtos | Promo Brindes');
     expect(result.body).not.toContain('Log in to Vercel');
   });
 });

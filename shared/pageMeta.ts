@@ -14,11 +14,11 @@ export interface PageMeta {
 
 export const publicPageMeta = {
   catalogo: {
-    title: 'Radar de brindes corporativos',
+    title: 'Produtos',
     description: 'Descubra produtos, kits e ideias com potencial para sua próxima campanha e monte um briefing visual.',
   },
   montarKit: {
-    title: 'Monte seu kit',
+    title: 'Montar kit',
     description: 'Combine produtos reais do catálogo, calcule quantidades por kit e envie a composição em um briefing.',
   },
   datas: {

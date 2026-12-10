@@ -25,7 +25,7 @@ const FAQS: Record<FaqScope, Array<{ id: string; question: string; answer: strin
 
 const headings: Record<FaqScope, { kicker: string; title: string; copy: string }> = {
   catalog: { kicker: 'Antes de salvar', title: 'Dúvidas que não deveriam travar uma boa ideia.', copy: 'O catálogo inspira; a proposta confirma os detalhes operacionais.' },
-  product: { kicker: 'Da ideia à execução', title: 'Detalhes que a curadoria confirma com você.', copy: 'Sem prometer o que depende de técnica, quantidade ou disponibilidade.' },
+  product: { kicker: 'Da ideia à execução', title: 'Detalhes que o nosso time de especialistas confirma com você.', copy: 'Sem prometer o que depende de técnica, quantidade ou disponibilidade.' },
   quote: { kicker: 'Sem letras miúdas', title: 'O que acontece com o seu briefing.', copy: 'Um processo claro antes de qualquer decisão comercial.' },
 };
 

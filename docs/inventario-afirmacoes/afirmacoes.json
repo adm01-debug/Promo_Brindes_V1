@@ -14,7 +14,7 @@
         {
           "file": "src/components/QuoteDrawer.tsx",
           "line": 306,
-          "snippet": "transforma tudo em um orçamento real"
+          "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
       "owner": "adm01-debug (dono do negocio)",
@@ -250,6 +250,30 @@
       },
       "checkedAt": "2026-11-22",
       "note": "Lastro: a proposta e montada pelo briefing (momento, publico, escala, clima) e nao por preco de tabela. Nao promete prazo nem desconto."
+    },
+    {
+      "id": "AC-12",
+      "claim": "Destaque / mais vendido no catalogo",
+      "where": [
+        {
+          "file": "src/lib/productApplications.ts",
+          "line": 125,
+          "snippet": "Mais vendido no catálogo"
+        },
+        {
+          "file": "src/lib/productApplications.ts",
+          "line": 130,
+          "snippet": "Destaque do catálogo"
+        }
+      ],
+      "owner": "adm01-debug (dono do negocio)",
+      "status": "confirmada",
+      "evidence": {
+        "file": "src/lib/catalog.ts",
+        "pattern": "is_featured"
+      },
+      "checkedAt": "2026-12-10",
+      "note": "D2 (docs/decisoes/2026-12-01-decisoes-delegadas.md): \"destaque\" e \"mais vendido\" refletem is_featured/is_bestseller do catalogo canonico (src/lib/catalog.ts:228-229), nao medicao de popularidade do site. Textos trocados (eram \"Selecionado pela curadoria\" e \"Escolhido com frequencia por aqui\") para nao sugerir curadoria humana nem dado de mercado que o site nao mede."
     }
   ]
 }

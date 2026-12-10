@@ -209,7 +209,7 @@ export default function ProductPage() {
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}
-              <li><Check /> Curadoria humana</li>
+              <li><Check /> Atendimento com especialistas</li>
             </ul>
           </section>
 

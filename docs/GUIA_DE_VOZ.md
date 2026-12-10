@@ -2,11 +2,13 @@
 
 Diretriz editorial de implementação, 22/09/2026. A aprovação das quatro frases e de “nosso time de especialistas” veio do responsável pelo produto; os exemplos adicionais abaixo ainda podem ser revisados pelo marketing.
 
+Tabela adotada por delegação em 01/12/2026; aprovação original cobre só as frases e "nosso time de especialistas" (decisão D1, `docs/decisoes/2026-12-01-decisoes-delegadas.md`).
+
 ## Nomes por tarefa
 
 | Conceito | Nome funcional | Uso |
 | --- | --- | --- |
-| Produtos para descobrir | Catálogo | Menu, busca e retorno após seleção vazia |
+| Produtos para descobrir | Produtos | Menu, busca e retorno após seleção vazia |
 | Produtos guardados no navegador | Minha seleção | Card, painel e orçamento |
 | Referências guardadas na conta | Seleção salva | Conta, arquivar e retomar |
 | Envio do briefing | Solicitar orçamento | Ação final; nunca comprar, pagar ou finalizar compra |

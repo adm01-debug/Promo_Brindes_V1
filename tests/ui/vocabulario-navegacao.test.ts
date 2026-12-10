@@ -34,7 +34,7 @@ describe('vocabulário único de navegação (N-058, N-059)', () => {
   });
 
   it('resolve o rótulo de um caminho filho para a trilha', () => {
-    expect(navLabelFor('/catalogo')).toBe('Radar de produtos');
+    expect(navLabelFor('/catalogo')).toBe('Produtos');
     expect(navLabelFor('/catalogos')?.length).toBeGreaterThan(0);
     expect(navLabelFor('/rota-inexistente')).toBeNull();
   });

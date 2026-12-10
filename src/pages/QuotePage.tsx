@@ -720,7 +720,7 @@ export default function QuotePage() {
 
       <section className="quote-print-summary" aria-label="Resumo da campanha para impressão">
         <strong>{briefing.actionName || cart.selectionTitle || 'Seleção de produtos'}</strong>
-        <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Curadoria personalizada'}</span>
+        <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Minha seleção'}</span>
         {contact.deadline && <span>Recebimento desejado: {new Intl.DateTimeFormat('pt-BR').format(new Date(`${contact.deadline}T12:00:00`))}</span>}
         <small>Resumo sem dados pessoais. O briefing completo permanece protegido no envio.</small>
       </section>
