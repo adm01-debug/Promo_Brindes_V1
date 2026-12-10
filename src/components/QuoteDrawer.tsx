@@ -1,4 +1,4 @@
-import {ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
+import { ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
