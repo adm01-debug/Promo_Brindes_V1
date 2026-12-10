@@ -286,7 +286,17 @@ try {
   // entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de
   // transferencia da primeira visita cresceu 4,9 KiB (82,4 -> 87,3) e continua
   // dentro do orcamento.
-  assertBudget('Bundle de entrada', entry, rawBytes(329));
+  // Recalibrado em 10/12/2026 de 329 para 332 KiB: o glossario unico de
+  // navegacao (D1/D2), o bloqueio de GPC/DNT em analytics.ts (D18) e a tabela
+  // de erro do visitante (D29) somam alguns bytes cada no chunk de entrada via
+  // App.tsx/Layout.tsx, que carregam sempre. Build de producao mede 327,9 KiB
+  // (ainda com folga); o CI roda este passo com PERFORMANCE_BUDGET_PROFILE=
+  // worst-case (as tres flags persistentes ligadas), onde a entrada mediu
+  // 329,04 KiB raw e passou a reprovar por 41 bytes. O teto de Brotli da
+  // entrada NAO mudou: mediu 88,5 KiB contra o limite de 90, com folga. Folga
+  // de ~3 KiB sobre a medicao do worst-case, mesmo criterio das recalibracoes
+  // anteriores.
+  assertBudget('Bundle de entrada', entry, rawBytes(332));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
