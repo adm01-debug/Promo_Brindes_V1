@@ -167,7 +167,7 @@ jobs:
       VERCEL_ORG_ID: team_MhzzrRgj5WOTw9VgJ1lmV9HD
       VERCEL_PROJECT_ID: prj_LVKX7uhs1VhTjDDznD7KinvjgHXU
       VERCEL_SCOPE: promo-brindes-2027
-      VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-juca1.vercel.app
+      VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-promo-brindes-2027.vercel.app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -318,7 +318,7 @@ jobs:
           cat production-smoke.log
       - name: Smoke the main branch alias after synchronization
         env:
-          SMOKE_BASE_URL: https://promo-brindes-v1-git-main-juca1.vercel.app
+          SMOKE_BASE_URL: https://promo-brindes-v1-git-main-promo-brindes-2027.vercel.app
         run: |
           set -euo pipefail
           npm run smoke:deployment > branch-alias-smoke.log 2>&1
