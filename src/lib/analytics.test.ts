@@ -4,7 +4,10 @@ const { trackMock } = vi.hoisted(() => ({ trackMock: vi.fn() }));
 vi.mock('@vercel/analytics', () => ({ track: trackMock }));
 
 import appSource from '../App.tsx?raw';
-import { briefingAssetSizeBand, draftAgeBand, firstSelectionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactTelemetryUrl, trackFunnelEvent, trackNavigationUsed } from './analytics';
+// O anexo C é lido como texto pelo bundler: o teste roda no ambiente do site,
+// onde `node:fs` não existe e o tsconfig não carrega tipos de Node.
+import anexoC from '../../docs/plano-z/06-lotes-e-anexos.md?raw';
+import { ALLOWED_PROPERTIES, briefingAssetSizeBand, draftAgeBand, FEED_VIEW_ITEM_LIMIT, firstSelectionBand, positionBand, redactAnalyticsPathname, redactAnalyticsUrl, redactTelemetryUrl, selectFeedViewSession, shouldTrackFeedItemView, trackFunnelEvent, trackNavigationUsed, Z_FUNNEL_EVENTS } from './analytics';
 
 describe('instrumentação segura', () => {
   beforeEach(() => trackMock.mockClear());
@@ -224,6 +227,102 @@ describe('contrato dos eventos do lote L02', () => {
     expect(trackMock).toHaveBeenCalledWith('product_saved', { product_id: 'p1', category_id: 'c1', has_color: false, source: 'idea', collection_id: 'onboarding' });
     trackFunnelEvent('product_viewed', { product_id: 'p1', category_id: 'c1' });
     expect(trackMock).toHaveBeenLastCalledWith('product_viewed', { product_id: 'p1', category_id: 'c1' });
+  });
+});
+
+describe('eventos das experiências novas (Z-008)', () => {
+  beforeEach(() => trackMock.mockClear());
+
+  // Nomes de propriedade que o contrato aceita nos eventos do anexo C: faixa,
+  // enum, contagem ou identificador que o catálogo já usa. Texto livre não entra.
+  const Z_PROPERTY_ALLOWLIST = new Set([
+    'item_tipo', 'posicao_faixa', 'origem', 'surface', 'mode', 'tecnica_grupo', 'reason',
+    'retorno', 'faixa_dias', 'result_count', 'quantity', 'item_count', 'template', 'pages',
+    'moments', 'colors', 'slide_count', 'product_id',
+  ]);
+
+  it('os eventos do anexo C estão todos no mapa, sem repetição', () => {
+    // A lista do anexo é o contrato: o texto do plano fala em "45 eventos", mas
+    // ela enumera 46. Comparar com o documento impede que os dois divirjam.
+    const anexo = anexoC
+      .split('\n')
+      .find((linha) => linha.startsWith('`feed_item_view`')) ?? '';
+    const doAnexo = [...anexo.matchAll(/`([a-z_]+)`/g)].map((match) => match[1]);
+    expect(doAnexo).toHaveLength(46);
+    expect([...Z_FUNNEL_EVENTS].sort()).toEqual([...doAnexo].sort());
+    expect(new Set(Z_FUNNEL_EVENTS).size).toBe(Z_FUNNEL_EVENTS.length);
+    for (const name of Z_FUNNEL_EVENTS) {
+      expect(ALLOWED_PROPERTIES[name]).toBeDefined();
+    }
+  });
+
+  it('nenhum evento novo aceita mais de duas propriedades', () => {
+    for (const name of Z_FUNNEL_EVENTS) {
+      expect(ALLOWED_PROPERTIES[name].length, name).toBeLessThanOrEqual(2);
+      expect(ALLOWED_PROPERTIES[name].length, name).toBeGreaterThan(0);
+    }
+  });
+
+  it('nenhuma propriedade nova é texto livre', () => {
+    for (const name of Z_FUNNEL_EVENTS) {
+      for (const key of ALLOWED_PROPERTIES[name]) {
+        expect(Z_PROPERTY_ALLOWLIST.has(String(key)), `${name}.${String(key)}`).toBe(true);
+      }
+    }
+  });
+
+  it('descarta propriedade fora da lista branca e não vaza título nem nome de item', () => {
+    trackFunnelEvent('feed_item_view', {
+      item_tipo: 'produto',
+      posicao_faixa: '6-20',
+      titulo: 'Caneca da Empresa X',
+      sku: '02469',
+    } as never);
+    expect(trackMock).toHaveBeenCalledWith('feed_item_view', { item_tipo: 'produto', posicao_faixa: '6-20' });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toMatch(/Caneca|Empresa X|02469/);
+  });
+
+  it('mede início de sessão uma vez, com retorno em booleano e faixa de dias', () => {
+    trackFunnelEvent('session_start', { retorno: 'sim', faixa_dias: '8-30', first_seen: '2026-11-01T10:00:00Z' } as never);
+    expect(trackMock).toHaveBeenCalledWith('session_start', { retorno: 'sim', faixa_dias: '8-30' });
+    trackFunnelEvent('session_start', { retorno: 'nao' });
+    expect(trackMock).toHaveBeenLastCalledWith('session_start', { retorno: 'nao' });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toMatch(/2026-11-01/);
+  });
+
+  it('agrupa a posição em faixas fechadas nas bordas', () => {
+    expect(positionBand(1)).toBe('1-5');
+    expect(positionBand(5)).toBe('1-5');
+    expect(positionBand(6)).toBe('6-20');
+    expect(positionBand(20)).toBe('6-20');
+    expect(positionBand(21)).toBe('21+');
+  });
+
+  it('amostra feed_item_view: 20 primeiros itens sempre, resto em 20% das sessões', () => {
+    expect(FEED_VIEW_ITEM_LIMIT).toBe(20);
+    expect(shouldTrackFeedItemView(1, false)).toBe(true);
+    expect(shouldTrackFeedItemView(20, false)).toBe(true);
+    expect(shouldTrackFeedItemView(21, false)).toBe(false);
+    expect(shouldTrackFeedItemView(999, true)).toBe(true);
+    // O sorteio entra por parâmetro: 0.19 mede, 0.2 não mede.
+    expect(selectFeedViewSession(0.19)).toBe(true);
+    expect(selectFeedViewSession(0.2)).toBe(false);
+  });
+
+  it('redação de URL cobre as rotas das experiências novas', () => {
+    expect(redactAnalyticsPathname('/catalogo')).toBe('/catalogo');
+    expect(redactAnalyticsPathname('/catalogo/')).toBe('/catalogo');
+    expect(redactAnalyticsPathname('/montar-kit')).toBe('/montar-kit');
+    expect(redactAnalyticsPathname('/datas-comemorativas')).toBe('/datas-comemorativas');
+    expect(redactAnalyticsPathname('/ideias/brindes-para-eventos')).toBe('/ideias/:topic');
+  });
+});
+
+describe('sessão de aba e marca de retorno (Z-019)', () => {
+  it('o App monta o rastreador de sessão acima do Analytics', () => {
+    expect(appSource).toMatch(/<SessionStartTracker \/>/);
+    expect(appSource).toContain('trackSessionStartOnce()');
+    expect(appSource).toMatch(/<SessionStartTracker \/>\s*<Analytics/);
   });
 });
 

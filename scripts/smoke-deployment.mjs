@@ -23,6 +23,12 @@ function describeFailure(error, timeoutMs) {
   return cause ? `${message} (${cause})` : message;
 }
 
+/** Valor de uma diretiva da CSP (`null` se ela nao existe). */
+export function cspDirective(csp, name) {
+  const match = new RegExp(`(?:^|;)\\s*${name}\\s+([^;]*)`).exec(csp ?? '');
+  return match ? match[1].trim() : null;
+}
+
 export async function runSmoke(baseUrl, options = {}) {
   const { attempts = 6, timeoutMs = 10_000, retryDelayMs = 2_000, log = () => {} } = options;
   const base = typeof baseUrl === 'string' ? baseUrl.trim() : '';
@@ -97,7 +103,15 @@ export async function runSmoke(baseUrl, options = {}) {
     assert(response.status === 200, `${path}: esperado 200, recebido ${response.status}`);
     assert(response.headers.get('x-content-type-options') === 'nosniff', `${path}: header nosniff ausente`);
     assert(response.headers.get('x-frame-options') === 'DENY', `${path}: X-Frame-Options divergente`);
-    assert(response.headers.get('content-security-policy')?.includes("default-src 'self'"), `${path}: CSP ausente ou divergente`);
+    const csp = response.headers.get('content-security-policy') ?? '';
+    assert(csp.includes("default-src 'self'"), `${path}: CSP ausente ou divergente`);
+    // Z-011: video do feed sai pelo proxy de midia; sem `media-src` proprio o
+    // `<video>` cai no `default-src 'self'` e o navegador bloqueia o arquivo.
+    const mediaSrc = cspDirective(csp, 'media-src');
+    assert(mediaSrc?.includes("'self'") && !mediaSrc.includes('*'), `${path}: CSP sem media-src proprio`);
+    // Nada de `unsafe-*` ou curinga em `script-src`: e o que impede XSS virar execucao.
+    const scriptSrc = cspDirective(csp, 'script-src') ?? '';
+    assert(scriptSrc.trim() !== '' && !/unsafe-inline|unsafe-eval|\*/.test(scriptSrc), `${path}: CSP com script-src inseguro`);
   }
 
   // E-178: montar kit e orçamento são rotas de conversão servidas por função.

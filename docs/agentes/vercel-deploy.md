@@ -48,9 +48,32 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 - Rotação de segredo: `docs/RUNBOOK_ROTACAO_SEGREDOS.md` (lembrete trimestral por
   `secrets-rotation-reminder.yml`).
 
+## CSP e origem de mídia
+
+- A CSP vive só em `vercel.json` (não há `public/_headers` neste projeto) e o `npm run smoke:deployment`
+  confere três coisas em toda rota HTML: `default-src 'self'`, **`media-src` próprio** e `script-src` sem
+  `unsafe-inline`/`unsafe-eval`/curinga.
+- `img-src` é amplo (`'self' https: data:`) de propósito: o catálogo renderiza imagem de dezenas de hosts de
+  fornecedor e a lista muda sem aviso (mesma decisão do V4, ADR 0010). Restringir quebra fornecedor novo.
+- Vídeo do feed sai pelo proxy de mídia já existente, `promo-brindes-images.adm01.workers.dev`, declarado em
+  `media-src`. Domínio novo de mídia = mudança de CSP + smoke verde no mesmo PR.
+
+## Flags de experiência: janela de mudança
+
+- Sete flags em `src/lib/featureFlags.ts` (`VITE_FEED_MOBILE`, `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_IDEAS_AI`,
+  `VITE_MAGAZINE`, `VITE_BRAND_STUDIO`, `VITE_TRENDS_FEED`), todas desligadas por padrão; `on`/`true`/`1`/`yes`
+  ligam, qualquer outro valor desliga.
+- Flag só muda em produção de **terça a quinta, de manhã**, com o smoke e `/api/health` acompanhados por
+  **60 min** (Q13). Mudança de flag é item de "chame o dono" (regra 8 do Fluxo Git).
+- Flag ligada que, em 30 dias, não move briefing por visita nem tempo por visita em 10% é desligada e volta
+  para "adiada" — regra e tabela em `docs/metricas/linha-de-base-2026-12.md`.
+
 ## Limites
 
 - Mexer em env var, domínio ou projeto na Vercel é mudança de produção: item de "chame o dono" (regra 8 do
   Fluxo Git).
 - `VERCEL_TOKEN` é secret do GitHub usado pelo `release.yml` e pelo `production-drift.yml`; não o replique
   em outro lugar.
+- `VERCEL_ANALYTICS_TOKEN` é outro token, de **leitura** de Web Analytics (vercel.com/account/tokens), lido só
+  por `scripts/metrics/weekly.mjs` ao gerar a tabela semanal em `docs/metricas/`. O `VERCEL_TOKEN` do CI não
+  serve: é token de CLI e recebe 403 nas rotas de analytics.

@@ -8,7 +8,10 @@
     "scripts/graphify-local.unit.mjs",
     "tests/validate-visual-approvals.node.mjs",
     "tests/validate-commercial-claims.node.mjs",
-    "tests/validate-persuasion-limits.node.mjs"
+    "tests/validate-persuasion-limits.node.mjs",
+    "tests/content-import-sheet.node.mjs",
+    "tests/metrics-weekly.node.mjs",
+    "tests/validate-voice.node.mjs"
   ],
   "motor": [
     "sh",
@@ -769,6 +772,57 @@
         "manual"
       ],
       "reason": "CRIT-3-2: projecao dos blocos '# docs:' dos workflows em docs/ci/README.md; referencias literais: package.json:scripts (ci:docs, ci:docs:check, test:ci-docs) e .github/workflows/quality.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "content-import-sheet",
+      "kind": "test",
+      "files": [
+        "scripts/content/import-sheet.mjs",
+        "tests/content-import-sheet.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/content/import-sheet.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "prepush",
+        "PR"
+      ]
+    },
+    {
+      "id": "metrics-weekly",
+      "kind": "test",
+      "files": [
+        "scripts/metrics/weekly.mjs",
+        "tests/metrics-weekly.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/metrics/weekly.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "prepush",
+        "PR"
+      ]
+    },
+    {
+      "id": "validate-voice",
+      "kind": "test",
+      "files": [
+        "scripts/validate-voice.mjs",
+        "tests/validate-voice.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-voice.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "prepush",
+        "PR"
+      ]
     }
   ],
   "ci": [

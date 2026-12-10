@@ -56,18 +56,22 @@ export function auditContract({ root = process.cwd(), baseline = [] } = {}) {
   };
 }
 
+/**
+ * Dívida aceita explicitamente: evento já declarado no mapa cujo disparo chega
+ * numa etapa posterior. Cada etapa que instrumenta o evento tira o nome daqui,
+ * senão `staleBaseline` acusa a linha de base velha.
+ */
+export function readAnalyticsBaseline({ root = process.cwd() } = {}) {
+  try {
+    return JSON.parse(readFileSync(join(root, 'scripts/analytics-contract-baseline.json'), 'utf8')).missing ?? [];
+  } catch {
+    return [];
+  }
+}
+
 const isMain = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  const baselinePath = join(process.cwd(), 'scripts/analytics-contract-baseline.json');
-  const readBaseline = () => {
-    try {
-      return JSON.parse(readFileSync(baselinePath, 'utf8')).missing ?? [];
-    } catch {
-      return [];
-    }
-  };
-  const baseline = readBaseline();
-  const result = auditContract({ baseline });
+  const result = auditContract({ baseline: readAnalyticsBaseline() });
   console.log(`Contrato de analytics: ${result.declared.length} eventos declarados, ${result.emitted.length} com disparo no código.`);
   if (result.unknown.length) console.error(`Disparo fora do mapa: ${result.unknown.join(', ')}`);
   if (result.unbaselined.length) console.error(`Declarado sem disparo: ${result.unbaselined.join(', ')}`);
