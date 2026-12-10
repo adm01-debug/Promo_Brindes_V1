@@ -213,7 +213,14 @@ export function upsertBlock(existing, block) {
 }
 
 export function reportPath(rangeKey, out = null) {
-  return out ? path.resolve(out) : path.join(METRICS_DIR, `${rangeKey}.md`);
+  if (!out) return path.join(METRICS_DIR, `${rangeKey}.md`);
+  // `--out` vem da linha de comando: so vale dentro do repositorio, nunca `..` para fora.
+  const resolved = path.resolve(ROOT, out);
+  const relative = path.relative(ROOT, resolved);
+  if (relative === '' || relative.startsWith('..') || path.isAbsolute(relative)) {
+    throw new Error(`--out precisa apontar para um arquivo dentro do repositorio (recebi: ${out})`);
+  }
+  return resolved;
 }
 
 export function writeReport(file, block) {

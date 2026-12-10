@@ -11,6 +11,7 @@ import {
   isoWeekKey,
   parseArgs,
   renderMarkdown,
+  reportPath,
   sumGroups,
   upsertBlock,
 } from '../scripts/metrics/weekly.mjs';
@@ -139,4 +140,10 @@ test('texto escrito a mao no arquivo sobrevive a atualizacao do bloco', () => {
   assert.match(semBloco, /# Titulo/);
   assert.match(semBloco, /corpo/);
   assert.match(semBloco, /novo/);
+});
+
+test('--out so grava dentro do repositorio', () => {
+  assert.equal(reportPath('2026-S50').endsWith('2026-S50.md'), true);
+  assert.equal(reportPath('2026-S50', 'docs/metricas/provisorio.md').endsWith('docs/metricas/provisorio.md'), true);
+  assert.throws(() => reportPath('2026-S50', '../../fora.md'), /dentro do repositorio/);
 });
