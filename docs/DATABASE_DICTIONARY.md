@@ -33,7 +33,7 @@ Etapa 36: DDL (create/alter/drop) fora do fluxo de migrations do CLI. Toda migra
 
 ### `site_private.commercial_audit_log`
 
-Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Sem policy para anon/authenticated; leitura só por service_role.
+Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -60,7 +60,7 @@ Allowlist do back-office comercial (F-03). Só service_role escreve; as RPCs de 
 
 ### `site_private.consent_receipts`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -76,7 +76,7 @@ _Sem comment on table — considerar adicionar um na próxima migration que toca
 
 ### `site_private.contact_requests`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -143,7 +143,7 @@ IDs de datas comemorativas escolhidas pelo titular. A lista editorial fica no fr
 
 ### `site_private.customer_profiles`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data).
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -254,7 +254,7 @@ Versões do aviso de privacidade aceitas em create_site_quote_request/create_sit
 
 ### `site_private.proposal_documents`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -271,7 +271,7 @@ _Sem comment on table — considerar adicionar um na próxima migration que toca
 
 ### `site_private.quote_adjustment_requests`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -313,7 +313,7 @@ Snapshot do produto no instante do briefing; sem FK entre projetos Supabase.
 
 ### `site_private.quote_request_events`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -329,7 +329,7 @@ _Sem comment on table — considerar adicionar um na próxima migration que toca
 
 ### `site_private.quote_requests`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention).
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -379,7 +379,7 @@ Etapa 30: UNLOGGED de propósito — mesmo racional de rate_limit_buckets.
 
 ### `site_private.shared_selections`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
