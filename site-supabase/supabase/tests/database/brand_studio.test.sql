@@ -106,6 +106,7 @@ select throws_ok(
   '22023', 'invalid_rate_limit_params', 'limite zero levanta erro');
 
 -- Teste funcional: increment_magazine_open
+reset role;
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at

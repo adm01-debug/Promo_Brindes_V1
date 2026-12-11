@@ -275,7 +275,51 @@ comment on function public.increment_magazine_open(text) is
   'Incrementa open_count na revista via selection_token. '
   'Sem JWT; chamada por api/shared-selections.ts.';
 
--- 10. Estender erase_customer_data para cobrir tabelas do estudio (Z-239)
+-- 10a. Sobrecarga de cancel_ineligible_notification_backlog para apagamento em lote (Z-239)
+-- A funcao original aceita (text, uuid, text, text, interval) para cancelar por pedido.
+-- Esta sobrecarga aceita arrays de IDs para cancelar em bloco durante erase_customer_data.
+create or replace function site_private.cancel_ineligible_notification_backlog(
+  p_quote_ids uuid[],
+  p_contact_ids uuid[],
+  p_adjustment_ids uuid[]  -- reservado para uso futuro (ajustes nao geram deliveries)
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+declare
+  v_cancelled_ids uuid[];
+begin
+  with cancelled as (
+    update site_private.notification_deliveries delivery
+    set status = 'cancelled', lease_token = null, lease_expires_at = null, updated_at = now()
+    where delivery.status in ('pending', 'failed', 'processing')
+      and (
+        (delivery.request_kind = 'quote'   and delivery.request_id = any(p_quote_ids))
+        or (delivery.request_kind = 'contact' and delivery.request_id = any(p_contact_ids))
+      )
+    returning delivery.id
+  )
+  select coalesce(array_agg(id), '{}'::uuid[]) into v_cancelled_ids from cancelled;
+
+  if cardinality(v_cancelled_ids) > 0 then
+    insert into site_private.admin_audit_log (table_name, operation, row_id, performed_by, application_name)
+    select 'notification_deliveries', 'UPDATE', item.id::text, 'erase_customer_data',
+           'cancel_ineligible_notification_backlog: apagamento a pedido do titular'
+    from unnest(v_cancelled_ids) as item(id);
+  end if;
+end;
+$fn$;
+
+revoke all on function site_private.cancel_ineligible_notification_backlog(uuid[], uuid[], uuid[]) from public, anon, authenticated;
+grant execute on function site_private.cancel_ineligible_notification_backlog(uuid[], uuid[], uuid[]) to service_role;
+
+comment on function site_private.cancel_ineligible_notification_backlog(uuid[], uuid[], uuid[]) is
+  'Sobrecarga em lote: cancela deliveries pendentes/falhos dos pedidos apagados via erase_customer_data. '
+  'Z-239. Complementa a sobrecarga (text, uuid, text, text, interval) existente.';
+
+-- 10b. Estender erase_customer_data para cobrir tabelas do estudio (Z-239)
 -- Recria a funcao incluindo delete das 5 tabelas novas e limpeza de rate limits.
 -- Fonte base: 20261202140000_erasure_quote_backlog_via_core.sql.
 create or replace function public.erase_customer_data(p_email text, p_user_id uuid default null)
