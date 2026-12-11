@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-11 11:58 UTC · HEAD em `786027f7` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-11 16:26 UTC · HEAD em `cee53c45` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 23 | 277 |
-| **Total** | **690** | **413** | **277** |
+| Plano Z — `docs/plano-z/` | 300 | 25 | 275 |
+| **Total** | **690** | **415** | **275** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -456,4 +456,6 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
+| `Z-241` | Fundo branco → transparente | `src/lib/image/whiteToAlpha.ts:2` |
+| `Z-242` | Cores do logo sem IA | `src/lib/image/palette.ts:2` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |
