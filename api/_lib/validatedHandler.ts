@@ -11,6 +11,7 @@
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './apiTypes.js';
 import { ApiError, sendApiError } from './apiError.js';
+import { logServerError } from './observability.js';
 import type { ContractVersion } from './contractVersion.js';
 
 export const API_TIMEOUT_MS = 20_000;
@@ -70,7 +71,7 @@ export function validatedHandler<S extends z.ZodTypeAny>(
         return;
       }
       // Erro inesperado — não vazar stack em produção
-      console.error('[validatedHandler] erro não tratado:', err);
+      logServerError('validated_handler_unhandled_error', { errorClass: err instanceof Error ? err.name : 'UnknownError' });
       sendApiError(res, new ApiError('Erro interno.', 500, 'internal_error'), version);
     } finally {
       clearTimeout(timer);
