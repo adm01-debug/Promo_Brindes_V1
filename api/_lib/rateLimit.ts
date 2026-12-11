@@ -12,6 +12,8 @@
  *   if (!allowed) throw new ApiError('Limite diário atingido.', 429, 'rate_limited');
  */
 
+import { logServerWarning } from './observability.js';
+
 export interface RateLimitResult {
   allowed: boolean;
   remaining: number;
@@ -74,9 +76,9 @@ export function createRateLimiter(
             // A RPC retorna true quando a requisição é permitida.
             return { allowed: Boolean(data), remaining: data ? limit - 1 : 0 };
           }
-          console.warn('[rateLimit] RPC indisponível; caindo para contador in-memory:', error?.message);
+          logServerWarning('rate_limit_rpc_unavailable', { action, errorMessage: error?.message ?? null });
         } catch (e) {
-          console.warn('[rateLimit] erro ao chamar RPC:', e);
+          logServerWarning('rate_limit_rpc_error', { action, errorClass: e instanceof Error ? e.name : 'UnknownError' });
         }
       }
 
