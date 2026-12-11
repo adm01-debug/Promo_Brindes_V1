@@ -77,13 +77,14 @@ desligado, "faça redeploy" aqui significa disparar o `release.yml` na `main`
    inválido faz o release falhar em "Capture the currently active deployment for
    rollback", antes de qualquer deploy — a produção continua servindo a versão atual.
 10. **`SUPABASE_ACCESS_TOKEN`** (secret do GitHub Actions) — PAT da conta do Supabase,
-    usado pelo `release.yml` no passo "Wait for the isolated Supabase migration ledger"
-    e pelo `inventario-estado-semanal.yml`. Gere um token novo em Supabase → Account →
-    Access Tokens, atualize o secret e valide disparando o `release.yml` na `main`
-    (`workflow_dispatch`): o passo do ledger precisa passar e o run terminar verde. Só
-    então revogue o token antigo. Token inválido faz o release falhar nesse passo,
-    antes do deploy, sem afetar a produção. Rotacionando `VERCEL_TOKEN` junto, um único
-    run verde do `release.yml` valida os dois.
+    usado pelo `inventario-estado-semanal.yml`, pelo `database-drift.yml` e pelo
+    `secrets-rotation-reminder.yml`. O `release.yml` **não** usa mais este token: o
+    passo do ledger fala direto com o Postgres pelo `SITE_SUPABASE_DB_URL`, porque o
+    `supabase db push` já autentica por esse caminho e o PAT expirado respondia 403,
+    derrubando o release com o banco já migrado. Gere um token novo em Supabase →
+    Account → Access Tokens, atualize o secret e valide disparando um workflow que o
+    use (o `inventario-estado-semanal.yml`, por `workflow_dispatch`). Só então revogue
+    o token antigo. Token inválido afeta esses inventários, não o deploy de produção.
 
 ## O que este runbook não cobre
 
