@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-11 03:42 UTC · HEAD em `0d8d17b0` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-11 11:00 UTC · HEAD em `749b3586` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 19 | 281 |
-| **Total** | **690** | **409** | **281** |
+| Plano Z — `docs/plano-z/` | 300 | 23 | 277 |
+| **Total** | **690** | **413** | **277** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -210,9 +210,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:188`<br>`api/_lib/sharedSelections.ts:11`<br>`api/_lib/siteDatabase.ts:300` |
 | `E-165` | Padrão de identificador redefinido em cinco arquivos com duas formas | `api/_lib/identifiers.ts:2`<br>`tests/api/architecture-boundaries.test.ts:108` |
 | `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:46`<br>`shared/contactRules.ts:1`<br>`tests/api/contact-parity.test.ts:27` |
-| `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:11`<br>`shared/siteOrigin.ts:2`<br>`src/components/Seo.tsx:43` |
+| `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:12`<br>`shared/siteOrigin.ts:2`<br>`src/components/Seo.tsx:43` |
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
-| `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:9`<br>`api/sitemap.ts:145` |
+| `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:145` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:5` |
 | `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:271`<br>`src/lib/personalDataReset.ts:33`<br>`src/lib/storageKeys.ts:1` |
 | `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:167`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
@@ -446,10 +446,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
 | `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:265`<br>`src/App.tsx:139`<br>`src/lib/analytics.test.ts:321` |
 | `Z-021` | Conteúdo do produto no HTML do servidor (GEO) | `api/_lib/pageShell.ts:18`<br>`api/_lib/pageShell.ts:41`<br>`api/_lib/pageShell.ts:100` |
-| `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:108`<br>`api/site-page.ts:39`<br>`api/site-page.ts:55` |
+| `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:109`<br>`api/site-page.ts:39`<br>`api/site-page.ts:55` |
 | `Z-023` | `llms.txt` e `llms-full.txt` | `api/llms-full.ts:27`<br>`api/robots.ts:26`<br>`scripts/smoke-deployment.mjs:182` |
 | `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
 | `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:128`<br>`scripts/smoke-deployment.mjs:146` |
-| `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12` |
+| `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
+| `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
+| `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |
+| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
+| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |

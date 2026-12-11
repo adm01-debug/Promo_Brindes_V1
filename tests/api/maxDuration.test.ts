@@ -144,9 +144,15 @@ describe('Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada ro
   });
 
   it('funções de HTML inicial carregam o shell publicado no próprio deploy', () => {
-    for (const path of ['api/product-page.ts', 'api/site-page.ts', 'api/not-found.ts']) {
+    for (const path of ['api/site-page.ts', 'api/not-found.ts']) {
       const entry = functions[path] as { includeFiles?: string } | undefined;
       expect(entry?.includeFiles).toBe('api/_lib/app-shell.generated.html');
     }
+  });
+
+  it('api/product-page.ts também empacota o índice de conteúdo por SKU (Z-139)', () => {
+    const entry = functions['api/product-page.ts'] as { includeFiles?: string } | undefined;
+    expect(entry?.includeFiles).toContain('app-shell.generated.html');
+    expect(entry?.includeFiles).toContain('content.generated.json');
   });
 });

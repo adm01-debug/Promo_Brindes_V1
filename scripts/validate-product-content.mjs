@@ -1,0 +1,323 @@
+﻿#!/usr/bin/env node
+// Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o
+// esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao
+// expressa: midia aceita (T13), origem obrigatoria em imagem (G10), alias de
+// SKU (V06), ausencia na view publica (aviso, nunca erro — Z-141) e afirmacao
+// de fim de vida sem fonte (G13). Roda via `npm run content:check`, incluido
+// em `npm run check`.
+import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { foldText } from './validate-persuasion-limits.mjs';
+import { resolveCatalogApiKey, resolveCatalogBaseUrl, PUBLIC_PRODUCT_RESOURCE } from '../shared/catalogAccess.ts';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SCHEMA_PATH = path.join(ROOT, 'content/schema/produto.schema.json');
+const PRODUCTS_DIR = path.join(ROOT, 'content/produtos');
+const ALIASES_PATH = path.join(ROOT, 'content/aliases.json');
+const VIEW_CACHE_PATH = path.join(ROOT, '.cache/content-view-presence.json');
+const VIEW_CACHE_TTL_MS = 60 * 60 * 1000;
+
+const ALLOWED_MEDIA_EXT = new Set(['mp4', 'jpg', 'png', 'webp']);
+const BLOCKED_MEDIA_EXT = new Set(['svg', 'gif']);
+
+// G13: sem acento (foldText normaliza antes de testar), limite de palavra para
+// nao pegar "economico" em "eco" nem "reciclavel" por engano.
+const SUSTAINABILITY_PATTERNS = [/\bsustentavel\b/i, /\beco\b/i, /\bverde\b/i, /\bconsciente\b/i];
+
+// ---------- validador de esquema (subconjunto draft 2020-12 usado no Anexo A) ----------
+
+function resolveRef(ref, defs) {
+  const key = ref.replace('#/$defs/', '');
+  if (!(key in defs)) throw new Error(`schema invalido: $ref desconhecida ${ref}`);
+  return defs[key];
+}
+
+function typeOf(value) {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'array';
+  return typeof value;
+}
+
+function matchesType(value, type) {
+  if (type === 'integer') return typeof value === 'number' && Number.isInteger(value);
+  return typeOf(value) === type;
+}
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const URI_RE = /^[a-z][a-z0-9+.-]*:\/\//i;
+
+function checkFormat(value, format, errors, label) {
+  if (format === 'date' && !DATE_RE.test(value)) errors.push(`${label}: data fora do formato AAAA-MM-DD`);
+  if (format === 'uri' && !URI_RE.test(value)) errors.push(`${label}: URI invalida`);
+}
+
+function validateNode(value, rawSchema, defs, label, errors) {
+  const schema = rawSchema.$ref ? resolveRef(rawSchema.$ref, defs) : rawSchema;
+  const types = Array.isArray(schema.type) ? schema.type : schema.type ? [schema.type] : null;
+  if (types && !types.some((type) => matchesType(value, type))) {
+    errors.push(`${label}: tipo esperado ${types.join('|')}, recebido ${typeOf(value)}`);
+    return;
+  }
+  if (typeof value === 'string') {
+    if (schema.pattern && !new RegExp(schema.pattern).test(value)) {
+      errors.push(`${label}: nao bate com o padrao esperado ("${value}")`);
+    }
+    if (schema.not?.pattern && new RegExp(schema.not.pattern).test(value)) {
+      errors.push(`${label}: valor proibido ("${value}")`);
+    }
+    if (schema.enum && !schema.enum.includes(value)) {
+      errors.push(`${label}: valor "${value}" fora de ${JSON.stringify(schema.enum)}`);
+    }
+    if (schema.minLength !== undefined && value.length < schema.minLength) {
+      errors.push(`${label}: texto curto demais (minimo ${schema.minLength})`);
+    }
+    if (schema.maxLength !== undefined && value.length > schema.maxLength) {
+      errors.push(`${label}: texto longo demais (maximo ${schema.maxLength})`);
+    }
+    if (schema.format) checkFormat(value, schema.format, errors, label);
+  }
+  if (typeof value === 'number') {
+    if (schema.minimum !== undefined && value < schema.minimum) errors.push(`${label}: abaixo do minimo ${schema.minimum}`);
+    if (schema.maximum !== undefined && value > schema.maximum) errors.push(`${label}: acima do maximo ${schema.maximum}`);
+  }
+  if (Array.isArray(value)) {
+    if (schema.maxItems !== undefined && value.length > schema.maxItems) {
+      errors.push(`${label}: lista com mais de ${schema.maxItems} itens`);
+    }
+    if (schema.items) value.forEach((item, index) => validateNode(item, schema.items, defs, `${label}[${index}]`, errors));
+  }
+  if (typeOf(value) === 'object' && schema.type === 'object') {
+    const properties = schema.properties ?? {};
+    for (const key of schema.required ?? []) {
+      if (!(key in value)) errors.push(`${label}: campo obrigatorio ausente "${key}"`);
+    }
+    if (schema.additionalProperties === false) {
+      for (const key of Object.keys(value)) {
+        if (!(key in properties)) errors.push(`${label}: campo nao previsto no esquema "${key}"`);
+      }
+    }
+    for (const [key, childSchema] of Object.entries(properties)) {
+      if (key in value) validateNode(value[key], childSchema, defs, `${label}.${key}`, errors);
+    }
+  }
+}
+
+/** Valida um objeto de produto contra o esquema do Anexo A. Retorna lista de erros. */
+export function validateProductSchema(product, schema) {
+  const errors = [];
+  validateNode(product, schema, schema.$defs ?? {}, 'produto', errors);
+  return errors;
+}
+
+// ---------- regras de dominio que o esquema nao expressa ----------
+
+function checkMedia(value, label, errors, { requireOrigem = false, origemValue } = {}) {
+  if (value === undefined) return;
+  const ext = String(value).split('.').pop()?.toLowerCase() ?? '';
+  if (BLOCKED_MEDIA_EXT.has(ext)) {
+    errors.push(`${label}: midia ".${ext}" nao aceita — use mp4, jpg, webp ou png (T13)`);
+  } else if (!ALLOWED_MEDIA_EXT.has(ext)) {
+    errors.push(`${label}: extensao de midia desconhecida ".${ext}" — use mp4, jpg, webp ou png (T13)`);
+  }
+  if (requireOrigem && !origemValue) {
+    errors.push(`${label}: imagem sem "origem" (promo | cliente-autorizado) — G10`);
+  }
+}
+
+/** T13 (midia aceita) + G10 (origem obrigatoria em imagem), por campo de midia conhecido. */
+export function checkMediaAndOrigin(product, errors) {
+  if (product.tamanhoNaMao?.foto) {
+    checkMedia(product.tamanhoNaMao.foto, 'produto.tamanhoNaMao.foto', errors, {
+      requireOrigem: true,
+      origemValue: product.tamanhoNaMao.origem,
+    });
+  }
+  for (const [index, textura] of (product.texturas ?? []).entries()) {
+    if (textura.foto) {
+      checkMedia(textura.foto, `produto.texturas[${index}].foto`, errors, {
+        requireOrigem: true,
+        origemValue: textura.origem,
+      });
+    }
+  }
+  for (const [index, tecnica] of (product.tecnicas ?? []).entries()) {
+    if (tecnica.amostra) {
+      checkMedia(tecnica.amostra, `produto.tecnicas[${index}].amostra`, errors, {
+        requireOrigem: true,
+        origemValue: tecnica.amostraOrigem,
+      });
+    }
+  }
+  if (product.videoUso?.mp4) checkMedia(product.videoUso.mp4, 'produto.videoUso.mp4', errors);
+  if (product.videoUso?.poster) {
+    checkMedia(product.videoUso.poster, 'produto.videoUso.poster', errors, {
+      requireOrigem: true,
+      origemValue: product.videoUso.posterOrigem,
+    });
+  }
+  for (const [index, foto] of (product.naVidaReal ?? []).entries()) {
+    if (foto.foto) {
+      checkMedia(foto.foto, `produto.naVidaReal[${index}].foto`, errors, {
+        requireOrigem: true,
+        origemValue: foto.origem,
+      });
+    }
+  }
+}
+
+function collectProductTexts(product) {
+  const texts = [];
+  if (product.seo?.titulo) texts.push(product.seo.titulo);
+  if (product.seo?.descricao) texts.push(product.seo.descricao);
+  if (product.videoUso?.legenda) texts.push(product.videoUso.legenda);
+  for (const key of ['resumo', 'umDia', 'umaSemana', 'umMes']) {
+    if (product.vidaDoBrinde?.[key]) texts.push(product.vidaDoBrinde[key]);
+  }
+  for (const textura of product.texturas ?? []) if (textura.alt) texts.push(textura.alt);
+  for (const foto of product.naVidaReal ?? []) if (foto.legenda) texts.push(foto.legenda);
+  return texts;
+}
+
+/** G13: "sustentavel"/"eco"/"verde"/"consciente" sem fimDeVida.fonte preenchido. */
+export function checkSustainabilityClaim(product, errors) {
+  const hasClaim = collectProductTexts(product).some((text) =>
+    SUSTAINABILITY_PATTERNS.some((pattern) => pattern.test(foldText(text))));
+  if (hasClaim && !product.fimDeVida?.fonte) {
+    errors.push('produto: afirmacao de sustentabilidade ("sustentavel"/"eco"/"verde"/"consciente") sem fimDeVida.fonte (G13)');
+  }
+}
+
+function loadJson(filePath) {
+  return JSON.parse(readFileSync(filePath, 'utf8'));
+}
+
+export function listProductFiles(dir = PRODUCTS_DIR) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((name) => name.endsWith('.json')).sort();
+}
+
+function readViewCache() {
+  if (!existsSync(VIEW_CACHE_PATH)) return null;
+  try {
+    const cache = loadJson(VIEW_CACHE_PATH);
+    if (Date.now() - cache.timestamp > VIEW_CACHE_TTL_MS) return null;
+    return cache;
+  } catch {
+    return null;
+  }
+}
+
+function writeViewCache(skus, warnings) {
+  try {
+    mkdirSync(path.dirname(VIEW_CACHE_PATH), { recursive: true });
+    writeFileSync(VIEW_CACHE_PATH, JSON.stringify({ timestamp: Date.now(), skus, warnings }), 'utf8');
+  } catch {
+    // cache e so performance; falha ao escrever nao pode derrubar o verificador.
+  }
+}
+
+/**
+ * Z-141: SKU ausente em `v_site_products_public` e aviso, nunca erro — o
+ * catalogo do Promo Gifts V4 pode estar em ajuste. Cache de 1h evita bater na
+ * view publica a cada execucao do `check` em CI.
+ */
+export async function checkViewPresence(skus, aliases, { fetchImpl = fetch } = {}) {
+  if (skus.length === 0) return [];
+  const sortedSkus = [...skus].sort();
+  const cache = readViewCache();
+  if (cache && JSON.stringify(cache.skus) === JSON.stringify(sortedSkus)) return cache.warnings;
+
+  const key = resolveCatalogApiKey(process.env);
+  if (!key) {
+    const warnings = [
+      'conferencia de SKU na view publica pulada: sem CATALOG_SUPABASE_PUBLISHABLE_KEY/VITE_SUPABASE_PUBLISHABLE_KEY configurada',
+    ];
+    return warnings;
+  }
+  const baseUrl = resolveCatalogBaseUrl(process.env.VITE_SUPABASE_URL);
+  const effectiveSkus = skus.map((sku) => aliases[sku] ?? sku);
+  const warnings = [];
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    const list = effectiveSkus.map((sku) => `"${sku.replaceAll('"', '')}"`).join(',');
+    const endpoint = `${baseUrl}/rest/v1/${PUBLIC_PRODUCT_RESOURCE}?select=sku&sku=in.(${list})`;
+    const response = await fetchImpl(endpoint, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    if (!response.ok) {
+      warnings.push(`conferencia de SKU na view publica falhou: HTTP ${response.status}`);
+    } else {
+      const rows = await response.json();
+      const present = new Set(rows.map((row) => row.sku));
+      for (const sku of effectiveSkus) {
+        if (!present.has(sku)) warnings.push(`SKU "${sku}" nao encontrado em v_site_products_public (aviso, catalogo pode estar em ajuste — Z-141)`);
+      }
+    }
+  } catch (error) {
+    warnings.push(`conferencia de SKU na view publica indisponivel: ${error.message}`);
+  }
+  writeViewCache(sortedSkus, warnings);
+  return warnings;
+}
+
+/** Varre todos os arquivos de `content/produtos/` e retorna erros e avisos. */
+export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir = PRODUCTS_DIR } = {}) {
+  const schema = loadJson(SCHEMA_PATH);
+  const aliases = existsSync(ALIASES_PATH) ? loadJson(ALIASES_PATH) : {};
+  const files = listProductFiles(dir);
+  const errors = [];
+  const warnings = [];
+  const skus = [];
+
+  for (const file of files) {
+    const fullPath = path.join(dir, file);
+    let product;
+    try {
+      product = loadJson(fullPath);
+    } catch (error) {
+      errors.push(`${file}: JSON invalido (${error.message})`);
+      continue;
+    }
+    errors.push(...validateProductSchema(product, schema).map((message) => `${file}: ${message}`));
+    const mediaErrors = [];
+    checkMediaAndOrigin(product, mediaErrors);
+    errors.push(...mediaErrors.map((message) => `${file}: ${message}`));
+    const claimErrors = [];
+    checkSustainabilityClaim(product, claimErrors);
+    errors.push(...claimErrors.map((message) => `${file}: ${message}`));
+    if (product.sku && file !== `${product.sku}.json`) {
+      errors.push(`${file}: nome do arquivo nao bate com o sku ("${product.sku}")`);
+    }
+    if (product.sku && product.sku in aliases) {
+      warnings.push(`${file}: SKU "${product.sku}" tem alias mais novo "${aliases[product.sku]}" — renomeie o arquivo (V06)`);
+    }
+    if (product.sku) skus.push(product.sku);
+  }
+
+  if (!skipNetwork && skus.length > 0) {
+    warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
+  }
+
+  return { errors, warnings, fileCount: files.length };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const skipNetwork = process.argv.includes('--skip-network') || process.env.CONTENT_CHECK_SKIP_NETWORK === '1';
+  validateAll({ skipNetwork }).then(({ errors, warnings, fileCount }) => {
+    for (const warning of warnings) console.warn(`aviso: ${warning}`);
+    if (errors.length > 0) {
+      for (const error of errors) console.error(`erro: ${error}`);
+      console.error(`${errors.length} erro(s) em ${fileCount} arquivo(s) de conteudo`);
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`conteudo de produto aprovado: ${fileCount} arquivo(s), ${warnings.length} aviso(s)`);
+  }).catch((error) => {
+    console.error(`verificador de conteudo falhou: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

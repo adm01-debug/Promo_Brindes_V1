@@ -40,3 +40,8 @@ graphify-local-out/
 # worktrees temporarios criados por agentes de IA para rodar build isolado;
 # carregam node_modules proprio (centenas de MB) e nunca devem ser versionados
 .claude/worktrees/
+
+# Z-137/Z-139: cache de 1h da conferencia de SKU na view publica e indice de
+# conteudo gerado no build (scripts/stage-content.mjs) — nunca versionados.
+/.cache/
+api/_lib/content.generated.json

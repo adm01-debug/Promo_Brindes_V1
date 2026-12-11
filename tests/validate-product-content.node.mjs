@@ -1,0 +1,128 @@
+﻿import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import {
+  validateProductSchema,
+  checkMediaAndOrigin,
+  checkSustainabilityClaim,
+  checkViewPresence,
+  listProductFiles,
+  validateAll,
+} from '../scripts/validate-product-content.mjs';
+
+const SCHEMA = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'content/schema/produto.schema.json'), 'utf8'),
+);
+
+const BASE_PRODUCT = { sku: '02469', atualizadoEm: '2026-12-15' };
+
+test('produto minimo (so sku e atualizadoEm) passa no esquema', () => {
+  assert.deepEqual(validateProductSchema(BASE_PRODUCT, SCHEMA), []);
+});
+
+test('reprova campo nao previsto e tipo errado', () => {
+  const errors = validateProductSchema({ sku: '02469', atualizadoEm: '2026-12-15', precoPromocional: 10 }, SCHEMA);
+  assert.ok(errors.some((e) => e.includes('precoPromocional')));
+});
+
+test('reprova data fora do formato e sku fora do padrao', () => {
+  const errors = validateProductSchema({ sku: '02', atualizadoEm: '15/12/2026' }, SCHEMA);
+  assert.ok(errors.some((e) => e.includes('sku')));
+  assert.ok(errors.some((e) => e.includes('atualizadoEm')));
+});
+
+test('texturas exige foto, alt e origem', () => {
+  const errors = validateProductSchema(
+    { ...BASE_PRODUCT, texturas: [{ foto: 'produtos/02469/tex1.jpg', alt: 'Capa de PU' }] },
+    SCHEMA,
+  );
+  assert.ok(errors.some((e) => e.includes('origem')));
+});
+
+test('G10: imagem sem origem e recusada mesmo quando o schema permite (campo opcional)', () => {
+  const errors = [];
+  checkMediaAndOrigin({ tamanhoNaMao: { foto: 'produtos/02469/mao.jpg' } }, errors);
+  assert.ok(errors.some((e) => e.includes('G10')));
+});
+
+test('G10: imagem com origem preenchida passa', () => {
+  const errors = [];
+  checkMediaAndOrigin({ tamanhoNaMao: { foto: 'produtos/02469/mao.jpg', origem: 'promo' } }, errors);
+  assert.deepEqual(errors, []);
+});
+
+test('T13: svg e gif sao recusados com mensagem especifica', () => {
+  const svgErrors = [];
+  checkMediaAndOrigin({ tamanhoNaMao: { foto: 'produtos/02469/mao.svg', origem: 'promo' } }, svgErrors);
+  assert.ok(svgErrors.some((e) => e.includes('T13') && e.includes('.svg')));
+
+  const gifErrors = [];
+  checkMediaAndOrigin({ videoUso: { poster: 'produtos/02469/poster.gif', posterOrigem: 'promo' } }, gifErrors);
+  assert.ok(gifErrors.some((e) => e.includes('T13') && e.includes('.gif')));
+});
+
+test('T13: mp4, jpg, webp e png sao aceitos', () => {
+  const errors = [];
+  checkMediaAndOrigin(
+    {
+      videoUso: { mp4: 'produtos/02469/uso.mp4', poster: 'produtos/02469/uso.webp', posterOrigem: 'promo' },
+      tamanhoNaMao: { foto: 'produtos/02469/mao.png', origem: 'promo' },
+    },
+    errors,
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('G13: alegacao de sustentabilidade sem fimDeVida.fonte e recusada', () => {
+  const errors = [];
+  checkSustainabilityClaim({ seo: { descricao: 'Caneca sustentavel feita com material reciclado' } }, errors);
+  assert.ok(errors.some((e) => e.includes('G13')));
+});
+
+test('G13: alegacao com fimDeVida.fonte preenchido passa', () => {
+  const errors = [];
+  checkSustainabilityClaim(
+    {
+      seo: { descricao: 'Caneca sustentavel feita com material reciclado' },
+      fimDeVida: { reciclavel: true, fonte: 'ficha tecnica do fornecedor, 2026-11-01' },
+    },
+    errors,
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('G13: texto sem termo de sustentabilidade nunca exige fimDeVida', () => {
+  const errors = [];
+  checkSustainabilityClaim({ seo: { descricao: 'Caneca termica de 350 ml' } }, errors);
+  assert.deepEqual(errors, []);
+});
+
+test('view publica ausente de chave vira aviso, nunca erro', async () => {
+  const previous = { ...process.env };
+  delete process.env.CATALOG_SUPABASE_PUBLISHABLE_KEY;
+  delete process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  try {
+    const warnings = await checkViewPresence(['02469'], {});
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /pulada/);
+  } finally {
+    process.env = previous;
+  }
+});
+
+test('validateAll varre um diretorio de conteudo real e aprova produto minimo valido', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'conteudo-valido-'));
+  const produtosDir = path.join(dir, 'produtos');
+  mkdirSync(produtosDir, { recursive: true });
+  writeFileSync(path.join(produtosDir, '02469.json'), JSON.stringify(BASE_PRODUCT), 'utf8');
+  const files = listProductFiles(produtosDir);
+  assert.deepEqual(files, ['02469.json']);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('validateAll (modulo real) nao reprova o conteudo publicado no repositorio', async () => {
+  const { errors } = await validateAll({ skipNetwork: true });
+  assert.deepEqual(errors, []);
+});

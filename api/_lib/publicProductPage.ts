@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { UUID_PATTERN } from './identifiers.js';
 import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './pageShell.js';
 import { productJsonLd, productMetaDescription } from '../../shared/structuredData.js';
+import { readProductContent } from './productContent.js';
 
 // E-169: chave, recurso e origem resolvidos em shared/catalogAccess.ts.
 const CATALOG_URL = CANONICAL_CATALOG_URL;
@@ -160,14 +161,20 @@ export async function loadAppShell(): Promise<string> {
   }
 }
 
-export function productMetadata(row: PublicProductRow): PublicPageMetadata {
+export function productMetadata(row: PublicProductRow, contentIndexPath?: string): PublicPageMetadata {
   const siteOrigin = configuredSiteOrigin();
   const slug = row.slug?.trim() || row.id;
-  const description = productMetaDescription([row.ai_summary, row.short_description, row.ai_description, row.description]);
+  // Z-138/Z-141: SKU fora do catálogo nunca chega aqui (fetchPublicProduct já
+  // devolveu null e a rota respondeu 404 antes) — a camada de conteúdo só é
+  // lida para um produto que a view pública confirmou que existe agora.
+  // `contentIndexPath` só existe para teste; produção sempre usa o padrão.
+  const content = contentIndexPath ? readProductContent(row.sku.trim(), contentIndexPath) : readProductContent(row.sku.trim());
+  const description = content?.seo?.descricao
+    ?? productMetaDescription([row.ai_summary, row.short_description, row.ai_description, row.description]);
   const images = imageCandidates(row);
   const imageUrl = images[0] || `${siteOrigin}/images/product-placeholder.svg`;
   return {
-    title: `${row.name.trim()} | Promo Brindes`,
+    title: content?.seo?.titulo ? `${content.seo.titulo} | Promo Brindes` : `${row.name.trim()} | Promo Brindes`,
     description,
     canonicalUrl: `${siteOrigin}/produto/${encodeURIComponent(slug)}`,
     imageUrl,
