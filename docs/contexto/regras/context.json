@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b31100359447eaa6cc0bc10fbcb5a789cfe3318e",
+  "sha": "843510e59f4f98c0d8d7d6b460d4e7eb334f56e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-09 20:13 UTC",
-  "files_total": 1043,
-  "code_files": 722,
-  "code_lines": 114404,
+  "generated_at": "2026-12-11 01:33 UTC",
+  "files_total": 1072,
+  "code_files": 739,
+  "code_lines": 116595,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "aa1a5fa87a1b4034",
+ "facts_hash": "fd78f821b5f90c93",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76,7 +76,7 @@
    "test:watch": "vitest",
    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
    "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "db:migration-names:check": "node scripts/validate-migration-names.mjs",
    "test:node": "node scripts/run-node-tests.mjs",
    "test:migration-names": "node --test tests/validate-migration-names.node.mjs",
@@ -163,8 +163,11 @@
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
    "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
    "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
+   "voz:check": "node scripts/validate-voice.mjs",
+   "test:voz": "node --test tests/validate-voice.node.mjs",
    "planos:indice": "node scripts/gerar-indice-etapas.mjs",
    "test:planos-indice": "node --test tests/planos-indice.node.mjs",
+   "metrics:weekly": "node scripts/metrics/weekly.mjs",
    "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
    "vitest:node": "vitest run --config vitest.node.config.ts"
   },
@@ -358,10 +361,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 342,
+   ".ts": 351,
    ".sql": 147,
-   ".tsx": 143,
-   ".mjs": 81,
+   ".tsx": 144,
+   ".mjs": 88,
    ".py": 8,
    ".js": 1
   },
@@ -9262,7 +9265,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -9535,7 +9538,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 53
+    "deps_count": 54
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -9923,6 +9926,10 @@
     "file": "src/lib/useInitialSuccessScroll.ts"
    },
    {
+    "name": "useIsMobileViewport",
+    "file": "src/lib/useIsMobileViewport.ts"
+   },
+   {
     "name": "useNearViewport",
     "file": "src/lib/useNearViewport.ts"
    },
@@ -10287,7 +10294,7 @@
   {
    "module": "e2e",
    "files": 25,
-   "lines": 4777,
+   "lines": 4797,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10332,8 +10339,8 @@
   },
   {
    "module": "scripts",
-   "files": 52,
-   "lines": 23944,
+   "files": 55,
+   "lines": 24584,
    "tables": [
     "a",
     "contacts",
@@ -10364,24 +10371,27 @@
     "graphify.mjs: GRAPH_FINGERPRINT_CONFIG_FILES, assertSafeRoot, readProjectConfig, loadGraphIgnorePatterns, isGraphIgnored, listSourceFiles",
     "normalize-vercel-deployment-url.mjs: normalizeVercelDeploymentUrl",
     "run-node-tests.mjs: EXCLUDED_SUITES, gateSuites",
-    "smoke-deployment.mjs: runSmoke",
+    "smoke-deployment.mjs: cspDirective, runSmoke",
     "soak-test-notification-queue.mjs: maxBackoffBeforeAttemptMs, parseSoakConfig, percentile, isTerminalDelivery, summarizeFinalRows, evaluateSoakGoals",
     "validate-agent-instructions.mjs: AGENTS_FILE, CLAUDE_FILE, DOCS_DIR, SKILL_NAME, SKILL_FILES, REQUIRED_SECTIONS",
-    "validate-analytics-contract.mjs: declaredEvents, emittedEvents, auditContract",
+    "validate-analytics-contract.mjs: declaredEvents, emittedEvents, auditContract, readAnalyticsBaseline",
     "validate-closure-ledger.mjs: parseCsv, validateLedger",
     "validate-commercial-claims.mjs: INVENTORY_PATH, listCodeFiles, validateClaims, findLineDrift, fixLineDrift, readInventoryFromDisk",
     "validate-env-example.mjs: extractEnvNames, extractViteConfigEnv, findUndocumentedConfigEnvVars, findUndocumentedWorkflowSecrets, findUndocumentedEnvVars",
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
-    "validate-persuasion-limits.mjs: LIMITS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs, findPersuasionViolations",
+    "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs",
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
+    "validate-voice.mjs: VOICE_RULES, BUTTON_EMOJI, NON_VISIBLE_FILES, BUTTON_EMOJI_LIMIT, quotedStrings, jsxTexts",
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "render-workflow-docs.mjs: extrairDocs, extrairNaoEBug, gerar",
+    "import-sheet.mjs: parseSheet, rowToProduct, importSheet",
     "gerar-banco.mjs: PROJETO_SITE, PROJETO_CATALOGO_CANONICO, LIMIARES, PARECE_CREDENCIAL, CODIGO_DE_ERRO, extrairInventario",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
+    "weekly.mjs: METRICS_DIR, API_BASE, BLOCK_START, BLOCK_END, FUNNEL_STEPS, isoWeekBounds",
     "generate.py: is_app_code, is_rule_source, log, read_text, redact, rel",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, fail",
     "test_generate.py: CurrentSqlSourcesTests, SqlFixture, SqlFinalStateTests, CodeHeuristicsTests, CliTests, load_tests",
@@ -10427,6 +10437,7 @@
    ],
    "imports_modules": [
     "api",
+    "shared",
     "src/b",
     "src/components",
     "src/config",
@@ -10469,12 +10480,14 @@
     "scripts/validate-persuasion-limits.mjs",
     "scripts/validate-site-supabase-target.mjs",
     "scripts/validate-visual-approvals.mjs",
+    "scripts/validate-voice.mjs",
     "scripts/verify-vercel-artifact.mjs",
     "scripts/_lib/supabaseDbQuery.mjs",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/render-workflow-docs.mjs",
+    "scripts/content/import-sheet.mjs",
     "scripts/inventario/banco.sql",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/mudou-conteudo.mjs",
@@ -10482,6 +10495,7 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/maintenance/run.mjs",
     "scripts/maintenance/typecheck.mjs",
+    "scripts/metrics/weekly.mjs",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
@@ -10494,8 +10508,8 @@
   },
   {
    "module": "shared",
-   "files": 18,
-   "lines": 2345,
+   "files": 19,
+   "lines": 2464,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10506,6 +10520,7 @@
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, ideaLandingIds, IDEA_INDEX_PATH",
     "pageMeta.ts: PageMeta, publicPageMeta",
+    "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion",
     "site-database.types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums",
     "siteMap.ts: SITE_MAP_PATH, siteMapFixedLinks",
@@ -10538,6 +10553,7 @@
     "shared/contactRules.ts",
     "shared/ideaLandingPages.ts",
     "shared/pageMeta.ts",
+    "shared/persuasionLimits.ts",
     "shared/privacyNotice.ts",
     "shared/site-database.types.ts",
     "shared/siteMap.ts",
@@ -10644,7 +10660,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 406,
+   "lines": 425,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -10844,8 +10860,8 @@
   },
   {
    "module": "src/lib",
-   "files": 158,
-   "lines": 15116,
+   "files": 167,
+   "lines": 16007,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -10879,15 +10895,15 @@
     "customerSelections.ts: SavedSelectionReference, SavedSelection, referencesFromCart, listMySelections, saveMySelection, setMySelectionArchived",
     "dialogLayer.ts: DialogLayerOptions, useDialogLayer",
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
+    "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "hooks.ts: clearCatalogCache, useCatalog, useCategories, useAllCategories, useProduct",
     "http.ts: REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE, SubmissionAttempt, createClientRequestId, getOrCreateSubmissionAttempt, clearSubmissionAttempt",
     "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding, ideaCatalogUrl",
     "images.ts: replaceBrokenProductImage",
     "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity",
     "kitDraft.ts: KitDraftComponent, KitDraft, KitTemplateOption, kitDraftFromState, hasKitContent, saveKitDraft",
-    "navigation.ts: NavSection, navSections, navItems, navLabelFor, QUOTE_PAGE_LABEL, CUSTOMER_AREA_LABEL",
-    "overlayDismiss.ts: backdropDismissProps, restoreFocus",
-    "personalDataReset.ts: clearPersonalQuoteStorage"
+    "localStore.ts: getLocal, setLocal, removeLocal, sweepExpiredLocal, clearLocalPrefix, LOCAL_STORE_PREFIX",
+    "navigation.ts: NavSection, navSections, navItems, navLabelFor, QUOTE_PAGE_LABEL, CUSTOMER_AREA_LABEL"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -10906,6 +10922,7 @@
     "vitest"
    ],
    "imports_modules": [
+    "docs",
     "shared",
     "src/App.tsx?raw",
     "src/context",
@@ -10976,6 +10993,8 @@
     "src/lib/dialogLayer.ts",
     "src/lib/experiments.test.ts",
     "src/lib/experiments.ts",
+    "src/lib/featureFlags.test.ts",
+    "src/lib/featureFlags.ts",
     "src/lib/hooks.catalogCache.test.tsx",
     "src/lib/hooks.categories.test.tsx",
     "src/lib/hooks.ts",
@@ -10988,10 +11007,8 @@
     "src/lib/kitBuilder.ts",
     "src/lib/kitDraft.test.ts",
     "src/lib/kitDraft.ts",
-    "src/lib/navigation.ts",
-    "src/lib/overlayDismiss.test.ts",
-    "src/lib/overlayDismiss.ts",
-    "src/lib/personalDataReset.ts"
+    "src/lib/localStore.test.ts",
+    "src/lib/localStore.ts"
    ]
   },
   {
@@ -11109,24 +11126,25 @@
   },
   {
    "module": "tests",
-   "files": 135,
-   "lines": 19269,
+   "files": 139,
+   "lines": 19771,
    "tables": [
     "constructor",
     "quote_requests",
     "toString"
    ],
    "exports": [
+    "vendor-pg4-headers.node.mjs: PORTED_DIR, HEADER_PATTERN, checkHeader, listPortedFiles",
     "leadContractHarness.ts: responseDouble, leadRequest, FROZEN_NOW, contactPayload, quotePayload, configureLeadEnvironment",
     "postEndpoints.ts: ASSET_ID, PROPOSAL_ID, SELECTION_, MANAGEMENT_, SELECTION_ITEM, PostEndpoint"
    ],
    "docs": [
     "inventario-banco-sql.node.mjs: scripts/inventario/banco.sql contra um PostgreSQL de verdade, descartável, com as migrations reais de site-supabase/supabase/migrations. Prova o que o teste estático não prova: a consulta roda inteira numa transação SOMENTE LEITURA, como papel de leitura, e devolve o que promete. Precisa de initdb/p …",
     "inventario-estado.node.mjs: Guarda do inventário do estado real: funções puras e CLI de scripts/inventario/. Nenhum teste toca banco, rede externa ou credencial — respostas sintéticas, `fetch` falso e, nos testes de CLI, um servidor HTTP em 127.0.0.1 e um repositório git descartável. O banco.sql contra um PostgreSQL de verdade …",
+    "vendor-pg4-headers.node.mjs: Gate do plano Z (Z-005): todo arquivo portado do Promo Gifts V4 carrega o cabeçalho de origem. Sem isso, correção feita no V4 não é rastreável aqui e vira duas verdades sobre a mesma regra de catálogo.",
     "payload-size.contract.test.ts: E-024: corpo acima do teto é recusado com 413 ANTES de qualquer parse, e o `rawBody` não é lido quando o `content-length` já excede.",
     "app-shell-sem-tela-branca.test.ts: @vitest-environment node",
-    "areas-seguras-e-camadas.test.ts: @vitest-environment node",
-    "campo-sem-zoom.test.ts: @vitest-environment node"
+    "areas-seguras-e-camadas.test.ts: @vitest-environment node"
    ],
    "deps": [
     "@testing-library/react",
@@ -11160,12 +11178,14 @@
     "tests/check-performance-budget.node.mjs",
     "tests/ci-health-metrics.node.mjs",
     "tests/closure-ledger.node.mjs",
+    "tests/content-import-sheet.node.mjs",
     "tests/database-drift-diff.node.mjs",
     "tests/generate-database-docs.node.mjs",
     "tests/generate-site-api-jwt.node.mjs",
     "tests/graphify-tools.node.mjs",
     "tests/inventario-banco-sql.node.mjs",
     "tests/inventario-estado.node.mjs",
+    "tests/metrics-weekly.node.mjs",
     "tests/normalize-vercel-deployment-url.node.mjs",
     "tests/orphan-refs.node.mjs",
     "tests/planos-indice.node.mjs",
@@ -11189,6 +11209,8 @@
     "tests/validate-persuasion-limits.node.mjs",
     "tests/validate-site-supabase-target.node.mjs",
     "tests/validate-visual-approvals.node.mjs",
+    "tests/validate-voice.node.mjs",
+    "tests/vendor-pg4-headers.node.mjs",
     "tests/verify-shared-selection-contract.node.mjs",
     "tests/api/architecture-boundaries.test.ts",
     "tests/api/briefing-assets.test.ts",
@@ -11230,11 +11252,7 @@
     "tests/api/contracts/media-type.contract.test.ts",
     "tests/api/contracts/payload-size.contract.test.ts",
     "tests/api/contracts/postEndpoints.ts",
-    "tests/api/contracts/response-shapes.contract.test.ts",
-    "tests/api/contracts/validation-matrix.contract.test.ts",
-    "tests/scripts/app-shell-sem-tela-branca.test.ts",
-    "tests/scripts/areas-seguras-e-camadas.test.ts",
-    "tests/scripts/campo-sem-zoom.test.ts"
+    "tests/api/contracts/response-shapes.contract.test.ts"
    ]
   }
  ],
@@ -11693,6 +11711,9 @@
    "UPDATE_V1_FIXTURES": [
     "tests/api/contracts/backward-compatibility.contract.test.ts"
    ],
+   "VERCEL_ANALYTICS_TOKEN": [
+    "scripts/metrics/weekly.mjs"
+   ],
    "VERCEL_BRANCH_URL": [
     "api/_lib/siteOrigin.ts",
     "tests/api/site-origin.test.ts"
@@ -11707,6 +11728,18 @@
     "tests/api/site-origin.test.ts",
     "tests/validate-env-example.node.mjs",
     "vite.config.ts"
+   ],
+   "VERCEL_ORG_ID": [
+    "scripts/metrics/weekly.mjs"
+   ],
+   "VERCEL_PROJECT_ID": [
+    "scripts/metrics/weekly.mjs"
+   ],
+   "VERCEL_PROJECT_NAME": [
+    "scripts/metrics/weekly.mjs"
+   ],
+   "VERCEL_TEAM_ID": [
+    "scripts/metrics/weekly.mjs"
    ],
    "VERCEL_URL": [
     "api/_lib/siteOrigin.ts",
@@ -12383,6 +12416,11 @@
     "values": "onboarding | eventos | clientes-vip | sustentaveis"
    },
    {
+    "file": "shared/persuasionLimits.ts",
+    "name": "EXPERIENCE_EXIT_VALUES",
+    "values": "'catalogo', 'contato'"
+   },
+   {
     "file": "src/types.ts",
     "name": "CampaignMoment",
     "values": "onboarding | evento | relacionamento | reconhecimento | sazonal"
@@ -12478,6 +12516,51 @@
     "values": "categoria | cor | material | campanha | destaque | personalizavel | embalagem | ocasiao | ordem"
    },
    {
+    "file": "src/lib/analytics.ts",
+    "name": "FeedItemType",
+    "values": "produto | tendencia | combinacao"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "PositionBand",
+    "values": "1-5 | 6-20 | 21+"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "ExperienceOrigin",
+    "values": "feed | catalogo | quiz | swipe | duelo | kit | revista | ideias | tendencias | produto"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "ExperienceSurface",
+    "values": "feed | quiz | kit | revista | ideias | tendencias | combinacao"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "ShareMode",
+    "values": "native | copy"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "TechniqueGroup",
+    "values": "impressao | gravacao | bordado | outra"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "IdeaErrorReason",
+    "values": "network | timeout | rate_limited | server | validation | unknown"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "SessionReturn",
+    "values": "sim | nao"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "ReturnDayBand",
+    "values": "1-7 | 8-30 | 31+"
+   },
+   {
     "file": "src/lib/briefingAssets.ts",
     "name": "BriefingAssetKind",
     "values": "logo | reference"
@@ -12541,6 +12624,11 @@
     "file": "src/lib/experiments.ts",
     "name": "ExperimentCohort",
     "values": "a | b"
+   },
+   {
+    "file": "src/lib/featureFlags.ts",
+    "name": "FeatureFlag",
+    "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed"
    },
    {
     "file": "src/lib/productBadges.ts",
@@ -13357,6 +13445,26 @@
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
    },
    {
+    "file": "scripts/content/import-sheet.mjs",
+    "msg": "SKU ${row.sku} sem atualizadoEm"
+   },
+   {
+    "file": "scripts/content/import-sheet.mjs",
+    "msg": "SKU ${row.sku}: indiceDeUso precisa de fonte"
+   },
+   {
+    "file": "scripts/content/import-sheet.mjs",
+    "msg": "linha sem sku"
+   },
+   {
+    "file": "scripts/content/import-sheet.mjs",
+    "msg": "planilha sem coluna obrigatoria: ${missing.join("
+   },
+   {
+    "file": "scripts/content/import-sheet.mjs",
+    "msg": "planilha vazia"
+   },
+   {
     "file": "scripts/inventario/gerar-banco.mjs",
     "msg": "Management API ${caminho}: ${falha} em ${TENTATIVAS} tentativas"
    },
@@ -13471,6 +13579,42 @@
    {
     "file": "scripts/maintenance/run.mjs",
     "msg": "pending_patch"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "--out precisa apontar para um arquivo dentro do repositorio (recebi: ${out})"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "--since e --until andam juntos"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "--since/--until precisam ser data ISO"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "--until precisa ser depois de --since"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "--week precisa ser AAAA-SWW, por exemplo 2026-S49"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "VERCEL_ANALYTICS_TOKEN ausente"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "VERCEL_PROJECT_ID ausente"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "Vercel API ${response.status} em ${endpoint}: ${body.slice(0, 200)}"
+   },
+   {
+    "file": "scripts/metrics/weekly.mjs",
+    "msg": "argumento desconhecido: ${arg}"
    },
    {
     "file": "scripts/regras_negocio/test_generate.py",
@@ -14005,6 +14149,18 @@
     "text": "A regra fica aqui, compartilhada pelas duas camadas."
    },
    {
+    "file": "shared/persuasionLimits.ts",
+    "text": "* Limite 7: experiência sem saída vira armadilha de navegação. */"
+   },
+   {
+    "file": "shared/persuasionLimits.ts",
+    "text": "* Limite 8: resultado de quiz/swipe não classifica a pessoa. \"básico\","
+   },
+   {
+    "file": "shared/persuasionLimits.ts",
+    "text": "\"sem graça\" e \"errado\" dizem que a escolha foi inferior — a regra é descrever"
+   },
+   {
     "file": "shared/siteMap.ts",
     "text": "`api/sitemap.ts` leem daqui: a lista de seções publicadas não pode divergir"
    },
@@ -14047,6 +14203,10 @@
    {
     "file": "src/App.tsx",
     "text": "capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra,"
+   },
+   {
+    "file": "src/App.tsx",
+    "text": "interação) e a atividade apenas alimenta o relógio da sessão — gravar a cada"
    },
    {
     "file": "src/types.ts",
@@ -14143,6 +14303,14 @@
    {
     "file": "src/context/QuoteCartContext.tsx",
     "text": "Private browsing or a full storage quota must not block the quote journey."
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "text": "que nenhum lote posterior volte a editar este arquivo. Regra do contrato:"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "text": "Z-008: no máximo duas propriedades por evento — o plano de analytics cobra"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -14293,6 +14461,10 @@
     "text": "Um mesmo produto/variante não pode representar simultaneamente um item"
    },
    {
+    "file": "src/lib/localStore.ts",
+    "text": "Z-013: tudo que o site guarda de anônimo no navegador tem prefixo e prazo."
+   },
+   {
     "file": "src/lib/productApplications.ts",
     "text": "producao no mesmo dia: o prazo continua dependendo do orcamento."
    },
@@ -14387,6 +14559,10 @@
    {
     "file": "src/lib/search.ts",
     "text": "* Sugere somente correções inequívocas de termos editoriais. Códigos e consultas"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "text": "expira em 12 meses — o evento que sai daqui só leva `retorno` e uma faixa de dias."
    },
    {
     "file": "src/lib/sharedSelection.ts",
@@ -16014,6 +16190,16 @@
     "value": "24"
    },
    {
+    "file": "shared/persuasionLimits.ts",
+    "name": "EXPERIENCE_ATTRIBUTE",
+    "value": "'data-experiencia'"
+   },
+   {
+    "file": "shared/persuasionLimits.ts",
+    "name": "EXPERIENCE_EXIT_ATTRIBUTE",
+    "value": "'data-saida'"
+   },
+   {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
     "value": "'2026-09-08'"
@@ -16062,6 +16248,16 @@
     "file": "src/context/QuoteCartContext.tsx",
     "name": "NOTICE_MIN_DURATION_MS",
     "value": "10_000"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "FEED_VIEW_ITEM_LIMIT",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "FEED_VIEW_SESSION_RATE",
+    "value": "0.2"
    },
    {
     "file": "src/lib/briefingAssets.ts",
@@ -16157,6 +16353,11 @@
     "file": "src/lib/kitDraft.ts",
     "name": "MAX_AGE_MS",
     "value": "24 * 60 * 60 * 1_000"
+   },
+   {
+    "file": "src/lib/localStore.ts",
+    "name": "TTL_MS",
+    "value": "30 * 24 * 60 * 60 * 1000"
    },
    {
     "file": "src/lib/navigation.ts",
@@ -16267,6 +16468,26 @@
     "file": "src/lib/searchDraft.ts",
     "name": "DELAY_MS",
     "value": "400"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "name": "SESSION_IDLE_MS",
+    "value": "30 * 60 * 1000"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "name": "RETURNING_TTL_MS",
+    "value": "365 * 24 * 60 * 60 * 1000"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "name": "ACTIVITY_WRITE_MS",
+    "value": "60 * 1000"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "name": "DAY_MS",
+    "value": "24 * 60 * 60 * 1000"
    },
    {
     "file": "src/lib/sharedSelection.ts",
@@ -17278,6 +17499,12 @@
     "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …"
    },
    {
+    "file": "src/lib/analytics.ts",
+    "name": "shouldTrackFeedItemView",
+    "params": "position: number, sessionSelected: boolean",
+    "body": "return position <= FEED_VIEW_ITEM_LIMIT || sessionSelected;"
+   },
+   {
     "file": "src/lib/catalogRanking.ts",
     "name": "campaignScore",
     "params": "product: CatalogProduct, campaign?: CampaignSelection",
@@ -17664,12 +17891,28 @@
     "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    },
    {
+    "file": "src/lib/localStore.ts",
+    "line": "const TTL_MS = 30 * 24 * 60 * 60 * 1000;"
+   },
+   {
     "file": "src/lib/quoteDraft.ts",
     "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    },
    {
     "file": "src/lib/quoteReceipt.ts",
     "line": "const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "line": "const DAY_MS = 24 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "line": "export const RETURNING_TTL_MS = 365 * 24 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/session.ts",
+    "line": "export const SESSION_IDLE_MS = 30 * 60 * 1000;"
    }
   ],
   "percents": [
@@ -17684,6 +17927,14 @@
    {
     "file": "src/components/GlitchText.tsx",
     "line": "'--glitch-before-duration': `${speed * 0.85}s`,"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "line": "* mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o"
+   },
+   {
+    "file": "src/lib/featureFlags.ts",
+    "line": "// 10% depois de 30 dias é desligada pela flag e volta para \"adiada\"."
    },
    {
     "file": "src/pages/IdeaLandingPage.tsx",
@@ -24209,6 +24460,50 @@
    },
    {
     "file": "src/lib/analytics.test.ts",
+    "name": "eventos das experiências novas (Z-008)"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "os eventos do anexo C estão todos no mapa, sem repetição"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "nenhum evento novo aceita mais de duas propriedades"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "nenhuma propriedade nova é texto livre"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "descarta propriedade fora da lista branca e não vaza título nem nome de item"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "mede início de sessão uma vez, com retorno em booleano e faixa de dias"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "agrupa a posição em faixas fechadas nas bordas"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "amostra feed_item_view: 20 primeiros itens sempre, resto em 20% das sessões"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "redação de URL cobre as rotas das experiências novas"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "sessão de aba e marca de retorno (Z-019)"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "o App monta o rastreador de sessão acima do Analytics"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
     "name": "faixas de idade do rascunho e de tempo até a primeira seleção"
    },
    {
@@ -25236,6 +25531,22 @@
     "name": "ligado: cria o identificador local uma vez e devolve a faixa"
    },
    {
+    "file": "src/lib/featureFlags.test.ts",
+    "name": "flags de experiência (Z-007)"
+   },
+   {
+    "file": "src/lib/featureFlags.test.ts",
+    "name": "declara as sete flags do plano"
+   },
+   {
+    "file": "src/lib/featureFlags.test.ts",
+    "name": "nasce tudo desligado quando o ambiente não define nada"
+   },
+   {
+    "file": "src/lib/featureFlags.test.ts",
+    "name": "só valores inequívocos ligam a flag"
+   },
+   {
     "file": "src/lib/hooks.catalogCache.test.tsx",
     "name": "E-126: useCatalog guarda o último resultado por consulta"
    },
@@ -25456,6 +25767,34 @@
     "name": "estrutura desconhecida é descartada em vez de quebrar a tela"
    },
    {
+    "file": "src/lib/localStore.test.ts",
+    "name": "armazenamento local com prefixo e expiração (Z-013)"
+   },
+   {
+    "file": "src/lib/localStore.test.ts",
+    "name": "grava sempre com o prefixo pb:"
+   },
+   {
+    "file": "src/lib/localStore.test.ts",
+    "name": "expira no prazo padrão de 30 dias"
+   },
+   {
+    "file": "src/lib/localStore.test.ts",
+    "name": "remove e limpa o prefixo inteiro sem tocar em chave de outro sistema"
+   },
+   {
+    "file": "src/lib/localStore.test.ts",
+    "name": "varre expirados na carga do módulo sem apagar o que ainda vale"
+   },
+   {
+    "file": "src/lib/localStore.test.ts",
+    "name": "cai para memória quando o localStorage lança, sem quebrar a tela"
+   },
+   {
+    "file": "src/lib/localStore.test.ts",
+    "name": "ignora valor corrompido em vez de vazar string qualquer"
+   },
+   {
     "file": "src/lib/overlayDismiss.test.ts",
     "name": "fechamento pelo fundo (N-042)"
    },
@@ -25502,6 +25841,18 @@
    {
     "file": "src/lib/overlayDismiss.test.ts",
     "name": "não rola a página ao devolver o foco, nem no gatilho nem no conteúdo"
+   },
+   {
+    "file": "src/lib/personalDataReset.test.ts",
+    "name": "limpeza de dados pessoais alcança o prefixo pb: (Z-013)"
+   },
+   {
+    "file": "src/lib/personalDataReset.test.ts",
+    "name": "apaga tudo o que o localStore guarda sob o prefixo"
+   },
+   {
+    "file": "src/lib/personalDataReset.test.ts",
+    "name": "preserva a seleção de produtos, que vive fora do prefixo"
    },
    {
     "file": "src/lib/privacyNotice.test.ts",
@@ -26088,6 +26439,38 @@
     "name": "mapeia só os campos de contato conhecidos, mantendo o primeiro recado de cada um"
    },
    {
+    "file": "src/lib/session.test.ts",
+    "name": "memória de retorno sem identificador (Z-019)"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "primeira visita grava só a data e não inventa faixa de dias"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "mesmo dia ainda é primeira visita; dias seguintes viram faixa"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "agrupa os dias em faixas fechadas nas bordas"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "emite session_start uma vez por sessão"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "sessão expira depois de 30 min sem interação"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "aba nova começa sessão nova mesmo com retorno já conhecido"
+   },
+   {
+    "file": "src/lib/session.test.ts",
+    "name": "a flag de retorno apaga sem tocar em dado pessoal (botão de apagar dados)"
+   },
+   {
     "file": "src/lib/sharedSelection.test.ts",
     "name": "sharedSelection"
    },
@@ -26362,6 +26745,22 @@
    {
     "file": "src/lib/useInitialSuccessScroll.test.tsx",
     "name": "sem título, a rolagem continua funcionando e nada estoura"
+   },
+   {
+    "file": "src/lib/useIsMobileViewport.test.tsx",
+    "name": "detecção de viewport mobile (Z-012)"
+   },
+   {
+    "file": "src/lib/useIsMobileViewport.test.tsx",
+    "name": "usa a mesma media query do CSS"
+   },
+   {
+    "file": "src/lib/useIsMobileViewport.test.tsx",
+    "name": "nasce false e acompanha a mudança de largura"
+   },
+   {
+    "file": "src/lib/useIsMobileViewport.test.tsx",
+    "name": "respeita o valor inicial de quem já abre em tela pequena"
    },
    {
     "file": "src/lib/useOccasionFavorites.test.tsx",
@@ -27556,6 +27955,26 @@
     "name": "CLI roda por caminho com symlink e sai com código 1 e mensagem única quando o ledger não é verificável"
    },
    {
+    "file": "tests/content-import-sheet.node.mjs",
+    "name": "le a planilha modelo publicada no repositorio"
+   },
+   {
+    "file": "tests/content-import-sheet.node.mjs",
+    "name": "campo vazio sai do JSON em vez de virar string vazia"
+   },
+   {
+    "file": "tests/content-import-sheet.node.mjs",
+    "name": "reprova SKU sem data e indice sem fonte"
+   },
+   {
+    "file": "tests/content-import-sheet.node.mjs",
+    "name": "lista composta usa | e aceita planilha separada por virgula"
+   },
+   {
+    "file": "tests/content-import-sheet.node.mjs",
+    "name": "escreve um arquivo por SKU no diretorio de saida"
+   },
+   {
     "file": "tests/database-drift-diff.node.mjs",
     "name": "a allowlist versionada é válida e começa só relatório, sem itens"
    },
@@ -28140,6 +28559,58 @@
     "name": "CLI mudou-conteudo: sem decisão não imprime valor (argumento errado = 2, git ausente = 1)"
    },
    {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "a semana ISO comeca na segunda e fecha no domingo 23:59:59.999"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "a virada de ano respeita a semana ISO, nao o mes"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "--week aponta para a segunda-feira daquela semana"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "--since/--until precisam andar juntos e na ordem certa"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "sem token ou projeto o cliente falha antes de qualquer requisicao"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "a requisicao leva token, projeto, time e os parametros do endpoint"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "resposta de erro da API vira mensagem que diz o status e o endpoint"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "o relatorio junta dispositivos, dias e funil na ordem das etapas"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "a tabela usa taxas, nomeia o evento e declara o que vem do Champions"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "rodar duas vezes na mesma semana troca o bloco, nunca duplica"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "texto escrito a mao no arquivo sobrevive a atualizacao do bloco"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "--out so grava dentro do repositorio"
+   },
+   {
+    "file": "tests/metrics-weekly.node.mjs",
+    "name": "grava o relatorio em arquivo novo e reescreve o bloco no existente"
+   },
+   {
     "file": "tests/normalize-vercel-deployment-url.node.mjs",
     "name": "adiciona https somente quando a CLI devolve hostname"
    },
@@ -28198,6 +28669,10 @@
    {
     "file": "tests/planos-indice.node.mjs",
     "name": "o índice declara que "
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/"
    },
    {
     "file": "tests/queue-concurrency.node.mjs",
@@ -28390,6 +28865,10 @@
    {
     "file": "tests/smoke-deployment.node.mjs",
     "name": "CLI roda quando o script é chamado por symlink"
+   },
+   {
+    "file": "tests/smoke-deployment.node.mjs",
+    "name": "cspDirective lê a diretiva certa, ignora prefixo parecido e devolve null quando falta"
    },
    {
     "file": "tests/soak-test-notification-queue.node.mjs",
@@ -28705,7 +29184,7 @@
    },
    {
     "file": "tests/validate-analytics-contract.node.mjs",
-    "name": "repo atual: nenhum disparo fora do mapa e nenhuma dívida pendente"
+    "name": "repo atual: nenhum disparo fora do mapa e linha de base em dia"
    },
    {
     "file": "tests/validate-analytics-contract.node.mjs",
@@ -28778,6 +29257,14 @@
    {
     "file": "tests/validate-commercial-claims.node.mjs",
     "name": "afirmacao de ausencia reprova quando aparece provedor de pagamento"
+   },
+   {
+    "file": "tests/validate-commercial-claims.node.mjs",
+    "name": "o padrao de AC-03 nao confunde "
+   },
+   {
+    "file": "tests/validate-commercial-claims.node.mjs",
+    "name": "/** Botão "
    },
    {
     "file": "tests/validate-commercial-claims.node.mjs",
@@ -29158,6 +29645,66 @@
    {
     "file": "tests/validate-visual-approvals.node.mjs",
     "name": "registro real do repositorio está íntegro"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "G01 reprova termo de contrato e aprova o rotulo do guia"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "G02 reprova "
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "G05 reprova giria, palavra de efeito e exclamacao dupla"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "G06 reprova tratamento por senhor e mantem "
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "texto solto entre tags JSX tambem entra na varredura"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "emoji em rotulo de botao reprova; o "
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "comentario que cita a palavra proibida nao conta como texto visivel"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "strings vazias, numeros e atributos nao entram na varredura"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "as exclusoes declaradas existem no repositorio"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "cada regra tem id do achado que a originou e correcao escrita"
+   },
+   {
+    "file": "tests/validate-voice.node.mjs",
+    "name": "a interface real do repositorio passa pelo validador"
+   },
+   {
+    "file": "tests/vendor-pg4-headers.node.mjs",
+    "name": "a pasta de código portado tem README com a política"
+   },
+   {
+    "file": "tests/vendor-pg4-headers.node.mjs",
+    "name": "todo arquivo em src/lib/pg4/ tem cabeçalho válido"
+   },
+   {
+    "file": "tests/vendor-pg4-headers.node.mjs",
+    "name": "o verificador reprova cabeçalho ausente, sha curto e alterações vazias"
+   },
+   {
+    "file": "tests/vendor-pg4-headers.node.mjs",
+    "name": "o verificador aceita cabeçalho válido mesmo com linha em branco acima"
    },
    {
     "file": "tests/verify-shared-selection-contract.node.mjs",
@@ -41640,7 +42187,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2366,
+   "lines": 2386,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -41995,7 +42542,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 385,
+   "lines": 402,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -42131,7 +42678,7 @@
   },
   "scripts/gerar-indice-etapas.mjs": {
    "path": "scripts/gerar-indice-etapas.mjs",
-   "lines": 163,
+   "lines": 187,
    "params": [
     {
      "name": "OUT",
@@ -42339,8 +42886,9 @@
   },
   "scripts/smoke-deployment.mjs": {
    "path": "scripts/smoke-deployment.mjs",
-   "lines": 169,
+   "lines": 183,
    "exports": [
+    "function cspDirective",
     "function runSmoke"
    ],
    "env": [
@@ -42551,11 +43099,12 @@
   },
   "scripts/validate-analytics-contract.mjs": {
    "path": "scripts/validate-analytics-contract.mjs",
-   "lines": 79,
+   "lines": 83,
    "exports": [
     "function declaredEvents",
     "function emittedEvents",
-    "function auditContract"
+    "function auditContract",
+    "function readAnalyticsBaseline"
    ],
    "doc": "!/usr/bin/env node N-198: `FunnelEventMap` é o contrato, mas nada impedia divergir — evento declarado sem disparo (ou disparo fora do mapa) só aparecia em produção, quando o provedor recusa a propriedade. Este gate compara os dois lados."
   },
@@ -42698,15 +43247,23 @@
    "lines": 314,
    "exports": [
     "const LIMITS",
+    "const STRUCTURAL_LIMIT_IDS",
     "function foldText",
     "function listInterfaceFiles",
     "function stripJsComments",
     "function findDefaultCheckedConsentInputs",
+    "function findMissingExperienceExits",
+    "function findNegativeResultLabels",
     "function findPersuasionViolations",
     "function persuasionSummary"
    ],
    "rule_comments": [
     "Etapa 009 do plano Carnegie (limites de persuasao). O site nao pode usar urgencia",
+    "Limite 8 vale para o arquivo de resultado de quiz/swipe, em qualquer ordem",
+    "* Limite 7 (Z-009): componente com `data-experiencia` precisa de um link de saida",
+    "armadilha de navegacao — foi o achado do plano Z que gerou a regra.",
+    "* Limite 8 (Z-009): resultado de quiz/swipe nao classifica a escolha do visitante.",
+    "\"basico\", \"sem graca\", \"errado\" dizem que ele escolheu pior; a regra e dizer o",
     "Comentario que cita o padrao (para documentar a regra) nao e promessa na tela."
    ]
   },
@@ -42752,6 +43309,21 @@
      "body": "const errors = []; const byPath = new Map(files.map((file) => [file.path, file])); const approvals = new Map(); for (const approval of registry.approvals ?? []) { // Map sobrescreveria em silencio: dois registros com o mesmo id fazem o // primeiro sumir, e os assets ligados a ele passariam a apontar para a // decisao do segundo (outra tela, outra data) sem ninguem notar. if (approvals.has(approval.id)) { errors.push(`aprovacao ${approval.id} repetida no registro`); continue; } approvals.set(appr …"
     }
    ]
+  },
+  "scripts/validate-voice.mjs": {
+   "path": "scripts/validate-voice.mjs",
+   "lines": 151,
+   "exports": [
+    "const VOICE_RULES",
+    "const BUTTON_EMOJI",
+    "const NON_VISIBLE_FILES",
+    "const BUTTON_EMOJI_LIMIT",
+    "function quotedStrings",
+    "function jsxTexts",
+    "function buttonLabels",
+    "function checkSource"
+   ],
+   "doc": "!/usr/bin/env node"
   },
   "scripts/verify-vercel-artifact.mjs": {
    "path": "scripts/verify-vercel-artifact.mjs",
@@ -43317,6 +43889,27 @@
     }
    ]
   },
+  "scripts/content/import-sheet.mjs": {
+   "path": "scripts/content/import-sheet.mjs",
+   "lines": 157,
+   "exports": [
+    "function parseSheet",
+    "function rowToProduct",
+    "function importSheet"
+   ],
+   "errors": [
+    "SKU ${row.sku} sem atualizadoEm",
+    "SKU ${row.sku}: indiceDeUso precisa de fonte",
+    "linha sem sku",
+    "planilha sem coluna obrigatoria: ${missing.join(",
+    "planilha vazia"
+   ],
+   "rule_comments": [
+    "exige minimo de caracteres quando o campo existe); lista usa `|` como",
+    "Campo vazio na planilha nao vira `\"\"` no JSON: o schema exige minimo quando o"
+   ],
+   "doc": "!/usr/bin/env node Z-004: a planilha e o caminho curto para marketing preencher o conteudo por SKU sem editar JSON na mao. Este script le `content/planilha-modelo.csv` (ou o arquivo indicado) e escreve `content/produtos/<sku>.json` no formato do Anexo A. Regras que o script aplica, e nao o schema: ` …"
+  },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
    "lines": 275,
@@ -43540,6 +44133,67 @@
    "path": "scripts/maintenance/typecheck.mjs",
    "lines": 110,
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/metrics/weekly.mjs": {
+   "path": "scripts/metrics/weekly.mjs",
+   "lines": 273,
+   "exports": [
+    "const METRICS_DIR",
+    "const API_BASE",
+    "const BLOCK_START",
+    "const BLOCK_END",
+    "const FUNNEL_STEPS",
+    "function isoWeekBounds",
+    "function isoWeekKey",
+    "function isoDate",
+    "function parseArgs",
+    "function createClient",
+    "function sumGroups",
+    "function buildReport",
+    "function renderMarkdown",
+    "function upsertBlock",
+    "function reportPath",
+    "function writeReport"
+   ],
+   "env": [
+    "VERCEL_ANALYTICS_TOKEN",
+    "VERCEL_ORG_ID",
+    "VERCEL_PROJECT_ID",
+    "VERCEL_PROJECT_NAME",
+    "VERCEL_TEAM_ID"
+   ],
+   "errors": [
+    "--out precisa apontar para um arquivo dentro do repositorio (recebi: ${out})",
+    "--since e --until andam juntos",
+    "--since/--until precisam ser data ISO",
+    "--until precisa ser depois de --since",
+    "--week precisa ser AAAA-SWW, por exemplo 2026-S49",
+    "VERCEL_ANALYTICS_TOKEN ausente",
+    "VERCEL_PROJECT_ID ausente",
+    "Vercel API ${response.status} em ${endpoint}: ${body.slice(0, 200)}",
+    "argumento desconhecido: ${arg}"
+   ],
+   "params": [
+    {
+     "name": "API_BASE",
+     "value": "'https://api.vercel.com'"
+    },
+    {
+     "name": "BLOCK_START",
+     "value": "'<!-- metrics:auto:start -->'"
+    },
+    {
+     "name": "BLOCK_END",
+     "value": "'<!-- metrics:auto:end -->'"
+    }
+   ],
+   "rule_comments": [
+    "* Cliente minimo da API: uma funcao `get(path, params)` injetavel no teste. */"
+   ],
+   "doc": "!/usr/bin/env node",
+   "temporal": [
+    "const week = 1 + Math.round((target - firstThursday) / (7 * 24 * 60 * 60 * 1000));"
+   ]
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
@@ -44230,6 +44884,42 @@
     "const publicPageMeta"
    ],
    "doc": "Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. N-054 / E-128: o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição de …"
+  },
+  "shared/persuasionLimits.ts": {
+   "path": "shared/persuasionLimits.ts",
+   "lines": 119,
+   "exports": [
+    "interface PersuasionLimit",
+    "const TEXT_LIMITS",
+    "const EXPERIENCE_ATTRIBUTE",
+    "const EXPERIENCE_EXIT_ATTRIBUTE",
+    "const EXPERIENCE_EXIT_VALUES",
+    "const EXPERIENCE_EXIT_LIMIT",
+    "const NEGATIVE_RESULT_LIMIT",
+    "const NEGATIVE_RESULT_LABELS"
+   ],
+   "enums": [
+    {
+     "name": "EXPERIENCE_EXIT_VALUES",
+     "values": "'catalogo', 'contato'"
+    }
+   ],
+   "params": [
+    {
+     "name": "EXPERIENCE_ATTRIBUTE",
+     "value": "'data-experiencia'"
+    },
+    {
+     "name": "EXPERIENCE_EXIT_ATTRIBUTE",
+     "value": "'data-saida'"
+    }
+   ],
+   "rule_comments": [
+    "* Limite 7: experiência sem saída vira armadilha de navegação. */",
+    "* Limite 8: resultado de quiz/swipe não classifica a pessoa. \"básico\",",
+    "\"sem graça\" e \"errado\" dizem que a escolha foi inferior — a regra é descrever"
+   ],
+   "doc": "Z-009: as oito regras de persuasão e de resultado saem do script e passam a morar aqui, porque o verificador varre `src/`, `api/` e `content/` e a função de IA do Z-269 precisa das mesmas regras sem importar um script de linha de comando. O script continua sendo quem reprova; este arquivo só declara …"
   },
   "shared/privacyNotice.ts": {
    "path": "shared/privacyNotice.ts",
@@ -46646,7 +47336,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 191,
+   "lines": 210,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -46792,7 +47482,8 @@
     }
    ],
    "rule_comments": [
-    "capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra,"
+    "capturá-lo aqui é equivalente a lê-lo no cleanup — mas satisfaz a regra,",
+    "interação) e a atividade apenas alimenta o relógio da sessão — gravar a cada"
    ]
   },
   "src/main.tsx": {
@@ -48144,7 +48835,7 @@
   },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 242,
+   "lines": 341,
    "is_test": true,
    "routes": [
     {
@@ -48191,13 +48882,24 @@
     "filtro aplicado leva dimensão e contagem, nunca o valor escolhido",
     "briefing mede campo, rascunho e e-mail de reserva sem o que foi digitado",
     "origem editorial acompanha visita e seleção quando informada (NOVO-UX-06)",
+    "eventos das experiências novas (Z-008)",
+    "os eventos do anexo C estão todos no mapa, sem repetição",
+    "nenhum evento novo aceita mais de duas propriedades",
+    "nenhuma propriedade nova é texto livre",
+    "descarta propriedade fora da lista branca e não vaza título nem nome de item",
+    "mede início de sessão uma vez, com retorno em booleano e faixa de dias",
+    "agrupa a posição em faixas fechadas nas bordas",
+    "amostra feed_item_view: 20 primeiros itens sempre, resto em 20% das sessões",
+    "redação de URL cobre as rotas das experiências novas",
+    "sessão de aba e marca de retorno (Z-019)",
+    "o App monta o rastreador de sessão acima do Analytics",
     "faixas de idade do rascunho e de tempo até a primeira seleção",
     "agrupa a duração em faixas fechadas nas bordas"
    ]
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 285,
+   "lines": 456,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -48211,13 +48913,29 @@
     "type EditorialSource",
     "type CatalogFilterDimension",
     "type CatalogFilterChangeScope",
+    "type FeedItemType",
+    "type PositionBand",
+    "type ExperienceOrigin",
+    "type ExperienceSurface",
+    "type ShareMode",
+    "type TechniqueGroup",
+    "type IdeaErrorReason",
+    "type SessionReturn",
+    "type ReturnDayBand",
     "interface FunnelEventMap",
+    "const ALLOWED_PROPERTIES",
     "function redactAnalyticsPathname",
     "function redactTelemetryUrl",
     "function redactAnalyticsUrl",
     "function briefingAssetSizeBand",
     "function draftAgeBand",
     "function firstSelectionBand",
+    "function positionBand",
+    "const FEED_VIEW_ITEM_LIMIT",
+    "const FEED_VIEW_SESSION_RATE",
+    "function selectFeedViewSession",
+    "function shouldTrackFeedItemView",
+    "const Z_FUNNEL_EVENTS",
     "function trackNavigationUsed",
     "function trackFunnelEvent"
    ],
@@ -48261,6 +48979,52 @@
     {
      "name": "CatalogFilterDimension",
      "values": "categoria | cor | material | campanha | destaque | personalizavel | embalagem | ocasiao | ordem"
+    },
+    {
+     "name": "FeedItemType",
+     "values": "produto | tendencia | combinacao"
+    },
+    {
+     "name": "PositionBand",
+     "values": "1-5 | 6-20 | 21+"
+    },
+    {
+     "name": "ExperienceOrigin",
+     "values": "feed | catalogo | quiz | swipe | duelo | kit | revista | ideias | tendencias | produto"
+    },
+    {
+     "name": "ExperienceSurface",
+     "values": "feed | quiz | kit | revista | ideias | tendencias | combinacao"
+    },
+    {
+     "name": "ShareMode",
+     "values": "native | copy"
+    },
+    {
+     "name": "TechniqueGroup",
+     "values": "impressao | gravacao | bordado | outra"
+    },
+    {
+     "name": "IdeaErrorReason",
+     "values": "network | timeout | rate_limited | server | validation | unknown"
+    },
+    {
+     "name": "SessionReturn",
+     "values": "sim | nao"
+    },
+    {
+     "name": "ReturnDayBand",
+     "values": "1-7 | 8-30 | 31+"
+    }
+   ],
+   "params": [
+    {
+     "name": "FEED_VIEW_ITEM_LIMIT",
+     "value": "20"
+    },
+    {
+     "name": "FEED_VIEW_SESSION_RATE",
+     "value": "0.2"
     }
    ],
    "status_values": [
@@ -48271,11 +49035,23 @@
     }
    ],
    "rule_comments": [
+    "que nenhum lote posterior volte a editar este arquivo. Regra do contrato:",
+    "Z-008: no máximo duas propriedades por evento — o plano de analytics cobra",
     "Faixa de tamanho, nunca o byte exato: o evento nao deve virar identificador",
     "('a' | 'b'), não dado do titular, e não pode ser descartado pelo filtro."
    ],
+   "calc_fns": [
+    {
+     "name": "shouldTrackFeedItemView",
+     "params": "position: number, sessionSelected: boolean",
+     "body": "return position <= FEED_VIEW_ITEM_LIMIT || sessionSelected;"
+    }
+   ],
    "temporal": [
     "const hour = 60 * 60 * 1000;"
+   ],
+   "percents": [
+    "* mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o"
    ]
   },
   "src/lib/analyticsConsent.test.ts": {
@@ -49688,6 +50464,38 @@
    ],
    "doc": "N-199: experimentos sem servidor. A faixa sai do identificador local do visitante por hash (FNV-1a), então a mesma pessoa vê sempre a mesma variante e o resultado não depende de sorteio por requisição. Desligado por padrão: sem VITE_EXPERIMENTS_ENABLED=true nenhum evento ganha a propriedade."
   },
+  "src/lib/featureFlags.test.ts": {
+   "path": "src/lib/featureFlags.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "flags de experiência (Z-007)",
+    "declara as sete flags do plano",
+    "nasce tudo desligado quando o ambiente não define nada",
+    "só valores inequívocos ligam a flag"
+   ]
+  },
+  "src/lib/featureFlags.ts": {
+   "path": "src/lib/featureFlags.ts",
+   "lines": 52,
+   "exports": [
+    "type FeatureFlag",
+    "const FEATURE_FLAG_VALUES",
+    "function featureFlagEnabled",
+    "function featureFlagsSnapshot",
+    "function allFeatureFlagsOff"
+   ],
+   "enums": [
+    {
+     "name": "FeatureFlag",
+     "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed"
+    }
+   ],
+   "doc": "Z-007: ligar e desligar experiências por ambiente, sem redeploy de código. Todas nascem desligadas: a experiência só entra em produção quando a flag do projeto (Preview ou Production) recebe `on`, e a janela de mudança é terça a quinta de manhã com smoke e /api/health acompanhados por 60 min (Q13). …",
+   "percents": [
+    "// 10% depois de 30 dias é desligada pela flag e volta para \"adiada\"."
+   ]
+  },
   "src/lib/hooks.catalogCache.test.tsx": {
    "path": "src/lib/hooks.catalogCache.test.tsx",
    "lines": 96,
@@ -49943,6 +50751,49 @@
     "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    ]
   },
+  "src/lib/localStore.test.ts": {
+   "path": "src/lib/localStore.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "errors": [
+    "SecurityError"
+   ],
+   "tests": [
+    "armazenamento local com prefixo e expiração (Z-013)",
+    "grava sempre com o prefixo pb:",
+    "expira no prazo padrão de 30 dias",
+    "remove e limpa o prefixo inteiro sem tocar em chave de outro sistema",
+    "varre expirados na carga do módulo sem apagar o que ainda vale",
+    "cai para memória quando o localStorage lança, sem quebrar a tela",
+    "ignora valor corrompido em vez de vazar string qualquer"
+   ]
+  },
+  "src/lib/localStore.ts": {
+   "path": "src/lib/localStore.ts",
+   "lines": 145,
+   "exports": [
+    "function getLocal",
+    "function setLocal",
+    "function removeLocal",
+    "function sweepExpiredLocal",
+    "function clearLocalPrefix",
+    "const LOCAL_STORE_PREFIX",
+    "const LOCAL_STORE_TTL_MS"
+   ],
+   "params": [
+    {
+     "name": "TTL_MS",
+     "value": "30 * 24 * 60 * 60 * 1000"
+    }
+   ],
+   "rule_comments": [
+    "Z-013: tudo que o site guarda de anônimo no navegador tem prefixo e prazo."
+   ],
+   "doc": "Z-013: tudo que o site guarda de anônimo no navegador tem prefixo e prazo. Antes desta etapa cada módulo escolhia o próprio prefixo (`promo-brindes:`, `pb-`, nenhum) e nada expirava: uma chave de 2024 continuava valendo em 2026. Aqui o prefixo é único (`pb:`) e o padrão é expirar em 30 dias. A varre …",
+   "temporal": [
+    "const TTL_MS = 30 * 24 * 60 * 60 * 1000;"
+   ]
+  },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
    "lines": 77,
@@ -49996,9 +50847,19 @@
    ],
    "doc": "N-042: o fundo de uma sobreposição só fecha num clique completo nele, ou seja, pressionar e soltar no próprio fundo. Antes, fechava no `mousedown`, e quem selecionava texto num campo do painel e soltava o mouse fora perdia o painel."
   },
+  "src/lib/personalDataReset.test.ts": {
+   "path": "src/lib/personalDataReset.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "limpeza de dados pessoais alcança o prefixo pb: (Z-013)",
+    "apaga tudo o que o localStore guarda sob o prefixo",
+    "preserva a seleção de produtos, que vive fora do prefixo"
+   ]
+  },
   "src/lib/personalDataReset.ts": {
    "path": "src/lib/personalDataReset.ts",
-   "lines": 33,
+   "lines": 37,
    "exports": [
     "function clearPersonalQuoteStorage"
    ]
@@ -50818,6 +51679,73 @@
     "function contactFieldErrors"
    ]
   },
+  "src/lib/session.test.ts": {
+   "path": "src/lib/session.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DAY",
+     "value": "24 * 60 * 60 * 1000"
+    }
+   ],
+   "temporal": [
+    "const DAY = 24 * 60 * 60 * 1000;"
+   ],
+   "tests": [
+    "memória de retorno sem identificador (Z-019)",
+    "primeira visita grava só a data e não inventa faixa de dias",
+    "mesmo dia ainda é primeira visita; dias seguintes viram faixa",
+    "agrupa os dias em faixas fechadas nas bordas",
+    "emite session_start uma vez por sessão",
+    "sessão expira depois de 30 min sem interação",
+    "aba nova começa sessão nova mesmo com retorno já conhecido",
+    "a flag de retorno apaga sem tocar em dado pessoal (botão de apagar dados)"
+   ]
+  },
+  "src/lib/session.ts": {
+   "path": "src/lib/session.ts",
+   "lines": 113,
+   "exports": [
+    "const SESSION_IDLE_MS",
+    "const RETURNING_TTL_MS",
+    "const RETURNING_KEY",
+    "const SESSION_KEY",
+    "function returnDayBand",
+    "function returnState",
+    "function needsNewSession",
+    "function markSessionActivity",
+    "function trackSessionStartOnce",
+    "function clearReturning"
+   ],
+   "params": [
+    {
+     "name": "SESSION_IDLE_MS",
+     "value": "30 * 60 * 1000"
+    },
+    {
+     "name": "RETURNING_TTL_MS",
+     "value": "365 * 24 * 60 * 60 * 1000"
+    },
+    {
+     "name": "ACTIVITY_WRITE_MS",
+     "value": "60 * 1000"
+    },
+    {
+     "name": "DAY_MS",
+     "value": "24 * 60 * 60 * 1000"
+    }
+   ],
+   "rule_comments": [
+    "expira em 12 meses — o evento que sai daqui só leva `retorno` e uma faixa de dias."
+   ],
+   "doc": "Z-019: medir \"o visitante voltou\" sem cookie e sem identificador. O analytics do site não tem cookie nem id de usuário; a única memória é a data da primeira visita guardada no navegador (`pb:returning`), que não identifica ninguém e expira em 12 meses — o evento que sai daqui só leva `retorno` e uma …",
+   "temporal": [
+    "const DAY_MS = 24 * 60 * 60 * 1000;",
+    "export const RETURNING_TTL_MS = 365 * 24 * 60 * 60 * 1000;",
+    "export const SESSION_IDLE_MS = 30 * 60 * 1000;"
+   ]
+  },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
    "lines": 212,
@@ -51176,6 +52104,29 @@
    ],
    "hooks": [
     "useInitialSuccessScroll"
+   ]
+  },
+  "src/lib/useIsMobileViewport.test.tsx": {
+   "path": "src/lib/useIsMobileViewport.test.tsx",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "detecção de viewport mobile (Z-012)",
+    "usa a mesma media query do CSS",
+    "nasce false e acompanha a mudança de largura",
+    "respeita o valor inicial de quem já abre em tela pequena"
+   ]
+  },
+  "src/lib/useIsMobileViewport.ts": {
+   "path": "src/lib/useIsMobileViewport.ts",
+   "lines": 35,
+   "exports": [
+    "const MOBILE_VIEWPORT_QUERY",
+    "function useIsMobileViewport"
+   ],
+   "doc": "Z-012: a decisão \"é celular?\" tem uma única fonte — a mesma media query que o CSS usa (`--bp-mobile`, 767px). Ler user-agent ou largura no `navigator` divergia do layout em tablet e em janela redimensionada. Valor inicial `false`: no servidor e antes do efeito não existe `window`, e chutar `true` fa …",
+   "hooks": [
+    "useIsMobileViewport"
    ]
   },
   "src/lib/useNearViewport.ts": {
@@ -52551,6 +53502,18 @@
     "CLI roda por caminho com symlink e sai com código 1 e mensagem única quando o ledger não é verificável"
    ]
   },
+  "tests/content-import-sheet.node.mjs": {
+   "path": "tests/content-import-sheet.node.mjs",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "le a planilha modelo publicada no repositorio",
+    "campo vazio sai do JSON em vez de virar string vazia",
+    "reprova SKU sem data e indice sem fonte",
+    "lista composta usa | e aceita planilha separada por virgula",
+    "escreve um arquivo por SKU no diretorio de saida"
+   ]
+  },
   "tests/database-drift-diff.node.mjs": {
    "path": "tests/database-drift-diff.node.mjs",
    "lines": 290,
@@ -52837,6 +53800,26 @@
     "notify"
    ]
   },
+  "tests/metrics-weekly.node.mjs": {
+   "path": "tests/metrics-weekly.node.mjs",
+   "lines": 165,
+   "is_test": true,
+   "tests": [
+    "a semana ISO comeca na segunda e fecha no domingo 23:59:59.999",
+    "a virada de ano respeita a semana ISO, nao o mes",
+    "--week aponta para a segunda-feira daquela semana",
+    "--since/--until precisam andar juntos e na ordem certa",
+    "sem token ou projeto o cliente falha antes de qualquer requisicao",
+    "a requisicao leva token, projeto, time e os parametros do endpoint",
+    "resposta de erro da API vira mensagem que diz o status e o endpoint",
+    "o relatorio junta dispositivos, dias e funil na ordem das etapas",
+    "a tabela usa taxas, nomeia o evento e declara o que vem do Champions",
+    "rodar duas vezes na mesma semana troca o bloco, nunca duplica",
+    "texto escrito a mao no arquivo sobrevive a atualizacao do bloco",
+    "--out so grava dentro do repositorio",
+    "grava o relatorio em arquivo novo e reescreve o bloco no existente"
+   ]
+  },
   "tests/normalize-vercel-deployment-url.node.mjs": {
    "path": "tests/normalize-vercel-deployment-url.node.mjs",
    "lines": 119,
@@ -52865,7 +53848,7 @@
   },
   "tests/planos-indice.node.mjs": {
    "path": "tests/planos-indice.node.mjs",
-   "lines": 53,
+   "lines": 70,
    "is_test": true,
    "params": [
     {
@@ -52880,7 +53863,8 @@
    "tests": [
     "o índice está regerado para o HEAD atual (nada de inventário apodrecido)",
     "os cabeçalhos dos dois planos não afirmam que nada foi executado",
-    "o índice declara que "
+    "o índice declara que ",
+    "o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/"
    ]
   },
   "tests/queue-concurrency.node.mjs": {
@@ -52985,13 +53969,14 @@
   },
   "tests/smoke-deployment.node.mjs": {
    "path": "tests/smoke-deployment.node.mjs",
-   "lines": 396,
+   "lines": 422,
    "is_test": true,
    "env": [
     "PATH"
    ],
    "rule_comments": [
-    "Map em vez de objeto: o caminho vem do request e não pode escolher propriedade."
+    "Map em vez de objeto: o caminho vem do request e não pode escolher propriedade.",
+    "`img-src` não pode ser encontrada dentro de outra diretiva."
    ],
    "tests": [
     "aprova um deployment saudável consultando cada rota uma única vez",
@@ -53014,7 +53999,8 @@
     "CLI imprime só a linha de aprovação em stdout e sai com 0",
     "CLI reprova com exit 1, stdout vazio e uma linha sem stack trace",
     "CLI responde a --help sem rede e recusa argumento desconhecido",
-    "CLI roda quando o script é chamado por symlink"
+    "CLI roda quando o script é chamado por symlink",
+    "cspDirective lê a diretiva certa, ignora prefixo parecido e devolve null quando falta"
    ]
   },
   "tests/soak-test-notification-queue.node.mjs": {
@@ -53152,18 +54138,18 @@
   },
   "tests/validate-analytics-contract.node.mjs": {
    "path": "tests/validate-analytics-contract.node.mjs",
-   "lines": 32,
+   "lines": 34,
    "is_test": true,
    "tests": [
     "extrai os eventos declarados no mapa, ignorando comentários",
     "extrai disparos em aspas simples, duplas e ignora o nome fora de chamada",
-    "repo atual: nenhum disparo fora do mapa e nenhuma dívida pendente",
+    "repo atual: nenhum disparo fora do mapa e linha de base em dia",
     "linha de base antiga é reportada como desatualizada"
    ]
   },
   "tests/validate-commercial-claims.node.mjs": {
    "path": "tests/validate-commercial-claims.node.mjs",
-   "lines": 196,
+   "lines": 208,
    "is_test": true,
    "tests": [
     "inventario valido passa sem erros",
@@ -53183,10 +54169,15 @@
     "evidence sem pattern aceita (prova e a existencia do arquivo)",
     "afirmacao de ausencia passa quando o provedor nao existe no codigo",
     "afirmacao de ausencia reprova quando aparece provedor de pagamento",
+    "o padrao de AC-03 nao confunde ",
+    "/** Botão ",
     "afirmacao de ausencia sem roots ou com pattern invalido reprova",
     "afirmacao de ausencia reprova quando a raiz declarada nao existe",
     "CLI reprova quando o inventario do repositorio quebra",
     "inventario real do repositorio esta integro"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "tests/validate-env-example.node.mjs": {
@@ -53356,6 +54347,57 @@
     "PNG em subpasta da raiz de mockups também é coletado",
     "kind fora de base/proposta é reprovado",
     "registro real do repositorio está íntegro"
+   ]
+  },
+  "tests/validate-voice.node.mjs": {
+   "path": "tests/validate-voice.node.mjs",
+   "lines": 127,
+   "is_test": true,
+   "navigates": [
+    "/catalogo"
+   ],
+   "rule_comments": [
+    "Palavra proibida tambem nao serve de nome de classe: se aparecer, a regra"
+   ],
+   "tests": [
+    "G01 reprova termo de contrato e aprova o rotulo do guia",
+    "G02 reprova ",
+    "G05 reprova giria, palavra de efeito e exclamacao dupla",
+    "G06 reprova tratamento por senhor e mantem ",
+    "texto solto entre tags JSX tambem entra na varredura",
+    "emoji em rotulo de botao reprova; o ",
+    "comentario que cita a palavra proibida nao conta como texto visivel",
+    "strings vazias, numeros e atributos nao entram na varredura",
+    "as exclusoes declaradas existem no repositorio",
+    "cada regra tem id do achado que a originou e correcao escrita",
+    "a interface real do repositorio passa pelo validador"
+   ]
+  },
+  "tests/vendor-pg4-headers.node.mjs": {
+   "path": "tests/vendor-pg4-headers.node.mjs",
+   "lines": 93,
+   "is_test": true,
+   "exports": [
+    "const PORTED_DIR",
+    "const HEADER_PATTERN",
+    "function checkHeader",
+    "function listPortedFiles"
+   ],
+   "params": [
+    {
+     "name": "PORTED_DIR",
+     "value": "'src/lib/pg4'"
+    }
+   ],
+   "rule_comments": [
+    "vira duas verdades sobre a mesma regra de catálogo."
+   ],
+   "doc": "Gate do plano Z (Z-005): todo arquivo portado do Promo Gifts V4 carrega o cabeçalho de origem. Sem isso, correção feita no V4 não é rastreável aqui e vira duas verdades sobre a mesma regra de catálogo.",
+   "tests": [
+    "a pasta de código portado tem README com a política",
+    "todo arquivo em src/lib/pg4/ tem cabeçalho válido",
+    "o verificador reprova cabeçalho ausente, sha curto e alterações vazias",
+    "o verificador aceita cabeçalho válido mesmo com linha em branco acima"
    ]
   },
   "tests/verify-shared-selection-contract.node.mjs": {
@@ -54796,7 +55838,7 @@
   },
   "tests/ui/chaves-armazenamento.test.ts": {
    "path": "tests/ui/chaves-armazenamento.test.ts",
-   "lines": 69,
+   "lines": 73,
    "is_test": true,
    "tests": [
     "E-171: chaves de armazenamento em um só lugar",
@@ -55271,10 +56313,87 @@
   }
  },
  "git": {
-  "sha": "b31100359447eaa6cc0bc10fbcb5a789cfe3318e",
+  "sha": "843510e59f4f98c0d8d7d6b460d4e7eb334f56e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "843510e",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)",
+    "files": [
+     ".env.example",
+     "content/README.md",
+     "content/curados.json",
+     "content/planilha-modelo.csv",
+     "content/produtos/.gitkeep",
+     "content/schema/produto.schema.json",
+     "content/schema/tendencia.schema.json",
+     "content/tendencias/.gitkeep",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/GUIA_DE_VOZ.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/MATRIZ_INDEX.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/agentes/vercel-deploy.md",
+     "docs/decisoes/2026-12-10-voz-glossario-e-validador.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/CHECKLIST-PERSUASAO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/metricas/linha-de-base-2026-12.md",
+     "docs/voz/exemplos-passa-falha.md",
+     "e2e/smoke.spec.ts",
+     "package.json",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/automation.config.json",
+     "scripts/check-performance-budget.mjs",
+     "scripts/content/import-sheet.mjs",
+     "scripts/gerar-indice-etapas.mjs",
+     "scripts/metrics/weekly.mjs",
+     "scripts/smoke-deployment.mjs",
+     "scripts/validate-analytics-contract.mjs",
+     "scripts/validate-persuasion-limits.mjs",
+     "scripts/validate-voice.mjs",
+     "shared/persuasionLimits.ts",
+     "src/App.tsx",
+     "src/lib/analytics.test.ts",
+     "src/lib/analytics.ts",
+     "src/lib/featureFlags.test.ts",
+     "src/lib/featureFlags.ts",
+     "src/lib/localStore.test.ts",
+     "src/lib/localStore.ts",
+     "src/lib/personalDataReset.test.ts",
+     "src/lib/personalDataReset.ts",
+     "src/lib/pg4/README.md",
+     "src/lib/session.test.ts",
+     "src/lib/session.ts",
+     "src/lib/useIsMobileViewport.test.tsx",
+     "src/lib/useIsMobileViewport.ts",
+     "src/pages/PrivacyPage.tsx",
+     "src/styles.css",
+     "tests/check-performance-budget.node.mjs",
+     "tests/content-import-sheet.node.mjs",
+     "tests/metrics-weekly.node.mjs",
+     "tests/planos-indice.node.mjs",
+     "tests/smoke-deployment.node.mjs",
+     "tests/ui/chaves-armazenamento.test.ts",
+     "tests/validate-analytics-contract.node.mjs",
+     "tests/validate-commercial-claims.node.mjs",
+     "tests/validate-voice.node.mjs",
+     "tests/vendor-pg4-headers.node.mjs",
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "21c3bb0",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(release): runbook aponta para a equipe Vercel promo-brindes-2027 (#527)",
+    "files": [
+     "docs/RUNBOOK_RELEASE.md"
+    ]
+   },
    {
     "sha": "b311003",
     "date": "2026-12-09",
@@ -55904,40 +57023,24 @@
      "src/styles.css",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "5688e5a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "refactor(catalogo): transporte HTTP do catalogo sai do catalog.ts (E-176) (#493)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/catalog.ts",
-     "src/lib/catalogTransport.test.ts",
-     "src/lib/catalogTransport.ts"
-    ]
-   },
-   {
-    "sha": "d62c05e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): alvo de toque de 44px e borda de controle com 3:1 (E-106, E-153) (#489)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-     "src/styles.css",
-     "tests/ui/estilos-legibilidade.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    16
+    15
    ],
    [
     "src/styles.css",
     7
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    6
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    6
    ],
    [
     "src/components/Layout.tsx",
@@ -55948,12 +57051,16 @@
     5
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    5
+    "docs/agentes/vercel-deploy.md",
+    4
    ],
    [
-    "tests/check-performance-budget.node.mjs",
-    5
+    "e2e/smoke.spec.ts",
+    4
+   ],
+   [
+    "vercel.json",
+    4
    ],
    [
     "src/lib/useCatalogPageState.test.tsx",
@@ -55972,43 +57079,31 @@
     4
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "docs/AUTOMACAO_LOCAL.md",
     3
    ],
    [
-    ".github/workflows/production-drift.yml",
+    "docs/inventario-afirmacoes/afirmacoes.json",
     3
    ],
    [
-    "vercel.json",
+    "package.json",
     3
    ],
    [
-    "e2e/smoke.spec.ts",
+    "scripts/automation.config.json",
     3
    ],
    [
-    ".github/workflows/quality.yml",
+    "src/App.tsx",
     3
    ],
    [
-    "src/context/QuoteCartContext.tsx",
+    "src/lib/analytics.ts",
     3
    ],
    [
-    "src/context/quoteCart.ts",
-    3
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
-    3
-   ],
-   [
-    "src/lib/useCatalogPageState.ts",
-    3
-   ],
-   [
-    "src/pages/CatalogPage.tsx",
+    "src/pages/PrivacyPage.tsx",
     3
    ]
   ]

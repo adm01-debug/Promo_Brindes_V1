@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 46,
+ "total": 49,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -118,7 +118,7 @@
   {
    "arquivo": "scripts/check-performance-budget.mjs",
    "descricao": "Dois artefatos distintos passam por este script e por isso cada um tem o seu teto, em vez de compartilharem um numero:",
-   "linhas": 385,
+   "linhas": 402,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -148,6 +148,15 @@
     "ci:docs",
     "ci:docs:check"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/content/import-sheet.mjs",
+   "descricao": "Z-004: a planilha e o caminho curto para marketing preencher o conteudo por SKU sem editar JSON na mao. Este script le `content/planilha-modelo.csv` (ou o",
+   "linhas": 157,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },
@@ -212,7 +221,7 @@
   {
    "arquivo": "scripts/gerar-indice-etapas.mjs",
    "descricao": "Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste",
-   "linhas": 163,
+   "linhas": 187,
    "env": [],
    "npm_scripts": [
     "planos:indice"
@@ -352,6 +361,23 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/metrics/weekly.mjs",
+   "descricao": "* Z-014: tabela semanal do Web Analytics da Vercel.",
+   "linhas": 273,
+   "env": [
+    "VERCEL_ANALYTICS_TOKEN",
+    "VERCEL_ORG_ID",
+    "VERCEL_PROJECT_ID",
+    "VERCEL_PROJECT_NAME",
+    "VERCEL_TEAM_ID"
+   ],
+   "npm_scripts": [
+    "metrics:weekly"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/normalize-vercel-deployment-url.mjs",
    "descricao": "Rótulos DNS estritos: o resultado é interpolado em shell e em logs do release, então nenhum caractere fora de [a-z0-9-] pode sobreviver.",
    "linhas": 59,
@@ -411,7 +437,7 @@
   {
    "arquivo": "scripts/smoke-deployment.mjs",
    "descricao": null,
-   "linhas": 169,
+   "linhas": 183,
    "env": [
     "SMOKE_BASE_URL"
    ],
@@ -485,7 +511,7 @@
   {
    "arquivo": "scripts/validate-analytics-contract.mjs",
    "descricao": "N-198: `FunnelEventMap` é o contrato, mas nada impedia divergir — evento declarado sem disparo (ou disparo fora do mapa) só aparecia em produção,",
-   "linhas": 79,
+   "linhas": 83,
    "env": [],
    "npm_scripts": [
     "analytics:contract:check"
@@ -586,6 +612,17 @@
    "env": [],
    "npm_scripts": [
     "approvals:visual:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-voice.mjs",
+   "descricao": "* Z-010: validador de voz.",
+   "linhas": 151,
+   "env": [],
+   "npm_scripts": [
+    "voz:check"
    ],
    "workflows": [],
    "orfao": false

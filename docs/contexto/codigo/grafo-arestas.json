@@ -239,6 +239,12 @@
   "scripts/maintenance/typecheck.mjs": [
    "scripts/maintenance/lib.mjs"
   ],
+  "scripts/validate-persuasion-limits.mjs": [
+   "shared/persuasionLimits.ts"
+  ],
+  "scripts/validate-voice.mjs": [
+   "scripts/validate-persuasion-limits.mjs"
+  ],
   "shared/siteMap.ts": [
    "shared/ideaLandingPages.ts"
   ],
@@ -262,6 +268,7 @@
    "src/lib/analytics.ts",
    "src/lib/chunkFailure.ts",
    "src/lib/scrollRestoration.ts",
+   "src/lib/session.ts",
    "src/pages/AboutPage.tsx",
    "src/pages/AuthConfirmPage.tsx",
    "src/pages/BackofficePage.tsx",
@@ -617,6 +624,7 @@
   "src/lib/personalDataReset.ts": [
    "src/lib/contactDraft.ts",
    "src/lib/http.ts",
+   "src/lib/localStore.ts",
    "src/lib/quoteDraft.ts",
    "src/lib/quoteRepeat.ts",
    "src/lib/storageKeys.ts"
@@ -690,6 +698,10 @@
   ],
   "src/lib/serverFieldErrors.ts": [
    "src/lib/http.ts"
+  ],
+  "src/lib/session.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/localStore.ts"
   ],
   "src/lib/sharedSelection.ts": [
    "src/lib/quoteItems.ts",

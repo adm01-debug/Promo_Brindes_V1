@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 348,
+ "total": 357,
  "por_tipo": {
   "contrato": 12,
   "e2e": 25,
   "pytest": 4,
-  "unit": 260
+  "unit": 269
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 135
+   "arquivos": 139
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 132
+   "arquivos": 137
   },
   {
    "padrao": "e2e/",
@@ -174,7 +174,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2366,
+   "linhas": 2386,
    "testa": [],
    "casos": 108
   },
@@ -614,11 +614,11 @@
   {
    "arquivo": "src/lib/analytics.test.ts",
    "tipo": "unit",
-   "linhas": 242,
+   "linhas": 341,
    "testa": [
     "src/lib/analytics.ts"
    ],
-   "casos": 26
+   "casos": 35
   },
   {
    "arquivo": "src/lib/analyticsConsent.test.ts",
@@ -917,6 +917,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/featureFlags.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/lib/featureFlags.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/hooks.catalogCache.test.tsx",
    "tipo": "unit",
    "linhas": 96,
@@ -979,6 +988,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/localStore.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/lib/localStore.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/overlayDismiss.test.ts",
    "tipo": "unit",
    "linhas": 106,
@@ -986,6 +1004,17 @@
     "src/lib/overlayDismiss.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/personalDataReset.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/lib/localStore.ts",
+    "src/lib/personalDataReset.ts",
+    "src/lib/storageKeys.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/privacyNotice.test.ts",
@@ -1196,6 +1225,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/lib/session.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/lib/localStore.ts",
+    "src/lib/session.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/sharedSelection.test.ts",
    "tipo": "unit",
    "linhas": 212,
@@ -1261,6 +1300,15 @@
     "src/lib/useInitialSuccessScroll.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/useIsMobileViewport.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/lib/useIsMobileViewport.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/useOccasionFavorites.test.tsx",
@@ -2035,6 +2083,15 @@
    "casos": 16
   },
   {
+   "arquivo": "tests/content-import-sheet.node.mjs",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "scripts/content/import-sheet.mjs"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/database-drift-diff.node.mjs",
    "tipo": "unit",
    "linhas": 290,
@@ -2086,6 +2143,15 @@
    "casos": 75
   },
   {
+   "arquivo": "tests/metrics-weekly.node.mjs",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "scripts/metrics/weekly.mjs"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "tests/normalize-vercel-deployment-url.node.mjs",
    "tipo": "unit",
    "linhas": 119,
@@ -2106,9 +2172,9 @@
   {
    "arquivo": "tests/planos-indice.node.mjs",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 70,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "tests/queue-concurrency.node.mjs",
@@ -2250,11 +2316,11 @@
   {
    "arquivo": "tests/smoke-deployment.node.mjs",
    "tipo": "unit",
-   "linhas": 396,
+   "linhas": 422,
    "testa": [
     "scripts/smoke-deployment.mjs"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "tests/soak-test-notification-queue.node.mjs",
@@ -2383,10 +2449,11 @@
   {
    "arquivo": "tests/ui/chaves-armazenamento.test.ts",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 73,
    "testa": [
     "src/lib/contactDraft.ts",
     "src/lib/http.ts",
+    "src/lib/localStore.ts",
     "src/lib/personalDataReset.ts",
     "src/lib/quoteDraft.ts",
     "src/lib/quoteRepeat.ts",
@@ -2679,7 +2746,7 @@
   {
    "arquivo": "tests/validate-analytics-contract.node.mjs",
    "tipo": "contrato",
-   "linhas": 32,
+   "linhas": 34,
    "testa": [
     "scripts/validate-analytics-contract.mjs"
    ],
@@ -2688,11 +2755,11 @@
   {
    "arquivo": "tests/validate-commercial-claims.node.mjs",
    "tipo": "unit",
-   "linhas": 196,
+   "linhas": 208,
    "testa": [
     "scripts/validate-commercial-claims.mjs"
    ],
-   "casos": 26
+   "casos": 29
   },
   {
    "arquivo": "tests/validate-env-example.node.mjs",
@@ -2745,6 +2812,22 @@
     "scripts/validate-visual-approvals.mjs"
    ],
    "casos": 29
+  },
+  {
+   "arquivo": "tests/validate-voice.node.mjs",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "scripts/validate-voice.mjs"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "tests/vendor-pg4-headers.node.mjs",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "tests/verify-shared-selection-contract.node.mjs",
@@ -2844,6 +2927,7 @@
   "scripts/check-orphan-refs.mjs": 1,
   "scripts/ci-health-metrics.mjs": 1,
   "scripts/ci/render-workflow-docs.mjs": 1,
+  "scripts/content/import-sheet.mjs": 1,
   "scripts/database-drift-diff.mjs": 1,
   "scripts/graphify-local.mjs": 1,
   "scripts/graphify.mjs": 1,
@@ -2851,6 +2935,7 @@
   "scripts/inventario/mudou-conteudo.mjs": 1,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,
+  "scripts/metrics/weekly.mjs": 1,
   "scripts/normalize-vercel-deployment-url.mjs": 1,
   "scripts/run-node-tests.mjs": 1,
   "scripts/smoke-deployment.mjs": 1,
@@ -2864,6 +2949,7 @@
   "scripts/validate-migration-names.mjs": 1,
   "scripts/validate-persuasion-limits.mjs": 1,
   "scripts/validate-visual-approvals.mjs": 1,
+  "scripts/validate-voice.mjs": 1,
   "shared/campaignYears.ts": 4,
   "shared/catalogAccess.ts": 1,
   "shared/catalogEditorial.ts": 2,
@@ -2941,14 +3027,16 @@
   "src/lib/customerQuoteContract.ts": 1,
   "src/lib/customerSelections.ts": 1,
   "src/lib/experiments.ts": 1,
+  "src/lib/featureFlags.ts": 1,
   "src/lib/hooks.ts": 7,
   "src/lib/http.ts": 4,
   "src/lib/ideaLandings.ts": 2,
   "src/lib/kitBuilder.ts": 3,
   "src/lib/kitDraft.ts": 2,
+  "src/lib/localStore.ts": 4,
   "src/lib/navigation.ts": 3,
   "src/lib/overlayDismiss.ts": 1,
-  "src/lib/personalDataReset.ts": 2,
+  "src/lib/personalDataReset.ts": 3,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
   "src/lib/productLimits.ts": 1,
@@ -2974,14 +3062,16 @@
   "src/lib/searchDraft.ts": 2,
   "src/lib/searchRelevance.ts": 1,
   "src/lib/serverFieldErrors.ts": 1,
+  "src/lib/session.ts": 1,
   "src/lib/sharedSelection.ts": 1,
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
-  "src/lib/storageKeys.ts": 3,
+  "src/lib/storageKeys.ts": 4,
   "src/lib/swipeGesture.ts": 1,
   "src/lib/useBackgroundInert.ts": 1,
   "src/lib/useCatalogPageState.ts": 2,
   "src/lib/useInitialSuccessScroll.ts": 1,
+  "src/lib/useIsMobileViewport.ts": 1,
   "src/lib/useNearViewport.ts": 1,
   "src/lib/useOccasionFavorites.ts": 1,
   "src/lib/useOnlineStatus.ts": 1,

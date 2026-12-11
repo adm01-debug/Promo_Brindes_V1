@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 13,
+ "total": 14,
  "hooks": [
   {
    "arquivo": "src/context/customerAuth.ts",
@@ -188,6 +188,25 @@
    "usado_por_arquivos": [
     "src/pages/QuoteSentPage.tsx"
    ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/useIsMobileViewport.ts",
+   "hooks_exportados": [
+    "useIsMobileViewport"
+   ],
+   "linhas": 35,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 1
   },
   {

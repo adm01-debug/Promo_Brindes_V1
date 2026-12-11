@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (485)",
-   "Markdown (214)",
+   "TypeScript (495)",
+   "Markdown (220)",
    "SQL (147)",
-   "JavaScript (82)",
-   "JSON (35)",
+   "JavaScript (89)",
+   "JSON (38)",
    "YAML (26)",
    "CSS (11)",
    "Python (8)"
@@ -58,7 +58,7 @@
    "automation:test": "node scripts/automation.mjs test",
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
    "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
    "check:performance-budget": "node scripts/check-performance-budget.mjs",
    "ci:docs": "node scripts/ci/render-workflow-docs.mjs",
@@ -110,6 +110,7 @@
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
    "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",
    "maintenance:heal": "sh scripts/maintenance/run.sh heal --root . --ref origin/main",
+   "metrics:weekly": "node scripts/metrics/weekly.mjs",
    "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
    "planos:indice": "node scripts/gerar-indice-etapas.mjs",
    "preview": "vite preview",
@@ -149,9 +150,11 @@
    "test:stage-app-shell": "node --test tests/stage-app-shell.node.mjs",
    "test:supabase-db-query": "node --test tests/supabase-db-query.node.mjs",
    "test:timing-safe-secrets": "node --test tests/timing-safe-secret-comparisons.node.mjs",
+   "test:voz": "node --test tests/validate-voice.node.mjs",
    "test:watch": "vitest",
    "typecheck": "tsc -b --pretty false",
-   "vitest:node": "vitest run --config vitest.node.config.ts"
+   "vitest:node": "vitest run --config vitest.node.config.ts",
+   "voz:check": "node scripts/validate-voice.mjs"
   },
   "dependencias": 11,
   "dev_dependencias": 21,
@@ -919,7 +922,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 135
+   "linhas": 138
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1034,12 +1037,12 @@
   {
    "arquivo": "docs/GUIA_DE_VOZ.md",
    "titulo": "Guia de voz da Promo Brindes",
-   "linhas": 43
+   "linhas": 72
   },
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 436
+   "linhas": 451
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1049,7 +1052,7 @@
   {
    "arquivo": "docs/MATRIZ_INDEX.md",
    "titulo": "Índice de planos e aceites",
-   "linhas": 75
+   "linhas": 79
   },
   {
    "arquivo": "docs/MATRIZ_RISCO_CAMADA_TESTE.md",
@@ -1319,12 +1322,12 @@
    "arquivos_md": 4
   },
   {
-   "pasta": "docs/homologacao",
+   "pasta": "docs/decisoes",
    "arquivos_md": 3
   },
   {
-   "pasta": "docs/decisoes",
-   "arquivos_md": 2
+   "pasta": "docs/homologacao",
+   "arquivos_md": 3
   },
   {
    "pasta": "docs/inventario-afirmacoes",
@@ -1340,6 +1343,18 @@
   },
   {
    "pasta": "docs/ci",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/execucao",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/metricas",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/voz",
    "arquivos_md": 1
   }
  ],
@@ -1362,13 +1377,18 @@
    "SITE_SUPABASE_SECRET_KEY",
    "SITE_SUPABASE_SERVICE_JWT",
    "SITE_SUPABASE_URL",
+   "VITE_BRAND_STUDIO",
    "VITE_CONTACT_EMAIL",
    "VITE_CONTACT_REQUEST_ENDPOINT",
    "VITE_CONTACT_WHATSAPP",
    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+   "VITE_FEED_MOBILE",
+   "VITE_IDEAS_AI",
+   "VITE_MAGAZINE",
    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
    "VITE_PRODUCT_CATALOG_RESOURCE",
    "VITE_PUBLIC_URL",
+   "VITE_QUIZ_V2",
    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
    "VITE_QUOTE_REQUEST_ENDPOINT",
    "VITE_SITE_CONTROLLER_ADDRESS",
@@ -1381,6 +1401,8 @@
    "VITE_SITE_SUPABASE_URL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
+   "VITE_SWIPE",
+   "VITE_TRENDS_FEED",
    "WHATSAPP_ACCESS_TOKEN",
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_GRAPH_API_VERSION",
@@ -1630,7 +1652,7 @@
   "tabelas_sem_rls": []
  },
  "feature_flags": {
-  "total": 4,
+  "total": 5,
   "flags": [
    {
     "flag": "CUSTOMER_ADJUSTMENTS_ENABLED",
@@ -1638,6 +1660,10 @@
    },
    {
     "flag": "EXPERIMENTS_ENABLED",
+    "arquivos": 1
+   },
+   {
+    "flag": "FEATURE_FLAG_VALUES",
     "arquivos": 1
    },
    {

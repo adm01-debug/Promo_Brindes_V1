@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 137,
+ "total": 141,
  "por_camada": {
   "api": 47,
   "context": 3,
-  "lib": 84,
+  "lib": 88,
   "python": 3
  },
  "arquivos": [
@@ -1688,30 +1688,46 @@
    "arquivo": "src/lib/analytics.ts",
    "camada": "lib",
    "exports": [
+    "ALLOWED_PROPERTIES",
     "CatalogFilterChangeScope",
     "CatalogFilterDimension",
     "DraftAgeBand",
     "EditorialSource",
+    "ExperienceOrigin",
+    "ExperienceSurface",
+    "FEED_VIEW_ITEM_LIMIT",
+    "FEED_VIEW_SESSION_RATE",
+    "FeedItemType",
     "FirstSelectionBand",
     "FunnelEventMap",
+    "IdeaErrorReason",
     "LoadFailureReason",
     "LoadSurface",
     "NavigationSurface",
     "OverlayCloseVia",
     "OverlayName",
     "OverlayTrigger",
+    "PositionBand",
     "QuoteFormField",
+    "ReturnDayBand",
+    "SessionReturn",
+    "ShareMode",
+    "TechniqueGroup",
+    "Z_FUNNEL_EVENTS",
     "briefingAssetSizeBand",
     "draftAgeBand",
     "firstSelectionBand",
+    "positionBand",
     "redactAnalyticsPathname",
     "redactAnalyticsUrl",
     "redactTelemetryUrl",
+    "selectFeedViewSession",
+    "shouldTrackFeedItemView",
     "trackFunnelEvent",
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 456,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1722,7 +1738,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_modulos": [
     "components",
     "context",
@@ -2740,6 +2756,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/featureFlags.ts",
+   "camada": "lib",
+   "exports": [
+    "FEATURE_FLAG_VALUES",
+    "FeatureFlag",
+    "allFeatureFlagsOff",
+    "featureFlagEnabled",
+    "featureFlagsSnapshot"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [
+    "FEATURE_FLAG_VALUES"
+   ],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/hooks.ts",
    "camada": "lib",
    "exports": [
@@ -2923,6 +2966,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/localStore.ts",
+   "camada": "lib",
+   "exports": [
+    "LOCAL_STORE_PREFIX",
+    "LOCAL_STORE_TTL_MS",
+    "clearLocalPrefix",
+    "getLocal",
+    "removeLocal",
+    "setLocal",
+    "sweepExpiredLocal"
+   ],
+   "export_default": null,
+   "linhas": 145,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/navigation.ts",
    "camada": "lib",
    "exports": [
@@ -2986,7 +3058,7 @@
     "clearPersonalQuoteStorage"
    ],
    "export_default": null,
-   "linhas": 33,
+   "linhas": 37,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3000,7 +3072,7 @@
     "context",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -3701,6 +3773,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/session.ts",
+   "camada": "lib",
+   "exports": [
+    "RETURNING_KEY",
+    "RETURNING_TTL_MS",
+    "SESSION_IDLE_MS",
+    "SESSION_KEY",
+    "clearReturning",
+    "markSessionActivity",
+    "needsNewSession",
+    "returnDayBand",
+    "returnState",
+    "trackSessionStartOnce"
+   ],
+   "export_default": null,
+   "linhas": 113,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/sharedSelection.ts",
    "camada": "lib",
    "exports": [
@@ -3916,7 +4018,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -4027,6 +4129,30 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/useIsMobileViewport.ts",
+   "camada": "lib",
+   "exports": [
+    "MOBILE_VIEWPORT_QUERY",
+    "useIsMobileViewport"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/useNearViewport.ts",

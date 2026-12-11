@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b311003594` · branch `main` · 2026-12-09 20:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `843510e59f` · branch `main` · 2026-12-11 01:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -43,6 +43,7 @@
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
 | `CatalogEditorialStatus` (TS) | published \| draft \| retired |  | `shared/catalogEditorial.ts` |
 | `IdeaLandingId` (TS) | onboarding \| eventos \| clientes-vip \| sustentaveis |  | `shared/ideaLandingPages.ts` |
+| `EXPERIENCE_EXIT_VALUES` (TS) | 'catalogo', 'contato' |  | `shared/persuasionLimits.ts` |
 | `CampaignMoment` (TS) | onboarding \| evento \| relacionamento \| reconhecimento \| sazonal |  | `src/types.ts` |
 | `CampaignAudience` (TS) | clientes \| colaboradores \| lideranca \| parceiros \| publico-evento |  | `src/types.ts` |
 | `CampaignScale` (TS) | ate-50 \| 51-200 \| 201-500 \| 500-mais |  | `src/types.ts` |
@@ -62,6 +63,15 @@
 | `FirstSelectionBand` (TS) | ate-30s \| ate-2min \| ate-10min \| acima-10min |  | `src/lib/analytics.ts` |
 | `EditorialSource` (TS) | idea \| occasion \| catalog_library \| campaign_finder |  | `src/lib/analytics.ts` |
 | `CatalogFilterDimension` (TS) | categoria \| cor \| material \| campanha \| destaque \| personalizavel \| embalagem \| ocasiao \| ordem |  | `src/lib/analytics.ts` |
+| `FeedItemType` (TS) | produto \| tendencia \| combinacao |  | `src/lib/analytics.ts` |
+| `PositionBand` (TS) | 1-5 \| 6-20 \| 21+ |  | `src/lib/analytics.ts` |
+| `ExperienceOrigin` (TS) | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto |  | `src/lib/analytics.ts` |
+| `ExperienceSurface` (TS) | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao |  | `src/lib/analytics.ts` |
+| `ShareMode` (TS) | native \| copy |  | `src/lib/analytics.ts` |
+| `TechniqueGroup` (TS) | impressao \| gravacao \| bordado \| outra |  | `src/lib/analytics.ts` |
+| `IdeaErrorReason` (TS) | network \| timeout \| rate_limited \| server \| validation \| unknown |  | `src/lib/analytics.ts` |
+| `SessionReturn` (TS) | sim \| nao |  | `src/lib/analytics.ts` |
+| `ReturnDayBand` (TS) | 1-7 \| 8-30 \| 31+ |  | `src/lib/analytics.ts` |
 | `BriefingAssetKind` (TS) | logo \| reference |  | `src/lib/briefingAssets.ts` |
 | `BRIEFING_ASSET_MIME_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/webp' |  | `src/lib/briefingAssets.ts` |
 | `ProfileParam` (TS) | todos \| destaques \| novos \| kits |  | `src/lib/catalogFilters.ts` |
@@ -75,6 +85,7 @@
 | `SITE_CONTACT_CHANNELS` (TS) | 'email', 'telefone', 'whatsapp' |  | `src/lib/contactBackofficeContract.ts` |
 | `CustomerQuoteStatus` (TS) | new \| triaged \| in_progress \| quoted \| closed |  | `src/lib/customerQuoteContract.ts` |
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
+| `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed |  | `src/lib/featureFlags.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
 | `RouteSkeletonKind` (TS) | grid \| detail \| form \| list |  | `src/lib/routeSkeletonKind.ts` |

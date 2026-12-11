@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 273,
- "arestas": 700,
+ "nos": 281,
+ "arestas": 706,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
-   "importado_por": 20
+   "importado_por": 21
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -193,7 +193,9 @@
  },
  "orfaos": [
   "src/components/OfflineBanner.tsx",
-  "src/lib/searchRelevance.ts"
+  "src/lib/featureFlags.ts",
+  "src/lib/searchRelevance.ts",
+  "src/lib/useIsMobileViewport.ts"
  ],
  "modulos_mais_acoplados": [
   {
