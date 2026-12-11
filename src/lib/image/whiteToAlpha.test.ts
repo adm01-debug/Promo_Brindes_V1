@@ -2,18 +2,18 @@
 import { whiteToAlpha } from './whiteToAlpha';
 
 function makeImg(pixels: number[][]): HTMLImageElement {
-  const img = { naturalWidth: pixels[0].length, naturalHeight: pixels.length } as HTMLImageElement;
+  const img = { naturalWidth: pixels[0]!.length, naturalHeight: pixels.length } as HTMLImageElement;
   return img;
 }
 
 function makeCtx(pixels: number[][]): CanvasRenderingContext2D {
-  const w = pixels[0].length;
+  const w = pixels[0]!.length;
   const h = pixels.length;
   const data = new Uint8ClampedArray(w * h * 4);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const idx = (y * w + x) * 4;
-      const hex = pixels[y][x];
+      const hex = pixels[y]![x]!;
       data[idx] = (hex >> 16) & 0xff;
       data[idx + 1] = (hex >> 8) & 0xff;
       data[idx + 2] = hex & 0xff;

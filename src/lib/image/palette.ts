@@ -110,9 +110,9 @@ export function extractPalette(
 
   const pixels: Bucket = [];
   for (let i = 0; i < data.length; i += 4) {
-    const a = data[i + 3];
+    const a = data[i + 3]!;
     if (a < 128) continue; // transparente
-    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const r = data[i]!, g = data[i + 1]!, b = data[i + 2]!;
     if (r >= 240 && g >= 240 && b >= 240) continue; // quase-branco
     pixels.push({ r, g, b });
   }

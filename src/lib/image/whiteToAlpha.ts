@@ -36,9 +36,9 @@ export function whiteToAlpha(
   let pixelsRemoved = 0;
 
   for (let i = 0; i < data.length; i += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
+    const r = data[i]!;
+    const g = data[i + 1]!;
+    const b = data[i + 2]!;
 
     if (r >= threshold && g >= threshold && b >= threshold) {
       data[i + 3] = 0;

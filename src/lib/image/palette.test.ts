@@ -5,11 +5,11 @@ function makeFakeImg(pixels: Array<[number, number, number, number]>): HTMLImage
   const size = Math.ceil(Math.sqrt(pixels.length));
   const data = new Uint8ClampedArray(size * size * 4);
   for (let i = 0; i < pixels.length; i++) {
-    const [r, g, b, a] = pixels[i];
-    data[i * 4] = r;
-    data[i * 4 + 1] = g;
-    data[i * 4 + 2] = b;
-    data[i * 4 + 3] = a;
+    const [r, g, b, a] = pixels[i]!;
+    data[i * 4] = r!;
+    data[i * 4 + 1] = g!;
+    data[i * 4 + 2] = b!;
+    data[i * 4 + 3] = a!;
   }
 
   vi.spyOn(document, 'createElement').mockImplementation(() => ({
@@ -44,8 +44,8 @@ describe('extractPalette', () => {
     const img = makeFakeImg(Array(16).fill([0, 51, 102, 255]) as Array<[number, number, number, number]>);
     const { colors } = extractPalette(img, 1);
     expect(colors.length).toBeGreaterThan(0);
-    expect(colors[0].hex).toMatch(/^#[0-9a-f]{6}$/);
-    expect(['aa-branco', 'aa-preto', 'nenhum']).toContain(colors[0].contrast);
+    expect(colors[0]!.hex).toMatch(/^#[0-9a-f]{6}$/);
+    expect(['aa-branco', 'aa-preto', 'nenhum']).toContain(colors[0]!.contrast);
   });
 
   it('respeita o limite de maxColors', () => {
@@ -62,7 +62,7 @@ describe('extractPalette', () => {
     const img = makeFakeImg(Array(4).fill([128, 64, 32, 255]) as Array<[number, number, number, number]>);
     const { colors } = extractPalette(img, 1);
     if (colors.length > 0) {
-      expect(colors[0].hex).toMatch(/^#[0-9a-f]{6}$/);
+      expect(colors[0]!.hex).toMatch(/^#[0-9a-f]{6}$/);
     }
   });
 });
