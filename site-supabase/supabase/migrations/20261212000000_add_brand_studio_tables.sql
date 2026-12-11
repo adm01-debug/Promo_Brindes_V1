@@ -297,7 +297,6 @@ declare
   v_profiles integer := 0;
   v_documents integer := 0;
   v_users integer := 0;
-  v_kit_names integer := 0;
   v_notifications integer := 0;
   v_studio_rows integer := 0;
 begin
@@ -352,14 +351,13 @@ begin
 
   select coalesce(array_agg(id), '{}'::uuid[]) into v_contact_ids
   from site_private.contact_requests
-  where customer_user_id = any(v_user_ids)
-     or (email = v_email and (p_user_id is null or customer_user_id is null));
+  where email = v_email;
 
   update site_private.contact_requests set
     contact_name = '[apagado a pedido do titular]',
     email = 'titular-' || left(md5(id::text), 16) || '@erased.invalid',
     phone = coalesce(nullif(phone,''), '00000000000'), message = '[apagado a pedido do titular]',
-    customer_user_id = null, updated_at = now()
+    updated_at = now()
   where id = any(v_contact_ids);
   get diagnostics v_contacts = row_count;
 
@@ -394,11 +392,6 @@ begin
     delete from site_private.customer_brand_kits where owner_id = any(v_user_ids)
     returning 1
   ) select v_studio_rows + count(*) into v_studio_rows from studio;
-
-  update site_private.customer_kit_history set
-    name = '[apagado a pedido do titular]', updated_at = now()
-  where customer_user_id = any(v_user_ids);
-  get diagnostics v_kit_names = row_count;
 
   perform site_private.cancel_ineligible_notification_backlog(
     v_erased_ids, v_contact_ids, v_adjustment_ids
@@ -438,7 +431,6 @@ begin
     'contactsAnonymized', v_contacts,
     'profilesAnonymized', v_profiles,
     'usersDeleted', v_users,
-    'kitNamesAnonymized', v_kit_names,
     'notificationsCancelled', v_notifications,
     'studioRowsDeleted', v_studio_rows
   ));
@@ -449,7 +441,6 @@ begin
     'contactsAnonymized', v_contacts,
     'profilesAnonymized', v_profiles,
     'usersDeleted', v_users,
-    'kitNamesAnonymized', v_kit_names,
     'notificationsCancelled', v_notifications,
     'studioRowsDeleted', v_studio_rows
   );
