@@ -149,12 +149,12 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-133 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-134 | Desempenho do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-135 | Ligar `VITE_SWIPE` e relatório do bloco E | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-136 | Esquema final de `content/produtos/<SKU>.json` | entregue | #PENDENTE | — | `content/schema/produto.schema.json` com `fimDeVida`, `origem` obrigatória em imagens (G10), mídia restrita a `jpg/png/webp/mp4` (T13) |
-| Z-137 | Verificador de conteúdo de produto | entregue | #PENDENTE | — | `scripts/validate-product-content.mjs` + `content:check` no gate (`npm run check`); 14 testes em `tests/validate-product-content.node.mjs` |
-| Z-138 | Leitura da camada no cliente e no servidor | entregue | #PENDENTE | — | `api/_lib/productContent.ts` (servidor) e `src/lib/productContent.ts` (cliente, via `import.meta.glob`); integrado em `productMetadata()` para enriquecer SEO |
-| Z-139 | Índice gerado no build | entregue | #PENDENTE | — | `scripts/stage-content.mjs` gera `api/_lib/content.generated.json`, encadeado em `npm run build`; falha só em erro, nunca em aviso |
+| Z-136 | Esquema final de `content/produtos/<SKU>.json` | entregue | #531 | eb6830f5 | `content/schema/produto.schema.json` com `fimDeVida`, `origem` obrigatória em imagens (G10), mídia restrita a `jpg/png/webp/mp4` (T13) |
+| Z-137 | Verificador de conteúdo de produto | entregue | #531 | eb6830f5 | `scripts/validate-product-content.mjs` + `content:check` no gate (`npm run check`); 14 testes em `tests/validate-product-content.node.mjs` |
+| Z-138 | Leitura da camada no cliente e no servidor | entregue | #531 | eb6830f5 | `api/_lib/productContent.ts` (servidor) e `src/lib/productContent.ts` (cliente, via `import.meta.glob`); integrado em `productMetadata()` para enriquecer SEO |
+| Z-139 | Índice gerado no build | entregue | #531 | eb6830f5 | `scripts/stage-content.mjs` gera `api/_lib/content.generated.json`, encadeado em `npm run build`; falha só em erro, nunca em aviso |
 | Z-140 | Página de produto mostra só a camada que existe | planejada | — | — | bloqueada por Z-036 (mockup/ZD-12) e pela lista de SKUs prioritários (ZD-11); infraestrutura de leitura (Z-138) já pronta para consumir |
-| Z-141 | Produto retirado do catálogo some com a camada | entregue | #PENDENTE | — | `api/product-page.ts` só chama `productMetadata()`/leitura de conteúdo após confirmar o produto na view pública; guarda em `tests/api/product-content-metadata.test.ts` |
+| Z-141 | Produto retirado do catálogo some com a camada | entregue | #531 | eb6830f5 | `api/product-page.ts` só chama `productMetadata()`/leitura de conteúdo após confirmar o produto na view pública; guarda em `tests/api/product-content-metadata.test.ts` |
 | Z-142 | Roteiro de gravação por categoria | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-143 | Pipeline de mídia (local → R2) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-144 | Lote 1 de conteúdo: 10 produtos | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
