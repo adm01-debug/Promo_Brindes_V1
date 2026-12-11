@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)",
    "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)",
    "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)",
    "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)",
-   "docs: marca o lote L0 do plano Z como entregue (#528)",
-   "Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)"
+   "docs: marca o lote L0 do plano Z como entregue (#528)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

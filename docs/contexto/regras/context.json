@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0901170312d9da5920cf8e77faa3a57638c9eb80",
+  "sha": "24bb1e4ab4f5fff2a3cca1f351b3b9c977de93f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 12:56 UTC",
+  "generated_at": "2026-12-11 13:41 UTC",
   "files_total": 1097,
   "code_files": 762,
-  "code_lines": 119377,
+  "code_lines": 119380,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "7b7472fe272f3a6a",
+ "facts_hash": "53386216d5554edb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11255,7 +11255,7 @@
   {
    "module": "tests",
    "files": 146,
-   "lines": 20482,
+   "lines": 20485,
    "tables": [
     "constructor",
     "quote_requests",
@@ -56753,7 +56753,7 @@
   },
   "tests/scripts/operational-docs.test.ts": {
    "path": "tests/scripts/operational-docs.test.ts",
-   "lines": 182,
+   "lines": 185,
    "is_test": true,
    "errors": [
     "${workflow} sem versão fixa da CLI do Supabase"
@@ -57526,10 +57526,21 @@
   }
  },
  "git": {
-  "sha": "0901170312d9da5920cf8e77faa3a57638c9eb80",
+  "sha": "24bb1e4ab4f5fff2a3cca1f351b3b9c977de93f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "24bb1e4",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)",
+    "files": [
+     ".github/workflows/release.yml",
+     "docs/RUNBOOK_ROTACAO_SEGREDOS.md",
+     "tests/scripts/operational-docs.test.ts"
+    ]
+   },
    {
     "sha": "0901170",
     "date": "2026-12-11",
@@ -58290,67 +58301,15 @@
      "src/styles.css",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "b2209b1",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: retorno unico, confirmacao em rota propria e memoria de rolagem (N-007..N-024, N-044) (#495)",
-    "files": [
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/components/ReturnActions.tsx",
-     "src/components/SavedSelections.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/quoteOrigin.test.ts",
-     "src/lib/quoteOrigin.ts",
-     "src/lib/quoteReceipt.test.ts",
-     "src/lib/quoteReceipt.ts",
-     "src/lib/scrollRestoration.test.ts",
-     "src/lib/scrollRestoration.ts",
-     "src/lib/useCatalogPageState.test.tsx",
-     "src/lib/useCatalogPageState.ts",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/CustomerLoginPage.test.tsx",
-     "src/pages/CustomerLoginPage.tsx",
-     "src/pages/CustomerQuotePage.return.test.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/IdeaLandingPage.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/NotFoundPage.test.tsx",
-     "src/pages/NotFoundPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/QuoteSentPage.tsx",
-     "src/pages/SetPasswordPage.test.tsx",
-     "src/pages/SetPasswordPage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "tests/check-performance-budget.node.mjs",
-     "tests/ui/glossario-jornada.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    15
+    14
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    6
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
-    6
-   ],
-   [
-    "vercel.json",
+    ".github/workflows/release.yml",
     6
    ],
    [
@@ -58370,7 +58329,19 @@
     5
    ],
    [
+    "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
     "src/components/Layout.tsx",
+    5
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    5
+   ],
+   [
+    "vercel.json",
     5
    ],
    [
@@ -58378,31 +58349,7 @@
     5
    ],
    [
-    ".github/workflows/release.yml",
-    5
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    4
-   ],
-   [
-    "src/App.tsx",
-    4
-   ],
-   [
-    "src/lib/analytics.ts",
-    4
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
-    4
-   ],
-   [
     "src/pages/PrivacyPage.tsx",
-    4
-   ],
-   [
-    "src/pages/QuotePage.tsx",
     4
    ],
    [
@@ -58414,8 +58361,28 @@
     4
    ],
    [
-    "src/lib/useCatalogPageState.test.tsx",
-    4
+    "docs/DATABASE_DICTIONARY.md",
+    3
+   ],
+   [
+    "docs/DATABASE_SCHEMA.md",
+    3
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    3
+   ],
+   [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/components/ConversationForm.tsx",
+    3
+   ],
+   [
+    "src/lib/analytics.test.ts",
+    3
    ]
   ]
  }

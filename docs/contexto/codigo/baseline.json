@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0901170312d9da5920cf8e77faa3a57638c9eb80",
+  "commit": "24bb1e4ab4f5fff2a3cca1f351b3b9c977de93f7",
   "branch": "main",
-  "data_commit": "2026-12-11T12:25:52Z",
+  "data_commit": "2026-12-11T12:51:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "24bb1e4",
+    "data": "2026-12-11",
+    "assunto": "fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)"
+   },
    {
     "sha": "0901170",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "25051a4",
     "data": "2026-12-08",
     "assunto": "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)"
-   },
-   {
-    "sha": "5a50474",
-    "data": "2026-12-08",
-    "assunto": "fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)"
    }
   ],
-  "arquivos_mudados_7d": 457,
+  "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "src/styles.css",
@@ -254,12 +254,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 22
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 22
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 21
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -282,10 +282,6 @@
     "mudancas": 19
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 19
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 18
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/CatalogPage.tsx",
     "mudancas": 18
+   },
+   {
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 269
+    "commits": 270
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1280,
   "arquivos_codigo": 610,
-  "linhas_codigo": 93356,
+  "linhas_codigo": 93359,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -896,7 +896,7 @@
   },
   "tests/scripts": {
    "arquivos": 14,
-   "linhas": 1373
+   "linhas": 1376
   },
   "tests/session-start-hook.node.mjs": {
    "arquivos": 1,

@@ -2328,7 +2328,7 @@
   {
    "arquivo": "tests/scripts/operational-docs.test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 185,
    "testa": [],
    "casos": 15
   },

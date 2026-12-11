@@ -786,7 +786,6 @@
    ],
    "secrets": [
     "SITE_SUPABASE_DB_URL",
-    "SUPABASE_ACCESS_TOKEN",
     "VERCEL_TOKEN"
    ],
    "actions": [
@@ -1300,7 +1299,7 @@
   {
    "arquivo": "docs/RUNBOOK_ROTACAO_SEGREDOS.md",
    "titulo": "Runbook — rotação de segredos (Etapa 29)",
-   "linhas": 95
+   "linhas": 96
   },
   {
    "arquivo": "docs/RUNBOOK_SITE_API_CUTOVER.md",
