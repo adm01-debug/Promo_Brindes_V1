@@ -42,6 +42,50 @@ describe('HTML inicial das páginas estáticas', () => {
   beforeEach(() => { vi.stubEnv('SITE_TEST_APP_SHELL', '1'); });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
+  it('Z-022: a home serve os itens do feed no HTML e publica ItemList', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_teste');
+    const rows = [
+      { name: 'Squeeze de alumínio', slug: 'squeeze-de-aluminio', short_description: 'Squeeze 500 ml com tampa.' },
+      { name: 'Copo térmico', slug: 'copo-termico', short_description: null },
+    ];
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL) => new Response(JSON.stringify(rows), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const home = responseDouble();
+    await handler({ method: 'GET', query: { page: 'home' } }, home.response);
+
+    expect(home.result.statusCode).toBe(200);
+    expect(home.result.body).toContain('<div id="root"><section id="server-content"');
+    expect(home.result.body).toContain('<h1>Brindes corporativos personalizados</h1>');
+    expect(home.result.body).toContain('<a href="https://promo-brindes-v1.vercel.app/produto/squeeze-de-aluminio">Squeeze de alumínio</a>');
+    expect(home.result.body).toContain('Copo térmico');
+    expect(home.result.body).toContain('"@type":"ItemList"');
+    expect(home.result.body).toContain('"position":2');
+    // A lista vem do mesmo recurso público do app, ordenado pela curadoria.
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('is_featured=eq.true');
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/v_site_products_public?');
+    expect(home.result.body).not.toContain('<noscript>');
+  });
+
+  it('Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_teste');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('indisponível', { status: 500 })));
+
+    const idea = responseDouble();
+    await handler({ method: 'GET', query: { page: 'ideia', topic: 'eventos' } }, idea.response);
+
+    expect(idea.result.statusCode).toBe(200);
+    expect(idea.result.body).toContain('<h1>Eventos que continuam depois da credencial.</h1>');
+    expect(idea.result.body).toContain('O brinde não resolve sozinho a experiência');
+    expect(idea.result.body).toContain('<h2>Contexto de uso</h2>');
+    expect(idea.result.body).toContain('href="/catalogo?momento=evento&amp;publico=publico-evento"');
+    // Sem catálogo a rota não publica ItemList nem inventa item.
+    expect(idea.result.body).not.toContain('"@type":"ItemList"');
+    expect(idea.result.body).not.toContain('<ul>');
+  });
+
   it('entrega metadados específicos para catálogo e não indexa o detalhe privado', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     // Cada chamada de fetch produz uma Response nova. O corpo de uma Response é

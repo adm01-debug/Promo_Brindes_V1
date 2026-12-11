@@ -92,6 +92,57 @@ export async function fetchPublicProduct(identifier: string): Promise<PublicProd
   }
 }
 
+export interface PublicCatalogPreviewRow {
+  name: string;
+  slug: string | null;
+  short_description: string | null;
+}
+
+/** Termo do filtro vem de conteúdo versionado; ainda assim só letra, número, espaço e hífen. */
+function safePreviewTerm(value: string | undefined): string {
+  const term = value?.trim() ?? '';
+  return /^[\p{L}\p{N} .-]{2,40}$/u.test(term) ? term : '';
+}
+
+/**
+ * Z-022: os produtos que a home e a curadoria mostram, lidos do mesmo recurso
+ * público que a aplicação usa. Falha de catálogo devolve lista vazia: a rota
+ * continua 200 com o texto editorial, nunca vira 503 por causa de uma lista.
+ */
+export async function fetchCatalogPreview(options: { search?: string; featured?: boolean; limit?: number }): Promise<PublicCatalogPreviewRow[]> {
+  const apiKey = resolveCatalogApiKey(process.env as Record<string, string | undefined>);
+  if (!apiKey) return [];
+  const params = new URLSearchParams({
+    select: 'name,slug,short_description',
+    is_active: 'eq.true',
+    limit: String(Math.min(24, Math.max(1, options.limit ?? 10))),
+    // Mesma ordenação curada do cliente (src/lib/catalog.ts).
+    order: 'is_featured.desc.nullslast,is_bestseller.desc.nullslast,name.asc,id.asc',
+  });
+  if (options.featured) params.set('is_featured', 'eq.true');
+  const term = safePreviewTerm(options.search);
+  if (term) params.set('or', `(name.ilike.*${term}*,short_description.ilike.*${term}*)`);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
+  try {
+    const response = await fetch(`${CATALOG_URL}/rest/v1/${resolveCatalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE)}?${params.toString()}`, {
+      headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}`, Accept: 'application/json' }, signal: controller.signal,
+    });
+    if (!response.ok) return [];
+    const rows = await response.json().catch(() => null);
+    if (!Array.isArray(rows)) return [];
+    return rows.flatMap((row): PublicCatalogPreviewRow[] => {
+      const value = row as Partial<PublicCatalogPreviewRow>;
+      if (typeof value.name !== 'string' || !value.name.trim()) return [];
+      return [{ name: value.name.trim(), slug: typeof value.slug === 'string' ? value.slug : null, short_description: typeof value.short_description === 'string' ? value.short_description : null }];
+    });
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function loadAppShell(): Promise<string> {
   try {
     // O build copia o HTML final com os hashes de assets para api/_lib; a
@@ -122,6 +173,17 @@ export function productMetadata(row: PublicProductRow): PublicPageMetadata {
     imageUrl,
     preloadImageUrl: galleryFirstImage(row),
     jsonLd: productJsonLd({ origin: siteOrigin, slug, name: row.name.trim(), sku: row.sku.trim(), description, images: images.length ? images : [imageUrl] }),
+    // Z-021: nome, descrição e código da ficha vão no HTML do servidor, para
+    // rastreador sem JavaScript e IA lerem o produto sem executar o app.
+    serverContent: {
+      heading: row.name.trim(),
+      summary: description,
+      facts: [{ label: 'Código', value: row.sku.trim() }],
+      links: [
+        { label: 'Ver no catálogo', href: `${siteOrigin}/catalogo` },
+        { label: 'Pedir preço', href: `${siteOrigin}/orcamento` },
+      ],
+    },
   };
 }
 

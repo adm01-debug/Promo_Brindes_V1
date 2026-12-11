@@ -34,12 +34,12 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-018 | Funil atual por etapa | planejada | — | — | depende de Z-016 |
 | Z-019 | Flag de retorno sem identificador | entregue | #526 | 843510e5 | `src/lib/session.ts:9-14,61-71,104` (`pb:returning`, sessão 30 min, `session_start` 1x) + `src/pages/PrivacyPage.tsx:82` |
 | Z-020 | Pack do produto em um clique | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-021 | Conteúdo do produto no HTML do servidor (GEO) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-022 | Páginas de ideia e home com conteúdo no servidor | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-023 | `llms.txt` e `llms-full.txt` | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-024 | `robots.txt` e sitemap no domínio oficial | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-025 | SEO dos 40 produtos com o gerador do V4 | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-026 | Teste automático de leitura sem JavaScript | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-021 | Conteúdo do produto no HTML do servidor (GEO) | entregue | #530 | d0bfc21c | `api/_lib/publicProductPage.ts` (`serverContent`: nome, descrição, `Código`) + `api/_lib/pageShell.ts` (`withServerContent` dentro de `#root`) + `tests/api/product-page.test.ts` (novo caso de shell) |
+| Z-022 | Páginas de ideia e home com conteúdo no servidor | entregue | #530 | d0bfc21c | `api/site-page.ts` (página `home` + `serverCopy`/`preview` das curadorias) + `shared/ideaLandingPages.ts` (texto único cliente+servidor) + `shared/structuredData.ts` (`itemListJsonLd`) + `tests/api/site-page.test.ts` (2 casos) |
+| Z-023 | `llms.txt` e `llms-full.txt` | entregue | #530 | d0bfc21c | `public/llms.txt` + `api/llms-full.ts` (`llmsFullBody` de curadorias, prévias e páginas fixas) + `tests/api/llms-full.test.ts` (2 casos) |
+| Z-024 | `robots.txt` e sitemap no domínio oficial | entregue | #530 | d0bfc21c | `api/robots.ts` (`robotsBody`: sitemap, llms, `Disallow: /api/`) + `vercel.json` (rewrites `/robots.txt`, `/llms-full.txt`, `/` → home) + `tests/api/robots.test.ts` (3 casos) |
+| Z-025 | SEO dos 40 produtos com o gerador do V4 | planejada | — | — | bloqueada por ZD-11: falta a lista dos 40 SKUs (dono). Critérios em `docs/plano-z/01-blocos-A-B.md:158` |
+| Z-026 | Teste automático de leitura sem JavaScript | entregue | #530 | d0bfc21c | `e2e/geo-no-js.spec.ts` (`javaScriptEnabled: false`, `GEO_BASE_URL`) + `scripts/smoke-deployment.mjs` (`assertServerContent` em `/`, curadoria e ficha) |
 | Z-027 | Mandar o pack do produto (WhatsApp, Instagram) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-028 | Orçamento de performance por rota nova | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-029 | Padrão de função Vercel com `zod` e limite de uso | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |

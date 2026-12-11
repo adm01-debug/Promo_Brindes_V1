@@ -16,11 +16,16 @@ const security = {
   'x-frame-options': 'DENY',
   'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; media-src 'self' https://midia.exemplo.test",
 };
-const shell = '<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root"></div></body></html>';
+// Z-021: o HTML servido traz o bloco de conteúdo do servidor dentro do #root.
+const serverContent = '<section id="server-content"><h1>Brindes corporativos personalizados</h1><p>Catálogo com curadoria.</p><p><a href="/catalogo">Explorar o catálogo</a></p></section>';
+const shell = `<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root">${serverContent}</div></body></html>`;
+const robotsTxt = 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://promo-brindes-v1.vercel.app/sitemap.xml\n\nResumo para agentes: https://promo-brindes-v1.vercel.app/llms.txt\n';
+const llmsTxt = '# Promo Brindes\n\n> Brindes corporativos com curadoria.\n';
+const llmsFullTxt = '# Promo Brindes\n\n## Curadorias por ocasião\n\n- Onboarding\n';
 // O sitemap real aponta para o domínio público mesmo num candidato: o smoke usa só o caminho.
 const productPath = '/produto/squeeze-azul';
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://promo-brindes-v1.vercel.app/catalogo</loc></url><url><loc>https://promo-brindes-v1.vercel.app${productPath}</loc></url></urlset>`;
-const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
+const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), conteúdo sem JavaScript em /, /ideias/onboarding e ficha, sitemap XML, robots e resumo para agentes, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
 
 const reply = (status, headers = security, body = '') => (request, response) => {
   response.writeHead(status, headers);
@@ -37,7 +42,11 @@ function healthyRoutes() {
     '/datas-comemorativas': page,
     '/montar-kit': page,
     '/orcamento': page,
+    '/ideias/onboarding': page,
     [productPath]: page,
+    '/robots.txt': reply(200, { ...security, 'content-type': 'text/plain; charset=utf-8' }, robotsTxt),
+    '/llms.txt': reply(200, { ...security, 'content-type': 'text/plain; charset=utf-8' }, llmsTxt),
+    '/llms-full.txt': reply(200, { ...security, 'content-type': 'text/plain; charset=utf-8' }, llmsFullTxt),
     '/sitemap.xml': reply(200, { ...security, 'content-type': 'application/xml' }, sitemapXml),
     '/_vercel/insights/script.js': reply(200, { 'content-type': 'application/javascript; charset=utf-8' }, '/* analytics */'),
     '/api/retention': cron,
@@ -110,7 +119,11 @@ test('aprova um deployment saudável consultando cada rota uma única vez', asyn
     '/datas-comemorativas': 1,
     '/montar-kit': 1,
     '/orcamento': 1,
+    '/ideias/onboarding': 1,
     '/sitemap.xml': 1,
+    '/robots.txt': 1,
+    '/llms.txt': 1,
+    '/llms-full.txt': 1,
     [productPath]: 1,
     '/rota-inexistente-smoke-20260923': 1,
     '/_vercel/insights/script.js': 1,
@@ -315,7 +328,10 @@ test('corpo HTML interminável não segura o veredito', async () => {
   };
   const started = Date.now();
   const outcome = await smoke({ '/': endless, '/catalogo': endless }, { ...fast, timeoutMs: 5_000 });
-  assert.equal(outcome.ok, true, outcome.message);
+  // Z-026: a home agora é lida, mas com teto de bytes e de tempo: o corpo sem
+  // fim não pode segurar o veredito nem virar uma leitura infinita.
+  assert.equal(outcome.ok, false);
+  assert.match(outcome.message, /^\/: sem bloco de conteúdo do servidor$/);
   assert.ok(Date.now() - started < 4_000, 'o smoke esperou o corpo que não precisava ler');
 });
 
