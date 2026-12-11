@@ -9,6 +9,7 @@ import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, l
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
+import { visitorErrorMessage } from '../lib/visitorErrors';
 import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
 import type { ContactLead, QuoteResponseChannel } from '../types';
 
@@ -131,7 +132,16 @@ export function ConversationForm() {
         setLead(initialLead);
       }
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar agora.');
+      const status = error instanceof ClientRequestError ? error.status : undefined;
+      const code = error instanceof ClientRequestError ? error.code : undefined;
+      if (code === 'idempotency_conflict') {
+        // D29: a chave sobrevive ao recarregar a página; sem apagá-la, o
+        // próximo envio voltaria a colidir com esta mesma tentativa.
+        requestAttemptRef.current = null;
+        clearSubmissionAttempt(STORAGE_KEYS.contactAttempt.name);
+      }
+      const translated = visitorErrorMessage({ status, code, context: 'contact' });
+      setSubmitError(translated ?? (error instanceof Error ? error.message : 'Não conseguimos enviar agora.'));
       if (error instanceof ClientRequestError && error.fields.length) {
         // E-035: o campo recusado pelo servidor é marcado no próprio formulário.
         const serverErrors = contactFieldErrors(error.fields, ['name', 'email', 'phone'] as const);
@@ -194,7 +204,7 @@ export function ConversationForm() {
             <span>Li o <Link to="/privacidade" target="_blank" rel="noreferrer">aviso de privacidade</Link> e autorizo o contato da Promo Brindes. *</span>
           </label>
           {errors.privacyAccepted && <span id="conversation-privacy-error" className="conversation-field__error conversation-consent__error">{errors.privacyAccepted}</span>}
-          {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</div>}
+          {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span>{!/whatsapp|telefone/i.test(submitError) && <> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</>}</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
           <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
           {discardedLead && (

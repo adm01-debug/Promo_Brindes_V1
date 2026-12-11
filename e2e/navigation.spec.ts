@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 // N-074: a orientação (item de menu ativo, título por rota e trilha) não tinha
 // teste nenhum; esta jornada percorre as seções e exige os três sinais.
 const secoes: Array<{ destino: string; rotulo: string; titulo: RegExp }> = [
-  { destino: '/catalogo', rotulo: 'Radar de produtos', titulo: /Radar|Catálogo|produtos/i },
+  { destino: '/catalogo', rotulo: 'Produtos', titulo: /Produtos|Catálogo/i },
   { destino: '/catalogos', rotulo: 'Catálogos', titulo: /Catálogos/i },
   { destino: '/datas-comemorativas', rotulo: 'Datas comemorativas', titulo: /Datas/i },
-  { destino: '/montar-kit', rotulo: 'Monte seu kit', titulo: /kit/i },
+  { destino: '/montar-kit', rotulo: 'Montar kit', titulo: /kit/i },
   { destino: '/ideias', rotulo: 'Ideias', titulo: /Ideias/i },
 ];
 

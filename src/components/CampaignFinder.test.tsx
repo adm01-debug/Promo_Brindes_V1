@@ -22,7 +22,7 @@ describe('resumo editável do briefing', () => {
     expect(screen.getByText('Colaboradores')).toBeVisible();
     expect(screen.getByText('51–200')).toBeVisible();
     expect(screen.getByText('Útil')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Ver minha curadoria' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Ver sugestões' })).toBeEnabled();
     expect(screen.getByText('Você continua no controle.')).toBeVisible();
   });
 
@@ -73,7 +73,7 @@ describe('recomecar o questionario (N-154)', () => {
     expect(screen.getByRole('heading', { name: 'O que entendemos da sua campanha' })).toBeVisible();
     expect(screen.getByText('Colaboradores')).toBeVisible();
     expect(screen.getByText('51–200')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Ver minha curadoria' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Ver sugestões' })).toBeEnabled();
   });
 });
 
@@ -92,7 +92,7 @@ describe('resumo antes das quatro respostas e cancelamento da edicao', () => {
     expect(screen.getByRole('heading', { name: 'O que entendemos da sua campanha' })).toBeVisible();
     expect(screen.getByText('Evento')).toBeVisible();
     expect(screen.getByText('Colaboradores')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Ver minha curadoria' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Ver sugestões' })).toBeEnabled();
   });
 
   it('oferece o resumo parcial a partir de uma unica escolha', () => {
@@ -264,7 +264,7 @@ describe('caminho sem briefing ("ainda não sei")', () => {
 
     const explore = screen.getByRole('button', { name: 'Ainda não sei o que escolher' });
     expect(explore).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Ver minha curadoria' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Ver sugestões' })).toBeDisabled();
   });
 
   it('esconde a saída assim que o briefing começa a ser respondido', () => {

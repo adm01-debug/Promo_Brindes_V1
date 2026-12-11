@@ -108,6 +108,7 @@ export const LEAD_ERROR_CASES: LeadErrorCase[] = [
   { name: 'telefone-ausente-orcamento', kind: 'quote', changes: [['contact.phone', REMOVE]] },
   { name: 'mensagem-longa', kind: 'contact', changes: [['contact.message', 'x'.repeat(801)]] },
   { name: 'canal-desconhecido', kind: 'contact', changes: [['contact.responseChannel', 'telegram']] },
+  { name: 'canal-exige-telefone', kind: 'contact', changes: [['contact.phone', '']] },
   { name: 'origem-payload-errada', kind: 'contact', changes: [['source', 'outro']] },
   { name: 'submitted-at-ausente', kind: 'quote', changes: [['submittedAt', REMOVE]] },
   { name: 'submitted-at-futuro', kind: 'quote', changes: [['submittedAt', '2026-09-09T12:00:00.000Z']] },

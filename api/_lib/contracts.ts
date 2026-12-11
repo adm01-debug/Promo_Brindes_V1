@@ -1,7 +1,10 @@
 import { ApiError, type FieldIssue, type FieldIssueCode } from './apiError.js';
 import { checkLeadShape } from './schemas/lead.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
-import type { PrivacyNoticeVersion } from '../../shared/privacyNotice.js';
+import {
+  PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL,
+  type AcceptedPrivacyNoticeVersion,
+} from '../../shared/privacyNotice.js';
 
 export type LeadKind = 'quote' | 'contact';
 
@@ -26,7 +29,7 @@ export interface NormalizedQuoteItem {
 
 interface NormalizedConsent {
   accepted: true;
-  noticeVersion: PrivacyNoticeVersion;
+  noticeVersion: AcceptedPrivacyNoticeVersion;
   acceptedAt: string;
 }
 
@@ -319,7 +322,12 @@ function consent(value: unknown) {
   if (!boolean(receipt.accepted, 'consent.accepted')) {
     throw fieldError('consent', 'consent_required', 'O consentimento de privacidade é obrigatório.', 422, 'consent_required');
   }
-  if (receipt.noticeVersion !== '2026-09-08') {
+  // D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a
+  // migration 20261209180000 grava em site_private.privacy_notice_versions.
+  const noticeVersionAccepted = receipt.noticeVersion === PRIVACY_NOTICE_VERSION
+    || (receipt.noticeVersion === PREVIOUS_PRIVACY_NOTICE_VERSION
+      && Date.now() < new Date(PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL).getTime());
+  if (!noticeVersionAccepted) {
     throw fieldError('consent', 'invalid_value', 'A versão do aviso de privacidade é inválida.');
   }
   // E-188: o recibo de consentimento é datado pela hora do servidor. Um
@@ -338,7 +346,11 @@ function consent(value: unknown) {
         return undefined;
       }
     })();
-  return { accepted: true as const, noticeVersion: '2026-09-08' as const, acceptedAt: clientAcceptedAt ?? new Date().toISOString() };
+  return {
+    accepted: true as const,
+    noticeVersion: receipt.noticeVersion as AcceptedPrivacyNoticeVersion,
+    acceptedAt: clientAcceptedAt ?? new Date().toISOString(),
+  };
 }
 
 function integer(value: unknown, field: string, min: number, max: number): number {
@@ -459,6 +471,13 @@ export function normalizeLeadPayload(kind: LeadKind, body: unknown): NormalizedL
     const name = issues.run(() => text(contact.name, 'nome', 2, 100));
     const normalizedEmail = issues.run(() => email(contact.email));
     const normalizedPhone = issues.run(() => phone(contact.phone, false));
+    // D6: telefone passa a ser obrigatório quando o canal escolhido é WhatsApp ou telefone.
+    issues.run(() => {
+      const phoneProvided = typeof contact.phone === 'string' && contact.phone.trim().length > 0;
+      if (!phoneProvided && (responseChannel === 'whatsapp' || responseChannel === 'telefone')) {
+        throw fieldError('telefone', 'required', 'Informe um telefone com DDD para o canal escolhido, ou escolha outro canal.');
+      }
+    });
     const message = issues.run(() => text(contact.message, 'mensagem', 0, 800, true));
     issues.throwIfAny();
     return {

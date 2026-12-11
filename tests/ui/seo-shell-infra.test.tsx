@@ -168,7 +168,7 @@ function readableBody(document: Document): Element {
 
 describe('E-142: corpo do shell com texto para rastreador sem JavaScript', () => {
   it.each([
-    [{ page: 'catalogo' }, 'Radar de brindes corporativos'],
+    [{ page: 'catalogo' }, 'Produtos'],
     [{ page: 'sobre' }, 'Como trabalhamos'],
     [{ page: 'ideia', topic: 'eventos' }, 'Eventos que continuam depois da credencial.'],
   ])('%o', async (query) => {

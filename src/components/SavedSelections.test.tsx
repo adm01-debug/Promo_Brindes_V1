@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SavedSelections } from './SavedSelections';
+import { SiteRpcError } from '../lib/visitorErrors';
 
 const mocks = vi.hoisted(() => ({
   list: vi.fn(), save: vi.fn(), hydrate: vi.fn(), archive: vi.fn(), remove: vi.fn(),
@@ -61,7 +62,7 @@ describe('seleções salvas na Área do Cliente', () => {
     mocks.cartItems = [{ productId: '33333333-3333-4333-8333-333333333333' }];
     const latest = { ...saved, version: 2, references: [...saved.references, { id: '44444444-4444-4444-8444-444444444444', q: 50 }], updatedAt: '2026-09-23T12:00:00Z' };
     mocks.list.mockResolvedValueOnce([saved]).mockResolvedValueOnce([latest]).mockResolvedValueOnce([latest]);
-    mocks.save.mockRejectedValueOnce(new Error('selection_version_conflict')).mockResolvedValueOnce(undefined);
+    mocks.save.mockRejectedValueOnce(new SiteRpcError('selection_version_conflict')).mockResolvedValueOnce(undefined);
     render(<MemoryRouter><SavedSelections /></MemoryRouter>);
     fireEvent.click(await screen.findByRole('button', { name: 'Atualizar com a seleção atual' }));
     expect(await screen.findByRole('alertdialog', { name: 'Esta campanha mudou em outro dispositivo.' })).toBeInTheDocument();
@@ -78,7 +79,7 @@ describe('seleções salvas na Área do Cliente', () => {
     mocks.cartItems = [{ productId: '33333333-3333-4333-8333-333333333333' }];
     const archived = { ...saved, version: 2, archivedAt: '2026-09-23T12:00:00Z', updatedAt: '2026-09-23T12:00:00Z' };
     mocks.list.mockResolvedValueOnce([saved]).mockResolvedValueOnce([archived]);
-    mocks.save.mockRejectedValueOnce(new Error('selection_version_conflict'));
+    mocks.save.mockRejectedValueOnce(new SiteRpcError('selection_version_conflict'));
     render(<MemoryRouter><SavedSelections /></MemoryRouter>);
 
     fireEvent.click(await screen.findByRole('button', { name: 'Atualizar com a seleção atual' }));

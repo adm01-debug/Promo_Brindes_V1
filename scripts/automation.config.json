@@ -853,6 +853,22 @@
         "prepush",
         "PR"
       ]
+    },
+    {
+      "id": "legacy-site-operator",
+      "kind": "legacy",
+      "files": [
+        "scripts/site-operator.mjs",
+        "tests/site-operator.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/site-operator.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "D3: cadastro/desativacao de operador do back-office contra o banco isolado do site. Roda via alias db:site:operator (package.json:scripts); testado em tests/site-operator.node.mjs. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

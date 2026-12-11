@@ -5,6 +5,7 @@ import { useQuoteCart } from '../context/quoteCart';
 import { deleteMySelection, hydrateMySelection, listMySelections, saveMySelection, setMySelectionArchived, type SavedSelection } from '../lib/customerSelections';
 import { restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
+import { SiteRpcError } from '../lib/visitorErrors';
 
 function dateLabel(value: string): string {
   // E-080: data inválida mostra "—" em vez de derrubar a lista (RangeError).
@@ -14,10 +15,10 @@ function dateLabel(value: string): string {
 }
 
 function errorLabel(error: unknown): string {
-  if (error instanceof Error) {
-    if (error.message === 'selection_version_conflict') return 'Esta seleção mudou em outra aba ou dispositivo. Atualize a lista antes de tentar novamente.';
-    if (error.message === 'selection_limit_reached') return 'Você atingiu o limite de 30 seleções. Exclua uma seleção antiga para salvar outra.';
-    if (error.message === 'selection_catalog_changed') return 'O catálogo mudou: há produto ou variante indisponível nesta seleção. Sua seleção atual foi preservada.';
+  if (error instanceof SiteRpcError) {
+    if (error.code === 'selection_version_conflict') return 'Esta seleção mudou em outra aba ou dispositivo. Atualize a lista antes de tentar novamente.';
+    if (error.code === 'selection_limit_reached') return 'Você atingiu o limite de 30 seleções. Exclua uma seleção antiga para salvar outra.';
+    if (error.code === 'selection_catalog_changed') return 'O catálogo mudou: há produto ou variante indisponível nesta seleção. Sua seleção atual foi preservada.';
   }
   return 'Não conseguimos concluir esta ação agora. Sua seleção atual foi preservada.';
 }
@@ -106,7 +107,7 @@ export function SavedSelections() {
       setConflict(null);
       setNotice('Seleção atualizada na sua conta.');
     } catch (failure) {
-      if (failure instanceof Error && failure.message === 'selection_version_conflict') {
+      if (failure instanceof SiteRpcError && failure.code === 'selection_version_conflict') {
         try {
           const rows = await listMySelections(true);
           const latest = rows.find((item) => item.id === selection.id);

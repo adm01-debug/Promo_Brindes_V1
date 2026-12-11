@@ -22,7 +22,7 @@ select ok(not pg_catalog.has_function_privilege('service_role', 'public.create_m
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.list_my_briefing_assets()', 'execute'), 'titular lista seus arquivos');
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.get_my_briefing_asset_verification(uuid)', 'execute'), 'titular consulta somente o próprio candidato');
 select ok(not pg_catalog.has_function_privilege('anon', 'public.get_my_briefing_asset_verification(uuid)', 'execute'), 'anônimo não consulta candidato de verificação');
-select ok(pg_catalog.has_function_privilege('site_api', 'public.confirm_site_briefing_asset_verification(uuid,text,text,integer)', 'execute'), 'API limitada confirma a inspeção');
+select ok(not pg_catalog.has_function_privilege('site_api', 'public.confirm_site_briefing_asset_verification(uuid,text,text,integer)', 'execute'), 'API limitada não confirma mais pela função legada (D11/MG4: substituída por confirm_site_briefing_asset_sanitized)');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.confirm_site_briefing_asset_verification(uuid,text,text,integer)', 'execute'), 'cliente não confirma a própria inspeção');
 select ok(pg_catalog.has_function_privilege('site_api', 'public.reject_site_briefing_asset_verification(uuid,text)', 'execute'), 'API limitada pode descartar uma reserva inválida');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.reject_site_briefing_asset_verification(uuid,text)', 'execute'), 'cliente não descarta reserva verificada pelo caminho server-side');
@@ -110,7 +110,7 @@ insert into storage.objects (id, bucket_id, name, owner_id, metadata)
 select gen_random_uuid(), 'customer-briefing-assets', result ->> 'path',
   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '{"size":2048,"mimetype":"image/png"}'::jsonb
 from asset_a;
-select ok(public.confirm_site_briefing_asset_verification(
+select ok(public.confirm_site_briefing_asset_sanitized(
   (select (result ->> 'id')::uuid from asset_a),
   (select result ->> 'path' from asset_a), 'image/png', 2048
 ) is not null, 'API registra a inspeção somente após localizar o objeto esperado');
@@ -126,7 +126,7 @@ insert into storage.objects (id, bucket_id, name, owner_id, metadata)
 select gen_random_uuid(), 'customer-briefing-assets', result ->> 'path',
   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '{"size":4096,"mimetype":"image/webp"}'::jsonb
 from asset_rejected;
-select ok(public.confirm_site_briefing_asset_verification(
+select ok(public.confirm_site_briefing_asset_sanitized(
   (select (result ->> 'id')::uuid from asset_rejected),
   (select result ->> 'path' from asset_rejected), 'image/webp', 4096
 ) is not null, 'reserva de rejeição pode ter sido bloqueada antes da segunda leitura');

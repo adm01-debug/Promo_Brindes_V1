@@ -141,6 +141,45 @@ describe('formulário de conversa', () => {
     expect(screen.getByRole('link', { name: /fale com a gente pelo WhatsApp/ })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/\d+\?text=/));
   });
 
+  // D29: quando o backend não está configurado, o texto principal já cita
+  // WhatsApp/telefone — a frase extra do rodapé seria repetida e some.
+  it('não repete o link do WhatsApp quando o texto principal já cita o canal', async () => {
+    mocks.submit.mockRejectedValueOnce(new ClientRequestError('indisponível', 503, 'backend_not_configured'));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Fale com a gente pelo WhatsApp ou telefone');
+    expect(screen.queryByRole('link', { name: /fale com a gente pelo WhatsApp/ })).toBeNull();
+  });
+
+  // D29: a incerteza do contato nunca cita "Meus orçamentos" (a mensagem de
+  // contato não aparece na conta) e apaga a tentativa guardada no 409.
+  it('timeout no contato não cita a conta do cliente', async () => {
+    mocks.submit.mockRejectedValueOnce(new ClientRequestError('timeout', undefined, 'client_timeout'));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('não sabemos se chegou');
+    expect(alert).not.toHaveTextContent('Meus orçamentos');
+  });
+
+  it('409 de conflito apaga a tentativa guardada', async () => {
+    mocks.submit.mockRejectedValueOnce(new ClientRequestError('conflito', 409, 'idempotency_conflict'));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+    await screen.findByRole('alert');
+    expect(window.sessionStorage.getItem('promo-brindes:contact-attempt')).toBeNull();
+  });
+
   it('lista cada canal uma única vez, com a opção vazia como instrução (E-152)', () => {
     render(<MemoryRouter><ConversationForm /></MemoryRouter>);
     const labels = Array.from((screen.getByLabelText(/Como prefere conversar/) as HTMLSelectElement).options).map((option) => option.textContent);

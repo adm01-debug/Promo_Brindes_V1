@@ -12,7 +12,7 @@ import {
  */
 const SHAPE_CASES = [
   'contato-ausente', 'nome-vazio', 'nome-numero', 'email-invalido', 'telefone-curto',
-  'telefone-ausente-orcamento', 'mensagem-longa', 'canal-desconhecido', 'origem-payload-errada',
+  'telefone-ausente-orcamento', 'mensagem-longa', 'canal-desconhecido', 'canal-exige-telefone', 'origem-payload-errada',
   'submitted-at-ausente', 'client-request-id-curto', 'page-url-hostil', 'page-url-javascript',
   'consentimento-recusado', 'consentimento-versao', 'consentimento-ausente', 'itens-vazios',
   'itens-acima-do-teto', 'quantidade-zero', 'quantidade-texto', 'quantidade-abaixo-do-minimo',
