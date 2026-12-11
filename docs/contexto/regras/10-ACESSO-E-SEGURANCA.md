@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `843510e59f` · branch `main` · 2026-12-11 01:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `749b35862b` · branch `main` · 2026-12-11 04:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -143,7 +143,7 @@
 
 _nenhuma declarada em config.toml_
 
-## Funções serverless HTTP (Vercel `api/`) — 16
+## Funções serverless HTTP (Vercel `api/`) — 18
 
 > Toda função em `api/` é alcançável pela internet. A exigência de segredo, JWT ou assinatura fica no código de cada arquivo e NÃO é inferida aqui — leia o arquivo antes de assumir que a rota é protegida.
 
@@ -155,6 +155,7 @@ _nenhuma declarada em config.toml_
 | /api/cron-watchdog | `api/cron-watchdog.ts` | GET |  |
 | /api/customer-proposals | `api/customer-proposals.ts` | POST |  |
 | /api/health | `api/health.ts` |  |  |
+| /api/llms-full | `api/llms-full.ts` | HEAD |  |
 | /api/not-found | `api/not-found.ts` | HEAD |  |
 | /api/notification-events-resend | `api/notification-events-resend.ts` | POST |  |
 | /api/notification-events-whatsapp | `api/notification-events-whatsapp.ts` | GET, POST |  |
@@ -162,6 +163,7 @@ _nenhuma declarada em config.toml_
 | /api/product-page | `api/product-page.ts` | HEAD |  |
 | /api/quote-requests | `api/quote-requests.ts` |  |  |
 | /api/retention | `api/retention.ts` | GET | `0 3 * * *` |
+| /api/robots | `api/robots.ts` | HEAD |  |
 | /api/shared-selections | `api/shared-selections.ts` | POST |  |
 | /api/site-page | `api/site-page.ts` | HEAD |  |
 | /api/sitemap | `api/sitemap.ts` | HEAD |  |

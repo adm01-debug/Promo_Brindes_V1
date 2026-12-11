@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 357,
+ "total": 360,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 25,
+  "e2e": 26,
   "pytest": 4,
-  "unit": 269
+  "unit": 271
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 139
+   "arquivos": 141
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 25
+   "arquivos": 26
   },
   {
    "padrao": "outro",
@@ -86,6 +86,13 @@
    "linhas": 29,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "e2e/geo-no-js.spec.ts",
+   "tipo": "e2e",
+   "linhas": 39,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "e2e/helpers/analytics.ts",
@@ -1834,6 +1841,16 @@
    "casos": 38
   },
   {
+   "arquivo": "tests/api/llms-full.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "api/llms-full.ts",
+    "shared/ideaLandingPages.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/api/maxDuration.test.ts",
    "tipo": "unit",
    "linhas": 153,
@@ -1934,13 +1951,13 @@
   {
    "arquivo": "tests/api/product-page.test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 169,
    "testa": [
     "api/_lib/pageShell.ts",
     "api/not-found.ts",
     "api/product-page.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "tests/api/retention.test.ts",
@@ -1951,6 +1968,15 @@
     "api/retention.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "tests/api/robots.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "api/robots.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/api/serverless-hardening.test.ts",
@@ -1986,7 +2012,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 322,
+   "linhas": 366,
    "testa": [
     "api/_lib/curatedPagePreviews.ts",
     "api/site-page.ts",
@@ -1998,7 +2024,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",
@@ -2316,7 +2342,7 @@
   {
    "arquivo": "tests/smoke-deployment.node.mjs",
    "tipo": "unit",
-   "linhas": 422,
+   "linhas": 438,
    "testa": [
     "scripts/smoke-deployment.mjs"
    ],
@@ -2702,7 +2728,7 @@
   {
    "arquivo": "tests/ui/seo-shell-infra.test.tsx",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 194,
    "testa": [
     "api/_lib/pageShell.ts",
     "api/not-found.ts",
@@ -2911,6 +2937,7 @@
   "api/cron-watchdog.ts": 2,
   "api/customer-proposals.ts": 3,
   "api/health.ts": 1,
+  "api/llms-full.ts": 1,
   "api/not-found.ts": 2,
   "api/notification-events-resend.ts": 1,
   "api/notification-events-whatsapp.ts": 1,
@@ -2918,6 +2945,7 @@
   "api/product-page.ts": 4,
   "api/quote-requests.ts": 4,
   "api/retention.ts": 2,
+  "api/robots.ts": 1,
   "api/shared-selections.ts": 2,
   "api/site-page.ts": 4,
   "api/sitemap.ts": 3,
@@ -2956,7 +2984,7 @@
   "shared/catalogIndexing.ts": 2,
   "shared/catalogMeta.ts": 2,
   "shared/contactRules.ts": 1,
-  "shared/ideaLandingPages.ts": 4,
+  "shared/ideaLandingPages.ts": 5,
   "shared/pageMeta.ts": 2,
   "shared/privacyNotice.ts": 2,
   "shared/siteMap.ts": 2,

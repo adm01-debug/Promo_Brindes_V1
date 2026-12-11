@@ -20,9 +20,9 @@
    "src/context (3)"
   ],
   "testes": [
-   "tests/ (139)",
+   "tests/ (141)",
    "co-localizado (*.test) (137)",
-   "e2e/ (25)"
+   "e2e/ (26)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)",
+   "docs: marca o lote L0 do plano Z como entregue (#528)",
    "Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)",
    "docs(release): runbook aponta para a equipe Vercel promo-brindes-2027 (#527)",
-   "fix(ci): drift do banco descobre a porta real do Postgres local (#522)",
-   "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)",
-   "ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)"
+   "fix(ci): drift do banco descobre a porta real do Postgres local (#522)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

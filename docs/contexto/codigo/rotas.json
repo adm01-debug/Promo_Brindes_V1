@@ -2,8 +2,8 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 39,
-  "rotas_http_backend": 16,
+  "urls": 41,
+  "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "lazy": 23
@@ -411,6 +411,29 @@
    "indice": false,
    "lazy": false,
    "tipo": "api",
+   "caminho": "/api/llms-full",
+   "componente": "llms-full",
+   "arquivo": "api/llms-full.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 13
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
    "caminho": "/api/not-found",
    "componente": "not-found",
    "arquivo": "api/not-found.ts",
@@ -640,6 +663,29 @@
     "anon"
    ],
    "arquivos_puxados": 22
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/robots",
+   "componente": "robots",
+   "arquivo": "api/robots.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -1887,6 +1933,30 @@
   },
   {
    "metodo": "GET,HEAD",
+   "caminho": "/api/llms-full",
+   "arquivo": "api/llms-full.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/llms-full.txt"
+   ],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET,HEAD",
    "caminho": "/api/not-found",
    "arquivo": "api/not-found.ts",
    "tabelas": [],
@@ -2266,6 +2336,30 @@
    "chamada_por": []
   },
   {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/robots",
+   "arquivo": "api/robots.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/robots.txt"
+   ],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": []
+  },
+  {
    "metodo": "POST",
    "caminho": "/api/shared-selections",
    "arquivo": "api/shared-selections.ts",
@@ -2344,6 +2438,7 @@
    },
    "origem": "vercel/api",
    "rewrites_de": [
+    "/",
     "/catalogo",
     "/catalogos",
     "/montar-kit",

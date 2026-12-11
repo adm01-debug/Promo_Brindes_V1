@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "843510e59f4f98c0d8d7d6b460d4e7eb334f56e1",
+  "sha": "749b35862be7bfd33779e38e26519362ed84a06e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 01:33 UTC",
-  "files_total": 1072,
-  "code_files": 739,
-  "code_lines": 116595,
+  "generated_at": "2026-12-11 04:12 UTC",
+  "files_total": 1078,
+  "code_files": 744,
+  "code_lines": 117213,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "fd78f821b5f90c93",
+ "facts_hash": "6111a58757eec26a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -361,7 +361,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 351,
+   ".ts": 356,
    ".sql": 147,
    ".tsx": 144,
    ".mjs": 88,
@@ -10002,6 +10002,14 @@
     "methods": []
    },
    {
+    "route": "/api/llms-full",
+    "file": "api/llms-full.ts",
+    "cron": "",
+    "methods": [
+     "HEAD"
+    ]
+   },
+   {
     "route": "/api/not-found",
     "file": "api/not-found.ts",
     "cron": "",
@@ -10054,6 +10062,14 @@
     "cron": "0 3 * * *",
     "methods": [
      "GET"
+    ]
+   },
+   {
+    "route": "/api/robots",
+    "file": "api/robots.ts",
+    "cron": "",
+    "methods": [
+     "HEAD"
     ]
    },
    {
@@ -10119,8 +10135,8 @@
   },
   {
    "module": "api",
-   "files": 47,
-   "lines": 6227,
+   "files": 49,
+   "lines": 6536,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10129,6 +10145,7 @@
     "cron-watchdog.ts: CRON_WATCHDOG_TIMEOUT_MS, isUnhealthy, handler, async",
     "customer-proposals.ts: REQUEST_TIMEOUT_MS, handler, async",
     "health.ts: handler, async",
+    "llms-full.ts: llmsFullBody, handler",
     "not-found.ts: handler, async",
     "notification-events-resend.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES",
     "notification-events-whatsapp.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES, MAX_STATUSES_PER_WEBHOOK, MAX_CONCURRENT_STATUS_RPCS",
@@ -10136,6 +10153,7 @@
     "product-page.ts: CATALOG_ALERT_SILENCE_MS, CATALOG_ALERT_RETRY_MS, handler, async",
     "quote-requests.ts: handler, async",
     "retention.ts: REQUEST_TIMEOUT_MS, TOTAL_TIME_BUDGET_MS, MAX_RETENTION_PASSES, PASS_RESERVE_MS, handler, async",
+    "robots.ts: robotsBody, handler",
     "shared-selections.ts: handler, async",
     "site-page.ts: handler, async",
     "sitemap.ts: REQUEST_TIMEOUT_MS, productLastModified, handler, async",
@@ -10155,14 +10173,12 @@
     "notificationProviders.ts: safeText, safeDate, ProviderDeliveryError, confirmationContext, itemDescription, sendEmail",
     "observability.ts: createCorrelationId, errorClass, logServerError, logServerWarning, logServerInfo",
     "operationalAlerts.ts: OPERATIONAL_ALERT_TIMEOUT_MS, OperationalAlertEvent, sendOperationalAlert",
-    "pageShell.ts: PublicPageMetadata, renderPageShell, fallbackPageShell",
+    "pageShell.ts: ServerContentFact, ServerContentSection, ServerContent, PublicPageMetadata, renderPageShell, fallbackPageShell",
     "publicProductPage.ts: NETWORK_TIMEOUT_MS, PublicProductRow, PublicProductPageError, configuredSiteOrigin, validProductIdentifier, fetchPublicProduct",
     "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, revokeSharedSelection",
     "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse",
     "siteOrigin.ts: allowedSiteOrigins",
-    "siteRpcContract.ts: SiteRpcName, SiteRpcArgs",
-    "webhookSignature.ts: VerifySvixSignatureInput, verifySvixSignature, VerifyMetaSignatureInput, verifyMetaSignature",
-    "webhookVersion.ts: WebhookEventVersion, WEBHOOK_VERSION_HEADER, resolveWebhookVersion"
+    "siteRpcContract.ts: SiteRpcName, SiteRpcArgs"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -10188,6 +10204,7 @@
     "api/cron-watchdog.ts",
     "api/customer-proposals.ts",
     "api/health.ts",
+    "api/llms-full.ts",
     "api/not-found.ts",
     "api/notification-events-resend.ts",
     "api/notification-events-whatsapp.ts",
@@ -10195,6 +10212,7 @@
     "api/product-page.ts",
     "api/quote-requests.ts",
     "api/retention.ts",
+    "api/robots.ts",
     "api/shared-selections.ts",
     "api/site-page.ts",
     "api/sitemap.ts",
@@ -10293,8 +10311,8 @@
   },
   {
    "module": "e2e",
-   "files": 25,
-   "lines": 4797,
+   "files": 26,
+   "lines": 4836,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10318,6 +10336,7 @@
     "e2e/customer-adjustment.spec.ts",
     "e2e/favorites.spec.ts",
     "e2e/filter-labels.spec.ts",
+    "e2e/geo-no-js.spec.ts",
     "e2e/home-labels.spec.ts",
     "e2e/journey.spec.ts",
     "e2e/kit-journeys.spec.ts",
@@ -10340,7 +10359,7 @@
   {
    "module": "scripts",
    "files": 55,
-   "lines": 24584,
+   "lines": 24635,
    "tables": [
     "a",
     "contacts",
@@ -10509,7 +10528,7 @@
   {
    "module": "shared",
    "files": 19,
-   "lines": 2464,
+   "lines": 2529,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10518,7 +10537,7 @@
     "catalogIndexing.ts: CatalogIndexDecision, catalogBaseline, catalogIndexDecision",
     "catalogMeta.ts: CATALOGS_INDEX_TITLE, CATALOGS_INDEX_DESCRIPTION, catalogCollectionTitle",
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
-    "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, ideaLandingIds, IDEA_INDEX_PATH",
+    "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion",
@@ -10861,7 +10880,7 @@
   {
    "module": "src/lib",
    "files": 167,
-   "lines": 16007,
+   "lines": 15979,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11126,8 +11145,8 @@
   },
   {
    "module": "tests",
-   "files": 139,
-   "lines": 19771,
+   "files": 141,
+   "lines": 19953,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11226,6 +11245,7 @@
     "tests/api/health.test.ts",
     "tests/api/image-metadata.test.ts",
     "tests/api/lead-requests.test.ts",
+    "tests/api/llms-full.test.ts",
     "tests/api/maxDuration.test.ts",
     "tests/api/notification-events-resend.test.ts",
     "tests/api/notification-events-whatsapp.test.ts",
@@ -11237,6 +11257,7 @@
     "tests/api/product-page-shell-alert.test.ts",
     "tests/api/product-page.test.ts",
     "tests/api/retention.test.ts",
+    "tests/api/robots.test.ts",
     "tests/api/serverless-hardening.test.ts",
     "tests/api/shared-selections.test.ts",
     "tests/api/site-origin.test.ts",
@@ -11250,9 +11271,7 @@
     "tests/api/contracts/lead-schema-parity.contract.test.ts",
     "tests/api/contracts/leadContractHarness.ts",
     "tests/api/contracts/media-type.contract.test.ts",
-    "tests/api/contracts/payload-size.contract.test.ts",
-    "tests/api/contracts/postEndpoints.ts",
-    "tests/api/contracts/response-shapes.contract.test.ts"
+    "tests/api/contracts/payload-size.contract.test.ts"
    ]
   }
  ],
@@ -11478,6 +11497,9 @@
    ],
    "GEN_TYPES": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "GEO_BASE_URL": [
+    "e2e/geo-no-js.spec.ts"
    ],
    "GIT_CEILING_DIRECTORIES": [
     "tests/closure-ledger.node.mjs"
@@ -16045,6 +16067,11 @@
     "value": "32 * 1024"
    },
    {
+    "file": "api/site-page.ts",
+    "name": "HOME_TITLE",
+    "value": "'Promo Brindes | Brindes corporativos personalizados'"
+   },
+   {
     "file": "api/sitemap.ts",
     "name": "REQUEST_TIMEOUT_MS",
     "value": "8_000"
@@ -18033,6 +18060,14 @@
    {
     "file": "e2e/filter-labels.spec.ts",
     "name": "o painel de filtros usa o mesmo título e a mesma ação de reinício (N-070)"
+   },
+   {
+    "file": "e2e/geo-no-js.spec.ts",
+    "name": "leitura sem JavaScript"
+   },
+   {
+    "file": "e2e/geo-no-js.spec.ts",
+    "name": "home, curadoria e ficha entregam texto no HTML"
    },
    {
     "file": "e2e/home-labels.spec.ts",
@@ -30455,6 +30490,18 @@
     "name": "banco que não responde vira 503 controlado, nunca 500 (E-031)"
    },
    {
+    "file": "tests/api/llms-full.test.ts",
+    "name": "llms-full.txt"
+   },
+   {
+    "file": "tests/api/llms-full.test.ts",
+    "name": "Z-023: reúne as curadorias com o texto que as páginas publicam"
+   },
+   {
+    "file": "tests/api/llms-full.test.ts",
+    "name": "não publica preço nem promessa de prazo"
+   },
+   {
     "file": "tests/api/maxDuration.test.ts",
     "name": "Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada rota"
    },
@@ -30968,6 +31015,10 @@
    },
    {
     "file": "tests/api/product-page.test.ts",
+    "name": "Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript"
+   },
+   {
+    "file": "tests/api/product-page.test.ts",
     "name": "entrega produto com metadados específicos e schema sem virar checkout"
    },
    {
@@ -31061,6 +31112,22 @@
    {
     "file": "tests/api/retention.test.ts",
     "name": "recusa caminho inválido da fila de briefing antes de apagar qualquer blob"
+   },
+   {
+    "file": "tests/api/robots.test.ts",
+    "name": "robots.txt servido pela função"
+   },
+   {
+    "file": "tests/api/robots.test.ts",
+    "name": "Z-024: publica o sitemap na mesma origem configurada da página"
+   },
+   {
+    "file": "tests/api/robots.test.ts",
+    "name": "não aceita método de escrita e responde HEAD sem corpo"
+   },
+   {
+    "file": "tests/api/robots.test.ts",
+    "name": "mantém a linha do sitemap sempre absoluta"
    },
    {
     "file": "tests/api/serverless-hardening.test.ts",
@@ -31177,6 +31244,14 @@
    {
     "file": "tests/api/site-page.test.ts",
     "name": "HTML inicial das páginas estáticas"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
+    "name": "Z-022: a home serve os itens do feed no HTML e publica ItemList"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
+    "name": "Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo"
    },
    {
     "file": "tests/api/site-page.test.ts",
@@ -36783,6 +36858,14 @@
     "methods": []
    },
    {
+    "route": "/api/llms-full",
+    "file": "api/llms-full.ts",
+    "cron": "",
+    "methods": [
+     "HEAD"
+    ]
+   },
+   {
     "route": "/api/not-found",
     "file": "api/not-found.ts",
     "cron": "",
@@ -36835,6 +36918,14 @@
     "cron": "0 3 * * *",
     "methods": [
      "GET"
+    ]
+   },
+   {
+    "route": "/api/robots",
+    "file": "api/robots.ts",
+    "cron": "",
+    "methods": [
+     "HEAD"
     ]
    },
    {
@@ -40608,6 +40699,14 @@
     "endpoint expõe apenas o código do problema, nunca a URL, o projeto ou a"
    ]
   },
+  "api/llms-full.ts": {
+   "path": "api/llms-full.ts",
+   "lines": 76,
+   "exports": [
+    "function llmsFullBody",
+    "function handler"
+   ]
+  },
   "api/not-found.ts": {
    "path": "api/not-found.ts",
    "lines": 28,
@@ -40915,6 +41014,14 @@
     "(20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size`"
    ]
   },
+  "api/robots.ts": {
+   "path": "api/robots.ts",
+   "lines": 43,
+   "exports": [
+    "function robotsBody",
+    "function handler"
+   ]
+  },
   "api/shared-selections.ts": {
    "path": "api/shared-selections.ts",
    "lines": 91,
@@ -40942,10 +41049,16 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 207,
+   "lines": 273,
    "exports": [
     "function handler",
     "default async"
+   ],
+   "params": [
+    {
+     "name": "HOME_TITLE",
+     "value": "'Promo Brindes | Brindes corporativos personalizados'"
+    }
    ]
   },
   "api/sitemap.ts": {
@@ -41434,8 +41547,11 @@
   },
   "api/_lib/pageShell.ts": {
    "path": "api/_lib/pageShell.ts",
-   "lines": 120,
+   "lines": 182,
    "exports": [
+    "interface ServerContentFact",
+    "interface ServerContentSection",
+    "interface ServerContent",
     "interface PublicPageMetadata",
     "function renderPageShell",
     "function fallbackPageShell"
@@ -41452,7 +41568,7 @@
   },
   "api/_lib/publicProductPage.ts": {
    "path": "api/_lib/publicProductPage.ts",
-   "lines": 141,
+   "lines": 203,
    "exports": [
     "const NETWORK_TIMEOUT_MS",
     "interface PublicProductRow",
@@ -41460,6 +41576,8 @@
     "function configuredSiteOrigin",
     "function validProductIdentifier",
     "function fetchPublicProduct",
+    "interface PublicCatalogPreviewRow",
+    "function fetchCatalogPreview",
     "function loadAppShell",
     "function productMetadata",
     "function unavailableProductShell",
@@ -42068,6 +42186,18 @@
    "is_test": true,
    "tests": [
     "o painel de filtros usa o mesmo título e a mesma ação de reinício (N-070)"
+   ]
+  },
+  "e2e/geo-no-js.spec.ts": {
+   "path": "e2e/geo-no-js.spec.ts",
+   "lines": 39,
+   "is_test": true,
+   "env": [
+    "GEO_BASE_URL"
+   ],
+   "tests": [
+    "leitura sem JavaScript",
+    "home, curadoria e ficha entregam texto no HTML"
    ]
   },
   "e2e/home-labels.spec.ts": {
@@ -42886,7 +43016,7 @@
   },
   "scripts/smoke-deployment.mjs": {
    "path": "scripts/smoke-deployment.mjs",
-   "lines": 183,
+   "lines": 234,
    "exports": [
     "function cspDirective",
     "function runSmoke"
@@ -42903,6 +43033,7 @@
     "SMOKE_BASE_URL inválida: informe a URL completa do deployment, começando por https://."
    ],
    "rule_comments": [
+    "streama para sempre) não pode segurar o veredito: a leitura tem teto de",
     "o primeiro cliente tenta enviar um orçamento. O endpoint devolve apenas o"
    ]
   },
@@ -44860,11 +44991,14 @@
   },
   "shared/ideaLandingPages.ts": {
    "path": "shared/ideaLandingPages.ts",
-   "lines": 47,
+   "lines": 97,
    "exports": [
     "type IdeaLandingId",
     "interface IdeaLandingMeta",
     "const ideaLandingMeta",
+    "interface IdeaLandingCatalogQuery",
+    "interface IdeaLandingContent",
+    "const ideaLandingContent",
     "const ideaLandingIds",
     "const IDEA_INDEX_PATH"
    ],
@@ -45012,7 +45146,7 @@
   },
   "shared/structuredData.ts": {
    "path": "shared/structuredData.ts",
-   "lines": 114,
+   "lines": 129,
    "exports": [
     "const META_DESCRIPTION_MAX_LENGTH",
     "const PRODUCT_DESCRIPTION_FALLBACK",
@@ -45024,6 +45158,7 @@
     "function ideaIndexBreadcrumbs",
     "function catalogCollectionBreadcrumbs",
     "function jsonLdGraph",
+    "function itemListJsonLd",
     "function productPagePath",
     "interface ProductStructuredDataInput",
     "function productJsonLd"
@@ -50641,7 +50776,7 @@
   },
   "src/lib/ideaLandings.ts": {
    "path": "src/lib/ideaLandings.ts",
-   "lines": 61,
+   "lines": 33,
    "exports": [
     "interface IdeaLanding",
     "const ideaLandings",
@@ -53969,13 +54104,17 @@
   },
   "tests/smoke-deployment.node.mjs": {
    "path": "tests/smoke-deployment.node.mjs",
-   "lines": 422,
+   "lines": 438,
    "is_test": true,
    "env": [
     "PATH"
    ],
+   "navigates": [
+    "/catalogo"
+   ],
    "rule_comments": [
     "Map em vez de objeto: o caminho vem do request e não pode escolher propriedade.",
+    "fim não pode segurar o veredito nem virar uma leitura infinita.",
     "`img-src` não pode ser encontrada dentro de outra diretiva."
    ],
    "tests": [
@@ -54767,6 +54906,16 @@
     "banco que não responde vira 503 controlado, nunca 500 (E-031)"
    ]
   },
+  "tests/api/llms-full.test.ts": {
+   "path": "tests/api/llms-full.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "llms-full.txt",
+    "Z-023: reúne as curadorias com o texto que as páginas publicam",
+    "não publica preço nem promessa de prazo"
+   ]
+  },
   "tests/api/maxDuration.test.ts": {
    "path": "tests/api/maxDuration.test.ts",
    "lines": 153,
@@ -54997,11 +55146,12 @@
   },
   "tests/api/product-page.test.ts": {
    "path": "tests/api/product-page.test.ts",
-   "lines": 142,
+   "lines": 169,
    "is_test": true,
    "tests": [
     "HTML inicial de fichas de produto",
     "escapa conteúdo de catálogo no head e no JSON-LD",
+    "Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript",
     "entrega produto com metadados específicos e schema sem virar checkout",
     "responde 404 e noindex para um identificador inválido sem consultar o catálogo",
     "E-013: identificador de 5.000 caracteres responde 404 e noindex sem refletir o valor",
@@ -55043,6 +55193,17 @@
     "separa por bucket e só finaliza a fila após ambos os blobs serem removidos",
     "não finaliza nenhum bucket quando a remoção do segundo bucket falha",
     "recusa caminho inválido da fila de briefing antes de apagar qualquer blob"
+   ]
+  },
+  "tests/api/robots.test.ts": {
+   "path": "tests/api/robots.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "robots.txt servido pela função",
+    "Z-024: publica o sitemap na mesma origem configurada da página",
+    "não aceita método de escrita e responde HEAD sem corpo",
+    "mantém a linha do sitemap sempre absoluta"
    ]
   },
   "tests/api/serverless-hardening.test.ts": {
@@ -55105,13 +55266,18 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 322,
+   "lines": 366,
    "is_test": true,
+   "navigates": [
+    "/catalogo?momento=evento&amp;publico=publico-evento"
+   ],
    "rule_comments": [
     "O catch-all para `/api/not-found` é a última regra: o mapa precisa vir antes."
    ],
    "tests": [
     "HTML inicial das páginas estáticas",
+    "Z-022: a home serve os itens do feed no HTML e publica ItemList",
+    "Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo",
     "entrega metadados específicos para catálogo e não indexa o detalhe privado",
     "serve o back-office comercial como rota privada e nao indexavel",
     "preserva 404 real para uma landing editorial desconhecida",
@@ -56230,7 +56396,7 @@
   },
   "tests/ui/seo-shell-infra.test.tsx": {
    "path": "tests/ui/seo-shell-infra.test.tsx",
-   "lines": 189,
+   "lines": 194,
    "is_test": true,
    "navigates": [
     "/catalogo"
@@ -56313,10 +56479,48 @@
   }
  },
  "git": {
-  "sha": "843510e59f4f98c0d8d7d6b460d4e7eb334f56e1",
+  "sha": "749b35862be7bfd33779e38e26519362ed84a06e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "749b358",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)",
+    "files": [
+     "api/_lib/pageShell.ts",
+     "api/_lib/publicProductPage.ts",
+     "api/llms-full.ts",
+     "api/robots.ts",
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/geo-no-js.spec.ts",
+     "public/llms.txt",
+     "scripts/smoke-deployment.mjs",
+     "shared/ideaLandingPages.ts",
+     "shared/structuredData.ts",
+     "src/lib/ideaLandings.ts",
+     "tests/api/llms-full.test.ts",
+     "tests/api/product-page.test.ts",
+     "tests/api/robots.test.ts",
+     "tests/api/site-page.test.ts",
+     "tests/smoke-deployment.node.mjs",
+     "tests/ui/seo-shell-infra.test.tsx",
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "1e4b605",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs: marca o lote L0 do plano Z como entregue (#528)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "843510e",
     "date": "2026-12-10",
@@ -56986,43 +57190,6 @@
      "tests/ui/trilha-segundo-nivel.test.ts",
      "tests/ui/vocabulario-navegacao.test.ts"
     ]
-   },
-   {
-    "sha": "0e156ae",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "refactor(notificacoes): provedores e tipos saem do api/notifications.ts (E-176) (#494)",
-    "files": [
-     "api/_lib/notificationProviders.ts",
-     "api/_lib/notificationTypes.ts",
-     "api/notifications.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
-   },
-   {
-    "sha": "f1ef5e8",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "perf(css): estilo das rotas sob demanda vai para o chunk da propria pagina (E-113) (#492)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/performance-css.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/pages/AboutPage.tsx",
-     "src/pages/CatalogsPage.tsx",
-     "src/pages/CommemorativeDatesPage.tsx",
-     "src/pages/ContactPage.tsx",
-     "src/pages/IdeaLandingPage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/about.css",
-     "src/pages/catalogs.css",
-     "src/pages/commemorative.css",
-     "src/pages/contact.css",
-     "src/pages/idea.css",
-     "src/pages/sharedselection.css",
-     "src/styles.css",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -57032,19 +57199,23 @@
    ],
    [
     "src/styles.css",
-    7
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    6
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
     6
    ],
    [
     "src/components/Layout.tsx",
     6
+   ],
+   [
+    "vercel.json",
+    5
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    5
    ],
    [
     ".github/workflows/release.yml",
@@ -57059,15 +57230,7 @@
     4
    ],
    [
-    "vercel.json",
-    4
-   ],
-   [
     "src/lib/useCatalogPageState.test.tsx",
-    4
-   ],
-   [
-    "src/pages/IdeaLandingPage.tsx",
     4
    ],
    [
@@ -57075,8 +57238,12 @@
     4
    ],
    [
-    "src/pages/SharedSelectionPage.tsx",
-    4
+    "api/site-page.ts",
+    3
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    3
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",

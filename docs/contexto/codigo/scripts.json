@@ -437,7 +437,7 @@
   {
    "arquivo": "scripts/smoke-deployment.mjs",
    "descricao": null,
-   "linhas": 183,
+   "linhas": 234,
    "env": [
     "SMOKE_BASE_URL"
    ],

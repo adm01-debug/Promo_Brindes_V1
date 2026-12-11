@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 281,
- "arestas": 706,
+ "nos": 283,
+ "arestas": 712,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -53,6 +53,10 @@
    "importado_por": 13
   },
   {
+   "arquivo": "shared/ideaLandingPages.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/components/InternalBreadcrumbs.tsx",
    "importado_por": 12
   },
@@ -69,6 +73,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "shared/pageMeta.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "src/context/customerAuth.ts",
    "importado_por": 11
   },
@@ -78,14 +86,6 @@
   },
   {
    "arquivo": "api/_lib/apiTypes.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "shared/ideaLandingPages.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "shared/pageMeta.ts",
    "importado_por": 10
   },
   {
@@ -99,6 +99,10 @@
   {
    "arquivo": "src/lib/search.ts",
    "importado_por": 10
+  },
+  {
+   "arquivo": "api/_lib/publicProductPage.ts",
+   "importado_por": 9
   },
   {
    "arquivo": "src/lib/siteSupabase.ts",
@@ -133,11 +137,11 @@
    "importado_por": 7
   },
   {
-   "arquivo": "api/_lib/operationalAlerts.ts",
+   "arquivo": "api/_lib/curatedPagePreviews.ts",
    "importado_por": 7
   },
   {
-   "arquivo": "api/_lib/publicProductPage.ts",
+   "arquivo": "api/_lib/operationalAlerts.ts",
    "importado_por": 7
   },
   {
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 7
-  },
-  {
-   "arquivo": "api/_lib/curatedPagePreviews.ts",
-   "importado_por": 6
   }
  ],
  "ciclos": {

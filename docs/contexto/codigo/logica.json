@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 141,
+ "total": 143,
  "por_camada": {
-  "api": 47,
+  "api": 49,
   "context": 3,
   "lib": 88,
   "python": 3
@@ -243,7 +243,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api",
     "pages"
@@ -505,11 +505,14 @@
    "camada": "api",
    "exports": [
     "PublicPageMetadata",
+    "ServerContent",
+    "ServerContentFact",
+    "ServerContentSection",
     "fallbackPageShell",
     "renderPageShell"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 182,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -531,10 +534,12 @@
    "camada": "api",
    "exports": [
     "NETWORK_TIMEOUT_MS",
+    "PublicCatalogPreviewRow",
     "PublicProductPageError",
     "PublicProductRow",
     "configuredSiteOrigin",
     "emergencyPageShell",
+    "fetchCatalogPreview",
     "fetchPublicProduct",
     "loadAppShell",
     "productMetadata",
@@ -542,7 +547,7 @@
     "validProductIdentifier"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 203,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -558,7 +563,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_modulos": [
     "api"
    ],
@@ -1077,6 +1082,28 @@
    "orfao": false
   },
   {
+   "arquivo": "api/llms-full.ts",
+   "camada": "api",
+   "exports": [
+    "handler",
+    "llmsFullBody"
+   ],
+   "export_default": "handler",
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "api/not-found.ts",
    "camada": "api",
    "exports": [
@@ -1287,6 +1314,28 @@
    "orfao": false
   },
   {
+   "arquivo": "api/robots.ts",
+   "camada": "api",
+   "exports": [
+    "handler",
+    "robotsBody"
+   ],
+   "export_default": "handler",
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "api/shared-selections.ts",
    "camada": "api",
    "exports": [
@@ -1314,7 +1363,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 207,
+   "linhas": 273,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2856,7 +2905,7 @@
     "ideaLandings"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 33,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
