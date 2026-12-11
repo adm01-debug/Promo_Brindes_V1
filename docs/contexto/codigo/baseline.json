@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "24bb1e4ab4f5fff2a3cca1f351b3b9c977de93f7",
+  "commit": "c182b713baeaa7d9d91d4d789498c8d4505bb3e3",
   "branch": "main",
-  "data_commit": "2026-12-11T12:51:18Z",
+  "data_commit": "2026-12-11T13:42:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c182b71",
+    "data": "2026-12-11",
+    "assunto": "fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)"
+   },
    {
     "sha": "24bb1e4",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "4bdb598",
     "data": "2026-12-08",
     "assunto": "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)"
-   },
-   {
-    "sha": "25051a4",
-    "data": "2026-12-08",
-    "assunto": "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)"
    }
   ],
-  "arquivos_mudados_7d": 458,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -203,35 +203,31 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": "package.json",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 36
-   },
-   {
-    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 35
    },
    {
+    "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 34
+   },
+   {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 27
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -242,66 +238,70 @@
     "mudancas": 26
    },
    {
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 26
+   },
+   {
     "arquivo": ".github/workflows/release.yml",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 22
-   },
-   {
-    "arquivo": ".github/workflows/quality.yml",
     "mudancas": 21
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 20
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 19
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 18
+    "mudancas": 17
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 17
    },
    {
     "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/CatalogPage.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 18
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 270
+    "commits": 271
    },
    {
     "autor": "Claude",

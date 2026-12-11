@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "24bb1e4ab4f5fff2a3cca1f351b3b9c977de93f7",
+  "sha": "c182b713baeaa7d9d91d4d789498c8d4505bb3e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 13:41 UTC",
+  "generated_at": "2026-12-11 13:54 UTC",
   "files_total": 1097,
   "code_files": 762,
   "code_lines": 119380,
@@ -57526,10 +57526,20 @@
   }
  },
  "git": {
-  "sha": "24bb1e4ab4f5fff2a3cca1f351b3b9c977de93f7",
+  "sha": "c182b713baeaa7d9d91d4d789498c8d4505bb3e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c182b71",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)",
+    "files": [
+     ".github/workflows/release.yml",
+     "tests/scripts/release-workflow.test.ts"
+    ]
+   },
    {
     "sha": "24bb1e4",
     "date": "2026-12-11",
@@ -58276,48 +58286,19 @@
      "tests/validate-analytics-contract.node.mjs",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "4aebd42",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: confirmacao discreta ao adicionar produto e saida protegida com dados nao salvos (N-031, N-035, N-047) (#497)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/components/ConversationForm.tsx",
-     "src/components/Layout.mobileNav.test.tsx",
-     "src/components/Layout.tsx",
-     "src/context/QuoteCartAddNotice.test.tsx",
-     "src/context/QuoteCartContext.tsx",
-     "src/context/quoteCart.ts",
-     "src/lib/useCatalogPageState.test.tsx",
-     "src/lib/useCatalogPageState.ts",
-     "src/lib/useUnsavedExitGuard.test.ts",
-     "src/lib/useUnsavedExitGuard.ts",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/styles.css",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    14
+    13
    ],
    [
     ".github/workflows/release.yml",
-    6
+    7
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
-    5
-   ],
-   [
-    "e2e/smoke.spec.ts",
     5
    ],
    [
@@ -58329,27 +58310,27 @@
     5
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    5
-   ],
-   [
-    "src/components/Layout.tsx",
-    5
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
-    5
-   ],
-   [
     "vercel.json",
     5
    ],
    [
-    "src/styles.css",
-    5
+    "e2e/smoke.spec.ts",
+    4
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    4
+   ],
+   [
+    "src/components/Layout.tsx",
+    4
    ],
    [
     "src/pages/PrivacyPage.tsx",
+    4
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
     4
    ],
    [
@@ -58358,6 +58339,10 @@
    ],
    [
     "docs/agentes/vercel-deploy.md",
+    4
+   ],
+   [
+    "src/styles.css",
     4
    ],
    [
@@ -58377,11 +58362,11 @@
     3
    ],
    [
-    "src/components/ConversationForm.tsx",
+    "src/lib/analytics.test.ts",
     3
    ],
    [
-    "src/lib/analytics.test.ts",
+    "src/lib/analytics.ts",
     3
    ]
   ]
