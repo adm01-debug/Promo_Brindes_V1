@@ -95,6 +95,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/run-node-tests.mjs`                  | `node scripts/run-node-tests.mjs`                    | package.json:scripts (`npm run test:node`)                                           |
 | `scripts/soak-test-notification-queue.mjs`    | `node scripts/soak-test-notification-queue.mjs`      | package.json:scripts                                                                 |
 | `scripts/stage-app-shell.mjs`                 | `node scripts/stage-app-shell.mjs`                   | package.json:scripts                                                                 |
+| `scripts/stage-content.mjs`                   | `node scripts/stage-content.mjs`                     | package.json:scripts (`npm run build`)                                               |
 | `scripts/supabase_snapshot/snapshot.py`       | `python3 scripts/supabase_snapshot/snapshot.py`      | .github/workflows/contexto.yml                                                       |
 | `scripts/supabase_snapshot/test_snapshot.py`  | `python3 scripts/supabase_snapshot/test_snapshot.py` | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/validate-agent-instructions.mjs`     | `node scripts/validate-agent-instructions.mjs`       | package.json:scripts                                                                 |
@@ -105,6 +106,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/validate-error-catalog.mjs`          | `node scripts/validate-error-catalog.mjs`            | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-migration-names.mjs`        | `node scripts/validate-migration-names.mjs`          | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-persuasion-limits.mjs`      | `node scripts/validate-persuasion-limits.mjs`        | package.json:scripts (`npm run persuasion:check`)                                    |
+| `scripts/validate-product-content.mjs`        | `node scripts/validate-product-content.mjs`          | package.json:scripts (`npm run content:check`), importado por scripts/stage-content.mjs |
 | `scripts/validate-site-supabase-target.mjs`   | `node scripts/validate-site-supabase-target.mjs`     | package.json:scripts                                                                 |
 | `scripts/validate-visual-approvals.mjs`       | `node scripts/validate-visual-approvals.mjs`         | package.json:scripts (`npm run approvals:visual:check`)                              |
 | `scripts/verify-vercel-artifact.mjs`          | `node scripts/verify-vercel-artifact.mjs`            | .github/workflows/release.yml                                                        |
