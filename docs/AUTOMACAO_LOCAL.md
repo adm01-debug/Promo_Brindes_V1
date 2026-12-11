@@ -91,6 +91,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/regras_negocio/test_generate.py`     | `python3 scripts/regras_negocio/test_generate.py`    | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/regras_negocio/test_indice.py`       | `python3 scripts/regras_negocio/test_indice.py`      | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
 | `scripts/regras_negocio/test_publish.py`      | `python3 scripts/regras_negocio/test_publish.py`     | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
+| `scripts/site-operator.mjs`                   | `node scripts/site-operator.mjs`                     | D3: cadastro/desativação de operador do back-office. package.json:scripts (`npm run db:site:operator`); teste em `tests/site-operator.node.mjs`. |
 | `scripts/smoke-deployment.mjs`                | `node scripts/smoke-deployment.mjs`                  | package.json:scripts                                                                 |
 | `scripts/run-node-tests.mjs`                  | `node scripts/run-node-tests.mjs`                    | package.json:scripts (`npm run test:node`)                                           |
 | `scripts/soak-test-notification-queue.mjs`    | `node scripts/soak-test-notification-queue.mjs`      | package.json:scripts                                                                 |

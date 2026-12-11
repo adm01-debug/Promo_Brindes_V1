@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildEmailHref, buildQuotePayload, sanitizeLeadPageUrl, submitQuoteRequest } from './quoteRequest';
 import type { QuoteContact, QuoteItem } from '../types';
+import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
 
 const contact: QuoteContact = {
   name: 'Ana Silva',
@@ -42,7 +43,7 @@ describe('solicitação de orçamento', () => {
       items,
       pageUrl: 'https://site.test/orcamento',
       // E-188: o instante do aceite é carimbado pelo servidor, não vem do front.
-      consent: { accepted: true, noticeVersion: '2026-09-08' },
+      consent: { accepted: true, noticeVersion: PRIVACY_NOTICE_VERSION },
       clientRequestId: 'request-quote-1',
       campaign: { source: 'finder', moment: 'onboarding', audience: 'colaboradores' },
       briefing: { actionName: 'Boas-vindas 2026', budgetRange: '51-100', responseChannel: 'whatsapp' },

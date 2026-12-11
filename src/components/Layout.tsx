@@ -67,7 +67,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }
 
   // N-052: o item de menu marca a seção inteira, não só a rota raiz — a ficha de produto
-  // conta como Radar de produtos, o detalhe do orçamento como área do cliente e as landings
+  // conta como Produtos, o detalhe do orçamento como área do cliente e as landings
   // de ideias como o caminho de ideias.
   function navSectionFor(pathname: string) {
     if (pathname === '/catalogo' || pathname.startsWith('/produto/')) return '/catalogo';

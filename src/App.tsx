@@ -11,7 +11,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
-import { redactAnalyticsUrl, redactTelemetryUrl } from './lib/analytics';
+import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
@@ -161,7 +161,7 @@ export default function App() {
           <CustomerAuthProvider>
             <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
-            <SpeedInsights beforeSend={redactTelemetryUrl} />
+            <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
             <ScrollManager />
             <RouteAnnouncer />
             {/* E-172: a barreira da rota fica dentro do layout, para que um erro

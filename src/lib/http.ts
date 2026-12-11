@@ -82,8 +82,8 @@ export interface ServerFieldIssue {
 }
 
 export class ClientRequestError extends Error {
-  constructor(message: string, readonly status?: number, readonly code?: string, readonly fields: ServerFieldIssue[] = []) {
-    super(message);
+  constructor(message: string, readonly status?: number, readonly code?: string, readonly fields: ServerFieldIssue[] = [], options?: { cause?: unknown }) {
+    super(message, options);
   }
 }
 
@@ -119,7 +119,9 @@ export async function postJson(endpoint: string, payload: unknown, label: string
     });
     const body = await response.json().catch(() => {
       if (externalSignal?.aborted) throw new Error('O envio foi cancelado.');
-      if (controller.signal.aborted) throw new Error(SUBMISSION_TIMEOUT_MESSAGE);
+      // D29: timeout do navegador entra na "incerteza" de visitorErrors.ts por
+      // código, não mais pela frase — daqui em diante sempre um ClientRequestError.
+      if (controller.signal.aborted) throw new ClientRequestError(SUBMISSION_TIMEOUT_MESSAGE, undefined, 'client_timeout');
       return {};
     }) as { id?: string; requestId?: string; error?: string; message?: string; confirmations?: unknown; fields?: unknown };
     if (!response.ok) {
@@ -139,9 +141,11 @@ export async function postJson(endpoint: string, payload: unknown, label: string
   } catch (error) {
     if (error instanceof ClientRequestError) throw error;
     if (externalSignal?.aborted) throw new Error('O envio foi cancelado.', { cause: error });
-    if (controller.signal.aborted) throw new Error(SUBMISSION_TIMEOUT_MESSAGE, { cause: error });
-    if (error instanceof Error && (error.message === 'O envio foi cancelado.' || error.message === SUBMISSION_TIMEOUT_MESSAGE)) throw error;
-    throw new Error('Não conseguimos conectar ao serviço de envio. Verifique sua conexão e tente novamente.', { cause: error });
+    if (controller.signal.aborted) throw new ClientRequestError(SUBMISSION_TIMEOUT_MESSAGE, undefined, 'client_timeout', [], { cause: error });
+    if (error instanceof Error && error.message === 'O envio foi cancelado.') throw error;
+    // D29: falha de rede (fetch nunca chegou ao servidor) ganha código próprio,
+    // separado da incerteza — aqui sabemos que nada foi enviado.
+    throw new ClientRequestError('Não conseguimos conectar ao serviço de envio. Verifique sua conexão e tente novamente.', undefined, 'client_network_error', [], { cause: error });
   } finally {
     window.clearTimeout(timeout);
   }

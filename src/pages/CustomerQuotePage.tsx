@@ -14,6 +14,7 @@ import { campaignBriefLabels, normalizeCampaignBrief } from '../lib/campaignBrie
 import { normalizeQuoteBriefing, quoteBriefingSummary } from '../lib/quoteBriefing';
 import { saveQuoteRepeat } from '../lib/quoteRepeat';
 import { clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { attachmentOrProposalErrorMessage } from '../lib/visitorErrors';
 import { customerAdjustmentsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { fetchProductsByIds } from '../lib/catalog';
 import { describeRepeatQuantityChanges, reconcileHistoricalQuoteItems } from '../lib/quoteItems';
@@ -225,13 +226,15 @@ function QuoteContent() {
     // O estouro do limite de downloads tem conserto proprio: tentar de novo
     // "em alguns instantes" renova o limite em vez de abrir a proposta.
     let rateLimited = false;
+    let errorCode: string | undefined;
     try {
       const { data } = await siteSupabase.auth.getSession();
       if (controller.signal.aborted || currentContextRef.current !== operationContext) { proposalWindow?.close(); return; }
       const response = await fetch('/api/customer-proposals', { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` }, body: JSON.stringify({ proposalId: proposal.id }) });
-      const result = await response.json() as { url?: string; message?: string };
+      const result = await response.json() as { url?: string; error?: string; message?: string };
       if (!response.ok || !result.url) {
         rateLimited = response.status === 429;
+        errorCode = result.error;
         throw new Error(result.message);
       }
       if (controller.signal.aborted || currentContextRef.current !== operationContext) { proposalWindow?.close(); return; }
@@ -243,9 +246,11 @@ function QuoteContent() {
     } catch {
       proposalWindow?.close();
       if (!controller.signal.aborted && currentContextRef.current === operationContext) {
+        // D29: invalid_proposal e proposal_not_found ganham texto próprio;
+        // os demais (inclusive 429) mantêm o texto genérico de sempre.
         setProposalError(rateLimited
           ? 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e abra a proposta de novo.'
-          : 'Não conseguimos abrir esta proposta agora. Tente novamente em alguns instantes.');
+          : attachmentOrProposalErrorMessage(errorCode, 'Não conseguimos abrir esta proposta agora. Tente novamente em alguns instantes.'));
       }
     }
     finally {

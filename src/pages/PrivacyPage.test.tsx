@@ -64,4 +64,14 @@ describe('PrivacyPage', () => {
     expect(text).toContain('art. 33');
     expect(text).toMatch(/cláusulas de proteção de dados/i);
   });
+
+  it('declara que o sinal Global Privacy Control/Do Not Track bloqueia métricas de uso e desempenho (D18)', () => {
+    renderPage();
+    const section = screen.getByRole('heading', { name: /métricas de uso/i }).closest('section');
+    expect(section).not.toBeNull();
+    const text = section?.textContent ?? '';
+    expect(text).toMatch(/global privacy control/i);
+    expect(text).toMatch(/do not track/i);
+    expect(text).toContain('não enviamos eventos de uso nem métricas de desempenho');
+  });
 });

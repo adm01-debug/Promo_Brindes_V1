@@ -14,7 +14,7 @@
         {
           "file": "src/components/QuoteDrawer.tsx",
           "line": 306,
-          "snippet": "transforma tudo em um orçamento real"
+          "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
       "owner": "adm01-debug (dono do negocio)",
@@ -108,11 +108,6 @@
       "claim": "Curadoria humana / time de especialistas",
       "where": [
         {
-          "file": "src/pages/CatalogPage.tsx",
-          "line": 135,
-          "snippet": "curadoria humana"
-        },
-        {
           "file": "src/pages/ContactPage.tsx",
           "line": 21,
           "snippet": "time de especialistas"
@@ -129,8 +124,8 @@
         "file": "src/lib/quoteConfirmation.ts",
         "pattern": "Nosso time de especialistas vai analisar"
       },
-      "checkedAt": "2026-11-22",
-      "note": "Promessa operacional sem prova no repositorio: \"curadoria humana\" e \"time de especialistas\" descrevem quem atende, e o codigo so prova que o back-office existe (/admin/orcamentos, F-03). Falta declarar o minimo operacional (quem responde, em quanto tempo) ou trocar o texto por um compromisso verificavel. Decisao do dono: 1) manter e assumir o SLA por escrito, ou 2) suavizar para \"analise da sua solicitacao\" sem prometer equipe."
+      "checkedAt": "2026-12-10",
+      "note": "D2 (docs/decisoes/2026-12-01-decisoes-delegadas.md) removeu a instância de CatalogPage.tsx:135 (\"curadoria humana\" descrevendo navegação/filtro automático, sem trabalho humano nenhum) — trocada por \"Produtos\", sem claim. Ficam as duas instâncias de \"time de especialistas\" que descrevem o passo humano depois do envio (D2 confirma que essas são compatíveis com o texto real). Promessa operacional sem prova no repositorio: \"time de especialistas\" descreve quem atende, e o codigo so prova que o back-office existe (/admin/orcamentos, F-03). Falta declarar o minimo operacional (quem responde, em quanto tempo) ou trocar o texto por um compromisso verificavel. Decisao do dono: 1) manter e assumir o SLA por escrito, ou 2) suavizar para \"analise da sua solicitacao\" sem prometer equipe."
     },
     {
       "id": "AC-06",
@@ -255,6 +250,30 @@
       },
       "checkedAt": "2026-11-22",
       "note": "Lastro: a proposta e montada pelo briefing (momento, publico, escala, clima) e nao por preco de tabela. Nao promete prazo nem desconto."
+    },
+    {
+      "id": "AC-12",
+      "claim": "Destaque / mais vendido no catalogo",
+      "where": [
+        {
+          "file": "src/lib/productApplications.ts",
+          "line": 125,
+          "snippet": "Mais vendido no catálogo"
+        },
+        {
+          "file": "src/lib/productApplications.ts",
+          "line": 130,
+          "snippet": "Destaque do catálogo"
+        }
+      ],
+      "owner": "adm01-debug (dono do negocio)",
+      "status": "confirmada",
+      "evidence": {
+        "file": "src/lib/catalog.ts",
+        "pattern": "is_featured"
+      },
+      "checkedAt": "2026-12-10",
+      "note": "D2 (docs/decisoes/2026-12-01-decisoes-delegadas.md): \"destaque\" e \"mais vendido\" refletem is_featured/is_bestseller do catalogo canonico (src/lib/catalog.ts:228-229), nao medicao de popularidade do site. Textos trocados (eram \"Selecionado pela curadoria\" e \"Escolhido com frequencia por aqui\") para nao sugerir curadoria humana nem dado de mercado que o site nao mede."
     }
   ]
 }

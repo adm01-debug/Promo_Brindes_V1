@@ -90,6 +90,13 @@
       "message": "O campo canal de retorno é inválido."
     }
   },
+  "canal-exige-telefone": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request",
+      "message": "Informe um telefone com DDD para o canal escolhido, ou escolha outro canal."
+    }
+  },
   "origem-payload-errada": {
     "status": 400,
     "body": {

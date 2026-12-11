@@ -1,6 +1,7 @@
 import type { CatalogProduct, QuoteItem } from '../types';
 import { clampQuoteQuantity, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission } from './quoteItems';
 import { publicSiteOrigin } from './siteOrigin';
+import { SiteRpcError } from './visitorErrors';
 
 const VERSION = 2;
 // O moodboard aceita até 50 referências; o link persistente deve representar a
@@ -247,8 +248,10 @@ async function selectionApi<T>(body: Record<string, unknown>): Promise<T> {
       body: JSON.stringify(body),
       signal: controller.signal,
     });
-    const payload = await response.json().catch(() => ({})) as T & { message?: string };
-    if (!response.ok) throw new Error(payload.message || 'Não conseguimos preparar este link agora.');
+    const payload = await response.json().catch(() => ({})) as T & { error?: string; message?: string };
+    // D29: o código do servidor (ex.: shared_selection_not_found) fica em
+    // `.code` para quem precisa reagir a ele, em vez de comparar a frase.
+    if (!response.ok) throw new SiteRpcError(payload.error || 'shared_selection_unavailable', payload.message || 'Não conseguimos preparar este link agora.');
     return payload;
   } catch (error) {
     if (controller.signal.aborted) throw new Error('O link demorou além do esperado. Tente novamente.', { cause: error });
@@ -277,7 +280,7 @@ export async function fetchPersistentSharedSelection(token: string): Promise<{ i
     if (!items.length) return null;
     return { items, expiresAt: String(payload.expiresAt || '') };
   } catch (error) {
-    if (error instanceof Error && error.message === 'Esta seleção não está disponível.') return null;
+    if (error instanceof SiteRpcError && error.code === 'shared_selection_not_found') return null;
     throw error;
   }
 }

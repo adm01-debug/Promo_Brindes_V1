@@ -150,7 +150,8 @@ describe('shape golden das respostas dos POST públicos (E-032)', () => {
         message: 'O campo e-mail deve ter entre 5 e 160 caracteres.',
         fields: [{ field: 'contact.email', code: 'out_of_range', message: 'O campo e-mail deve ter entre 5 e 160 caracteres.' }],
       });
-      expect(result.headers.get('Deprecation')).toBe('true');
+      expect(result.headers.get('Deprecation')).toBe('@1796083200');
+      expect(result.headers.get('Sunset')).toBe('Mon, 01 Mar 2027 00:00:00 GMT');
     });
 
     it('lead v1: corpo fora do formato continua 400 invalid_request', async () => {

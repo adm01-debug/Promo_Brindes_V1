@@ -230,6 +230,7 @@ describe('README e GRAPHIFY (D13 README, WF73, GR38)', () => {
     const graphify = read('docs/GRAPHIFY.md');
     expect(graphify).toMatch(/## Instalação do CLI/);
     expect(graphify).toContain('pip install --user -r requirements-graphify.txt');
-    expect(read('requirements-graphify.txt')).toMatch(/^graphifyy\[sql\]==/m);
+    // D24: uv --generate-hashes grava a linha principal sem o extra [sql].
+    expect(read('requirements-graphify.txt')).toMatch(/^graphifyy==/m);
   });
 });

@@ -19,6 +19,7 @@ import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
 import { draftAgeBand, trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
+import { isUncertain, visitorErrorMessage } from '../lib/visitorErrors';
 import { replaceBrokenProductImage } from '../lib/images';
 import { QUOTE_PAGE_LABEL } from '../lib/navigation';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft, type QuoteDraft } from '../lib/quoteDraft';
@@ -628,11 +629,18 @@ export default function QuotePage() {
       // mostrar um erro genérico agora exibiria uma mensagem sem relação com o
       // formulário recém-resetado, referente a uma submissão de outra pessoa.
       if (operationIsStale()) return;
-      const timedOut = error instanceof Error && error.message.includes('Não sabemos se a solicitação chegou');
-      const reason = error instanceof ClientRequestError
-        ? error.status === 429 ? 'rate_limited' : error.status === 409 ? 'conflict' : error.status && error.status < 500 ? 'validation' : 'network'
-        : timedOut ? 'timeout' : 'unknown';
-      if (timedOut) setUncertainSubmission(true);
+      const status = error instanceof ClientRequestError ? error.status : undefined;
+      const code = error instanceof ClientRequestError ? error.code : undefined;
+      // D29: o estado de incerteza vem do código/status, nunca mais do texto.
+      setUncertainSubmission(isUncertain(code, status));
+      if (code === 'idempotency_conflict') {
+        // A chave sobrevive ao recarregar a página; sem apagá-la, o próximo
+        // envio voltaria a colidir com esta mesma tentativa.
+        requestAttemptRef.current = null;
+        clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
+      }
+      const reason = code === 'client_timeout' ? 'timeout'
+        : status === 429 ? 'rate_limited' : status === 409 ? 'conflict' : status !== undefined && status < 500 ? 'validation' : 'network';
       if (error instanceof ClientRequestError && error.fields.length) {
         // E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.
         const serverErrors = contactFieldErrors(error.fields, Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>);
@@ -644,7 +652,11 @@ export default function QuotePage() {
         }
       }
       trackFunnelEvent('quote_submission_failed', { item_count: cart.items.length, reason });
-      setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.');
+      // D29: a tabela por status/código decide o texto nos casos que ela
+      // redefine; fora dela, fica o que o servidor/http.ts já monta (origem,
+      // 413, consentimento, item duplicado, erro de campo).
+      const translated = visitorErrorMessage({ status, code, context: 'quote', customerAccountAvailable: Boolean(auth.user) });
+      setSubmitError(translated ?? (error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.'));
     } finally {
       if (submitAbortControllerRef.current === controller) submitAbortControllerRef.current = null;
       submittingRef.current = false;
@@ -708,7 +720,7 @@ export default function QuotePage() {
 
       <section className="quote-print-summary" aria-label="Resumo da campanha para impressão">
         <strong>{briefing.actionName || cart.selectionTitle || 'Seleção de produtos'}</strong>
-        <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Curadoria personalizada'}</span>
+        <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Minha seleção'}</span>
         {contact.deadline && <span>Recebimento desejado: {new Intl.DateTimeFormat('pt-BR').format(new Date(`${contact.deadline}T12:00:00`))}</span>}
         <small>Resumo sem dados pessoais. O briefing completo permanece protegido no envio.</small>
       </section>
@@ -837,7 +849,7 @@ export default function QuotePage() {
             <label className={`privacy-check ${errors.privacyAccepted ? 'has-error' : ''}`}><input name="privacyAccepted" type="checkbox" checked={contact.privacyAccepted} onChange={(event) => updateField('privacyAccepted', event.target.checked)} aria-invalid={Boolean(errors.privacyAccepted)} aria-describedby={errors.privacyAccepted ? 'privacy-error' : undefined} /><span><ShieldCheck size={20} /></span><span>Li o <Link to="/privacidade" target="_blank">aviso de privacidade</Link> e autorizo o contato da Promo Brindes sobre esta solicitação. *</span></label>
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
             <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste briefing.</span></label>
-            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a> — sua seleção continua salva aqui.</p>}{uncertainSubmission && <p className="submit-error__recovery">Já enviamos um protocolo para esta seleção. <Link to="/entrar?next=/minha-conta">Confira seus pedidos em Minha conta</Link> antes de enviar de novo — se o briefing já estiver lá, não reenvie.</p>}</div>}
+            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a>.</p>}</div>}
             <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
             {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>

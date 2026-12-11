@@ -1,6 +1,7 @@
 import { STORAGE_KEYS, STORAGE_KEY_PREFIXES } from './storageKeys';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { listMyOccasionFavorites, setMyOccasionFavorite } from './customerOccasionFavorites';
+import { SiteRpcError } from './visitorErrors';
 
 type FavoriteOwner = 'anonymous' | `account:${string}`;
 type FavoriteIntent = { saved: boolean; version: number; writeStatus: 'pending' | 'succeeded' };
@@ -15,7 +16,7 @@ const EMPTY_FAVORITES = new Set<string>();
 const FAVORITE_LIMIT_MESSAGE = 'Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.';
 
 function isFavoriteLimitError(error: unknown) {
-  return error instanceof Error && error.message === 'occasion_favorite_limit_reached';
+  return error instanceof SiteRpcError && error.code === 'occasion_favorite_limit_reached';
 }
 
 function ownerFor(userId?: string): FavoriteOwner {

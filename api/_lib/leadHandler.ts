@@ -94,19 +94,22 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
     return;
   }
 
-  let version: ContractVersion = 'v1';
+  let version: ContractVersion | undefined;
   try {
-    version = resolveContractVersion(request.headers, `${kind}-requests`);
+    version = resolveContractVersion(request.headers);
     // E-044: os cabeçalhos de descontinuação saem antes de qualquer falha —
     // quem ainda usa a v1 recebe o aviso também nas respostas de erro. A v2
-    // não leva aviso.
+    // não leva aviso. Versão desconhecida (400) nunca chega aqui: o throw de
+    // resolveContractVersion acontece antes desta linha.
     for (const [name, value] of Object.entries(contractVersionHeaders(version))) response.setHeader(name, value);
-    if (version === 'v1') logServerInfo('site_contract_version_used', { version, kind });
     const contentType = header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase();
     if (contentType !== 'application/json') {
       throw new RequestValidationError('Envie o conteúdo como application/json.', 415, 'unsupported_media_type');
     }
     validateOrigin(request);
+    // D26: o contador de uso da v1 só deve contar origem permitida — por isso
+    // o registro fica depois da checagem acima, nunca antes.
+    logServerInfo('site_contract_version_used', { version, endpoint: `${kind}-requests` });
     const requestBody = readRequestBody(request);
     if (bodySize(requestBody) > 64 * 1024) {
       throw new RequestValidationError('A solicitação ultrapassa o limite permitido.', 413, 'payload_too_large');
@@ -159,7 +162,10 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
     });
   } catch (error) {
     if (error instanceof ApiError) {
-      sendApiError(response, error, version);
+      // version fica undefined só quando resolveContractVersion recusou o
+      // cabeçalho (400 unsupported_contract_version): nenhum aviso de
+      // descontinuação é prometido para uma versão que não existe.
+      sendApiError(response, error, version ?? 'v2');
       return;
     }
     if (error instanceof SiteDatabaseError) {

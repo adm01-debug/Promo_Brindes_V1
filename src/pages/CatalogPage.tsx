@@ -132,7 +132,7 @@ export default function CatalogPage() {
       {/* N-177: só a combinação validada para tráfego tem canonical próprio; o resto consolida e não indexa. */}
       <Seo title={publicPageMeta.catalogo.title} description={publicPageMeta.catalogo.description} path={catalogIndex.canonicalPath} noIndex={catalogIndex.noIndex} />
       <div className="catalog-hero"><div className="container">
-        <span className="section-kicker">{navLabelFor('/catalogo')} · curadoria humana</span>
+        <span className="section-kicker">{navLabelFor('/catalogo')}</span>
         {/* N-056: quem chega da ideia, da coleção, do kit ou da home volta pelo nome do que trouxe; sem origem, nada é afirmado. */}
         {origin && <Link className="catalog-origin" to={origin.to}><ArrowLeft size={15} aria-hidden="true" /> {origin.label}</Link>}
         <h1>Sua seleção começa aqui.</h1>
@@ -148,7 +148,7 @@ export default function CatalogPage() {
           }}
         />
         <div className="catalog-quick-searches" role="group" aria-label="Sugestões rápidas"><span>Sugestões rápidas:</span>{quickSearches.map((term) => <button key={term} type="button" onClick={() => { setSearchInput(term); submitSearch(term); }}>{term}</button>)}</div>
-        {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Curadoria iniciada pelas suas escolhas.</strong> Só sinais confiáveis foram aplicados; remova ou combine filtros abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
+        {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Filtros sugeridos pelas suas respostas.</strong> Aplicamos só os sinais que o catálogo informa. Você pode remover ou combinar qualquer filtro abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
       </div></div>
 
       {/* N-066: WCAG 2.4.1 — pular o cabeçalho e a busca e cair direto nos filtros ou nos resultados. */}
@@ -172,9 +172,9 @@ export default function CatalogPage() {
             </div>
           </div>}
           <div className="catalog-toolbar"><div>
-            <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Curadoria para o seu briefing' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Tendências' : filterPanelProfile === 'destaques' ? 'Destaques da curadoria' : 'Radar completo')}</h2>
+            <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Sugestões para a sua campanha' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Novidades' : filterPanelProfile === 'destaques' ? 'Destaques' : 'Todos os produtos')}</h2>
             <p aria-live="polite" aria-atomic="true">{resultsSummary}</p>
-          </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Curadoria Promo</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque.</span></div>
+          </div><div className="sort-control"><label htmlFor="catalog-sort">Ordenar por</label><select id="catalog-sort" aria-describedby="catalog-sort-hint" value={sort} onChange={(event) => updateParams({ ordem: event.target.value === 'curadoria' ? null : event.target.value }, true)}><option value="curadoria">Relevância</option><option value="recentes">Mais recentes</option><option value="nome">Nome A–Z</option></select><span id="catalog-sort-hint" className="sort-control__hint">Relevância considera sua busca, as respostas da campanha, as marcações do catálogo (destaque, mais vendido, novidade, kit) e a variedade dentro da página carregada, sem usar preço ou estoque.</span></div>
             {!catalogLoading && !catalogError && catalog.data.total > 0 && (
               <button type="button" className="catalog-share" onClick={() => void shareResults()}>
                 {shareState === 'shared' || shareState === 'copied' ? <Check size={16} aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}

@@ -7,8 +7,8 @@ export type ProfileParam = 'todos' | 'destaques' | 'novos' | 'kits';
 
 export const PROFILE_OPTIONS: Array<{ value: ProfileParam; label: string }> = [
   { value: 'todos', label: 'Todos' },
-  { value: 'destaques', label: 'Em alta' },
-  { value: 'novos', label: 'Tendências' },
+  { value: 'destaques', label: 'Destaques' },
+  { value: 'novos', label: 'Novidades' },
   { value: 'kits', label: 'Kits & combos' },
 ];
 

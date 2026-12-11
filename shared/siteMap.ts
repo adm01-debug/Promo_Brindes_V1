@@ -12,13 +12,13 @@ export const SITE_MAP_PATH = '/mapa-do-site';
 /** Rotas fixas publicadas, na ordem em que o site apresenta as seções. */
 export const siteMapFixedLinks: Array<{ path: string; label: string }> = [
   { path: '/', label: 'Página inicial' },
-  { path: '/catalogo', label: 'Radar de produtos' },
+  { path: '/catalogo', label: 'Produtos' },
   { path: '/catalogos', label: 'Catálogos' },
   { path: '/datas-comemorativas', label: 'Datas comemorativas' },
-  { path: '/montar-kit', label: 'Monte seu kit' },
+  { path: '/montar-kit', label: 'Montar kit' },
   { path: IDEA_INDEX_PATH, label: 'Ideias' },
   { path: '/sobre', label: 'Como funciona' },
-  { path: '/contato', label: 'Fale com a gente' },
+  { path: '/contato', label: 'Contato' },
   { path: '/privacidade', label: 'Privacidade' },
   { path: SITE_MAP_PATH, label: 'Mapa do site' },
 ];

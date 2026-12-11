@@ -57,21 +57,24 @@ Matriz de contrato da v2: `tests/api/contracts/validation-matrix.contract.test.t
 
 ## Descontinuação da v1
 
-A v1 **não** está desligada nem tem data de fim. Ela responde `Deprecation: true` em toda resposta
-(sucesso e erro) para avisar que a v2 é a versão corrente; a v2 não leva esse cabeçalho.
+A v1 segue funcionando, mas está depreciada desde 01/12/2026 (decisão D26,
+`docs/decisoes/2026-12-01-decisoes-delegadas.md`). Toda resposta v1 — sucesso e erro, exceto o 400 de
+versão desconhecida — leva `Deprecation: @1796083200` (RFC 9745; o epoch é 2026-12-01T00:00:00Z) e
+`Sunset: Mon, 01 Mar 2027 00:00:00 GMT` (RFC 8594). A v2 não leva nenhum dos dois.
 
-- `Sunset` só é enviado quando a data de desligamento está acordada em `CONTRACT_V1_SUNSET`
-  (formato HTTP-date, ex. `Sun, 01 Mar 2026 00:00:00 GMT`). Sem a variável, nenhum desligamento
-  é prometido e o cabeçalho não é inventado.
-- Cada requisição registra `site_contract_version_used` com `{ version, endpoint }`
-  (Vercel → Logs) — é a medida de quanto tráfego ainda depende da v1. Nunca inclui payload,
-  origem ou dado de contato.
+- Desligar a v1 depende de 4 amostragens semanais dos logs entre 01/02 e 01/03/2027: sem v1 de
+  origem permitida nas quatro, uma PR própria desliga; havendo, o `Sunset` vai +90 dias (nova PR,
+  decisão do dono).
+- Cada requisição de **origem permitida** registra `site_contract_version_used` com
+  `{ version, endpoint }` (Vercel → Logs) — é a medida de quanto tráfego ainda depende da v1. O
+  registro fica depois da checagem de origem, para não contar robô ou origem não autorizada como
+  uso real. Nunca inclui payload, origem ou dado de contato.
 
 Código: `contractVersionHeaders` e `resolveContractVersion` em `api/_lib/contractVersion.ts`;
 o cabeçalho é aplicado em `handleLeadRequest` (`api/_lib/leadHandler.ts`) e em
 `sendApiError`/`sendApiErrorResponse` (`api/_lib/apiError.ts`).
 
-Desligar a v1 é decisão do dono e exige aviso prévio, `CONTRACT_V1_SUNSET` configurado e PR própria.
+Desligar a v1 é decisão do dono e exige aviso prévio e PR própria, depois das 4 amostragens acima.
 
 ## Webhooks de saída
 

@@ -122,13 +122,13 @@ export function productReasons(product: CatalogProduct): ProductReason[] {
 
   if (product.isBestseller) {
     reasons.push({
-      title: 'Escolhido com frequência por aqui',
-      detail: 'Está entre os mais pedidos do catálogo — sai menos errado quando o público do brinde ainda é amplo.',
+      title: 'Mais vendido no catálogo',
+      detail: 'O catálogo marca este produto como um dos mais vendidos.',
     });
   } else if (product.isFeatured) {
     reasons.push({
-      title: 'Selecionado pela curadoria',
-      detail: 'Faz parte da seleção destaque do catálogo, revisada pelo nosso time comercial.',
+      title: 'Destaque do catálogo',
+      detail: 'Está marcado como destaque no catálogo.',
     });
   }
 

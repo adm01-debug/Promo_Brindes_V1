@@ -25,7 +25,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <header>
-        <a href="/catalogo">Radar de produtos</a>
+        <a href="/catalogo">Produtos</a>
       </header>
       <main>{children}</main>
     </>
@@ -55,7 +55,7 @@ describe('E-172: erro de página não derruba o cabeçalho', () => {
         </Layout>
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: 'Radar de produtos' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Produtos' })).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toContain('Essa página não carregou');
     expect(reportClientError).toHaveBeenCalled();
   });
@@ -75,6 +75,6 @@ describe('E-172: erro de página não derruba o cabeçalho', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'ir para a quebrada' }));
     expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Radar de produtos' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Produtos' })).toBeTruthy();
   });
 });

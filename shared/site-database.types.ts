@@ -950,6 +950,24 @@ export type Database = {
         }
         Relationships: []
       }
+      privacy_notice_versions: {
+        Row: {
+          accepted_until: string | null
+          created_at: string
+          version: string
+        }
+        Insert: {
+          accepted_until?: string | null
+          created_at?: string
+          version: string
+        }
+        Update: {
+          accepted_until?: string | null
+          created_at?: string
+          version?: string
+        }
+        Relationships: []
+      }
       proposal_documents: {
         Row: {
           created_at: string

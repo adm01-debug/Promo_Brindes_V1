@@ -14,8 +14,9 @@ import {
 } from './catalogFilters';
 
 describe('estado do superfiltro público', () => {
-  it('apresenta o perfil de novidades como Tendências', () => {
-    expect(PROFILE_OPTIONS.find(({ value }) => value === 'novos')?.label).toBe('Tendências');
+  it('apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência)', () => {
+    expect(PROFILE_OPTIONS.find(({ value }) => value === 'novos')?.label).toBe('Novidades');
+    expect(PROFILE_OPTIONS.find(({ value }) => value === 'destaques')?.label).toBe('Destaques');
   });
 
   it('aceita apenas IDs conhecidos e remove repetições da URL', () => {

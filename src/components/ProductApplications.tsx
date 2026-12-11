@@ -35,7 +35,7 @@ export function ProductApplications({ product, campaign }: { product: CatalogPro
           <ul className="product-ideas">
             {ideas.map((idea) => <li key={idea}>{idea}</li>)}
           </ul>
-          <p className="product-ideas__note">Sugestões editoriais do nosso time de curadoria. Não são garantia de resultado da campanha nem alteram as características descritas do produto.</p>
+          <p className="product-ideas__note">Sugestões editoriais. Não são garantia de resultado da campanha nem alteram as características descritas do produto.</p>
         </div>
       )}
     </section>
