@@ -5,7 +5,7 @@ import http from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { runSmoke } from '../scripts/smoke-deployment.mjs';
+import { cspDirective, runSmoke } from '../scripts/smoke-deployment.mjs';
 
 // Todo cenário roda contra um servidor HTTP local efêmero; nenhum teste toca
 // um deployment real. As opções abaixo só encurtam as esperas entre tentativas.
@@ -14,7 +14,7 @@ const impatient = { ...fast, timeoutMs: 400 };
 const security = {
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
-  'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'",
+  'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; media-src 'self' https://midia.exemplo.test",
 };
 const shell = '<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root"></div></body></html>';
 // O sitemap real aponta para o domínio público mesmo num candidato: o smoke usa só o caminho.
@@ -194,6 +194,22 @@ test('reprova header de segurança ausente ou divergente em qualquer rota HTML',
     [
       { '/': reply(200, { ...without('content-security-policy'), 'content-security-policy-report-only': "default-src 'self'" }, shell) },
       '/: CSP ausente ou divergente',
+    ],
+    [
+      { '/': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src 'self'" }, shell) },
+      '/: CSP sem media-src proprio',
+    ],
+    [
+      { '/catalogo': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-eval'; media-src 'self'" }, shell) },
+      '/catalogo: CSP com script-src inseguro',
+    ],
+    [
+      { '/orcamento': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src *; media-src 'self'" }, shell) },
+      '/orcamento: CSP com script-src inseguro',
+    ],
+    [
+      { '/montar-kit': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src 'self'; media-src *" }, shell) },
+      '/montar-kit: CSP sem media-src proprio',
     ],
     [{ '/sitemap.xml': reply(200, {}, '<?xml version="1.0"?><urlset></urlset>') }, '/sitemap.xml: header nosniff ausente'],
   ]) {
@@ -392,4 +408,14 @@ test('CLI roda quando o script é chamado por symlink', async () => {
     await target.close();
     rmSync(workspace, { recursive: true, force: true });
   }
+});
+
+test('cspDirective lê a diretiva certa, ignora prefixo parecido e devolve null quando falta', () => {
+  const csp = "default-src 'self'; script-src 'self' https://a.test; media-src 'self' https://midia.test";
+  assert.equal(cspDirective(csp, 'script-src'), "'self' https://a.test");
+  assert.equal(cspDirective(csp, 'media-src'), "'self' https://midia.test");
+  // `img-src` não pode ser encontrada dentro de outra diretiva.
+  assert.equal(cspDirective(csp, 'img-src'), null);
+  assert.equal(cspDirective(csp, 'frame-ancestors'), null);
+  assert.equal(cspDirective('', 'media-src'), null);
 });

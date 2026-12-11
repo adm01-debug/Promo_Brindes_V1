@@ -261,7 +261,13 @@ try {
   // titular e a consulta de supressao somam ~19 KiB raw em chunks lazy (main
   // 1124,9 -> 1144,0 KiB em producao; entrada inalterada em 325,1 KiB). Folga de
   // ~3 KiB sobre a medicao, como nas calibragens anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1154 : 1147));
+  // Recalibrado em 10/12/2026 de 1147/1154 para 1152/1159 KiB: as etapas Z-008
+  // (mapa fechado dos 46 eventos das experiencias novas) e Z-019 (relogio de
+  // sessao) entram no chunk de entrada e somam 4,1 KiB raw medidos no mesmo
+  // build comparado (main 1144,2 -> 1148,3 em producao; pior caso com as tres
+  // flags 1154,8). O custo de transferencia cresceu 1,2 KiB Brotli. Folga de
+  // ~4 KiB sobre a medicao local, mesmo criterio das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1159 : 1152));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -277,7 +283,11 @@ try {
   // entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de
   // transferencia da primeira visita cresceu 4,9 KiB (82,4 -> 87,3) e continua
   // dentro do orcamento.
-  assertBudget('Bundle de entrada', entry, rawBytes(329));
+  // Recalibrado em 10/12/2026 de 329 para 334 KiB pela mesma razao do teto raw
+  // acima: a entrada mediu 325,3 KiB na main e 329,1 KiB nesta branch em
+  // producao (330,2 no pior caso), +3,8 KiB raw do mesmo mapa de eventos. O
+  // teto de Brotli da entrada subiu em paralelo (87,3 -> 88,5 KiB).
+  assertBudget('Bundle de entrada', entry, rawBytes(334));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
@@ -366,9 +376,16 @@ try {
     // 322,1 KiB nesta branch. O pior caso continua 2 KiB acima do de producao.
     // Recalibrado em 09/12/2026 de 326/328 para 330/332 KiB: telas do titular e
     // consulta de supressao (main 324,1 -> 327,0 KiB Brotli em producao), ~3 KiB de folga.
-    rawBytes(WORST_CASE ? 332 : 330),
+    // Recalibrado em 10/12/2026 de 330/332 para 332/334 KiB pelo mesmo motivo
+    // do teto raw acima: a mesma medicao comparada deu 327,0 KiB Brotli na main
+    // e 328,2 KiB nesta branch em producao (329,9 no pior caso).
+    rawBytes(WORST_CASE ? 334 : 332),
   );
-  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(90));
+  // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
+  // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
+  // deixando 1,5 KiB de folga sob o teto antigo — abaixo do criterio de ~2 KiB
+  // usado nas demais recalibracoes.
+  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(91));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
   console.log(

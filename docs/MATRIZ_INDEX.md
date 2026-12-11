@@ -4,6 +4,10 @@
 
 O [plano Carnegie de UX em 100 etapas](PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md) traduz princípios de escuta, reconhecimento, autonomia e relacionamento em entregas verificáveis para descoberta, catálogo, produto, seleção, briefing e pós-solicitação. Ele é um plano de implementação, não evidência de que as etapas foram concluídas: cada lote continua sujeito a aprovação visual, testes, fontes de conteúdo e dependências operacionais próprias. A reconciliação futura deve atualizar a matriz requisito por requisito, sem alterar retroativamente as contagens históricas abaixo.
 
+## Plano Z — 300 etapas (02 de dezembro de 2026)
+
+O [plano Z](plano-z/00-index.md) é o sucessor operacional dos planos de outubro e novembro: 300 etapas em 21 lotes (`L0`..`L20`), com gates de código (C), aprovação visual (V), banco do site (B), Gold do Promo Gifts (G), texto (T), decisão do dono (D) e serviço externo (S) declarados etapa por etapa. Ele nasceu **planejado e sem nenhuma etapa executada** — a ausência de marcador `Z-NNN` no código era a evidência. O acompanhamento vive em [progresso do plano Z](execucao/PLANO_Z_PROGRESSO.md), uma linha por etapa com estado, PR, SHA e evidência. Este índice não duplica esse placar nem promove estado do ledger: o plano Z é escopo novo, não reconciliação retroativa das 230 linhas de setembro.
+
 ## Plano de fechamento de 01 de outubro de 2026
 
 O [novo plano de fechamento em 100 etapas](PLANO_FECHAMENTO_100_ETAPAS_20261001.md) organiza correções, entregas parciais, homologação e dependências externas sobre a base `cfb33e4`. Inclui critérios de aceite, cenários adversos, responsáveis por função, dependências e correspondência com os planos anteriores. O documento nasceu como planejamento; a [execução técnica parcial de 01/10](EXECUCAO_PLANO_FECHAMENTO_20261001.md) registra separadamente o lote já implementado e seus limites. Nenhum desses registros promove sozinho estados do ledger nem autoriza mudanças no Promo Gifts ou ativação de integrações adiadas.

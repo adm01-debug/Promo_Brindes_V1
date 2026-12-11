@@ -1,0 +1,316 @@
+# Progresso do plano Z (300 etapas)
+
+> Arquivo de rastreabilidade da etapa Z-002 do plano `docs/plano-z/`. **Regra:**
+> atualizado a cada PR mergeada do plano. Antes de abrir a branch de um lote,
+> as etapas do lote passam para `em execução · sessão <id>`; outro agente que
+> encontrar a marca não pega o lote (M08). Uma etapa só vira `entregue` com
+> todos os critérios do checklist marcados e evidência (arquivo:linha, SHA,
+> URL de deploy, saída de comando). `planejada` não é atraso: é fila.
+
+Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
+300 linhas em 09/12/2026: `planejada` — o documento de origem declarava
+"nenhuma etapa executada" e nenhum marcador `Z-NNN` existia em `src`, `api`,
+`shared`, `scripts`, `e2e` ou `tests` (conferido por `grep -roE "Z-0[0-9]{2}"`).
+
+| Etapa | Título | Estado | PR | SHA | Evidência |
+| --- | --- | --- | --- | --- | --- |
+| Z-001 | Ler o contexto obrigatório antes de qualquer diff | em execução · lote L0 | — | b3110035 | contexto lido em `docs/plano-z/01-blocos-A-B.md` antes do diff |
+| Z-002 | Registrar o SHA de partida e o lote em curso | em execução · lote L0 | — | b3110035 | base `origin/main` b3110035 · branch `claude/chore-fundacao-plano-z-261209-2030` |
+| Z-003 | Branch e PR do próprio plano | em execução · lote L0 | — | b3110035 | lote inteiro em uma branch e uma PR do plano |
+| Z-004 | Pasta `content/` e esquema dos arquivos de conteúdo | em execução · lote L0 | — | b3110035 | `content/schema/produto.schema.json`, `content/schema/tendencia.schema.json`, `scripts/content/import-sheet.mjs` |
+| Z-005 | `src/lib/pg4/README.md` e política de porte | em execução · lote L0 | — | b3110035 | `src/lib/pg4/README.md` (política de porte, o que não se copia) |
+| Z-006 | Prefixo `Z` no índice de execução | em execução · lote L0 | — | b3110035 | `npm run planos:indice` → 404 etapas com evidência, Z 14/300 |
+| Z-007 | Flags de experiência | em execução · lote L0 | — | b3110035 | `src/lib/featureFlags.ts:18-22` (feedMobile, quizV2, swipe, ideasAi, magazine) |
+| Z-008 | Eventos de funil novos no mapa de analytics | em execução · lote L0 | — | b3110035 | `src/lib/analytics.ts:186-187,303` (session_start) + `scripts/analytics-contract-baseline.json` (46 eventos do anexo C declarados) |
+| Z-009 | Dois limites novos no verificador de persuasão | em execução · lote L0 | — | b3110035 | `shared/persuasionLimits.ts:17` + `scripts/validate-persuasion-limits.mjs` |
+| Z-010 | Guia de voz de uma página | em execução · lote L0 | — | b3110035 | `docs/voz/exemplos-passa-falha.md` (20 passam / 20 falham) + `scripts/validate-voice.mjs` |
+| Z-011 | CSP: `media-src` e fontes próprias | em execução · lote L0 | — | b3110035 | `vercel.json` (CSP com `media-src` próprio) + `scripts/smoke-deployment.mjs:27,108-111` |
+| Z-012 | Detecção de viewport mobile sem user-agent | em execução · lote L0 | — | b3110035 | `docs/inventario-afirmacoes/afirmacoes.json:59` (AC-03) · `npm run claims:check` 11 afirmações, 10 confirmadas |
+| Z-013 | Armazenamento local com prefixo e expiração | em execução · lote L0 | — | b3110035 | `src/lib/localStore.ts:11-14` (prefixo `pb:`, TTL 30 dias, `clearLocalPrefix`) + `src/lib/personalDataReset.ts` |
+| Z-014 | Documento de linha de base | em execução · lote L0 | — | b3110035 | `scripts/metrics/weekly.mjs` + `docs/metricas/linha-de-base-2026-12.md` + `tests/metrics-weekly.node.mjs` (11 testes) |
+| Z-015 | Linha de base, semana 1: coleta | planejada | — | — | aguarda 14 dias de tráfego real; depende de Z-014 publicado |
+| Z-016 | Linha de base, semana 2: coleta e fechamento | planejada | — | — | aguarda a segunda semana de Z-015 |
+| Z-017 | Segmento mobile na linha de base | planejada | — | — | depende de Z-016 |
+| Z-018 | Funil atual por etapa | planejada | — | — | depende de Z-016 |
+| Z-019 | Flag de retorno sem identificador | em execução · lote L0 | — | b3110035 | `src/lib/session.ts:9-14,61-71,104` (`pb:returning`, sessão 30 min, `session_start` 1x) + `src/pages/PrivacyPage.tsx:82` |
+| Z-020 | Pack do produto em um clique | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-021 | Conteúdo do produto no HTML do servidor (GEO) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-022 | Páginas de ideia e home com conteúdo no servidor | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-023 | `llms.txt` e `llms-full.txt` | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-024 | `robots.txt` e sitemap no domínio oficial | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-025 | SEO dos 40 produtos com o gerador do V4 | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-026 | Teste automático de leitura sem JavaScript | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-027 | Mandar o pack do produto (WhatsApp, Instagram) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-028 | Orçamento de performance por rota nova | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-029 | Padrão de função Vercel com `zod` e limite de uso | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-030 | Relatório do bloco A | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-031 | Recrutar 5 analistas para testes de leitura | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-032 | Teste de voz com os 5 analistas | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-033 | Mockup: home mobile como feed (Experiência 0) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-034 | Mockup: catálogo mobile contínuo | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-035 | Mockup: card-quadro de produto | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-036 | Mockup: página de produto com as camadas | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-037 | Mockup: quiz da campanha e cartão | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-038 | Mockup: swipe e revelação de estilo | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-039 | Mockup: duelo de brindes | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-040 | Mockup: kit com caixa e abertura | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-041 | Mockup: página de aprovação | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-042 | Mockup: revista da campanha | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-043 | Mockup: conversa com contexto | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-044 | Mockup: erros que salvam a face e progresso | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-045 | Mockup: estúdio da marca (conta) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-046 | Mockup: "ver com minha marca" | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-047 | Mockup: "Me dá uma ideia" | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-048 | Mockup: feed de tendências e página do presente | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-049 | Registro das aprovações | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-050 | Relatório do bloco B | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-051 | Casca `FeedShell` | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-052 | Tipos de item do feed e registro de renderizadores | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-053 | Barra inferior fixa | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-054 | Barra lateral do item (salvar, compartilhar, abrir) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-055 | Home mobile passa a ser o feed (atrás da flag) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-056 | Fonte de dados do feed inicial | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-057 | Card-quadro de produto | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-058 | Item "pergunta" (Experiência 1, CA016/CA021) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-059 | Item "ideia" e item "kit" | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-060 | Catálogo mobile vira rolagem contínua (atrás da flag) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-061 | Cursor em vez de página no `useCatalog` | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-062 | Chips de filtro no topo do catálogo mobile | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-063 | Busca por intenção no mobile (fase 1: sugestões locais) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-064 | Estado vazio inteligente | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-065 | Fim do feed com saída | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-066 | Os 40 curados primeiro | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-067 | Componente de vídeo curto | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-068 | Proxy de mídia e cache | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-069 | Blurhash nas fotos do feed | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-070 | Pré-carregamento do próximo item | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-071 | Som nunca sozinho | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-072 | Compartilhar item do feed | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-073 | Salvar com motivo (opcional) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-074 | Ranking local da visita | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-075 | Eventos de visualização | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-076 | Acessibilidade do feed | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-077 | Desempenho do feed | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-078 | Desktop inalterado | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-079 | Experiência 12 no feed: falha de carga | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-080 | Link "versão completa" no mobile | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-081 | Spec e2e do fluxo feed → salvar → briefing | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-082 | Teste com os 5 analistas: feed | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-083 | Ajustes do teste (lote 1) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-084 | Ajustes do teste (lote 2) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-085 | Ligar a flag do feed em produção e relatório do bloco C | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-086 | Revisão das quatro perguntas do localizador (CA031) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-087 | Quinta pergunta: verba e quantidade | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-088 | Sexta pergunta: prazo pretendido | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-089 | `QuizPage` mobile, uma pergunta por tela | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-090 | Resultado do quiz: a cara da campanha | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-091 | Resultado segue para catálogo, kit e briefing (sem repetir) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-092 | Função `api/og-card.ts` (edge) para o cartão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-093 | Página pública do resultado (`/campanha/:token`) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-094 | Compartilhar no WhatsApp e no time | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-095 | Nome da pessoa em pontos escolhidos | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-096 | Quiz respeita o verificador de persuasão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-097 | Eventos do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-098 | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-099 | e2e do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-100 | Teste com os 5 analistas: quiz e cartão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-101 | Ajustes do teste do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-102 | Item "pergunta" ligado ao quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-103 | Entradas por objetivo (CA022) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-104 | Navegação e rodapé por tarefa (CA027) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-105 | Validação do formulário ao digitar (CA075) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-106 | Mensagens de falha que ajudam (CA089, D29) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-107 | Rascunho sobrevive à falha e ao fechamento | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-108 | Progresso que reconhece (Experiência 9) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-109 | e2e de erros e progresso | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-110 | Relatório do bloco D e ligar `VITE_QUIZ_V2` | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-111 | Gesto de arrastar reutilizável | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-112 | `SwipePage` (`/escolher`) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-113 | Carta do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-114 | Salvar com motivo no swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-115 | Revelação de estilo após 8 cartas | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-116 | Resultado do swipe = seleção pronta + cartão | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-117 | Swipe fase 3: catálogo inteiro | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-118 | Eventos do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-119 | Acessibilidade e movimento reduzido no swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-120 | e2e do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-121 | Índice de uso: regra com fonte | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-122 | Índice de uso na seleção | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-123 | Índice de uso na página de produto | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-124 | Índice de uso no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-125 | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-126 | Dados próprios de uso (preparação) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-127 | Duelo de brindes: lógica | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-128 | Duelo: tela mobile | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-129 | Duelo: entrada pela comparação atual | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-130 | Duelo: eventos e e2e | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-131 | Verificador cobre swipe, índice e duelo | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-132 | Teste com os 5 analistas: swipe e duelo | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-133 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-134 | Desempenho do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-135 | Ligar `VITE_SWIPE` e relatório do bloco E | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-136 | Esquema final de `content/produtos/<SKU>.json` | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-137 | Verificador de conteúdo de produto | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-138 | Leitura da camada no cliente e no servidor | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-139 | Índice gerado no build | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-140 | Página de produto mostra só a camada que existe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-141 | Produto retirado do catálogo some com a camada | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-142 | Roteiro de gravação por categoria | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-143 | Pipeline de mídia (local → R2) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-144 | Lote 1 de conteúdo: 10 produtos | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-145 | Camada "vídeo de uso" na página e no feed | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-146 | Camada "tamanho na mão" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-147 | Camada "textura" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-148 | Técnicas por produto: view no BD Gold criada pelo agente (ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-149 | Camada "técnica lado a lado" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-150 | Fotos de amostra por técnica | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-151 | Camada "vida do brinde": rascunho com o pipeline do V4 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-152 | Camada "vida do brinde" na página | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-153 | Faixas de preço: view agregada criada pelo agente (ZD-03 sim, ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-154 | Calculadora por quantidade | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-155 | Verba no quiz vira número | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-156 | Preço no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-157 | Preço na página de aprovação e na revista | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-158 | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-159 | Prazo honesto na página, na seleção e na aprovação | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-160 | Camada "combina com" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-161 | Camada "na vida real" (D15) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-162 | Área do logo marcada nos 40 (preparação do mockup) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-163 | Lote 2 de conteúdo: produtos 11–25 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-164 | Lote 3 de conteúdo: produtos 26–40 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-165 | SEO específico dos 40 no HTML do servidor | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-166 | Som original nos vídeos (padrão, não camada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-167 | Girar 360° (só quando o fornecedor já tiver) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-168 | e2e da página de produto com camadas | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-169 | Métrica "o produto convence?" sem viés | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-170 | Relatório do bloco F | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-171 | Modelos de kit por ocasião | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-172 | Seletor de caixa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-173 | Caixa isométrica: cabe ou não cabe | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-174 | Embalagem e mensagem no kit (CA067) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-175 | Abertura da caixa (animação) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-176 | Link compartilhado do kit mostra a abertura | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-177 | Kit por uma frase: função `api/kit-ai.ts` | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-178 | Identidade do kit (nome, cor, ícone) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-179 | Tela "monte seu kit em uma frase" | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-180 | Kit no feed e no quiz | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-181 | Eventos do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-182 | e2e do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-183 | Verificador cobre o kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-184 | Teste com os 5 analistas: kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-185 | Ajustes do teste do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-186 | Relatório parcial: kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-187 | Porte dos modelos de revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-188 | Conversor seleção → revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-189 | Leitor público da revista no site | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-190 | Capa e última página | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-191 | OG da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-192 | Impressão/PDF da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-193 | Escolha de modelo na seleção | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-194 | Logo na revista exige consentimento no compartilhar | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-195 | Revista no feed e no fim do swipe/quiz | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-196 | Eventos da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-197 | Acessibilidade da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-198 | Desempenho da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-199 | e2e da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-200 | Teste com os 5 analistas: revista e aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-201 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-202 | Verificador cobre a revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-203 | Ligar `VITE_MAGAZINE` | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-204 | Pedido de RPC de importação para o V4 (ZD-10) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-205 | Importação da revista no envio do briefing (fase 2) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-206 | Página de aprovação a partir da seleção compartilhada (CA061) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-207 | Nome da campanha e ideia como campos da seleção | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-208 | Modo apresentação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-209 | PDF da aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-210 | Motivos e índice de uso na aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-211 | Prazo honesto na aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-212 | OG da página de aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-213 | "Aprovo" v1: sem persistência (respeita D17) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-214 | "Pedir orçamento oficial" para quem recebe o link | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-215 | Pré-requisito do "aprovo" persistido: métrica | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-216 | DDL: eventos de aprovação (lote ZD-07) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-217 | "Aprovo" persistido e reação por item | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-218 | Aprovação chega ao vendedor | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-219 | Conversa com contexto: mensagem pré-preenchida (CA088) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-220 | Quem atende: rosto, nome, horário, prazo de resposta | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-221 | Confirmação automática no WhatsApp | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-222 | SLA visível no back-office | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-223 | Roteiro do vendedor para briefing com contexto | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-224 | Campos novos no briefing e no Promo Champions | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-225 | Calendário de momentos da relação (CA030) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-226 | Lembrete por `.ics` e por WhatsApp | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-227 | Datas comemorativas: mesma fonte do V4 | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-228 | Celebração com limite | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-229 | Eventos de aprovação e conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-230 | e2e da aprovação e da conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-231 | Acessibilidade do bloco | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-232 | Verificador cobre o bloco | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-233 | Teste com os 5 analistas: conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-234 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-235 | Relatório do bloco H | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-236 | Login progressivo: pedir conta só no primeiro "guardar" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-237 | Entrar com Google e Microsoft (ZD-06) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-238 | Importar o estado local para a conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-239 | DDL lote ZD-07: tabelas do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-240 | Upload do logo com consentimento | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-241 | Fundo branco → transparente | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-242 | Cores do logo sem IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-243 | Kit de marca aplicado em tudo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-244 | "Ver com minha marca": motor de composição | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-245 | "Ver com minha marca" na página de produto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-246 | Interruptor "com minha marca" no feed e no catálogo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-247 | Galeria de mockups na conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-248 | Meus kits | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-249 | Minhas revistas | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-250 | Identidade de quem está logado no feed e no quiz | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-251 | CNPJ preenche empresa e setor | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-252 | Calendário da empresa na conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-253 | Apagamento e exportação cobrem o estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-254 | Aviso de privacidade: estúdio e flag de retorno | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-255 | Estados vazios da conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-256 | Eventos do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-257 | e2e do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-258 | Acessibilidade do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-259 | Desempenho do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-260 | Lembrete semanal opcional pelo canal escolhido | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-261 | Verificador cobre o estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-262 | Teste com os 5 analistas: estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-263 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-264 | Ligar `VITE_BRAND_STUDIO` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-265 | Relatório do bloco I | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-266 | Base de conhecimento própria da Promo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-267 | Função `api/ideas.ts` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-268 | Persona e prompt no guia de voz | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-269 | Verificadores sobre a saída da IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-270 | Tela "Me dá uma ideia" (`/ideia`) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-271 | Ideia no briefing e no WhatsApp | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-272 | Entrada de voz (Web Speech API, sem serviço) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-273 | Ideia a partir do quiz e do swipe | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-274 | Eventos da IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-275 | Custo e teto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-276 | Qualidade: revisão semanal de 20 saídas | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-277 | e2e e testes adversários | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-278 | Teste com os 5 analistas: ideia | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-279 | Ligar `VITE_IDEAS_AI` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-280 | IA v2: catálogo inteiro | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-281 | Esquema e verificador dos cartões de tendência | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-282 | Lote inicial: 12 cartões | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-283 | Item tendência no feed e página `/tendencias` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-284 | Rotina semanal de um cartão | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-285 | Exportar cartão como vídeo vertical para Reels/TikTok | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-286 | Série "esse brinde vai pra gaveta?" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-287 | Novidades: "chegou esta semana" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-288 | Prova social agregada: pedido de view (ZD-09) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-289 | "Empresas do seu setor pedem…" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-290 | Página do presente (QR no kit) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-291 | Busca semântica e por foto (fase 3) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-292 | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-293 | Comparação com a linha de base (30 dias com tudo ligado) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-294 | Remover gravação de sessão | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-295 | Auditoria de acessibilidade completa | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-296 | Auditoria de desempenho | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-297 | Auditoria de GEO e SEO | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-298 | Auditoria de persuasão e LGPD | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-299 | Documentação para quem opera | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-300 | Encerramento do plano | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

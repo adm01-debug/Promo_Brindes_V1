@@ -50,3 +50,20 @@ test('o índice declara que "sem evidência" não é o mesmo que "não feita"', 
   assert.match(texto, /n[ãa]o quer dizer "n[ãa]o feita"/i);
   assert.match(texto, /leia o código/i);
 });
+
+test('o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/', () => {
+  const texto = readFileSync(OUT, 'utf8');
+  // Ids montados em tempo de execução: escrever `Z-004` literal aqui viraria
+  // marcador de entrega dessa etapa e o índice passaria a citar este teste.
+  const id = (n) => `Z-${String(n).padStart(3, '0')}`;
+  assert.match(texto, /\| Plano Z — `docs\/plano-z\/` \| 300 \| \d+ \| \d+ \|/);
+  // O plano Z não tem travessão no cabeçalho (`### Z-005 · Título`): o gerador
+  // precisa ler o título mesmo assim, e não cair no lugar-comum "—".
+  assert.match(texto, new RegExp(`\\| \\\`${id(4)}\\\` \\| [^|]*[A-Za-z][^|]* \\|`));
+  // Contagem de etapas do próprio plano: 50+60+60+65+65 nos blocos 01..05.
+  const planos = ['01-blocos-A-B.md', '02-blocos-C-D.md', '03-blocos-E-F.md', '04-blocos-G-H.md', '05-blocos-I-J-K-L.md']
+    .map((nome) => readFileSync(`docs/plano-z/${nome}`, 'utf8'))
+    .join('\n');
+  const ids = new Set([...planos.matchAll(/^### (Z-\d{3})\b/gm)].map((m) => m[1]));
+  assert.equal(ids.size, 300, 'docs/plano-z/ tem de descrever exatamente 300 etapas');
+});

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promobrindes.com.br/schema/tendencia.json",
+  "title": "Tendência do feed",
+  "description": "Anexo B do plano Z: uma tendência por arquivo, com fonte verificável e prazo de validade.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "titulo",
+    "fonte",
+    "publicadoEm",
+    "expiraEm"
+  ],
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 90
+    },
+    "oQueEstaAcontecendo": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "porQueImportaParaUmaCampanha": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "nome",
+        "data"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "data": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "skus": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9A-Za-z-]{3,32}$"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "midia": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mp4": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_./-]+\\.(mp4|webm)$",
+          "not": {
+            "pattern": "(^/|\\.\\.)"
+          }
+        },
+        "poster": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_./-]+\\.(jpg|jpeg|png|webp|avif)$",
+          "not": {
+            "pattern": "(^/|\\.\\.)"
+          }
+        },
+        "legenda": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "publicadoEm": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiraEm": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

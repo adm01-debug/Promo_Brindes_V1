@@ -238,6 +238,26 @@ async function expectNoA11yViolations(page: Page, label: string, include?: strin
   await page.evaluate(() => Promise.all(document.getAnimations()
     .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
     .map((animation) => animation.finished.catch(() => undefined))));
+  // E-109: o foco do conteúdo na troca de rota rola a página depois do render e,
+  // com a página rolada, a barra fixa encobre a trilha — o axe mede então um alvo
+  // "parcialmente encoberto" de tamanho variável entre execuções. A varredura
+  // mede a página desde o topo, então a rolagem é zerada por alguns quadros.
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    let frames = 0;
+    const step = () => {
+      window.scrollTo(0, 0);
+      frames += 1;
+      if (frames < 4) window.requestAnimationFrame(step);
+      else {
+        root.style.scrollBehavior = previous;
+        resolve();
+      }
+    };
+    window.requestAnimationFrame(step);
+  }));
   let builder = new AxeBuilder({ page }).withTags(A11Y_TAGS).options({ rules: { 'target-size': { enabled: true } } });
   if (include) builder = builder.include(include);
   const result = await builder.analyze();
