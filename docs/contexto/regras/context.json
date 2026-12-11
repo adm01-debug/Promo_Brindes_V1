@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "786027f77e55508d1d047eddac277c4b051b377f",
+  "sha": "0901170312d9da5920cf8e77faa3a57638c9eb80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 11:50 UTC",
-  "files_total": 1089,
-  "code_files": 754,
-  "code_lines": 118062,
+  "generated_at": "2026-12-11 12:56 UTC",
+  "files_total": 1097,
+  "code_files": 762,
+  "code_lines": 119377,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "dd6622bee63fceae",
+ "facts_hash": "7b7472fe272f3a6a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110,6 +110,7 @@
    "test:queue-concurrency": "node --test tests/queue-concurrency.node.mjs",
    "db:site:soak-test": "node scripts/soak-test-notification-queue.mjs",
    "db:site:guard": "node scripts/validate-site-supabase-target.mjs",
+   "db:site:operator": "node scripts/site-operator.mjs",
    "db:site:reset": "SUPABASE_WORKDIR=site-supabase supabase db reset",
    "db:site:dry-run": "npm run db:site:guard && SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push --dry-run",
    "db:site:test": "SUPABASE_WORKDIR=site-supabase supabase test db",
@@ -363,10 +364,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 362,
-   ".sql": 147,
+   ".ts": 364,
+   ".sql": 151,
    ".tsx": 144,
-   ".mjs": 92,
+   ".mjs": 94,
    ".py": 8,
    ".js": 1
   },
@@ -531,7 +532,7 @@
      "constraint quote_requests_email_normalized_check check (email = site_private.normalize_email(email))"
     ],
     "src": "site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql",
-    "comment": "",
+    "comment": "Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention).",
     "origin": "migration"
    },
    "site_private.quote_items": {
@@ -805,7 +806,7 @@
      "constraint contact_requests_email_normalized_check check (email = site_private.normalize_email(email))"
     ],
     "src": "site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql",
-    "comment": "",
+    "comment": "Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento.",
     "origin": "migration"
    },
    "site_private.consent_receipts": {
@@ -878,7 +879,7 @@
      "check ( (request_kind = 'quote' and quote_request_id is not null and contact_request_id is null) or (request_kind = 'contact' and contact_request_id is not null and quote_request_id is null) )"
     ],
     "src": "site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql",
-    "comment": "",
+    "comment": "Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence.",
     "origin": "migration"
    },
    "site_private.notification_deliveries": {
@@ -1151,7 +1152,7 @@
      "constraint customer_profiles_verified_email_normalized_check check (verified_email = site_private.normalize_email(verified_email))"
     ],
     "src": "site-supabase/supabase/migrations/20260909180000_create_customer_quote_portal.sql",
-    "comment": "",
+    "comment": "Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data).",
     "origin": "migration"
    },
    "site_private.quote_request_events": {
@@ -1225,7 +1226,7 @@
      "constraint quote_request_events_event_type_check check (event_type in ( 'received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action' ))"
     ],
     "src": "site-supabase/supabase/migrations/20260909180000_create_customer_quote_portal.sql",
-    "comment": "",
+    "comment": "Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.",
     "origin": "migration"
    },
    "site_private.proposal_documents": {
@@ -1306,7 +1307,7 @@
      "unique (storage_bucket, storage_path)"
     ],
     "src": "site-supabase/supabase/migrations/20260909180000_create_customer_quote_portal.sql",
-    "comment": "",
+    "comment": "Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.",
     "origin": "migration"
    },
    "site_private.quote_adjustment_requests": {
@@ -1372,7 +1373,7 @@
      "unique (quote_request_id, requested_by, client_request_id)"
     ],
     "src": "site-supabase/supabase/migrations/20260910130000_customer_adjustments_and_preferences.sql",
-    "comment": "",
+    "comment": "Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.",
     "origin": "migration"
    },
    "site_private.shared_selections": {
@@ -1433,7 +1434,7 @@
      "constraint shared_selections_items_count_check check ( jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50 )"
     ],
     "src": "site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql",
-    "comment": "",
+    "comment": "Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.",
     "origin": "migration"
    },
    "site_private.shared_selection_rate_limits": {
@@ -2087,7 +2088,7 @@
      "constraint commercial_audit_log_action_check check (action in ('status_changed', 'adjustment_replied', 'proposal_published', 'contact_status_changed'))"
     ],
     "src": "site-supabase/supabase/migrations/20261122030000_add_commercial_backoffice_rpcs.sql",
-    "comment": "Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Sem policy para anon/authenticated; leitura só por service_role.",
+    "comment": "Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.",
     "origin": "migration"
    },
    "site_private.cron_heartbeats": {
@@ -2223,6 +2224,35 @@
     "constraints": [],
     "src": "site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql",
     "comment": "PF-34: audita leituras (SELECT) de colunas de contato do titular em tabelas de PII. Não armazena o valor lido, só que uma leitura aconteceu, para quem, quando, quantas linhas e com qual filtro.",
+    "origin": "migration"
+   },
+   "site_private.privacy_notice_versions": {
+    "columns": [
+     {
+      "name": "version",
+      "type": "text primary key check (version ~ '^\\d{4}-\\d{2}-\\d{2}$')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+     },
+     {
+      "name": "accepted_until",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+    "comment": "Versões do aviso de privacidade aceitas em create_site_quote_request/create_site_contact_request (D8). accepted_until nulo = vigente, sem prazo; preenchido = aceita só até essa data.",
     "origin": "migration"
    }
   },
@@ -2537,10 +2567,10 @@
     "args": "p_payload jsonb, p_request_meta jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; v_item record; v_decision_group text; v_kit_group_id uuid; v_kit_name text; v_kit_quantity integer; v_units_per_kit integer; begin if p_payload ->> 'source' <> 'site-promo-brindes' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or p_payload #>> '{consent,noticeVersion}' <> '2026-09-08' or jsonb_typeof(p_payload -> 'items') <> 'array' or jsonb_array_length(p_payload -> 'items') not between 1 and 50 or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' or coalesce(v_request_ha …",
+    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; v_item record; v_decision_group text; v_kit_group_id uuid; v_kit_name text; v_kit_quantity integer; v_units_per_kit integer; begin if p_payload ->> 'source' <> 'site-promo-brindes' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or not exists ( select 1 from site_private.privacy_notice_versions v where v.version = p_payload #>> '{consent,noticeVersion}' and (v.accepted_until is null or v.accepted_until > now()) ) or jsonb_typeof(p_payload -> 'items') <> 'array' or jsonb_array_length(p_payload -> 'i …",
     "raises": [
      "invalid_quote_payload",
      "client_request_id_conflict",
@@ -2557,10 +2587,10 @@
     "args": "p_payload jsonb, p_request_meta jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; begin if p_payload ->> 'source' <> 'site-promo-brindes-contact' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or p_payload #>> '{consent,noticeVersion}' <> '2026-09-08' or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' or coalesce(v_request_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_request_meta ->> 'identifierHash', '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_contact_payload'; end if; select id, request_hash into v_request_ …",
+    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; begin if p_payload ->> 'source' <> 'site-promo-brindes-contact' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or not exists ( select 1 from site_private.privacy_notice_versions v where v.version = p_payload #>> '{consent,noticeVersion}' and (v.accepted_until is null or v.accepted_until > now()) ) or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' or coalesce(v_request_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_request_meta ->> 'identifierHash', '') !~ '^[0-9a-f]{64}$' t …",
     "raises": [
      "invalid_contact_payload",
      "client_request_id_conflict"
@@ -4799,7 +4829,10 @@
    "site-supabase/supabase/migrations/20261202150000_revoke_legacy_briefing_asset_retention.sql",
    "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql",
    "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
-   "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
+   "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
+   "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+   "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql",
+   "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -4827,7 +4860,8 @@
    "site_private.commercial_operators": "forced",
    "site_private.commercial_audit_log": "forced",
    "site_private.cron_heartbeats": "forced",
-   "site_private.pii_read_audit_log": "forced"
+   "site_private.pii_read_audit_log": "forced",
+   "site_private.privacy_notice_versions": "forced"
   },
   "grants": [
    {
@@ -8005,19 +8039,65 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.privacy_notice_versions",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "site_private.privacy_notice_versions",
+    "objkind": "table",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_quote_request",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_quote_request",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_contact_request",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_contact_request",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "confirm_site_briefing_asset_verification",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql"
    }
   ],
   "raises": [
-   {
-    "function": "create_site_contact_request",
-    "msg": "invalid_contact_payload",
-    "src": "site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql"
-   },
-   {
-    "function": "create_site_contact_request",
-    "msg": "client_request_id_conflict",
-    "src": "site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql"
-   },
    {
     "function": "get_expired_site_data_candidates",
     "msg": "invalid_retention_batch_size",
@@ -8127,26 +8207,6 @@
     "function": "finalize_briefing_asset_retention",
     "msg": "invalid_briefing_asset_retention_input",
     "src": "site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "invalid_quote_payload",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "client_request_id_conflict",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "invalid_item_decision_group",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "invalid_kit_composition",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
    },
    {
     "function": "normalize_selection_references",
@@ -8687,6 +8747,36 @@
     "function": "create_my_briefing_asset",
     "msg": "briefing_asset_limit_reached",
     "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "invalid_quote_payload",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "client_request_id_conflict",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "invalid_item_decision_group",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "invalid_kit_composition",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_contact_request",
+    "msg": "invalid_contact_payload",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_contact_request",
+    "msg": "client_request_id_conflict",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
    }
   ],
   "seed": [],
@@ -8728,14 +8818,23 @@
    "table:site_private.subject_right_requests": "Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: access, export, correct, delete e revoke_consent. Vinculada a conta e removida pelo cascade de auth.users; o registo persistente do apagamento e o tombstone irreversivel em erased_customer_identities.",
    "column:site_private.subject_right_requests.right_type": "Direito exercido: access (confirmacao de tratamento), export (portabilidade), correct (correcao de perfil ou do telefone de um pedido), delete (autoexclusao) ou revoke_consent (retirada da copia por WhatsApp ou do contato comercial sobre um pedido).",
    "table:site_private.commercial_operators": "Allowlist do back-office comercial (F-03). Só service_role escreve; as RPCs de escrita comercial recusam chamador fora daqui, mesmo com JWT válido.",
-   "table:site_private.commercial_audit_log": "Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Sem policy para anon/authenticated; leitura só por service_role.",
+   "table:site_private.commercial_audit_log": "Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.",
    "table:site_private.cron_heartbeats": "Heartbeat dos crons do site (F-87). Uma linha por cron agendado em vercel.json; escrita so pela RPC record_cron_heartbeat.",
    "column:site_private.notification_provider_events.provider_message_id": "F-12: id da mensagem no provedor, preservado no evento para o re-vínculo de evento que chegou antes do aceite. Eventos anteriores a esta migration não têm o valor e só podem ser expurgados.",
    "column:site_private.notification_provider_events.bounce_reason": "F-12: motivo do bounce tal como o webhook enviou, preservado no evento para o re-vínculo (antes só existia em notification_deliveries, o que exigia a entrega já vinculada).",
    "table:site_private.pii_read_audit_log": "PF-34: audita leituras (SELECT) de colunas de contato do titular em tabelas de PII. Não armazena o valor lido, só que uma leitura aconteceu, para quem, quando, quantas linhas e com qual filtro.",
    "column:site_private.pii_read_audit_log.subject": "Titular cuja PII foi lida. Fica nulo em leitura de operador: a fila comercial pagina muitos titulares de uma vez e só o row_count descreve o volume.",
    "column:site_private.pii_read_audit_log.actor_kind": "titular = o próprio dono leu seus dados; operador = alguém do back-office leu dados de outra pessoa.",
-   "column:site_private.commercial_audit_log.contact_request_id": "MG9: pedido de contato alvo da ação. Exatamente um entre quote_request_id e contact_request_id fica preenchido (commercial_audit_log_single_target_check)."
+   "column:site_private.commercial_audit_log.contact_request_id": "MG9: pedido de contato alvo da ação. Exatamente um entre quote_request_id e contact_request_id fica preenchido (commercial_audit_log_single_target_check).",
+   "table:site_private.privacy_notice_versions": "Versões do aviso de privacidade aceitas em create_site_quote_request/create_site_contact_request (D8). accepted_until nulo = vigente, sem prazo; preenchido = aceita só até essa data.",
+   "table:site_private.quote_requests": "Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention).",
+   "table:site_private.contact_requests": "Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento.",
+   "table:site_private.consent_receipts": "Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence.",
+   "table:site_private.customer_profiles": "Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data).",
+   "table:site_private.proposal_documents": "Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.",
+   "table:site_private.quote_adjustment_requests": "Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.",
+   "table:site_private.quote_request_events": "Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.",
+   "table:site_private.shared_selections": "Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado."
   },
   "types_file": "",
   "transitions": [
@@ -8994,7 +9093,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -9048,7 +9147,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -9060,7 +9159,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -9072,7 +9171,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -9118,7 +9217,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -9148,7 +9247,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -9169,7 +9268,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -9190,7 +9289,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -9199,7 +9298,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -9267,7 +9366,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -9285,7 +9384,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -9312,7 +9411,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "/admin/contatos",
@@ -9375,7 +9474,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "/catalogo",
@@ -9402,7 +9501,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/datas-comemorativas",
@@ -9414,7 +9513,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "/definir-senha",
@@ -9444,7 +9543,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/ideias",
@@ -9496,7 +9595,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -9517,7 +9616,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "/montar-kit",
@@ -9540,7 +9639,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -9576,7 +9675,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "/sobre",
@@ -10138,7 +10237,7 @@
   {
    "module": "api",
    "files": 50,
-   "lines": 6589,
+   "lines": 6617,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10315,7 +10414,7 @@
   {
    "module": "e2e",
    "files": 26,
-   "lines": 4836,
+   "lines": 4840,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -10361,8 +10460,8 @@
   },
   {
    "module": "scripts",
-   "files": 57,
-   "lines": 25015,
+   "files": 58,
+   "lines": 25153,
    "tables": [
     "a",
     "contacts",
@@ -10393,6 +10492,7 @@
     "graphify.mjs: GRAPH_FINGERPRINT_CONFIG_FILES, assertSafeRoot, readProjectConfig, loadGraphIgnorePatterns, isGraphIgnored, listSourceFiles",
     "normalize-vercel-deployment-url.mjs: normalizeVercelDeploymentUrl",
     "run-node-tests.mjs: EXCLUDED_SUITES, gateSuites",
+    "site-operator.mjs: validateEmail, validateDisplayName, buildAddSql, buildDeactivateSql, runOperatorCommand",
     "smoke-deployment.mjs: cspDirective, runSmoke",
     "soak-test-notification-queue.mjs: maxBackoffBeforeAttemptMs, parseSoakConfig, percentile, isTerminalDelivery, summarizeFinalRows, evaluateSoakGoals",
     "validate-agent-instructions.mjs: AGENTS_FILE, CLAUDE_FILE, DOCS_DIR, SKILL_NAME, SKILL_FILES, REQUIRED_SECTIONS",
@@ -10490,6 +10590,7 @@
     "scripts/graphify.mjs",
     "scripts/normalize-vercel-deployment-url.mjs",
     "scripts/run-node-tests.mjs",
+    "scripts/site-operator.mjs",
     "scripts/smoke-deployment.mjs",
     "scripts/soak-test-notification-queue.mjs",
     "scripts/stage-app-shell.mjs",
@@ -10534,7 +10635,7 @@
   {
    "module": "shared",
    "files": 20,
-   "lines": 2558,
+   "lines": 2586,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10546,7 +10647,7 @@
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
-    "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion",
+    "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL, AcceptedPrivacyNoticeVersion",
     "productContentTypes.ts: ProductContentMedia, ProductContent",
     "site-database.types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums",
     "siteMap.ts: SITE_MAP_PATH, siteMapFixedLinks",
@@ -10594,8 +10695,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 139,
-   "lines": 24900,
+   "files": 143,
+   "lines": 25255,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -10721,7 +10822,7 @@
   {
    "module": "src/components",
    "files": 64,
-   "lines": 6113,
+   "lines": 6164,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -10887,8 +10988,8 @@
   },
   {
    "module": "src/lib",
-   "files": 169,
-   "lines": 16053,
+   "files": 171,
+   "lines": 16445,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11041,7 +11142,7 @@
   {
    "module": "src/pages",
    "files": 47,
-   "lines": 8503,
+   "lines": 8606,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11153,8 +11254,8 @@
   },
   {
    "module": "tests",
-   "files": 145,
-   "lines": 20266,
+   "files": 146,
+   "lines": 20482,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11220,6 +11321,7 @@
     "tests/render-workflow-docs.node.mjs",
     "tests/run-node-tests.node.mjs",
     "tests/session-start-hook.node.mjs",
+    "tests/site-operator.node.mjs",
     "tests/site-origin-unico.node.mjs",
     "tests/smoke-deployment.node.mjs",
     "tests/soak-test-notification-queue.node.mjs",
@@ -11278,8 +11380,7 @@
     "tests/api/sitemap.test.ts",
     "tests/api/vercelContract.test.ts",
     "tests/api/webhookSignature.test.ts",
-    "tests/api/contracts/backward-compatibility.contract.test.ts",
-    "tests/api/contracts/invalid-json.contract.test.ts"
+    "tests/api/contracts/backward-compatibility.contract.test.ts"
    ]
   }
  ],
@@ -11481,9 +11582,6 @@
    ],
    "CONTENT_PRODUCTS_DIR": [
     "scripts/stage-content.mjs"
-   ],
-   "CONTRACT_V1_SUNSET": [
-    "api/_lib/contractVersion.ts"
    ],
    "CRON_SECRET": [
     "api/commercial-alerts.ts",
@@ -12158,6 +12256,7 @@
    "notification_deliveries",
    "notification_provider_events",
    "pii_read_audit_log",
+   "privacy_notice_versions",
    "proposal_documents",
    "quote_adjustment_requests",
    "quote_items",
@@ -12226,7 +12325,7 @@
     "file": "api/_lib/schemas/lead.ts",
     "name": "leadConsentSchema",
     "kind": "object",
-    "body": "{ accepted: z.literal(true), noticeVersion: z.literal(PRIVACY_NOTICE_VERSION), acceptedAt: instanteEnviado.optional(), }",
+    "body": "{ accepted: z.literal(true), // D8: a forma aceita a vigente e a anterior; a data-limite da anterior é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION]), acceptedAt: instanteEnviado.optional(), }",
     "refines": [],
     "chain": []
    },
@@ -12691,6 +12790,11 @@
     "file": "src/lib/useCatalogPageState.ts",
     "name": "CatalogHistoryPolicy",
     "values": "push | replace"
+   },
+   {
+    "file": "src/lib/visitorErrors.ts",
+    "name": "VisitorErrorContext",
+    "values": "quote | contact"
    }
   ],
   "error_messages": [
@@ -13279,6 +13383,18 @@
     "msg": "Uso: node scripts/normalize-vercel-deployment-url.mjs <url-ou-hostname> (exatamente um argumento)."
    },
    {
+    "file": "scripts/site-operator.mjs",
+    "msg": "E-mail inválido: "
+   },
+   {
+    "file": "scripts/site-operator.mjs",
+    "msg": "Guarda do ref canônico recusou a escrita: ${error.message}"
+   },
+   {
+    "file": "scripts/site-operator.mjs",
+    "msg": "Nome inválido (precisa ter de 2 a 120 caracteres, sem caractere de controle): "
+   },
+   {
     "file": "scripts/smoke-deployment.mjs",
     "msg": "${lastError?.message || "
    },
@@ -13493,6 +13609,10 @@
    {
     "file": "scripts/_lib/supabaseDbQuery.mjs",
     "msg": "runSupabaseDbQuery: o SQL não pode começar com "
+   },
+   {
+    "file": "scripts/_lib/supabaseDbQuery.mjs",
+    "msg": "runSupabaseDbQuery: target inválido: "
    },
    {
     "file": "scripts/ai-context/cenarios.mjs",
@@ -14099,6 +14219,14 @@
     "text": "próprio do alerta (quem tiver o prazo menor decide). */"
    },
    {
+    "file": "api/_lib/contractVersion.ts",
+    "text": "`site_contract_version_used` só deve contar requisição de origem permitida"
+   },
+   {
+    "file": "api/_lib/contracts.ts",
+    "text": "D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a"
+   },
+   {
     "file": "api/_lib/contracts.ts",
     "text": "* E-005: acumula os erros de campo na ordem em que a validação sempre os"
    },
@@ -14133,6 +14261,10 @@
    {
     "file": "api/_lib/leadHandler.ts",
     "text": "bucket de rate limit; fora da Vercel, usamos somente o endereço do socket."
+   },
+   {
+    "file": "api/_lib/leadHandler.ts",
+    "text": "D26: o contador de uso da v1 só deve contar origem permitida — por isso"
    },
    {
     "file": "api/_lib/notificationProviders.ts",
@@ -14176,6 +14308,10 @@
    },
    {
     "file": "api/_lib/schemas/lead.ts",
+    "text": "D8: a forma aceita a vigente e a anterior; a data-limite da anterior é"
+   },
+   {
+    "file": "api/_lib/schemas/lead.ts",
     "text": "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
    },
    {
@@ -14215,6 +14351,10 @@
     "text": "\"sem graça\" e \"errado\" dizem que a escolha foi inferior — a regra é descrever"
    },
    {
+    "file": "shared/privacyNotice.ts",
+    "text": "data-limite do lado do banco (migration 20261209180000)."
+   },
+   {
     "file": "shared/siteMap.ts",
     "text": "`api/sitemap.ts` leem daqui: a lista de seções publicadas não pode divergir"
    },
@@ -14252,6 +14392,10 @@
    },
    {
     "file": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql",
+    "text": ">> '{contact,city}', ''), nullif(p_payload #>> '{contact,deadline}', '')::date, nullif(p_payload #>> '{contact,notes}', ''),"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
     "text": ">> '{contact,city}', ''), nullif(p_payload #>> '{contact,deadline}', '')::date, nullif(p_payload #>> '{contact,notes}', ''),"
    },
    {
@@ -14689,6 +14833,10 @@
    {
     "file": "src/lib/useOccasionFavorites.ts",
     "text": "`storage` é emitido somente nas outras abas do mesmo navegador. A ação"
+   },
+   {
+    "file": "src/lib/visitorErrors.ts",
+    "text": "válido, e qualquer 5xx (os nomeados pela decisão — 500, 502, 503 de prazo —"
    },
    {
     "file": "src/pages/BackofficePage.tsx",
@@ -15920,6 +16068,16 @@
     "table": "site_private.pii_read_audit_log",
     "column": "occurred_at",
     "rule": "default now()"
+   },
+   {
+    "table": "site_private.privacy_notice_versions",
+    "column": "version",
+    "rule": "PK; CHECK version ~ '^\\d{4}-\\d{2}-\\d{2}$'"
+   },
+   {
+    "table": "site_private.privacy_notice_versions",
+    "column": "created_at",
+    "rule": "default now()"
    }
   ],
   "params": [
@@ -16129,6 +16287,16 @@
     "value": "'x-contract-version'"
    },
    {
+    "file": "api/_lib/contractVersion.ts",
+    "name": "V1_DEPRECATION",
+    "value": "'@1796083200'"
+   },
+   {
+    "file": "api/_lib/contractVersion.ts",
+    "name": "V1_SUNSET",
+    "value": "'Mon, 01 Mar 2027 00:00:00 GMT'"
+   },
+   {
     "file": "api/_lib/cronHeartbeats.ts",
     "name": "CRON_HEARTBEAT_TIMEOUT_MS",
     "value": "2_000"
@@ -16261,7 +16429,17 @@
    {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
+    "value": "'2026-12-09'"
+   },
+   {
+    "file": "shared/privacyNotice.ts",
+    "name": "PREVIOUS_PRIVACY_NOTICE_VERSION",
     "value": "'2026-09-08'"
+   },
+   {
+    "file": "shared/privacyNotice.ts",
+    "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
+    "value": "'2027-01-08T00:00:00.000Z'"
    },
    {
     "file": "shared/siteOrigin.ts",
@@ -17938,6 +18116,14 @@
     "line": "'expiresAt', now() + interval '30 days'"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+    "line": "perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+    "line": "perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
    },
@@ -18531,7 +18717,7 @@
    },
    {
     "file": "e2e/smoke.spec.ts",
-    "name": "perfil de novidades apresenta Tendências em toda a interface"
+    "name": "perfil de novidades apresenta Novidades em toda a interface"
    },
    {
     "file": "e2e/smoke.spec.ts",
@@ -18787,7 +18973,7 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/briefing_assets.test.sql",
-    "name": "API limitada confirma a inspeção"
+    "name": "API limitada não confirma mais pela função legada (D11/MG4: substituída por confirm_site_briefing_asset_sanitized)"
    },
    {
     "file": "site-supabase/supabase/tests/database/briefing_assets.test.sql",
@@ -20891,7 +21077,7 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "name": "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87) e a trilha de leitura de PII (F-34)"
+    "name": "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34) e as versões do aviso de privacidade (D8)"
    },
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
@@ -22570,6 +22756,30 @@
     "name": "trilha fica vazia depois da purga"
    },
    {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "versão vigente está sem prazo de expiração"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "versão anterior tem data-limite de 30 dias após o merge"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "RPC aceita a versão nova do aviso"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "RPC aceita a versão anterior do aviso, ainda dentro da data-limite"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "RPC recusa versão com data-limite já vencida"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "RPC recusa versão desconhecida"
+   },
+   {
     "file": "site-supabase/supabase/tests/database/query_plans.test.sql",
     "name": "consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17)"
    },
@@ -23867,6 +24077,18 @@
    },
    {
     "file": "src/components/ConversationForm.test.tsx",
+    "name": "não repete o link do WhatsApp quando o texto principal já cita o canal"
+   },
+   {
+    "file": "src/components/ConversationForm.test.tsx",
+    "name": "timeout no contato não cita a conta do cliente"
+   },
+   {
+    "file": "src/components/ConversationForm.test.tsx",
+    "name": "409 de conflito apaga a tentativa guardada"
+   },
+   {
+    "file": "src/components/ConversationForm.test.tsx",
     "name": "lista cada canal uma única vez, com a opção vazia como instrução (E-152)"
    },
    {
@@ -24578,6 +24800,22 @@
     "name": "agrupa a duração em faixas fechadas nas bordas"
    },
    {
+    "file": "src/lib/analytics.test.ts",
+    "name": "D18: GPC/DNT bloqueia pageview e Speed Insights igual ao funil"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "page view e medida de desempenho saem normalmente sem o sinal"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "Global Privacy Control bloqueia o page view e a medida de desempenho"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "Do Not Track bloqueia o page view e a medida de desempenho"
+   },
+   {
     "file": "src/lib/analyticsConsent.test.ts",
     "name": "N-200: recusa de medição"
    },
@@ -24847,7 +25085,7 @@
    },
    {
     "file": "src/lib/catalog.test.ts",
-    "name": "alinha o filtro Tendências à mesma janela do badge, sem aceitar data futura"
+    "name": "alinha o filtro Novidades à mesma janela do badge, sem aceitar data futura"
    },
    {
     "file": "src/lib/catalog.test.ts",
@@ -24923,7 +25161,7 @@
    },
    {
     "file": "src/lib/catalogFilters.test.ts",
-    "name": "apresenta o perfil de novidades como Tendências"
+    "name": "apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência)"
    },
    {
     "file": "src/lib/catalogFilters.test.ts",
@@ -25575,6 +25813,10 @@
    },
    {
     "file": "src/lib/customerSelections.test.ts",
+    "name": "erro de versão e de limite chegam como SiteRpcError com o código certo"
+   },
+   {
+    "file": "src/lib/customerSelections.test.ts",
     "name": "não aceita resposta de seleção de outro formato"
    },
    {
@@ -25692,6 +25934,14 @@
    {
     "file": "src/lib/http.test.ts",
     "name": "interrompe uma requisição pendente e devolve erro amigável"
+   },
+   {
+    "file": "src/lib/http.test.ts",
+    "name": "timeout chega como ClientRequestError com code client_timeout"
+   },
+   {
+    "file": "src/lib/http.test.ts",
+    "name": "falha de rede chega como ClientRequestError com code client_network_error"
    },
    {
     "file": "src/lib/http.test.ts",
@@ -26599,6 +26849,10 @@
    },
    {
     "file": "src/lib/sharedSelection.test.ts",
+    "name": "404 shared_selection_not_found devolve null em vez de propagar o erro"
+   },
+   {
+    "file": "src/lib/sharedSelection.test.ts",
     "name": "mantém o mesmo limite do moodboard e remove chaves expiradas do dispositivo"
    },
    {
@@ -26998,6 +27252,94 @@
     "name": "avisa o navegador ao recarregar"
    },
    {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "D29: SiteRpcError"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "guarda o código e usa como mensagem quando nenhuma é dada"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "aceita uma mensagem própria sem perder o código"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "D29: isUncertain"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "timeout, database_unavailable e resposta inválida são incertos"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "qualquer 5xx desconhecido é incerto (500, 502, 503 de prazo)"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "recusa conhecida com 5xx não é incerta: a gravação nunca foi tentada"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "rede, 429 e 409 não são incertos"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "4xx comuns não são incertos"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "D29: visitorErrorMessage"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "429 fala de espera, igual para orçamento e contato"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "rede pede para verificar a internet"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "idempotency_conflict no orçamento varia com a área do cliente"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "idempotency_conflict no contato cai no texto de falha nossa (sem variante própria na decisão)"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "idempotency_key_mismatch, 405, 415 e unsupported_contract_version caem na falha nossa"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "backend não configurado (e afins) pede para falar pelo WhatsApp ou telefone"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "incerteza varia entre orçamento com/sem conta e contato"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "caso fora da tabela devolve null para a tela usar o texto já existente"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "nenhum texto da tabela parece código técnico"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "D29: attachmentOrProposalErrorMessage"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "traduz os 4 códigos de anexo e proposta"
+   },
+   {
+    "file": "src/lib/visitorErrors.test.ts",
+    "name": "código desconhecido cai no texto genérico do chamador"
+   },
+   {
     "file": "src/lib/whatsappContact.test.ts",
     "name": "contato via WhatsApp (F-47)"
    },
@@ -27164,6 +27506,10 @@
    {
     "file": "src/pages/CustomerAccountPage.test.tsx",
     "name": "falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075)"
+   },
+   {
+    "file": "src/pages/CustomerAccountPage.test.tsx",
+    "name": "correção de perfil com campos inválidos mostra o texto traduzido pelo código"
    },
    {
     "file": "src/pages/CustomerAccountPage.test.tsx",
@@ -27446,6 +27792,10 @@
     "name": "declara a transferência internacional de dados e a salvaguarda adotada (E-187)"
    },
    {
+    "file": "src/pages/PrivacyPage.test.tsx",
+    "name": "declara que o sinal Global Privacy Control/Do Not Track bloqueia métricas de uso e desempenho (D18)"
+   },
+   {
     "file": "src/pages/ProductPage.quantity.test.tsx",
     "name": "quantidade estimada na ficha do produto (CA 057)"
    },
@@ -27563,7 +27913,11 @@
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
-    "name": "diz que o recebimento e incerto e leva a conferir os pedidos antes de reenviar"
+    "name": "diz que o recebimento e incerto (sem área do cliente, sem link de WhatsApp) e não oferece o botão de reenvio sem conferir"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "com área do cliente, o texto de incerteza aponta para Meus orçamentos"
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
@@ -27579,7 +27933,19 @@
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
-    "name": "mostra o link do WhatsApp no bloco de erro e lembra que a seleção segue salva"
+    "name": "mostra o link do WhatsApp no bloco de erro, sem repetir que a seleção segue salva"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "D29: conflito de idempotência (409) apaga a tentativa guardada"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "sem área do cliente, pede para clicar em Solicitar orçamento de novo e apaga a tentativa"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "com área do cliente, menciona Meus orçamentos"
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
@@ -28860,6 +29226,50 @@
    {
     "file": "tests/session-start-hook.node.mjs",
     "name": "hook: sintaxe válida (bash -n)"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "validateEmail aceita e-mail bem formado e recusa o resto"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "validateDisplayName aceita 2 a 120 caracteres sem caractere de controle"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "buildAddSql e buildDeactivateSql dollar-quotam nome e e-mail com aspas, sem quebrar o literal"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "cada chamada sorteia uma tag de dollar-quoting diferente"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "add grava no projeto vinculado (target linked) e devolve o user_id"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "deactivate grava is_active = false e devolve o user_id"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "usuário sem conta ainda (nenhuma linha) falha com a dica de /entrar"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "e-mail inválido falha antes de rodar o guarda ou consultar o banco"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "nome com aspas é aceito e preservado literalmente no retorno da consulta"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "ref canônico recusado pelo guarda interrompe antes de qualquer escrita"
+   },
+   {
+    "file": "tests/site-operator.node.mjs",
+    "name": "comando desconhecido e argumentos faltando mostram o uso"
    },
    {
     "file": "tests/site-origin-unico.node.mjs",
@@ -30467,6 +30877,26 @@
    },
    {
     "file": "tests/api/lead-requests.test.ts",
+    "name": "exige telefone quando o canal escolhido é WhatsApp (D6)"
+   },
+   {
+    "file": "tests/api/lead-requests.test.ts",
+    "name": "exige telefone quando o canal escolhido é telefone (D6)"
+   },
+   {
+    "file": "tests/api/lead-requests.test.ts",
+    "name": "aceita contato sem telefone quando o canal escolhido é e-mail (D6)"
+   },
+   {
+    "file": "tests/api/lead-requests.test.ts",
+    "name": "aceita contato por WhatsApp quando o telefone foi informado (D6)"
+   },
+   {
+    "file": "tests/api/lead-requests.test.ts",
+    "name": "acumula nome inválido e telefone ausente para WhatsApp em um único erro (D6)"
+   },
+   {
+    "file": "tests/api/lead-requests.test.ts",
     "name": "rejeita resposta malformada do banco: %s"
    },
    {
@@ -31100,6 +31530,18 @@
    {
     "file": "tests/api/privacy-notice-version.test.ts",
     "name": "recusa qualquer outra versão"
+   },
+   {
+    "file": "tests/api/privacy-notice-version.test.ts",
+    "name": "janela de transição da versão anterior (D8)"
+   },
+   {
+    "file": "tests/api/privacy-notice-version.test.ts",
+    "name": "aceita a versão anterior ainda dentro da data-limite"
+   },
+   {
+    "file": "tests/api/privacy-notice-version.test.ts",
+    "name": "recusa a versão anterior depois da data-limite"
    },
    {
     "file": "tests/api/product-content-metadata.test.ts",
@@ -31875,7 +32317,7 @@
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
-    "name": "E-044: v1 responde com Deprecation e registra o uso no contador"
+    "name": "D26/E-044: v1 responde com Deprecation e Sunset fixos e registra o uso no contador"
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
@@ -31883,11 +32325,11 @@
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
-    "name": "E-044: com data acordada, v1 leva Sunset e v2 continua sem aviso"
+    "name": "versão desconhecida responde 400 unsupported_contract_version sem aviso de descontinuação (D26/E-037)"
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
-    "name": "versão desconhecida responde 400 unsupported_contract_version (E-037)"
+    "name": "D26: origem não autorizada não registra uso no contador (log só depois da checagem de origem)"
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
@@ -32891,7 +33333,7 @@
    },
    {
     "file": "tests/ui/menu-ativo-secao.test.tsx",
-    "name": "a ficha de produto conta como Radar de produtos"
+    "name": "a ficha de produto conta como Produtos"
    },
    {
     "file": "tests/ui/menu-ativo-secao.test.tsx",
@@ -33713,10 +34155,10 @@
     "args": "p_payload jsonb, p_request_meta jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; v_item record; v_decision_group text; v_kit_group_id uuid; v_kit_name text; v_kit_quantity integer; v_units_per_kit integer; begin if p_payload ->> 'source' <> 'site-promo-brindes' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or p_payload #>> '{consent,noticeVersion}' <> '2026-09-08' or jsonb_typeof(p_payload -> 'items') <> 'array' or jsonb_array_length(p_payload -> 'items') not between 1 and 50 or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' or coalesce(v_request_ha …",
+    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; v_item record; v_decision_group text; v_kit_group_id uuid; v_kit_name text; v_kit_quantity integer; v_units_per_kit integer; begin if p_payload ->> 'source' <> 'site-promo-brindes' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or not exists ( select 1 from site_private.privacy_notice_versions v where v.version = p_payload #>> '{consent,noticeVersion}' and (v.accepted_until is null or v.accepted_until > now()) ) or jsonb_typeof(p_payload -> 'items') <> 'array' or jsonb_array_length(p_payload -> 'i …",
     "raises": [
      "invalid_quote_payload",
      "client_request_id_conflict",
@@ -33733,10 +34175,10 @@
     "args": "p_payload jsonb, p_request_meta jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; begin if p_payload ->> 'source' <> 'site-promo-brindes-contact' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or p_payload #>> '{consent,noticeVersion}' <> '2026-09-08' or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' or coalesce(v_request_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_request_meta ->> 'identifierHash', '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_contact_payload'; end if; select id, request_hash into v_request_ …",
+    "body": "declare v_request_id uuid; v_existing_hash text; v_request_hash text := p_request_meta ->> 'requestHash'; v_client_request_id text := p_payload ->> 'clientRequestId'; begin if p_payload ->> 'source' <> 'site-promo-brindes-contact' or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true or not exists ( select 1 from site_private.privacy_notice_versions v where v.version = p_payload #>> '{consent,noticeVersion}' and (v.accepted_until is null or v.accepted_until > now()) ) or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$' or coalesce(v_request_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_request_meta ->> 'identifierHash', '') !~ '^[0-9a-f]{64}$' t …",
     "raises": [
      "invalid_contact_payload",
      "client_request_id_conflict"
@@ -35529,16 +35971,6 @@
   "db_enums": {},
   "db_raises": [
    {
-    "function": "create_site_contact_request",
-    "msg": "invalid_contact_payload",
-    "src": "site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql"
-   },
-   {
-    "function": "create_site_contact_request",
-    "msg": "client_request_id_conflict",
-    "src": "site-supabase/supabase/migrations/20260910120000_preserve_variant_and_contact_preference.sql"
-   },
-   {
     "function": "get_expired_site_data_candidates",
     "msg": "invalid_retention_batch_size",
     "src": "site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql"
@@ -35647,26 +36079,6 @@
     "function": "finalize_briefing_asset_retention",
     "msg": "invalid_briefing_asset_retention_input",
     "src": "site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "invalid_quote_payload",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "client_request_id_conflict",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "invalid_item_decision_group",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
-   },
-   {
-    "function": "create_site_quote_request",
-    "msg": "invalid_kit_composition",
-    "src": "site-supabase/supabase/migrations/20260922160000_preserve_kit_composition.sql"
    },
    {
     "function": "normalize_selection_references",
@@ -36207,6 +36619,36 @@
     "function": "create_my_briefing_asset",
     "msg": "briefing_asset_limit_reached",
     "src": "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "invalid_quote_payload",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "client_request_id_conflict",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "invalid_item_decision_group",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_quote_request",
+    "msg": "invalid_kit_composition",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_contact_request",
+    "msg": "invalid_contact_payload",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "create_site_contact_request",
+    "msg": "client_request_id_conflict",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
    }
   ],
   "db_generated": [],
@@ -36868,6 +37310,13 @@
     "DELETE": []
    },
    "site_private.pii_read_audit_log": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "site_private.privacy_notice_versions": {
     "rls": "forced",
     "SELECT": [],
     "INSERT": [],
@@ -40380,6 +40829,62 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.privacy_notice_versions",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "site_private.privacy_notice_versions",
+    "objkind": "table",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_quote_request",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_quote_request",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_contact_request",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_contact_request",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "confirm_site_briefing_asset_verification",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql"
    }
   ],
   "guards": [],
@@ -40468,7 +40973,10 @@
    "site_private.cron_heartbeats": [
     "updated_at"
    ],
-   "site_private.pii_read_audit_log": []
+   "site_private.pii_read_audit_log": [],
+   "site_private.privacy_notice_versions": [
+    "created_at"
+   ]
   },
   "pii": [
    [
@@ -40574,8 +41082,7 @@
   ],
   "gaps": [
    "`site_private.status_transitions.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "8/26 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `site_private.quote_requests`, `site_private.contact_requests`, `site_private.consent_receipts`, `site_private.customer_profiles`, `site_private.quote_request_events`, `site_private.proposal_documents`, `site_private.quote_adjustment_requests`, `site_private.shared_selections`"
+   "`site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco."
   ]
  },
  "manual": [
@@ -41372,15 +41879,12 @@
   },
   "api/_lib/contractVersion.ts": {
    "path": "api/_lib/contractVersion.ts",
-   "lines": 44,
+   "lines": 41,
    "exports": [
     "type ContractVersion",
     "const CONTRACT_VERSION_HEADER",
     "function contractVersionHeaders",
     "function resolveContractVersion"
-   ],
-   "env": [
-    "CONTRACT_V1_SUNSET"
    ],
    "errors": [
     "Versão de contrato não suportada. Use v1 ou v2."
@@ -41395,12 +41899,23 @@
     {
      "name": "CONTRACT_VERSION_HEADER",
      "value": "'x-contract-version'"
+    },
+    {
+     "name": "V1_DEPRECATION",
+     "value": "'@1796083200'"
+    },
+    {
+     "name": "V1_SUNSET",
+     "value": "'Mon, 01 Mar 2027 00:00:00 GMT'"
     }
+   ],
+   "rule_comments": [
+    "`site_contract_version_used` só deve contar requisição de origem permitida"
    ]
   },
   "api/_lib/contracts.ts": {
    "path": "api/_lib/contracts.ts",
-   "lines": 557,
+   "lines": 576,
    "exports": [
     "type LeadKind",
     "interface NormalizedQuoteItem",
@@ -41424,6 +41939,7 @@
     }
    ],
    "rule_comments": [
+    "D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a",
     "* E-005: acumula os erros de campo na ordem em que a validação sempre os"
    ],
    "calc_fns": [
@@ -41557,7 +42073,7 @@
   },
   "api/_lib/leadHandler.ts": {
    "path": "api/_lib/leadHandler.ts",
-   "lines": 182,
+   "lines": 188,
    "exports": [
     "const LEAD_TOTAL_TIME_BUDGET_MS",
     "const MIN_CONFIRMATION_WINDOW_MS",
@@ -41582,7 +42098,8 @@
     }
    ],
    "rule_comments": [
-    "bucket de rate limit; fora da Vercel, usamos somente o endereço do socket."
+    "bucket de rate limit; fora da Vercel, usamos somente o endereço do socket.",
+    "D26: o contador de uso da v1 só deve contar origem permitida — por isso"
    ],
    "calc_fns": [
     {
@@ -41979,7 +42496,7 @@
   },
   "api/_lib/schemas/lead.ts": {
    "path": "api/_lib/schemas/lead.ts",
-   "lines": 161,
+   "lines": 167,
    "exports": [
     "const leadConsentSchema",
     "const quotePayloadSchema",
@@ -42034,7 +42551,7 @@
     {
      "name": "leadConsentSchema",
      "kind": "object",
-     "body": "{ accepted: z.literal(true), noticeVersion: z.literal(PRIVACY_NOTICE_VERSION), acceptedAt: instanteEnviado.optional(), }",
+     "body": "{ accepted: z.literal(true), // D8: a forma aceita a vigente e a anterior; a data-limite da anterior é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION]), acceptedAt: instanteEnviado.optional(), }",
      "refines": [],
      "chain": []
     },
@@ -42066,6 +42583,7 @@
    ],
    "rule_comments": [
     "* E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */",
+    "D8: a forma aceita a vigente e a anterior; a data-limite da anterior é",
     "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
    ],
    "doc": "E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`."
@@ -42494,7 +43012,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2386,
+   "lines": 2390,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -42502,7 +43020,7 @@
    "errors": [
     "A consulta esperada do catálogo não ocorreu.",
     "Gatilho de filtros ausente",
-    "Link Tendências ausente",
+    "Link Novidades ausente",
     "painel sem caixa"
    ],
    "rule_comments": [
@@ -42609,7 +43127,7 @@
     "falha temporária no detalhe oferece retry e recupera o produto",
     "galeria com muitas fotos mantém o documento dentro da viewport móvel",
     "galeria com múltiplas fotos anuncia controles válidos e não cria violação de lista",
-    "perfil de novidades apresenta Tendências em toda a interface",
+    "perfil de novidades apresenta Novidades em toda a interface",
     "navegação de catálogo por query fecha menu e reposiciona resultados",
     "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono",
     "impressão mantém a seleção legível e gera PDF paginado"
@@ -42849,7 +43367,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 402,
+   "lines": 411,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -43190,6 +43708,41 @@
     "function gateSuites"
    ],
    "doc": "!/usr/bin/env node E-173: o gate `npm run check` roda TODAS as suítes `tests/*.node.mjs` por este único alvo, em vez de enumerá-las à mão — suíte nova entra sozinha. Só ficam de fora as que dependem de infraestrutura própria e já rodam no workflow dela."
+  },
+  "scripts/site-operator.mjs": {
+   "path": "scripts/site-operator.mjs",
+   "lines": 121,
+   "exports": [
+    "function validateEmail",
+    "function validateDisplayName",
+    "function buildAddSql",
+    "function buildDeactivateSql",
+    "function runOperatorCommand"
+   ],
+   "errors": [
+    "E-mail inválido: ",
+    "Guarda do ref canônico recusou a escrita: ${error.message}",
+    "Nome inválido (precisa ter de 2 a 120 caracteres, sem caractere de controle): "
+   ],
+   "params": [
+    {
+     "name": "NOT_FOUND_HINT",
+     "value": "'usuário ainda não existe: peça que entre uma vez em /entrar'"
+    }
+   ],
+   "doc": "!/usr/bin/env node Cadastro/desativação de operador do back-office (D3, docs/decisoes/2026-12-01-decisoes-delegadas.md). Nunca grava e-mail no repositório: o endereço vem só por argumento, direto para o projeto isolado do site, nunca para o catálogo canônico (por isso roda o guarda antes de qualquer …",
+   "calc_fns": [
+    {
+     "name": "validateEmail",
+     "params": "value",
+     "body": "if (typeof value !== 'string' || hasControlChar(value) || !STRICT_EMAIL_PATTERN.test(value)) { throw new Error(`E-mail inválido: \"${value}\".\\n${USAGE}`); } return value;"
+    },
+    {
+     "name": "validateDisplayName",
+     "params": "value",
+     "body": "if (typeof value !== 'string' || hasControlChar(value) || value.length < 2 || value.length > 120) { throw new Error(`Nome inválido (precisa ter de 2 a 120 caracteres, sem caractere de controle): \"${value}\".\\n${USAGE}`); } return value;"
+    }
+   ]
   },
   "scripts/smoke-deployment.mjs": {
    "path": "scripts/smoke-deployment.mjs",
@@ -43717,7 +44270,7 @@
   },
   "scripts/_lib/supabaseDbQuery.mjs": {
    "path": "scripts/_lib/supabaseDbQuery.mjs",
-   "lines": 136,
+   "lines": 144,
    "exports": [
     "function findBalancedJsonValues",
     "function extractRows",
@@ -43726,7 +44279,8 @@
    "errors": [
     "Nenhuma lista de linhas encontrada na saída do supabase CLI: ${shown}",
     "runSupabaseDbQuery: SQL vazio.",
-    "runSupabaseDbQuery: o SQL não pode começar com "
+    "runSupabaseDbQuery: o SQL não pode começar com ",
+    "runSupabaseDbQuery: target inválido: "
    ],
    "params": [
     {
@@ -45301,16 +45855,30 @@
   },
   "shared/privacyNotice.ts": {
    "path": "shared/privacyNotice.ts",
-   "lines": 8,
+   "lines": 18,
    "exports": [
     "const PRIVACY_NOTICE_VERSION",
-    "type PrivacyNoticeVersion"
+    "type PrivacyNoticeVersion",
+    "const PREVIOUS_PRIVACY_NOTICE_VERSION",
+    "const PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
+    "type AcceptedPrivacyNoticeVersion"
    ],
    "params": [
     {
      "name": "PRIVACY_NOTICE_VERSION",
+     "value": "'2026-12-09'"
+    },
+    {
+     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION",
      "value": "'2026-09-08'"
+    },
+    {
+     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
+     "value": "'2027-01-08T00:00:00.000Z'"
     }
+   ],
+   "rule_comments": [
+    "data-limite do lado do banco (migration 20261209180000)."
    ],
    "doc": "Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa."
   },
@@ -45325,7 +45893,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 1668,
+   "lines": 1686,
    "exports": [
     "type Json",
     "type Database",
@@ -46005,6 +46573,28 @@
    "lines": 48,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql": {
+   "path": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+   "lines": 218,
+   "rule_comments": [
+    ">> '{contact,city}', ''), nullif(p_payload #>> '{contact,deadline}', '')::date, nullif(p_payload #>> '{contact,notes}', ''),"
+   ],
+   "temporal": [
+    "perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');",
+    "perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');"
+   ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql": {
+   "path": "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql",
+   "lines": 42,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql": {
+   "path": "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql",
+   "lines": 29,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql": {
    "path": "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
    "lines": 119,
@@ -46092,7 +46682,7 @@
     "titular lista seus arquivos",
     "titular consulta somente o próprio candidato",
     "anônimo não consulta candidato de verificação",
-    "API limitada confirma a inspeção",
+    "API limitada não confirma mais pela função legada (D11/MG4: substituída por confirm_site_briefing_asset_sanitized)",
     "cliente não confirma a própria inspeção",
     "API limitada pode descartar uma reserva inválida",
     "cliente não descarta reserva verificada pelo caminho server-side",
@@ -46833,7 +47423,7 @@
     "values (repeat('8', 64), now() - interval '31 days', 1, now() - interval '31 days');"
    ],
    "tests": [
-    "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87) e a trilha de leitura de PII (F-34)",
+    "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34) e as versões do aviso de privacidade (D8)",
     "seleções persistentes ficam no schema privado",
     "criação de links recebe rate limit próprio",
     "máquina de estados administrativa vive em tabela dedicada (Etapa 8)",
@@ -47376,6 +47966,22 @@
     "trilha fica vazia depois da purga"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql": {
+   "path": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+   "lines": 66,
+   "is_test": true,
+   "temporal": [
+    "values ('2000-01-01', now() - interval '1 day');"
+   ],
+   "tests": [
+    "versão vigente está sem prazo de expiração",
+    "versão anterior tem data-limite de 30 dias após o merge",
+    "RPC aceita a versão nova do aviso",
+    "RPC aceita a versão anterior do aviso, ainda dentro da data-limite",
+    "RPC recusa versão com data-limite já vencida",
+    "RPC recusa versão desconhecida"
+   ]
   },
   "site-supabase/supabase/tests/database/query_plans.test.sql": {
    "path": "site-supabase/supabase/tests/database/query_plans.test.sql",
@@ -48260,7 +48866,7 @@
   },
   "src/components/ConversationForm.test.tsx": {
    "path": "src/components/ConversationForm.test.tsx",
-   "lines": 166,
+   "lines": 205,
    "is_test": true,
    "tests": [
     "formulário de conversa",
@@ -48273,13 +48879,16 @@
     "desfazer devolve o que foi apagado e regrava o rascunho",
     "exige telefone quando o canal escolhido é WhatsApp ou telefone (E-158)",
     "oferece o WhatsApp como saída quando o envio falha (E-159)",
+    "não repete o link do WhatsApp quando o texto principal já cita o canal",
+    "timeout no contato não cita a conta do cliente",
+    "409 de conflito apaga a tentativa guardada",
     "lista cada canal uma única vez, com a opção vazia como instrução (E-152)",
     "marca no próprio campo o erro que o servidor devolveu em fields (E-035)"
    ]
   },
   "src/components/ConversationForm.tsx": {
    "path": "src/components/ConversationForm.tsx",
-   "lines": 214,
+   "lines": 224,
    "exports": [
     "function ConversationForm"
    ],
@@ -48723,7 +49332,7 @@
   },
   "src/components/SavedSelections.test.tsx": {
    "path": "src/components/SavedSelections.test.tsx",
-   "lines": 93,
+   "lines": 94,
    "is_test": true,
    "tests": [
     "seleções salvas na Área do Cliente",
@@ -48735,7 +49344,7 @@
   },
   "src/components/SavedSelections.tsx": {
    "path": "src/components/SavedSelections.tsx",
-   "lines": 237,
+   "lines": 238,
    "exports": [
     "function SavedSelections"
    ],
@@ -49223,7 +49832,7 @@
   },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 341,
+   "lines": 363,
    "is_test": true,
    "routes": [
     {
@@ -49282,12 +49891,16 @@
     "sessão de aba e marca de retorno (Z-019)",
     "o App monta o rastreador de sessão acima do Analytics",
     "faixas de idade do rascunho e de tempo até a primeira seleção",
-    "agrupa a duração em faixas fechadas nas bordas"
+    "agrupa a duração em faixas fechadas nas bordas",
+    "D18: GPC/DNT bloqueia pageview e Speed Insights igual ao funil",
+    "page view e medida de desempenho saem normalmente sem o sinal",
+    "Global Privacy Control bloqueia o page view e a medida de desempenho",
+    "Do Not Track bloqueia o page view e a medida de desempenho"
    ]
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 456,
+   "lines": 465,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -49315,6 +49928,7 @@
     "function redactAnalyticsPathname",
     "function redactTelemetryUrl",
     "function redactAnalyticsUrl",
+    "function redactSpeedInsightsUrl",
     "function briefingAssetSizeBand",
     "function draftAgeBand",
     "function firstSelectionBand",
@@ -49490,7 +50104,7 @@
   },
   "src/lib/briefingAssets.ts": {
    "path": "src/lib/briefingAssets.ts",
-   "lines": 158,
+   "lines": 163,
    "exports": [
     "const BRIEFING_ASSET_BUCKET",
     "const MAX_BRIEFING_ASSET_BYTES",
@@ -49685,7 +50299,7 @@
     "protege valores JSON com caracteres reservados na árvore lógica do PostgREST",
     "mantém offset inteiro e limitado para paginação adversarial",
     "usa ID como desempate para impedir repetição entre páginas",
-    "alinha o filtro Tendências à mesma janela do badge, sem aceitar data futura",
+    "alinha o filtro Novidades à mesma janela do badge, sem aceitar data futura",
     "CA 053: descrição e resumo do fornecedor chegam sem tags HTML nem links markdown",
     "não lê variant_id do swatch, coluna proibida pelo contrato público",
     "recusa registros sem identidade pública completa",
@@ -49766,11 +50380,11 @@
   },
   "src/lib/catalogFilters.test.ts": {
    "path": "src/lib/catalogFilters.test.ts",
-   "lines": 59,
+   "lines": 60,
    "is_test": true,
    "tests": [
     "estado do superfiltro público",
-    "apresenta o perfil de novidades como Tendências",
+    "apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência)",
     "aceita apenas IDs conhecidos e remove repetições da URL",
     "traduz IDs amigáveis para as grafias existentes no catálogo",
     "aceita somente UUIDs de categoria e normaliza páginas externas",
@@ -50482,7 +51096,7 @@
   },
   "src/lib/contactRequest.test.ts": {
    "path": "src/lib/contactRequest.test.ts",
-   "lines": 61,
+   "lines": 62,
    "is_test": true,
    "tests": [
     "contato rápido",
@@ -50595,7 +51209,7 @@
   },
   "src/lib/customerAccount.ts": {
    "path": "src/lib/customerAccount.ts",
-   "lines": 340,
+   "lines": 341,
    "exports": [
     "interface CustomerAccessReport",
     "interface CustomerDataExport",
@@ -50702,7 +51316,7 @@
   },
   "src/lib/customerOccasionFavorites.ts": {
    "path": "src/lib/customerOccasionFavorites.ts",
-   "lines": 48,
+   "lines": 49,
    "exports": [
     "function listMyOccasionFavorites",
     "function setMyOccasionFavorite"
@@ -50770,7 +51384,7 @@
   },
   "src/lib/customerSelections.test.ts": {
    "path": "src/lib/customerSelections.test.ts",
-   "lines": 68,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "seleções privadas da conta",
@@ -50778,12 +51392,13 @@
     "preserva o nome da cor quando o catálogo não fornece variantId",
     "lista, cria e atualiza usando a versão recebida do servidor",
     "não encobre conflito de edição concorrente e exige nova leitura",
+    "erro de versão e de limite chegam como SiteRpcError com o código certo",
     "não aceita resposta de seleção de outro formato"
    ]
   },
   "src/lib/customerSelections.ts": {
    "path": "src/lib/customerSelections.ts",
-   "lines": 174,
+   "lines": 175,
    "exports": [
     "interface SavedSelectionReference",
     "interface SavedSelection",
@@ -50936,7 +51551,7 @@
   },
   "src/lib/http.test.ts": {
    "path": "src/lib/http.test.ts",
-   "lines": 184,
+   "lines": 211,
    "is_test": true,
    "errors": [
     "conflict",
@@ -50956,6 +51571,8 @@
     "troca a frase técnica do servidor por texto genérico e mantém o campo marcado",
     "usa o texto de indisponibilidade quando o servidor não identifica campo algum",
     "interrompe uma requisição pendente e devolve erro amigável",
+    "timeout chega como ClientRequestError com code client_timeout",
+    "falha de rede chega como ClientRequestError com code client_network_error",
     "admite que o recebimento ficou incerto em vez de pedir reenvio as cegas",
     "mantém margem no navegador para a resposta do orçamento no servidor",
     "carrega mensagem, código e campos recusados do envelope v2",
@@ -50969,7 +51586,7 @@
   },
   "src/lib/http.ts": {
    "path": "src/lib/http.ts",
-   "lines": 149,
+   "lines": 153,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const SUBMISSION_TIMEOUT_MESSAGE",
@@ -51753,7 +52370,7 @@
   },
   "src/lib/quoteRequest.test.ts": {
    "path": "src/lib/quoteRequest.test.ts",
-   "lines": 115,
+   "lines": 116,
    "is_test": true,
    "rule_comments": [
     "Sem provedor de e-mail, a API marca unavailable; o cliente não pode"
@@ -52159,7 +52776,7 @@
   },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
-   "lines": 212,
+   "lines": 224,
    "is_test": true,
    "errors": [
     "A criação persistente esperada não ocorreu."
@@ -52178,6 +52795,7 @@
     "rejeita payloads inválidos e reidrata somente produtos publicados",
     "preserva variantes não publicadas e aponta produtos removidos sem perder quantidades",
     "usa token opaco persistente e conserva a chave de revogação somente no dispositivo criador",
+    "404 shared_selection_not_found devolve null em vez de propagar o erro",
     "mantém o mesmo limite do moodboard e remove chaves expiradas do dispositivo",
     "mantém cinquenta variantes longas no link persistente sem forçar o limite da URL legada",
     "mantém links válidos acessíveis quando uma chave anterior expirou ou está corrompida",
@@ -52187,7 +52805,7 @@
   },
   "src/lib/sharedSelection.ts": {
    "path": "src/lib/sharedSelection.ts",
-   "lines": 342,
+   "lines": 345,
    "exports": [
     "const MAX_SHARED_SELECTION_ITEMS",
     "interface SharedSelectionItem",
@@ -52552,7 +53170,7 @@
   },
   "src/lib/useOccasionFavorites.test.tsx": {
    "path": "src/lib/useOccasionFavorites.test.tsx",
-   "lines": 454,
+   "lines": 455,
    "is_test": true,
    "tests": [
     "useOccasionFavorites",
@@ -52585,7 +53203,7 @@
   },
   "src/lib/useOccasionFavorites.ts": {
    "path": "src/lib/useOccasionFavorites.ts",
-   "lines": 426,
+   "lines": 427,
    "exports": [
     "interface OccasionFavoritesOptions",
     "function useOccasionFavorites"
@@ -52690,6 +53308,57 @@
    "hooks": [
     "useUnsavedExitGuard"
    ]
+  },
+  "src/lib/visitorErrors.test.ts": {
+   "path": "src/lib/visitorErrors.test.ts",
+   "lines": 150,
+   "is_test": true,
+   "tests": [
+    "D29: SiteRpcError",
+    "guarda o código e usa como mensagem quando nenhuma é dada",
+    "aceita uma mensagem própria sem perder o código",
+    "D29: isUncertain",
+    "timeout, database_unavailable e resposta inválida são incertos",
+    "qualquer 5xx desconhecido é incerto (500, 502, 503 de prazo)",
+    "recusa conhecida com 5xx não é incerta: a gravação nunca foi tentada",
+    "rede, 429 e 409 não são incertos",
+    "4xx comuns não são incertos",
+    "D29: visitorErrorMessage",
+    "429 fala de espera, igual para orçamento e contato",
+    "rede pede para verificar a internet",
+    "idempotency_conflict no orçamento varia com a área do cliente",
+    "idempotency_conflict no contato cai no texto de falha nossa (sem variante própria na decisão)",
+    "idempotency_key_mismatch, 405, 415 e unsupported_contract_version caem na falha nossa",
+    "backend não configurado (e afins) pede para falar pelo WhatsApp ou telefone",
+    "incerteza varia entre orçamento com/sem conta e contato",
+    "caso fora da tabela devolve null para a tela usar o texto já existente",
+    "nenhum texto da tabela parece código técnico",
+    "D29: attachmentOrProposalErrorMessage",
+    "traduz os 4 códigos de anexo e proposta",
+    "código desconhecido cai no texto genérico do chamador"
+   ]
+  },
+  "src/lib/visitorErrors.ts": {
+   "path": "src/lib/visitorErrors.ts",
+   "lines": 137,
+   "exports": [
+    "class SiteRpcError",
+    "function isUncertain",
+    "type VisitorErrorContext",
+    "interface VisitorErrorInput",
+    "function visitorErrorMessage",
+    "function attachmentOrProposalErrorMessage"
+   ],
+   "enums": [
+    {
+     "name": "VisitorErrorContext",
+     "values": "quote | contact"
+    }
+   ],
+   "rule_comments": [
+    "válido, e qualquer 5xx (os nomeados pela decisão — 500, 502, 503 de prazo —"
+   ],
+   "doc": "D29 (docs/decisoes/2026-12-01-decisoes-delegadas.md): o visitante nunca vê mensagem técnica — nem caminho de campo (\"items[0].quantity\"), nem código cru de banco (\"quote_not_found\"), nem texto cru do servidor. Esta é a única tabela de tradução por status/código; o servidor (api/*.ts) não muda."
   },
   "src/lib/whatsappContact.test.ts": {
    "path": "src/lib/whatsappContact.test.ts",
@@ -53013,13 +53682,14 @@
   },
   "src/pages/CustomerAccountPage.test.tsx": {
    "path": "src/pages/CustomerAccountPage.test.tsx",
-   "lines": 144,
+   "lines": 156,
    "is_test": true,
    "tests": [
     "Área do Cliente",
     "reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076)",
     "falha no resumo dos dados mostra erro com nova tentativa, sem ",
     "falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075)",
+    "correção de perfil com campos inválidos mostra o texto traduzido pelo código",
     "Privacidade e comunicações",
     "pede confirmação e não chama a RPC ao cancelar",
     "confirma, mostra enviando e informa pedidos atualizados e mensagens canceladas",
@@ -53031,7 +53701,7 @@
   },
   "src/pages/CustomerAccountPage.tsx": {
    "path": "src/pages/CustomerAccountPage.tsx",
-   "lines": 344,
+   "lines": 342,
    "exports": [
     "function CustomerAccountPage"
    ],
@@ -53169,7 +53839,7 @@
   },
   "src/pages/CustomerQuotePage.tsx": {
    "path": "src/pages/CustomerQuotePage.tsx",
-   "lines": 397,
+   "lines": 402,
    "exports": [
     "function CustomerQuotePage"
    ],
@@ -53382,19 +54052,20 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 68,
+   "lines": 78,
    "is_test": true,
    "tests": [
     "PrivacyPage",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
     "não promete que a cópia por WhatsApp sempre será entregue",
     "declara a transferência internacional de dados e a salvaguarda adotada (E-187)",
-    "declara a transferência internacional de dados e a salvaguarda adotada (E-187)"
+    "declara a transferência internacional de dados e a salvaguarda adotada (E-187)",
+    "declara que o sinal Global Privacy Control/Do Not Track bloqueia métricas de uso e desempenho (D18)"
    ]
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 93,
+   "lines": 94,
    "exports": [
     "function PrivacyPage"
    ],
@@ -53435,7 +54106,7 @@
   },
   "src/pages/QuotePage.context.test.tsx": {
    "path": "src/pages/QuotePage.context.test.tsx",
-   "lines": 701,
+   "lines": 766,
    "is_test": true,
    "routes": [
     {
@@ -53479,11 +54150,15 @@
     "limpa o aviso assim que o valor fica valido",
     "mostra o resumo dos campos pendentes com atalho para cada um",
     "envio que estoura o tempo (CA 079)",
-    "diz que o recebimento e incerto e leva a conferir os pedidos antes de reenviar",
+    "diz que o recebimento e incerto (sem área do cliente, sem link de WhatsApp) e não oferece o botão de reenvio sem conferir",
+    "com área do cliente, o texto de incerteza aponta para Meus orçamentos",
     "gravação do rascunho com atraso (E-085)",
     "dez teclas rápidas gravam o rascunho uma vez, depois da pausa",
     "falha de envio comum oferece canal alternativo (E-159)",
-    "mostra o link do WhatsApp no bloco de erro e lembra que a seleção segue salva",
+    "mostra o link do WhatsApp no bloco de erro, sem repetir que a seleção segue salva",
+    "D29: conflito de idempotência (409) apaga a tentativa guardada",
+    "sem área do cliente, pede para clicar em Solicitar orçamento de novo e apaga a tentativa",
+    "com área do cliente, menciona Meus orçamentos",
     "anexo pendente anunciado como impedimento (CA 077)",
     "mantem o anuncio como status quando nao ha impedimento",
     "conta como beneficio opcional no formulario (PF-28)",
@@ -53524,7 +54199,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 853,
+   "lines": 865,
    "exports": [
     "function QuotePage"
    ],
@@ -54330,7 +55005,7 @@
   },
   "tests/session-start-hook.node.mjs": {
    "path": "tests/session-start-hook.node.mjs",
-   "lines": 259,
+   "lines": 263,
    "is_test": true,
    "env": [
     "PATH"
@@ -54358,6 +55033,30 @@
     "hook: segunda execução simultânea no mesmo clone sai na hora",
     "hook: log acima de 1 MB é recortado sem perder a execução atual",
     "hook: sintaxe válida (bash -n)"
+   ]
+  },
+  "tests/site-operator.node.mjs": {
+   "path": "tests/site-operator.node.mjs",
+   "lines": 122,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMAIL",
+     "value": "'ana.silva@promobrindes.com.br'"
+    }
+   ],
+   "tests": [
+    "validateEmail aceita e-mail bem formado e recusa o resto",
+    "validateDisplayName aceita 2 a 120 caracteres sem caractere de controle",
+    "buildAddSql e buildDeactivateSql dollar-quotam nome e e-mail com aspas, sem quebrar o literal",
+    "cada chamada sorteia uma tag de dollar-quoting diferente",
+    "add grava no projeto vinculado (target linked) e devolve o user_id",
+    "deactivate grava is_active = false e devolve o user_id",
+    "usuário sem conta ainda (nenhuma linha) falha com a dica de /entrar",
+    "e-mail inválido falha antes de rodar o guarda ou consultar o banco",
+    "nome com aspas é aceito e preservado literalmente no retorno da consulta",
+    "ref canônico recusado pelo guarda interrompe antes de qualquer escrita",
+    "comando desconhecido e argumentos faltando mostram o uso"
    ]
   },
   "tests/site-origin-unico.node.mjs": {
@@ -55164,7 +55863,7 @@
   },
   "tests/api/lead-requests.test.ts": {
    "path": "tests/api/lead-requests.test.ts",
-   "lines": 766,
+   "lines": 829,
    "is_test": true,
    "errors": [
     "Fixture de orçamento sem item.",
@@ -55179,6 +55878,11 @@
    "tests": [
     "APIs de leads isoladas",
     "registra contato normalizado pelo RPC server-side",
+    "exige telefone quando o canal escolhido é WhatsApp (D6)",
+    "exige telefone quando o canal escolhido é telefone (D6)",
+    "aceita contato sem telefone quando o canal escolhido é e-mail (D6)",
+    "aceita contato por WhatsApp quando o telefone foi informado (D6)",
+    "acumula nome inválido e telefone ausente para WhatsApp em um único erro (D6)",
     "rejeita resposta malformada do banco: %s",
     "repetição idempotente promete envio quando o provedor de WhatsApp existe",
     "persiste orçamento e devolve 200 em repetição idempotente",
@@ -55420,12 +56124,15 @@
   },
   "tests/api/privacy-notice-version.test.ts": {
    "path": "tests/api/privacy-notice-version.test.ts",
-   "lines": 27,
+   "lines": 47,
    "is_test": true,
    "tests": [
     "versão do aviso de privacidade (E-170)",
     "aceita a versão compartilhada e a devolve no payload normalizado",
-    "recusa qualquer outra versão"
+    "recusa qualquer outra versão",
+    "janela de transição da versão anterior (D8)",
+    "aceita a versão anterior ainda dentro da data-limite",
+    "recusa a versão anterior depois da data-limite"
    ]
   },
   "tests/api/product-content-metadata.test.ts": {
@@ -55744,7 +56451,7 @@
   },
   "tests/api/contracts/leadContractHarness.ts": {
    "path": "tests/api/contracts/leadContractHarness.ts",
-   "lines": 142,
+   "lines": 143,
    "is_test": true,
    "exports": [
     "function responseDouble",
@@ -55826,7 +56533,7 @@
   },
   "tests/api/contracts/response-shapes.contract.test.ts": {
    "path": "tests/api/contracts/response-shapes.contract.test.ts",
-   "lines": 220,
+   "lines": 221,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${String(url)}"
@@ -55870,7 +56577,7 @@
   },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 425,
+   "lines": 427,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -55891,10 +56598,10 @@
     "E-007: mensagem ausente no contato nomeia o campo no schema e passa na v1",
     "E-016: tipo trocado em $0 nomeia o campo",
     "contato com mensagem vazia continua válido e contato com nome ausente nomeia o campo",
-    "E-044: v1 responde com Deprecation e registra o uso no contador",
+    "D26/E-044: v1 responde com Deprecation e Sunset fixos e registra o uso no contador",
     "E-044: v2 não leva aviso de descontinuação",
-    "E-044: com data acordada, v1 leva Sunset e v2 continua sem aviso",
-    "versão desconhecida responde 400 unsupported_contract_version (E-037)",
+    "versão desconhecida responde 400 unsupported_contract_version sem aviso de descontinuação (D26/E-037)",
+    "D26: origem não autorizada não registra uso no contador (log só depois da checagem de origem)",
     "matriz de validação dos demais POST públicos (E-014)",
     "cobre todos os POST públicos fora do fluxo de lead",
     "%s · %s"
@@ -55963,7 +56670,7 @@
   },
   "tests/scripts/docs-inventarios.test.ts": {
    "path": "tests/scripts/docs-inventarios.test.ts",
-   "lines": 236,
+   "lines": 237,
    "is_test": true,
    "rule_comments": [
     "Cada RN só pode ficar RESOLVIDA/PARCIAL enquanto a prova existir; e não pode voltar"
@@ -56491,7 +57198,7 @@
   },
   "tests/ui/glossario-jornada.test.ts": {
    "path": "tests/ui/glossario-jornada.test.ts",
-   "lines": 47,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "E-151 · glossario da jornada",
@@ -56524,7 +57231,7 @@
    "tests": [
     "N-052: menu ativo por seção, não por igualdade de rota",
     "deriva a seção pelo prefixo da rota",
-    "a ficha de produto conta como Radar de produtos",
+    "a ficha de produto conta como Produtos",
     "os dois menus usam a marcação por seção",
     "a área do cliente marca a rota corrente também nas páginas filhas"
    ]
@@ -56819,10 +57526,119 @@
   }
  },
  "git": {
-  "sha": "786027f77e55508d1d047eddac277c4b051b377f",
+  "sha": "0901170312d9da5920cf8e77faa3a57638c9eb80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "0901170",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)",
+    "files": [
+     ".claude/hooks/session-start.sh",
+     ".env.example",
+     ".github/workflows/automation-local.yml",
+     "api/_lib/contractVersion.ts",
+     "api/_lib/contracts.ts",
+     "api/_lib/leadHandler.ts",
+     "api/_lib/schemas/lead.ts",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/CONTRATOS_API.md",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/GUIA_DE_VOZ.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_RESTORE_SITE.md",
+     "docs/RUNBOOK_VERIFICACAO_DB.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "e2e/journey.spec.ts",
+     "e2e/navigation.spec.ts",
+     "e2e/smoke.spec.ts",
+     "package.json",
+     "requirements-graphify.in",
+     "requirements-graphify.txt",
+     "scripts/_lib/supabaseDbQuery.mjs",
+     "scripts/automation.config.json",
+     "scripts/check-performance-budget.mjs",
+     "scripts/site-operator.mjs",
+     "shared/catalogEditorial.ts",
+     "shared/pageMeta.ts",
+     "shared/privacyNotice.ts",
+     "shared/site-database.types.ts",
+     "shared/siteMap.ts",
+     "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+     "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql",
+     "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql",
+     "site-supabase/supabase/tests/database/briefing_assets.test.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+     "src/App.tsx",
+     "src/components/CampaignFinder.test.tsx",
+     "src/components/CampaignFinder.tsx",
+     "src/components/ContextualFaq.tsx",
+     "src/components/ConversationForm.test.tsx",
+     "src/components/ConversationForm.tsx",
+     "src/components/Layout.tsx",
+     "src/components/ProductApplications.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/SavedSelections.test.tsx",
+     "src/components/SavedSelections.tsx",
+     "src/lib/analytics.test.ts",
+     "src/lib/analytics.ts",
+     "src/lib/briefingAssets.ts",
+     "src/lib/catalog.test.ts",
+     "src/lib/catalogFilters.test.ts",
+     "src/lib/catalogFilters.ts",
+     "src/lib/catalogLibrary.test.ts",
+     "src/lib/catalogLibrary.ts",
+     "src/lib/contactRequest.test.ts",
+     "src/lib/customerAccount.ts",
+     "src/lib/customerOccasionFavorites.ts",
+     "src/lib/customerSelections.test.ts",
+     "src/lib/customerSelections.ts",
+     "src/lib/http.test.ts",
+     "src/lib/http.ts",
+     "src/lib/navigation.ts",
+     "src/lib/productApplications.ts",
+     "src/lib/quoteRequest.test.ts",
+     "src/lib/sharedSelection.test.ts",
+     "src/lib/sharedSelection.ts",
+     "src/lib/useOccasionFavorites.test.tsx",
+     "src/lib/useOccasionFavorites.ts",
+     "src/lib/visitorErrors.test.ts",
+     "src/lib/visitorErrors.ts",
+     "src/pages/CatalogPage.tsx",
+     "src/pages/CustomerAccountPage.test.tsx",
+     "src/pages/CustomerAccountPage.tsx",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/HomePage.tsx",
+     "src/pages/IdeaIndexPage.tsx",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/QuotePage.context.test.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SiteMapPage.tsx",
+     "tests/api/contracts/lead-schema-parity.contract.test.ts",
+     "tests/api/contracts/leadContractHarness.ts",
+     "tests/api/contracts/response-shapes.contract.test.ts",
+     "tests/api/contracts/validation-matrix.contract.test.ts",
+     "tests/api/lead-requests.test.ts",
+     "tests/api/privacy-notice-version.test.ts",
+     "tests/api/site-page.test.ts",
+     "tests/check-performance-budget.node.mjs",
+     "tests/fixtures/api/v1/lead-errors.json",
+     "tests/scripts/docs-inventarios.test.ts",
+     "tests/session-start-hook.node.mjs",
+     "tests/site-operator.node.mjs",
+     "tests/ui/barreira-erro-por-rota.test.tsx",
+     "tests/ui/glossario-jornada.test.ts",
+     "tests/ui/menu-ativo-secao.test.tsx",
+     "tests/ui/seo-shell-infra.test.tsx",
+     "tests/ui/vocabulario-navegacao.test.ts"
+    ]
+   },
    {
     "sha": "786027f",
     "date": "2026-12-11",
@@ -57518,18 +58334,6 @@
      "tests/ui/glossario-jornada.test.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "ea7a42a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: botao voltar fecha overlay em vez de sair da pagina (N-029) (#488)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/Layout.tsx",
-     "src/components/ProductGallery.tsx",
-     "src/components/QuoteDrawer.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -57538,23 +58342,31 @@
     15
    ],
    [
+    "scripts/check-performance-budget.mjs",
+    6
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    6
+   ],
+   [
     "vercel.json",
     6
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "docs/AUTOMACAO_LOCAL.md",
     5
    ],
    [
-    "src/styles.css",
+    "e2e/smoke.spec.ts",
     5
    ],
    [
-    "tests/check-performance-budget.node.mjs",
+    "package.json",
     5
    ],
    [
-    ".github/workflows/release.yml",
+    "scripts/automation.config.json",
     5
    ],
    [
@@ -57562,7 +58374,35 @@
     5
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
+    "src/styles.css",
+    5
+   ],
+   [
+    ".github/workflows/release.yml",
+    5
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    4
+   ],
+   [
+    "src/App.tsx",
+    4
+   ],
+   [
+    "src/lib/analytics.ts",
+    4
+   ],
+   [
+    "src/pages/CustomerQuotePage.tsx",
+    4
+   ],
+   [
+    "src/pages/PrivacyPage.tsx",
+    4
+   ],
+   [
+    "src/pages/QuotePage.tsx",
     4
    ],
    [
@@ -57570,48 +58410,12 @@
     4
    ],
    [
-    "package.json",
-    4
-   ],
-   [
-    "scripts/automation.config.json",
-    4
-   ],
-   [
     "docs/agentes/vercel-deploy.md",
-    4
-   ],
-   [
-    "e2e/smoke.spec.ts",
     4
    ],
    [
     "src/lib/useCatalogPageState.test.tsx",
     4
-   ],
-   [
-    "api/site-page.ts",
-    3
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    3
-   ],
-   [
-    "src/App.tsx",
-    3
-   ],
-   [
-    "src/lib/analytics.ts",
-    3
-   ],
-   [
-    "src/pages/PrivacyPage.tsx",
-    3
-   ],
-   [
-    ".github/workflows/production-drift.yml",
-    3
    ]
   ]
  }

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `786027f77e` · branch `main` · 2026-12-11 11:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0901170312` · branch `main` · 2026-12-11 12:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -38,6 +38,7 @@
 | `site_private.notification_deliveries` | forced | — | — | — | — |
 | `site_private.notification_provider_events` | forced | — | — | — | — |
 | `site_private.pii_read_audit_log` | forced | — | — | — | — |
+| `site_private.privacy_notice_versions` | forced | — | — | — | — |
 | `site_private.proposal_documents` | forced | — | — | — | — |
 | `site_private.quote_adjustment_requests` | forced | — | — | — | — |
 | `site_private.quote_items` | forced | — | — | — | — |
@@ -201,16 +202,17 @@ Middleware matcher (Next.js): nenhum
 | grant | site_api | select, insert, delete | `site_private.contact_requests` |
 | grant | site_api | select, insert, update | `site_private.notification_deliveries`, `site_private.rate_limit_buckets`, `site_private.shared_selections`, `site_private.shared_selection_rate_limits` |
 | grant | site_api | usage | `site_private.quote_protocol_seq` |
-| grant | site_api, service_role | execute | `purge_archived_customer_selections`, `get_briefing_asset_retention_candidates`, `finalize_briefing_asset_retention`, `create_site_quote_request`, `create_site_shared_selection`, `create_site_shared_selection`, `site_private.normalize_selection_references`, `site_private.has_unsafe_display_controls`, `site_private.consume_shared_selection_action_limit`, `get_site_shared_selection`, `revoke_site_shared_selection`, `confirm_site_briefing_asset_verification`, `purge_site_admin_audit_logs`, `record_site_notification_dispatch_started`, `finalize_site_storage_retention` … +36 |
+| grant | site_api, service_role | execute | `purge_archived_customer_selections`, `get_briefing_asset_retention_candidates`, `finalize_briefing_asset_retention`, `create_site_quote_request`, `create_site_shared_selection`, `create_site_shared_selection`, `site_private.normalize_selection_references`, `site_private.has_unsafe_display_controls`, `site_private.consume_shared_selection_action_limit`, `get_site_shared_selection`, `revoke_site_shared_selection`, `confirm_site_briefing_asset_verification`, `purge_site_admin_audit_logs`, `record_site_notification_dispatch_started`, `finalize_site_storage_retention` … +38 |
+| grant | site_api, service_role | select | `site_private.privacy_notice_versions` |
 | revoke | anon | all | `create_my_briefing_asset` |
 | revoke | authenticated | all | `create_my_briefing_asset` |
 | revoke | public | all | `site_private.is_valid_proposal_storage_path`, `create_my_briefing_asset` |
 | revoke | public, anon | all | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `list_my_selections`, `save_my_selection`, `set_my_selection_archived` … +23 |
-| revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +86 |
+| revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +89 |
 | revoke | public, anon, authenticated, service_role | all | `rls_auto_enable` |
 | revoke | public, anon, authenticated, service_role, site_api | all | `site_private.queue_briefing_asset_deletion`, `site_private.erase_customer_assets_on_profile_change`, `site_private.enforce_valid_kit_reference_set`, `site_private.has_unsafe_display_controls`, `site_private.normalize_selection_references`, `site_private.require_verified_briefing_asset_attachment`, `site_private.audit_actor`, `site_private.erase_customer_occasion_favorites_on_profile_change`, `list_my_occasion_favorites`, `set_my_occasion_favorite`, `site_private.erase_titular_request_metadata`, `site_private.current_titular_verified_email`, `site_private.cancel_titular_withdrawn_notifications` |
 | revoke | public, anon, authenticated, site_api | all | `site_private.admin_audit_log`, `site_private.admin_ddl_log`, `site_private.erased_customer_identities`, `erase_customer_data`, `erase_customer_data`, `site_private.pii_read_audit_log`, `erase_customer_data`, `erase_customer_data` |
-| revoke | public, anon, authenticated, site_api, service_role | execute | `finalize_briefing_asset_retention` |
+| revoke | public, anon, authenticated, site_api, service_role | execute | `finalize_briefing_asset_retention`, `confirm_site_briefing_asset_verification` |
 | revoke | public, anon, service_role | all | `save_my_selection`, `save_my_selection` |
 | revoke | public, anon, service_role, site_api | all | `create_my_briefing_asset`, `list_my_briefing_assets`, `owns_my_briefing_asset_path`, `delete_my_briefing_asset`, `attach_my_briefing_assets_to_quote`, `matches_my_briefing_asset_upload`, `get_my_briefing_asset_verification`, `can_delete_my_unverified_briefing_asset_path`, `withdraw_my_whatsapp_consent`, `withdraw_my_quote_contact_consent`, `correct_my_quote_phone` |
 | revoke | service_role | all | `create_my_briefing_asset` |
@@ -254,6 +256,7 @@ _nenhuma coluna de tenant identificada — sistema single-tenant ou isolamento p
 | `site_private.commercial_operators` | `created_at`, `updated_at` |
 | `site_private.commercial_audit_log` | `created_at` |
 | `site_private.cron_heartbeats` | `updated_at` |
+| `site_private.privacy_notice_versions` | `created_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

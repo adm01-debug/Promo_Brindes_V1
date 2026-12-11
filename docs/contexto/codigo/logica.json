@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 145,
+ "total": 146,
  "por_camada": {
   "api": 50,
   "context": 3,
-  "lib": 89,
+  "lib": 90,
   "python": 3
  },
  "arquivos": [
@@ -149,7 +149,7 @@
     "normalizeLeadPayload"
    ],
    "export_default": null,
-   "linhas": 557,
+   "linhas": 576,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -177,13 +177,11 @@
     "resolveContractVersion"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 41,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "env": [
-    "CONTRACT_V1_SUNSET"
-   ],
+   "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
@@ -359,7 +357,7 @@
     "handleLeadRequest"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 188,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -464,7 +462,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -664,7 +662,7 @@
     "quotePayloadSchema"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 167,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1796,6 +1794,7 @@
     "positionBand",
     "redactAnalyticsPathname",
     "redactAnalyticsUrl",
+    "redactSpeedInsightsUrl",
     "redactTelemetryUrl",
     "selectFeedViewSession",
     "shouldTrackFeedItemView",
@@ -1803,7 +1802,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 456,
+   "linhas": 465,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1868,7 +1867,7 @@
     "uploadMyBriefingAsset"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 163,
    "tabelas": [],
    "rpcs": [
     "attach_my_briefing_assets_to_quote",
@@ -2628,7 +2627,7 @@
     "withdrawMyWhatsappConsent"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 341,
    "tabelas": [],
    "rpcs": [
     "claim_my_quote_requests",
@@ -2688,7 +2687,7 @@
     "setMyOccasionFavorite"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 49,
    "tabelas": [],
    "rpcs": [
     "list_my_occasion_favorites",
@@ -2753,7 +2752,7 @@
     "setMySelectionArchived"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 175,
    "tabelas": [],
    "rpcs": [
     "delete_my_selection",
@@ -2904,7 +2903,7 @@
     "postJson"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 153,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3920,7 +3919,7 @@
     "sharedSelectionUrl"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 345,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4284,7 +4283,7 @@
     "useOccasionFavorites"
    ],
    "export_default": null,
-   "linhas": 426,
+   "linhas": 427,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4403,6 +4402,36 @@
     "pages"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/visitorErrors.ts",
+   "camada": "lib",
+   "exports": [
+    "SiteRpcError",
+    "VisitorErrorContext",
+    "VisitorErrorInput",
+    "attachmentOrProposalErrorMessage",
+    "isUncertain",
+    "visitorErrorMessage"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 11,
+   "usado_por_modulos": [
+    "components",
+    "lib",
+    "pages"
+   ],
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

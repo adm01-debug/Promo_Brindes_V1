@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 51,
+ "total": 52,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
    "descricao": "`supabase db query --output-format json` mistura o JSON do resultado com outras mensagens do CLI (banner de conexão, aviso de nova versão) na mesma stdout, e o",
-   "linhas": 136,
+   "linhas": 144,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -118,7 +118,7 @@
   {
    "arquivo": "scripts/check-performance-budget.mjs",
    "descricao": "Dois artefatos distintos passam por este script e por isso cada um tem o seu teto, em vez de compartilharem um numero:",
-   "linhas": 402,
+   "linhas": 411,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -430,6 +430,17 @@
    "env": [],
    "npm_scripts": [
     "test:node"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/site-operator.mjs",
+   "descricao": "Cadastro/desativação de operador do back-office (D3, docs/decisoes/2026-12-01-decisoes-delegadas.md). Nunca grava e-mail no repositório: o endereço vem só por argumento, direto para o",
+   "linhas": 121,
+   "env": [],
+   "npm_scripts": [
+    "db:site:operator"
    ],
    "workflows": [],
    "orfao": false

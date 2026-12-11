@@ -56,7 +56,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": false,
@@ -816,7 +816,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -946,7 +946,7 @@
     "EXPERIMENTS_ENABLED"
    ],
    "papeis": [],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -992,7 +992,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -1071,7 +1071,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -1231,7 +1231,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,
@@ -1288,7 +1288,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": false,
@@ -1385,7 +1385,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": false,
@@ -1540,7 +1540,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1579,7 +1579,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -1644,7 +1643,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -1706,7 +1704,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -1764,7 +1761,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -1823,7 +1819,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -1884,7 +1879,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -1988,7 +1982,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -2050,7 +2043,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -2114,7 +2106,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -2208,7 +2199,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -2266,7 +2256,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -2368,7 +2357,6 @@
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
-    "CONTRACT_V1_SUNSET",
     "CRON_SECRET",
     "LEAD_SCHEMA_STRICT",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
@@ -2512,6 +2500,15 @@
    "resolve_para": "src/pages/AboutPage.tsx"
   },
   {
+   "rotulo": "Contato",
+   "destino": "/contato",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/ContactPage.tsx"
+  },
+  {
    "rotulo": "Datas comemorativas",
    "destino": "/datas-comemorativas",
    "grupo": null,
@@ -2519,15 +2516,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/CommemorativeDatesPage.tsx"
-  },
-  {
-   "rotulo": "Fale com a gente",
-   "destino": "/contato",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/lib/navigation.ts",
-   "resolve_para": "src/pages/ContactPage.tsx"
   },
   {
    "rotulo": "Ideias",
@@ -2539,7 +2527,7 @@
    "resolve_para": "src/pages/IdeaIndexPage.tsx"
   },
   {
-   "rotulo": "Monte seu kit",
+   "rotulo": "Montar kit",
    "destino": "/montar-kit",
    "grupo": null,
    "papeis": [],
@@ -2548,8 +2536,8 @@
    "resolve_para": "src/pages/KitBuilderPage.tsx"
   },
   {
-   "rotulo": "Radar de produtos",
-   "destino": "/catalogo",
+   "rotulo": "Novidades",
+   "destino": "/catalogo?perfil=novos",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
@@ -2557,8 +2545,8 @@
    "resolve_para": "src/pages/CatalogPage.tsx"
   },
   {
-   "rotulo": "Tendências",
-   "destino": "/catalogo?perfil=novos",
+   "rotulo": "Produtos",
+   "destino": "/catalogo",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,

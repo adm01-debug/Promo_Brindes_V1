@@ -15,13 +15,13 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (89)",
+   "src/lib (90)",
    "api/_lib (32)",
    "src/context (3)"
   ],
   "testes": [
-   "tests/ (145)",
-   "co-localizado (*.test) (138)",
+   "tests/ (146)",
+   "co-localizado (*.test) (139)",
    "e2e/ (26)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)",
    "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)",
    "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)",
    "docs: marca o lote L0 do plano Z como entregue (#528)",
-   "Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)",
-   "docs(release): runbook aponta para a equipe Vercel promo-brindes-2027 (#527)"
+   "Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

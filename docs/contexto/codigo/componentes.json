@@ -206,7 +206,7 @@
     "ConversationForm"
    ],
    "export_default": null,
-   "linhas": 214,
+   "linhas": 224,
    "dominio": "components",
    "hooks_locais": [
     "useUnsavedExitGuard"
@@ -523,7 +523,7 @@
     "SavedSelections"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 238,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",
@@ -707,7 +707,7 @@
     "CustomerAccountPage"
    ],
    "export_default": "CustomerAccountPage",
-   "linhas": 344,
+   "linhas": 342,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -740,7 +740,7 @@
     "CustomerQuotePage"
    ],
    "export_default": "CustomerQuotePage",
-   "linhas": 397,
+   "linhas": 402,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -837,7 +837,7 @@
     "PrivacyPage"
    ],
    "export_default": "PrivacyPage",
-   "linhas": 93,
+   "linhas": 94,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -870,7 +870,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 853,
+   "linhas": 865,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

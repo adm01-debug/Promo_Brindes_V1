@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 365,
+ "total": 368,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
   "pytest": 4,
-  "unit": 276
+  "unit": 278
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 145
+   "arquivos": 146
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 138
+   "arquivos": 139
   },
   {
    "padrao": "e2e/",
@@ -181,7 +181,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2386,
+   "linhas": 2390,
    "testa": [],
    "casos": 108
   },
@@ -363,14 +363,14 @@
   {
    "arquivo": "src/components/ConversationForm.test.tsx",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 205,
    "testa": [
     "src/components/ConversationForm.tsx",
     "src/lib/analytics.ts",
     "src/lib/contactDraft.ts",
     "src/lib/http.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "src/components/InternalBreadcrumbs.test.tsx",
@@ -538,9 +538,10 @@
   {
    "arquivo": "src/components/SavedSelections.test.tsx",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 94,
    "testa": [
-    "src/components/SavedSelections.tsx"
+    "src/components/SavedSelections.tsx",
+    "src/lib/visitorErrors.ts"
    ],
    "casos": 4
   },
@@ -621,11 +622,11 @@
   {
    "arquivo": "src/lib/analytics.test.ts",
    "tipo": "unit",
-   "linhas": 341,
+   "linhas": 363,
    "testa": [
     "src/lib/analytics.ts"
    ],
-   "casos": 35
+   "casos": 38
   },
   {
    "arquivo": "src/lib/analyticsConsent.test.ts",
@@ -713,7 +714,7 @@
   {
    "arquivo": "src/lib/catalogFilters.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 60,
    "testa": [
     "src/lib/catalogFilters.ts"
    ],
@@ -842,8 +843,9 @@
   {
    "arquivo": "src/lib/contactRequest.test.ts",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 62,
    "testa": [
+    "shared/privacyNotice.ts",
     "src/lib/contactRequest.ts"
    ],
    "casos": 6
@@ -907,12 +909,13 @@
   {
    "arquivo": "src/lib/customerSelections.test.ts",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 83,
    "testa": [
     "src/lib/customerSelections.ts",
+    "src/lib/visitorErrors.ts",
     "src/types.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/lib/experiments.test.ts",
@@ -956,11 +959,11 @@
   {
    "arquivo": "src/lib/http.test.ts",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 211,
    "testa": [
     "src/lib/http.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/lib/ideaLandings.test.ts",
@@ -1150,8 +1153,9 @@
   {
    "arquivo": "src/lib/quoteRequest.test.ts",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 116,
    "testa": [
+    "shared/privacyNotice.ts",
     "src/lib/quoteRequest.ts",
     "src/types.ts"
    ],
@@ -1253,12 +1257,12 @@
   {
    "arquivo": "src/lib/sharedSelection.test.ts",
    "tipo": "unit",
-   "linhas": 212,
+   "linhas": 224,
    "testa": [
     "src/lib/sharedSelection.ts",
     "src/types.ts"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "src/lib/siteRpc.test.ts",
@@ -1329,9 +1333,10 @@
   {
    "arquivo": "src/lib/useOccasionFavorites.test.tsx",
    "tipo": "unit",
-   "linhas": 454,
+   "linhas": 455,
    "testa": [
-    "src/lib/useOccasionFavorites.ts"
+    "src/lib/useOccasionFavorites.ts",
+    "src/lib/visitorErrors.ts"
    ],
    "casos": 25
   },
@@ -1361,6 +1366,15 @@
     "src/lib/useUnsavedExitGuard.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/visitorErrors.test.ts",
+   "tipo": "unit",
+   "linhas": 150,
+   "testa": [
+    "src/lib/visitorErrors.ts"
+   ],
+   "casos": 21
   },
   {
    "arquivo": "src/lib/whatsappContact.test.ts",
@@ -1440,12 +1454,13 @@
   {
    "arquivo": "src/pages/CustomerAccountPage.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 156,
    "testa": [
     "src/lib/customerAccount.ts",
+    "src/lib/visitorErrors.ts",
     "src/pages/CustomerAccountPage.tsx"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/pages/CustomerLoginPage.test.tsx",
@@ -1542,12 +1557,12 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 78,
    "testa": [
     "src/lib/quoteConfirmation.ts",
     "src/pages/PrivacyPage.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/pages/ProductPage.quantity.test.tsx",
@@ -1563,7 +1578,7 @@
   {
    "arquivo": "src/pages/QuotePage.context.test.tsx",
    "tipo": "unit",
-   "linhas": 701,
+   "linhas": 766,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/campaignBrief.ts",
@@ -1575,7 +1590,7 @@
     "src/pages/QuotePage.tsx",
     "src/pages/QuoteSentPage.tsx"
    ],
-   "casos": 39
+   "casos": 42
   },
   {
    "arquivo": "src/pages/QuotePage.test.ts",
@@ -1735,7 +1750,7 @@
   {
    "arquivo": "tests/api/contracts/leadContractHarness.ts",
    "tipo": "contrato",
-   "linhas": 142,
+   "linhas": 143,
    "testa": [
     "api/_lib/leadHandler.ts"
    ],
@@ -1774,14 +1789,14 @@
   {
    "arquivo": "tests/api/contracts/response-shapes.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 220,
+   "linhas": 221,
    "testa": [],
    "casos": 19
   },
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 425,
+   "linhas": 427,
    "testa": [
     "api/_lib/schemas/lead.ts",
     "api/contact-requests.ts",
@@ -1841,13 +1856,13 @@
   {
    "arquivo": "tests/api/lead-requests.test.ts",
    "tipo": "unit",
-   "linhas": 766,
+   "linhas": 829,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
-   "casos": 38
+   "casos": 43
   },
   {
    "arquivo": "tests/api/llms-full.test.ts",
@@ -1932,12 +1947,12 @@
   {
    "arquivo": "tests/api/privacy-notice-version.test.ts",
    "tipo": "unit",
-   "linhas": 27,
+   "linhas": 47,
    "testa": [
     "api/_lib/contracts.ts",
     "shared/privacyNotice.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "tests/api/product-content-metadata.test.ts",
@@ -2285,7 +2300,7 @@
   {
    "arquivo": "tests/scripts/docs-inventarios.test.ts",
    "tipo": "unit",
-   "linhas": 236,
+   "linhas": 237,
    "testa": [],
    "casos": 29
   },
@@ -2355,9 +2370,18 @@
   {
    "arquivo": "tests/session-start-hook.node.mjs",
    "tipo": "unit",
-   "linhas": 259,
+   "linhas": 263,
    "testa": [],
    "casos": 13
+  },
+  {
+   "arquivo": "tests/site-operator.node.mjs",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "scripts/site-operator.mjs"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/site-origin-unico.node.mjs",
@@ -2605,7 +2629,7 @@
   {
    "arquivo": "tests/ui/glossario-jornada.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 49,
    "testa": [],
    "casos": 2
   },
@@ -2943,6 +2967,7 @@
   "site-supabase/supabase/tests/database/notification_suppression.test.sql",
   "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
   "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
+  "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
   "site-supabase/supabase/tests/database/query_plans.test.sql",
   "site-supabase/supabase/tests/database/quote_protocol.test.sql",
   "site-supabase/supabase/tests/database/selection_asset_integrity.test.sql",
@@ -3010,6 +3035,7 @@
   "scripts/metrics/weekly.mjs": 1,
   "scripts/normalize-vercel-deployment-url.mjs": 1,
   "scripts/run-node-tests.mjs": 1,
+  "scripts/site-operator.mjs": 1,
   "scripts/smoke-deployment.mjs": 1,
   "scripts/soak-test-notification-queue.mjs": 1,
   "scripts/validate-agent-instructions.mjs": 1,
@@ -3031,7 +3057,7 @@
   "shared/contactRules.ts": 1,
   "shared/ideaLandingPages.ts": 5,
   "shared/pageMeta.ts": 2,
-  "shared/privacyNotice.ts": 2,
+  "shared/privacyNotice.ts": 4,
   "shared/siteMap.ts": 2,
   "shared/siteName.ts": 1,
   "shared/socialImages.ts": 2,
@@ -3152,6 +3178,7 @@
   "src/lib/useOverlayHistory.ts": 1,
   "src/lib/useSlowLoadingNotice.ts": 1,
   "src/lib/useUnsavedExitGuard.ts": 1,
+  "src/lib/visitorErrors.ts": 5,
   "src/lib/whatsappContact.ts": 2,
   "src/pages/AuthConfirmPage.tsx": 1,
   "src/pages/BackofficePage.tsx": 2,

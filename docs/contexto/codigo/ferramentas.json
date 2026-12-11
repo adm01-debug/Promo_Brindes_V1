@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (506)",
+   "TypeScript (508)",
    "Markdown (220)",
-   "SQL (147)",
-   "JavaScript (93)",
+   "SQL (151)",
+   "JavaScript (95)",
    "JSON (39)",
    "YAML (26)",
    "CSS (11)",
@@ -80,6 +80,7 @@
    "db:site:generate-site-api-jwt": "node scripts/generate-site-api-jwt.mjs",
    "db:site:guard": "node scripts/validate-site-supabase-target.mjs",
    "db:site:lint": "SUPABASE_WORKDIR=site-supabase supabase db lint --local --level warning --fail-on warning",
+   "db:site:operator": "node scripts/site-operator.mjs",
    "db:site:reset": "SUPABASE_WORKDIR=site-supabase supabase db reset",
    "db:site:schema-doc": "node scripts/generate-database-schema-doc.mjs",
    "db:site:soak-test": "node scripts/soak-test-notification-queue.mjs",
@@ -175,8 +176,38 @@
  "python": {
   "dependencias": [
    "graphifyy",
+   "networkx",
+   "numpy",
    "psycopg",
-   "tree_sitter_sql"
+   "pyyaml",
+   "rapidfuzz",
+   "tree-sitter",
+   "tree-sitter-bash",
+   "tree-sitter-c",
+   "tree-sitter-c-sharp",
+   "tree-sitter-cpp",
+   "tree-sitter-elixir",
+   "tree-sitter-fortran",
+   "tree-sitter-go",
+   "tree-sitter-groovy",
+   "tree-sitter-java",
+   "tree-sitter-javascript",
+   "tree-sitter-json",
+   "tree-sitter-julia",
+   "tree-sitter-kotlin",
+   "tree-sitter-lua",
+   "tree-sitter-objc",
+   "tree-sitter-php",
+   "tree-sitter-powershell",
+   "tree-sitter-python",
+   "tree-sitter-ruby",
+   "tree-sitter-rust",
+   "tree-sitter-scala",
+   "tree-sitter-sql",
+   "tree-sitter-swift",
+   "tree-sitter-typescript",
+   "tree-sitter-verilog",
+   "tree-sitter-zig"
   ]
  },
  "configs": [
@@ -924,12 +955,12 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 140
+   "linhas": 141
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
    "titulo": "Contratos da API do site — versões e envelope de erro",
-   "linhas": 96
+   "linhas": 99
   },
   {
    "arquivo": "docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md",
@@ -939,7 +970,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 489
+   "linhas": 499
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -959,7 +990,7 @@
   {
    "arquivo": "docs/DATABASE_SCHEMA.md",
    "titulo": "Diagrama entidade-relacionamento — site_private (Etapa 48)",
-   "linhas": 58
+   "linhas": 59
   },
   {
    "arquivo": "docs/EXECUCAO_COMPLEMENTAR_20260922.md",
@@ -1039,7 +1070,7 @@
   {
    "arquivo": "docs/GUIA_DE_VOZ.md",
    "titulo": "Guia de voz da Promo Brindes",
-   "linhas": 72
+   "linhas": 74
   },
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -1416,7 +1447,6 @@
    "COMMERCIAL_TEAM_ALERT_EMAIL",
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
-   "CONTRACT_V1_SUNSET",
    "CRON_SECRET",
    "LEAD_SCHEMA_STRICT",
    "NODE_ENV",
