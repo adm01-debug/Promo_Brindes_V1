@@ -15,8 +15,11 @@
 -- RPCs publicas criadas:
 --   check_site_rate_limit(text, interval, int) -> boolean
 --   increment_magazine_open(text)
+--   revoke_my_brand_kit_consent() -> jsonb  (retirada de consentimento MG6/I21)
 --
--- erase_customer_data: estendida para cobrir as tabelas novas.
+-- erase_customer_data: estendida para cobrir as tabelas novas e para
+--   enfileirar em storage_deletion_queue as imagens do estudio (Z-253).
+-- export_my_data: reemitida incluindo os dados do estudio (Z-253).
 -- storage_deletion_queue: constraint ampliada para bucket customer-brand-assets (Z-240).
 
 -- 1. customer_brand_kits
@@ -416,6 +419,36 @@ begin
     and profile.verified_email !~ '^titular-[0-9a-f]{16}@erased\.invalid$';
   get diagnostics v_profiles = row_count;
 
+  -- Z-253: os logos e as fotos do estudio moram no bucket customer-briefing-assets.
+  -- Apagar a conta derruba as linhas por cascade, mas o objeto no Storage fica; sem
+  -- esta coleta o arquivo do cliente sobrevive ao apagamento.
+  with studio_assets as (
+    select asset.storage_bucket as bucket, asset.storage_path as path
+    from site_private.customer_briefing_assets asset
+    where asset.customer_user_id = any(v_user_ids)
+      and (
+        exists (
+          select 1 from site_private.customer_brand_kits kit
+          where kit.owner_id = any(v_user_ids) and kit.logo_asset_id = asset.id
+        )
+        or exists (
+          select 1 from site_private.customer_mockups mockup
+          where mockup.owner_id = any(v_user_ids)
+            and (mockup.logo_asset_id = asset.id or mockup.image_asset_id = asset.id)
+        )
+      )
+  ), queued as (
+    insert into site_private.storage_deletion_queue (bucket, object_path)
+    select bucket, path from studio_assets
+    on conflict (bucket, object_path) do update
+      set queued_at = least(site_private.storage_deletion_queue.queued_at, excluded.queued_at)
+    returning bucket, object_path
+  )
+  select coalesce(v_storage_paths, '[]'::jsonb) || coalesce(
+    jsonb_agg(jsonb_build_object('bucket', bucket, 'path', object_path)), '[]'::jsonb)
+  into v_storage_paths
+  from queued;
+
   -- Z-239: apaga os dados do estudio de marca antes de remover a conta (o
   -- delete de auth.users derrubaria os registros por cascade e a contagem
   -- ficaria zerada). O rate limit por titular tambem sai para nao deixar chave
@@ -678,3 +711,72 @@ begin
   );
 end;
 $$;
+
+-- 12. Retirada de consentimento do estudio (Z-253, MG6/I21)
+-- O consentimento registrado em customer_brand_kits.consent_at autoriza guardar a marca
+-- do cliente. Retirado, nao faz sentido continuar guardando o logo nem os mockups que o
+-- usam: some tudo do titular e os objetos vao para a fila de apagamento do Storage.
+create or replace function public.revoke_my_brand_kit_consent()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_brand_kits integer;
+  v_mockups integer;
+  v_storage_queued integer;
+begin
+  perform site_private.current_titular_verified_email();
+
+  insert into site_private.subject_right_requests (subject_user_id, right_type)
+  values (v_user_id, 'revoke_consent');
+
+  with studio_assets as (
+    select asset.storage_bucket as bucket, asset.storage_path as path
+    from site_private.customer_briefing_assets asset
+    where asset.customer_user_id = v_user_id
+      and (
+        exists (
+          select 1 from site_private.customer_brand_kits kit
+          where kit.owner_id = v_user_id and kit.logo_asset_id = asset.id
+        )
+        or exists (
+          select 1 from site_private.customer_mockups mockup
+          where mockup.owner_id = v_user_id
+            and (mockup.logo_asset_id = asset.id or mockup.image_asset_id = asset.id)
+        )
+      )
+  ), queued as (
+    insert into site_private.storage_deletion_queue (bucket, object_path)
+    select bucket, path from studio_assets
+    on conflict (bucket, object_path) do update
+      set queued_at = least(site_private.storage_deletion_queue.queued_at, excluded.queued_at)
+    returning 1
+  )
+  select count(*) into v_storage_queued from queued;
+
+  with removed as (
+    delete from site_private.customer_mockups where owner_id = v_user_id returning 1
+  ) select count(*) into v_mockups from removed;
+
+  with removed as (
+    delete from site_private.customer_brand_kits where owner_id = v_user_id returning 1
+  ) select count(*) into v_brand_kits from removed;
+
+  return jsonb_build_object(
+    'brandKitsDeleted', v_brand_kits,
+    'mockupsDeleted', v_mockups,
+    'storagePathsQueued', v_storage_queued
+  );
+end;
+$$;
+
+revoke all on function public.revoke_my_brand_kit_consent() from public, anon;
+grant execute on function public.revoke_my_brand_kit_consent() to authenticated, service_role;
+
+comment on function public.revoke_my_brand_kit_consent() is
+  'Retirada de consentimento do estudio (Z-253, MG6/I21): apaga a marca e os mockups do titular, '
+  'enfileira logo e fotos na storage_deletion_queue e registra revoke_consent em subject_right_requests. '
+  'Identidade pelo e-mail confirmado, como as demais RPCs do titular (20261121110000).';

@@ -172,6 +172,22 @@ A mesma migration reemite `export_my_data()` para incluir `brandStudio` (chaves 
 o que o titular guardou no estúdio. Antes disso a exportação devolvia tudo menos essas
 tabelas — exportação incompleta para quem usou o estúdio.
 
+Também na Z-253 a função passou a **enfileirar em `storage_deletion_queue`** as imagens do
+estúdio (`customer_brand_kits.logo_asset_id`, `customer_mockups.logo_asset_id|image_asset_id`).
+Antes as linhas de `customer_briefing_assets` caíam por `on delete cascade` em `auth.users`,
+mas os objetos continuavam no bucket `customer-briefing-assets` para sempre. Os caminhos
+saem também em `storagePathsToRemove`, então a operação de limpeza do Storage cobre o estúdio.
+
+A retirada de consentimento (MG6/I21) tem RPC própria:
+`public.revoke_my_brand_kit_consent()` — `security definer`, `search_path=''`, identidade por
+`site_private.current_titular_verified_email()`. Registra `revoke_consent` em
+`subject_right_requests`, enfileira os assets, apaga `customer_mockups` e
+`customer_brand_kits` do titular e devolve
+`{brandKitsDeleted, mockupsDeleted, storagePathsQueued}`. É granteada apenas a
+`authenticated` e `service_role` (revoke de `public` e `anon`); repetir a chamada é seguro
+(contagens zeradas), o que a tela da Área do Cliente pode usar como confirmação. Os demais
+dados (kits, revistas, datas) continuam até o titular pedir o apagamento da conta.
+
 ## Decisão registrada — PII em repouso, adiada (Etapa 27)
 
 O plano original previa "hash para busca + mascaramento nas funções `get_my_*`" como

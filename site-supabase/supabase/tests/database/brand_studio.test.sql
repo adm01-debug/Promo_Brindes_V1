@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(45);
+select plan(52);
 
 -- Tabelas existem
 select has_table('site_private', 'customer_brand_kits', 'customer_brand_kits existe');
@@ -56,6 +56,13 @@ select has_function('public', 'check_site_rate_limit', array['text','interval','
   'check_site_rate_limit(text,interval,int) existe');
 select has_function('public', 'increment_magazine_open', array['text'],
   'increment_magazine_open(text) existe');
+
+select has_function('public', 'revoke_my_brand_kit_consent', array[]::text[],
+  'revoke_my_brand_kit_consent() existe');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.revoke_my_brand_kit_consent()', 'execute'),
+  'authenticated revoga o consentimento do estudio');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.revoke_my_brand_kit_consent()', 'execute'),
+  'anon nao revoga consentimento');
 
 -- Permissoes das RPCs: service_role pode; authenticated nao pode (exceto increment_magazine_open)
 select ok(pg_catalog.has_function_privilege('service_role',
@@ -182,10 +189,52 @@ select is(jsonb_array_length(public.export_my_data() #> '{brandStudio,magazines}
 select is(jsonb_array_length(public.export_my_data() #> '{brandStudio,moments}'), 1,
   'export devolve as datas do titular');
 
+
+insert into site_private.customer_briefing_assets (
+  id, customer_user_id, kind, original_name, storage_path, mime_type, size_bytes
+) values (
+  'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+  'logo', 'logo-acme.png',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc/logo-acme-2026.png',
+  'image/png', 2048
+);
+
+update site_private.customer_brand_kits
+  set logo_asset_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', consent_at = now()
+  where owner_id = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+
+insert into site_private.customer_mockups (owner_id, sku, logo_asset_id)
+values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'GB-001', 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee');
+
+select is((public.revoke_my_brand_kit_consent() ->> 'brandKitsDeleted')::integer, 1,
+  'revogacao apaga o kit de marca do titular');
+select is((public.revoke_my_brand_kit_consent() ->> 'mockupsDeleted')::integer, 0,
+  'segunda revogacao nao encontra mockup (idempotente)');
+select ok(
+  exists (
+    select 1 from site_private.storage_deletion_queue
+    where object_path = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc/logo-acme-2026.png'
+  ),
+  'revogacao enfileira a logo do estudio para apagar do bucket');
+
 reset request.jwt.claims;
 
 insert into site_private.site_rate_limits (key, used)
 values ('ideas:cccccccc-cccc-4ccc-8ccc-cccccccccccc', 5);
+
+insert into site_private.customer_briefing_assets (
+  id, customer_user_id, kind, original_name, storage_path, mime_type, size_bytes
+) values (
+  'ffffffff-ffff-4fff-8fff-ffffffffffff',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+  'logo', 'logo-natal.png',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc/logo-natal-2026.png',
+  'image/png', 2048
+);
+
+insert into site_private.customer_brand_kits (owner_id, nome, logo_asset_id)
+values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Marca Natal', 'ffffffff-ffff-4fff-8fff-ffffffffffff');
 
 select ok(
   (public.erase_customer_data('mag-test@example.test') ->> 'studioRowsDeleted')::integer >= 2,
@@ -197,6 +246,13 @@ select is((select count(*) from site_private.customer_moments where owner_id = '
   'erase removeu momentos do titular');
 select is((select count(*) from site_private.site_rate_limits where key like '%:cccccccc-cccc-4ccc-8ccc-cccccccccccc'), 0::bigint,
   'erase removeu rate limits do titular');
+
+select ok(
+  exists (
+    select 1 from site_private.storage_deletion_queue
+    where object_path = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc/logo-natal-2026.png'
+  ),
+  'erase enfileira a logo do estudio para apagar do bucket');
 
 reset role;
 select * from finish();
