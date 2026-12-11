@@ -115,7 +115,7 @@ export async function runSmoke(baseUrl, options = {}) {
   }
 
   // E-178: montar kit e orçamento são rotas de conversão servidas por função.
-  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/montar-kit', '/orcamento'];
+  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/montar-kit', '/orcamento', '/ideias/onboarding'];
   for (const path of htmlRoutes) await assertHtmlPage(path);
 
   const sitemap = await fetchWithRetry('/sitemap.xml', { readBody: true });
@@ -138,6 +138,29 @@ export async function runSmoke(baseUrl, options = {}) {
   }
   await assertHtmlPage(productPath);
 
+  // Z-026: o mesmo HTML que o robô sem JavaScript recebe precisa trazer o texto
+  // da rota. Antes de Z-021 a ficha só existia depois de executar o app, então
+  // um rastreador sem renderização (e uma IA) lia a página vazia.
+  async function assertServerContent(path) {
+    const response = await fetchWithRetry(path, { readBody: true });
+    assert(response.status === 200, `${path}: esperado 200, recebido ${response.status}`);
+    assert(/<section id="server-content"/.test(response.body), `${path}: sem bloco de conteúdo do servidor`);
+    const block = response.body.match(/<section id="server-content"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert(/<h1>[^<]+<\/h1>/.test(block), `${path}: bloco servido sem título`);
+    assert(!/<noscript>/.test(response.body), `${path}: página ainda depende de <noscript>`);
+  }
+  for (const path of ['/', '/ideias/onboarding', productPath]) await assertServerContent(path);
+
+  // Z-024/Z-023: robôs e resumo para IA saem da função, com a origem oficial.
+  const robots = await fetchWithRetry('/robots.txt', { readBody: true });
+  assert(robots.status === 200, `/robots.txt: esperado 200, recebido ${robots.status}`);
+  assert(/Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/.test(robots.body), '/robots.txt: linha de sitemap ausente');
+  assert(robots.body.includes('/llms.txt'), '/robots.txt: não cita o resumo para agentes');
+  const llms = await fetchWithRetry('/llms.txt', { readBody: true });
+  assert(llms.status === 200 && llms.body.includes('Promo Brindes'), '/llms.txt: resumo ausente');
+  const llmsFull = await fetchWithRetry('/llms-full.txt', { readBody: true });
+  assert(llmsFull.status === 200 && llmsFull.body.includes('## Curadorias por ocasião'), '/llms-full.txt: conteúdo completo ausente');
+
   const missing = await fetchWithRetry('/rota-inexistente-smoke-20260923');
   assert(missing.status === 404, `rota inexistente: esperado 404, recebido ${missing.status}`);
 
@@ -152,7 +175,7 @@ export async function runSmoke(baseUrl, options = {}) {
     assert(response.status === 401, `${path}: chamada sem segredo deveria retornar 401, recebeu ${response.status}`);
   }
 
-  return `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
+  return `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), conteúdo sem JavaScript em /, /ideias/onboarding e ficha, sitemap XML, robots e resumo para agentes, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
 }
 
 function isDirectExecution() {

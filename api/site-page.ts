@@ -1,15 +1,15 @@
-import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './_lib/pageShell.js';
-import { configuredSiteOrigin, loadAppShell } from './_lib/publicProductPage.js';
+import { fallbackPageShell, renderPageShell, type PublicPageMetadata, type ServerContent } from './_lib/pageShell.js';
+import { configuredSiteOrigin, fetchCatalogPreview, loadAppShell } from './_lib/publicProductPage.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYears.js';
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
-import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
+import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
 import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
 import { catalogBaseline, catalogIndexDecision } from '../shared/catalogIndexing.js';
-import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, itemListJsonLd, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
 import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 
@@ -35,6 +35,12 @@ interface StaticPage {
   image?: string;
   /** Trilha publicada como dado estruturado (E-133). */
   breadcrumbs?: BreadcrumbItem[];
+  /**
+   * Z-022: texto que o HTML do servidor entrega. `preview` diz de onde vêm os
+   * itens da lista; sem ele a rota só publica o texto editorial.
+   */
+  serverCopy?: ServerContent;
+  preview?: { search?: string; featured?: boolean; limit: number };
 }
 
 // E-128: título e descrição vêm da mesma fonte que a página React grava.
@@ -42,7 +48,22 @@ function publicPage(path: string, meta: PageMeta): StaticPage {
   return { path, title: `${meta.title} | ${SITE_NAME}`, description: meta.description };
 }
 
+const HOME_TITLE = 'Promo Brindes | Brindes corporativos personalizados';
+const HOME_DESCRIPTION = 'Brindes corporativos personalizados para campanhas, eventos, reconhecimento e relacionamento.';
+
 const pages: Record<string, StaticPage> = {
+  // Z-022: a home passa a ser servida pelo shell, com os itens do feed no HTML.
+  home: {
+    path: '/',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    serverCopy: {
+      heading: 'Brindes corporativos personalizados',
+      summary: HOME_DESCRIPTION,
+      links: [{ label: 'Explorar o catálogo', href: '/catalogo' }, { label: 'Solicitar orçamento', href: '/orcamento' }],
+    },
+    preview: { featured: true, limit: 10 },
+  },
   // N-177: canonical e indexação do catálogo vêm da lista branca, nos dois lados.
   catalogo: { ...publicPage(catalogBaseline(), publicPageMeta.catalogo), noIndex: false },
   catalogos: { path: '/catalogos', title: `${CATALOGS_INDEX_TITLE} | ${SITE_NAME}`, description: CATALOGS_INDEX_DESCRIPTION },
@@ -79,12 +100,23 @@ const pages: Record<string, StaticPage> = {
 // fica dentro do callback sem tipo de contexto e o TypeScript para de recusar
 // campo desconhecido (um `noindex` mal grafado compilaria e a pagina ficaria
 // indexavel em silencio).
-const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map((id): [string, StaticPage] => [id, {
-  path: `/ideias/${id}`,
-  title: `${ideaLandingMeta[id].title} | ${SITE_NAME}`,
-  description: ideaLandingMeta[id].description,
-  breadcrumbs: ideaLandingBreadcrumbs(id, ideaLandingMeta[id].title),
-}]));
+const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map((id): [string, StaticPage] => {
+  const content = ideaLandingContent[id];
+  return [id, {
+    path: `/ideias/${id}`,
+    title: `${ideaLandingMeta[id].title} | ${SITE_NAME}`,
+    description: ideaLandingMeta[id].description,
+    breadcrumbs: ideaLandingBreadcrumbs(id, ideaLandingMeta[id].title),
+    // Z-022: título, texto e checkpoints da curadoria no HTML do servidor.
+    serverCopy: {
+      heading: ideaLandingMeta[id].title,
+      summary: content.detail,
+      sections: content.checkpoints.map((checkpoint) => ({ heading: checkpoint.title, text: checkpoint.text })),
+      links: [{ label: 'Ver a curadoria no catálogo', href: content.catalogUrl }],
+    },
+    preview: { search: content.catalogQuery.search, limit: content.catalogQuery.pageSize ?? 8 },
+  }];
+}));
 
 // N-065: o índice da seção. Entra no mesmo mapa das landings porque as duas rotas
 // são `/ideias` e `/ideias/:topic`; sem ele, `/ideias` respondia 404 com `noindex`
@@ -160,14 +192,45 @@ function pageFrom(request: VercelRequest): StaticPage | null {
   return own(pages, page as keyof typeof pages) || null;
 }
 
-function metadata(page: StaticPage): PublicPageMetadata {
+/**
+ * Z-022: a lista da rota vai no HTML e no `ItemList`. Falha do catálogo devolve
+ * o texto editorial sem lista — a página continua 200, nunca cai por causa dela.
+ */
+async function serverContent(page: StaticPage): Promise<ServerContent | undefined> {
+  const copy = page.serverCopy;
+  if (!copy) return undefined;
+  if (!page.preview) return copy;
+  const products = await fetchCatalogPreview(page.preview);
+  if (!products.length) return copy;
+  const origin = configuredSiteOrigin();
+  return {
+    ...copy,
+    items: products.map((product) => ({
+      name: product.name,
+      text: product.short_description ?? undefined,
+      href: `${origin}${product.slug ? `/produto/${encodeURIComponent(product.slug)}` : '/catalogo'}`,
+    })),
+  };
+}
+
+function metadata(page: StaticPage, content?: ServerContent): PublicPageMetadata {
+  const origin = configuredSiteOrigin();
+  const nodes: Array<Record<string, unknown>> = [];
+  if (page.breadcrumbs) nodes.push(breadcrumbJsonLd(origin, page.breadcrumbs));
+  if (content?.items?.length) {
+    nodes.push(itemListJsonLd(origin, page.title, content.items.slice(0, 10).map((item) => ({
+      name: item.name,
+      path: item.href?.startsWith(origin) ? item.href.slice(origin.length) : '/catalogo',
+    }))));
+  }
   return {
     title: page.title,
     description: page.description,
-    canonicalUrl: `${configuredSiteOrigin()}${page.path}`,
-    imageUrl: page.image ? `${configuredSiteOrigin()}${page.image}` : heroImage(),
+    canonicalUrl: `${origin}${page.path}`,
+    imageUrl: page.image ? `${origin}${page.image}` : heroImage(),
     noIndex: page.noIndex,
-    jsonLd: page.breadcrumbs ? jsonLdGraph(breadcrumbJsonLd(configuredSiteOrigin(), page.breadcrumbs)) : undefined,
+    jsonLd: nodes.length ? jsonLdGraph(...nodes) : undefined,
+    serverContent: content,
   };
 }
 
@@ -189,7 +252,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   }
 
   const page = pageFrom(request);
-  const resolvedMetadata = page ? metadata(page) : notFoundMetadata();
+  const resolvedMetadata = page ? metadata(page, await serverContent(page)) : notFoundMetadata();
   const status = page ? 200 : 404;
   try {
     const shell = await loadAppShell();

@@ -78,6 +78,21 @@ export function jsonLdGraph(...nodes: Array<Record<string, unknown>>): Record<st
   return { '@context': 'https://schema.org', '@graph': nodes };
 }
 
+/** Z-022: lista publicada pela rota (home e curadorias) como `ItemList`. */
+export function itemListJsonLd(origin: string, name: string, items: Array<{ name: string; path: string }>): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: `${origin}${item.path}`,
+    })),
+  };
+}
+
 export function productPagePath(slug: string): string {
   return `/produto/${encodeURIComponent(slug)}`;
 }

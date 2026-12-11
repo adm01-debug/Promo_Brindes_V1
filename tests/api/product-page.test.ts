@@ -47,6 +47,29 @@ describe('HTML inicial de fichas de produto', () => {
     expect(html).not.toContain('</script><script>alert(1)</script>');
   });
 
+  it('Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript', () => {
+    const html = renderPageShell(appShell, {
+      title: 'Squeeze <especial>', description: 'Descrição da ficha',
+      canonicalUrl: 'https://www.promobrindes.com.br/produto/squeeze', imageUrl: 'https://cdn.example/squeeze.webp',
+      serverContent: {
+        heading: 'Squeeze <especial>',
+        summary: 'Descrição com "aspas" e <tag>',
+        facts: [{ label: 'Código', value: 'SQ-42' }],
+        sections: [{ heading: 'Gravação', text: 'Técnica a confirmar com quem atende você.' }],
+        links: [{ label: 'Pedir preço', href: 'https://www.promobrindes.com.br/orcamento' }],
+      },
+    });
+    expect(html).toContain('<div id="root"><section id="server-content"');
+    expect(html).toContain('<h1>Squeeze &lt;especial&gt;</h1>');
+    expect(html).toContain('<dd>SQ-42</dd>');
+    expect(html).toContain('<h2>Gravação</h2>');
+    expect(html).toContain('href="https://www.promobrindes.com.br/orcamento"');
+    // O bloco substitui o <noscript> genérico: o texto não aparece duas vezes.
+    expect(html).not.toContain('<noscript>');
+    expect(html).not.toContain('<tag>');
+    expect(html.match(/<h1>/g)).toHaveLength(1);
+  });
+
   it('entrega produto com metadados específicos e schema sem virar checkout', async () => {
     configure();
     const fetchMock = vi.fn(async (_input: string | URL) => new Response(JSON.stringify([{
@@ -64,6 +87,10 @@ describe('HTML inicial de fichas de produto', () => {
     expect(result.body).toContain('https://www.promobrindes.com.br/produto/squeeze-corporativo');
     expect(result.body).toContain('application/ld+json');
     expect(result.body).toContain('"@type":"Product"');
+    // Z-021: a ficha chega legível para quem não executa JavaScript.
+    expect(result.body).toContain('<section id="server-content"');
+    expect(result.body).toContain('<dd>SQ-42</dd>');
+    expect(result.body).toContain('https://www.promobrindes.com.br/orcamento');
     expect(String(fetchMock.mock.calls.find(([url]) => String(url).includes('/rest/v1/'))?.[0])).toContain('/v_site_products_public?');
   });
 
