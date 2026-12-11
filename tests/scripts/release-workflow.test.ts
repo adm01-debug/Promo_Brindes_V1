@@ -29,7 +29,7 @@ describe('workflow de release Vercel', () => {
     const productionSmoke = workflow.indexOf('name: Smoke the public production domain after promotion');
     const branchSmoke = workflow.indexOf('name: Smoke the main branch alias after synchronization');
 
-    expect(workflow).toContain('VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-juca1.vercel.app');
+    expect(workflow).toContain('VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-promo-brindes-2027.vercel.app');
     expect(synchronize).toBeGreaterThan(promote);
     expect(verify).toBeGreaterThan(synchronize);
     expect(productionSmoke).toBeGreaterThan(verify);
