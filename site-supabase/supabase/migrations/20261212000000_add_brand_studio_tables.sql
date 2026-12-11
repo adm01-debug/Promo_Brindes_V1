@@ -275,10 +275,10 @@ comment on function public.increment_magazine_open(text) is
   'Incrementa open_count na revista via selection_token. '
   'Sem JWT; chamada por api/shared-selections.ts.';
 
--- 10a. Sobrecarga de cancel_ineligible_notification_backlog para apagamento em lote (Z-239)
+-- 10a. Funcao dedicada de cancelamento em lote para apagamento (Z-239)
 -- A funcao original aceita (text, uuid, text, text, interval) para cancelar por pedido.
--- Esta sobrecarga aceita arrays de IDs para cancelar em bloco durante erase_customer_data.
-create or replace function site_private.cancel_ineligible_notification_backlog(
+-- Esta funcao dedicada aceita arrays de IDs para cancelar em bloco durante erase_customer_data.
+create or replace function site_private.cancel_erased_notification_backlog(
   p_quote_ids uuid[],
   p_contact_ids uuid[],
   p_adjustment_ids uuid[]  -- reservado para uso futuro (ajustes nao geram deliveries)
@@ -312,12 +312,12 @@ begin
 end;
 $fn$;
 
-revoke all on function site_private.cancel_ineligible_notification_backlog(uuid[], uuid[], uuid[]) from public, anon, authenticated;
-grant execute on function site_private.cancel_ineligible_notification_backlog(uuid[], uuid[], uuid[]) to service_role;
+revoke all on function site_private.cancel_erased_notification_backlog(uuid[], uuid[], uuid[]) from public, anon, authenticated;
+grant execute on function site_private.cancel_erased_notification_backlog(uuid[], uuid[], uuid[]) to service_role;
 
-comment on function site_private.cancel_ineligible_notification_backlog(uuid[], uuid[], uuid[]) is
-  'Sobrecarga em lote: cancela deliveries pendentes/falhos dos pedidos apagados via erase_customer_data. '
-  'Z-239. Complementa a sobrecarga (text, uuid, text, text, interval) existente.';
+comment on function site_private.cancel_erased_notification_backlog(uuid[], uuid[], uuid[]) is
+  'Funcao dedicada: cancela deliveries pendentes/falhos dos pedidos apagados via erase_customer_data.'
+  'Z-239. Nao sobrecarrega a funcao por pedido (text, uuid, text, text, interval): o teste function_catalog_hygiene proibe assinaturas duplicadas.';
 
 -- 10b. Estender erase_customer_data para cobrir tabelas do estudio (Z-239)
 -- Recria a funcao incluindo delete das 5 tabelas novas e limpeza de rate limits.
@@ -336,12 +336,16 @@ declare
   v_erased_ids uuid[];
   v_contact_ids uuid[];
   v_adjustment_ids uuid[];
+  v_target_id uuid;
+  v_storage_paths jsonb;
   v_quotes integer := 0;
   v_contacts integer := 0;
   v_profiles integer := 0;
   v_documents integer := 0;
   v_users integer := 0;
+  v_kit_names integer := 0;
   v_notifications integer := 0;
+  v_events integer := 0;
   v_studio_rows integer := 0;
 begin
   if length(v_email) not between 5 and 160 or v_email !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' then
@@ -356,16 +360,22 @@ begin
     select user_record.id from auth.users user_record where lower(user_record.email) = v_email
   ) candidate
   where p_user_id is null or candidate.user_id = p_user_id;
-
   select coalesce(array_agg(id), '{}'::uuid[]) into v_quote_ids
   from site_private.quote_requests
   where customer_user_id = any(v_user_ids)
      or (email = v_email and (p_user_id is null or customer_user_id is null));
 
+  -- Capturado antes do delete de auth.users: o cascade de requested_by
+  -- (20260910130000:8) apaga os ajustes do titular, e as entregas deles ficariam
+  -- na fila até o próximo claim.
   select coalesce(array_agg(adjustment.id), '{}'::uuid[]) into v_adjustment_ids
   from site_private.quote_adjustment_requests adjustment
   where adjustment.quote_request_id = any(v_quote_ids)
      or adjustment.requested_by = any(v_user_ids);
+
+  select coalesce(jsonb_agg(jsonb_build_object('bucket', document.storage_bucket, 'path', document.storage_path)), '[]'::jsonb)
+  into v_storage_paths from site_private.proposal_documents document
+  where document.quote_request_id = any(v_quote_ids);
 
   insert into site_private.storage_deletion_queue (bucket, object_path)
   select document.storage_bucket, document.storage_path
@@ -376,7 +386,6 @@ begin
 
   delete from site_private.proposal_documents where quote_request_id = any(v_quote_ids);
   get diagnostics v_documents = row_count;
-
   update site_private.quote_adjustment_requests
     set message = '[apagado a pedido do titular]', updated_at = now()
     where requested_by = any(v_user_ids);
@@ -386,112 +395,127 @@ begin
       contact_name = '[apagado a pedido do titular]', company = '[apagado a pedido do titular]',
       email = 'titular-' || left(md5(request.id::text), 16) || '@erased.invalid',
       phone = '00000000000', city = null, notes = null, customer_user_id = null,
+      request_metadata = site_private.erase_titular_request_metadata(request.request_metadata),
       updated_at = now()
-    where request.id = any(v_quote_ids)
-    returning id
+    where request.id = any(v_quote_ids) and request.contact_name <> '[apagado a pedido do titular]'
+    returning request.id
   )
-  select coalesce(array_agg(id), '{}'::uuid[]) into v_erased_ids from erased;
-  get diagnostics v_quotes = row_count;
+  select coalesce(array_agg(erased.id), '{}'::uuid[]) into v_erased_ids from erased;
+  v_quotes := cardinality(v_erased_ids);
 
-  select coalesce(array_agg(id), '{}'::uuid[]) into v_contact_ids
-  from site_private.contact_requests
-  where email = v_email;
+  -- D10: um evento interno por pedido anonimizado nesta chamada.
+  insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
+  select id, 'data_erased', 'Dados pessoais apagados a pedido do titular', 'internal'
+  from unnest(v_erased_ids) id;
 
-  update site_private.contact_requests set
-    contact_name = '[apagado a pedido do titular]',
-    email = 'titular-' || left(md5(id::text), 16) || '@erased.invalid',
-    phone = coalesce(nullif(phone,''), '00000000000'), message = '[apagado a pedido do titular]',
-    updated_at = now()
-  where id = any(v_contact_ids);
-  get diagnostics v_contacts = row_count;
+  update site_private.quote_items item set
+    kit_name_snapshot = '[apagado a pedido do titular]'
+  where item.quote_request_id = any(v_quote_ids)
+    and item.kit_name_snapshot is not null
+    and item.kit_name_snapshot <> '[apagado a pedido do titular]';
+  get diagnostics v_kit_names = row_count;
 
-  -- Apagar dados do estudio de marca (Z-239)
+  -- F-05: o texto que a equipe escreveu ao cliente pode citar nome, empresa ou
+  -- qualquer dado que o titular informou. Sem esta linha a mensagem sobreviveria
+  -- ao apagamento e continuaria sendo servida por get_my_quote_request.
+  update site_private.quote_request_events event set
+    description = '[apagado a pedido do titular]'
+  where event.quote_request_id = any(v_quote_ids)
+    and event.event_type = 'message'
+    and event.audience = 'customer'
+    and event.description is not null
+    and event.description <> '[apagado a pedido do titular]';
+  get diagnostics v_events = row_count;
+
+  -- MG5: a mesma resposta guardada na trilha comercial (20261122070000:87-89).
+  update site_private.commercial_audit_log log set
+    detail = log.detail || jsonb_build_object('response', '[apagado a pedido do titular]')
+  where log.quote_request_id = any(v_quote_ids)
+    and log.detail ? 'response';
+
+  with erased as (
+    update site_private.contact_requests request set
+      contact_name = '[apagado a pedido do titular]',
+      email = 'titular-' || left(md5(request.id::text), 16) || '@erased.invalid',
+      phone = null, message = '[apagado a pedido do titular]', updated_at = now()
+    where request.email = v_email and request.contact_name <> '[apagado a pedido do titular]'
+    returning request.id
+  )
+  select coalesce(array_agg(erased.id), '{}'::uuid[]) into v_contact_ids from erased;
+  v_contacts := cardinality(v_contact_ids);
+  update site_private.customer_profiles profile set
+    display_name = null, company = null,
+    verified_email = 'titular-' || left(md5(profile.user_id::text), 16) || '@erased.invalid', updated_at = now()
+  where profile.user_id = any(v_user_ids)
+    and profile.verified_email !~ '^titular-[0-9a-f]{16}@erased\.invalid$';
+  get diagnostics v_profiles = row_count;
+
+  -- Z-239: apaga os dados do estudio de marca antes de remover a conta (o
+  -- delete de auth.users derrubaria os registros por cascade e a contagem
+  -- ficaria zerada). O rate limit por titular tambem sai para nao deixar chave
+  -- orfa bloqueando um novo cadastro com o mesmo e-mail.
   delete from site_private.site_rate_limits
   where exists (
-    select 1 from unnest(v_user_ids) as u(uid)
-    where site_private.site_rate_limits.key like '%:' || u.uid::text
+    select 1 from unnest(v_user_ids) as owner(uid)
+    where site_private.site_rate_limits.key like '%:' || owner.uid::text
   );
 
   with studio as (
-    delete from site_private.customer_moments where owner_id = any(v_user_ids)
-    returning 1
+    delete from site_private.customer_moments where owner_id = any(v_user_ids) returning 1
   ) select count(*) into v_studio_rows from studio;
-
   with studio as (
-    delete from site_private.customer_magazines where owner_id = any(v_user_ids)
-    returning 1
+    delete from site_private.customer_magazines where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_kits where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_mockups where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_brand_kits where owner_id = any(v_user_ids) returning 1
   ) select v_studio_rows + count(*) into v_studio_rows from studio;
 
-  with studio as (
-    delete from site_private.customer_kits where owner_id = any(v_user_ids)
-    returning 1
-  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  -- MG5: limpeza imediata da fila de orçamento, de contato e de ajuste, depois
+  -- da anonimização (é ela que torna as entregas inelegíveis), sempre pelo
+  -- núcleo existente — nunca por UPDATE próprio.
+  foreach v_target_id in array v_quote_ids loop
+    v_notifications := v_notifications + coalesce((site_private.cancel_ineligible_notification_backlog(
+      'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'
+    ) ->> 'cancelled')::integer, 0);
+  end loop;
+  foreach v_target_id in array v_contact_ids loop
+    v_notifications := v_notifications + coalesce((site_private.cancel_ineligible_notification_backlog(
+      'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'
+    ) ->> 'cancelled')::integer, 0);
+  end loop;
+  foreach v_target_id in array v_adjustment_ids loop
+    v_notifications := v_notifications + coalesce((site_private.cancel_ineligible_notification_backlog(
+      'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'
+    ) ->> 'cancelled')::integer, 0);
+  end loop;
 
-  with studio as (
-    delete from site_private.customer_mockups where owner_id = any(v_user_ids)
-    returning 1
-  ) select v_studio_rows + count(*) into v_studio_rows from studio;
-
-  with studio as (
-    delete from site_private.customer_brand_kits where owner_id = any(v_user_ids)
-    returning 1
-  ) select v_studio_rows + count(*) into v_studio_rows from studio;
-
-  perform site_private.cancel_ineligible_notification_backlog(
-    v_erased_ids, v_contact_ids, v_adjustment_ids
-  );
-  get diagnostics v_notifications = row_count;
-
-  with profiles_deleted as (
-    delete from site_private.customer_profiles
-    where user_id = any(v_user_ids)
-    returning user_id
-  )
-  select count(*) into v_profiles from profiles_deleted;
-
-  with users_deleted as (
-    delete from auth.users
-    where id = any(v_user_ids)
-    returning id
-  )
-  select count(*) into v_users from users_deleted;
-
-  if v_users > 0 or v_profiles > 0 or v_quotes > 0 or v_contacts > 0 then
-    insert into site_private.erased_customer_identities (
-      email_hash, auth_users_deleted
-    ) values (v_email_hash, v_users)
-    on conflict (email_hash) do update
-      set auth_users_deleted = greatest(
-            site_private.erased_customer_identities.auth_users_deleted,
-            excluded.auth_users_deleted
-          );
-  end if;
-
-  insert into site_private.admin_audit_log (event_type, actor_role, payload)
-  values ('customer_data_erased', 'service_role', jsonb_build_object(
-    'emailHash', v_email_hash,
-    'quotesAnonymized', v_quotes,
-    'documentsQueued', v_documents,
-    'contactsAnonymized', v_contacts,
-    'profilesAnonymized', v_profiles,
-    'usersDeleted', v_users,
-    'notificationsCancelled', v_notifications,
-    'studioRowsDeleted', v_studio_rows
-  ));
+  insert into site_private.erased_customer_identities (email_sha256, auth_users_deleted)
+  values (v_email_hash, cardinality(v_user_ids))
+  on conflict (email_sha256) do update set erased_at = now(),
+    auth_users_deleted = greatest(site_private.erased_customer_identities.auth_users_deleted, excluded.auth_users_deleted);
+  delete from auth.users where id = any(v_user_ids);
+  get diagnostics v_users = row_count;
 
   return jsonb_build_object(
-    'quotesAnonymized', v_quotes,
-    'documentsQueued', v_documents,
-    'contactsAnonymized', v_contacts,
-    'profilesAnonymized', v_profiles,
-    'usersDeleted', v_users,
-    'notificationsCancelled', v_notifications,
+    'quotesAnonymized', v_quotes, 'contactsAnonymized', v_contacts,
+    'profilesAnonymized', v_profiles, 'proposalDocumentsDeleted', v_documents,
+    'authUsersDeleted', v_users, 'storagePathsQueued', jsonb_array_length(v_storage_paths),
+    'kitNamesAnonymized', v_kit_names, 'notificationsCancelled', v_notifications,
+    'messagesAnonymized', v_events,
+    'storagePathsToRemove', v_storage_paths,
     'studioRowsDeleted', v_studio_rows
   );
 end;
 $$;
 
+revoke all on function public.erase_customer_data(text, uuid) from public, anon, authenticated, site_api;
+grant execute on function public.erase_customer_data(text, uuid) to service_role;
+
 comment on function public.erase_customer_data(text, uuid) is
-  'Apagamento a pedido do titular (LGPD). '
-  'Desde 20261212 (Z-239): cobre customer_brand_kits, customer_kits, '
-  'customer_magazines, customer_mockups, customer_moments, site_rate_limits.';
+  'Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail.';
