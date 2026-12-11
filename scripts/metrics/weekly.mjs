@@ -17,7 +17,7 @@
  * Segredo: VERCEL_ANALYTICS_TOKEN (criar em vercel.com/account/tokens, escopo de
  * leitura do projeto). Nunca no codigo, nunca na resposta.
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -224,7 +224,13 @@ export function reportPath(rangeKey, out = null) {
 
 export function writeReport(file, block) {
   mkdirSync(path.dirname(file), { recursive: true });
-  const existing = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  // Ler direto e tratar ENOENT: existsSync + readFileSync e corrida de sistema de arquivos (js/file-system-race).
+  let existing = '';
+  try {
+    existing = readFileSync(file, 'utf8');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   writeFileSync(file, upsertBlock(existing, block), 'utf8');
   return file;
 }

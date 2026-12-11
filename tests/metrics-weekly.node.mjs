@@ -14,6 +14,7 @@ import {
   reportPath,
   sumGroups,
   upsertBlock,
+  writeReport,
 } from '../scripts/metrics/weekly.mjs';
 
 test('a semana ISO comeca na segunda e fecha no domingo 23:59:59.999', () => {
@@ -146,4 +147,18 @@ test('--out so grava dentro do repositorio', () => {
   assert.equal(reportPath('2026-S50').endsWith('2026-S50.md'), true);
   assert.equal(reportPath('2026-S50', 'docs/metricas/provisorio.md').endsWith('docs/metricas/provisorio.md'), true);
   assert.throws(() => reportPath('2026-S50', '../../fora.md'), /dentro do repositorio/);
+});
+
+test('grava o relatorio em arquivo novo e reescreve o bloco no existente', async () => {
+  const { mkdtempSync, readFileSync: ler } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'weekly-'));
+  const file = join(dir, '2026-S50.md');
+  writeReport(file, 'tabela A');
+  assert.match(ler(file, 'utf8'), /tabela A/);
+  writeReport(file, 'tabela B');
+  const texto = ler(file, 'utf8');
+  assert.match(texto, /tabela B/);
+  assert.equal(texto.includes('tabela A'), false);
 });
