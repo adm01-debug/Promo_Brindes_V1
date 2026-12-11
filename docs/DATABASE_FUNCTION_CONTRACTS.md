@@ -160,9 +160,17 @@ contagens) — ela não fica registrada em nenhum lugar além do que você salva
 Desde a Z-239 (`20261212000000_add_brand_studio_tables.sql`) a função também apaga as
 tabelas do estúdio de marca (`customer_brand_kits`, `customer_kits`, `customer_magazines`,
 `customer_mockups`, `customer_moments`) e as chaves de rate limit do titular, devolvendo a
-contagem em `studioRowsDeleted`. O nome `cancel_ineligible_notification_backlog` de três
-argumentos foi versionado como `cancel_erased_notification_backlog` para não sobrecarregar a
-RPC original.
+contagem em `studioRowsDeleted`. A limpeza da fila continua no núcleo
+`cancel_ineligible_notification_backlog`, chamado por pedido dentro de `erase_customer_data`:
+não foi criada uma função em lote porque ela ignoraria os guardas de envio incerto
+(`last_error_code`/`whatsapp_dispatch_started` e `notification_delivery_is_eligible`) que o
+núcleo preserva, e porque sobrecarregar o nome é proibido pelo teste
+`function_catalog_hygiene`.
+
+A mesma migration reemite `export_my_data()` para incluir `brandStudio` (chaves `brandKits`,
+`kits`, `magazines`, `mockups`, `moments`), de modo que o botão "Baixar meus dados" entregue
+o que o titular guardou no estúdio. Antes disso a exportação devolvia tudo menos essas
+tabelas — exportação incompleta para quem usou o estúdio.
 
 ## Decisão registrada — PII em repouso, adiada (Etapa 27)
 

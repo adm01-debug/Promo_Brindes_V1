@@ -275,49 +275,15 @@ comment on function public.increment_magazine_open(text) is
   'Incrementa open_count na revista via selection_token. '
   'Sem JWT; chamada por api/shared-selections.ts.';
 
--- 10a. Funcao dedicada de cancelamento em lote para apagamento (Z-239)
--- A funcao original aceita (text, uuid, text, text, interval) para cancelar por pedido.
--- Esta funcao dedicada aceita arrays de IDs para cancelar em bloco durante erase_customer_data.
-create or replace function site_private.cancel_erased_notification_backlog(
-  p_quote_ids uuid[],
-  p_contact_ids uuid[],
-  p_adjustment_ids uuid[]  -- reservado para uso futuro (ajustes nao geram deliveries)
-)
-returns void
-language plpgsql
-security definer
-set search_path = ''
-as $fn$
-declare
-  v_cancelled_ids uuid[];
-begin
-  with cancelled as (
-    update site_private.notification_deliveries delivery
-    set status = 'cancelled', lease_token = null, lease_expires_at = null, updated_at = now()
-    where delivery.status in ('pending', 'failed', 'processing')
-      and (
-        (delivery.request_kind = 'quote'   and delivery.request_id = any(p_quote_ids))
-        or (delivery.request_kind = 'contact' and delivery.request_id = any(p_contact_ids))
-      )
-    returning delivery.id
-  )
-  select coalesce(array_agg(id), '{}'::uuid[]) into v_cancelled_ids from cancelled;
-
-  if cardinality(v_cancelled_ids) > 0 then
-    insert into site_private.admin_audit_log (table_name, operation, row_id, performed_by, application_name)
-    select 'notification_deliveries', 'UPDATE', item.id::text, 'erase_customer_data',
-           'cancel_ineligible_notification_backlog: apagamento a pedido do titular'
-    from unnest(v_cancelled_ids) as item(id);
-  end if;
-end;
-$fn$;
-
-revoke all on function site_private.cancel_erased_notification_backlog(uuid[], uuid[], uuid[]) from public, anon, authenticated;
-grant execute on function site_private.cancel_erased_notification_backlog(uuid[], uuid[], uuid[]) to service_role;
-
-comment on function site_private.cancel_erased_notification_backlog(uuid[], uuid[], uuid[]) is
-  'Funcao dedicada: cancela deliveries pendentes/falhos dos pedidos apagados via erase_customer_data.'
-  'Z-239. Nao sobrecarrega a funcao por pedido (text, uuid, text, text, interval): o teste function_catalog_hygiene proibe assinaturas duplicadas.';
+-- 10a. Cancelamento em lote no apagamento (Z-239)
+-- Avaliado criar aqui uma funcao dedicada que recebesse arrays de ids. Ela ficaria sem
+-- chamador: erase_customer_data ja cancela orcamento, contato e ajuste pelo nucleo
+-- cancel_ineligible_notification_backlog, que preserva os guardas de envio incerto
+-- (last_error_code/whatsapp_dispatch_started e notification_delivery_is_eligible) e
+-- grava a trilha. Uma funcao em lote que ignorasse esses guardas poderia cancelar uma
+-- entrega com envio ja iniciado. Portanto nada de funcao nova aqui: quem apaga continua
+-- chamando o nucleo, e a assinatura por pedido (text, uuid, text, text, interval) segue
+-- unica -- o teste function_catalog_hygiene proibe sobrecarga de nome.
 
 -- 10b. Estender erase_customer_data para cobrir tabelas do estudio (Z-239)
 -- Recria a funcao incluindo delete das 5 tabelas novas e limpeza de rate limits.
@@ -519,3 +485,196 @@ grant execute on function public.erase_customer_data(text, uuid) to service_role
 
 comment on function public.erase_customer_data(text, uuid) is
   'Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail.';
+
+-- 11. Exportacao do titular inclui o estudio (Z-253)
+-- A exportacao nasceu antes das tabelas do estudio; sem isto o botao "Baixar meus
+-- dados" entrega tudo menos os kits, a marca, as revistas, os mockups e as datas.
+-- Reemite a funcao vigente (20261129110000) com o bloco brandStudio e os novos
+-- registros de leitura de PII. Grants e comentario da funcao sao preservados.
+create or replace function public.export_my_data()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_email text := site_private.current_titular_verified_email();
+  v_display_name text;
+  v_company text;
+  v_quotes jsonb;
+  v_selections jsonb;
+  v_favorites jsonb;
+  v_contacts jsonb;
+  v_adjustments jsonb;
+  v_rights jsonb;
+  v_brand_kits jsonb;
+  v_kits jsonb;
+  v_magazines jsonb;
+  v_mockups jsonb;
+  v_moments jsonb;
+begin
+  insert into site_private.subject_right_requests (subject_user_id, right_type)
+  values (v_user_id, 'export');
+
+  select profile.display_name, profile.company
+    into v_display_name, v_company
+  from site_private.customer_profiles profile
+  where profile.user_id = v_user_id;
+
+  select coalesce(jsonb_agg(payload order by created_at desc), '[]'::jsonb) into v_quotes
+  from (
+    select request.created_at, jsonb_build_object(
+      'id', request.id, 'protocol', request.protocol,
+      'status', request.status, 'createdAt', request.created_at,
+      'submittedAt', request.client_submitted_at, 'company', request.company,
+      'contactName', request.contact_name, 'email', request.email, 'phone', request.phone,
+      'city', request.city, 'desiredDeadline', request.desired_deadline, 'notes', request.notes,
+      'retentionUntil', request.retention_until,
+      'campaign', request.request_metadata -> 'campaign',
+      'briefing', request.request_metadata -> 'briefing',
+      'items', coalesce((
+        select jsonb_agg(jsonb_build_object(
+          'key', item.item_key, 'productId', item.source_product_id, 'slug', item.product_slug,
+          'name', item.product_name_snapshot, 'sku', item.sku_snapshot,
+          'imageUrl', item.image_url_snapshot, 'quantity', item.quantity,
+          'minQuantity', item.minimum_quantity_snapshot, 'variantId', item.variant_id_snapshot,
+          'colorName', item.color_name_snapshot, 'colorHex', item.color_hex_snapshot,
+          'decisionGroup', item.decision_group_snapshot, 'kitGroupId', item.kit_group_id,
+          'kitName', item.kit_name_snapshot, 'kitQuantity', item.kit_quantity_snapshot,
+          'unitsPerKit', item.units_per_kit_snapshot
+        ) order by item.position)
+        from site_private.quote_items item
+        where item.quote_request_id = request.id
+      ), '[]'::jsonb),
+      'events', coalesce((
+        select jsonb_agg(jsonb_build_object(
+          'type', event.event_type, 'status', event.status, 'title', event.title,
+          -- O texto da mensagem e dado pessoal vinculado ao titular (F-05): o
+          -- botao "Baixar meus dados" precisa entregar o que a linha do tempo
+          -- mostra, nao so o titulo generico. Eventos internos continuam fora
+          -- pelo filtro de audiencia abaixo.
+          'description', event.description,
+          'createdAt', event.created_at
+        ) order by event.created_at desc)
+        from site_private.quote_request_events event
+        where event.quote_request_id = request.id and event.audience = 'customer'
+      ), '[]'::jsonb),
+      'proposals', coalesce((
+        select jsonb_agg(jsonb_build_object(
+          'version', proposal.version, 'title', proposal.title,
+          'validUntil', proposal.valid_until, 'publishedAt', proposal.published_at,
+          'isCurrent', proposal.superseded_at is null
+        ) order by proposal.version desc)
+        from site_private.proposal_documents proposal
+        where proposal.quote_request_id = request.id and proposal.published_at is not null
+      ), '[]'::jsonb)
+    ) as payload
+    from site_private.quote_requests request
+    where request.customer_user_id = v_user_id and request.status <> 'spam'
+  ) quote_payload;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', selection.id, 'title', selection.title, 'references', selection.product_references,
+      'campaign', selection.campaign, 'version', selection.version,
+      'archivedAt', selection.archived_at, 'createdAt', selection.created_at,
+      'updatedAt', selection.updated_at
+    ) order by selection.updated_at desc), '[]'::jsonb)
+  into v_selections
+  from site_private.customer_selections selection
+  where selection.customer_user_id = v_user_id;
+
+  select coalesce(jsonb_agg(occasion_id), '[]'::jsonb)
+  into v_favorites
+  from site_private.customer_occasion_favorites favorite
+  where favorite.customer_user_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', contact.id, 'clientRequestId', contact.client_request_id,
+      'name', contact.contact_name, 'email', contact.email, 'phone', contact.phone,
+      'message', contact.message, 'pageUrl', contact.page_url, 'source', contact.source
+    ) order by contact.created_at desc), '[]'::jsonb)
+  into v_contacts
+  from site_private.contact_requests contact
+  where contact.email = v_email and contact.status <> 'spam';
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'requestId', adjustment.quote_request_id, 'clientRequestId', adjustment.client_request_id,
+      'message', adjustment.message, 'createdAt', adjustment.created_at, 'status', adjustment.status
+    ) order by adjustment.created_at desc), '[]'::jsonb)
+  into v_adjustments
+  from site_private.quote_adjustment_requests adjustment
+  where adjustment.requested_by = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'rightType', right_request.right_type, 'requestedAt', right_request.requested_at
+    ) order by right_request.requested_at desc), '[]'::jsonb)
+  into v_rights
+  from site_private.subject_right_requests right_request
+  where right_request.subject_user_id = v_user_id;
+
+  -- Z-253: o que o titular guardou no estudio tambem e dado dele.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', kit.id, 'nome', kit.nome, 'cores', kit.cores,
+      'logoAssetId', kit.logo_asset_id, 'consentAt', kit.consent_at,
+      'createdAt', kit.created_at, 'updatedAt', kit.updated_at
+    ) order by kit.created_at desc), '[]'::jsonb)
+  into v_brand_kits
+  from site_private.customer_brand_kits kit
+  where kit.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', kit.id, 'nome', kit.nome, 'identity', kit.identity, 'items', kit.items,
+      'box', kit.box, 'mensagem', kit.mensagem, 'archived', kit.archived,
+      'createdAt', kit.created_at, 'updatedAt', kit.updated_at
+    ) order by kit.created_at desc), '[]'::jsonb)
+  into v_kits
+  from site_private.customer_kits kit
+  where kit.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', magazine.id, 'nome', magazine.nome, 'modelo', magazine.modelo,
+      'branding', magazine.branding, 'itemsSnapshot', magazine.items_snapshot,
+      'openCount', magazine.open_count, 'archived', magazine.archived,
+      'createdAt', magazine.created_at, 'updatedAt', magazine.updated_at
+    ) order by magazine.created_at desc), '[]'::jsonb)
+  into v_magazines
+  from site_private.customer_magazines magazine
+  where magazine.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', mockup.id, 'sku', mockup.sku, 'area', mockup.area,
+      'logoAssetId', mockup.logo_asset_id, 'imageAssetId', mockup.image_asset_id,
+      'createdAt', mockup.created_at
+    ) order by mockup.created_at desc), '[]'::jsonb)
+  into v_mockups
+  from site_private.customer_mockups mockup
+  where mockup.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', moment.id, 'titulo', moment.titulo, 'data', moment.data,
+      'remindAt', moment.remind_at, 'origem', moment.origem,
+      'createdAt', moment.created_at, 'updatedAt', moment.updated_at
+    ) order by moment.data asc), '[]'::jsonb)
+  into v_moments
+  from site_private.customer_moments moment
+  where moment.owner_id = v_user_id;
+
+  perform site_private.log_pii_read('quote_requests', v_user_id, jsonb_array_length(v_quotes));
+  perform site_private.log_pii_read('contact_requests', v_user_id, jsonb_array_length(v_contacts));
+  perform site_private.log_pii_read('subject_right_requests', v_user_id, jsonb_array_length(v_rights));
+  perform site_private.log_pii_read('customer_kits', v_user_id, jsonb_array_length(v_kits));
+  perform site_private.log_pii_read('customer_brand_kits', v_user_id, jsonb_array_length(v_brand_kits));
+
+  return jsonb_build_object(
+    'exportedAt', now(), 'email', v_email,
+    'profile', jsonb_build_object('displayName', v_display_name, 'company', v_company),
+    'quotes', v_quotes, 'selections', v_selections, 'favorites', v_favorites,
+    'contacts', v_contacts, 'adjustments', v_adjustments, 'rights', v_rights,
+    'brandStudio', jsonb_build_object(
+      'brandKits', v_brand_kits, 'kits', v_kits, 'magazines', v_magazines,
+      'mockups', v_mockups, 'moments', v_moments
+    )
+  );
+end;
+$$;
