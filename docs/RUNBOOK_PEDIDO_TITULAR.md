@@ -22,12 +22,13 @@ select public.erase_customer_data('email-do-titular@exemplo.com');
 ```
 
 A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
-último em `20261202140000_erasure_quote_backlog_via_core.sql` (passando por
+último em `20261212000000_add_brand_studio_tables.sql` (passando por
 `20260923120000_audit_security_reliability_hardening.sql`,
 `20261117030000_complete_customer_data_erasure.sql`,
 `20261121110000_add_titular_lgpd_rights_rpcs.sql`,
-`20261122070000_add_customer_message_events.sql` e
-`20261201113800_erasure_audit_cleanup_and_event.sql`):
+`20261122070000_add_customer_message_events.sql`,
+`20261201113800_erasure_audit_cleanup_and_event.sql` e
+`20261202140000_erasure_quote_backlog_via_core.sql`):
 
 - É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
