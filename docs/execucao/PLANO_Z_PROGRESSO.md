@@ -14,25 +14,25 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 
 | Etapa | Título | Estado | PR | SHA | Evidência |
 | --- | --- | --- | --- | --- | --- |
-| Z-001 | Ler o contexto obrigatório antes de qualquer diff | em execução · lote L0 | — | b3110035 | contexto lido em `docs/plano-z/01-blocos-A-B.md` antes do diff |
-| Z-002 | Registrar o SHA de partida e o lote em curso | em execução · lote L0 | — | b3110035 | base `origin/main` b3110035 · branch `claude/chore-fundacao-plano-z-261209-2030` |
-| Z-003 | Branch e PR do próprio plano | em execução · lote L0 | — | b3110035 | lote inteiro em uma branch e uma PR do plano |
-| Z-004 | Pasta `content/` e esquema dos arquivos de conteúdo | em execução · lote L0 | — | b3110035 | `content/schema/produto.schema.json`, `content/schema/tendencia.schema.json`, `scripts/content/import-sheet.mjs` |
-| Z-005 | `src/lib/pg4/README.md` e política de porte | em execução · lote L0 | — | b3110035 | `src/lib/pg4/README.md` (política de porte, o que não se copia) |
-| Z-006 | Prefixo `Z` no índice de execução | em execução · lote L0 | — | b3110035 | `npm run planos:indice` → 404 etapas com evidência, Z 14/300 |
-| Z-007 | Flags de experiência | em execução · lote L0 | — | b3110035 | `src/lib/featureFlags.ts:18-22` (feedMobile, quizV2, swipe, ideasAi, magazine) |
-| Z-008 | Eventos de funil novos no mapa de analytics | em execução · lote L0 | — | b3110035 | `src/lib/analytics.ts:186-187,303` (session_start) + `scripts/analytics-contract-baseline.json` (46 eventos do anexo C declarados) |
-| Z-009 | Dois limites novos no verificador de persuasão | em execução · lote L0 | — | b3110035 | `shared/persuasionLimits.ts:17` + `scripts/validate-persuasion-limits.mjs` |
-| Z-010 | Guia de voz de uma página | em execução · lote L0 | — | b3110035 | `docs/voz/exemplos-passa-falha.md` (20 passam / 20 falham) + `scripts/validate-voice.mjs` |
-| Z-011 | CSP: `media-src` e fontes próprias | em execução · lote L0 | — | b3110035 | `vercel.json` (CSP com `media-src` próprio) + `scripts/smoke-deployment.mjs:27,108-111` |
-| Z-012 | Detecção de viewport mobile sem user-agent | em execução · lote L0 | — | b3110035 | `docs/inventario-afirmacoes/afirmacoes.json:59` (AC-03) · `npm run claims:check` 11 afirmações, 10 confirmadas |
-| Z-013 | Armazenamento local com prefixo e expiração | em execução · lote L0 | — | b3110035 | `src/lib/localStore.ts:11-14` (prefixo `pb:`, TTL 30 dias, `clearLocalPrefix`) + `src/lib/personalDataReset.ts` |
-| Z-014 | Documento de linha de base | em execução · lote L0 | — | b3110035 | `scripts/metrics/weekly.mjs` + `docs/metricas/linha-de-base-2026-12.md` + `tests/metrics-weekly.node.mjs` (11 testes) |
+| Z-001 | Ler o contexto obrigatório antes de qualquer diff | entregue | #526 | 843510e5 | contexto lido em `docs/plano-z/01-blocos-A-B.md` antes do diff |
+| Z-002 | Registrar o SHA de partida e o lote em curso | entregue | #526 | 843510e5 | base `origin/main` b3110035 · branch `claude/chore-fundacao-plano-z-261209-2030` |
+| Z-003 | Branch e PR do próprio plano | entregue | #526 | 843510e5 | lote inteiro em uma branch e uma PR do plano |
+| Z-004 | Pasta `content/` e esquema dos arquivos de conteúdo | entregue | #526 | 843510e5 | `content/schema/produto.schema.json`, `content/schema/tendencia.schema.json`, `scripts/content/import-sheet.mjs` |
+| Z-005 | `src/lib/pg4/README.md` e política de porte | entregue | #526 | 843510e5 | `src/lib/pg4/README.md` (política de porte, o que não se copia) |
+| Z-006 | Prefixo `Z` no índice de execução | entregue | #526 | 843510e5 | `npm run planos:indice` → 404 etapas com evidência, Z 14/300 |
+| Z-007 | Flags de experiência | entregue | #526 | 843510e5 | `src/lib/featureFlags.ts:18-22` (feedMobile, quizV2, swipe, ideasAi, magazine) |
+| Z-008 | Eventos de funil novos no mapa de analytics | entregue | #526 | 843510e5 | `src/lib/analytics.ts:186-187,303` (session_start) + `scripts/analytics-contract-baseline.json` (46 eventos do anexo C declarados) |
+| Z-009 | Dois limites novos no verificador de persuasão | entregue | #526 | 843510e5 | `shared/persuasionLimits.ts:17` + `scripts/validate-persuasion-limits.mjs` |
+| Z-010 | Guia de voz de uma página | entregue | #526 | 843510e5 | `docs/voz/exemplos-passa-falha.md` (20 passam / 20 falham) + `scripts/validate-voice.mjs` |
+| Z-011 | CSP: `media-src` e fontes próprias | entregue | #526 | 843510e5 | `vercel.json` (CSP com `media-src` próprio) + `scripts/smoke-deployment.mjs:27,108-111` |
+| Z-012 | Detecção de viewport mobile sem user-agent | entregue | #526 | 843510e5 | `docs/inventario-afirmacoes/afirmacoes.json:59` (AC-03) · `npm run claims:check` 11 afirmações, 10 confirmadas |
+| Z-013 | Armazenamento local com prefixo e expiração | entregue | #526 | 843510e5 | `src/lib/localStore.ts:11-14` (prefixo `pb:`, TTL 30 dias, `clearLocalPrefix`) + `src/lib/personalDataReset.ts` |
+| Z-014 | Documento de linha de base | entregue | #526 | 843510e5 | `scripts/metrics/weekly.mjs` + `docs/metricas/linha-de-base-2026-12.md` + `tests/metrics-weekly.node.mjs` (13 testes) |
 | Z-015 | Linha de base, semana 1: coleta | planejada | — | — | aguarda 14 dias de tráfego real; depende de Z-014 publicado |
 | Z-016 | Linha de base, semana 2: coleta e fechamento | planejada | — | — | aguarda a segunda semana de Z-015 |
 | Z-017 | Segmento mobile na linha de base | planejada | — | — | depende de Z-016 |
 | Z-018 | Funil atual por etapa | planejada | — | — | depende de Z-016 |
-| Z-019 | Flag de retorno sem identificador | em execução · lote L0 | — | b3110035 | `src/lib/session.ts:9-14,61-71,104` (`pb:returning`, sessão 30 min, `session_start` 1x) + `src/pages/PrivacyPage.tsx:82` |
+| Z-019 | Flag de retorno sem identificador | entregue | #526 | 843510e5 | `src/lib/session.ts:9-14,61-71,104` (`pb:returning`, sessão 30 min, `session_start` 1x) + `src/pages/PrivacyPage.tsx:82` |
 | Z-020 | Pack do produto em um clique | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-021 | Conteúdo do produto no HTML do servidor (GEO) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-022 | Páginas de ideia e home com conteúdo no servidor | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
