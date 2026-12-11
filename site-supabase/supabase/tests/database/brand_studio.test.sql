@@ -1,4 +1,4 @@
-﻿begin;
+begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 select plan(42);
@@ -28,6 +28,14 @@ select ok((select c.relrowsecurity and c.relforcerowsecurity
   from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'site_private' and c.relname = 'site_rate_limits'),
   'RLS forcada em site_rate_limits');
+select ok((select c.relrowsecurity and c.relforcerowsecurity
+  from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'site_private' and c.relname = 'customer_mockups'),
+  'RLS forcada em customer_mockups');
+select ok((select c.relrowsecurity and c.relforcerowsecurity
+  from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'site_private' and c.relname = 'customer_moments'),
+  'RLS forcada em customer_moments');
 
 -- authenticated nao tem acesso direto
 select ok(not pg_catalog.has_table_privilege('authenticated', 'site_private.customer_brand_kits', 'select'),
@@ -48,6 +56,12 @@ select has_function('public', 'check_site_rate_limit', array['text','interval','
   'check_site_rate_limit(text,interval,int) existe');
 select has_function('public', 'increment_magazine_open', array['text'],
   'increment_magazine_open(text) existe');
+select has_function('site_private', 'cancel_erased_notification_backlog',
+  array['uuid[]','uuid[]','uuid[]'],
+  'cancel_erased_notification_backlog(uuid[],uuid[],uuid[]) existe');
+select ok(not pg_catalog.has_function_privilege('authenticated',
+  'site_private.cancel_erased_notification_backlog(uuid[],uuid[],uuid[])', 'execute'),
+  'authenticated nao pode cancelar backlog de titular apagado');
 
 -- Permissoes das RPCs: service_role pode; authenticated nao pode (exceto increment_magazine_open)
 select ok(pg_catalog.has_function_privilege('service_role',

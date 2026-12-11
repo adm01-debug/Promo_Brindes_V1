@@ -157,6 +157,13 @@ manualmente a partir dessa lista (`storage.buckets`, via Studio ou pela API do S
 Guarde a saída da função como evidência de que o pedido foi atendido (data, e-mail,
 contagens) — ela não fica registrada em nenhum lugar além do que você salvar.
 
+Desde a Z-239 (`20261212000000_add_brand_studio_tables.sql`) a função também apaga as
+tabelas do estúdio de marca (`customer_brand_kits`, `customer_kits`, `customer_magazines`,
+`customer_mockups`, `customer_moments`) e as chaves de rate limit do titular, devolvendo a
+contagem em `studioRowsDeleted`. O nome `cancel_ineligible_notification_backlog` de três
+argumentos foi versionado como `cancel_erased_notification_backlog` para não sobrecarregar a
+RPC original.
+
 ## Decisão registrada — PII em repouso, adiada (Etapa 27)
 
 O plano original previa "hash para busca + mascaramento nas funções `get_my_*`" como
