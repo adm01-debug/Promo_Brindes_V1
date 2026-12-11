@@ -52,6 +52,10 @@ export type Database = {
           status: string
         }[]
       }
+      check_site_rate_limit: {
+        Args: { p_key: string; p_limit: number; p_window: string }
+        Returns: boolean
+      }
       claim_my_quote_requests: { Args: never; Returns: Json }
       claim_site_commercial_team_alert: {
         Args: { p_request_id: string }
@@ -199,6 +203,7 @@ export type Database = {
         Args: { p_identifier_hash: string; p_token: string }
         Returns: Json
       }
+      increment_magazine_open: { Args: { p_token: string }; Returns: undefined }
       list_my_briefing_assets: { Args: never; Returns: Json }
       list_my_occasion_favorites: { Args: never; Returns: Json }
       list_my_selections: {
@@ -309,6 +314,7 @@ export type Database = {
         }
         Returns: Json
       }
+      revoke_my_brand_kit_consent: { Args: never; Returns: Json }
       revoke_site_shared_selection: {
         Args: {
           p_identifier_hash: string
@@ -629,6 +635,47 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_brand_kits: {
+        Row: {
+          consent_at: string | null
+          cores: Json
+          created_at: string
+          id: string
+          logo_asset_id: string | null
+          nome: string
+          owner_id: string
+          updated_at: string
+        }
+        Insert: {
+          consent_at?: string | null
+          cores?: Json
+          created_at?: string
+          id?: string
+          logo_asset_id?: string | null
+          nome: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          consent_at?: string | null
+          cores?: Json
+          created_at?: string
+          id?: string
+          logo_asset_id?: string | null
+          nome?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_brand_kits_logo_asset_id_fkey"
+            columns: ["logo_asset_id"]
+            isOneToOne: false
+            referencedRelation: "customer_briefing_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_briefing_assets: {
         Row: {
           created_at: string
@@ -681,6 +728,165 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      customer_kits: {
+        Row: {
+          archived: boolean
+          box: string | null
+          created_at: string
+          id: string
+          identity: Json
+          items: Json
+          mensagem: string | null
+          nome: string
+          owner_id: string
+          updated_at: string
+        }
+        Insert: {
+          archived?: boolean
+          box?: string | null
+          created_at?: string
+          id?: string
+          identity?: Json
+          items?: Json
+          mensagem?: string | null
+          nome: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          archived?: boolean
+          box?: string | null
+          created_at?: string
+          id?: string
+          identity?: Json
+          items?: Json
+          mensagem?: string | null
+          nome?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_magazines: {
+        Row: {
+          archived: boolean
+          branding: Json
+          created_at: string
+          id: string
+          items_snapshot: Json
+          modelo: string
+          nome: string
+          open_count: number
+          owner_id: string
+          selection_token: string | null
+          updated_at: string
+        }
+        Insert: {
+          archived?: boolean
+          branding?: Json
+          created_at?: string
+          id?: string
+          items_snapshot?: Json
+          modelo: string
+          nome: string
+          open_count?: number
+          owner_id: string
+          selection_token?: string | null
+          updated_at?: string
+        }
+        Update: {
+          archived?: boolean
+          branding?: Json
+          created_at?: string
+          id?: string
+          items_snapshot?: Json
+          modelo?: string
+          nome?: string
+          open_count?: number
+          owner_id?: string
+          selection_token?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_mockups: {
+        Row: {
+          area: Json
+          created_at: string
+          id: string
+          image_asset_id: string | null
+          logo_asset_id: string | null
+          owner_id: string
+          sku: string
+        }
+        Insert: {
+          area?: Json
+          created_at?: string
+          id?: string
+          image_asset_id?: string | null
+          logo_asset_id?: string | null
+          owner_id: string
+          sku: string
+        }
+        Update: {
+          area?: Json
+          created_at?: string
+          id?: string
+          image_asset_id?: string | null
+          logo_asset_id?: string | null
+          owner_id?: string
+          sku?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_mockups_image_asset_id_fkey"
+            columns: ["image_asset_id"]
+            isOneToOne: false
+            referencedRelation: "customer_briefing_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_mockups_logo_asset_id_fkey"
+            columns: ["logo_asset_id"]
+            isOneToOne: false
+            referencedRelation: "customer_briefing_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_moments: {
+        Row: {
+          created_at: string
+          data: string
+          id: string
+          origem: string | null
+          owner_id: string
+          remind_at: string | null
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          data: string
+          id?: string
+          origem?: string | null
+          owner_id: string
+          remind_at?: string | null
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          id?: string
+          origem?: string | null
+          owner_id?: string
+          remind_at?: string | null
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       customer_occasion_favorites: {
         Row: {
@@ -1318,6 +1524,27 @@ export type Database = {
           revoked_at?: string | null
           token?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      site_rate_limits: {
+        Row: {
+          key: string
+          updated_at: string
+          used: number
+          window_start: string
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          used?: number
+          window_start?: string
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          used?: number
+          window_start?: string
         }
         Relationships: []
       }

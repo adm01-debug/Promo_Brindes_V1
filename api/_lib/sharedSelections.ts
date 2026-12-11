@@ -2,6 +2,7 @@ import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { getSiteDatabaseConfig, requestSiteRpc, SiteDatabaseError, type RequestMetadata } from './siteDatabase.js';
 import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
 import { UUID_PATTERN } from './identifiers.js';
+import { errorClass, logServerError } from './observability.js';
 
 const VARIANT_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$/;
 const UNSAFE_DISPLAY_CODE_POINTS = new Set([0x200b, 0x200e, 0x200f, 0x2060, 0xfeff]);
@@ -93,7 +94,7 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
   return references;
 }
 
-async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs<Name>, signal?: AbortSignal): Promise<T> {
+async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs<Name>, signal?: AbortSignal, timeoutMs = TIMEOUT_MS): Promise<T> {
   const config = getSiteDatabaseConfig();
   try {
     return await requestSiteRpc(name, payload, async (response) => {
@@ -105,7 +106,7 @@ async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs
         throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
       }
       return result as T;
-    }, { config, signal, timeoutMs: TIMEOUT_MS });
+    }, { config, signal, timeoutMs });
   } catch (error) {
     if (error instanceof SiteDatabaseError) throw error;
     throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
@@ -144,6 +145,24 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
   }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
   return { items, expiresAt: result.expiresAt };
+}
+
+// Contador de aberturas da revista (Z-249). O analytics nao identifica o token,
+// entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do
+// link: falha aqui vira log e o visitante segue recebendo a selecao.
+const MAGAZINE_OPEN_TIMEOUT_MS = 2_000;
+
+export async function recordMagazineOpen(token: string): Promise<void> {
+  try {
+    await rpc<'increment_magazine_open', null>(
+      'increment_magazine_open',
+      { p_token: token },
+      undefined,
+      MAGAZINE_OPEN_TIMEOUT_MS,
+    );
+  } catch (error) {
+    logServerError('shared_selection_magazine_open_failed', { errorClass: errorClass(error) });
+  }
 }
 
 export async function revokeSharedSelection(token: string, managementToken: string, metadata: RequestMetadata) {
