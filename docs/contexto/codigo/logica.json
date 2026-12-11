@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 148,
+ "total": 150,
  "por_camada": {
-  "api": 50,
+  "api": 52,
   "context": 3,
   "lib": 92,
   "python": 3
@@ -31,7 +31,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api/_lib"
    ],
@@ -55,7 +55,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -186,7 +186,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "api/_lib"
    ],
@@ -462,7 +462,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 16,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -594,6 +594,32 @@
    ],
    "coberto_por_testes": 4,
    "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/rateLimit.ts",
+   "camada": "api",
+   "exports": [
+    "RateLimitDb",
+    "RateLimitResult",
+    "RateLimiter",
+    "createRateLimiter"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "tabelas": [],
+   "rpcs": [
+    "check_site_rate_limit"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "api/_lib/schemas/briefingAsset.ts",
@@ -903,6 +929,31 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/validatedHandler.ts",
+   "camada": "api",
+   "exports": [
+    "API_TIMEOUT_MS",
+    "ValidatedContext",
+    "validatedHandler"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "api/_lib/webhookSignature.ts",

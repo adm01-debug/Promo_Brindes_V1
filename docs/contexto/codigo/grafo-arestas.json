@@ -62,6 +62,9 @@
    "shared/siteOrigin.ts",
    "shared/structuredData.ts"
   ],
+  "api/_lib/rateLimit.ts": [
+   "api/_lib/observability.ts"
+  ],
   "api/_lib/schemas/lead.ts": [
    "api/_lib/siteOrigin.ts",
    "shared/contactRules.ts",
@@ -79,6 +82,12 @@
   ],
   "api/_lib/siteRpcContract.ts": [
    "shared/site-database.types.ts"
+  ],
+  "api/_lib/validatedHandler.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/observability.ts"
   ],
   "api/_lib/webhookVersion.ts": [
    "api/_lib/observability.ts"

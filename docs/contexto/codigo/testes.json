@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 370,
+ "total": 372,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
   "pytest": 4,
-  "unit": 280
+  "unit": 282
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 146
+   "arquivos": 148
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2020,6 +2020,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/api/rateLimit.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "api/_lib/rateLimit.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/api/retention.test.ts",
    "tipo": "unit",
    "linhas": 454,
@@ -2105,6 +2114,15 @@
     "shared/campaignYears.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "tests/api/validatedHandler.test.ts",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "api/_lib/validatedHandler.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/api/vercelContract.test.ts",
@@ -3013,10 +3031,12 @@
   "api/_lib/pageShell.ts": 3,
   "api/_lib/productContent.ts": 1,
   "api/_lib/publicProductPage.ts": 4,
+  "api/_lib/rateLimit.ts": 1,
   "api/_lib/schemas/lead.ts": 3,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
   "api/_lib/siteOrigin.ts": 1,
+  "api/_lib/validatedHandler.ts": 1,
   "api/_lib/webhookSignature.ts": 1,
   "api/briefing-assets.ts": 3,
   "api/commercial-alerts.ts": 2,

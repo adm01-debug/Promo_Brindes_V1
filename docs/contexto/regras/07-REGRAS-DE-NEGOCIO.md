@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a4c3b18a1` · branch `main` · 2026-12-11 17:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94b3c0d3f4` · branch `main` · 2026-12-11 22:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1182,6 +1182,7 @@ _nenhum item encontrado_
 | `INTERNAL_DATABASE_PROJECT` | `'doufsxqlfjyuvxuezpln'` | `api/_lib/siteDatabase.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/_lib/siteDatabase.ts` |
 | `LEAD_PREFLIGHT_TIMEOUT_MS` | `2_500` | `api/_lib/siteDatabase.ts` |
+| `API_TIMEOUT_MS` | `20_000` | `api/_lib/validatedHandler.ts` |
 | `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
 | `WEBHOOK_VERSION_HEADER` | `'x-webhook-version'` | `api/_lib/webhookVersion.ts` |
 | `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
@@ -1403,6 +1404,7 @@ _nenhum item encontrado_
 | whatsapp_provider_${response.status \|\|  | `api/_lib/notificationProviders.ts` |
 | whatsapp_provider_not_configured | `api/_lib/notificationProviders.ts` |
 | invalid app shell | `api/_lib/publicProductPage.ts` |
+| Limite diário atingido. | `api/_lib/rateLimit.ts` |
 | A composição de kit da seleção é inválida. | `api/_lib/sharedSelections.ts` |
 | A seleção contém referências repetidas. | `api/_lib/sharedSelections.ts` |
 | Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar. | `api/_lib/sharedSelections.ts` |
@@ -1427,6 +1429,7 @@ _nenhum item encontrado_
 | O banco não devolveu um protocolo válido. | `api/_lib/siteDatabase.ts` |
 | O recebimento online ainda não está configurado. | `api/_lib/siteDatabase.ts` |
 | site_rpc_${name}_failed | `api/_lib/siteDatabase.ts` |
+| Dados inválidos na requisição. | `api/_lib/validatedHandler.ts` |
 | Unexpected mocked transport | `docs/audits/closure-review-20260912/notifications.mjs` |
 | Este diagnóstico só pode usar um servidor local. | `docs/audits/plan-review-20260912/reproduce.mjs` |
 | falha fixture | `scripts/automation.unit.mjs` |
@@ -1652,9 +1655,7 @@ _nenhum item encontrado_
 | contact_backoffice_unavailable | `src/lib/contactBackofficeContract.ts` |
 | adjustment_message_required | `src/lib/customerAccount.ts` |
 | invalid_email_confirmation | `src/lib/customerAccount.ts` |
-| invalid_profile_fields | `src/lib/customerAccount.ts` |
-| quote_not_found | `src/lib/customerAccount.ts` |
-| … +20 linhas — lista completa em `context.json` | |
+| … +22 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1663,7 +1664,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3915 testes em 355 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3930 testes em 357 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1821,6 +1822,7 @@ _nenhum item encontrado_
 | `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
 | `tests/validate-site-supabase-target.node.mjs` | 8 | aprova somente o projeto isolado do site, com código 0 e o ref em stdout · independe do diretório de onde é chamado · bloqueia o catálogo canônico e diz como refazer o vínculo · bloqueia qualquer conteúdo que não seja exatamente o ref do site … |
 | `tests/api/page-shell-preload.test.ts` | 8 | documento inicial (index.html) · E-111: pré-carrega a imagem da home sem script síncrono · E-112: pré-carrega os pesos 500 e 700 dos títulos com o mesmo endereço do @font-face · E-119: abre conexão antecipada com o host do catálogo liberado na CSP … |
+| `tests/api/rateLimit.test.ts` | 8 | createRateLimiter — in-memory (db=null) · permite requisições dentro do limite · bloqueia quando ultrapassa o limite · keys diferentes não interferem entre si … |
 | `e2e/account-journeys.spec.ts` | 7 | criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe · troca de senha valida as regras, grava a nova senha e mostra o recibo na conta … |
 | `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
@@ -1836,6 +1838,7 @@ _nenhum item encontrado_
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
+| `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 6 | versão vigente está sem prazo de expiração · versão anterior tem data-limite de 30 dias após o merge · RPC aceita a versão nova do aviso · RPC aceita a versão anterior do aviso, ainda dentro da data-limite … |
@@ -1965,9 +1968,7 @@ _nenhum item encontrado_
 | `tests/run-node-tests.node.mjs` | 3 | E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada · E-173: cada exclusão aponta um script npm existente que roda a suíte em outro workflow · E-173: o gate check usa o alvo único e não reenumera suítes node |
 | `tests/supplier-text.test.ts` | 3 | cleanSupplierText (CA 053) · tag aninhada não sobrevive a uma passada só (alerta CodeQL de sanitização incompleta) · mantém comparações que não parecem tag |
 | `tests/verify-shared-selection-contract.node.mjs` | 3 | o ensaio é transacional, com timeouts, e termina em rollback sem commit · cada RPC é chamada com a aridade definida na migration mais recente · o leitor de argumentos não se confunde com vírgulas e parênteses dentro de chamadas aninhadas e strings |
-| `tests/api/campaign-years.test.ts` | 3 | anos editoriais da agenda · usa o calendário de São Paulo mesmo quando UTC já virou o ano · aceita somente o ano corrente e o próximo, normalizando os demais |
-| `tests/api/curated-page-previews.test.ts` | 3 | previews das rotas editoriais · mantém todas as coleções públicas sincronizadas com a biblioteca · mantém todas as datas públicas sincronizadas com a agenda |
-| … +55 linhas — lista completa em `context.json` | | |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2038,12 +2039,17 @@ _nenhum item encontrado_
 | D26: o contador de uso da v1 só deve contar origem permitida — por isso | `api/_lib/leadHandler.ts` |
 | linha não foi atualizada (lease expirado ou status já mudou) e nunca deve | `api/_lib/notificationProviders.ts` |
 | O caminho alternativo existe somente sob Vitest e aponta para uma | `api/_lib/publicProductPage.ts` |
+| * Z-029 · Limite de uso por IP e por chave global | `api/_lib/rateLimit.ts` |
+| * Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do | `api/_lib/rateLimit.ts` |
+| if (!allowed) throw new ApiError('Limite diário atingido.', 429, 'rate_limited'); | `api/_lib/rateLimit.ts` |
+| @param limit          Número máximo de requisições na janela. | `api/_lib/rateLimit.ts` |
 | Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site. | `api/_lib/siteDatabase.ts` |
 | mínimo — ver docs/RUNBOOK_SITE_API_CUTOVER.md) tem prioridade sobre | `api/_lib/siteDatabase.ts` |
 | PostgREST. Uma resposta 200 malformada não pode confirmar para Resend ou | `api/_lib/siteDatabase.ts` |
 | * Tempo limite próprio da chamada; com `signal`, o que vencer primeiro cancela. */ | `api/_lib/siteDatabase.ts` |
 | resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio | `api/_lib/siteDatabase.ts` |
 | os formulários abertos pela URL da branch recebiam 403. Mesma validação de host. | `api/_lib/siteOrigin.ts` |
+| * Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação | `api/_lib/validatedHandler.ts` |
 | o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`. | `api/_lib/schemas/briefingAsset.ts` |
 | * E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */ | `api/_lib/schemas/lead.ts` |
 | D8: a forma aceita a vigente e a anterior; a data-limite da anterior é | `api/_lib/schemas/lead.ts` |

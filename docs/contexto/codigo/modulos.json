@@ -144,9 +144,9 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 32,
+   "arquivos": 34,
    "testes": 0,
-   "linhas": 3808,
+   "linhas": 3976,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -157,6 +157,7 @@
    "tabelas": [],
    "rpcs": [
     "check_cron_heartbeats",
+    "check_site_rate_limit",
     "claim_site_commercial_team_alert",
     "claim_site_notification_deliveries",
     "claim_site_quote_notification",
@@ -211,6 +212,7 @@
     "tabelas": [],
     "rpcs": [
      "check_cron_heartbeats",
+     "check_site_rate_limit",
      "claim_site_commercial_team_alert",
      "create_site_contact_request",
      "create_site_quote_request",

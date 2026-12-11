@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 292,
- "arestas": 729,
+ "nos": 294,
+ "arestas": 734,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -25,6 +25,10 @@
    "importado_por": 17
   },
   {
+   "arquivo": "api/_lib/observability.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 16
   },
@@ -39,10 +43,6 @@
   {
    "arquivo": "api/_lib/leadHandler.ts",
    "importado_por": 15
-  },
-  {
-   "arquivo": "api/_lib/observability.ts",
-   "importado_por": 14
   },
   {
    "arquivo": "src/lib/hooks.ts",
@@ -77,6 +77,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "api/_lib/apiTypes.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "shared/pageMeta.ts",
    "importado_por": 11
   },
@@ -87,10 +91,6 @@
   {
    "arquivo": "src/lib/http.ts",
    "importado_por": 11
-  },
-  {
-   "arquivo": "api/_lib/apiTypes.ts",
-   "importado_por": 10
   },
   {
    "arquivo": "api/_lib/publicProductPage.ts",
@@ -192,6 +192,8 @@
   ]
  },
  "orfaos": [
+  "api/_lib/rateLimit.ts",
+  "api/_lib/validatedHandler.ts",
   "src/components/OfflineBanner.tsx",
   "src/lib/featureFlags.ts",
   "src/lib/image/palette.ts",

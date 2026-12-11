@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2a4c3b18a1f23c46dd47197d004ea9d135734a6d",
+  "sha": "94b3c0d3f4bed3cdb1e98eef6ec717c3f673ee55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 17:11 UTC",
-  "files_total": 1102,
-  "code_files": 766,
-  "code_lines": 119720,
+  "generated_at": "2026-12-11 22:45 UTC",
+  "files_total": 1106,
+  "code_files": 770,
+  "code_lines": 120057,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "49a40886c0f4eee3",
+ "facts_hash": "ccc4a620645059a8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 368,
+   ".ts": 372,
    ".sql": 151,
    ".tsx": 144,
    ".mjs": 94,
@@ -10236,8 +10236,8 @@
   },
   {
    "module": "api",
-   "files": 50,
-   "lines": 6617,
+   "files": 52,
+   "lines": 6785,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10277,9 +10277,9 @@
     "pageShell.ts: ServerContentFact, ServerContentSection, ServerContent, PublicPageMetadata, renderPageShell, fallbackPageShell",
     "productContent.ts: readProductContent, resetProductContentCacheForTests",
     "publicProductPage.ts: NETWORK_TIMEOUT_MS, PublicProductRow, PublicProductPageError, configuredSiteOrigin, validProductIdentifier, fetchPublicProduct",
+    "rateLimit.ts: RateLimitResult, RateLimitDb, RateLimiter, createRateLimiter",
     "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, revokeSharedSelection",
-    "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse",
-    "siteOrigin.ts: allowedSiteOrigins"
+    "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -10337,10 +10337,12 @@
     "api/_lib/pageShell.ts",
     "api/_lib/productContent.ts",
     "api/_lib/publicProductPage.ts",
+    "api/_lib/rateLimit.ts",
     "api/_lib/sharedSelections.ts",
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
     "api/_lib/siteRpcContract.ts",
+    "api/_lib/validatedHandler.ts",
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
     "api/_lib/schemas/briefingAsset.ts",
@@ -11254,8 +11256,8 @@
   },
   {
    "module": "tests",
-   "files": 146,
-   "lines": 20485,
+   "files": 148,
+   "lines": 20654,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11270,9 +11272,9 @@
     "inventario-banco-sql.node.mjs: scripts/inventario/banco.sql contra um PostgreSQL de verdade, descartável, com as migrations reais de site-supabase/supabase/migrations. Prova o que o teste estático não prova: a consulta roda inteira numa transação SOMENTE LEITURA, como papel de leitura, e devolve o que promete. Precisa de initdb/p …",
     "inventario-estado.node.mjs: Guarda do inventário do estado real: funções puras e CLI de scripts/inventario/. Nenhum teste toca banco, rede externa ou credencial — respostas sintéticas, `fetch` falso e, nos testes de CLI, um servidor HTTP em 127.0.0.1 e um repositório git descartável. O banco.sql contra um PostgreSQL de verdade …",
     "vendor-pg4-headers.node.mjs: Gate do plano Z (Z-005): todo arquivo portado do Promo Gifts V4 carrega o cabeçalho de origem. Sem isso, correção feita no V4 não é rastreável aqui e vira duas verdades sobre a mesma regra de catálogo.",
-    "payload-size.contract.test.ts: E-024: corpo acima do teto é recusado com 413 ANTES de qualquer parse, e o `rawBody` não é lido quando o `content-length` já excede.",
-    "app-shell-sem-tela-branca.test.ts: @vitest-environment node",
-    "areas-seguras-e-camadas.test.ts: @vitest-environment node"
+    "rateLimit.test.ts: Z-029 · Testes do rateLimit",
+    "validatedHandler.test.ts: Z-029 · Testes do validatedHandler",
+    "payload-size.contract.test.ts: E-024: corpo acima do teto é recusado com 413 ANTES de qualquer parse, e o `rawBody` não é lido quando o `content-length` já excede."
    ],
    "deps": [
     "@testing-library/react",
@@ -11288,7 +11290,8 @@
     "node:util",
     "react",
     "react-router-dom",
-    "vitest"
+    "vitest",
+    "zod"
    ],
    "imports_modules": [
     "api",
@@ -11370,6 +11373,7 @@
     "tests/api/product-page-alert.test.ts",
     "tests/api/product-page-shell-alert.test.ts",
     "tests/api/product-page.test.ts",
+    "tests/api/rateLimit.test.ts",
     "tests/api/retention.test.ts",
     "tests/api/robots.test.ts",
     "tests/api/serverless-hardening.test.ts",
@@ -11378,9 +11382,8 @@
     "tests/api/site-page.test.ts",
     "tests/api/sitemap-idea-landings.test.ts",
     "tests/api/sitemap.test.ts",
-    "tests/api/vercelContract.test.ts",
-    "tests/api/webhookSignature.test.ts",
-    "tests/api/contracts/backward-compatibility.contract.test.ts"
+    "tests/api/validatedHandler.test.ts",
+    "tests/api/vercelContract.test.ts"
    ]
   }
  ],
@@ -12009,6 +12012,9 @@
    ],
    "cancel_site_notification_backlog": [
     "src/lib/commercialBackoffice.ts"
+   ],
+   "check_site_rate_limit": [
+    "api/_lib/rateLimit.ts"
    ],
    "claim_my_quote_requests": [
     "src/lib/customerAccount.ts"
@@ -12995,6 +13001,10 @@
     "msg": "invalid app shell"
    },
    {
+    "file": "api/_lib/rateLimit.ts",
+    "msg": "Limite diário atingido."
+   },
+   {
     "file": "api/_lib/sharedSelections.ts",
     "msg": "A composição de kit da seleção é inválida."
    },
@@ -13089,6 +13099,10 @@
    {
     "file": "api/_lib/siteDatabase.ts",
     "msg": "site_rpc_${name}_failed"
+   },
+   {
+    "file": "api/_lib/validatedHandler.ts",
+    "msg": "Dados inválidos na requisição."
    },
    {
     "file": "docs/audits/closure-review-20260912/notifications.mjs",
@@ -14279,6 +14293,22 @@
     "text": "O caminho alternativo existe somente sob Vitest e aponta para uma"
    },
    {
+    "file": "api/_lib/rateLimit.ts",
+    "text": "* Z-029 · Limite de uso por IP e por chave global"
+   },
+   {
+    "file": "api/_lib/rateLimit.ts",
+    "text": "* Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do"
+   },
+   {
+    "file": "api/_lib/rateLimit.ts",
+    "text": "if (!allowed) throw new ApiError('Limite diário atingido.', 429, 'rate_limited');"
+   },
+   {
+    "file": "api/_lib/rateLimit.ts",
+    "text": "@param limit          Número máximo de requisições na janela."
+   },
+   {
     "file": "api/_lib/siteDatabase.ts",
     "text": "Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site."
    },
@@ -14301,6 +14331,10 @@
    {
     "file": "api/_lib/siteOrigin.ts",
     "text": "os formulários abertos pela URL da branch recebiam 403. Mesma validação de host."
+   },
+   {
+    "file": "api/_lib/validatedHandler.ts",
+    "text": "* Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação"
    },
    {
     "file": "api/_lib/schemas/briefingAsset.ts",
@@ -16374,6 +16408,11 @@
     "file": "api/_lib/siteDatabase.ts",
     "name": "LEAD_PREFLIGHT_TIMEOUT_MS",
     "value": "2_500"
+   },
+   {
+    "file": "api/_lib/validatedHandler.ts",
+    "name": "API_TIMEOUT_MS",
+    "value": "20_000"
    },
    {
     "file": "api/_lib/webhookSignature.ts",
@@ -31696,6 +31735,38 @@
     "name": "usa o shell incluso no mesmo deployment e nunca consulta a origem pública"
    },
    {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "createRateLimiter — in-memory (db=null)"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "permite requisições dentro do limite"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "bloqueia quando ultrapassa o limite"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "keys diferentes não interferem entre si"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "createRateLimiter — com db simulado"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "usa o valor da RPC quando disponível"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "cai para in-memory quando RPC falha"
+   },
+   {
+    "file": "tests/api/rateLimit.test.ts",
+    "name": "bloqueia quando RPC retorna false"
+   },
+   {
     "file": "tests/api/retention.test.ts",
     "name": "tarefa de retenção"
    },
@@ -32030,6 +32101,34 @@
    {
     "file": "tests/api/sitemap.test.ts",
     "name": "produto sem data nenhuma continua no sitemap, só sem lastmod"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "validatedHandler"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "chama fn com body válido"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "retorna 422 quando body inválido"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "retorna 422 com fields quando campo ausente"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "retorna 503 quando fn lança AbortError"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "timeout é definido como 20 000 ms"
+   },
+   {
+    "file": "tests/api/validatedHandler.test.ts",
+    "name": "responde 204 a OPTIONS (pré-vôo CORS)"
    },
    {
     "file": "tests/api/vercelContract.test.ts",
@@ -41122,6 +41221,13 @@
     "where": [
      "compara:src/components/QuoteDrawer.tsx"
     ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `check_site_rate_limit` chamada mas não definida nas migrations/types",
+    "where": [
+     "api/_lib/rateLimit.ts"
+    ]
    }
   ],
   "gaps": [
@@ -42346,6 +42452,29 @@
     }
    ]
   },
+  "api/_lib/rateLimit.ts": {
+   "path": "api/_lib/rateLimit.ts",
+   "lines": 88,
+   "exports": [
+    "interface RateLimitResult",
+    "interface RateLimitDb",
+    "interface RateLimiter",
+    "function createRateLimiter"
+   ],
+   "rpc": [
+    "check_site_rate_limit"
+   ],
+   "errors": [
+    "Limite diário atingido."
+   ],
+   "rule_comments": [
+    "* Z-029 · Limite de uso por IP e por chave global",
+    "* Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do",
+    "if (!allowed) throw new ApiError('Limite diário atingido.', 429, 'rate_limited');",
+    "@param limit          Número máximo de requisições na janela."
+   ],
+   "doc": "Z-029 · Limite de uso por IP e por chave global Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do banco do site (criada pela migration Z-239). Antes de Z-239 chegar à main, ou se a RPC falhar, recai em um contador in-memory de melhor esforço — avisado no log, não sigiloso para …"
+  },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
    "lines": 161,
@@ -42483,6 +42612,28 @@
     "type SiteRpcArgs"
    ],
    "doc": "E-175: os tipos do banco moram em `shared/`; a camada de funcoes nao depende mais de `src/`."
+  },
+  "api/_lib/validatedHandler.ts": {
+   "path": "api/_lib/validatedHandler.ts",
+   "lines": 80,
+   "exports": [
+    "const API_TIMEOUT_MS",
+    "type ValidatedContext",
+    "function validatedHandler"
+   ],
+   "errors": [
+    "Dados inválidos na requisição."
+   ],
+   "params": [
+    {
+     "name": "API_TIMEOUT_MS",
+     "value": "20_000"
+    }
+   ],
+   "rule_comments": [
+    "* Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação"
+   ],
+   "doc": "Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação `validatedHandler(schema, fn)` encapsula: - Parse do corpo JSON com Zod (422 em caso de falha) - Timeout de 20 s via AbortController (503 se a fn demorar mais) - Envelope de erro via ApiError / sendApiError - CORS básico (pré-vô …"
   },
   "api/_lib/webhookSignature.ts": {
    "path": "api/_lib/webhookSignature.ts",
@@ -56299,6 +56450,22 @@
     "usa o shell incluso no mesmo deployment e nunca consulta a origem pública"
    ]
   },
+  "tests/api/rateLimit.test.ts": {
+   "path": "tests/api/rateLimit.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "doc": "Z-029 · Testes do rateLimit",
+   "tests": [
+    "createRateLimiter — in-memory (db=null)",
+    "permite requisições dentro do limite",
+    "bloqueia quando ultrapassa o limite",
+    "keys diferentes não interferem entre si",
+    "createRateLimiter — com db simulado",
+    "usa o valor da RPC quando disponível",
+    "cai para in-memory quando RPC falha",
+    "bloqueia quando RPC retorna false"
+   ]
+  },
   "tests/api/retention.test.ts": {
    "path": "tests/api/retention.test.ts",
    "lines": 454,
@@ -56462,6 +56629,30 @@
     "prefere updated_at quando a fonte oferece as duas datas",
     "não pede updated_at da view canônica, que não tem essa coluna",
     "produto sem data nenhuma continua no sitemap, só sem lastmod"
+   ]
+  },
+  "tests/api/validatedHandler.test.ts": {
+   "path": "tests/api/validatedHandler.test.ts",
+   "lines": 105,
+   "is_test": true,
+   "zod": [
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ name: z.string().min(1) }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Z-029 · Testes do validatedHandler",
+   "tests": [
+    "validatedHandler",
+    "chama fn com body válido",
+    "retorna 422 quando body inválido",
+    "retorna 422 com fields quando campo ausente",
+    "retorna 503 quando fn lança AbortError",
+    "timeout é definido como 20 000 ms",
+    "responde 204 a OPTIONS (pré-vôo CORS)"
    ]
   },
   "tests/api/vercelContract.test.ts": {
@@ -57618,10 +57809,23 @@
   }
  },
  "git": {
-  "sha": "2a4c3b18a1f23c46dd47197d004ea9d135734a6d",
+  "sha": "94b3c0d3f4bed3cdb1e98eef6ec717c3f673ee55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "94b3c0d",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)",
+    "files": [
+     "api/_lib/rateLimit.ts",
+     "api/_lib/validatedHandler.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/rateLimit.test.ts",
+     "tests/api/validatedHandler.test.ts"
+    ]
+   },
    {
     "sha": "2a4c3b1",
     "date": "2026-12-11",
@@ -58152,58 +58356,16 @@
      "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
      "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql"
     ]
-   },
-   {
-    "sha": "321da98",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(ci): docs/ci/README gerado dos blocos # docs: de cada workflow (retoma a PR #377) (#499)",
-    "files": [
-     ".github/workflows/catalog-contract.yml",
-     ".github/workflows/ci-health.yml",
-     ".github/workflows/codeql.yml",
-     ".github/workflows/cron-external-check.yml",
-     ".github/workflows/database.yml",
-     ".github/workflows/dependency-review.yml",
-     ".github/workflows/graphify.yml",
-     ".github/workflows/monthly-database-review.yml",
-     ".github/workflows/production-drift.yml",
-     ".github/workflows/quality.yml",
-     ".github/workflows/release-observation.yml",
-     ".github/workflows/release.yml",
-     ".github/workflows/secrets-rotation-reminder.yml",
-     ".github/workflows/stale-branches.yml",
-     ".github/workflows/workflows-lint.yml",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/agentes/contexto-agentes.md",
-     "docs/ci/README.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/ci/render-workflow-docs.mjs",
-     "tests/render-workflow-docs.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    13
+    14
    ],
    [
     ".github/workflows/release.yml",
-    6
-   ],
-   [
-    "docs/AUTOMACAO_LOCAL.md",
-    4
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
-    "scripts/automation.config.json",
-    4
+    5
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -58218,6 +58380,10 @@
     4
    ],
    [
+    "docs/AUTOMACAO_LOCAL.md",
+    3
+   ],
+   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
@@ -58227,6 +58393,14 @@
    ],
    [
     "e2e/smoke.spec.ts",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
     3
    ],
    [
@@ -58250,10 +58424,6 @@
     3
    ],
    [
-    ".github/workflows/production-drift.yml",
-    3
-   ],
-   [
     "tests/scripts/operational-docs.test.ts",
     2
    ],
@@ -58263,6 +58433,10 @@
    ],
    [
     "api/_lib/contracts.ts",
+    2
+   ],
+   [
+    "docs/GUIA_DE_VOZ.md",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2a4c3b18a1f23c46dd47197d004ea9d135734a6d",
+  "commit": "94b3c0d3f4bed3cdb1e98eef6ec717c3f673ee55",
   "branch": "main",
-  "data_commit": "2026-12-11T16:57:16Z",
+  "data_commit": "2026-12-11T22:36:12Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "94b3c0d",
+    "data": "2026-12-11",
+    "assunto": "feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)"
+   },
    {
     "sha": "2a4c3b1",
     "data": "2026-12-11",
@@ -126,26 +131,17 @@
     "sha": "89b7744",
     "data": "2026-12-08",
     "assunto": "fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)"
-   },
-   {
-    "sha": "6bbe051",
-    "data": "2026-12-08",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 68
-   },
-   {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 48
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -156,8 +152,12 @@
     "mudancas": 43
    },
    {
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 43
+   },
+   {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -168,11 +168,11 @@
     "mudancas": 30
    },
    {
-    "pasta": "package.json",
-    "mudancas": 29
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 28
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "pasta": "package.json",
     "mudancas": 28
    },
    {
@@ -188,18 +188,18 @@
     "mudancas": 26
    },
    {
-    "pasta": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 24
+    "pasta": "analise-prs/funcionalidades.csv",
+    "mudancas": 23
    },
    {
-    "pasta": "analise-prs/funcionalidades.csv",
+    "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -242,12 +242,12 @@
     "mudancas": 25
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "arquivo": "package-lock.json",
     "mudancas": 22
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 22
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 21
    },
    {
     "arquivo": ".github/workflows/release.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 271
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1285,
-  "arquivos_codigo": 614,
-  "linhas_codigo": 93699,
+  "arquivos_total": 1289,
+  "arquivos_codigo": 618,
+  "linhas_codigo": 94036,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,15 +332,15 @@
   "tabelas": 28,
   "migrations": 95,
   "cron_jobs": 0,
-  "testes": 370,
+  "testes": 372,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 221
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 32,
-   "linhas": 3808
+   "arquivos": 34,
+   "linhas": 3976
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -815,8 +815,8 @@
    "linhas": 178
   },
   "tests/api": {
-   "arquivos": 46,
-   "linhas": 8417
+   "arquivos": 48,
+   "linhas": 8586
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1142,7 +1142,9 @@
   "tabelas_sem_rls": [],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [],
-  "rpcs_sem_definicao": [],
+  "rpcs_sem_definicao": [
+   "check_site_rate_limit"
+  ],
   "componentes_orfaos": [
    "src/components/OfflineBanner.tsx"
   ],
