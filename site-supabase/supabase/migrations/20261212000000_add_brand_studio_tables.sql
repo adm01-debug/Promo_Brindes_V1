@@ -1,0 +1,462 @@
+﻿-- Z-239: DDL lote ZD-07 — tabelas do estudio de marca (brand studio)
+-- Autorizado em 02/12 pelo dono (docs/decisoes/2026-12-02-zd-respostas.md ZD-07).
+-- Depende: PRs #353 e #357 mergeadas (apagamento do titular) OK 03/12.
+-- Padrao: todas as tabelas em site_private; acesso exclusivo via RPCs SECURITY DEFINER.
+-- Nao depende de nenhuma tela -- gate C nao bloqueia este DDL.
+--
+-- Tabelas criadas:
+--   customer_brand_kits   -- kit de identidade visual (limite 5/conta)
+--   customer_kits         -- kit de brindes montado (limite 20/conta)
+--   customer_magazines    -- revista digital gerada (limite 20/conta)
+--   customer_mockups      -- mockup salvo (limite 50/conta)
+--   customer_moments      -- datas da empresa no calendario (limite 50/conta)
+--   site_rate_limits      -- janelas deslizantes de uso por chave
+--
+-- RPCs publicas criadas:
+--   check_site_rate_limit(text, interval, int) -> boolean
+--   increment_magazine_open(text)
+--
+-- erase_customer_data: estendida para cobrir as tabelas novas.
+-- storage_deletion_queue: constraint ampliada para bucket customer-brand-assets (Z-240).
+
+-- 1. customer_brand_kits
+create table site_private.customer_brand_kits (
+  id            uuid        primary key default gen_random_uuid(),
+  owner_id      uuid        not null references auth.users(id) on delete cascade,
+  nome          text        not null check (length(nome) between 1 and 80),
+  cores         jsonb       not null default '{}' check (jsonb_typeof(cores) = 'object'),
+  logo_asset_id uuid        references site_private.customer_briefing_assets(id) on delete set null,
+  consent_at    timestamptz,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+
+create index customer_brand_kits_owner_idx
+  on site_private.customer_brand_kits (owner_id, created_at desc, id);
+
+alter table site_private.customer_brand_kits enable row level security;
+alter table site_private.customer_brand_kits force row level security;
+revoke all on site_private.customer_brand_kits from public, anon, authenticated;
+grant select, insert, update, delete on site_private.customer_brand_kits to service_role;
+
+comment on table site_private.customer_brand_kits is
+  'Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. '
+  'Finalidade: personalizacao de revistas, mockups e kits. Retencao: ate apagamento. '
+  'Base legal: consentimento (consent_at). Apagamento: erase_customer_data + cascade.';
+
+-- 2. customer_kits
+create table site_private.customer_kits (
+  id         uuid        primary key default gen_random_uuid(),
+  owner_id   uuid        not null references auth.users(id) on delete cascade,
+  nome       text        not null check (length(nome) between 1 and 100),
+  identity   jsonb       not null default '{}' check (jsonb_typeof(identity) = 'object'),
+  items      jsonb       not null default '[]' check (jsonb_typeof(items) = 'array'),
+  box        text        check (length(box) <= 80),
+  mensagem   text        check (length(mensagem) <= 500),
+  archived   boolean     not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index customer_kits_owner_active_idx
+  on site_private.customer_kits (owner_id, created_at desc, id)
+  where not archived;
+create index customer_kits_owner_archived_idx
+  on site_private.customer_kits (owner_id, created_at desc)
+  where archived;
+
+alter table site_private.customer_kits enable row level security;
+alter table site_private.customer_kits force row level security;
+revoke all on site_private.customer_kits from public, anon, authenticated;
+grant select, insert, update, delete on site_private.customer_kits to service_role;
+
+comment on table site_private.customer_kits is
+  'Kit de brindes montado pelo titular. Limite 20/conta. '
+  'Retencao: ate apagamento. Apagamento: cascade.';
+
+-- 3. customer_magazines
+create table site_private.customer_magazines (
+  id              uuid        primary key default gen_random_uuid(),
+  owner_id        uuid        not null references auth.users(id) on delete cascade,
+  nome            text        not null check (length(nome) between 1 and 100),
+  modelo          text        not null check (length(modelo) between 1 and 80),
+  selection_token text        check (length(selection_token) <= 160),
+  branding        jsonb       not null default '{}' check (jsonb_typeof(branding) = 'object'),
+  items_snapshot  jsonb       not null default '[]' check (jsonb_typeof(items_snapshot) = 'array'),
+  open_count      integer     not null default 0 check (open_count >= 0),
+  archived        boolean     not null default false,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+
+create index customer_magazines_owner_active_idx
+  on site_private.customer_magazines (owner_id, created_at desc, id)
+  where not archived;
+create index customer_magazines_token_idx
+  on site_private.customer_magazines (selection_token)
+  where selection_token is not null;
+
+alter table site_private.customer_magazines enable row level security;
+alter table site_private.customer_magazines force row level security;
+revoke all on site_private.customer_magazines from public, anon, authenticated;
+grant select, insert, update, delete on site_private.customer_magazines to service_role;
+
+comment on table site_private.customer_magazines is
+  'Revista digital gerada pelo titular. Limite 20/conta. '
+  'open_count incrementado via RPC increment_magazine_open. '
+  'Retencao: ate apagamento. Apagamento: cascade.';
+
+-- 4. customer_mockups
+create table site_private.customer_mockups (
+  id             uuid        primary key default gen_random_uuid(),
+  owner_id       uuid        not null references auth.users(id) on delete cascade,
+  sku            text        not null check (length(sku) between 1 and 80),
+  area           jsonb       not null default '{}' check (jsonb_typeof(area) = 'object'),
+  logo_asset_id  uuid        references site_private.customer_briefing_assets(id) on delete set null,
+  image_asset_id uuid        references site_private.customer_briefing_assets(id) on delete set null,
+  created_at     timestamptz not null default now()
+);
+
+create index customer_mockups_owner_idx
+  on site_private.customer_mockups (owner_id, created_at desc, id);
+create index customer_mockups_sku_idx
+  on site_private.customer_mockups (sku);
+
+alter table site_private.customer_mockups enable row level security;
+alter table site_private.customer_mockups force row level security;
+revoke all on site_private.customer_mockups from public, anon, authenticated;
+grant select, insert, update, delete on site_private.customer_mockups to service_role;
+
+comment on table site_private.customer_mockups is
+  'Mockup "ver com minha marca" salvo. Limite 50/conta. '
+  'Produto fora de linha: imagem mantida, SKU indisponivel na tela. '
+  'Retencao: ate apagamento. Apagamento: cascade.';
+
+-- 5. site_rate_limits
+create table site_private.site_rate_limits (
+  key          text        primary key check (length(key) between 1 and 200),
+  window_start timestamptz not null default now(),
+  used         integer     not null default 0 check (used >= 0),
+  updated_at   timestamptz not null default now()
+);
+
+create index site_rate_limits_window_idx
+  on site_private.site_rate_limits (window_start)
+  where used > 0;
+
+alter table site_private.site_rate_limits enable row level security;
+alter table site_private.site_rate_limits force row level security;
+revoke all on site_private.site_rate_limits from public, anon, authenticated;
+grant select, insert, update, delete on site_private.site_rate_limits to service_role;
+
+comment on table site_private.site_rate_limits is
+  'Contadores de uso por chave e janela deslizante. '
+  'Chave = feature:user_id ou feature:global. Sem dados pessoais. '
+  'Portada de check_edge_rate_limit do Promo Gifts V4.';
+
+-- 6. customer_moments
+create table site_private.customer_moments (
+  id         uuid        primary key default gen_random_uuid(),
+  owner_id   uuid        not null references auth.users(id) on delete cascade,
+  titulo     text        not null check (length(titulo) between 1 and 100),
+  data       date        not null,
+  remind_at  timestamptz,
+  origem     text        check (length(origem) <= 80),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index customer_moments_owner_date_idx
+  on site_private.customer_moments (owner_id, data asc, id);
+
+alter table site_private.customer_moments enable row level security;
+alter table site_private.customer_moments force row level security;
+revoke all on site_private.customer_moments from public, anon, authenticated;
+grant select, insert, update, delete on site_private.customer_moments to service_role;
+
+comment on table site_private.customer_moments is
+  'Datas da empresa salvas pelo titular. Limite 50/conta. '
+  'Lembrete (remind_at) so com consentimento (D7). Retencao: ate apagamento.';
+
+-- 7. Ampliar constraint do storage_deletion_queue para brand assets (Z-240)
+alter table site_private.storage_deletion_queue drop constraint if exists storage_deletion_queue_bucket_check;
+alter table site_private.storage_deletion_queue add constraint storage_deletion_queue_bucket_check
+  check (bucket in ('customer-briefing-assets', 'customer-proposals', 'customer-brand-assets'));
+
+-- 8. RPC check_site_rate_limit
+-- Verifica e incrementa o contador para a chave informada dentro da janela.
+-- TRUE: uso dentro do limite (incrementado). FALSE: limite atingido (nao incrementado).
+-- Portada de supabase/functions/rate-limit-check/index.ts + check_edge_rate_limit do V4.
+create or replace function public.check_site_rate_limit(
+  p_key    text,
+  p_window interval,
+  p_limit  integer
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_now        timestamptz := now();
+  v_window_sec numeric     := extract(epoch from p_window);
+  v_new_used   integer;
+begin
+  if length(coalesce(p_key, '')) not between 1 and 200 then
+    raise exception using errcode = '22023', message = 'invalid_rate_limit_key';
+  end if;
+  if p_limit < 1 or v_window_sec < 1 then
+    raise exception using errcode = '22023', message = 'invalid_rate_limit_params';
+  end if;
+
+  insert into site_private.site_rate_limits (key, window_start, used, updated_at)
+  values (p_key, v_now, 1, v_now)
+  on conflict (key) do update
+    set
+      window_start = case
+        when v_now - site_private.site_rate_limits.window_start
+             >= make_interval(secs => v_window_sec)
+        then v_now
+        else site_private.site_rate_limits.window_start
+      end,
+      used = case
+        when v_now - site_private.site_rate_limits.window_start
+             >= make_interval(secs => v_window_sec)
+        then 1
+        else site_private.site_rate_limits.used + 1
+      end,
+      updated_at = v_now
+    where
+      v_now - site_private.site_rate_limits.window_start
+        >= make_interval(secs => v_window_sec)
+      or site_private.site_rate_limits.used < p_limit
+  returning used into v_new_used;
+
+  if v_new_used is null then
+    return false;
+  end if;
+
+  return v_new_used <= p_limit;
+end;
+$$;
+
+revoke all on function public.check_site_rate_limit(text, interval, integer) from public, anon, authenticated;
+grant execute on function public.check_site_rate_limit(text, interval, integer) to service_role, site_api;
+
+comment on function public.check_site_rate_limit(text, interval, integer) is
+  'Verifica e incrementa uso para p_key em p_window. '
+  'TRUE = dentro do limite; FALSE = limite atingido. '
+  'Uso: api/_lib/rateLimit.ts. Portada de check_edge_rate_limit V4.';
+
+-- 9. RPC increment_magazine_open
+create or replace function public.increment_magazine_open(p_token text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if length(coalesce(p_token, '')) not between 10 and 160 then
+    raise exception using errcode = '22023', message = 'invalid_magazine_token';
+  end if;
+
+  update site_private.customer_magazines
+  set open_count = open_count + 1,
+      updated_at = now()
+  where selection_token = p_token
+    and not archived;
+end;
+$$;
+
+revoke all on function public.increment_magazine_open(text) from public, anon, authenticated;
+grant execute on function public.increment_magazine_open(text) to service_role, site_api, anon, authenticated;
+
+comment on function public.increment_magazine_open(text) is
+  'Incrementa open_count na revista via selection_token. '
+  'Sem JWT; chamada por api/shared-selections.ts.';
+
+-- 10. Estender erase_customer_data para cobrir tabelas do estudio (Z-239)
+-- Recria a funcao incluindo delete das 5 tabelas novas e limpeza de rate limits.
+-- Fonte base: 20261202140000_erasure_quote_backlog_via_core.sql.
+create or replace function public.erase_customer_data(p_email text, p_user_id uuid default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_email text := site_private.normalize_email(p_email);
+  v_email_hash text;
+  v_quote_ids uuid[];
+  v_user_ids uuid[];
+  v_erased_ids uuid[];
+  v_contact_ids uuid[];
+  v_adjustment_ids uuid[];
+  v_quotes integer := 0;
+  v_contacts integer := 0;
+  v_profiles integer := 0;
+  v_documents integer := 0;
+  v_users integer := 0;
+  v_kit_names integer := 0;
+  v_notifications integer := 0;
+  v_studio_rows integer := 0;
+begin
+  if length(v_email) not between 5 and 160 or v_email !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' then
+    raise exception using errcode = '22023', message = 'invalid_erasure_email';
+  end if;
+  v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'hex');
+
+  select coalesce(array_agg(distinct candidate.user_id), '{}'::uuid[]) into v_user_ids
+  from (
+    select profile.user_id from site_private.customer_profiles profile where profile.verified_email = v_email
+    union
+    select user_record.id from auth.users user_record where lower(user_record.email) = v_email
+  ) candidate
+  where p_user_id is null or candidate.user_id = p_user_id;
+
+  select coalesce(array_agg(id), '{}'::uuid[]) into v_quote_ids
+  from site_private.quote_requests
+  where customer_user_id = any(v_user_ids)
+     or (email = v_email and (p_user_id is null or customer_user_id is null));
+
+  select coalesce(array_agg(adjustment.id), '{}'::uuid[]) into v_adjustment_ids
+  from site_private.quote_adjustment_requests adjustment
+  where adjustment.quote_request_id = any(v_quote_ids)
+     or adjustment.requested_by = any(v_user_ids);
+
+  insert into site_private.storage_deletion_queue (bucket, object_path)
+  select document.storage_bucket, document.storage_path
+  from site_private.proposal_documents document
+  where document.quote_request_id = any(v_quote_ids)
+  on conflict (bucket, object_path) do update
+    set queued_at = least(site_private.storage_deletion_queue.queued_at, excluded.queued_at);
+
+  delete from site_private.proposal_documents where quote_request_id = any(v_quote_ids);
+  get diagnostics v_documents = row_count;
+
+  update site_private.quote_adjustment_requests
+    set message = '[apagado a pedido do titular]', updated_at = now()
+    where requested_by = any(v_user_ids);
+
+  with erased as (
+    update site_private.quote_requests request set
+      contact_name = '[apagado a pedido do titular]', company = '[apagado a pedido do titular]',
+      email = 'titular-' || left(md5(request.id::text), 16) || '@erased.invalid',
+      phone = '00000000000', city = null, notes = null, customer_user_id = null,
+      updated_at = now()
+    where request.id = any(v_quote_ids)
+    returning id
+  )
+  select coalesce(array_agg(id), '{}'::uuid[]) into v_erased_ids from erased;
+  get diagnostics v_quotes = row_count;
+
+  select coalesce(array_agg(id), '{}'::uuid[]) into v_contact_ids
+  from site_private.contact_requests
+  where customer_user_id = any(v_user_ids)
+     or (email = v_email and (p_user_id is null or customer_user_id is null));
+
+  update site_private.contact_requests set
+    contact_name = '[apagado a pedido do titular]',
+    email = 'titular-' || left(md5(id::text), 16) || '@erased.invalid',
+    phone = coalesce(nullif(phone,''), '00000000000'), message = '[apagado a pedido do titular]',
+    customer_user_id = null, updated_at = now()
+  where id = any(v_contact_ids);
+  get diagnostics v_contacts = row_count;
+
+  -- Apagar dados do estudio de marca (Z-239)
+  delete from site_private.site_rate_limits
+  where exists (
+    select 1 from unnest(v_user_ids) as u(uid)
+    where site_private.site_rate_limits.key like '%:' || u.uid::text
+  );
+
+  with studio as (
+    delete from site_private.customer_moments where owner_id = any(v_user_ids)
+    returning 1
+  ) select count(*) into v_studio_rows from studio;
+
+  with studio as (
+    delete from site_private.customer_magazines where owner_id = any(v_user_ids)
+    returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+
+  with studio as (
+    delete from site_private.customer_kits where owner_id = any(v_user_ids)
+    returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+
+  with studio as (
+    delete from site_private.customer_mockups where owner_id = any(v_user_ids)
+    returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+
+  with studio as (
+    delete from site_private.customer_brand_kits where owner_id = any(v_user_ids)
+    returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+
+  update site_private.customer_kit_history set
+    name = '[apagado a pedido do titular]', updated_at = now()
+  where customer_user_id = any(v_user_ids);
+  get diagnostics v_kit_names = row_count;
+
+  perform site_private.cancel_ineligible_notification_backlog(
+    v_erased_ids, v_contact_ids, v_adjustment_ids
+  );
+  get diagnostics v_notifications = row_count;
+
+  with profiles_deleted as (
+    delete from site_private.customer_profiles
+    where user_id = any(v_user_ids)
+    returning user_id
+  )
+  select count(*) into v_profiles from profiles_deleted;
+
+  with users_deleted as (
+    delete from auth.users
+    where id = any(v_user_ids)
+    returning id
+  )
+  select count(*) into v_users from users_deleted;
+
+  if v_users > 0 or v_profiles > 0 or v_quotes > 0 or v_contacts > 0 then
+    insert into site_private.erased_customer_identities (
+      email_hash, auth_users_deleted
+    ) values (v_email_hash, v_users)
+    on conflict (email_hash) do update
+      set auth_users_deleted = greatest(
+            site_private.erased_customer_identities.auth_users_deleted,
+            excluded.auth_users_deleted
+          );
+  end if;
+
+  insert into site_private.admin_audit_log (event_type, actor_role, payload)
+  values ('customer_data_erased', 'service_role', jsonb_build_object(
+    'emailHash', v_email_hash,
+    'quotesAnonymized', v_quotes,
+    'documentsQueued', v_documents,
+    'contactsAnonymized', v_contacts,
+    'profilesAnonymized', v_profiles,
+    'usersDeleted', v_users,
+    'kitNamesAnonymized', v_kit_names,
+    'notificationsCancelled', v_notifications,
+    'studioRowsDeleted', v_studio_rows
+  ));
+
+  return jsonb_build_object(
+    'quotesAnonymized', v_quotes,
+    'documentsQueued', v_documents,
+    'contactsAnonymized', v_contacts,
+    'profilesAnonymized', v_profiles,
+    'usersDeleted', v_users,
+    'kitNamesAnonymized', v_kit_names,
+    'notificationsCancelled', v_notifications,
+    'studioRowsDeleted', v_studio_rows
+  );
+end;
+$$;
+
+comment on function public.erase_customer_data(text, uuid) is
+  'Apagamento a pedido do titular (LGPD). '
+  'Desde 20261212 (Z-239): cobre customer_brand_kits, customer_kits, '
+  'customer_magazines, customer_mockups, customer_moments, site_rate_limits.';
