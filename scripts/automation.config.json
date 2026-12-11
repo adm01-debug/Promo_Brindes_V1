@@ -502,6 +502,36 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-stage-content",
+      "kind": "legacy",
+      "files": [
+        "scripts/stage-content.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/stage-content.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-139 do plano Z: gera api/_lib/content.generated.json. Roda dentro de npm run build (encadeado após stage-app-shell.mjs); referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-validate-product-content",
+      "kind": "legacy",
+      "files": [
+        "scripts/validate-product-content.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-product-content.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-137 do plano Z: guard da camada de conteúdo por SKU (schema + G10 + T13 + G13 + V06 + Z-141). Roda via alias content:check no npm run check e é importado por scripts/stage-content.mjs; referências literais: package.json:scripts."
+    },
+    {
       "id": "legacy-fe3157cf160e24f3",
       "kind": "legacy",
       "files": [
