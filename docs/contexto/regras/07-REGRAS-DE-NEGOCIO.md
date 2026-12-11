@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94b3c0d3f4` · branch `main` · 2026-12-11 22:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3efd125e99` · branch `main` · 2026-12-11 23:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -491,7 +491,7 @@ Nenhuma nova.
 | `site_private.storage_deletion_queue` | `object_path` | obrigatório; CHECK length(object_path) between 2 and 500 and object_path !~ '(^\|/)\.\.(/\|$)' |
 | `site_private.storage_deletion_queue` | `queued_at` | default now() |
 | `site_private.storage_deletion_queue` | `(tabela)` | primary key (bucket, object_path) |
-| `site_private.storage_deletion_queue` | `(tabela)` | constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals')) |
+| `site_private.storage_deletion_queue` | `(tabela)` | constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals', 'customer-brand-assets')) |
 | `site_private.erased_customer_identities` | `email_sha256` | PK; CHECK email_sha256 ~ '^[0-9a-f]{64}$' |
 | `site_private.erased_customer_identities` | `erased_at` | default now() |
 | `site_private.erased_customer_identities` | `auth_users_deleted` | default 0; CHECK auth_users_deleted >= 0 |
@@ -533,6 +533,52 @@ Nenhuma nova.
 | `site_private.pii_read_audit_log` | `occurred_at` | default now() |
 | `site_private.privacy_notice_versions` | `version` | PK; CHECK version ~ '^\d{4}-\d{2}-\d{2}$' |
 | `site_private.privacy_notice_versions` | `created_at` | default now() |
+| `site_private.customer_brand_kits` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_brand_kits` | `owner_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_brand_kits` | `nome` | obrigatório; CHECK length(nome) between 1 and 80 |
+| `site_private.customer_brand_kits` | `cores` | default '{}'; CHECK jsonb_typeof(cores) = 'object' |
+| `site_private.customer_brand_kits` | `logo_asset_id` | FK → customer_briefing_assets.id on delete set null |
+| `site_private.customer_brand_kits` | `created_at` | default now() |
+| `site_private.customer_brand_kits` | `updated_at` | default now() |
+| `site_private.customer_kits` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_kits` | `owner_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_kits` | `nome` | obrigatório; CHECK length(nome) between 1 and 100 |
+| `site_private.customer_kits` | `identity` | default '{}'; CHECK jsonb_typeof(identity) = 'object' |
+| `site_private.customer_kits` | `items` | default '[]'; CHECK jsonb_typeof(items) = 'array' |
+| `site_private.customer_kits` | `box` | CHECK length(box) <= 80 |
+| `site_private.customer_kits` | `mensagem` | CHECK length(mensagem) <= 500 |
+| `site_private.customer_kits` | `archived` | default false |
+| `site_private.customer_kits` | `created_at` | default now() |
+| `site_private.customer_kits` | `updated_at` | default now() |
+| `site_private.customer_magazines` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_magazines` | `owner_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_magazines` | `nome` | obrigatório; CHECK length(nome) between 1 and 100 |
+| `site_private.customer_magazines` | `modelo` | obrigatório; CHECK length(modelo) between 1 and 80 |
+| `site_private.customer_magazines` | `selection_token` | CHECK length(selection_token) <= 160 |
+| `site_private.customer_magazines` | `branding` | default '{}'; CHECK jsonb_typeof(branding) = 'object' |
+| `site_private.customer_magazines` | `items_snapshot` | default '[]'; CHECK jsonb_typeof(items_snapshot) = 'array' |
+| `site_private.customer_magazines` | `open_count` | default 0; CHECK open_count >= 0 |
+| `site_private.customer_magazines` | `archived` | default false |
+| `site_private.customer_magazines` | `created_at` | default now() |
+| `site_private.customer_magazines` | `updated_at` | default now() |
+| `site_private.customer_mockups` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_mockups` | `owner_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_mockups` | `sku` | obrigatório; CHECK length(sku) between 1 and 80 |
+| `site_private.customer_mockups` | `area` | default '{}'; CHECK jsonb_typeof(area) = 'object' |
+| `site_private.customer_mockups` | `logo_asset_id` | FK → customer_briefing_assets.id on delete set null |
+| `site_private.customer_mockups` | `image_asset_id` | FK → customer_briefing_assets.id on delete set null |
+| `site_private.customer_mockups` | `created_at` | default now() |
+| `site_private.site_rate_limits` | `key` | PK; CHECK length(key) between 1 and 200 |
+| `site_private.site_rate_limits` | `window_start` | default now() |
+| `site_private.site_rate_limits` | `used` | default 0; CHECK used >= 0 |
+| `site_private.site_rate_limits` | `updated_at` | default now() |
+| `site_private.customer_moments` | `id` | PK; default gen_random_uuid() |
+| `site_private.customer_moments` | `owner_id` | obrigatório; FK → users.id on delete cascade |
+| `site_private.customer_moments` | `titulo` | obrigatório; CHECK length(titulo) between 1 and 100 |
+| `site_private.customer_moments` | `data` | obrigatório |
+| `site_private.customer_moments` | `origem` | CHECK length(origem) <= 80 |
+| `site_private.customer_moments` | `created_at` | default now() |
+| `site_private.customer_moments` | `updated_at` | default now() |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -694,7 +740,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `update_site_contact_status` | contact_request_not_found | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
 | `update_site_contact_status` | (dinâmica) format('invalid_status_transition: %s -> %s', v_previous, v_target) | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
 | `update_site_contact_status` | contact_request_changed_concurrently | `site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql` |
-| `erase_customer_data` | invalid_erasure_email | `site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql` |
 | `confirm_site_briefing_asset_sanitized` | invalid_briefing_asset_verification | `site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql` |
 | `confirm_site_briefing_asset_sanitized` | briefing_asset_verification_conflict | `site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql` |
 | `create_my_briefing_asset` | authentication_required | `site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql` |
@@ -706,6 +751,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_site_quote_request` | invalid_kit_composition | `site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql` |
 | `create_site_contact_request` | invalid_contact_payload | `site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql` |
 | `create_site_contact_request` | client_request_id_conflict | `site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql` |
+| `check_site_rate_limit` | invalid_rate_limit_key | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
+| `check_site_rate_limit` | invalid_rate_limit_params | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
+| `increment_magazine_open` | invalid_magazine_token | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
+| `erase_customer_data` | invalid_erasure_email | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1178,6 +1227,7 @@ _nenhum item encontrado_
 | `NETWORK_TIMEOUT_MS` | `8_000` | `api/_lib/publicProductPage.ts` |
 | `TIMEOUT_MS` | `10_000` | `api/_lib/sharedSelections.ts` |
 | `MAX_SHARED_SELECTION_ITEMS` | `50` | `api/_lib/sharedSelections.ts` |
+| `MAGAZINE_OPEN_TIMEOUT_MS` | `2_000` | `api/_lib/sharedSelections.ts` |
 | `SITE_DATABASE_PROJECT` | `'xlzmclcjdncjfdrjxclt'` | `api/_lib/siteDatabase.ts` |
 | `INTERNAL_DATABASE_PROJECT` | `'doufsxqlfjyuvxuezpln'` | `api/_lib/siteDatabase.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/_lib/siteDatabase.ts` |
@@ -1337,6 +1387,9 @@ _nenhum item encontrado_
 | `'expiresAt', now() + interval '30 days'` | `site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql` |
 | `perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');` | `site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql` |
 | `perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');` | `site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql` |
+| `'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
+| `'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
+| `'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/kitDraft.ts` |
@@ -1664,20 +1717,21 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3930 testes em 357 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3983 testes em 358 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `e2e/smoke.spec.ts` | 80 | headline principal usa Fold Text sem perder acessibilidade · categorias usam fotografia de produto publicado como ponto de descoberta · passo futuro do briefing atinge o contraste minimo de texto pequeno (E-094) · rotas públicas essenciais não introduzem violações automáticas de acessibilidade … |
 | `site-supabase/supabase/tests/database/notification_suppression.test.sql` | 80 | evento guarda o id da mensagem no provedor para poder ser religado depois · evento guarda o motivo do bounce para o re-vínculo não perder a informação · pseudônimo do e-mail existe · consulta de supressão existe … |
 | `site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql` | 80 | trilha de exercicio de direito existe · trilha vincula a conta · trilha registra o tipo de direito · coluna right_type tem constraint check … |
-| `site-supabase/supabase/tests/database/lead_storage.test.sql` | 69 | schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34) e as versões do aviso de privacidade (D8) · seleções persistentes ficam no schema privado · criação de links recebe rate limit próprio · máquina de estados administrativa vive em tabela dedicada (Etapa 8) … |
+| `site-supabase/supabase/tests/database/lead_storage.test.sql` | 69 | schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) e as 6 tabelas do brand studio (Z-239) · seleções persistentes ficam no schema privado · criação de links recebe rate limit próprio · máquina de estados administrativa vive em tabela dedicada (Etapa 8) … |
 | `site-supabase/supabase/tests/database/customer_data_erasure.test.sql` | 67 | anon não apaga dados de titular · authenticated não apaga dados de titular (operação administrativa) · service_role executa o apagamento · anonimiza 1 quote_request (e-mail com espaço/maiúsculas normalizado na entrada) … |
 | `tests/inventario-estado.node.mjs` | 63 | extrairInventario aceita objeto direto, envelope do PostgREST e envelope do MCP · extrairInventario recusa entrada sem as chaves obrigatórias, sem tabelas ou de outra versão · conferirOrigem aprova a resposta que cobre as tabelas das migrations e o ledger · conferirOrigem recusa um banco irmão: as tabelas das migrations não estão lá … |
 | `src/pages/QuotePage.context.test.tsx` | 61 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC · editor do contexto da campanha no orçamento (PF-41) … |
 | `site-supabase/supabase/tests/database/briefing_assets.test.sql` | 59 | metadados privados de arquivos existem · assinatura binária possui recibo de verificação · fila de exclusão de Storage existe · bucket é privado e limitado a 10 MB … |
 | `site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql` | 54 | pedido de teste recebeu protocolo persistido no insert · operador ativo lista a fila · fila identifica o operador que esta consultando · fila informa a quantidade de itens do pedido … |
 | `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 53 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
+| `site-supabase/supabase/tests/database/brand_studio.test.sql` | 52 | customer_brand_kits existe · customer_kits existe · customer_magazines existe · customer_mockups existe … |
 | `src/lib/analytics.test.ts` | 49 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
 | `site-supabase/supabase/tests/database/pii_read_audit.test.sql` | 48 | anon não lê a trilha de leitura de PII · authenticated não lê a trilha de leitura de PII · site_api não lê a trilha de leitura de PII (só grava via RPC) · service_role lê a trilha de leitura de PII … |
 | `site-supabase/supabase/tests/database/notification_outbox.test.sql` | 47 | fila possui agenda de nova tentativa · fila identifica a reivindicação ativa (R04) · novo orçamento alimenta a fila na mesma transação · anon não reivindica notificações … |
@@ -1748,6 +1802,7 @@ _nenhum item encontrado_
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
 | `tests/validate-product-content.node.mjs` | 14 | produto minimo (so sku e atualizadoEm) passa no esquema · reprova campo nao previsto e tipo errado · reprova data fora do formato e sku fora do padrao · texturas exige foto, alt e origem … |
+| `tests/api/shared-selections.test.ts` | 14 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
 | `tests/scripts/verify-vercel-artifact.test.ts` | 14 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · aceita includeFiles como lista sem perder o contrato do app shell · falha quando uma função de página declarada não existe no artefato … |
@@ -1760,7 +1815,6 @@ _nenhum item encontrado_
 | `tests/session-start-hook.node.mjs` | 13 | hook: fora da sessão remota sai com 0 sem saída e sem criar nada · hook: grafo já carimbado no commit atual responde async e não instala nem gera · hook: grafo de outro commit dispara o build e carimba o commit novo · hook: carimbo sem o mapa de banco não conta como grafo pronto … |
 | `tests/validate-error-catalog.node.mjs` | 13 | extrai mensagens literais (message = \ · extrai o prefixo de mensagens via format() (message = format(\ · extrai a forma curta raise exception \ · raise exception com texto livre ou format string não vira token … |
 | `tests/api/customer-proposals.test.ts` | 13 | download autenticado de propostas · assina por 60 segundos somente o documento autorizado pelo RPC · usa o JWT limitado no RPC e a credencial de Storage somente para a assinatura · E-060: a chamada com o JWT do titular manda a chave publicavel como apikey, nao a credencial de servico … |
-| `tests/api/shared-selections.test.ts` | 13 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/api/webhookSignature.test.ts` | 13 | verifySvixSignature (Etapa 30, Resend) · aceita uma assinatura válida · aceita quando o header traz múltiplas assinaturas e uma delas bate (rotação de segredo) · rejeita corpo adulterado … |
 | `tests/api/contracts/payload-size.contract.test.ts` | 13 | declaredContentLength · lê um inteiro decimal · devolve null para ausente, vazio e formatos não confiáveis · devolve null acima do inteiro seguro em vez de um número impreciso … |
 | `tests/ui/vocabulario-navegacao.test.ts` | 13 | vocabulário único de navegação (N-058, N-059) · cada seção tem rótulo e descrição, sem repetir caminho · o layout não tem rótulo solto para os destinos da fonte única · resolve o rótulo de um caminho filho para a trilha … |
@@ -1967,8 +2021,7 @@ _nenhum item encontrado_
 | `tests/queue-concurrency.node.mjs` | 3 | duas reivindicações concorrentes da fila obtêm conjuntos disjuntos de jobs · recuperação de lease expirada: duas conexões disputam o MESMO job preso, só uma vence · exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo |
 | `tests/run-node-tests.node.mjs` | 3 | E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada · E-173: cada exclusão aponta um script npm existente que roda a suíte em outro workflow · E-173: o gate check usa o alvo único e não reenumera suítes node |
 | `tests/supplier-text.test.ts` | 3 | cleanSupplierText (CA 053) · tag aninhada não sobrevive a uma passada só (alerta CodeQL de sanitização incompleta) · mantém comparações que não parecem tag |
-| `tests/verify-shared-selection-contract.node.mjs` | 3 | o ensaio é transacional, com timeouts, e termina em rollback sem commit · cada RPC é chamada com a aridade definida na migration mais recente · o leitor de argumentos não se confunde com vírgulas e parênteses dentro de chamadas aninhadas e strings |
-| … +57 linhas — lista completa em `context.json` | | |
+| … +58 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2043,6 +2096,7 @@ _nenhum item encontrado_
 | * Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do | `api/_lib/rateLimit.ts` |
 | if (!allowed) throw new ApiError('Limite diário atingido.', 429, 'rate_limited'); | `api/_lib/rateLimit.ts` |
 | @param limit          Número máximo de requisições na janela. | `api/_lib/rateLimit.ts` |
+| entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do | `api/_lib/sharedSelections.ts` |
 | Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site. | `api/_lib/siteDatabase.ts` |
 | mínimo — ver docs/RUNBOOK_SITE_API_CUTOVER.md) tem prioridade sobre | `api/_lib/siteDatabase.ts` |
 | PostgREST. Uma resposta 200 malformada não pode confirmar para Resend ou | `api/_lib/siteDatabase.ts` |

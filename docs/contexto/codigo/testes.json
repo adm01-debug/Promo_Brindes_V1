@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 372,
+ "total": 373,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
@@ -2062,12 +2062,12 @@
   {
    "arquivo": "tests/api/shared-selections.test.ts",
    "tipo": "unit",
-   "linhas": 259,
+   "linhas": 280,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/shared-selections.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "tests/api/site-origin.test.ts",
@@ -2970,6 +2970,7 @@
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
   "site-supabase/supabase/tests/database/adjustment_limits.test.sql",
   "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
+  "site-supabase/supabase/tests/database/brand_studio.test.sql",
   "site-supabase/supabase/tests/database/briefing_assets.test.sql",
   "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
   "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",

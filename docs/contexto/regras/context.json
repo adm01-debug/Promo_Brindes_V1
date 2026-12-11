@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "94b3c0d3f4bed3cdb1e98eef6ec717c3f673ee55",
+  "sha": "3efd125e991ff14cc22c878c21ad5be84b79a87c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 22:45 UTC",
-  "files_total": 1106,
-  "code_files": 770,
-  "code_lines": 120057,
+  "generated_at": "2026-12-11 23:55 UTC",
+  "files_total": 1108,
+  "code_files": 772,
+  "code_lines": 121368,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "ccc4a620645059a8",
+ "facts_hash": "8fc1d38a80f2bd74",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 372,
-   ".sql": 151,
+   ".sql": 153,
    ".tsx": 144,
    ".mjs": 94,
    ".py": 8,
@@ -1870,7 +1870,7 @@
     ],
     "constraints": [
      "primary key (bucket, object_path)",
-     "constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals'))"
+     "constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals', 'customer-brand-assets'))"
     ],
     "src": "site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql",
     "comment": "Fila mínima de objetos privados para remoção pela Storage API; não contém conteúdo do arquivo.",
@@ -2253,6 +2253,390 @@
     "constraints": [],
     "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
     "comment": "Versões do aviso de privacidade aceitas em create_site_quote_request/create_site_contact_request (D8). accepted_until nulo = vigente, sem prazo; preenchido = aceita só até essa data.",
+    "origin": "migration"
+   },
+   "site_private.customer_brand_kits": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid not null references auth.users(id) on delete cascade",
+      "fk": "users.id on delete cascade",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text not null check (length(nome) between 1 and 80)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "cores",
+      "type": "jsonb not null default '{}' check (jsonb_typeof(cores) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "logo_asset_id",
+      "type": "uuid references site_private.customer_briefing_assets(id) on delete set null",
+      "fk": "customer_briefing_assets.id on delete set null",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "consent_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "comment": "Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. ",
+    "origin": "migration"
+   },
+   "site_private.customer_kits": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid not null references auth.users(id) on delete cascade",
+      "fk": "users.id on delete cascade",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text not null check (length(nome) between 1 and 100)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "identity",
+      "type": "jsonb not null default '{}' check (jsonb_typeof(identity) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "items",
+      "type": "jsonb not null default '[]' check (jsonb_typeof(items) = 'array')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "box",
+      "type": "text check (length(box) <= 80)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "mensagem",
+      "type": "text check (length(mensagem) <= 500)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "archived",
+      "type": "boolean not null default false",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "comment": "Kit de brindes montado pelo titular. Limite 20/conta. ",
+    "origin": "migration"
+   },
+   "site_private.customer_magazines": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid not null references auth.users(id) on delete cascade",
+      "fk": "users.id on delete cascade",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text not null check (length(nome) between 1 and 100)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "modelo",
+      "type": "text not null check (length(modelo) between 1 and 80)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "selection_token",
+      "type": "text check (length(selection_token) <= 160)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "branding",
+      "type": "jsonb not null default '{}' check (jsonb_typeof(branding) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "items_snapshot",
+      "type": "jsonb not null default '[]' check (jsonb_typeof(items_snapshot) = 'array')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "open_count",
+      "type": "integer not null default 0 check (open_count >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "archived",
+      "type": "boolean not null default false",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "comment": "Revista digital gerada pelo titular. Limite 20/conta. ",
+    "origin": "migration"
+   },
+   "site_private.customer_mockups": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid not null references auth.users(id) on delete cascade",
+      "fk": "users.id on delete cascade",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "sku",
+      "type": "text not null check (length(sku) between 1 and 80)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "area",
+      "type": "jsonb not null default '{}' check (jsonb_typeof(area) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "logo_asset_id",
+      "type": "uuid references site_private.customer_briefing_assets(id) on delete set null",
+      "fk": "customer_briefing_assets.id on delete set null",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "image_asset_id",
+      "type": "uuid references site_private.customer_briefing_assets(id) on delete set null",
+      "fk": "customer_briefing_assets.id on delete set null",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "comment": "Mockup \"ver com minha marca\" salvo. Limite 50/conta. ",
+    "origin": "migration"
+   },
+   "site_private.site_rate_limits": {
+    "columns": [
+     {
+      "name": "key",
+      "type": "text primary key check (length(key) between 1 and 200)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "window_start",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "used",
+      "type": "integer not null default 0 check (used >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "comment": "Contadores de uso por chave e janela deslizante. ",
+    "origin": "migration"
+   },
+   "site_private.customer_moments": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid not null references auth.users(id) on delete cascade",
+      "fk": "users.id on delete cascade",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "titulo",
+      "type": "text not null check (length(titulo) between 1 and 100)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "data",
+      "type": "date not null",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "remind_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text check (length(origem) <= 80)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "comment": "Datas da empresa salvas pelo titular. Limite 50/conta. ",
     "origin": "migration"
    }
   },
@@ -3703,17 +4087,22 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261129110000_log_pii_read_on_subject_export.sql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); v_display_name text; v_company text; v_quotes jsonb; v_selections jsonb; v_favorites jsonb; v_contacts jsonb; v_adjustments jsonb; v_rights jsonb; begin insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'export'); select profile.display_name, profile.company into v_display_name, v_company from site_private.customer_profiles profile where profile.user_id = v_user_id; select coalesce(jsonb_agg(payload order by created_at desc), '[]'::jsonb) into v_quotes from ( select request.created_at, jsonb_build_object( 'id', request.id, 'protocol', request.pro …",
+    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); v_display_name text; v_company text; v_quotes jsonb; v_selections jsonb; v_favorites jsonb; v_contacts jsonb; v_adjustments jsonb; v_rights jsonb; v_brand_kits jsonb; v_kits jsonb; v_magazines jsonb; v_mockups jsonb; v_moments jsonb; begin insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'export'); select profile.display_name, profile.company into v_display_name, v_company from site_private.customer_profiles profile where profile.user_id = v_user_id; select coalesce(jsonb_agg(payload order by created_at desc), '[]'::jsonb) into v_quotes from ( s …",
     "raises": [],
     "tables": [
      "site_private",
      "v_adjustments",
+     "v_brand_kits",
      "v_contacts",
      "v_display_name",
      "v_favorites",
+     "v_kits",
+     "v_magazines",
+     "v_mockups",
+     "v_moments",
      "v_quotes",
      "v_rights",
      "v_selections"
@@ -3752,24 +4141,28 @@
     "args": "p_email text, p_user_id uuid default null",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_email text := site_private.normalize_email(p_email); v_email_hash text; v_quote_ids uuid[]; v_user_ids uuid[]; v_erased_ids uuid[]; v_contact_ids uuid[]; v_adjustment_ids uuid[]; v_target_id uuid; v_storage_paths jsonb; v_quotes integer := 0; v_contacts integer := 0; v_profiles integer := 0; v_documents integer := 0; v_users integer := 0; v_kit_names integer := 0; v_notifications integer := 0; v_events integer := 0; begin if length(v_email) not between 5 and 160 or v_email !~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$' then raise exception using errcode = '22023', message = 'invalid_erasure_email'; end if; v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'hex'); select coalesce(array_a …",
+    "body": "declare v_email text := site_private.normalize_email(p_email); v_email_hash text; v_quote_ids uuid[]; v_user_ids uuid[]; v_erased_ids uuid[]; v_contact_ids uuid[]; v_adjustment_ids uuid[]; v_target_id uuid; v_storage_paths jsonb; v_quotes integer := 0; v_contacts integer := 0; v_profiles integer := 0; v_documents integer := 0; v_users integer := 0; v_kit_names integer := 0; v_notifications integer := 0; v_events integer := 0; v_studio_rows integer := 0; begin if length(v_email) not between 5 and 160 or v_email !~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$' then raise exception using errcode = '22023', message = 'invalid_erasure_email'; end if; v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'he …",
     "raises": [
      "invalid_erasure_email"
     ],
     "tables": [
      "auth",
      "erased",
+     "queued",
      "set",
      "site_private",
+     "studio",
+     "studio_assets",
      "unnest",
      "v_adjustment_ids",
      "v_contact_ids",
      "v_erased_ids",
      "v_quote_ids",
      "v_storage_paths",
+     "v_studio_rows",
      "v_user_ids"
     ]
    },
@@ -4378,6 +4771,60 @@
     "body": "declare v_result jsonb; begin perform site_private.assert_site_operator(); v_result := public.get_site_notification_suppression(p_email_hash); perform site_private.log_pii_read( 'notification_deliveries', null, (v_result ->> 'matchedDeliveries')::integer, 'suppression_lookup', 'operador' ); return v_result; end;",
     "raises": [],
     "tables": []
+   },
+   "check_site_rate_limit": {
+    "args": "p_key text, p_window interval, p_limit integer",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_now timestamptz := now(); v_window_sec numeric := extract(epoch from p_window); v_new_used integer; begin if length(coalesce(p_key, '')) not between 1 and 200 then raise exception using errcode = '22023', message = 'invalid_rate_limit_key'; end if; if p_limit < 1 or v_window_sec < 1 then raise exception using errcode = '22023', message = 'invalid_rate_limit_params'; end if; insert into site_private.site_rate_limits (key, window_start, used, updated_at) values (p_key, v_now, 1, v_now) on conflict (key) do update set window_start = case when v_now - site_private.site_rate_limits.window_start >= make_interval(secs => v_window_sec) then v_now else site_private.site_rate_limits.window_s …",
+    "raises": [
+     "invalid_rate_limit_key",
+     "invalid_rate_limit_params"
+    ],
+    "tables": [
+     "p_window",
+     "set",
+     "site_private",
+     "v_new_used"
+    ]
+   },
+   "increment_magazine_open": {
+    "args": "p_token text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if length(coalesce(p_token, '')) not between 10 and 160 then raise exception using errcode = '22023', message = 'invalid_magazine_token'; end if; update site_private.customer_magazines set open_count = open_count + 1, updated_at = now() where selection_token = p_token and not archived; end;",
+    "raises": [
+     "invalid_magazine_token"
+    ],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "revoke_my_brand_kit_consent": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user_id uuid := auth.uid(); v_brand_kits integer; v_mockups integer; v_storage_queued integer; begin perform site_private.current_titular_verified_email(); insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'revoke_consent'); with studio_assets as ( select asset.storage_bucket as bucket, asset.storage_path as path from site_private.customer_briefing_assets asset where asset.customer_user_id = v_user_id and ( exists ( select 1 from site_private.customer_brand_kits kit where kit.owner_id = v_user_id and kit.logo_asset_id = asset.id ) or exists ( select 1 from site_private.customer_mockups mockup where mockup.owner_id = v_user_id and (mock …",
+    "raises": [],
+    "tables": [
+     "queued",
+     "removed",
+     "set",
+     "site_private",
+     "studio_assets",
+     "v_brand_kits",
+     "v_mockups",
+     "v_storage_queued"
+    ]
    }
   },
   "enums": {},
@@ -4733,6 +5180,78 @@
     "unique": false,
     "where": "where contact_request_id is not null",
     "src": "site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql"
+   },
+   {
+    "name": "customer_brand_kits_owner_idx",
+    "table": "site_private.customer_brand_kits",
+    "columns": "owner_id, created_at desc, id",
+    "unique": false,
+    "where": "",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_kits_owner_active_idx",
+    "table": "site_private.customer_kits",
+    "columns": "owner_id, created_at desc, id",
+    "unique": false,
+    "where": "where not archived",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_kits_owner_archived_idx",
+    "table": "site_private.customer_kits",
+    "columns": "owner_id, created_at desc",
+    "unique": false,
+    "where": "where archived",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_magazines_owner_active_idx",
+    "table": "site_private.customer_magazines",
+    "columns": "owner_id, created_at desc, id",
+    "unique": false,
+    "where": "where not archived",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_magazines_token_idx",
+    "table": "site_private.customer_magazines",
+    "columns": "selection_token",
+    "unique": false,
+    "where": "where selection_token is not null",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_mockups_owner_idx",
+    "table": "site_private.customer_mockups",
+    "columns": "owner_id, created_at desc, id",
+    "unique": false,
+    "where": "",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_mockups_sku_idx",
+    "table": "site_private.customer_mockups",
+    "columns": "sku",
+    "unique": false,
+    "where": "",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "site_rate_limits_window_idx",
+    "table": "site_private.site_rate_limits",
+    "columns": "window_start",
+    "unique": false,
+    "where": "where used > 0",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "name": "customer_moments_owner_date_idx",
+    "table": "site_private.customer_moments",
+    "columns": "owner_id, data asc, id",
+    "unique": false,
+    "where": "",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    }
   ],
   "cron_jobs": [],
@@ -4832,7 +5351,8 @@
    "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
    "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
    "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql",
-   "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql"
+   "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql",
+   "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -4861,7 +5381,13 @@
    "site_private.commercial_audit_log": "forced",
    "site_private.cron_heartbeats": "forced",
    "site_private.pii_read_audit_log": "forced",
-   "site_private.privacy_notice_versions": "forced"
+   "site_private.privacy_notice_versions": "forced",
+   "site_private.customer_brand_kits": "forced",
+   "site_private.customer_kits": "forced",
+   "site_private.customer_magazines": "forced",
+   "site_private.customer_mockups": "forced",
+   "site_private.site_rate_limits": "forced",
+   "site_private.customer_moments": "forced"
   },
   "grants": [
    {
@@ -8095,6 +8621,166 @@
     "objkind": "function",
     "roles": "public, anon, authenticated, site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_brand_kits",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_brand_kits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_kits",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_kits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_magazines",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_magazines",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_mockups",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_mockups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.site_rate_limits",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.site_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_moments",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_moments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_site_rate_limit",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_site_rate_limit",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "service_role, site_api, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, site_api",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "revoke_my_brand_kit_consent",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revoke_my_brand_kit_consent",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    }
   ],
   "raises": [
@@ -8719,11 +9405,6 @@
     "src": "site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql"
    },
    {
-    "function": "erase_customer_data",
-    "msg": "invalid_erasure_email",
-    "src": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql"
-   },
-   {
     "function": "confirm_site_briefing_asset_sanitized",
     "msg": "invalid_briefing_asset_verification",
     "src": "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
@@ -8777,6 +9458,26 @@
     "function": "create_site_contact_request",
     "msg": "client_request_id_conflict",
     "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "check_site_rate_limit",
+    "msg": "invalid_rate_limit_key",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "function": "check_site_rate_limit",
+    "msg": "invalid_rate_limit_params",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "function": "increment_magazine_open",
+    "msg": "invalid_magazine_token",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "function": "erase_customer_data",
+    "msg": "invalid_erasure_email",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    }
   ],
   "seed": [],
@@ -8834,7 +9535,13 @@
    "table:site_private.proposal_documents": "Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.",
    "table:site_private.quote_adjustment_requests": "Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.",
    "table:site_private.quote_request_events": "Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.",
-   "table:site_private.shared_selections": "Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado."
+   "table:site_private.shared_selections": "Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.",
+   "table:site_private.customer_brand_kits": "Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. ",
+   "table:site_private.customer_kits": "Kit de brindes montado pelo titular. Limite 20/conta. ",
+   "table:site_private.customer_magazines": "Revista digital gerada pelo titular. Limite 20/conta. ",
+   "table:site_private.customer_mockups": "Mockup \"ver com minha marca\" salvo. Limite 50/conta. ",
+   "table:site_private.site_rate_limits": "Contadores de uso por chave e janela deslizante. ",
+   "table:site_private.customer_moments": "Datas da empresa salvas pelo titular. Limite 50/conta. "
   },
   "types_file": "",
   "transitions": [
@@ -10237,7 +10944,7 @@
   {
    "module": "api",
    "files": 52,
-   "lines": 6785,
+   "lines": 6806,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10278,7 +10985,7 @@
     "productContent.ts: readProductContent, resetProductContentCacheForTests",
     "publicProductPage.ts: NETWORK_TIMEOUT_MS, PublicProductRow, PublicProductPageError, configuredSiteOrigin, validProductIdentifier, fetchPublicProduct",
     "rateLimit.ts: RateLimitResult, RateLimitDb, RateLimiter, createRateLimiter",
-    "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, revokeSharedSelection",
+    "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, recordMagazineOpen",
     "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse"
    ],
    "docs": [
@@ -10637,7 +11344,7 @@
   {
    "module": "shared",
    "files": 20,
-   "lines": 2586,
+   "lines": 2813,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10697,8 +11404,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 143,
-   "lines": 25255,
+   "files": 145,
+   "lines": 26297,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -11257,7 +11964,7 @@
   {
    "module": "tests",
    "files": 148,
-   "lines": 20654,
+   "lines": 20675,
    "tables": [
     "constructor",
     "quote_requests",
@@ -12239,7 +12946,12 @@
     "site_private.customer_briefing_assets",
     "site_private.customer_occasion_favorites",
     "site_private.subject_right_requests",
-    "site_private.commercial_operators"
+    "site_private.commercial_operators",
+    "site_private.customer_brand_kits",
+    "site_private.customer_kits",
+    "site_private.customer_magazines",
+    "site_private.customer_mockups",
+    "site_private.customer_moments"
    ],
    "notification_deliveries": [
     "site_private.notification_provider_events"
@@ -12254,7 +12966,12 @@
    "consent_receipts",
    "contact_requests",
    "cron_heartbeats",
+   "customer_brand_kits",
    "customer_briefing_assets",
+   "customer_kits",
+   "customer_magazines",
+   "customer_mockups",
+   "customer_moments",
    "customer_occasion_favorites",
    "customer_profiles",
    "customer_selections",
@@ -12271,6 +12988,7 @@
    "rate_limit_buckets",
    "shared_selection_rate_limits",
    "shared_selections",
+   "site_rate_limits",
    "status_transitions",
    "storage_deletion_queue",
    "subject_right_requests"
@@ -14309,6 +15027,10 @@
     "text": "@param limit          Número máximo de requisições na janela."
    },
    {
+    "file": "api/_lib/sharedSelections.ts",
+    "text": "entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do"
+   },
+   {
     "file": "api/_lib/siteDatabase.ts",
     "text": "Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site."
    },
@@ -15910,7 +16632,7 @@
    {
     "table": "site_private.storage_deletion_queue",
     "column": "(tabela)",
-    "rule": "constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals'))"
+    "rule": "constraint storage_deletion_queue_bucket_check check (bucket in ('customer-briefing-assets', 'customer-proposals', 'customer-brand-assets'))"
    },
    {
     "table": "site_private.erased_customer_identities",
@@ -16115,6 +16837,236 @@
    {
     "table": "site_private.privacy_notice_versions",
     "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "owner_id",
+    "rule": "obrigatório; FK → users.id on delete cascade"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "nome",
+    "rule": "obrigatório; CHECK length(nome) between 1 and 80"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "cores",
+    "rule": "default '{}'; CHECK jsonb_typeof(cores) = 'object'"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "logo_asset_id",
+    "rule": "FK → customer_briefing_assets.id on delete set null"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_brand_kits",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "owner_id",
+    "rule": "obrigatório; FK → users.id on delete cascade"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "nome",
+    "rule": "obrigatório; CHECK length(nome) between 1 and 100"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "identity",
+    "rule": "default '{}'; CHECK jsonb_typeof(identity) = 'object'"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "items",
+    "rule": "default '[]'; CHECK jsonb_typeof(items) = 'array'"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "box",
+    "rule": "CHECK length(box) <= 80"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "mensagem",
+    "rule": "CHECK length(mensagem) <= 500"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "archived",
+    "rule": "default false"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_kits",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "owner_id",
+    "rule": "obrigatório; FK → users.id on delete cascade"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "nome",
+    "rule": "obrigatório; CHECK length(nome) between 1 and 100"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "modelo",
+    "rule": "obrigatório; CHECK length(modelo) between 1 and 80"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "selection_token",
+    "rule": "CHECK length(selection_token) <= 160"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "branding",
+    "rule": "default '{}'; CHECK jsonb_typeof(branding) = 'object'"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "items_snapshot",
+    "rule": "default '[]'; CHECK jsonb_typeof(items_snapshot) = 'array'"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "open_count",
+    "rule": "default 0; CHECK open_count >= 0"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "archived",
+    "rule": "default false"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_magazines",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "owner_id",
+    "rule": "obrigatório; FK → users.id on delete cascade"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "sku",
+    "rule": "obrigatório; CHECK length(sku) between 1 and 80"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "area",
+    "rule": "default '{}'; CHECK jsonb_typeof(area) = 'object'"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "logo_asset_id",
+    "rule": "FK → customer_briefing_assets.id on delete set null"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "image_asset_id",
+    "rule": "FK → customer_briefing_assets.id on delete set null"
+   },
+   {
+    "table": "site_private.customer_mockups",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.site_rate_limits",
+    "column": "key",
+    "rule": "PK; CHECK length(key) between 1 and 200"
+   },
+   {
+    "table": "site_private.site_rate_limits",
+    "column": "window_start",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.site_rate_limits",
+    "column": "used",
+    "rule": "default 0; CHECK used >= 0"
+   },
+   {
+    "table": "site_private.site_rate_limits",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "owner_id",
+    "rule": "obrigatório; FK → users.id on delete cascade"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "titulo",
+    "rule": "obrigatório; CHECK length(titulo) between 1 and 100"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "data",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "origem",
+    "rule": "CHECK length(origem) <= 80"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_moments",
+    "column": "updated_at",
     "rule": "default now()"
    }
   ],
@@ -16388,6 +17340,11 @@
     "file": "api/_lib/sharedSelections.ts",
     "name": "MAX_SHARED_SELECTION_ITEMS",
     "value": "50"
+   },
+   {
+    "file": "api/_lib/sharedSelections.ts",
+    "name": "MAGAZINE_OPEN_TIMEOUT_MS",
+    "value": "2_000"
    },
    {
     "file": "api/_lib/siteDatabase.ts",
@@ -18167,6 +19124,18 @@
     "line": "perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "line": "'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "line": "'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "line": "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
    },
@@ -18953,6 +19922,214 @@
    {
     "file": "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
     "name": "DDL comum continua funcionando com o event trigger instalado (Etapa 36)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "customer_brand_kits existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "customer_kits existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "customer_magazines existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "customer_mockups existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "site_rate_limits existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "customer_moments existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "RLS forcada em customer_brand_kits"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "RLS forcada em customer_kits"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "RLS forcada em customer_magazines"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "RLS forcada em site_rate_limits"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "RLS forcada em customer_mockups"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "RLS forcada em customer_moments"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao acessa customer_brand_kits diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao acessa customer_kits diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao acessa customer_magazines diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao acessa customer_mockups diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao acessa site_rate_limits diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao acessa customer_moments diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "check_site_rate_limit(text,interval,int) existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "increment_magazine_open(text) existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "revoke_my_brand_kit_consent() existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated revoga o consentimento do estudio"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "anon nao revoga consentimento"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "service_role pode chamar check_site_rate_limit"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated nao pode chamar check_site_rate_limit"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "anon pode chamar increment_magazine_open"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "authenticated pode chamar increment_magazine_open"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "constraint do bucket inclui customer-brand-assets"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "primeira chamada dentro do limite retorna true (usado=1)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "segunda chamada retorna true (usado=2)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "terceira chamada retorna true (usado=3)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "quarta chamada supera o limite retorna false"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "janela expirada reinicia contador — primeira chamada retorna true"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "chave vazia levanta erro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "limite zero levanta erro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "open_count inicial e 0"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "open_count incrementado para 1"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "open_count incrementado para 2"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "token muito curto levanta erro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "export devolve os kits do proprio titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "export nao vaza kit de outro titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "export devolve a marca do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "export devolve a revista do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "export devolve as datas do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "revogacao apaga o kit de marca do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "segunda revogacao nao encontra mockup (idempotente)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "revogacao enfileira a logo do estudio para apagar do bucket"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "erase_customer_data remove revista e momento do estudio"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "erase removeu revistas do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "erase removeu momentos do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "erase removeu rate limits do titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "erase enfileira a logo do estudio para apagar do bucket"
    },
    {
     "file": "site-supabase/supabase/tests/database/briefing_assets.test.sql",
@@ -21120,7 +22297,7 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "name": "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34) e as versões do aviso de privacidade (D8)"
+    "name": "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) e as 6 tabelas do brand studio (Z-239)"
    },
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
@@ -31912,6 +33089,10 @@
    },
    {
     "file": "tests/api/shared-selections.test.ts",
+    "name": "conta a abertura do link de revista sem deixar a estatistica derrubar a leitura (Z-249)"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
     "name": "recusa %s com 422 sem coerção nem consulta ao banco (E-008)"
    },
    {
@@ -35434,17 +36615,22 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261129110000_log_pii_read_on_subject_export.sql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); v_display_name text; v_company text; v_quotes jsonb; v_selections jsonb; v_favorites jsonb; v_contacts jsonb; v_adjustments jsonb; v_rights jsonb; begin insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'export'); select profile.display_name, profile.company into v_display_name, v_company from site_private.customer_profiles profile where profile.user_id = v_user_id; select coalesce(jsonb_agg(payload order by created_at desc), '[]'::jsonb) into v_quotes from ( select request.created_at, jsonb_build_object( 'id', request.id, 'protocol', request.pro …",
+    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); v_display_name text; v_company text; v_quotes jsonb; v_selections jsonb; v_favorites jsonb; v_contacts jsonb; v_adjustments jsonb; v_rights jsonb; v_brand_kits jsonb; v_kits jsonb; v_magazines jsonb; v_mockups jsonb; v_moments jsonb; begin insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'export'); select profile.display_name, profile.company into v_display_name, v_company from site_private.customer_profiles profile where profile.user_id = v_user_id; select coalesce(jsonb_agg(payload order by created_at desc), '[]'::jsonb) into v_quotes from ( s …",
     "raises": [],
     "tables": [
      "site_private",
      "v_adjustments",
+     "v_brand_kits",
      "v_contacts",
      "v_display_name",
      "v_favorites",
+     "v_kits",
+     "v_magazines",
+     "v_mockups",
+     "v_moments",
      "v_quotes",
      "v_rights",
      "v_selections"
@@ -35483,24 +36669,28 @@
     "args": "p_email text, p_user_id uuid default null",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_email text := site_private.normalize_email(p_email); v_email_hash text; v_quote_ids uuid[]; v_user_ids uuid[]; v_erased_ids uuid[]; v_contact_ids uuid[]; v_adjustment_ids uuid[]; v_target_id uuid; v_storage_paths jsonb; v_quotes integer := 0; v_contacts integer := 0; v_profiles integer := 0; v_documents integer := 0; v_users integer := 0; v_kit_names integer := 0; v_notifications integer := 0; v_events integer := 0; begin if length(v_email) not between 5 and 160 or v_email !~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$' then raise exception using errcode = '22023', message = 'invalid_erasure_email'; end if; v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'hex'); select coalesce(array_a …",
+    "body": "declare v_email text := site_private.normalize_email(p_email); v_email_hash text; v_quote_ids uuid[]; v_user_ids uuid[]; v_erased_ids uuid[]; v_contact_ids uuid[]; v_adjustment_ids uuid[]; v_target_id uuid; v_storage_paths jsonb; v_quotes integer := 0; v_contacts integer := 0; v_profiles integer := 0; v_documents integer := 0; v_users integer := 0; v_kit_names integer := 0; v_notifications integer := 0; v_events integer := 0; v_studio_rows integer := 0; begin if length(v_email) not between 5 and 160 or v_email !~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$' then raise exception using errcode = '22023', message = 'invalid_erasure_email'; end if; v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'he …",
     "raises": [
      "invalid_erasure_email"
     ],
     "tables": [
      "auth",
      "erased",
+     "queued",
      "set",
      "site_private",
+     "studio",
+     "studio_assets",
      "unnest",
      "v_adjustment_ids",
      "v_contact_ids",
      "v_erased_ids",
      "v_quote_ids",
      "v_storage_paths",
+     "v_studio_rows",
      "v_user_ids"
     ]
    },
@@ -36109,6 +37299,60 @@
     "body": "declare v_result jsonb; begin perform site_private.assert_site_operator(); v_result := public.get_site_notification_suppression(p_email_hash); perform site_private.log_pii_read( 'notification_deliveries', null, (v_result ->> 'matchedDeliveries')::integer, 'suppression_lookup', 'operador' ); return v_result; end;",
     "raises": [],
     "tables": []
+   },
+   "check_site_rate_limit": {
+    "args": "p_key text, p_window interval, p_limit integer",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_now timestamptz := now(); v_window_sec numeric := extract(epoch from p_window); v_new_used integer; begin if length(coalesce(p_key, '')) not between 1 and 200 then raise exception using errcode = '22023', message = 'invalid_rate_limit_key'; end if; if p_limit < 1 or v_window_sec < 1 then raise exception using errcode = '22023', message = 'invalid_rate_limit_params'; end if; insert into site_private.site_rate_limits (key, window_start, used, updated_at) values (p_key, v_now, 1, v_now) on conflict (key) do update set window_start = case when v_now - site_private.site_rate_limits.window_start >= make_interval(secs => v_window_sec) then v_now else site_private.site_rate_limits.window_s …",
+    "raises": [
+     "invalid_rate_limit_key",
+     "invalid_rate_limit_params"
+    ],
+    "tables": [
+     "p_window",
+     "set",
+     "site_private",
+     "v_new_used"
+    ]
+   },
+   "increment_magazine_open": {
+    "args": "p_token text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if length(coalesce(p_token, '')) not between 10 and 160 then raise exception using errcode = '22023', message = 'invalid_magazine_token'; end if; update site_private.customer_magazines set open_count = open_count + 1, updated_at = now() where selection_token = p_token and not archived; end;",
+    "raises": [
+     "invalid_magazine_token"
+    ],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "revoke_my_brand_kit_consent": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user_id uuid := auth.uid(); v_brand_kits integer; v_mockups integer; v_storage_queued integer; begin perform site_private.current_titular_verified_email(); insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'revoke_consent'); with studio_assets as ( select asset.storage_bucket as bucket, asset.storage_path as path from site_private.customer_briefing_assets asset where asset.customer_user_id = v_user_id and ( exists ( select 1 from site_private.customer_brand_kits kit where kit.owner_id = v_user_id and kit.logo_asset_id = asset.id ) or exists ( select 1 from site_private.customer_mockups mockup where mockup.owner_id = v_user_id and (mock …",
+    "raises": [],
+    "tables": [
+     "queued",
+     "removed",
+     "set",
+     "site_private",
+     "studio_assets",
+     "v_brand_kits",
+     "v_mockups",
+     "v_storage_queued"
+    ]
    }
   },
   "db_enums": {},
@@ -36734,11 +37978,6 @@
     "src": "site-supabase/supabase/migrations/20261201120719_add_contact_backoffice_rpcs.sql"
    },
    {
-    "function": "erase_customer_data",
-    "msg": "invalid_erasure_email",
-    "src": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql"
-   },
-   {
     "function": "confirm_site_briefing_asset_sanitized",
     "msg": "invalid_briefing_asset_verification",
     "src": "site-supabase/supabase/migrations/20261202160000_confirm_sanitized_briefing_asset.sql"
@@ -36792,6 +38031,26 @@
     "function": "create_site_contact_request",
     "msg": "client_request_id_conflict",
     "src": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql"
+   },
+   {
+    "function": "check_site_rate_limit",
+    "msg": "invalid_rate_limit_key",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "function": "check_site_rate_limit",
+    "msg": "invalid_rate_limit_params",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "function": "increment_magazine_open",
+    "msg": "invalid_magazine_token",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "function": "erase_customer_data",
+    "msg": "invalid_erasure_email",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    }
   ],
   "db_generated": [],
@@ -37403,7 +38662,42 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "site_private.customer_brand_kits": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "site_private.customer_briefing_assets": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "site_private.customer_kits": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "site_private.customer_magazines": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "site_private.customer_mockups": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "site_private.customer_moments": {
     "rls": "forced",
     "SELECT": [],
     "INSERT": [],
@@ -37516,6 +38810,13 @@
     "DELETE": []
    },
    "site_private.shared_selections": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "site_private.site_rate_limits": {
     "rls": "forced",
     "SELECT": [],
     "INSERT": [],
@@ -37724,6 +39025,7 @@
    "cancel_site_notification_backlog",
    "cancel_titular_withdrawn_notifications",
    "check_cron_heartbeats",
+   "check_site_rate_limit",
    "claim_my_quote_requests",
    "confirm_site_briefing_asset_sanitized",
    "confirm_site_briefing_asset_verification",
@@ -37752,6 +39054,7 @@
    "get_site_notification_delivery_report",
    "get_site_notification_suppression",
    "get_site_quote_request",
+   "increment_magazine_open",
    "list_my_briefing_assets",
    "list_my_occasion_favorites",
    "list_my_selections",
@@ -37782,6 +39085,7 @@
    "reprocess_site_notification_deliveries",
    "request_my_quote_adjustment",
    "require_verified_briefing_asset_attachment",
+   "revoke_my_brand_kit_consent",
    "rls_auto_enable",
    "save_my_selection",
    "set_my_occasion_favorite",
@@ -41028,6 +42332,166 @@
     "objkind": "function",
     "roles": "public, anon, authenticated, site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_brand_kits",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_brand_kits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_kits",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_kits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_magazines",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_magazines",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_mockups",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_mockups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.site_rate_limits",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.site_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_moments",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "site_private.customer_moments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_site_rate_limit",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_site_rate_limit",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "service_role, site_api, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, site_api",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "revoke_my_brand_kit_consent",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revoke_my_brand_kit_consent",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    }
   ],
   "guards": [],
@@ -41045,6 +42509,14 @@
    [
     "site_private.commercial_operators",
     "is_active"
+   ],
+   [
+    "site_private.customer_kits",
+    "archived"
+   ],
+   [
+    "site_private.customer_magazines",
+    "archived"
    ]
   ],
   "audit": {
@@ -41119,6 +42591,28 @@
    "site_private.pii_read_audit_log": [],
    "site_private.privacy_notice_versions": [
     "created_at"
+   ],
+   "site_private.customer_brand_kits": [
+    "created_at",
+    "updated_at"
+   ],
+   "site_private.customer_kits": [
+    "created_at",
+    "updated_at"
+   ],
+   "site_private.customer_magazines": [
+    "created_at",
+    "updated_at"
+   ],
+   "site_private.customer_mockups": [
+    "created_at"
+   ],
+   "site_private.site_rate_limits": [
+    "updated_at"
+   ],
+   "site_private.customer_moments": [
+    "created_at",
+    "updated_at"
    ]
   },
   "pii": [
@@ -41220,13 +42714,6 @@
     "msg": "valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/QuoteDrawer.tsx"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `check_site_rate_limit` chamada mas não definida nas migrations/types",
-    "where": [
-     "api/_lib/rateLimit.ts"
     ]
    }
   ],
@@ -41849,7 +43336,7 @@
   },
   "api/shared-selections.ts": {
    "path": "api/shared-selections.ts",
-   "lines": 91,
+   "lines": 93,
    "exports": [
     "function handler",
     "default async"
@@ -42477,13 +43964,14 @@
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
-   "lines": 161,
+   "lines": 180,
    "exports": [
     "const TIMEOUT_MS",
     "type SharedSelectionReference",
     "function normalizeSharedSelectionReferences",
     "function createSharedSelection",
     "function readSharedSelection",
+    "function recordMagazineOpen",
     "function revokeSharedSelection"
    ],
    "errors": [
@@ -42508,7 +43996,14 @@
     {
      "name": "MAX_SHARED_SELECTION_ITEMS",
      "value": "50"
+    },
+    {
+     "name": "MAGAZINE_OPEN_TIMEOUT_MS",
+     "value": "2_000"
     }
+   ],
+   "rule_comments": [
+    "entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do"
    ]
   },
   "api/_lib/siteDatabase.ts": {
@@ -46088,7 +47583,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 1686,
+   "lines": 1913,
    "exports": [
     "type Json",
     "type Database",
@@ -46790,6 +48285,16 @@
    "lines": 29,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql": {
+   "path": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+   "lines": 783,
+   "temporal": [
+    "'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'",
+    "'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'",
+    "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql": {
    "path": "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
    "lines": 119,
@@ -46851,6 +48356,72 @@
     "retenção elimina em lote somente trilhas além de 400 dias",
     "registro administrativo antigo não permanece após a retenção",
     "DDL comum continua funcionando com o event trigger instalado (Etapa 36)"
+   ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/brand_studio.test.sql": {
+   "path": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+   "lines": 259,
+   "is_test": true,
+   "temporal": [
+    "$$ select public.check_site_rate_limit('', interval '1 hour', 3) $$,",
+    "$$ select public.check_site_rate_limit('k', interval '1 hour', 0) $$,",
+    "public.check_site_rate_limit('test:rl-001', interval '1 hour', 3),",
+    "set window_start = now() - interval '2 hours'"
+   ],
+   "tests": [
+    "customer_brand_kits existe",
+    "customer_kits existe",
+    "customer_magazines existe",
+    "customer_mockups existe",
+    "site_rate_limits existe",
+    "customer_moments existe",
+    "RLS forcada em customer_brand_kits",
+    "RLS forcada em customer_kits",
+    "RLS forcada em customer_magazines",
+    "RLS forcada em site_rate_limits",
+    "RLS forcada em customer_mockups",
+    "RLS forcada em customer_moments",
+    "authenticated nao acessa customer_brand_kits diretamente",
+    "authenticated nao acessa customer_kits diretamente",
+    "authenticated nao acessa customer_magazines diretamente",
+    "authenticated nao acessa customer_mockups diretamente",
+    "authenticated nao acessa site_rate_limits diretamente",
+    "authenticated nao acessa customer_moments diretamente",
+    "check_site_rate_limit(text,interval,int) existe",
+    "increment_magazine_open(text) existe",
+    "revoke_my_brand_kit_consent() existe",
+    "authenticated revoga o consentimento do estudio",
+    "anon nao revoga consentimento",
+    "service_role pode chamar check_site_rate_limit",
+    "authenticated nao pode chamar check_site_rate_limit",
+    "anon pode chamar increment_magazine_open",
+    "authenticated pode chamar increment_magazine_open",
+    "constraint do bucket inclui customer-brand-assets",
+    "primeira chamada dentro do limite retorna true (usado=1)",
+    "segunda chamada retorna true (usado=2)",
+    "terceira chamada retorna true (usado=3)",
+    "quarta chamada supera o limite retorna false",
+    "janela expirada reinicia contador — primeira chamada retorna true",
+    "chave vazia levanta erro",
+    "limite zero levanta erro",
+    "open_count inicial e 0",
+    "open_count incrementado para 1",
+    "open_count incrementado para 2",
+    "token muito curto levanta erro",
+    "export devolve os kits do proprio titular",
+    "export nao vaza kit de outro titular",
+    "export devolve a marca do titular",
+    "export devolve a revista do titular",
+    "export devolve as datas do titular",
+    "revogacao apaga o kit de marca do titular",
+    "segunda revogacao nao encontra mockup (idempotente)",
+    "revogacao enfileira a logo do estudio para apagar do bucket",
+    "erase_customer_data remove revista e momento do estudio",
+    "erase removeu revistas do titular",
+    "erase removeu momentos do titular",
+    "erase removeu rate limits do titular",
+    "erase enfileira a logo do estudio para apagar do bucket"
    ],
    "uses_service_role": true
   },
@@ -47618,7 +49189,7 @@
     "values (repeat('8', 64), now() - interval '31 days', 1, now() - interval '31 days');"
    ],
    "tests": [
-    "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34) e as versões do aviso de privacidade (D8)",
+    "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) e as 6 tabelas do brand studio (Z-239)",
     "seleções persistentes ficam no schema privado",
     "criação de links recebe rate limit próprio",
     "máquina de estados administrativa vive em tabela dedicada (Etapa 8)",
@@ -56525,7 +58096,7 @@
   },
   "tests/api/shared-selections.test.ts": {
    "path": "tests/api/shared-selections.test.ts",
-   "lines": 259,
+   "lines": 280,
    "is_test": true,
    "errors": [
     "A revogação esperada não ocorreu."
@@ -56541,6 +58112,7 @@
     "aceita somente o deployment Vercel atual em Preview, nunca o domínio de produção",
     "exige JSON e limita o payload antes de consultar o banco",
     "aceita cinquenta referências válidas no pior envelope e limita leitura por identificador",
+    "conta a abertura do link de revista sem deixar a estatistica derrubar a leitura (Z-249)",
     "recusa %s com 422 sem coerção nem consulta ao banco (E-008)",
     "ação desconhecida responde 422 e GET responde 405 com Allow (E-029)",
     "corpo lista responde 400 de forma e falha de rede responde 503 sem vazar detalhe (E-029)"
@@ -57809,10 +59381,32 @@
   }
  },
  "git": {
-  "sha": "94b3c0d3f4bed3cdb1e98eef6ec717c3f673ee55",
+  "sha": "3efd125e991ff14cc22c878c21ad5be84b79a87c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3efd125",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)",
+    "files": [
+     "api/_lib/sharedSelections.ts",
+     "api/shared-selections.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_PEDIDO_TITULAR.md",
+     "docs/RUNBOOK_RESTORE_SITE.md",
+     "docs/RUNBOOK_VERIFICACAO_DB.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+     "site-supabase/supabase/tests/database/brand_studio.test.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "tests/api/shared-selections.test.ts"
+    ]
+   },
    {
     "sha": "94b3c0d",
     "date": "2026-12-11",
@@ -58344,24 +59938,12 @@
     "files": [
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
     ]
-   },
-   {
-    "sha": "5a50474",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(db): reserva de anexo de briefing nao cobra o original de novo (#373)",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "site-supabase/supabase/migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql",
-     "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    14
+    15
    ],
    [
     ".github/workflows/release.yml",
@@ -58380,15 +59962,19 @@
     4
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
     "docs/DATABASE_SCHEMA.md",
+    3
+   ],
+   [
+    "shared/site-database.types.ts",
+    3
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
     3
    ],
    [
@@ -58424,19 +60010,15 @@
     3
    ],
    [
-    "tests/scripts/operational-docs.test.ts",
+    "docs/DATABASE_FUNCTION_CONTRACTS.md",
     2
    ],
    [
-    ".env.example",
+    "docs/RUNBOOK_RESTORE_SITE.md",
     2
    ],
    [
-    "api/_lib/contracts.ts",
-    2
-   ],
-   [
-    "docs/GUIA_DE_VOZ.md",
+    "docs/RUNBOOK_VERIFICACAO_DB.md",
     2
    ]
   ]

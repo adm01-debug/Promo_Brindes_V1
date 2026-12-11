@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94b3c0d3f4` · branch `main` · 2026-12-11 22:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3efd125e99` · branch `main` · 2026-12-11 23:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -14,7 +14,12 @@
 | `site_private.consent_receipts` | Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence. | 9 colunas | migration |
 | `site_private.contact_requests` | Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento. | 16 colunas | migration |
 | `site_private.cron_heartbeats` | Heartbeat dos crons do site (F-87). Uma linha por cron agendado em vercel.json; escrita so pela RPC record_cron_heartbeat. | 7 colunas | migration |
+| `site_private.customer_brand_kits` | Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta.  | 8 colunas | migration |
 | `site_private.customer_briefing_assets` | Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até existir análise estrutural/CDR isolada e antimalware. | 12 colunas | migration |
+| `site_private.customer_kits` | Kit de brindes montado pelo titular. Limite 20/conta.  | 10 colunas | migration |
+| `site_private.customer_magazines` | Revista digital gerada pelo titular. Limite 20/conta.  | 11 colunas | migration |
+| `site_private.customer_mockups` | Mockup "ver com minha marca" salvo. Limite 50/conta.  | 7 colunas | migration |
+| `site_private.customer_moments` | Datas da empresa salvas pelo titular. Limite 50/conta.  | 8 colunas | migration |
 | `site_private.customer_occasion_favorites` | IDs de datas comemorativas escolhidas pelo titular. A lista editorial fica no frontend; a conta guarda somente o ID e o vínculo é apagado com auth.users. | 4 colunas | migration |
 | `site_private.customer_profiles` | Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data). | 6 colunas | migration |
 | `site_private.customer_selections` | Rascunhos privados do titular, sem preço nem estoque. A FK apaga ao excluir a conta; pedido de apagamento do titular remove via trigger do perfil; arquivados são purgados após 90 dias. | 9 colunas | migration |
@@ -31,6 +36,7 @@
 | `site_private.rate_limit_buckets` | Etapa 30: UNLOGGED de propósito — só hash + contador efêmero, purgado pela retenção diária. Perda em crash reseta uma janela de rate limit, não é um problema de integridade. | 5 colunas | migration |
 | `site_private.shared_selection_rate_limits` | Etapa 30: UNLOGGED de propósito — mesmo racional de rate_limit_buckets. | 4 colunas | migration |
 | `site_private.shared_selections` | Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado. | 7 colunas | migration |
+| `site_private.site_rate_limits` | Contadores de uso por chave e janela deslizante.  | 4 colunas | migration |
 | `site_private.status_transitions` | Transições administrativas válidas por entidade (Etapa 8). Fonte única de verdade para os triggers enforce_status_transition; qualquer update de status fora desta tabela é rejeitado com 22023. | 3 colunas | migration |
 | `site_private.storage_deletion_queue` | Fila mínima de objetos privados para remoção pela Storage API; não contém conteúdo do arquivo. | 3 colunas | migration |
 | `site_private.subject_right_requests` | Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: access, export, correct, delete e revoke_consent. Vinculada a conta e removida pelo cascade de auth.users; o registo persistente do apagamento e o tombstone irreversivel em erased_customer_identities. | 4 colunas | migration |
@@ -113,7 +119,6 @@ _nenhum item encontrado_
 | status | valor `copied` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `shared` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
-| rpc | RPC `check_site_rate_limit` chamada mas não definida nas migrations/types | `api/_lib/rateLimit.ts` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

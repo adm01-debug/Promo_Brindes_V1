@@ -462,7 +462,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -799,14 +799,16 @@
     "createSharedSelection",
     "normalizeSharedSelectionReferences",
     "readSharedSelection",
+    "recordMagazineOpen",
     "revokeSharedSelection"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 180,
    "tabelas": [],
    "rpcs": [
     "create_site_shared_selection",
     "get_site_shared_selection",
+    "increment_magazine_open",
     "revoke_site_shared_selection"
    ],
    "edges": [],
@@ -1418,7 +1420,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 91,
+   "linhas": 93,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

@@ -72,6 +72,7 @@
   ],
   "api/_lib/sharedSelections.ts": [
    "api/_lib/identifiers.ts",
+   "api/_lib/observability.ts",
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteRpcContract.ts"
   ],

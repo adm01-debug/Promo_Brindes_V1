@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (516)",
    "Markdown (221)",
-   "SQL (151)",
+   "SQL (153)",
    "JavaScript (95)",
    "JSON (39)",
    "YAML (26)",
@@ -969,12 +969,12 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 499
+   "linhas": 592
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
    "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
-   "linhas": 270
+   "linhas": 304
   },
   {
    "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
@@ -989,7 +989,7 @@
   {
    "arquivo": "docs/DATABASE_SCHEMA.md",
    "titulo": "Diagrama entidade-relacionamento — site_private (Etapa 48)",
-   "linhas": 59
+   "linhas": 73
   },
   {
    "arquivo": "docs/EXECUCAO_COMPLEMENTAR_20260922.md",
@@ -1074,7 +1074,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 464
+   "linhas": 467
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1269,7 +1269,7 @@
   {
    "arquivo": "docs/RUNBOOK_PEDIDO_TITULAR.md",
    "titulo": "Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32)",
-   "linhas": 129
+   "linhas": 130
   },
   {
    "arquivo": "docs/RUNBOOK_PREVIEW_ISOLADO.md",
@@ -1309,7 +1309,7 @@
   {
    "arquivo": "docs/RUNBOOK_VERIFICACAO_DB.md",
    "titulo": "Runbook — verificação em 5 comandos do banco isolado do site (Etapa 6)",
-   "linhas": 128
+   "linhas": 129
   },
   {
    "arquivo": "docs/SITE_SUPABASE_IMPLEMENTATION_REPORT_20260908.md",

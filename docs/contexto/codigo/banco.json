@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 95,
+ "migrations": 96,
  "seeds": [],
  "avisos": [
   "5 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -20,6 +20,7 @@
   "can_delete_my_unverified_briefing_asset_path",
   "cancel_site_notification_backlog",
   "check_cron_heartbeats",
+  "check_site_rate_limit",
   "claim_my_quote_requests",
   "claim_site_commercial_team_alert",
   "claim_site_commercial_team_alerts",
@@ -53,6 +54,7 @@
   "get_site_notification_suppression",
   "get_site_quote_request",
   "get_site_shared_selection",
+  "increment_magazine_open",
   "list_my_briefing_assets",
   "list_my_occasion_favorites",
   "list_my_selections",
@@ -75,6 +77,7 @@
   "reply_site_quote_adjustment",
   "reprocess_site_notification_deliveries",
   "request_my_quote_adjustment",
+  "revoke_my_brand_kit_consent",
   "revoke_site_shared_selection",
   "rls_auto_enable",
   "save_my_selection",
@@ -1021,6 +1024,99 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "site_private.customer_brand_kits": {
+   "colunas": {
+    "consent_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cores": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "logo_asset_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "site_private"
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "customer_brand_kits_owner_idx",
+     "colunas": "owner_id, created_at desc, id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "logo_asset_id->site_private",
+    "owner_id->auth"
+   ],
+   "criada_em": "20261212000000_add_brand_studio_tables.sql",
+   "colunas_types": {
+    "consent_at": "string | null",
+    "cores": "Json",
+    "created_at": "string",
+    "id": "string",
+    "logo_asset_id": "string | null",
+    "nome": "string",
+    "owner_id": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "site_private.customer_briefing_assets": {
    "colunas": {
     "created_at": {
@@ -1157,6 +1253,423 @@
     "customer_briefing_assets_require_verification",
     "customer_briefing_assets_require_verification_on_insert"
    ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "site_private.customer_kits": {
+   "colunas": {
+    "archived": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "box": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "identity": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "items": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'",
+     "ref": null
+    },
+    "mensagem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "customer_kits_owner_active_idx",
+     "colunas": "owner_id, created_at desc, id",
+     "unico": false
+    },
+    {
+     "nome": "customer_kits_owner_archived_idx",
+     "colunas": "owner_id, created_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "owner_id->auth"
+   ],
+   "criada_em": "20261212000000_add_brand_studio_tables.sql",
+   "colunas_types": {
+    "archived": "boolean",
+    "box": "string | null",
+    "created_at": "string",
+    "id": "string",
+    "identity": "Json",
+    "items": "Json",
+    "mensagem": "string | null",
+    "nome": "string",
+    "owner_id": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "site_private.customer_magazines": {
+   "colunas": {
+    "archived": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "branding": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "items_snapshot": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'",
+     "ref": null
+    },
+    "modelo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "open_count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "selection_token": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "customer_magazines_owner_active_idx",
+     "colunas": "owner_id, created_at desc, id",
+     "unico": false
+    },
+    {
+     "nome": "customer_magazines_token_idx",
+     "colunas": "selection_token",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "owner_id->auth"
+   ],
+   "criada_em": "20261212000000_add_brand_studio_tables.sql",
+   "colunas_types": {
+    "archived": "boolean",
+    "branding": "Json",
+    "created_at": "string",
+    "id": "string",
+    "items_snapshot": "Json",
+    "modelo": "string",
+    "nome": "string",
+    "open_count": "number",
+    "owner_id": "string",
+    "selection_token": "string | null",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "site_private.customer_mockups": {
+   "colunas": {
+    "area": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "image_asset_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "site_private"
+    },
+    "logo_asset_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "site_private"
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "sku": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "customer_mockups_owner_idx",
+     "colunas": "owner_id, created_at desc, id",
+     "unico": false
+    },
+    {
+     "nome": "customer_mockups_sku_idx",
+     "colunas": "sku",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "image_asset_id->site_private",
+    "logo_asset_id->site_private",
+    "owner_id->auth"
+   ],
+   "criada_em": "20261212000000_add_brand_studio_tables.sql",
+   "colunas_types": {
+    "area": "Json",
+    "created_at": "string",
+    "id": "string",
+    "image_asset_id": "string | null",
+    "logo_asset_id": "string | null",
+    "owner_id": "string",
+    "sku": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "site_private.customer_moments": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "remind_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "titulo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "customer_moments_owner_date_idx",
+     "colunas": "owner_id, data asc, id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "owner_id->auth"
+   ],
+   "criada_em": "20261212000000_add_brand_studio_tables.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "data": "string",
+    "id": "string",
+    "origem": "string | null",
+    "owner_id": "string",
+    "remind_at": "string | null",
+    "titulo": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -2872,6 +3385,59 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "site_private.site_rate_limits": {
+   "colunas": {
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "used": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "window_start": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "site_rate_limits_window_idx",
+     "colunas": "window_start",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261212000000_add_brand_studio_tables.sql",
+   "colunas_types": {
+    "key": "string",
+    "updated_at": "string",
+    "used": "number",
+    "window_start": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": [
+     "key"
+    ]
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "site_private.status_transitions": {
    "colunas": {
     "entity": {
@@ -3077,7 +3643,7 @@
   },
   {
    "nome": "check_site_rate_limit",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -3222,6 +3788,11 @@
   },
   {
    "nome": "get_site_shared_selection",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "increment_magazine_open",
    "definida": true,
    "usada_em": 1
   },
