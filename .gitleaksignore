@@ -3,8 +3,3 @@
 # gitleaks da PR varre todos os commits da PR, sem esta linha o check `validate`
 # continua vermelho sem reescrever histórico (force-push proibido).
 1f2bc82bf42399b5d47a7432454719e62e1e201a:e2e/account-journeys.spec.ts:generic-api-key:46
-# Falso positivo (generic-api-key): selection_token fictício de fixture pgTAP
-# no commit ebb6d5ee da PR #535. Token de teste obvio, sem valor real.
-ebb6d5ee6a2c0b637b2c50000b395e8095db265c:site-supabase/supabase/tests/database/brand_studio.test.sql:generic-api-key:125
-ebb6d5ee6a2c0b637b2c50000b395e8095db265c:site-supabase/supabase/tests/database/brand_studio.test.sql:generic-api-key:127
-ebb6d5ee6a2c0b637b2c50000b395e8095db265c:site-supabase/supabase/tests/database/brand_studio.test.sql:generic-api-key:129
