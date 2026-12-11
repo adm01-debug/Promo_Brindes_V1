@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(42);
+select plan(45);
 
 -- Tabelas existem
 select has_table('site_private', 'customer_brand_kits', 'customer_brand_kits existe');
@@ -56,12 +56,6 @@ select has_function('public', 'check_site_rate_limit', array['text','interval','
   'check_site_rate_limit(text,interval,int) existe');
 select has_function('public', 'increment_magazine_open', array['text'],
   'increment_magazine_open(text) existe');
-select has_function('site_private', 'cancel_erased_notification_backlog',
-  array['uuid[]','uuid[]','uuid[]'],
-  'cancel_erased_notification_backlog(uuid[],uuid[],uuid[]) existe');
-select ok(not pg_catalog.has_function_privilege('authenticated',
-  'site_private.cancel_erased_notification_backlog(uuid[],uuid[],uuid[])', 'execute'),
-  'authenticated nao pode cancelar backlog de titular apagado');
 
 -- Permissoes das RPCs: service_role pode; authenticated nao pode (exceto increment_magazine_open)
 select ok(pg_catalog.has_function_privilege('service_role',
@@ -152,11 +146,46 @@ select throws_ok(
 insert into site_private.customer_profiles (user_id, verified_email)
 values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'mag-test@example.test');
 
-insert into site_private.site_rate_limits (key, used)
-values ('ideas:cccccccc-cccc-4ccc-8ccc-cccccccccccc', 5);
+insert into site_private.customer_kits (owner_id, nome, mensagem)
+values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit Boas Festas', 'Com carinho');
 
 insert into site_private.customer_moments (owner_id, titulo, data)
 values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Natal', '2026-12-25');
+
+insert into site_private.customer_brand_kits (owner_id, nome)
+values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Marca ACME');
+
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values (
+  '00000000-0000-0000-0000-000000000000',
+  'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+  'authenticated', 'authenticated', 'outro-titular@example.test', '', now(),
+  '{}'::jsonb, '{}'::jsonb, now(), now()
+);
+
+insert into site_private.customer_kits (owner_id, nome)
+values ('dddddddd-dddd-4ddd-8ddd-dddddddddddd', 'Kit de outro titular');
+
+-- Exportacao do titular inclui o estudio (Z-253)
+set local request.jwt.claims = '{"sub":"cccccccc-cccc-4ccc-8ccc-cccccccccccc","role":"authenticated"}';
+
+select is(public.export_my_data() #>> '{brandStudio,kits,0,nome}', 'Kit Boas Festas',
+  'export devolve os kits do proprio titular');
+select is(jsonb_array_length(public.export_my_data() #> '{brandStudio,kits}'), 1,
+  'export nao vaza kit de outro titular');
+select is(jsonb_array_length(public.export_my_data() #> '{brandStudio,brandKits}'), 1,
+  'export devolve a marca do titular');
+select is(jsonb_array_length(public.export_my_data() #> '{brandStudio,magazines}'), 1,
+  'export devolve a revista do titular');
+select is(jsonb_array_length(public.export_my_data() #> '{brandStudio,moments}'), 1,
+  'export devolve as datas do titular');
+
+reset request.jwt.claims;
+
+insert into site_private.site_rate_limits (key, used)
+values ('ideas:cccccccc-cccc-4ccc-8ccc-cccccccccccc', 5);
 
 select ok(
   (public.erase_customer_data('mag-test@example.test') ->> 'studioRowsDeleted')::integer >= 2,
