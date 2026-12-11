@@ -15,13 +15,13 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (90)",
+   "src/lib (92)",
    "api/_lib (32)",
    "src/context (3)"
   ],
   "testes": [
    "tests/ (146)",
-   "co-localizado (*.test) (139)",
+   "co-localizado (*.test) (141)",
    "e2e/ (26)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)",
+   "docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design",
    "fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)",
    "fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)",
-   "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)",
-   "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)",
-   "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)"
+   "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

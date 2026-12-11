@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c182b713ba` · branch `main` · 2026-12-11 13:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a4c3b18a1` · branch `main` · 2026-12-11 17:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1654,7 +1654,7 @@ _nenhum item encontrado_
 | invalid_email_confirmation | `src/lib/customerAccount.ts` |
 | invalid_profile_fields | `src/lib/customerAccount.ts` |
 | quote_not_found | `src/lib/customerAccount.ts` |
-| … +19 linhas — lista completa em `context.json` | |
+| … +20 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1663,7 +1663,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3905 testes em 353 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3915 testes em 355 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1849,6 +1849,7 @@ _nenhum item encontrado_
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
 | `src/lib/useBackgroundInert.test.tsx` | 6 | fundo inerte enquanto há sobreposição (N-043) · marca cabeçalho, conteúdo e rodapé enquanto a camada está aberta · só libera o fundo quando a última camada fecha · libera o fundo ao desmontar com a camada aberta … |
 | `src/lib/useUnsavedExitGuard.test.ts` | 6 | guarda de saída com dados não salvos (N-047) · sem conteúdo digitado não interrompe nada · pede confirmação ao sair da página com conteúdo digitado · confirmação recusada cancela a navegação … |
+| `src/lib/image/palette.test.ts` | 6 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
 | `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e as seções de maior tráfego na página 404 · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
@@ -1908,6 +1909,7 @@ _nenhum item encontrado_
 | `src/lib/routePrefetch.test.ts` | 4 | pre-carregamento de rota por intencao (N-083) · carrega cada rota do menu e ignora caminhos desconhecidos · normaliza a barra final antes de procurar a rota · nao baixa nada com economia de dados ligada |
 | `src/lib/siteRpc.test.ts` | 4 | deadline das RPCs do site · aborta a consulta no deadline padrão · propaga o aborto externo para a consulta · limpa o timer quando a consulta termina |
 | `src/lib/useIsMobileViewport.test.tsx` | 4 | detecção de viewport mobile (Z-012) · usa a mesma media query do CSS · nasce false e acompanha a mudança de largura · respeita o valor inicial de quem já abre em tela pequena |
+| `src/lib/image/whiteToAlpha.test.ts` | 4 | whiteToAlpha · torna branco transparente e retorna estatísticas · usa threshold padrão 245 · threshold personalizado respeita o valor informado |
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
 | `tests/planos-indice.node.mjs` | 4 | o índice está regerado para o HEAD atual (nada de inventário apodrecido) · os cabeçalhos dos dois planos não afirmam que nada foi executado · o índice declara que  · o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ |
 | `tests/stage-content.node.mjs` | 4 | gera um indice vazio quando nao ha conteudo publicado · inclui um produto valido no indice, indexado pelo sku · build falha em erro de esquema e nao grava o indice · aviso de SKU ausente na view nunca quebra o build (roda sem rede) |
@@ -1965,9 +1967,7 @@ _nenhum item encontrado_
 | `tests/verify-shared-selection-contract.node.mjs` | 3 | o ensaio é transacional, com timeouts, e termina em rollback sem commit · cada RPC é chamada com a aridade definida na migration mais recente · o leitor de argumentos não se confunde com vírgulas e parênteses dentro de chamadas aninhadas e strings |
 | `tests/api/campaign-years.test.ts` | 3 | anos editoriais da agenda · usa o calendário de São Paulo mesmo quando UTC já virou o ano · aceita somente o ano corrente e o próximo, normalizando os demais |
 | `tests/api/curated-page-previews.test.ts` | 3 | previews das rotas editoriais · mantém todas as coleções públicas sincronizadas com a biblioteca · mantém todas as datas públicas sincronizadas com a agenda |
-| `tests/api/llms-full.test.ts` | 3 | llms-full.txt · Z-023: reúne as curadorias com o texto que as páginas publicam · não publica preço nem promessa de prazo |
-| `tests/api/operationalAlerts.test.ts` | 3 | alertas operacionais · não abre conexão sem endpoint HTTPS explicitamente configurado · envia somente o envelope técnico ao endpoint HTTPS configurado |
-| … +53 linhas — lista completa em `context.json` | | |
+| … +55 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

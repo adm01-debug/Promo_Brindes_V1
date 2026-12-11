@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 290,
+ "nos": 292,
  "arestas": 729,
  "hubs": [
   {
@@ -194,6 +194,8 @@
  "orfaos": [
   "src/components/OfflineBanner.tsx",
   "src/lib/featureFlags.ts",
+  "src/lib/image/palette.ts",
+  "src/lib/image/whiteToAlpha.ts",
   "src/lib/productContent.ts",
   "src/lib/searchRelevance.ts",
   "src/lib/useIsMobileViewport.ts"
@@ -233,6 +235,11 @@
    "modulo": "api",
    "depende_de": 2,
    "importado_por": 1
+  },
+  {
+   "modulo": "lib/image",
+   "depende_de": 0,
+   "importado_por": 0
   },
   {
    "modulo": "test",

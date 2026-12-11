@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 368,
+ "total": 370,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
   "pytest": 4,
-  "unit": 278
+  "unit": 280
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 139
+   "arquivos": 141
   },
   {
    "padrao": "e2e/",
@@ -975,6 +975,24 @@
     "src/lib/useCatalogPageState.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/image/palette.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/lib/image/palette.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/image/whiteToAlpha.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/lib/image/whiteToAlpha.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/kitBuilder.test.ts",
@@ -3130,6 +3148,8 @@
   "src/lib/hooks.ts": 7,
   "src/lib/http.ts": 4,
   "src/lib/ideaLandings.ts": 2,
+  "src/lib/image/palette.ts": 1,
+  "src/lib/image/whiteToAlpha.ts": 1,
   "src/lib/kitBuilder.ts": 3,
   "src/lib/kitDraft.ts": 2,
   "src/lib/localStore.ts": 4,

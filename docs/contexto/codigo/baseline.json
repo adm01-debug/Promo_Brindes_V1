@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c182b713baeaa7d9d91d4d789498c8d4505bb3e3",
+  "commit": "2a4c3b18a1f23c46dd47197d004ea9d135734a6d",
   "branch": "main",
-  "data_commit": "2026-12-11T13:42:04Z",
+  "data_commit": "2026-12-11T16:57:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "2a4c3b1",
+    "data": "2026-12-11",
+    "assunto": "feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)"
+   },
+   {
+    "sha": "23efbbf",
+    "data": "2026-12-11",
+    "assunto": "docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design"
+   },
    {
     "sha": "c182b71",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "6bbe051",
     "data": "2026-12-08",
     "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)"
-   },
-   {
-    "sha": "3fc7b47",
-    "data": "2026-12-08",
-    "assunto": "chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)"
-   },
-   {
-    "sha": "4bdb598",
-    "data": "2026-12-08",
-    "assunto": "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)"
    }
   ],
-  "arquivos_mudados_7d": 459,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,31 +199,31 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 54
+    "mudancas": 52
    },
    {
     "arquivo": "package.json",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 35
-   },
-   {
-    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 34
    },
    {
+    "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 32
+   },
+   {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -239,50 +239,34 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 26
-   },
-   {
-    "arquivo": ".github/workflows/release.yml",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 21
-   },
-   {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 19
+    "arquivo": ".github/workflows/release.yml",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 19
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "AGENTS.md",
+    "arquivo": ".github/workflows/quality.yml",
     "mudancas": 17
    },
    {
@@ -290,18 +274,34 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/lib/customerAccount.ts",
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "src/pages/CatalogPage.tsx",
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 17
+   },
+   {
+    "arquivo": "src/pages/CustomerQuotePage.tsx",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/CatalogPage.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 16
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 271
+    "commits": 273
    },
    {
     "autor": "Claude",
@@ -318,24 +318,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1280,
-  "arquivos_codigo": 610,
-  "linhas_codigo": 93359,
+  "arquivos_total": 1285,
+  "arquivos_codigo": 614,
+  "linhas_codigo": 93699,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
-  "modulos": 8,
+  "modulos": 9,
   "componentes": 61,
   "hooks": 14,
   "edge_functions": 0,
   "tabelas": 28,
   "migrations": 95,
   "cron_jobs": 0,
-  "testes": 368,
+  "testes": 370,
   "workflows": 22,
   "scripts": 52,
-  "docs_md": 220
+  "docs_md": 221
  },
  "por_pasta": {
   "api/_lib": {
@@ -795,8 +795,8 @@
    "linhas": 1127
   },
   "src/lib": {
-   "arquivos": 171,
-   "linhas": 16445
+   "arquivos": 175,
+   "linhas": 16785
   },
   "src/main.tsx": {
    "arquivos": 1,

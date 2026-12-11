@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 146,
+ "total": 148,
  "por_camada": {
   "api": 50,
   "context": 3,
-  "lib": 90,
+  "lib": 92,
   "python": 3
  },
  "arquivos": [
@@ -2947,6 +2947,53 @@
    ],
    "coberto_por_testes": 2,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/image/palette.ts",
+   "camada": "lib",
+   "exports": [
+    "PaletteColor",
+    "PaletteResult",
+    "extractPalette"
+   ],
+   "export_default": null,
+   "linhas": 138,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/lib/image/whiteToAlpha.ts",
+   "camada": "lib",
+   "exports": [
+    "WhiteToAlphaOptions",
+    "WhiteToAlphaResult",
+    "whiteToAlpha",
+    "whiteToAlphaFromUrl"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/images.ts",

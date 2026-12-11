@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c182b713baeaa7d9d91d4d789498c8d4505bb3e3` (2026-12-11T13:42:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2a4c3b18a1f23c46dd47197d004ea9d135734a6d` (2026-12-11T16:57:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (508), Markdown (220), SQL (151), JavaScript (95), JSON (39), YAML (26), CSS (11), Python (8)
+- linguagens: TypeScript (512), Markdown (221), SQL (151), JavaScript (95), JSON (39), YAML (26), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1280 |
-| arquivos_codigo | 610 |
-| linhas_codigo | 93359 |
+| arquivos_total | 1285 |
+| arquivos_codigo | 614 |
+| linhas_codigo | 93699 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
 | itens_menu | 8 |
-| modulos | 8 |
+| modulos | 9 |
 | componentes | 61 |
 | hooks | 14 |
 | edge_functions | 0 |
 | tabelas | 28 |
 | migrations | 95 |
 | cron_jobs | 0 |
-| testes | 368 |
+| testes | 370 |
 | workflows | 22 |
 | scripts | 52 |
-| docs_md | 220 |
+| docs_md | 221 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23)
 - componentes: src/components (35), src/pages (23), src/context (2)
 - hooks: src/lib (12), src/context (2)
-- servicos_logica: src/lib (90), api/_lib (32), src/context (3)
-- testes: tests/ (146), co-localizado (*.test) (139), e2e/ (26)
+- servicos_logica: src/lib (92), api/_lib (32), src/context (3)
+- testes: tests/ (146), co-localizado (*.test) (141), e2e/ (26)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -183,21 +183,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (83)
-- e2e/smoke.spec.ts (54)
-- package.json (46)
-- src/styles.css (37)
-- src/pages/QuotePage.tsx (35)
-- scripts/check-performance-budget.mjs (34)
-- docs/DATABASE_DICTIONARY.md (30)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (84)
+- e2e/smoke.spec.ts (52)
+- package.json (45)
+- src/styles.css (36)
+- src/pages/QuotePage.tsx (34)
+- scripts/check-performance-budget.mjs (32)
+- docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - tests/check-performance-budget.node.mjs (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (26)
-- .github/workflows/release.yml (23)
-- docs/DATABASE_SCHEMA.md (23)
-- package-lock.json (23)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (21)
+- src/components/Layout.tsx (25)
+- docs/DATABASE_SCHEMA.md (22)
+- package-lock.json (22)
+- .github/workflows/release.yml (20)
+- docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -380,7 +380,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (460 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (462 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -432,10 +432,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (70), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/pendencias (4), docs/decisoes (3), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
+- subpastas de docs/: docs/audits (70), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (4), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
 
 
 ## Últimos commits
+- 2026-12-11 `2a4c3b1` feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)
+- 2026-12-11 `23efbbf` docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design
 - 2026-12-11 `c182b71` fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)
 - 2026-12-11 `24bb1e4` fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)
 - 2026-12-11 `0901170` ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)
@@ -449,8 +451,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `02330b9` ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)
 - 2026-12-09 `3a2f18f` fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)
 - 2026-12-09 `4648788` fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)
-- 2026-12-09 `9faf6b8` test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)
-- 2026-12-09 `f6a5f07` feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

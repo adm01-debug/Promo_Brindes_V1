@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c182b713baeaa7d9d91d4d789498c8d4505bb3e3",
+  "sha": "2a4c3b18a1f23c46dd47197d004ea9d135734a6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 13:54 UTC",
-  "files_total": 1097,
-  "code_files": 762,
-  "code_lines": 119380,
+  "generated_at": "2026-12-11 17:11 UTC",
+  "files_total": 1102,
+  "code_files": 766,
+  "code_lines": 119720,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "53386216d5554edb",
+ "facts_hash": "49a40886c0f4eee3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 364,
+   ".ts": 368,
    ".sql": 151,
    ".tsx": 144,
    ".mjs": 94,
@@ -10988,8 +10988,8 @@
   },
   {
    "module": "src/lib",
-   "files": 171,
-   "lines": 16445,
+   "files": 175,
+   "lines": 16785,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -14073,6 +14073,10 @@
    {
     "file": "src/lib/useOccasionFavorites.ts",
     "msg": "stale_favorite_session"
+   },
+   {
+    "file": "src/lib/image/whiteToAlpha.ts",
+    "msg": "Canvas 2D não disponível"
    }
   ],
   "role_checks": [
@@ -27358,6 +27362,46 @@
    {
     "file": "src/lib/whatsappContact.test.ts",
     "name": "expoe um numero padrao em formato internacional"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "extractPalette"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "retorna vazio quando só há pixels brancos"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "retorna vazio quando só há pixels transparentes"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "extrai cor e marca contraste AA corretamente"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "respeita o limite de maxColors"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "hex está no formato #rrggbb"
+   },
+   {
+    "file": "src/lib/image/whiteToAlpha.test.ts",
+    "name": "whiteToAlpha"
+   },
+   {
+    "file": "src/lib/image/whiteToAlpha.test.ts",
+    "name": "torna branco transparente e retorna estatísticas"
+   },
+   {
+    "file": "src/lib/image/whiteToAlpha.test.ts",
+    "name": "usa threshold padrão 245"
+   },
+   {
+    "file": "src/lib/image/whiteToAlpha.test.ts",
+    "name": "threshold personalizado respeita o valor informado"
    },
    {
     "file": "src/pages/AuthConfirmPage.test.tsx",
@@ -53392,6 +53436,54 @@
    ],
    "doc": "Contato via WhatsApp iniciado pelo visitante (F-47). O link wa.me é aberto no app/navegador do próprio visitante; não depende de nenhum secret da Vercel (o envio transacional da confirmação, que usa a WhatsApp Cloud API, continua governado pelas WHATSAPP_* no backend)."
   },
+  "src/lib/image/palette.test.ts": {
+   "path": "src/lib/image/palette.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "extractPalette",
+    "retorna vazio quando só há pixels brancos",
+    "retorna vazio quando só há pixels transparentes",
+    "extrai cor e marca contraste AA corretamente",
+    "respeita o limite de maxColors",
+    "hex está no formato #rrggbb"
+   ]
+  },
+  "src/lib/image/palette.ts": {
+   "path": "src/lib/image/palette.ts",
+   "lines": 138,
+   "exports": [
+    "interface PaletteColor",
+    "interface PaletteResult",
+    "function extractPalette"
+   ],
+   "doc": "Z-242 · Cores do logo sem IA (plano-z bloco I) Extrai até 5 cores dominantes de uma imagem via median cut simplificado. Verifica contraste AA (WCAG 2.1) de cada cor contra branco e preto. Roda inteiramente no navegador — sem modelo de ML, sem dependência externa."
+  },
+  "src/lib/image/whiteToAlpha.test.ts": {
+   "path": "src/lib/image/whiteToAlpha.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "whiteToAlpha",
+    "torna branco transparente e retorna estatísticas",
+    "usa threshold padrão 245",
+    "threshold personalizado respeita o valor informado"
+   ]
+  },
+  "src/lib/image/whiteToAlpha.ts": {
+   "path": "src/lib/image/whiteToAlpha.ts",
+   "lines": 69,
+   "exports": [
+    "interface WhiteToAlphaOptions",
+    "interface WhiteToAlphaResult",
+    "function whiteToAlpha",
+    "function whiteToAlphaFromUrl"
+   ],
+   "errors": [
+    "Canvas 2D não disponível"
+   ],
+   "doc": "Z-241 · Fundo branco → transparente (plano-z bloco I) Remove pixels próximos ao branco de uma imagem, tornando-os transparentes. Roda inteiramente no navegador antes do upload. O limiar (threshold) é ajustável; padrão 245 cobre JPEGs com leve compressão."
+  },
   "src/pages/AboutPage.tsx": {
    "path": "src/pages/AboutPage.tsx",
    "lines": 47,
@@ -57526,10 +57618,32 @@
   }
  },
  "git": {
-  "sha": "c182b713baeaa7d9d91d4d789498c8d4505bb3e3",
+  "sha": "2a4c3b18a1f23c46dd47197d004ea9d135734a6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2a4c3b1",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/image/palette.test.ts",
+     "src/lib/image/palette.ts",
+     "src/lib/image/whiteToAlpha.test.ts",
+     "src/lib/image/whiteToAlpha.ts"
+    ]
+   },
+   {
+    "sha": "23efbbf",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design",
+    "files": [
+     "docs/decisoes/2026-12-11-issue-350-security-definer-aceito-por-design.md"
+    ]
+   },
    {
     "sha": "c182b71",
     "date": "2026-12-11",
@@ -58068,224 +58182,6 @@
      "scripts/ci/render-workflow-docs.mjs",
      "tests/render-workflow-docs.node.mjs"
     ]
-   },
-   {
-    "sha": "f8fb200",
-    "date": "2026-12-07",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump minimatch from 11.0.8 to 11.0.10 (#483)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "253f181",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: etapas de navegacao restantes, contraste do briefing e contratos de e2e (#498)",
-    "files": [
-     ".agents/skills/promo-brindes-v1/SKILL.md",
-     ".claude/skills/promo-brindes-v1/SKILL.md",
-     ".github/workflows/quality.yml",
-     ".github/workflows/release.yml",
-     "api/site-page.ts",
-     "api/sitemap.ts",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/METRICAS_FUNIL.md",
-     "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "e2e/account-journeys.spec.ts",
-     "e2e/filter-labels.spec.ts",
-     "e2e/home-labels.spec.ts",
-     "e2e/journey.spec.ts",
-     "e2e/navigation.spec.ts",
-     "e2e/skip-links.spec.ts",
-     "e2e/smoke.spec.ts",
-     "e2e/viewports.spec.ts",
-     "e2e/web-vitals.spec.ts",
-     "index.html",
-     "package.json",
-     "public/icons/apple-touch-icon.png",
-     "public/icons/icon-192.png",
-     "public/icons/icon-512.png",
-     "public/icons/icon-maskable-512.png",
-     "public/manifest.webmanifest",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/automation.config.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/gerar-indice-etapas.mjs",
-     "scripts/validate-analytics-contract.mjs",
-     "shared/catalogIndexing.test.ts",
-     "shared/catalogIndexing.ts",
-     "shared/ideaLandingPages.ts",
-     "shared/pageMeta.ts",
-     "shared/siteMap.ts",
-     "shared/structuredData.ts",
-     "src/App.tsx",
-     "src/components/AppErrorBoundary.test.tsx",
-     "src/components/AppErrorBoundary.tsx",
-     "src/components/BackToTop.tsx",
-     "src/components/Breadcrumbs.test.tsx",
-     "src/components/Breadcrumbs.tsx",
-     "src/components/BriefingAssetUploader.tsx",
-     "src/components/CampaignFinder.test.tsx",
-     "src/components/CampaignFinder.tsx",
-     "src/components/CatalogFeedback.test.tsx",
-     "src/components/CatalogFeedback.tsx",
-     "src/components/ClearSelectionConfirm.tsx",
-     "src/components/ConversationForm.test.tsx",
-     "src/components/ConversationForm.tsx",
-     "src/components/Layout.tsx",
-     "src/components/Layout.viewportHeight.test.tsx",
-     "src/components/OverlayCloseButton.tsx",
-     "src/components/PrefetchLink.test.tsx",
-     "src/components/PrefetchLink.tsx",
-     "src/components/ProductCard.tsx",
-     "src/components/ProductGallery.tsx",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/RouteAnnouncer.tsx",
-     "src/components/RouteProgress.test.tsx",
-     "src/components/RouteProgress.tsx",
-     "src/components/RouteSkeleton.test.tsx",
-     "src/components/RouteSkeleton.tsx",
-     "src/components/RouteTransition.test.tsx",
-     "src/components/RouteTransition.tsx",
-     "src/components/SavedSelections.tsx",
-     "src/components/SearchAutocomplete.recent.test.tsx",
-     "src/components/SearchAutocomplete.test.tsx",
-     "src/components/SearchAutocomplete.tsx",
-     "src/context/QuoteCartContext.tsx",
-     "src/context/QuoteCartNotices.test.tsx",
-     "src/context/quoteCart.ts",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/analyticsConsent.test.ts",
-     "src/lib/analyticsConsent.ts",
-     "src/lib/briefingAssets.prune.test.ts",
-     "src/lib/briefingAssets.ts",
-     "src/lib/campaignPresets.test.ts",
-     "src/lib/campaignPresets.ts",
-     "src/lib/catalogComparison.test.ts",
-     "src/lib/catalogComparison.ts",
-     "src/lib/catalogLibrary.ts",
-     "src/lib/catalogReturn.ts",
-     "src/lib/chunkFailure.test.ts",
-     "src/lib/chunkFailure.ts",
-     "src/lib/clientObservability.ts",
-     "src/lib/contactDraft.ts",
-     "src/lib/dialogLayer.ts",
-     "src/lib/experiments.test.ts",
-     "src/lib/experiments.ts",
-     "src/lib/ideaLandings.test.ts",
-     "src/lib/ideaLandings.ts",
-     "src/lib/kitDraft.test.ts",
-     "src/lib/kitDraft.ts",
-     "src/lib/navigation.ts",
-     "src/lib/overlayDismiss.test.ts",
-     "src/lib/overlayDismiss.ts",
-     "src/lib/quoteDraft.test.ts",
-     "src/lib/quoteDraft.ts",
-     "src/lib/quoteItems.ts",
-     "src/lib/quoteOrigin.test.ts",
-     "src/lib/quoteOrigin.ts",
-     "src/lib/quoteReceipt.ts",
-     "src/lib/quoteRepeat.test.ts",
-     "src/lib/quoteRepeat.ts",
-     "src/lib/recentSearches.ts",
-     "src/lib/routePrefetch.test.ts",
-     "src/lib/routePrefetch.ts",
-     "src/lib/routeSkeletonKind.ts",
-     "src/lib/scrollBehavior.test.ts",
-     "src/lib/scrollBehavior.ts",
-     "src/lib/search.test.ts",
-     "src/lib/search.ts",
-     "src/lib/searchDraft.test.ts",
-     "src/lib/searchDraft.ts",
-     "src/lib/storageKeys.ts",
-     "src/lib/swipeGesture.test.ts",
-     "src/lib/swipeGesture.ts",
-     "src/lib/useBackgroundInert.test.tsx",
-     "src/lib/useBackgroundInert.ts",
-     "src/lib/useCatalogPageState.test.tsx",
-     "src/lib/useCatalogPageState.ts",
-     "src/lib/useSlowLoadingNotice.test.tsx",
-     "src/lib/useSlowLoadingNotice.ts",
-     "src/lib/useUnsavedExitGuard.test.ts",
-     "src/lib/useUnsavedExitGuard.ts",
-     "src/main.tsx",
-     "src/pages/AuthConfirmPage.tsx",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/CatalogsPage.tsx",
-     "src/pages/CommemorativeDatesPage.tsx",
-     "src/pages/CustomerLoginPage.tsx",
-     "src/pages/CustomerQuotePage.return.test.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/HomePage.tsx",
-     "src/pages/IdeaIndexPage.tsx",
-     "src/pages/IdeaLandingPage.tsx",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/NotFoundPage.test.tsx",
-     "src/pages/NotFoundPage.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/SiteMapPage.test.tsx",
-     "src/pages/SiteMapPage.tsx",
-     "src/pages/commemorative.css",
-     "src/pages/idea.css",
-     "src/styles.css",
-     "src/vite-env.d.ts",
-     "tests/api/site-page.test.ts",
-     "tests/api/sitemap.test.ts",
-     "tests/check-performance-budget.node.mjs",
-     "tests/scripts/app-shell-sem-tela-branca.test.ts",
-     "tests/scripts/areas-seguras-e-camadas.test.ts",
-     "tests/scripts/campo-sem-zoom.test.ts",
-     "tests/scripts/catalogo-refino-sem-esqueleto.test.ts",
-     "tests/scripts/galeria-dimensoes.test.ts",
-     "tests/scripts/manifesto-aplicativo.test.ts",
-     "tests/scripts/menu-rolagem-propria.test.ts",
-     "tests/scripts/reduced-motion-feedback.test.ts",
-     "tests/scripts/sobreposicao-transicao.test.ts",
-     "tests/ui/altura-do-cabecalho.test.ts",
-     "tests/ui/alvos-e-rodape.test.ts",
-     "tests/ui/ancoras-de-rolagem.test.ts",
-     "tests/ui/anel-de-foco-unico.test.ts",
-     "tests/ui/atalho-de-resultados.test.ts",
-     "tests/ui/aviso-de-rascunho.test.ts",
-     "tests/ui/botoes-backoffice.test.ts",
-     "tests/ui/busca-sugestoes-padrao.test.ts",
-     "tests/ui/chip-de-filtro-unico.test.ts",
-     "tests/ui/contato-no-celular.test.ts",
-     "tests/ui/documentacao-de-navegacao.test.ts",
-     "tests/ui/estados-botao.test.ts",
-     "tests/ui/etapas-do-orcamento-contraste.test.ts",
-     "tests/ui/fechar-unico.test.ts",
-     "tests/ui/foco-e-variantes-de-link.test.ts",
-     "tests/ui/foco-em-resultados.test.ts",
-     "tests/ui/galeria-e-trilha.test.tsx",
-     "tests/ui/indice-ideias.test.tsx",
-     "tests/ui/menu-ativo-secao.test.tsx",
-     "tests/ui/menu-celular-ativo.test.ts",
-     "tests/ui/menu-celular-modal.test.ts",
-     "tests/ui/menu-movel-rolagem.test.tsx",
-     "tests/ui/pagina-atual-e-aviso.test.ts",
-     "tests/ui/pontos-de-quebra-relativos.test.ts",
-     "tests/ui/roles-e-nomes-de-navegacao.test.ts",
-     "tests/ui/selecao-visivel.test.ts",
-     "tests/ui/seo-route-parity.test.tsx",
-     "tests/ui/tokens-e-botoes-unicos.test.ts",
-     "tests/ui/trilha-segundo-nivel.test.ts",
-     "tests/ui/vocabulario-navegacao.test.ts",
-     "tests/validate-analytics-contract.node.mjs",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -58295,42 +58191,18 @@
    ],
    [
     ".github/workflows/release.yml",
-    7
+    6
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
-    5
+    4
    ],
    [
     "package.json",
-    5
+    4
    ],
    [
     "scripts/automation.config.json",
-    5
-   ],
-   [
-    "vercel.json",
-    5
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    4
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    4
-   ],
-   [
-    "src/components/Layout.tsx",
-    4
-   ],
-   [
-    "src/pages/PrivacyPage.tsx",
-    4
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
     4
    ],
    [
@@ -58338,11 +58210,11 @@
     4
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "vercel.json",
     4
    ],
    [
-    "src/styles.css",
+    "docs/agentes/vercel-deploy.md",
     4
    ],
    [
@@ -58354,20 +58226,44 @@
     3
    ],
    [
-    "docs/inventario-afirmacoes/afirmacoes.json",
+    "e2e/smoke.spec.ts",
     3
    ],
    [
-    "src/App.tsx",
+    "scripts/check-performance-budget.mjs",
     3
    ],
    [
-    "src/lib/analytics.test.ts",
+    "src/components/Layout.tsx",
     3
    ],
    [
-    "src/lib/analytics.ts",
+    "src/pages/PrivacyPage.tsx",
     3
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    3
+   ],
+   [
+    "src/styles.css",
+    3
+   ],
+   [
+    ".github/workflows/production-drift.yml",
+    3
+   ],
+   [
+    "tests/scripts/operational-docs.test.ts",
+    2
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "api/_lib/contracts.ts",
+    2
    ]
   ]
  }
