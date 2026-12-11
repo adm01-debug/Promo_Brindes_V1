@@ -63,6 +63,9 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `invalid_pii_read_retention_input` | `purge_site_pii_read_audit_log` | Somente operação de retenção da trilha de leitura de PII; valida janela (30..3650 dias) e tamanho do lote (1..5000) antes de remover auditoria antiga | n/a |
 | `invalid_site_storage_retention_input` | `finalize_site_storage_retention` | Somente `api/retention.ts` (`rpc('finalize_site_storage_retention')`); valida bucket, lote, UUID e resultado do expurgo assíncrono de Storage | 503 (`retention_unavailable`; nova tentativa no cron seguinte) |
 | `invalid_profile_fields` (`errcode 22023`) | correct_my_data — os dois campos em branco, ou display_name fora de 2–100 / company fora de 2–150 | Área do Cliente valida antes do envio; a RPC rejeita payload forjado (src/lib/customerAccount.ts + CustomerAccountPage) | erro no perfil |
+| `invalid_rate_limit_key` | `check_site_rate_limit` | Interno — chave vazia ou nula; chamadores do backend já validam antes de chamar | n/a |
+| `invalid_rate_limit_params` | `check_site_rate_limit` | Interno — janela ou limite fora dos limites válidos; chamadores do backend passam constantes validadas | n/a |
+| `invalid_magazine_token` | `increment_magazine_open` | `api/shared-selections.ts` ao servir o token da revista; token inválido ou revogado retorna 404 ao visitante | 404 (`magazine_not_found`) |
 | `invalid_phone` (`errcode 22023`), `quote_request_not_open` (`errcode P0001`) | `correct_my_quote_phone` (telefone fora da regra de `api/_lib/contracts.ts`: trim, só `+` dígitos espaços `( ) . -`, 10–24 caracteres, 10–15 dígitos); `withdraw_my_quote_contact_consent` e `correct_my_quote_phone` (pedido fora de `new`/`triaged`/`in_progress`/`quoted`). Pedido inexistente ou de outra conta nessas duas e em `withdraw_my_whatsapp_consent` devolve `quote_request_not_found` (`errcode P0002`) (MG6/MG7) | **Cliente pronto, sem tela ainda** — `correctMyQuotePhone`, `withdrawMyQuoteContactConsent` e `withdrawMyWhatsappConsent` em `src/lib/customerAccount.ts` validam o telefone antes do envio e traduzem os três erros; a tela da Área do Cliente espera mockup aprovado | erro no pedido |
 | `invalid_erasure_email` | `erase_customer_data` (Etapa 32) | Só `service_role`, executado manualmente via Studio (`docs/RUNBOOK_PEDIDO_TITULAR.md`) — nunca alcançável pela API pública | n/a |
 | `invalid_selection_payload`, `invalid_selection_reference`, `duplicate_selection_reference`, `invalid_selection_version` | `save_my_selection` | Área do Cliente valida antes do envio; a RPC rejeita payload forjado | erro no rascunho |
@@ -153,6 +156,37 @@ banco, mas os objetos no bucket `customer-proposals` do Storage precisam ser rem
 manualmente a partir dessa lista (`storage.buckets`, via Studio ou pela API do Storage).
 Guarde a saída da função como evidência de que o pedido foi atendido (data, e-mail,
 contagens) — ela não fica registrada em nenhum lugar além do que você salvar.
+
+Desde a Z-239 (`20261212000000_add_brand_studio_tables.sql`) a função também apaga as
+tabelas do estúdio de marca (`customer_brand_kits`, `customer_kits`, `customer_magazines`,
+`customer_mockups`, `customer_moments`) e as chaves de rate limit do titular, devolvendo a
+contagem em `studioRowsDeleted`. A limpeza da fila continua no núcleo
+`cancel_ineligible_notification_backlog`, chamado por pedido dentro de `erase_customer_data`:
+não foi criada uma função em lote porque ela ignoraria os guardas de envio incerto
+(`last_error_code`/`whatsapp_dispatch_started` e `notification_delivery_is_eligible`) que o
+núcleo preserva, e porque sobrecarregar o nome é proibido pelo teste
+`function_catalog_hygiene`.
+
+A mesma migration reemite `export_my_data()` para incluir `brandStudio` (chaves `brandKits`,
+`kits`, `magazines`, `mockups`, `moments`), de modo que o botão "Baixar meus dados" entregue
+o que o titular guardou no estúdio. Antes disso a exportação devolvia tudo menos essas
+tabelas — exportação incompleta para quem usou o estúdio.
+
+Também na Z-253 a função passou a **enfileirar em `storage_deletion_queue`** as imagens do
+estúdio (`customer_brand_kits.logo_asset_id`, `customer_mockups.logo_asset_id|image_asset_id`).
+Antes as linhas de `customer_briefing_assets` caíam por `on delete cascade` em `auth.users`,
+mas os objetos continuavam no bucket `customer-briefing-assets` para sempre. Os caminhos
+saem também em `storagePathsToRemove`, então a operação de limpeza do Storage cobre o estúdio.
+
+A retirada de consentimento (MG6/I21) tem RPC própria:
+`public.revoke_my_brand_kit_consent()` — `security definer`, `search_path=''`, identidade por
+`site_private.current_titular_verified_email()`. Registra `revoke_consent` em
+`subject_right_requests`, enfileira os assets, apaga `customer_mockups` e
+`customer_brand_kits` do titular e devolve
+`{brandKitsDeleted, mockupsDeleted, storagePathsQueued}`. É granteada apenas a
+`authenticated` e `service_role` (revoke de `public` e `anon`); repetir a chamada é seguro
+(contagens zeradas), o que a tela da Área do Cliente pode usar como confirmação. Os demais
+dados (kits, revistas, datas) continuam até o titular pedir o apagamento da conta.
 
 ## Decisão registrada — PII em repouso, adiada (Etapa 27)
 
