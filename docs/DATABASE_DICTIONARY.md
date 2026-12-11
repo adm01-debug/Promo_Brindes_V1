@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-10). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-12). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -113,7 +113,7 @@ Heartbeat dos crons do site (F-87). Uma linha por cron agendado em vercel.json; 
 
 ### `site_private.customer_brand_kits`
 
-Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. Finalidade: personalização de revistas, mockups e kits. Retenção: até apagamento.
+Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. Finalidade: personalizacao de revistas, mockups e kits. Retencao: ate apagamento. Base legal: consentimento (consent_at). Apagamento: erase_customer_data + cascade.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -147,7 +147,7 @@ Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até e
 
 ### `site_private.customer_kits`
 
-Kit de brindes montado pelo titular. Limite 20/conta. Retenção: até apagamento. Apagamento: cascade.
+Kit de brindes montado pelo titular. Limite 20/conta. Retencao: ate apagamento. Apagamento: cascade.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -164,7 +164,7 @@ Kit de brindes montado pelo titular. Limite 20/conta. Retenção: até apagament
 
 ### `site_private.customer_magazines`
 
-Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado via RPC increment_magazine_open.
+Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado via RPC increment_magazine_open. Retencao: ate apagamento. Apagamento: cascade.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -182,7 +182,7 @@ Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado vi
 
 ### `site_private.customer_mockups`
 
-Mockup "ver com minha marca" salvo. Limite 50/conta. Produto fora de linha: imagem mantida, SKU indisponível na tela.
+Mockup "ver com minha marca" salvo. Limite 50/conta. Produto fora de linha: imagem mantida, SKU indisponivel na tela. Retencao: ate apagamento. Apagamento: cascade.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -196,7 +196,7 @@ Mockup "ver com minha marca" salvo. Limite 50/conta. Produto fora de linha: imag
 
 ### `site_private.customer_moments`
 
-Datas da empresa salvas pelo titular. Limite 50/conta. Lembrete (remind_at) só com consentimento (D7). Retenção: até apagamento.
+Datas da empresa salvas pelo titular. Limite 50/conta. Lembrete (remind_at) so com consentimento (D7). Retencao: ate apagamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -472,7 +472,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 
 ### `site_private.site_rate_limits`
 
-Contadores de uso por chave e janela deslizante. Chave = feature:user_id ou feature:global. Sem dados pessoais.
+Contadores de uso por chave e janela deslizante. Chave = feature:user_id ou feature:global. Sem dados pessoais. Portada de check_edge_rate_limit do Promo Gifts V4.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -521,6 +521,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `can_delete_my_unverified_briefing_asset_path` | `p_path text` | Permite limpeza direta somente antes da verificação; depois dela a exclusão ocorre pela fila server-side. |
 | `cancel_site_notification_backlog` | `p_reason text` | F-11: porta do back-office para cortar o backlog inelegível da fila de notificações. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres, que vai para admin_audit_log junto com o nome do operador. Devolve cancelled/scanned/cancelledIds. |
 | `check_cron_heartbeats` | `` | Devolve o estado de cada cron do site e se ele esta atrasado segundo o intervalo esperado mais a tolerancia (F-87). |
+| `check_site_rate_limit` | `p_key text, p_window interval, p_limit integer` | Verifica e incrementa uso para p_key em p_window. TRUE = dentro do limite; FALSE = limite atingido. Uso: api/_lib/rateLimit.ts. Portada de check_edge_rate_limit V4. |
 | `claim_my_quote_requests` | `` | Associa solicitações sem titular somente após confirmação do e-mail da identidade autenticada. |
 | `claim_site_commercial_team_alert` | `p_request_id uuid` | F-11/F-12: claim pontual do alerta ao comercial (orçamento, contato ou ajuste). Devolve null para pedido apagado (F-30) e para job inelegível por spam, anonimização ou idade acima de max_age. Supressão por bounce/complaint não se aplica: notification_request_suppressed só considera audience = customer. |
 | `claim_site_commercial_team_alerts` | `p_batch_size integer` | F-11/F-12: claim em lote dos alertas ao comercial (orçamento, contato e ajuste). Antes de reivindicar, cancela as entregas de pedido apagado (F-12), as inelegíveis por spam/anonimização/idade acima de max_age (F-11) e aposenta as que estouraram as tentativas. |
@@ -537,7 +538,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
-| `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10): anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
+| `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
 | `export_my_data` | `` | F-30: portabilidade — devolve ao titular autenticado um JSON completo dos registros que o site guarda sobre ele (perfil, orcamentos com itens/eventos/propostas, selecoes, favoritos, contatos, pedidos de ajuste e trilha de direitos). Desde a F-05 cada evento inclui description, o texto visivel na linha do tempo; eventos de audiencia internal continuam fora. O email retornado e o do proprio titular confirmado. |
 | `finalize_briefing_asset_retention` | `p_storage_paths text[], p_batch_size integer` | LEGADA, SEM EXECUTE PARA NENHUM PAPEL (MG4/PF-81). Substituida por public.finalize_site_storage_retention(jsonb, integer), a unica que o cron de retencao chama (api/retention.ts). Mantida no catalogo porque dropar seria mudanca destrutiva de schema; reverter e um grant execute. Apagava a pendencia e a fila de exclusao sem garantir que o arquivo saiu do Storage. |
 | `finalize_site_data_retention` | `p_quote_ids uuid[], p_storage_paths text[], p_batch_size integer` | — |
@@ -554,6 +555,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_notification_suppression` | `p_email_hash text` | F-12: lista de supressão consultável por sha256 do e-mail normalizado. Diz se o endereço já deu bounce ou reclamou de spam, quando, em quais canais e o último motivo — sem devolver o e-mail em claro. |
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
+| `increment_magazine_open` | `p_token text` | Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
@@ -576,6 +578,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `reply_site_quote_adjustment` | `p_adjustment_id uuid, p_response text, p_status text` | Responde a um ajuste pedido pelo cliente (F-03, F-05): move o estado, grava o texto integral na trilha interna e publica a mesma resposta integral como mensagem (event_type message, audience customer) na linha do tempo do cliente. Recusa resposta acima de 500 caracteres com response_too_long em vez de cortar o texto. Trava a linha com FOR UPDATE para não sobrescrever uma resposta concorrente. |
 | `reprocess_site_notification_deliveries` | `p_delivery_ids uuid[], p_reason text` | F-12: porta do back-office para reprocessar entregas esgotadas. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres; o motivo vai para admin_audit_log junto com o nome do operador. Só aceita entregas de fato esgotadas — as demais voltam em "skipped" sem abortar o lote. |
 | `request_my_quote_adjustment` | `p_request_id uuid, p_message text, p_client_request_id text` | Registra um pedido de ajuste somente para o titular autenticado da solicitação, mantendo o texto no schema privado. |
+| `revoke_my_brand_kit_consent` | `` | Retirada de consentimento do estudio (Z-253, MG6/I21): apaga a marca e os mockups do titular, enfileira logo e fotos na storage_deletion_queue e registra revoke_consent em subject_right_requests. Identidade pelo e-mail confirmado, como as demais RPCs do titular (20261121110000). |
 | `revoke_site_shared_selection` | `p_token uuid, p_management_token_hash text, p_identifier_hash text` | — |
 | `rls_auto_enable` | `` | Guarda DDL do banco isolado: novas tabelas no schema public nascem com RLS habilitada. Sem EXECUTE para roles da API. |
 | `save_my_selection` | `p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer` | — |

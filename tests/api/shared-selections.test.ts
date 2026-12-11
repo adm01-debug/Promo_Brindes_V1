@@ -209,6 +209,27 @@ describe('links persistentes de seleção', () => {
     expect(readPayload.p_identifier_hash).toMatch(/^[0-9a-f]{64}$/);
   });
 
+  it('conta a abertura do link de revista sem deixar a estatistica derrubar a leitura (Z-249)', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2030-01-01T00:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response('null', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.statusCode).toBe(200);
+    expect(String(fetchMock.mock.calls[1]?.[0])).toContain('/rest/v1/rpc/increment_magazine_open');
+    expect(JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body))).toEqual({ p_token: token });
+
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2030-01-01T00:00:00.000Z' })))
+      .mockRejectedValueOnce(new TypeError('socket hang up')));
+    const retry = responseDouble();
+    await handler(request({ action: 'read', token }), retry.response);
+    expect(retry.result.statusCode).toBe(200);
+    expect(retry.result.body).toMatchObject({ expiresAt: '2030-01-01T00:00:00.000Z' });
+  });
+
   it.each([
     ['q booleano', [{ ...item, q: true }]],
     ['q texto', [{ ...item, q: '5' }]],
