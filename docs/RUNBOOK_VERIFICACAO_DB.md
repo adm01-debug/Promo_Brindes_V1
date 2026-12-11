@@ -88,15 +88,16 @@ SUPABASE_WORKDIR=site-supabase supabase db query --linked "
 Contagem aproximada (via `pg_stat_user_tables`, sem `count(*)` completo em todas as
 tabelas — mais barato e suficiente para detectar uma tabela vazia que deveria ter dados,
 ou um crescimento muito fora do esperado). A lista esperada é a de
-`docs/DATABASE_DICTIONARY.md` (gerado das migrations): 27 tabelas em `site_private` na
-versão de 09/12/2026 — `admin_audit_log`, `admin_ddl_log`, `commercial_audit_log`,
+`docs/DATABASE_DICTIONARY.md` (gerado das migrations): 33 tabelas em `site_private` na
+versão de 12/12/2026 — `admin_audit_log`, `admin_ddl_log`, `commercial_audit_log`,
 `commercial_operators`, `consent_receipts`, `contact_requests`, `cron_heartbeats`,
-`customer_briefing_assets`, `customer_occasion_favorites`, `customer_profiles`,
+`customer_brand_kits`, `customer_briefing_assets`, `customer_kits`, `customer_magazines`,
+`customer_mockups`, `customer_moments`, `customer_occasion_favorites`, `customer_profiles`,
 `customer_selections`, `erased_customer_identities`, `notification_deliveries`,
 `notification_provider_events`, `pii_read_audit_log`, `privacy_notice_versions`,
 `proposal_documents`, `quote_adjustment_requests`, `quote_items`, `quote_request_events`,
 `quote_requests`, `rate_limit_buckets`, `shared_selection_rate_limits`, `shared_selections`,
-`status_transitions`, `storage_deletion_queue`, `subject_right_requests`. Se o dicionário
+`site_rate_limits`, `status_transitions`, `storage_deletion_queue`, `subject_right_requests`. Se o dicionário
 mudar, vale ele.
 
 ## Security Advisor (após todo deploy de migration, Etapa 31)

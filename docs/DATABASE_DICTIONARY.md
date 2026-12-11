@@ -111,6 +111,21 @@ Heartbeat dos crons do site (F-87). Uma linha por cron agendado em vercel.json; 
 | `consecutive_failures` | `integer` | — |
 | `updated_at` | `timestamp with time zone` | — |
 
+### `site_private.customer_brand_kits`
+
+Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. Finalidade: personalização de revistas, mockups e kits. Retenção: até apagamento.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `uuid` | — |
+| `owner_id` | `uuid` | — |
+| `nome` | `text` | — |
+| `cores` | `jsonb` | — |
+| `logo_asset_id` | `uuid` | — |
+| `consent_at` | `timestamp with time zone` | — |
+| `created_at` | `timestamp with time zone` | — |
+| `updated_at` | `timestamp with time zone` | — |
+
 ### `site_private.customer_briefing_assets`
 
 Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até existir análise estrutural/CDR isolada e antimalware.
@@ -129,6 +144,70 @@ Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até e
 | `created_at` | `timestamp with time zone` | — |
 | `expires_at` | `timestamp with time zone` | — |
 | `verified_at` | `timestamp with time zone` | Preenchido somente pela API do site após ler o blob privado e validar sua assinatura binária. |
+
+### `site_private.customer_kits`
+
+Kit de brindes montado pelo titular. Limite 20/conta. Retenção: até apagamento. Apagamento: cascade.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `uuid` | — |
+| `owner_id` | `uuid` | — |
+| `nome` | `text` | — |
+| `identity` | `jsonb` | — |
+| `items` | `jsonb` | — |
+| `box` | `text` | — |
+| `mensagem` | `text` | — |
+| `archived` | `boolean` | — |
+| `created_at` | `timestamp with time zone` | — |
+| `updated_at` | `timestamp with time zone` | — |
+
+### `site_private.customer_magazines`
+
+Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado via RPC increment_magazine_open.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `uuid` | — |
+| `owner_id` | `uuid` | — |
+| `nome` | `text` | — |
+| `modelo` | `text` | — |
+| `selection_token` | `text` | — |
+| `branding` | `jsonb` | — |
+| `items_snapshot` | `jsonb` | — |
+| `open_count` | `integer` | — |
+| `archived` | `boolean` | — |
+| `created_at` | `timestamp with time zone` | — |
+| `updated_at` | `timestamp with time zone` | — |
+
+### `site_private.customer_mockups`
+
+Mockup "ver com minha marca" salvo. Limite 50/conta. Produto fora de linha: imagem mantida, SKU indisponível na tela.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `uuid` | — |
+| `owner_id` | `uuid` | — |
+| `sku` | `text` | — |
+| `area` | `jsonb` | — |
+| `logo_asset_id` | `uuid` | — |
+| `image_asset_id` | `uuid` | — |
+| `created_at` | `timestamp with time zone` | — |
+
+### `site_private.customer_moments`
+
+Datas da empresa salvas pelo titular. Limite 50/conta. Lembrete (remind_at) só com consentimento (D7). Retenção: até apagamento.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `uuid` | — |
+| `owner_id` | `uuid` | — |
+| `titulo` | `text` | — |
+| `data` | `date` | — |
+| `remind_at` | `timestamp with time zone` | — |
+| `origem` | `text` | — |
+| `created_at` | `timestamp with time zone` | — |
+| `updated_at` | `timestamp with time zone` | — |
 
 ### `site_private.customer_occasion_favorites`
 
@@ -389,6 +468,17 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `expires_at` | `timestamp with time zone` | — |
 | `revoked_at` | `timestamp with time zone` | — |
 | `created_at` | `timestamp with time zone` | — |
+| `updated_at` | `timestamp with time zone` | — |
+
+### `site_private.site_rate_limits`
+
+Contadores de uso por chave e janela deslizante. Chave = feature:user_id ou feature:global. Sem dados pessoais.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `key` | `text` | — |
+| `window_start` | `timestamp with time zone` | — |
+| `used` | `integer` | — |
 | `updated_at` | `timestamp with time zone` | — |
 
 ### `site_private.status_transitions`
