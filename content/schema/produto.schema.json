@@ -18,6 +18,32 @@
       "type": "string",
       "format": "date"
     },
+    "fimDeVida": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reciclavel",
+        "fonte"
+      ],
+      "properties": {
+        "material": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "reciclavel": {
+          "type": "boolean"
+        },
+        "durabilidadeEsperada": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "fonte": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        }
+      }
+    },
     "seo": {
       "type": "object",
       "additionalProperties": false,
@@ -42,6 +68,9 @@
         "poster": {
           "$ref": "#/$defs/midia"
         },
+        "posterOrigem": {
+          "$ref": "#/$defs/origemImagem"
+        },
         "legenda": {
           "type": "string",
           "maxLength": 120
@@ -60,6 +89,9 @@
         "foto": {
           "$ref": "#/$defs/midia"
         },
+        "origem": {
+          "$ref": "#/$defs/origemImagem"
+        },
         "blurhash": {
           "type": "string",
           "maxLength": 64
@@ -74,11 +106,15 @@
         "additionalProperties": false,
         "required": [
           "foto",
-          "alt"
+          "alt",
+          "origem"
         ],
         "properties": {
           "foto": {
             "$ref": "#/$defs/midia"
+          },
+          "origem": {
+            "$ref": "#/$defs/origemImagem"
           },
           "alt": {
             "type": "string",
@@ -107,6 +143,9 @@
           },
           "amostra": {
             "$ref": "#/$defs/midia"
+          },
+          "amostraOrigem": {
+            "$ref": "#/$defs/origemImagem"
           },
           "serveParaLogoPequeno": {
             "type": "boolean"
@@ -175,11 +214,15 @@
         "required": [
           "foto",
           "legenda",
-          "autorizacao"
+          "autorizacao",
+          "origem"
         ],
         "properties": {
           "foto": {
             "$ref": "#/$defs/midia"
+          },
+          "origem": {
+            "$ref": "#/$defs/origemImagem"
           },
           "legenda": {
             "type": "string",
@@ -289,10 +332,17 @@
   "$defs": {
     "midia": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9_./-]+\\.(jpg|jpeg|png|webp|avif|mp4|webm)$",
+      "pattern": "^[A-Za-z0-9_./-]+\\.(jpg|png|webp|mp4)$",
       "not": {
         "pattern": "(^/|\\.\\.)"
       }
+    },
+    "origemImagem": {
+      "type": "string",
+      "enum": [
+        "promo",
+        "cliente-autorizado"
+      ]
     }
   }
 }

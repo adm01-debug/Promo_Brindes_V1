@@ -84,11 +84,13 @@ export function rowToProduct(row) {
   });
   if (Object.keys(videoUso).length > 0) product.videoUso = videoUso;
 
-  if (!empty(row.mao_foto)) product.tamanhoNaMao = { foto: row.mao_foto };
+  // G10: toda imagem leva origem. A planilha so importa foto de producao
+  // propria da Promo; foto de cliente autorizado entra a mao, direto no JSON.
+  if (!empty(row.mao_foto)) product.tamanhoNaMao = { foto: row.mao_foto, origem: 'promo' };
 
   const texturas = list(row.texturas).map((item) => {
     const [foto, alt] = item.split('~');
-    return compact({ foto, alt });
+    return compact({ foto, alt, origem: empty(foto) ? undefined : 'promo' });
   });
   if (texturas.length > 0) product.texturas = texturas;
 
@@ -97,6 +99,7 @@ export function rowToProduct(row) {
     return compact({
       id,
       amostra,
+      amostraOrigem: empty(amostra) ? undefined : 'promo',
       serveParaLogoPequeno: empty(serveParaLogoPequeno) ? undefined : /^(true|sim|1)$/i.test(serveParaLogoPequeno),
     });
   });

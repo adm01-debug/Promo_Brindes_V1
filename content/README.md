@@ -28,7 +28,18 @@ reprovam:
 - termo interno de glossário (`briefing`, "orçamento oficial") — o guia de voz
   (`docs/voz/GUIA_DE_VOZ.md`) manda dizer "pedido" e "Pedir preço";
 - rótulo de resultado negativo nos textos de quiz/swipe (limite 8 de
-  `shared/persuasionLimits.ts`).
+  `shared/persuasionLimits.ts`);
+- imagem sem `origem: "promo" | "cliente-autorizado"` — toda foto/amostra
+  declara de onde veio; sem o campo o validador recusa (G10);
+- mídia que não é `jpg`, `png`, `webp` ou `mp4` — `svg` e `gif` saem com
+  mensagem específica (T13);
+- "sustentável", "eco", "verde" ou "consciente" em qualquer texto do produto
+  sem `fimDeVida.fonte` preenchido (G13);
+- SKU do arquivo com alias mais novo em `content/aliases.json` — o validador
+  aplica o alias e avisa para renomear o arquivo (V06);
+- SKU ausente em `v_site_products_public` só gera **aviso** (nunca erro): o
+  catálogo pode estar em ajuste e um SKU retirado não derruba o deploy; em
+  runtime a camada some sozinha (Z-141).
 
 ## Regras de domínio
 
