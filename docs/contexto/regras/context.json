@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "749b35862be7bfd33779e38e26519362ed84a06e",
+  "sha": "786027f77e55508d1d047eddac277c4b051b377f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 04:12 UTC",
-  "files_total": 1078,
-  "code_files": 744,
-  "code_lines": 117213,
+  "generated_at": "2026-12-11 11:50 UTC",
+  "files_total": 1089,
+  "code_files": 754,
+  "code_lines": 118062,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "6111a58757eec26a",
+ "facts_hash": "dd6622bee63fceae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -65,7 +65,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "dev": "vite",
    "lint": "eslint .",
-   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs",
+   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs",
    "check:performance-budget": "node scripts/check-performance-budget.mjs",
    "smoke:deployment": "node scripts/smoke-deployment.mjs",
    "assets:social-cards": "node scripts/generate-social-cards.mjs",
@@ -76,7 +76,7 @@
    "test:watch": "vitest",
    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
    "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "db:migration-names:check": "node scripts/validate-migration-names.mjs",
    "test:node": "node scripts/run-node-tests.mjs",
    "test:migration-names": "node --test tests/validate-migration-names.node.mjs",
@@ -160,6 +160,8 @@
    "approvals:visual:check": "node scripts/validate-visual-approvals.mjs",
    "test:approvals-visual": "node --test tests/validate-visual-approvals.node.mjs",
    "claims:check": "node scripts/validate-commercial-claims.mjs",
+   "content:check": "node scripts/validate-product-content.mjs --skip-network",
+   "test:content": "node --test tests/validate-product-content.node.mjs",
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
    "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
    "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
@@ -361,10 +363,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 356,
+   ".ts": 362,
    ".sql": 147,
    ".tsx": 144,
-   ".mjs": 88,
+   ".mjs": 92,
    ".py": 8,
    ".js": 1
   },
@@ -10135,8 +10137,8 @@
   },
   {
    "module": "api",
-   "files": 49,
-   "lines": 6536,
+   "files": 50,
+   "lines": 6589,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10174,11 +10176,11 @@
     "observability.ts: createCorrelationId, errorClass, logServerError, logServerWarning, logServerInfo",
     "operationalAlerts.ts: OPERATIONAL_ALERT_TIMEOUT_MS, OperationalAlertEvent, sendOperationalAlert",
     "pageShell.ts: ServerContentFact, ServerContentSection, ServerContent, PublicPageMetadata, renderPageShell, fallbackPageShell",
+    "productContent.ts: readProductContent, resetProductContentCacheForTests",
     "publicProductPage.ts: NETWORK_TIMEOUT_MS, PublicProductRow, PublicProductPageError, configuredSiteOrigin, validProductIdentifier, fetchPublicProduct",
     "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, revokeSharedSelection",
     "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse",
-    "siteOrigin.ts: allowedSiteOrigins",
-    "siteRpcContract.ts: SiteRpcName, SiteRpcArgs"
+    "siteOrigin.ts: allowedSiteOrigins"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -10234,6 +10236,7 @@
     "api/_lib/observability.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pageShell.ts",
+    "api/_lib/productContent.ts",
     "api/_lib/publicProductPage.ts",
     "api/_lib/sharedSelections.ts",
     "api/_lib/siteDatabase.ts",
@@ -10358,8 +10361,8 @@
   },
   {
    "module": "scripts",
-   "files": 55,
-   "lines": 24635,
+   "files": 57,
+   "lines": 25015,
    "tables": [
     "a",
     "contacts",
@@ -10400,6 +10403,7 @@
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
     "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs",
+    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkSustainabilityClaim, listProductFiles, checkViewPresence, validateAll",
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
     "validate-voice.mjs: VOICE_RULES, BUTTON_EMOJI, NON_VISIBLE_FILES, BUTTON_EMOJI_LIMIT, quotedStrings, jsxTexts",
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
@@ -10489,6 +10493,7 @@
     "scripts/smoke-deployment.mjs",
     "scripts/soak-test-notification-queue.mjs",
     "scripts/stage-app-shell.mjs",
+    "scripts/stage-content.mjs",
     "scripts/validate-agent-instructions.mjs",
     "scripts/validate-analytics-contract.mjs",
     "scripts/validate-closure-ledger.mjs",
@@ -10497,6 +10502,7 @@
     "scripts/validate-error-catalog.mjs",
     "scripts/validate-migration-names.mjs",
     "scripts/validate-persuasion-limits.mjs",
+    "scripts/validate-product-content.mjs",
     "scripts/validate-site-supabase-target.mjs",
     "scripts/validate-visual-approvals.mjs",
     "scripts/validate-voice.mjs",
@@ -10527,8 +10533,8 @@
   },
   {
    "module": "shared",
-   "files": 19,
-   "lines": 2529,
+   "files": 20,
+   "lines": 2558,
    "tables": [],
    "exports": [
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -10541,6 +10547,7 @@
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion",
+    "productContentTypes.ts: ProductContentMedia, ProductContent",
     "site-database.types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums",
     "siteMap.ts: SITE_MAP_PATH, siteMapFixedLinks",
     "siteName.ts: SITE_NAME",
@@ -10574,6 +10581,7 @@
     "shared/pageMeta.ts",
     "shared/persuasionLimits.ts",
     "shared/privacyNotice.ts",
+    "shared/productContentTypes.ts",
     "shared/site-database.types.ts",
     "shared/siteMap.ts",
     "shared/siteName.ts",
@@ -10879,8 +10887,8 @@
   },
   {
    "module": "src/lib",
-   "files": 167,
-   "lines": 15979,
+   "files": 169,
+   "lines": 16053,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11145,8 +11153,8 @@
   },
   {
    "module": "tests",
-   "files": 141,
-   "lines": 19953,
+   "files": 145,
+   "lines": 20266,
    "tables": [
     "constructor",
     "quote_requests",
@@ -11216,6 +11224,7 @@
     "tests/smoke-deployment.node.mjs",
     "tests/soak-test-notification-queue.node.mjs",
     "tests/stage-app-shell.node.mjs",
+    "tests/stage-content.node.mjs",
     "tests/supabase-db-query.node.mjs",
     "tests/supplier-text.test.ts",
     "tests/timing-safe-secret-comparisons.node.mjs",
@@ -11226,6 +11235,7 @@
     "tests/validate-error-catalog.node.mjs",
     "tests/validate-migration-names.node.mjs",
     "tests/validate-persuasion-limits.node.mjs",
+    "tests/validate-product-content.node.mjs",
     "tests/validate-site-supabase-target.node.mjs",
     "tests/validate-visual-approvals.node.mjs",
     "tests/validate-voice.node.mjs",
@@ -11253,6 +11263,8 @@
     "tests/api/operationalAlerts.test.ts",
     "tests/api/page-shell-preload.test.ts",
     "tests/api/privacy-notice-version.test.ts",
+    "tests/api/product-content-metadata.test.ts",
+    "tests/api/product-content.test.ts",
     "tests/api/product-page-alert.test.ts",
     "tests/api/product-page-shell-alert.test.ts",
     "tests/api/product-page.test.ts",
@@ -11267,11 +11279,7 @@
     "tests/api/vercelContract.test.ts",
     "tests/api/webhookSignature.test.ts",
     "tests/api/contracts/backward-compatibility.contract.test.ts",
-    "tests/api/contracts/invalid-json.contract.test.ts",
-    "tests/api/contracts/lead-schema-parity.contract.test.ts",
-    "tests/api/contracts/leadContractHarness.ts",
-    "tests/api/contracts/media-type.contract.test.ts",
-    "tests/api/contracts/payload-size.contract.test.ts"
+    "tests/api/contracts/invalid-json.contract.test.ts"
    ]
   }
  ],
@@ -11439,7 +11447,8 @@
     "scripts/ai-context/cenarios.mjs"
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY": [
-    "docs/audits/plan-review-20260912/reproduce.mjs"
+    "docs/audits/plan-review-20260912/reproduce.mjs",
+    "tests/validate-product-content.node.mjs"
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY_V2": [
     "tests/validate-env-example.node.mjs"
@@ -11463,6 +11472,15 @@
    ],
    "COMMERCIAL_TEAM_WEBHOOK_URL": [
     "api/_lib/commercialTeamAlerts.ts"
+   ],
+   "CONTENT_CHECK_SKIP_NETWORK": [
+    "scripts/validate-product-content.mjs"
+   ],
+   "CONTENT_INDEX_DESTINATION": [
+    "scripts/stage-content.mjs"
+   ],
+   "CONTENT_PRODUCTS_DIR": [
+    "scripts/stage-content.mjs"
    ],
    "CONTRACT_V1_SUNSET": [
     "api/_lib/contractVersion.ts"
@@ -11849,12 +11867,14 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY": [
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
-    "tests/catalog-public-contract.node.mjs"
+    "tests/catalog-public-contract.node.mjs",
+    "tests/validate-product-content.node.mjs"
    ],
    "VITE_SUPABASE_URL": [
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
+    "scripts/validate-product-content.mjs",
     "tests/catalog-public-contract.node.mjs"
    ],
    "WHATSAPP_ACCESS_TOKEN": [
@@ -13323,6 +13343,14 @@
     "msg": "O build não gerou um app shell válido para as funções serverless."
    },
    {
+    "file": "scripts/stage-content.mjs",
+    "msg": "${errors.length} erro(s) de conteudo em ${fileCount} arquivo(s) — build interrompido"
+   },
+   {
+    "file": "scripts/stage-content.mjs",
+    "msg": "Nao foi possivel gravar api/_lib/content.generated.json (${error.code ?? error.message})"
+   },
+   {
     "file": "scripts/validate-agent-instructions.mjs",
     "msg": "ref inválida ("
    },
@@ -13413,6 +13441,10 @@
    {
     "file": "scripts/validate-error-catalog.mjs",
     "msg": "Nenhuma migration .sql encontrada em ${migrationsDir} — nada foi verificado."
+   },
+   {
+    "file": "scripts/validate-product-content.mjs",
+    "msg": "schema invalido: $ref desconhecida ${ref}"
    },
    {
     "file": "scripts/verify-vercel-artifact.mjs",
@@ -25970,6 +26002,26 @@
     "name": "resolve exatamente um badge na ordem Novidade, Kit e Sua marca aqui"
    },
    {
+    "file": "src/lib/productContent.test.ts",
+    "name": "loadProductContent (Z-138)"
+   },
+   {
+    "file": "src/lib/productContent.test.ts",
+    "name": "retorna null quando o SKU nao tem arquivo de conteudo"
+   },
+   {
+    "file": "src/lib/productContent.test.ts",
+    "name": "retorna null quando o SKU esta vazio, sem consultar o mapa de modulos"
+   },
+   {
+    "file": "src/lib/productContent.test.ts",
+    "name": "importa o JSON do SKU aberto via import dinamico"
+   },
+   {
+    "file": "src/lib/productContent.test.ts",
+    "name": "erro no import dinamico vira null, nunca throw"
+   },
+   {
     "file": "src/lib/productLimits.test.ts",
     "name": "productLimits"
    },
@@ -28998,6 +29050,22 @@
     "name": "execuções concorrentes terminam com um shell íntegro"
    },
    {
+    "file": "tests/stage-content.node.mjs",
+    "name": "gera um indice vazio quando nao ha conteudo publicado"
+   },
+   {
+    "file": "tests/stage-content.node.mjs",
+    "name": "inclui um produto valido no indice, indexado pelo sku"
+   },
+   {
+    "file": "tests/stage-content.node.mjs",
+    "name": "build falha em erro de esquema e nao grava o indice"
+   },
+   {
+    "file": "tests/stage-content.node.mjs",
+    "name": "aviso de SKU ausente na view nunca quebra o build (roda sem rede)"
+   },
+   {
     "file": "tests/supabase-db-query.node.mjs",
     "name": "extrai de objeto {"
    },
@@ -29576,6 +29644,62 @@
    {
     "file": "tests/validate-persuasion-limits.node.mjs",
     "name": "interface real do repositorio respeita os seis limites"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "produto minimo (so sku e atualizadoEm) passa no esquema"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "reprova campo nao previsto e tipo errado"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "reprova data fora do formato e sku fora do padrao"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "texturas exige foto, alt e origem"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "G10: imagem sem origem e recusada mesmo quando o schema permite (campo opcional)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "G10: imagem com origem preenchida passa"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "T13: svg e gif sao recusados com mensagem especifica"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "T13: mp4, jpg, webp e png sao aceitos"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "G13: alegacao de sustentabilidade sem fimDeVida.fonte e recusada"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "G13: alegacao com fimDeVida.fonte preenchido passa"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "G13: texto sem termo de sustentabilidade nunca exige fimDeVida"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "view publica ausente de chave vira aviso, nunca erro"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "validateAll varre um diretorio de conteudo real e aprova produto minimo valido"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "validateAll (modulo real) nao reprova o conteudo publicado no repositorio"
    },
    {
     "file": "tests/validate-site-supabase-target.node.mjs",
@@ -30574,6 +30698,10 @@
     "name": "funções de HTML inicial carregam o shell publicado no próprio deploy"
    },
    {
+    "file": "tests/api/maxDuration.test.ts",
+    "name": "api/product-page.ts também empacota o índice de conteúdo por SKU (Z-139)"
+   },
+   {
     "file": "tests/api/notification-events-resend.test.ts",
     "name": "api/notification-events-resend (Etapa 30)"
    },
@@ -30972,6 +31100,46 @@
    {
     "file": "tests/api/privacy-notice-version.test.ts",
     "name": "recusa qualquer outra versão"
+   },
+   {
+    "file": "tests/api/product-content-metadata.test.ts",
+    "name": "productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)"
+   },
+   {
+    "file": "tests/api/product-content-metadata.test.ts",
+    "name": "sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual)"
+   },
+   {
+    "file": "tests/api/product-content-metadata.test.ts",
+    "name": "com SEO proprio no indice, usa o titulo e a descricao do conteudo"
+   },
+   {
+    "file": "tests/api/product-content-metadata.test.ts",
+    "name": "SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141)"
+   },
+   {
+    "file": "tests/api/product-content.test.ts",
+    "name": "readProductContent (Z-138)"
+   },
+   {
+    "file": "tests/api/product-content.test.ts",
+    "name": "retorna null quando o indice nao existe"
+   },
+   {
+    "file": "tests/api/product-content.test.ts",
+    "name": "retorna null quando o SKU nao esta no indice"
+   },
+   {
+    "file": "tests/api/product-content.test.ts",
+    "name": "retorna o conteudo do SKU quando presente"
+   },
+   {
+    "file": "tests/api/product-content.test.ts",
+    "name": "indice invalido (JSON corrompido) retorna null em vez de lancar"
+   },
+   {
+    "file": "tests/api/product-content.test.ts",
+    "name": "SKU vazio retorna null sem tocar no indice"
    },
    {
     "file": "tests/api/product-page-alert.test.ts",
@@ -41566,9 +41734,18 @@
     }
    ]
   },
+  "api/_lib/productContent.ts": {
+   "path": "api/_lib/productContent.ts",
+   "lines": 46,
+   "exports": [
+    "function readProductContent",
+    "function resetProductContentCacheForTests"
+   ],
+   "doc": "Z-138: leitura da camada de conteudo por SKU no servidor (funcoes da Vercel). O indice e gerado no build por scripts/stage-content.mjs (Z-139) e nao entra no Git. Ausencia de indice ou de SKU e `null`, nunca erro — um erro aqui derrubaria a pagina do produto por causa de um arquivo opcional."
+  },
   "api/_lib/publicProductPage.ts": {
    "path": "api/_lib/publicProductPage.ts",
-   "lines": 203,
+   "lines": 210,
    "exports": [
     "const NETWORK_TIMEOUT_MS",
     "interface PublicProductRow",
@@ -43144,6 +43321,22 @@
     "O build não gerou um app shell válido para as funções serverless."
    ]
   },
+  "scripts/stage-content.mjs": {
+   "path": "scripts/stage-content.mjs",
+   "lines": 54,
+   "env": [
+    "CONTENT_INDEX_DESTINATION",
+    "CONTENT_PRODUCTS_DIR"
+   ],
+   "errors": [
+    "${errors.length} erro(s) de conteudo em ${fileCount} arquivo(s) — build interrompido",
+    "Nao foi possivel gravar api/_lib/content.generated.json (${error.code ?? error.message})"
+   ],
+   "rule_comments": [
+    "o build nao deve depender de uma chamada externa para terminar."
+   ],
+   "doc": "!/usr/bin/env node Z-139: gera o indice de conteudo por SKU que as funcoes serverless leem em runtime (api/_lib/productContent.ts). O indice nao entra no Git — e gerado a cada build e incluido no pacote da Vercel via vercel.json functions.includeFiles, no mesmo molde de scripts/stage-app-shell.mjs."
+  },
   "scripts/validate-agent-instructions.mjs": {
    "path": "scripts/validate-agent-instructions.mjs",
    "lines": 239,
@@ -43396,6 +43589,57 @@
     "* Limite 8 (Z-009): resultado de quiz/swipe nao classifica a escolha do visitante.",
     "\"basico\", \"sem graca\", \"errado\" dizem que ele escolheu pior; a regra e dizer o",
     "Comentario que cita o padrao (para documentar a regra) nao e promessa na tela."
+   ]
+  },
+  "scripts/validate-product-content.mjs": {
+   "path": "scripts/validate-product-content.mjs",
+   "lines": 323,
+   "exports": [
+    "function validateProductSchema",
+    "function checkMediaAndOrigin",
+    "function checkSustainabilityClaim",
+    "function listProductFiles",
+    "function checkViewPresence",
+    "function validateAll"
+   ],
+   "env": [
+    "CONTENT_CHECK_SKIP_NETWORK",
+    "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "schema invalido: $ref desconhecida ${ref}"
+   ],
+   "params": [
+    {
+     "name": "VIEW_CACHE_TTL_MS",
+     "value": "60 * 60 * 1000"
+    }
+   ],
+   "rule_comments": [
+    "G13: sem acento (foldText normaliza antes de testar), limite de palavra para",
+    "cache e so performance; falha ao escrever nao pode derrubar o verificador."
+   ],
+   "doc": "!/usr/bin/env node Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao expressa: midia aceita (T13), origem obrigatoria em imagem (G10), alias de SKU (V06), ausencia na view publica (aviso, nunca err …",
+   "calc_fns": [
+    {
+     "name": "validateNode",
+     "params": "value, rawSchema, defs, label, errors",
+     "body": "const schema = rawSchema.$ref ? resolveRef(rawSchema.$ref, defs) : rawSchema; const types = Array.isArray(schema.type) ? schema.type : schema.type ? [schema.type] : null; if (types && !types.some((type) => matchesType(value, type))) { errors.push(`${label}: tipo esperado ${types.join('|')}, recebido ${typeOf(value)}`); return; } if (typeof value === 'string') { if (schema.pattern && !new RegExp(schema.pattern).test(value)) { errors.push(`${label}: nao bate com o padrao esperado (\"${value}\")`); } …"
+    },
+    {
+     "name": "validateProductSchema",
+     "params": "product, schema",
+     "body": "const errors = []; validateNode(product, schema, schema.$defs ?? {}, 'produto', errors); return errors;"
+    },
+    {
+     "name": "validateAll",
+     "params": "{ skipNetwork = false, fetchImpl = fetch, dir = PRODUCTS_DIR } = {}",
+     "body": "const schema = loadJson(SCHEMA_PATH); const aliases = existsSync(ALIASES_PATH) ? loadJson(ALIASES_PATH) : {}; const files = listProductFiles(dir); const errors = []; const warnings = []; const skus = []; for (const file of files) { const fullPath = path.join(dir, file); let product; try { product = loadJson(fullPath); } catch (error) { errors.push(`${file}: JSON invalido (${error.message})`); continue; } errors.push(...validateProductSchema(product, schema).map((message) => `${file}: ${message}` …"
+    }
+   ],
+   "temporal": [
+    "const VIEW_CACHE_TTL_MS = 60 * 60 * 1000;",
+    "const timeout = setTimeout(() => controller.abort(), 5000);"
    ]
   },
   "scripts/validate-site-supabase-target.mjs": {
@@ -44022,7 +44266,7 @@
   },
   "scripts/content/import-sheet.mjs": {
    "path": "scripts/content/import-sheet.mjs",
-   "lines": 157,
+   "lines": 160,
    "exports": [
     "function parseSheet",
     "function rowToProduct",
@@ -45069,6 +45313,15 @@
     }
    ],
    "doc": "Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa."
+  },
+  "shared/productContentTypes.ts": {
+   "path": "shared/productContentTypes.ts",
+   "lines": 29,
+   "exports": [
+    "interface ProductContentMedia",
+    "interface ProductContent"
+   ],
+   "doc": "Z-136/Z-138: tipos da camada de conteudo editorial por SKU (Anexo A de docs/plano-z/03-blocos-E-F.md). Vive em shared/ (sem imports de Node) para que api/_lib/productContent.ts (servidor) e src/lib/productContent.ts (cliente, projeto tsconfig.app.json sem `types: node`) possam importar o mesmo tipo …"
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
@@ -51090,6 +51343,29 @@
     "* O campo canônico continua soberano; a taxonomia é apenas um fallback para"
    ]
   },
+  "src/lib/productContent.test.ts": {
+   "path": "src/lib/productContent.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "errors": [
+    "falha de rede do chunk"
+   ],
+   "tests": [
+    "loadProductContent (Z-138)",
+    "retorna null quando o SKU nao tem arquivo de conteudo",
+    "retorna null quando o SKU esta vazio, sem consultar o mapa de modulos",
+    "importa o JSON do SKU aberto via import dinamico",
+    "erro no import dinamico vira null, nunca throw"
+   ]
+  },
+  "src/lib/productContent.ts": {
+   "path": "src/lib/productContent.ts",
+   "lines": 31,
+   "exports": [
+    "function loadProductContent"
+   ],
+   "doc": "Z-138: leitura da camada de conteudo por SKU no cliente. Import dinamico por rota: o bundle da pagina de um produto nao carrega os ~40 JSON de conteudo de todos os outros produtos, só o do SKU aberto. Ausencia de arquivo e `null`, nunca erro — camada opcional, nunca derruba a pagina."
+  },
   "src/lib/productLimits.test.ts": {
    "path": "src/lib/productLimits.test.ts",
    "lines": 58,
@@ -54194,6 +54470,17 @@
     "execuções concorrentes terminam com um shell íntegro"
    ]
   },
+  "tests/stage-content.node.mjs": {
+   "path": "tests/stage-content.node.mjs",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "gera um indice vazio quando nao ha conteudo publicado",
+    "inclui um produto valido no indice, indexado pelo sku",
+    "build falha em erro de esquema e nao grava o indice",
+    "aviso de SKU ausente na view nunca quebra o build (roda sem rede)"
+   ]
+  },
   "tests/supabase-db-query.node.mjs": {
    "path": "tests/supabase-db-query.node.mjs",
    "lines": 154,
@@ -54433,6 +54720,31 @@
     "comentario que cita o padrao nao conta como promessa na tela",
     "arquivo de teste nao entra na varredura da interface",
     "interface real do repositorio respeita os seis limites"
+   ]
+  },
+  "tests/validate-product-content.node.mjs": {
+   "path": "tests/validate-product-content.node.mjs",
+   "lines": 128,
+   "is_test": true,
+   "env": [
+    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY"
+   ],
+   "tests": [
+    "produto minimo (so sku e atualizadoEm) passa no esquema",
+    "reprova campo nao previsto e tipo errado",
+    "reprova data fora do formato e sku fora do padrao",
+    "texturas exige foto, alt e origem",
+    "G10: imagem sem origem e recusada mesmo quando o schema permite (campo opcional)",
+    "G10: imagem com origem preenchida passa",
+    "T13: svg e gif sao recusados com mensagem especifica",
+    "T13: mp4, jpg, webp e png sao aceitos",
+    "G13: alegacao de sustentabilidade sem fimDeVida.fonte e recusada",
+    "G13: alegacao com fimDeVida.fonte preenchido passa",
+    "G13: texto sem termo de sustentabilidade nunca exige fimDeVida",
+    "view publica ausente de chave vira aviso, nunca erro",
+    "validateAll varre um diretorio de conteudo real e aprova produto minimo valido",
+    "validateAll (modulo real) nao reprova o conteudo publicado no repositorio"
    ]
   },
   "tests/validate-site-supabase-target.node.mjs": {
@@ -54918,7 +55230,7 @@
   },
   "tests/api/maxDuration.test.ts": {
    "path": "tests/api/maxDuration.test.ts",
-   "lines": 153,
+   "lines": 159,
    "is_test": true,
    "errors": [
     "Função ${path} não declarada."
@@ -54951,7 +55263,8 @@
     "api/site-page.ts (via publicProductPage)",
     "api/shared-selections.ts",
     "api/not-found.ts (via publicProductPage)",
-    "funções de HTML inicial carregam o shell publicado no próprio deploy"
+    "funções de HTML inicial carregam o shell publicado no próprio deploy",
+    "api/product-page.ts também empacota o índice de conteúdo por SKU (Z-139)"
    ]
   },
   "tests/api/notification-events-resend.test.ts": {
@@ -55113,6 +55426,33 @@
     "versão do aviso de privacidade (E-170)",
     "aceita a versão compartilhada e a devolve no payload normalizado",
     "recusa qualquer outra versão"
+   ]
+  },
+  "tests/api/product-content-metadata.test.ts": {
+   "path": "tests/api/product-content-metadata.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "rule_comments": [
+    "leitura da camada de conteúdo — ela não pode \"vazar\" resíduo."
+   ],
+   "tests": [
+    "productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)",
+    "sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual)",
+    "com SEO proprio no indice, usa o titulo e a descricao do conteudo",
+    "SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141)"
+   ]
+  },
+  "tests/api/product-content.test.ts": {
+   "path": "tests/api/product-content.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "readProductContent (Z-138)",
+    "retorna null quando o indice nao existe",
+    "retorna null quando o SKU nao esta no indice",
+    "retorna o conteudo do SKU quando presente",
+    "indice invalido (JSON corrompido) retorna null em vez de lancar",
+    "SKU vazio retorna null sem tocar no indice"
    ]
   },
   "tests/api/product-page-alert.test.ts": {
@@ -56479,10 +56819,41 @@
   }
  },
  "git": {
-  "sha": "749b35862be7bfd33779e38e26519362ed84a06e",
+  "sha": "786027f77e55508d1d047eddac277c4b051b377f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "786027f",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)",
+    "files": [
+     ".gitignore",
+     "api/_lib/productContent.ts",
+     "api/_lib/publicProductPage.ts",
+     "content/README.md",
+     "content/aliases.json",
+     "content/schema/produto.schema.json",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/content/import-sheet.mjs",
+     "scripts/stage-content.mjs",
+     "scripts/validate-product-content.mjs",
+     "shared/productContentTypes.ts",
+     "src/lib/productContent.test.ts",
+     "src/lib/productContent.ts",
+     "tests/api/maxDuration.test.ts",
+     "tests/api/product-content-metadata.test.ts",
+     "tests/api/product-content.test.ts",
+     "tests/stage-content.node.mjs",
+     "tests/validate-product-content.node.mjs",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "749b358",
     "date": "2026-12-11",
@@ -57159,37 +57530,6 @@
      "src/components/ProductGallery.tsx",
      "src/components/QuoteDrawer.tsx"
     ]
-   },
-   {
-    "sha": "de92365",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): menu por secao, trilha e vocabulario unico (N-051..N-054, N-058, N-059) (#487)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/journey.spec.ts",
-     "shared/pageMeta.ts",
-     "src/components/Breadcrumbs.test.tsx",
-     "src/components/Breadcrumbs.tsx",
-     "src/components/Layout.tsx",
-     "src/lib/navigation.ts",
-     "src/lib/useOverlayHistory.ts",
-     "src/pages/AboutPage.tsx",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/CatalogsPage.tsx",
-     "src/pages/CommemorativeDatesPage.tsx",
-     "src/pages/ContactPage.tsx",
-     "src/pages/IdeaLandingPage.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/styles.css",
-     "tests/ui/menu-ativo-secao.test.tsx",
-     "tests/ui/menu-movel-rolagem.test.tsx",
-     "tests/ui/trilha-segundo-nivel.test.ts",
-     "tests/ui/vocabulario-navegacao.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -57198,19 +57538,15 @@
     15
    ],
    [
-    "src/styles.css",
-    6
-   ],
-   [
-    "src/components/Layout.tsx",
-    6
-   ],
-   [
     "vercel.json",
-    5
+    6
    ],
    [
     "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
+    "src/styles.css",
     5
    ],
    [
@@ -57220,6 +57556,26 @@
    [
     ".github/workflows/release.yml",
     5
+   ],
+   [
+    "src/components/Layout.tsx",
+    5
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    4
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    4
+   ],
+   [
+    "package.json",
+    4
+   ],
+   [
+    "scripts/automation.config.json",
+    4
    ],
    [
     "docs/agentes/vercel-deploy.md",
@@ -57234,31 +57590,11 @@
     4
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
-   ],
-   [
     "api/site-page.ts",
     3
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    3
-   ],
-   [
-    "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
     "docs/inventario-afirmacoes/afirmacoes.json",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
     3
    ],
    [
@@ -57271,6 +57607,10 @@
    ],
    [
     "src/pages/PrivacyPage.tsx",
+    3
+   ],
+   [
+    ".github/workflows/production-drift.yml",
     3
    ]
   ]

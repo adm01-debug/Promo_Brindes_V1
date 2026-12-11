@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (500)",
+   "TypeScript (506)",
    "Markdown (220)",
    "SQL (147)",
-   "JavaScript (89)",
-   "JSON (38)",
+   "JavaScript (93)",
+   "JSON (39)",
    "YAML (26)",
    "CSS (11)",
    "Python (8)"
@@ -57,14 +57,15 @@
    "automation:status": "node scripts/automation.mjs graph status",
    "automation:test": "node scripts/automation.mjs test",
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
-   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
    "check:performance-budget": "node scripts/check-performance-budget.mjs",
    "ci:docs": "node scripts/ci/render-workflow-docs.mjs",
    "ci:docs:check": "node scripts/ci/render-workflow-docs.mjs --check",
    "claims:check": "node scripts/validate-commercial-claims.mjs",
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
+   "content:check": "node scripts/validate-product-content.mjs --skip-network",
    "contexto:banco:test": "python3 scripts/supabase_snapshot/test_snapshot.py",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:cenarios": "node scripts/ai-context/cenarios.mjs",
@@ -124,6 +125,7 @@
    "test:ci-docs": "node --test tests/render-workflow-docs.node.mjs",
    "test:ci-health": "node --test tests/ci-health-metrics.node.mjs",
    "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
+   "test:content": "node --test tests/validate-product-content.node.mjs",
    "test:coverage": "vitest run --coverage",
    "test:database-docs": "node --test tests/generate-database-docs.node.mjs",
    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
@@ -922,7 +924,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 138
+   "linhas": 140
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1042,7 +1044,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 456
+   "linhas": 460
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",

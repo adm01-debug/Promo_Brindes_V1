@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `749b35862b` · branch `main` · 2026-12-11 04:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `786027f77e` · branch `main` · 2026-12-11 11:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1507,6 +1507,8 @@ _nenhum item encontrado_
 | Não foi possível gravar api/_lib/app-shell.generated.html (${error.code ?? error.message}): execute na raiz do repositório, onde api/_lib existe. | `scripts/stage-app-shell.mjs` |
 | Não foi possível ler dist/index.html (${error.code ?? error.message}): rode \ | `scripts/stage-app-shell.mjs` |
 | O build não gerou um app shell válido para as funções serverless. | `scripts/stage-app-shell.mjs` |
+| ${errors.length} erro(s) de conteudo em ${fileCount} arquivo(s) — build interrompido | `scripts/stage-content.mjs` |
+| Nao foi possivel gravar api/_lib/content.generated.json (${error.code ?? error.message}) | `scripts/stage-content.mjs` |
 | ref inválida ( | `scripts/validate-agent-instructions.mjs` |
 | Ledger CSV inválido: aspas não fechadas. | `scripts/validate-closure-ledger.mjs` |
 | Ledger CSV inválido: cabeçalhos duplicados. | `scripts/validate-closure-ledger.mjs` |
@@ -1530,6 +1532,7 @@ _nenhum item encontrado_
 | Nenhum arquivo .ts encontrado em ${scanned.join( | `scripts/validate-env-example.mjs` |
 | Nenhum workflow .yml encontrado em ${workflowsDir} — nada foi verificado. | `scripts/validate-env-example.mjs` |
 | Nenhuma migration .sql encontrada em ${migrationsDir} — nada foi verificado. | `scripts/validate-error-catalog.mjs` |
+| schema invalido: $ref desconhecida ${ref} | `scripts/validate-product-content.mjs` |
 | ${relativePath} não é um JSON válido: ${error.message} | `scripts/verify-vercel-artifact.mjs` |
 | A função ${name}, que exige o app shell, não foi encontrada no artefato Vercel. | `scripts/verify-vercel-artifact.mjs` |
 | Diretório ${functionsRoot}/ ausente no artefato. ${buildHint} | `scripts/verify-vercel-artifact.mjs` |
@@ -1642,10 +1645,7 @@ _nenhum item encontrado_
 | invalid_occasion_id | `src/lib/customerOccasionFavorites.ts` |
 | occasion_favorite_limit_reached | `src/lib/customerOccasionFavorites.ts` |
 | occasion_favorites_unavailable | `src/lib/customerOccasionFavorites.ts` |
-| invalid_customer_quote_response | `src/lib/customerQuoteContract.ts` |
-| customer_area_not_configured | `src/lib/customerSelections.ts` |
-| selection_catalog_changed | `src/lib/customerSelections.ts` |
-| … +12 linhas — lista completa em `context.json` | |
+| … +15 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1654,7 +1654,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3807 testes em 345 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3841 testes em 350 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1710,9 +1710,9 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/status_state_machine.test.sql` | 19 | eventos têm coluna de ordem monotônica · sequence é única (identity) · sequence preserva a ordem de inserção independentemente de created_at · tabela de transições existe … |
 | `src/lib/http.test.ts` | 19 | transporte dos formulários · recusa endpoint malformado antes de chamar fetch · envia JSON com chave de idempotência apenas para a API do site · aceita rota server-side de mesma origem sem expor outro host … |
 | `tests/database-drift-diff.node.mjs` | 19 | a allowlist versionada é válida e começa só relatório, sem itens · células respeitam pipe escapado e normalizam espaços · só public e site_private entram; cabeçalho e separador ficam de fora · banner de seção NÃO VERIFICADO marca o arquivo como incompleto … |
+| `tests/api/maxDuration.test.ts` | 19 | Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada rota · api/quote-requests.ts: catalogValidation + siteDatabase + confirmação (canais em paralelo) · api/contact-requests.ts: preflight + siteDatabase + alerta comercial (sem catalogValidation nem confirmação) · api/notification-events-resend.ts (Etapa 30): apenas uma chamada de RPC (callSiteRpc) … |
 | `tests/validate-migration-names.node.mjs` | 18 | aceita nomes de 14 dígitos em ordem estritamente crescente · rejeita o formato antigo com underscore no timestamp (regressão do incidente de 15/09) · rejeita data de calendário inválida · rejeita versão duplicada dentro do mesmo diretório … |
 | `tests/validate-visual-approvals.node.mjs` | 18 | sha256 do validador devolve hex de 64 caracteres igual ao node:crypto · registro coerente passa sem erros · imagem aprovada trocada no disco é reprovada pelo hash · PNG novo fora do registro é reprovado … |
-| `tests/api/maxDuration.test.ts` | 18 | Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada rota · api/quote-requests.ts: catalogValidation + siteDatabase + confirmação (canais em paralelo) · api/contact-requests.ts: preflight + siteDatabase + alerta comercial (sem catalogValidation nem confirmação) · api/notification-events-resend.ts (Etapa 30): apenas uma chamada de RPC (callSiteRpc) … |
 | `tests/api/retention.test.ts` | 18 | tarefa de retenção · recusa chamadas sem o segredo da tarefa agendada · lote cheio sinaliza resíduo e alerta o canal operacional · lote cheio de contatos vencidos sinaliza resíduo mesmo sem orçamento vencido … |
 | `tests/api/site-page.test.ts` | 18 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `tests/api/contracts/validation-matrix.contract.test.ts` | 18 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
@@ -1735,6 +1735,7 @@ _nenhum item encontrado_
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
+| `tests/validate-product-content.node.mjs` | 14 | produto minimo (so sku e atualizadoEm) passa no esquema · reprova campo nao previsto e tipo errado · reprova data fora do formato e sku fora do padrao · texturas exige foto, alt e origem … |
 | `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
 | `tests/scripts/verify-vercel-artifact.test.ts` | 14 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · aceita includeFiles como lista sem perder o contrato do app shell · falha quando uma função de página declarada não existe no artefato … |
@@ -1841,6 +1842,7 @@ _nenhum item encontrado_
 | `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e as seções de maior tráfego na página 404 · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
 | `tests/render-workflow-docs.node.mjs` | 6 | extrai o bloco # docs: com as quatro chaves · linha mais indentada continua o valor da chave anterior · workflow sem bloco devolve null · extrai itens de # nao-e-bug: e junta a continuação indentada … |
 | `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
+| `tests/api/product-content.test.ts` | 6 | readProductContent (Z-138) · retorna null quando o indice nao existe · retorna null quando o SKU nao esta no indice · retorna o conteudo do SKU quando presente … |
 | `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
 | `tests/scripts/manifesto-aplicativo.test.ts` | 6 | manifesto de aplicativo (N-183) · o documento referencia o manifesto e o ícone de toque · declara a cor de tema por esquema de cor, não uma só clara · tem nome, início, modo de exibição e cores … |
 | `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
@@ -1856,6 +1858,7 @@ _nenhum item encontrado_
 | `src/lib/catalogTransport.test.ts` | 5 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
 | `src/lib/commercialBackoffice.suppression.test.ts` | 5 | consulta de supressão (cliente) · calcula o sha256 hex do e-mail normalizado como o banco (trim + lower) · envia só o hash à RPC e devolve o resultado validado · propaga o erro da RPC para o chamador tratar (42501 etc.) … |
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |
+| `src/lib/productContent.test.ts` | 5 | loadProductContent (Z-138) · retorna null quando o SKU nao tem arquivo de conteudo · retorna null quando o SKU esta vazio, sem consultar o mapa de modulos · importa o JSON do SKU aberto via import dinamico … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
 | `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
@@ -1894,8 +1897,10 @@ _nenhum item encontrado_
 | `src/lib/useIsMobileViewport.test.tsx` | 4 | detecção de viewport mobile (Z-012) · usa a mesma media query do CSS · nasce false e acompanha a mudança de largura · respeita o valor inicial de quem já abre em tela pequena |
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
 | `tests/planos-indice.node.mjs` | 4 | o índice está regerado para o HEAD atual (nada de inventário apodrecido) · os cabeçalhos dos dois planos não afirmam que nada foi executado · o índice declara que  · o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ |
+| `tests/stage-content.node.mjs` | 4 | gera um indice vazio quando nao ha conteudo publicado · inclui um produto valido no indice, indexado pelo sku · build falha em erro de esquema e nao grava o indice · aviso de SKU ausente na view nunca quebra o build (roda sem rede) |
 | `tests/validate-analytics-contract.node.mjs` | 4 | extrai os eventos declarados no mapa, ignorando comentários · extrai disparos em aspas simples, duplas e ignora o nome fora de chamada · repo atual: nenhum disparo fora do mapa e linha de base em dia · linha de base antiga é reportada como desatualizada |
 | `tests/vendor-pg4-headers.node.mjs` | 4 | a pasta de código portado tem README com a política · todo arquivo em src/lib/pg4/ tem cabeçalho válido · o verificador reprova cabeçalho ausente, sha curto e alterações vazias · o verificador aceita cabeçalho válido mesmo com linha em branco acima |
+| `tests/api/product-content-metadata.test.ts` | 4 | productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141) · sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual) · com SEO proprio no indice, usa o titulo e a descricao do conteudo · SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141) |
 | `tests/api/robots.test.ts` | 4 | robots.txt servido pela função · Z-024: publica o sitemap na mesma origem configurada da página · não aceita método de escrita e responde HEAD sem corpo · mantém a linha do sitemap sempre absoluta |
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
 | `tests/ui/altura-do-cabecalho.test.ts` | 4 | N-128 · altura do cabeçalho medida · o layout publica a medida real da barra fixa · a rolagem de âncoras usa a medida, com a estimativa só como reserva · as colunas fixas e as camadas móveis acompanham a mesma medida |
@@ -1953,12 +1958,7 @@ _nenhum item encontrado_
 | `tests/api/product-page-shell-alert.test.ts` | 3 | origem da falha decide o alerta quando o HTML inicial não carrega · não acusa o catálogo quando só o HTML falhou · ainda alerta a queda do catálogo quando o HTML falha primeiro e a consulta cai depois |
 | `tests/api/contracts/invalid-json.contract.test.ts` | 3 | corpo malformado em todos os POST públicos (E-021) · declara a expectativa de todos os endpoints · %s · %s |
 | `tests/scripts/app-shell-sem-tela-branca.test.ts` | 3 | conteúdo inicial no documento (N-076) · o contêiner traz um esqueleto decorativo antes do script · o esqueleto é removido quando a aplicação monta |
-| `tests/scripts/campo-sem-zoom.test.ts` | 3 | campos sem zoom no celular (N-180) · o bloco de tela pequena força 16px nos campos de texto · caixas de marcação e botões ficam fora, para não inflar o alvo de toque |
-| `tests/scripts/catalogo-refino-sem-esqueleto.test.ts` | 3 | refino sem apagar a grade (N-090) · o esqueleto só aparece quando a consulta ainda descreve o que está em tela · a grade anterior fica marcada como em atualização e anuncia o estado |
-| `tests/scripts/galeria-dimensoes.test.ts` | 3 | dimensões da imagem ampliada (N-094) · imagem principal e ampliada declaram largura e altura · as duas imagens grandes usam a mesma proporção |
-| `tests/scripts/menu-rolagem-propria.test.ts` | 3 | menu de celular com rolagem própria (N-181) · o menu limita a altura pela janela dinâmica do aparelho · a rolagem acontece dentro do menu, sem arrastar o conteúdo atrás |
-| `tests/scripts/sobreposicao-transicao.test.ts` | 3 | transição da sobreposição (N-097) · o fundo e o painel declaram a entrada · sob movimento reduzido o painel entra esmaecendo, sem translateX |
-| … +45 linhas — lista completa em `context.json` | | |
+| … +50 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

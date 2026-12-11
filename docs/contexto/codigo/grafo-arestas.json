@@ -52,9 +52,13 @@
    "shared/siteName.ts",
    "shared/socialMeta.ts"
   ],
+  "api/_lib/productContent.ts": [
+   "shared/productContentTypes.ts"
+  ],
   "api/_lib/publicProductPage.ts": [
    "api/_lib/identifiers.ts",
    "api/_lib/pageShell.ts",
+   "api/_lib/productContent.ts",
    "shared/catalogAccess.ts",
    "shared/siteOrigin.ts",
    "shared/structuredData.ts"
@@ -249,8 +253,15 @@
   "scripts/maintenance/typecheck.mjs": [
    "scripts/maintenance/lib.mjs"
   ],
+  "scripts/stage-content.mjs": [
+   "scripts/validate-product-content.mjs"
+  ],
   "scripts/validate-persuasion-limits.mjs": [
    "shared/persuasionLimits.ts"
+  ],
+  "scripts/validate-product-content.mjs": [
+   "scripts/validate-persuasion-limits.mjs",
+   "shared/catalogAccess.ts"
   ],
   "scripts/validate-voice.mjs": [
    "scripts/validate-persuasion-limits.mjs"
@@ -641,6 +652,9 @@
   ],
   "src/lib/productApplications.ts": [
    "src/types.ts"
+  ],
+  "src/lib/productContent.ts": [
+   "shared/productContentTypes.ts"
   ],
   "src/lib/productLimits.ts": [
    "src/types.ts"

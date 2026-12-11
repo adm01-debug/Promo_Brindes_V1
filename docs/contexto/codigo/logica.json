@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 143,
+ "total": 145,
  "por_camada": {
-  "api": 49,
+  "api": 50,
   "context": 3,
-  "lib": 88,
+  "lib": 89,
   "python": 3
  },
  "arquivos": [
@@ -530,6 +530,33 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/productContent.ts",
+   "camada": "api",
+   "exports": [
+    "readProductContent",
+    "resetProductContentCacheForTests"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "node:fs",
+    "node:path"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api/_lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "api/_lib/publicProductPage.ts",
    "camada": "api",
    "exports": [
@@ -547,7 +574,7 @@
     "validProductIdentifier"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 210,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -567,7 +594,7 @@
    "usado_por_modulos": [
     "api"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3181,6 +3208,27 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productContent.ts",
+   "camada": "lib",
+   "exports": [
+    "loadProductContent"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/productLimits.ts",

@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 360,
+ "total": 365,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
   "pytest": 4,
-  "unit": 271
+  "unit": 276
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 141
+   "arquivos": 145
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 137
+   "arquivos": 138
   },
   {
    "padrao": "e2e/",
@@ -1054,6 +1054,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/productContent.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/lib/productContent.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/productLimits.test.ts",
    "tipo": "unit",
    "linhas": 58,
@@ -1853,7 +1862,7 @@
   {
    "arquivo": "tests/api/maxDuration.test.ts",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 159,
    "testa": [
     "api/_lib/catalogValidation.ts",
     "api/_lib/commercialTeamAlerts.ts",
@@ -1871,7 +1880,7 @@
     "api/retention.ts",
     "api/sitemap.ts"
    ],
-   "casos": 17
+   "casos": 18
   },
   {
    "arquivo": "tests/api/notification-events-resend.test.ts",
@@ -1929,6 +1938,24 @@
     "shared/privacyNotice.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/api/product-content-metadata.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "api/_lib/publicProductPage.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/api/product-content.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "api/_lib/productContent.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/api/product-page-alert.test.ts",
@@ -2363,6 +2390,13 @@
    "linhas": 145,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/stage-content.node.mjs",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "tests/supabase-db-query.node.mjs",
@@ -2824,6 +2858,15 @@
    "casos": 14
   },
   {
+   "arquivo": "tests/validate-product-content.node.mjs",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "scripts/validate-product-content.mjs"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "tests/validate-site-supabase-target.node.mjs",
    "tipo": "unit",
    "linhas": 116,
@@ -2925,7 +2968,8 @@
   "api/_lib/leadHandler.ts": 12,
   "api/_lib/operationalAlerts.ts": 2,
   "api/_lib/pageShell.ts": 3,
-  "api/_lib/publicProductPage.ts": 3,
+  "api/_lib/productContent.ts": 1,
+  "api/_lib/publicProductPage.ts": 4,
   "api/_lib/schemas/lead.ts": 3,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
@@ -2976,6 +3020,7 @@
   "scripts/validate-error-catalog.mjs": 1,
   "scripts/validate-migration-names.mjs": 1,
   "scripts/validate-persuasion-limits.mjs": 1,
+  "scripts/validate-product-content.mjs": 1,
   "scripts/validate-visual-approvals.mjs": 1,
   "scripts/validate-voice.mjs": 1,
   "shared/campaignYears.ts": 4,
@@ -3067,6 +3112,7 @@
   "src/lib/personalDataReset.ts": 3,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
+  "src/lib/productContent.ts": 1,
   "src/lib/productLimits.ts": 1,
   "src/lib/productSeo.ts": 1,
   "src/lib/quantityAdjustment.ts": 1,

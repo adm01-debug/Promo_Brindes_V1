@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 49,
+ "total": 51,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -154,7 +154,7 @@
   {
    "arquivo": "scripts/content/import-sheet.mjs",
    "descricao": "Z-004: a planilha e o caminho curto para marketing preencher o conteudo por SKU sem editar JSON na mao. Este script le `content/planilha-modelo.csv` (ou o",
-   "linhas": 157,
+   "linhas": 160,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -481,6 +481,20 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/stage-content.mjs",
+   "descricao": "Z-139: gera o indice de conteudo por SKU que as funcoes serverless leem em runtime (api/_lib/productContent.ts). O indice nao entra no Git — e gerado",
+   "linhas": 54,
+   "env": [
+    "CONTENT_INDEX_DESTINATION",
+    "CONTENT_PRODUCTS_DIR"
+   ],
+   "npm_scripts": [
+    "build"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "descricao": null,
    "linhas": 2074,
@@ -588,6 +602,20 @@
    "env": [],
    "npm_scripts": [
     "persuasion:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-product-content.mjs",
+   "descricao": "Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao",
+   "linhas": 323,
+   "env": [
+    "CONTENT_CHECK_SKIP_NETWORK",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [
+    "content:check"
    ],
    "workflows": [],
    "orfao": false
