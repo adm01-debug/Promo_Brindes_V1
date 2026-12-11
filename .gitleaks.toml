@@ -10,3 +10,12 @@ useDefault = true
 description = "Fixture sintética histórica do teste Graphify"
 commits = ["3bac17e4107149563ea24e8f582c5df3071f3e98"]
 
+# Falso positivo recorrente: `tok-abc-12345678901234567890` e um token sintetico de
+# fixture pgTAP (increment_magazine_open) e casa com a regra generic-api-key.
+# A allowlist por caminho nao depende do commit base do range da PR -- as linhas
+# de fingerprint em .gitleaksignore deixam de valer a cada merge na main.
+[[allowlists]]
+description = "Token sintetico de fixture pgTAP do estudio de marca"
+paths = ['''site-supabase/supabase/tests/database/brand_studio\.test\.sql''']
+regexTarget = "match"
+regexes = ['''tok-abc-1234567890123456789[0-9]''']
