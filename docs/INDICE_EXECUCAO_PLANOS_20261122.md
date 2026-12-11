@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-11 03:23 UTC · HEAD em `d0bfc21c` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-11 03:42 UTC · HEAD em `0d8d17b0` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -56,7 +56,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
-| `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:132` |
+| `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:135` |
 | `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:278`<br>`tests/api/contracts/validation-matrix.contract.test.ts:394` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:137` |
 | `E-016` | Casos de tipo incorreto por campo | `tests/api/contracts/validation-matrix.contract.test.ts:67`<br>`tests/api/contracts/validation-matrix.contract.test.ts:212`<br>`tests/api/contracts/validation-matrix.contract.test.ts:215` |
@@ -171,8 +171,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:106`<br>`src/pages/CatalogPage.tsx:115`<br>`tests/ui/product-card-memo.test.tsx:24` |
 | `E-126` | Voltar ao catálogo refaz a consulta e mostra esqueleto | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:93`<br>`src/lib/hooks.catalogCache.test.tsx:20` |
 | `E-127` | Medir o que o usuário sente, não só os bytes **[regra 8]** | `e2e/web-vitals.spec.ts:4` |
-| `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:46`<br>`api/site-page.ts:157`<br>`shared/pageMeta.ts:5` |
-| `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:157` |
+| `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:46`<br>`api/site-page.ts:160`<br>`shared/pageMeta.ts:5` |
+| `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:160` |
 | `E-130` | Descrição das páginas de data difere entre servidor e cliente | `tests/ui/seo-route-parity.test.tsx:90` |
 | `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:8`<br>`src/lib/productSeo.ts:6`<br>`src/pages/ProductPage.tsx:119` |
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:8`<br>`shared/structuredData.ts:16`<br>`src/lib/productSeo.ts:6` |
@@ -181,11 +181,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:62`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
-| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:184`<br>`src/pages/CommemorativeDatesPage.tsx:284`<br>`tests/api/site-page.test.ts:294` |
+| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:187`<br>`src/pages/CommemorativeDatesPage.tsx:284`<br>`tests/api/site-page.test.ts:294` |
 | `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:124`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:144`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:142`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:108` |
-| `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:164` |
+| `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:169` |
 | `E-143` | Política explícita para o catálogo com parâmetros | `shared/catalogIndexing.ts:4`<br>`tests/ui/seo-route-parity.test.tsx:196` |
 | `E-144` | Menu móvel não rola e esconde os últimos links | `tests/ui/menu-movel-rolagem.test.tsx:14`<br>`tests/ui/menu-movel-rolagem.test.tsx:18` |
 | `E-145` | Campos com fonte pequena fazem o iOS dar zoom | `scripts/check-performance-budget.mjs:124` |
@@ -221,7 +221,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-175` | Camada de funções importa tipos do front | `api/_lib/siteRpcContract.ts:1` |
 | `E-176` | Quatro arquivos acima de 500 linhas concentram responsabilidades distintas | `api/_lib/notificationProviders.ts:3`<br>`api/_lib/notificationTypes.ts:2`<br>`src/lib/catalogTransport.test.ts:4` |
 | `E-177` | Navegadores de teste baixados do zero em toda execução **[regra 8]** | `.github/workflows/quality.yml:73` |
-| `E-178` | Verificação pós-deploy não cobre a rota de produto **[regra 8]** | `scripts/smoke-deployment.mjs:117`<br>`scripts/smoke-deployment.mjs:127` |
+| `E-178` | Verificação pós-deploy não cobre a rota de produto **[regra 8]** | `scripts/smoke-deployment.mjs:157`<br>`scripts/smoke-deployment.mjs:168` |
 | `E-179` | Nenhum inventário dos segredos usados só pelo CI **[regra 8]** | `scripts/validate-env-example.mjs:14`<br>`tests/validate-env-example.node.mjs:142`<br>`tests/validate-env-example.node.mjs:156` |
 | `E-180` | Binário de lint de workflow instalado sem conferir integridade **[regra 8]** | `.github/workflows/workflows-lint.yml:35` |
 | `E-181` | Um job herda a credencial do Actions no repositório clonado **[regra 8]** | `.github/workflows/release.yml:54` |
@@ -298,7 +298,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-062` | [médio · S] · Primeiro título único e coerente com o menu | `tests/ui/vocabulario-navegacao.test.ts:43` |
 | `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:642`<br>`src/pages/HomePage.tsx:356` |
 | `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/smoke.spec.ts:2314`<br>`e2e/smoke.spec.ts:2330`<br>`src/components/BackToTop.tsx:9` |
-| `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:121`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:686` |
+| `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:124`<br>`api/sitemap.ts:53`<br>`e2e/smoke.spec.ts:686` |
 | `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:154`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | [médio · S] · 404 com busca e caminhos populares | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
 | `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:79`<br>`api/sitemap.ts:60`<br>`e2e/smoke.spec.ts:706` |
@@ -410,7 +410,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-174` | [médio · M] · Sinais do briefing como chips removíveis | `src/lib/campaignPresets.ts:166`<br>`src/lib/useCatalogPageState.test.tsx:83`<br>`src/lib/useCatalogPageState.ts:183` |
 | `N-175` | [baixo · S] · Vocabulário único de parâmetro de categoria | `src/lib/useCatalogPageState.test.tsx:97`<br>`src/lib/useCatalogPageState.ts:393` |
 | `N-176` | [baixo · S] · Rascunho do termo de busca por sessão | `src/lib/searchDraft.test.ts:9`<br>`src/lib/searchDraft.ts:3`<br>`src/lib/useCatalogPageState.test.tsx:104` |
-| `N-177` | [médio · M] · Canonical e indexação do catálogo por lista de parâmetros | `api/site-page.ts:67`<br>`api/site-page.ts:166`<br>`shared/catalogIndexing.test.ts:4` |
+| `N-177` | [médio · M] · Canonical e indexação do catálogo por lista de parâmetros | `api/site-page.ts:67`<br>`api/site-page.ts:169`<br>`shared/catalogIndexing.test.ts:4` |
 | `N-178` | [médio · S] · Evento por filtro aplicado | `src/lib/analytics.ts:30`<br>`src/lib/useCatalogPageState.test.tsx:114`<br>`src/lib/useCatalogPageState.ts:251` |
 | `N-179` | [alto · M] · Feedback de toque em toda a camada de ação | `tests/scripts/reduced-motion-feedback.test.ts:27` |
 | `N-180` | [alto · S] · Campos que fazem o iOS dar zoom ao focar | `tests/scripts/campo-sem-zoom.test.ts:5`<br>`tests/scripts/campo-sem-zoom.test.ts:9`<br>`tests/scripts/campo-sem-zoom.test.ts:10` |
@@ -440,16 +440,16 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:264`<br>`scripts/check-performance-budget.mjs:385`<br>`src/lib/analytics.test.ts:233` |
 | `Z-009` | Dois limites novos no verificador de persuasão | `scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42`<br>`scripts/validate-persuasion-limits.mjs:225` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
-| `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:108` |
+| `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
 | `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`src/lib/useIsMobileViewport.test.tsx:25`<br>`src/lib/useIsMobileViewport.ts:1` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1`<br>`src/lib/personalDataReset.test.ts:7` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
 | `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:265`<br>`src/App.tsx:139`<br>`src/lib/analytics.test.ts:321` |
 | `Z-021` | Conteúdo do produto no HTML do servidor (GEO) | `api/_lib/pageShell.ts:18`<br>`api/_lib/pageShell.ts:41`<br>`api/_lib/pageShell.ts:100` |
 | `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:108`<br>`api/site-page.ts:39`<br>`api/site-page.ts:55` |
-| `Z-023` | `llms.txt` e `llms-full.txt` | `api/llms-full.ts:27`<br>`api/robots.ts:26`<br>`scripts/smoke-deployment.mjs:154` |
-| `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:154`<br>`tests/api/robots.test.ts:17` |
-| `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:141` |
+| `Z-023` | `llms.txt` e `llms-full.txt` | `api/llms-full.ts:27`<br>`api/robots.ts:26`<br>`scripts/smoke-deployment.mjs:182` |
+| `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
+| `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:128`<br>`scripts/smoke-deployment.mjs:146` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |

@@ -110,8 +110,11 @@ const ideas: Record<string, StaticPage> = Object.fromEntries(ideaLandingIds.map(
     // Z-022: título, texto e checkpoints da curadoria no HTML do servidor.
     serverCopy: {
       heading: ideaLandingMeta[id].title,
-      summary: content.detail,
-      sections: content.checkpoints.map((checkpoint) => ({ heading: checkpoint.title, text: checkpoint.text })),
+      summary: ideaLandingMeta[id].description,
+      sections: [
+        { heading: content.eyebrow, text: content.detail },
+        ...content.checkpoints.map((checkpoint) => ({ heading: checkpoint.title, text: checkpoint.text })),
+      ],
       links: [{ label: 'Ver a curadoria no catálogo', href: content.catalogUrl }],
     },
     preview: { search: content.catalogQuery.search, limit: content.catalogQuery.pageSize ?? 8 },

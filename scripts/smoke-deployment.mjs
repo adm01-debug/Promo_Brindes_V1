@@ -50,13 +50,36 @@ export async function runSmoke(baseUrl, options = {}) {
   // O corpo é lido (ou descartado) dentro da tentativa: assim um corpo que
   // trava conta como falha transitória, com o caminho na mensagem, e nenhuma
   // conexão pendente segura o processo depois do veredito.
+  // Z-021: o smoke agora lê o HTML de três rotas. Corpo sem fim (servidor que
+  // streama para sempre) não pode segurar o veredito: a leitura tem teto de
+  // bytes e de tempo e devolve o que chegou.
+  async function readLimited(response, maxBytes = 262_144, budgetMs = 1_500) {
+    const reader = response.body?.getReader();
+    if (!reader) return '';
+    const decoder = new TextDecoder();
+    const parts = [];
+    let bytes = 0;
+    const deadline = Date.now() + budgetMs;
+    try {
+      while (bytes < maxBytes && Date.now() < deadline) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.length;
+        parts.push(decoder.decode(value, { stream: true }));
+      }
+    } finally {
+      await reader.cancel().catch(() => {});
+    }
+    return parts.join('') + decoder.decode();
+  }
+
   async function fetchWithRetry(path, { readBody = false } = {}) {
     let lastError;
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       try {
         const response = await fetch(`${origin}${path}`, { redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
         if (response.status < 500) {
-          const body = readBody ? await response.text() : '';
+          const body = readBody ? await readLimited(response) : '';
           if (!readBody) await response.body?.cancel().catch(() => {});
           if (response.redirected && new URL(response.url).origin !== origin) {
             log(`Aviso: ${path} foi respondido por ${new URL(response.url).origin} após redirecionamento.`);
@@ -68,7 +91,10 @@ export async function runSmoke(baseUrl, options = {}) {
         // HTML de página inteira em 503 — ler isso e cortar em 200 caracteres
         // despejava "<!doctype html>..." no log sem dizer nada. Nelas o código
         // basta; o /api/health roda antes e já traz o motivo, se for o caso.
-        const detail = readBody ? await response.text().catch(() => '') : '';
+        // Corpo só entra na mensagem quando é diagnóstico em JSON (/api/health).
+        // Página HTML em 503 continua nomeada só pelo status.
+        const isJson = (response.headers.get('content-type') || '').includes('json');
+        const detail = readBody && isJson ? await readLimited(response).catch(() => '') : '';
         if (!readBody) await response.body?.cancel().catch(() => {});
         lastError = new Error(`${path}: HTTP ${response.status}${detail ? ` ${detail.slice(0, 200).trim()}` : ''}`);
       } catch (error) {
@@ -98,8 +124,10 @@ export async function runSmoke(baseUrl, options = {}) {
   }
   assert(healthPayload?.ok === true, `/api/health: esperado {"ok":true}, recebido ${String(health.body).slice(0, 160)}`);
 
-  async function assertHtmlPage(path) {
-    const response = await fetchWithRetry(path);
+  async function assertHtmlPage(path, { serverContent = false } = {}) {
+    // Z-026: a rota marcada é lida uma vez só; o corpo alimenta também a
+    // checagem de conteúdo sem JavaScript.
+    const response = await fetchWithRetry(path, serverContent ? { readBody: true } : undefined);
     assert(response.status === 200, `${path}: esperado 200, recebido ${response.status}`);
     assert(response.headers.get('x-content-type-options') === 'nosniff', `${path}: header nosniff ausente`);
     assert(response.headers.get('x-frame-options') === 'DENY', `${path}: X-Frame-Options divergente`);
@@ -112,11 +140,24 @@ export async function runSmoke(baseUrl, options = {}) {
     // Nada de `unsafe-*` ou curinga em `script-src`: e o que impede XSS virar execucao.
     const scriptSrc = cspDirective(csp, 'script-src') ?? '';
     assert(scriptSrc.trim() !== '' && !/unsafe-inline|unsafe-eval|\*/.test(scriptSrc), `${path}: CSP com script-src inseguro`);
+    if (serverContent) assertServerContent(path, response.body);
+  }
+
+  // Z-026: o mesmo HTML que o robô sem JavaScript recebe precisa trazer o texto
+  // da rota. Antes de Z-021 a ficha só existia depois de executar o app, então
+  // um rastreador sem renderização (e uma IA) lia a página vazia.
+  function assertServerContent(path, body) {
+    assert(typeof body === 'string', `${path}: corpo HTML não lido`);
+    assert(/<section id="server-content"/.test(body), `${path}: sem bloco de conteúdo do servidor`);
+    const block = body.match(/<section id="server-content"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert(/<h1>[^<]+<\/h1>/.test(block), `${path}: bloco servido sem título`);
+    assert(!/<noscript>/.test(body), `${path}: página ainda depende de <noscript>`);
   }
 
   // E-178: montar kit e orçamento são rotas de conversão servidas por função.
   const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/montar-kit', '/orcamento', '/ideias/onboarding'];
-  for (const path of htmlRoutes) await assertHtmlPage(path);
+  const routesWithServerContent = new Set(['/', '/ideias/onboarding']);
+  for (const path of htmlRoutes) await assertHtmlPage(path, { serverContent: routesWithServerContent.has(path) });
 
   const sitemap = await fetchWithRetry('/sitemap.xml', { readBody: true });
   assert(sitemap.status === 200, `/sitemap.xml: esperado 200, recebido ${sitemap.status}`);
@@ -136,20 +177,7 @@ export async function runSmoke(baseUrl, options = {}) {
   } catch {
     throw new Error(`/sitemap.xml: endereço de ficha inválido: ${productLoc.slice(0, 160)}`);
   }
-  await assertHtmlPage(productPath);
-
-  // Z-026: o mesmo HTML que o robô sem JavaScript recebe precisa trazer o texto
-  // da rota. Antes de Z-021 a ficha só existia depois de executar o app, então
-  // um rastreador sem renderização (e uma IA) lia a página vazia.
-  async function assertServerContent(path) {
-    const response = await fetchWithRetry(path, { readBody: true });
-    assert(response.status === 200, `${path}: esperado 200, recebido ${response.status}`);
-    assert(/<section id="server-content"/.test(response.body), `${path}: sem bloco de conteúdo do servidor`);
-    const block = response.body.match(/<section id="server-content"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert(/<h1>[^<]+<\/h1>/.test(block), `${path}: bloco servido sem título`);
-    assert(!/<noscript>/.test(response.body), `${path}: página ainda depende de <noscript>`);
-  }
-  for (const path of ['/', '/ideias/onboarding', productPath]) await assertServerContent(path);
+  await assertHtmlPage(productPath, { serverContent: true });
 
   // Z-024/Z-023: robôs e resumo para IA saem da função, com a origem oficial.
   const robots = await fetchWithRetry('/robots.txt', { readBody: true });
