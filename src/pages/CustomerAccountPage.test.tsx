@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SiteRpcError } from '../lib/visitorErrors';
 
 const mocks = vi.hoisted(() => ({
   claimHistory: vi.fn(() => Promise.resolve()),
@@ -70,6 +71,17 @@ describe('Área do Cliente', () => {
     await waitFor(() => expect(mocks.fetchMyDataAccess).toHaveBeenCalledTimes(3));
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Carregar meus dados de novo' })).not.toBeInTheDocument());
     expect(screen.getByText('Orçamentos')).toBeInTheDocument();
+  });
+
+  // D29: a comparação passou de `error.message` para `.code` — este teste
+  // garante que o SiteRpcError real (não um mock) ainda é traduzido certo.
+  it('correção de perfil com campos inválidos mostra o texto traduzido pelo código', async () => {
+    mocks.fetchMyDataAccess.mockResolvedValue(report);
+    mocks.correctMyData.mockRejectedValueOnce(new SiteRpcError('invalid_profile_fields'));
+    renderPage();
+    expect(await screen.findByText('Orçamentos')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar correção' }));
+    expect(await screen.findByText('Confira os campos: nome de 2 a 100 caracteres e empresa de 2 a 150.')).toBeInTheDocument();
   });
 
   describe('Privacidade e comunicações', () => {

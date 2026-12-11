@@ -14,6 +14,9 @@ consentimento disfarcado. Este documento e a versao legivel do que
 | 5 | Dado presumido | Campo de formulario so pode vir do visitante ou da conta dele (`useAuth`), nunca de suposicao sobre o historico. | "supomos que", "provavelmente voce", "sabemos que voce", "como voce sempre" |
 | 6 | Consentimento disfarcado | Aceite de contato ou marketing precisa de acao explicita; caixa pre-marcada nao e consentimento. | "ao continuar voce aceita receber", checkbox com `defaultChecked` sem valor / `={true}` / expressao (o scanner aceita `defaultChecked={false}` e ignora exemplo comentado, e valor de rotulo como `aria-label="defaultChecked"` nao conta), spread de literal (`{...{ defaultChecked: true }}` reprova, `{...{ defaultChecked: false }}` aprova), "ja aceitou" |
 
+| 7 | Saida de experiencia | Quem entra numa experiencia nova (feed, quiz, swipe, revista, estudio) precisa de link visivel de volta ao catalogo ou ao contato; sem saida a pagina prende o visitante. | componente com `data-experiencia` sem nenhum `data-saida` no mesmo JSX; passa com `data-saida="catalogo"` no link "Ver o catalogo" |
+| 8 | Rotulo de resultado negativo | Resultado de quiz ou swipe descreve o que combina com o pedido; rotulo que rebaixa a escolha do visitante diz que ele escolheu mal. | "basico", "sem graca", "errado", "escolha fraca", "nao combina", "nivel iniciante" em arquivo de resultado; passa com "combina com pedido de evento", "funciona melhor para times pequenos" |
+
 ## Como a aprovacao e exigida em cada revisao de interface
 
 1. `npm run check` (que encadeia `persuasion:check` e `claims:check`) roda no CI

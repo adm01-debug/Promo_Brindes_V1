@@ -52,7 +52,7 @@ export default function SiteMapPage() {
             </ul>
           </div>
         ))}
-        <p className="idea-index__catalog"><Link to="/catalogo">Abrir o Radar de produtos</Link> · ou <Link to="/contato">falar com a Promo</Link> para um briefing urgente.</p>
+        <p className="idea-index__catalog"><Link to="/catalogo">Abrir todos os produtos</Link> · ou <Link to="/contato">falar com a Promo</Link> para um briefing urgente.</p>
       </div>
     </section>
   </>;

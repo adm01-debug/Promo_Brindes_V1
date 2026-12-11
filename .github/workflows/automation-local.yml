@@ -17,12 +17,16 @@ permissions:
 
 concurrency:
   group: automation-local-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   contracts:
     name: Contratos da automação local
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout sem credenciais persistentes
@@ -32,7 +36,7 @@ jobs:
       - name: Node 24
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "24"
+          node-version: 24.15.0
       - name: Valida perfis, aliases e encadeamentos
         run: node scripts/automation.mjs doctor --static
       - name: Executa suites registradas de automação

@@ -8,6 +8,7 @@ import { useCustomerAuth } from '../context/customerAuth';
 import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
 import { trackFunnelEvent } from '../lib/analytics';
 import { replaceBrokenProductImage } from '../lib/images';
+import { SiteRpcError } from '../lib/visitorErrors';
 
 const PAGE_SIZE = 12;
 
@@ -250,9 +251,7 @@ function CustomerDataSection() {
     void action()
       .then(() => { setNotice(success); setLoadKey((key) => key + 1); })
       .catch((failure: unknown) => {
-        const message = failure instanceof Error ? failure.message : '';
-        if (message === 'invalid_profile_fields') setError('Confira os campos: nome de 2 a 100 caracteres e empresa de 2 a 150.');
-        else if (message === 'invalid_email_confirmation') setError('Digite o e-mail da conta exatamente como exibido para confirmar a exclusão.');
+        if (failure instanceof SiteRpcError && failure.code === 'invalid_profile_fields') setError('Confira os campos: nome de 2 a 100 caracteres e empresa de 2 a 150.');
         else setError('Não conseguimos concluir esta ação agora.');
       })
       .finally(() => setBusy(false));
@@ -272,8 +271,7 @@ function CustomerDataSection() {
         void navigate('/privacidade', { replace: true, state: { lgpdAccountClosed: true } });
       })
       .catch((failure: unknown) => {
-        const message = failure instanceof Error ? failure.message : '';
-        if (message === 'invalid_email_confirmation') setError('Digite o e-mail da conta exatamente como exibido para confirmar a exclusão.');
+        if (failure instanceof SiteRpcError && failure.code === 'invalid_email_confirmation') setError('Digite o e-mail da conta exatamente como exibido para confirmar a exclusão.');
         else setError('Não conseguimos concluir esta ação agora.');
       })
       .finally(() => setBusy(false));

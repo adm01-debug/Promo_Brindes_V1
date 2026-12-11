@@ -123,7 +123,10 @@ describe('runbooks coerentes com o código', () => {
     const rotacao = read('docs/RUNBOOK_ROTACAO_SEGREDOS.md');
     const secrets = [...new Set([...read('.github/workflows/release.yml').matchAll(/secrets\.([A-Z_]+)/g)].map((m) => m[1]))]
       .filter((name) => name !== 'GITHUB_TOKEN');
-    expect(secrets).toEqual(expect.arrayContaining(['SITE_SUPABASE_DB_URL', 'SUPABASE_ACCESS_TOKEN', 'VERCEL_TOKEN']));
+    expect(secrets).toEqual(expect.arrayContaining(['SITE_SUPABASE_DB_URL', 'VERCEL_TOKEN']));
+    // Regressão do release travado em `curl: (22) ... 403`: o ledger do projeto isolado
+    // passou a ser lido pelo DB URL, então nenhum passo pode voltar a exigir o PAT.
+    expect(secrets).not.toContain('SUPABASE_ACCESS_TOKEN');
     for (const name of secrets) expect(rotacao, name).toContain(`**\`${name}\`**`);
   });
 

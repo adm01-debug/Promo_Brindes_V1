@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-09). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-10). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -33,7 +33,7 @@ Etapa 36: DDL (create/alter/drop) fora do fluxo de migrations do CLI. Toda migra
 
 ### `site_private.commercial_audit_log`
 
-Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Sem policy para anon/authenticated; leitura só por service_role.
+Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -60,7 +60,7 @@ Allowlist do back-office comercial (F-03). Só service_role escreve; as RPCs de 
 
 ### `site_private.consent_receipts`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -76,7 +76,7 @@ _Sem comment on table — considerar adicionar um na próxima migration que toca
 
 ### `site_private.contact_requests`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -143,7 +143,7 @@ IDs de datas comemorativas escolhidas pelo titular. A lista editorial fica no fr
 
 ### `site_private.customer_profiles`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data).
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -242,9 +242,19 @@ PF-34: audita leituras (SELECT) de colunas de contato do titular em tabelas de P
 | `application_name` | `text` | — |
 | `occurred_at` | `timestamp with time zone` | — |
 
+### `site_private.privacy_notice_versions`
+
+Versões do aviso de privacidade aceitas em create_site_quote_request/create_site_contact_request (D8). accepted_until nulo = vigente, sem prazo; preenchido = aceita só até essa data.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `version` | `text` | — |
+| `accepted_until` | `timestamp with time zone` | — |
+| `created_at` | `timestamp with time zone` | — |
+
 ### `site_private.proposal_documents`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -261,7 +271,7 @@ _Sem comment on table — considerar adicionar um na próxima migration que toca
 
 ### `site_private.quote_adjustment_requests`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -303,7 +313,7 @@ Snapshot do produto no instante do briefing; sem FK entre projetos Supabase.
 
 ### `site_private.quote_request_events`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -319,7 +329,7 @@ _Sem comment on table — considerar adicionar um na próxima migration que toca
 
 ### `site_private.quote_requests`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention).
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -369,7 +379,7 @@ Etapa 30: UNLOGGED de propósito — mesmo racional de rate_limit_buckets.
 
 ### `site_private.shared_selections`
 
-_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -427,7 +437,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `claim_site_notification_deliveries` | `p_channels text[], p_batch_size integer` | F-11/F-12: claim em lote das confirmações ao cliente. Antes de reivindicar, cancela as entregas de destinatário suprimido ou pedido apagado (F-12), as inelegíveis por spam/anonimização/idade acima de max_age (F-11) e aposenta as que estouraram as tentativas. |
 | `claim_site_quote_notification` | `p_request_id uuid, p_channel text` | F-11/F-12: claim pontual de uma confirmacao ao cliente. Devolve null quando o destinatario esta suprimido (bounce/complaint) ou o pedido foi apagado — cancela a entrega sem trilha em admin_audit_log (motivo fica em last_error_code). Quando o job e inelegivel por spam, anonimizacao ou idade acima de max_age, cancela COM trilha em admin_audit_log via cancel_ineligible_notification_backlog. A entrega nunca fica pending para sempre. |
 | `confirm_site_briefing_asset_sanitized` | `p_id uuid, p_storage_path text, p_mime_type text, p_sanitized_size_bytes integer` | D11/PF-35: confirma o anexo de briefing DEPOIS da remocao de metadados no servidor. Atualiza size_bytes para o tamanho do arquivo limpo e marca verified_at na mesma transacao, conferindo mimetype e tamanho em storage.objects. Aceita apenas tamanho menor ou igual ao reservado no upload: a limpeza remove bytes, nunca acrescenta. Substitui confirm_site_briefing_asset_verification, que exigia tamanho identico e por isso recusaria todo anexo com metadado. |
-| `confirm_site_briefing_asset_verification` | `p_id uuid, p_storage_path text, p_mime_type text, p_size_bytes integer` | DESCONTINUADA pela D11/PF-35, sem chamador. Exigia que o tamanho no Storage fosse identico ao reservado no upload, o que recusa todo anexo depois da remocao de metadados no servidor. Substituida por confirm_site_briefing_asset_sanitized. Mantida no catalogo porque dropar seria mudanca destrutiva de schema. |
+| `confirm_site_briefing_asset_verification` | `p_id uuid, p_storage_path text, p_mime_type text, p_size_bytes integer` | LEGADA, SEM EXECUTE PARA NENHUM PAPEL (D11/PF-35, revogação completada aqui). Substituída por public.confirm_site_briefing_asset_sanitized, a única que api/briefing-assets.ts chama. Mantida no catálogo porque dropar seria mudança destrutiva de schema; reverter é um grant execute. Exigia tamanho idêntico ao reservado, sem a remoção de metadados que a D11 passou a exigir antes da confirmação. |
 | `correct_my_data` | `p_display_name text, p_company text` | F-30: correcao — atualiza display_name (2 a 100) e/ou company (2 a 150) do perfil do titular autenticado; campos em branco preservam o valor anterior. Pelo menos um campo deve ser fornecido; entradas invalidas levantam invalid_profile_fields. Registra o exercicio do direito na trilha. |
 | `correct_my_quote_phone` | `p_request_id uuid, p_phone text` | MG7: o titular corrige o telefone de um pedido seu em aberto (new, triaged, in_progress ou quoted). Mesma validacao de api/_lib/contracts.ts: trim, so + digitos espacos ( ) . -, 10 a 24 caracteres e 10 a 15 digitos. Registra correct na trilha e um evento interno titular_action sem o numero. Erros: invalid_phone, quote_request_not_found, quote_request_not_open. E-mail nao se corrige por autoatendimento (vinculo e apagamento usam o e-mail). |
 | `create_my_briefing_asset` | `p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text` | Titular reserva um anexo de briefing (logo ou referencia). Limite por conta: 10 arquivos e 50 MB somando o tamanho que existe no Storage com o que sera enviado nesta tentativa; a confirmacao D11/PF-35 regrava o arquivo limpo e abate size_bytes, e a reserva nao pode voltar a cobrar o original. Caminho, MIME e nome sao normalizados aqui. Erros: invalid_briefing_asset, briefing_asset_limit_reached. |

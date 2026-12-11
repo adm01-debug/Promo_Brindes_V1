@@ -16,7 +16,7 @@ describe('N-052: menu ativo por seção, não por igualdade de rota', () => {
     expect(section?.[0]).toContain("return '/catalogo'");
   });
 
-  it('a ficha de produto conta como Radar de produtos', () => {
+  it('a ficha de produto conta como Produtos', () => {
     expect(layout).toMatch(/pathname === '\/catalogo' \|\| pathname\.startsWith\('\/produto\/'\)/);
   });
 

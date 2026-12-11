@@ -3,6 +3,7 @@ import { clearSubmissionAttempt } from './http';
 import { clearQuoteRepeat } from './quoteRepeat';
 import { clearContactDraft } from './contactDraft';
 import { STORAGE_KEYS } from './storageKeys';
+import { clearLocalPrefix } from './localStore';
 
 const QUOTE_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.quoteAttempt.name;
 const CONTACT_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.contactAttempt.name;
@@ -22,11 +23,14 @@ const CONTACT_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.contactAttempt.name;
  * navegador, não ao titular da conta.
  */
 export function clearPersonalQuoteStorage(): void {
+  // Z-013: dados do titular saem primeiro por chave explícita; a varredura do
+  // prefixo `pb:` fica por último, para que nada que ela alcance seja pulado
+  // caso um dia uma chave pessoal passe a viver no localStore.
+  clearLocalPrefix();
   clearQuoteDraft();
   clearSubmissionAttempt(QUOTE_ATTEMPT_STORAGE_KEY);
   clearQuoteRepeat();
   // E-171: chaves que existiam no navegador e esta rotina não alcançava.
   clearContactDraft();
   clearSubmissionAttempt(CONTACT_ATTEMPT_STORAGE_KEY);
-  // E-171: chaves que existiam no navegador e esta rotina não alcançava.
 }

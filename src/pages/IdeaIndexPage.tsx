@@ -42,7 +42,7 @@ export default function IdeaIndexPage() {
             </li>
           ))}
         </ul>
-        <p className="idea-index__catalog"><Link to="/catalogo">Prefere ver todos os produtos? Abra o Radar de produtos</Link> · ou use uma curadoria direta: {ideaLandings.map((landing, index) => <span key={landing.id}>{index > 0 && ' · '}<Link to={ideaCatalogUrl(landing)} onClick={() => trackFunnelEvent('idea_index_opened', { topic: landing.id, placement: 'atalho' })}>{landing.eyebrow}</Link></span>)}.</p>
+        <p className="idea-index__catalog"><Link to="/catalogo">Prefere ver todos os produtos? Abra o catálogo completo</Link> · ou use uma curadoria direta: {ideaLandings.map((landing, index) => <span key={landing.id}>{index > 0 && ' · '}<Link to={ideaCatalogUrl(landing)} onClick={() => trackFunnelEvent('idea_index_opened', { topic: landing.id, placement: 'atalho' })}>{landing.eyebrow}</Link></span>)}.</p>
       </div>
     </section>
   </>;

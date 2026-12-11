@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { findLineDrift, fixLineDrift, validateClaims } from '../scripts/validate-commercial-claims.mjs';
 
@@ -151,6 +152,17 @@ test('afirmacao de ausencia reprova quando aparece provedor de pagamento', () =>
   const errors = validateClaims(inventory, comStripeRead, () => ['src/pagamento.tsx']);
   assert.ok(errors.some((error) => /prova de ausencia quebrada/.test(error)), errors.join('; '));
   assert.ok(errors.some((error) => error.includes('src/pagamento.tsx:1')), errors.join('; '));
+});
+
+test('o padrao de AC-03 nao confunde "apagar meus" com o provedor Pagar.me', () => {
+  const inventory = JSON.parse(readFileSync('docs/inventario-afirmacoes/afirmacoes.json', 'utf8'));
+  const ac03 = inventory.claims.find((claim) => claim.id === 'AC-03');
+  const regex = new RegExp(ac03.evidence.absenceOf.pattern, 'i');
+  // "apagar meus dados locais" virou falso positivo antes das fronteiras de palavra.
+  assert.equal(regex.test('/** Botão "apagar meus dados locais" alcança o prefixo inteiro. */'), false);
+  for (const linha of ['const key = "pk_live_stripe";', 'api.pagarme.com', 'Pagar.me', 'mercado pago', 'payment_intent', 'asaas', 'hotmart', 'kiwify']) {
+    assert.equal(regex.test(linha), true, linha);
+  }
 });
 
 test('afirmacao de ausencia sem roots ou com pattern invalido reprova', () => {

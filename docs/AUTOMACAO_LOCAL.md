@@ -40,6 +40,9 @@ Fonte: `testSuites` em `scripts/automation.config.json`.
 - `tests/validate-visual-approvals.node.mjs` (guarda do registro de aprovação visual)
 - `tests/validate-commercial-claims.node.mjs` (guarda do inventário de afirmações)
 - `tests/validate-persuasion-limits.node.mjs` (guarda dos limites de persuasão)
+- `tests/validate-voice.node.mjs` (guarda de `scripts/validate-voice.mjs`, o guia de voz)
+- `tests/metrics-weekly.node.mjs` (guarda de `scripts/metrics/weekly.mjs`, a linha de base semanal)
+- `tests/content-import-sheet.node.mjs` (guarda de `scripts/content/import-sheet.mjs`, o importador de planilha)
 
 As três primeiras usam fixtures descartáveis e não executam os scripts operacionais do inventário. O motor mantém isolamento de rede, validações obrigatórias, escopo e quotas; um gate herdado vermelho bloqueia o patch. Nenhuma referência, tipo gerado, configuração de produção ou regra de negócio é alterada para forçar verde. O grafo usa o perfil específico `graphify.local.json`; seu estado local fica em `.tools/graphify/local-state/`.
 
@@ -88,10 +91,12 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/regras_negocio/test_generate.py`     | `python3 scripts/regras_negocio/test_generate.py`    | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/regras_negocio/test_indice.py`       | `python3 scripts/regras_negocio/test_indice.py`      | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
 | `scripts/regras_negocio/test_publish.py`      | `python3 scripts/regras_negocio/test_publish.py`     | carregado por scripts/regras_negocio/test_generate.py (`npm run contexto:regras:test`) |
+| `scripts/site-operator.mjs`                   | `node scripts/site-operator.mjs`                     | D3: cadastro/desativação de operador do back-office. package.json:scripts (`npm run db:site:operator`); teste em `tests/site-operator.node.mjs`. |
 | `scripts/smoke-deployment.mjs`                | `node scripts/smoke-deployment.mjs`                  | package.json:scripts                                                                 |
 | `scripts/run-node-tests.mjs`                  | `node scripts/run-node-tests.mjs`                    | package.json:scripts (`npm run test:node`)                                           |
 | `scripts/soak-test-notification-queue.mjs`    | `node scripts/soak-test-notification-queue.mjs`      | package.json:scripts                                                                 |
 | `scripts/stage-app-shell.mjs`                 | `node scripts/stage-app-shell.mjs`                   | package.json:scripts                                                                 |
+| `scripts/stage-content.mjs`                   | `node scripts/stage-content.mjs`                     | package.json:scripts (`npm run build`)                                               |
 | `scripts/supabase_snapshot/snapshot.py`       | `python3 scripts/supabase_snapshot/snapshot.py`      | .github/workflows/contexto.yml                                                       |
 | `scripts/supabase_snapshot/test_snapshot.py`  | `python3 scripts/supabase_snapshot/test_snapshot.py` | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/validate-agent-instructions.mjs`     | `node scripts/validate-agent-instructions.mjs`       | package.json:scripts                                                                 |
@@ -102,6 +107,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/validate-error-catalog.mjs`          | `node scripts/validate-error-catalog.mjs`            | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-migration-names.mjs`        | `node scripts/validate-migration-names.mjs`          | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-persuasion-limits.mjs`      | `node scripts/validate-persuasion-limits.mjs`        | package.json:scripts (`npm run persuasion:check`)                                    |
+| `scripts/validate-product-content.mjs`        | `node scripts/validate-product-content.mjs`          | package.json:scripts (`npm run content:check`), importado por scripts/stage-content.mjs |
 | `scripts/validate-site-supabase-target.mjs`   | `node scripts/validate-site-supabase-target.mjs`     | package.json:scripts                                                                 |
 | `scripts/validate-visual-approvals.mjs`       | `node scripts/validate-visual-approvals.mjs`         | package.json:scripts (`npm run approvals:visual:check`)                              |
 | `scripts/verify-vercel-artifact.mjs`          | `node scripts/verify-vercel-artifact.mjs`            | .github/workflows/release.yml                                                        |

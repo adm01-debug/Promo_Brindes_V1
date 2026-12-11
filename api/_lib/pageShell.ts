@@ -4,6 +4,31 @@ import { ogTypeForPath, socialImageSize } from '../../shared/socialMeta.js';
 const DEFAULT_TITLE = 'Promo Brindes | Brindes corporativos personalizados';
 const DEFAULT_DESCRIPTION = 'Brindes corporativos personalizados para campanhas, eventos, reconhecimento e relacionamento.';
 
+export interface ServerContentFact {
+  label: string;
+  value: string;
+}
+
+export interface ServerContentSection {
+  heading: string;
+  text: string;
+}
+
+/**
+ * Z-021: conteúdo da rota entregue no HTML do servidor, dentro de `#root`. Com
+ * JavaScript a aplicação substitui o bloco ao montar; sem JavaScript (robô que
+ * não renderiza, `curl`, IA) ele é o texto que a página oferece.
+ */
+export interface ServerContent {
+  heading: string;
+  summary: string;
+  facts?: ServerContentFact[];
+  sections?: ServerContentSection[];
+  /** Lista da rota (produtos da home e da curadoria), em `<ul>` no HTML. */
+  items?: { name: string; text?: string; href?: string }[];
+  links?: { label: string; href: string }[];
+}
+
 export interface PublicPageMetadata {
   title: string;
   description: string;
@@ -13,6 +38,8 @@ export interface PublicPageMetadata {
   jsonLd?: Record<string, unknown>;
   /** Imagem principal da rota, pré-carregada no HTML (E-116). Só https. */
   preloadImageUrl?: string;
+  /** Z-021: substitui o `<noscript>` genérico pelo conteúdo real da rota. */
+  serverContent?: ServerContent;
 }
 
 function escapeHtml(value: string): string {
@@ -48,6 +75,38 @@ function withCrawlerContent(html: string, escapedTitle: string, escapedDescripti
   const noscript = /<noscript>[\s\S]*?<\/noscript>/i;
   if (noscript.test(html)) return html.replace(noscript, () => content);
   return html.replace(/<div id="root"><\/div>/i, (root) => `${root}\n    ${content}`);
+}
+
+function renderServerContent(content: ServerContent): string {
+  const parts = [`<h1>${escapeHtml(content.heading)}</h1>`];
+  if (content.summary.trim()) parts.push(`<p>${escapeHtml(content.summary)}</p>`);
+  if (content.facts?.length) {
+    parts.push(`<dl>${content.facts.map((fact) => `<dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd>`).join('')}</dl>`);
+  }
+  for (const section of content.sections || []) parts.push(`<h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.text)}</p>`);
+  const items = content.items || [];
+  if (items.length) {
+    parts.push(`<ul>${items.map((item) => {
+      const label = item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.name)}</a>` : escapeHtml(item.name);
+      return `<li>${label}${item.text?.trim() ? ` — ${escapeHtml(item.text)}` : ''}</li>`;
+    }).join('')}</ul>`);
+  }
+  const links = content.links || [];
+  if (links.length) parts.push(`<p>${links.map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`).join(' · ')}</p>`);
+  return `<section id="server-content" aria-label="${escapeHtml(content.heading)}">${parts.join('')}</section>`;
+}
+
+/**
+ * Z-021: o bloco entra dentro de `#root`, então o React o substitui na montagem
+ * e o texto não aparece duas vezes. Shell sem `#root` recebe o bloco antes do
+ * `</body>`: rastreador lê, navegador com JavaScript troca a página inteira.
+ */
+function withServerContent(html: string, content: ServerContent): string {
+  if (/<section\s+id="server-content"/i.test(html)) return html;
+  const block = renderServerContent(content);
+  const emptyRoot = /<div\s+id="root"\s*>\s*<\/div>/i;
+  if (emptyRoot.test(html)) return html.replace(emptyRoot, () => `<div id="root">${block}</div>`);
+  return html.replace('</body>', () => `${block}\n</body>`);
 }
 
 function jsonForScript(value: Record<string, unknown>): string {
@@ -92,7 +151,7 @@ export function renderPageShell(appShell: string, metadata: PublicPageMetadata):
   html = upsertMeta(html, 'name', 'twitter:description', description);
   html = upsertMeta(html, 'name', 'twitter:image', imageUrl);
   html = upsertMeta(html, 'name', 'twitter:image:alt', title);
-  html = withCrawlerContent(html, title, description);
+  html = metadata.serverContent ? withServerContent(html, metadata.serverContent) : withCrawlerContent(html, title, description);
   html = html.replace(/<script id="page-json-ld" type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
   // E-111: o pré-carregamento da imagem da home vive estático no index.html; as
   // rotas servidas por este shell não são a home e não podem baixá-la.
@@ -115,5 +174,8 @@ export function fallbackPageShell(metadata: PublicPageMetadata): string {
   const title = escapeHtml(metadata.title || DEFAULT_TITLE);
   const description = escapeHtml(metadata.description || DEFAULT_DESCRIPTION);
   const robots = metadata.noIndex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large';
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${title}</title><meta name="description" content="${description}" /><meta name="robots" content="${robots}" />${metadata.noIndex ? '' : `<link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}" />`}</head><body><main><h1>${title}</h1><p>${description}</p></main></body></html>`;
+  const body = metadata.serverContent
+    ? renderServerContent(metadata.serverContent)
+    : `<main><h1>${title}</h1><p>${description}</p></main>`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${title}</title><meta name="description" content="${description}" /><meta name="robots" content="${robots}" />${metadata.noIndex ? '' : `<link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}" />`}</head><body>${body}</body></html>`;
 }

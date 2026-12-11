@@ -132,6 +132,18 @@ describe('sharedSelection', () => {
     expect(managedSharedSelectionToken(token)).toBeNull();
   });
 
+  // D29: shared_selection_not_found vira null (link expirado/revogado), nunca
+  // a mensagem crua do servidor na tela — e o código chega por `.code`, não
+  // mais comparando o texto em português.
+  it('404 shared_selection_not_found devolve null em vez de propagar o erro', async () => {
+    const token = '44444444-4444-4444-8444-444444444444';
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ error: 'shared_selection_not_found', message: 'Esta seleção não está disponível.' }),
+      { status: 404 },
+    )));
+    await expect(fetchPersistentSharedSelection(token)).resolves.toBeNull();
+  });
+
   it('mantém o mesmo limite do moodboard e remove chaves expiradas do dispositivo', async () => {
     const items = Array.from({ length: MAX_SHARED_SELECTION_ITEMS + 2 }, (_, index) => ({
       ...item,

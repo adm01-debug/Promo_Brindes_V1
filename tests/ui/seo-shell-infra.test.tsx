@@ -161,21 +161,26 @@ describe('E-141: página não indexável sem canonical nem og:url', () => {
   });
 });
 
+/** Z-021: shell com conteúdo de servidor não usa `<noscript>`. */
+function readableBody(document: Document): Element {
+  return document.getElementById('server-content') ?? parse(document.querySelector('noscript')?.innerHTML || '');
+}
+
 describe('E-142: corpo do shell com texto para rastreador sem JavaScript', () => {
   it.each([
-    [{ page: 'catalogo' }, 'Radar de brindes corporativos'],
+    [{ page: 'catalogo' }, 'Produtos'],
     [{ page: 'sobre' }, 'Como trabalhamos'],
     [{ page: 'ideia', topic: 'eventos' }, 'Eventos que continuam depois da credencial.'],
   ])('%o', async (query) => {
     const document = parse((await sitePage(query)).body);
     const title = document.querySelector('title')?.textContent || '';
-    // O texto vive em <noscript>: o parser sem script o lê como marcação; com
-    // JavaScript o navegador não o exibe e o #root continua vazio para o React.
-    const fallback = parse(document.querySelector('noscript')?.innerHTML || '');
-    expect(fallback.querySelector('h1')?.textContent).toBe(title.replace(/ \| Promo Brindes$/, ''));
-    expect(fallback.querySelector('p')?.textContent).toBe(meta(document.head, 'description'));
-    expect(fallback.querySelector('a[href="/catalogo"]')).not.toBeNull();
-    expect(document.getElementById('root')?.innerHTML).toBe('');
+    // Z-021/Z-022: rota com conteúdo de servidor entrega o texto dentro do
+    // #root; as demais ainda usam <noscript>. Nos dois casos o rastreador lê o
+    // mesmo título, a mesma descrição e uma saída para o catálogo.
+    const body = readableBody(document);
+    expect(body.querySelector('h1')?.textContent).toBe(title.replace(/ \| Promo Brindes$/, ''));
+    expect(body.querySelector('p')?.textContent).toBe(meta(document.head, 'description'));
+    expect(body.querySelector('a[href^="/catalogo"]')).not.toBeNull();
   });
 
   it('documento base (/) também traz título, descrição e link', () => {

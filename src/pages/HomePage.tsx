@@ -214,8 +214,8 @@ export default function HomePage() {
         <div className="container">
           <div className="section-heading section-heading--split">
             <div>
-              <span className="section-kicker">Curadoria viva · atualizada pelo catálogo</span>
-              <h2 id="featured-title"><GlitchText>Tendências da vez.</GlitchText></h2>
+              <span className="section-kicker">Destaques · atualizados pelo catálogo</span>
+              <h2 id="featured-title"><GlitchText>Destaques da vez.</GlitchText></h2>
             </div>
             <Link className="text-link" to="/catalogo?perfil=destaques">Abrir a seleção completa <ArrowRight size={17} /></Link>
           </div>
@@ -223,9 +223,9 @@ export default function HomePage() {
           {featured.error && <CatalogError surface="featured" message={featured.error} onRetry={() => setFeaturedRetryKey((key) => key + 1)} />}
           {!featured.loading && !featured.error && !featured.data.products.length && (
             <div className="catalog-empty">
-              <h3>A curadoria de destaques está sendo atualizada.</h3>
-              <p>Enquanto isso, o radar completo continua disponível para você filtrar por momento, público e contexto.</p>
-              <div><Link className="button button--dark" to="/catalogo">Abrir o radar de produtos <ArrowRight size={18} /></Link></div>
+              <h3>Os destaques estão sendo atualizados.</h3>
+              <p>Enquanto isso, todos os produtos continuam disponíveis para filtrar por momento, público e contexto.</p>
+              <div><Link className="button button--dark" to="/catalogo">Ver todos os produtos <ArrowRight size={18} /></Link></div>
             </div>
           )}
           {!featured.loading && !featured.error && featured.data.products.length > 0 && (

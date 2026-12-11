@@ -146,7 +146,7 @@ test('headline principal usa Fold Text sem perder acessibilidade', async ({ page
   expect(['/brand/promo-brindes-logo-v2-400.webp', '/brand/promo-brindes-logo-v2-800.webp']).toContain(logo.file);
   expect(logo.ratio).toBeCloseTo(800 / 420, 1);
   await expect(page.locator('#hero-title .fold-text-piece')).toHaveCount(8);
-  await expect(page.locator('#featured-title .glitch-text')).toHaveText('Tendências da vez.');
+  await expect(page.locator('#featured-title .glitch-text')).toHaveText('Destaques da vez.');
   await expect(page.locator('a[href="#tendencias-da-vez"]')).toHaveText('Explorar tendências');
   await page.locator('a[href="#tendencias-da-vez"]').click();
   await expect(page.locator('#featured-title')).toBeInViewport();
@@ -238,6 +238,26 @@ async function expectNoA11yViolations(page: Page, label: string, include?: strin
   await page.evaluate(() => Promise.all(document.getAnimations()
     .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
     .map((animation) => animation.finished.catch(() => undefined))));
+  // E-109: o foco do conteúdo na troca de rota rola a página depois do render e,
+  // com a página rolada, a barra fixa encobre a trilha — o axe mede então um alvo
+  // "parcialmente encoberto" de tamanho variável entre execuções. A varredura
+  // mede a página desde o topo, então a rolagem é zerada por alguns quadros.
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    let frames = 0;
+    const step = () => {
+      window.scrollTo(0, 0);
+      frames += 1;
+      if (frames < 4) window.requestAnimationFrame(step);
+      else {
+        root.style.scrollBehavior = previous;
+        resolve();
+      }
+    };
+    window.requestAnimationFrame(step);
+  }));
   let builder = new AxeBuilder({ page }).withTags(A11Y_TAGS).options({ rules: { 'target-size': { enabled: true } } });
   if (include) builder = builder.include(include);
   const result = await builder.analyze();
@@ -430,20 +450,20 @@ test('biblioteca de catálogos transforma contexto em coleções compartilhávei
   await page.getByLabel('O que você está planejando?').fill('novas tendências');
   await page.locator('.catalog-search').getByRole('button', { name: 'Buscar' }).click();
   await expect(page.locator('.catalog-card')).toHaveCount(1);
-  await expect(page.getByRole('heading', { name: 'Tendências' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Novidades' })).toBeVisible();
   await page.getByRole('button', { name: 'Limpar filtros' }).click();
-  const newTrends = page.locator('.catalog-card').filter({ has: page.getByRole('heading', { name: 'Tendências' }) });
-  await newTrends.getByRole('button', { name: 'Compartilhar Tendências' }).click();
-  await expect(newTrends.getByRole('button', { name: 'Compartilhar Tendências' })).toContainText('Link copiado');
+  const newTrends = page.locator('.catalog-card').filter({ has: page.getByRole('heading', { name: 'Novidades' }) });
+  await newTrends.getByRole('button', { name: 'Compartilhar Novidades' }).click();
+  await expect(newTrends.getByRole('button', { name: 'Compartilhar Novidades' })).toContainText('Link copiado');
   const sharedCatalogUrl = await page.evaluate(() => navigator.clipboard.readText());
   expect(sharedCatalogUrl).toMatch(/\/catalogos\?colecao=novas-tendencias$/);
   await page.goto(sharedCatalogUrl);
   await waitForRoute(page);
-  await expect(page.locator('.catalog-featured').getByRole('heading', { name: 'Tendências' })).toBeVisible();
+  await expect(page.locator('.catalog-featured').getByRole('heading', { name: 'Novidades' })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/catalogos\?colecao=novas-tendencias$/);
   await page.goto('/catalogos?colecao=novos-drops');
   await waitForRoute(page);
-  await expect(page.locator('.catalog-featured').getByRole('heading', { name: 'Tendências' })).toBeVisible();
+  await expect(page.locator('.catalog-featured').getByRole('heading', { name: 'Novidades' })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/catalogos\?colecao=novas-tendencias$/);
   await page.locator('.catalog-card').filter({ has: page.getByRole('heading', { name: 'Onboarding com cultura' }) }).getByRole('link', { name: /Explorar coleção/ }).click();
   await expect(page).toHaveURL(/\/catalogo\?momento=onboarding.*publico=colaboradores/);
@@ -597,7 +617,7 @@ test('soluções editoriais levam a uma curadoria explícita, não a uma promess
   await page.getByRole('link', { name: /Ver curadoria completa/ }).click();
   await expect(page).toHaveURL(/momento=onboarding.*publico=colaboradores/);
   await expect(page).not.toHaveURL(/perfil=kits/);
-  await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sugestões para a sua campanha' })).toBeVisible();
 });
 
 test('toda entrada editorial da home aponta para a landing certa', async ({ page }) => {
@@ -658,7 +678,7 @@ test('o card de eventos abre a landing e termina na curadoria do evento', async 
   // devolver o visitante ao contexto em vez de afirmar briefing inexistente.
   await expect(page).toHaveURL(/\/catalogo\?momento=evento&publico=publico-evento&origem=ideia%3Aeventos$/);
   await expect(page).not.toHaveURL(/perfil=kits/);
-  await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sugestões para a sua campanha' })).toBeVisible();
 });
 
 test('o índice de ideias reúne as quatro landings e leva a cada uma', async ({ page }) => {
@@ -695,7 +715,7 @@ test('o mapa do site sai do rodapé e leva a qualquer seção publicada (N-068)'
   for (const nome of ['Navegar', 'Ideias por contexto', 'Coleções prontas', 'Datas comemorativas']) {
     await expect(grupo(nome)).toHaveCount(1);
   }
-  await expect(grupo('Navegar').getByRole('link', { name: 'Monte seu kit' })).toHaveAttribute('href', '/montar-kit');
+  await expect(grupo('Navegar').getByRole('link', { name: 'Montar kit' })).toHaveAttribute('href', '/montar-kit');
   await grupo('Ideias por contexto').getByRole('link', { name: /Eventos que continuam/i }).click();
   await expect(page).toHaveURL(/\/ideias\/eventos$/);
 });
@@ -717,12 +737,12 @@ test('ache pelo briefing transforma intenção em filtros explicáveis e compart
     const url = new URL(request.url());
     return url.pathname.includes('products_public') && url.searchParams.get('is_kit') === null;
   });
-  await finder.getByRole('button', { name: 'Ver minha curadoria' }).click();
+  await finder.getByRole('button', { name: 'Ver sugestões' }).click();
   const requestUrl = new URL((await filteredRequest).url());
   expect(requestUrl.searchParams.get('and')).toContain('min_quantity.lte.200');
   expect(requestUrl.searchParams.get('and')).toContain('materials.cs."[\\"Reciclado\\"]"');
   await expect(page).toHaveURL(/momento=onboarding.*publico=colaboradores.*escala=51-200.*clima=sustentavel/);
-  await expect(page.getByRole('heading', { name: 'Curadoria para o seu briefing' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sugestões para a sua campanha' })).toBeVisible();
   // O chip do momento e o preset de campanha carregam o mesmo rótulo: o primeiro é o
   // que veio do briefing respondido nesta tela.
   await expect(page.locator('.active-filters').getByRole('button', { name: /Momento: Onboarding/ }).first()).toBeVisible();
@@ -793,7 +813,7 @@ test('seletor de ordem anuncia a dica apenas como descrição', async ({ page })
   await page.goto('/catalogo');
   const sort = page.locator('#catalog-sort');
   await expect(sort).toHaveAccessibleName('Ordenar por');
-  await expect(sort).toHaveAccessibleDescription(/Curadoria equilibra relevância e variedade na página, sem usar preço ou estoque/);
+  await expect(sort).toHaveAccessibleDescription(/Relevância considera sua busca, as respostas da campanha, as marcações do catálogo/);
   const a11y = await new AxeBuilder({ page }).include('.catalog-toolbar').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(a11y.violations, 'Violações no seletor de ordem').toEqual([]);
 });
@@ -882,7 +902,11 @@ test('mostra produto sem estoque confiável e leva o cliente ao briefing sem che
   await page.goto('/catalogo');
   await expect(page.getByRole('heading', { name: 'Sua seleção começa aqui.' })).toBeVisible();
   await expect(page.getByText('1 produto encontrado')).toBeVisible();
-  await expect(page.getByText('Novidade').first()).toBeVisible();
+  // Escopo no grid de produtos: D1 renomeou "Tendências" para "Novidades" no menu,
+  // que fica sempre no DOM (só oculto por CSS no mobile) e colide por substring
+  // com o badge "Novidade" do produto — sem escopo, .first() pega o item de menu.
+  const productGrid = page.locator('.product-grid');
+  await expect(productGrid.getByText('Novidade').first()).toBeVisible();
   await expect(page.getByText('Mín. 50 un.').first()).toBeVisible();
   await page.getByRole('link', { name: /Mochila Executiva Sustentável/i }).first().click();
   await expect(page.getByRole('heading', { name: product.name })).toBeVisible();
@@ -894,7 +918,7 @@ test('mostra produto sem estoque confiável e leva o cliente ao briefing sem che
   await expect(applications.getByRole('heading', { name: 'Por que este produto' })).toBeVisible();
   await expect(applications.getByText(/Materiais declarados: poliéster reciclado/i)).toBeVisible();
   await expect(applications.getByRole('heading', { name: 'Ideias de uso' })).toBeVisible();
-  await expect(applications.getByText(/Sugestões editoriais do nosso time de curadoria/i)).toBeVisible();
+  await expect(applications.getByText(/Sugestões editoriais\. Não são garantia de resultado/i)).toBeVisible();
   const productAxe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(productAxe.violations, 'Violações na ficha com por que este produto').toEqual([]);
   const quantity = page.locator('#product-quantity');
@@ -2006,7 +2030,7 @@ test('limpar a busca remove também seu estado compartilhável da URL', async ({
   await expect(page.getByRole('heading', { name: 'Resultados para “squeeze”' })).toBeVisible();
   await page.getByRole('button', { name: 'Limpar busca' }).click();
   await expect(page).toHaveURL(/\/catalogo$/);
-  await expect(page.getByRole('heading', { name: 'Radar completo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Todos os produtos' })).toBeVisible();
 });
 
 test('falha temporária no detalhe oferece retry e recupera o produto', async ({ page }) => {
@@ -2060,13 +2084,13 @@ test('galeria com múltiplas fotos anuncia controles válidos e não cria viola�
   expect(result.violations, 'Violações na galeria de múltiplas fotos').toEqual([]);
 });
 
-test('perfil de novidades apresenta Tendências em toda a interface', async ({ page }, testInfo) => {
+test('perfil de novidades apresenta Novidades em toda a interface', async ({ page }, testInfo) => {
   await page.goto('/catalogo?perfil=novos');
   await waitForRoute(page);
 
-  await expect(page.locator('#catalog-results-title')).toHaveText('Tendências');
-  await expect(page.locator('.site-header').locator('a[href="/catalogo?perfil=novos"]')).toHaveText('Tendências');
-  await expect(page.locator('.site-footer').locator('a[href="/catalogo?perfil=novos"]')).toHaveText('Tendências');
+  await expect(page.locator('#catalog-results-title')).toHaveText('Novidades');
+  await expect(page.locator('.site-header').locator('a[href="/catalogo?perfil=novos"]')).toHaveText('Novidades');
+  await expect(page.locator('.site-footer').locator('a[href="/catalogo?perfil=novos"]')).toHaveText('Novidades');
   await expect(page.locator('body')).not.toContainText(/Novas tendências/i);
   await expect(page.getByRole('search', { name: 'Busca principal do catálogo' })).toBeVisible();
   if (!testInfo.project.name.includes('mobile')) {
@@ -2074,7 +2098,7 @@ test('perfil de novidades apresenta Tendências em toda a interface', async ({ p
     await expect(page.getByRole('complementary', { name: 'Atendimento rápido' })).toBeVisible();
   }
   const accessibility = await new AxeBuilder({ page }).analyze();
-  expect(accessibility.violations, 'Violações Axe no perfil Tendências').toEqual([]);
+  expect(accessibility.violations, 'Violações Axe no perfil Novidades').toEqual([]);
 });
 
 test('navegação de catálogo por query fecha menu e reposiciona resultados', async ({ page }, testInfo) => {
@@ -2091,17 +2115,17 @@ test('navegação de catálogo por query fecha menu e reposiciona resultados', a
     window.scrollTo(0, document.body.scrollHeight);
   });
   await page.getByRole('button', { name: 'Abrir menu' }).click();
-  await page.getByRole('navigation', { name: 'Navegação móvel' }).getByRole('link', { name: 'Tendências' }).click();
+  await page.getByRole('navigation', { name: 'Navegação móvel' }).getByRole('link', { name: 'Novidades' }).click();
   await expect(page).toHaveURL(/perfil=novos/);
   await expect(page.getByRole('navigation', { name: 'Navegação móvel' })).toBeHidden();
   await expect(page.locator('#catalog-results-title')).toBeInViewport();
-  await expect(page.locator('#catalog-results-title')).toHaveText('Tendências');
+  await expect(page.locator('#catalog-results-title')).toHaveText('Novidades');
 
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const positionBeforeFilter = await page.evaluate(() => window.scrollY);
   await page.evaluate(() => {
     const profileLink = document.querySelector<HTMLAnchorElement>('.desktop-nav a[href="/catalogo?perfil=novos"]');
-    if (!profileLink) throw new Error('Link Tendências ausente');
+    if (!profileLink) throw new Error('Link Novidades ausente');
     profileLink.addEventListener('click', (event) => event.preventDefault(), { once: true });
     profileLink.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true }));
     profileLink.addEventListener('click', (event) => event.preventDefault(), { once: true });
@@ -2255,8 +2279,8 @@ test('título com efeito glitch aparece uma vez na árvore de acessibilidade (E-
   const titulo = page.locator('#featured-title');
   await expect(titulo).toBeVisible();
   // Os pseudo-elementos ::before/::after trazem o mesmo texto para o efeito visual;
-  // sem `content: attr(data-text) / ""` o leitor de tela lia "Tendências da vez." três vezes.
-  expect(await page.getByRole('heading', { name: /Tendências da vez/ }).count()).toBe(1);
+  // sem `content: attr(data-text) / ""` o leitor de tela lia "Destaques da vez." três vezes.
+  expect(await page.getByRole('heading', { name: /Destaques da vez/ }).count()).toBe(1);
   // A regra aplicada precisa declarar o texto alternativo vazio no pseudo-elemento.
   const regra = await page.evaluate(() => {
     const folhas = Array.from(document.styleSheets).flatMap((sheet) => {

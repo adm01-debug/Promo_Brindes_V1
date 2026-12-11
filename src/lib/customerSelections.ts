@@ -6,6 +6,7 @@ import { normalizePublicLabel, normalizeQuoteItemsForTransmission } from './quot
 import { hydrateSharedSelectionDetails, type SharedSelectionItem } from './sharedSelection';
 import { siteSupabase } from './siteSupabase';
 import { runSiteRpc } from './siteRpc';
+import { SiteRpcError } from './visitorErrors';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -95,8 +96,8 @@ function client() {
 
 function handleRpcError(error: { message?: string } | null): never {
   const message = error?.message || '';
-  if (message.includes('selection_version_conflict')) throw new Error('selection_version_conflict');
-  if (message.includes('selection_limit_reached')) throw new Error('selection_limit_reached');
+  if (message.includes('selection_version_conflict')) throw new SiteRpcError('selection_version_conflict');
+  if (message.includes('selection_limit_reached')) throw new SiteRpcError('selection_limit_reached');
   throw new Error('saved_selection_unavailable');
 }
 
@@ -153,10 +154,10 @@ export async function hydrateMySelection(selection: SavedSelection, signal?: Abo
   if (selection.references.some((reference) => {
     const product = productsById.get(reference.id);
     return product && reference.q < product.minQuantity;
-  })) throw new Error('selection_catalog_changed');
+  })) throw new SiteRpcError('selection_catalog_changed');
   const hydration = hydrateSharedSelectionDetails(selection.references, products);
   if (hydration.unavailableProductReferences.length || hydration.unavailableVariantReferences.length || hydration.invalidKitReferences.length) {
-    throw new Error('selection_catalog_changed');
+    throw new SiteRpcError('selection_catalog_changed');
   }
   const referenceKey = (productId: string, variantOrColor?: string) => `${productId}:${variantOrColor?.toLocaleLowerCase('pt-BR') || ''}`;
   const priorities = new Map(selection.references.map((item) => [referenceKey(item.id, item.v || item.c), item]));

@@ -1,0 +1,24 @@
+# Promo Brindes
+
+> Brindes corporativos personalizados para campanhas, eventos, reconhecimento e relacionamento. A Promo Brindes atende empresas no Brasil com curadoria de produtos, personalização e proposta comercial sob medida.
+
+## O que o site oferece
+- Catálogo público de produtos para brindes corporativos: /catalogo
+- Coleções editoriais por contexto de campanha: /catalogos
+- Curadorias por ocasião: /ideias
+- Datas comemorativas do ano: /datas-comemorativas
+- Montagem de kit: /montar-kit
+- Pedido de orçamento (briefing): /orcamento
+
+## Como a informação é organizada
+- Cada produto tem uma ficha em /produto/<slug> com nome, código, descrição e foto.
+- Preço, prazo e disponibilidade não são publicados no site: entram na proposta comercial, confirmados item a item.
+- A curadoria por ocasião descreve contexto de uso; ela não certifica composição, origem ou alegação ambiental de nenhum produto.
+
+## Versão completa
+- /llms-full.txt reúne o texto das curadorias e das coleções em um único arquivo.
+
+## Contato
+- Telefone: +55 11 4637-5517
+- E-mail: adm01@promobrindes.com.br
+- Horário: segunda a sexta, 09:00–18:00 (America/Sao_Paulo)

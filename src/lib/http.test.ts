@@ -95,6 +95,33 @@ describe('transporte dos formulários', () => {
     await assertion;
   });
 
+  // D29: a tela decide "incerto" pelo código, não mais pela frase — o timeout
+  // precisa carregar `code: 'client_timeout'` num ClientRequestError de verdade.
+  it('timeout chega como ClientRequestError com code client_timeout', async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn().mockImplementation((_url: string, init: RequestInit) => new Promise((_resolve, reject) => {
+      init.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const request = postJson('/api/contact-requests', {}, 'contato').then(() => null, (reason: unknown) => reason as ClientRequestError);
+    const assertion = request.then((erro) => {
+      expect(erro).toBeInstanceOf(ClientRequestError);
+      expect(erro?.code).toBe('client_timeout');
+      expect(erro?.status).toBeUndefined();
+    });
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    await assertion;
+  });
+
+  it('falha de rede chega como ClientRequestError com code client_network_error', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+    const erro = await postJson('/api/contact-requests', {}, 'contato').then(() => null, (reason: unknown) => reason as ClientRequestError);
+    expect(erro).toBeInstanceOf(ClientRequestError);
+    expect(erro?.code).toBe('client_network_error');
+    expect(erro?.message).toBe('Não conseguimos conectar ao serviço de envio. Verifique sua conexão e tente novamente.');
+    expect((erro?.cause as Error | undefined)?.message).toBe('Failed to fetch');
+  });
+
   it('admite que o recebimento ficou incerto em vez de pedir reenvio as cegas', () => {
     // Um timeout nao prova que o servidor nao gravou. Se o texto mandasse
     // "tente novamente", o cliente poderia gerar um briefing duplicado.

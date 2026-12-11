@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { auditContract, declaredEvents, emittedEvents } from '../scripts/validate-analytics-contract.mjs';
+import { auditContract, declaredEvents, emittedEvents, readAnalyticsBaseline } from '../scripts/validate-analytics-contract.mjs';
 
 test('extrai os eventos declarados no mapa, ignorando comentários', () => {
   const source = [
@@ -18,10 +18,12 @@ test('extrai disparos em aspas simples, duplas e ignora o nome fora de chamada',
   assert.deepEqual(emittedEvents(source), ['a_event', 'b_event']);
 });
 
-test('repo atual: nenhum disparo fora do mapa e nenhuma dívida pendente', () => {
-  const result = auditContract();
+test('repo atual: nenhum disparo fora do mapa e linha de base em dia', () => {
+  const baseline = readAnalyticsBaseline();
+  const result = auditContract({ baseline });
   assert.deepEqual(result.unknown, []);
-  assert.deepEqual(result.missing, []);
+  assert.deepEqual(result.unbaselined, []);
+  assert.deepEqual(result.staleBaseline, []);
   assert.ok(result.declared.length > 50, `esperava o mapa completo, veio ${result.declared.length}`);
 });
 

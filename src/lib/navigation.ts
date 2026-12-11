@@ -27,16 +27,16 @@ export interface NavSection {
 }
 
 export const navSections: NavSection[] = [
-  { to: '/catalogo', label: 'Radar de produtos', shortLabel: 'Radar', description: 'Todos os brindes, filtráveis por categoria, orçamento e prazo.', inMenu: true, inFooter: true },
+  { to: '/catalogo', label: 'Produtos', description: 'Todos os brindes, filtráveis por categoria, orçamento e prazo.', inMenu: true, inFooter: true },
   { to: '/catalogos', label: 'Catálogos', description: 'Coleções prontas por campanha para começar mais rápido.', inMenu: true, inFooter: true },
   { to: '/datas-comemorativas', label: 'Datas comemorativas', shortLabel: 'Datas', description: 'O que presentear em cada data do calendário.', inMenu: true, inFooter: true },
-  { to: '/montar-kit', label: 'Monte seu kit', shortLabel: 'Kit', description: 'Combine itens em um kit com preço por volume.', inMenu: true, inFooter: true },
+  { to: '/montar-kit', label: 'Montar kit', shortLabel: 'Kit', description: 'Combine itens em um kit com preço por volume.', inMenu: true, inFooter: true },
   // N-065: as landings de ideias existiam sem índice e só apareciam no rodapé.
   { to: '/ideias', label: 'Ideias', description: 'Curadorias por contexto de campanha para começar sem folha em branco.', inMenu: true, inFooter: true },
-  { to: '/catalogo?perfil=novos', label: 'Tendências', description: 'Lançamentos e itens que estão em alta.', catalogQuery: true, inMenu: true, inFooter: true },
+  { to: '/catalogo?perfil=novos', label: 'Novidades', description: 'Produto novo ou incluído no catálogo nos últimos 30 dias.', catalogQuery: true, inMenu: true, inFooter: true },
   // Institucionais ficam só no rodapé (bloco "Promo Brindes") para não competir com os caminhos de conversão.
   { to: '/sobre', label: 'Como funciona', shortLabel: 'Como funciona', description: 'O caminho da ideia ao briefing.', inMenu: false, inFooter: true },
-  { to: '/contato', label: 'Fale com a gente', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: false, inFooter: true },
+  { to: '/contato', label: 'Contato', description: 'Briefing urgente, dúvida de personalização ou prazo.', inMenu: false, inFooter: true },
 ];
 
 /** Itens que aparecem no menu principal, na ordem. */
@@ -58,7 +58,7 @@ export const CUSTOMER_AREA_LABEL = 'Meus orçamentos';
 
 /**
  * N-131 — seção dona de um caminho, para marcar a página atual fora do menu principal.
- * A ficha de produto conta como Radar de produtos e as rotas filhas contam como a
+ * A ficha de produto conta como Produtos e as rotas filhas contam como a
  * seção; `null` quando o caminho não pertence a nenhuma seção do vocabulário.
  */
 export function navSectionForPath(pathname: string): string | null {

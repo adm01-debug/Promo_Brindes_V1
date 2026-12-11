@@ -174,7 +174,7 @@ export function CampaignFinder() {
 
   // Quem chega sem intenção definida não deve ficar preso no briefing: este
   // caminho abre o catálogo público sem exigir resposta, mantendo o restante
-  // do funil fechado (CTA "Ver minha curadoria" segue exigindo ≥1 resposta).
+  // do funil fechado (CTA "Ver sugestões" segue exigindo ≥1 resposta).
   function exploreCatalogWithoutBriefing() {
     trackFunnelEvent('campaign_finder_skipped', { choices: selectedCount });
     void navigate('/catalogo');
@@ -240,7 +240,7 @@ export function CampaignFinder() {
               )}
               <div className="bf-actions">
                 <button type="button" className="button button--outline" onClick={reviewAll}>Ajustar respostas</button>
-                <button type="button" className="button button--green" onClick={showResults}>Ver minha curadoria <ArrowRight size={17} /></button>
+                <button type="button" className="button button--green" onClick={showResults}>Ver sugestões <ArrowRight size={17} /></button>
               </div>
               <p className="bf-trust"><Check size={16} /> <strong>Sem cadastro.</strong> Você continua no controle.</p>
             </div>
@@ -289,7 +289,7 @@ export function CampaignFinder() {
                   </button>
                 )}
                 <button type="button" className="button button--green" disabled={!selectedCount} onClick={showResults}>
-                  Ver minha curadoria <ArrowRight size={17} />
+                  Ver sugestões <ArrowRight size={17} />
                 </button>
               </div>
               {selectedCount > 0 && (

@@ -30,6 +30,28 @@ export type CatalogFilterDimension = 'categoria' | 'cor' | 'material' | 'campanh
 /** N-178: `todos` identifica a limpeza que apaga várias dimensões de uma vez. */
 export type CatalogFilterChangeScope = CatalogFilterDimension | 'todos';
 
+// --- Plano Z, etapa Z-008: vocabulário fechado dos eventos das experiências
+// novas (feed, quiz, swipe, duelo, kit em 3D, revista, aprovação, brand kit,
+// mockup, ideias e tendências). Nenhum destes tipos aceita texto livre.
+/** Tipo de item que aparece no feed e nas tendências. */
+export type FeedItemType = 'produto' | 'tendencia' | 'combinacao';
+/** Posição em faixa: o índice exato não vale a pena e vira identificador de navegação. */
+export type PositionBand = '1-5' | '6-20' | '21+';
+/** De onde a experiência nova foi aberta. */
+export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'produto';
+/** Superfície que pediu criação de conta. */
+export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
+/** Modo de compartilhamento, igual ao dos eventos que já existiam. */
+export type ShareMode = 'native' | 'copy';
+/** Grupo de técnica: a técnica exata vem do catálogo, nunca do evento. */
+export type TechniqueGroup = 'impressao' | 'gravacao' | 'bordado' | 'outra';
+/** Motivo do erro de ideias, nas mesmas faixas de `quote_submission_failed`. */
+export type IdeaErrorReason = 'network' | 'timeout' | 'rate_limited' | 'server' | 'validation' | 'unknown';
+/** Se o visitante já veio antes — sem identificador, só o booleano (Z-019). */
+export type SessionReturn = 'sim' | 'nao';
+/** Há quanto tempo foi a primeira visita, em faixa (Z-019). */
+export type ReturnDayBand = '1-7' | '8-30' | '31+';
+
 export interface FunnelEventMap {
   search_started: { source: 'home' | 'catalog' | 'header'; query_length: number; suggestion: boolean };
   campaign_finder_completed: { moment: string; audience: string; scale: string; mood: string; choices: number };
@@ -110,11 +132,64 @@ export interface FunnelEventMap {
   navigation_return_used: { origin: string; destination: string };
   // PF-92/PC-13: o erro de interface passa pelo mesmo contrato fechado.
   frontend_error: { error_class: string; route: string; error_reason?: string };
+
+  // Z-008: os eventos de experiência do plano Z medem por aqui, de uma vez, para
+  // que nenhum lote posterior volte a editar este arquivo. Regra do contrato:
+  // toda propriedade é faixa, enum fechado ou contagem — nunca texto do visitante.
+  feed_item_view: { item_tipo: FeedItemType; posicao_faixa: PositionBand };
+  feed_item_save: { item_tipo: FeedItemType; origem: ExperienceOrigin };
+  feed_item_share: { item_tipo: FeedItemType; mode: ShareMode };
+  quiz_start: { origem: ExperienceOrigin };
+  quiz_step: { posicao_faixa: PositionBand };
+  quiz_finish: { posicao_faixa: PositionBand };
+  quiz_share: { mode: ShareMode };
+  quiz_to_catalog: { result_count: number };
+  swipe_start: { origem: ExperienceOrigin };
+  swipe_card: { posicao_faixa: PositionBand };
+  swipe_finish: { posicao_faixa: PositionBand };
+  swipe_share: { mode: ShareMode };
+  duel_open: { origem: ExperienceOrigin };
+  duel_decide: { posicao_faixa: PositionBand };
+  product_video_play: { product_id: string };
+  kit_template_pick: { posicao_faixa: PositionBand };
+  kit_box_pick: { quantity: number };
+  kit_open_box: { item_count: number };
+  kit_ai_request: { item_count: number };
+  kit_share: { mode: ShareMode };
+  magazine_create: { template: number };
+  magazine_open: { template: number };
+  magazine_share: { mode: ShareMode };
+  magazine_print: { pages: number };
+  approval_open: { item_count: number };
+  approval_marked: { item_count: number };
+  approval_present: { item_count: number };
+  contact_whatsapp_prefilled: { origem: ExperienceOrigin };
+  calendar_ics: { moments: number };
+  calendar_whatsapp: { moments: number };
+  account_prompt_shown: { surface: ExperienceSurface };
+  account_prompt_accepted: { surface: ExperienceSurface };
+  brandkit_create: { colors: number };
+  mockup_create: { tecnica_grupo: TechniqueGroup };
+  mockup_save: { tecnica_grupo: TechniqueGroup };
+  kit_save: { item_count: number };
+  magazine_save: { template: number };
+  idea_request: { origem: ExperienceOrigin };
+  idea_result: { result_count: number };
+  idea_combine: { item_count: number };
+  idea_to_briefing: { item_count: number };
+  idea_to_contact: { item_count: number };
+  idea_error: { reason: IdeaErrorReason };
+  trend_view: { posicao_faixa: PositionBand };
+  trend_save: { posicao_faixa: PositionBand };
+  present_page_open: { slide_count: number };
+  // Z-019: uma vez por sessão (30 min sem interação ou aba nova), para não
+  // dobrar a conta de eventos. `faixa_dias` só existe para quem já veio antes.
+  session_start: { retorno: SessionReturn; faixa_dias?: ReturnDayBand };
 }
 
 type FunnelEventName = keyof FunnelEventMap;
 
-const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof FunnelEventMap[Name]> } = {
+export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof FunnelEventMap[Name]> } = {
   search_started: ['source', 'query_length', 'suggestion'],
   campaign_finder_completed: ['moment', 'audience', 'scale', 'mood', 'choices'],
   campaign_finder_skipped: ['choices'],
@@ -177,6 +252,55 @@ const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof Funne
   first_selection_made: ['elapsed_band'],
   navigation_return_used: ['origin', 'destination'],
   frontend_error: ['error_class', 'route', 'error_reason'],
+  // Z-008: no máximo duas propriedades por evento — o plano de analytics cobra
+  // por volume de evento custom, e a lista branca acima já é a fonte da verdade.
+  feed_item_view: ['item_tipo', 'posicao_faixa'],
+  feed_item_save: ['item_tipo', 'origem'],
+  feed_item_share: ['item_tipo', 'mode'],
+  quiz_start: ['origem'],
+  quiz_step: ['posicao_faixa'],
+  quiz_finish: ['posicao_faixa'],
+  quiz_share: ['mode'],
+  quiz_to_catalog: ['result_count'],
+  swipe_start: ['origem'],
+  swipe_card: ['posicao_faixa'],
+  swipe_finish: ['posicao_faixa'],
+  swipe_share: ['mode'],
+  duel_open: ['origem'],
+  duel_decide: ['posicao_faixa'],
+  product_video_play: ['product_id'],
+  kit_template_pick: ['posicao_faixa'],
+  kit_box_pick: ['quantity'],
+  kit_open_box: ['item_count'],
+  kit_ai_request: ['item_count'],
+  kit_share: ['mode'],
+  magazine_create: ['template'],
+  magazine_open: ['template'],
+  magazine_share: ['mode'],
+  magazine_print: ['pages'],
+  approval_open: ['item_count'],
+  approval_marked: ['item_count'],
+  approval_present: ['item_count'],
+  contact_whatsapp_prefilled: ['origem'],
+  calendar_ics: ['moments'],
+  calendar_whatsapp: ['moments'],
+  account_prompt_shown: ['surface'],
+  account_prompt_accepted: ['surface'],
+  brandkit_create: ['colors'],
+  mockup_create: ['tecnica_grupo'],
+  mockup_save: ['tecnica_grupo'],
+  kit_save: ['item_count'],
+  magazine_save: ['template'],
+  idea_request: ['origem'],
+  idea_result: ['result_count'],
+  idea_combine: ['item_count'],
+  idea_to_briefing: ['item_count'],
+  idea_to_contact: ['item_count'],
+  idea_error: ['reason'],
+  trend_view: ['posicao_faixa'],
+  trend_save: ['posicao_faixa'],
+  present_page_open: ['slide_count'],
+  session_start: ['retorno', 'faixa_dias'],
 };
 
 const PATH_PROPERTIES = new Set(['destination', 'origin', 'route']);
@@ -229,6 +353,15 @@ export function redactTelemetryUrl<Event extends { url: string }>(event: Event):
 }
 
 export function redactAnalyticsUrl(event: BeforeSendEvent): BeforeSendEvent | null {
+  // D18: GPC/DNT (ou a recusa manual na página de privacidade) bloqueia o
+  // page view igual ao evento de funil — nenhum dado sai para o provedor.
+  if (measurementRefused()) return null;
+  return redactTelemetryUrl(event);
+}
+
+/** D18: mesma recusa bloqueia as medidas de desempenho do Speed Insights. */
+export function redactSpeedInsightsUrl<Event extends { url: string }>(event: Event): Event | null {
+  if (measurementRefused()) return null;
   return redactTelemetryUrl(event);
 }
 
@@ -256,6 +389,53 @@ export function firstSelectionBand(elapsedMs: number): FirstSelectionBand {
   if (elapsedMs <= 10 * 60_000) return 'ate-10min';
   return 'acima-10min';
 }
+
+/** Posição de um item na lista, em faixa (Z-008). */
+export function positionBand(position: number): PositionBand {
+  if (position <= 5) return '1-5';
+  if (position <= 20) return '6-20';
+  return '21+';
+}
+
+/** Quantos itens do feed medem sempre, mesmo fora da amostragem (Z-008). */
+export const FEED_VIEW_ITEM_LIMIT = 20;
+/** Fração das sessões que mede o feed inteiro (Z-008). */
+export const FEED_VIEW_SESSION_RATE = 0.2;
+
+/**
+ * Z-008 — amostragem de `feed_item_view`: os 20 primeiros itens de toda sessão
+ * mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o
+ * teste não depender do sorteio.
+ */
+export function selectFeedViewSession(random: number = Math.random()): boolean {
+  return random < FEED_VIEW_SESSION_RATE;
+}
+
+export function shouldTrackFeedItemView(position: number, sessionSelected: boolean): boolean {
+  return position <= FEED_VIEW_ITEM_LIMIT || sessionSelected;
+}
+
+/**
+ * Os eventos do anexo C do plano Z, na ordem em que o anexo os lista (o texto do
+ * plano diz 45, a lista enumera 46; a lista é o contrato). Existe para o teste
+ * comparar com o documento: evento novo entra aqui e no anexo, nunca em um lugar só.
+ */
+export const Z_FUNNEL_EVENTS = [
+  'feed_item_view', 'feed_item_save', 'feed_item_share',
+  'quiz_start', 'quiz_step', 'quiz_finish', 'quiz_share', 'quiz_to_catalog',
+  'swipe_start', 'swipe_card', 'swipe_finish', 'swipe_share',
+  'duel_open', 'duel_decide',
+  'product_video_play',
+  'kit_template_pick', 'kit_box_pick', 'kit_open_box', 'kit_ai_request', 'kit_share',
+  'magazine_create', 'magazine_open', 'magazine_share', 'magazine_print',
+  'approval_open', 'approval_marked', 'approval_present',
+  'contact_whatsapp_prefilled', 'calendar_ics', 'calendar_whatsapp',
+  'account_prompt_shown', 'account_prompt_accepted',
+  'brandkit_create', 'mockup_create', 'mockup_save', 'kit_save', 'magazine_save',
+  'idea_request', 'idea_result', 'idea_combine', 'idea_to_briefing', 'idea_to_contact', 'idea_error',
+  'trend_view', 'trend_save',
+  'present_page_open',
+] as const satisfies ReadonlyArray<FunnelEventName>;
 
 /**
  * N-073 — uso da orientação: item de menu ativo clicado, trilha e retorno à lista.

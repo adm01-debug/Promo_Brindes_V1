@@ -1,7 +1,7 @@
 # Runbook — release banco isolado → aplicação → smoke
 
 Escopo exclusivo: GitHub `adm01-debug/Promo_Brindes_V1`, Supabase
-`xlzmclcjdncjfdrjxclt` e Vercel `juca1/promo-brindes-v1`. O catálogo/banco do Promo
+`xlzmclcjdncjfdrjxclt` e Vercel `promo-brindes-2027/promo-brindes-v1`. O catálogo/banco do Promo
 Gifts não participa deste pipeline.
 
 ## Ordem protegida

@@ -70,9 +70,9 @@ fi
 # Versão fixada em requirements-graphify.txt — a mesma que o graphify.yml instala.
 # O wrapper exige que o binário case com graphifyVersion em .graphify.project.json.
 etapa="ler a versão fixada em requirements-graphify.txt"
-esperado="$(sed -n 's/^graphifyy\[sql\]==\([0-9][0-9.]*\).*$/\1/p' requirements-graphify.txt | head -n 1)"
+esperado="$(sed -n -e 's/^graphifyy==\([0-9][0-9.]*\).*$/\1/p' -e 's/^graphifyy\[sql\]==\([0-9][0-9.]*\).*$/\1/p' requirements-graphify.txt | head -n 1)"
 if [ -z "$esperado" ]; then
-  echo "aviso: requirements-graphify.txt sem linha graphifyy[sql]==<versão>; reinstalando pelo arquivo"
+  echo "aviso: requirements-graphify.txt sem linha graphifyy==<versão> nem graphifyy[sql]==<versão>; reinstalando pelo arquivo"
 fi
 if [ -z "$esperado" ] || ! graphify --version 2>/dev/null | grep -qx "graphify ${esperado}"; then
   etapa="instalar o Graphify fixado (requirements-graphify.txt)"

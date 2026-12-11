@@ -97,6 +97,7 @@ vi.mock('../lib/quoteReceipt', async (importOriginal) => ({
 vi.mock('../lib/useInitialSuccessScroll', () => ({ useInitialSuccessScroll: vi.fn() }));
 import QuotePage from './QuotePage';
 import QuoteSentPage from './QuoteSentPage';
+import { ClientRequestError } from '../lib/http';
 
 // N-014: depois do envio a tela de confirmação tem rota própria
 // (`/orcamento/enviado/:protocol`), então o teste monta a rota real e renderiza
@@ -373,12 +374,14 @@ describe('envio que estoura o tempo (CA 079)', () => {
   beforeEach(() => {
     mocks.resetCampaign();
     mocks.track.mockClear();
+    mocks.user = null;
     mocks.submitQuoteRequest.mockReset();
-    mocks.submitQuoteRequest.mockRejectedValue(new Error('O envio demorou além do esperado. Não sabemos se a solicitação chegou: confira seus pedidos em Minha conta antes de reenviar.'));
+    // D29: a tela decide "incerto" pelo código do erro, não mais pela frase.
+    mocks.submitQuoteRequest.mockRejectedValue(new ClientRequestError('timeout', undefined, 'client_timeout'));
   });
-  afterEach(() => cleanup());
+  afterEach(() => { cleanup(); mocks.user = null; });
 
-  it('diz que o recebimento e incerto e leva a conferir os pedidos antes de reenviar', async () => {
+  it('diz que o recebimento e incerto (sem área do cliente, sem link de WhatsApp) e não oferece o botão de reenvio sem conferir', async () => {
     renderPage();
     fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
     fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
@@ -388,9 +391,26 @@ describe('envio que estoura o tempo (CA 079)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
 
     const alerta = await screen.findByRole('alert');
-    expect(alerta).toHaveTextContent('Não sabemos se a solicitação chegou');
-    expect(screen.getByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toHaveAttribute('href', '/entrar?next=/minha-conta');
+    expect(alerta).toHaveTextContent('não sabemos se chegou');
+    expect(alerta).toHaveTextContent('nesta mesma aba, sem mudar os dados');
+    expect(alerta).not.toHaveTextContent('Meus orçamentos');
+    expect(screen.queryByRole('link', { name: /Confira seus pedidos em Minha conta/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /fale com a gente pelo WhatsApp/ })).toBeNull();
     expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'timeout' });
+  });
+
+  it('com área do cliente, o texto de incerteza aponta para Meus orçamentos', async () => {
+    mocks.user = { id: 'u1', email: 'ana@empresa.test' };
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('Confira em Meus orçamentos');
   });
 });
 
@@ -425,7 +445,9 @@ describe('falha de envio comum oferece canal alternativo (E-159)', () => {
   });
   afterEach(() => cleanup());
 
-  it('mostra o link do WhatsApp no bloco de erro e lembra que a seleção segue salva', async () => {
+  // D29: o parágrafo normal vira só o link de WhatsApp, sem repetir "sua
+  // seleção continua salva" (isso já está no texto do erro quando o caso pede).
+  it('mostra o link do WhatsApp no bloco de erro, sem repetir que a seleção segue salva', async () => {
     renderPage();
     fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
     fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
@@ -435,8 +457,51 @@ describe('falha de envio comum oferece canal alternativo (E-159)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
 
     const alerta = await screen.findByRole('alert');
-    expect(alerta).toHaveTextContent('sua seleção continua salva aqui');
+    expect(alerta).toHaveTextContent('Não conseguimos enviar agora. Tente novamente em instantes.');
+    expect(alerta).not.toHaveTextContent('sua seleção continua salva');
     expect(screen.getByRole('link', { name: 'fale com a gente pelo WhatsApp' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\//));
+  });
+});
+
+describe('D29: conflito de idempotência (409) apaga a tentativa guardada', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+    mocks.clearSubmissionAttempt.mockClear();
+    mocks.user = null;
+    mocks.submitQuoteRequest.mockReset();
+    mocks.submitQuoteRequest.mockRejectedValue(new ClientRequestError('conflict', 409, 'idempotency_conflict'));
+  });
+  afterEach(() => { cleanup(); mocks.user = null; });
+
+  it('sem área do cliente, pede para clicar em Solicitar orçamento de novo e apaga a tentativa', async () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('clique em Solicitar orçamento de novo');
+    expect(alerta).not.toHaveTextContent('Meus orçamentos');
+    expect(mocks.clearSubmissionAttempt).toHaveBeenCalled();
+    expect(mocks.track).toHaveBeenCalledWith('quote_submission_failed', { item_count: 1, reason: 'conflict' });
+  });
+
+  it('com área do cliente, menciona Meus orçamentos', async () => {
+    mocks.user = { id: 'u1', email: 'ana@empresa.test' };
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('Empresa *'), { target: { value: 'Empresa Teste' } });
+    fireEvent.change(screen.getByLabelText('Seu e-mail *'), { target: { value: 'ana@empresa.test' } });
+    fireEvent.change(screen.getByLabelText('Telefone / WhatsApp *'), { target: { value: '11999999999' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Enviar briefing/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('Confira se ele chegou em Meus orçamentos');
   });
 });
 
