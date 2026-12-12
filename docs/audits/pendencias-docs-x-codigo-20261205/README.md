@@ -33,7 +33,7 @@ Reconferência do retrato de 05/12 contra a `main` em `e3e104e8`. O CSV e o plac
 | 18 | E-045 | PR #553 | suíte node da API no gate, com cobertura de `api/` |
 | 19 | E-145, N-180 | **mergeado** (#543) | campos voltam a 16 px |
 | 20-21 | E-148, E-154, PF-116 | pendente (aprovação visual) | mudanças visuais sem mockup — decisão do dono |
-| 22 | N-053 | pendente | `structuredData.ts:97-101` sem a categoria na trilha |
+| 22 | N-053 | pendente (contrato do catálogo) | `shared/structuredData.ts:118-122` monta `Início › Catálogo › produto`; a view `v_products_public` só expõe `main_category_id`/`category_id` (UUID), nunca o nome, então incluir a categoria exige consulta extra no SSR ou coluna nova na view |
 | 23 | N-084 | **corrigido na `main`** | `AppErrorBoundary` sem `<main>` aninhado |
 | 24 | WF29 | **corrigido na `main`** | `paths-ignore` é input de `codeql-action/init`, com o porquê comentado |
 | 25 | WF77, WF85 | PR #559 | docs passam a dizer `strict=false` e exigem rebase antes do merge |
@@ -60,6 +60,7 @@ Reconferência do retrato de 05/12 contra a `main` em `e3e104e8`. O CSV e o plac
 - **DDL em produção (regra 8):** PR #373 (reserva de anexo/UX65) e D11 legado (`revoke confirm_site_briefing_asset_verification`).
 - **Conteúdo:** `content/produtos/` vazio e `content/curados.json = {"skus": []}` travam Z-136..Z-141 e Z-245..Z-246.
 - **Aprovação visual do dono:** MG9, E-148, E-154, PF-116.
+- **Contrato do catálogo:** N-053 (categoria na trilha do JSON-LD) depende de nome de categoria que a view pública não publica.
 
 ## 0. Conferências feitas agora (somente leitura)
 
