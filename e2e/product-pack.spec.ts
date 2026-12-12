@@ -89,12 +89,12 @@ test('pack tambem sai da selecao, sem abrir a pagina do produto', async ({ page 
   const drawer = page.getByRole('dialog', { name: 'Minha seleção' });
   await expect(drawer.locator('.drawer-item')).toHaveCount(1);
   const downloadPromise = page.waitForEvent('download');
-  await drawer.getByRole('button', { name: `Baixar o pack em PDF de ${salvo.name}` }).click();
+  await drawer.getByRole('button', { name: `Pack PDF de ${salvo.name}` }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^promo-brindes-caneca-termica-selecao.*\.pdf$/);
   const text = (await readFile((await download.path()) as string)).toString('latin1');
   expect(text.startsWith('%PDF-1.4')).toBe(true);
   expect(text).toContain('C\\363d. Z020-0001');
   expect(text).not.toMatch(/R\$ ?\d/);
-  await expect(drawer.getByRole('button', { name: `Baixar o pack em PDF de ${salvo.name}` })).toBeEnabled();
+  await expect(drawer.getByRole('button', { name: `Pack PDF de ${salvo.name}` })).toBeEnabled();
 });
