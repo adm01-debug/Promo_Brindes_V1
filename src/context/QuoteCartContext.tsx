@@ -154,6 +154,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
           imageUrl: color?.imageUrl || product.imageUrl,
           minQuantity: product.minQuantity,
           quantity: clampQuoteQuantity(quantity, product.minQuantity),
+          categoryId: product.mainCategoryId || product.categoryId,
           variantId: color?.variantId,
           colorName: color?.name,
           colorHex: color?.hex,

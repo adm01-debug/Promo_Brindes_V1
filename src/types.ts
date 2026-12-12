@@ -56,6 +56,8 @@ export interface QuoteItem {
   imageUrl: string;
   quantity: number;
   minQuantity: number;
+  /** Categoria real do produto no catálogo: a frase do progresso (Z-108) não inventa frente. */
+  categoryId?: string | null;
   /** Identificador publicado da variante, quando a pessoa escolhe uma cor específica. */
   variantId?: string;
   colorName?: string;
