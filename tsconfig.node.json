@@ -13,5 +13,6 @@
     "types": ["node"]
   },
   "include": ["vite.config.ts", "playwright.config.ts", "api/**/*.ts",
-    "shared/**/*.ts", "tests/api/**/*.ts", "e2e/**/*.ts"]
+    "shared/**/*.ts", "tests/api/**/*.ts", "e2e/**/*.ts",
+    "src/types/qrcode-core.d.ts"]
 }
