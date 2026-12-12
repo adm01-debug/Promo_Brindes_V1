@@ -95,7 +95,7 @@ Toca: `personalDataReset.ts`, `api/customer-*.ts`, fluxo `add_customer_data_eras
 
 ### Z-254 · Aviso de privacidade: estúdio e flag de retorno
 Toca: `shared/privacyNotice.ts`, migration de versão do aviso (processo D8) · Depende: Z-239, Z-019 · Gate: B, T, D
-- [ ] Finalidade, retenção e como apagar para cada tabela nova; versão aceita registrada; PR para o dono
+- [x] Finalidade, retenção e como apagar para cada tabela nova; versão aceita registrada; PR para o dono
 
 ### Z-255 · Estados vazios da conta
 Origem: V4 `FavoritesEmptyStateSmart.tsx` (padrão) · Toca: `CustomerAccountPage.tsx` · Depende: Z-247..Z-249 · Gate: C, T
