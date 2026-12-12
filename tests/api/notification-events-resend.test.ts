@@ -176,6 +176,17 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     expect(response.status).toBe(500);
   });
 
+  // PF-09: 22023 é a RPC recusando o evento, não banco indisponível. Responder 5xx
+  // faria o Svix reentregar o mesmo evento para sempre; a recusa encerra com 200 e
+  // o registro fica no log.
+  it('PF-09: entrada recusada pela RPC (22023) responde 200 sem aplicar e sem pedir reentrega', async () => {
+    configureEnv();
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ code: '22023', message: 'invalid_notification_provider_event_input' }), { status: 400 })));
+    const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_42' } }));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true, applied: false, reason: 'invalid_event' });
+  });
+
   it('solicita reentrega quando a RPC retorna um protocolo 200 malformado', async () => {
     configureEnv();
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ applied: 'true', deliveryId: null, reason: null }), { status: 200 })));

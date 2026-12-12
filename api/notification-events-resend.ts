@@ -12,7 +12,7 @@
 
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { verifySvixSignature } from './_lib/webhookSignature.js';
-import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
+import { SiteDatabaseError, callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
 import { resendEventSchema } from './_lib/schemas/resendEvent.js';
@@ -151,8 +151,14 @@ async function applyResendEventV1(
     // E-055: só a classe do erro. A mensagem do provedor pode trazer o e-mail
     // do destinatário, e o log da Vercel não é lugar de dado pessoal
     // (política em api/_lib/observability.ts:3-7).
-    logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error) });
-    return json(500, { error: 'apply_failed' });
+    // PF-09: argumento recusado pela RPC (22023) é definitivo. O Svix reentrega
+    // qualquer resposta fora de 2xx, então a recusa encerra aqui com 200 e fica
+    // registrada no log; só a falha transitória mantém o 500 que pede reentrega.
+    const permanent = error instanceof SiteDatabaseError && error.status === 400;
+    logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error), permanent });
+    return permanent
+      ? json(200, { ok: true, applied: false, reason: 'invalid_event' })
+      : json(500, { error: 'apply_failed' });
   } finally {
     clearTimeout(timeout);
   }
