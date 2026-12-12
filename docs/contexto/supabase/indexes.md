@@ -25,11 +25,24 @@ Uso e tamanho em `stats.md`.
 | site_private.contact_requests | contact_requests_retention_idx | btree | retention_until | não | sim |  |
 | site_private.contact_requests | contact_requests_status_created_at_idx | btree | status, created_at | não | sim |  |
 | site_private.cron_heartbeats | cron_heartbeats_pkey | btree | name | sim | sim |  |
+| site_private.customer_brand_kits | customer_brand_kits_owner_idx | btree | owner_id, created_at, id | não | sim |  |
+| site_private.customer_brand_kits | customer_brand_kits_pkey | btree | id | sim | sim |  |
 | site_private.customer_briefing_assets | customer_briefing_assets_expiry_idx | btree | expires_at, id | não | sim |  |
 | site_private.customer_briefing_assets | customer_briefing_assets_owner_created_idx | btree | customer_user_id, created_at, id | não | sim |  |
 | site_private.customer_briefing_assets | customer_briefing_assets_pkey | btree | id | sim | sim |  |
 | site_private.customer_briefing_assets | customer_briefing_assets_quote_idx | btree | quote_request_id | não | sim | `(quote_request_id IS NOT NULL)` |
 | site_private.customer_briefing_assets | customer_briefing_assets_storage_path_key | btree | storage_path | sim | sim |  |
+| site_private.customer_kits | customer_kits_owner_active_idx | btree | owner_id, created_at, id | não | sim | `(NOT archived)` |
+| site_private.customer_kits | customer_kits_owner_archived_idx | btree | owner_id, created_at | não | sim | `archived` |
+| site_private.customer_kits | customer_kits_pkey | btree | id | sim | sim |  |
+| site_private.customer_magazines | customer_magazines_owner_active_idx | btree | owner_id, created_at, id | não | sim | `(NOT archived)` |
+| site_private.customer_magazines | customer_magazines_pkey | btree | id | sim | sim |  |
+| site_private.customer_magazines | customer_magazines_token_idx | btree | selection_token | não | sim | `(selection_token IS NOT NULL)` |
+| site_private.customer_mockups | customer_mockups_owner_idx | btree | owner_id, created_at, id | não | sim |  |
+| site_private.customer_mockups | customer_mockups_pkey | btree | id | sim | sim |  |
+| site_private.customer_mockups | customer_mockups_sku_idx | btree | sku | não | sim |  |
+| site_private.customer_moments | customer_moments_owner_date_idx | btree | owner_id, data, id | não | sim |  |
+| site_private.customer_moments | customer_moments_pkey | btree | id | sim | sim |  |
 | site_private.customer_occasion_favorites | customer_occasion_favorites_owner_updated_idx | btree | customer_user_id, updated_at, occasion_id | não | sim |  |
 | site_private.customer_occasion_favorites | customer_occasion_favorites_pkey | btree | customer_user_id, occasion_id | sim | sim |  |
 | site_private.customer_profiles | customer_profiles_pkey | btree | user_id | sim | sim |  |
@@ -52,6 +65,7 @@ Uso e tamanho em `stats.md`.
 | site_private.pii_read_audit_log | pii_read_audit_log_occurred_idx | btree | occurred_at, id | não | sim |  |
 | site_private.pii_read_audit_log | pii_read_audit_log_pkey | btree | id | sim | sim |  |
 | site_private.pii_read_audit_log | pii_read_audit_log_subject_occurred_idx | btree | subject, occurred_at, id | não | sim |  |
+| site_private.privacy_notice_versions | privacy_notice_versions_pkey | btree | version | sim | sim |  |
 | site_private.proposal_documents | proposal_documents_pkey | btree | id | sim | sim |  |
 | site_private.proposal_documents | proposal_documents_published_idx | btree | quote_request_id, published_at | não | sim | `(published_at IS NOT NULL)` |
 | site_private.proposal_documents | proposal_documents_quote_request_id_version_key | btree | quote_request_id, version | sim | sim |  |
@@ -82,6 +96,8 @@ Uso e tamanho em `stats.md`.
 | site_private.shared_selection_rate_limits | shared_selection_rate_limits_pkey | btree | identifier_hash | sim | sim |  |
 | site_private.shared_selections | shared_selections_active_idx | btree | expires_at | não | sim | `(revoked_at IS NULL)` |
 | site_private.shared_selections | shared_selections_pkey | btree | token | sim | sim |  |
+| site_private.site_rate_limits | site_rate_limits_pkey | btree | key | sim | sim |  |
+| site_private.site_rate_limits | site_rate_limits_window_idx | btree | window_start | não | sim | `(used > 0)` |
 | site_private.status_transitions | status_transitions_pkey | btree | entity, from_status, to_status | sim | sim |  |
 | site_private.storage_deletion_queue | storage_deletion_queue_pkey | btree | bucket, object_path | sim | sim |  |
 | site_private.subject_right_requests | subject_right_requests_pkey | btree | id | sim | sim |  |

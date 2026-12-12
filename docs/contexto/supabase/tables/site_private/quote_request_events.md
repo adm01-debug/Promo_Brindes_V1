@@ -1,5 +1,7 @@
 # site_private.quote_request_events
 
+> Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

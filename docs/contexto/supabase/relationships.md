@@ -9,8 +9,16 @@
 | site_private.commercial_operators | user_id | auth.users | id | CASCADE | NO ACTION |
 | site_private.consent_receipts | contact_request_id | site_private.contact_requests | id | CASCADE | NO ACTION |
 | site_private.consent_receipts | quote_request_id | site_private.quote_requests | id | CASCADE | NO ACTION |
+| site_private.customer_brand_kits | logo_asset_id | site_private.customer_briefing_assets | id | SET NULL | NO ACTION |
+| site_private.customer_brand_kits | owner_id | auth.users | id | CASCADE | NO ACTION |
 | site_private.customer_briefing_assets | customer_user_id | auth.users | id | CASCADE | NO ACTION |
 | site_private.customer_briefing_assets | quote_request_id | site_private.quote_requests | id | CASCADE | NO ACTION |
+| site_private.customer_kits | owner_id | auth.users | id | CASCADE | NO ACTION |
+| site_private.customer_magazines | owner_id | auth.users | id | CASCADE | NO ACTION |
+| site_private.customer_mockups | image_asset_id | site_private.customer_briefing_assets | id | SET NULL | NO ACTION |
+| site_private.customer_mockups | logo_asset_id | site_private.customer_briefing_assets | id | SET NULL | NO ACTION |
+| site_private.customer_mockups | owner_id | auth.users | id | CASCADE | NO ACTION |
+| site_private.customer_moments | owner_id | auth.users | id | CASCADE | NO ACTION |
 | site_private.customer_occasion_favorites | customer_user_id | auth.users | id | CASCADE | NO ACTION |
 | site_private.customer_profiles | user_id | auth.users | id | CASCADE | NO ACTION |
 | site_private.customer_selections | customer_user_id | auth.users | id | CASCADE | NO ACTION |
@@ -101,6 +109,16 @@ erDiagram
         integer consecutive_failures
         timestamp_with_time_zone updated_at
     }
+    site_private_customer_brand_kits {
+        uuid id PK
+        uuid owner_id FK
+        text nome
+        jsonb cores
+        uuid logo_asset_id FK
+        timestamp_with_time_zone consent_at
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
     site_private_customer_briefing_assets {
         uuid id PK
         uuid customer_user_id FK
@@ -114,6 +132,50 @@ erDiagram
         timestamp_with_time_zone created_at
         timestamp_with_time_zone expires_at
         timestamp_with_time_zone verified_at
+    }
+    site_private_customer_kits {
+        uuid id PK
+        uuid owner_id FK
+        text nome
+        jsonb identity
+        jsonb items
+        text box
+        text mensagem
+        boolean archived
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    site_private_customer_magazines {
+        uuid id PK
+        uuid owner_id FK
+        text nome
+        text modelo
+        text selection_token
+        jsonb branding
+        jsonb items_snapshot
+        integer open_count
+        boolean archived
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
+    site_private_customer_mockups {
+        uuid id PK
+        uuid owner_id FK
+        text sku
+        jsonb area
+        uuid logo_asset_id FK
+        uuid image_asset_id FK
+        timestamp_with_time_zone created_at
+    }
+    site_private_customer_moments {
+        uuid id PK
+        uuid owner_id FK
+        text titulo
+        date data
+        timestamp_with_time_zone remind_at
+        text origem
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
     }
     site_private_customer_occasion_favorites {
         uuid customer_user_id PK
@@ -191,6 +253,11 @@ erDiagram
         integer row_count
         text application_name
         timestamp_with_time_zone occurred_at
+    }
+    site_private_privacy_notice_versions {
+        text version PK
+        timestamp_with_time_zone accepted_until
+        timestamp_with_time_zone created_at
     }
     site_private_proposal_documents {
         uuid id PK
@@ -291,6 +358,12 @@ erDiagram
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
     }
+    site_private_site_rate_limits {
+        text key PK
+        timestamp_with_time_zone window_start
+        integer used
+        timestamp_with_time_zone updated_at
+    }
     site_private_status_transitions {
         text entity PK
         text from_status PK
@@ -313,8 +386,16 @@ erDiagram
     auth_users ||--o{ site_private_commercial_operators : "commercial_operators_user_id_fkey"
     site_private_contact_requests ||--o{ site_private_consent_receipts : "consent_receipts_contact_request_id_fkey"
     site_private_quote_requests ||--o{ site_private_consent_receipts : "consent_receipts_quote_request_id_fkey"
+    site_private_customer_briefing_assets ||--o{ site_private_customer_brand_kits : "customer_brand_kits_logo_asset_id_fkey"
+    auth_users ||--o{ site_private_customer_brand_kits : "customer_brand_kits_owner_id_fkey"
     auth_users ||--o{ site_private_customer_briefing_assets : "customer_briefing_assets_customer_user_id_fkey"
     site_private_quote_requests ||--o{ site_private_customer_briefing_assets : "customer_briefing_assets_quote_request_id_fkey"
+    auth_users ||--o{ site_private_customer_kits : "customer_kits_owner_id_fkey"
+    auth_users ||--o{ site_private_customer_magazines : "customer_magazines_owner_id_fkey"
+    site_private_customer_briefing_assets ||--o{ site_private_customer_mockups : "customer_mockups_image_asset_id_fkey"
+    site_private_customer_briefing_assets ||--o{ site_private_customer_mockups : "customer_mockups_logo_asset_id_fkey"
+    auth_users ||--o{ site_private_customer_mockups : "customer_mockups_owner_id_fkey"
+    auth_users ||--o{ site_private_customer_moments : "customer_moments_owner_id_fkey"
     auth_users ||--o{ site_private_customer_occasion_favorites : "customer_occasion_favorites_customer_user_id_fkey"
     auth_users ||--o{ site_private_customer_profiles : "customer_profiles_user_id_fkey"
     auth_users ||--o{ site_private_customer_selections : "customer_selections_customer_user_id_fkey"

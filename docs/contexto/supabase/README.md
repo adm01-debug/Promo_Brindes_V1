@@ -1,6 +1,6 @@
 # Snapshot Supabase — contexto para agentes de IA
 
-Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **Não edite manualmente.**
+Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job `banco`). **Não edite manualmente.**
 
 Última coleta concluída publicada: `manifest.json` → `gerado_em` (UTC), com erros e seções reaproveitadas. Última publicação: `git log -1 --format=%cI -- docs/contexto/supabase`. Mudanças estruturais estão em `CHANGELOG.md`.
 
@@ -19,23 +19,23 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 
 | categoria | quantidade |
 |---|---|
-| tabelas | 26 |
-| colunas | 226 |
+| tabelas | 33 |
+| colunas | 277 |
 | views | 0 |
-| functions | 117 |
+| functions | 120 |
 | triggers | 55 |
 | policies (RLS) | 3 |
-| índices | 82 |
+| índices | 98 |
 | tipos/enums | 0 |
 | extensões | 5 |
 | cron jobs | 0 |
 | filas pgmq | 0 |
-| migrations | 92 |
+| migrations | 97 |
 | buckets | 2 |
 | edge functions | n/d |
 | webhooks | 0 |
 | lints ALTA | 0 |
-| lints total | 2 |
+| lints total | 6 |
 
 ## Estado das fontes do mapa de referências
 

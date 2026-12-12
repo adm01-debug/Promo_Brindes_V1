@@ -27,7 +27,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| storage_deletion_queue_bucket_check | CHECK | `CHECK (bucket = ANY (ARRAY['customer-briefing-assets'::text, 'customer-proposals'::text]))` |  |  | sim |
+| storage_deletion_queue_bucket_check | CHECK | `CHECK (bucket = ANY (ARRAY['customer-briefing-assets'::text, 'customer-proposals'::text, 'customer-brand-assets'::text]))` |  |  | sim |
 | storage_deletion_queue_object_path_check | CHECK | `CHECK (length(object_path) >= 2 AND length(object_path) <= 500 AND object_path !~ '(^\|/)\.\.(/\|$)'::text)` |  |  | sim |
 | storage_deletion_queue_pkey | PRIMARY KEY | `PRIMARY KEY (bucket, object_path)` |  |  | sim |
 

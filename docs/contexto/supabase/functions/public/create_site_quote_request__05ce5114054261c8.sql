@@ -17,7 +17,11 @@ declare
 begin
   if p_payload ->> 'source' <> 'site-promo-brindes'
     or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true
-    or p_payload #>> '{consent,noticeVersion}' <> '2026-09-08'
+    or not exists (
+      select 1 from site_private.privacy_notice_versions v
+      where v.version = p_payload #>> '{consent,noticeVersion}'
+        and (v.accepted_until is null or v.accepted_until > now())
+    )
     or jsonb_typeof(p_payload -> 'items') <> 'array'
     or jsonb_array_length(p_payload -> 'items') not between 1 and 50
     or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$'

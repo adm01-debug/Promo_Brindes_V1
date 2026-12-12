@@ -17,6 +17,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | site_private.contact_requests | site_api | DELETE, INSERT, SELECT |
 | site_private.cron_heartbeats | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.cron_heartbeats | site_api | SELECT |
+| site_private.customer_brand_kits | service_role | DELETE, INSERT, SELECT, UPDATE |
+| site_private.customer_kits | service_role | DELETE, INSERT, SELECT, UPDATE |
+| site_private.customer_magazines | service_role | DELETE, INSERT, SELECT, UPDATE |
+| site_private.customer_mockups | service_role | DELETE, INSERT, SELECT, UPDATE |
+| site_private.customer_moments | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.customer_occasion_favorites | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.customer_profiles | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.customer_selections | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -26,6 +31,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | site_private.notification_provider_events | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.notification_provider_events | site_api | INSERT, SELECT |
 | site_private.pii_read_audit_log | service_role | DELETE, INSERT, SELECT, UPDATE |
+| site_private.privacy_notice_versions | service_role | DELETE, INSERT, SELECT, UPDATE |
+| site_private.privacy_notice_versions | site_api | SELECT |
 | site_private.proposal_documents | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.proposal_documents | site_api | DELETE, SELECT |
 | site_private.quote_adjustment_requests | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -42,6 +49,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | site_private.shared_selection_rate_limits | site_api | DELETE, INSERT, SELECT, UPDATE |
 | site_private.shared_selections | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.shared_selections | site_api | DELETE, INSERT, SELECT, UPDATE |
+| site_private.site_rate_limits | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.status_transitions | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.status_transitions | site_api | SELECT |
 | site_private.subject_right_requests | service_role | DELETE, INSERT, SELECT, UPDATE |

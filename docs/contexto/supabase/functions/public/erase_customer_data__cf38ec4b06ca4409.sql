@@ -22,6 +22,7 @@ declare
   v_kit_names integer := 0;
   v_notifications integer := 0;
   v_events integer := 0;
+  v_studio_rows integer := 0;
 begin
   if length(v_email) not between 5 and 160 or v_email !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' then
     raise exception using errcode = '22023', message = 'invalid_erasure_email';
@@ -125,6 +126,62 @@ begin
     and profile.verified_email !~ '^titular-[0-9a-f]{16}@erased\.invalid$';
   get diagnostics v_profiles = row_count;
 
+  -- Z-253: os logos e as fotos do estudio moram no bucket customer-briefing-assets.
+  -- Apagar a conta derruba as linhas por cascade, mas o objeto no Storage fica; sem
+  -- esta coleta o arquivo do cliente sobrevive ao apagamento.
+  with studio_assets as (
+    select asset.storage_bucket as bucket, asset.storage_path as path
+    from site_private.customer_briefing_assets asset
+    where asset.customer_user_id = any(v_user_ids)
+      and (
+        exists (
+          select 1 from site_private.customer_brand_kits kit
+          where kit.owner_id = any(v_user_ids) and kit.logo_asset_id = asset.id
+        )
+        or exists (
+          select 1 from site_private.customer_mockups mockup
+          where mockup.owner_id = any(v_user_ids)
+            and (mockup.logo_asset_id = asset.id or mockup.image_asset_id = asset.id)
+        )
+      )
+  ), queued as (
+    insert into site_private.storage_deletion_queue (bucket, object_path)
+    select bucket, path from studio_assets
+    on conflict (bucket, object_path) do update
+      set queued_at = least(site_private.storage_deletion_queue.queued_at, excluded.queued_at)
+    returning bucket, object_path
+  )
+  select coalesce(v_storage_paths, '[]'::jsonb) || coalesce(
+    jsonb_agg(jsonb_build_object('bucket', bucket, 'path', object_path)), '[]'::jsonb)
+  into v_storage_paths
+  from queued;
+
+  -- Z-239: apaga os dados do estudio de marca antes de remover a conta (o
+  -- delete de auth.users derrubaria os registros por cascade e a contagem
+  -- ficaria zerada). O rate limit por titular tambem sai para nao deixar chave
+  -- orfa bloqueando um novo cadastro com o mesmo e-mail.
+  delete from site_private.site_rate_limits
+  where exists (
+    select 1 from unnest(v_user_ids) as owner(uid)
+    where site_private.site_rate_limits.key like '%:' || owner.uid::text
+  );
+
+  with studio as (
+    delete from site_private.customer_moments where owner_id = any(v_user_ids) returning 1
+  ) select count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_magazines where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_kits where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_mockups where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+  with studio as (
+    delete from site_private.customer_brand_kits where owner_id = any(v_user_ids) returning 1
+  ) select v_studio_rows + count(*) into v_studio_rows from studio;
+
   -- MG5: limpeza imediata da fila de orçamento, de contato e de ajuste, depois
   -- da anonimização (é ela que torna as entregas inelegíveis), sempre pelo
   -- núcleo existente — nunca por UPDATE próprio.
@@ -157,7 +214,8 @@ begin
     'authUsersDeleted', v_users, 'storagePathsQueued', jsonb_array_length(v_storage_paths),
     'kitNamesAnonymized', v_kit_names, 'notificationsCancelled', v_notifications,
     'messagesAnonymized', v_events,
-    'storagePathsToRemove', v_storage_paths
+    'storagePathsToRemove', v_storage_paths,
+    'studioRowsDeleted', v_studio_rows
   );
 end;
 $function$

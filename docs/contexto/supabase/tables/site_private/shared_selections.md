@@ -1,5 +1,7 @@
 # site_private.shared_selections
 
+> Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

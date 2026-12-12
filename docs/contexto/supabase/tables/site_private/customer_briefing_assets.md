@@ -48,6 +48,15 @@
 | customer_briefing_assets_storage_path_key | UNIQUE | `UNIQUE (storage_path)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| site_private.customer_brand_kits | customer_brand_kits_logo_asset_id_fkey | logo_asset_id | SET NULL |
+| site_private.customer_mockups | customer_mockups_image_asset_id_fkey | image_asset_id | SET NULL |
+| site_private.customer_mockups | customer_mockups_logo_asset_id_fkey | logo_asset_id | SET NULL |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

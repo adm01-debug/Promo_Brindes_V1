@@ -1,5 +1,7 @@
 # site_private.quote_adjustment_requests
 
+> Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

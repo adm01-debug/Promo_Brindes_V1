@@ -15,6 +15,11 @@ declare
   v_contacts jsonb;
   v_adjustments jsonb;
   v_rights jsonb;
+  v_brand_kits jsonb;
+  v_kits jsonb;
+  v_magazines jsonb;
+  v_mockups jsonb;
+  v_moments jsonb;
 begin
   insert into site_private.subject_right_requests (subject_user_id, right_type)
   values (v_user_id, 'export');
@@ -115,15 +120,68 @@ begin
   from site_private.subject_right_requests right_request
   where right_request.subject_user_id = v_user_id;
 
+  -- Z-253: o que o titular guardou no estudio tambem e dado dele.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', kit.id, 'nome', kit.nome, 'cores', kit.cores,
+      'logoAssetId', kit.logo_asset_id, 'consentAt', kit.consent_at,
+      'createdAt', kit.created_at, 'updatedAt', kit.updated_at
+    ) order by kit.created_at desc), '[]'::jsonb)
+  into v_brand_kits
+  from site_private.customer_brand_kits kit
+  where kit.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', kit.id, 'nome', kit.nome, 'identity', kit.identity, 'items', kit.items,
+      'box', kit.box, 'mensagem', kit.mensagem, 'archived', kit.archived,
+      'createdAt', kit.created_at, 'updatedAt', kit.updated_at
+    ) order by kit.created_at desc), '[]'::jsonb)
+  into v_kits
+  from site_private.customer_kits kit
+  where kit.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', magazine.id, 'nome', magazine.nome, 'modelo', magazine.modelo,
+      'branding', magazine.branding, 'itemsSnapshot', magazine.items_snapshot,
+      'openCount', magazine.open_count, 'archived', magazine.archived,
+      'createdAt', magazine.created_at, 'updatedAt', magazine.updated_at
+    ) order by magazine.created_at desc), '[]'::jsonb)
+  into v_magazines
+  from site_private.customer_magazines magazine
+  where magazine.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', mockup.id, 'sku', mockup.sku, 'area', mockup.area,
+      'logoAssetId', mockup.logo_asset_id, 'imageAssetId', mockup.image_asset_id,
+      'createdAt', mockup.created_at
+    ) order by mockup.created_at desc), '[]'::jsonb)
+  into v_mockups
+  from site_private.customer_mockups mockup
+  where mockup.owner_id = v_user_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', moment.id, 'titulo', moment.titulo, 'data', moment.data,
+      'remindAt', moment.remind_at, 'origem', moment.origem,
+      'createdAt', moment.created_at, 'updatedAt', moment.updated_at
+    ) order by moment.data asc), '[]'::jsonb)
+  into v_moments
+  from site_private.customer_moments moment
+  where moment.owner_id = v_user_id;
+
   perform site_private.log_pii_read('quote_requests', v_user_id, jsonb_array_length(v_quotes));
   perform site_private.log_pii_read('contact_requests', v_user_id, jsonb_array_length(v_contacts));
   perform site_private.log_pii_read('subject_right_requests', v_user_id, jsonb_array_length(v_rights));
+  perform site_private.log_pii_read('customer_kits', v_user_id, jsonb_array_length(v_kits));
+  perform site_private.log_pii_read('customer_brand_kits', v_user_id, jsonb_array_length(v_brand_kits));
 
   return jsonb_build_object(
     'exportedAt', now(), 'email', v_email,
     'profile', jsonb_build_object('displayName', v_display_name, 'company', v_company),
     'quotes', v_quotes, 'selections', v_selections, 'favorites', v_favorites,
-    'contacts', v_contacts, 'adjustments', v_adjustments, 'rights', v_rights
+    'contacts', v_contacts, 'adjustments', v_adjustments, 'rights', v_rights,
+    'brandStudio', jsonb_build_object(
+      'brandKits', v_brand_kits, 'kits', v_kits, 'magazines', v_magazines,
+      'mockups', v_mockups, 'moments', v_moments
+    )
   );
 end;
 $function$

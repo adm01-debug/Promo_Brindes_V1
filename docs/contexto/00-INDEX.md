@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-12 18:49 UTC · HEAD `b6fa92e49b` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-12 19:33 UTC · HEAD `b6fa92e49b` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 3 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | desatualizado · 32h atrás · ⚠️ desatualizado há 32h45 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 2 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 47 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 2 min atrás |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 46 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -64,7 +64,12 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/site_private/consent_receipts.md`
 - `docs/contexto/supabase/tables/site_private/contact_requests.md`
 - `docs/contexto/supabase/tables/site_private/cron_heartbeats.md`
+- `docs/contexto/supabase/tables/site_private/customer_brand_kits.md`
 - `docs/contexto/supabase/tables/site_private/customer_briefing_assets.md`
+- `docs/contexto/supabase/tables/site_private/customer_kits.md`
+- `docs/contexto/supabase/tables/site_private/customer_magazines.md`
+- `docs/contexto/supabase/tables/site_private/customer_mockups.md`
+- `docs/contexto/supabase/tables/site_private/customer_moments.md`
 - `docs/contexto/supabase/tables/site_private/customer_occasion_favorites.md`
 - `docs/contexto/supabase/tables/site_private/customer_profiles.md`
 - `docs/contexto/supabase/tables/site_private/customer_selections.md`
@@ -72,6 +77,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/site_private/notification_deliveries.md`
 - `docs/contexto/supabase/tables/site_private/notification_provider_events.md`
 - `docs/contexto/supabase/tables/site_private/pii_read_audit_log.md`
+- `docs/contexto/supabase/tables/site_private/privacy_notice_versions.md`
 - `docs/contexto/supabase/tables/site_private/proposal_documents.md`
 - `docs/contexto/supabase/tables/site_private/quote_adjustment_requests.md`
 - `docs/contexto/supabase/tables/site_private/quote_items.md`
@@ -80,6 +86,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/site_private/rate_limit_buckets.md`
 - `docs/contexto/supabase/tables/site_private/shared_selection_rate_limits.md`
 - `docs/contexto/supabase/tables/site_private/shared_selections.md`
+- `docs/contexto/supabase/tables/site_private/site_rate_limits.md`
 - `docs/contexto/supabase/tables/site_private/status_transitions.md`
 - `docs/contexto/supabase/tables/site_private/storage_deletion_queue.md`
 - `docs/contexto/supabase/tables/site_private/subject_right_requests.md`

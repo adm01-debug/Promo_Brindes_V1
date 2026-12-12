@@ -1,5 +1,7 @@
 # site_private.proposal_documents
 
+> Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

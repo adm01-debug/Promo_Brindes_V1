@@ -769,6 +769,110 @@
         "nullable": false,
         "position": 1,
         "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cores",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "logo_asset_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "consent_at",
+        "nullable": true,
+        "position": 6,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
         "table": "customer_briefing_assets",
         "type": "uuid"
       },
@@ -913,6 +1017,474 @@
         "position": 12,
         "schema": "site_private",
         "table": "customer_briefing_assets",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "identity",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "items",
+        "nullable": false,
+        "position": 5,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "box",
+        "nullable": true,
+        "position": 6,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mensagem",
+        "nullable": true,
+        "position": 7,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archived",
+        "nullable": false,
+        "position": 8,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "modelo",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "selection_token",
+        "nullable": true,
+        "position": 5,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "branding",
+        "nullable": false,
+        "position": 6,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "items_snapshot",
+        "nullable": false,
+        "position": 7,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "open_count",
+        "nullable": false,
+        "position": 8,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archived",
+        "nullable": false,
+        "position": 9,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sku",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "area",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "logo_asset_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "image_asset_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "remind_at",
+        "nullable": true,
+        "position": 5,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 6,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "site_private",
+        "table": "customer_moments",
         "type": "timestamp with time zone"
       },
       {
@@ -1732,6 +2304,45 @@
         "position": 10,
         "schema": "site_private",
         "table": "pii_read_audit_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "version",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "privacy_notice_versions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "accepted_until",
+        "nullable": true,
+        "position": 2,
+        "schema": "site_private",
+        "table": "privacy_notice_versions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "privacy_notice_versions",
         "type": "timestamp with time zone"
       },
       {
@@ -2819,6 +3430,58 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "key",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "window_start",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "used",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "entity",
         "nullable": false,
         "position": 1,
@@ -3625,6 +4288,95 @@
       },
       {
         "columns": [
+          "cores"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(cores) = 'object'::text)",
+        "name": "customer_brand_kits_cores_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "logo_asset_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (logo_asset_id) REFERENCES site_private.customer_briefing_assets(id) ON DELETE SET NULL",
+        "name": "customer_brand_kits_logo_asset_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "site_private",
+        "ref_table": "customer_briefing_assets",
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(nome) >= 1 AND length(nome) <= 80)",
+        "name": "customer_brand_kits_nome_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "customer_brand_kits_owner_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_brand_kits_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_brand_kits",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "customer_user_id"
         ],
         "deferrable": false,
@@ -3795,6 +4547,443 @@
         "schema": "site_private",
         "table": "customer_briefing_assets",
         "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "box"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(box) <= 80)",
+        "name": "customer_kits_box_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "identity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(identity) = 'object'::text)",
+        "name": "customer_kits_identity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "items"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(items) = 'array'::text)",
+        "name": "customer_kits_items_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(mensagem) <= 500)",
+        "name": "customer_kits_mensagem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(nome) >= 1 AND length(nome) <= 100)",
+        "name": "customer_kits_nome_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "customer_kits_owner_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_kits_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_kits",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "branding"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(branding) = 'object'::text)",
+        "name": "customer_magazines_branding_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "items_snapshot"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(items_snapshot) = 'array'::text)",
+        "name": "customer_magazines_items_snapshot_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "modelo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(modelo) >= 1 AND length(modelo) <= 80)",
+        "name": "customer_magazines_modelo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(nome) >= 1 AND length(nome) <= 100)",
+        "name": "customer_magazines_nome_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "open_count"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (open_count >= 0)",
+        "name": "customer_magazines_open_count_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "customer_magazines_owner_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_magazines_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "selection_token"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(selection_token) <= 160)",
+        "name": "customer_magazines_selection_token_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "area"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(area) = 'object'::text)",
+        "name": "customer_mockups_area_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "image_asset_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (image_asset_id) REFERENCES site_private.customer_briefing_assets(id) ON DELETE SET NULL",
+        "name": "customer_mockups_image_asset_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "site_private",
+        "ref_table": "customer_briefing_assets",
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "logo_asset_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (logo_asset_id) REFERENCES site_private.customer_briefing_assets(id) ON DELETE SET NULL",
+        "name": "customer_mockups_logo_asset_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "site_private",
+        "ref_table": "customer_briefing_assets",
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "customer_mockups_owner_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_mockups_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sku"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(sku) >= 1 AND length(sku) <= 80)",
+        "name": "customer_mockups_sku_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_mockups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(origem) <= 80)",
+        "name": "customer_moments_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "customer_moments_owner_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_moments_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "titulo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(titulo) >= 1 AND length(titulo) <= 100)",
+        "name": "customer_moments_titulo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_moments",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -4475,6 +5664,40 @@
         "schema": "site_private",
         "table": "pii_read_audit_log",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "version"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (version)",
+        "name": "privacy_notice_versions_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "privacy_notice_versions",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "version"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (version ~ '^\\d{4}-\\d{2}-\\d{2}$'::text)",
+        "name": "privacy_notice_versions_version_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "privacy_notice_versions",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -5745,6 +6968,57 @@
       },
       {
         "columns": [
+          "key"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(key) >= 1 AND length(key) <= 200)",
+        "name": "site_rate_limits_key_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "key"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (key)",
+        "name": "site_rate_limits_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "used"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (used >= 0)",
+        "name": "site_rate_limits_used_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "site_rate_limits",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "entity"
         ],
         "deferrable": false,
@@ -5784,7 +7058,7 @@
           "bucket"
         ],
         "deferrable": false,
-        "definition": "CHECK (bucket = ANY (ARRAY['customer-briefing-assets'::text, 'customer-proposals'::text]))",
+        "definition": "CHECK (bucket = ANY (ARRAY['customer-briefing-assets'::text, 'customer-proposals'::text, 'customer-brand-assets'::text]))",
         "name": "storage_deletion_queue_bucket_check",
         "on_delete": null,
         "on_update": null,
@@ -6107,6 +7381,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_key text, p_window interval, p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "api/_lib/rateLimit.ts",
+              "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Verifica e incrementa uso para p_key em p_window. TRUE = dentro do limite; FALSE = limite atingido. Uso: api/_lib/rateLimit.ts. Portada de check_edge_rate_limit V4.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0b5a765fbb155081",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_site_rate_limit",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -6315,13 +7628,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": "DESCONTINUADA pela D11/PF-35, sem chamador. Exigia que o tamanho no Storage fosse identico ao reservado no upload, o que recusa todo anexo depois da remocao de metadados no servidor. Substituida por confirm_site_briefing_asset_sanitized. Mantida no catalogo porque dropar seria mudanca destrutiva de schema.",
+        "comment": "LEGADA, SEM EXECUTE PARA NENHUM PAPEL (D11/PF-35, revogação completada aqui). Substituída por public.confirm_site_briefing_asset_sanitized, a única que api/briefing-assets.ts chama. Mantida no catálogo porque dropar seria mudança destrutiva de schema; reverter é um grant execute. Exigia tamanho idêntico ao reservado, sem a remoção de metadados que a D11 passou a exigir antes da confirmação.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
         "definition_sha": "fb9e705b39768089",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -6447,8 +7760,13 @@
       {
         "args": "p_payload jsonb, p_request_meta jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -6459,7 +7777,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "47d34995cb3cc516",
+        "definition_sha": "52a57d5364fd2528",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -6489,7 +7807,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "446ed1248de80a1b",
+        "definition_sha": "b067a4004c396f0a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -6673,12 +7991,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Apagamento idempotente (F-31, F-30, F-05, MG5, D10): anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail.",
+        "comment": "Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "8902d456a074279a",
+        "definition_sha": "76c9509de60e2ee1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -6713,7 +8031,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "fc31a4b7048087c8",
+        "definition_sha": "947b31dbb3e64e0b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -7243,6 +8561,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_token text",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b2c04c815538f875",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "increment_magazine_open",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -8004,6 +9357,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Retirada de consentimento do estudio (Z-253, MG6/I21): apaga a marca e os mockups do titular, enfileira logo e fotos na storage_deletion_queue e registra revoke_consent em subject_right_requests. Identidade pelo e-mail confirmado, como as demais RPCs do titular (20261121110000).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3cb7ded0e201ab9e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "revoke_my_brand_kit_consent",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_token uuid, p_management_token_hash text, p_identifier_hash text",
         "callers": {
           "code": [
@@ -8555,9 +9943,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
               "hits": 4
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.cancel_site_notification_backlog",
@@ -8805,9 +10197,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261001130320_preflight_lead_rate_limit.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.create_site_contact_request",
@@ -8901,9 +10297,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261201114944_add_titular_consent_withdrawal.sql",
               "hits": 3
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.correct_my_data",
@@ -8911,6 +10311,7 @@
             "public.delete_my_data",
             "public.export_my_data",
             "public.get_my_data_access",
+            "public.revoke_my_brand_kit_consent",
             "public.withdraw_my_quote_contact_consent",
             "public.withdraw_my_whatsapp_consent"
           ],
@@ -9361,9 +10762,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.erase_customer_data"
@@ -9671,9 +11076,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.export_my_data",
@@ -9825,9 +11234,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261202140000_erasure_quote_backlog_via_core.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.erase_customer_data",
@@ -10896,6 +12309,36 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "site_private",
+          "table": "customer_brand_kits"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "customer_kits"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "customer_magazines"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "customer_mockups"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "customer_moments"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
           "table": "customer_occasion_favorites"
         },
         {
@@ -10945,6 +12388,18 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "site_private",
           "table": "pii_read_audit_log"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "privacy_notice_versions"
+        },
+        {
+          "grantee": "site_api",
+          "privileges": "SELECT",
+          "schema": "site_private",
+          "table": "privacy_notice_versions"
         },
         {
           "grantee": "service_role",
@@ -11041,6 +12496,12 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "site_private",
           "table": "shared_selections"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "site_rate_limits"
         },
         {
           "grantee": "service_role",
@@ -11500,6 +12961,36 @@
       },
       {
         "columns": [
+          "owner_id",
+          "created_at",
+          "id"
+        ],
+        "definition": "CREATE INDEX customer_brand_kits_owner_idx ON site_private.customer_brand_kits USING btree (owner_id, created_at DESC, id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_brand_kits_owner_idx",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_brand_kits"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_brand_kits_pkey ON site_private.customer_brand_kits USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_brand_kits_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_brand_kits"
+      },
+      {
+        "columns": [
           "expires_at",
           "id"
         ],
@@ -11570,6 +13061,169 @@
         "predicate": null,
         "schema": "site_private",
         "table": "customer_briefing_assets"
+      },
+      {
+        "columns": [
+          "owner_id",
+          "created_at",
+          "id"
+        ],
+        "definition": "CREATE INDEX customer_kits_owner_active_idx ON site_private.customer_kits USING btree (owner_id, created_at DESC, id) WHERE (NOT archived)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_kits_owner_active_idx",
+        "predicate": "(NOT archived)",
+        "schema": "site_private",
+        "table": "customer_kits"
+      },
+      {
+        "columns": [
+          "owner_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX customer_kits_owner_archived_idx ON site_private.customer_kits USING btree (owner_id, created_at DESC) WHERE archived",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_kits_owner_archived_idx",
+        "predicate": "archived",
+        "schema": "site_private",
+        "table": "customer_kits"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_kits_pkey ON site_private.customer_kits USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_kits_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_kits"
+      },
+      {
+        "columns": [
+          "owner_id",
+          "created_at",
+          "id"
+        ],
+        "definition": "CREATE INDEX customer_magazines_owner_active_idx ON site_private.customer_magazines USING btree (owner_id, created_at DESC, id) WHERE (NOT archived)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_magazines_owner_active_idx",
+        "predicate": "(NOT archived)",
+        "schema": "site_private",
+        "table": "customer_magazines"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_magazines_pkey ON site_private.customer_magazines USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_magazines_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_magazines"
+      },
+      {
+        "columns": [
+          "selection_token"
+        ],
+        "definition": "CREATE INDEX customer_magazines_token_idx ON site_private.customer_magazines USING btree (selection_token) WHERE (selection_token IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_magazines_token_idx",
+        "predicate": "(selection_token IS NOT NULL)",
+        "schema": "site_private",
+        "table": "customer_magazines"
+      },
+      {
+        "columns": [
+          "owner_id",
+          "created_at",
+          "id"
+        ],
+        "definition": "CREATE INDEX customer_mockups_owner_idx ON site_private.customer_mockups USING btree (owner_id, created_at DESC, id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_mockups_owner_idx",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_mockups"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_mockups_pkey ON site_private.customer_mockups USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_mockups_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_mockups"
+      },
+      {
+        "columns": [
+          "sku"
+        ],
+        "definition": "CREATE INDEX customer_mockups_sku_idx ON site_private.customer_mockups USING btree (sku)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_mockups_sku_idx",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_mockups"
+      },
+      {
+        "columns": [
+          "owner_id",
+          "data",
+          "id"
+        ],
+        "definition": "CREATE INDEX customer_moments_owner_date_idx ON site_private.customer_moments USING btree (owner_id, data, id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_moments_owner_date_idx",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_moments"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_moments_pkey ON site_private.customer_moments USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_moments_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_moments"
       },
       {
         "columns": [
@@ -11892,6 +13546,20 @@
         "predicate": null,
         "schema": "site_private",
         "table": "pii_read_audit_log"
+      },
+      {
+        "columns": [
+          "version"
+        ],
+        "definition": "CREATE UNIQUE INDEX privacy_notice_versions_pkey ON site_private.privacy_notice_versions USING btree (version)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "privacy_notice_versions_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "privacy_notice_versions"
       },
       {
         "columns": [
@@ -12326,6 +13994,34 @@
       },
       {
         "columns": [
+          "key"
+        ],
+        "definition": "CREATE UNIQUE INDEX site_rate_limits_pkey ON site_private.site_rate_limits USING btree (key)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "site_rate_limits_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "site_rate_limits"
+      },
+      {
+        "columns": [
+          "window_start"
+        ],
+        "definition": "CREATE INDEX site_rate_limits_window_idx ON site_private.site_rate_limits USING btree (window_start) WHERE (used > 0)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "site_rate_limits_window_idx",
+        "predicate": "(used > 0)",
+        "schema": "site_private",
+        "table": "site_rate_limits"
+      },
+      {
+        "columns": [
           "entity",
           "from_status",
           "to_status"
@@ -12387,6 +14083,24 @@
     ],
     "lints": [
       {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['logo_asset_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "site_private.customer_brand_kits.customer_brand_kits_logo_asset_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['image_asset_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "site_private.customer_mockups.customer_mockups_image_asset_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['logo_asset_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "site_private.customer_mockups.customer_mockups_logo_asset_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.customer_briefing_assets_delete_own",
@@ -12397,6 +14111,12 @@
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.customer_briefing_assets_insert_own",
         "severity": "BAIXA"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.increment_magazine_open(p_token text)",
+        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -12948,6 +14668,36 @@
         "statements": 4,
         "statements_sha": "436bb0fcea22d38d",
         "version": "20261209120000"
+      },
+      {
+        "name": "add_privacy_notice_versions",
+        "statements": 13,
+        "statements_sha": "9a687911db38954c",
+        "version": "20261209180000"
+      },
+      {
+        "name": "add_retention_table_comments",
+        "statements": 9,
+        "statements_sha": "cf47593bd14614b1",
+        "version": "20261209190000"
+      },
+      {
+        "name": "revoke_legacy_briefing_asset_verification",
+        "statements": 2,
+        "statements_sha": "c404a724fcd8269e",
+        "version": "20261210120000"
+      },
+      {
+        "name": "add_brand_studio_tables",
+        "statements": 64,
+        "statements_sha": "f8e409d2e5e1475b",
+        "version": "20261212000000"
+      },
+      {
+        "name": "bump_privacy_notice_brand_studio",
+        "statements": 2,
+        "statements_sha": "2ef6c4753926090c",
+        "version": "20261212150000"
       }
     ],
     "policies": [
@@ -13414,7 +15164,7 @@
         "schema": "site_private"
       },
       {
-        "comment": "Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Sem policy para anon/authenticated; leitura só por service_role.",
+        "comment": "Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13444,7 +15194,7 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13459,7 +15209,7 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13489,11 +15239,86 @@
         "schema": "site_private"
       },
       {
+        "comment": "Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta. Finalidade: personalizacao de revistas, mockups e kits. Retencao: ate apagamento. Base legal: consentimento (consent_at). Apagamento: erase_customer_data + cascade.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_brand_kits",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
         "comment": "Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até existir análise estrutural/CDR isolada e antimalware.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
         "name": "customer_briefing_assets",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Kit de brindes montado pelo titular. Limite 20/conta. Retencao: ate apagamento. Apagamento: cascade.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_kits",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado via RPC increment_magazine_open. Retencao: ate apagamento. Apagamento: cascade.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_magazines",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Mockup \"ver com minha marca\" salvo. Limite 50/conta. Produto fora de linha: imagem mantida, SKU indisponivel na tela. Retencao: ate apagamento. Apagamento: cascade.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_mockups",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Datas da empresa salvas pelo titular. Limite 50/conta. Lembrete (remind_at) so com consentimento (D7). Retencao: ate apagamento.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_moments",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -13519,7 +15344,7 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data).",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13609,7 +15434,22 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Versões do aviso de privacidade aceitas em create_site_quote_request/create_site_contact_request (D8). accepted_until nulo = vigente, sem prazo; preenchido = aceita só até essa data.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "privacy_notice_versions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13624,7 +15464,7 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13654,7 +15494,7 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13669,7 +15509,7 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention).",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -13714,11 +15554,26 @@
         "schema": "site_private"
       },
       {
-        "comment": null,
+        "comment": "Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
         "name": "shared_selections",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Contadores de uso por chave e janela deslizante. Chave = feature:user_id ou feature:global. Sem dados pessoais. Portada de check_edge_rate_limit do Promo Gifts V4.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "site_rate_limits",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

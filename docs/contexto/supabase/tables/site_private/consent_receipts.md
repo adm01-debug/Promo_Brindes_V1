@@ -1,5 +1,7 @@
 # site_private.consent_receipts
 
+> Recibo do aceite do aviso de privacidade no envio do pedido. Sem prazo próprio: a FK (on delete cascade) apaga o recibo junto com o pedido de orçamento ou de contato a que pertence.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

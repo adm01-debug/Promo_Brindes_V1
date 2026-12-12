@@ -1,5 +1,7 @@
 # site_private.contact_requests
 
+> Pedido de contato rápido (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until), no mesmo prazo e pelo mesmo cron do pedido de orçamento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

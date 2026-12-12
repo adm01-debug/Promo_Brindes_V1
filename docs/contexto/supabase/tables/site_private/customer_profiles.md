@@ -1,5 +1,7 @@
 # site_private.customer_profiles
 
+> Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

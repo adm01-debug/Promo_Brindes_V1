@@ -96,3 +96,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261202160000 | [confirm_sanitized_briefing_asset](migrations/20261202160000_confirm_sanitized_briefing_asset.sql) | 5 |
 | 20261203170000 | [relieve_briefing_asset_reservation_on_confirm](migrations/20261203170000_relieve_briefing_asset_reservation_on_confirm.sql) | 8 |
 | 20261209120000 | [add_operator_notification_suppression_lookup](migrations/20261209120000_add_operator_notification_suppression_lookup.sql) | 4 |
+| 20261209180000 | [add_privacy_notice_versions](migrations/20261209180000_add_privacy_notice_versions.sql) | 13 |
+| 20261209190000 | [add_retention_table_comments](migrations/20261209190000_add_retention_table_comments.sql) | 9 |
+| 20261210120000 | [revoke_legacy_briefing_asset_verification](migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql) | 2 |
+| 20261212000000 | [add_brand_studio_tables](migrations/20261212000000_add_brand_studio_tables.sql) | 64 |
+| 20261212150000 | [bump_privacy_notice_brand_studio](migrations/20261212150000_bump_privacy_notice_brand_studio.sql) | 2 |

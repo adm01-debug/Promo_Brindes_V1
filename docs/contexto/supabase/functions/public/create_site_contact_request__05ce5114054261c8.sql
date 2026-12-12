@@ -11,7 +11,11 @@ declare
 begin
   if p_payload ->> 'source' <> 'site-promo-brindes-contact'
     or coalesce((p_payload #>> '{consent,accepted}')::boolean, false) is not true
-    or p_payload #>> '{consent,noticeVersion}' <> '2026-09-08'
+    or not exists (
+      select 1 from site_private.privacy_notice_versions v
+      where v.version = p_payload #>> '{consent,noticeVersion}'
+        and (v.accepted_until is null or v.accepted_until > now())
+    )
     or coalesce(v_client_request_id, '') !~ '^[a-zA-Z0-9][a-zA-Z0-9:._-]{7,99}$'
     or coalesce(v_request_hash, '') !~ '^[0-9a-f]{64}$'
     or coalesce(p_request_meta ->> 'identifierHash', '') !~ '^[0-9a-f]{64}$' then

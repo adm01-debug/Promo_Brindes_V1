@@ -1,5 +1,7 @@
 # site_private.quote_requests
 
+> Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
