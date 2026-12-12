@@ -182,7 +182,9 @@ describe('contrato das funções do banco (D13 contratos, PF-80)', () => {
   const contracts = read('docs/DATABASE_FUNCTION_CONTRACTS.md');
 
   it('todo caminho de repositório citado existe', () => {
-    const paths = contracts.match(/(?:src|api|shared|scripts|tests|site-supabase)\/[A-Za-z0-9_./-]+\.(?:ts|tsx|mjs|sql)/g) ?? [];
+    // `tsx` precisa vir antes de `ts`: em regex a alternância pega o primeiro que casa,
+    // então `ContactBackofficePage.tsx` era truncado em `...Page.ts` e acusado de não existir.
+    const paths = contracts.match(/(?:src|api|shared|scripts|tests|site-supabase)\/[A-Za-z0-9_./-]+\.(?:tsx|ts|mjs|sql)/g) ?? [];
     expect(paths.length).toBeGreaterThan(10);
     expect(paths.filter((file) => !existsSync(file))).toEqual([]);
   });
