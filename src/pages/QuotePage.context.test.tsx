@@ -70,7 +70,7 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
 }));
 vi.mock('../lib/quoteDraft', () => ({
   EMPTY_QUOTE_CONTACT: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false },
-  QUOTE_DRAFT_RETENTION_LABEL: '24 horas nesta aba do navegador',
+  QUOTE_DRAFT_RETENTION_LABEL: '7 dias neste navegador',
   loadQuoteDraft: () => ({ contact: { name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false }, briefing: { actionName: '', budgetRange: '', budgetScope: '', eventDate: '', deadlineFlexibility: '', responseChannel: '', brandAssetStatus: '' }, ageMs: mocks.draftAgeMs }),
   saveQuoteDraft: vi.fn(), clearQuoteDraft: vi.fn(),
 }));
@@ -143,7 +143,7 @@ describe('editor do contexto da campanha no orçamento (PF-41)', () => {
   it('distingue a retenção do rascunho e da seleção (N-159)', () => {
     renderPage();
     const aviso = document.querySelector('.quote-draft-notice');
-    expect(aviso?.textContent).toContain('salvos por 24 horas nesta aba do navegador');
+    expect(aviso?.textContent).toContain('salvos por 7 dias neste navegador');
     expect(aviso?.textContent).toContain('a seleção de produtos acima fica guardada separadamente');
   });
 
