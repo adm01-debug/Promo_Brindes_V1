@@ -263,15 +263,18 @@ export function QuoteDrawer() {
                   <div className="drawer-item__content">
                     <Link to={`/produto/${item.slug}`} className="drawer-item__name">{item.name}</Link>
                     <p>Cód. {item.sku}{item.colorName ? ` · ${item.colorName}` : ''}</p>
+                    {/* UX54: o mesmo campo tinha dois nomes na jornada ("Prioridade"
+                        no drawer, "Como considerar" no orçamento). Um só rótulo, e a
+                        opção com o texto completo nos dois lugares. */}
                     {quoteDecisionGroupsEnabled && <label className="drawer-item__decision">
-                      <span>Prioridade</span>
+                      <span>Como considerar</span>
                       <select
-                        aria-label={`Prioridade de ${item.name}`}
+                        aria-label={`Como considerar ${item.name}`}
                         value={item.decisionGroup || 'primary'}
                         onChange={(event) => cart.setItemDecisionGroup(item.key, event.target.value as 'primary' | 'alternative')}
                       >
                         <option value="primary">Referência principal</option>
-                        <option value="alternative">Alternativa</option>
+                        <option value="alternative">Alternativa para comparar</option>
                       </select>
                     </label>}
                     <div className="quantity-control quantity-control--small" role="group" aria-label={`${item.kitGroupId ? 'Quantidade de kits' : 'Quantidade'} de ${item.name}`}>
