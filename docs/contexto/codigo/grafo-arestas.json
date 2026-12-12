@@ -278,6 +278,9 @@
   "scripts/validate-voice.mjs": [
    "scripts/validate-persuasion-limits.mjs"
   ],
+  "shared/businessHours.ts": [
+   "shared/holidays.ts"
+  ],
   "shared/siteMap.ts": [
    "shared/ideaLandingPages.ts"
   ],
@@ -595,6 +598,10 @@
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts"
   ],
+  "src/lib/commercialSla.ts": [
+   "shared/businessHours.ts",
+   "src/lib/commercialBackofficeContract.ts"
+  ],
   "src/lib/contactBackofficeContract.ts": [
    "src/lib/commercialBackofficeContract.ts"
   ],
@@ -818,7 +825,8 @@
    "src/components/CustomerRoute.tsx",
    "src/components/Seo.tsx",
    "src/lib/commercialBackoffice.ts",
-   "src/lib/commercialBackofficeContract.ts"
+   "src/lib/commercialBackofficeContract.ts",
+   "src/lib/commercialSla.ts"
   ],
   "src/pages/CatalogPage.tsx": [
    "shared/catalogIndexing.ts",

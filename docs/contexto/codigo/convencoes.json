@@ -15,13 +15,13 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (94)",
+   "src/lib (95)",
    "api/_lib (34)",
    "src/context (3)"
   ],
   "testes": [
    "tests/ (149)",
-   "co-localizado (*.test) (142)",
+   "co-localizado (*.test) (144)",
    "e2e/ (26)"
   ],
   "edge_functions": null,
@@ -40,7 +40,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (100%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (91%)",
+  "servicos": "camelCase (92%)",
   "edge_functions": null,
   "tabelas": "snake_case (97%)"
  },
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)",
+   "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)",
+   "docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)",
    "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)",
-   "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)",
-   "chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)",
-   "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)",
-   "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)"
+   "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

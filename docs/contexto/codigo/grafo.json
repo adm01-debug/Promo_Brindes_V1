@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 297,
- "arestas": 747,
+ "nos": 300,
+ "arestas": 751,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -113,6 +113,10 @@
    "importado_por": 9
   },
   {
+   "arquivo": "src/lib/commercialBackofficeContract.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 9
   },
@@ -122,10 +126,6 @@
   },
   {
    "arquivo": "shared/campaignYears.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/lib/commercialBackofficeContract.ts",
    "importado_por": 8
   },
   {

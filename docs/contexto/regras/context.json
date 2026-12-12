@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d2de477c159ec06cc7c2cb90d6ee3b8bc3ca9f08",
+  "sha": "78999707ca9d6daa08aa00e05ebb59731745b082",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 13:03 UTC",
-  "files_total": 1114,
-  "code_files": 778,
-  "code_lines": 121932,
+  "generated_at": "2026-12-12 14:48 UTC",
+  "files_total": 1120,
+  "code_files": 783,
+  "code_lines": 122285,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "684317ab5c2ceff9",
+ "facts_hash": "6db3fae9ee906b43",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 375,
+   ".ts": 380,
    ".sql": 154,
    ".tsx": 146,
    ".mjs": 94,
@@ -9823,7 +9823,7 @@
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 17
+    "deps_count": 20
    },
    {
     "path": "",
@@ -9844,7 +9844,7 @@
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 17
+    "deps_count": 20
    },
    {
     "path": "",
@@ -10162,7 +10162,7 @@
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 16
+    "deps_count": 19
    },
    {
     "path": "/auth/confirm",
@@ -11345,16 +11345,18 @@
   },
   {
    "module": "shared",
-   "files": 20,
-   "lines": 2813,
+   "files": 23,
+   "lines": 3058,
    "tables": [],
    "exports": [
+    "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
     "catalogAccess.ts: CANONICAL_PROJECT_ID, CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, CatalogEnv, resolveCatalogApiKey",
     "catalogEditorial.ts: CatalogEditorialStatus, CatalogEditorialEntry, CatalogEditorialId, catalogEditorialEntries, resolveCatalogEditorialId, isCatalogEditorialEntryPublic",
     "catalogIndexing.ts: CatalogIndexDecision, catalogBaseline, catalogIndexDecision",
     "catalogMeta.ts: CATALOGS_INDEX_TITLE, CATALOGS_INDEX_DESCRIPTION, catalogCollectionTitle",
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
+    "holidays.ts: nationalHolidays, isNationalHoliday",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
@@ -11374,14 +11376,16 @@
     "catalogIndexing.ts: N-177: quarentena de indexação do catálogo com parâmetros. A política de E-143 (consolidar todo recorte em `/catalogo`) continua valendo para busca, perfil, preço, ocasião e demais filtros. A exceção é a combinação validada para tráfego — um único momento de campanha, sem outro parâmetro — que ganha …",
     "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL.",
     "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
-    "ideaLandingPages.ts: Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação.",
-    "pageMeta.ts: Fonte única do título (sem o sufixo da marca) e da descrição das rotas públicas fixas. N-054 / E-128: o shell pré-renderizado (`api/site-page.ts`) e a página React (`src/components/Seo.tsx`) leem daqui. Com os textos duplicados, cada lado tinha o seu par e a mesma URL mudava de título e descrição de …"
+    "holidays.ts: Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 9h às 18h (feriados à parte)\" com o calendário …",
+    "ideaLandingPages.ts: Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação."
    ],
    "deps": [
     "vitest"
    ],
    "imports_modules": [],
    "file_list": [
+    "shared/businessHours.test.ts",
+    "shared/businessHours.ts",
     "shared/campaignYears.ts",
     "shared/catalogAccess.ts",
     "shared/catalogEditorial.ts",
@@ -11389,6 +11393,7 @@
     "shared/catalogIndexing.ts",
     "shared/catalogMeta.ts",
     "shared/contactRules.ts",
+    "shared/holidays.ts",
     "shared/ideaLandingPages.ts",
     "shared/pageMeta.ts",
     "shared/persuasionLimits.ts",
@@ -11702,8 +11707,8 @@
   },
   {
    "module": "src/lib",
-   "files": 177,
-   "lines": 16952,
+   "files": 179,
+   "lines": 17045,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11724,6 +11729,7 @@
     "commemorativeDates.ts: OccasionAudience, OccasionKind, OccasionRule, OccasionIdea, CommemorativeOccasion, DatedOccasion",
     "commercialBackoffice.ts: SiteQuoteListQuery, listSiteQuoteRequests, fetchSiteQuoteDetail, updateSiteQuoteStatus, SiteContactListQuery, listContactRequests",
     "commercialBackofficeContract.ts: SITE_QUOTE_STATUSES, SiteQuoteStatus, SITE_QUOTE_STATUS_LABELS, SiteQuoteListItem, SiteQuoteListPage, SiteQuoteItem",
+    "commercialSla.ts: FIRST_REPLY_SLA_BUSINESS_HOURS, FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
     "connection.ts: OFFLINE_NOTICE, readConnectionStatus",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
     "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
@@ -11744,8 +11750,7 @@
     "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding, ideaCatalogUrl",
     "images.ts: replaceBrokenProductImage",
     "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity",
-    "kitDraft.ts: KitDraftComponent, KitDraft, KitTemplateOption, kitDraftFromState, hasKitContent, saveKitDraft",
-    "localStore.ts: getLocal, setLocal, removeLocal, sweepExpiredLocal, clearLocalPrefix, LOCAL_STORE_PREFIX"
+    "kitDraft.ts: KitDraftComponent, KitDraft, KitTemplateOption, kitDraftFromState, hasKitContent, saveKitDraft"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11810,6 +11815,8 @@
     "src/lib/commercialBackoffice.ts",
     "src/lib/commercialBackofficeContract.test.ts",
     "src/lib/commercialBackofficeContract.ts",
+    "src/lib/commercialSla.test.ts",
+    "src/lib/commercialSla.ts",
     "src/lib/connection.ts",
     "src/lib/contactBackofficeContract.test.ts",
     "src/lib/contactBackofficeContract.ts",
@@ -11848,15 +11855,13 @@
     "src/lib/images.ts",
     "src/lib/kitBuilder.test.ts",
     "src/lib/kitBuilder.ts",
-    "src/lib/kitDraft.test.ts",
-    "src/lib/kitDraft.ts",
-    "src/lib/localStore.test.ts"
+    "src/lib/kitDraft.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 47,
-   "lines": 8681,
+   "lines": 8694,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11969,7 +11974,7 @@
   {
    "module": "tests",
    "files": 149,
-   "lines": 20769,
+   "lines": 20771,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13474,6 +13479,11 @@
     "file": "src/lib/commercialBackofficeContract.ts",
     "name": "SITE_NOTIFICATION_SKIP_REASONS",
     "values": "'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible',"
+   },
+   {
+    "file": "src/lib/commercialSla.ts",
+    "name": "QueueWaitTone",
+    "values": "ok | warning | late"
    },
    {
     "file": "src/lib/contactBackofficeContract.ts",
@@ -15093,6 +15103,10 @@
     "text": "conferirem a regra num lugar só."
    },
    {
+    "file": "shared/businessHours.ts",
+    "text": "* Minutos úteis decorridos entre dois instantes, contando apenas o expediente"
+   },
+   {
     "file": "shared/catalogAccess.ts",
     "text": "de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY`"
    },
@@ -15381,6 +15395,14 @@
     "text": "Motivo novo do banco não pode virar \"not_exhausted\": os dois têm efeitos"
    },
    {
+    "file": "src/lib/commercialSla.ts",
+    "text": "* O prazo de primeira resposta vale até alguém assumir o pedido. */"
+   },
+   {
+    "file": "src/lib/commercialSla.ts",
+    "text": "inválida ou quando o prazo já foi cumprido."
+   },
+   {
     "file": "src/lib/contactDraft.ts",
     "text": "* N-150 (equivalente a N-048): o rascunho do contato vive somente nesta aba e expira em 24 horas,"
    },
@@ -15615,6 +15637,10 @@
    {
     "file": "src/lib/visitorErrors.ts",
     "text": "válido, e qualquer 5xx (os nomeados pela decisão — 500, 502, 503 de prazo —"
+   },
+   {
+    "file": "src/pages/BackofficePage.tsx",
+    "text": "* Idade do pedido em horas úteis com o prazo de primeira resposta (Z-222). */"
    },
    {
     "file": "src/pages/BackofficePage.tsx",
@@ -17408,6 +17434,36 @@
     "value": "'x-webhook-version'"
    },
    {
+    "file": "shared/businessHours.ts",
+    "name": "BUSINESS_OPEN_HOUR",
+    "value": "9"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "name": "BUSINESS_CLOSE_HOUR",
+    "value": "18"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "name": "BUSINESS_TIME_ZONE",
+    "value": "'America/Sao_Paulo'"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "name": "MINUTE_MS",
+    "value": "60_000"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "name": "HOUR_MS",
+    "value": "3_600_000"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "name": "MAX_DAYS",
+    "value": "1_200"
+   },
+   {
     "file": "shared/campaignYears.ts",
     "name": "CAMPAIGN_TIME_ZONE",
     "value": "'America/Sao_Paulo'"
@@ -17556,6 +17612,16 @@
     "file": "src/lib/clientObservability.ts",
     "name": "MAX_REASON_LENGTH",
     "value": "120"
+   },
+   {
+    "file": "src/lib/commercialSla.ts",
+    "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
+    "value": "4"
+   },
+   {
+    "file": "src/lib/commercialSla.ts",
+    "name": "FIRST_REPLY_WARNING_BUSINESS_HOURS",
+    "value": "3"
    },
    {
     "file": "src/lib/contactChannels.ts",
@@ -19792,6 +19858,42 @@
    {
     "file": "e2e/web-vitals.spec.ts",
     "name": "${label} fica dentro do teto de CLS e LCP"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "feriados nacionais"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "inclui as datas fixas e os móveis de 2027"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "calcula a Páscoa de anos conhecidos"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "horas úteis"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "conta um dia cheio de expediente"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "ignora o intervalo fora do expediente e o fim de semana"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "feriado prolongado não vira atraso"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "criação fora do expediente começa a contar na próxima abertura"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "não conta nada antes do início ou com data inválida"
    },
    {
     "file": "shared/catalogIndexing.test.ts",
@@ -26836,6 +26938,26 @@
    {
     "file": "src/lib/commercialBackofficeContract.test.ts",
     "name": "traduz a recusa de hash inválido"
+   },
+   {
+    "file": "src/lib/commercialSla.test.ts",
+    "name": "idade do pedido na fila do back-office"
+   },
+   {
+    "file": "src/lib/commercialSla.test.ts",
+    "name": "não mostra nada fora dos estágios que esperam primeira resposta"
+   },
+   {
+    "file": "src/lib/commercialSla.test.ts",
+    "name": "conta horas úteis e escala o tom em 3 h e 4 h"
+   },
+   {
+    "file": "src/lib/commercialSla.test.ts",
+    "name": "pedido criado no fim de semana não nasce atrasado"
+   },
+   {
+    "file": "src/lib/commercialSla.test.ts",
+    "name": "data inválida ou ausente não renderiza aviso"
    },
    {
     "file": "src/lib/contactBackofficeContract.test.ts",
@@ -42789,26 +42911,9 @@
    },
    {
     "kind": "status",
-    "msg": "valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:api/briefing-assets.ts",
-     "escreve:api/_lib/cronHeartbeats.ts",
-     "escreve:api/briefing-assets.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `failing` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:api/cron-watchdog.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `late` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:api/cron-watchdog.ts",
-     "compara:src/pages/CommemorativeDatesPage.tsx"
     ]
    },
    {
@@ -47430,6 +47535,63 @@
     "notify"
    ]
   },
+  "shared/businessHours.test.ts": {
+   "path": "shared/businessHours.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "feriados nacionais",
+    "inclui as datas fixas e os móveis de 2027",
+    "calcula a Páscoa de anos conhecidos",
+    "horas úteis",
+    "conta um dia cheio de expediente",
+    "ignora o intervalo fora do expediente e o fim de semana",
+    "feriado prolongado não vira atraso",
+    "criação fora do expediente começa a contar na próxima abertura",
+    "não conta nada antes do início ou com data inválida"
+   ]
+  },
+  "shared/businessHours.ts": {
+   "path": "shared/businessHours.ts",
+   "lines": 110,
+   "exports": [
+    "const BUSINESS_OPEN_HOUR",
+    "const BUSINESS_CLOSE_HOUR",
+    "const BUSINESS_TIME_ZONE",
+    "function isBusinessDay",
+    "function businessMinutesElapsed",
+    "function businessHoursElapsed"
+   ],
+   "params": [
+    {
+     "name": "BUSINESS_OPEN_HOUR",
+     "value": "9"
+    },
+    {
+     "name": "BUSINESS_CLOSE_HOUR",
+     "value": "18"
+    },
+    {
+     "name": "BUSINESS_TIME_ZONE",
+     "value": "'America/Sao_Paulo'"
+    },
+    {
+     "name": "MINUTE_MS",
+     "value": "60_000"
+    },
+    {
+     "name": "HOUR_MS",
+     "value": "3_600_000"
+    },
+    {
+     "name": "MAX_DAYS",
+     "value": "1_200"
+    }
+   ],
+   "rule_comments": [
+    "* Minutos úteis decorridos entre dois instantes, contando apenas o expediente"
+   ]
+  },
   "shared/campaignYears.ts": {
    "path": "shared/campaignYears.ts",
    "lines": 23,
@@ -47610,6 +47772,15 @@
      "body": "const digits = phoneDigits(value); return digits.length >= PHONE_MIN_DIGITS;"
     }
    ]
+  },
+  "shared/holidays.ts": {
+   "path": "shared/holidays.ts",
+   "lines": 75,
+   "exports": [
+    "function nationalHolidays",
+    "function isNationalHoliday"
+   ],
+   "doc": "Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 9h às 18h (feriados à parte)\" com o calendário …"
   },
   "shared/ideaLandingPages.ts": {
    "path": "shared/ideaLandingPages.ts",
@@ -52887,6 +53058,49 @@
     "Motivo novo do banco não pode virar \"not_exhausted\": os dois têm efeitos"
    ]
   },
+  "src/lib/commercialSla.test.ts": {
+   "path": "src/lib/commercialSla.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "idade do pedido na fila do back-office",
+    "não mostra nada fora dos estágios que esperam primeira resposta",
+    "conta horas úteis e escala o tom em 3 h e 4 h",
+    "pedido criado no fim de semana não nasce atrasado",
+    "data inválida ou ausente não renderiza aviso"
+   ]
+  },
+  "src/lib/commercialSla.ts": {
+   "path": "src/lib/commercialSla.ts",
+   "lines": 50,
+   "exports": [
+    "const FIRST_REPLY_SLA_BUSINESS_HOURS",
+    "const FIRST_REPLY_WARNING_BUSINESS_HOURS",
+    "type QueueWaitTone",
+    "interface QueueWaitState",
+    "function queueWaitState"
+   ],
+   "enums": [
+    {
+     "name": "QueueWaitTone",
+     "values": "ok | warning | late"
+    }
+   ],
+   "params": [
+    {
+     "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
+     "value": "4"
+    },
+    {
+     "name": "FIRST_REPLY_WARNING_BUSINESS_HOURS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "* O prazo de primeira resposta vale até alguém assumir o pedido. */",
+    "inválida ou quando o prazo já foi cumprido."
+   ]
+  },
   "src/lib/connection.ts": {
    "path": "src/lib/connection.ts",
    "lines": 14,
@@ -55491,7 +55705,7 @@
   },
   "src/pages/BackofficePage.tsx": {
    "path": "src/pages/BackofficePage.tsx",
-   "lines": 941,
+   "lines": 954,
    "exports": [
     "function BackofficePage"
    ],
@@ -55545,6 +55759,7 @@
     }
    ],
    "rule_comments": [
+    "* Idade do pedido em horas úteis com o prazo de primeira resposta (Z-222). */",
     "entrada passaria na RPC, senão o operador descobre o limite por um erro.",
     "um caminho recusado nao pode derrubar o pedido da tela e obrigar o operador",
     "nao pode herdar a recusa do anterior no formulario novo."
@@ -58486,7 +58701,7 @@
   },
   "tests/api/contracts/backward-compatibility.contract.test.ts": {
    "path": "tests/api/contracts/backward-compatibility.contract.test.ts",
-   "lines": 68,
+   "lines": 70,
    "is_test": true,
    "env": [
     "UPDATE_V1_FIXTURES"
@@ -59616,10 +59831,47 @@
   }
  },
  "git": {
-  "sha": "d2de477c159ec06cc7c2cb90d6ee3b8bc3ca9f08",
+  "sha": "78999707ca9d6daa08aa00e05ebb59731745b082",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "7899970",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "shared/businessHours.test.ts",
+     "shared/businessHours.ts",
+     "shared/holidays.ts",
+     "src/lib/commercialSla.test.ts",
+     "src/lib/commercialSla.ts",
+     "src/pages/BackofficePage.tsx",
+     "src/styles.css"
+    ]
+   },
+   {
+    "sha": "fcaa03c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/contracts/backward-compatibility.contract.test.ts",
+     "tests/fixtures/api/v1/lead-error-fields.json"
+    ]
+   },
+   {
+    "sha": "8401cde",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/audits/pendencias-docs-x-codigo-20261205/README.md"
+    ]
+   },
    {
     "sha": "d2de477",
     "date": "2026-12-12",
@@ -60052,75 +60304,6 @@
      "tests/ui/seo-shell-infra.test.tsx",
      "tests/ui/vocabulario-navegacao.test.ts"
     ]
-   },
-   {
-    "sha": "786027f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)",
-    "files": [
-     ".gitignore",
-     "api/_lib/productContent.ts",
-     "api/_lib/publicProductPage.ts",
-     "content/README.md",
-     "content/aliases.json",
-     "content/schema/produto.schema.json",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/content/import-sheet.mjs",
-     "scripts/stage-content.mjs",
-     "scripts/validate-product-content.mjs",
-     "shared/productContentTypes.ts",
-     "src/lib/productContent.test.ts",
-     "src/lib/productContent.ts",
-     "tests/api/maxDuration.test.ts",
-     "tests/api/product-content-metadata.test.ts",
-     "tests/api/product-content.test.ts",
-     "tests/stage-content.node.mjs",
-     "tests/validate-product-content.node.mjs",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "749b358",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)",
-    "files": [
-     "api/_lib/pageShell.ts",
-     "api/_lib/publicProductPage.ts",
-     "api/llms-full.ts",
-     "api/robots.ts",
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/geo-no-js.spec.ts",
-     "public/llms.txt",
-     "scripts/smoke-deployment.mjs",
-     "shared/ideaLandingPages.ts",
-     "shared/structuredData.ts",
-     "src/lib/ideaLandings.ts",
-     "tests/api/llms-full.test.ts",
-     "tests/api/product-page.test.ts",
-     "tests/api/robots.test.ts",
-     "tests/api/site-page.test.ts",
-     "tests/smoke-deployment.node.mjs",
-     "tests/ui/seo-shell-infra.test.tsx",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "1e4b605",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs: marca o lote L0 do plano Z como entregue (#528)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -60130,11 +60313,7 @@
    ],
    [
     "src/styles.css",
-    4
-   ],
-   [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    4
+    5
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -60154,10 +60333,6 @@
    ],
    [
     "tests/api/lead-requests.test.ts",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -60193,6 +60368,10 @@
     2
    ],
    [
+    "package.json",
+    2
+   ],
+   [
     "shared/privacyNotice.ts",
     2
    ],
@@ -60202,6 +60381,10 @@
    ],
    [
     "tests/api/contracts/leadContractHarness.ts",
+    2
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
     2
    ]
   ]

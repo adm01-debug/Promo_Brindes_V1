@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d2de477c159ec06cc7c2cb90d6ee3b8bc3ca9f08",
+  "commit": "78999707ca9d6daa08aa00e05ebb59731745b082",
   "branch": "main",
-  "data_commit": "2026-12-12T12:59:45Z",
+  "data_commit": "2026-12-12T14:27:47Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "7899970",
+    "data": "2026-12-12",
+    "assunto": "feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)"
+   },
+   {
+    "sha": "fcaa03c",
+    "data": "2026-12-12",
+    "assunto": "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)"
+   },
+   {
+    "sha": "8401cde",
+    "data": "2026-12-12",
+    "assunto": "docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)"
+   },
    {
     "sha": "d2de477",
     "data": "2026-12-12",
@@ -116,28 +131,13 @@
     "sha": "94b3c0d",
     "data": "2026-12-11",
     "assunto": "feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)"
-   },
-   {
-    "sha": "2a4c3b1",
-    "data": "2026-12-11",
-    "assunto": "feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)"
-   },
-   {
-    "sha": "23efbbf",
-    "data": "2026-12-11",
-    "assunto": "docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design"
-   },
-   {
-    "sha": "c182b71",
-    "data": "2026-12-11",
-    "assunto": "fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 468,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 102
+    "mudancas": 105
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -156,11 +156,11 @@
     "mudancas": 43
    },
    {
-    "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 34
+    "pasta": "src/styles.css",
+    "mudancas": 35
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "site-supabase/supabase/migrations",
     "mudancas": 34
    },
    {
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 102
+    "mudancas": 105
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "src/styles.css",
@@ -254,15 +254,15 @@
     "mudancas": 19
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 18
-   },
-   {
     "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 18
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 17
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 295
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1297,
-  "arquivos_codigo": 623,
-  "linhas_codigo": 94846,
+  "arquivos_total": 1303,
+  "arquivos_codigo": 628,
+  "linhas_codigo": 95199,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 375,
+  "testes": 377,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 221
@@ -702,6 +702,14 @@
    "arquivos": 1,
    "linhas": 78
   },
+  "shared/businessHours.test.ts": {
+   "arquivos": 1,
+   "linhas": 60
+  },
+  "shared/businessHours.ts": {
+   "arquivos": 1,
+   "linhas": 110
+  },
   "shared/campaignYears.ts": {
    "arquivos": 1,
    "linhas": 23
@@ -729,6 +737,10 @@
   "shared/contactRules.ts": {
    "arquivos": 1,
    "linhas": 31
+  },
+  "shared/holidays.ts": {
+   "arquivos": 1,
+   "linhas": 75
   },
   "shared/ideaLandingPages.ts": {
    "arquivos": 1,
@@ -795,8 +807,8 @@
    "linhas": 1128
   },
   "src/lib": {
-   "arquivos": 177,
-   "linhas": 16952
+   "arquivos": 179,
+   "linhas": 17045
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -804,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 47,
-   "linhas": 8681
+   "linhas": 8694
   },
   "src/test": {
    "arquivos": 1,
@@ -816,7 +828,7 @@
   },
   "tests/api": {
    "arquivos": 48,
-   "linhas": 8644
+   "linhas": 8646
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1038,7 +1050,7 @@
   },
   {
    "arquivo": "src/pages/BackofficePage.tsx",
-   "linhas": 941
+   "linhas": 954
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

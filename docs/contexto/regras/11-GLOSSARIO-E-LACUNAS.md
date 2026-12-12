@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2de477c15` · branch `main` · 2026-12-12 13:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78999707ca` · branch `main` · 2026-12-12 14:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -88,6 +88,7 @@
 | `OccasionKind` (TS) | relacionamento \| cultura \| impacto \| sazonal |  | `src/lib/commemorativeDates.ts` |
 | `SITE_QUOTE_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam' |  | `src/lib/commercialBackofficeContract.ts` |
 | `SITE_NOTIFICATION_SKIP_REASONS` (TS) | 'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible', |  | `src/lib/commercialBackofficeContract.ts` |
+| `QueueWaitTone` (TS) | ok \| warning \| late |  | `src/lib/commercialSla.ts` |
 | `SITE_CONTACT_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'closed', 'spam' |  | `src/lib/contactBackofficeContract.ts` |
 | `SITE_CONTACT_CHANNELS` (TS) | 'email', 'telefone', 'whatsapp' |  | `src/lib/contactBackofficeContract.ts` |
 | `CustomerQuoteStatus` (TS) | new \| triaged \| in_progress \| quoted \| closed |  | `src/lib/customerQuoteContract.ts` |
@@ -112,9 +113,7 @@ _nenhum item encontrado_
 |---|---|---|
 | status | valor `missing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/briefing-assets.ts`<br>`escreve:api/briefing-assets.ts` |
 | status | valor `invalid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/briefing-assets.ts`<br>`escreve:api/briefing-assets.ts` |
-| status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/briefing-assets.ts`<br>`escreve:api/_lib/cronHeartbeats.ts`<br>`escreve:api/briefing-assets.ts` |
 | status | valor `failing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts` |
-| status | valor `late` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts`<br>`compara:src/pages/CommemorativeDatesPage.tsx` |
 | status | valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/quoteReceipt.ts`<br>`compara:src/pages/QuoteSentPage.tsx`<br>`escreve:src/lib/quoteReceipt.ts`<br>`escreve:src/pages/QuotePage.tsx` |
 | status | valor `past` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/CommemorativeDatesPage.tsx` |
 | status | valor `copied` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |

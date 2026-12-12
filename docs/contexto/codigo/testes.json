@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 375,
+ "total": 377,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
   "pytest": 4,
-  "unit": 284
+  "unit": 286
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 142
+   "arquivos": 144
   },
   {
    "padrao": "e2e/",
@@ -275,6 +275,16 @@
    "linhas": 1795,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "shared/businessHours.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "shared/businessHours.ts",
+    "shared/holidays.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "shared/catalogIndexing.test.ts",
@@ -821,6 +831,15 @@
     "src/lib/commercialBackofficeContract.ts"
    ],
    "casos": 24
+  },
+  {
+   "arquivo": "src/lib/commercialSla.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/lib/commercialSla.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/contactBackofficeContract.test.ts",
@@ -1751,7 +1770,7 @@
   {
    "arquivo": "tests/api/contracts/backward-compatibility.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 68,
+   "linhas": 70,
    "testa": [
     "api/contact-requests.ts",
     "api/quote-requests.ts"
@@ -3107,12 +3126,14 @@
   "scripts/validate-product-content.mjs": 1,
   "scripts/validate-visual-approvals.mjs": 1,
   "scripts/validate-voice.mjs": 1,
+  "shared/businessHours.ts": 1,
   "shared/campaignYears.ts": 4,
   "shared/catalogAccess.ts": 1,
   "shared/catalogEditorial.ts": 2,
   "shared/catalogIndexing.ts": 2,
   "shared/catalogMeta.ts": 2,
   "shared/contactRules.ts": 1,
+  "shared/holidays.ts": 1,
   "shared/ideaLandingPages.ts": 5,
   "shared/pageMeta.ts": 2,
   "shared/privacyNotice.ts": 4,
@@ -3173,6 +3194,7 @@
   "src/lib/commemorativeDates.ts": 3,
   "src/lib/commercialBackoffice.ts": 2,
   "src/lib/commercialBackofficeContract.ts": 3,
+  "src/lib/commercialSla.ts": 1,
   "src/lib/connection.ts": 1,
   "src/lib/contactBackofficeContract.ts": 2,
   "src/lib/contactChannels.ts": 1,

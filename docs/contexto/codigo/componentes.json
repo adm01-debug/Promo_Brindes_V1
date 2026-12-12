@@ -627,7 +627,7 @@
     "BackofficePage"
    ],
    "export_default": "BackofficePage",
-   "linhas": 941,
+   "linhas": 954,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

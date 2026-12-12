@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2de477c15` · branch `main` · 2026-12-12 13:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78999707ca` · branch `main` · 2026-12-12 14:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -904,6 +904,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | OccasionKind | relacionamento \| cultura \| impacto \| sazonal | `src/lib/commemorativeDates.ts` |
 | SITE_QUOTE_STATUSES | 'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam' | `src/lib/commercialBackofficeContract.ts` |
 | SITE_NOTIFICATION_SKIP_REASONS | 'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible', | `src/lib/commercialBackofficeContract.ts` |
+| QueueWaitTone | ok \| warning \| late | `src/lib/commercialSla.ts` |
 | SITE_CONTACT_STATUSES | 'new', 'triaged', 'in_progress', 'closed', 'spam' | `src/lib/contactBackofficeContract.ts` |
 | SITE_CONTACT_CHANNELS | 'email', 'telefone', 'whatsapp' | `src/lib/contactBackofficeContract.ts` |
 | CustomerQuoteStatus | new \| triaged \| in_progress \| quoted \| closed | `src/lib/customerQuoteContract.ts` |
@@ -1239,6 +1240,12 @@ _nenhum item encontrado_
 | `API_TIMEOUT_MS` | `20_000` | `api/_lib/validatedHandler.ts` |
 | `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
 | `WEBHOOK_VERSION_HEADER` | `'x-webhook-version'` | `api/_lib/webhookVersion.ts` |
+| `BUSINESS_OPEN_HOUR` | `9` | `shared/businessHours.ts` |
+| `BUSINESS_CLOSE_HOUR` | `18` | `shared/businessHours.ts` |
+| `BUSINESS_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/businessHours.ts` |
+| `MINUTE_MS` | `60_000` | `shared/businessHours.ts` |
+| `HOUR_MS` | `3_600_000` | `shared/businessHours.ts` |
+| `MAX_DAYS` | `1_200` | `shared/businessHours.ts` |
 | `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
 | `LEGACY_PRODUCT_RESOURCE` | `'v_products_public'` | `shared/catalogAccess.ts` |
 | `PUBLIC_PRODUCT_RESOURCE` | `'v_site_products_public'` | `shared/catalogAccess.ts` |
@@ -1269,6 +1276,8 @@ _nenhum item encontrado_
 | `MAX_CATALOG_PAGE` | `10_000` | `src/lib/catalogFilters.ts` |
 | `CATALOG_REQUEST_TIMEOUT_MS` | `12_000` | `src/lib/catalogTransport.ts` |
 | `MAX_REASON_LENGTH` | `120` | `src/lib/clientObservability.ts` |
+| `FIRST_REPLY_SLA_BUSINESS_HOURS` | `4` | `src/lib/commercialSla.ts` |
+| `FIRST_REPLY_WARNING_BUSINESS_HOURS` | `3` | `src/lib/commercialSla.ts` |
 | `COMMERCIAL_PHONE_E164` | `'+551146375517'` | `src/lib/contactChannels.ts` |
 | `COMMERCIAL_PHONE_DISPLAY` | `'(11) 4637-5517'` | `src/lib/contactChannels.ts` |
 | `COMMERCIAL_OPENING_HOURS` | `'Mo-Fr 09:00-18:00'` | `src/lib/contactChannels.ts` |
@@ -1719,7 +1728,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4005 testes em 360 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4019 testes em 362 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1850,6 +1859,7 @@ _nenhum item encontrado_
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
 | `tests/ui/estilos-legibilidade.test.ts` | 10 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) · alvo de toque (E-153) … |
+| `shared/businessHours.test.ts` | 9 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
@@ -1932,6 +1942,7 @@ _nenhum item encontrado_
 | `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
 | `src/lib/catalogTransport.test.ts` | 5 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
 | `src/lib/commercialBackoffice.suppression.test.ts` | 5 | consulta de supressão (cliente) · calcula o sha256 hex do e-mail normalizado como o banco (trim + lower) · envia só o hash à RPC e devolve o resultado validado · propaga o erro da RPC para o chamador tratar (42501 etc.) … |
+| `src/lib/commercialSla.test.ts` | 5 | idade do pedido na fila do back-office · não mostra nada fora dos estágios que esperam primeira resposta · conta horas úteis e escala o tom em 3 h e 4 h · pedido criado no fim de semana não nasce atrasado … |
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |
 | `src/lib/productContent.test.ts` | 5 | loadProductContent (Z-138) · retorna null quando o SKU nao tem arquivo de conteudo · retorna null quando o SKU esta vazio, sem consultar o mapa de modulos · importa o JSON do SKU aberto via import dinamico … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
@@ -2021,9 +2032,7 @@ _nenhum item encontrado_
 | `src/pages/QuotePage.test.ts` | 3 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC |
 | `src/pages/SiteMapPage.test.tsx` | 3 | mapa do site (N-068) · lista as rotas fixas na ordem do site e leva a cada uma · reúne as landings de ideias, coleções e datas da mesma fonte do sitemap |
 | `tests/orphan-refs.node.mjs` | 3 | aponta só o blob que não está na main nem na linha de base · linha de base ausente não é erro; inválida falha com a causa · a linha de base versionada tem veredito legível em toda entrada |
-| `tests/queue-concurrency.node.mjs` | 3 | duas reivindicações concorrentes da fila obtêm conjuntos disjuntos de jobs · recuperação de lease expirada: duas conexões disputam o MESMO job preso, só uma vence · exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo |
-| `tests/run-node-tests.node.mjs` | 3 | E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada · E-173: cada exclusão aponta um script npm existente que roda a suíte em outro workflow · E-173: o gate check usa o alvo único e não reenumera suítes node |
-| … +60 linhas — lista completa em `context.json` | | |
+| … +62 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2111,6 +2120,7 @@ _nenhum item encontrado_
 | D8: a forma aceita a vigente e a anterior; a data-limite da anterior é | `api/_lib/schemas/lead.ts` |
 | E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário | `api/_lib/schemas/lead.ts` |
 | conferirem a regra num lugar só. | `api/_lib/schemas/whatsappEvent.ts` |
+| * Minutos úteis decorridos entre dois instantes, contando apenas o expediente | `shared/businessHours.ts` |
 | de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` | `shared/catalogAccess.ts` |
 | e o cliente repetia a mesma regra no bundle. Resultado: um ambiente com | `shared/catalogAccess.ts` |
 | * `true` quando o recorte não deve disputar indexação. */ | `shared/catalogIndexing.ts` |
@@ -2183,6 +2193,8 @@ _nenhum item encontrado_
 | * A RPC devolve a fila já filtrada por operador. Um item sem `deliveryId` não pode | `src/lib/commercialBackofficeContract.ts` |
 | Resposta fora do contrato não pode virar "sem restrição" — o operador concluiria que | `src/lib/commercialBackofficeContract.ts` |
 | Motivo novo do banco não pode virar "not_exhausted": os dois têm efeitos | `src/lib/commercialBackofficeContract.ts` |
+| * O prazo de primeira resposta vale até alguém assumir o pedido. */ | `src/lib/commercialSla.ts` |
+| inválida ou quando o prazo já foi cumprido. | `src/lib/commercialSla.ts` |
 | * N-150 (equivalente a N-048): o rascunho do contato vive somente nesta aba e expira em 24 horas, | `src/lib/contactDraft.ts` |
 | * MG7: o titular corrige o telefone de um pedido seu ainda em aberto. Mesma regra do servidor (api/_lib/contracts.ts). */ | `src/lib/customerAccount.ts` |
 | Uma leitura remota inválida não deve ser confundida com erro de digitação | `src/lib/customerOccasionFavorites.ts` |
@@ -2242,6 +2254,7 @@ _nenhum item encontrado_
 | Somente uma escrita já concluída pode ser liberada por uma observação | `src/lib/useOccasionFavorites.ts` |
 | `storage` é emitido somente nas outras abas do mesmo navegador. A ação | `src/lib/useOccasionFavorites.ts` |
 | válido, e qualquer 5xx (os nomeados pela decisão — 500, 502, 503 de prazo — | `src/lib/visitorErrors.ts` |
+| * Idade do pedido em horas úteis com o prazo de primeira resposta (Z-222). */ | `src/pages/BackofficePage.tsx` |
 | entrada passaria na RPC, senão o operador descobre o limite por um erro. | `src/pages/BackofficePage.tsx` |
 | um caminho recusado nao pode derrubar o pedido da tela e obrigar o operador | `src/pages/BackofficePage.tsx` |
 | nao pode herdar a recusa do anterior no formulario novo. | `src/pages/BackofficePage.tsx` |

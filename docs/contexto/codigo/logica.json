@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 152,
+ "total": 153,
  "por_camada": {
   "api": 52,
   "context": 3,
-  "lib": 94,
+  "lib": 95,
   "python": 3
  },
  "arquivos": [
@@ -2461,13 +2461,40 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components",
     "lib",
     "pages"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/commercialSla.ts",
+   "camada": "lib",
+   "exports": [
+    "FIRST_REPLY_SLA_BUSINESS_HOURS",
+    "FIRST_REPLY_WARNING_BUSINESS_HOURS",
+    "QueueWaitState",
+    "QueueWaitTone",
+    "queueWaitState"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
