@@ -442,6 +442,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .compare-tray:not(.is-expanded) .compare-tray__body { display: none; }
   .compare-tray__items { grid-template-columns: 1fr; }
   .compare-tray__table-wrap { max-height: 180px; }
+  /* Z-127: o veredito do duelo alongava a tray aberta e ela passava a cobrir a página inteira em 360 px,
+     escondendo as ações do card. O painel ganha teto e rola por dentro; o cabeçalho acompanha a rolagem. */
+  .compare-tray.is-expanded { max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; }
+  .compare-tray.is-expanded .compare-tray__header { position: sticky; top: 0; z-index: 1; background: #171a18; }
   .occasion-grid .occasion-card { min-height: 205px; }
 }
 
