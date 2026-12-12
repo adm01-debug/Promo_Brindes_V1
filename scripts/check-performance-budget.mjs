@@ -285,6 +285,10 @@ try {
   // branches Z-020 (pack do produto), Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281
   // no mesmo build deu 1196,9 KiB; 1198 mantem 1,1 KiB de folga e preserva a
   // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
+  // Recalibrado em 12/12/2026 para 1198/1205 KiB: medicao consolidada das
+  // branches Z-020 (pack do produto), Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281
+  // no mesmo build deu 1196,9 KiB; 1198 mantem 1,1 KiB de folga e preserva a
+  // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
   assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1205 : 1198));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
