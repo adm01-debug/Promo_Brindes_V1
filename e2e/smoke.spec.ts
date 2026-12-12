@@ -599,6 +599,10 @@ test('link persistente revogado para de expor a seleção para quem abre depois'
   await page.waitForLoadState('networkidle');
   await expect(page.getByText('Este link expirou ou foi revogado.')).toBeVisible();
   await expect(page.getByText(product.name)).toHaveCount(0);
+  // UX57: expirado/revogado é estado final — repetir e copiar o link não resolvem.
+  await expect(page.getByRole('button', { name: 'Tentar novamente' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Copiar link' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Ver o catálogo' })).toBeVisible();
   // O botao existe no cabecalho, mas nao serve para nada: fica desabilitado.
   await expect(page.getByRole('button', { name: 'Duplicar e ajustar' })).toBeDisabled();
   // A saida continua existindo: o catalogo segue acessivel pela navegacao.
