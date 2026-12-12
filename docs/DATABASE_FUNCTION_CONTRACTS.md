@@ -105,8 +105,8 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `proposal_file_not_found` (`errcode P0002`) | `publish_site_quote_proposal` (o PDF informado não existe em `storage.objects` no bucket `customer-proposals`) | `siteOperatorErrorMessage` pede para conferir o caminho e enviar o PDF antes de publicar; `isSiteProposalRejected` mostra no formulário | genérico |
 | `quoted_requires_proposal_publication` | `update_site_quote_status` (o estágio `quoted` promete uma proposta no portal) | `allowedStatuses` já omite `quoted`; a RPC recusa como segunda linha de defesa | genérico |
 | `invalid_storage_path` | `publish_site_quote_proposal` (caminho fora do padrão `nome.pdf` do bucket `customer-proposals`) | `siteOperatorErrorMessage` explica que o caminho precisa ser `pasta/arquivo.pdf` | genérico |
-| `contact_request_not_found` (`errcode P0002`) | `update_site_contact_status` (MG9: id que não existe em `contact_requests`) | `src/lib/contactBackofficeContract.ts` — `siteContactErrorMessage`, helper pronto para a aba Contatos (L25); nenhuma tela o chama ainda | genérico |
-| `contact_request_changed_concurrently` (`errcode 40001`) | `update_site_contact_status` (o update condicionado ao status lido não encontrou mais o contato nesse status) | `src/lib/contactBackofficeContract.ts` — `isSiteContactConflict`, helper pronto para a aba Contatos (L25), que deve recarregar a fila e pedir para repetir a ação; nenhuma tela o chama ainda | genérico |
+| `contact_request_not_found` (`errcode P0002`) | `update_site_contact_status` (MG9: id que não existe em `contact_requests`) | `src/lib/contactBackofficeContract.ts` — `siteContactErrorMessage`, usado pela aba Contatos (`src/pages/ContactBackofficePage.tsx`) | genérico |
+| `contact_request_changed_concurrently` (`errcode 40001`) | `update_site_contact_status` (o update condicionado ao status lido não encontrou mais o contato nesse status) | `src/lib/contactBackofficeContract.ts` — `isSiteContactConflict`, usado pela aba Contatos (`src/pages/ContactBackofficePage.tsx`), que recarrega a fila e pede para repetir a ação | genérico |
 
 **Leitura honesta desta tabela**: a maioria das mensagens `invalid_*` de `create_site_*`
 não tem tratamento HTTP específico porque **não deveriam ser alcançáveis** — a validação
@@ -142,9 +142,11 @@ como um `cron.schedule` silenciosamente incompleto.
 
 ## Atendimento a pedido de apagamento do titular (Etapa 32)
 
-Não há painel administrativo neste projeto. Até que exista um, um pedido de
-apagamento (LGPD art. 18) chegado por qualquer canal (e-mail, WhatsApp) é atendido
-manualmente:
+Não há painel administrativo neste projeto. O titular logado já se atende sozinho pela
+Área do Cliente: `public.delete_my_data()` apaga a conta e os dados, e
+`src/lib/customerAccount.ts` (`deleteMyData`) é o botão que a tela chama, com confirmação
+pelo e-mail da conta (E-083). A chamada abaixo continua sendo o caminho para o pedido que
+chega por canal externo (e-mail, WhatsApp), quando não há sessão do titular:
 
 ```sql
 select public.erase_customer_data('email-do-titular@exemplo.com');
@@ -152,8 +154,10 @@ select public.erase_customer_data('email-do-titular@exemplo.com');
 
 Rodar autenticado como `service_role` (Studio > SQL Editor já roda dessa forma). A
 função devolve `storagePathsToRemove` — os PDFs de proposta associados foram apagados do
-banco, mas os objetos no bucket `customer-proposals` do Storage precisam ser removidos
-manualmente a partir dessa lista (`storage.buckets`, via Studio ou pela API do Storage).
+banco e os objetos correspondentes ficam enfileirados em `site_private.storage_deletion_queue`;
+o job de retenção (`api/retention.ts`, via `get_briefing_asset_retention_candidates` e
+`finalize_site_storage_retention`) remove os objetos do bucket e limpa a fila. A lista
+devolvida serve como evidência imediata e para conferência no caso de o job estar parado.
 Guarde a saída da função como evidência de que o pedido foi atendido (data, e-mail,
 contagens) — ela não fica registrada em nenhum lugar além do que você salvar.
 
