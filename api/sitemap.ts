@@ -23,11 +23,12 @@ interface ProductSitemapRow {
   id: string;
   slug: string | null;
   /**
-   * E-134: data publicada como `lastmod`. A view canônica do site
+   * D16(b): o sitemap fica **sem** `lastmod` nos produtos até o canônico
+   * publicar `updated_at`. `created_at` não é data de modificação, e publicá-la
+   * como `lastmod` mentiria para o mecanismo de busca. A view canônica do site
    * (`v_site_products_public`) expõe só `created_at` — conferido no banco: 36
-   * colunas, nenhuma de atualização. A view de reserva (`v_products_public`)
-   * expõe `updated_at`. Então `lastmod` sai com a melhor data que a fonte tem,
-   * e na view padrão isso é a publicação do produto, não a última edição.
+   * colunas, nenhuma de atualização. Só a view de reserva (`v_products_public`)
+   * expõe `updated_at`, e é a única fonte com data real de edição.
    * Acrescentar `updated_at` à view canônica é decisão do projeto canônico,
    * não deste site (AGENTS.md: sem migrations daqui).
    */
@@ -40,9 +41,12 @@ function productDateColumns(resource: string): string {
   return resource === 'v_products_public' ? 'created_at,updated_at' : 'created_at';
 }
 
-/** E-134: melhor data disponível da linha, para o `lastmod` da entrada. */
+/**
+ * D16(b): só a data real de modificação publica `lastmod`. Sem `updated_at` na
+ * fonte, a entrada sai sem `lastmod` — nunca com `created_at` no lugar dela.
+ */
 export function productLastModified(product: ProductSitemapRow): string | null {
-  return product.updated_at?.trim() || product.created_at?.trim() || null;
+  return product.updated_at?.trim() || null;
 }
 
 const MAX_SITEMAP_URLS = 50_000;
