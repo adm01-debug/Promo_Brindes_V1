@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "78999707ca9d6daa08aa00e05ebb59731745b082",
+  "commit": "f91e23de8bf226877fca72195080f3ae2285b71c",
   "branch": "main",
-  "data_commit": "2026-12-12T14:27:47Z",
+  "data_commit": "2026-12-12T15:14:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f91e23d",
+    "data": "2026-12-12",
+    "assunto": "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)"
+   },
    {
     "sha": "7899970",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "3efd125",
     "data": "2026-12-11",
     "assunto": "feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)"
-   },
-   {
-    "sha": "94b3c0d",
-    "data": "2026-12-11",
-    "assunto": "feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)"
    }
   ],
-  "arquivos_mudados_7d": 468,
+  "arquivos_mudados_7d": 472,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 105
+    "mudancas": 106
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 105
+    "mudancas": 106
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -270,16 +270,16 @@
     "mudancas": 17
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 16
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 295
+    "commits": 296
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1303,
-  "arquivos_codigo": 628,
-  "linhas_codigo": 95199,
+  "arquivos_total": 1307,
+  "arquivos_codigo": 631,
+  "linhas_codigo": 95565,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
-  "modulos": 9,
-  "componentes": 62,
+  "modulos": 10,
+  "componentes": 63,
   "hooks": 14,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 377,
+  "testes": 379,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 221
@@ -799,8 +799,8 @@
    "linhas": 210
   },
   "src/components": {
-   "arquivos": 66,
-   "linhas": 6308
+   "arquivos": 68,
+   "linhas": 6583
   },
   "src/context": {
    "arquivos": 10,
@@ -815,8 +815,8 @@
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 47,
-   "linhas": 8694
+   "arquivos": 48,
+   "linhas": 8785
   },
   "src/test": {
    "arquivos": 1,

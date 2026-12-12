@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "78999707ca9d6daa08aa00e05ebb59731745b082",
+  "sha": "f91e23de8bf226877fca72195080f3ae2285b71c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 14:48 UTC",
-  "files_total": 1120,
-  "code_files": 783,
-  "code_lines": 122285,
+  "generated_at": "2026-12-12 15:26 UTC",
+  "files_total": 1124,
+  "code_files": 786,
+  "code_lines": 122651,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "6db3fae9ee906b43",
+ "facts_hash": "279886aecca713fc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   "languages": {
    ".ts": 380,
    ".sql": 154,
-   ".tsx": 146,
+   ".tsx": 149,
    ".mjs": 94,
    ".py": 8,
    ".js": 1
@@ -10061,7 +10061,16 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 52
+    "deps_count": 55
+   },
+   {
+    "path": "",
+    "file": "src/pages/ProductPage.video.test.tsx",
+    "component": "ProductPage.video.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 55
    },
    {
     "path": "",
@@ -10375,7 +10384,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 49
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10693,7 +10702,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 70,
+  "components_count": 73,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -11537,8 +11546,8 @@
   },
   {
    "module": "src/components",
-   "files": 66,
-   "lines": 6308,
+   "files": 68,
+   "lines": 6583,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11577,7 +11586,8 @@
     "RouteTransition.tsx: RouteTransition",
     "SavedSelections.tsx: SavedSelections",
     "SearchAutocomplete.tsx: SearchAutocomplete",
-    "Seo.tsx: Seo"
+    "Seo.tsx: Seo",
+    "ShortVideo.tsx: ShortVideoSource, ShortVideo"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11663,7 +11673,9 @@
     "src/components/SearchAutocomplete.recent.test.tsx",
     "src/components/SearchAutocomplete.test.tsx",
     "src/components/SearchAutocomplete.tsx",
-    "src/components/Seo.tsx"
+    "src/components/Seo.tsx",
+    "src/components/media/ShortVideo.test.tsx",
+    "src/components/media/ShortVideo.tsx"
    ]
   },
   {
@@ -11860,8 +11872,8 @@
   },
   {
    "module": "src/pages",
-   "files": 47,
-   "lines": 8694,
+   "files": 48,
+   "lines": 8785,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11944,6 +11956,7 @@
     "src/pages/PrivacyPage.tsx",
     "src/pages/ProductPage.quantity.test.tsx",
     "src/pages/ProductPage.tsx",
+    "src/pages/ProductPage.video.test.tsx",
     "src/pages/QuotePage.context.test.tsx",
     "src/pages/QuotePage.test.ts",
     "src/pages/QuotePage.tsx",
@@ -17564,6 +17577,11 @@
     "value": "2_000"
    },
    {
+    "file": "src/components/media/ShortVideo.tsx",
+    "name": "VISIBLE_RATIO",
+    "value": "0.6"
+   },
+   {
     "file": "src/context/QuoteCartContext.tsx",
     "name": "NOTICE_MIN_DURATION_MS",
     "value": "10_000"
@@ -19284,6 +19302,10 @@
    {
     "file": "src/components/GlitchText.tsx",
     "line": "'--glitch-before-duration': `${speed * 0.85}s`,"
+   },
+   {
+    "file": "src/components/media/ShortVideo.tsx",
+    "line": "// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -25840,6 +25862,42 @@
     "name": "oferece a busca pelo termo digitado como primeira opção (N-171)"
    },
    {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "ShortVideo (Z-067)"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "não renderiza nada quando o conteúdo não tem vídeo"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "carrega sob demanda, sem som e com a legenda em texto"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "toca ao entrar 60% na tela e registra o play uma única vez"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "pausa ao sair da tela"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "com menos animação, fica no poster até o visitante pedir play"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "com play recusado pelo navegador, deixa o botão de reproduzir"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "se o arquivo falha, fica o poster com aviso e sem controles"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "o botão de som liga e desliga o áudio com rótulo acessível"
+   },
+   {
     "file": "src/context/CustomerAuthContext.test.tsx",
     "name": "inicialização da autenticação do cliente"
    },
@@ -29278,6 +29336,18 @@
    {
     "file": "src/pages/ProductPage.quantity.test.tsx",
     "name": "nao anuncia ajuste quando a quantidade e aceita"
+   },
+   {
+    "file": "src/pages/ProductPage.video.test.tsx",
+    "name": "vídeo curto de uso na ficha (Z-067)"
+   },
+   {
+    "file": "src/pages/ProductPage.video.test.tsx",
+    "name": "não mostra bloco de vídeo quando o SKU não tem conteúdo editorial"
+   },
+   {
+    "file": "src/pages/ProductPage.video.test.tsx",
+    "name": "mostra o vídeo de uso quando o SKU tem vídeo publicado"
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
@@ -51525,6 +51595,39 @@
     "E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts."
    ]
   },
+  "src/components/media/ShortVideo.test.tsx": {
+   "path": "src/components/media/ShortVideo.test.tsx",
+   "lines": 133,
+   "is_test": true,
+   "tests": [
+    "ShortVideo (Z-067)",
+    "não renderiza nada quando o conteúdo não tem vídeo",
+    "carrega sob demanda, sem som e com a legenda em texto",
+    "toca ao entrar 60% na tela e registra o play uma única vez",
+    "pausa ao sair da tela",
+    "com menos animação, fica no poster até o visitante pedir play",
+    "com play recusado pelo navegador, deixa o botão de reproduzir",
+    "se o arquivo falha, fica o poster com aviso e sem controles",
+    "o botão de som liga e desliga o áudio com rótulo acessível"
+   ]
+  },
+  "src/components/media/ShortVideo.tsx": {
+   "path": "src/components/media/ShortVideo.tsx",
+   "lines": 142,
+   "exports": [
+    "interface ShortVideoSource",
+    "function ShortVideo"
+   ],
+   "params": [
+    {
+     "name": "VISIBLE_RATIO",
+     "value": "0.6"
+    }
+   ],
+   "percents": [
+    "// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,"
+   ]
+  },
   "src/context/CustomerAuthContext.test.tsx": {
    "path": "src/context/CustomerAuthContext.test.tsx",
    "lines": 135,
@@ -56330,7 +56433,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 259,
+   "lines": 281,
    "exports": [
     "function ProductPage"
    ],
@@ -56339,6 +56442,24 @@
      "field": "product-quantity",
      "rules": "type=number, min=product.minQuantity, max=999999, min"
     }
+   ]
+  },
+  "src/pages/ProductPage.video.test.tsx": {
+   "path": "src/pages/ProductPage.video.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/produto/:identifier",
+     "component": "ProductPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "vídeo curto de uso na ficha (Z-067)",
+    "não mostra bloco de vídeo quando o SKU não tem conteúdo editorial",
+    "mostra o vídeo de uso quando o SKU tem vídeo publicado"
    ]
   },
   "src/pages/QuotePage.context.test.tsx": {
@@ -59831,10 +59952,25 @@
   }
  },
  "git": {
-  "sha": "78999707ca9d6daa08aa00e05ebb59731745b082",
+  "sha": "f91e23de8bf226877fca72195080f3ae2285b71c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f91e23d",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/analytics-contract-baseline.json",
+     "src/components/media/ShortVideo.test.tsx",
+     "src/components/media/ShortVideo.tsx",
+     "src/components/media/media.css",
+     "src/pages/ProductPage.tsx",
+     "src/pages/ProductPage.video.test.tsx"
+    ]
+   },
    {
     "sha": "7899970",
     "date": "2026-12-12",
@@ -60195,115 +60331,6 @@
      "docs/RUNBOOK_ROTACAO_SEGREDOS.md",
      "tests/scripts/operational-docs.test.ts"
     ]
-   },
-   {
-    "sha": "0901170",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)",
-    "files": [
-     ".claude/hooks/session-start.sh",
-     ".env.example",
-     ".github/workflows/automation-local.yml",
-     "api/_lib/contractVersion.ts",
-     "api/_lib/contracts.ts",
-     "api/_lib/leadHandler.ts",
-     "api/_lib/schemas/lead.ts",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/CONTRATOS_API.md",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/GUIA_DE_VOZ.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_RESTORE_SITE.md",
-     "docs/RUNBOOK_VERIFICACAO_DB.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "e2e/journey.spec.ts",
-     "e2e/navigation.spec.ts",
-     "e2e/smoke.spec.ts",
-     "package.json",
-     "requirements-graphify.in",
-     "requirements-graphify.txt",
-     "scripts/_lib/supabaseDbQuery.mjs",
-     "scripts/automation.config.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/site-operator.mjs",
-     "shared/catalogEditorial.ts",
-     "shared/pageMeta.ts",
-     "shared/privacyNotice.ts",
-     "shared/site-database.types.ts",
-     "shared/siteMap.ts",
-     "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
-     "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql",
-     "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql",
-     "site-supabase/supabase/tests/database/briefing_assets.test.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-     "src/App.tsx",
-     "src/components/CampaignFinder.test.tsx",
-     "src/components/CampaignFinder.tsx",
-     "src/components/ContextualFaq.tsx",
-     "src/components/ConversationForm.test.tsx",
-     "src/components/ConversationForm.tsx",
-     "src/components/Layout.tsx",
-     "src/components/ProductApplications.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/SavedSelections.test.tsx",
-     "src/components/SavedSelections.tsx",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/briefingAssets.ts",
-     "src/lib/catalog.test.ts",
-     "src/lib/catalogFilters.test.ts",
-     "src/lib/catalogFilters.ts",
-     "src/lib/catalogLibrary.test.ts",
-     "src/lib/catalogLibrary.ts",
-     "src/lib/contactRequest.test.ts",
-     "src/lib/customerAccount.ts",
-     "src/lib/customerOccasionFavorites.ts",
-     "src/lib/customerSelections.test.ts",
-     "src/lib/customerSelections.ts",
-     "src/lib/http.test.ts",
-     "src/lib/http.ts",
-     "src/lib/navigation.ts",
-     "src/lib/productApplications.ts",
-     "src/lib/quoteRequest.test.ts",
-     "src/lib/sharedSelection.test.ts",
-     "src/lib/sharedSelection.ts",
-     "src/lib/useOccasionFavorites.test.tsx",
-     "src/lib/useOccasionFavorites.ts",
-     "src/lib/visitorErrors.test.ts",
-     "src/lib/visitorErrors.ts",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/CustomerAccountPage.test.tsx",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/HomePage.tsx",
-     "src/pages/IdeaIndexPage.tsx",
-     "src/pages/PrivacyPage.test.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SiteMapPage.tsx",
-     "tests/api/contracts/lead-schema-parity.contract.test.ts",
-     "tests/api/contracts/leadContractHarness.ts",
-     "tests/api/contracts/response-shapes.contract.test.ts",
-     "tests/api/contracts/validation-matrix.contract.test.ts",
-     "tests/api/lead-requests.test.ts",
-     "tests/api/privacy-notice-version.test.ts",
-     "tests/api/site-page.test.ts",
-     "tests/check-performance-budget.node.mjs",
-     "tests/fixtures/api/v1/lead-errors.json",
-     "tests/scripts/docs-inventarios.test.ts",
-     "tests/session-start-hook.node.mjs",
-     "tests/site-operator.node.mjs",
-     "tests/ui/barreira-erro-por-rota.test.tsx",
-     "tests/ui/glossario-jornada.test.ts",
-     "tests/ui/menu-ativo-secao.test.tsx",
-     "tests/ui/seo-shell-infra.test.tsx",
-     "tests/ui/vocabulario-navegacao.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -60316,39 +60343,19 @@
     5
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    3
-   ],
-   [
-    "src/components/Layout.tsx",
-    3
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
-    3
-   ],
-   [
-    "src/pages/PrivacyPage.tsx",
-    3
-   ],
-   [
-    "tests/api/lead-requests.test.ts",
-    3
-   ],
-   [
     "src/pages/ProductPage.tsx",
     3
    ],
    [
-    "e2e/smoke.spec.ts",
-    3
-   ],
-   [
-    "src/pages/QuotePage.tsx",
+    "scripts/check-performance-budget.mjs",
     2
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "src/components/Layout.tsx",
+    2
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
     2
    ],
    [
@@ -60356,36 +60363,56 @@
     2
    ],
    [
-    "tests/scripts/docs-inventarios.test.ts",
+    "src/pages/PrivacyPage.tsx",
     2
    ],
    [
-    "src/lib/analytics.test.ts",
+    "tests/api/lead-requests.test.ts",
     2
    ],
    [
-    "src/lib/customerAccount.ts",
+    "e2e/smoke.spec.ts",
     2
    ],
    [
-    "package.json",
+    ".github/workflows/release.yml",
     2
    ],
    [
-    "shared/privacyNotice.ts",
-    2
+    "scripts/analytics-contract-baseline.json",
+    1
    ],
    [
-    "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    2
+    "src/components/media/ShortVideo.test.tsx",
+    1
    ],
    [
-    "tests/api/contracts/leadContractHarness.ts",
-    2
+    "src/components/media/ShortVideo.tsx",
+    1
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    2
+    "src/components/media/media.css",
+    1
+   ],
+   [
+    "src/pages/ProductPage.video.test.tsx",
+    1
+   ],
+   [
+    "shared/businessHours.test.ts",
+    1
+   ],
+   [
+    "shared/businessHours.ts",
+    1
+   ],
+   [
+    "shared/holidays.ts",
+    1
+   ],
+   [
+    "src/lib/commercialSla.test.ts",
+    1
    ]
   ]
  }

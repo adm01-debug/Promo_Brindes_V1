@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78999707ca` · branch `main` · 2026-12-12 14:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f91e23de8b` · branch `main` · 2026-12-12 15:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1168,6 +1168,7 @@ _nenhum item encontrado_
 | `// denominador com 0% sem que nenhuma linha tivesse sido removida.` | `vite.config.ts` |
 | `// 1000 jobs sintéticos, 10% de falha injetada, duas rodadas) — p95 real de tempo de` | `api/notifications.ts` |
 | `'--glitch-before-duration': `${speed * 0.85}s`,` | `src/components/GlitchText.tsx` |
+| `// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,` | `src/components/media/ShortVideo.tsx` |
 | `* mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o` | `src/lib/analytics.ts` |
 | `// 10% depois de 30 dias é desligada pela flag e volta para "adiada".` | `src/lib/featureFlags.ts` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
@@ -1266,6 +1267,7 @@ _nenhum item encontrado_
 | `MAX_EMAIL_LENGTH` | `254` | `src/components/BackofficeSuppressionLookup.tsx` |
 | `MAX_RESULTS` | `5` | `src/components/BackofficeSuppressionLookup.tsx` |
 | `CONFIRMATION_MS` | `2_000` | `src/components/BriefingAssetUploader.tsx` |
+| `VISIBLE_RATIO` | `0.6` | `src/components/media/ShortVideo.tsx` |
 | `NOTICE_MIN_DURATION_MS` | `10_000` | `src/context/QuoteCartContext.tsx` |
 | `FEED_VIEW_ITEM_LIMIT` | `20` | `src/lib/analytics.ts` |
 | `FEED_VIEW_SESSION_RATE` | `0.2` | `src/lib/analytics.ts` |
@@ -1728,7 +1730,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4019 testes em 362 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4031 testes em 364 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1863,6 +1865,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
+| `src/components/media/ShortVideo.test.tsx` | 9 | ShortVideo (Z-067) · não renderiza nada quando o conteúdo não tem vídeo · carrega sob demanda, sem som e com a legenda em texto · toca ao entrar 60% na tela e registra o play uma única vez … |
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
@@ -2029,10 +2032,9 @@ _nenhum item encontrado_
 | `src/lib/searchRelevance.test.ts` | 3 | baseline editorial de relevância · mantém cobertura integral do corpus versionado · expõe falhas em vez de arredondar a métrica |
 | `src/lib/useOnlineStatus.test.ts` | 3 | useOnlineStatus · acompanha os eventos online e offline do navegador · le o estado atual ao montar |
 | `src/pages/ProductPage.quantity.test.tsx` | 3 | quantidade estimada na ficha do produto (CA 057) · explica quando a quantidade digitada fica abaixo do minimo · nao anuncia ajuste quando a quantidade e aceita |
+| `src/pages/ProductPage.video.test.tsx` | 3 | vídeo curto de uso na ficha (Z-067) · não mostra bloco de vídeo quando o SKU não tem conteúdo editorial · mostra o vídeo de uso quando o SKU tem vídeo publicado |
 | `src/pages/QuotePage.test.ts` | 3 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC |
-| `src/pages/SiteMapPage.test.tsx` | 3 | mapa do site (N-068) · lista as rotas fixas na ordem do site e leva a cada uma · reúne as landings de ideias, coleções e datas da mesma fonte do sitemap |
-| `tests/orphan-refs.node.mjs` | 3 | aponta só o blob que não está na main nem na linha de base · linha de base ausente não é erro; inválida falha com a causa · a linha de base versionada tem veredito legível em toda entrada |
-| … +62 linhas — lista completa em `context.json` | | |
+| … +64 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

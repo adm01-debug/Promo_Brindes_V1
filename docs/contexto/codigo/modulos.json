@@ -341,6 +341,42 @@
    ]
   },
   {
+   "modulo": "components/media",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 142,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "context",
    "arquivos": 5,
    "testes": 5,
@@ -552,6 +588,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/media",
     "context",
     "pages"
    ],
@@ -597,8 +634,8 @@
   {
    "modulo": "pages",
    "arquivos": 23,
-   "testes": 24,
-   "linhas": 5942,
+   "testes": 25,
+   "linhas": 5964,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -727,6 +764,7 @@
    "depende_de_modulos": [
     "api/_lib",
     "components",
+    "components/media",
     "context",
     "lib",
     "shared"

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 300,
- "arestas": 751,
+ "nos": 301,
+ "arestas": 755,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 43
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -53,6 +53,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/context/QuoteCartContext.tsx",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/lib/campaignBrief.ts",
    "importado_por": 13
   },
@@ -62,10 +66,6 @@
   },
   {
    "arquivo": "src/components/InternalBreadcrumbs.tsx",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 12
   },
   {
@@ -198,7 +198,6 @@
   "src/lib/featureFlags.ts",
   "src/lib/image/palette.ts",
   "src/lib/image/whiteToAlpha.ts",
-  "src/lib/productContent.ts",
   "src/lib/searchRelevance.ts",
   "src/lib/useIsMobileViewport.ts"
  ],
@@ -206,11 +205,11 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 3
+   "importado_por": 4
   },
   {
    "modulo": "pages",
-   "depende_de": 5,
+   "depende_de": 6,
    "importado_por": 1
   },
   {
@@ -236,6 +235,11 @@
   {
    "modulo": "api",
    "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/media",
+   "depende_de": 1,
    "importado_por": 1
   },
   {

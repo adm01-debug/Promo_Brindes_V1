@@ -1866,14 +1866,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "usado_por_modulos": [
     "components",
+    "components/media",
     "context",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 10,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {
@@ -3378,10 +3379,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/productLimits.ts",

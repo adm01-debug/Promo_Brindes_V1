@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `78999707ca9d6daa08aa00e05ebb59731745b082` (2026-12-12T14:27:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f91e23de8bf226877fca72195080f3ae2285b71c` (2026-12-12T15:14:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (526), Markdown (221), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (11), Python (8)
+- linguagens: TypeScript (529), Markdown (221), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (12), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1303 |
-| arquivos_codigo | 628 |
-| linhas_codigo | 95199 |
+| arquivos_total | 1307 |
+| arquivos_codigo | 631 |
+| linhas_codigo | 95565 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
 | itens_menu | 8 |
-| modulos | 9 |
-| componentes | 62 |
+| modulos | 10 |
+| componentes | 63 |
 | hooks | 14 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 97 |
 | cron_jobs | 0 |
-| testes | 377 |
+| testes | 379 |
 | workflows | 22 |
 | scripts | 52 |
 | docs_md | 221 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23)
-- componentes: src/components (36), src/pages (23), src/context (2)
+- componentes: src/components (37), src/pages (23), src/context (2)
 - hooks: src/lib (12), src/context (2)
 - servicos_logica: src/lib (95), api/_lib (34), src/context (3)
-- testes: tests/ (149), co-localizado (*.test) (144), e2e/ (26)
+- testes: tests/ (149), co-localizado (*.test) (146), e2e/ (26)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -183,7 +183,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (105)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (106)
 - e2e/smoke.spec.ts (48)
 - package.json (38)
 - src/styles.css (37)
@@ -197,7 +197,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (19)
 - docs/DATABASE_SCHEMA.md (19)
-- src/pages/ProductPage.tsx (18)
+- src/pages/ProductPage.tsx (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -437,6 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `f91e23d` feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)
 - 2026-12-12 `7899970` feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)
 - 2026-12-12 `fcaa03c` fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)
 - 2026-12-12 `8401cde` docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)
@@ -451,7 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `8f2e810` fix: e-mail comercial num unico helper (D12/PF-126) (#550)
 - 2026-12-12 `11ea110` fix: voltar pelo historico medido com a superficie back (N-027) (#552)
 - 2026-12-12 `a8fdc0b` test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)
-- 2026-12-12 `b7b9743` fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

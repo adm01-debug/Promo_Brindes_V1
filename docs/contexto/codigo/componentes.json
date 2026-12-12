@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 62,
+ "total": 63,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -306,6 +306,21 @@
     "useOverlayHistory",
     "useQuoteCart"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/media/ShortVideo.tsx",
+   "exports": [
+    "ShortVideo",
+    "ShortVideoSource"
+   ],
+   "export_default": null,
+   "linhas": 142,
+   "dominio": "components/media",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -865,7 +880,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 259,
+   "linhas": 281,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

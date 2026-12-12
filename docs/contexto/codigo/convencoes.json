@@ -6,7 +6,7 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (36)",
+   "src/components (37)",
    "src/pages (23)",
    "src/context (2)"
   ],
@@ -21,7 +21,7 @@
   ],
   "testes": [
    "tests/ (149)",
-   "co-localizado (*.test) (144)",
+   "co-localizado (*.test) (146)",
    "e2e/ (26)"
   ],
   "edge_functions": null,
@@ -46,17 +46,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (62)"
+  ".tsx (63)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)",
    "feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)",
    "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)",
    "docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)",
-   "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)",
-   "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)"
+   "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
