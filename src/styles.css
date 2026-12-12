@@ -413,6 +413,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* O texto "(difere)" só para leitor de tela (E-095) fica preso à célula; sem isso ele escapava da rolagem da tabela e alargava a página no celular. */
 .compare-tray td.is-different { position: relative; background: rgb(217 255 63 / 13%); }
 .compare-tray__notice { margin: 0 0 12px; padding: 9px 11px; border-left: 3px solid var(--acid); color: #eef2ee; background: #292d2a; font-size: .68rem; line-height: 1.45; }
+.compare-tray__duel { margin-top: 12px; padding: 12px 14px; border: 1px solid #3e4540; border-left: 3px solid #8df6b8; border-radius: 10px; background: #23272a; }
+.compare-tray__duel-headline { margin: 0; color: #f4f7f4; font-family: 'Space Grotesk', sans-serif; font-size: .82rem; font-weight: 800; line-height: 1.3; }
+.compare-tray__duel ul { margin: 8px 0 0; padding-left: 17px; color: #c8cec9; font-size: .68rem; line-height: 1.5; }
+.compare-tray__duel-note { margin: 8px 0 0; color: #98a09a; font-size: .625rem; line-height: 1.45; }
 .compare-tray th { width: 150px; color: #8df6b8; font-weight: 750; }
 .compare-tray thead th { width: auto; color: #fff; background: #292d2a; }
 .compare-tray thead th:first-child { width: 150px; color: #8df6b8; }
@@ -438,6 +442,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .compare-tray:not(.is-expanded) .compare-tray__body { display: none; }
   .compare-tray__items { grid-template-columns: 1fr; }
   .compare-tray__table-wrap { max-height: 180px; }
+  /* Z-127: o veredito do duelo alongava a tray aberta e ela passava a cobrir a página inteira em 360 px,
+     escondendo as ações do card. O painel ganha teto e rola por dentro; o cabeçalho acompanha a rolagem. */
+  .compare-tray.is-expanded { max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; }
+  .compare-tray.is-expanded .compare-tray__header { position: sticky; top: 0; z-index: 1; background: #171a18; }
   .occasion-grid .occasion-card { min-height: 205px; }
 }
 

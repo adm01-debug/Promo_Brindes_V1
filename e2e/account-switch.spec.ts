@@ -91,7 +91,7 @@ const draftOfA = JSON.stringify({
 
 test('troca de A para B na mesma aba: sair e entrar com senha não deixa nada de A para B (NOVO-UX-03)', async ({ page }) => {
   await mockTwoAccounts(page);
-  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selecaoNoNavegador, [`session:${QUOTE_DRAFT_STORAGE_KEY}`]: draftOfA });
+  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selecaoNoNavegador, [QUOTE_DRAFT_STORAGE_KEY]: draftOfA });
 
   await page.goto('/minha-conta');
   await expectAccountOf(page, titularA);
@@ -122,7 +122,7 @@ test('troca de A para B na mesma aba: sair e entrar com senha não deixa nada de
 
 test('troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03)', async ({ page, context }) => {
   await mockTwoAccounts(page);
-  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selecaoNoNavegador, [`session:${QUOTE_DRAFT_STORAGE_KEY}`]: draftOfA });
+  await signInByStorage(page, titularA, { [SELECTION_STORAGE_KEY]: selecaoNoNavegador, [QUOTE_DRAFT_STORAGE_KEY]: draftOfA });
   await page.goto('/minha-conta');
   await expectAccountOf(page, titularA);
   await expect(page.getByRole('heading', { name: 'Seleção do titular A' })).toBeVisible();
@@ -149,7 +149,7 @@ test('troca direta de A para B sem sair: o link de acesso de B aberto no navegad
   await expectAccountOf(page, titularB);
   await expect(page.getByRole('region', { name: 'Suas seleções salvas' })).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'Seleção do titular A' })).toHaveCount(0);
-  await expect.poll(() => page.evaluate((key) => sessionStorage.getItem(key), QUOTE_DRAFT_STORAGE_KEY)).toBeNull();
+  await expect.poll(() => page.evaluate((key) => localStorage.getItem(key), QUOTE_DRAFT_STORAGE_KEY)).toBeNull();
   await linkTab.close();
 
   await page.goto('/orcamento');

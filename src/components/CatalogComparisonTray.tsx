@@ -1,6 +1,8 @@
 import { X } from 'lucide-react';
+import { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { productLinkState } from '../lib/catalogReturn';
+import { duelProducts } from '../lib/duel';
 import { replaceBrokenProductImage } from '../lib/images';
 import type { CatalogProduct } from '../types';
 
@@ -22,6 +24,8 @@ interface CatalogComparisonTrayProps {
 /** Painel local de decisão separado do radar para manter a página focada na busca. */
 export function CatalogComparisonTray({ comparison, expanded, notice, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
   const location = useLocation();
+  const [first, second] = comparison;
+  const duel = useMemo(() => (first && second ? duelProducts(first, second) : null), [first, second]);
   if (!comparison.length) return null;
   const linkState = productLinkState(location.pathname, location.search);
   return (
@@ -67,6 +71,13 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
                   })}</tr>)}
                 </tbody>
               </table>
+            </div>
+          )}
+          {duel && (
+            <div className="compare-tray__duel" role="note">
+              <p className="compare-tray__duel-headline">{duel.headline}</p>
+              {duel.reasons.length > 0 && <ul>{duel.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
+              <p className="compare-tray__duel-note">Recomendação a partir do que o catálogo publica. Preço, prazo e amostra são confirmados no briefing.</p>
             </div>
           )}
         </div>

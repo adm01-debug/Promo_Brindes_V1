@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { commemorativeOccasions, easterDate, filterOccasions, leadWeeksWindow, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, planningDeadline, planningStatus, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
+import { agendaFileYears, agendaYearWarning, commemorativeOccasions, easterDate, filterOccasions, leadWeeksWindow, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, planningDeadline, planningStatus, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
 
 describe('commemorativeDates', () => {
   it('calcula datas móveis brasileiras sem depender do fuso do navegador', () => {
@@ -163,5 +163,25 @@ describe('commemorativeDates', () => {
     expect(toDateKey(planningDeadline(occasion, dentro))).toBe('2026-09-25');
     expect(planningStatus(occasion, depois)).toBe('past');
     expect(toDateKey(planningDeadline(occasion, depois))).toBe('2026-11-01');
+  });
+});
+
+describe('agendaYearWarning (Z-227/Q11)', () => {
+  it('avisa em dezembro quando a agenda do ano seguinte não existe', () => {
+    const warning = agendaYearWarning(new Date('2027-12-20T12:00:00.000Z'), ['content/datas/2027.json']);
+    expect(warning).toContain('2028');
+    expect(warning).toContain('11 dias');
+  });
+
+  it('não avisa quando o arquivo do ano seguinte já foi publicado', () => {
+    expect(agendaYearWarning(new Date('2027-12-20T12:00:00.000Z'), ['content/datas/2027.json', 'content/datas/2028.json'])).toBeNull();
+  });
+
+  it('não avisa antes dos últimos 60 dias do ano', () => {
+    expect(agendaYearWarning(new Date('2027-06-01T12:00:00.000Z'), ['content/datas/2027.json'])).toBeNull();
+  });
+
+  it('lê os anos publicados a partir dos nomes de arquivo', () => {
+    expect(agendaFileYears(['content/datas/2026.json', 'content/datas/2027.json', 'content/datas/README.md'])).toEqual([2026, 2027]);
   });
 });
