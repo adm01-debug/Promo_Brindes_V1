@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 153,
+ "total": 155,
  "por_camada": {
   "api": 52,
   "context": 3,
-  "lib": 95,
+  "lib": 97,
   "python": 3
  },
  "arquivos": [
@@ -1855,7 +1855,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 467,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1866,10 +1866,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "usado_por_modulos": [
     "components",
     "components/media",
+    "components/product",
     "context",
     "lib",
     "pages"
@@ -2579,9 +2580,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -3379,8 +3381,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/product",
     "pages"
    ],
    "coberto_por_testes": 2,
@@ -3406,6 +3409,65 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productPack.ts",
+   "camada": "lib",
+   "exports": [
+    "PackData",
+    "PackField",
+    "PackPhoto",
+    "PackTechnique",
+    "buildPackPdf",
+    "packFileName",
+    "textWidth"
+   ],
+   "export_default": null,
+   "linhas": 373,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "qrcode"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/product",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productPackData.ts",
+   "camada": "lib",
+   "exports": [
+    "buildPackData",
+    "packFields",
+    "packLeadTime",
+    "packMinQuantity",
+    "packTechniques"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -4174,7 +4236,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
     "lib",

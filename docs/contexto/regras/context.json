@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f91e23de8bf226877fca72195080f3ae2285b71c",
+  "sha": "3d4606587d979aa9366b75854008786e3ef1af24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 15:26 UTC",
-  "files_total": 1124,
-  "code_files": 786,
-  "code_lines": 122651,
+  "generated_at": "2026-12-12 16:47 UTC",
+  "files_total": 1132,
+  "code_files": 794,
+  "code_lines": 123517,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "279886aecca713fc",
+ "facts_hash": "1a30bb090929d784",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,9 +365,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 380,
+   ".ts": 386,
    ".sql": 154,
-   ".tsx": 149,
+   ".tsx": 151,
    ".mjs": 94,
    ".py": 8,
    ".js": 1
@@ -10061,7 +10061,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -10070,7 +10070,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -10384,7 +10384,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10702,7 +10702,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 73,
+  "components_count": 75,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -11133,8 +11133,8 @@
   },
   {
    "module": "e2e",
-   "files": 26,
-   "lines": 4845,
+   "files": 27,
+   "lines": 4928,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11146,6 +11146,7 @@
    "deps": [
     "@axe-core/playwright",
     "@playwright/test",
+    "node:fs",
     "node:module"
    ],
    "imports_modules": [],
@@ -11168,6 +11169,7 @@
     "e2e/performance-fonts.spec.ts",
     "e2e/performance-network.spec.ts",
     "e2e/product-detail.spec.ts",
+    "e2e/product-pack.spec.ts",
     "e2e/skip-links.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/viewports.spec.ts",
@@ -11546,8 +11548,8 @@
   },
   {
    "module": "src/components",
-   "files": 68,
-   "lines": 6583,
+   "files": 70,
+   "lines": 6724,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11587,11 +11589,13 @@
     "SavedSelections.tsx: SavedSelections",
     "SearchAutocomplete.tsx: SearchAutocomplete",
     "Seo.tsx: Seo",
-    "ShortVideo.tsx: ShortVideoSource, ShortVideo"
+    "ShortVideo.tsx: ShortVideoSource, ShortVideo",
+    "DownloadPackButton.tsx: DownloadPackButton"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
-    "RouteFallback.test.tsx: N-088: a região de espera da troca de rota declarava role=\"status\" com três quadros vazios e um aria-label. Em elemento não interativo o aria-label não é anunciado de forma confiável como conteúdo da região viva: o leitor de tela percebia a mudança e não recebia texto nenhum."
+    "RouteFallback.test.tsx: N-088: a região de espera da troca de rota declarava role=\"status\" com três quadros vazios e um aria-label. Em elemento não interativo o aria-label não é anunciado de forma confiável como conteúdo da região viva: o leitor de tela percebia a mudança e não recebia texto nenhum.",
+    "DownloadPackButton.tsx: Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique."
    ],
    "deps": [
     "@testing-library/react",
@@ -11675,7 +11679,9 @@
     "src/components/SearchAutocomplete.tsx",
     "src/components/Seo.tsx",
     "src/components/media/ShortVideo.test.tsx",
-    "src/components/media/ShortVideo.tsx"
+    "src/components/media/ShortVideo.tsx",
+    "src/components/product/DownloadPackButton.test.tsx",
+    "src/components/product/DownloadPackButton.tsx"
    ]
   },
   {
@@ -11719,8 +11725,8 @@
   },
   {
    "module": "src/lib",
-   "files": 179,
-   "lines": 17045,
+   "files": 183,
+   "lines": 17674,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11776,6 +11782,7 @@
     "@supabase/supabase-js",
     "@testing-library/react",
     "@vercel/analytics",
+    "qrcode",
     "react",
     "react-router-dom",
     "vitest"
@@ -11873,7 +11880,7 @@
   {
    "module": "src/pages",
    "files": 48,
-   "lines": 8785,
+   "lines": 8787,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11982,6 +11989,19 @@
    "imports_modules": [],
    "file_list": [
     "src/test/setup.ts"
+   ]
+  },
+  {
+   "module": "src/types",
+   "files": 1,
+   "lines": 11,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "src/types/qrcode-core.d.ts"
    ]
   },
   {
@@ -15492,6 +15512,10 @@
     "text": "lugar de um limite esconde que o dado falta e sugere restrição inexistente."
    },
    {
+    "file": "src/lib/productPack.ts",
+    "text": "* Texto no lugar da foto quando ela nao pode ser buscada (aviso, nunca trava). */"
+   },
+   {
     "file": "src/lib/productSeo.ts",
     "text": "de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do"
    },
@@ -17722,6 +17746,56 @@
     "value": "86_400_000"
    },
    {
+    "file": "src/lib/productPack.ts",
+    "name": "PAGE_WIDTH",
+    "value": "595.28"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "PAGE_HEIGHT",
+    "value": "841.89"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "MARGIN",
+    "value": "40"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "QR_SIZE",
+    "value": "70.87"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "INK",
+    "value": "'0.129 0.149 0.141'"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "MUTED",
+    "value": "'0.420 0.451 0.431'"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "LINE",
+    "value": "'0.820 0.839 0.820'"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "PAPER",
+    "value": "'0.969 0.969 0.949'"
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "name": "ACCENT",
+    "value": "'0.051 0.420 0.271'"
+   },
+   {
+    "file": "src/lib/productPackData.ts",
+    "name": "LEAD_TIME_FALLBACK",
+    "value": "'Consulte gravação e prazo com nosso time de especialistas'"
+   },
+   {
     "file": "src/lib/progressTrail.ts",
     "name": "KIT_CATEGORY_THRESHOLD",
     "value": "3"
@@ -18171,6 +18245,24 @@
     "file": "src/components/SavedSelections.tsx",
     "field": "type",
     "value": "delete",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackButton.tsx",
+    "field": "state",
+    "value": "working",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackButton.tsx",
+    "field": "state",
+    "value": "working",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackButton.tsx",
+    "field": "state",
+    "value": "error",
     "kind": "compara"
    },
    {
@@ -19254,6 +19346,10 @@
     "line": "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
    },
    {
+    "file": "src/components/product/DownloadPackButton.tsx",
+    "line": "setTimeout(() => URL.revokeObjectURL(href), 4000);"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
    },
@@ -19314,6 +19410,10 @@
    {
     "file": "src/lib/featureFlags.ts",
     "line": "// 10% depois de 30 dias é desligada pela flag e volta para \"adiada\"."
+   },
+   {
+    "file": "src/lib/productPack.ts",
+    "line": "canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …"
    },
    {
     "file": "src/pages/IdeaLandingPage.tsx",
@@ -19540,6 +19640,18 @@
    {
     "file": "e2e/product-detail.spec.ts",
     "name": "ficha compacta mantém contraste, rótulos e semântica acessíveis"
+   },
+   {
+    "file": "e2e/product-pack.spec.ts",
+    "name": "pack do produto baixa um PDF de uma página com o código e sem preço"
+   },
+   {
+    "file": "e2e/product-pack.spec.ts",
+    "name": "pack sai com o aviso da foto quando a imagem não pode ser embutida"
+   },
+   {
+    "file": "e2e/product-pack.spec.ts",
+    "name": "foto PNG do produto entra embutida no PDF"
    },
    {
     "file": "e2e/skip-links.spec.ts",
@@ -25898,6 +26010,18 @@
     "name": "o botão de som liga e desliga o áudio com rótulo acessível"
    },
    {
+    "file": "src/components/product/DownloadPackButton.test.tsx",
+    "name": "DownloadPackButton"
+   },
+   {
+    "file": "src/components/product/DownloadPackButton.test.tsx",
+    "name": "gera o PDF no clique, salva o arquivo e registra o evento com sku e cor"
+   },
+   {
+    "file": "src/components/product/DownloadPackButton.test.tsx",
+    "name": "falha de rede na foto não trava o pack"
+   },
+   {
     "file": "src/context/CustomerAuthContext.test.tsx",
     "name": "inicialização da autenticação do cliente"
    },
@@ -27792,6 +27916,50 @@
    {
     "file": "src/lib/productLimits.test.ts",
     "name": "nao mostra prazo zero ou negativo"
+   },
+   {
+    "file": "src/lib/productPack.test.ts",
+    "name": "buildPackPdf"
+   },
+   {
+    "file": "src/lib/productPack.test.ts",
+    "name": "gera um PDF de uma página com o nome, o código e os acentos no conteúdo"
+   },
+   {
+    "file": "src/lib/productPack.test.ts",
+    "name": "não carrega preço e nomeia o arquivo com slug e cor"
+   },
+   {
+    "file": "src/lib/productPack.test.ts",
+    "name": "nunca trava quando a foto falta ou o conteúdo é mínimo"
+   },
+   {
+    "file": "src/lib/productPack.test.ts",
+    "name": "embute a foto em JPEG como XObject e mantém a estrutura válida"
+   },
+   {
+    "file": "src/lib/productPackData.test.ts",
+    "name": "buildPackData"
+   },
+   {
+    "file": "src/lib/productPackData.test.ts",
+    "name": "leva ficha, prazo, mínimo e contato e deixa o preço fora"
+   },
+   {
+    "file": "src/lib/productPackData.test.ts",
+    "name": "sem prazo na view usa a frase de consulta, nunca um número inventado"
+   },
+   {
+    "file": "src/lib/productPackData.test.ts",
+    "name": "produto de cor única sai com ela, e sem cor fica o aviso de definir com o time"
+   },
+   {
+    "file": "src/lib/productPackData.test.ts",
+    "name": "só lista campos que a view realmente tem"
+   },
+   {
+    "file": "src/lib/productPackData.test.ts",
+    "name": "mínimo de 1 unidade não vira campo e técnicas vêm da camada de conteúdo"
    },
    {
     "file": "src/lib/quantityAdjustment.test.ts",
@@ -38909,6 +39077,12 @@
      ],
      "limited": [
       "compara:src/components/QuoteDrawer.tsx"
+     ],
+     "working": [
+      "compara:src/components/product/DownloadPackButton.tsx"
+     ],
+     "error": [
+      "compara:src/components/product/DownloadPackButton.tsx"
      ]
     },
     "stage": {
@@ -43023,6 +43197,20 @@
     "where": [
      "compara:src/components/QuoteDrawer.tsx"
     ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `working` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/product/DownloadPackButton.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `error` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/product/DownloadPackButton.tsx"
+    ]
    }
   ],
   "gaps": [
@@ -44988,7 +45176,7 @@
   },
   "e2e/product-detail.spec.ts": {
    "path": "e2e/product-detail.spec.ts",
-   "lines": 159,
+   "lines": 161,
    "is_test": true,
    "tests": [
     "ficha compacta reúne seleção e especificações ao lado da galeria no desktop",
@@ -44999,6 +45187,16 @@
     "kit novo preserva as duas informações em um único badge",
     "conteúdo extenso não causa sobreposição nem rolagem horizontal em larguras críticas",
     "ficha compacta mantém contraste, rótulos e semântica acessíveis"
+   ]
+  },
+  "e2e/product-pack.spec.ts": {
+   "path": "e2e/product-pack.spec.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "pack do produto baixa um PDF de uma página com o código e sem preço",
+    "pack sai com o aviso da foto quando a imagem não pode ser embutida",
+    "foto PNG do produto entra embutida no PDF"
    ]
   },
   "e2e/skip-links.spec.ts": {
@@ -51628,6 +51826,44 @@
     "// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,"
    ]
   },
+  "src/components/product/DownloadPackButton.test.tsx": {
+   "path": "src/components/product/DownloadPackButton.test.tsx",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "DownloadPackButton",
+    "gera o PDF no clique, salva o arquivo e registra o evento com sku e cor",
+    "falha de rede na foto não trava o pack"
+   ]
+  },
+  "src/components/product/DownloadPackButton.tsx": {
+   "path": "src/components/product/DownloadPackButton.tsx",
+   "lines": 99,
+   "exports": [
+    "function DownloadPackButton"
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "working",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "working",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "error",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique.",
+   "temporal": [
+    "setTimeout(() => URL.revokeObjectURL(href), 4000);"
+   ]
+  },
   "src/context/CustomerAuthContext.test.tsx": {
    "path": "src/context/CustomerAuthContext.test.tsx",
    "lines": 135,
@@ -52106,7 +52342,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 465,
+   "lines": 467,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -54265,6 +54501,110 @@
     "quantidade, personalização (onde e como), embalagem e prazo.",
     "lugar de um limite esconde que o dado falta e sugere restrição inexistente."
    ]
+  },
+  "src/lib/productPack.test.ts": {
+   "path": "src/lib/productPack.test.ts",
+   "lines": 95,
+   "is_test": true,
+   "rule_comments": [
+    "Leitor minimo de PDF para os testes: devolve os objetos e os streams crus,"
+   ],
+   "tests": [
+    "buildPackPdf",
+    "gera um PDF de uma página com o nome, o código e os acentos no conteúdo",
+    "não carrega preço e nomeia o arquivo com slug e cor",
+    "nunca trava quando a foto falta ou o conteúdo é mínimo",
+    "embute a foto em JPEG como XObject e mantém a estrutura válida"
+   ]
+  },
+  "src/lib/productPack.ts": {
+   "path": "src/lib/productPack.ts",
+   "lines": 373,
+   "exports": [
+    "interface PackField",
+    "interface PackTechnique",
+    "interface PackPhoto",
+    "interface PackData",
+    "function packFileName",
+    "function textWidth",
+    "function buildPackPdf"
+   ],
+   "params": [
+    {
+     "name": "PAGE_WIDTH",
+     "value": "595.28"
+    },
+    {
+     "name": "PAGE_HEIGHT",
+     "value": "841.89"
+    },
+    {
+     "name": "MARGIN",
+     "value": "40"
+    },
+    {
+     "name": "QR_SIZE",
+     "value": "70.87"
+    },
+    {
+     "name": "INK",
+     "value": "'0.129 0.149 0.141'"
+    },
+    {
+     "name": "MUTED",
+     "value": "'0.420 0.451 0.431'"
+    },
+    {
+     "name": "LINE",
+     "value": "'0.820 0.839 0.820'"
+    },
+    {
+     "name": "PAPER",
+     "value": "'0.969 0.969 0.949'"
+    },
+    {
+     "name": "ACCENT",
+     "value": "'0.051 0.420 0.271'"
+    }
+   ],
+   "rule_comments": [
+    "* Texto no lugar da foto quando ela nao pode ser buscada (aviso, nunca trava). */"
+   ],
+   "doc": "Z-020: motor do \"pack do produto\" — um PDF de uma pagina A4 montado no navegador a partir de um objeto `PackData`. Nao conhece a view nem o conteudo editorial: quem junta os dois e `productPackData.ts`, e Z-027 reaproveita este motor para as artes do compartilhar. Sem dependencia externa de proposit …",
+   "percents": [
+    "canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …"
+   ]
+  },
+  "src/lib/productPackData.test.ts": {
+   "path": "src/lib/productPackData.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "buildPackData",
+    "leva ficha, prazo, mínimo e contato e deixa o preço fora",
+    "sem prazo na view usa a frase de consulta, nunca um número inventado",
+    "produto de cor única sai com ela, e sem cor fica o aviso de definir com o time",
+    "só lista campos que a view realmente tem",
+    "mínimo de 1 unidade não vira campo e técnicas vêm da camada de conteúdo"
+   ]
+  },
+  "src/lib/productPackData.ts": {
+   "path": "src/lib/productPackData.ts",
+   "lines": 106,
+   "exports": [
+    "function packFields",
+    "function packTechniques",
+    "function packLeadTime",
+    "function packMinQuantity",
+    "function buildPackData"
+   ],
+   "params": [
+    {
+     "name": "LEAD_TIME_FALLBACK",
+     "value": "'Consulte gravação e prazo com nosso time de especialistas'"
+    }
+   ],
+   "doc": "Z-020: junta a view publica (`CatalogProduct`), a camada editorial por SKU (`ProductContent`) e os canais de contato num `PackData` que o motor (`productPack.ts`) transforma em PDF. Nenhuma chamada de rede aqui — foto e QR sao resolvidos pelo botao."
   },
   "src/lib/productSeo.ts": {
    "path": "src/lib/productSeo.ts",
@@ -56433,7 +56773,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 281,
+   "lines": 283,
    "exports": [
     "function ProductPage"
    ],
@@ -56816,6 +57156,10 @@
    "path": "src/test/setup.ts",
    "lines": 2,
    "is_test": true
+  },
+  "src/types/qrcode-core.d.ts": {
+   "path": "src/types/qrcode-core.d.ts",
+   "lines": 11
   },
   "tests/catalog-public-contract.node.mjs": {
    "path": "tests/catalog-public-contract.node.mjs",
@@ -59952,10 +60296,33 @@
   }
  },
  "git": {
-  "sha": "f91e23de8bf226877fca72195080f3ae2285b71c",
+  "sha": "3d4606587d979aa9366b75854008786e3ef1af24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3d46065",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(produto): pack do produto em PDF de um clique (Z-020) (#567)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/product-detail.spec.ts",
+     "e2e/product-pack.spec.ts",
+     "package-lock.json",
+     "package.json",
+     "src/components/product/DownloadPackButton.test.tsx",
+     "src/components/product/DownloadPackButton.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/productPack.test.ts",
+     "src/lib/productPack.ts",
+     "src/lib/productPackData.test.ts",
+     "src/lib/productPackData.ts",
+     "src/pages/ProductPage.tsx",
+     "src/styles.css",
+     "src/types/qrcode-core.d.ts"
+    ]
+   },
    {
     "sha": "f91e23d",
     "date": "2026-12-12",
@@ -60320,31 +60687,24 @@
      ".github/workflows/release.yml",
      "tests/scripts/release-workflow.test.ts"
     ]
-   },
-   {
-    "sha": "24bb1e4",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)",
-    "files": [
-     ".github/workflows/release.yml",
-     "docs/RUNBOOK_ROTACAO_SEGREDOS.md",
-     "tests/scripts/operational-docs.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "src/styles.css",
-    5
+    6
    ],
    [
     "src/pages/ProductPage.tsx",
-    3
+    4
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -60375,43 +60735,39 @@
     2
    ],
    [
-    ".github/workflows/release.yml",
-    2
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
+    "e2e/product-detail.spec.ts",
     1
    ],
    [
-    "src/components/media/ShortVideo.test.tsx",
+    "e2e/product-pack.spec.ts",
     1
    ],
    [
-    "src/components/media/ShortVideo.tsx",
+    "package-lock.json",
     1
    ],
    [
-    "src/components/media/media.css",
+    "src/components/product/DownloadPackButton.test.tsx",
     1
    ],
    [
-    "src/pages/ProductPage.video.test.tsx",
+    "src/components/product/DownloadPackButton.tsx",
     1
    ],
    [
-    "shared/businessHours.test.ts",
+    "src/lib/analytics.ts",
     1
    ],
    [
-    "shared/businessHours.ts",
+    "src/lib/productPack.test.ts",
     1
    ],
    [
-    "shared/holidays.ts",
+    "src/lib/productPack.ts",
     1
    ],
    [
-    "src/lib/commercialSla.test.ts",
+    "src/lib/productPackData.test.ts",
     1
    ]
   ]

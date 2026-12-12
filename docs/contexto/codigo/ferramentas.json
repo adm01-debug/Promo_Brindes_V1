@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (529)",
+   "TypeScript (537)",
    "Markdown (221)",
    "SQL (154)",
    "JavaScript (95)",
@@ -160,7 +160,7 @@
    "vitest:node": "vitest run --config vitest.node.config.ts",
    "voz:check": "node scripts/validate-voice.mjs"
   },
-  "dependencias": 11,
+  "dependencias": 12,
   "dev_dependencias": 21,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
@@ -1075,7 +1075,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 475
+   "linhas": 476
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1571,6 +1571,10 @@
     "arquivos": 2
    },
    {
+    "host": "wa.me",
+    "arquivos": 2
+   },
+   {
     "host": "www.un.org",
     "arquivos": 2
    },
@@ -1600,10 +1604,6 @@
    },
    {
     "host": "vercel.com",
-    "arquivos": 1
-   },
-   {
-    "host": "wa.me",
     "arquivos": 1
    },
    {

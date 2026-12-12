@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 379,
+ "total": 383,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 26,
+  "e2e": 27,
   "pytest": 4,
-  "unit": 288
+  "unit": 291
  },
  "onde_ficam": [
+  {
+   "padrao": "co-localizado (*.test)",
+   "arquivos": 149
+  },
   {
    "padrao": "tests/",
    "arquivos": 149
   },
   {
-   "padrao": "co-localizado (*.test)",
-   "arquivos": 146
-  },
-  {
    "padrao": "e2e/",
-   "arquivos": 26
+   "arquivos": 27
   },
   {
    "padrao": "outro",
@@ -167,9 +167,16 @@
   {
    "arquivo": "e2e/product-detail.spec.ts",
    "tipo": "e2e",
-   "linhas": 159,
+   "linhas": 161,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "e2e/product-pack.spec.ts",
+   "tipo": "e2e",
+   "linhas": 81,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "e2e/skip-links.spec.ts",
@@ -464,6 +471,16 @@
     "src/components/PrefetchLink.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/product/DownloadPackButton.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/product/DownloadPackButton.tsx",
+    "src/types.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/ProductCard.compare.test.tsx",
@@ -1130,6 +1147,25 @@
     "src/types.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/lib/productPack.test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/lib/productPack.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/productPackData.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/productPackData.ts",
+    "src/types.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/quantityAdjustment.test.ts",
@@ -3193,6 +3229,7 @@
   "src/components/SearchAutocomplete.tsx": 2,
   "src/components/Seo.tsx": 4,
   "src/components/media/ShortVideo.tsx": 1,
+  "src/components/product/DownloadPackButton.tsx": 1,
   "src/context/CustomerAuthContext.tsx": 1,
   "src/context/QuoteCartContext.tsx": 12,
   "src/context/customerAuth.ts": 1,
@@ -3245,6 +3282,8 @@
   "src/lib/productBadges.ts": 1,
   "src/lib/productContent.ts": 2,
   "src/lib/productLimits.ts": 1,
+  "src/lib/productPack.ts": 1,
+  "src/lib/productPackData.ts": 1,
   "src/lib/productSeo.ts": 1,
   "src/lib/quantityAdjustment.ts": 1,
   "src/lib/quoteBriefing.ts": 3,
@@ -3305,7 +3344,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 22
+  "src/types.ts": 24
  },
  "sem_teste": {
   "telas": [

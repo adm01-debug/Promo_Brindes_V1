@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 63,
+ "total": 64,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -362,6 +362,20 @@
    "export_default": null,
    "linhas": 32,
    "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/DownloadPackButton.tsx",
+   "exports": [
+    "DownloadPackButton"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/product",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
@@ -880,7 +894,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 281,
+   "linhas": 283,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

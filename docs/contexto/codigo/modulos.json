@@ -377,6 +377,44 @@
    ]
   },
   {
+   "modulo": "components/product",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 99,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PUBLIC_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "context",
    "arquivos": 5,
    "testes": 5,
@@ -442,9 +480,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 93,
-   "testes": 82,
-   "linhas": 10099,
+   "arquivos": 95,
+   "testes": 84,
+   "linhas": 10580,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -589,6 +627,7 @@
    "importado_por_outros_modulos": [
     "components",
     "components/media",
+    "components/product",
     "context",
     "pages"
    ],
@@ -600,6 +639,7 @@
    "pacotes_externos": [
     "@supabase/supabase-js",
     "@vercel/analytics",
+    "qrcode",
     "react-router-dom"
    ]
   },
@@ -635,7 +675,7 @@
    "modulo": "pages",
    "arquivos": 23,
    "testes": 25,
-   "linhas": 5964,
+   "linhas": 5966,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -765,6 +805,7 @@
     "api/_lib",
     "components",
     "components/media",
+    "components/product",
     "context",
     "lib",
     "shared"

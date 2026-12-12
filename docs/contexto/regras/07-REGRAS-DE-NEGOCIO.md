@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f91e23de8b` · branch `main` · 2026-12-12 15:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d4606587d` · branch `main` · 2026-12-12 16:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -846,8 +846,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `type` | `text` | escreve | `api/_lib/notificationProviders.ts` |
 | `role` | `anon` | compara | `shared/catalogAccess.ts`<br>`src/lib/siteSupabaseConfig.ts` |
 | `state` | `copied` | compara | `src/components/QuoteDrawer.tsx` |
+| `state` | `error` | compara | `src/components/product/DownloadPackButton.tsx` |
 | `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `shared` | compara | `src/components/QuoteDrawer.tsx` |
+| `state` | `working` | compara | `src/components/product/DownloadPackButton.tsx` |
 | `stage` | `briefing` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `kit` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `selecao` | compara | `src/lib/progressTrail.ts` |
@@ -1171,6 +1173,7 @@ _nenhum item encontrado_
 | `// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,` | `src/components/media/ShortVideo.tsx` |
 | `* mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o` | `src/lib/analytics.ts` |
 | `// 10% depois de 30 dias é desligada pela flag e volta para "adiada".` | `src/lib/featureFlags.ts` |
+| `canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …` | `src/lib/productPack.ts` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
@@ -1296,6 +1299,16 @@ _nenhum item encontrado_
 | `CUSTOMER_AREA_LABEL` | `'Meus orçamentos'` | `src/lib/navigation.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
+| `PAGE_WIDTH` | `595.28` | `src/lib/productPack.ts` |
+| `PAGE_HEIGHT` | `841.89` | `src/lib/productPack.ts` |
+| `MARGIN` | `40` | `src/lib/productPack.ts` |
+| `QR_SIZE` | `70.87` | `src/lib/productPack.ts` |
+| `INK` | `'0.129 0.149 0.141'` | `src/lib/productPack.ts` |
+| `MUTED` | `'0.420 0.451 0.431'` | `src/lib/productPack.ts` |
+| `LINE` | `'0.820 0.839 0.820'` | `src/lib/productPack.ts` |
+| `PAPER` | `'0.969 0.969 0.949'` | `src/lib/productPack.ts` |
+| `ACCENT` | `'0.051 0.420 0.271'` | `src/lib/productPack.ts` |
+| `LEAD_TIME_FALLBACK` | `'Consulte gravação e prazo com nosso time de especialistas'` | `src/lib/productPackData.ts` |
 | `KIT_CATEGORY_THRESHOLD` | `3` | `src/lib/progressTrail.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/quoteDraft.ts` |
 | `QUOTE_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/quoteDraft.ts` |
@@ -1403,6 +1416,7 @@ _nenhum item encontrado_
 | `'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
+| `setTimeout(() => URL.revokeObjectURL(href), 4000);` | `src/components/product/DownloadPackButton.tsx` |
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/kitDraft.ts` |
@@ -1730,7 +1744,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4031 testes em 364 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4048 testes em 368 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1919,6 +1933,7 @@ _nenhum item encontrado_
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
 | `src/lib/customerOccasionFavorites.test.ts` | 6 | favoritos de datas na conta · lê apenas IDs editoriais e elimina duplicidades · normaliza a escrita e exige confirmação idempotente do servidor · rejeita payloads e identificadores que não podem representar uma data editorial … |
 | `src/lib/kitDraft.test.ts` | 6 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
+| `src/lib/productPackData.test.ts` | 6 | buildPackData · leva ficha, prazo, mínimo e contato e deixa o preço fora · sem prazo na view usa a frase de consulta, nunca um número inventado · produto de cor única sai com ela, e sem cor fica o aviso de definir com o time … |
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
 | `src/lib/useBackgroundInert.test.tsx` | 6 | fundo inerte enquanto há sobreposição (N-043) · marca cabeçalho, conteúdo e rodapé enquanto a camada está aberta · só libera o fundo quando a última camada fecha · libera o fundo ao desmontar com a camada aberta … |
 | `src/lib/useUnsavedExitGuard.test.ts` | 6 | guarda de saída com dados não salvos (N-047) · sem conteúdo digitado não interrompe nada · pede confirmação ao sair da página com conteúdo digitado · confirmação recusada cancela a navegação … |
@@ -1948,6 +1963,7 @@ _nenhum item encontrado_
 | `src/lib/commercialSla.test.ts` | 5 | idade do pedido na fila do back-office · não mostra nada fora dos estágios que esperam primeira resposta · conta horas úteis e escala o tom em 3 h e 4 h · pedido criado no fim de semana não nasce atrasado … |
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |
 | `src/lib/productContent.test.ts` | 5 | loadProductContent (Z-138) · retorna null quando o SKU nao tem arquivo de conteudo · retorna null quando o SKU esta vazio, sem consultar o mapa de modulos · importa o JSON do SKU aberto via import dinamico … |
+| `src/lib/productPack.test.ts` | 5 | buildPackPdf · gera um PDF de uma página com o nome, o código e os acentos no conteúdo · não carrega preço e nomeia o arquivo com slug e cor · nunca trava quando a foto falta ou o conteúdo é mínimo … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
 | `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
@@ -2010,6 +2026,7 @@ _nenhum item encontrado_
 | `e2e/favorites.spec.ts` | 3 | favorito sobrevive ao recarregar a pagina, sem conta · favorito salvo numa aba aparece na outra sem recarregar · data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53) |
 | `e2e/kit-journeys.spec.ts` | 3 | kit montado chega inteiro ao briefing enviado e à confirmação (FE049) · kit enviado aparece no histórico, abre no detalhe e volta inteiro ao repetir (FE049) · impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018) |
 | `e2e/performance-network.spec.ts` | 3 | home faz no máximo duas consultas de catálogo antes da primeira rolagem (E-110/E-114) · ficha consulta relacionados só quando a seção chega perto da tela (E-115/E-117) · voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126) |
+| `e2e/product-pack.spec.ts` | 3 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF |
 | `e2e/viewports.spec.ts` | 3 | rotas principais não rolam na horizontal no perfil atual (N-190) · estados de decisão em 360px não rolam na horizontal (N-190) · a navegação principal alcança o último link no perfil atual (N-190) |
 | `site-supabase/supabase/tests/database/force_rls_hygiene.test.sql` | 3 | toda tabela de site_private tem row level security habilitada (rowsecurity) · toda tabela de site_private tem row level security FORÇADA (Etapa 26) — nem o dono bypassa sem bypassrls explícito · nenhuma tabela de site_private concede select/insert/update/delete a public, anon ou authenticated |
 | `site-supabase/supabase/tests/database/site_api_timeouts.test.sql` | 3 | site_api tem statement_timeout de 8s · site_api tem lock_timeout de 2s · site_api tem idle_in_transaction_session_timeout de 10s |
@@ -2019,6 +2036,7 @@ _nenhum item encontrado_
 | `src/components/RouteFallback.test.tsx` | 3 | RouteFallback (N-088) · a região viva tem texto de verdade, não só um rótulo · os três quadros da animação saem da árvore de acessibilidade |
 | `src/components/RouteProgress.test.tsx` | 3 | RouteProgress (N-075) · não aparece numa troca rápida · aparece com papel de progresso depois do atraso e some ao trocar de rota |
 | `src/components/SearchAutocomplete.recent.test.tsx` | 3 | buscas recentes (N-170) · lista os termos guardados e permite limpar o histórico · guarda o termo submetido e reenvia ao escolher a recente |
+| `src/components/product/DownloadPackButton.test.tsx` | 3 | DownloadPackButton · gera o PDF no clique, salva o arquivo e registra o evento com sku e cor · falha de rede na foto não trava o pack |
 | `src/lib/briefingAssets.prune.test.ts` | 3 | poda dos anexos do rascunho (N-152) · mantém só os anexos que ainda existem na conta · não consulta a conta quando o rascunho não tem anexo |
 | `src/lib/browserCompat.test.ts` | 3 | compatibilidade com navegadores antigos (E-071/E-081) · combina sinais de cancelamento mesmo sem AbortSignal.any · gera UUID v4 válido sem crypto.randomUUID |
 | `src/lib/contactChannels.test.ts` | 3 | canais de contato comercial (CRIT-1-4) · mantém o telefone fixo igual ao WhatsApp padrão já publicado · declara o horário de atendimento no texto e no schema.org |
@@ -2030,11 +2048,7 @@ _nenhum item encontrado_
 | `src/lib/scrollLock.test.ts` | 3 | trava de rolagem com camadas (N-033) · só destrava quando a última camada fecha, em qualquer ordem · devolve o overflow original e ignora liberação repetida |
 | `src/lib/searchDraft.test.ts` | 3 | rascunho do termo de busca (N-176) · guarda o termo e o devolve ao reabrir · apaga o rascunho quando o campo fica vazio ou só com espaços |
 | `src/lib/searchRelevance.test.ts` | 3 | baseline editorial de relevância · mantém cobertura integral do corpus versionado · expõe falhas em vez de arredondar a métrica |
-| `src/lib/useOnlineStatus.test.ts` | 3 | useOnlineStatus · acompanha os eventos online e offline do navegador · le o estado atual ao montar |
-| `src/pages/ProductPage.quantity.test.tsx` | 3 | quantidade estimada na ficha do produto (CA 057) · explica quando a quantidade digitada fica abaixo do minimo · nao anuncia ajuste quando a quantidade e aceita |
-| `src/pages/ProductPage.video.test.tsx` | 3 | vídeo curto de uso na ficha (Z-067) · não mostra bloco de vídeo quando o SKU não tem conteúdo editorial · mostra o vídeo de uso quando o SKU tem vídeo publicado |
-| `src/pages/QuotePage.test.ts` | 3 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC |
-| … +64 linhas — lista completa em `context.json` | | |
+| … +68 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2216,6 +2230,7 @@ _nenhum item encontrado_
 | * O campo canônico continua soberano; a taxonomia é apenas um fallback para | `src/lib/productBadges.ts` |
 | quantidade, personalização (onde e como), embalagem e prazo. | `src/lib/productLimits.ts` |
 | lugar de um limite esconde que o dado falta e sugere restrição inexistente. | `src/lib/productLimits.ts` |
+| * Texto no lugar da foto quando ela nao pode ser buscada (aviso, nunca trava). */ | `src/lib/productPack.ts` |
 | de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do | `src/lib/productSeo.ts` |
 | * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
 | eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |

@@ -505,6 +505,13 @@
    "src/components/media/media.css",
    "src/lib/analytics.ts"
   ],
+  "src/components/product/DownloadPackButton.tsx": [
+   "src/lib/analytics.ts",
+   "src/lib/productContent.ts",
+   "src/lib/productPack.ts",
+   "src/lib/productPackData.ts",
+   "src/types.ts"
+  ],
   "src/context/CustomerAuthContext.tsx": [
    "src/context/customerAuth.ts",
    "src/lib/clientObservability.ts",
@@ -696,6 +703,13 @@
    "shared/productContentTypes.ts"
   ],
   "src/lib/productLimits.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/productPackData.ts": [
+   "shared/productContentTypes.ts",
+   "src/lib/contactChannels.ts",
+   "src/lib/productPack.ts",
+   "src/lib/siteOrigin.ts",
    "src/types.ts"
   ],
   "src/lib/productSeo.ts": [
@@ -1028,6 +1042,7 @@
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
    "src/components/media/ShortVideo.tsx",
+   "src/components/product/DownloadPackButton.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignPresets.ts",
