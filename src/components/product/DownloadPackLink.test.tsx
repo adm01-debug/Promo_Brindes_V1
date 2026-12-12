@@ -26,17 +26,17 @@ describe('DownloadPackLink', () => {
     downloadProductPack.mockResolvedValue(undefined);
     render(<DownloadPackLink productId="p1" slug="caneca-termica" name="Caneca térmica" colorName="Preto" colorHex="#000" />);
     expect(fetchProduct).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: /baixar o pack em pdf de caneca térmica/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^pack pdf de caneca térmica$/i }));
     await waitFor(() => expect(downloadProductPack).toHaveBeenCalledWith({ product: PRODUCT, color: PRODUCT.colors[0] }));
     expect(fetchProduct).toHaveBeenCalledWith('p1');
-    await waitFor(() => expect(screen.getByRole('button', { name: /baixar o pack em pdf/i })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole('button', { name: /^pack pdf de caneca térmica$/i })).toBeEnabled());
   });
 
   it('usa o slug quando o item salvo nao tem id do catalogo', async () => {
     fetchProduct.mockResolvedValue(PRODUCT);
     downloadProductPack.mockResolvedValue(undefined);
     render(<DownloadPackLink productId="" slug="caneca-termica" name="Caneca térmica" />);
-    fireEvent.click(screen.getByRole('button', { name: /baixar o pack em pdf/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^pack pdf de caneca térmica$/i }));
     await waitFor(() => expect(fetchProduct).toHaveBeenCalledWith('caneca-termica'));
     expect(downloadProductPack).toHaveBeenCalledWith({ product: PRODUCT, color: null });
   });
@@ -44,8 +44,8 @@ describe('DownloadPackLink', () => {
   it('produto fora do catalogo vira tentativa de novo, sem baixar arquivo', async () => {
     fetchProduct.mockResolvedValue(null);
     render(<DownloadPackLink productId="p1" slug="caneca-termica" name="Caneca térmica" />);
-    fireEvent.click(screen.getByRole('button', { name: /baixar o pack em pdf/i }));
-    await waitFor(() => expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: /^pack pdf de caneca térmica$/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^tentar o pack de caneca térmica$/i })).toBeInTheDocument());
     expect(downloadProductPack).not.toHaveBeenCalled();
   });
 
@@ -53,7 +53,24 @@ describe('DownloadPackLink', () => {
     fetchProduct.mockResolvedValue(PRODUCT);
     downloadProductPack.mockRejectedValue(new Error('pdf'));
     render(<DownloadPackLink productId="p1" slug="caneca-termica" name="Caneca térmica" />);
-    fireEvent.click(screen.getByRole('button', { name: /baixar o pack em pdf/i }));
-    await waitFor(() => expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: /^pack pdf de caneca térmica$/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^tentar o pack de caneca térmica$/i })).toBeEnabled());
+  });
+
+  it('o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)', async () => {
+    fetchProduct.mockResolvedValue(null);
+    render(<DownloadPackLink productId="p1" slug="caneca-termica" name="Caneca térmica" />);
+    const read = () => {
+      const button = screen.getByRole('button');
+      return { visible: (button.textContent ?? '').trim(), name: button.getAttribute('aria-label') ?? '' };
+    };
+    const idle = read();
+    expect(idle.visible).toBe('Pack PDF');
+    expect(idle.name.toLowerCase()).toContain(idle.visible.toLowerCase());
+    fireEvent.click(screen.getByRole('button', { name: /^pack pdf de caneca térmica$/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^tentar o pack de caneca térmica$/i })).toBeInTheDocument());
+    const failed = read();
+    expect(failed.visible).toBe('Tentar o pack');
+    expect(failed.name.toLowerCase()).toContain(failed.visible.toLowerCase());
   });
 });

@@ -38,13 +38,21 @@ export function DownloadPackLink({ productId, slug, name, colorName, colorHex }:
     }
   }
 
+  // O nome acessível precisa conter o texto visível (WCAG 2.5.3), senão o axe
+  // reprova com `label-content-name-mismatch` dentro do drawer da seleção.
+  const label = state === 'working'
+    ? `Montando o pack de ${name}`
+    : state === 'error'
+      ? `Tentar o pack de ${name}`
+      : `Pack PDF de ${name}`;
+
   return (
     <button
       className="text-button"
       type="button"
       onClick={() => { void download(); }}
       disabled={state === 'working'}
-      aria-label={state === 'error' ? `Não foi possível montar o pack de ${name}; tentar de novo` : `Baixar o pack em PDF de ${name}`}
+      aria-label={label}
     >
       <Download size={15} /> {state === 'working' ? 'Montando…' : state === 'error' ? 'Tentar o pack' : 'Pack PDF'}
     </button>
