@@ -73,9 +73,6 @@ function optionalDate(value: unknown): string | undefined {
   return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? undefined : value;
 }
 
-/** Prazo mínimo de produção comunicado ao cliente: 10 dias úteis entre o fechamento e a entrega. */
-export const MINIMUM_PRODUCTION_BUSINESS_DAYS = 10;
-
 function isoDay(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
@@ -113,19 +110,24 @@ export interface ShortDeadlineNotice {
 
 /**
  * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),
- * mas deixa claro que a data escolhida está abaixo do prazo mínimo de produção.
+ * mas deixa claro que a data escolhida está abaixo do prazo de produção do item.
+ *
+ * UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico.
+ * Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar.
  */
 export function shortDeadlineNotice(
   dateKey: string | undefined,
   today = businessDay(),
-  minimumBusinessDays = MINIMUM_PRODUCTION_BUSINESS_DAYS,
+  productionBusinessDays?: number | null,
 ): ShortDeadlineNotice | null {
   if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null;
+  if (!productionBusinessDays || !Number.isFinite(productionBusinessDays) || productionBusinessDays < 1) return null;
+  const minimumBusinessDays = Math.max(1, Math.trunc(productionBusinessDays));
   const minimumDate = addBusinessDays(today, minimumBusinessDays);
   if (dateKey >= minimumDate) return null;
   const businessDays = minimumBusinessDays === 1 ? '1 dia útil' : `${minimumBusinessDays} dias úteis`;
   return {
-    message: `Prazo curto: para ${businessDays} de produção o time confirma a viabilidade e pode sugerir alternativas. O envio da solicitação continua garantido.`,
+    message: `Prazo curto: o prazo de produção desta seleção é de ${businessDays}, então o time confirma a viabilidade e pode sugerir alternativas. O envio da solicitação continua garantido.`,
     minimumDate,
     businessDays: minimumBusinessDays,
   };
