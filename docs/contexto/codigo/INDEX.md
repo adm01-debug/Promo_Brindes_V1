@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33f2bafae33d6eeac1bfe6110135720013f5746b` (2026-12-12T02:16:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0` (2026-12-12T03:56:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1293 |
 | arquivos_codigo | 619 |
-| linhas_codigo | 94350 |
+| linhas_codigo | 94391 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
@@ -183,8 +183,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (88)
-- e2e/smoke.spec.ts (52)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (89)
+- e2e/smoke.spec.ts (53)
 - package.json (44)
 - src/styles.css (38)
 - src/pages/QuotePage.tsx (34)
@@ -195,7 +195,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - analise-prs/funcionalidades.csv (26)
 - src/components/Layout.tsx (24)
 - docs/DATABASE_SCHEMA.md (22)
-- package-lock.json (22)
+- package-lock.json (21)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
 
@@ -436,6 +436,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `12c4e4b` fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)
 - 2026-12-11 `33f2baf` fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)
 - 2026-12-11 `8b64b28` fix(produto): 404 de produto com mensagem própria (PF-114) (#544)
 - 2026-12-11 `e3e104e` fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)
@@ -450,7 +451,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `786027f` feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)
 - 2026-12-11 `749b358` feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)
 - 2026-12-10 `1e4b605` docs: marca o lote L0 do plano Z como entregue (#528)
-- 2026-12-10 `843510e` Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

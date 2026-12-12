@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)",
    "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)",
    "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)",
    "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)",
-   "feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)",
-   "feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)"
+   "feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

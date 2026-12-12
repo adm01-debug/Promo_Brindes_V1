@@ -181,7 +181,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2391,
+   "linhas": 2395,
    "testa": [],
    "casos": 108
   },
@@ -1631,13 +1631,15 @@
   {
    "arquivo": "src/pages/SharedSelectionPage.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 81,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/analytics.ts",
+    "src/lib/sharedSelection.ts",
+    "src/lib/siteFeatureFlags.ts",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/SiteMapPage.test.tsx",
@@ -3211,7 +3213,8 @@
   "src/lib/searchRelevance.ts": 1,
   "src/lib/serverFieldErrors.ts": 1,
   "src/lib/session.ts": 1,
-  "src/lib/sharedSelection.ts": 1,
+  "src/lib/sharedSelection.ts": 2,
+  "src/lib/siteFeatureFlags.ts": 1,
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
   "src/lib/storageKeys.ts": 4,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33f2bafae33d6eeac1bfe6110135720013f5746b",
+  "commit": "12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0",
   "branch": "main",
-  "data_commit": "2026-12-12T02:16:45Z",
+  "data_commit": "2026-12-12T03:56:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "12c4e4b",
+    "data": "2026-12-12",
+    "assunto": "fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)"
+   },
    {
     "sha": "33f2baf",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "d5dd663",
     "data": "2026-12-09",
     "assunto": "fix(ci): espera o Postgres local antes do snapshot do drift (#508)"
-   },
-   {
-    "sha": "8c5cfe1",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): cross-browser em container Playwright com HOME=/root (#510)"
    }
   ],
-  "arquivos_mudados_7d": 460,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "public/images/og",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "package.json",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 277
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1293,
   "arquivos_codigo": 619,
-  "linhas_codigo": 94350,
+  "linhas_codigo": 94391,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -500,7 +500,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2391
+   "linhas": 2395
   },
   "e2e/support": {
    "arquivos": 2,
@@ -804,7 +804,7 @@
   },
   "src/pages": {
    "arquivos": 47,
-   "linhas": 8606
+   "linhas": 8643
   },
   "src/test": {
    "arquivos": 1,

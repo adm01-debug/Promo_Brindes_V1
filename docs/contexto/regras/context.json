@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "33f2bafae33d6eeac1bfe6110135720013f5746b",
+  "sha": "12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 03:58 UTC",
+  "generated_at": "2026-12-12 04:43 UTC",
   "files_total": 1110,
   "code_files": 774,
-  "code_lines": 121436,
+  "code_lines": 121477,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1fc4ae743a95a6ad",
+ "facts_hash": "eeedf8c5299bbbcb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11124,7 +11124,7 @@
   {
    "module": "e2e",
    "files": 26,
-   "lines": 4841,
+   "lines": 4845,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11852,7 +11852,7 @@
   {
    "module": "src/pages",
    "files": 47,
-   "lines": 8606,
+   "lines": 8643,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -29377,6 +29377,14 @@
     "name": "nao registra a abertura quando a consulta falha"
    },
    {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "link expirado oferece o catálogo, sem repetir e sem copiar"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "falha de consulta continua sendo erro transitório, com repetir"
+   },
+   {
     "file": "src/pages/SiteMapPage.test.tsx",
     "name": "mapa do site (N-068)"
    },
@@ -44719,7 +44727,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2391,
+   "lines": 2395,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -56239,17 +56247,19 @@
   },
   "src/pages/SharedSelectionPage.test.tsx": {
    "path": "src/pages/SharedSelectionPage.test.tsx",
-   "lines": 53,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "SharedSelectionPage telemetria",
     "registra a abertura do link compartilhado com a contagem de itens",
-    "nao registra a abertura quando a consulta falha"
+    "nao registra a abertura quando a consulta falha",
+    "link expirado oferece o catálogo, sem repetir e sem copiar",
+    "falha de consulta continua sendo erro transitório, com repetir"
    ]
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 193,
+   "lines": 202,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -59420,10 +59430,22 @@
   }
  },
  "git": {
-  "sha": "33f2bafae33d6eeac1bfe6110135720013f5746b",
+  "sha": "12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "12c4e4b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "src/pages/SharedSelectionPage.test.tsx",
+     "src/pages/SharedSelectionPage.tsx"
+    ]
+   },
    {
     "sha": "33f2baf",
     "date": "2026-12-11",
@@ -59979,24 +60001,16 @@
      "tests/api/retention.test.ts",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "89b7744",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(deploy): zera os 770 diagnostico de tipo do build da Vercel nas funcoes api (#509)",
-    "files": [
-     "api/_lib/contracts.ts",
-     "api/notification-events-whatsapp.ts",
-     "api/tsconfig.json",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
     16
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    5
    ],
    [
     "src/styles.css",
@@ -60009,10 +60023,6 @@
    [
     ".github/workflows/release.yml",
     5
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    4
    ],
    [
     "src/pages/PrivacyPage.tsx",
