@@ -3,10 +3,14 @@ import type { QuoteBriefingForm, QuoteContact } from '../types';
 import { EMPTY_QUOTE_BRIEFING, quoteBriefingForm } from './quoteBriefing';
 
 const STORAGE_KEY = STORAGE_KEYS.quoteDraft.name;
-const MAX_AGE_MS = 24 * 60 * 60 * 1_000;
+// Z-107: o briefing é trabalho de vários minutos (prazo, verba, referências) e
+// desaparecia ao fechar a aba, porque vivia no `sessionStorage`. Passa a viver
+// no `localStorage` por sete dias; a decisão e o prazo estão em
+// docs/decisoes/2026-12-12-rascunho-de-briefing-7-dias.md.
+const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1_000;
 
-/** O rascunho vive somente nesta aba e expira em 24 horas. */
-export const QUOTE_DRAFT_RETENTION_LABEL = '24 horas nesta aba do navegador';
+/** O rascunho vive neste navegador e expira em 7 dias. */
+export const QUOTE_DRAFT_RETENTION_LABEL = '7 dias neste navegador';
 
 export const EMPTY_QUOTE_CONTACT: QuoteContact = {
   name: '', company: '', email: '', phone: '', city: '', deadline: '', notes: '', privacyAccepted: false, whatsappCopyAccepted: false,
@@ -35,6 +39,28 @@ interface StoredQuoteDraft {
 }
 
 const MAX_DRAFT_ASSETS = 10;
+
+type DraftStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+/** O armazenamento declarado em `storageKeys.ts` manda; nada de chave duplicada aqui. */
+function draftStorage(): DraftStorage | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return STORAGE_KEYS.quoteDraft.storage === 'local' ? window.localStorage : window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+/** Z-107: onde a versão anterior guardava o rascunho (a aba), para migrar uma vez. */
+function legacyStorage(): DraftStorage | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return STORAGE_KEYS.quoteDraft.storage === 'local' ? window.sessionStorage : window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 /** N-152: só identificadores de anexo entram no rascunho, nunca o arquivo. */
 function normalizeAssetIds(assetIds: string[] | undefined): string[] {
@@ -68,26 +94,55 @@ function normalizeContact(contact: QuoteContact): QuoteContact {
   };
 }
 
-export function loadQuoteDraft(now = Date.now()): QuoteDraft {
-  if (typeof window === 'undefined') return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
+/** Lê e valida o que está guardado; rascunho vencido é apagado, nunca reapresentado. */
+function readStoredDraft(storage: DraftStorage | null, now: number): StoredQuoteDraft | null {
+  if (!storage) return null;
   try {
-    const stored = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) || 'null') as StoredQuoteDraft | null;
+    const stored = JSON.parse(storage.getItem(STORAGE_KEY) || 'null') as StoredQuoteDraft | null;
     const updatedAt = stored?.updatedAt ? Date.parse(stored.updatedAt) : Number.NaN;
     if (!stored || !isQuoteContact(stored.contact) || !Number.isFinite(updatedAt) || now - updatedAt > MAX_AGE_MS || now < updatedAt) {
-      window.sessionStorage.removeItem(STORAGE_KEY);
-      return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
+      storage.removeItem(STORAGE_KEY);
+      return null;
     }
-    // N-160: a idade sai junto porque o evento de funil a reporta em faixa, e
-    // só aqui ela existe sem reabrir o sessionStorage.
-    const assetIds = normalizeAssetIds(stored.assetIds);
-    return { contact: normalizeContact(stored.contact), briefing: quoteBriefingForm(stored.briefing), ageMs: now - updatedAt, updatedAt: stored.updatedAt, ...(assetIds.length ? { assetIds } : {}) };
+    return stored;
   } catch {
-    return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
+    return null;
   }
 }
 
+export function loadQuoteDraft(now = Date.now()): QuoteDraft {
+  const storage = draftStorage();
+  let stored = readStoredDraft(storage, now);
+  if (!stored) {
+    // Z-107: o rascunho gravado pela versão anterior (na aba) migra uma vez, para
+    // ninguém perder o que digitou antes da atualização chegar.
+    const legacy = legacyStorage();
+    stored = readStoredDraft(legacy, now);
+    if (stored) {
+      try {
+        storage?.setItem(STORAGE_KEY, JSON.stringify(stored));
+        legacy?.removeItem(STORAGE_KEY);
+      } catch {
+        // Se o armazenamento novo recusar, o rascunho antigo continua onde está.
+      }
+    }
+  }
+  if (!stored) return { contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING };
+  // N-160: a idade sai junto porque o evento de funil a reporta em faixa, e
+  // só aqui ela existe sem reabrir o armazenamento.
+  const assetIds = normalizeAssetIds(stored.assetIds);
+  return {
+    contact: normalizeContact(stored.contact),
+    briefing: quoteBriefingForm(stored.briefing),
+    ageMs: now - Date.parse(stored.updatedAt),
+    updatedAt: stored.updatedAt,
+    ...(assetIds.length ? { assetIds } : {}),
+  };
+}
+
 export function saveQuoteDraft(draft: QuoteDraft, now = new Date()): boolean {
-  if (typeof window === 'undefined') return false;
+  const storage = draftStorage();
+  if (!storage) return false;
   try {
     const normalizedContact = normalizeContact(draft.contact);
     const normalizedBriefing = quoteBriefingForm(draft.briefing);
@@ -98,10 +153,10 @@ export function saveQuoteDraft(draft: QuoteDraft, now = new Date()): boolean {
       || normalizedContact.whatsappCopyAccepted
       || Object.values(normalizedBriefing).some((value) => typeof value === 'string' && Boolean(value.trim()));
     if (!hasContent) {
-      window.sessionStorage.removeItem(STORAGE_KEY);
+      storage.removeItem(STORAGE_KEY);
       return true;
     }
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+    storage.setItem(STORAGE_KEY, JSON.stringify({
       contact: normalizedContact,
       briefing: normalizedBriefing,
       ...(assetIds.length ? { assetIds } : {}),
@@ -109,7 +164,7 @@ export function saveQuoteDraft(draft: QuoteDraft, now = new Date()): boolean {
     } satisfies StoredQuoteDraft));
     return true;
   } catch {
-    // Session storage is an enhancement; the live form remains the source of truth.
+    // Browser storage is an enhancement; the live form remains the source of truth.
     // Devolver o resultado evita que a UI prometa "rascunho salvo" quando o
     // navegador bloqueou o storage.
     return false;
@@ -117,10 +172,12 @@ export function saveQuoteDraft(draft: QuoteDraft, now = new Date()): boolean {
 }
 
 export function clearQuoteDraft(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.sessionStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // No action is needed when the browser disallows storage access.
+  // Z-107: apaga os dois lados — o rascunho atual e o que a versão anterior deixou na aba.
+  for (const storage of [draftStorage(), legacyStorage()]) {
+    try {
+      storage?.removeItem(STORAGE_KEY);
+    } catch {
+      // No action is needed when the browser disallows storage access.
+    }
   }
 }
