@@ -1,0 +1,133 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ShortVideo } from './ShortVideo';
+
+const { trackFunnelEvent } = vi.hoisted(() => ({ trackFunnelEvent: vi.fn() }));
+vi.mock('../../lib/analytics', () => ({ trackFunnelEvent }));
+
+type ObserverCallback = (entries: Array<{ intersectionRatio: number }>) => void;
+const observers: Array<{ callback: ObserverCallback; observed: Element[] }> = [];
+
+class MockIntersectionObserver {
+  private entry: { callback: ObserverCallback; observed: Element[] };
+  constructor(callback: ObserverCallback) {
+    this.entry = { callback, observed: [] };
+    observers.push(this.entry);
+  }
+  observe(target: Element) { this.entry.observed.push(target); }
+  disconnect() { this.entry.observed = []; }
+  unobserve() {}
+  takeRecords() { return []; }
+}
+
+const VIDEO = { mp4: '/videos/02469.mp4', poster: '/images/02469.jpg', legenda: 'Caneca em uso no escritório.' };
+
+function stubMatchMedia(reduce: boolean) {
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: vi.fn((query: string) => ({
+      matches: reduce && query.includes('reduced-motion'),
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })),
+  });
+}
+
+function lastObserver() {
+  const entry = observers[observers.length - 1];
+  if (!entry) throw new Error('nenhum IntersectionObserver criado');
+  return entry;
+}
+
+function renderVideo() {
+  return render(<ShortVideo video={VIDEO} productId="prod-1" productName="Caneca Térmica" />);
+}
+
+describe('ShortVideo (Z-067)', () => {
+  beforeEach(() => {
+    observers.length = 0;
+    trackFunnelEvent.mockClear();
+    stubMatchMedia(false);
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    Object.defineProperty(HTMLMediaElement.prototype, 'play', { configurable: true, writable: true, value: vi.fn().mockResolvedValue(undefined) });
+    Object.defineProperty(HTMLMediaElement.prototype, 'pause', { configurable: true, writable: true, value: vi.fn() });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('não renderiza nada quando o conteúdo não tem vídeo', () => {
+    const { container } = render(<ShortVideo video={{ poster: '/images/02469.jpg' }} productId="prod-1" productName="Caneca" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('carrega sob demanda, sem som e com a legenda em texto', () => {
+    renderVideo();
+    const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
+    expect(video.getAttribute('preload')).toBe('none');
+    expect(video.getAttribute('poster')).toBe('/images/02469.jpg');
+    expect(video.muted).toBe(true);
+    expect(video.loop).toBe(true);
+    expect(video.getAttribute('playsinline')).not.toBeNull();
+    expect(screen.getByText('Caneca em uso no escritório.')).toBeInTheDocument();
+  });
+
+  it('toca ao entrar 60% na tela e registra o play uma única vez', async () => {
+    renderVideo();
+    const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
+    await act(async () => { lastObserver().callback([{ intersectionRatio: 0.7 }]); });
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+    fireEvent.play(video);
+    fireEvent.play(video);
+    expect(trackFunnelEvent).toHaveBeenCalledTimes(1);
+    expect(trackFunnelEvent).toHaveBeenCalledWith('product_video_play', { product_id: 'prod-1' });
+  });
+
+  it('pausa ao sair da tela', async () => {
+    renderVideo();
+    const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
+    Object.defineProperty(video, 'paused', { configurable: true, get: () => false });
+    await act(async () => { lastObserver().callback([{ intersectionRatio: 0.2 }]); });
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  });
+
+  it('com menos animação, fica no poster até o visitante pedir play', async () => {
+    stubMatchMedia(true);
+    renderVideo();
+    expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Reproduzir' }));
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('com play recusado pelo navegador, deixa o botão de reproduzir', async () => {
+    Object.defineProperty(HTMLMediaElement.prototype, 'play', { configurable: true, writable: true, value: vi.fn().mockRejectedValue(new Error('NotAllowedError')) });
+    renderVideo();
+    await act(async () => { lastObserver().callback([{ intersectionRatio: 0.8 }]); });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Reproduzir' })).toBeInTheDocument());
+  });
+
+  it('se o arquivo falha, fica o poster com aviso e sem controles', () => {
+    renderVideo();
+    fireEvent.error(screen.getByLabelText('Vídeo de uso: Caneca Térmica'));
+    expect(screen.getByRole('status')).toHaveTextContent('Vídeo indisponível agora.');
+    expect(screen.queryByRole('button', { name: /som do vídeo/ })).not.toBeInTheDocument();
+  });
+
+  it('o botão de som liga e desliga o áudio com rótulo acessível', () => {
+    renderVideo();
+    const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
+    const sound = screen.getByRole('button', { name: 'Ativar som do vídeo' });
+    expect(sound).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(sound);
+    expect(video.muted).toBe(false);
+    expect(screen.getByRole('button', { name: 'Desativar som do vídeo' })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
