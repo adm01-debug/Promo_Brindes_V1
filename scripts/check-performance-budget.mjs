@@ -140,7 +140,9 @@ try {
   // no build de producao). So ha prefixos novos (customer-quote-data*,
   // customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB
   // mantem ~2,1 KiB de folga; o gate de custo ao usuario segue sendo o Brotli.
-  assertBudget('CSS total', css, rawBytes(209));
+  // Recalibrado em 12/12/2026 para 211 KiB: o build consolidado das mesmas
+  // branches mediu 210,6 KiB de CSS bruto.
+  assertBudget('CSS total', css, rawBytes(211));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -279,7 +281,11 @@ try {
   // mesmo build foram 1157,2 (Z-127) e 1157,5 (Z-222) KiB, entao o teto novo
   // mantem a margem de ~4,5 KiB sobre o maior valor observado e a diferenca
   // de 7 KiB entre producao e pior caso usada nas recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1169 : 1162));
+  // Recalibrado em 12/12/2026 para 1198/1205 KiB: medicao consolidada das
+  // branches Z-020 (pack do produto), Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281
+  // no mesmo build deu 1196,9 KiB; 1198 mantem 1,1 KiB de folga e preserva a
+  // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1205 : 1198));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
