@@ -98,6 +98,13 @@ describe('uso da orientacao (N-073)', () => {
     window.history.pushState({}, '', '/');
   });
 
+  // N-027: o "voltar" pelo histórico e o retorno a um destino nomeado não podem
+  // cair na mesma fatia; a superficie `back` é a que separa os dois.
+  it('mede o voltar pelo histórico como superficie separada (N-027)', () => {
+    trackNavigationUsed('back', '/catalogo');
+    expect(trackMock).toHaveBeenCalledWith('navigation_used', { surface: 'back', destination: '/catalogo', origin: '/' });
+  });
+
   it('distingue o retorno aos resultados do nivel anterior da trilha', () => {
     trackNavigationUsed('back_to_results', '/catalogo');
     expect(trackMock).toHaveBeenCalledWith('navigation_used', expect.objectContaining({ surface: 'back_to_results', destination: '/catalogo' }));
