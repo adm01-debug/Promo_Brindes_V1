@@ -5,6 +5,62 @@
 > Lista bruta por catálogo (1.279 itens não-ok, antes da verificação e do dedup): [`itens-nao-ok-bruto.csv`](itens-nao-ok-bruto.csv).
 > Este arquivo não muda estado no ledger `docs/MATRIZ_FECHAMENTO_PLANOS_20260912.csv`; números envelhecem — confira o código antes de agir.
 
+## Fechamento parcial — 13/12/2026
+
+Reconferência do retrato de 05/12 contra a `main` em `e3e104e8`. O CSV e o placar da seção 2 **não** foram reescritos: continuam sendo o retrato original. O que segue é o destino de cada item já atacado, com a evidência que sustenta o novo estado.
+
+### Os 32 `implementado_errado`
+
+| # | Id(s) | Estado em 13/12 | Evidência |
+|---|---|---|---|
+| 1 | UX54 | PR #549 | `QuoteDrawer` com rótulo único e largura total no celular |
+| 2 | UX57 | PR #546 | link revogado oferece catálogo; "copiar" desabilitado |
+| 3 | UX77, PF-25 | **corrigido no código** | `assert_site_operator()` recusa 42501; script `npm run db:site:operator` (D3) cria o operador. Falta a operação: criar a linha em produção |
+| 4 | UX56 | pendente | `src/pages/PrivacyPage.tsx` ainda sem a frase de retenção do link de 30 dias |
+| 5 | UX55 | PR #547 | atalhos de teclado não saem no PDF |
+| 6 | D2 (+PF-18/40/115) | **corrigido na `main`** | `grep 'curadoria humana\|Em alta'` em CatalogPage/catalogFilters/HomePage = 0 |
+| 7 | D6, PF-42 | **corrigido na `main`** + PR #554 | telefone exigido por canal; teste do literal na fixture |
+| 8 | D8, E-187, PF-118 | **corrigido na `main`** | `PRIVACY_NOTICE_VERSION=2026-12-12`; art. 33 em `PrivacyPage.tsx:85-86` |
+| 9 | D12, PF-126 | PR #550 | e-mail comercial num helper único, com `VITE_CONTACT_EMAIL` |
+| 10 | D13, UX63 | PR #545 | prazo vem do produto |
+| 11 | D16b, LK48, E-134 | PR #548 | sitemap sem `lastmod` inventado |
+| 12 | D26, E-044 | **corrigido na `main`** | `contractVersion.ts:26` usa `Deprecation: V1_DEPRECATION` e `Sunset` fixo |
+| 13 | MG9 | pendente (aprovação visual) | tela `/admin/contatos` no ar sem mockup aprovado — decisão do dono |
+| 14 | R13 | PR #556 | snapshot e nome do workflow dizem a agenda real |
+| 15 | PR #309 | não acionável | título de PR mergeada é imutável; o runbook já cobre o pipeline |
+| 16 | E-038, E-043 | PR #558 | fixture `lead-error-fields.json` congela `fields`; mutação proposital faz o teste falhar |
+| 17 | E-008 | mantido (validação manual) | `api/_lib/sharedSelections.ts` valida à mão, sem Zod — aceito como decisão |
+| 18 | E-045 | PR #553 | suíte node da API no gate, com cobertura de `api/` |
+| 19 | E-145, N-180 | **mergeado** (#543) | campos voltam a 16 px |
+| 20-21 | E-148, E-154, PF-116 | pendente (aprovação visual) | mudanças visuais sem mockup — decisão do dono |
+| 22 | N-053 | pendente | `structuredData.ts:97-101` sem a categoria na trilha |
+| 23 | N-084 | **corrigido na `main`** | `AppErrorBoundary` sem `<main>` aninhado |
+| 24 | WF29 | **corrigido na `main`** | `paths-ignore` é input de `codeql-action/init`, com o porquê comentado |
+| 25 | WF77, WF85 | PR #559 | docs passam a dizer `strict=false` e exigem rebase antes do merge |
+| 26 | NOVO-WF-05 | PR #559 | CODEOWNERS diz que o review é pedido, não bloqueante |
+| 27 | PF-114 | PR #544 | 404 de produto com mensagem própria |
+| 28 | PF-09, DV-109 | PR #551 | recusa permanente da RPC não vira 5xx |
+| 29 | CRIT-1-3 | pendente (credenciais) | e-mail e WhatsApp prometidos dependem de `RESEND_API_KEY` e do canal da Meta |
+| 30-32 | CONTRACTS-Etapa32, CONTRACTS-contact_helpers, CONTRACTS-rate_limit_adjustment | PRs #555 e #557 | contrato documentado e mensagem própria do limite de 5 ajustes/h |
+
+### `parcial_ou_abandonado` fechados nesta rodada
+
+| Id | Estado | Evidência |
+|---|---|---|
+| N-027 | PR #552 | volta pelo histórico medida com a superfície `back` |
+| N-049, N-191, N-192 | **corrigido na `main`** | `navigation_return_used` está no catálogo e é emitido (`analytics.ts:132,253,446`) |
+| D18, N-200, UX92, LK49 | **corrigido na `main`** | `src/lib/analyticsConsent.ts` bloqueia pageview, funil e Speed Insights com GPC/DNT |
+| D29 (+PF-101, Z-106) | **corrigido na `main`** | `src/lib/visitorErrors.ts` com `SiteRpcError`, `isUncertain` e tradução por código |
+| D3 | **corrigido na `main`** | `scripts/site-operator.mjs` + `npm run db:site:operator` + `tests/site-operator.node.mjs` |
+| UX77 (backend) | **corrigido na `main`** | `assert_site_operator()` em 9 RPCs iniciais + 17 posteriores |
+
+### Continua bloqueado
+
+- **Sem autorização ou sem credencial do dono:** `VERCEL_TOKEN`, `SUPABASE_ACCESS_TOKEN`, projeto `promo-brindes-v1` no time `tipromos-projects`, `RESEND_API_KEY`/`SITE_EMAIL_FROM`/`COMMERCIAL_TEAM_WEBHOOK_URL` em produção.
+- **DDL em produção (regra 8):** PR #373 (reserva de anexo/UX65) e D11 legado (`revoke confirm_site_briefing_asset_verification`).
+- **Conteúdo:** `content/produtos/` vazio e `content/curados.json = {"skus": []}` travam Z-136..Z-141 e Z-245..Z-246.
+- **Aprovação visual do dono:** MG9, E-148, E-154, PF-116.
+
 ## 0. Conferências feitas agora (somente leitura)
 
 - **As três flags do D7 estão ligadas em produção.** O JS publicado tem, sem condição, os textos "Válido por 30 dias e revogável" (index.js), "Como considerar" (QuotePage-52f88e2a.js) e `customer-adjustment` (CustomerQuotePage-a24b2922.js). Os catálogos que tomaram as flags como desligadas, pelo `.env.example`, estão errados. UX54, UX56, UX57 e UX77 entram no placar como `implementado_errado`.
