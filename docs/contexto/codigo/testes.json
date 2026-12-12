@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 373,
+ "total": 374,
  "por_tipo": {
   "contrato": 12,
   "e2e": 26,
   "pytest": 4,
-  "unit": 282
+  "unit": 283
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 148
+   "arquivos": 149
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -181,7 +181,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2390,
+   "linhas": 2391,
    "testa": [],
    "casos": 108
   },
@@ -2344,6 +2344,13 @@
    "arquivo": "tests/scripts/galeria-dimensoes.test.ts",
    "tipo": "unit",
    "linhas": 20,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/scripts/impressao-sem-controles.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
    "testa": [],
    "casos": 2
   },

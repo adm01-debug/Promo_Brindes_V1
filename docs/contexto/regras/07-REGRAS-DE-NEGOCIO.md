@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccaaf7f087` · branch `main` · 2026-12-12 02:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33f2bafae3` · branch `main` · 2026-12-12 03:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1717,7 +1717,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3984 testes em 358 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3987 testes em 359 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2021,7 +2021,7 @@ _nenhum item encontrado_
 | `tests/queue-concurrency.node.mjs` | 3 | duas reivindicações concorrentes da fila obtêm conjuntos disjuntos de jobs · recuperação de lease expirada: duas conexões disputam o MESMO job preso, só uma vence · exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo |
 | `tests/run-node-tests.node.mjs` | 3 | E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada · E-173: cada exclusão aponta um script npm existente que roda a suíte em outro workflow · E-173: o gate check usa o alvo único e não reenumera suítes node |
 | `tests/supplier-text.test.ts` | 3 | cleanSupplierText (CA 053) · tag aninhada não sobrevive a uma passada só (alerta CodeQL de sanitização incompleta) · mantém comparações que não parecem tag |
-| … +58 linhas — lista completa em `context.json` | | |
+| … +59 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -20,7 +20,7 @@
    "src/context (3)"
   ],
   "testes": [
-   "tests/ (148)",
+   "tests/ (149)",
    "co-localizado (*.test) (141)",
    "e2e/ (26)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)",
+   "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)",
+   "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)",
    "feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)",
-   "feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)",
-   "feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)",
-   "feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)",
-   "docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design"
+   "feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

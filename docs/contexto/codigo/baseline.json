@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ccaaf7f087ad1926059d5404a8dfe9b83e625400",
+  "commit": "33f2bafae33d6eeac1bfe6110135720013f5746b",
   "branch": "main",
-  "data_commit": "2026-12-12T00:49:29Z",
+  "data_commit": "2026-12-12T02:16:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "33f2baf",
+    "data": "2026-12-11",
+    "assunto": "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)"
+   },
+   {
+    "sha": "8b64b28",
+    "data": "2026-12-11",
+    "assunto": "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)"
+   },
+   {
+    "sha": "e3e104e",
+    "data": "2026-12-11",
+    "assunto": "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)"
+   },
    {
     "sha": "ccaaf7f",
     "data": "2026-12-11",
@@ -116,28 +131,13 @@
     "sha": "8c5cfe1",
     "data": "2026-12-09",
     "assunto": "fix(ci): cross-browser em container Playwright com HOME=/root (#510)"
-   },
-   {
-    "sha": "0f7fd9f",
-    "data": "2026-12-09",
-    "assunto": "fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)"
-   },
-   {
-    "sha": "9c361bf",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)"
-   },
-   {
-    "sha": "6ac9d26",
-    "data": "2026-12-09",
-    "assunto": "docs: registra aprovação visual das telas do titular e da supressão (#512)"
    }
   ],
-  "arquivos_mudados_7d": 468,
+  "arquivos_mudados_7d": 460,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "public/images/og",
@@ -160,11 +160,11 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 30
+    "pasta": "src/styles.css",
+    "mudancas": 32
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 30
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -258,15 +258,15 @@
     "mudancas": 19
    },
    {
-    "arquivo": ".github/workflows/release.yml",
-    "mudancas": 18
-   },
-   {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 17
+   },
+   {
+    "arquivo": ".github/workflows/release.yml",
     "mudancas": 17
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/CatalogPage.tsx",
+    "arquivo": "vercel.json",
     "mudancas": 16
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 16
+    "arquivo": ".env.example",
+    "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 276
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1292,
-  "arquivos_codigo": 618,
-  "linhas_codigo": 94305,
+  "arquivos_total": 1293,
+  "arquivos_codigo": 619,
+  "linhas_codigo": 94350,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 373,
+  "testes": 374,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 221
@@ -500,7 +500,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2390
+   "linhas": 2391
   },
   "e2e/support": {
    "arquivos": 2,
@@ -895,8 +895,8 @@
    "linhas": 35
   },
   "tests/scripts": {
-   "arquivos": 14,
-   "linhas": 1376
+   "arquivos": 15,
+   "linhas": 1420
   },
   "tests/session-start-hook.node.mjs": {
    "arquivos": 1,

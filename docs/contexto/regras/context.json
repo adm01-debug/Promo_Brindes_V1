@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ccaaf7f087ad1926059d5404a8dfe9b83e625400",
+  "sha": "33f2bafae33d6eeac1bfe6110135720013f5746b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 02:05 UTC",
-  "files_total": 1109,
-  "code_files": 773,
-  "code_lines": 121391,
+  "generated_at": "2026-12-12 03:58 UTC",
+  "files_total": 1110,
+  "code_files": 774,
+  "code_lines": 121436,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "b7f069b65cc4220a",
+ "facts_hash": "1fc4ae743a95a6ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 372,
+   ".ts": 373,
    ".sql": 154,
    ".tsx": 144,
    ".mjs": 94,
@@ -11124,7 +11124,7 @@
   {
    "module": "e2e",
    "files": 26,
-   "lines": 4840,
+   "lines": 4841,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11964,8 +11964,8 @@
   },
   {
    "module": "tests",
-   "files": 148,
-   "lines": 20675,
+   "files": 149,
+   "lines": 20719,
    "tables": [
     "constructor",
     "quote_requests",
@@ -33909,6 +33909,18 @@
     "name": "as duas imagens grandes usam a mesma proporção"
    },
    {
+    "file": "tests/scripts/impressao-sem-controles.test.ts",
+    "name": "impressão do orçamento (UX55)"
+   },
+   {
+    "file": "tests/scripts/impressao-sem-controles.test.ts",
+    "name": "esconde o atalho de pular para o conteúdo"
+   },
+   {
+    "file": "tests/scripts/impressao-sem-controles.test.ts",
+    "name": "esconde os atalhos de seção do catálogo"
+   },
+   {
     "file": "tests/scripts/manifesto-aplicativo.test.ts",
     "name": "manifesto de aplicativo (N-183)"
    },
@@ -44707,7 +44719,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2390,
+   "lines": 2391,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -58588,6 +58600,23 @@
     "as duas imagens grandes usam a mesma proporção"
    ]
   },
+  "tests/scripts/impressao-sem-controles.test.ts": {
+   "path": "tests/scripts/impressao-sem-controles.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "errors": [
+    "bloco @media print sem fechamento"
+   ],
+   "rule_comments": [
+    "A lista de seletores pode quebrar em mais de uma linha; interessa a regra"
+   ],
+   "doc": "@vitest-environment node",
+   "tests": [
+    "impressão do orçamento (UX55)",
+    "esconde o atalho de pular para o conteúdo",
+    "esconde os atalhos de seção do catálogo"
+   ]
+  },
   "tests/scripts/manifesto-aplicativo.test.ts": {
    "path": "tests/scripts/manifesto-aplicativo.test.ts",
    "lines": 58,
@@ -59391,10 +59420,41 @@
   }
  },
  "git": {
-  "sha": "ccaaf7f087ad1926059d5404a8dfe9b83e625400",
+  "sha": "33f2bafae33d6eeac1bfe6110135720013f5746b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "33f2baf",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)",
+    "files": [
+     "src/styles.css",
+     "tests/scripts/impressao-sem-controles.test.ts"
+    ]
+   },
+   {
+    "sha": "8b64b28",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "src/components/CatalogFeedback.tsx",
+     "src/pages/ProductPage.tsx"
+    ]
+   },
+   {
+    "sha": "e3e104e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)",
+    "files": [
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "ccaaf7f",
     "date": "2026-12-11",
@@ -59931,40 +59991,16 @@
      "api/tsconfig.json",
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
     ]
-   },
-   {
-    "sha": "6bbe051",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#506)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/vercel-deploy.md"
-    ]
-   },
-   {
-    "sha": "3fc7b47",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore: remove o worktree base486 e registra o arquivamento dos worktrees (#504)",
-    "files": [
-     "docs/arquivo/LEIA-ME-20261208.md"
-    ]
-   },
-   {
-    "sha": "4bdb598",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(ci): Supabase Preview skipped nao e coverage de banco (#503)",
-    "files": [
-     "docs/agentes/github-ci.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    15
+    16
+   ],
+   [
+    "src/styles.css",
+    5
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -59975,15 +60011,15 @@
     5
    ],
    [
+    "e2e/smoke.spec.ts",
+    4
+   ],
+   [
     "src/pages/PrivacyPage.tsx",
     4
    ],
    [
     "vercel.json",
-    4
-   ],
-   [
-    "docs/agentes/vercel-deploy.md",
     4
    ],
    [
@@ -60000,10 +60036,6 @@
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
-    "e2e/smoke.spec.ts",
     3
    ],
    [
@@ -60027,8 +60059,12 @@
     3
    ],
    [
-    "src/styles.css",
+    "docs/agentes/vercel-deploy.md",
     3
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    2
    ],
    [
     "shared/privacyNotice.ts",
@@ -60036,10 +60072,6 @@
    ],
    [
     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    2
-   ],
-   [
-    "tests/api/contracts/leadContractHarness.ts",
     2
    ]
   ]
