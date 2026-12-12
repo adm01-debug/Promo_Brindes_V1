@@ -142,7 +142,13 @@ try {
   // mantem ~2,1 KiB de folga; o gate de custo ao usuario segue sendo o Brotli.
   // Recalibrado em 12/12/2026 para 211 KiB: o build consolidado das mesmas
   // branches mediu 210,6 KiB de CSS bruto.
-  assertBudget('CSS total', css, rawBytes(211));
+  // Recalibrado em 12/12/2026 para 214 KiB: a Z-027 (compartilhar o pack no
+  // WhatsApp e no Instagram) trouxe a folha de compartilhamento com suas
+  // proprias classes .product-share*, e o build de producao desta branch mediu
+  // 212,1 KiB. So ha prefixos novos (product-share*, product-share-actions),
+  // nenhuma regra legada alterada; 214 KiB mantem ~1,9 KiB de folga e o gate de
+  // custo ao usuario continua sendo o Brotli (35,5 KiB contra teto de 37).
+  assertBudget('CSS total', css, rawBytes(214));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -285,7 +291,14 @@ try {
   // branches Z-020 (pack do produto), Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281
   // no mesmo build deu 1196,9 KiB; 1198 mantem 1,1 KiB de folga e preserva a
   // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1205 : 1198));
+  // Recalibrado em 12/12/2026 de 1198/1205 para 1208/1215 KiB: a Z-027
+  // (compartilhar o pack no WhatsApp e no Instagram) acrescenta a folha de
+  // compartilhamento, o motor de cartao 1080x1350/1080x1920 e o modulo comum de
+  // foto/download (productShareCard, ShareProductSheet, productPackMedia);
+  // o build desta branch mediu 1204,0 KiB raw, sem dependencia nova (o QR ja
+  // vinha do Z-020). 1208 mantem 4,0 KiB de folga sobre a medicao e preserva a
+  // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1215 : 1208));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -405,7 +418,11 @@ try {
     // Recalibrado em 12/12/2026 para 345/347 KiB: o build consolidado das
     // branches Z-020, Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281 mediu 344,5 KiB
     // Brotli; mantem ~0,5 KiB sobre a medicao e 2 KiB entre producao e pior caso.
-    rawBytes(WORST_CASE ? 347 : 345),
+    // Recalibrado em 12/12/2026 de 345/347 para 349/351 KiB pela mesma razao do
+    // teto raw acima (Z-027): a folha de compartilhamento e o motor do cartao
+    // medem 347,1 KiB Brotli nesta branch. 349 volta a ~1,9 KiB de folga, acima
+    // da variacao de runner (~0,2 KiB), e o pior caso segue 2 KiB acima.
+    rawBytes(WORST_CASE ? 351 : 349),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,

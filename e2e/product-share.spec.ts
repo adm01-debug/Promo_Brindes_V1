@@ -53,14 +53,14 @@ function decodePng(buffer: Buffer): DecodedPng {
   const pixels = new Uint8Array(width * height * 4);
   let previous = new Uint8Array(stride);
   for (let row = 0; row < height; row += 1) {
-    const filter = raw[row * (stride + 1)];
+    const filter = raw[row * (stride + 1)] ?? 0;
     const line = raw.subarray(row * (stride + 1) + 1, (row + 1) * (stride + 1));
     const current = new Uint8Array(stride);
     for (let index = 0; index < stride; index += 1) {
-      const left = index >= 4 ? current[index - 4] : 0;
-      const up = previous[index];
-      const upLeft = index >= 4 ? previous[index - 4] : 0;
-      const value = line[index];
+      const left = index >= 4 ? current[index - 4] ?? 0 : 0;
+      const up = previous[index] ?? 0;
+      const upLeft = index >= 4 ? previous[index - 4] ?? 0 : 0;
+      const value = line[index] ?? 0;
       let restored = value;
       if (filter === 1) restored = value + left;
       else if (filter === 2) restored = value + up;
@@ -130,13 +130,14 @@ test.describe('aparelho sem compartilhamento nativo', () => {
     // Rodapé na cor da tinta: o cartão não sai em branco.
     let dark = 0;
     for (let index = 0; index < png.pixels.length; index += 4) {
-      if (png.pixels[index] < 90 && png.pixels[index + 1] < 90) dark += 1;
+      if ((png.pixels[index] ?? 0) < 90 && (png.pixels[index + 1] ?? 0) < 90) dark += 1;
     }
     expect(dark).toBeGreaterThan(20000);
     await expect(page.getByRole('status').filter({ hasText: 'baixamos a imagem' })).toBeVisible();
   });
 
-  test('o QR do rodape codifica exatamente a pagina do produto', async ({ page }) => {
+  test('o QR do rodape codifica exatamente a pagina do produto', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     // Mesma geometria do motor: 190 px no canto direito do rodape (PADDING 64,
     // rodape de 250 px). Comparar modulo a modulo prova que a imagem escaneavel
     // leva a URL certa — nao basta "parecer" um QR.
@@ -146,12 +147,15 @@ test.describe('aparelho sem compartilhamento nativo', () => {
     const y0 = 1350 - PADDING - 250;
     await openProduct(page);
     await page.getByRole('button', { name: 'Compartilhar o pack' }).click();
+    // A URL sai do proprio botao que a entrega ao usuario: o QR tem de codificar
+    // exatamente o que o link copiado leva, inclusive a origem configurada.
+    await page.getByRole('button', { name: 'Copiar o link' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Link copiado' })).toBeVisible();
+    const url = await page.evaluate(() => navigator.clipboard.readText());
+    expect(url).toContain('/produto/caneca-termica-de-teste?cor=a-definir');
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: /Imagem para o feed/ }).click();
     const png = decodePng(await readFile((await (await downloadPromise).path()) as string));
-
-    // O cartao aponta para a pagina canonica com a cor escolhida.
-    const url = await page.evaluate(() => `${window.location.origin}/produto/caneca-termica-de-teste?cor=a-definir`);
     const matrix = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules;
     const module = QR_SIZE / matrix.size;
     let mismatches = 0;
@@ -161,7 +165,7 @@ test.describe('aparelho sem compartilhamento nativo', () => {
       const px = Math.round(x0 + (column + 0.5) * module);
       const py = Math.round(y0 + (row + 0.5) * module);
       const at = (py * png.width + px) * 4;
-      const dark = png.pixels[at] < 128 && png.pixels[at + 1] < 128 && png.pixels[at + 2] < 128;
+      const dark = (png.pixels[at] ?? 255) < 128 && (png.pixels[at + 1] ?? 255) < 128 && (png.pixels[at + 2] ?? 255) < 128;
       if (dark !== Boolean(filled)) mismatches += 1;
     });
     expect(mismatches).toBe(0);
