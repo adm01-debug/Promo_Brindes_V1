@@ -21,40 +21,6 @@ function colorSlug(color?: ProductColor | null): string {
     .replace(/^-+|-+$/g, '') || 'a-definir';
 }
 
-function mimeFromHeader(value: string | null): 'image/png' | 'image/jpeg' | null {
-  const type = (value ?? '').split(';')[0]?.trim().toLowerCase();
-  // WebP fica de fora: o motor so embute JPEG ou PNG convertido; sem isso a
-  // pagina sai com o aviso da foto em vez de uma imagem corrompida.
-  if (type === 'image/png') return 'image/png';
-  if (type === 'image/jpeg' || type === 'image/jpg') return 'image/jpeg';
-  return null;
-}
-
-async function loadPhoto(url?: string): Promise<{ bytes: Uint8Array; mime: 'image/png' | 'image/jpeg' } | null> {
-  if (!url) return null;
-  try {
-    const response = await fetch(url, { mode: 'cors' });
-    if (!response.ok) return null;
-    const mime = mimeFromHeader(response.headers.get('content-type'));
-    if (!mime) return null;
-    return { bytes: new Uint8Array(await response.arrayBuffer()), mime };
-  } catch {
-    // Sem CORS ou rede fora: o pack sai com o aviso da etapa, nunca travado.
-    return null;
-  }
-}
-
-function saveBlob(blob: Blob, fileName: string): void {
-  const href = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = href;
-  anchor.download = fileName;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(href), 4000);
-}
-
 export function DownloadPackButton({ product, color }: { product: CatalogProduct; color?: ProductColor | null }) {
   const [state, setState] = useState<PackState>('idle');
 

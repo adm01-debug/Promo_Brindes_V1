@@ -145,8 +145,8 @@ try {
   // Recalibrado em 12/12/2026 para 214 KiB: a Z-027 (compartilhar o pack no
   // WhatsApp e no Instagram) trouxe a folha de compartilhamento com suas
   // proprias classes .product-share*, e o build de producao desta branch mediu
-  // 212,1 KiB. So ha prefixos novos (product-share*, product-share-actions),
-  // nenhuma regra legada alterada; 214 KiB mantem ~1,9 KiB de folga e o gate de
+  // 212,9 KiB. So ha prefixos novos (product-share*, product-share-actions),
+  // nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de
   // custo ao usuario continua sendo o Brotli (35,5 KiB contra teto de 37).
   assertBudget('CSS total', css, rawBytes(214));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
@@ -295,8 +295,8 @@ try {
   // (compartilhar o pack no WhatsApp e no Instagram) acrescenta a folha de
   // compartilhamento, o motor de cartao 1080x1350/1080x1920 e o modulo comum de
   // foto/download (productShareCard, ShareProductSheet, productPackMedia);
-  // o build desta branch mediu 1204,0 KiB raw, sem dependencia nova (o QR ja
-  // vinha do Z-020). 1208 mantem 4,0 KiB de folga sobre a medicao e preserva a
+  // o build desta branch mediu 1206,8 KiB raw, sem dependencia nova (o QR ja
+  // vinha do Z-020). 1208 mantem ~1,2 KiB de folga sobre a medicao e preserva a
   // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
   assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1215 : 1208));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
@@ -420,7 +420,7 @@ try {
     // Brotli; mantem ~0,5 KiB sobre a medicao e 2 KiB entre producao e pior caso.
     // Recalibrado em 12/12/2026 de 345/347 para 349/351 KiB pela mesma razao do
     // teto raw acima (Z-027): a folha de compartilhamento e o motor do cartao
-    // medem 347,1 KiB Brotli nesta branch. 349 volta a ~1,9 KiB de folga, acima
+    // medem 347,7 KiB Brotli nesta branch. 349 volta a ~1,3 KiB de folga, acima
     // da variacao de runner (~0,2 KiB), e o pior caso segue 2 KiB acima.
     rawBytes(WORST_CASE ? 351 : 349),
   );
