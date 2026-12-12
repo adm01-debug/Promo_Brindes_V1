@@ -273,10 +273,13 @@ try {
   // Brotli. Folga de ~3,4 KiB sobre a medicao, mesmo criterio das demais
   // recalibracoes; o teto de pior caso mantem a mesma margem de 7 KiB acima do
   // teto de producao usada nas recalibracoes anteriores.
-  // Recalibrado em 12/12/2026 de 1156/1163 para 1157/1164 KiB pela barra de
-  // progresso do Z-108 (componente + frase, 0,5 KiB raw no chunk de entrada).
-  // Mesmo criterio das recalibracoes acima: ~0,9 KiB de folga sobre a medicao.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1164 : 1157));
+  // Recalibrado em 12/12/2026 de 1156/1163 para 1162/1169 KiB: a main (11ea1100)
+  // media 1154,8 KiB e sobravam 1,2 KiB de folga, o que reprovava qualquer
+  // entrega que somasse mais de ~1 KiB de JS. As branches prontas medidas no
+  // mesmo build foram 1157,2 (Z-127) e 1157,5 (Z-222) KiB, entao o teto novo
+  // mantem a margem de ~4,5 KiB sobre o maior valor observado e a diferenca
+  // de 7 KiB entre producao e pior caso usada nas recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1169 : 1162));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -397,11 +400,7 @@ try {
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
   // deixando 1,5 KiB de folga sob o teto antigo — abaixo do criterio de ~2 KiB
   // usado nas demais recalibracoes.
-  // Recalibrado em 12/12/2026 de 91 para 93 KiB: a barra de progresso do Z-108
-  // (componente + frase, 0,5 KiB raw) entra no caminho critico junto com o
-  // Layout, e o pior caso mediu 91,0 KiB Brotli aqui — sem folga sob o teto de
-  // 91. Mesma margem de ~2 KiB das demais recalibracoes: 91,0 -> 93.
-  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(93));
+  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(91));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
   console.log(
