@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 13:49 UTC · HEAD em `a0fe42af` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 13:48 UTC · HEAD em `7078b498` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -115,8 +115,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
 | `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:208`<br>`src/lib/sharedSelection.ts:238` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
-| `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:398` |
-| `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:411` |
+| `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:411` |
+| `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:424` |
 | `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:73` |
 | `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:51`<br>`src/pages/CustomerAccountPage.test.tsx:62`<br>`src/pages/CustomerAccountPage.tsx:226` |
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:37`<br>`src/pages/CustomerAccountPage.tsx:46` |
@@ -127,7 +127,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
 | `E-082` | Seleção compartilhada e orçamento histórico sem imagem de reserva | `src/lib/images.ts:7` |
 | `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:316` |
-| `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.test.tsx:156`<br>`src/pages/BackofficePage.tsx:680` |
+| `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.test.tsx:156`<br>`src/pages/BackofficePage.tsx:693` |
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:48`<br>`src/pages/QuotePage.tsx:352` |
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:64`<br>`src/pages/QuotePage.tsx:150` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:242` |
@@ -143,7 +143,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1691`<br>`src/components/Layout.tsx:429` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:436` |
 | `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2235`<br>`src/lib/useCatalogPageState.test.tsx:167`<br>`src/lib/useCatalogPageState.ts:482` |
-| `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:43` |
+| `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:42` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1378`<br>`src/pages/CustomerLoginPage.tsx:76` |
 | `E-102` | Estados de carregamento não são anunciados | `tests/ui/regiao-viva.test.tsx:6`<br>`tests/ui/regiao-viva.test.tsx:15` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:141` |
@@ -181,7 +181,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:66`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
-| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:187`<br>`src/pages/CommemorativeDatesPage.tsx:287`<br>`tests/api/site-page.test.ts:294` |
+| `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:187`<br>`src/pages/CommemorativeDatesPage.tsx:284`<br>`tests/api/site-page.test.ts:294` |
 | `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:124`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:144`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:142`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:108` |
@@ -233,7 +233,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:36`<br>`src/pages/PrivacyPage.test.tsx:52`<br>`src/pages/PrivacyPage.tsx:86` |
 | `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:333`<br>`api/_lib/contracts.ts:458`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:185`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
-| `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:317` |
+| `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:291` |
 | `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1417`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
 | `N-002` | [alto · S] · "Voltar aos resultados" na ficha de produto | `e2e/smoke.spec.ts:1417`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-003` | [alto · S] · Componente único de retorno | `src/components/BackLink.tsx:15` |
@@ -250,7 +250,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-014` | [médio · M] · Rota própria para a confirmação do orçamento | `api/site-page.ts:83`<br>`scripts/check-performance-budget.mjs:239`<br>`src/App.tsx:183` |
 | `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:311` |
 | `N-016` | [médio · S] · Política explícita de empilhar ou substituir no histórico | `src/lib/useCatalogPageState.ts:59`<br>`src/lib/useCatalogPageState.ts:434` |
-| `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:667` |
+| `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:680` |
 | `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:164` |
 | `N-019` | [baixo · S] · Persistir a posição de rolagem entre recarregamentos | `src/App.tsx:50`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1417` |
@@ -462,7 +462,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:281`<br>`scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406` |
-| `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406` |
+| `Z-227` | Datas comemorativas: mesma fonte do V4 | `scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406`<br>`shared/holidays.ts:3` |
 | `Z-239` | DDL lote ZD-07: tabelas do estúdio | `api/_lib/rateLimit.ts:5`<br>`api/_lib/rateLimit.ts:5`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:1` |
 | `Z-240` | Upload do logo com consentimento | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:23`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:184` |
 | `Z-241` | Fundo branco → transparente | `src/lib/image/whiteToAlpha.ts:2` |
