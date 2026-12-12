@@ -5,8 +5,9 @@ import { localizedDate, normalizeQuoteBriefing, quoteBriefingSummary } from './q
 import { campaignBriefLabels } from './campaignBrief';
 import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
 import type { ConfirmationDeliveryStatus } from './quoteConfirmation';
+import { CONTACT_EMAIL } from './contactEmail';
 
-const DEFAULT_CONTACT_EMAIL = 'adm01@promobrindes.com.br';
+const DEFAULT_CONTACT_EMAIL = CONTACT_EMAIL;
 
 export function sanitizeLeadPageUrl(candidate: string): string {
   try {
