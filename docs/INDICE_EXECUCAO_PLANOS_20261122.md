@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 09:22 UTC · HEAD em `b0e2bdac` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 12:46 UTC · HEAD em `aac2c0dc` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 31 | 269 |
-| **Total** | **690** | **421** | **269** |
+| Plano Z — `docs/plano-z/` | 300 | 33 | 267 |
+| **Total** | **690** | **423** | **267** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -108,7 +108,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:108` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:145`<br>`tests/api/sitemap.test.ts:91` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:116` |
-| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:102`<br>`src/pages/KitBuilderPage.tsx:71`<br>`src/pages/QuotePage.tsx:407` |
+| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:102`<br>`src/pages/KitBuilderPage.tsx:71`<br>`src/pages/QuotePage.tsx:435` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:287` |
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:115`<br>`src/lib/customerAccount.ts:136` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:266` |
@@ -122,14 +122,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:37`<br>`src/pages/CustomerAccountPage.tsx:46` |
 | `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:56` |
 | `E-078` | Nova tentativa de categorias não volta ao carregamento | `src/lib/hooks.categories.test.tsx:9`<br>`src/lib/hooks.ts:86`<br>`src/lib/hooks.ts:102` |
-| `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:446` |
+| `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:474` |
 | `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:11`<br>`src/pages/CustomerAccountPage.tsx:16`<br>`src/pages/CustomerQuotePage.tsx:26` |
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
 | `E-082` | Seleção compartilhada e orçamento histórico sem imagem de reserva | `src/lib/images.ts:7` |
 | `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:316` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.test.tsx:156`<br>`src/pages/BackofficePage.tsx:680` |
-| `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:47`<br>`src/pages/QuotePage.tsx:324` |
-| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:64`<br>`src/pages/QuotePage.tsx:149` |
+| `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:48`<br>`src/pages/QuotePage.tsx:352` |
+| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:64`<br>`src/pages/QuotePage.tsx:150` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:242` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:41` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2220`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
@@ -156,7 +156,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:156`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
-| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:300` |
+| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:306` |
 | `E-114` | Tabela de categorias buscada três vezes na home | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`src/lib/catalog.requests.test.ts:71` |
 | `E-115` | Contagem exata pedida em toda consulta, inclusive nas de um item | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:70`<br>`e2e/performance-network.spec.ts:76` |
 | `E-116` | Ficha de produto não pré-carrega a imagem que o servidor já conhece | `api/_lib/pageShell.ts:39`<br>`api/_lib/pageShell.ts:159`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -214,7 +214,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:149` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:7` |
-| `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:277`<br>`src/lib/personalDataReset.ts:33`<br>`src/lib/storageKeys.ts:1` |
+| `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:283`<br>`src/lib/personalDataReset.ts:33`<br>`src/lib/storageKeys.ts:1` |
 | `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:167`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
 | `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
@@ -280,7 +280,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-044` | [baixo · S] · Dois diálogos de seleções salvas compartilham a mesma referência | `src/components/SavedSelections.tsx:38`<br>`src/components/SavedSelections.tsx:57`<br>`src/components/SavedSelections.tsx:62` |
 | `N-045` | [baixo · S] · Gatilhos declarando que abrem diálogo | `e2e/smoke.spec.ts:1460` |
 | `N-046` | [médio · M] · Alternativa de histórico via URL para o painel de seleção | `e2e/smoke.spec.ts:1492`<br>`src/components/QuoteDrawer.test.tsx:46`<br>`src/components/QuoteDrawer.test.tsx:202` |
-| `N-047` | [médio · S] · Guarda de saída com dados não salvos | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:381`<br>`src/components/ConversationForm.tsx:48` |
+| `N-047` | [médio · S] · Guarda de saída com dados não salvos | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:387`<br>`src/components/ConversationForm.tsx:48` |
 | `N-048` | [médio · S] · Rascunho do formulário de contato | `src/components/ConversationForm.tsx:44`<br>`src/lib/contactDraft.ts:7` |
 | `N-049` | [médio · S] · Instrumentar abertura e fechamento de sobreposição | `src/lib/analytics.ts:12` |
 | `N-050` | [médio · S] · Testes de sobreposição: retorno, foco e empilhamento | `e2e/smoke.spec.ts:1489`<br>`e2e/smoke.spec.ts:1504`<br>`src/components/Layout.tsx:50` |
@@ -372,15 +372,15 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-136` | [baixo · S] · Setas de navegação também na galeria em linha | `src/components/ProductGallery.tsx:26`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
 | `N-137` | [médio · M] · Testes de acessibilidade da navegação | `e2e/smoke.spec.ts:317` |
 | `N-138` | [médio · M] · Foco programático nos estados vazio e de erro | `src/components/CatalogFeedback.tsx:103`<br>`src/pages/CatalogPage.tsx:98`<br>`src/pages/CatalogPage.tsx:108` |
-| `N-139` | [alto · S] · Aviso de rascunho recuperado, com data e saída | `src/lib/quoteDraft.test.ts:40`<br>`src/lib/quoteDraft.ts:24`<br>`src/pages/QuotePage.tsx:471` |
-| `N-140` | [alto · S] · Progresso textual e etapa atual marcada | `src/pages/QuotePage.tsx:715`<br>`tests/ui/aviso-de-rascunho.test.ts:31`<br>`tests/ui/aviso-de-rascunho.test.ts:32` |
+| `N-139` | [alto · S] · Aviso de rascunho recuperado, com data e saída | `src/lib/quoteDraft.test.ts:40`<br>`src/lib/quoteDraft.ts:24`<br>`src/pages/QuotePage.tsx:499` |
+| `N-140` | [alto · S] · Progresso textual e etapa atual marcada | `src/pages/QuotePage.tsx:743`<br>`tests/ui/aviso-de-rascunho.test.ts:31`<br>`tests/ui/aviso-de-rascunho.test.ts:32` |
 | `N-141` | [alto · M] · Protocolo com endereço próprio, sobrevivente a recarregar | `src/lib/quoteReceipt.ts:3` |
 | `N-142` | [alto · M] · Rascunho da composição do kit | `src/lib/kitDraft.test.ts:25`<br>`src/lib/kitDraft.ts:9`<br>`src/pages/KitBuilderPage.test.tsx:57` |
 | `N-143` | [alto · S] · Desfazer ao apagar o rascunho | `src/components/ConversationForm.test.tsx:107`<br>`src/components/ConversationForm.tsx:77`<br>`src/pages/QuotePage.context.test.tsx:743` |
 | `N-144` | [alto · M] · Tornar o reenvio do acesso visível, com contagem e foco | `src/pages/CustomerLoginPage.tsx:18` |
 | `N-145` | [alto · M] · Diagnóstico correto do link expirado ✔ feito em 2026-11-29 | `src/pages/AuthConfirmPage.tsx:8` |
 | `N-146` | [médio · M] · Aviso ao trocar a estrutura do kit | `src/pages/KitBuilderPage.test.tsx:43`<br>`src/pages/KitBuilderPage.tsx:21`<br>`src/pages/KitBuilderPage.tsx:32` |
-| `N-147` | [médio · M] · Validação por campo no momento de sair do campo | `src/pages/QuotePage.tsx:126`<br>`src/pages/QuotePage.tsx:367` |
+| `N-147` | [médio · M] · Validação por campo no momento de sair do campo | `src/pages/QuotePage.tsx:127`<br>`src/pages/QuotePage.tsx:395` |
 | `N-148` | [médio · S] · Erro por campo e medidor de força ao definir senha | `src/pages/SetPasswordPage.test.tsx:28`<br>`src/pages/SetPasswordPage.tsx:10` |
 | `N-149` | [médio · S] · Recibo visível da senha alterada | `src/pages/SetPasswordPage.tsx:84` |
 | `N-150` | [médio · S] · Rascunho do formulário de contato ✔ feito em 2026-11-29 | `src/lib/contactDraft.ts:7` |
@@ -391,7 +391,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-155` | [médio · S] · Desfazer ao remover componente do kit | `src/pages/KitBuilderPage.test.tsx:176`<br>`src/pages/KitBuilderPage.test.tsx:177`<br>`src/pages/KitBuilderPage.tsx:79` |
 | `N-156` | [médio · S] · Etapas reais no montar kit | `src/pages/KitBuilderPage.test.tsx:159`<br>`src/pages/KitBuilderPage.test.tsx:160`<br>`src/pages/KitBuilderPage.tsx:100` |
 | `N-157` | [médio · S] · Separar as três causas do erro de saída do kit | `src/lib/quoteItems.ts:200`<br>`src/pages/KitBuilderPage.test.tsx:190`<br>`src/pages/KitBuilderPage.test.tsx:192` |
-| `N-158` | [baixo · S] · Gravação do rascunho com atraso curto | `src/pages/QuotePage.tsx:47`<br>`src/pages/QuotePage.tsx:324` |
+| `N-158` | [baixo · S] · Gravação do rascunho com atraso curto | `src/pages/QuotePage.tsx:48`<br>`src/pages/QuotePage.tsx:352` |
 | `N-159` | [baixo · S] · Explicar a diferença entre seleção e rascunho na retenção | `src/pages/QuotePage.context.test.tsx:143` |
 | `N-160` | [médio · S] · Eventos de funil dentro dos fluxos de várias etapas | `src/lib/quoteDraft.test.ts:15`<br>`src/lib/quoteDraft.test.ts:30`<br>`src/lib/quoteDraft.test.ts:35` |
 | `N-161` | [alto · S] · Histórico granular: substituir ao refinar, empilhar ao buscar | `src/lib/useCatalogPageState.ts:57` |
@@ -424,7 +424,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-188` | [médio · M] · Rolagem aninhada no painel de filtros | `tests/scripts/areas-seguras-e-camadas.test.ts:55` |
 | `N-189` | [médio · M] · Modo horizontal e faixa de tablet | `tests/scripts/areas-seguras-e-camadas.test.ts:69` |
 | `N-190` | [médio · M] · Testes em tablet, modo horizontal e largura estreita | `e2e/viewports.spec.ts:4`<br>`e2e/viewports.spec.ts:39`<br>`e2e/viewports.spec.ts:53` |
-| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:73`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:614` |
+| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:73`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
 | `N-192` | [alto · M] · Abrir a seleção passa a ser um evento | `src/components/Layout.tsx:219`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | [alto · S] · Abandono de etapa visível | `src/lib/analytics.ts:21` |
 | `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:376` |
@@ -437,26 +437,28 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
 | `Z-007` | Flags de experiência | `src/lib/featureFlags.test.ts:4`<br>`src/lib/featureFlags.ts:1` |
-| `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:266`<br>`scripts/check-performance-budget.mjs:293`<br>`scripts/check-performance-budget.mjs:394` |
+| `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:266`<br>`scripts/check-performance-budget.mjs:299`<br>`scripts/check-performance-budget.mjs:400` |
 | `Z-009` | Dois limites novos no verificador de persuasão | `scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42`<br>`scripts/validate-persuasion-limits.mjs:225` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
 | `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
 | `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`src/lib/useIsMobileViewport.test.tsx:25`<br>`src/lib/useIsMobileViewport.ts:1` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1`<br>`src/lib/personalDataReset.test.ts:7` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
-| `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:266`<br>`scripts/check-performance-budget.mjs:293`<br>`src/App.tsx:139` |
+| `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:266`<br>`scripts/check-performance-budget.mjs:299`<br>`src/App.tsx:139` |
 | `Z-021` | Conteúdo do produto no HTML do servidor (GEO) | `api/_lib/pageShell.ts:18`<br>`api/_lib/pageShell.ts:41`<br>`api/_lib/pageShell.ts:100` |
 | `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:109`<br>`api/site-page.ts:39`<br>`api/site-page.ts:55` |
 | `Z-023` | `llms.txt` e `llms-full.txt` | `api/llms-full.ts:27`<br>`api/robots.ts:26`<br>`scripts/smoke-deployment.mjs:182` |
 | `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
 | `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:128`<br>`scripts/smoke-deployment.mjs:146` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2`<br>`tests/api/rateLimit.test.ts:2` |
+| `Z-127` | Duelo de brindes: lógica | `scripts/check-performance-budget.mjs:279` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
+| `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:279` |
 | `Z-239` | DDL lote ZD-07: tabelas do estúdio | `api/_lib/rateLimit.ts:5`<br>`api/_lib/rateLimit.ts:5`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:1` |
 | `Z-240` | Upload do logo com consentimento | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:23`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:184` |
 | `Z-241` | Fundo branco → transparente | `src/lib/image/whiteToAlpha.ts:2` |
