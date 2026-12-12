@@ -28,7 +28,7 @@ atualiza **esta tabela no mesmo PR**.
 | Campo | Estado canônico |
 |---|---|
 | Branch protection — required checks | **4**: `validate` · `cross-browser` (quality.yml) · `Migrations and pgTAP` (database.yml) · `Build structural Graphify map` (graphify.yml) |
-| Branch protection — `strict` | `true` (a PR precisa estar em cima da `main` atual) |
+| Branch protection — `strict` | `false` — o merge **não** exige branch em cima da `main` |
 | Branch protection — `enforce_admins` | `true` |
 | Branch protection — review obrigatório | **0 aprovações**; `require_code_owner_reviews=false`, `dismiss_stale_reviews=true` |
 | Branch protection — conversas resolvidas | **`required_conversation_resolution=true`** — thread de review aberta bloqueia o merge |
@@ -40,8 +40,10 @@ atualiza **esta tabela no mesmo PR**.
 
 Fatos que custam retrabalho:
 
-- **Sintoma de `strict=true`:** merge responde 405 "required status checks are expected" com o CI verde — a
-  PR ficou `BEHIND`. Atualize a branch (rebase em `main`); **não** mexa no `strict`.
+- **`strict` está desligado (WF77/WF85):** uma PR `BEHIND` mergeia com o CI verde dela, mas o resultado não
+  foi testado contra a `main` atual. Antes de mergear, **rebase na `main`** e espere o CI da branch nova —
+  a proteção não faz isso por você. Confira o campo com
+  `gh api repos/adm01-debug/Promo_Brindes_V1/branches/main/protection --jq '.required_status_checks.strict'`.
 - Antes de qualquer `github_update_branch_protection`, leia o estado com `github_get_branch_protection`:
   PUT incompleto regride campos. Para um campo só, use `github_update_required_status_checks`.
 - Como só 4 checks são obrigatórios, `CodeQL`, `Dependency review`, `Workflow lint` e `CI health` podem
