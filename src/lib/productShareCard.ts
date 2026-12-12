@@ -78,7 +78,9 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, max
   if (current && lines.length < maxLines) lines.push(current);
   if (lines.length === maxLines) {
     const consumed = lines.join(' ');
-    if (consumed.length < text.length) lines[maxLines - 1] = `${lines[maxLines - 1].replace(/[.,;:]$/, '')}…`;
+    const lastIndex = maxLines - 1;
+    const lastLine = lines[lastIndex];
+    if (consumed.length < text.length && lastLine !== undefined) lines[lastIndex] = `${lastLine.replace(/[.,;:]$/, '')}…`;
   }
   return lines;
 }
@@ -208,9 +210,21 @@ export async function buildShareCard(data: ShareCardData, format: ShareFormat): 
   drawQr(ctx, data.url, width - PADDING - 190, footerTop, 190);
 
   const textWidth = contentWidth - 230;
+  // O texto do rodapé vive só à esquerda do QR: sem recorte, um endereço longo
+  // invadia a matriz e pintava por cima dela, deixando o QR ilegível.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(PADDING, footerTop, textWidth, 250);
+  ctx.clip();
+  const urlText = data.url.replace(/^https?:\/\//, '');
+  let urlFont = 30;
+  ctx.font = `600 ${urlFont}px Inter, system-ui, sans-serif`;
+  while (urlFont > 18 && ctx.measureText(urlText).width > textWidth) {
+    urlFont -= 2;
+    ctx.font = `600 ${urlFont}px Inter, system-ui, sans-serif`;
+  }
   ctx.fillStyle = INK;
-  ctx.font = '600 30px Inter, system-ui, sans-serif';
-  wrap(ctx, data.url.replace(/^https?:\/\//, ''), textWidth, 1).forEach((line) => ctx.fillText(line, PADDING, footerTop + 34));
+  wrap(ctx, urlText, textWidth, 1).forEach((line) => ctx.fillText(line, PADDING, footerTop + 34));
   ctx.fillStyle = MUTED;
   ctx.font = '500 28px Inter, system-ui, sans-serif';
   wrap(ctx, data.noPriceNote, textWidth, 2).forEach((line, index) => ctx.fillText(line, PADDING, footerTop + 84 + index * 36));
@@ -218,6 +232,7 @@ export async function buildShareCard(data: ShareCardData, format: ShareFormat): 
   ctx.font = '500 28px Inter, system-ui, sans-serif';
   const contact = `${data.contact.phoneDisplay} · ${data.contact.hours}`;
   wrap(ctx, contact, textWidth, 1).forEach((line) => ctx.fillText(line, PADDING, footerTop + 190));
+  ctx.restore();
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('não foi possível gerar a imagem');

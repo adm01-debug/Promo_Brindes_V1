@@ -125,15 +125,15 @@ test('falha fechado quando o manifest aponta chunk que não foi medido', () => {
 });
 
 test('o perfil de pior caso só existe se diferenciar um bundle que a produção reprova', () => {
-  // ~346,4 KiB de Brotli: acima do teto de produção (345) e abaixo do de pior
-  // caso (347). Sem este cenário, subir o teto de pior caso passaria despercebido por
+  // 349,3 KiB de Brotli: acima do teto de produção (349) e abaixo do de pior
+  // caso (351). Sem este cenário, subir o teto de pior caso passaria despercebido por
   // qualquer teste — os dois perfis devolveriam o mesmo veredito.
   const scenario = {
     files: { ...{ 'index-0a1b2c3d.js': compressible(1) },
-      ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(49.5)])) },
+      ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(49.9)])) },
     manifest: entryOnly('index-0a1b2c3d.js'),
   };
-  assertRejected(check(scenario), /^JavaScript total \(Brotli\): 346\.\d KiB excede o limite de 345 KiB\.\n$/);
+  assertRejected(check(scenario), /^JavaScript total \(Brotli\): 349\.3 KiB excede o limite de 349 KiB\.\n$/);
   assertApproved(check({ ...scenario, env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' } }));
 });
 
@@ -141,13 +141,13 @@ test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
   const entry = { 'index-0a1b2c3d.js': compressible(1) };
   const manifest = entryOnly('index-0a1b2c3d.js');
   for (const [scenario, pattern] of [
-    [{ files: { ...entry, 'a.css': compressible(212) }, manifest }, /^CSS total: 212\.0 KiB excede o limite de 211 KiB\.\n$/],
-    [{ files: { ...entry, 'a.js': compressible(599), 'b.js': compressible(599) }, manifest }, /^JavaScript total: 1199\.0 KiB excede o limite de 1198 KiB\.\n$/],
+    [{ files: { ...entry, 'a.css': compressible(215) }, manifest }, /^CSS total: 215\.0 KiB excede o limite de 214 KiB\.\n$/],
+    [{ files: { ...entry, 'a.js': compressible(605), 'b.js': compressible(605) }, manifest }, /^JavaScript total: 1211\.0 KiB excede o limite de 1208 KiB\.\n$/],
     [{ files: { 'index-0a1b2c3d.js': compressible(339) }, manifest }, /^Bundle de entrada: 339\.0 KiB excede o limite de 338 KiB\.\n$/],
     [{ files: { ...entry, 'a.css': incompressible(38) }, manifest }, /^CSS total \(Brotli\): 38\.0 KiB excede o limite de 37 KiB\.\n$/],
     [
-      { files: { ...entry, ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(49.5)])) }, manifest },
-      /^JavaScript total \(Brotli\): 346\.\d KiB excede o limite de 345 KiB\.\n$/,
+      { files: { ...entry, ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(49.9)])) }, manifest },
+      /^JavaScript total \(Brotli\): 349\.3 KiB excede o limite de 349 KiB\.\n$/,
     ],
     [{ files: { 'index-0a1b2c3d.js': incompressible(93) }, manifest }, /^Bundle de entrada \(Brotli\): 93\.0 KiB excede o limite de 92 KiB\.\n$/],
     [

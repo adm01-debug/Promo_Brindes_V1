@@ -2,12 +2,14 @@
 // no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor
 // escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo.
 import { useRef, useState } from 'react';
-import { Instagram, Link2, MessageCircle, Share2 } from 'lucide-react';
+import { Camera, Link2, MessageCircle, Share2 } from 'lucide-react';
 import type { CatalogProduct, ProductColor } from '../../types';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { useDialogLayer } from '../../lib/dialogLayer';
 import { backdropDismissProps } from '../../lib/overlayDismiss';
 import { publicSiteOrigin } from '../../lib/siteOrigin';
+import { loadProductContent } from '../../lib/productContent';
+import { loadPhoto, saveBlob } from '../../lib/productPackMedia';
 import { OverlayCloseButton } from '../OverlayCloseButton';
 
 type ShareOptionId = 'whatsapp_pdf' | 'whatsapp_link' | 'instagram_feed' | 'instagram_story' | 'copiar_link';
@@ -54,7 +56,6 @@ async function shareOrDownload(blob: Blob, fileName: string, title: string, text
       // Outro erro no menu nativo (comum no Android antigo): ainda dá para baixar.
     }
   }
-  const { saveBlob } = await import('../../lib/productPackMedia');
   saveBlob(blob, fileName);
   return 'download';
 }
@@ -102,12 +103,10 @@ export function ShareProductSheet({ product, color, open, onClose }: ShareProduc
         return;
       }
 
-      const [{ buildPackPdf, packFileName }, { buildPackData }, { loadProductContent }] = await Promise.all([
+      const [{ buildPackPdf, packFileName }, { buildPackData }] = await Promise.all([
         import('../../lib/productPack'),
         import('../../lib/productPackData'),
-        import('../../lib/productContent'),
       ]);
-      const { loadPhoto } = await import('../../lib/productPackMedia');
       const content = await loadProductContent(product.sku);
       const photo = await loadPhoto(color?.imageUrl || product.imageUrl);
       const data = buildPackData({ product, color, content });
@@ -169,7 +168,7 @@ export function ShareProductSheet({ product, color, open, onClose }: ShareProduc
             <li key={option.id}>
               <button type="button" className="product-share__option" onClick={() => { void run(option.id); }} disabled={busy !== null} aria-busy={busy === option.id}>
                 <span className="product-share__icon" aria-hidden="true">
-                  {option.id.startsWith('whatsapp') ? <MessageCircle size={18} /> : option.id.startsWith('instagram') ? <Instagram size={18} /> : <Link2 size={18} />}
+                  {option.id.startsWith('whatsapp') ? <MessageCircle size={18} /> : option.id.startsWith('instagram') ? <Camera size={18} /> : <Link2 size={18} />}
                 </span>
                 <span>
                   <strong>{busy === option.id ? 'Preparando…' : option.label}</strong>

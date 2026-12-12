@@ -8,6 +8,7 @@ import { Download } from 'lucide-react';
 import type { CatalogProduct, ProductColor } from '../../types';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { loadPhoto, saveBlob } from '../../lib/productPackMedia';
+import { loadProductContent } from '../../lib/productContent';
 
 type PackState = 'idle' | 'working' | 'error';
 
@@ -27,10 +28,9 @@ export function DownloadPackButton({ product, color }: { product: CatalogProduct
   async function download(): Promise<void> {
     setState('working');
     try {
-      const [{ buildPackPdf, packFileName }, { buildPackData }, { loadProductContent }] = await Promise.all([
+      const [{ buildPackPdf, packFileName }, { buildPackData }] = await Promise.all([
         import('../../lib/productPack'),
         import('../../lib/productPackData'),
-        import('../../lib/productContent'),
       ]);
       const content = await loadProductContent(product.sku);
       const photo = await loadPhoto(color?.imageUrl || product.imageUrl);
