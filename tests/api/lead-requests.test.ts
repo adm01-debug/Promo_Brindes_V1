@@ -142,6 +142,21 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_request_meta).not.toHaveProperty('ip');
   });
 
+  it("aceita 'sem-preferencia' como canal e nao envia o rotulo ao banco (PF-42)", async () => {
+    configureSiteDatabase();
+    const fetchMock = leadFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, responseChannel: 'sem-preferencia' } }), response);
+
+    expect(result.statusCode).toBe(201);
+    const [, init] = fetchMock.mock.calls.find(([calledUrl]) => String(calledUrl).includes('/create_site_contact_request')) as [string, RequestInit];
+    const sent = JSON.parse(String(init.body));
+    // O rotulo e uma escolha do formulario, nao um canal: o banco recebe a ausencia.
+    expect(sent.p_payload.contact.responseChannel).toBeUndefined();
+  });
+
   it('exige telefone quando o canal escolhido é WhatsApp (D6)', async () => {
     configureSiteDatabase();
     vi.stubGlobal('fetch', vi.fn());
