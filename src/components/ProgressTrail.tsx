@@ -18,8 +18,8 @@ export function ProgressTrail({ items, campaign, categories = [] }: ProgressTrai
   const currentIndex = TRAIL_STEPS.findIndex((step) => step.id === stage);
 
   return (
-    <div className="progress-trail">
-      <ol className="progress-trail__steps" aria-label="Progresso da seleção">
+    <nav className="progress-trail" aria-label="Progresso da seleção">
+      <ol className="progress-trail__steps">
         {TRAIL_STEPS.map((step, index) => (
           <li
             key={step.id}
@@ -31,6 +31,6 @@ export function ProgressTrail({ items, campaign, categories = [] }: ProgressTrai
         ))}
       </ol>
       <p className="progress-trail__sentence" aria-live="polite">{trailSentence({ stage, items, categories })}</p>
-    </div>
+    </nav>
   );
 }
