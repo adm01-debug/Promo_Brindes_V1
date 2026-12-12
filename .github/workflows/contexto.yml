@@ -8,7 +8,7 @@
 #   - metricas: métricas/manifests do banco aguardam 60 min desde a coleta publicada; commits de código não reiniciam o prazo; data ausente/inválida/futura e mudanças de saúde/estado do índice publicam sem espera
 #   - banco-pulado: sem o secret SITE_SUPABASE_DB_URL o job do banco sai verde com aviso e a pasta supabase/ fica como estava
 #   - sem-grafo: o grafo do graphify só entra no dispatch com graphify=true (npm ci + pip a cada hora não se paga)
-name: Contexto para agentes de IA (1x/hora)
+name: Contexto para agentes de IA (de hora em hora)
 
 # UM workflow, TRÊS produtores independentes (um job cada), UM índice, UMA branch:
 # Falha fatal deixa o workflow vermelho; publicar ainda reúne as fontes disponíveis via !cancelled().

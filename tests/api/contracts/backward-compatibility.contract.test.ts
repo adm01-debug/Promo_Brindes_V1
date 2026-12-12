@@ -13,6 +13,12 @@ import { buildCaseRequest, configureLeadEnvironment, FROZEN_NOW, LEAD_ERROR_CASE
  * UPDATE_V1_FIXTURES=1 e justificativa na PR.
  */
 const FIXTURE = resolve(process.cwd(), 'tests/fixtures/api/v1/lead-errors.json');
+/**
+ * E-043: respostas de erro de campo (422 `validation_failed` com `fields`) ficam
+ * congeladas numa fixture própria. A comparação é sempre contra o corpo gravado —
+ * nunca contra o observado — para que mexer em `fields` apareça como diferença.
+ */
+const FIELDS_FIXTURE = resolve(process.cwd(), 'tests/fixtures/api/v1/lead-error-fields.json');
 
 describe('compatibilidade retroativa da v1 do fluxo de lead', () => {
   beforeEach(() => {
@@ -34,34 +40,30 @@ describe('compatibilidade retroativa da v1 do fluxo de lead', () => {
       await (testCase.kind === 'quote' ? quoteHandler : contactHandler)(buildCaseRequest(testCase), response);
       observed[testCase.name] = { status: result.statusCode, body: result.body };
     }
+    const isFieldResponse = (value: { status: number; body: unknown }) =>
+      Array.isArray((value.body as { fields?: unknown } | undefined)?.fields);
+
     if (process.env.UPDATE_V1_FIXTURES === '1') {
-      writeFileSync(FIXTURE, `${JSON.stringify(observed, null, 2)}\n`);
+      const fieldOnly = Object.fromEntries(Object.entries(observed).filter(([, value]) => isFieldResponse(value)));
+      writeFileSync(FIELDS_FIXTURE, `${JSON.stringify(fieldOnly, null, 2)}\n`);
     }
+
     const frozen = JSON.parse(readFileSync(FIXTURE, 'utf8')) as typeof observed;
-    // E-004: erro de campo na v1 passa de 400 para 422 `validation_failed` com o
-    // mesmo `message` do primeiro erro. Nenhum outro caso (forma, content-type,
-    // origem, idempotência, consentimento) muda de status ou de corpo.
-    const v1With422 = Object.fromEntries(Object.entries(frozen).map(([name, expected]) => {
-      // Só o 400 de campo muda: forma (JSON, raiz), `content-type` e origem
-      // continuam 400/403/415 e o consentimento recusado já era 422.
-      const body = expected.body as { error: string; message: string };
-      // Forma do corpo (JSON inválido, raiz que não é objeto) continua 400; os
-      // demais erros de campo (inclusive o consentimento recusado) já vêm 422.
-      const observedFields = (observed[name]?.body as { fields?: unknown } | undefined)?.fields;
-      const fieldError = expected.status === 400 && body.error === 'invalid_request';
-      if (!fieldError && !(expected.status === 422 && Array.isArray(observedFields))) return [name, expected];
-      // Sem `fields` a resposta não é de campo: forma do corpo continua 400.
-      if (!Array.isArray(observedFields)) return [name, expected];
-      return [name, {
-        status: 422,
-        body: {
-          error: 'validation_failed',
-          message: body.message,
-          fields: (observedFields as Array<{ field: string; code: string; message: string }>)
-            .map((issue) => ({ field: issue.field, code: issue.code, message: issue.message })),
-        },
-      }];
-    }));
-    expect(observed).toEqual(v1With422);
+    const fieldsFrozen = JSON.parse(readFileSync(FIELDS_FIXTURE, 'utf8')) as typeof observed;
+
+    // Casos de campo: 422 `validation_failed` com `fields` completo (E-004), congelado
+    // byte a byte contra o corpo gravado — não contra o observado.
+    const fieldNames = new Set(Object.keys(fieldsFrozen));
+    const observedFields = Object.fromEntries(Object.entries(observed).filter(([name]) => fieldNames.has(name)));
+    expect(observedFields).toEqual(fieldsFrozen);
+
+    // Nenhum outro caso (forma, content-type, origem, idempotência, consentimento
+    // recusado) muda de status ou de corpo em relação ao bloco 1.
+    const observedPlain = Object.fromEntries(Object.entries(observed).filter(([name]) => !fieldNames.has(name)));
+    const frozenPlain = Object.fromEntries(Object.entries(frozen).filter(([name]) => !fieldNames.has(name)));
+    expect(observedPlain).toEqual(frozenPlain);
+
+    // Cobertura: a soma das duas fixtures tem exatamente os casos que o harness gera.
+    expect(Object.keys(observed).sort()).toEqual([...Object.keys(frozenPlain), ...Object.keys(fieldsFrozen)].sort());
   });
 });
