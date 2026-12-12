@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2caa8f70a8beb91a2dedc7a880e16193faac7d09` (2026-12-12T10:11:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f6154d861da06de0e4170f0128a4d35495b56a4` (2026-12-12T12:18:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1294 |
 | arquivos_codigo | 620 |
-| linhas_codigo | 94624 |
+| linhas_codigo | 94630 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
@@ -183,28 +183,28 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (100)
-- e2e/smoke.spec.ts (50)
-- package.json (40)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (101)
+- e2e/smoke.spec.ts (49)
+- package.json (39)
 - src/styles.css (37)
 - src/pages/QuotePage.tsx (34)
-- scripts/check-performance-budget.mjs (31)
+- scripts/check-performance-budget.mjs (32)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
+- tests/check-performance-budget.node.mjs (28)
 - docs/DATABASE_DICTIONARY.md (27)
-- tests/check-performance-budget.node.mjs (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (23)
+- src/components/Layout.tsx (22)
 - docs/DATABASE_SCHEMA.md (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (19)
-- package-lock.json (19)
+- package-lock.json (18)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
 - `catalog-contract.yml` — Canonical catalog public contract (schedule, workflow_dispatch; cron 30 7 * * *)
 - `ci-health.yml` — CI health report (schedule, workflow_dispatch; cron 0 6 * * *)
 - `codeql.yml` — CodeQL security (pull_request, push, schedule; cron 23 4 * * 1)
-- `contexto.yml` — Contexto para agentes de IA (1x/hora) (push, schedule, workflow_dispatch; cron 7 * * * *)
+- `contexto.yml` — Contexto para agentes de IA (de hora em hora) (push, schedule, workflow_dispatch; cron 7 * * * *)
 - `cron-commercial-alerts.yml` — Cron comercial-alerts (schedule, workflow_dispatch; cron */5 * * * *)
 - `cron-cron-watchdog.yml` — Cron watchdog (schedule, workflow_dispatch; cron */30 * * * *)
 - `cron-external-check.yml` — Vigia externo dos crons (de hora em hora) (schedule, workflow_dispatch; cron 41 * * * *)
@@ -381,7 +381,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (468 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (470 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -437,6 +437,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `4f6154d` chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)
+- 2026-12-12 `6d0c543` chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)
 - 2026-12-12 `2caa8f7` fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)
 - 2026-12-12 `ff4c341` fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)
 - 2026-12-12 `efc8131` fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)
@@ -450,8 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `6fa09fe` chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)
 - 2026-12-12 `dcdecb5` feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)
 - 2026-12-12 `12c4e4b` fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)
-- 2026-12-11 `33f2baf` fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)
-- 2026-12-11 `8b64b28` fix(produto): 404 de produto com mensagem própria (PF-114) (#544)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

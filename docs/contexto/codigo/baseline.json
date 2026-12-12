@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2caa8f70a8beb91a2dedc7a880e16193faac7d09",
+  "commit": "4f6154d861da06de0e4170f0128a4d35495b56a4",
   "branch": "main",
-  "data_commit": "2026-12-12T10:11:32Z",
+  "data_commit": "2026-12-12T12:18:41Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4f6154d",
+    "data": "2026-12-12",
+    "assunto": "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)"
+   },
+   {
+    "sha": "6d0c543",
+    "data": "2026-12-12",
+    "assunto": "chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)"
+   },
    {
     "sha": "2caa8f7",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "24bb1e4",
     "data": "2026-12-11",
     "assunto": "fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)"
-   },
-   {
-    "sha": "0901170",
-    "data": "2026-12-11",
-    "assunto": "ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)"
-   },
-   {
-    "sha": "786027f",
-    "data": "2026-12-11",
-    "assunto": "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -168,7 +168,7 @@
     "mudancas": 31
    },
    {
-    "pasta": "package.json",
+    "pasta": "scripts/check-performance-budget.mjs",
     "mudancas": 29
    },
    {
@@ -180,12 +180,12 @@
     "mudancas": 28
    },
    {
-    "pasta": "scripts/check-performance-budget.mjs",
+    "pasta": "package.json",
     "mudancas": 28
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "arquivo": "package.json",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "src/styles.css",
@@ -219,18 +219,18 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 27
+    "arquivo": "tests/check-performance-budget.node.mjs",
+    "mudancas": 28
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 27
    },
    {
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 291
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 9
    },
    {
     "autor": "claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1294,
   "arquivos_codigo": 620,
-  "linhas_codigo": 94624,
+  "linhas_codigo": 94630,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -548,7 +548,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 411
+   "linhas": 417
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1098,7 +1098,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 411
+   "linhas": 417
   },
   {
    "arquivo": "src/pages/CustomerQuotePage.tsx",

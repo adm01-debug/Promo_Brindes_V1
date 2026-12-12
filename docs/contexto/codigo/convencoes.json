@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)",
+   "chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)",
    "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)",
    "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)",
-   "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)",
-   "docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)",
-   "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)"
+   "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
