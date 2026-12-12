@@ -389,13 +389,9 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
   }
 
-<<<<<<< HEAD
   warnings.push(...agendaYearWarnings(now));
 
-  return { errors, warnings, fileCount: files.length };
-=======
   return { errors, warnings, fileCount: files.length, trendFileCount: trendFiles.length };
->>>>>>> 7c85a095
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -10,12 +10,9 @@ import {
   checkViewPresence,
   listProductFiles,
   validateAll,
-<<<<<<< HEAD
   agendaYearWarnings,
-=======
   validateTrendSchema,
   checkTrendRules,
->>>>>>> 7c85a095
 } from '../scripts/validate-product-content.mjs';
 
 const SCHEMA = JSON.parse(
@@ -132,7 +129,6 @@ test('validateAll (modulo real) nao reprova o conteudo publicado no repositorio'
   const { errors } = await validateAll({ skipNetwork: true });
   assert.deepEqual(errors, []);
 });
-<<<<<<< HEAD
 
 test('agendaYearWarnings avisa quando dezembro chega sem o arquivo do ano seguinte (Z-227/Q11)', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'datas-'));
@@ -160,7 +156,8 @@ test('validateAll recebe now e o aviso de agenda nao reprova o conteudo (Z-227/Q
   const { errors, warnings } = await validateAll({ skipNetwork: true, now: new Date('2027-12-20T12:00:00.000Z') });
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((warning) => /2028/.test(warning)));
-=======
+});
+
 // ---------- Z-281: cartoes de tendencia ----------
 
 const TREND_SCHEMA = JSON.parse(
@@ -221,5 +218,4 @@ test('validateTrendSchema aceita recorrente previsto no esquema', () => {
   const semValidade = { ...BASE_TREND };
   delete semValidade.expiraEm;
   assert.deepEqual(validateTrendSchema({ ...semValidade, recorrente: { mes: 12, dia: 1 } }, TREND_SCHEMA), []);
->>>>>>> 7c85a095
 });
