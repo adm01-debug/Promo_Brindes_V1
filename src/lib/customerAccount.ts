@@ -120,6 +120,9 @@ const CUSTOMER_AREA_MESSAGES: Record<string, string> = {
   unavailable: CUSTOMER_AREA_GENERIC_MESSAGE,
   not_configured: 'A área de acompanhamento está temporariamente indisponível. Fale com a equipe para consultar seu orçamento.',
   too_many_pending_adjustments: ADJUSTMENT_PENDING_LIMIT_MESSAGE,
+  // CONTRACTS-rate_limit_adjustment: o estouro de 5 ajustes/hora é recusa da ação, não
+  // falha de leitura — sem esta entrada caía na frase de "não conseguimos carregar".
+  rate_limit_exceeded: 'Você enviou 5 ajustes nesta última hora. Aguarde um pouco antes de enviar outro.',
   quote_request_not_found: 'Não encontramos este pedido na sua conta.',
   quote_request_not_open: 'Este pedido já foi encerrado ou respondido e não aceita mais alterações por aqui. Fale com a equipe.',
   invalid_phone: 'Informe um telefone válido, com DDD (10 a 15 dígitos).',
@@ -139,6 +142,7 @@ export function customerAreaErrorMessage(error: unknown): string {
 
 const KNOWN_RPC_ERRORS: Array<[string, string]> = [
   ['too_many_pending_adjustments', 'too_many_pending_adjustments'],
+  ['rate_limit_exceeded', 'rate_limit_exceeded'],
   ['quote_request_not_found', 'quote_request_not_found'],
   ['quote_request_not_open', 'quote_request_not_open'],
   ['invalid_phone', 'invalid_phone'],
