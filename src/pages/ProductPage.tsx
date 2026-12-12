@@ -21,6 +21,7 @@ import { DownloadPackButton } from '../components/product/DownloadPackButton';
 import { ProductLimits } from '../components/ProductLimits';
 import { ReturnActions } from '../components/ReturnActions';
 import { ProductGallery } from '../components/ProductGallery';
+import { ShortVideo } from '../components/media/ShortVideo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { Seo } from '../components/Seo';
 import { useQuoteCart } from '../context/quoteCart';
@@ -29,6 +30,7 @@ import { defaultQuoteQuantity } from '../lib/catalog';
 import { rankRelatedProducts } from '../lib/catalogRanking';
 import { parseCampaignSelectionFromPath, type CampaignSelection } from '../lib/campaignPresets';
 import { trackFunnelEvent } from '../lib/analytics';
+import { loadProductContent, type ProductContent } from '../lib/productContent';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { CatalogProduct, ProductColor } from '../types';
@@ -119,6 +121,19 @@ export default function ProductPage() {
       category_id: product.mainCategoryId || product.categoryId || 'nao-informada',
     });
   }, [product]);
+
+  // Z-067: o video de uso vem do conteudo editorial do SKU e so ocupa a tela quando existe.
+  const [videoUso, setVideoUso] = useState<ProductContent['videoUso'] | null>(null);
+  useEffect(() => {
+    setVideoUso(null);
+    const sku = product?.sku;
+    if (!sku) return;
+    let active = true;
+    void loadProductContent(sku)
+      .then((content) => { if (active) setVideoUso(content?.videoUso ?? null); })
+      .catch(() => { if (active) setVideoUso(null); });
+    return () => { active = false; };
+  }, [product?.sku]);
 
   const categoryName = categories.data.find((category) => category.id === product?.mainCategoryId)?.name;
   const productImages = useMemo(() => {
@@ -245,6 +260,13 @@ export default function ProductPage() {
             </div>
           </section>
         </div>
+
+        {videoUso?.mp4 && (
+          <section className="product-video section" aria-labelledby="product-video-title">
+            <div className="section-heading"><div><span className="section-kicker">Como fica no dia a dia</span><h2 id="product-video-title">O brinde em uso</h2></div></div>
+            <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
+          </section>
+        )}
 
         <ProductApplications product={product} campaign={cart.campaign} />
 
