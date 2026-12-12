@@ -14,6 +14,7 @@ import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { COMMERCIAL_HOURS, COMMERCIAL_PHONE_DISPLAY, commercialPhoneHref } from '../lib/contactChannels';
+import { CONTACT_EMAIL, contactEmailHref } from '../lib/contactEmail';
 import { useOnlineStatus } from '../lib/useOnlineStatus';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { useDialogLayer } from '../lib/dialogLayer';
@@ -395,7 +396,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <h2>Vamos conversar?</h2>
             <a href={commercialPhoneHref()}>{COMMERCIAL_PHONE_DISPLAY}</a>
-            <a href="mailto:adm01@promobrindes.com.br">adm01@promobrindes.com.br</a>
+            <a href={contactEmailHref()}>{CONTACT_EMAIL}</a>
             <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'footer' })}>WhatsApp</a>
             <span>São Paulo · SP</span>
           </div>

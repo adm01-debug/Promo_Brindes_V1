@@ -1,6 +1,6 @@
 import { ArrowLeft, Compass } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { trackFunnelEvent } from '../lib/analytics';
+import { trackFunnelEvent, trackNavigationUsed } from '../lib/analytics';
 
 interface ReturnActionsProps {
   /** Saída fixa, sempre presente (ex.: catálogo). */
@@ -30,7 +30,8 @@ export function ReturnActions({ fallbackTo, fallbackLabel, backLabel }: ReturnAc
           className="button button--outline"
           type="button"
           onClick={() => {
-            trackFunnelEvent('navigation_return_used', { origin: location.pathname, destination: 'history' });
+            // N-027: o "voltar" aqui é o histórico do navegador, não um destino nomeado.
+            trackNavigationUsed('back', fallbackTo);
             void navigate(-1);
           }}
         >
