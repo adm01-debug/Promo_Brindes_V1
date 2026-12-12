@@ -22,6 +22,28 @@ const product = {
   color_swatches: [{ variant_id: 'variant-preto', color_name: 'Preto', color_hex: '#111111', image_url: `${image}?cor=preto`, stock_quantity: 0 }],
 };
 
+/**
+ * Clipboard permissions are implemented by Chromium only. O app usa a mesma Web
+ * Clipboard API em todo navegador; este shim mantém a asserção portátil em
+ * Firefox/WebKit sem pedir a esses motores uma permissão que eles não têm.
+ */
+async function enableClipboardForTest(page: Page, projectName: string) {
+  if (projectName.includes('chromium')) {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    return;
+  }
+  await page.addInitScript(() => {
+    let value = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text: string) => { value = text; },
+        readText: async () => value,
+      },
+    });
+  });
+}
+
 interface DecodedPng {
   width: number;
   height: number;
@@ -97,8 +119,8 @@ test('compartilhar abre a folha do pack e fecha no Escape', async ({ page }) => 
   await expect(dialog).toBeHidden();
 });
 
-test('link sai com a cor escolhida e é copiado para a área de transferência', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('link sai com a cor escolhida e é copiado para a área de transferência', async ({ page }, testInfo) => {
+  await enableClipboardForTest(page, testInfo.project.name);
   await openProduct(page);
   await page.getByRole('button', { name: 'Preto' }).click();
   await page.getByRole('button', { name: 'Compartilhar o pack' }).click();
@@ -136,8 +158,8 @@ test.describe('aparelho sem compartilhamento nativo', () => {
     await expect(page.getByRole('status').filter({ hasText: 'baixamos a imagem' })).toBeVisible();
   });
 
-  test('o QR do rodape codifica exatamente a pagina do produto', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  test('o QR do rodape codifica exatamente a pagina do produto', async ({ page }, testInfo) => {
+    await enableClipboardForTest(page, testInfo.project.name);
     // Mesma geometria do motor: 190 px no canto direito do rodape (PADDING 64,
     // rodape de 250 px). Comparar modulo a modulo prova que a imagem escaneavel
     // leva a URL certa — nao basta "parecer" um QR.
