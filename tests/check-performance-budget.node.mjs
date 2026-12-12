@@ -149,7 +149,7 @@ test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
       { files: { ...entry, ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(49.5)])) }, manifest },
       /^JavaScript total \(Brotli\): 346\.\d KiB excede o limite de 345 KiB\.\n$/,
     ],
-    [{ files: { 'index-0a1b2c3d.js': incompressible(92) }, manifest }, /^Bundle de entrada \(Brotli\): 92\.0 KiB excede o limite de 91 KiB\.\n$/],
+    [{ files: { 'index-0a1b2c3d.js': incompressible(93) }, manifest }, /^Bundle de entrada \(Brotli\): 93\.0 KiB excede o limite de 92 KiB\.\n$/],
     [
       {
         files: { 'index-0a1b2c3d.js': incompressible(80), 'v1.js': incompressible(40), 'v2.js': incompressible(40) },
