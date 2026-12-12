@@ -78,3 +78,23 @@ test('foto PNG do produto entra embutida no PDF', async ({ page }) => {
   expect(text).toContain('/Width 8');
   expect(text).toContain('/Height 8');
 });
+
+test('pack tambem sai da selecao, sem abrir a pagina do produto', async ({ page }) => {
+  // Z-020: o item salvo guarda so id/slug/cor; o produto publicado e lido no
+  // clique. Este caso cobre o caminho que o pack faz dentro do drawer.
+  const salvo = { ...product, id: 'b1c2d3e4-0000-4000-8000-000000000020', slug: 'caneca-termica-selecao' };
+  await mockCatalog(page, { products: [salvo] });
+  await page.goto('/catalogo');
+  await page.getByRole('button', { name: `Adicionar ${salvo.name} à seleção` }).click();
+  const drawer = page.getByRole('dialog', { name: 'Minha seleção' });
+  await expect(drawer.locator('.drawer-item')).toHaveCount(1);
+  const downloadPromise = page.waitForEvent('download');
+  await drawer.getByRole('button', { name: `Pack PDF de ${salvo.name}` }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^promo-brindes-caneca-termica-selecao.*\.pdf$/);
+  const text = (await readFile((await download.path()) as string)).toString('latin1');
+  expect(text.startsWith('%PDF-1.4')).toBe(true);
+  expect(text).toContain('C\\363d. Z020-0001');
+  expect(text).not.toMatch(/R\$ ?\d/);
+  await expect(drawer.getByRole('button', { name: `Pack PDF de ${salvo.name}` })).toBeEnabled();
+});
