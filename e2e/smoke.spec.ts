@@ -1568,6 +1568,12 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   const toggle = page.getByRole('button', { name: 'Ver comparação' });
   if (await toggle.isVisible()) await toggle.click();
   await expectNoHorizontalOverflow(page, 'catálogo com comparação aberta');
+  // Z-127: o veredito do duelo não pode fazer a tray aberta cobrir as ações do
+  // card; com o teto e a rolagem interna, o botão de adicionar segue alcançável.
+  const tray = page.locator('.compare-tray.is-expanded');
+  const trayBox = await tray.boundingBox();
+  expect(trayBox ? trayBox.height : 0, 'a tray aberta cobre a página inteira').toBeLessThanOrEqual(Math.round(760 * 0.5));
+  await expect(page.getByRole('note').filter({ hasText: /Preço, prazo e amostra são confirmados no briefing/ })).toBeVisible();
   await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
   await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
   await expectNoHorizontalOverflow(page, 'painel de seleção aberto');

@@ -24,6 +24,23 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 const WORST_CASE = process.env.PERFORMANCE_BUDGET_PROFILE === 'worst-case';
 const brotli = promisify(brotliCompress);
 
+// Z-028: cada experiencia carrega so quando chega, entao o teto por rota e o
+// custo que a pessoa paga ao abrir aquela tela — nao o bundle inteiro. A
+// medicao soma o chunk dinamico do modulo da rota com os chunks que so ele
+// importa; o que esta na carga inicial fica de fora porque ja foi pago na
+// entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite
+// passa a valer sozinho no dia em que a tela entrar, sem afrouxar nada hoje.
+// Limites do plano Z (feed, quiz, swipe, revista e estudio) vieram de
+// docs/plano-z/01-blocos-A-B.md:173; o da home mantem a tela de entrada leve.
+const ROUTE_BUDGETS = [
+  { route: 'home', module: 'src/pages/HomePage.tsx', kib: 30 },
+  { route: 'feed', module: 'src/pages/FeedPage.tsx', kib: 60 },
+  { route: 'quiz', module: 'src/pages/QuizPage.tsx', kib: 30 },
+  { route: 'swipe', module: 'src/pages/SwipePage.tsx', kib: 35 },
+  { route: 'revista', module: 'src/pages/MagazinePage.tsx', kib: 120 },
+  { route: 'estudio', module: 'src/pages/StudioPage.tsx', kib: 80 },
+];
+
 async function assets() {
   let entries;
   try {
@@ -100,6 +117,20 @@ try {
   const largestAsyncJavascriptBrotli = built
     .filter((asset) => asset.name.endsWith('.js') && asset.name !== entryAsset.name)
     .reduce((maximum, asset) => Math.max(maximum, asset.brotliSize), 0);
+  // Custo incremental de uma tela: o chunk dela mais os chunks que so ela
+  // importa. Um modulo dividido com a entrada nao entra de novo aqui.
+  function routeJavascriptBrotli(key) {
+    const own = new Set([key]);
+    function walk(name) {
+      for (const imported of manifest[name]?.imports || []) {
+        if (initialKeys.has(imported) || own.has(imported)) continue;
+        own.add(imported);
+        walk(imported);
+      }
+    }
+    walk(key);
+    return [...own].reduce((sum, name) => sum + builtChunk(name).brotliSize, 0);
+  }
 
   // Bytes brutos guardam custo de parse/memória; Brotli representa transferência.
   // Os dois limites evitam que uma regressão fique invisível por compressibilidade.
@@ -142,7 +173,13 @@ try {
   // mantem ~2,1 KiB de folga; o gate de custo ao usuario segue sendo o Brotli.
   // Recalibrado em 12/12/2026 para 211 KiB: o build consolidado das mesmas
   // branches mediu 210,6 KiB de CSS bruto.
-  assertBudget('CSS total', css, rawBytes(211));
+  // Recalibrado em 12/12/2026 para 214 KiB: a Z-027 (compartilhar o pack no
+  // WhatsApp e no Instagram) trouxe a folha de compartilhamento com suas
+  // proprias classes .product-share*, e o build de producao desta branch mediu
+  // 212,9 KiB. So ha prefixos novos (product-share*, product-share-actions),
+  // nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de
+  // custo ao usuario continua sendo o Brotli (35,5 KiB contra teto de 37).
+  assertBudget('CSS total', css, rawBytes(214));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -285,7 +322,17 @@ try {
   // branches Z-020 (pack do produto), Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281
   // no mesmo build deu 1196,9 KiB; 1198 mantem 1,1 KiB de folga e preserva a
   // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1205 : 1198));
+  // Recalibrado em 12/12/2026 de 1198/1205 para 1208/1215 KiB: a Z-027
+  // (compartilhar o pack no WhatsApp e no Instagram) acrescenta a folha de
+  // compartilhamento, o motor de cartao 1080x1350/1080x1920 e o modulo comum de
+  // foto/download (productShareCard, ShareProductSheet, productPackMedia);
+  // o build desta branch mediu 1206,8 KiB raw, sem dependencia nova (o QR ja
+  // vinha do Z-020). 1208 mantem ~1,2 KiB de folga sobre a medicao e preserva a
+  // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
+  // Recalibrado de novo no mesmo dia para 1214/1221 KiB: o carrossel de ate 10
+  // imagens (G11) somou o desenho dos slides ao mesmo motor e o build mediu
+  // 1210,9 KiB raw; 1214 mantem ~3 KiB de folga e os 7 KiB do pior caso.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1221 : 1214));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -308,7 +355,14 @@ try {
   // 90,2 KiB Brotli — o teto de Brotli da entrada segue sem mudanca na mesma
   // medicao. Folga de ~3,5 KiB sobre a medicao, mesmo criterio das demais
   // recalibracoes.
-  assertBudget('Bundle de entrada', entry, rawBytes(338));
+  // Recalibrado em 13/12/2026 de 338 para 340 KiB (Z-020): o link compacto do
+  // pack dentro da selecao e do link compartilhado entrou no chunk de entrada
+  // (QuoteDrawer e SharedSelectionPage ja sao carga inicial) e mediu 339,2 KiB
+  // raw / 91,4 KiB Brotli no build da branch contra 337,8 KiB raw na main
+  // (5ea84109) no mesmo build comparado. O acrescimo de 1,4 KiB raw e o proprio
+  // componente; o motor do PDF continua em chunk sob demanda, sem peso antes do
+  // clique. O teto de Brotli da entrada NAO mudou (92 KiB).
+  assertBudget('Bundle de entrada', entry, rawBytes(340));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
@@ -405,7 +459,13 @@ try {
     // Recalibrado em 12/12/2026 para 345/347 KiB: o build consolidado das
     // branches Z-020, Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281 mediu 344,5 KiB
     // Brotli; mantem ~0,5 KiB sobre a medicao e 2 KiB entre producao e pior caso.
-    rawBytes(WORST_CASE ? 347 : 345),
+    // Recalibrado em 12/12/2026 de 345/347 para 349/351 KiB pela mesma razao do
+    // teto raw acima (Z-027): a folha de compartilhamento e o motor do cartao
+    // medem 347,7 KiB Brotli nesta branch. 349 volta a ~1,3 KiB de folga, acima
+    // da variacao de runner (~0,2 KiB), e o pior caso segue 2 KiB acima.
+    // Recalibrado de novo no mesmo dia para 351/353 KiB com o carrossel (G11):
+    // a medicao foi 348,7 KiB Brotli; 351 mantem ~2,3 KiB de folga.
+    rawBytes(WORST_CASE ? 353 : 351),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
@@ -416,12 +476,21 @@ try {
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(92));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
+  const routeMeasurements = [];
+  for (const budget of ROUTE_BUDGETS) {
+    const key = Object.keys(manifest).find((name) => name === budget.module || manifest[name]?.src === budget.module);
+    if (!key) continue;
+    const size = routeJavascriptBrotli(key);
+    assertBudget(`Rota ${budget.route}`, size, rawBytes(budget.kib));
+    routeMeasurements.push(`${budget.route} ${(size / 1024).toFixed(1)}/${budget.kib}`);
+  }
   console.log(
     `Orçamento de assets aprovado: CSS ${(css / 1024).toFixed(1)} KiB / ${(cssBrotli / 1024).toFixed(1)} KiB Brotli; `
     + `JS ${(javascript / 1024).toFixed(1)} KiB / ${(javascriptBrotli / 1024).toFixed(1)} KiB Brotli; `
     + `entrada ${(entry / 1024).toFixed(1)} KiB / ${(entryBrotli / 1024).toFixed(1)} KiB Brotli; `
     + `inicial ${(initialJavascriptBrotli / 1024).toFixed(1)} KiB Brotli; `
-    + `maior chunk assíncrono ${(largestAsyncJavascriptBrotli / 1024).toFixed(1)} KiB Brotli.`,
+    + `maior chunk assíncrono ${(largestAsyncJavascriptBrotli / 1024).toFixed(1)} KiB Brotli`
+    + (routeMeasurements.length ? `; rotas por tela ${routeMeasurements.join(', ')} KiB.` : '.'),
   );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

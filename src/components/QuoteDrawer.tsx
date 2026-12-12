@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { ClearSelectionConfirm } from './ClearSelectionConfirm';
+import { DownloadPackLink } from './product/DownloadPackLink';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
@@ -263,6 +264,7 @@ export function QuoteDrawer() {
                   <div className="drawer-item__content">
                     <Link to={`/produto/${item.slug}`} className="drawer-item__name">{item.name}</Link>
                     <p>Cód. {item.sku}{item.colorName ? ` · ${item.colorName}` : ''}</p>
+                    {!item.productUnavailable && <DownloadPackLink productId={item.productId} slug={item.slug} name={item.name} colorName={item.colorName} colorHex={item.colorHex} />}
                     {/* UX54: o mesmo campo tinha dois nomes na jornada ("Prioridade"
                         no drawer, "Como considerar" no orçamento). Um só rótulo, e a
                         opção com o texto completo nos dois lugares. */}
