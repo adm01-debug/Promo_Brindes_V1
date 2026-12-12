@@ -79,15 +79,21 @@ describe('explicacao do canal preferido (CA 081)', () => {
     expect(addBusinessDays('2026-12-04', 0)).toBe('2026-12-04');
   });
 
-  it('CRIT-1-7: avisa prazo curto abaixo do mínimo de produção e mantém o envio', () => {
+  // UX63/ZD-11: o limite vem do prazo publicado do produto, não de um número genérico.
+  it('UX63: avisa prazo curto apenas contra o prazo de produção do produto', () => {
     expect(shortDeadlineNotice(undefined, '2026-12-04')).toBeNull();
     expect(shortDeadlineNotice('data-invalida', '2026-12-04')).toBeNull();
-    expect(shortDeadlineNotice('2026-12-18', '2026-12-04')).toBeNull();
-    expect(shortDeadlineNotice('2026-12-21', '2026-12-04')).toBeNull();
+    // Sem prazo publicado na seleção, nenhum número é inventado.
+    expect(shortDeadlineNotice('2026-12-10', '2026-12-04')).toBeNull();
+    expect(shortDeadlineNotice('2026-12-10', '2026-12-04', 0)).toBeNull();
+    expect(shortDeadlineNotice('2026-12-10', '2026-12-04', Number.NaN)).toBeNull();
+    // Data fora da janela do prazo do produto.
+    expect(shortDeadlineNotice('2026-12-18', '2026-12-04', 10)).toBeNull();
+    expect(shortDeadlineNotice('2026-12-21', '2026-12-04', 10)).toBeNull();
 
-    const aviso = shortDeadlineNotice('2026-12-10', '2026-12-04');
-    expect(aviso).toMatchObject({ minimumDate: '2026-12-18', businessDays: 10 });
-    expect(aviso?.message).toContain('10 dias úteis');
+    const aviso = shortDeadlineNotice('2026-12-10', '2026-12-04', 15);
+    expect(aviso).toMatchObject({ minimumDate: '2026-12-25', businessDays: 15 });
+    expect(aviso?.message).toContain('15 dias úteis');
     expect(aviso?.message).toContain('confirma a viabilidade');
     expect(shortDeadlineNotice('2026-12-04', '2026-12-04', 1)?.message).toContain('1 dia útil');
   });
