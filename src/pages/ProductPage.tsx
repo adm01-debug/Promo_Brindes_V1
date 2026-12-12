@@ -26,6 +26,7 @@ import { useQuoteCart } from '../context/quoteCart';
 import { listReturnLabel, resolveListReturn } from '../lib/catalogReturn';
 import { defaultQuoteQuantity } from '../lib/catalog';
 import { rankRelatedProducts } from '../lib/catalogRanking';
+import { parseCampaignSelectionFromPath, type CampaignSelection } from '../lib/campaignPresets';
 import { trackFunnelEvent } from '../lib/analytics';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
 import { useNearViewport } from '../lib/useNearViewport';
@@ -33,9 +34,9 @@ import type { CatalogProduct, ProductColor } from '../types';
 import { productSeo } from '../lib/productSeo';
 
 // E-117: 12 candidatos bastam para ranquear 4; a consulta só sai quando a seção chega perto da tela.
-function RelatedProducts({ product, enabled }: { product: CatalogProduct; enabled: boolean }) {
+function RelatedProducts({ product, campaign, enabled }: { product: CatalogProduct; campaign?: CampaignSelection; enabled: boolean }) {
   const related = useCatalog({ pageSize: 12, categoryId: product.mainCategoryId || undefined, sort: 'curated' }, 0, enabled);
-  const products = rankRelatedProducts(related.data.products, product).slice(0, 4);
+  const products = rankRelatedProducts(related.data.products, product, campaign).slice(0, 4);
   if (!enabled || related.loading || related.stale) return <ProductGridSkeleton count={4} />;
   if (related.error || products.length === 0) return null;
   return <div className="product-grid">{products.map((item) => <ProductCard key={item.id} product={item} />)}</div>;
@@ -55,6 +56,13 @@ export default function ProductPage() {
   const productState = useProduct(identifier, retryKey);
   const categories = useCategories();
   const cart = useQuoteCart();
+  // UX49: os relacionados herdam a campanha já montada no orçamento e, quando
+  // ainda não existe nenhuma, a que veio na lista de origem — público, escala e
+  // clima escolhidos não são descartados ao abrir a ficha.
+  const campaign = useMemo<CampaignSelection | undefined>(
+    () => cart.campaign ?? parseCampaignSelectionFromPath(listReturn),
+    [cart.campaign, listReturn],
+  );
   // N-015: adicionar de novo um item já escolhido só soma quantidade; a pessoa
   // voltou à ficha para incluir, então o painel reabre (ver botão abaixo).
   const product = productState.data;
@@ -242,7 +250,7 @@ export default function ProductPage() {
 
         <section ref={relatedRef} className="related-section section" aria-labelledby="related-title">
           <div className="section-heading section-heading--split"><div><span className="section-kicker">Continue selecionando</span><h2 id="related-title">Ideias que podem entrar no mesmo conceito.</h2></div><Link className="text-link" to="/catalogo">Abrir catálogo <ArrowRight size={17} /></Link></div>
-          <RelatedProducts product={product} enabled={relatedNearViewport} />
+          <RelatedProducts product={product} campaign={campaign} enabled={relatedNearViewport} />
         </section>
       </div>
     </>

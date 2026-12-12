@@ -73,6 +73,19 @@ export function parseCampaignSelection(params: URLSearchParams): CampaignSelecti
   };
 }
 
+/**
+ * UX49: a ficha de produto recebe o caminho da lista de origem e reaproveita a
+ * campanha escolhida ali para ordenar os relacionados. Valores fora das opções
+ * publicadas viram `undefined`, então URL adulterada não muda a curadoria.
+ */
+export function parseCampaignSelectionFromPath(path: string | null | undefined): CampaignSelection | undefined {
+  if (!path) return undefined;
+  const queryIndex = path.indexOf('?');
+  if (queryIndex < 0) return undefined;
+  const selection = parseCampaignSelection(new URLSearchParams(path.slice(queryIndex + 1)));
+  return campaignSelectionCount(selection) ? selection : undefined;
+}
+
 export function campaignSelectionCount(selection: CampaignSelection): number {
   return Object.values(selection).filter(Boolean).length;
 }

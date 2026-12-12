@@ -5,6 +5,7 @@ import {
   campaignSelectionCount,
   campaignSignalExplanations,
   parseCampaignSelection,
+  parseCampaignSelectionFromPath,
   resolveCampaignFilters,
 } from './campaignPresets';
 
@@ -147,5 +148,13 @@ describe('ache pelo briefing', () => {
     const withoutSku = campaignSignalExplanations({ moment: 'onboarding' }, categories);
     expect(withoutSku).toContainEqual(expect.objectContaining({ source: 'Momento: Onboarding', target: 'Curadoria de boas-vindas' }));
     expect(campaignSignalExplanations({ moment: 'onboarding' }, categories, { exactSku: 'PB-100' })).toEqual([]);
+  });
+
+  it('reaproveita a campanha carregada no caminho de origem', () => {
+    expect(parseCampaignSelectionFromPath('/catalogo?publico=publico-evento&escala=500-mais'))
+      .toEqual({ moment: undefined, audience: 'publico-evento', scale: '500-mais', mood: undefined });
+    expect(parseCampaignSelectionFromPath('/catalogo')).toBeUndefined();
+    expect(parseCampaignSelectionFromPath('/catalogo?publico=inventado')).toBeUndefined();
+    expect(parseCampaignSelectionFromPath(null)).toBeUndefined();
   });
 });
