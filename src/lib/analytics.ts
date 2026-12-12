@@ -47,6 +47,8 @@ export type ShareMode = 'native' | 'copy';
 export type TechniqueGroup = 'impressao' | 'gravacao' | 'bordado' | 'outra';
 /** Motivo do erro de ideias, nas mesmas faixas de `quote_submission_failed`. */
 export type IdeaErrorReason = 'network' | 'timeout' | 'rate_limited' | 'server' | 'validation' | 'unknown';
+/** Formato de saida do pack do produto (Z-027): o canal e o arquivo. */
+export type ProductShareFormat = 'whatsapp_pdf' | 'whatsapp_link' | 'instagram_feed' | 'instagram_story' | 'copiar_link';
 /** Se o visitante já veio antes — sem identificador, só o booleano (Z-019). */
 export type SessionReturn = 'sim' | 'nao';
 /** Há quanto tempo foi a primeira visita, em faixa (Z-019). */
@@ -179,6 +181,8 @@ export interface FunnelEventMap {
   idea_to_briefing: { item_count: number };
   idea_to_contact: { item_count: number };
   idea_error: { reason: IdeaErrorReason };
+  // Z-027: qual formato saiu do pack (PDF no WhatsApp, imagem no Instagram, link).
+  product_share: { formato: ProductShareFormat; sku: string };
   trend_view: { posicao_faixa: PositionBand };
   trend_save: { posicao_faixa: PositionBand };
   present_page_open: { slide_count: number };
@@ -297,6 +301,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   idea_to_briefing: ['item_count'],
   idea_to_contact: ['item_count'],
   idea_error: ['reason'],
+  product_share: ['formato', 'sku'],
   trend_view: ['posicao_faixa'],
   trend_save: ['posicao_faixa'],
   present_page_open: ['slide_count'],
