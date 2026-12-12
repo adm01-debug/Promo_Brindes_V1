@@ -112,11 +112,15 @@ function readStoredDraft(storage: DraftStorage | null, now: number): StoredQuote
 
 export function loadQuoteDraft(now = Date.now()): QuoteDraft {
   const storage = draftStorage();
+  const legacy = legacyStorage();
   let stored = readStoredDraft(storage, now);
-  if (!stored) {
+  if (stored) {
+    // Z-107: quando o armazenamento novo já tem o rascunho, a cópia que a versão
+    // anterior deixou na aba some de vez — nenhum dado pessoal fica para trás.
+    legacy?.removeItem(STORAGE_KEY);
+  } else {
     // Z-107: o rascunho gravado pela versão anterior (na aba) migra uma vez, para
     // ninguém perder o que digitou antes da atualização chegar.
-    const legacy = legacyStorage();
     stored = readStoredDraft(legacy, now);
     if (stored) {
       try {

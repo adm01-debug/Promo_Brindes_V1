@@ -52,6 +52,14 @@ describe('rascunho do briefing', () => {
     expect(window.sessionStorage.getItem('promo-brindes:quote-draft:v1')).toBeNull();
   });
 
+  it('Z-107: o rascunho ativo apaga a cópia que a versão anterior deixou na aba', () => {
+    const antigo = { contact: { ...contact, email: 'antiga@marca.test' }, briefing: EMPTY_QUOTE_BRIEFING, updatedAt: '2026-09-09T12:00:00.000Z' };
+    window.sessionStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify(antigo));
+    saveQuoteDraft({ contact, briefing: EMPTY_QUOTE_BRIEFING }, new Date('2026-09-10T12:00:00.000Z'));
+    expect(loadQuoteDraft(Date.parse('2026-09-11T09:00:00.000Z')).contact).toEqual(contact);
+    expect(window.sessionStorage.getItem('promo-brindes:quote-draft:v1')).toBeNull();
+  });
+
   it('N-160: rascunho ausente também não tem idade', () => {
     clearQuoteDraft();
     expect(loadQuoteDraft(Date.parse('2026-09-10T12:00:00.000Z')).ageMs).toBeUndefined();
