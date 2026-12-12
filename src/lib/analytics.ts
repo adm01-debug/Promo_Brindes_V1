@@ -48,7 +48,7 @@ export type TechniqueGroup = 'impressao' | 'gravacao' | 'bordado' | 'outra';
 /** Motivo do erro de ideias, nas mesmas faixas de `quote_submission_failed`. */
 export type IdeaErrorReason = 'network' | 'timeout' | 'rate_limited' | 'server' | 'validation' | 'unknown';
 /** Formato de saida do pack do produto (Z-027): o canal e o arquivo. */
-export type ProductShareFormat = 'whatsapp_pdf' | 'whatsapp_link' | 'instagram_feed' | 'instagram_story' | 'copiar_link';
+export type ProductShareFormat = 'whatsapp_pdf' | 'whatsapp_link' | 'instagram_feed' | 'instagram_story' | 'instagram_carrossel' | 'copiar_link';
 /** Se o visitante já veio antes — sem identificador, só o booleano (Z-019). */
 export type SessionReturn = 'sim' | 'nao';
 /** Há quanto tempo foi a primeira visita, em faixa (Z-019). */

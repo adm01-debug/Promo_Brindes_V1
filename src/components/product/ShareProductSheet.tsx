@@ -11,14 +11,16 @@ import { publicSiteOrigin } from '../../lib/siteOrigin';
 import { loadProductContent } from '../../lib/productContent';
 import { loadPhoto, saveBlob } from '../../lib/productPackMedia';
 import { OverlayCloseButton } from '../OverlayCloseButton';
+import type { CarouselItemSource } from '../../lib/productShareCard';
 
-type ShareOptionId = 'whatsapp_pdf' | 'whatsapp_link' | 'instagram_feed' | 'instagram_story' | 'copiar_link';
+type ShareOptionId = 'whatsapp_pdf' | 'whatsapp_link' | 'instagram_feed' | 'instagram_story' | 'instagram_carrossel' | 'copiar_link';
 
 const OPTIONS: Array<{ id: ShareOptionId; label: string; hint: string }> = [
   { id: 'whatsapp_pdf', label: 'WhatsApp com o pack', hint: 'Anexa o PDF com foto, ficha, gravação e prazo.' },
   { id: 'whatsapp_link', label: 'WhatsApp com o link', hint: 'Só o endereço: a página abre com esta cor.' },
   { id: 'instagram_feed', label: 'Imagem para o feed', hint: '1080×1350, pronta para postar.' },
   { id: 'instagram_story', label: 'Imagem para o story', hint: '1080×1920, com o QR no rodapé.' },
+  { id: 'instagram_carrossel', label: 'Carrossel para o Instagram', hint: 'Até 10 imagens 1080×1350: o produto e os itens da seleção.' },
   { id: 'copiar_link', label: 'Copiar o link', hint: 'Para colar onde quiser.' },
 ];
 
@@ -60,14 +62,35 @@ async function shareOrDownload(blob: Blob, fileName: string, title: string, text
   return 'download';
 }
 
+/** Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */
+async function shareManyOrDownload(blobs: Blob[], fileNames: string[], title: string, text: string): Promise<'share' | 'download' | 'cancel'> {
+  if (blobs.length === 0) throw new Error('carrossel vazio');
+  const files = blobs.map((blob, index) => new File([blob], fileNames[index] ?? `promo-brindes-${index + 1}.png`, { type: blob.type }));
+  const nav = navigator as Navigator & { canShare?: (data?: ShareData) => boolean };
+  if (typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files })) {
+    try {
+      await nav.share({ files, title, text });
+      return 'share';
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return 'cancel';
+    }
+  }
+  files.forEach((file, index) => {
+    saveBlob(blobs[index] ?? file, file.name);
+  });
+  return 'download';
+}
+
 export interface ShareProductSheetProps {
   product: CatalogProduct;
   color?: ProductColor | null;
+  /** Itens da seleção que entram no carrossel (depois da capa). */
+  selection?: CarouselItemSource[];
   open: boolean;
   onClose: () => void;
 }
 
-export function ShareProductSheet({ product, color, open, onClose }: ShareProductSheetProps) {
+export function ShareProductSheet({ product, color, selection = [], open, onClose }: ShareProductSheetProps) {
   const [busy, setBusy] = useState<ShareOptionId | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -121,26 +144,46 @@ export function ShareProductSheet({ product, color, open, onClose }: ShareProduc
         return;
       }
 
-      const { buildShareCard, shareFileName } = await import('../../lib/productShareCard');
+      const { buildShareCard, shareFileName, buildShareCarousel, carouselFileNames } = await import('../../lib/productShareCard');
       const format = id === 'instagram_feed' ? 'feed' : 'story';
-      const blob = await buildShareCard(
-        {
-          name: data.name,
-          sku: data.sku,
-          colorName: data.colorName,
-          photo,
-          photoNote: data.photoNote,
-          fields: data.fields,
-          techniques: data.techniques,
-          leadTime: data.leadTime,
-          minQuantity: data.minQuantity,
-          url: link,
-          siteOrigin: data.siteOrigin,
-          contact: { phoneDisplay: data.contact.phoneDisplay, hours: data.contact.hours },
-          noPriceNote: data.noPriceNote,
-        },
-        format,
-      );
+      const cardData = {
+        name: data.name,
+        sku: data.sku,
+        colorName: data.colorName,
+        photo,
+        photoNote: data.photoNote,
+        fields: data.fields,
+        techniques: data.techniques,
+        leadTime: data.leadTime,
+        minQuantity: data.minQuantity,
+        url: link,
+        siteOrigin: data.siteOrigin,
+        contact: { phoneDisplay: data.contact.phoneDisplay, hours: data.contact.hours },
+        noPriceNote: data.noPriceNote,
+      };
+
+      if (id === 'instagram_carrossel') {
+        // As fotos dos itens vêm do mesmo proxy com CORS; item sem foto entra com
+        // o aviso em vez de travar o carrossel inteiro.
+        const slides = await Promise.all(
+          selection.slice(0, 8).map(async (item) => ({
+            name: item.name,
+            detail: [item.sku, item.colorName].filter(Boolean).join(' · ') || null,
+            photo: await loadPhoto(item.photoUrl || undefined),
+          })),
+        );
+        const blobs = await buildShareCarousel(cardData, slides);
+        const names = carouselFileNames(product.slug, blobs.length);
+        const outcome = await shareManyOrDownload(blobs, names, product.name, shareText(product.name, link));
+        if (outcome === 'cancel') return;
+        trackFunnelEvent('product_share', { formato: 'instagram_carrossel', sku: product.sku });
+        if (outcome === 'download') {
+          setNotice('Este navegador não compartilha vários arquivos: baixamos as imagens, é só postar na ordem.');
+        }
+        return;
+      }
+
+      const blob = await buildShareCard(cardData, format);
       const outcome = await shareOrDownload(blob, shareFileName(product.slug, data.colorName, format), product.name, shareText(product.name, link));
       if (outcome === 'cancel') return;
       trackFunnelEvent('product_share', { formato: id, sku: product.sku });
@@ -188,14 +231,22 @@ export function ShareProductSheet({ product, color, open, onClose }: ShareProduc
 }
 
 /** Abre a folha do pack; fica ao lado de "Baixar o pack" e não muda a altura da ficha. */
-export function ShareProductButton({ product, color }: { product: CatalogProduct; color?: ProductColor | null }) {
+export function ShareProductButton({
+  product,
+  color,
+  selection = [],
+}: {
+  product: CatalogProduct;
+  color?: ProductColor | null;
+  selection?: CarouselItemSource[];
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" className="button button--paper product-share-trigger" onClick={() => setOpen(true)}>
         <Share2 size={16} aria-hidden="true" /> Compartilhar o pack
       </button>
-      <ShareProductSheet product={product} color={color} open={open} onClose={() => setOpen(false)} />
+      <ShareProductSheet product={product} color={color} selection={selection} open={open} onClose={() => setOpen(false)} />
     </>
   );
 }

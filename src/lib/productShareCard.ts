@@ -199,6 +199,75 @@ export async function buildShareCard(data: ShareCardData, format: ShareFormat): 
   });
 
   // Rodapé: QR + endereço + contato + aviso de preço
+  drawFooter(ctx, data, height);
+
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('não foi possível gerar a imagem');
+  return blob;
+}
+
+// Z-027 (G11): carrossel pronto para o Instagram — capa, uma imagem por item da
+// seleção e fechamento com o QR. O Instagram aceita 10 imagens por publicação,
+// então 1 capa + 8 itens + 1 fechamento é o teto.
+export const CAROUSEL_MAX_SLIDES = 10;
+const CAROUSEL_MAX_ITEMS = CAROUSEL_MAX_SLIDES - 2;
+
+/** Item da seleção que entra como uma imagem do carrossel. */
+export interface CarouselItemSource {
+  name: string;
+  sku?: string | null;
+  colorName?: string | null;
+  photoUrl?: string | null;
+}
+
+export interface CarouselSlideItem {
+  name: string;
+  detail?: string | null;
+  photo?: ShareCardData['photo'];
+  note?: string;
+}
+
+/** Nomes dos arquivos do carrossel, na ordem dos slides. */
+export function carouselFileNames(productSlug: string, total: number): string[] {
+  const digits = Math.max(2, String(total).length);
+  return Array.from({ length: total }, (_, index) => {
+    const step = String(index + 1).padStart(digits, '0');
+    return `promo-brindes-${slug(productSlug)}-carrossel-${step}.png`;
+  });
+}
+
+async function canvasToPng(canvas: HTMLCanvasElement): Promise<Blob> {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('não foi possível gerar a imagem');
+  return blob;
+}
+
+function carouselCanvas(): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
+  const { width, height } = SHARE_SIZES.feed;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('canvas indisponível');
+  return { canvas, ctx };
+}
+
+function drawCarouselHeader(ctx: CanvasRenderingContext2D, step: number, total: number): void {
+  const { width } = SHARE_SIZES.feed;
+  ctx.fillStyle = INK;
+  ctx.font = '700 30px Inter, system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('PROMO BRINDES', PADDING, PADDING + 16);
+  ctx.fillStyle = MUTED;
+  ctx.font = '500 28px Inter, system-ui, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(`${step} de ${total}`, width - PADDING, PADDING + 16);
+  ctx.textAlign = 'left';
+}
+
+/** Rodapé comum (cartão e carrossel): QR da página canônica, link, contato e o aviso de preço. */
+function drawFooter(ctx: CanvasRenderingContext2D, data: ShareCardData, height: number): void {
+  const width = SHARE_SIZES.feed.width;
   const footerTop = height - PADDING - 250;
   ctx.strokeStyle = LINE;
   ctx.lineWidth = 2;
@@ -209,7 +278,7 @@ export async function buildShareCard(data: ShareCardData, format: ShareFormat): 
 
   drawQr(ctx, data.url, width - PADDING - 190, footerTop, 190);
 
-  const textWidth = contentWidth - 230;
+  const textWidth = width - PADDING * 2 - 230;
   // O texto do rodapé vive só à esquerda do QR: sem recorte, um endereço longo
   // invadia a matriz e pintava por cima dela, deixando o QR ilegível.
   ctx.save();
@@ -229,12 +298,128 @@ export async function buildShareCard(data: ShareCardData, format: ShareFormat): 
   ctx.font = '500 28px Inter, system-ui, sans-serif';
   wrap(ctx, data.noPriceNote, textWidth, 2).forEach((line, index) => ctx.fillText(line, PADDING, footerTop + 84 + index * 36));
   ctx.fillStyle = INK;
-  ctx.font = '500 28px Inter, system-ui, sans-serif';
-  const contact = `${data.contact.phoneDisplay} · ${data.contact.hours}`;
-  wrap(ctx, contact, textWidth, 1).forEach((line) => ctx.fillText(line, PADDING, footerTop + 190));
+  wrap(ctx, `${data.contact.phoneDisplay} · ${data.contact.hours}`, textWidth, 1).forEach((line) =>
+    ctx.fillText(line, PADDING, footerTop + 190),
+  );
   ctx.restore();
+}
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('não foi possível gerar a imagem');
-  return blob;
+function drawSlideName(ctx: CanvasRenderingContext2D, name: string, top: number): number {
+  const { width } = SHARE_SIZES.feed;
+  const contentWidth = width - PADDING * 2;
+  ctx.fillStyle = INK;
+  ctx.font = '700 52px Inter, system-ui, sans-serif';
+  const lines = wrap(ctx, name, contentWidth, 2);
+  lines.forEach((line, index) => ctx.fillText(line, PADDING, top + index * 60));
+  return top + lines.length * 60;
+}
+
+async function buildCarouselCover(data: ShareCardData, itemCount: number, total: number): Promise<Blob> {
+  const { canvas, ctx } = carouselCanvas();
+  const { width, height } = SHARE_SIZES.feed;
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, width, height);
+  drawCarouselHeader(ctx, 1, total);
+
+  const contentWidth = width - PADDING * 2;
+  await drawPhoto(ctx, { x: PADDING, y: 150, w: contentWidth, h: 500 }, data);
+
+  let cursor = drawSlideName(ctx, data.name, 710) + 26;
+  const sub = [data.sku, data.colorName].filter(Boolean).join(' · ');
+  if (sub) {
+    ctx.fillStyle = MUTED;
+    ctx.font = '500 30px Inter, system-ui, sans-serif';
+    ctx.fillText(sub, PADDING, cursor);
+    cursor += 40;
+  }
+  const facts = data.fields.slice(0, 2).map((field) => `${field.label}: ${field.value}`);
+  if (data.techniques.length) facts.push(`Gravação: ${data.techniques.map((item) => item.name).join(', ')}`);
+  ctx.font = '500 30px Inter, system-ui, sans-serif';
+  facts.slice(0, 2).forEach((fact) => {
+    ctx.fillStyle = INK;
+    wrap(ctx, fact, contentWidth, 1).forEach((line) => ctx.fillText(line, PADDING, cursor));
+    cursor += 42;
+  });
+  if (itemCount > 0) {
+    ctx.fillStyle = MUTED;
+    ctx.font = '500 28px Inter, system-ui, sans-serif';
+    ctx.fillText(`Arraste para ver ${itemCount === 1 ? 'o outro brinde' : `os outros ${itemCount} brindes`} da seleção.`, PADDING, cursor + 6);
+  }
+
+  drawFooter(ctx, data, SHARE_SIZES.feed.height);
+  return canvasToPng(canvas);
+}
+
+async function buildCarouselItem(
+  data: ShareCardData,
+  item: CarouselSlideItem,
+  step: number,
+  total: number,
+): Promise<Blob> {
+  const { canvas, ctx } = carouselCanvas();
+  const { width, height } = SHARE_SIZES.feed;
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, width, height);
+  drawCarouselHeader(ctx, step, total);
+
+  const contentWidth = width - PADDING * 2;
+  await drawPhoto(
+    ctx,
+    { x: PADDING, y: 150, w: contentWidth, h: 640 },
+    { ...data, photo: item.photo ?? null, photoNote: item.note ?? data.photoNote },
+  );
+
+  const cursor = drawSlideName(ctx, item.name, 850) + 22;
+  if (item.detail) {
+    ctx.fillStyle = MUTED;
+    ctx.font = '500 30px Inter, system-ui, sans-serif';
+    wrap(ctx, item.detail, contentWidth, 1).forEach((line) => ctx.fillText(line, PADDING, cursor));
+  }
+
+  drawFooter(ctx, data, SHARE_SIZES.feed.height);
+  return canvasToPng(canvas);
+}
+
+async function buildCarouselClosing(data: ShareCardData, total: number): Promise<Blob> {
+  const { canvas, ctx } = carouselCanvas();
+  const { width } = SHARE_SIZES.feed;
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, width, SHARE_SIZES.feed.height);
+  drawCarouselHeader(ctx, total, total);
+
+  const contentWidth = width - PADDING * 2;
+  ctx.fillStyle = INK;
+  ctx.font = '700 64px Inter, system-ui, sans-serif';
+  ctx.fillText('Ficha completa no QR', PADDING, 230);
+
+  ctx.fillStyle = MUTED;
+  ctx.font = '500 32px Inter, system-ui, sans-serif';
+  [
+    'Foto desta cor, gravação disponível, prazo de produção',
+    'e a faixa de investimento ficam na página do produto.',
+  ].forEach((line, index) => ctx.fillText(line, PADDING, 310 + index * 46));
+
+  const qrSize = 380;
+  drawQr(ctx, data.url, PADDING + (contentWidth - qrSize) / 2, 420, qrSize);
+
+  drawFooter(ctx, data, SHARE_SIZES.feed.height);
+  return canvasToPng(canvas);
+}
+
+/**
+ * Monta o carrossel (capa, um slide por item, fechamento com QR) em PNGs de
+ * 1080x1350. `items` é cortado em 8 para não passar do limite de 10 do Instagram.
+ */
+export async function buildShareCarousel(
+  data: ShareCardData,
+  items: CarouselSlideItem[],
+): Promise<Blob[]> {
+  const slides = items.slice(0, CAROUSEL_MAX_ITEMS);
+  const total = slides.length + 2;
+  const blobs: Blob[] = [await buildCarouselCover(data, slides.length, total)];
+  for (const [index, item] of slides.entries()) {
+    blobs.push(await buildCarouselItem(data, item, index + 2, total));
+  }
+  blobs.push(await buildCarouselClosing(data, total));
+  return blobs;
 }

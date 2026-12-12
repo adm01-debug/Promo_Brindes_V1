@@ -216,3 +216,98 @@ test.describe('aparelho sem compartilhamento nativo', () => {
     expect(text).not.toMatch(/R\$ ?\d/);
   });
 });
+
+const SELECTION_KEY = 'promo-brindes:quote-selection:v1';
+
+/** Itens da seleção direto no armazenamento: o carrossel lê a seleção, não o catálogo. */
+function selectionItems(count: number) {
+  return Array.from({ length: count }, (_, index) => ({
+    productId: `b1c2d3e4-0000-4000-8000-0000000000${String(index + 1).padStart(2, '0')}`,
+    slug: `brinde-da-selecao-${index + 1}`,
+    name: `Brinde da seleção ${index + 1}`,
+    sku: `Z027-SEL-${String(index + 1).padStart(2, '0')}`,
+    imageUrl: image,
+    quantity: 100,
+    minQuantity: 50,
+  }));
+}
+
+async function seedSelection(page: Page, count: number) {
+  const items = JSON.stringify(selectionItems(count));
+  await page.addInitScript(
+    ([key, value]) => {
+      window.localStorage.setItem(key as string, value as string);
+    },
+    [SELECTION_KEY, items] as const,
+  );
+}
+
+/** Menu do sistema que aceita arquivos: o teste enxerga o que o aparelho receberia. */
+async function captureNativeShare(page: Page) {
+  await page.addInitScript(() => {
+    const shared: Array<{ name: string; type: string; size: number }> = [];
+    (window as unknown as { __sharedFiles: typeof shared }).__sharedFiles = shared;
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async (data: { files?: File[] }) => {
+        for (const file of data.files ?? []) shared.push({ name: file.name, type: file.type, size: file.size });
+      },
+    });
+  });
+}
+
+function sharedFiles(page: Page) {
+  return page.evaluate(() => (window as unknown as { __sharedFiles: Array<{ name: string; type: string; size: number }> }).__sharedFiles);
+}
+
+test.describe('carrossel do Instagram', () => {
+  test('entrega capa, um slide por item da seleção e fechamento de uma vez', async ({ page }) => {
+    await captureNativeShare(page);
+    await seedSelection(page, 2);
+    await openProduct(page);
+    await page.getByRole('button', { name: 'Compartilhar o pack' }).click();
+    await page.getByRole('button', { name: /Carrossel para o Instagram/ }).click();
+    await expect.poll(async () => (await sharedFiles(page)).length).toBe(4);
+    const files = await sharedFiles(page);
+    expect(files.map((file) => file.name)).toEqual([
+      'promo-brindes-caneca-termica-de-teste-carrossel-01.png',
+      'promo-brindes-caneca-termica-de-teste-carrossel-02.png',
+      'promo-brindes-caneca-termica-de-teste-carrossel-03.png',
+      'promo-brindes-caneca-termica-de-teste-carrossel-04.png',
+    ]);
+    expect(files.every((file) => file.type === 'image/png' && file.size > 1000)).toBe(true);
+  });
+
+  test('para no limite de 10 imagens que o Instagram aceita', async ({ page }) => {
+    await captureNativeShare(page);
+    await seedSelection(page, 12);
+    await openProduct(page);
+    await page.getByRole('button', { name: 'Compartilhar o pack' }).click();
+    await page.getByRole('button', { name: /Carrossel para o Instagram/ }).click();
+    await expect.poll(async () => (await sharedFiles(page)).length).toBe(10);
+  });
+
+  test('sem menu nativo baixa todas as imagens em 1080x1350', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    });
+    await seedSelection(page, 1);
+    await openProduct(page);
+    await page.getByRole('button', { name: 'Compartilhar o pack' }).click();
+    const downloads: Array<{ name: string; file: string }> = [];
+    page.on('download', (download) => {
+      const name = download.suggestedFilename();
+      void download.path().then((file) => {
+        if (file) downloads.push({ name, file });
+      });
+    });
+    await page.getByRole('button', { name: /Carrossel para o Instagram/ }).click();
+    await expect.poll(() => downloads.length).toBe(3);
+    expect(downloads.map((item) => item.name)[0]).toBe('promo-brindes-caneca-termica-de-teste-carrossel-01.png');
+    const png = decodePng(await readFile(downloads[0]?.file as string));
+    expect([png.width, png.height]).toEqual([1080, 1350]);
+    await expect(page.getByRole('status').filter({ hasText: 'baixamos as imagens' })).toBeVisible();
+  });
+});

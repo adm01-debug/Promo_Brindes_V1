@@ -298,7 +298,10 @@ try {
   // o build desta branch mediu 1206,8 KiB raw, sem dependencia nova (o QR ja
   // vinha do Z-020). 1208 mantem ~1,2 KiB de folga sobre a medicao e preserva a
   // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1215 : 1208));
+  // Recalibrado de novo no mesmo dia para 1214/1221 KiB: o carrossel de ate 10
+  // imagens (G11) somou o desenho dos slides ao mesmo motor e o build mediu
+  // 1210,9 KiB raw; 1214 mantem ~3 KiB de folga e os 7 KiB do pior caso.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1221 : 1214));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -422,7 +425,9 @@ try {
     // teto raw acima (Z-027): a folha de compartilhamento e o motor do cartao
     // medem 347,7 KiB Brotli nesta branch. 349 volta a ~1,3 KiB de folga, acima
     // da variacao de runner (~0,2 KiB), e o pior caso segue 2 KiB acima.
-    rawBytes(WORST_CASE ? 351 : 349),
+    // Recalibrado de novo no mesmo dia para 351/353 KiB com o carrossel (G11):
+    // a medicao foi 348,7 KiB Brotli; 351 mantem ~2,3 KiB de folga.
+    rawBytes(WORST_CASE ? 353 : 351),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,

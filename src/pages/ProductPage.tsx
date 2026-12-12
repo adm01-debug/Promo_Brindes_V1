@@ -233,7 +233,13 @@ export default function ProductPage() {
             <button className="button button--green button--wide button--large" type="button" onClick={() => { const alreadySelected = cart.items.some((item) => item.productId === product.id); cart.addProduct(product, commitQuantityDraft(), selectedColor); if (alreadySelected) cart.setDrawerOpen(true, 'product'); }}><Plus size={19} /> Adicionar à minha seleção</button>
             <div className="product-share-actions">
               <DownloadPackButton product={product} color={selectedColor} />
-              <ShareProductButton product={product} color={selectedColor} />
+              <ShareProductButton
+                product={product}
+                color={selectedColor}
+                selection={cart.items
+                  .filter((item) => item.slug !== product.slug)
+                  .map((item) => ({ name: item.name, sku: item.sku, photoUrl: item.imageUrl }))}
+              />
             </div>
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
