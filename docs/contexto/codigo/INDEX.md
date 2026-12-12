@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3efd125e991ff14cc22c878c21ad5be84b79a87c` (2026-12-11T23:51:40Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ccaaf7f087ad1926059d5404a8dfe9b83e625400` (2026-12-12T00:49:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (516), Markdown (221), SQL (153), JavaScript (95), JSON (39), YAML (26), CSS (11), Python (8)
+- linguagens: TypeScript (516), Markdown (221), SQL (154), JavaScript (95), JSON (39), YAML (26), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1291 |
+| arquivos_total | 1292 |
 | arquivos_codigo | 618 |
 | linhas_codigo | 94305 |
 | rotas | 41 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 14 |
 | edge_functions | 0 |
 | tabelas | 34 |
-| migrations | 96 |
+| migrations | 97 |
 | cron_jobs | 0 |
 | testes | 373 |
 | workflows | 22 |
@@ -183,21 +183,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (86)
-- e2e/smoke.spec.ts (53)
-- package.json (45)
-- src/styles.css (37)
-- src/pages/QuotePage.tsx (35)
-- scripts/check-performance-budget.mjs (33)
-- docs/DATABASE_DICTIONARY.md (30)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (87)
+- e2e/smoke.spec.ts (52)
+- package.json (44)
+- src/styles.css (36)
+- src/pages/QuotePage.tsx (34)
+- scripts/check-performance-budget.mjs (32)
+- docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - tests/check-performance-budget.node.mjs (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (26)
-- docs/DATABASE_SCHEMA.md (23)
-- package-lock.json (23)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (21)
-- .github/workflows/release.yml (19)
+- src/components/Layout.tsx (25)
+- docs/DATABASE_SCHEMA.md (22)
+- package-lock.json (22)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (20)
+- docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -380,7 +380,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (467 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (468 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -436,6 +436,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `ccaaf7f` feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)
 - 2026-12-11 `3efd125` feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)
 - 2026-12-11 `94b3c0d` feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)
 - 2026-12-11 `2a4c3b1` feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)
@@ -450,7 +451,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `21c3bb0` docs(release): runbook aponta para a equipe Vercel promo-brindes-2027 (#527)
 - 2026-12-09 `b311003` fix(ci): drift do banco descobre a porta real do Postgres local (#522)
 - 2026-12-09 `46489ae` docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)
-- 2026-12-09 `02330b9` ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

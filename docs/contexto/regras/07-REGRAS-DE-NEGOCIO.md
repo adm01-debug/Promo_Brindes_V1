@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3efd125e99` · branch `main` · 2026-12-11 23:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccaaf7f087` · branch `main` · 2026-12-12 02:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1244,9 +1244,9 @@ _nenhum item encontrado_
 | `PHONE_MAX_CHARS` | `24` | `shared/contactRules.ts` |
 | `EXPERIENCE_ATTRIBUTE` | `'data-experiencia'` | `shared/persuasionLimits.ts` |
 | `EXPERIENCE_EXIT_ATTRIBUTE` | `'data-saida'` | `shared/persuasionLimits.ts` |
-| `PRIVACY_NOTICE_VERSION` | `'2026-12-09'` | `shared/privacyNotice.ts` |
-| `PREVIOUS_PRIVACY_NOTICE_VERSION` | `'2026-09-08'` | `shared/privacyNotice.ts` |
-| `PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL` | `'2027-01-08T00:00:00.000Z'` | `shared/privacyNotice.ts` |
+| `PRIVACY_NOTICE_VERSION` | `'2026-12-12'` | `shared/privacyNotice.ts` |
+| `PREVIOUS_PRIVACY_NOTICE_VERSION` | `'2026-12-09'` | `shared/privacyNotice.ts` |
+| `PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL` | `'2027-01-11T00:00:00.000Z'` | `shared/privacyNotice.ts` |
 | `FALLBACK_SITE_ORIGIN` | `'https://promo-brindes-v1.vercel.app'` | `shared/siteOrigin.ts` |
 | `DEFAULT_SOCIAL_IMAGE` | `'/images/hero-gen-z-v2.webp'` | `shared/socialMeta.ts` |
 | `META_DESCRIPTION_MAX_LENGTH` | `160` | `shared/structuredData.ts` |
@@ -1717,7 +1717,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3983 testes em 358 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3984 testes em 358 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1879,6 +1879,7 @@ _nenhum item encontrado_
 | `tests/api/rateLimit.test.ts` | 8 | createRateLimiter — in-memory (db=null) · permite requisições dentro do limite · bloqueia quando ultrapassa o limite · keys diferentes não interferem entre si … |
 | `e2e/account-journeys.spec.ts` | 7 | criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe · troca de senha valida as regras, grava a nova senha e mostra o recibo na conta … |
 | `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
+| `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 7 | versão vigente (Z-254) está sem prazo de expiração · versão anterior (2026-12-09) tem data-limite de 30 dias após o merge · versão de 2026-09-08 mantém a data-limite original · RPC aceita a versão vigente do aviso … |
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
@@ -1895,7 +1896,6 @@ _nenhum item encontrado_
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
-| `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 6 | versão vigente está sem prazo de expiração · versão anterior tem data-limite de 30 dias após o merge · RPC aceita a versão nova do aviso · RPC aceita a versão anterior do aviso, ainda dentro da data-limite … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |

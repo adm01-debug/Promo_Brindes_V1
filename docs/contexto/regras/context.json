@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3efd125e991ff14cc22c878c21ad5be84b79a87c",
+  "sha": "ccaaf7f087ad1926059d5404a8dfe9b83e625400",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-11 23:55 UTC",
-  "files_total": 1108,
-  "code_files": 772,
-  "code_lines": 121368,
+  "generated_at": "2026-12-12 02:05 UTC",
+  "files_total": 1109,
+  "code_files": 773,
+  "code_lines": 121391,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "8fc1d38a80f2bd74",
+ "facts_hash": "b7f069b65cc4220a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 372,
-   ".sql": 153,
+   ".sql": 154,
    ".tsx": 144,
    ".mjs": 94,
    ".py": 8,
@@ -5352,7 +5352,8 @@
    "site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql",
    "site-supabase/supabase/migrations/20261209190000_add_retention_table_comments.sql",
    "site-supabase/supabase/migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql",
-   "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+   "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+   "site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -11404,8 +11405,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 145,
-   "lines": 26297,
+   "files": 146,
+   "lines": 26320,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -17429,17 +17430,17 @@
    {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
-    "value": "'2026-12-09'"
+    "value": "'2026-12-12'"
    },
    {
     "file": "shared/privacyNotice.ts",
     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION",
-    "value": "'2026-09-08'"
+    "value": "'2026-12-09'"
    },
    {
     "file": "shared/privacyNotice.ts",
     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
-    "value": "'2027-01-08T00:00:00.000Z'"
+    "value": "'2027-01-11T00:00:00.000Z'"
    },
    {
     "file": "shared/siteOrigin.ts",
@@ -23977,15 +23978,19 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    "name": "versão vigente está sem prazo de expiração"
+    "name": "versão vigente (Z-254) está sem prazo de expiração"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    "name": "versão anterior tem data-limite de 30 dias após o merge"
+    "name": "versão anterior (2026-12-09) tem data-limite de 30 dias após o merge"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    "name": "RPC aceita a versão nova do aviso"
+    "name": "versão de 2026-09-08 mantém a data-limite original"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "RPC aceita a versão vigente do aviso"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
@@ -47556,15 +47561,15 @@
    "params": [
     {
      "name": "PRIVACY_NOTICE_VERSION",
-     "value": "'2026-12-09'"
+     "value": "'2026-12-12'"
     },
     {
      "name": "PREVIOUS_PRIVACY_NOTICE_VERSION",
-     "value": "'2026-09-08'"
+     "value": "'2026-12-09'"
     },
     {
      "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
-     "value": "'2027-01-08T00:00:00.000Z'"
+     "value": "'2027-01-11T00:00:00.000Z'"
     }
    ],
    "rule_comments": [
@@ -48294,6 +48299,10 @@
     "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql": {
+   "path": "site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql",
+   "lines": 18
   },
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql": {
    "path": "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
@@ -49735,15 +49744,16 @@
   },
   "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql": {
    "path": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-   "lines": 66,
+   "lines": 71,
    "is_test": true,
    "temporal": [
     "values ('2000-01-01', now() - interval '1 day');"
    ],
    "tests": [
-    "versão vigente está sem prazo de expiração",
-    "versão anterior tem data-limite de 30 dias após o merge",
-    "RPC aceita a versão nova do aviso",
+    "versão vigente (Z-254) está sem prazo de expiração",
+    "versão anterior (2026-12-09) tem data-limite de 30 dias após o merge",
+    "versão de 2026-09-08 mantém a data-limite original",
+    "RPC aceita a versão vigente do aviso",
     "RPC aceita a versão anterior do aviso, ainda dentro da data-limite",
     "RPC recusa versão com data-limite já vencida",
     "RPC recusa versão desconhecida"
@@ -59381,10 +59391,30 @@
   }
  },
  "git": {
-  "sha": "3efd125e991ff14cc22c878c21ad5be84b79a87c",
+  "sha": "ccaaf7f087ad1926059d5404a8dfe9b83e625400",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ccaaf7f",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "shared/privacyNotice.ts",
+     "site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql",
+     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+     "src/pages/PrivacyPage.tsx",
+     "tests/api/catalog-validation.test.ts",
+     "tests/api/consent-server-clock.test.ts",
+     "tests/api/contact-parity.test.ts",
+     "tests/api/contracts/leadContractHarness.ts",
+     "tests/api/lead-requests.test.ts"
+    ]
+   },
    {
     "sha": "3efd125",
     "date": "2026-12-11",
@@ -59929,15 +59959,6 @@
     "files": [
      "docs/agentes/github-ci.md"
     ]
-   },
-   {
-    "sha": "25051a4",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(planos): regenera o indice apos os blocos # docs: dos workflows (#502)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
    }
   ],
   "hot_files": [
@@ -59946,11 +59967,15 @@
     15
    ],
    [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    5
+   ],
+   [
     ".github/workflows/release.yml",
     5
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "src/pages/PrivacyPage.tsx",
     4
    ],
    [
@@ -59998,10 +60023,6 @@
     3
    ],
    [
-    "src/pages/PrivacyPage.tsx",
-    3
-   ],
-   [
     "tests/check-performance-budget.node.mjs",
     3
    ],
@@ -60010,15 +60031,15 @@
     3
    ],
    [
-    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "shared/privacyNotice.ts",
     2
    ],
    [
-    "docs/RUNBOOK_RESTORE_SITE.md",
+    "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
     2
    ],
    [
-    "docs/RUNBOOK_VERIFICACAO_DB.md",
+    "tests/api/contracts/leadContractHarness.ts",
     2
    ]
   ]
