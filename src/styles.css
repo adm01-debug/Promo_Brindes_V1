@@ -1474,6 +1474,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .quote-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
   .quote-steps li { flex-direction:column; gap: 6px; font-size: 0.7rem; line-height: 1.25; text-align: center; }
   .quote-steps li:not(:last-child)::after { top: 16px; right: -2px; left: calc(50% + 20px); }
+  /* UX54: no celular o seletor tinha 218px fixos e cortava "Referência principal" e
+     "Alternativa para comparar". A coluna passa a ser a largura disponível. */
+  .drawer-item__decision select, .quote-item__decision select { width: 100%; }
   .quote-item { grid-template-columns: 78px minmax(0, 1fr) 42px; gap: 12px; }
   .quote-item__image { width: 78px; height: 78px; }
   .quote-item__quantity { grid-column: 2 / 3; }
