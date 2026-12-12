@@ -77,12 +77,13 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/ClearSelectionConfirm.tsx",
     "src/components/Layout.tsx",
     "src/components/QuoteDrawer.tsx",
     "src/components/SavedSelections.tsx",
+    "src/components/product/ShareProductSheet.tsx",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CommemorativeDatesPage.tsx",
     "src/pages/CustomerQuotePage.tsx",

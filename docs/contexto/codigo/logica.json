@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 156,
+ "total": 158,
  "por_camada": {
   "api": 52,
   "context": 3,
-  "lib": 98,
+  "lib": 100,
   "python": 3
  },
  "arquivos": [
@@ -1835,6 +1835,7 @@
     "OverlayName",
     "OverlayTrigger",
     "PositionBand",
+    "ProductShareFormat",
     "QuoteFormField",
     "ReturnDayBand",
     "SessionReturn",
@@ -1855,7 +1856,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 472,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1866,7 +1867,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "usado_por_modulos": [
     "components",
     "components/media",
@@ -2901,9 +2902,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components",
+    "components/product",
     "lib",
     "pages"
    ],
@@ -3300,9 +3302,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components",
+    "components/product",
     "lib",
     "pages"
    ],
@@ -3407,7 +3410,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/product",
     "pages"
@@ -3463,7 +3466,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/product",
     "lib"
@@ -3491,11 +3494,37 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/product"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productPackMedia.ts",
+   "camada": "lib",
+   "exports": [
+    "PhotoBytes",
+    "PhotoMime",
+    "loadPhoto",
+    "saveBlob"
+   ],
+   "export_default": null,
+   "linhas": 45,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -3519,6 +3548,41 @@
     "pages"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productShareCard.ts",
+   "camada": "lib",
+   "exports": [
+    "CAROUSEL_MAX_SLIDES",
+    "CarouselItemSource",
+    "CarouselSlideItem",
+    "SHARE_SIZES",
+    "ShareCardData",
+    "ShareField",
+    "ShareFormat",
+    "buildShareCard",
+    "buildShareCarousel",
+    "carouselFileNames",
+    "shareFileName"
+   ],
+   "export_default": null,
+   "linhas": 426,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "qrcode"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -4262,9 +4326,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components",
+    "components/product",
     "lib",
     "pages"
    ],

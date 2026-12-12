@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6fa92e49bde19b021cac2ddece8dbe5cb0dbc91",
+  "commit": "ea184586fa932c39e01e240ab4797fbd147e4feb",
   "branch": "main",
-  "data_commit": "2026-12-12T18:29:09Z",
+  "data_commit": "2026-12-12T19:31:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ea18458",
+    "data": "2026-12-12",
+    "assunto": "feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)"
+   },
    {
     "sha": "b6fa92e",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "8b64b28",
     "data": "2026-12-11",
     "assunto": "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)"
-   },
-   {
-    "sha": "e3e104e",
-    "data": "2026-12-11",
-    "assunto": "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)"
    }
   ],
-  "arquivos_mudados_7d": 487,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 108
+    "mudancas": 109
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "tests/api/contracts",
@@ -180,11 +180,11 @@
     "mudancas": 29
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 28
+    "pasta": "tests/check-performance-budget.node.mjs",
+    "mudancas": 29
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 108
+    "mudancas": 109
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,23 +207,23 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "package.json",
     "mudancas": 38
    },
    {
+    "arquivo": "scripts/check-performance-budget.mjs",
+    "mudancas": 34
+   },
+   {
     "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 34
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 33
-   },
-   {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -242,6 +242,10 @@
     "mudancas": 22
    },
    {
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 20
+   },
+   {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
     "mudancas": 19
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 19
    },
    {
@@ -274,6 +274,10 @@
     "mudancas": 17
    },
    {
+    "arquivo": "src/lib/analytics.ts",
+    "mudancas": 16
+   },
+   {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 16
    },
@@ -290,10 +294,6 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/lib/analytics.ts",
-    "mudancas": 15
-   },
-   {
     "arquivo": "src/lib/customerAccount.ts",
     "mudancas": 15
    }
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 299
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1322,
-  "arquivos_codigo": 643,
-  "linhas_codigo": 97039,
+  "arquivos_total": 1326,
+  "arquivos_codigo": 647,
+  "linhas_codigo": 98082,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "modulos": 11,
-  "componentes": 64,
+  "componentes": 65,
   "hooks": 14,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 386,
+  "testes": 387,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 223
@@ -492,11 +492,15 @@
   },
   "e2e/product-detail.spec.ts": {
    "arquivos": 1,
-   "linhas": 161
+   "linhas": 162
   },
   "e2e/product-pack.spec.ts": {
    "arquivos": 1,
    "linhas": 81
+  },
+  "e2e/product-share.spec.ts": {
+   "arquivos": 1,
+   "linhas": 314
   },
   "e2e/skip-links.spec.ts": {
    "arquivos": 1,
@@ -552,7 +556,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 430
+   "linhas": 452
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -811,16 +815,16 @@
    "linhas": 210
   },
   "src/components": {
-   "arquivos": 71,
-   "linhas": 6772
+   "arquivos": 72,
+   "linhas": 6992
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1128
   },
   "src/lib": {
-   "arquivos": 185,
-   "linhas": 18008
+   "arquivos": 187,
+   "linhas": 18484
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -828,7 +832,7 @@
   },
   "src/pages": {
    "arquivos": 48,
-   "linhas": 8791
+   "linhas": 8801
   },
   "src/test": {
    "arquivos": 1,
@@ -1098,7 +1102,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 467
+   "linhas": 472
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -1113,11 +1117,11 @@
    "linhas": 458
   },
   {
-   "arquivo": "api/_lib/commercialTeamAlerts.ts",
-   "linhas": 430
+   "arquivo": "scripts/check-performance-budget.mjs",
+   "linhas": 452
   },
   {
-   "arquivo": "scripts/check-performance-budget.mjs",
+   "arquivo": "api/_lib/commercialTeamAlerts.ts",
    "linhas": 430
   },
   {
@@ -1125,8 +1129,8 @@
    "linhas": 427
   },
   {
-   "arquivo": "scripts/validate-product-content.mjs",
-   "linhas": 412
+   "arquivo": "src/lib/productShareCard.ts",
+   "linhas": 426
   }
  ],
  "qualidade": {

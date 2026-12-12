@@ -512,6 +512,20 @@
    "src/lib/productContent.ts",
    "src/lib/productPack.ts",
    "src/lib/productPackData.ts",
+   "src/lib/productPackMedia.ts",
+   "src/types.ts"
+  ],
+  "src/components/product/ShareProductSheet.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/productContent.ts",
+   "src/lib/productPack.ts",
+   "src/lib/productPackData.ts",
+   "src/lib/productPackMedia.ts",
+   "src/lib/productShareCard.ts",
+   "src/lib/siteOrigin.ts",
    "src/types.ts"
   ],
   "src/context/CustomerAuthContext.tsx": [
@@ -1048,6 +1062,7 @@
    "src/components/Seo.tsx",
    "src/components/media/ShortVideo.tsx",
    "src/components/product/DownloadPackButton.tsx",
+   "src/components/product/ShareProductSheet.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignPresets.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6fa92e49b` · branch `main` · 2026-12-12 18:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea184586fa` · branch `main` · 2026-12-12 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -895,6 +895,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ShareMode | native \| copy | `src/lib/analytics.ts` |
 | TechniqueGroup | impressao \| gravacao \| bordado \| outra | `src/lib/analytics.ts` |
 | IdeaErrorReason | network \| timeout \| rate_limited \| server \| validation \| unknown | `src/lib/analytics.ts` |
+| ProductShareFormat | whatsapp_pdf \| whatsapp_link \| instagram_feed \| instagram_story \| instagram_carrossel \| copiar_link | `src/lib/analytics.ts` |
 | SessionReturn | sim \| nao | `src/lib/analytics.ts` |
 | ReturnDayBand | 1-7 \| 8-30 \| 31+ | `src/lib/analytics.ts` |
 | BriefingAssetKind | logo \| reference | `src/lib/briefingAssets.ts` |
@@ -914,6 +915,8 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ExperimentCohort | a \| b | `src/lib/experiments.ts` |
 | FeatureFlag | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed | `src/lib/featureFlags.ts` |
 | ProductBadgeKind | new \| kit \| personalizable | `src/lib/productBadges.ts` |
+| PhotoMime | image/png \| image/jpeg | `src/lib/productPackMedia.ts` |
+| ShareFormat | feed \| story | `src/lib/productShareCard.ts` |
 | TrailStage | ideia \| selecao \| kit \| briefing | `src/lib/progressTrail.ts` |
 | ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
 | RouteSkeletonKind | grid \| detail \| form \| list | `src/lib/routeSkeletonKind.ts` |
@@ -1106,6 +1109,10 @@ _nenhum item encontrado_
 - **kitTotalUnits(quantity: number, components: KitComponent[])** — `src/lib/kitBuilder.ts`
   ```
   return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);
+  ```
+- **roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number)** — `src/lib/productShareCard.ts`
+  ```
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   ```
 - **shouldHoldDownload()** — `src/lib/routePrefetch.ts`
   ```
@@ -1313,6 +1320,12 @@ _nenhum item encontrado_
 | `PAPER` | `'0.969 0.969 0.949'` | `src/lib/productPack.ts` |
 | `ACCENT` | `'0.051 0.420 0.271'` | `src/lib/productPack.ts` |
 | `LEAD_TIME_FALLBACK` | `'Consulte gravação e prazo com nosso time de especialistas'` | `src/lib/productPackData.ts` |
+| `PAPER` | `'#f5f4ef'` | `src/lib/productShareCard.ts` |
+| `INK` | `'#171a18'` | `src/lib/productShareCard.ts` |
+| `MUTED` | `'#5d665f'` | `src/lib/productShareCard.ts` |
+| `LINE` | `'#dcdad2'` | `src/lib/productShareCard.ts` |
+| `PADDING` | `64` | `src/lib/productShareCard.ts` |
+| `CAROUSEL_MAX_SLIDES` | `10` | `src/lib/productShareCard.ts` |
 | `KIT_CATEGORY_THRESHOLD` | `3` | `src/lib/progressTrail.ts` |
 | `MAX_AGE_MS` | `7 * 24 * 60 * 60 * 1_000` | `src/lib/quoteDraft.ts` |
 | `QUOTE_DRAFT_RETENTION_LABEL` | `'7 dias neste navegador'` | `src/lib/quoteDraft.ts` |
@@ -1420,11 +1433,11 @@ _nenhum item encontrado_
 | `'adjustment', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `'contact', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
-| `setTimeout(() => URL.revokeObjectURL(href), 4000);` | `src/components/product/DownloadPackButton.tsx` |
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/kitDraft.ts` |
 | `const TTL_MS = 30 * 24 * 60 * 60 * 1000;` | `src/lib/localStore.ts` |
+| `setTimeout(() => URL.revokeObjectURL(href), 4000);` | `src/lib/productPackMedia.ts` |
 | `const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1_000;` | `src/lib/quoteDraft.ts` |
 | `const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;` | `src/lib/quoteReceipt.ts` |
 | `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/lib/session.ts` |
@@ -1708,6 +1721,7 @@ _nenhum item encontrado_
 | Etapa de briefing inválida. | `src/components/CampaignFinder.tsx` |
 | legacy_link_too_large | `src/components/QuoteDrawer.tsx` |
 | not_revoked | `src/components/QuoteDrawer.tsx` |
+| carrossel vazio | `src/components/product/ShareProductSheet.tsx` |
 | Site Supabase client unavailable during auth initialization | `src/context/CustomerAuthContext.tsx` |
 | useCustomerAuth must be used inside CustomerAuthProvider | `src/context/customerAuth.ts` |
 | useQuoteCart precisa estar dentro de QuoteCartProvider. | `src/context/quoteCart.ts` |
@@ -1738,17 +1752,17 @@ _nenhum item encontrado_
 | contact_backoffice_invalid_row | `src/lib/contactBackofficeContract.ts` |
 | contact_backoffice_invalid_status_change | `src/lib/contactBackofficeContract.ts` |
 | contact_backoffice_unavailable | `src/lib/contactBackofficeContract.ts` |
-| adjustment_message_required | `src/lib/customerAccount.ts` |
-| … +23 linhas — lista completa em `context.json` | |
+| … +26 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
 | Valor comparado | Arquivo |
 |---|---|
 | `anon` | `shared/catalogAccess.ts` |
+| `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4081 testes em 371 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4092 testes em 372 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1860,6 +1874,7 @@ _nenhum item encontrado_
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/api/vercelContract.test.ts` | 12 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
+| `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
 | `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
 | `site-supabase/supabase/tests/database/query_plans.test.sql` | 11 | consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17) · recuperação de leases expiradas usa acesso indexado · reconciliação de webhook pelo identificador do provedor usa acesso indexado · histórico do cliente usa acesso indexado por titular e data … |
 | `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
@@ -2051,8 +2066,7 @@ _nenhum item encontrado_
 | `src/lib/hooks.categories.test.tsx` | 3 | nova tentativa de categorias (E-078) · volta a mostrar carregamento em vez de manter o erro anterior · mantém as categorias já carregadas quando a busca de produtos é repetida |
 | `src/lib/personalDataReset.test.ts` | 3 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo |
 | `src/lib/quantityAdjustment.test.ts` | 3 | minimumQuantityNotice (E-150) · avisa quando o valor digitado foi elevado ao mínimo · não avisa quando o valor respeita o mínimo ou não há mínimo real |
-| `src/lib/scrollBehavior.test.ts` | 3 | rolagem programática (N-091) · anima quando o sistema permite movimento · salta direto quando o sistema pede menos movimento |
-| … +71 linhas — lista completa em `context.json` | | |
+| … +72 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2182,6 +2196,7 @@ _nenhum item encontrado_
 | Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha. | `src/components/QuoteDrawer.tsx` |
 | devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel. | `src/components/QuoteDrawer.tsx` |
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
+| * Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */ | `src/components/product/ShareProductSheet.tsx` |
 | pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de | `src/context/CustomerAuthContext.tsx` |
 | mas a falha não pode desaparecer sem telemetria (Etapa 39). | `src/context/CustomerAuthContext.tsx` |
 | interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s). | `src/context/QuoteCartContext.tsx` |
@@ -2238,6 +2253,7 @@ _nenhum item encontrado_
 | lugar de um limite esconde que o dado falta e sugere restrição inexistente. | `src/lib/productLimits.ts` |
 | * Texto no lugar da foto quando ela nao pode ser buscada (aviso, nunca trava). */ | `src/lib/productPack.ts` |
 | de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do | `src/lib/productSeo.ts` |
+| 1080x1350. `items` é cortado em 8 para não passar do limite de 10 do Instagram. | `src/lib/productShareCard.ts` |
 | * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
 | eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |
 | * Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */ | `src/lib/quoteBriefing.ts` |

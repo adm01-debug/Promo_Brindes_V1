@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (542)",
+   "TypeScript (546)",
    "Markdown (223)",
    "SQL (154)",
    "JavaScript (95)",
@@ -1559,6 +1559,10 @@
   ],
   "hosts_externos": [
    {
+    "host": "wa.me",
+    "arquivos": 3
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 2
    },
@@ -1568,10 +1572,6 @@
    },
    {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
-    "arquivos": 2
-   },
-   {
-    "host": "wa.me",
     "arquivos": 2
    },
    {

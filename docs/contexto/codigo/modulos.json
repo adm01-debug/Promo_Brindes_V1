@@ -327,6 +327,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/product",
     "pages"
    ],
    "depende_de_modulos": [
@@ -378,14 +379,16 @@
   },
   {
    "modulo": "components/product",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 1,
-   "linhas": 99,
+   "linhas": 319,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
-   "hooks_locais": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useDialogLayer"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
@@ -408,6 +411,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components",
     "lib"
    ],
    "pacotes_externos": [
@@ -480,9 +484,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 96,
+   "arquivos": 98,
    "testes": 85,
-   "linhas": 10784,
+   "linhas": 11260,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -675,7 +679,7 @@
    "modulo": "pages",
    "arquivos": 23,
    "testes": 25,
-   "linhas": 5970,
+   "linhas": 5980,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

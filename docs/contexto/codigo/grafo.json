@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 306,
- "arestas": 769,
+ "nos": 309,
+ "arestas": 782,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 75
+   "importado_por": 76
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -93,15 +93,15 @@
    "importado_por": 11
   },
   {
+   "arquivo": "src/lib/overlayDismiss.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "api/_lib/publicProductPage.ts",
    "importado_por": 10
   },
   {
    "arquivo": "src/lib/images.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 10
   },
   {
@@ -117,6 +117,14 @@
    "importado_por": 9
   },
   {
+   "arquivo": "src/lib/dialogLayer.ts",
+   "importado_por": 9
+  },
+  {
+   "arquivo": "src/lib/siteOrigin.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 9
   },
@@ -129,15 +137,7 @@
    "importado_por": 8
   },
   {
-   "arquivo": "src/lib/dialogLayer.ts",
-   "importado_por": 8
-  },
-  {
    "arquivo": "src/lib/quoteBriefing.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 8
   },
   {
@@ -213,6 +213,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components",
+   "depende_de": 3,
+   "importado_por": 2
+  },
+  {
    "modulo": "shared",
    "depende_de": 0,
    "importado_por": 5
@@ -221,11 +226,6 @@
    "modulo": "api/_lib",
    "depende_de": 2,
    "importado_por": 2
-  },
-  {
-   "modulo": "components",
-   "depende_de": 3,
-   "importado_por": 1
   },
   {
    "modulo": "context",
@@ -238,12 +238,12 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/media",
-   "depende_de": 1,
+   "modulo": "components/product",
+   "depende_de": 2,
    "importado_por": 1
   },
   {
-   "modulo": "components/product",
+   "modulo": "components/media",
    "depende_de": 1,
    "importado_por": 1
   },

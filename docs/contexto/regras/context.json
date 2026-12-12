@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b6fa92e49bde19b021cac2ddece8dbe5cb0dbc91",
+  "sha": "ea184586fa932c39e01e240ab4797fbd147e4feb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 18:46 UTC",
-  "files_total": 1139,
-  "code_files": 799,
-  "code_lines": 124136,
+  "generated_at": "2026-12-12 20:27 UTC",
+  "files_total": 1143,
+  "code_files": 803,
+  "code_lines": 125179,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "064d46d4f12985d4",
+ "facts_hash": "944997e5de0d00ef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,9 +365,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 390,
+   ".ts": 393,
    ".sql": 154,
-   ".tsx": 152,
+   ".tsx": 153,
    ".mjs": 94,
    ".py": 8,
    ".js": 1
@@ -10061,7 +10061,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 61
    },
    {
     "path": "",
@@ -10070,7 +10070,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 61
    },
    {
     "path": "",
@@ -10384,7 +10384,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 50
+    "deps_count": 55
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10702,7 +10702,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 76,
+  "components_count": 77,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -11133,8 +11133,8 @@
   },
   {
    "module": "e2e",
-   "files": 27,
-   "lines": 4934,
+   "files": 28,
+   "lines": 5249,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11147,7 +11147,9 @@
     "@axe-core/playwright",
     "@playwright/test",
     "node:fs",
-    "node:module"
+    "node:module",
+    "node:zlib",
+    "qrcode"
    ],
    "imports_modules": [],
    "file_list": [
@@ -11170,6 +11172,7 @@
     "e2e/performance-network.spec.ts",
     "e2e/product-detail.spec.ts",
     "e2e/product-pack.spec.ts",
+    "e2e/product-share.spec.ts",
     "e2e/skip-links.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/viewports.spec.ts",
@@ -11183,7 +11186,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25261,
+   "lines": 25283,
    "tables": [
     "a",
     "contacts",
@@ -11551,8 +11554,8 @@
   },
   {
    "module": "src/components",
-   "files": 71,
-   "lines": 6772,
+   "files": 72,
+   "lines": 6992,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11593,12 +11596,14 @@
     "SearchAutocomplete.tsx: SearchAutocomplete",
     "Seo.tsx: Seo",
     "ShortVideo.tsx: ShortVideoSource, ShortVideo",
-    "DownloadPackButton.tsx: DownloadPackButton"
+    "DownloadPackButton.tsx: DownloadPackButton",
+    "ShareProductSheet.tsx: ShareProductSheetProps, ShareProductSheet, ShareProductButton"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
     "RouteFallback.test.tsx: N-088: a região de espera da troca de rota declarava role=\"status\" com três quadros vazios e um aria-label. Em elemento não interativo o aria-label não é anunciado de forma confiável como conteúdo da região viva: o leitor de tela percebia a mudança e não recebia texto nenhum.",
-    "DownloadPackButton.tsx: Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique."
+    "DownloadPackButton.tsx: Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique.",
+    "ShareProductSheet.tsx: Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
    ],
    "deps": [
     "@testing-library/react",
@@ -11685,7 +11690,8 @@
     "src/components/media/ShortVideo.test.tsx",
     "src/components/media/ShortVideo.tsx",
     "src/components/product/DownloadPackButton.test.tsx",
-    "src/components/product/DownloadPackButton.tsx"
+    "src/components/product/DownloadPackButton.tsx",
+    "src/components/product/ShareProductSheet.tsx"
    ]
   },
   {
@@ -11729,8 +11735,8 @@
   },
   {
    "module": "src/lib",
-   "files": 185,
-   "lines": 18008,
+   "files": 187,
+   "lines": 18484,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11884,7 +11890,7 @@
   {
    "module": "src/pages",
    "files": 48,
-   "lines": 8791,
+   "lines": 8801,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -13464,6 +13470,11 @@
    },
    {
     "file": "src/lib/analytics.ts",
+    "name": "ProductShareFormat",
+    "values": "whatsapp_pdf | whatsapp_link | instagram_feed | instagram_story | instagram_carrossel | copiar_link"
+   },
+   {
+    "file": "src/lib/analytics.ts",
     "name": "SessionReturn",
     "values": "sim | nao"
    },
@@ -13556,6 +13567,16 @@
     "file": "src/lib/productBadges.ts",
     "name": "ProductBadgeKind",
     "values": "new | kit | personalizable"
+   },
+   {
+    "file": "src/lib/productPackMedia.ts",
+    "name": "PhotoMime",
+    "values": "image/png | image/jpeg"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "name": "ShareFormat",
+    "values": "feed | story"
    },
    {
     "file": "src/lib/progressTrail.ts",
@@ -14661,6 +14682,10 @@
     "msg": "not_revoked"
    },
    {
+    "file": "src/components/product/ShareProductSheet.tsx",
+    "msg": "carrossel vazio"
+   },
+   {
     "file": "src/context/CustomerAuthContext.tsx",
     "msg": "Site Supabase client unavailable during auth initialization"
    },
@@ -14845,6 +14870,14 @@
     "msg": "O serviço não confirmou um protocolo válido. Sua seleção foi preservada."
    },
    {
+    "file": "src/lib/productShareCard.ts",
+    "msg": "canvas indisponível"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "msg": "não foi possível gerar a imagem"
+   },
+   {
     "file": "src/lib/quoteItems.ts",
     "msg": "A seleção contém itens inválidos, repetidos ou uma composição inválida. Revise antes de continuar."
    },
@@ -14881,6 +14914,10 @@
    {
     "file": "shared/catalogAccess.ts",
     "value": "anon"
+   },
+   {
+    "file": "src/components/product/ShareProductSheet.tsx",
+    "value": "function"
    },
    {
     "file": "src/lib/siteSupabaseConfig.ts",
@@ -15313,6 +15350,10 @@
     "text": "E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts."
    },
    {
+    "file": "src/components/product/ShareProductSheet.tsx",
+    "text": "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
+   },
+   {
     "file": "src/context/CustomerAuthContext.tsx",
     "text": "pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de"
    },
@@ -15535,6 +15576,10 @@
    {
     "file": "src/lib/productSeo.ts",
     "text": "de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "text": "1080x1350. `items` é cortado em 8 para não passar do limite de 10 do Instagram."
    },
    {
     "file": "src/lib/quantityAdjustment.ts",
@@ -17836,6 +17881,36 @@
     "value": "'Consulte gravação e prazo com nosso time de especialistas'"
    },
    {
+    "file": "src/lib/productShareCard.ts",
+    "name": "PAPER",
+    "value": "'#f5f4ef'"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "name": "INK",
+    "value": "'#171a18'"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "name": "MUTED",
+    "value": "'#5d665f'"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "name": "LINE",
+    "value": "'#dcdad2'"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "name": "PADDING",
+    "value": "64"
+   },
+   {
+    "file": "src/lib/productShareCard.ts",
+    "name": "CAROUSEL_MAX_SLIDES",
+    "value": "10"
+   },
+   {
     "file": "src/lib/progressTrail.ts",
     "name": "KIT_CATEGORY_THRESHOLD",
     "value": "3"
@@ -19040,6 +19115,12 @@
     "body": "return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);"
    },
    {
+    "file": "src/lib/productShareCard.ts",
+    "name": "roundRect",
+    "params": "ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number",
+    "body": "ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();"
+   },
+   {
     "file": "src/lib/routePrefetch.ts",
     "name": "shouldHoldDownload",
     "params": "",
@@ -19386,10 +19467,6 @@
     "line": "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
    },
    {
-    "file": "src/components/product/DownloadPackButton.tsx",
-    "line": "setTimeout(() => URL.revokeObjectURL(href), 4000);"
-   },
-   {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
    },
@@ -19404,6 +19481,10 @@
    {
     "file": "src/lib/localStore.ts",
     "line": "const TTL_MS = 30 * 24 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/productPackMedia.ts",
+    "line": "setTimeout(() => URL.revokeObjectURL(href), 4000);"
    },
    {
     "file": "src/lib/quoteDraft.ts",
@@ -19692,6 +19773,50 @@
    {
     "file": "e2e/product-pack.spec.ts",
     "name": "foto PNG do produto entra embutida no PDF"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "compartilhar abre a folha do pack e fecha no Escape"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "link sai com a cor escolhida e é copiado para a área de transferência"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "aparelho sem compartilhamento nativo"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "imagem do feed sai em 1080x1350 com a página e sem preço"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "o QR do rodape codifica exatamente a pagina do produto"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "story sai em 1080x1920"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "WhatsApp com o pack baixa o PDF do produto"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "carrossel do Instagram"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "entrega capa, um slide por item da seleção e fechamento de uma vez"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "para no limite de 10 imagens que o Instagram aceita"
+   },
+   {
+    "file": "e2e/product-share.spec.ts",
+    "name": "sem menu nativo baixa todas as imagens em 1080x1350"
    },
    {
     "file": "e2e/skip-links.spec.ts",
@@ -39273,7 +39398,8 @@
  },
  "access": {
   "roles": [
-   "anon"
+   "anon",
+   "function"
   ],
   "role_tables": [],
   "role_cols": [],
@@ -45348,7 +45474,7 @@
   },
   "e2e/product-detail.spec.ts": {
    "path": "e2e/product-detail.spec.ts",
-   "lines": 161,
+   "lines": 162,
    "is_test": true,
    "tests": [
     "ficha compacta reúne seleção e especificações ao lado da galeria no desktop",
@@ -45369,6 +45495,37 @@
     "pack do produto baixa um PDF de uma página com o código e sem preço",
     "pack sai com o aviso da foto quando a imagem não pode ser embutida",
     "foto PNG do produto entra embutida no PDF"
+   ]
+  },
+  "e2e/product-share.spec.ts": {
+   "path": "e2e/product-share.spec.ts",
+   "lines": 314,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PADDING",
+     "value": "64"
+    },
+    {
+     "name": "QR_SIZE",
+     "value": "190"
+    }
+   ],
+   "rule_comments": [
+    "Firefox/WebKit sem pedir a esses motores uma permissão que eles não têm."
+   ],
+   "tests": [
+    "compartilhar abre a folha do pack e fecha no Escape",
+    "link sai com a cor escolhida e é copiado para a área de transferência",
+    "aparelho sem compartilhamento nativo",
+    "imagem do feed sai em 1080x1350 com a página e sem preço",
+    "o QR do rodape codifica exatamente a pagina do produto",
+    "story sai em 1080x1920",
+    "WhatsApp com o pack baixa o PDF do produto",
+    "carrossel do Instagram",
+    "entrega capa, um slide por item da seleção e fechamento de uma vez",
+    "para no limite de 10 imagens que o Instagram aceita",
+    "sem menu nativo baixa todas as imagens em 1080x1350"
    ]
   },
   "e2e/skip-links.spec.ts": {
@@ -45736,7 +45893,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 430,
+   "lines": 452,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -45755,6 +45912,7 @@
     "somam ~0,6 KiB raw sobre a main de 189,0 KiB; o lote seguinte (aviso de minimo,",
     "regra duplicada entre chunks nem seletor orfao em quantidade (26 candidatos,",
     "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
+    "nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de",
     "(back-office minimo em /admin/orcamentos) adicionou uma rota lazy inteira",
     "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de"
    ]
@@ -52051,7 +52209,7 @@
   },
   "src/components/product/DownloadPackButton.tsx": {
    "path": "src/components/product/DownloadPackButton.tsx",
-   "lines": 99,
+   "lines": 66,
    "exports": [
     "function DownloadPackButton"
    ],
@@ -52072,10 +52230,26 @@
      "kind": "compara"
     }
    ],
-   "doc": "Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique.",
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(href), 4000);"
-   ]
+   "doc": "Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique."
+  },
+  "src/components/product/ShareProductSheet.tsx": {
+   "path": "src/components/product/ShareProductSheet.tsx",
+   "lines": 253,
+   "exports": [
+    "interface ShareProductSheetProps",
+    "function ShareProductSheet",
+    "function ShareProductButton"
+   ],
+   "errors": [
+    "carrossel vazio"
+   ],
+   "role_checks": [
+    "function"
+   ],
+   "rule_comments": [
+    "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
+   ],
+   "doc": "Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
   },
   "src/context/CustomerAuthContext.test.tsx": {
    "path": "src/context/CustomerAuthContext.test.tsx",
@@ -52555,7 +52729,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 467,
+   "lines": 472,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -52576,6 +52750,7 @@
     "type ShareMode",
     "type TechniqueGroup",
     "type IdeaErrorReason",
+    "type ProductShareFormat",
     "type SessionReturn",
     "type ReturnDayBand",
     "interface FunnelEventMap",
@@ -52664,6 +52839,10 @@
     {
      "name": "IdeaErrorReason",
      "values": "network | timeout | rate_limited | server | validation | unknown"
+    },
+    {
+     "name": "ProductShareFormat",
+     "values": "whatsapp_pdf | whatsapp_link | instagram_feed | instagram_story | instagram_carrossel | copiar_link"
     },
     {
      "name": "SessionReturn",
@@ -54876,6 +55055,26 @@
    ],
    "doc": "Z-020: junta a view publica (`CatalogProduct`), a camada editorial por SKU (`ProductContent`) e os canais de contato num `PackData` que o motor (`productPack.ts`) transforma em PDF. Nenhuma chamada de rede aqui — foto e QR sao resolvidos pelo botao."
   },
+  "src/lib/productPackMedia.ts": {
+   "path": "src/lib/productPackMedia.ts",
+   "lines": 45,
+   "exports": [
+    "type PhotoMime",
+    "interface PhotoBytes",
+    "function loadPhoto",
+    "function saveBlob"
+   ],
+   "enums": [
+    {
+     "name": "PhotoMime",
+     "values": "image/png | image/jpeg"
+    }
+   ],
+   "doc": "Z-020 / Z-027: busca da foto com CORS e download do arquivo gerado no navegador. Ficava dentro do botão do pack; virou módulo quando a folha de compartilhamento passou a precisar das mesmas duas operações.",
+   "temporal": [
+    "setTimeout(() => URL.revokeObjectURL(href), 4000);"
+   ]
+  },
   "src/lib/productSeo.ts": {
    "path": "src/lib/productSeo.ts",
    "lines": 25,
@@ -54884,6 +55083,70 @@
    ],
    "rule_comments": [
     "de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do"
+   ]
+  },
+  "src/lib/productShareCard.ts": {
+   "path": "src/lib/productShareCard.ts",
+   "lines": 426,
+   "exports": [
+    "type ShareFormat",
+    "interface ShareField",
+    "interface ShareCardData",
+    "const SHARE_SIZES",
+    "function shareFileName",
+    "function buildShareCard",
+    "const CAROUSEL_MAX_SLIDES",
+    "interface CarouselItemSource",
+    "interface CarouselSlideItem",
+    "function carouselFileNames",
+    "function buildShareCarousel"
+   ],
+   "errors": [
+    "canvas indisponível",
+    "não foi possível gerar a imagem"
+   ],
+   "enums": [
+    {
+     "name": "ShareFormat",
+     "values": "feed | story"
+    }
+   ],
+   "params": [
+    {
+     "name": "PAPER",
+     "value": "'#f5f4ef'"
+    },
+    {
+     "name": "INK",
+     "value": "'#171a18'"
+    },
+    {
+     "name": "MUTED",
+     "value": "'#5d665f'"
+    },
+    {
+     "name": "LINE",
+     "value": "'#dcdad2'"
+    },
+    {
+     "name": "PADDING",
+     "value": "64"
+    },
+    {
+     "name": "CAROUSEL_MAX_SLIDES",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "1080x1350. `items` é cortado em 8 para não passar do limite de 10 do Instagram."
+   ],
+   "doc": "Z-027: cartão do produto para mandar no Instagram/WhatsApp. Sai do mesmo dado do pack (Z-020), mas em imagem: feed 1080x1350 e story 1080x1920, sem preço (D16) e com o QR da página canonica.",
+   "calc_fns": [
+    {
+     "name": "roundRect",
+     "params": "ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number",
+     "body": "ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();"
+    }
    ]
   },
   "src/lib/progressTrail.ts": {
@@ -57048,7 +57311,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 283,
+   "lines": 293,
    "exports": [
     "function ProductPage"
    ],
@@ -60583,10 +60846,32 @@
   }
  },
  "git": {
-  "sha": "b6fa92e49bde19b021cac2ddece8dbe5cb0dbc91",
+  "sha": "ea184586fa932c39e01e240ab4797fbd147e4feb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ea18458",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/product-detail.spec.ts",
+     "e2e/product-share.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/components/product/DownloadPackButton.tsx",
+     "src/components/product/ShareProductSheet.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/productPackMedia.ts",
+     "src/lib/productShareCard.ts",
+     "src/pages/ProductPage.tsx",
+     "src/styles.css",
+     "tests/check-performance-budget.node.mjs",
+     "tsconfig.node.json"
+    ]
+   },
    {
     "sha": "b6fa92e",
     "date": "2026-12-12",
@@ -60988,33 +61273,48 @@
      "src/lib/image/whiteToAlpha.test.ts",
      "src/lib/image/whiteToAlpha.ts"
     ]
-   },
-   {
-    "sha": "23efbbf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design",
-    "files": [
-     "docs/decisoes/2026-12-11-issue-350-security-definer-aceito-por-design.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    25
+    26
    ],
    [
     "src/styles.css",
-    7
+    8
    ],
    [
     "src/pages/ProductPage.tsx",
-    4
+    5
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    3
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    3
    ],
    [
     "e2e/smoke.spec.ts",
     3
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    2
+   ],
+   [
+    "e2e/product-detail.spec.ts",
+    2
+   ],
+   [
+    "src/components/product/DownloadPackButton.tsx",
+    2
+   ],
+   [
+    "src/lib/analytics.ts",
+    2
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -61025,15 +61325,7 @@
     2
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    2
-   ],
-   [
     "src/components/Layout.tsx",
-    2
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
     2
    ],
    [
@@ -61049,35 +61341,19 @@
     2
    ],
    [
-    "content/datas/README.md",
+    "e2e/product-share.spec.ts",
     1
    ],
    [
-    "content/schema/tendencia.schema.json",
+    "src/components/product/ShareProductSheet.tsx",
     1
    ],
    [
-    "docs/decisoes/2026-12-12-rascunho-de-briefing-7-dias.md",
+    "src/lib/productPackMedia.ts",
     1
    ],
    [
-    "e2e/account-switch.spec.ts",
-    1
-   ],
-   [
-    "scripts/validate-product-content.mjs",
-    1
-   ],
-   [
-    "shared/dates.test.ts",
-    1
-   ],
-   [
-    "shared/dates.ts",
-    1
-   ],
-   [
-    "src/components/CatalogComparisonTray.duel.test.tsx",
+    "src/lib/productShareCard.ts",
     1
    ]
   ]

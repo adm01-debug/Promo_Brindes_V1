@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6fa92e49b` · branch `main` · 2026-12-12 18:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea184586fa` · branch `main` · 2026-12-12 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -77,6 +77,7 @@
 | `ShareMode` (TS) | native \| copy |  | `src/lib/analytics.ts` |
 | `TechniqueGroup` (TS) | impressao \| gravacao \| bordado \| outra |  | `src/lib/analytics.ts` |
 | `IdeaErrorReason` (TS) | network \| timeout \| rate_limited \| server \| validation \| unknown |  | `src/lib/analytics.ts` |
+| `ProductShareFormat` (TS) | whatsapp_pdf \| whatsapp_link \| instagram_feed \| instagram_story \| instagram_carrossel \| copiar_link |  | `src/lib/analytics.ts` |
 | `SessionReturn` (TS) | sim \| nao |  | `src/lib/analytics.ts` |
 | `ReturnDayBand` (TS) | 1-7 \| 8-30 \| 31+ |  | `src/lib/analytics.ts` |
 | `BriefingAssetKind` (TS) | logo \| reference |  | `src/lib/briefingAssets.ts` |
@@ -96,6 +97,8 @@
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed |  | `src/lib/featureFlags.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
+| `PhotoMime` (TS) | image/png \| image/jpeg |  | `src/lib/productPackMedia.ts` |
+| `ShareFormat` (TS) | feed \| story |  | `src/lib/productShareCard.ts` |
 | `TrailStage` (TS) | ideia \| selecao \| kit \| briefing |  | `src/lib/progressTrail.ts` |
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
 | `RouteSkeletonKind` (TS) | grid \| detail \| form \| list |  | `src/lib/routeSkeletonKind.ts` |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 64,
+ "total": 65,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -351,7 +351,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -374,9 +374,27 @@
     "DownloadPackButton"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 66,
    "dominio": "components/product",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/ShareProductSheet.tsx",
+   "exports": [
+    "ShareProductButton",
+    "ShareProductSheet",
+    "ShareProductSheetProps"
+   ],
+   "export_default": null,
+   "linhas": 253,
+   "dominio": "components/product",
+   "hooks_locais": [
+    "useDialogLayer"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -894,7 +912,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 283,
+   "linhas": 293,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

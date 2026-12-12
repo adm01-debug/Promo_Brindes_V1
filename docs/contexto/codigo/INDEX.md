@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6fa92e49bde19b021cac2ddece8dbe5cb0dbc91` (2026-12-12T18:29:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ea184586fa932c39e01e240ab4797fbd147e4feb` (2026-12-12T19:31:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (542), Markdown (223), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (12), Python (8)
+- linguagens: TypeScript (546), Markdown (223), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (12), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1322 |
-| arquivos_codigo | 643 |
-| linhas_codigo | 97039 |
+| arquivos_total | 1326 |
+| arquivos_codigo | 647 |
+| linhas_codigo | 98082 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
 | itens_menu | 8 |
 | modulos | 11 |
-| componentes | 64 |
+| componentes | 65 |
 | hooks | 14 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 97 |
 | cron_jobs | 0 |
-| testes | 386 |
+| testes | 387 |
 | workflows | 22 |
 | scripts | 52 |
 | docs_md | 223 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23)
-- componentes: src/components (38), src/pages (23), src/context (2)
+- componentes: src/components (39), src/pages (23), src/context (2)
 - hooks: src/lib (12), src/context (2)
-- servicos_logica: src/lib (98), api/_lib (34), src/context (3)
-- testes: co-localizado (*.test) (152), tests/ (149), e2e/ (27)
+- servicos_logica: src/lib (100), api/_lib (34), src/context (3)
+- testes: co-localizado (*.test) (152), tests/ (149), e2e/ (28)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | api/_lib | 0 | 0 | 34 | 0 | 0 | 0 |
 | components | 0 | 0 | 37 | 14 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 96 | 16 | 0 | 0 |
+| lib | 0 | 0 | 98 | 16 | 0 | 0 |
 | pages | 8 | 23 | 23 | 14 | 0 | 0 |
 | shared | 0 | 0 | 22 | 0 | 0 | 0 |
 
@@ -152,7 +152,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, Vercel Analytics, zod
-- hosts mais citados: api.resend.com, cliente.sebraees.com.br, doufsxqlfjyuvxuezpln.supabase.co, wa.me, www.un.org, br.pinterest.com, facebook.com, graph.facebook.com, instagram.com, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org, youtube.com
+- hosts mais citados: wa.me, api.resend.com, cliente.sebraees.com.br, doufsxqlfjyuvxuezpln.supabase.co, www.un.org, br.pinterest.com, facebook.com, graph.facebook.com, instagram.com, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org, youtube.com
 - webhooks recebidos: GET,POST /api/notification-events-whatsapp, POST /api/notification-events-resend
 - env de integração (só nomes): COMMERCIAL_TEAM_WEBHOOK_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL, CRON_SECRET, OPERATIONS_ALERT_WEBHOOK_TOKEN, OPERATIONS_ALERT_WEBHOOK_URL, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, SITE_SUPABASE_SECRET_KEY, VITE_CONTACT_WHATSAPP, WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_GRAPH_API_VERSION, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_QUOTE_TEMPLATE, WHATSAPP_WEBHOOK_VERIFY_TOKEN
 
@@ -183,21 +183,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (108)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (109)
 - e2e/smoke.spec.ts (48)
-- src/styles.css (39)
+- src/styles.css (40)
 - package.json (38)
+- scripts/check-performance-budget.mjs (34)
 - src/pages/QuotePage.tsx (34)
-- scripts/check-performance-budget.mjs (33)
-- tests/check-performance-budget.node.mjs (29)
+- tests/check-performance-budget.node.mjs (30)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
 - docs/DATABASE_DICTIONARY.md (26)
 - src/components/Layout.tsx (22)
+- src/pages/ProductPage.tsx (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
 - docs/DATABASE_FUNCTION_CONTRACTS.md (19)
 - docs/DATABASE_SCHEMA.md (19)
-- src/pages/ProductPage.tsx (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -437,6 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `ea18458` feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)
 - 2026-12-12 `b6fa92e` chore(z): consolida a fila do plano Z (Z-127, Z-281, Z-227, Z-107) (#574)
 - 2026-12-12 `3d46065` feat(produto): pack do produto em PDF de um clique (Z-020) (#567)
 - 2026-12-12 `f91e23d` feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)
@@ -451,7 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `efc8131` fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)
 - 2026-12-12 `ed92c17` docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)
 - 2026-12-12 `b0f7305` fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)
-- 2026-12-12 `8f2e810` fix: e-mail comercial num unico helper (D12/PF-126) (#550)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
