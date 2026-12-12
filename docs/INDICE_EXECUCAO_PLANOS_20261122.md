@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 13:23 UTC · HEAD em `34132646` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 13:49 UTC · HEAD em `a1f7ff3f` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 38 | 262 |
-| **Total** | **690** | **428** | **262** |
+| Plano Z — `docs/plano-z/` | 300 | 39 | 261 |
+| **Total** | **690** | **429** | **261** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -138,7 +138,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-092` | Campo de arquivo oculto continua na ordem de tabulação | `src/components/BriefingAssetUploader.test.tsx:128` |
 | `E-093` | Alerta de indisponibilidade recebe foco sem indicador visível | `src/pages/QuotePage.context.test.tsx:593` |
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:180`<br>`e2e/smoke.spec.ts:221`<br>`src/pages/QuotePage.context.test.tsx:577` |
-| `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1374`<br>`src/components/CatalogComparisonTray.tsx:65` |
+| `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1374`<br>`src/components/CatalogComparisonTray.tsx:69` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1378` |
 | `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1691`<br>`src/components/Layout.tsx:429` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:436` |
@@ -454,6 +454,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2`<br>`tests/api/rateLimit.test.ts:2` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406`<br>`scripts/check-performance-budget.mjs:414` |
+| `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |
 | `Z-127` | Duelo de brindes: lógica | `scripts/check-performance-budget.mjs:281`<br>`scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
