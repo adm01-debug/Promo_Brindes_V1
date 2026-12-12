@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 309,
- "arestas": 782,
+ "nos": 310,
+ "arestas": 784,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -21,12 +21,12 @@
    "importado_por": 21
   },
   {
-   "arquivo": "src/lib/catalog.ts",
+   "arquivo": "api/_lib/observability.ts",
    "importado_por": 18
   },
   {
-   "arquivo": "api/_lib/observability.ts",
-   "importado_por": 17
+   "arquivo": "src/lib/catalog.ts",
+   "importado_por": 18
   },
   {
    "arquivo": "api/_lib/siteDatabase.ts",
@@ -192,6 +192,7 @@
   ]
  },
  "orfaos": [
+  "api/_lib/aiProvider.ts",
   "api/_lib/rateLimit.ts",
   "api/_lib/validatedHandler.ts",
   "src/components/OfflineBanner.tsx",

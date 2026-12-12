@@ -6,5 +6,7 @@
  "verify_jwt_false": [],
  "shared": [],
  "edges": [],
- "chamadas_sem_pasta": []
+ "chamadas_sem_pasta": [
+  "widget-proxy"
+ ]
 }

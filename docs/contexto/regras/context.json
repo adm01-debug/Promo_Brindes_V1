@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ea184586fa932c39e01e240ab4797fbd147e4feb",
+  "sha": "43509fe2782ab9aa74a31fad58d6811724b94769",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 20:27 UTC",
-  "files_total": 1143,
-  "code_files": 803,
-  "code_lines": 125179,
+  "generated_at": "2026-12-12 21:39 UTC",
+  "files_total": 1146,
+  "code_files": 806,
+  "code_lines": 125480,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "944997e5de0d00ef",
+ "facts_hash": "a43d985d5abac5ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 393,
+   ".ts": 396,
    ".sql": 154,
    ".tsx": 153,
    ".mjs": 94,
@@ -10954,8 +10954,8 @@
   },
   {
    "module": "api",
-   "files": 52,
-   "lines": 6829,
+   "files": 53,
+   "lines": 6990,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -10976,6 +10976,7 @@
     "shared-selections.ts: handler, async",
     "site-page.ts: handler, async",
     "sitemap.ts: REQUEST_TIMEOUT_MS, productLastModified, handler, async",
+    "aiProvider.ts: AI_REQUEST_TIMEOUT_MS, AI_JSON_ATTEMPTS, AiAgentKey, AiConfig, readAiConfig, isAiConfigured",
     "apiError.ts: FieldIssueCode, FieldIssue, ApiErrorBody, ApiError, toErrorPayload, sendApiError",
     "apiTypes.ts: ApiRequest, ApiResponse",
     "catalogValidation.ts: REQUEST_TIMEOUT_MS, reconcileQuoteItems",
@@ -10996,8 +10997,7 @@
     "productContent.ts: readProductContent, resetProductContentCacheForTests",
     "publicProductPage.ts: NETWORK_TIMEOUT_MS, PublicProductRow, PublicProductPageError, configuredSiteOrigin, validProductIdentifier, fetchPublicProduct",
     "rateLimit.ts: RateLimitResult, RateLimitDb, RateLimiter, createRateLimiter",
-    "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, recordMagazineOpen",
-    "siteDatabase.ts: REQUEST_TIMEOUT_MS, LEAD_PREFLIGHT_TIMEOUT_MS, SiteDatabaseError, RequestMetadata, getSiteDatabaseConfig, parseLeadPersistenceResponse"
+    "sharedSelections.ts: TIMEOUT_MS, SharedSelectionReference, normalizeSharedSelectionReferences, createSharedSelection, readSharedSelection, recordMagazineOpen"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -11035,6 +11035,7 @@
     "api/shared-selections.ts",
     "api/site-page.ts",
     "api/sitemap.ts",
+    "api/_lib/aiProvider.ts",
     "api/_lib/apiError.ts",
     "api/_lib/apiTypes.ts",
     "api/_lib/catalogValidation.ts",
@@ -12016,8 +12017,8 @@
   },
   {
    "module": "tests",
-   "files": 149,
-   "lines": 20865,
+   "files": 151,
+   "lines": 21005,
    "tables": [
     "constructor",
     "quote_requests",
@@ -12032,9 +12033,9 @@
     "inventario-banco-sql.node.mjs: scripts/inventario/banco.sql contra um PostgreSQL de verdade, descartável, com as migrations reais de site-supabase/supabase/migrations. Prova o que o teste estático não prova: a consulta roda inteira numa transação SOMENTE LEITURA, como papel de leitura, e devolve o que promete. Precisa de initdb/p …",
     "inventario-estado.node.mjs: Guarda do inventário do estado real: funções puras e CLI de scripts/inventario/. Nenhum teste toca banco, rede externa ou credencial — respostas sintéticas, `fetch` falso e, nos testes de CLI, um servidor HTTP em 127.0.0.1 e um repositório git descartável. O banco.sql contra um PostgreSQL de verdade …",
     "vendor-pg4-headers.node.mjs: Gate do plano Z (Z-005): todo arquivo portado do Promo Gifts V4 carrega o cabeçalho de origem. Sem isso, correção feita no V4 não é rastreável aqui e vira duas verdades sobre a mesma regra de catálogo.",
-    "rateLimit.test.ts: Z-029 · Testes do rateLimit",
-    "validatedHandler.test.ts: Z-029 · Testes do validatedHandler",
-    "payload-size.contract.test.ts: E-024: corpo acima do teto é recusado com 413 ANTES de qualquer parse, e o `rawBody` não é lido quando o `content-length` já excede."
+    "aiProvider.test.ts: Z-029 · Testes do adaptador do Fator X",
+    "fatorx-smoke.test.ts: Z-029 · Smoke do Fator X (ZD-02) Depende de credenciais reais: roda so quando FATORX_URL, FATORX_API_KEY e os tres agentes estao no ambiente (local com `vercel env pull` ou job manual com secrets). Na CI sem segredo ele fica pulado — nao e uma falha.",
+    "rateLimit.test.ts: Z-029 · Testes do rateLimit"
    ],
    "deps": [
     "@testing-library/react",
@@ -12106,6 +12107,7 @@
     "tests/validate-voice.node.mjs",
     "tests/vendor-pg4-headers.node.mjs",
     "tests/verify-shared-selection-contract.node.mjs",
+    "tests/api/aiProvider.test.ts",
     "tests/api/architecture-boundaries.test.ts",
     "tests/api/briefing-assets.test.ts",
     "tests/api/campaign-years.test.ts",
@@ -12117,6 +12119,7 @@
     "tests/api/cron-watchdog.test.ts",
     "tests/api/curated-page-previews.test.ts",
     "tests/api/customer-proposals.test.ts",
+    "tests/api/fatorx-smoke.test.ts",
     "tests/api/health.test.ts",
     "tests/api/image-metadata.test.ts",
     "tests/api/lead-requests.test.ts",
@@ -12141,9 +12144,7 @@
     "tests/api/site-origin.test.ts",
     "tests/api/site-page.test.ts",
     "tests/api/sitemap-idea-landings.test.ts",
-    "tests/api/sitemap.test.ts",
-    "tests/api/validatedHandler.test.ts",
-    "tests/api/vercelContract.test.ts"
+    "tests/api/sitemap.test.ts"
    ]
   }
  ],
@@ -13051,6 +13052,14 @@
  "rules": {
   "validation_schemas": [
    {
+    "file": "api/_lib/aiProvider.ts",
+    "name": "replySchema",
+    "kind": "object",
+    "body": "{ response: z.string().min(1), session_id: z.string().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "api/_lib/schemas/lead.ts",
     "name": "calendarDate",
     "kind": "string",
@@ -13283,6 +13292,11 @@
    }
   ],
   "enums": [
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "name": "AiAgentKey",
+    "values": "ideias | kit | copy"
+   },
    {
     "file": "api/_lib/apiError.ts",
     "name": "FieldIssueCode",
@@ -13708,6 +13722,18 @@
    {
     "file": "api/shared-selections.ts",
     "msg": "empty_body"
+   },
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "msg": "Assistente indisponível no momento; tente em breve."
+   },
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "msg": "O assistente não devolveu o resultado esperado; tente de novo."
+   },
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "msg": "O assistente respondeu em formato inesperado; tente de novo."
    },
    {
     "file": "api/_lib/catalogValidation.ts",
@@ -15036,6 +15062,10 @@
    {
     "file": "api/shared-selections.ts",
     "text": "Cinquenta referências válidas com variantes e nomes de kit no limite ocupam"
+   },
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "text": "valida com Zod e repete até duas vezes antes de desistir (regra de Z-267)."
    },
    {
     "file": "api/_lib/apiTypes.ts",
@@ -17414,6 +17444,16 @@
     "file": "api/sitemap.ts",
     "name": "REQUEST_TIMEOUT_MS",
     "value": "8_000"
+   },
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "name": "AI_REQUEST_TIMEOUT_MS",
+    "value": "20_000"
+   },
+   {
+    "file": "api/_lib/aiProvider.ts",
+    "name": "AI_JSON_ATTEMPTS",
+    "value": "3"
    },
    {
     "file": "api/_lib/catalogValidation.ts",
@@ -32303,6 +32343,66 @@
     "name": "o leitor de argumentos não se confunde com vírgulas e parênteses dentro de chamadas aninhadas e strings"
    },
    {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "readAiConfig"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "exige URL, chave e os tres agentes"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "remove a barra final da URL para nao duplicar o caminho"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "callAgent"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "sem configuracao responde 503 ai_unavailable sem chamar a rede"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "envia o contrato do widget-proxy com x-api-key e devolve a resposta"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "status de erro do proxy vira 503 sem vazar o corpo"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "envelope fora do contrato vira 502"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "extractJsonObject"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "aceita JSON puro, cerca de codigo e texto em volta"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "devolve null quando nao ha objeto"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "requestJson"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "pede JSON puro e devolve o valor validado"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "repete ate duas vezes e desiste com 502 quando a saida nunca valida"
+   },
+   {
+    "file": "tests/api/aiProvider.test.ts",
+    "name": "para de repetir assim que a segunda tentativa valida"
+   },
+   {
     "file": "tests/api/architecture-boundaries.test.ts",
     "name": "E-162: tipos HTTP fora do tratador de lead"
    },
@@ -32757,6 +32857,18 @@
    {
     "file": "tests/api/customer-proposals.test.ts",
     "name": "recusa caminho de proposta forjado antes de solicitar URL assinada"
+   },
+   {
+    "file": "tests/api/fatorx-smoke.test.ts",
+    "name": "responde ao agente de ideias com texto nao vazio dentro do timeout"
+   },
+   {
+    "file": "tests/api/fatorx-smoke.test.ts",
+    "name": "o mesmo session_id volta na resposta (continuidade da conversa)"
+   },
+   {
+    "file": "tests/api/fatorx-smoke.test.ts",
+    "name": "mantem a rota em 503 ai_unavailable em vez de tentar a rede"
    },
    {
     "file": "tests/api/health.test.ts",
@@ -44184,6 +44296,55 @@
      "name": "REQUEST_TIMEOUT_MS",
      "value": "8_000"
     }
+   ]
+  },
+  "api/_lib/aiProvider.ts": {
+   "path": "api/_lib/aiProvider.ts",
+   "lines": 161,
+   "exports": [
+    "const AI_REQUEST_TIMEOUT_MS",
+    "const AI_JSON_ATTEMPTS",
+    "type AiAgentKey",
+    "interface AiConfig",
+    "function readAiConfig",
+    "function isAiConfigured",
+    "interface AiCallInput",
+    "function callAgent",
+    "function extractJsonObject",
+    "function requestJson"
+   ],
+   "errors": [
+    "Assistente indisponível no momento; tente em breve.",
+    "O assistente não devolveu o resultado esperado; tente de novo.",
+    "O assistente respondeu em formato inesperado; tente de novo."
+   ],
+   "zod": [
+    {
+     "name": "replySchema",
+     "kind": "object",
+     "body": "{ response: z.string().min(1), session_id: z.string().optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "AiAgentKey",
+     "values": "ideias | kit | copy"
+    }
+   ],
+   "params": [
+    {
+     "name": "AI_REQUEST_TIMEOUT_MS",
+     "value": "20_000"
+    },
+    {
+     "name": "AI_JSON_ATTEMPTS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "valida com Zod e repete até duas vezes antes de desistir (regra de Z-267)."
    ]
   },
   "api/_lib/apiError.ts": {
@@ -58826,6 +58987,38 @@
     "o leitor de argumentos não se confunde com vírgulas e parênteses dentro de chamadas aninhadas e strings"
    ]
   },
+  "tests/api/aiProvider.test.ts": {
+   "path": "tests/api/aiProvider.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "zod": [
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ titulo: z.string().min(1) }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Z-029 · Testes do adaptador do Fator X",
+   "tests": [
+    "readAiConfig",
+    "exige URL, chave e os tres agentes",
+    "remove a barra final da URL para nao duplicar o caminho",
+    "callAgent",
+    "sem configuracao responde 503 ai_unavailable sem chamar a rede",
+    "envia o contrato do widget-proxy com x-api-key e devolve a resposta",
+    "status de erro do proxy vira 503 sem vazar o corpo",
+    "envelope fora do contrato vira 502",
+    "extractJsonObject",
+    "aceita JSON puro, cerca de codigo e texto em volta",
+    "devolve null quando nao ha objeto",
+    "requestJson",
+    "pede JSON puro e devolve o valor validado",
+    "repete ate duas vezes e desiste com 502 quando a saida nunca valida",
+    "para de repetir assim que a segunda tentativa valida"
+   ]
+  },
   "tests/api/architecture-boundaries.test.ts": {
    "path": "tests/api/architecture-boundaries.test.ts",
    "lines": 142,
@@ -59058,6 +59251,17 @@
     "recusa bucket e URL assinada fora do armazenamento isolado",
     "aceita nome de arquivo com dois pontos no meio do nome",
     "recusa caminho de proposta forjado antes de solicitar URL assinada"
+   ]
+  },
+  "tests/api/fatorx-smoke.test.ts": {
+   "path": "tests/api/fatorx-smoke.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "doc": "Z-029 · Smoke do Fator X (ZD-02) Depende de credenciais reais: roda so quando FATORX_URL, FATORX_API_KEY e os tres agentes estao no ambiente (local com `vercel env pull` ou job manual com secrets). Na CI sem segredo ele fica pulado — nao e uma falha.",
+   "tests": [
+    "responde ao agente de ideias com texto nao vazio dentro do timeout",
+    "o mesmo session_id volta na resposta (continuidade da conversa)",
+    "mantem a rota em 503 ai_unavailable em vez de tentar a rede"
    ]
   },
   "tests/api/health.test.ts": {
@@ -60846,10 +61050,23 @@
   }
  },
  "git": {
-  "sha": "ea184586fa932c39e01e240ab4797fbd147e4feb",
+  "sha": "43509fe2782ab9aa74a31fad58d6811724b94769",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "43509fe",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)",
+    "files": [
+     "api/_lib/aiProvider.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/01-blocos-A-B.md",
+     "tests/api/aiProvider.test.ts",
+     "tests/api/fatorx-smoke.test.ts"
+    ]
+   },
    {
     "sha": "ea18458",
     "date": "2026-12-12",
@@ -61260,19 +61477,6 @@
      "tests/api/rateLimit.test.ts",
      "tests/api/validatedHandler.test.ts"
     ]
-   },
-   {
-    "sha": "2a4c3b1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/image/palette.test.ts",
-     "src/lib/image/palette.ts",
-     "src/lib/image/whiteToAlpha.test.ts",
-     "src/lib/image/whiteToAlpha.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -61341,19 +61545,19 @@
     2
    ],
    [
-    "e2e/product-share.spec.ts",
+    "api/_lib/aiProvider.ts",
     1
    ],
    [
-    "src/components/product/ShareProductSheet.tsx",
+    "docs/plano-z/01-blocos-A-B.md",
     1
    ],
    [
-    "src/lib/productPackMedia.ts",
+    "tests/api/aiProvider.test.ts",
     1
    ],
    [
-    "src/lib/productShareCard.ts",
+    "tests/api/fatorx-smoke.test.ts",
     1
    ]
   ]

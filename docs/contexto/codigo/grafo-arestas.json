@@ -2,6 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "arestas": {
+  "api/_lib/aiProvider.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/observability.ts"
+  ],
   "api/_lib/apiError.ts": [
    "api/_lib/contractVersion.ts",
    "api/_lib/leadHandler.ts"

@@ -145,16 +145,18 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 34,
+   "arquivos": 35,
    "testes": 0,
-   "linhas": 4004,
+   "linhas": 4165,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "widget-proxy"
+   ],
    "tabelas": [],
    "rpcs": [
     "check_cron_heartbeats",
@@ -210,7 +212,9 @@
     "anon"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "widget-proxy"
+    ],
     "tabelas": [],
     "rpcs": [
      "check_cron_heartbeats",

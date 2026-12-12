@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea184586fa932c39e01e240ab4797fbd147e4feb",
+  "commit": "43509fe2782ab9aa74a31fad58d6811724b94769",
   "branch": "main",
-  "data_commit": "2026-12-12T19:31:55Z",
+  "data_commit": "2026-12-12T21:22:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "43509fe",
+    "data": "2026-12-12",
+    "assunto": "feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)"
+   },
    {
     "sha": "ea18458",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "33f2baf",
     "data": "2026-12-11",
     "assunto": "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)"
-   },
-   {
-    "sha": "8b64b28",
-    "data": "2026-12-11",
-    "assunto": "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)"
    }
   ],
-  "arquivos_mudados_7d": 490,
+  "arquivos_mudados_7d": 491,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "package.json",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 300
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1326,
-  "arquivos_codigo": 647,
-  "linhas_codigo": 98082,
+  "arquivos_total": 1329,
+  "arquivos_codigo": 650,
+  "linhas_codigo": 98383,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,15 +332,15 @@
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 387,
+  "testes": 389,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 223
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 34,
-   "linhas": 4004
+   "arquivos": 35,
+   "linhas": 4165
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -843,8 +843,8 @@
    "linhas": 180
   },
   "tests/api": {
-   "arquivos": 48,
-   "linhas": 8646
+   "arquivos": 50,
+   "linhas": 8786
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1166,7 +1166,9 @@
   "componentes_ambiguos": [],
   "menu_sem_destino": [],
   "edges_orfas": [],
-  "edges_chamadas_sem_pasta": [],
+  "edges_chamadas_sem_pasta": [
+   "widget-proxy"
+  ],
   "tabelas_sem_rls": [],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [

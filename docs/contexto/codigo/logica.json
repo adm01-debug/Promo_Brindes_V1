@@ -1,14 +1,48 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 158,
+ "total": 159,
  "por_camada": {
-  "api": 52,
+  "api": 53,
   "context": 3,
   "lib": 100,
   "python": 3
  },
  "arquivos": [
+  {
+   "arquivo": "api/_lib/aiProvider.ts",
+   "camada": "api",
+   "exports": [
+    "AI_JSON_ATTEMPTS",
+    "AI_REQUEST_TIMEOUT_MS",
+    "AiAgentKey",
+    "AiCallInput",
+    "AiConfig",
+    "callAgent",
+    "extractJsonObject",
+    "isAiConfigured",
+    "readAiConfig",
+    "requestJson"
+   ],
+   "export_default": null,
+   "linhas": 161,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "widget-proxy"
+   ],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 2,
+   "orfao": true
+  },
   {
    "arquivo": "api/_lib/apiError.ts",
    "camada": "api",
@@ -31,7 +65,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "api/_lib"
    ],
@@ -462,7 +496,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "api",
     "api/_lib"

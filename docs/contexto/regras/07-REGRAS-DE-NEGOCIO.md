@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea184586fa` · branch `main` · 2026-12-12 20:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43509fe278` · branch `main` · 2026-12-12 21:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -858,6 +858,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 | Nome | Valores | Onde |
 |---|---|---|
+| AiAgentKey | ideias \| kit \| copy | `api/_lib/aiProvider.ts` |
 | FieldIssueCode | required \| invalid_type \| invalid_format \| invalid_value \| out_of_range \| below_minimum \| duplicate \| empty \| consent_required | `api/_lib/apiError.ts` |
 | CommercialAlertChannel | webhook \| email | `api/_lib/commercialTeamAlerts.ts` |
 | CommercialAlertResult | sent \| pending | `api/_lib/commercialTeamAlerts.ts` |
@@ -927,6 +928,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 ### F.1 Schemas Zod
 
+- **replySchema** (`api/_lib/aiProvider.ts`, z.object):
+  ```ts
+  { response: z.string().min(1), session_id: z.string().optional(), }
+  ```
 - **calendarDate** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
   ```ts
   
@@ -1227,6 +1232,8 @@ _nenhum item encontrado_
 | `MAX_SHARED_SELECTION_BODY_BYTES` | `32 * 1024` | `api/shared-selections.ts` |
 | `HOME_TITLE` | `'Promo Brindes \| Brindes corporativos personalizados'` | `api/site-page.ts` |
 | `REQUEST_TIMEOUT_MS` | `8_000` | `api/sitemap.ts` |
+| `AI_REQUEST_TIMEOUT_MS` | `20_000` | `api/_lib/aiProvider.ts` |
+| `AI_JSON_ATTEMPTS` | `3` | `api/_lib/aiProvider.ts` |
 | `REQUEST_TIMEOUT_MS` | `5_000` | `api/_lib/catalogValidation.ts` |
 | `COMMERCIAL_ALERT_TIMEOUT_MS` | `7_000` | `api/_lib/commercialTeamAlerts.ts` |
 | `DEFAULT_COMMERCIAL_ALERT_EMAIL` | `'adm01@promobrindes.com.br'` | `api/_lib/commercialTeamAlerts.ts` |
@@ -1478,6 +1485,9 @@ _nenhum item encontrado_
 | Envie uma solicitação válida. | `api/shared-selections.ts` |
 | Origem não autorizada. | `api/shared-selections.ts` |
 | empty_body | `api/shared-selections.ts` |
+| Assistente indisponível no momento; tente em breve. | `api/_lib/aiProvider.ts` |
+| O assistente não devolveu o resultado esperado; tente de novo. | `api/_lib/aiProvider.ts` |
+| O assistente respondeu em formato inesperado; tente de novo. | `api/_lib/aiProvider.ts` |
 | A quantidade do produto ${index + 1} está abaixo do mínimo atual. | `api/_lib/catalogValidation.ts` |
 | A validação do catálogo está indisponível. Tente novamente em alguns instantes. | `api/_lib/catalogValidation.ts` |
 | A variante do produto ${index + 1} não está mais disponível. Revise a cor escolhida. | `api/_lib/catalogValidation.ts` |
@@ -1749,10 +1759,7 @@ _nenhum item encontrado_
 | commercial_backoffice_invalid_status_change | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_suppression | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_unavailable | `src/lib/commercialBackofficeContract.ts` |
-| contact_backoffice_invalid_row | `src/lib/contactBackofficeContract.ts` |
-| contact_backoffice_invalid_status_change | `src/lib/contactBackofficeContract.ts` |
-| contact_backoffice_unavailable | `src/lib/contactBackofficeContract.ts` |
-| … +26 linhas — lista completa em `context.json` | |
+| … +29 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1762,7 +1769,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4092 testes em 372 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4110 testes em 374 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1841,6 +1848,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `src/components/ConversationForm.test.tsx` | 15 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
 | `src/pages/KitBuilderPage.test.tsx` | 15 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
+| `tests/api/aiProvider.test.ts` | 15 | readAiConfig · exige URL, chave e os tres agentes · remove a barra final da URL para nao duplicar o caminho · callAgent … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
@@ -2065,8 +2073,7 @@ _nenhum item encontrado_
 | `src/lib/customerAccount.delete.test.ts` | 3 | exclusão de conta (E-083) · aceita o próprio e-mail digitado com maiúsculas e espaços · recusa e-mail de outra conta sem chamar a RPC |
 | `src/lib/hooks.categories.test.tsx` | 3 | nova tentativa de categorias (E-078) · volta a mostrar carregamento em vez de manter o erro anterior · mantém as categorias já carregadas quando a busca de produtos é repetida |
 | `src/lib/personalDataReset.test.ts` | 3 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo |
-| `src/lib/quantityAdjustment.test.ts` | 3 | minimumQuantityNotice (E-150) · avisa quando o valor digitado foi elevado ao mínimo · não avisa quando o valor respeita o mínimo ou não há mínimo real |
-| … +72 linhas — lista completa em `context.json` | | |
+| … +74 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2118,6 +2125,7 @@ _nenhum item encontrado_
 | nunca era expurgada — crescia sem limite com cada leitura do titular. | `api/retention.ts` |
 | (20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size` | `api/retention.ts` |
 | Cinquenta referências válidas com variantes e nomes de kit no limite ocupam | `api/shared-selections.ts` |
+| valida com Zod e repete até duas vezes antes de desistir (regra de Z-267). | `api/_lib/aiProvider.ts` |
 | * Formato mínimo de requisição e resposta HTTP usado pelas funções de api/. | `api/_lib/apiTypes.ts` |
 | mensagens de negócio: não os esconda atrás de uma falha genérica. | `api/_lib/catalogValidation.ts` |
 | existingProvider/existingProviderMessageId e apenas finaliza, sem | `api/_lib/commercialTeamAlerts.ts` |

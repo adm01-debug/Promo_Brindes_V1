@@ -16,12 +16,12 @@
   ],
   "servicos_logica": [
    "src/lib (100)",
-   "api/_lib (34)",
+   "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
    "co-localizado (*.test) (152)",
-   "tests/ (149)",
+   "tests/ (151)",
    "e2e/ (28)"
   ],
   "edge_functions": null,
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)",
    "feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)",
    "chore(z): consolida a fila do plano Z (Z-127, Z-281, Z-227, Z-107) (#574)",
    "feat(produto): pack do produto em PDF de um clique (Z-020) (#567)",
-   "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)",
-   "feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)"
+   "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

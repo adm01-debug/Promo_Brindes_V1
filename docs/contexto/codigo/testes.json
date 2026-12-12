@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 387,
+ "total": 389,
  "por_tipo": {
   "contrato": 12,
   "e2e": 28,
   "pytest": 4,
-  "unit": 294
+  "unit": 296
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 149
+   "arquivos": 151
   },
   {
    "padrao": "e2e/",
@@ -1782,6 +1782,15 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/api/aiProvider.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "api/_lib/aiProvider.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "tests/api/architecture-boundaries.test.ts",
    "tipo": "unit",
    "linhas": 142,
@@ -1976,6 +1985,15 @@
     "api/customer-proposals.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "tests/api/fatorx-smoke.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "api/_lib/aiProvider.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/api/health.test.ts",
@@ -3149,6 +3167,7 @@
   "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql"
  ],
  "cobertura_por_arquivo": {
+  "api/_lib/aiProvider.ts": 2,
   "api/_lib/catalogValidation.ts": 3,
   "api/_lib/commercialTeamAlerts.ts": 3,
   "api/_lib/contracts.ts": 4,
