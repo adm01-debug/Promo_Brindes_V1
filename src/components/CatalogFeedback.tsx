@@ -55,7 +55,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   );
 }
 
-export function CatalogError({ message, onRetry, surface }: { message: string; onRetry?: () => void; surface?: LoadSurface }) {
+export function CatalogError({ message, onRetry, surface, heading = 'O catálogo fez uma pausa.' }: { message: string; onRetry?: () => void; surface?: LoadSurface; heading?: string }) {
   // N-096/N-196: só falha recuperável (com nova tentativa) conta como falha de
   // carregamento; "produto não encontrado" usa o mesmo bloco sem `onRetry`.
   const [retrying, setRetrying] = useState(false);
@@ -79,7 +79,7 @@ export function CatalogError({ message, onRetry, surface }: { message: string; o
   return (
     <div className="catalog-message" role="alert" tabIndex={-1} data-catalog-outcome="error">
       <span className="catalog-message__icon"><AlertCircle size={26} /></span>
-      <h2>O catálogo fez uma pausa.</h2>
+      <h2>{heading}</h2>
       <p>{message}</p>
       {onRetry && (
         <button type="button" className="button button--outline" onClick={retry} disabled={retrying} aria-busy={retrying || undefined}>

@@ -2021,7 +2021,8 @@ test('falha ao trocar de orçamento nunca mantém dados e ações da rota anteri
 test('produto com identificador inválido falha fechado e não pode ser indexado', async ({ page }) => {
   await page.goto('/produto/slug),or(is_active.eq.false');
   await waitForRoute(page);
-  await expect(page.getByRole('heading', { name: 'O catálogo fez uma pausa.' })).toBeVisible();
+  // PF-114: o 404 de produto tem mensagem própria, não a do catálogo fora do ar.
+  await expect(page.getByRole('heading', { name: 'Produto não encontrado.' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
 });
 
