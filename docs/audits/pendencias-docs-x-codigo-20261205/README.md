@@ -16,7 +16,7 @@ Reconferência do retrato de 05/12 contra a `main` em `e3e104e8`. O CSV e o plac
 | 1 | UX54 | PR #549 | `QuoteDrawer` com rótulo único e largura total no celular |
 | 2 | UX57 | PR #546 | link revogado oferece catálogo; "copiar" desabilitado |
 | 3 | UX77, PF-25 | **corrigido no código** | `assert_site_operator()` recusa 42501; script `npm run db:site:operator` (D3) cria o operador. Falta a operação: criar a linha em produção |
-| 4 | UX56 | pendente | `src/pages/PrivacyPage.tsx` ainda sem a frase de retenção do link de 30 dias |
+| 4 | UX56 | **corrigido na `main`** | `src/pages/PrivacyPage.tsx:81` (seção 4) traz as três frases do D7-2a: seleção guardada ~30 dias, link revogado apagado ~30 dias depois da revogação e código derivado da conexão apagado ~30 dias depois do último uso |
 | 5 | UX55 | PR #547 | atalhos de teclado não saem no PDF |
 | 6 | D2 (+PF-18/40/115) | **corrigido na `main`** | `grep 'curadoria humana\|Em alta'` em CatalogPage/catalogFilters/HomePage = 0 |
 | 7 | D6, PF-42 | **corrigido na `main`** + PR #554 | telefone exigido por canal; teste do literal na fixture |
