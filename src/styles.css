@@ -2999,3 +2999,12 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   .suppression-card { padding: 16px 14px; }
   .suppression-form .button { flex: 1 1 100%; }
 }
+
+/* Z-108 — progresso que reconhece: ideia → seleção → kit → briefing. */
+.progress-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 8px 16px; border-bottom: 1px solid #e3dfd4; background: #fbfaf6; font-size: 0.72rem; line-height: 1.4; }
+.progress-trail__steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.progress-trail__step { display: flex; align-items: center; gap: 6px; font-weight: 780; letter-spacing: 0.06em; text-transform: uppercase; }
+.progress-trail__step + .progress-trail__step::before { width: 14px; height: 1px; background: currentColor; opacity: 0.45; content: ''; }
+.progress-trail__step.is-done { color: var(--ink); }
+.progress-trail__step.is-current { padding: 2px 8px; border-radius: 999px; color: var(--ink); background: var(--acid); }
+.progress-trail__sentence { margin: 0; color: var(--muted); }
