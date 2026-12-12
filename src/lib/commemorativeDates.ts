@@ -275,6 +275,32 @@ export function occasionsForYear(year: number): DatedOccasion[] {
     .sort((left, right) => left.date.getTime() - right.date.getTime());
 }
 
+// Z-227 (Q11): a agenda cobre o ano em exercicio. Quando o ano vira e o
+// arquivo do ano seguinte ainda nao foi publicado, a pagina avisa — o mes de
+// dezembro nao pode terminar sem a agenda nova.
+const AGENDA_FILE_KEYS = Object.keys(
+  import.meta.glob<string>('../../content/datas/*.json', { query: '?raw', import: 'default' }),
+);
+const AGENDA_CLOSING_WARNING_DAYS = 60;
+const DAY_MS = 86_400_000;
+
+export function agendaFileYears(files: string[] = AGENDA_FILE_KEYS): number[] {
+  return files
+    .map((file) => /(\d{4})\.json$/.exec(file)?.[1])
+    .filter((year): year is string => Boolean(year))
+    .map(Number)
+    .sort((left, right) => left - right);
+}
+
+export function agendaYearWarning(now = new Date(), files: string[] = AGENDA_FILE_KEYS): string | null {
+  const todayKey = toDateKey(saoPauloToday(now));
+  const year = Number(todayKey.slice(0, 4));
+  const daysLeft = Math.round((Date.parse(`${year}-12-31T00:00:00.000Z`) - Date.parse(`${todayKey}T00:00:00.000Z`)) / DAY_MS);
+  if (daysLeft >= AGENDA_CLOSING_WARNING_DAYS) return null;
+  if (agendaFileYears(files).includes(year + 1)) return null;
+  return `Faltam ${daysLeft} dias para o fim de ${year} e a agenda de ${year + 1} ainda não foi publicada.`;
+}
+
 export function filterOccasions(occasions: DatedOccasion[], filters: { month: number | null; audience: OccasionAudience | null; query: string }): DatedOccasion[] {
   const query = normalizeSearchText(filters.query);
   return occasions.filter((occasion) => {

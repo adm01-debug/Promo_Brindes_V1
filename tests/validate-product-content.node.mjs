@@ -10,6 +10,7 @@ import {
   checkViewPresence,
   listProductFiles,
   validateAll,
+  agendaYearWarnings,
 } from '../scripts/validate-product-content.mjs';
 
 const SCHEMA = JSON.parse(
@@ -125,4 +126,32 @@ test('validateAll varre um diretorio de conteudo real e aprova produto minimo va
 test('validateAll (modulo real) nao reprova o conteudo publicado no repositorio', async () => {
   const { errors } = await validateAll({ skipNetwork: true });
   assert.deepEqual(errors, []);
+});
+
+test('agendaYearWarnings avisa quando dezembro chega sem o arquivo do ano seguinte (Z-227/Q11)', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'datas-'));
+  writeFileSync(path.join(dir, '2027.json'), '{}');
+  const warnings = agendaYearWarnings(new Date('2027-12-20T12:00:00.000Z'), dir);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /2028\.json/);
+  assert.match(warnings[0], /11 dia/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('agendaYearWarnings nao avisa quando o arquivo do ano seguinte existe (Z-227/Q11)', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'datas-'));
+  writeFileSync(path.join(dir, '2027.json'), '{}');
+  writeFileSync(path.join(dir, '2028.json'), '{}');
+  assert.deepEqual(agendaYearWarnings(new Date('2027-12-20T12:00:00.000Z'), dir), []);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('agendaYearWarnings nao avisa fora dos ultimos 60 dias do ano (Z-227/Q11)', () => {
+  assert.deepEqual(agendaYearWarnings(new Date('2027-06-01T12:00:00.000Z'), tmpdir()), []);
+});
+
+test('validateAll recebe now e o aviso de agenda nao reprova o conteudo (Z-227/Q11)', async () => {
+  const { errors, warnings } = await validateAll({ skipNetwork: true, now: new Date('2027-12-20T12:00:00.000Z') });
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((warning) => /2028/.test(warning)));
 });
