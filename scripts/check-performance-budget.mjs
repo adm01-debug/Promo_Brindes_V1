@@ -355,7 +355,14 @@ try {
   // 90,2 KiB Brotli — o teto de Brotli da entrada segue sem mudanca na mesma
   // medicao. Folga de ~3,5 KiB sobre a medicao, mesmo criterio das demais
   // recalibracoes.
-  assertBudget('Bundle de entrada', entry, rawBytes(338));
+  // Recalibrado em 13/12/2026 de 338 para 340 KiB (Z-020): o link compacto do
+  // pack dentro da selecao e do link compartilhado entrou no chunk de entrada
+  // (QuoteDrawer e SharedSelectionPage ja sao carga inicial) e mediu 339,2 KiB
+  // raw / 91,4 KiB Brotli no build da branch contra 337,8 KiB raw na main
+  // (5ea84109) no mesmo build comparado. O acrescimo de 1,4 KiB raw e o proprio
+  // componente; o motor do PDF continua em chunk sob demanda, sem peso antes do
+  // clique. O teto de Brotli da entrada NAO mudou (92 KiB).
+  assertBudget('Bundle de entrada', entry, rawBytes(340));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
