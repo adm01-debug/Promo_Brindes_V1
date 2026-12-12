@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { BackofficeSuppressionLookup } from '../components/BackofficeSuppressionLookup';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { Seo } from '../components/Seo';
+import { queueWaitState } from '../lib/commercialSla';
 import {
   SITE_QUOTE_STATUSES,
   SITE_QUOTE_STATUS_LABELS,
@@ -52,6 +53,17 @@ function dayLabel(value: string | null): string {
  * estados; `triaged` e `in_progress` são ambos "em andamento" do ponto de vista
  * do cliente, e `spam` reaproveita o tom neutro de encerrado.
  */
+/** Idade do pedido em horas úteis com o prazo de primeira resposta (Z-222). */
+function QueueWaitBadge({ createdAt, status }: { createdAt: string; status: SiteQuoteStatus }) {
+  const wait = queueWaitState(createdAt, status);
+  if (!wait) return null;
+  return (
+    <p className={`customer-quote-card__wait is-${wait.tone}`}>
+      <Clock aria-hidden="true" size={14} /> {wait.label}
+    </p>
+  );
+}
+
 function statusTone(status: SiteQuoteStatus): 'new' | 'progress' | 'ready' | 'closed' {
   if (status === 'new') return 'new';
   if (status === 'triaged' || status === 'in_progress') return 'progress';
@@ -214,6 +226,7 @@ function BackofficeList({
                 <div><dt><Clock aria-hidden="true" size={15} /> Recebido</dt><dd>{dateLabel(request.createdAt)}</dd></div>
                 {request.desiredDeadline ? <div><dt><Truck aria-hidden="true" size={15} /> Precisa até</dt><dd>{dayLabel(request.desiredDeadline)}</dd></div> : null}
               </dl>
+              <QueueWaitBadge createdAt={request.createdAt} status={request.status} />
               {request.pendingAdjustments > 0 ? (
                 <p className="customer-adjustment">
                   {request.pendingAdjustments} {request.pendingAdjustments === 1 ? 'ajuste aguardando' : 'ajustes aguardando'} resposta
