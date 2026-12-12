@@ -2,8 +2,9 @@ import type { ContactLead, ContactRequestPayload } from '../types';
 import { createClientRequestId, postJson } from './http';
 import { sanitizeLeadPageUrl } from './quoteRequest';
 import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
+import { CONTACT_EMAIL } from './contactEmail';
 
-const DEFAULT_CONTACT_EMAIL = 'adm01@promobrindes.com.br';
+const DEFAULT_CONTACT_EMAIL = CONTACT_EMAIL;
 
 export function buildContactPayload(
   lead: ContactLead,
