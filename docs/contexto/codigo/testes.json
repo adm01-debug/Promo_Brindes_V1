@@ -622,11 +622,11 @@
   {
    "arquivo": "src/lib/analytics.test.ts",
    "tipo": "unit",
-   "linhas": 363,
+   "linhas": 370,
    "testa": [
     "src/lib/analytics.ts"
    ],
-   "casos": 38
+   "casos": 39
   },
   {
    "arquivo": "src/lib/analyticsConsent.test.ts",
@@ -677,11 +677,11 @@
   {
    "arquivo": "src/lib/campaignPresets.test.ts",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 161,
    "testa": [
     "src/lib/campaignPresets.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/lib/catalog.requests.test.ts",
@@ -733,12 +733,12 @@
   {
    "arquivo": "src/lib/catalogRanking.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 72,
    "testa": [
     "src/lib/catalogRanking.ts",
     "src/types.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/lib/catalogReturn.test.ts",
@@ -871,11 +871,11 @@
   {
    "arquivo": "src/lib/customerAccount.rpc.test.ts",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 114,
    "testa": [
     "src/lib/customerAccount.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/lib/customerAccount.test.ts",
@@ -1876,13 +1876,13 @@
   {
    "arquivo": "tests/api/lead-requests.test.ts",
    "tipo": "unit",
-   "linhas": 829,
+   "linhas": 844,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
-   "casos": 43
+   "casos": 44
   },
   {
    "arquivo": "tests/api/llms-full.test.ts",
@@ -1920,20 +1920,20 @@
   {
    "arquivo": "tests/api/notification-events-resend.test.ts",
    "tipo": "unit",
-   "linhas": 353,
+   "linhas": 364,
    "testa": [
     "api/notification-events-resend.ts"
    ],
-   "casos": 25
+   "casos": 26
   },
   {
    "arquivo": "tests/api/notification-events-whatsapp.test.ts",
    "tipo": "unit",
-   "linhas": 406,
+   "linhas": 416,
    "testa": [
     "api/notification-events-whatsapp.ts"
    ],
-   "casos": 26
+   "casos": 27
   },
   {
    "arquivo": "tests/api/notifications.test.ts",

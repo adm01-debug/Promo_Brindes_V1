@@ -1001,6 +1001,7 @@
    "src/components/Seo.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
+   "src/lib/campaignPresets.ts",
    "src/lib/catalog.ts",
    "src/lib/catalogRanking.ts",
    "src/lib/catalogReturn.ts",

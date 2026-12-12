@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0",
+  "commit": "11ea1100b3305bc772b9b2ba1d2f329835ec73bf",
   "branch": "main",
-  "data_commit": "2026-12-12T03:56:09Z",
+  "data_commit": "2026-12-12T04:55:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "11ea110",
+    "data": "2026-12-12",
+    "assunto": "fix: voltar pelo historico medido com a superficie back (N-027) (#552)"
+   },
+   {
+    "sha": "a8fdc0b",
+    "data": "2026-12-12",
+    "assunto": "test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)"
+   },
+   {
+    "sha": "b7b9743",
+    "data": "2026-12-12",
+    "assunto": "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)"
+   },
+   {
+    "sha": "199ba9c",
+    "data": "2026-12-12",
+    "assunto": "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)"
+   },
+   {
+    "sha": "6fa09fe",
+    "data": "2026-12-12",
+    "assunto": "chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)"
+   },
+   {
+    "sha": "dcdecb5",
+    "data": "2026-12-12",
+    "assunto": "feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)"
+   },
    {
     "sha": "12c4e4b",
     "data": "2026-12-12",
@@ -101,43 +131,13 @@
     "sha": "46489ae",
     "data": "2026-12-09",
     "assunto": "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)"
-   },
-   {
-    "sha": "02330b9",
-    "data": "2026-12-09",
-    "assunto": "ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)"
-   },
-   {
-    "sha": "3a2f18f",
-    "data": "2026-12-09",
-    "assunto": "fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)"
-   },
-   {
-    "sha": "4648788",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)"
-   },
-   {
-    "sha": "9faf6b8",
-    "data": "2026-12-09",
-    "assunto": "test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)"
-   },
-   {
-    "sha": "f6a5f07",
-    "data": "2026-12-09",
-    "assunto": "feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)"
-   },
-   {
-    "sha": "d5dd663",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): espera o Postgres local antes do snapshot do drift (#508)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 89
+    "mudancas": 95
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -168,15 +168,15 @@
     "mudancas": 30
    },
    {
+    "pasta": "package.json",
+    "mudancas": 29
+   },
+   {
     "pasta": "tests/api/contracts",
     "mudancas": 29
    },
    {
     "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 28
-   },
-   {
-    "pasta": "package.json",
     "mudancas": 28
    },
    {
@@ -199,35 +199,35 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 89
+    "mudancas": 95
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 53
+    "mudancas": 50
    },
    {
     "arquivo": "package.json",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 32
-   },
-   {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 29
+    "mudancas": 31
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
+   },
+   {
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 27
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -239,18 +239,14 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 22
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 21
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 20
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "package-lock.json",
     "mudancas": 20
    },
    {
@@ -262,46 +258,50 @@
     "mudancas": 19
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 17
-   },
-   {
-    "arquivo": ".github/workflows/release.yml",
-    "mudancas": 17
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 18
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 17
    },
    {
+    "arquivo": ".github/workflows/quality.yml",
+    "mudancas": 16
+   },
+   {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 16
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 15
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "src/lib/customerAccount.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 277
+    "commits": 283
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1293,
   "arquivos_codigo": 619,
-  "linhas_codigo": 94391,
+  "linhas_codigo": 94517,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 34,
-   "linhas": 3995
+   "linhas": 4004
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -376,11 +376,11 @@
   },
   "api/notification-events-resend.ts": {
    "arquivos": 1,
-   "linhas": 159
+   "linhas": 165
   },
   "api/notification-events-whatsapp.ts": {
    "arquivos": 1,
-   "linhas": 209
+   "linhas": 213
   },
   "api/notifications.ts": {
    "arquivos": 1,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 64,
-   "linhas": 6164
+   "linhas": 6165
   },
   "src/context": {
    "arquivos": 10,
@@ -796,7 +796,7 @@
   },
   "src/lib": {
    "arquivos": 175,
-   "linhas": 16785
+   "linhas": 16836
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -804,7 +804,7 @@
   },
   "src/pages": {
    "arquivos": 47,
-   "linhas": 8643
+   "linhas": 8651
   },
   "src/test": {
    "arquivos": 1,
@@ -816,7 +816,7 @@
   },
   "tests/api": {
    "arquivos": 48,
-   "linhas": 8607
+   "linhas": 8643
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1000,7 +1000,7 @@
   },
   "vitest.node.config.ts": {
    "arquivos": 1,
-   "linhas": 17
+   "linhas": 28
   }
  },
  "maiores_arquivos": [

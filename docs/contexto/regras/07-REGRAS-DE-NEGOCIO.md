@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `12c4e4be74` · branch `main` · 2026-12-12 04:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11ea1100b3` · branch `main` · 2026-12-12 06:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1029,7 +1029,7 @@ _nenhum item encontrado_
   ```
 - **applyWhatsAppEvent(payload: WhatsAppWebhookPayload, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
   ```
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { …
+  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.inc …
   ```
 - **validCalendarDate(value: string, field: string)** — `api/_lib/contracts.ts`
   ```
@@ -1083,9 +1083,9 @@ _nenhum item encontrado_
   ```
   number = () => 0): CatalogProduct[] {
   ```
-- **rankRelatedProducts(products: CatalogProduct[], product: CatalogProduct)** — `src/lib/catalogRanking.ts`
+- **rankRelatedProducts(products: CatalogProduct[], product: CatalogProduct, campaign?: CampaignSelection)** — `src/lib/catalogRanking.ts`
   ```
-  const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number(candidate …
+  const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, campaign, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number …
   ```
 - **invalid()** — `src/lib/customerQuoteContract.ts`
   ```
@@ -1160,7 +1160,7 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
-| `// Sem a exclusão, esses arquivos entram no denominador com 0% e a` | `vite.config.ts` |
+| `// denominador com 0% sem que nenhuma linha tivesse sido removida.` | `vite.config.ts` |
 | `// 1000 jobs sintéticos, 10% de falha injetada, duas rodadas) — p95 real de tempo de` | `api/notifications.ts` |
 | `'--glitch-before-duration': `${speed * 0.85}s`,` | `src/components/GlitchText.tsx` |
 | `* mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o` | `src/lib/analytics.ts` |
@@ -1482,6 +1482,7 @@ _nenhum item encontrado_
 | O banco não devolveu um protocolo válido. | `api/_lib/siteDatabase.ts` |
 | O recebimento online ainda não está configurado. | `api/_lib/siteDatabase.ts` |
 | site_rpc_${name}_failed | `api/_lib/siteDatabase.ts` |
+| site_rpc_${name}_invalid_input | `api/_lib/siteDatabase.ts` |
 | Dados inválidos na requisição. | `api/_lib/validatedHandler.ts` |
 | Unexpected mocked transport | `docs/audits/closure-review-20260912/notifications.mjs` |
 | Este diagnóstico só pode usar um servidor local. | `docs/audits/plan-review-20260912/reproduce.mjs` |
@@ -1707,8 +1708,7 @@ _nenhum item encontrado_
 | contact_backoffice_invalid_status_change | `src/lib/contactBackofficeContract.ts` |
 | contact_backoffice_unavailable | `src/lib/contactBackofficeContract.ts` |
 | adjustment_message_required | `src/lib/customerAccount.ts` |
-| invalid_email_confirmation | `src/lib/customerAccount.ts` |
-| … +22 linhas — lista completa em `context.json` | |
+| … +23 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1717,7 +1717,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3989 testes em 359 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3996 testes em 359 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1732,10 +1732,10 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql` | 54 | pedido de teste recebeu protocolo persistido no insert · operador ativo lista a fila · fila identifica o operador que esta consultando · fila informa a quantidade de itens do pedido … |
 | `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 53 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
 | `site-supabase/supabase/tests/database/brand_studio.test.sql` | 52 | customer_brand_kits existe · customer_kits existe · customer_magazines existe · customer_mockups existe … |
-| `src/lib/analytics.test.ts` | 49 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
+| `src/lib/analytics.test.ts` | 50 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
 | `site-supabase/supabase/tests/database/pii_read_audit.test.sql` | 48 | anon não lê a trilha de leitura de PII · authenticated não lê a trilha de leitura de PII · site_api não lê a trilha de leitura de PII (só grava via RPC) · service_role lê a trilha de leitura de PII … |
 | `site-supabase/supabase/tests/database/notification_outbox.test.sql` | 47 | fila possui agenda de nova tentativa · fila identifica a reivindicação ativa (R04) · novo orçamento alimenta a fila na mesma transação · anon não reivindica notificações … |
-| `tests/api/lead-requests.test.ts` | 44 | APIs de leads isoladas · registra contato normalizado pelo RPC server-side · exige telefone quando o canal escolhido é WhatsApp (D6) · exige telefone quando o canal escolhido é telefone (D6) … |
+| `tests/api/lead-requests.test.ts` | 45 | APIs de leads isoladas · registra contato normalizado pelo RPC server-side · aceita  · exige telefone quando o canal escolhido é WhatsApp (D6) … |
 | `site-supabase/supabase/tests/database/contact_backoffice.test.sql` | 43 | trilha comercial tem contact_request_id · contact_request_id é opcional · quote_request_id deixa de ser NOT NULL · contact_request_id referencia contact_requests … |
 | `site-supabase/supabase/tests/database/storage_authenticated_rls.test.sql` | 43 | bucket privado tem exatamente 3 policies próprias (leitura, upload, exclusão) · as 3 policies valem só para authenticated (nem anon, nem service_role) · RLS está habilitada em storage.objects · authenticated não tem BYPASSRLS — o papel testado aqui é o que roda em produção … |
 | `site-supabase/supabase/tests/database/customer_portal.test.sql` | 41 | orçamento possui titular autenticado opcional · perfil do cliente existe no schema privado · linha do tempo existe no schema privado · metadados de propostas existem no schema privado … |
@@ -1746,17 +1746,17 @@ _nenhum item encontrado_
 | `tests/api/notifications.test.ts` | 31 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
 | `site-supabase/supabase/tests/database/notification_provider_events.test.sql` | 30 | entrega ganha estado terminal pós-aceite (Etapa 30) · devolução guarda a categoria curta do provedor · reclamação é rastreada independentemente da entrega · deduplicação de eventos de webhook fica em tabela própria … |
 | `tests/catalog-public-contract.node.mjs` | 30 | aceita somente o contrato público exato de 36 colunas · falha se uma coluna esperada sumir ou uma coluna nova aparecer · falha explicitamente se preço, estoque ou fornecedor forem expostos · recusa identificador, arrays e swatches incompatíveis … |
+| `tests/api/notification-events-whatsapp.test.ts` | 30 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
 | `src/components/CampaignFinder.test.tsx` | 29 | resumo editável do briefing · resume as quatro respostas antes de abrir a curadoria · remove só a escolha solicitada e volta à etapa correspondente · permite revisar todas as respostas sem apagar o que já foi escolhido … |
 | `tests/api/commercial-team-alerts.test.ts` | 29 | alerta comercial de orçamento (PF-01) · rodada sem destino configurado nao passa em silencio · registra a falta de canal uma vez e mantem o lead na fila · parseCommercialAlertJob … |
-| `tests/api/notification-events-whatsapp.test.ts` | 29 | api/notification-events-whatsapp (Etapa 30) · rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056) · handshake GET · responde 503 quando o token de verificação não está configurado … |
 | `site-supabase/supabase/tests/database/commercial_backoffice.test.sql` | 28 | allowlist de operadores existe no schema privado · trilha de auditoria comercial existe · RPC de fila existe · RPC de detalhe existe … |
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 28 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
+| `tests/api/notification-events-resend.test.ts` | 27 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/commercialBackofficeContract.test.ts` | 26 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
 | `src/lib/useCatalogPageState.test.tsx` | 26 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
-| `tests/api/notification-events-resend.test.ts` | 26 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
 | `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
 | `tests/validate-commercial-claims.node.mjs` | 23 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
@@ -1798,6 +1798,7 @@ _nenhum item encontrado_
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
+| `src/lib/campaignPresets.test.ts` | 14 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
@@ -1807,7 +1808,7 @@ _nenhum item encontrado_
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
 | `tests/scripts/verify-vercel-artifact.test.ts` | 14 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · aceita includeFiles como lista sem perder o contrato do app shell · falha quando uma função de página declarada não existe no artefato … |
 | `site-supabase/supabase/tests/database/kit_composition.test.sql` | 13 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
-| `src/lib/campaignPresets.test.ts` | 13 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
+| `src/lib/customerAccount.rpc.test.ts` | 13 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
 | `src/pages/CustomerQuotePage.dados.test.tsx` | 13 | Seus dados neste pedido (Área do Cliente) · mostra a seção com o pedido em aberto (%s) · esconde a seção quando o pedido está encerrado · telefone inválido mostra a frase do contrato e a página não recarrega … |
 | `tests/closure-ledger.node.mjs` | 13 | ledger atual contém todos os IDs, commits e fontes locais · não aceita trocar uma referência por um ID inexistente mantendo o total · fontes inexistentes e caminhos fora do site não passam como evidência · fonte atual que não existia no commit auditado não passa como evidência histórica … |
@@ -1823,7 +1824,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/kit_persistence_guards.test.sql` | 12 | guarda estrutural de kits existe no schema privado · rascunho valida kits no insert · rascunho valida kits no update · link compartilhado valida kits no insert … |
 | `src/components/BackofficeSuppressionLookup.test.tsx` | 12 | consulta de supressão de e-mail no back-office · mostra o estado vazio antes da primeira consulta · recusa e-mail inválido sem chamar o banco · consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data … |
 | `src/components/QuoteDrawer.test.tsx` | 12 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · mostra o briefing da campanha junto da selecao … |
-| `src/lib/customerAccount.rpc.test.ts` | 12 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/kitBuilder.test.ts` | 12 | composição de kits · permite omitir extras, mas exige os dois componentes obrigatórios · recusa estouro de unidades sem degradar o kit para itens avulsos · calcula o mínimo pelo componente mais restritivo … |
 | `src/lib/overlayDismiss.test.ts` | 12 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
@@ -1883,6 +1883,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
+| `src/lib/catalogRanking.test.ts` | 7 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
 | `src/lib/clientObservability.test.ts` | 7 | telemetria de erro da interface · envia apenas classe do erro e pathname, nunca mensagem ou query pessoal · não envia o identificador privado nem rotas arbitrárias ao reportar erros · passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92) … |
 | `src/lib/contactDraft.test.ts` | 7 | rascunho do contato · devolve o que o visitante digitou · nao guarda a autorizacao de contato sozinha · descarta rascunho com mais de 24 horas … |
 | `src/lib/contactRequest.test.ts` | 7 | contato rápido · separa o consentimento do contato e registra sua versão · não transmite query ou fragmento da página de contato · prepara fallback de e-mail sem depender de infraestrutura … |
@@ -1899,7 +1900,6 @@ _nenhum item encontrado_
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
-| `src/lib/catalogRanking.test.ts` | 6 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
 | `src/lib/customerOccasionFavorites.test.ts` | 6 | favoritos de datas na conta · lê apenas IDs editoriais e elimina duplicidades · normaliza a escrita e exige confirmação idempotente do servidor · rejeita payloads e identificadores que não podem representar uma data editorial … |
 | `src/lib/kitDraft.test.ts` | 6 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |

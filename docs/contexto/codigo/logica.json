@@ -847,7 +847,7 @@
     "responseErrorDetail"
    ],
    "export_default": null,
-   "linhas": 341,
+   "linhas": 350,
    "tabelas": [],
    "rpcs": [
     "create_site_contact_request",
@@ -1210,7 +1210,7 @@
     "REQUEST_TIMEOUT_MS"
    ],
    "export_default": "(anônimo)",
-   "linhas": 159,
+   "linhas": 165,
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event"
@@ -1238,7 +1238,7 @@
     "REQUEST_TIMEOUT_MS"
    ],
    "export_default": "(anônimo)",
-   "linhas": 209,
+   "linhas": 213,
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event"
@@ -2014,10 +2014,11 @@
     "campaignSelectionCount",
     "campaignSignalExplanations",
     "parseCampaignSelection",
+    "parseCampaignSelectionFromPath",
     "resolveCampaignFilters"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 275,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2026,7 +2027,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components",
     "lib",
@@ -2189,7 +2190,7 @@
     "rankRelatedProducts"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 128,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2680,7 +2681,7 @@
     "withdrawMyWhatsappConsent"
    ],
    "export_default": null,
-   "linhas": 341,
+   "linhas": 345,
    "tabelas": [],
    "rpcs": [
     "claim_my_quote_requests",

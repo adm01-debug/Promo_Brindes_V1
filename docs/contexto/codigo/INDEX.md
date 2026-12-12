@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0` (2026-12-12T03:56:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11ea1100b3305bc772b9b2ba1d2f329835ec73bf` (2026-12-12T04:55:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1293 |
 | arquivos_codigo | 619 |
-| linhas_codigo | 94391 |
+| linhas_codigo | 94517 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
@@ -183,21 +183,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (89)
-- e2e/smoke.spec.ts (53)
-- package.json (44)
-- src/styles.css (38)
-- src/pages/QuotePage.tsx (34)
-- scripts/check-performance-budget.mjs (32)
-- docs/DATABASE_DICTIONARY.md (29)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (95)
+- e2e/smoke.spec.ts (50)
+- package.json (43)
+- src/styles.css (37)
+- src/pages/QuotePage.tsx (33)
+- scripts/check-performance-budget.mjs (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
+- docs/DATABASE_DICTIONARY.md (27)
 - tests/check-performance-budget.node.mjs (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (24)
-- docs/DATABASE_SCHEMA.md (22)
-- package-lock.json (21)
-- docs/DATABASE_FUNCTION_CONTRACTS.md (20)
+- src/components/Layout.tsx (22)
+- docs/DATABASE_SCHEMA.md (20)
+- package-lock.json (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
+- src/pages/ProductPage.tsx (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -237,11 +237,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `preview`: `vite preview`
 - `typecheck`: `tsc -b --pretty false`
 - `test`: `vitest run`
+- `test:api`: `vitest run --config vitest.node.config.ts --coverage --coverage.reporter=text --coverage.reportsDirectory=coverage/api-node`
 - `test:coverage`: `vitest run --coverage`
 - `test:watch`: `vitest`
 - `test:e2e`: `playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium`
 - `test:e2e:cross-browser`: `playwright test --project=desktop-firefox --project=desktop-webkit --workers=1`
-- `check`: `npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e`
+- `check`: `npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e`
 - `db:migration-names:check`: `node scripts/validate-migration-names.mjs`
 - `test:node`: `node scripts/run-node-tests.mjs`
 - `test:migration-names`: `node --test tests/validate-migration-names.node.mjs`
@@ -436,6 +437,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `11ea110` fix: voltar pelo historico medido com a superficie back (N-027) (#552)
+- 2026-12-12 `a8fdc0b` test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)
+- 2026-12-12 `b7b9743` fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)
+- 2026-12-12 `199ba9c` fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)
+- 2026-12-12 `6fa09fe` chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)
+- 2026-12-12 `dcdecb5` feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)
 - 2026-12-12 `12c4e4b` fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)
 - 2026-12-11 `33f2baf` fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)
 - 2026-12-11 `8b64b28` fix(produto): 404 de produto com mensagem própria (PF-114) (#544)
@@ -445,12 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `94b3c0d` feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)
 - 2026-12-11 `2a4c3b1` feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)
 - 2026-12-11 `23efbbf` docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design
-- 2026-12-11 `c182b71` fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)
-- 2026-12-11 `24bb1e4` fix(release): ledger do banco isolado sem depender do PAT do Supabase (#529)
-- 2026-12-11 `0901170` ci+feat: automacao, cadastro, aviso, retencao (recriacao da #523 pos-conflito com main) (#532)
-- 2026-12-11 `786027f` feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)
-- 2026-12-11 `749b358` feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)
-- 2026-12-10 `1e4b605` docs: marca o lote L0 do plano Z como entregue (#528)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

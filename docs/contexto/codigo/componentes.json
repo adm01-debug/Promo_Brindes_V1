@@ -452,7 +452,7 @@
     "ReturnActions"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 47,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -851,7 +851,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 251,
+   "linhas": 259,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

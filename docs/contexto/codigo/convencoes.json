@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)",
-   "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)",
-   "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)",
-   "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)",
-   "feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)"
+   "fix: voltar pelo historico medido com a superficie back (N-027) (#552)",
+   "test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)",
+   "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)",
+   "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)",
+   "chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

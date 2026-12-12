@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0",
+  "sha": "11ea1100b3305bc772b9b2ba1d2f329835ec73bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 04:43 UTC",
+  "generated_at": "2026-12-12 06:27 UTC",
   "files_total": 1110,
   "code_files": 774,
-  "code_lines": 121477,
+  "code_lines": 121603,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "eeedf8c5299bbbcb",
+ "facts_hash": "b86633c436277bdf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72,11 +72,12 @@
    "preview": "vite preview",
    "typecheck": "tsc -b --pretty false",
    "test": "vitest run",
+   "test:api": "vitest run --config vitest.node.config.ts --coverage --coverage.reporter=text --coverage.reportsDirectory=coverage/api-node",
    "test:coverage": "vitest run --coverage",
    "test:watch": "vitest",
    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
    "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "db:migration-names:check": "node scripts/validate-migration-names.mjs",
    "test:node": "node scripts/run-node-tests.mjs",
    "test:migration-names": "node --test tests/validate-migration-names.node.mjs",
@@ -10911,7 +10912,7 @@
   {
    "module": "(raiz)",
    "files": 4,
-   "lines": 275,
+   "lines": 286,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -10945,7 +10946,7 @@
   {
    "module": "api",
    "files": 52,
-   "lines": 6806,
+   "lines": 6825,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -11532,7 +11533,7 @@
   {
    "module": "src/components",
    "files": 64,
-   "lines": 6164,
+   "lines": 6165,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11699,7 +11700,7 @@
   {
    "module": "src/lib",
    "files": 175,
-   "lines": 16785,
+   "lines": 16836,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11852,7 +11853,7 @@
   {
    "module": "src/pages",
    "files": 47,
-   "lines": 8643,
+   "lines": 8651,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11965,7 +11966,7 @@
   {
    "module": "tests",
    "files": 149,
-   "lines": 20719,
+   "lines": 20755,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13818,6 +13819,10 @@
    {
     "file": "api/_lib/siteDatabase.ts",
     "msg": "site_rpc_${name}_failed"
+   },
+   {
+    "file": "api/_lib/siteDatabase.ts",
+    "msg": "site_rpc_${name}_invalid_input"
    },
    {
     "file": "api/_lib/validatedHandler.ts",
@@ -18686,7 +18691,7 @@
     "file": "api/notification-events-whatsapp.ts",
     "name": "applyWhatsAppEvent",
     "params": "payload: WhatsAppWebhookPayload, version: WebhookEventVersion",
-    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { …"
+    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.inc …"
    },
    {
     "file": "api/_lib/contracts.ts",
@@ -18769,8 +18774,8 @@
    {
     "file": "src/lib/catalogRanking.ts",
     "name": "rankRelatedProducts",
-    "params": "products: CatalogProduct[], product: CatalogProduct",
-    "body": "const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number(candidate …"
+    "params": "products: CatalogProduct[], product: CatalogProduct, campaign?: CampaignSelection",
+    "body": "const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, campaign, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number …"
    },
    {
     "file": "src/lib/customerQuoteContract.ts",
@@ -19176,7 +19181,7 @@
   "percents": [
    {
     "file": "vite.config.ts",
-    "line": "// Sem a exclusão, esses arquivos entram no denominador com 0% e a"
+    "line": "// denominador com 0% sem que nenhuma linha tivesse sido removida."
    },
    {
     "file": "api/notifications.ts",
@@ -25890,6 +25895,10 @@
    },
    {
     "file": "src/lib/analytics.test.ts",
+    "name": "mede o voltar pelo histórico como superficie separada (N-027)"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
     "name": "distingue o retorno aos resultados do nivel anterior da trilha"
    },
    {
@@ -26189,6 +26198,10 @@
     "name": "suprime a curadoria de boas-vindas quando a busca por SKU exato assume (PF-40)"
    },
    {
+    "file": "src/lib/campaignPresets.test.ts",
+    "name": "reaproveita a campanha carregada no caminho de origem"
+   },
+   {
     "file": "src/lib/catalog.requests.test.ts",
     "name": "E-115: contagem exata só na listagem paginada"
    },
@@ -26459,6 +26472,10 @@
    {
     "file": "src/lib/catalogRanking.test.ts",
     "name": "mantém relacionados da categoria do produto, sem repetir o próprio item"
+   },
+   {
+    "file": "src/lib/catalogRanking.test.ts",
+    "name": "usa a campanha de origem para desempatar os relacionados"
    },
    {
     "file": "src/lib/catalogRanking.test.ts",
@@ -26915,6 +26932,10 @@
    {
     "file": "src/lib/customerAccount.rpc.test.ts",
     "name": "traduz o limite de 3 ajustes pendentes em mensagem acionável"
+   },
+   {
+    "file": "src/lib/customerAccount.rpc.test.ts",
+    "name": "traduz o estouro de 5 ajustes por hora em mensagem própria (CONTRACTS-rate_limit_adjustment)"
    },
    {
     "file": "src/lib/customerAccount.rpc.test.ts",
@@ -32150,6 +32171,10 @@
    },
    {
     "file": "tests/api/lead-requests.test.ts",
+    "name": "aceita "
+   },
+   {
+    "file": "tests/api/lead-requests.test.ts",
     "name": "exige telefone quando o canal escolhido é WhatsApp (D6)"
    },
    {
@@ -32458,6 +32483,10 @@
    },
    {
     "file": "tests/api/notification-events-resend.test.ts",
+    "name": "PF-09: entrada recusada pela RPC (22023) responde 200 sem aplicar e sem pedir reentrega"
+   },
+   {
+    "file": "tests/api/notification-events-resend.test.ts",
     "name": "solicita reentrega quando a RPC retorna um protocolo 200 malformado"
    },
    {
@@ -32567,6 +32596,10 @@
    {
     "file": "tests/api/notification-events-whatsapp.test.ts",
     "name": "E-025: assinatura hexadecimal de tamanho diferente é recusada sem estourar"
+   },
+   {
+    "file": "tests/api/notification-events-whatsapp.test.ts",
+    "name": "PF-09: status recusado pela RPC (22023) encerra o lote com 200"
    },
    {
     "file": "tests/api/notification-events-whatsapp.test.ts",
@@ -42806,12 +42839,12 @@
     "Vercel não prefixa VERCEL_ENV com VITE_. Expomos somente o nome do ambiente,"
    ],
    "percents": [
-    "// Sem a exclusão, esses arquivos entram no denominador com 0% e a"
+    "// denominador com 0% sem que nenhuma linha tivesse sido removida."
    ]
   },
   "vitest.node.config.ts": {
    "path": "vitest.node.config.ts",
-   "lines": 17,
+   "lines": 28,
    "exports": [
     "default defineConfig"
    ]
@@ -43054,7 +43087,7 @@
   },
   "api/notification-events-resend.ts": {
    "path": "api/notification-events-resend.ts",
-   "lines": 159,
+   "lines": 165,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES"
@@ -43104,7 +43137,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "path": "api/notification-events-whatsapp.ts",
-   "lines": 209,
+   "lines": 213,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES",
@@ -43164,7 +43197,7 @@
     {
      "name": "applyWhatsAppEvent",
      "params": "payload: WhatsAppWebhookPayload, version: WebhookEventVersion",
-     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { …"
+     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.inc …"
     }
    ]
   },
@@ -44033,7 +44066,7 @@
   },
   "api/_lib/siteDatabase.ts": {
    "path": "api/_lib/siteDatabase.ts",
-   "lines": 341,
+   "lines": 350,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const LEAD_PREFLIGHT_TIMEOUT_MS",
@@ -44072,7 +44105,8 @@
     "O banco não devolveu um protocolo de evento válido.",
     "O banco não devolveu um protocolo válido.",
     "O recebimento online ainda não está configurado.",
-    "site_rpc_${name}_failed"
+    "site_rpc_${name}_failed",
+    "site_rpc_${name}_invalid_input"
    ],
    "enums": [
     {
@@ -51019,7 +51053,7 @@
   },
   "src/components/ReturnActions.tsx": {
    "path": "src/components/ReturnActions.tsx",
-   "lines": 46,
+   "lines": 47,
    "exports": [
     "function ReturnActions"
    ]
@@ -51628,7 +51662,7 @@
   },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 363,
+   "lines": 370,
    "is_test": true,
    "routes": [
     {
@@ -51654,6 +51688,7 @@
     "mede a área do cliente sem enviar identidade ou protocolo",
     "uso da orientacao (N-073)",
     "mede o item de menu ativo e a trilha com origem e destino redigidos",
+    "mede o voltar pelo histórico como superficie separada (N-027)",
     "distingue o retorno aos resultados do nivel anterior da trilha",
     "eventos de selecao e link compartilhado",
     "nao deixa passar propriedade fora da allowlist nos eventos novos",
@@ -52001,7 +52036,7 @@
   },
   "src/lib/campaignPresets.test.ts": {
    "path": "src/lib/campaignPresets.test.ts",
-   "lines": 152,
+   "lines": 161,
    "is_test": true,
    "tests": [
     "ache pelo briefing",
@@ -52016,12 +52051,13 @@
     "atribui a coleção Em alta à resposta do briefing que a ativou (PF-40)",
     "suprime sinais do briefing substituídos por uma escolha explícita no catálogo (PF-40)",
     "mantem os sinais de cor e material do briefing porque a consulta soma as escolhas (PF-40)",
-    "suprime a curadoria de boas-vindas quando a busca por SKU exato assume (PF-40)"
+    "suprime a curadoria de boas-vindas quando a busca por SKU exato assume (PF-40)",
+    "reaproveita a campanha carregada no caminho de origem"
    ]
   },
   "src/lib/campaignPresets.ts": {
    "path": "src/lib/campaignPresets.ts",
-   "lines": 262,
+   "lines": 275,
    "exports": [
     "interface CampaignSelection",
     "function campaignBriefFromSelection",
@@ -52030,6 +52066,7 @@
     "const CAMPAIGN_SCALES",
     "const CAMPAIGN_MOODS",
     "function parseCampaignSelection",
+    "function parseCampaignSelectionFromPath",
     "function campaignSelectionCount",
     "function buildCampaignCatalogUrl",
     "function campaignLabels",
@@ -52270,7 +52307,7 @@
   },
   "src/lib/catalogRanking.test.ts": {
    "path": "src/lib/catalogRanking.test.ts",
-   "lines": 62,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "catalog ranking",
@@ -52278,12 +52315,13 @@
     "intercala famílias equivalentes nos primeiros resultados",
     "considera somente atributos publicados ao responder a um briefing",
     "mantém relacionados da categoria do produto, sem repetir o próprio item",
+    "usa a campanha de origem para desempatar os relacionados",
     "mantém diversidade de material depois de priorizar afinidade dos relacionados"
    ]
   },
   "src/lib/catalogRanking.ts": {
    "path": "src/lib/catalogRanking.ts",
-   "lines": 127,
+   "lines": 128,
    "exports": [
     "interface CatalogRankingContext",
     "function rankCatalogProducts",
@@ -52316,8 +52354,8 @@
     },
     {
      "name": "rankRelatedProducts",
-     "params": "products: CatalogProduct[], product: CatalogProduct",
-     "body": "const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number(candidate …"
+     "params": "products: CatalogProduct[], product: CatalogProduct, campaign?: CampaignSelection",
+     "body": "const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean)); // Afinidade e diversidade participam da mesma ordenação. Um segundo sort // após diversify() parecia inocente, mas recolocava materiais/famílias // repetidos no topo e anulava a escolha de descoberta. return rankProducts(products.filter((candidate) => candidate.id !== product.id), { query: product.name, campaign, }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10 + Number …"
     }
    ]
   },
@@ -52971,7 +53009,7 @@
   },
   "src/lib/customerAccount.rpc.test.ts": {
    "path": "src/lib/customerAccount.rpc.test.ts",
-   "lines": 107,
+   "lines": 114,
    "is_test": true,
    "tests": [
     "RPCs da Área do Cliente",
@@ -52979,6 +53017,7 @@
     "não mascara JSON malformado como um histórico vazio",
     "rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas",
     "traduz o limite de 3 ajustes pendentes em mensagem acionável",
+    "traduz o estouro de 5 ajustes por hora em mensagem própria (CONTRACTS-rate_limit_adjustment)",
     "não transforma uma resposta de claim inesperada em sucesso",
     "E-067: recusa desconhecida vira frase gen?rica e o texto do banco n?o chega ? tela",
     "corrige o telefone do pedido validando antes de chamar o banco",
@@ -53005,7 +53044,7 @@
   },
   "src/lib/customerAccount.ts": {
    "path": "src/lib/customerAccount.ts",
-   "lines": 341,
+   "lines": 345,
    "exports": [
     "interface CustomerAccessReport",
     "interface CustomerDataExport",
@@ -55937,7 +55976,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 251,
+   "lines": 259,
    "exports": [
     "function ProductPage"
    ],
@@ -57709,7 +57748,7 @@
   },
   "tests/api/lead-requests.test.ts": {
    "path": "tests/api/lead-requests.test.ts",
-   "lines": 829,
+   "lines": 844,
    "is_test": true,
    "errors": [
     "Fixture de orçamento sem item.",
@@ -57724,6 +57763,7 @@
    "tests": [
     "APIs de leads isoladas",
     "registra contato normalizado pelo RPC server-side",
+    "aceita ",
     "exige telefone quando o canal escolhido é WhatsApp (D6)",
     "exige telefone quando o canal escolhido é telefone (D6)",
     "aceita contato sem telefone quando o canal escolhido é e-mail (D6)",
@@ -57819,7 +57859,7 @@
   },
   "tests/api/notification-events-resend.test.ts": {
    "path": "tests/api/notification-events-resend.test.ts",
-   "lines": 353,
+   "lines": 364,
    "is_test": true,
    "errors": [
     "smtp recusou destinatario cliente@example.test"
@@ -57838,6 +57878,7 @@
     "email.bounced extrai bounce.type como bounce_reason",
     "responde 200 mesmo quando a RPC reporta duplicata ou entrega desconhecida",
     "responde 500 quando a chamada ao banco falha, para o Svix reentregar",
+    "PF-09: entrada recusada pela RPC (22023) responde 200 sem aplicar e sem pedir reentrega",
     "solicita reentrega quando a RPC retorna um protocolo 200 malformado",
     "recusa timestamp de evento inválido sem chamar o banco",
     "recusa corpo acima de 256 KiB antes de verificar assinatura",
@@ -57855,10 +57896,13 @@
   },
   "tests/api/notification-events-whatsapp.test.ts": {
    "path": "tests/api/notification-events-whatsapp.test.ts",
-   "lines": 406,
+   "lines": 416,
    "is_test": true,
    "errors": [
     "meta recusou o numero 5511999998888"
+   ],
+   "rule_comments": [
+    "PF-09: recusa permanente da RPC não pode virar 5xx, senão a Meta reentrega"
    ],
    "tests": [
     "api/notification-events-whatsapp (Etapa 30)",
@@ -57876,6 +57920,7 @@
     "E-025: corpo alterado depois de assinar é recusado sem chamar o banco",
     "E-025: requisição sem o header de assinatura é recusada sem chamar o banco",
     "E-025: assinatura hexadecimal de tamanho diferente é recusada sem estourar",
+    "PF-09: status recusado pela RPC (22023) encerra o lote com 200",
     "chama a RPC apenas para status delivered/failed, ignorando sent/read",
     "status com tipos inesperados não derruba o lote: aplica o válido e ignora o malformado (E-012)",
     "E-012: envelope com %s responde 400 invalid_payload sem chamar a RPC",
@@ -59430,10 +59475,82 @@
   }
  },
  "git": {
-  "sha": "12c4e4be748aa5b10cadab9d9e72e0b9ef5eefa0",
+  "sha": "11ea1100b3305bc772b9b2ba1d2f329835ec73bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "11ea110",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: voltar pelo historico medido com a superficie back (N-027) (#552)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/ReturnActions.tsx",
+     "src/lib/analytics.test.ts"
+    ]
+   },
+   {
+    "sha": "a8fdc0b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/lead-requests.test.ts"
+    ]
+   },
+   {
+    "sha": "b7b9743",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)",
+    "files": [
+     "api/_lib/siteDatabase.ts",
+     "api/notification-events-resend.ts",
+     "api/notification-events-whatsapp.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/notification-events-resend.test.ts",
+     "tests/api/notification-events-whatsapp.test.ts"
+    ]
+   },
+   {
+    "sha": "199ba9c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/customerAccount.rpc.test.ts",
+     "src/lib/customerAccount.ts"
+    ]
+   },
+   {
+    "sha": "6fa09fe",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "package.json",
+     "vite.config.ts",
+     "vitest.node.config.ts"
+    ]
+   },
+   {
+    "sha": "dcdecb5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/campaignPresets.test.ts",
+     "src/lib/campaignPresets.ts",
+     "src/lib/catalogRanking.test.ts",
+     "src/lib/catalogRanking.ts",
+     "src/pages/ProductPage.tsx"
+    ]
+   },
    {
     "sha": "12c4e4b",
     "date": "2026-12-12",
@@ -59908,112 +60025,15 @@
      "src/components/Layout.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "d5dd663",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): espera o Postgres local antes do snapshot do drift (#508)",
-    "files": [
-     ".github/workflows/database-drift.yml"
-    ]
-   },
-   {
-    "sha": "8c5cfe1",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): cross-browser em container Playwright com HOME=/root (#510)",
-    "files": [
-     ".github/workflows/quality.yml"
-    ]
-   },
-   {
-    "sha": "0f7fd9f",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix: recupera lacunas de testes e anúncio acessível de branches de outros agentes (#513)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/CatalogFeedback.test.tsx",
-     "src/components/Layout.tsx",
-     "src/context/QuoteCartAddNotice.test.tsx",
-     "src/context/QuoteCartContext.tsx",
-     "src/context/quoteCart.ts",
-     "src/lib/useCatalogPageState.test.tsx"
-    ]
-   },
-   {
-    "sha": "9c361bf",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): aponta publicacao e conferencia de producao para a equipe Vercel nova (#505)",
-    "files": [
-     ".github/workflows/production-drift.yml",
-     ".github/workflows/release.yml"
-    ]
-   },
-   {
-    "sha": "6ac9d26",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: registra aprovação visual das telas do titular e da supressão (#512)",
-    "files": [
-     "docs/aprovacoes-visuais/REGISTRO.md",
-     "docs/aprovacoes-visuais/registro.json",
-     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-pedido-seus-dados-celular-390.png",
-     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-pedido-seus-dados-desktop-1280.png",
-     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-privacidade-comunicacoes-celular-390.png",
-     "docs/mockups-titular-mg6-mg7-20261209/area-cliente-privacidade-comunicacoes-desktop-1280.png",
-     "docs/mockups-titular-mg6-mg7-20261209/backoffice-consulta-supressao-celular-390.png",
-     "docs/mockups-titular-mg6-mg7-20261209/backoffice-consulta-supressao-desktop-1280.png"
-    ]
-   },
-   {
-    "sha": "9c3658c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: liga funções órfãs — telas do titular e consulta de supressão (#511)",
-    "files": [
-     "api/retention.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261209120000_add_operator_notification_suppression_lookup.sql",
-     "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
-     "src/components/BackofficeSuppressionLookup.test.tsx",
-     "src/components/BackofficeSuppressionLookup.tsx",
-     "src/lib/commercialBackoffice.suppression.test.ts",
-     "src/lib/commercialBackoffice.ts",
-     "src/lib/commercialBackofficeContract.test.ts",
-     "src/lib/commercialBackofficeContract.ts",
-     "src/lib/customerAccount.rpc.test.ts",
-     "src/lib/customerAccount.ts",
-     "src/pages/BackofficePage.tsx",
-     "src/pages/CustomerAccountPage.test.tsx",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/CustomerQuotePage.dados.test.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "src/styles.css",
-     "tests/api/retention.test.ts",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    16
+    20
    ],
    [
     "e2e/smoke.spec.ts",
-    5
-   ],
-   [
-    "src/styles.css",
     5
    ],
    [
@@ -60021,11 +60041,15 @@
     5
    ],
    [
-    ".github/workflows/release.yml",
-    5
+    "package.json",
+    4
    ],
    [
-    "src/pages/PrivacyPage.tsx",
+    "src/styles.css",
+    4
+   ],
+   [
+    ".github/workflows/release.yml",
     4
    ],
    [
@@ -60033,15 +60057,19 @@
     4
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "src/lib/analytics.test.ts",
     3
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
+    "tests/api/lead-requests.test.ts",
     3
    ],
    [
-    "shared/site-database.types.ts",
+    "src/pages/ProductPage.tsx",
+    3
+   ],
+   [
+    "src/pages/PrivacyPage.tsx",
     3
    ],
    [
@@ -60049,23 +60077,7 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     "scripts/automation.config.json",
-    3
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    3
-   ],
-   [
-    "src/components/Layout.tsx",
-    3
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
     3
    ],
    [
@@ -60073,7 +60085,7 @@
     3
    ],
    [
-    "src/pages/ProductPage.tsx",
+    "src/lib/customerAccount.ts",
     2
    ],
    [
@@ -60082,6 +60094,18 @@
    ],
    [
     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    2
+   ],
+   [
+    "tests/api/contracts/leadContractHarness.ts",
+    2
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
+    2
+   ],
+   [
+    "docs/DATABASE_SCHEMA.md",
     2
    ]
   ]
