@@ -59,10 +59,10 @@ export default defineConfig({
         // cenários E2E de desktop e mobile, assim como src/pages/**. Mantê-lo
         // no agregado de lógica pura de src/lib/** distorceria o limiar.
         'src/lib/useCatalogPageState.ts',
-        // E-045: os testes de `tests/api/**` que executam os handlers rodam no
-        // projeto Vitest `node` (vitest.node.config.ts), fora desta execução.
-        // Sem a exclusão, esses arquivos entram no denominador com 0% e a
-        // cobertura de `api/**` despenca sem nenhuma linha ter sido removida.
+        // E-045: estes quatro arquivos só ganham cobertura no projeto Vitest
+        // `node` (`vitest.node.config.ts`, rodado por `npm run test:api`), que
+        // executa os handlers de `/api` fora do jsdom. Aqui eles entrariam no
+        // denominador com 0% sem que nenhuma linha tivesse sido removida.
         'api/_lib/apiError.ts',
         'api/_lib/contractVersion.ts',
         'api/_lib/contracts.ts',

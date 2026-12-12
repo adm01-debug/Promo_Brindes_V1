@@ -12,5 +12,16 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     fileParallelism: true,
+    // E-045: a cobertura de `api/**` é medida aqui, junto dos testes que
+    // executam os handlers. Antes, estes arquivos centrais saíam do
+    // denominador e o gate não via nenhuma linha deles.
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      include: ['api/**/*.ts'],
+      thresholds: {
+        'api/**': { statements: 70, branches: 70, functions: 75, lines: 80 },
+      },
+    },
   },
 });
