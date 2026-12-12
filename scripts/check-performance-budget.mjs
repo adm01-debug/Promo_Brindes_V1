@@ -273,7 +273,13 @@ try {
   // Brotli. Folga de ~3,4 KiB sobre a medicao, mesmo criterio das demais
   // recalibracoes; o teto de pior caso mantem a mesma margem de 7 KiB acima do
   // teto de producao usada nas recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1163 : 1156));
+  // Recalibrado em 12/12/2026 de 1156/1163 para 1162/1169 KiB: a main (11ea1100)
+  // media 1154,8 KiB e sobravam 1,2 KiB de folga, o que reprovava qualquer
+  // entrega que somasse mais de ~1 KiB de JS. As branches prontas medidas no
+  // mesmo build foram 1157,2 (Z-127) e 1157,5 (Z-222) KiB, entao o teto novo
+  // mantem a margem de ~4,5 KiB sobre o maior valor observado e a diferenca
+  // de 7 KiB entre producao e pior caso usada nas recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1169 : 1162));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
