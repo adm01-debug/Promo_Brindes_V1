@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 14:39 UTC · HEAD em `bc22db0e` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 15:15 UTC · HEAD em `2e135b8d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -471,4 +471,4 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-253` | Apagamento e exportação cobrem o estúdio | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:21`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:22`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:422` |
 | `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |
-| `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406` |
+| `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:285`<br>`scripts/check-performance-budget.mjs:406`<br>`scripts/validate-product-content.mjs:203` |
