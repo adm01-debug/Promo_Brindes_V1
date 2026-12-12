@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 13:02 UTC · HEAD em `8ad6a688` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 13:23 UTC · HEAD em `34132646` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -47,7 +47,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-001` | Adicionar Zod como dependência direta e fixar a política de uso | `api/_lib/schemas/lead.ts:1` |
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:84` |
-| `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:41` |
+| `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:54` |
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:402` |
 | `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:436`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:116` |
 | `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:436`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:137` |
@@ -86,7 +86,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:364` |
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:80`<br>`api/notification-events-resend.ts:105` |
-| `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
+| `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:17`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/validation-matrix.contract.test.ts:235` |
 | `E-045` | Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]** | `vite.config.ts:62`<br>`vitest.node.config.ts:4`<br>`vitest.node.config.ts:15` |
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:162` |
