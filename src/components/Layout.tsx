@@ -10,6 +10,7 @@ import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
 import { OverlayCloseButton } from './OverlayCloseButton';
 import { PrefetchLink } from './PrefetchLink';
+import { ProgressTrail } from './ProgressTrail';
 import { QuoteDrawer } from './QuoteDrawer';
 import { SearchAutocomplete } from './SearchAutocomplete';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
@@ -361,6 +362,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </>
         )}
       </header>
+
+      {/* Z-108: progresso ideia → seleção → kit → briefing, com frase calculada das categorias reais. */}
+      <ProgressTrail items={cart.items} campaign={cart.campaign} categories={categories.data} />
 
       <main id="conteudo" tabIndex={-1}>{children}</main>
       {/* N-064: atalho de volta ao topo, fora do fluxo para não deslocar a leitura. */}
