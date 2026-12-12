@@ -159,6 +159,16 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    // PF-09: recusa permanente da RPC não pode virar 5xx, senão a Meta reentrega
+    // o mesmo lote indefinidamente.
+    it('PF-09: status recusado pela RPC (22023) encerra o lote com 200', async () => {
+      configureEnv();
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ code: '22023', message: 'invalid_notification_provider_event_input' }), { status: 400 })));
+      const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }])));
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ ok: true });
+    });
+
     it('chama a RPC apenas para status delivered/failed, ignorando sent/read', async () => {
       configureEnv();
       const calls: Array<Record<string, unknown>> = [];

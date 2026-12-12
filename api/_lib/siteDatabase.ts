@@ -334,7 +334,16 @@ export async function requestSiteRpc<Name extends SiteRpcName, T>(
 /** Chamada de RPC genérica ao banco do site (Etapa 30: webhooks de provedor). */
 export async function callSiteRpc<Name extends SiteRpcName, T = unknown>(name: Name, body: SiteRpcArgs<Name>, signal: AbortSignal): Promise<T> {
   return requestSiteRpc(name, body, async (response) => {
-    if (!response.ok) throw new SiteDatabaseError(`site_rpc_${name}_failed`, 'database_unavailable', 502);
+    if (!response.ok) {
+      // PF-09: `22023` (invalid_parameter_value) é a RPC recusando os argumentos,
+      // não indisponibilidade do banco. Um 5xx faria o provedor reentregar o mesmo
+      // evento para sempre; o chamador traduz este 400 em resposta definitiva.
+      const detail = await response.json().catch(() => null) as unknown;
+      if (record(detail)?.code === '22023') {
+        throw new SiteDatabaseError(`site_rpc_${name}_invalid_input`, 'invalid_rpc_input', 400);
+      }
+      throw new SiteDatabaseError(`site_rpc_${name}_failed`, 'database_unavailable', 502);
+    }
     return response.json() as Promise<T>;
   }, { signal });
 }

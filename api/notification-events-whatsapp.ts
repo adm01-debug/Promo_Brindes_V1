@@ -7,7 +7,7 @@
 
 import { timingSafeEqual } from 'node:crypto';
 import { verifyMetaSignature } from './_lib/webhookSignature.js';
-import { callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
+import { SiteDatabaseError, callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
@@ -91,7 +91,7 @@ function handleVerification(request: Request): Response {
   return new Response(challenge, { status: 200, headers: { 'Content-Type': 'text/plain' } });
 }
 
-async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion): Promise<'ignored' | 'applied' | 'failed'> {
+async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion): Promise<'ignored' | 'applied' | 'failed' | 'rejected'> {
   if (version !== 'v1') return 'ignored';
   // E-012: status com tipo inesperado é ignorado (200), em vez de virar
   // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem.
@@ -130,8 +130,11 @@ async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion)
     // evento, e a deduplicação no banco torna a reentrega segura.
     // E-055: só a classe do erro. A mensagem da Meta pode trazer o telefone do
     // destinatário (política em api/_lib/observability.ts:3-7).
-    logServerError('site_notification_event_failed', { provider: 'meta-whatsapp-cloud', eventType, error: errorClass(error) });
-    return 'failed';
+    // PF-09: argumento recusado pela RPC (22023) é definitivo. A Meta reentrega
+    // qualquer resposta fora de 2xx; a recusa fica registrada no log e não vira 5xx.
+    const permanent = error instanceof SiteDatabaseError && error.status === 400;
+    logServerError('site_notification_event_failed', { provider: 'meta-whatsapp-cloud', eventType, error: errorClass(error), permanent });
+    return permanent ? 'rejected' : 'failed';
   } finally {
     clearTimeout(timeout);
   }
@@ -194,6 +197,7 @@ async function applyWhatsAppEvent(payload: WhatsAppWebhookPayload, version: Webh
   if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' });
 
   const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version);
+  // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote.
   if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' });
 
   return json(200, { ok: true });
