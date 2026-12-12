@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 155,
+ "total": 156,
  "por_camada": {
   "api": 52,
   "context": 3,
-  "lib": 97,
+  "lib": 98,
   "python": 3
  },
  "arquivos": [
@@ -2331,7 +2331,6 @@
     "OccasionRule",
     "commemorativeOccasions",
     "easterDate",
-    "filterOccasions",
     "leadWeeksWindow",
     "monthNames",
     "nextOccasion",
@@ -2348,7 +2347,7 @@
     "toDateKey"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 399,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2909,6 +2908,33 @@
     "pages"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/duel.ts",
+   "camada": "lib",
+   "exports": [
+    "DuelCriterion",
+    "DuelCriterionId",
+    "DuelOptions",
+    "DuelResult",
+    "duelProducts"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3647,7 +3673,7 @@
     "saveQuoteDraft"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 188,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

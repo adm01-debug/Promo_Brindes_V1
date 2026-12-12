@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3d4606587d979aa9366b75854008786e3ef1af24",
+  "sha": "b6fa92e49bde19b021cac2ddece8dbe5cb0dbc91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 16:47 UTC",
-  "files_total": 1132,
-  "code_files": 794,
-  "code_lines": 123517,
+  "generated_at": "2026-12-12 18:46 UTC",
+  "files_total": 1139,
+  "code_files": 799,
+  "code_lines": 124136,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1a30bb090929d784",
+ "facts_hash": "064d46d4f12985d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,9 +365,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 386,
+   ".ts": 390,
    ".sql": 154,
-   ".tsx": 151,
+   ".tsx": 152,
    ".mjs": 94,
    ".py": 8,
    ".js": 1
@@ -10201,7 +10201,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "/catalogos",
@@ -10702,7 +10702,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 75,
+  "components_count": 76,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -11134,7 +11134,7 @@
   {
    "module": "e2e",
    "files": 27,
-   "lines": 4928,
+   "lines": 4934,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11183,7 +11183,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25172,
+   "lines": 25261,
    "tables": [
     "a",
     "contacts",
@@ -11225,7 +11225,7 @@
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
     "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs",
-    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkSustainabilityClaim, listProductFiles, checkViewPresence, validateAll",
+    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkSustainabilityClaim, listProductFiles, validateTrendSchema, checkTrendRules",
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
     "validate-voice.mjs: VOICE_RULES, BUTTON_EMOJI, NON_VISIBLE_FILES, BUTTON_EMOJI_LIMIT, quotedStrings, jsxTexts",
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
@@ -11356,8 +11356,8 @@
   },
   {
    "module": "shared",
-   "files": 23,
-   "lines": 3058,
+   "files": 25,
+   "lines": 3102,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -11367,6 +11367,7 @@
     "catalogIndexing.ts: CatalogIndexDecision, catalogBaseline, catalogIndexDecision",
     "catalogMeta.ts: CATALOGS_INDEX_TITLE, CATALOGS_INDEX_DESCRIPTION, catalogCollectionTitle",
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
+    "dates.ts: parseLocalDate, toLocalDateKey",
     "holidays.ts: nationalHolidays, isNationalHoliday",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
     "pageMeta.ts: PageMeta, publicPageMeta",
@@ -11387,8 +11388,8 @@
     "catalogIndexing.ts: N-177: quarentena de indexação do catálogo com parâmetros. A política de E-143 (consolidar todo recorte em `/catalogo`) continua valendo para busca, perfil, preço, ocasião e demais filtros. A exceção é a combinação validada para tráfego — um único momento de campanha, sem outro parâmetro — que ganha …",
     "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL.",
     "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
-    "holidays.ts: Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 9h às 18h (feriados à parte)\" com o calendário …",
-    "ideaLandingPages.ts: Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação."
+    "dates.ts: Z-281 (Y04): as datas AAAA-MM-DD do conteudo sao dias do calendario local. `new Date('2026-12-15')` seria meia-noite UTC e, a oeste de Greenwich, apareceria como 14/12 — por isso a conversao passa por aqui, sempre ao meio-dia local, longe das bordas de fuso.",
+    "holidays.ts: Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 9h às 18h (feriados à parte)\" com o calendário …"
    ],
    "deps": [
     "vitest"
@@ -11404,6 +11405,8 @@
     "shared/catalogIndexing.ts",
     "shared/catalogMeta.ts",
     "shared/contactRules.ts",
+    "shared/dates.test.ts",
+    "shared/dates.ts",
     "shared/holidays.ts",
     "shared/ideaLandingPages.ts",
     "shared/pageMeta.ts",
@@ -11548,8 +11551,8 @@
   },
   {
    "module": "src/components",
-   "files": 70,
-   "lines": 6724,
+   "files": 71,
+   "lines": 6772,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11624,6 +11627,7 @@
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CampaignFinder.test.tsx",
     "src/components/CampaignFinder.tsx",
+    "src/components/CatalogComparisonTray.duel.test.tsx",
     "src/components/CatalogComparisonTray.tsx",
     "src/components/CatalogFeedback.test.tsx",
     "src/components/CatalogFeedback.tsx",
@@ -11725,8 +11729,8 @@
   },
   {
    "module": "src/lib",
-   "files": 183,
-   "lines": 17674,
+   "files": 185,
+   "lines": 18008,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11761,14 +11765,14 @@
     "customerQuoteContract.ts: CustomerQuoteStatus, CustomerQuoteSummary, CustomerQuoteEvent, CustomerProposal, CustomerQuoteDetail, CustomerQuotePage",
     "customerSelections.ts: SavedSelectionReference, SavedSelection, referencesFromCart, listMySelections, saveMySelection, setMySelectionArchived",
     "dialogLayer.ts: DialogLayerOptions, useDialogLayer",
+    "duel.ts: DuelCriterionId, DuelCriterion, DuelResult, DuelOptions, duelProducts",
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "hooks.ts: clearCatalogCache, useCatalog, useCategories, useAllCategories, useProduct",
     "http.ts: REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE, SubmissionAttempt, createClientRequestId, getOrCreateSubmissionAttempt, clearSubmissionAttempt",
     "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding, ideaCatalogUrl",
     "images.ts: replaceBrokenProductImage",
-    "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity",
-    "kitDraft.ts: KitDraftComponent, KitDraft, KitTemplateOption, kitDraftFromState, hasKitContent, saveKitDraft"
+    "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11860,6 +11864,8 @@
     "src/lib/customerSelections.test.ts",
     "src/lib/customerSelections.ts",
     "src/lib/dialogLayer.ts",
+    "src/lib/duel.test.ts",
+    "src/lib/duel.ts",
     "src/lib/experiments.test.ts",
     "src/lib/experiments.ts",
     "src/lib/featureFlags.test.ts",
@@ -11872,15 +11878,13 @@
     "src/lib/ideaLandings.test.ts",
     "src/lib/ideaLandings.ts",
     "src/lib/images.ts",
-    "src/lib/kitBuilder.test.ts",
-    "src/lib/kitBuilder.ts",
-    "src/lib/kitDraft.test.ts"
+    "src/lib/kitBuilder.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 48,
-   "lines": 8787,
+   "lines": 8791,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12007,7 +12011,7 @@
   {
    "module": "tests",
    "files": 149,
-   "lines": 20771,
+   "lines": 20865,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13532,6 +13536,11 @@
     "file": "src/lib/customerQuoteContract.ts",
     "name": "CustomerQuoteStatus",
     "values": "new | triaged | in_progress | quoted | closed"
+   },
+   {
+    "file": "src/lib/duel.ts",
+    "name": "DuelCriterionId",
+    "values": "minimum | customization | engraving | bestseller | colors | materials | novelty"
    },
    {
     "file": "src/lib/experiments.ts",
@@ -15397,6 +15406,10 @@
    },
    {
     "file": "src/lib/commemorativeDates.ts",
+    "text": "dezembro nao pode terminar sem a agenda nova."
+   },
+   {
+    "file": "src/lib/commemorativeDates.ts",
     "text": "não prazo comercial. Personalização e disponibilidade são confirmadas na proposta."
    },
    {
@@ -15462,6 +15475,10 @@
    {
     "file": "src/lib/dialogLayer.ts",
     "text": "na tela e não pode tirar o foco de quem já começou a digitar nela."
+   },
+   {
+    "file": "src/lib/duel.ts",
+    "text": "Mínimo até o dobro do pedido ainda é negociável; acima disso, penalidade."
    },
    {
     "file": "src/lib/http.ts",
@@ -15549,7 +15566,15 @@
    },
    {
     "file": "src/lib/quoteDraft.ts",
-    "text": "* O rascunho vive somente nesta aba e expira em 24 horas. */"
+    "text": "Z-107: o briefing é trabalho de vários minutos (prazo, verba, referências) e"
+   },
+   {
+    "file": "src/lib/quoteDraft.ts",
+    "text": "no `localStorage` por sete dias; a decisão e o prazo estão em"
+   },
+   {
+    "file": "src/lib/quoteDraft.ts",
+    "text": "* O rascunho vive neste navegador e expira em 7 dias. */"
    },
    {
     "file": "src/lib/quoteDraft.ts",
@@ -17656,6 +17681,16 @@
     "value": "120"
    },
    {
+    "file": "src/lib/commemorativeDates.ts",
+    "name": "AGENDA_CLOSING_WARNING_DAYS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/commemorativeDates.ts",
+    "name": "DAY_MS",
+    "value": "86_400_000"
+   },
+   {
     "file": "src/lib/commercialSla.ts",
     "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
     "value": "4"
@@ -17694,6 +17729,11 @@
     "file": "src/lib/controllerIdentity.ts",
     "name": "DATA_PROTECTION_AUTHORITY",
     "value": "'Autoridade Nacional de Proteção de Dados (ANPD)'"
+   },
+   {
+    "file": "src/lib/duel.ts",
+    "name": "MAX_MATERIAL_POINTS",
+    "value": "3"
    },
    {
     "file": "src/lib/hooks.ts",
@@ -17803,12 +17843,12 @@
    {
     "file": "src/lib/quoteDraft.ts",
     "name": "MAX_AGE_MS",
-    "value": "24 * 60 * 60 * 1_000"
+    "value": "7 * 24 * 60 * 60 * 1_000"
    },
    {
     "file": "src/lib/quoteDraft.ts",
     "name": "QUOTE_DRAFT_RETENTION_LABEL",
-    "value": "'24 horas nesta aba do navegador'"
+    "value": "'7 dias neste navegador'"
    },
    {
     "file": "src/lib/quoteDraft.ts",
@@ -19367,7 +19407,7 @@
    },
    {
     "file": "src/lib/quoteDraft.ts",
-    "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
+    "line": "const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1_000;"
    },
    {
     "file": "src/lib/quoteReceipt.ts",
@@ -20044,6 +20084,22 @@
    {
     "file": "shared/catalogIndexing.test.ts",
     "name": "consolida e desindexa busca, outro filtro ou combinação"
+   },
+   {
+    "file": "shared/dates.test.ts",
+    "name": "parseLocalDate (Z-281/Y04)"
+   },
+   {
+    "file": "shared/dates.test.ts",
+    "name": "lê AAAA-MM-DD como meio-dia local, sem cair no dia anterior"
+   },
+   {
+    "file": "shared/dates.test.ts",
+    "name": "recusa formato errado e data impossível"
+   },
+   {
+    "file": "shared/dates.test.ts",
+    "name": "mantém o dia do calendário nos meses de borda"
    },
    {
     "file": "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
@@ -25462,6 +25518,18 @@
     "name": "remover uma so resposta nao derruba as outras tres"
    },
    {
+    "file": "src/components/CatalogComparisonTray.duel.test.tsx",
+    "name": "duelo de brindes no painel de comparação (Z-127)"
+   },
+   {
+    "file": "src/components/CatalogComparisonTray.duel.test.tsx",
+    "name": "anuncia quem leva quando há duas referências"
+   },
+   {
+    "file": "src/components/CatalogComparisonTray.duel.test.tsx",
+    "name": "não anuncia duelo com uma referência só"
+   },
+   {
     "file": "src/components/CatalogFeedback.test.tsx",
     "name": "nova tentativa com estado próprio (N-093)"
    },
@@ -26974,6 +27042,26 @@
     "name": "CRIT-1-6: planningStatus e planningDeadline distinguem data passada, janela vencida e janela aberta"
    },
    {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "agendaYearWarning (Z-227/Q11)"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "avisa em dezembro quando a agenda do ano seguinte não existe"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "não avisa quando o arquivo do ano seguinte já foi publicado"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "não avisa antes dos últimos 60 dias do ano"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "lê os anos publicados a partir dos nomes de arquivo"
+   },
+   {
     "file": "src/lib/commercialBackoffice.contacts.test.ts",
     "name": "RPCs de contato do back-office"
    },
@@ -27432,6 +27520,30 @@
    {
     "file": "src/lib/customerSelections.test.ts",
     "name": "não aceita resposta de seleção de outro formato"
+   },
+   {
+    "file": "src/lib/duel.test.ts",
+    "name": "duelo de brindes"
+   },
+   {
+    "file": "src/lib/duel.test.ts",
+    "name": "prefere quem aceita o volume da campanha"
+   },
+   {
+    "file": "src/lib/duel.test.ts",
+    "name": "desempata por personalização e técnica publicadas"
+   },
+   {
+    "file": "src/lib/duel.test.ts",
+    "name": "admite empate"
+   },
+   {
+    "file": "src/lib/duel.test.ts",
+    "name": "sem volume informado não pontua quantidade mínima"
+   },
+   {
+    "file": "src/lib/duel.test.ts",
+    "name": "limita a lista de motivos a três"
    },
    {
     "file": "src/lib/experiments.test.ts",
@@ -28059,7 +28171,7 @@
    },
    {
     "file": "src/lib/quoteDraft.test.ts",
-    "name": "mantém o briefing na sessão para a pessoa voltar ao catálogo"
+    "name": "mantém o briefing no navegador para a pessoa voltar ao catálogo"
    },
    {
     "file": "src/lib/quoteDraft.test.ts",
@@ -28068,6 +28180,18 @@
    {
     "file": "src/lib/quoteDraft.test.ts",
     "name": "remove o rascunho vencido em vez de reapresentar dados pessoais antigos"
+   },
+   {
+    "file": "src/lib/quoteDraft.test.ts",
+    "name": "Z-107: o rascunho sobrevive a fechar a aba e vale pelos sete dias combinados"
+   },
+   {
+    "file": "src/lib/quoteDraft.test.ts",
+    "name": "Z-107: o rascunho que a versão anterior deixou na aba é adotado uma vez"
+   },
+   {
+    "file": "src/lib/quoteDraft.test.ts",
+    "name": "Z-107: o rascunho ativo apaga a cópia que a versão anterior deixou na aba"
    },
    {
     "file": "src/lib/quoteDraft.test.ts",
@@ -31828,6 +31952,54 @@
    {
     "file": "tests/validate-product-content.node.mjs",
     "name": "validateAll (modulo real) nao reprova o conteudo publicado no repositorio"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "agendaYearWarnings avisa quando dezembro chega sem o arquivo do ano seguinte (Z-227/Q11)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "agendaYearWarnings nao avisa quando o arquivo do ano seguinte existe (Z-227/Q11)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "agendaYearWarnings nao avisa fora dos ultimos 60 dias do ano (Z-227/Q11)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "validateAll recebe now e o aviso de agenda nao reprova o conteudo (Z-227/Q11)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "tendencia minima passa no esquema"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "tendencia reprova campo nao previsto e titulo curto"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "cartao sem recorrente e sem expiraEm reprova pela regra de dominio"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "cartao recorrente dispensa expiraEm e avisa para revisar a fonte"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "recorrente com data impossivel reprova"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "expiraEm antes de publicadoEm reprova"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "publicadoEm no futuro e permitido, apenas avisado (U13)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "validateTrendSchema aceita recorrente previsto no esquema"
    },
    {
     "file": "tests/validate-site-supabase-target.node.mjs",
@@ -45209,7 +45381,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2395,
+   "lines": 2401,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -45232,10 +45404,10 @@
     "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' })),",
     "A regressão real do R08: editar outro campo não pode regravar o contato anterior.",
     "camada aberta (o conteúdo, que carrega o filtro) não pode ficar inerte:",
+    "Z-127: o veredito do duelo não pode fazer a tray aberta cobrir as ações do",
     "Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome",
     "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' }));",
-    "Mesmo botão, causa diferente: o estouro do limite de downloads precisa",
-    "pedir espera, não convidar a repetir a tentativa que renova o limite."
+    "Mesmo botão, causa diferente: o estouro do limite de downloads precisa"
    ],
    "temporal": [
     "access_[REDACTED], refresh_[REDACTED], expires_in: 3600,",
@@ -46343,13 +46515,16 @@
   },
   "scripts/validate-product-content.mjs": {
    "path": "scripts/validate-product-content.mjs",
-   "lines": 323,
+   "lines": 412,
    "exports": [
     "function validateProductSchema",
     "function checkMediaAndOrigin",
     "function checkSustainabilityClaim",
     "function listProductFiles",
+    "function validateTrendSchema",
+    "function checkTrendRules",
     "function checkViewPresence",
+    "function agendaYearWarnings",
     "function validateAll"
    ],
    "env": [
@@ -46360,6 +46535,14 @@
     "schema invalido: $ref desconhecida ${ref}"
    ],
    "params": [
+    {
+     "name": "AGENDA_CLOSING_WARNING_DAYS",
+     "value": "60"
+    },
+    {
+     "name": "DAY_MS",
+     "value": "86_400_000"
+    },
     {
      "name": "VIEW_CACHE_TTL_MS",
      "value": "60 * 60 * 1000"
@@ -46382,9 +46565,9 @@
      "body": "const errors = []; validateNode(product, schema, schema.$defs ?? {}, 'produto', errors); return errors;"
     },
     {
-     "name": "validateAll",
-     "params": "{ skipNetwork = false, fetchImpl = fetch, dir = PRODUCTS_DIR } = {}",
-     "body": "const schema = loadJson(SCHEMA_PATH); const aliases = existsSync(ALIASES_PATH) ? loadJson(ALIASES_PATH) : {}; const files = listProductFiles(dir); const errors = []; const warnings = []; const skus = []; for (const file of files) { const fullPath = path.join(dir, file); let product; try { product = loadJson(fullPath); } catch (error) { errors.push(`${file}: JSON invalido (${error.message})`); continue; } errors.push(...validateProductSchema(product, schema).map((message) => `${file}: ${message}` …"
+     "name": "validateTrendSchema",
+     "params": "trend, schema, label = 'tendencia'",
+     "body": "const errors = []; validateNode(trend, schema, schema.$defs ?? {}, label, errors); return errors;"
     }
    ],
    "temporal": [
@@ -48040,6 +48223,26 @@
      "body": "const digits = phoneDigits(value); return digits.length >= PHONE_MIN_DIGITS;"
     }
    ]
+  },
+  "shared/dates.test.ts": {
+   "path": "shared/dates.test.ts",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "parseLocalDate (Z-281/Y04)",
+    "lê AAAA-MM-DD como meio-dia local, sem cair no dia anterior",
+    "recusa formato errado e data impossível",
+    "mantém o dia do calendário nos meses de borda"
+   ]
+  },
+  "shared/dates.ts": {
+   "path": "shared/dates.ts",
+   "lines": 21,
+   "exports": [
+    "function parseLocalDate",
+    "function toLocalDateKey"
+   ],
+   "doc": "Z-281 (Y04): as datas AAAA-MM-DD do conteudo sao dias do calendario local. `new Date('2026-12-15')` seria meia-noite UTC e, a oeste de Greenwich, apareceria como 14/12 — por isso a conversao passa por aqui, sempre ao meio-dia local, longe das bordas de fuso."
   },
   "shared/holidays.ts": {
    "path": "shared/holidays.ts",
@@ -51129,9 +51332,19 @@
     "Quem chega sem intenção definida não deve ficar preso no briefing: este"
    ]
   },
+  "src/components/CatalogComparisonTray.duel.test.tsx": {
+   "path": "src/components/CatalogComparisonTray.duel.test.tsx",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "duelo de brindes no painel de comparação (Z-127)",
+    "anuncia quem leva quando há duas referências",
+    "não anuncia duelo com uma referência só"
+   ]
+  },
   "src/components/CatalogComparisonTray.tsx": {
    "path": "src/components/CatalogComparisonTray.tsx",
-   "lines": 77,
+   "lines": 88,
    "exports": [
     "function CatalogComparisonTray"
    ]
@@ -53090,7 +53303,7 @@
   },
   "src/lib/commemorativeDates.test.ts": {
    "path": "src/lib/commemorativeDates.test.ts",
-   "lines": 168,
+   "lines": 188,
    "is_test": true,
    "rule_comments": [
     "O texto nao pode quebrar o envelope do arquivo."
@@ -53110,12 +53323,17 @@
     "E-190: o dia de referência da agenda vem de São Paulo, igual em qualquer fuso do dispositivo",
     "E-190: o ICS traz DTSTAMP em UTC e as propriedades obrigatórias do VEVENT",
     "CRIT-1-6: a antecedência é editorial e o lembrete de planejamento carrega a ressalva comercial",
-    "CRIT-1-6: planningStatus e planningDeadline distinguem data passada, janela vencida e janela aberta"
+    "CRIT-1-6: planningStatus e planningDeadline distinguem data passada, janela vencida e janela aberta",
+    "agendaYearWarning (Z-227/Q11)",
+    "avisa em dezembro quando a agenda do ano seguinte não existe",
+    "não avisa quando o arquivo do ano seguinte já foi publicado",
+    "não avisa antes dos últimos 60 dias do ano",
+    "lê os anos publicados a partir dos nomes de arquivo"
    ]
   },
   "src/lib/commemorativeDates.ts": {
    "path": "src/lib/commemorativeDates.ts",
-   "lines": 373,
+   "lines": 399,
    "exports": [
     "type OccasionAudience",
     "type OccasionKind",
@@ -53131,6 +53349,8 @@
     "function resolveOccasionDate",
     "function toDateKey",
     "function occasionsForYear",
+    "function agendaFileYears",
+    "function agendaYearWarning",
     "function filterOccasions",
     "function saoPauloToday",
     "function prioritizeUpcomingOccasions",
@@ -53153,6 +53373,16 @@
     {
      "name": "OccasionKind",
      "values": "relacionamento | cultura | impacto | sazonal"
+    }
+   ],
+   "params": [
+    {
+     "name": "AGENDA_CLOSING_WARNING_DAYS",
+     "value": "60"
+    },
+    {
+     "name": "DAY_MS",
+     "value": "86_400_000"
     }
    ],
    "status_values": [
@@ -53213,6 +53443,7 @@
     }
    ],
    "rule_comments": [
+    "dezembro nao pode terminar sem a agenda nova.",
     "não prazo comercial. Personalização e disponibilidade são confirmadas na proposta.",
     "* Data-limite sugerida para iniciar a conversa com o time comercial. */"
    ]
@@ -53927,6 +54158,45 @@
    ],
    "hooks": [
     "useDialogLayer"
+   ]
+  },
+  "src/lib/duel.test.ts": {
+   "path": "src/lib/duel.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "duelo de brindes",
+    "prefere quem aceita o volume da campanha",
+    "desempata por personalização e técnica publicadas",
+    "admite empate",
+    "sem volume informado não pontua quantidade mínima",
+    "limita a lista de motivos a três"
+   ]
+  },
+  "src/lib/duel.ts": {
+   "path": "src/lib/duel.ts",
+   "lines": 117,
+   "exports": [
+    "type DuelCriterionId",
+    "interface DuelCriterion",
+    "interface DuelResult",
+    "interface DuelOptions",
+    "function duelProducts"
+   ],
+   "enums": [
+    {
+     "name": "DuelCriterionId",
+     "values": "minimum | customization | engraving | bestseller | colors | materials | novelty"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_MATERIAL_POINTS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "Mínimo até o dobro do pedido ainda é negociável; acima disso, penalidade."
    ]
   },
   "src/lib/experiments.test.ts": {
@@ -54794,13 +55064,16 @@
   },
   "src/lib/quoteDraft.test.ts": {
    "path": "src/lib/quoteDraft.test.ts",
-   "lines": 59,
+   "lines": 87,
    "is_test": true,
    "tests": [
     "rascunho do briefing",
-    "mantém o briefing na sessão para a pessoa voltar ao catálogo",
+    "mantém o briefing no navegador para a pessoa voltar ao catálogo",
     "confirma que o rascunho foi persistido e que o navegador aceitou o storage",
     "remove o rascunho vencido em vez de reapresentar dados pessoais antigos",
+    "Z-107: o rascunho sobrevive a fechar a aba e vale pelos sete dias combinados",
+    "Z-107: o rascunho que a versão anterior deixou na aba é adotado uma vez",
+    "Z-107: o rascunho ativo apaga a cópia que a versão anterior deixou na aba",
     "N-160: rascunho ausente também não tem idade",
     "N-139: o rascunho recuperado expõe o instante em que foi salvo",
     "N-152: guarda só os identificadores dos anexos, para retomar sem reenviar",
@@ -54809,7 +55082,7 @@
   },
   "src/lib/quoteDraft.ts": {
    "path": "src/lib/quoteDraft.ts",
-   "lines": 127,
+   "lines": 188,
    "exports": [
     "const QUOTE_DRAFT_RETENTION_LABEL",
     "const EMPTY_QUOTE_CONTACT",
@@ -54821,11 +55094,11 @@
    "params": [
     {
      "name": "MAX_AGE_MS",
-     "value": "24 * 60 * 60 * 1_000"
+     "value": "7 * 24 * 60 * 60 * 1_000"
     },
     {
      "name": "QUOTE_DRAFT_RETENTION_LABEL",
-     "value": "'24 horas nesta aba do navegador'"
+     "value": "'7 dias neste navegador'"
     },
     {
      "name": "MAX_DRAFT_ASSETS",
@@ -54833,11 +55106,13 @@
     }
    ],
    "rule_comments": [
-    "* O rascunho vive somente nesta aba e expira em 24 horas. */",
+    "Z-107: o briefing é trabalho de vários minutos (prazo, verba, referências) e",
+    "no `localStorage` por sete dias; a decisão e o prazo estão em",
+    "* O rascunho vive neste navegador e expira em 7 dias. */",
     "* N-152: anexos já enviados que o briefing retomado deve continuar usando. */"
    ],
    "temporal": [
-    "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
+    "const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1_000;"
    ]
   },
   "src/lib/quoteItems.test.ts": {
@@ -56271,7 +56546,7 @@
   },
   "src/pages/CommemorativeDatesPage.tsx": {
    "path": "src/pages/CommemorativeDatesPage.tsx",
-   "lines": 356,
+   "lines": 360,
    "exports": [
     "function CommemorativeDatesPage"
    ],
@@ -58129,7 +58404,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "path": "tests/validate-product-content.node.mjs",
-   "lines": 128,
+   "lines": 222,
    "is_test": true,
    "env": [
     "CATALOG_SUPABASE_PUBLISHABLE_KEY",
@@ -58149,7 +58424,19 @@
     "G13: texto sem termo de sustentabilidade nunca exige fimDeVida",
     "view publica ausente de chave vira aviso, nunca erro",
     "validateAll varre um diretorio de conteudo real e aprova produto minimo valido",
-    "validateAll (modulo real) nao reprova o conteudo publicado no repositorio"
+    "validateAll (modulo real) nao reprova o conteudo publicado no repositorio",
+    "agendaYearWarnings avisa quando dezembro chega sem o arquivo do ano seguinte (Z-227/Q11)",
+    "agendaYearWarnings nao avisa quando o arquivo do ano seguinte existe (Z-227/Q11)",
+    "agendaYearWarnings nao avisa fora dos ultimos 60 dias do ano (Z-227/Q11)",
+    "validateAll recebe now e o aviso de agenda nao reprova o conteudo (Z-227/Q11)",
+    "tendencia minima passa no esquema",
+    "tendencia reprova campo nao previsto e titulo curto",
+    "cartao sem recorrente e sem expiraEm reprova pela regra de dominio",
+    "cartao recorrente dispensa expiraEm e avisa para revisar a fonte",
+    "recorrente com data impossivel reprova",
+    "expiraEm antes de publicadoEm reprova",
+    "publicadoEm no futuro e permitido, apenas avisado (U13)",
+    "validateTrendSchema aceita recorrente previsto no esquema"
    ]
   },
   "tests/validate-site-supabase-target.node.mjs": {
@@ -60296,10 +60583,43 @@
   }
  },
  "git": {
-  "sha": "3d4606587d979aa9366b75854008786e3ef1af24",
+  "sha": "b6fa92e49bde19b021cac2ddece8dbe5cb0dbc91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b6fa92e",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(z): consolida a fila do plano Z (Z-127, Z-281, Z-227, Z-107) (#574)",
+    "files": [
+     "content/datas/README.md",
+     "content/schema/tendencia.schema.json",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/decisoes/2026-12-12-rascunho-de-briefing-7-dias.md",
+     "e2e/account-switch.spec.ts",
+     "e2e/smoke.spec.ts",
+     "scripts/validate-product-content.mjs",
+     "shared/dates.test.ts",
+     "shared/dates.ts",
+     "src/components/CatalogComparisonTray.duel.test.tsx",
+     "src/components/CatalogComparisonTray.tsx",
+     "src/context/CustomerAuthContext.test.tsx",
+     "src/lib/commemorativeDates.test.ts",
+     "src/lib/commemorativeDates.ts",
+     "src/lib/duel.test.ts",
+     "src/lib/duel.ts",
+     "src/lib/quoteDraft.test.ts",
+     "src/lib/quoteDraft.ts",
+     "src/lib/storageKeys.ts",
+     "src/pages/CommemorativeDatesPage.tsx",
+     "src/pages/QuotePage.context.test.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/commemorative.css",
+     "src/styles.css",
+     "tests/validate-product-content.node.mjs"
+    ]
+   },
    {
     "sha": "3d46065",
     "date": "2026-12-12",
@@ -60677,30 +60997,28 @@
     "files": [
      "docs/decisoes/2026-12-11-issue-350-security-definer-aceito-por-design.md"
     ]
-   },
-   {
-    "sha": "c182b71",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(release): alinha teste do alias Vercel git-main com promo-brindes-2027 (#533)",
-    "files": [
-     ".github/workflows/release.yml",
-     "tests/scripts/release-workflow.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    25
    ],
    [
     "src/styles.css",
-    6
+    7
    ],
    [
     "src/pages/ProductPage.tsx",
     4
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    3
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    2
    ],
    [
     "package.json",
@@ -60731,43 +61049,35 @@
     2
    ],
    [
-    "e2e/smoke.spec.ts",
-    2
-   ],
-   [
-    "e2e/product-detail.spec.ts",
+    "content/datas/README.md",
     1
    ],
    [
-    "e2e/product-pack.spec.ts",
+    "content/schema/tendencia.schema.json",
     1
    ],
    [
-    "package-lock.json",
+    "docs/decisoes/2026-12-12-rascunho-de-briefing-7-dias.md",
     1
    ],
    [
-    "src/components/product/DownloadPackButton.test.tsx",
+    "e2e/account-switch.spec.ts",
     1
    ],
    [
-    "src/components/product/DownloadPackButton.tsx",
+    "scripts/validate-product-content.mjs",
     1
    ],
    [
-    "src/lib/analytics.ts",
+    "shared/dates.test.ts",
     1
    ],
    [
-    "src/lib/productPack.test.ts",
+    "shared/dates.ts",
     1
    ],
    [
-    "src/lib/productPack.ts",
-    1
-   ],
-   [
-    "src/lib/productPackData.test.ts",
+    "src/components/CatalogComparisonTray.duel.test.tsx",
     1
    ]
   ]

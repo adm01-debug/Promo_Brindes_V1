@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d4606587d` · branch `main` · 2026-12-12 16:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6fa92e49b` · branch `main` · 2026-12-12 18:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -92,6 +92,7 @@
 | `SITE_CONTACT_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'closed', 'spam' |  | `src/lib/contactBackofficeContract.ts` |
 | `SITE_CONTACT_CHANNELS` (TS) | 'email', 'telefone', 'whatsapp' |  | `src/lib/contactBackofficeContract.ts` |
 | `CustomerQuoteStatus` (TS) | new \| triaged \| in_progress \| quoted \| closed |  | `src/lib/customerQuoteContract.ts` |
+| `DuelCriterionId` (TS) | minimum \| customization \| engraving \| bestseller \| colors \| materials \| novelty |  | `src/lib/duel.ts` |
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed |  | `src/lib/featureFlags.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |

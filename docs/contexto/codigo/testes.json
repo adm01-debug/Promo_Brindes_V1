@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 383,
+ "total": 386,
  "por_tipo": {
   "contrato": 12,
   "e2e": 27,
   "pytest": 4,
-  "unit": 291
+  "unit": 294
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 149
+   "arquivos": 152
   },
   {
    "padrao": "tests/",
@@ -188,7 +188,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2395,
+   "linhas": 2401,
    "testa": [],
    "casos": 108
   },
@@ -303,6 +303,15 @@
    "casos": 3
   },
   {
+   "arquivo": "shared/dates.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "shared/dates.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/AppErrorBoundary.test.tsx",
    "tipo": "unit",
    "linhas": 44,
@@ -349,6 +358,16 @@
     "src/components/CampaignFinder.tsx"
    ],
    "casos": 23
+  },
+  {
+   "arquivo": "src/components/CatalogComparisonTray.duel.test.tsx",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/components/CatalogComparisonTray.tsx",
+    "src/types.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/CatalogFeedback.test.tsx",
@@ -825,11 +844,11 @@
   {
    "arquivo": "src/lib/commemorativeDates.test.ts",
    "tipo": "unit",
-   "linhas": 168,
+   "linhas": 188,
    "testa": [
     "src/lib/commemorativeDates.ts"
    ],
-   "casos": 17
+   "casos": 21
   },
   {
    "arquivo": "src/lib/commercialBackoffice.contacts.test.ts",
@@ -971,6 +990,16 @@
     "src/types.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/duel.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/lib/duel.ts",
+    "src/types.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/experiments.test.ts",
@@ -1197,12 +1226,12 @@
   {
    "arquivo": "src/lib/quoteDraft.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 87,
    "testa": [
     "src/lib/quoteBriefing.ts",
     "src/lib/quoteDraft.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/lib/quoteItems.test.ts",
@@ -3015,11 +3044,11 @@
   {
    "arquivo": "tests/validate-product-content.node.mjs",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 222,
    "testa": [
     "scripts/validate-product-content.mjs"
    ],
-   "casos": 14
+   "casos": 29
   },
   {
    "arquivo": "tests/validate-site-supabase-target.node.mjs",
@@ -3190,6 +3219,7 @@
   "shared/catalogIndexing.ts": 2,
   "shared/catalogMeta.ts": 2,
   "shared/contactRules.ts": 1,
+  "shared/dates.ts": 1,
   "shared/holidays.ts": 1,
   "shared/ideaLandingPages.ts": 5,
   "shared/pageMeta.ts": 2,
@@ -3205,6 +3235,7 @@
   "src/components/Breadcrumbs.tsx": 1,
   "src/components/BriefingAssetUploader.tsx": 1,
   "src/components/CampaignFinder.tsx": 1,
+  "src/components/CatalogComparisonTray.tsx": 1,
   "src/components/CatalogFeedback.tsx": 1,
   "src/components/CatalogFilterPanel.tsx": 1,
   "src/components/ClearSelectionConfirm.tsx": 1,
@@ -3265,6 +3296,7 @@
   "src/lib/customerOccasionFavorites.ts": 1,
   "src/lib/customerQuoteContract.ts": 1,
   "src/lib/customerSelections.ts": 1,
+  "src/lib/duel.ts": 1,
   "src/lib/experiments.ts": 1,
   "src/lib/featureFlags.ts": 1,
   "src/lib/hooks.ts": 7,
@@ -3344,7 +3376,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 24
+  "src/types.ts": 26
  },
  "sem_teste": {
   "telas": [

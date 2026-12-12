@@ -620,7 +620,7 @@
   {
    "arquivo": "scripts/validate-product-content.mjs",
    "descricao": "Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao",
-   "linhas": 323,
+   "linhas": 412,
    "env": [
     "CONTENT_CHECK_SKIP_NETWORK",
     "VITE_SUPABASE_URL"

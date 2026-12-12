@@ -128,7 +128,7 @@
     "CatalogComparisonTray"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 88,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -704,7 +704,7 @@
     "CommemorativeDatesPage"
    ],
    "export_default": "CommemorativeDatesPage",
-   "linhas": 356,
+   "linhas": 360,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

@@ -273,7 +273,8 @@
   ],
   "scripts/validate-product-content.mjs": [
    "scripts/validate-persuasion-limits.mjs",
-   "shared/catalogAccess.ts"
+   "shared/catalogAccess.ts",
+   "shared/dates.ts"
   ],
   "scripts/validate-voice.mjs": [
    "scripts/validate-persuasion-limits.mjs"
@@ -356,6 +357,7 @@
   ],
   "src/components/CatalogComparisonTray.tsx": [
    "src/lib/catalogReturn.ts",
+   "src/lib/duel.ts",
    "src/lib/images.ts",
    "src/types.ts"
   ],
@@ -664,6 +666,9 @@
   "src/lib/dialogLayer.ts": [
    "src/lib/overlayDismiss.ts",
    "src/lib/scrollLock.ts"
+  ],
+  "src/lib/duel.ts": [
+   "src/types.ts"
   ],
   "src/lib/experiments.ts": [
    "src/lib/storageKeys.ts"
