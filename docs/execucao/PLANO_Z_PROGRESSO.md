@@ -33,7 +33,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-017 | Segmento mobile na linha de base | planejada | — | — | depende de Z-016 |
 | Z-018 | Funil atual por etapa | planejada | — | — | depende de Z-016 |
 | Z-019 | Flag de retorno sem identificador | entregue | #526 | 843510e5 | `src/lib/session.ts:9-14,61-71,104` (`pb:returning`, sessão 30 min, `session_start` 1x) + `src/pages/PrivacyPage.tsx:82` |
-| Z-020 | Pack do produto em um clique | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-020 | Pack do produto em um clique | entregue | #576 | 5d8f9747 | `src/lib/productPackDownload.ts:19` (`downloadProductPack`, rotina unica) + `src/components/product/DownloadPackLink.tsx:19` (link compacto por referencia) + `src/components/QuoteDrawer.tsx:267` e `src/pages/SharedSelectionPage.tsx:197` (dentro da selecao e do link compartilhado) + `src/components/product/DownloadPackButton.tsx:20` (botao da ficha reusa a mesma rotina) + `e2e/product-pack.spec.ts:82` (pack sai da selecao sem abrir a ficha; 4/4 nas 4 engines) + `scripts/check-performance-budget.mjs:358` (teto da entrada recalibrado para 340 KiB: 339,2 KiB raw / 91,4 KiB Brotli medidos) |
 | Z-021 | Conteúdo do produto no HTML do servidor (GEO) | entregue | #530 | d0bfc21c | `api/_lib/publicProductPage.ts` (`serverContent`: nome, descrição, `Código`) + `api/_lib/pageShell.ts` (`withServerContent` dentro de `#root`) + `tests/api/product-page.test.ts` (novo caso de shell) |
 | Z-022 | Páginas de ideia e home com conteúdo no servidor | entregue | #530 | d0bfc21c | `api/site-page.ts` (página `home` + `serverCopy`/`preview` das curadorias) + `shared/ideaLandingPages.ts` (texto único cliente+servidor) + `shared/structuredData.ts` (`itemListJsonLd`) + `tests/api/site-page.test.ts` (2 casos) |
 | Z-023 | `llms.txt` e `llms-full.txt` | entregue | #530 | d0bfc21c | `public/llms.txt` + `api/llms-full.ts` (`llmsFullBody` de curadorias, prévias e páginas fixas) + `tests/api/llms-full.test.ts` (2 casos) |
@@ -41,9 +41,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-025 | SEO dos 40 produtos com o gerador do V4 | planejada | — | — | bloqueada por ZD-11: falta a lista dos 40 SKUs (dono). Critérios em `docs/plano-z/01-blocos-A-B.md:158` |
 | Z-026 | Teste automático de leitura sem JavaScript | entregue | #530 | d0bfc21c | `e2e/geo-no-js.spec.ts` (`javaScriptEnabled: false`, `GEO_BASE_URL`) + `scripts/smoke-deployment.mjs` (`assertServerContent` em `/`, curadoria e ficha) |
 | Z-027 | Mandar o pack do produto (WhatsApp, Instagram) | entregue | #573 | ac3d790d | `src/components/product/ShareProductSheet.tsx` (folha + botao, link com a cor e copia, opcao de carrossel) + `src/lib/productShareCard.ts` (imagem 1080x1350, story 1080x1920 e carrossel de ate 10 slides com QR da pagina e sem preco) + `src/lib/productPackMedia.ts` (`loadPhoto`/`saveBlob` unicos, reusados pelo pack) + `src/pages/ProductPage.tsx:234` (`.product-share-actions` passa a selecao do orcamento) + `src/lib/analytics.ts` (`product_share`, `instagram_carrossel`) + `e2e/product-share.spec.ts` (9 casos nas 3 engines, QR conferido contra o link copiado e carrossel em 1080x1350) |
-| Z-028 | Orçamento de performance por rota nova | entregue | — | — | `scripts/check-performance-budget.mjs` (`ROUTE_BUDGETS`: teto por tela — home 30 KiB, feed 60, quiz 30, swipe 35, revista 120, estúdio 80 — medido no chunk dinâmico da rota mais os chunks exclusivos dela, ignorando rota que ainda não existe; home mediu 24,4 KiB Brotli) + `tests/check-performance-budget.node.mjs` (3 casos novos) |
-| Z-029 | Padrão de função Vercel com `zod` e limite de uso | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-030 | Relatório do bloco A | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
+| Z-028 | Orçamento de performance por rota nova | entregue | #575 | 5ea84109 | `scripts/check-performance-budget.mjs` (`ROUTE_BUDGETS`: teto por tela — home 30 KiB, feed 60, quiz 30, swipe 35, revista 120, estúdio 80 — medido no chunk dinâmico da rota mais os chunks exclusivos dela, ignorando rota que ainda não existe; home mediu 24,4 KiB Brotli) + `tests/check-performance-budget.node.mjs` (3 casos novos) |
+| Z-029 | Padrão de função Vercel com `zod` e limite de uso | entregue | #577 | 43509fe2 | `api/_lib/aiProvider.ts:25` (esquema `zod` da resposta) + `:49` (`readAiConfig`) + `:58` (`isAiConfigured`) + `:72` (`callAgent` com repeticao) + `:114` (`extractJsonObject`) + `:137` (`requestJson`) · `tests/api/aiProvider.test.ts` (8 casos) e `tests/api/fatorx-smoke.test.ts` |
+| Z-030 | Relatório do bloco A | entregue | #578 | — | Z-001..Z-029 com estado real e evidencia acima; Z-015..Z-018, Z-025 e Z-030 sem PR nao foram marcadas como entregues; decisoes ZD ainda abertas na secao "Bloco A - o que ainda depende do dono" no fim deste arquivo |
 | Z-031 | Recrutar 5 analistas para testes de leitura | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-032 | Teste de voz com os 5 analistas | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-033 | Mockup: home mobile como feed (Experiência 0) | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
@@ -314,3 +314,26 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-298 | Auditoria de persuasão e LGPD | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-299 | Documentação para quem opera | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-300 | Encerramento do plano | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+
+## Bloco A — o que ainda depende do dono (relatório Z-030)
+
+Estado em 13/12/2026, `main` em `5d8f9747`. Das 30 etapas do bloco A:
+
+- **entregues com PR mergeada:** Z-001..Z-014, Z-019, Z-021..Z-024, Z-026..Z-030.
+- **bloqueadas por dado que só o dono tem:** Z-015..Z-018 (exigem 14 e 21 dias de
+  tráfego real com o plano ligado) e Z-025 (exige a lista dos 40 SKUs — ZD-11).
+- **nenhuma etapa `planejada` do bloco A ficou sem dono conhecido.**
+
+Decisões ZD que continuam abertas e o que cada uma trava hoje:
+
+| ZD | O que falta | Trava |
+| --- | --- | --- |
+| ZD-11 | lista dos 40 SKUs curados (nome + ordem) | Z-025, Z-142, Z-144 e o feed curado (`content/curados.json`) |
+| ZD-02 | agente publicado, chave de API e orçamento no Fator X | toda etapa que chama IA (Z-029 entregou o adaptador; sem agente ele responde "não configurado") |
+| ZD-06 | cadastro dos provedores Google e Microsoft no console | Z-237 e o lote L17 |
+| ZD-10 | dono aplica a RPC de importação da revista | Z-204 e Z-205 |
+| ZD-14 | login por código no WhatsApp (custo por mensagem) | Z-236 só deixa o ponto de extensão; nada bloqueado hoje |
+
+Itens de infraestrutura que continuam fora do bloco A e seguem sem aval do dono:
+`VERCEL_TOKEN` inválido (nenhum deploy chega à produção) e `SUPABASE_ACCESS_TOKEN`
+sem permissão de SQL (migrations só pelo caminho da PR).
