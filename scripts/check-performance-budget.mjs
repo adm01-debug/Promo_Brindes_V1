@@ -24,6 +24,23 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 const WORST_CASE = process.env.PERFORMANCE_BUDGET_PROFILE === 'worst-case';
 const brotli = promisify(brotliCompress);
 
+// Z-028: cada experiencia carrega so quando chega, entao o teto por rota e o
+// custo que a pessoa paga ao abrir aquela tela — nao o bundle inteiro. A
+// medicao soma o chunk dinamico do modulo da rota com os chunks que so ele
+// importa; o que esta na carga inicial fica de fora porque ja foi pago na
+// entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite
+// passa a valer sozinho no dia em que a tela entrar, sem afrouxar nada hoje.
+// Limites do plano Z (feed, quiz, swipe, revista e estudio) vieram de
+// docs/plano-z/01-blocos-A-B.md:173; o da home mantem a tela de entrada leve.
+const ROUTE_BUDGETS = [
+  { route: 'home', module: 'src/pages/HomePage.tsx', kib: 30 },
+  { route: 'feed', module: 'src/pages/FeedPage.tsx', kib: 60 },
+  { route: 'quiz', module: 'src/pages/QuizPage.tsx', kib: 30 },
+  { route: 'swipe', module: 'src/pages/SwipePage.tsx', kib: 35 },
+  { route: 'revista', module: 'src/pages/MagazinePage.tsx', kib: 120 },
+  { route: 'estudio', module: 'src/pages/StudioPage.tsx', kib: 80 },
+];
+
 async function assets() {
   let entries;
   try {
@@ -100,6 +117,20 @@ try {
   const largestAsyncJavascriptBrotli = built
     .filter((asset) => asset.name.endsWith('.js') && asset.name !== entryAsset.name)
     .reduce((maximum, asset) => Math.max(maximum, asset.brotliSize), 0);
+  // Custo incremental de uma tela: o chunk dela mais os chunks que so ela
+  // importa. Um modulo dividido com a entrada nao entra de novo aqui.
+  function routeJavascriptBrotli(key) {
+    const own = new Set([key]);
+    function walk(name) {
+      for (const imported of manifest[name]?.imports || []) {
+        if (initialKeys.has(imported) || own.has(imported)) continue;
+        own.add(imported);
+        walk(imported);
+      }
+    }
+    walk(key);
+    return [...own].reduce((sum, name) => sum + builtChunk(name).brotliSize, 0);
+  }
 
   // Bytes brutos guardam custo de parse/memória; Brotli representa transferência.
   // Os dois limites evitam que uma regressão fique invisível por compressibilidade.
@@ -438,12 +469,21 @@ try {
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(92));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
+  const routeMeasurements = [];
+  for (const budget of ROUTE_BUDGETS) {
+    const key = Object.keys(manifest).find((name) => name === budget.module || manifest[name]?.src === budget.module);
+    if (!key) continue;
+    const size = routeJavascriptBrotli(key);
+    assertBudget(`Rota ${budget.route}`, size, rawBytes(budget.kib));
+    routeMeasurements.push(`${budget.route} ${(size / 1024).toFixed(1)}/${budget.kib}`);
+  }
   console.log(
     `Orçamento de assets aprovado: CSS ${(css / 1024).toFixed(1)} KiB / ${(cssBrotli / 1024).toFixed(1)} KiB Brotli; `
     + `JS ${(javascript / 1024).toFixed(1)} KiB / ${(javascriptBrotli / 1024).toFixed(1)} KiB Brotli; `
     + `entrada ${(entry / 1024).toFixed(1)} KiB / ${(entryBrotli / 1024).toFixed(1)} KiB Brotli; `
     + `inicial ${(initialJavascriptBrotli / 1024).toFixed(1)} KiB Brotli; `
-    + `maior chunk assíncrono ${(largestAsyncJavascriptBrotli / 1024).toFixed(1)} KiB Brotli.`,
+    + `maior chunk assíncrono ${(largestAsyncJavascriptBrotli / 1024).toFixed(1)} KiB Brotli`
+    + (routeMeasurements.length ? `; rotas por tela ${routeMeasurements.join(', ')} KiB.` : '.'),
   );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

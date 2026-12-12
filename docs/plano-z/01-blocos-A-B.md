@@ -168,9 +168,10 @@ Objetivo: ao tocar "compartilhar" no produto, o visitante sai com o **mesmo pack
 - [ ] "Carrossel pronto" para Instagram: até 10 imagens 1080×1350 (capa, 1 por item do kit ou da seleção, fechamento com QR), entregues juntas por `navigator.share({ files })`; evento `product_share` com `formato: instagram_carrossel` (G11)
 
 ### Z-028 · Orçamento de performance por rota nova
-Objetivo: cada experiência carrega só quando chega · Origem: `scripts/check-performance-budget.mjs` · Toca: o script e seu JSON de limites · Depende: Z-027 · Gate: C
-- [ ] Limites por chunk: feed ≤ 60 kB gz, quiz ≤ 30 kB, swipe ≤ 35 kB, revista ≤ 120 kB, estúdio ≤ 80 kB; home continua dentro do limite atual
-- [ ] Rotas novas em `lazy()` no `src/App.tsx` como as demais
+Objetivo: cada experiência carrega só quando chega · Origem: `scripts/check-performance-budget.mjs` · Toca: o script e sua lista de limites · Depende: Z-027 · Gate: C
+- [x] Limites por chunk: feed ≤ 60 kB gz, quiz ≤ 30 kB, swipe ≤ 35 kB, revista ≤ 120 kB, estúdio ≤ 80 kB; home continua dentro do limite atual
+- [x] Rotas novas em `lazy()` no `src/App.tsx` como as demais
+- Feito: os limites vivem em `ROUTE_BUDGETS`, dentro do próprio script, e são medidos no chunk dinâmico do módulo da rota mais os chunks que só ela importa (o que está na carga inicial não conta duas vezes). Rota cujo módulo ainda não existe no manifest é ignorada, então o teto de feed/quiz/swipe/revista/estúdio passa a valer sozinho no dia em que a tela entrar. Home medida em 24,4 KiB Brotli contra o teto de 30. `tests/check-performance-budget.node.mjs` cobre o teto por tela, a rota ausente e o chunk compartilhado com a entrada. A lista ficou no script (e não num JSON) porque o harness dos testes copia só o `.mjs` para um workspace temporário.
 
 ### Z-029 · Padrão de função Vercel com `zod` e limite de uso
 Objetivo: base para `api/ideas.ts`, `api/kit-ai.ts`, `api/og-card.ts` · Origem: V4 `supabase/functions/_shared/*` (validação, CORS, timeout de IA) e `rate-limit-check` · Toca: `api/_lib/validatedHandler.ts` (novo), `api/_lib/rateLimit.ts` (novo, chama a RPC de ZD-07 quando existir; antes, limite por IP em memória com aviso de "melhor esforço") · Depende: Z-005 · Gate: C
