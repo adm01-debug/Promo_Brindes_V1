@@ -3000,6 +3000,11 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   .suppression-form .button { flex: 1 1 100%; }
 }
 
+/* Z-020: "Baixar o pack" fica logo abaixo de "Adicionar à minha seleção" e a
+   dica explica o que o arquivo traz sem empurrar o resto da ficha. */
+.product-pack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 6px; }
+.product-pack .button { min-height: 44px; padding-inline: 16px; font-size: .84rem; }
+.product-pack__hint { margin: 0; color: var(--muted, #66706a); font-size: .72rem; line-height: 1.45; }
 /* Z-108 — progresso que reconhece: ideia → seleção → kit → briefing. */
 .progress-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 8px 16px; border-bottom: 1px solid #e3dfd4; background: #fbfaf6; font-size: 0.72rem; line-height: 1.4; }
 .progress-trail__steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
