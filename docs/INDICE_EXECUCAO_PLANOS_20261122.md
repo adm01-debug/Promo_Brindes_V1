@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-11 23:24 UTC · HEAD em `8aea9287` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 00:04 UTC · HEAD em `512d0fa4` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 30 | 270 |
-| **Total** | **690** | **420** | **270** |
+| Plano Z — `docs/plano-z/` | 300 | 31 | 269 |
+| **Total** | **690** | **421** | **269** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -463,4 +463,5 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-242` | Cores do logo sem IA | `src/lib/image/palette.ts:2` |
 | `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:150`<br>`api/shared-selections.ts:71`<br>`tests/api/shared-selections.test.ts:212` |
 | `Z-253` | Apagamento e exportação cobrem o estúdio | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:21`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:22`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:422` |
+| `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |
