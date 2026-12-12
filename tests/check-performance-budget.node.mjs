@@ -137,6 +137,49 @@ test('o perfil de pior caso só existe se diferenciar um bundle que a produção
   assertApproved(check({ ...scenario, env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' } }));
 });
 
+test('cada tela nova tem teto proprio e reprova pelo nome da rota', () => {
+  const result = check({
+    files: { 'index-0a1b2c3d.js': compressible(10), 'QuizPage-1a2b3c4d.js': incompressible(31) },
+    manifest: {
+      ...entryOnly('index-0a1b2c3d.js'),
+      'src/pages/QuizPage.tsx': { file: 'assets/QuizPage-1a2b3c4d.js', isDynamicEntry: true, src: 'src/pages/QuizPage.tsx' },
+    },
+  });
+  // QuizPage ainda nao existe no src/: o limite de 30 KiB do quiz so passa a ser
+  // verificado quando a tela entrar, e aqui a prova e que ele ja vale.
+  assertRejected(result, /^Rota quiz: 31\.0 KiB excede o limite de 30 KiB\.\n$/);
+});
+
+test('rota ausente do manifest nao entra na conta nem no resumo', () => {
+  const result = check(healthy());
+  assertApproved(result);
+  assert.doesNotMatch(result.stdout, /rotas por tela/);
+});
+
+test('chunk compartilhado com a carga inicial nao e cobrado duas vezes na rota', () => {
+  const result = check({
+    files: {
+      'index-0a1b2c3d.js': compressible(10),
+      'vendor-4e5f6a7b.js': incompressible(40),
+      'HomePage-9f8e7d6c.js': incompressible(29),
+    },
+    manifest: {
+      ...entryOnly('index-0a1b2c3d.js', { imports: ['_vendor-4e5f6a7b.js'] }),
+      '_vendor-4e5f6a7b.js': { file: 'assets/vendor-4e5f6a7b.js' },
+      'src/pages/HomePage.tsx': {
+        file: 'assets/HomePage-9f8e7d6c.js',
+        isDynamicEntry: true,
+        imports: ['_vendor-4e5f6a7b.js'],
+        src: 'src/pages/HomePage.tsx',
+      },
+    },
+  });
+  // 29 KiB da tela mais 40 KiB do vendor: se o vendor da entrada contasse de
+  // novo, a soma daria 69 KiB e reprovaria o teto de 30 KiB da home.
+  assertApproved(result);
+  assert.match(result.stdout, /rotas por tela home 29\.0\/30 KiB\.\n$/);
+});
+
 test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
   const entry = { 'index-0a1b2c3d.js': compressible(1) };
   const manifest = entryOnly('index-0a1b2c3d.js');
