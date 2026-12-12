@@ -91,7 +91,7 @@ export function DownloadPackButton({ product, color }: { product: CatalogProduct
       <p className="product-pack__hint" id="product-pack-hint">
         {state === 'error'
           ? 'Não conseguimos montar o pack agora. Tente de novo ou fale com nosso time.'
-          : 'Uma página com foto, ficha técnica, gravação, prazo e QR para esta página.'}
+          : 'Ficha, foto, gravação, prazo e QR em PDF.'}
       </p>
     </div>
   );
