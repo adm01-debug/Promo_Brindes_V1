@@ -152,20 +152,23 @@ test('tendencia reprova campo nao previsto e titulo curto', () => {
 });
 
 test('cartao sem recorrente e sem expiraEm reprova pela regra de dominio', () => {
-  const { expiraEm, ...semValidade } = BASE_TREND;
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
   const { errors } = checkTrendRules(semValidade);
   assert.ok(errors.some((e) => e.includes('expiraEm')));
 });
 
 test('cartao recorrente dispensa expiraEm e avisa para revisar a fonte', () => {
-  const { expiraEm, ...semValidade } = BASE_TREND;
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
   const { errors, warnings } = checkTrendRules({ ...semValidade, recorrente: { mes: 12, dia: 1 } });
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => /revista/.test(w)));
 });
 
 test('recorrente com data impossivel reprova', () => {
-  const { expiraEm, ...semValidade } = BASE_TREND;
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
   const { errors } = checkTrendRules({ ...semValidade, recorrente: { mes: 2, dia: 30 } });
   assert.ok(errors.some((e) => e.includes('recorrente')));
 });
@@ -182,6 +185,7 @@ test('publicadoEm no futuro e permitido, apenas avisado (U13)', () => {
 });
 
 test('validateTrendSchema aceita recorrente previsto no esquema', () => {
-  const { expiraEm, ...semValidade } = BASE_TREND;
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
   assert.deepEqual(validateTrendSchema({ ...semValidade, recorrente: { mes: 12, dia: 1 } }, TREND_SCHEMA), []);
 });
