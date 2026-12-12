@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "11ea1100b3305bc772b9b2ba1d2f329835ec73bf",
+  "sha": "8f2e8100d66f80ec5db8643829841ebece646476",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 06:27 UTC",
-  "files_total": 1110,
-  "code_files": 774,
-  "code_lines": 121603,
+  "generated_at": "2026-12-12 07:31 UTC",
+  "files_total": 1111,
+  "code_files": 775,
+  "code_lines": 121630,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "b86633c436277bdf",
+ "facts_hash": "fdccd691a898d967",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 373,
+   ".ts": 374,
    ".sql": 154,
    ".tsx": 144,
    ".mjs": 94,
@@ -10007,7 +10007,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -10052,7 +10052,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -10075,7 +10075,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "",
@@ -10120,7 +10120,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "/admin/contatos",
@@ -10210,7 +10210,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "/datas-comemorativas",
@@ -10348,7 +10348,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -10366,7 +10366,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "/produto/:identifier",
@@ -11533,7 +11533,7 @@
   {
    "module": "src/components",
    "files": 64,
-   "lines": 6165,
+   "lines": 6166,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11699,8 +11699,8 @@
   },
   {
    "module": "src/lib",
-   "files": 175,
-   "lines": 16836,
+   "files": 176,
+   "lines": 16860,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11725,6 +11725,7 @@
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
     "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
     "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft",
+    "contactEmail.ts: CONTACT_EMAIL, contactEmailHref",
     "contactRequest.ts: buildContactPayload, buildContactEmailHref, ContactSubmitResult, submitContactRequest",
     "controllerIdentity.ts: DATA_CONTROLLER_NAME, DATA_CONTROLLER_LEGAL_NAME, DATA_CONTROLLER_TAX_ID, DATA_CONTROLLER_ADDRESS, PRIVACY_CONTACT_EMAIL, DPO_NAME",
     "customerAccount.ts: CustomerAccessReport, CustomerDataExport, CustomerProfileCorrection, isProposalExpired, customerStatusOptions, customerStatusLabel",
@@ -11741,8 +11742,7 @@
     "images.ts: replaceBrokenProductImage",
     "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity",
     "kitDraft.ts: KitDraftComponent, KitDraft, KitTemplateOption, kitDraftFromState, hasKitContent, saveKitDraft",
-    "localStore.ts: getLocal, setLocal, removeLocal, sweepExpiredLocal, clearLocalPrefix, LOCAL_STORE_PREFIX",
-    "navigation.ts: NavSection, navSections, navItems, navLabelFor, QUOTE_PAGE_LABEL, CUSTOMER_AREA_LABEL"
+    "localStore.ts: getLocal, setLocal, removeLocal, sweepExpiredLocal, clearLocalPrefix, LOCAL_STORE_PREFIX"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11814,6 +11814,7 @@
     "src/lib/contactChannels.ts",
     "src/lib/contactDraft.test.ts",
     "src/lib/contactDraft.ts",
+    "src/lib/contactEmail.ts",
     "src/lib/contactRequest.test.ts",
     "src/lib/contactRequest.ts",
     "src/lib/controllerIdentity.test.ts",
@@ -11846,14 +11847,13 @@
     "src/lib/kitBuilder.ts",
     "src/lib/kitDraft.test.ts",
     "src/lib/kitDraft.ts",
-    "src/lib/localStore.test.ts",
-    "src/lib/localStore.ts"
+    "src/lib/localStore.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 47,
-   "lines": 8651,
+   "lines": 8653,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17563,11 +17563,6 @@
     "value": "'24 horas nesta aba do navegador'"
    },
    {
-    "file": "src/lib/contactRequest.ts",
-    "name": "DEFAULT_CONTACT_EMAIL",
-    "value": "'adm01@promobrindes.com.br'"
-   },
-   {
     "file": "src/lib/controllerIdentity.ts",
     "name": "DATA_PROTECTION_AUTHORITY",
     "value": "'Autoridade Nacional de Proteção de Dados (ANPD)'"
@@ -17661,11 +17656,6 @@
     "file": "src/lib/quoteRepeat.ts",
     "name": "MAX_AGE_MS",
     "value": "30 * 60 * 1_000"
-   },
-   {
-    "file": "src/lib/quoteRequest.ts",
-    "name": "DEFAULT_CONTACT_EMAIL",
-    "value": "'adm01@promobrindes.com.br'"
    },
    {
     "file": "src/lib/recentSearches.ts",
@@ -50837,7 +50827,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 454,
+   "lines": 455,
    "exports": [
     "function Layout"
    ],
@@ -52928,6 +52918,15 @@
     "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    ]
   },
+  "src/lib/contactEmail.ts": {
+   "path": "src/lib/contactEmail.ts",
+   "lines": 20,
+   "exports": [
+    "const CONTACT_EMAIL",
+    "function contactEmailHref"
+   ],
+   "doc": "E-mail de contato comercial num unico lugar (D12/PF-126). Antes o endereco estava repetido em Layout, ContactPage, PrivacyPage, no JSON-LD do index.html e como valor padrao dos construtores de link de orcamento e contato. `VITE_CONTACT_EMAIL` continua sendo a fonte; sem a variavel, o endereco public …"
+  },
   "src/lib/contactRequest.test.ts": {
    "path": "src/lib/contactRequest.test.ts",
    "lines": 62,
@@ -52944,7 +52943,7 @@
   },
   "src/lib/contactRequest.ts": {
    "path": "src/lib/contactRequest.ts",
-   "lines": 56,
+   "lines": 57,
    "exports": [
     "function buildContactPayload",
     "function buildContactEmailHref",
@@ -52954,12 +52953,6 @@
    "env": [
     "VITE_CONTACT_EMAIL",
     "VITE_CONTACT_REQUEST_ENDPOINT"
-   ],
-   "params": [
-    {
-     "name": "DEFAULT_CONTACT_EMAIL",
-     "value": "'adm01@promobrindes.com.br'"
-    }
    ]
   },
   "src/lib/controllerIdentity.test.ts": {
@@ -52975,7 +52968,7 @@
   },
   "src/lib/controllerIdentity.ts": {
    "path": "src/lib/controllerIdentity.ts",
-   "lines": 53,
+   "lines": 55,
    "exports": [
     "const DATA_CONTROLLER_NAME",
     "const DATA_CONTROLLER_LEGAL_NAME",
@@ -54225,7 +54218,7 @@
   },
   "src/lib/quoteRequest.ts": {
    "path": "src/lib/quoteRequest.ts",
-   "lines": 114,
+   "lines": 115,
    "exports": [
     "function sanitizeLeadPageUrl",
     "function buildQuotePayload",
@@ -54236,12 +54229,6 @@
    "env": [
     "VITE_CONTACT_EMAIL",
     "VITE_QUOTE_REQUEST_ENDPOINT"
-   ],
-   "params": [
-    {
-     "name": "DEFAULT_CONTACT_EMAIL",
-     "value": "'adm01@promobrindes.com.br'"
-    }
    ],
    "rule_comments": [
     "E-190: o prazo sai do campo de data como AAAA-MM-DD; no e-mail vai por extenso."
@@ -55558,7 +55545,7 @@
   },
   "src/pages/ContactPage.tsx": {
    "path": "src/pages/ContactPage.tsx",
-   "lines": 38,
+   "lines": 39,
    "exports": [
     "function ContactPage"
    ]
@@ -55948,7 +55935,7 @@
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 94,
+   "lines": 95,
    "exports": [
     "function PrivacyPage"
    ],
@@ -59475,10 +59462,26 @@
   }
  },
  "git": {
-  "sha": "11ea1100b3305bc772b9b2ba1d2f329835ec73bf",
+  "sha": "8f2e8100d66f80ec5db8643829841ebece646476",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8f2e810",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: e-mail comercial num unico helper (D12/PF-126) (#550)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/Layout.tsx",
+     "src/lib/contactEmail.ts",
+     "src/lib/contactRequest.ts",
+     "src/lib/controllerIdentity.ts",
+     "src/lib/quoteRequest.ts",
+     "src/pages/ContactPage.tsx",
+     "src/pages/PrivacyPage.tsx"
+    ]
+   },
    {
     "sha": "11ea110",
     "date": "2026-12-12",
@@ -60013,18 +60016,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "e2e/smoke.spec.ts"
     ]
-   },
-   {
-    "sha": "f6a5f07",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: nome do produto no aviso do rodapé e estilo do carregar mais do kit (#514)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/Layout.addNotice.test.tsx",
-     "src/components/Layout.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
@@ -60041,11 +60032,11 @@
     5
    ],
    [
-    "package.json",
+    "src/pages/PrivacyPage.tsx",
     4
    ],
    [
-    "src/styles.css",
+    "package.json",
     4
    ],
    [
@@ -60069,7 +60060,7 @@
     3
    ],
    [
-    "src/pages/PrivacyPage.tsx",
+    "src/styles.css",
     3
    ],
    [
@@ -60083,6 +60074,10 @@
    [
     "docs/agentes/vercel-deploy.md",
     3
+   ],
+   [
+    "src/components/Layout.tsx",
+    2
    ],
    [
     "src/lib/customerAccount.ts",
@@ -60102,10 +60097,6 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    2
-   ],
-   [
-    "docs/DATABASE_SCHEMA.md",
     2
    ]
   ]

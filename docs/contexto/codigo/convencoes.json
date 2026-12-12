@@ -15,7 +15,7 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (92)",
+   "src/lib (93)",
    "api/_lib (34)",
    "src/context (3)"
   ],
@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: e-mail comercial num unico helper (D12/PF-126) (#550)",
    "fix: voltar pelo historico medido com a superficie back (N-027) (#552)",
    "test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)",
    "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)",
-   "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)",
-   "chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)"
+   "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

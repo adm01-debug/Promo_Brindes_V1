@@ -410,6 +410,7 @@
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/contactChannels.ts",
+   "src/lib/contactEmail.ts",
    "src/lib/dialogLayer.ts",
    "src/lib/hooks.ts",
    "src/lib/navigation.ts",
@@ -598,9 +599,13 @@
   ],
   "src/lib/contactRequest.ts": [
    "shared/privacyNotice.ts",
+   "src/lib/contactEmail.ts",
    "src/lib/http.ts",
    "src/lib/quoteRequest.ts",
    "src/types.ts"
+  ],
+  "src/lib/controllerIdentity.ts": [
+   "src/lib/contactEmail.ts"
   ],
   "src/lib/customerAccount.ts": [
    "shared/contactRules.ts",
@@ -706,6 +711,7 @@
   "src/lib/quoteRequest.ts": [
    "shared/privacyNotice.ts",
    "src/lib/campaignBrief.ts",
+   "src/lib/contactEmail.ts",
    "src/lib/http.ts",
    "src/lib/quoteBriefing.ts",
    "src/lib/quoteConfirmation.ts",
@@ -874,6 +880,7 @@
    "src/components/Seo.tsx",
    "src/lib/analytics.ts",
    "src/lib/contactChannels.ts",
+   "src/lib/contactEmail.ts",
    "src/lib/navigation.ts",
    "src/lib/whatsappContact.ts",
    "src/pages/contact.css"
@@ -986,6 +993,7 @@
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/lib/analyticsConsent.ts",
+   "src/lib/contactEmail.ts",
    "src/lib/controllerIdentity.ts"
   ],
   "src/pages/ProductPage.tsx": [

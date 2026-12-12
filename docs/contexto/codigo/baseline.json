@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11ea1100b3305bc772b9b2ba1d2f329835ec73bf",
+  "commit": "8f2e8100d66f80ec5db8643829841ebece646476",
   "branch": "main",
-  "data_commit": "2026-12-12T04:55:23Z",
+  "data_commit": "2026-12-12T06:24:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8f2e810",
+    "data": "2026-12-12",
+    "assunto": "fix: e-mail comercial num unico helper (D12/PF-126) (#550)"
+   },
    {
     "sha": "11ea110",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "b311003",
     "data": "2026-12-09",
     "assunto": "fix(ci): drift do banco descobre a porta real do Postgres local (#522)"
-   },
-   {
-    "sha": "46489ae",
-    "data": "2026-12-09",
-    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 95
+    "mudancas": 96
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 95
+    "mudancas": 96
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "src/styles.css",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -294,14 +294,14 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/QuotePage.context.test.tsx",
+    "arquivo": "src/pages/PrivacyPage.tsx",
     "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1293,
-  "arquivos_codigo": 619,
-  "linhas_codigo": 94517,
+  "arquivos_total": 1294,
+  "arquivos_codigo": 620,
+  "linhas_codigo": 94544,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -788,15 +788,15 @@
   },
   "src/components": {
    "arquivos": 64,
-   "linhas": 6165
+   "linhas": 6166
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1127
   },
   "src/lib": {
-   "arquivos": 175,
-   "linhas": 16836
+   "arquivos": 176,
+   "linhas": 16860
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -804,7 +804,7 @@
   },
   "src/pages": {
    "arquivos": 47,
-   "linhas": 8651
+   "linhas": 8653
   },
   "src/test": {
    "arquivos": 1,
@@ -1086,7 +1086,7 @@
   },
   {
    "arquivo": "src/components/Layout.tsx",
-   "linhas": 454
+   "linhas": 455
   },
   {
    "arquivo": "api/_lib/commercialTeamAlerts.ts",

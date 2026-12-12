@@ -296,7 +296,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 454,
+   "linhas": 455,
    "dominio": "components",
    "hooks_locais": [
     "useBackgroundInert",
@@ -693,7 +693,7 @@
     "ContactPage"
    ],
    "export_default": "ContactPage",
-   "linhas": 38,
+   "linhas": 39,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -837,7 +837,7 @@
     "PrivacyPage"
    ],
    "export_default": "PrivacyPage",
-   "linhas": 94,
+   "linhas": 95,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

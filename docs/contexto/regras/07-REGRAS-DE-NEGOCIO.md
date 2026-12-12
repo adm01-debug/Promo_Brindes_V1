@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11ea1100b3` · branch `main` · 2026-12-12 06:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f2e8100d6` · branch `main` · 2026-12-12 07:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1270,7 +1270,6 @@ _nenhum item encontrado_
 | `COMMERCIAL_OPENING_HOURS` | `'Mo-Fr 09:00-18:00'` | `src/lib/contactChannels.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/contactDraft.ts` |
 | `CONTACT_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/contactDraft.ts` |
-| `DEFAULT_CONTACT_EMAIL` | `'adm01@promobrindes.com.br'` | `src/lib/contactRequest.ts` |
 | `DATA_PROTECTION_AUTHORITY` | `'Autoridade Nacional de Proteção de Dados (ANPD)'` | `src/lib/controllerIdentity.ts` |
 | `CATALOG_CACHE_LIMIT` | `30` | `src/lib/hooks.ts` |
 | `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
@@ -1290,7 +1289,6 @@ _nenhum item encontrado_
 | `MAX_QUANTITY` | `999_999` | `src/lib/quoteItems.ts` |
 | `MAX_AGE_MS` | `7 * 24 * 60 * 60 * 1000` | `src/lib/quoteReceipt.ts` |
 | `MAX_AGE_MS` | `30 * 60 * 1_000` | `src/lib/quoteRepeat.ts` |
-| `DEFAULT_CONTACT_EMAIL` | `'adm01@promobrindes.com.br'` | `src/lib/quoteRequest.ts` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/lib/recentSearches.ts` |
 | `MAX_LENGTH` | `60` | `src/lib/recentSearches.ts` |
 | `TITLE_APPLIED_EVENT` | `'promo:title-applied'` | `src/lib/routeAnnouncement.ts` |

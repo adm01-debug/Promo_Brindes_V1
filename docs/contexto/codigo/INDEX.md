@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11ea1100b3305bc772b9b2ba1d2f329835ec73bf` (2026-12-12T04:55:23Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8f2e8100d66f80ec5db8643829841ebece646476` (2026-12-12T06:24:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (517), Markdown (221), SQL (154), JavaScript (95), JSON (39), YAML (26), CSS (11), Python (8)
+- linguagens: TypeScript (518), Markdown (221), SQL (154), JavaScript (95), JSON (39), YAML (26), CSS (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1293 |
-| arquivos_codigo | 619 |
-| linhas_codigo | 94517 |
+| arquivos_total | 1294 |
+| arquivos_codigo | 620 |
+| linhas_codigo | 94544 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
@@ -57,7 +57,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (23)
 - componentes: src/components (35), src/pages (23), src/context (2)
 - hooks: src/lib (12), src/context (2)
-- servicos_logica: src/lib (92), api/_lib (34), src/context (3)
+- servicos_logica: src/lib (93), api/_lib (34), src/context (3)
 - testes: tests/ (149), co-localizado (*.test) (141), e2e/ (26)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | api/_lib | 0 | 0 | 34 | 0 | 0 | 0 |
 | components | 0 | 0 | 36 | 14 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 90 | 16 | 0 | 0 |
+| lib | 0 | 0 | 91 | 16 | 0 | 0 |
 | pages | 8 | 23 | 23 | 14 | 0 | 0 |
 | shared | 0 | 0 | 19 | 0 | 0 | 0 |
 
@@ -183,9 +183,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (95)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (96)
 - e2e/smoke.spec.ts (50)
-- package.json (43)
+- package.json (42)
 - src/styles.css (37)
 - src/pages/QuotePage.tsx (33)
 - scripts/check-performance-budget.mjs (31)
@@ -193,7 +193,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/DATABASE_DICTIONARY.md (27)
 - tests/check-performance-budget.node.mjs (27)
 - analise-prs/funcionalidades.csv (26)
-- src/components/Layout.tsx (22)
+- src/components/Layout.tsx (23)
 - docs/DATABASE_SCHEMA.md (20)
 - package-lock.json (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
@@ -437,6 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `8f2e810` fix: e-mail comercial num unico helper (D12/PF-126) (#550)
 - 2026-12-12 `11ea110` fix: voltar pelo historico medido com a superficie back (N-027) (#552)
 - 2026-12-12 `a8fdc0b` test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)
 - 2026-12-12 `b7b9743` fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)
@@ -451,7 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `3efd125` feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)
 - 2026-12-11 `94b3c0d` feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)
 - 2026-12-11 `2a4c3b1` feat(image): utilitários de fundo branco e paleta de cores (Z-241, Z-242)
-- 2026-12-11 `23efbbf` docs(decisoes): issue #350 — 37 funções SECURITY DEFINER aceitas por design
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
