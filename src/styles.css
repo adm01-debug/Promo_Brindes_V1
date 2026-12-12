@@ -2780,6 +2780,9 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
    controles nem reintroduzir a quarta coluna no PDF. */
 @media print {
   @page { size: A4; margin: 14mm; }
+  /* UX55: o PDF é documento, não tela. Atalhos de teclado (inclusive os que
+     aparecem após receber foco) não podem sair impressos. */
+  .skip-link, .section-skip-links,
   .utility-bar, .site-header, .site-footer, .mobile-selection-fab, .quote-print-button, .quote-faq-wrap, .compare-tray, .quote-item__remove, .quote-section-heading > button, .add-more-link, .quote-submit, .quote-item__decision, .quote-item__quantity { display: none !important; }
   body { color: #000; background: #fff; }
   main, .quote-layout, .quote-items, .quote-items__list { display: block !important; width: 100% !important; max-width: none !important; }
