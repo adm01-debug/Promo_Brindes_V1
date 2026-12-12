@@ -4,13 +4,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import SharedSelectionPage from './SharedSelectionPage';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 
-const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn() }));
+const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchPersistent: vi.fn() }));
 
 vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
   trackFunnelEvent: mocks.track,
 }));
 vi.mock('../lib/catalog', () => ({ fetchProductsByIds: mocks.fetchProductsByIds }));
+vi.mock('../lib/siteFeatureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/siteFeatureFlags')>()),
+  persistentSharedSelectionsEnabled: true,
+}));
+vi.mock('../lib/sharedSelection', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/sharedSelection')>()),
+  fetchPersistentSharedSelection: mocks.fetchPersistent,
+}));
+
+const persistentToken = '11111111-1111-4111-8111-111111111111';
 
 const product = {
   id: '11111111-1111-4111-8111-111111111111', name: 'Mochila', sku: 'MO-42', slug: 'mochila',
@@ -31,6 +41,7 @@ describe('SharedSelectionPage telemetria', () => {
   beforeEach(() => {
     mocks.track.mockClear();
     mocks.fetchProductsByIds.mockReset();
+    mocks.fetchPersistent.mockReset();
   });
   afterEach(() => vi.clearAllMocks());
 
@@ -48,5 +59,22 @@ describe('SharedSelectionPage telemetria', () => {
     // uma regressão que emitisse o evento ao tratar a rejeição passar despercebida.
     expect(await screen.findByText('Não foi possível consultar esta seleção agora.')).toBeInTheDocument();
     expect(mocks.track).not.toHaveBeenCalledWith('shared_selection_opened', expect.anything());
+  });
+
+  // UX57: expirar ou revogar é estado final; repetir a consulta nunca resolve.
+  it('link expirado oferece o catálogo, sem repetir e sem copiar', async () => {
+    mocks.fetchPersistent.mockResolvedValue(null);
+    render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByText('Este link expirou ou foi revogado.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Tentar novamente' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Copiar link/ })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Ver o catálogo' })).toHaveAttribute('href', '/catalogo');
+  });
+
+  it('falha de consulta continua sendo erro transitório, com repetir', async () => {
+    mocks.fetchPersistent.mockRejectedValue(new Error('offline'));
+    render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Ver o catálogo' })).toBeNull();
   });
 });
