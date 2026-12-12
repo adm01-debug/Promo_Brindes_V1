@@ -51,6 +51,13 @@ describe('RPCs da Área do Cliente', () => {
       .rejects.toThrow(ADJUSTMENT_PENDING_LIMIT_MESSAGE);
   });
 
+  it('traduz o estouro de 5 ajustes por hora em mensagem própria (CONTRACTS-rate_limit_adjustment)', async () => {
+    rpc.mockReturnValue(response({ data: null, error: { message: 'rate_limit_exceeded' } }));
+
+    await expect(requestMyQuoteAdjustment(quoteId, 'Preciso rever a quantidade.', 'request-001'))
+      .rejects.toThrow('Você enviou 5 ajustes nesta última hora');
+  });
+
   it('não transforma uma resposta de claim inesperada em sucesso', async () => {
     rpc.mockReturnValue(response({ data: { claimed: '1' }, error: null }));
 
