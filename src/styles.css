@@ -2437,6 +2437,10 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .customer-quote-card dt { display: flex; align-items:center; gap: 6px; color: var(--muted); }
 .customer-quote-card dd { margin: 0; text-align: right; }
 .customer-quote-card > a { display: inline-flex; align-items:center; min-height: 44px; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #d5d2ca; color: var(--ink); font-size: .76rem; font-weight: 850; }
+.customer-quote-card > p.customer-quote-card__wait { display: flex; align-items:center; gap: 7px; min-height: 0; margin: 0 0 18px; padding: 9px 12px; border-radius: 10px; font-size: .72rem; font-weight: 750; }
+.customer-quote-card > p.customer-quote-card__wait.is-ok { color: #143c53; background: #e6f1f7; }
+.customer-quote-card > p.customer-quote-card__wait.is-warning { color: #6b3d05; background: #fff2d9; }
+.customer-quote-card > p.customer-quote-card__wait.is-late { color: #75300e; background: #ffe4d6; }
 .customer-results-state, .customer-empty { padding: 70px 24px; text-align: center; }
 .customer-results-state--error { color: #7d221c; }
 .customer-results-state button { display: block; margin: 15px auto 0; }
