@@ -5,6 +5,8 @@
  * cadastral da empresa não fica versionado no código. Sem a variável, a página
  * de privacidade não inventa dado nenhum — mostra o nome do site e a pendência.
  */
+import { CONTACT_EMAIL } from './contactEmail';
+
 const siteName = 'Promo Brindes';
 
 function readEnv(name: string): string {
@@ -17,7 +19,7 @@ export const DATA_CONTROLLER_LEGAL_NAME = readEnv('VITE_SITE_CONTROLLER_LEGAL_NA
 export const DATA_CONTROLLER_TAX_ID = readEnv('VITE_SITE_CONTROLLER_TAX_ID');
 export const DATA_CONTROLLER_ADDRESS = readEnv('VITE_SITE_CONTROLLER_ADDRESS');
 
-export const PRIVACY_CONTACT_EMAIL = readEnv('VITE_CONTACT_EMAIL') || 'adm01@promobrindes.com.br';
+export const PRIVACY_CONTACT_EMAIL = CONTACT_EMAIL;
 
 export const DPO_NAME = readEnv('VITE_SITE_DPO_NAME');
 export const DPO_EMAIL = readEnv('VITE_SITE_DPO_EMAIL') || PRIVACY_CONTACT_EMAIL;
