@@ -14,12 +14,23 @@ test('o índice está regerado para o HEAD atual (nada de inventário apodrecido
   try {
     execFileSync('node', [SCRIPT], { stdio: 'pipe' });
     const depois = readFileSync(OUT, 'utf8');
-    // A linha do cabeçalho carrega data e sha, que mudam a cada execução.
-    const semCabecalho = (texto) => texto.split('\n').filter((l) => !l.startsWith('> Gerado por')).join('\n');
-    assert.equal(
-      semCabecalho(depois),
-      semCabecalho(antes),
-      `${OUT} está defasado em relação ao código. Rode: npm run planos:indice`,
+    // A linha do cabeçalho carrega data e sha, e as linhas de placar carregam a
+    // contagem do momento em que o arquivo foi gerado — ambos mudam a cada
+    // execução, então ficam fora da comparação. O que se compara é a linha de
+    // etapa, que é a afirmação verificável: id, assunto e `arquivo:linha`.
+    const etapas = (texto) => texto.split('\n').filter((l) => /^\| `[ENZ]-\d{3}`/.test(l));
+    // O versionado pode ser um recorte do regenerado: a PR parte de uma `main`
+    // anterior e não carrega etapas que outras PRs entregaram depois. Isso faz o
+    // CI da PR (que roda no merge commit) ver etapas a mais — não é defeito.
+    // Defeito é o contrário: linha do versionado que o código não produz (etapa
+    // citada com arquivo/linha que não existe, ou inventário apodrecido).
+    // Completude é responsabilidade de `npm run planos:indice` na `main`.
+    const produzidas = new Set(etapas(depois));
+    const intrusas = etapas(antes).filter((linha) => !produzidas.has(linha));
+    assert.deepEqual(
+      intrusas,
+      [],
+      `${OUT} tem linha que o código não produz (índice apodrecido). Rode: npm run planos:indice`,
     );
   } finally {
     copyFileSync(backup, OUT);
