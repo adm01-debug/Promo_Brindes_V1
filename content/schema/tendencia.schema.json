@@ -8,8 +8,7 @@
   "required": [
     "titulo",
     "fonte",
-    "publicadoEm",
-    "expiraEm"
+    "publicadoEm"
   ],
   "properties": {
     "titulo": {
@@ -83,6 +82,27 @@
         "legenda": {
           "type": "string",
           "maxLength": 120
+        }
+      }
+    },
+    "recorrente": {
+      "description": "Cartao que volta todo ano nessa data; a fonte volta marcada para revisar (Q10).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mes",
+        "dia"
+      ],
+      "properties": {
+        "mes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "dia": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
         }
       }
     },

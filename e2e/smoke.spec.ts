@@ -983,7 +983,7 @@ test('envio confirmado remove contato e consentimento do rascunho da aba', async
   await expect(page.getByRole('heading', { name: 'Pessoa, recebemos sua seleção com 1 produto.' })).toBeVisible();
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('promo-brindes:quote-selection:v1'))).toBeNull();
   await expect(page.getByRole('heading', { name: 'O que acontece agora' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Confirmações' })).toBeVisible();
@@ -1149,7 +1149,7 @@ test('resposta persistida finaliza o briefing antes do vínculo opcional de arqu
   await expect(page.getByText('Briefing recebido; vínculo dos arquivos pendente')).toBeVisible();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-attempt'))).toBeNull();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{"items":[]}').items.length)).toBe(0);
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
 
   await page.getByRole('link', { name: 'Voltar ao catálogo' }).click();
   releaseClaim();
@@ -1196,7 +1196,7 @@ test('logout em outra aba invalida contato e consentimento do briefing aberto', 
   await page.goto('/orcamento');
   await page.locator('#email').fill(user.email);
   await page.getByRole('checkbox', { name: /Li o aviso de privacidade/ }).check();
-  await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem('promo-brindes:quote-draft:v1') || 'null')?.contact?.email)).toBe(user.email);
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-draft:v1') || 'null')?.contact?.email)).toBe(user.email);
 
   const account = await context.newPage();
   await mockCatalog(account);
@@ -1215,7 +1215,7 @@ test('logout em outra aba invalida contato e consentimento do briefing aberto', 
 
   // A regressão real do R08: editar outro campo não pode regravar o contato anterior.
   await page.locator('#company').fill('Outra pessoa usando o navegador');
-  await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem('promo-brindes:quote-draft:v1') || 'null')?.contact?.email || '')).toBe('');
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-draft:v1') || 'null')?.contact?.email || '')).toBe('');
 });
 
 test('sair encerra a sessão e o próximo briefing aberto começa limpo', async ({ page }) => {
@@ -1237,7 +1237,7 @@ test('sair encerra a sessão e o próximo briefing aberto começa limpo', async 
   await page.evaluate(({ session, product }) => {
     localStorage.setItem('promo-brindes-customer-session', JSON.stringify(session));
     localStorage.setItem('promo-brindes:quote-selection:v1', JSON.stringify({ items: [{ key: `${product.id}::sem-cor`, productId: product.id, slug: product.slug, name: product.name, sku: product.sku, imageUrl: product.primary_image_url, quantity: 100, minQuantity: 50 }] }));
-    sessionStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify({ contact: { name: 'Pessoa', company: 'Empresa', email: session.user.email, phone: '', city: '', deadline: '', notes: '', privacyAccepted: true, whatsappCopyAccepted: false }, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify({ contact: { name: 'Pessoa', company: 'Empresa', email: session.user.email, phone: '', city: '', deadline: '', notes: '', privacyAccepted: true, whatsappCopyAccepted: false }, updatedAt: new Date().toISOString() }));
   }, { session: synthenticCustomerSession(user), product });
   await page.reload();
   await page.waitForLoadState('networkidle');
@@ -1248,7 +1248,7 @@ test('sair encerra a sessão e o próximo briefing aberto começa limpo', async 
   await page.goto('/orcamento');
   await expect(page.locator('#email')).toHaveValue('');
   await expect(page.getByRole('checkbox', { name: /Li o aviso de privacidade/ })).not.toBeChecked();
-  expect(await page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
 });
 
 test('logout durante envio em andamento não mostra sucesso nem erro de outra pessoa', async ({ page, context }) => {
@@ -1568,6 +1568,12 @@ test('rotas de conversão não estouram a largura em 360 px (E-161)', async ({ p
   const toggle = page.getByRole('button', { name: 'Ver comparação' });
   if (await toggle.isVisible()) await toggle.click();
   await expectNoHorizontalOverflow(page, 'catálogo com comparação aberta');
+  // Z-127: o veredito do duelo não pode fazer a tray aberta cobrir as ações do
+  // card; com o teto e a rolagem interna, o botão de adicionar segue alcançável.
+  const tray = page.locator('.compare-tray.is-expanded');
+  const trayBox = await tray.boundingBox();
+  expect(trayBox ? trayBox.height : 0, 'a tray aberta cobre a página inteira').toBeLessThanOrEqual(Math.round(760 * 0.5));
+  await expect(page.getByRole('note').filter({ hasText: /Preço, prazo e amostra são confirmados no briefing/ })).toBeVisible();
   await page.getByRole('button', { name: /Adicionar Mochila Executiva Sustentável à seleção/ }).click();
   await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
   await expectNoHorizontalOverflow(page, 'painel de seleção aberto');

@@ -362,7 +362,7 @@ export default function QuotePage() {
         // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
         setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
       } else {
-        setDraftNotice('Não foi possível salvar o rascunho nesta aba. Os campos continuam visíveis até você sair da página.');
+        setDraftNotice('Não foi possível salvar o rascunho neste navegador. Os campos continuam visíveis até você sair da página.');
       }
     }, QUOTE_DRAFT_SAVE_DELAY_MS);
     return () => window.clearTimeout(timeout);

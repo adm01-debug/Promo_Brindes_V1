@@ -97,7 +97,7 @@ describe('inicialização da autenticação do cliente', () => {
   });
 
   it('limpa dados pessoais de visitante anônimo antes de aceitar um login posterior', async () => {
-    sessionStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify({ contact: { email: 'visitante@exemplo.test' } }));
+    localStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify({ contact: { email: 'visitante@exemplo.test' } }));
     sessionStorage.setItem('promo-brindes:quote-attempt', JSON.stringify({ key: 'attempt-visitante' }));
     sessionStorage.setItem('promo-brindes:quote-repeat:v1', JSON.stringify({ quoteId: 'repeat-visitante' }));
     mocks.getSession.mockResolvedValue({ data: { session: null }, error: null });
