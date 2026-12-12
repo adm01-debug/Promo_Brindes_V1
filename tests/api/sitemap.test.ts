@@ -145,10 +145,11 @@ describe('sitemap público', () => {
   });
 });
 
-// E-134: toda entrada de produto saía sem <lastmod>, então o mecanismo de busca
-// não tinha como saber se valia reindexar. A view canônica do site expõe só
-// `created_at` (36 colunas, conferido no banco); a de reserva expõe `updated_at`.
-describe('data de modificação das entradas de produto (E-134)', () => {
+// D16(b): o sitemap fica SEM <lastmod> nos produtos até o canônico publicar
+// `updated_at`. `created_at` não é data de modificação, então nunca vira lastmod.
+// A view canônica do site expõe só `created_at` (36 colunas, conferido no banco);
+// só a de reserva expõe `updated_at`.
+describe('data de modificação das entradas de produto (D16)', () => {
   afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
   function comProdutos(linhas: Array<Record<string, unknown>>) {
@@ -162,7 +163,7 @@ describe('data de modificação das entradas de produto (E-134)', () => {
     return pedidos;
   }
 
-  it('publica lastmod em TODA entrada de produto', async () => {
+  it('sem updated_at na fonte, produto sai sem lastmod (created_at não é modificação)', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     comProdutos([
       { id: 'a', slug: 'mochila', created_at: '2026-09-08T10:00:00Z' },
@@ -173,9 +174,9 @@ describe('data de modificação das entradas de produto (E-134)', () => {
 
     const entradasDeProduto = result.body.split('<url>').filter((bloco) => bloco.includes('/produto/'));
     expect(entradasDeProduto).toHaveLength(2);
-    for (const entrada of entradasDeProduto) expect(entrada).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
-    expect(result.body).toContain('<lastmod>2026-09-08</lastmod>');
-    expect(result.body).toContain('<lastmod>2026-10-01</lastmod>');
+    for (const entrada of entradasDeProduto) expect(entrada).not.toContain('<lastmod>');
+    expect(result.body).not.toContain('<lastmod>2026-09-08</lastmod>');
+    expect(result.body).not.toContain('<lastmod>2026-10-01</lastmod>');
   });
 
   it('prefere updated_at quando a fonte oferece as duas datas', async () => {
