@@ -32,6 +32,7 @@ import {
   CAMPAIGN_SCALES,
 } from '../lib/campaignPresets';
 import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
+import { fetchProductsByIds } from '../lib/catalog';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
@@ -208,6 +209,33 @@ export default function QuotePage() {
   // enquanto aguarda o useEffect passivo da seleção recém-editada.
   latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle };
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
+  // UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um
+  // número genérico. A revalidação segue o caminho das referências salvas; se o
+  // produto não publica prazo, a seleção não recebe aviso.
+  const selectedProductIds = useMemo(
+    () => [...new Set(cart.items.map((item) => item.productId))].sort(),
+    [cart.items],
+  );
+  const [productionBusinessDays, setProductionBusinessDays] = useState<number | null>(null);
+  useEffect(() => {
+    if (selectedProductIds.length === 0) {
+      setProductionBusinessDays(null);
+      return;
+    }
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const products = await fetchProductsByIds(selectedProductIds, controller.signal, Math.min(selectedProductIds.length, 50));
+        const longest = products.reduce((max, product) => (
+          product.leadTimeDays && product.leadTimeDays > 0 ? Math.max(max, product.leadTimeDays) : max
+        ), 0);
+        if (!controller.signal.aborted) setProductionBusinessDays(longest > 0 ? longest : null);
+      } catch {
+        if (!controller.signal.aborted) setProductionBusinessDays(null);
+      }
+    })();
+    return () => controller.abort();
+  }, [selectedProductIds]);
   const campaignLabels = useMemo(() => campaignBriefLabels(cart.campaign), [cart.campaign]);
   const [campaignContextOpen, setCampaignContextOpen] = useState(false);
   const activeCampaign = cart.campaign;
@@ -236,8 +264,8 @@ export default function QuotePage() {
     clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   };
   const minimumDeadline = localDateInputValue();
-  const deadlineNotice = shortDeadlineNotice(contact.deadline);
-  const eventDateNotice = shortDeadlineNotice(briefing.eventDate);
+  const deadlineNotice = shortDeadlineNotice(contact.deadline, undefined, productionBusinessDays);
+  const eventDateNotice = shortDeadlineNotice(briefing.eventDate, undefined, productionBusinessDays);
   const hasSuccess = sent;
   // Atualizado no render, como `currentIdentityRef` acima: a limpeza de efeito
   // que dispara o abandono roda depois do último commit e precisa ler o estado
