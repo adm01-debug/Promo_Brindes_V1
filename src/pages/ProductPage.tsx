@@ -17,6 +17,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
+import { DownloadPackButton } from '../components/product/DownloadPackButton';
 import { ProductLimits } from '../components/ProductLimits';
 import { ReturnActions } from '../components/ReturnActions';
 import { ProductGallery } from '../components/ProductGallery';
@@ -214,6 +215,7 @@ export default function ProductPage() {
             </div>
 
             <button className="button button--green button--wide button--large" type="button" onClick={() => { const alreadySelected = cart.items.some((item) => item.productId === product.id); cart.addProduct(product, commitQuantityDraft(), selectedColor); if (alreadySelected) cart.setDrawerOpen(true, 'product'); }}><Plus size={19} /> Adicionar à minha seleção</button>
+            <DownloadPackButton product={product} color={selectedColor} />
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}

@@ -273,7 +273,15 @@ try {
   // Brotli. Folga de ~3,4 KiB sobre a medicao, mesmo criterio das demais
   // recalibracoes; o teto de pior caso mantem a mesma margem de 7 KiB acima do
   // teto de producao usada nas recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1163 : 1156));
+  // Recalibrado em 13/12/2026 de 1156/1163 para 1189/1196 KiB (Z-020, pack do
+  // produto em PDF): o gerador de PDF proprio (src/lib/productPack.ts) e o QR do
+  // link da pagina entram em chunk lazy de 26,3 KiB e o junta-dados em 2,3 KiB;
+  // a entrada cresce ~2 KiB com o botao e o evento de funil. Medicao local no
+  // mesmo build comparado: main (33f2bafa) 1154,1 KiB; esta branch 1184,6 KiB.
+  // Nenhuma dependencia nova de runtime alem de qrcode (importado so do core,
+  // sem os renderizadores). Folga de ~4 KiB sobre a medicao, mesmo criterio das
+  // recalibracoes anteriores; o teto de pior caso mantem a margem de 7 KiB.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1196 : 1189));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -388,7 +396,12 @@ try {
     // Recalibrado em 10/12/2026 de 330/332 para 332/334 KiB pelo mesmo motivo
     // do teto raw acima: a mesma medicao comparada deu 327,0 KiB Brotli na main
     // e 328,2 KiB nesta branch em producao (329,9 no pior caso).
-    rawBytes(WORST_CASE ? 334 : 332),
+    // Recalibrado em 13/12/2026 de 332/334 para 344/346 KiB pelo mesmo motivo do
+    // teto raw acima (Z-020, pack do produto em PDF): 340,5 KiB Brotli nesta
+    // branch contra 328,2 KiB da main (33f2bafa), medidos no mesmo build. ~4 KiB
+    // de folga em producao e pior caso 2 KiB acima, criterio das recalibracoes
+    // acima.
+    rawBytes(WORST_CASE ? 346 : 344),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,

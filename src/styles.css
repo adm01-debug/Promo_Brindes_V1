@@ -2992,3 +2992,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   .suppression-card { padding: 16px 14px; }
   .suppression-form .button { flex: 1 1 100%; }
 }
+
+/* Z-020: "Baixar o pack" fica logo abaixo de "Adicionar à minha seleção" e a
+   dica explica o que o arquivo traz sem empurrar o resto da ficha. */
+.product-pack { margin-top: 10px; }
+.product-pack__hint { margin: 8px 0 0; color: var(--muted, #66706a); font-size: .72rem; line-height: 1.45; }
