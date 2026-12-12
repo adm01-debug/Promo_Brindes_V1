@@ -267,7 +267,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-251 | CNPJ preenche empresa e setor | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-252 | Calendário da empresa na conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-253 | Apagamento e exportação cobrem o estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-254 | Aviso de privacidade: estúdio e flag de retorno | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-254 | Aviso de privacidade: estúdio e flag de retorno | entregue | #542 | 512d0fa4 | `src/pages/PrivacyPage.tsx` §4 (finalidade, base legal, retenção e como apagar das 6 tabelas do estúdio) · `shared/privacyNotice.ts` vigente 2026-12-12 e anterior 2026-12-09 até 2027-01-11 · migration `20261212150000_bump_privacy_notice_brand_studio.sql` (processo D8) · pgTAP `privacy_notice_versions` plan(7) · PR aberta para o dono (Gate B/T/D, DDL de produção) |
 | Z-255 | Estados vazios da conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-256 | Eventos do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-257 | e2e do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
