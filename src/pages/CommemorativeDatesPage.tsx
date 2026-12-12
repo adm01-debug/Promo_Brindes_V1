@@ -9,6 +9,7 @@ import { trackFunnelEvent } from '../lib/analytics';
 import { occasionAudienceContext, occasionCatalogUrl } from '../lib/campaignBrief';
 import { useOccasionFavorites } from '../lib/useOccasionFavorites';
 import {
+  agendaYearWarning,
   filterOccasions,
   leadWeeksWindow,
   monthNames,
@@ -146,6 +147,8 @@ export default function CommemorativeDatesPage() {
   // dispositivo a chave podia não virar junto e o hero mostrava uma data já
   // passada como "próxima" com o rótulo "Data realizada neste ano".
   const today = saoPauloToday(now).toISOString().slice(0, 10);
+  // Z-227 (Q11): dezembro sem a agenda do ano seguinte aparece como aviso.
+  const agendaNotice = agendaYearWarning(now);
   const availableYears = supportedCampaignYears(now);
   const currentYear = availableYears[0];
   const [params, setParams] = useSearchParams();
@@ -312,6 +315,7 @@ export default function CommemorativeDatesPage() {
       <section className="dates-planner section" id="agenda" aria-labelledby="dates-planner-title">
         <div className="container">
           <div className="dates-planner__heading"><div><span className="section-kicker">Seu ano, com intenção</span><h2 id="dates-planner-title">Encontre a ocasião certa para cada conexão.</h2></div><p>Filtre pelo público, abra as ideias e salve o que merece entrar no calendário do seu time.</p></div>
+          {agendaNotice && <p className="dates-planner__year-warning" role="status">{agendaNotice}</p>}
 
           <div className="dates-toolbar">
             <form role="search" onSubmit={submitSearch} className="dates-search">
