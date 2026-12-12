@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 04:58 UTC · HEAD em `11ea1100` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 06:06 UTC · HEAD em `23d16199` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -451,7 +451,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
 | `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:128`<br>`scripts/smoke-deployment.mjs:146` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2`<br>`tests/api/rateLimit.test.ts:2` |
-| `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:277`<br>`src/components/Layout.tsx:365`<br>`src/components/ProgressTrail.test.tsx:33` |
+| `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:277`<br>`scripts/check-performance-budget.mjs:400`<br>`src/components/Layout.tsx:365` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |
