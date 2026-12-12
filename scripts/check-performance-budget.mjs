@@ -397,7 +397,11 @@ try {
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
   // deixando 1,5 KiB de folga sob o teto antigo — abaixo do criterio de ~2 KiB
   // usado nas demais recalibracoes.
-  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(91));
+  // Recalibrado em 12/12/2026 de 91 para 93 KiB: a barra de progresso do Z-108
+  // (componente + frase, 0,5 KiB raw) entra no caminho critico junto com o
+  // Layout, e o pior caso mediu 91,0 KiB Brotli aqui — sem folga sob o teto de
+  // 91. Mesma margem de ~2 KiB das demais recalibracoes: 91,0 -> 93.
+  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(93));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
   console.log(
