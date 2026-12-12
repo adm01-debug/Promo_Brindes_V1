@@ -15,6 +15,10 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_PATH = path.join(ROOT, 'content/schema/produto.schema.json');
 const PRODUCTS_DIR = path.join(ROOT, 'content/produtos');
 const ALIASES_PATH = path.join(ROOT, 'content/aliases.json');
+const DATES_DIR = path.join(ROOT, 'content/datas');
+// Z-227/Q11: dezembro chegando sem a agenda do ano seguinte publicada.
+const AGENDA_CLOSING_WARNING_DAYS = 60;
+const DAY_MS = 86_400_000;
 const VIEW_CACHE_PATH = path.join(ROOT, '.cache/content-view-presence.json');
 const VIEW_CACHE_TTL_MS = 60 * 60 * 1000;
 
@@ -264,8 +268,21 @@ export async function checkViewPresence(skus, aliases, { fetchImpl = fetch } = {
   return warnings;
 }
 
+/**
+ * Z-227/Q11: avisa (nunca falha) quando faltam menos de 60 dias para o fim do
+ * ano e `content/datas/<ano+1>.json` ainda nao existe.
+ */
+export function agendaYearWarnings(now = new Date(), dir = DATES_DIR) {
+  const year = now.getUTCFullYear();
+  const daysLeft = Math.round((Date.UTC(year, 11, 31) - Date.UTC(year, now.getUTCMonth(), now.getUTCDate())) / DAY_MS);
+  if (daysLeft >= AGENDA_CLOSING_WARNING_DAYS) return [];
+  const nextFile = `${year + 1}.json`;
+  if (existsSync(path.join(dir, nextFile))) return [];
+  return [`faltam ${daysLeft} dia(s) para o fim de ${year} e content/datas/${nextFile} nao existe — publique a agenda ${year + 1} (Q11)`];
+}
+
 /** Varre todos os arquivos de `content/produtos/` e retorna erros e avisos. */
-export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir = PRODUCTS_DIR } = {}) {
+export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir = PRODUCTS_DIR, now = new Date() } = {}) {
   const schema = loadJson(SCHEMA_PATH);
   const aliases = existsSync(ALIASES_PATH) ? loadJson(ALIASES_PATH) : {};
   const files = listProductFiles(dir);
@@ -301,6 +318,8 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
   if (!skipNetwork && skus.length > 0) {
     warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
   }
+
+  warnings.push(...agendaYearWarnings(now));
 
   return { errors, warnings, fileCount: files.length };
 }
