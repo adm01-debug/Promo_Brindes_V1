@@ -10,9 +10,12 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { foldText } from './validate-persuasion-limits.mjs';
 import { resolveCatalogApiKey, resolveCatalogBaseUrl, PUBLIC_PRODUCT_RESOURCE } from '../shared/catalogAccess.ts';
+import { parseLocalDate, toLocalDateKey } from '../shared/dates.ts';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_PATH = path.join(ROOT, 'content/schema/produto.schema.json');
+const TREND_SCHEMA_PATH = path.join(ROOT, 'content/schema/tendencia.schema.json');
+const TRENDS_DIR = path.join(ROOT, 'content/tendencias');
 const PRODUCTS_DIR = path.join(ROOT, 'content/produtos');
 const ALIASES_PATH = path.join(ROOT, 'content/aliases.json');
 const DATES_DIR = path.join(ROOT, 'content/datas');
@@ -201,6 +204,54 @@ export function listProductFiles(dir = PRODUCTS_DIR) {
   return readdirSync(dir).filter((name) => name.endsWith('.json')).sort();
 }
 
+// ---------- Z-281: cartoes de tendencia (content/tendencias/<id>.json) ----------
+
+export function validateTrendSchema(trend, schema, label = 'tendencia') {
+  const errors = [];
+  validateNode(trend, schema, schema.$defs ?? {}, label, errors);
+  return errors;
+}
+
+// Regras que o esquema sozinho nao expressa (Z-281): validade obrigatoria no
+// cartao comum, recorrencia com mes/dia plausiveis, fonte que volta todo ano
+// marcada para revisao (Q10) e publicadoEm no futuro permitido, so avisado (U13).
+export function checkTrendRules(trend, { hoje = new Date() } = {}) {
+  const errors = [];
+  const warnings = [];
+  const publicado = typeof trend?.publicadoEm === 'string' ? parseLocalDate(trend.publicadoEm) : null;
+  const expira = typeof trend?.expiraEm === 'string' ? parseLocalDate(trend.expiraEm) : null;
+  const recorrente = trend?.recorrente;
+
+  if (typeof trend?.publicadoEm === 'string' && !publicado) {
+    errors.push('publicadoEm: data AAAA-MM-DD invalida');
+  }
+  if (typeof trend?.expiraEm === 'string' && !expira) {
+    errors.push('expiraEm: data AAAA-MM-DD invalida');
+  }
+  if (!recorrente && !trend?.expiraEm) {
+    errors.push('expiraEm: cartao de tendencia sem recorrente precisa de validade');
+  }
+  if (recorrente) {
+    const { mes, dia } = recorrente;
+    if (!Number.isInteger(mes) || mes < 1 || mes > 12) errors.push('recorrente.mes: use 1 a 12');
+    if (!Number.isInteger(dia) || dia < 1 || dia > 31) errors.push('recorrente.dia: use 1 a 31');
+    if (Number.isInteger(mes) && Number.isInteger(dia) && !parseLocalDate(`2024-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`)) {
+      errors.push(`recorrente: ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')} nao existe no calendario`);
+    }
+    warnings.push('cartao recorrente: volta todo ano — a fonte precisa ser revista antes de republicar (Q10)');
+  }
+  if (publicado && expira && expira.getTime() < publicado.getTime()) {
+    errors.push(`expiraEm: ${trend.expiraEm} anterior a publicadoEm ${trend.publicadoEm}`);
+  }
+  if (publicado && publicado.getTime() > hoje.getTime()) {
+    warnings.push(`publicadoEm no futuro (${trend.publicadoEm}): o cartao so aparece a partir de ${toLocalDateKey(publicado)} (U13)`);
+  }
+  if (Array.isArray(trend?.skus) && trend.skus.length > 0 && trend.skus.length > 3) {
+    warnings.push(`skus: ${trend.skus.length} SKUs no cartao — o Anexo B pede de 1 a 3`);
+  }
+  return { errors, warnings };
+}
+
 function readViewCache() {
   if (!existsSync(VIEW_CACHE_PATH)) return null;
   try {
@@ -315,26 +366,49 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     if (product.sku) skus.push(product.sku);
   }
 
+  const trendSchema = existsSync(TREND_SCHEMA_PATH) ? loadJson(TREND_SCHEMA_PATH) : null;
+  const trendFiles = listProductFiles(TRENDS_DIR);
+  for (const file of trendFiles) {
+    const fullPath = path.join(TRENDS_DIR, file);
+    let trend;
+    try {
+      trend = loadJson(fullPath);
+    } catch (error) {
+      errors.push(`${file}: JSON invalido (${error.message})`);
+      continue;
+    }
+    if (trendSchema) {
+      errors.push(...validateTrendSchema(trend, trendSchema).map((message) => `${file}: ${message}`));
+    }
+    const rules = checkTrendRules(trend);
+    errors.push(...rules.errors.map((message) => `${file}: ${message}`));
+    warnings.push(...rules.warnings.map((message) => `${file}: ${message}`));
+  }
+
   if (!skipNetwork && skus.length > 0) {
     warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
   }
 
+<<<<<<< HEAD
   warnings.push(...agendaYearWarnings(now));
 
   return { errors, warnings, fileCount: files.length };
+=======
+  return { errors, warnings, fileCount: files.length, trendFileCount: trendFiles.length };
+>>>>>>> 7c85a095
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const skipNetwork = process.argv.includes('--skip-network') || process.env.CONTENT_CHECK_SKIP_NETWORK === '1';
-  validateAll({ skipNetwork }).then(({ errors, warnings, fileCount }) => {
+  validateAll({ skipNetwork }).then(({ errors, warnings, fileCount, trendFileCount }) => {
     for (const warning of warnings) console.warn(`aviso: ${warning}`);
     if (errors.length > 0) {
       for (const error of errors) console.error(`erro: ${error}`);
-      console.error(`${errors.length} erro(s) em ${fileCount} arquivo(s) de conteudo`);
+      console.error(`${errors.length} erro(s) em ${fileCount} produto(s) e ${trendFileCount} tendencia(s) de conteudo`);
       process.exitCode = 1;
       return;
     }
-    console.log(`conteudo de produto aprovado: ${fileCount} arquivo(s), ${warnings.length} aviso(s)`);
+    console.log(`conteudo aprovado: ${fileCount} produto(s) e ${trendFileCount} tendencia(s), ${warnings.length} aviso(s)`);
   }).catch((error) => {
     console.error(`verificador de conteudo falhou: ${error.message}`);
     process.exitCode = 1;

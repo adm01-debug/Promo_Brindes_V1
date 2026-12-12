@@ -10,7 +10,12 @@ import {
   checkViewPresence,
   listProductFiles,
   validateAll,
+<<<<<<< HEAD
   agendaYearWarnings,
+=======
+  validateTrendSchema,
+  checkTrendRules,
+>>>>>>> 7c85a095
 } from '../scripts/validate-product-content.mjs';
 
 const SCHEMA = JSON.parse(
@@ -127,6 +132,7 @@ test('validateAll (modulo real) nao reprova o conteudo publicado no repositorio'
   const { errors } = await validateAll({ skipNetwork: true });
   assert.deepEqual(errors, []);
 });
+<<<<<<< HEAD
 
 test('agendaYearWarnings avisa quando dezembro chega sem o arquivo do ano seguinte (Z-227/Q11)', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'datas-'));
@@ -154,4 +160,66 @@ test('validateAll recebe now e o aviso de agenda nao reprova o conteudo (Z-227/Q
   const { errors, warnings } = await validateAll({ skipNetwork: true, now: new Date('2027-12-20T12:00:00.000Z') });
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((warning) => /2028/.test(warning)));
+=======
+// ---------- Z-281: cartoes de tendencia ----------
+
+const TREND_SCHEMA = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'content/schema/tendencia.schema.json'), 'utf8'),
+);
+
+const BASE_TREND = {
+  titulo: 'Volta ao escritorio puxa kit de boas-vindas',
+  fonte: { url: 'https://exemplo.com.br/materia', nome: 'Jornal do Escritorio', data: '2026-12-01' },
+  publicadoEm: '2026-12-01',
+  expiraEm: '2027-01-30',
+};
+
+test('tendencia minima passa no esquema', () => {
+  assert.deepEqual(validateTrendSchema(BASE_TREND, TREND_SCHEMA), []);
+});
+
+test('tendencia reprova campo nao previsto e titulo curto', () => {
+  const errors = validateTrendSchema({ ...BASE_TREND, preco: 12, titulo: 'Curto' }, TREND_SCHEMA);
+  assert.ok(errors.some((e) => e.includes('preco')));
+  assert.ok(errors.some((e) => e.includes('titulo')));
+});
+
+test('cartao sem recorrente e sem expiraEm reprova pela regra de dominio', () => {
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
+  const { errors } = checkTrendRules(semValidade);
+  assert.ok(errors.some((e) => e.includes('expiraEm')));
+});
+
+test('cartao recorrente dispensa expiraEm e avisa para revisar a fonte', () => {
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
+  const { errors, warnings } = checkTrendRules({ ...semValidade, recorrente: { mes: 12, dia: 1 } });
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => /revista/.test(w)));
+});
+
+test('recorrente com data impossivel reprova', () => {
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
+  const { errors } = checkTrendRules({ ...semValidade, recorrente: { mes: 2, dia: 30 } });
+  assert.ok(errors.some((e) => e.includes('recorrente')));
+});
+
+test('expiraEm antes de publicadoEm reprova', () => {
+  const { errors } = checkTrendRules({ ...BASE_TREND, expiraEm: '2026-11-30' });
+  assert.ok(errors.some((e) => e.includes('expiraEm')));
+});
+
+test('publicadoEm no futuro e permitido, apenas avisado (U13)', () => {
+  const { errors, warnings } = checkTrendRules({ ...BASE_TREND, publicadoEm: '2030-01-02', expiraEm: '2030-03-01' });
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => /futuro/.test(w)));
+});
+
+test('validateTrendSchema aceita recorrente previsto no esquema', () => {
+  const semValidade = { ...BASE_TREND };
+  delete semValidade.expiraEm;
+  assert.deepEqual(validateTrendSchema({ ...semValidade, recorrente: { mes: 12, dia: 1 } }, TREND_SCHEMA), []);
+>>>>>>> 7c85a095
 });
