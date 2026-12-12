@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8f2e8100d66f80ec5db8643829841ebece646476",
+  "sha": "b0f73052eebca5ef3629e26595a6e1ef38575fdc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 07:31 UTC",
+  "generated_at": "2026-12-12 08:06 UTC",
   "files_total": 1111,
   "code_files": 775,
-  "code_lines": 121630,
+  "code_lines": 121635,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "fdccd691a898d967",
+ "facts_hash": "d22a350073a41f33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10946,7 +10946,7 @@
   {
    "module": "api",
    "files": 52,
-   "lines": 6825,
+   "lines": 6829,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -11966,7 +11966,7 @@
   {
    "module": "tests",
    "files": 149,
-   "lines": 20755,
+   "lines": 20756,
    "tables": [
     "constructor",
     "quote_requests",
@@ -33301,11 +33301,11 @@
    },
    {
     "file": "tests/api/sitemap.test.ts",
-    "name": "data de modificação das entradas de produto (E-134)"
+    "name": "data de modificação das entradas de produto (D16)"
    },
    {
     "file": "tests/api/sitemap.test.ts",
-    "name": "publica lastmod em TODA entrada de produto"
+    "name": "sem updated_at na fonte, produto sai sem lastmod (created_at não é modificação)"
    },
    {
     "file": "tests/api/sitemap.test.ts",
@@ -43423,7 +43423,7 @@
   },
   "api/sitemap.ts": {
    "path": "api/sitemap.ts",
-   "lines": 202,
+   "lines": 206,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function productLastModified",
@@ -58248,7 +58248,7 @@
   },
   "tests/api/sitemap.test.ts": {
    "path": "tests/api/sitemap.test.ts",
-   "lines": 216,
+   "lines": 217,
    "is_test": true,
    "tests": [
     "sitemap público",
@@ -58260,8 +58260,8 @@
     "usa a view legada somente quando o contrato novo ainda não existe",
     "responde HEAD sem consultar todo o catálogo",
     "ignora um nome de recurso não autorizado",
-    "data de modificação das entradas de produto (E-134)",
-    "publica lastmod em TODA entrada de produto",
+    "data de modificação das entradas de produto (D16)",
+    "sem updated_at na fonte, produto sai sem lastmod (created_at não é modificação)",
     "prefere updated_at quando a fonte oferece as duas datas",
     "não pede updated_at da view canônica, que não tem essa coluna",
     "produto sem data nenhuma continua no sitemap, só sem lastmod"
@@ -59462,10 +59462,21 @@
   }
  },
  "git": {
-  "sha": "8f2e8100d66f80ec5db8643829841ebece646476",
+  "sha": "b0f73052eebca5ef3629e26595a6e1ef38575fdc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b0f7305",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)",
+    "files": [
+     "api/sitemap.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/sitemap.test.ts"
+    ]
+   },
    {
     "sha": "8f2e810",
     "date": "2026-12-12",
@@ -60006,26 +60017,12 @@
      "tests/scripts/operational-docs.test.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "9faf6b8",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "test: restaura o e2e do indicador de etapas do briefing (E-148) (#515)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
     20
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    5
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -60037,6 +60034,10 @@
    ],
    [
     "package.json",
+    4
+   ],
+   [
+    "e2e/smoke.spec.ts",
     4
    ],
    [

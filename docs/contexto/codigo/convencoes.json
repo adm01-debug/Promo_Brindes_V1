@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)",
    "fix: e-mail comercial num unico helper (D12/PF-126) (#550)",
    "fix: voltar pelo historico medido com a superficie back (N-027) (#552)",
    "test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)",
-   "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)",
-   "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)"
+   "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -2110,7 +2110,7 @@
   {
    "arquivo": "tests/api/sitemap.test.ts",
    "tipo": "unit",
-   "linhas": 216,
+   "linhas": 217,
    "testa": [
     "api/sitemap.ts",
     "shared/campaignYears.ts"

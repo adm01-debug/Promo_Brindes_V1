@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f2e8100d66f80ec5db8643829841ebece646476",
+  "commit": "b0f73052eebca5ef3629e26595a6e1ef38575fdc",
   "branch": "main",
-  "data_commit": "2026-12-12T06:24:56Z",
+  "data_commit": "2026-12-12T07:16:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "b0f7305",
+    "data": "2026-12-12",
+    "assunto": "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)"
+   },
    {
     "sha": "8f2e810",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "21c3bb0",
     "data": "2026-12-10",
     "assunto": "docs(release): runbook aponta para a equipe Vercel promo-brindes-2027 (#527)"
-   },
-   {
-    "sha": "b311003",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): drift do banco descobre a porta real do Postgres local (#522)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1294,
   "arquivos_codigo": 620,
-  "linhas_codigo": 94544,
+  "linhas_codigo": 94549,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "api/sitemap.ts": {
    "arquivos": 1,
-   "linhas": 202
+   "linhas": 206
   },
   "docs/audits": {
    "arquivos": 12,
@@ -816,7 +816,7 @@
   },
   "tests/api": {
    "arquivos": 48,
-   "linhas": 8643
+   "linhas": 8644
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
