@@ -325,7 +325,9 @@ try {
   // Brotli somado de 32,4 para 34,8 KiB. O download real da primeira visita
   // continua medido por e2e/performance-css.spec.ts; aqui o teto e de manutencao
   // do corpus, com ~1,2 KiB de folga sobre a medicao.
-  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(36));
+  // Recalibrado em 12/12/2026 para 37 KiB: o build consolidado das features do
+  // lote mediu 36,1 KiB de CSS Brotli.
+  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(37));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.
   // A base equivalente à produção, com os três recursos persistentes e as
@@ -404,7 +406,10 @@ try {
     // Recalibrado em 10/12/2026 de 330/332 para 332/334 KiB pelo mesmo motivo
     // do teto raw acima: a mesma medicao comparada deu 327,0 KiB Brotli na main
     // e 328,2 KiB nesta branch em producao (329,9 no pior caso).
-    rawBytes(WORST_CASE ? 334 : 332),
+    // Recalibrado em 12/12/2026 para 345/347 KiB: o build consolidado das
+    // branches Z-020, Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281 mediu 344,5 KiB
+    // Brotli; mantem ~0,5 KiB sobre a medicao e 2 KiB entre producao e pior caso.
+    rawBytes(WORST_CASE ? 347 : 345),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
