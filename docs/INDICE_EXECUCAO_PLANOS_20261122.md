@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-12 04:46 UTC · HEAD em `dcdecb53` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-12 04:49 UTC · HEAD em `cda692fe` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 32 | 268 |
-| **Total** | **690** | **422** | **268** |
+| Plano Z — `docs/plano-z/` | 300 | 34 | 266 |
+| **Total** | **690** | **424** | **266** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -390,7 +390,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-154` | [médio · S] · Desfazer ao recomeçar o questionário de campanha | `src/components/CampaignFinder.test.tsx:59`<br>`src/components/CampaignFinder.tsx:36` |
 | `N-155` | [médio · S] · Desfazer ao remover componente do kit | `src/pages/KitBuilderPage.test.tsx:176`<br>`src/pages/KitBuilderPage.test.tsx:177`<br>`src/pages/KitBuilderPage.tsx:79` |
 | `N-156` | [médio · S] · Etapas reais no montar kit | `src/pages/KitBuilderPage.test.tsx:159`<br>`src/pages/KitBuilderPage.test.tsx:160`<br>`src/pages/KitBuilderPage.tsx:100` |
-| `N-157` | [médio · S] · Separar as três causas do erro de saída do kit | `src/lib/quoteItems.ts:200`<br>`src/pages/KitBuilderPage.test.tsx:190`<br>`src/pages/KitBuilderPage.test.tsx:192` |
+| `N-157` | [médio · S] · Separar as três causas do erro de saída do kit | `src/lib/quoteItems.ts:205`<br>`src/pages/KitBuilderPage.test.tsx:190`<br>`src/pages/KitBuilderPage.test.tsx:192` |
 | `N-158` | [baixo · S] · Gravação do rascunho com atraso curto | `src/pages/QuotePage.tsx:47`<br>`src/pages/QuotePage.tsx:324` |
 | `N-159` | [baixo · S] · Explicar a diferença entre seleção e rascunho na retenção | `src/pages/QuotePage.context.test.tsx:143` |
 | `N-160` | [médio · S] · Eventos de funil dentro dos fluxos de várias etapas | `src/lib/quoteDraft.test.ts:15`<br>`src/lib/quoteDraft.test.ts:30`<br>`src/lib/quoteDraft.test.ts:35` |
@@ -451,7 +451,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
 | `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:128`<br>`scripts/smoke-deployment.mjs:146` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2`<br>`tests/api/rateLimit.test.ts:2` |
+| `Z-107` | Rascunho sobrevive à falha e ao fechamento | `e2e/errors-progress.mobile.spec.ts:9` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:277`<br>`src/components/Layout.tsx:365`<br>`src/components/ProgressTrail.test.tsx:33` |
+| `Z-109` | e2e de erros e progresso | `e2e/errors-progress.mobile.spec.ts:4`<br>`src/lib/quoteItems.test.ts:41`<br>`src/lib/quoteItems.ts:72` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |

@@ -38,6 +38,14 @@ describe('revalidação de itens históricos', () => {
     });
   });
 
+  it('devolve a frente de uso ao recarregar a seleção (Z-109)', () => {
+    const comFrente = { ...item, categoryId: '33333333-3333-4333-8333-333333333333' };
+    expect(normalizeQuoteItems([comFrente])[0]).toMatchObject({ categoryId: '33333333-3333-4333-8333-333333333333' });
+    // Sem frente válida o campo sai do item: a barra de progresso não conta
+    // uma categoria que o armazenamento não comprova.
+    expect(normalizeQuoteItems([{ ...item, categoryId: 'nao-e-uuid' }])[0]).not.toHaveProperty('categoryId');
+  });
+
   it('não restaura um kit unitário ou com metadados divergentes como composição válida', () => {
     const kit = { kitGroupId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', kitName: 'Kit', kitQuantity: 40, unitsPerKit: 1 };
     const [standalone] = normalizeQuoteItems([{ ...item, quantity: 40, ...kit }]);

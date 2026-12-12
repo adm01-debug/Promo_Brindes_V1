@@ -69,6 +69,10 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
       ? colorHexCandidate
       : undefined;
     const decisionGroup = raw.decisionGroup === 'alternative' ? 'alternative' : 'primary';
+    // Z-109: a categoria raiz acompanha o item para a barra de progresso contar
+    // frentes mesmo depois de a seleção ser relida do armazenamento.
+    const categoryIdCandidate = optionalText(raw.categoryId, 36);
+    const categoryId = categoryIdCandidate && UUID_PATTERN.test(categoryIdCandidate) ? categoryIdCandidate : undefined;
     const kitGroupId = optionalText(raw.kitGroupId, 36);
     const kitName = normalizePublicLabel(raw.kitName, 100) || undefined;
     const kitQuantity = Number(raw.kitQuantity);
@@ -99,6 +103,7 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
       ...(raw.variantUnavailable && variantId ? { variantUnavailable: true } : {}),
       ...(raw.productUnavailable ? { productUnavailable: true } : {}),
       ...(decisionGroup === 'alternative' ? { decisionGroup } : {}),
+      ...(categoryId ? { categoryId } : {}),
       ...(hasValidKit ? { kitGroupId, kitName, kitQuantity, unitsPerKit } : {}),
     };
     const existing = normalized.get(key);
