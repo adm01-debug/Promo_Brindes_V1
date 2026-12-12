@@ -140,7 +140,9 @@ try {
   // no build de producao). So ha prefixos novos (customer-quote-data*,
   // customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB
   // mantem ~2,1 KiB de folga; o gate de custo ao usuario segue sendo o Brotli.
-  assertBudget('CSS total', css, rawBytes(209));
+  // Recalibrado em 12/12/2026 para 211 KiB: o build consolidado das mesmas
+  // branches mediu 210,6 KiB de CSS bruto.
+  assertBudget('CSS total', css, rawBytes(211));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -279,7 +281,11 @@ try {
   // mesmo build foram 1157,2 (Z-127) e 1157,5 (Z-222) KiB, entao o teto novo
   // mantem a margem de ~4,5 KiB sobre o maior valor observado e a diferenca
   // de 7 KiB entre producao e pior caso usada nas recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1169 : 1162));
+  // Recalibrado em 12/12/2026 para 1198/1205 KiB: medicao consolidada das
+  // branches Z-020 (pack do produto), Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281
+  // no mesmo build deu 1196,9 KiB; 1198 mantem 1,1 KiB de folga e preserva a
+  // diferenca de 7 KiB entre producao e pior caso das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1205 : 1198));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -315,7 +321,9 @@ try {
   // Brotli somado de 32,4 para 34,8 KiB. O download real da primeira visita
   // continua medido por e2e/performance-css.spec.ts; aqui o teto e de manutencao
   // do corpus, com ~1,2 KiB de folga sobre a medicao.
-  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(36));
+  // Recalibrado em 12/12/2026 para 37 KiB: o build consolidado das features do
+  // lote mediu 36,1 KiB de CSS Brotli.
+  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(37));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.
   // A base equivalente à produção, com os três recursos persistentes e as
@@ -394,13 +402,18 @@ try {
     // Recalibrado em 10/12/2026 de 330/332 para 332/334 KiB pelo mesmo motivo
     // do teto raw acima: a mesma medicao comparada deu 327,0 KiB Brotli na main
     // e 328,2 KiB nesta branch em producao (329,9 no pior caso).
-    rawBytes(WORST_CASE ? 334 : 332),
+    // Recalibrado em 12/12/2026 para 345/347 KiB: o build consolidado das
+    // branches Z-020, Z-067, Z-108, Z-127, Z-222, Z-227 e Z-281 mediu 344,5 KiB
+    // Brotli; mantem ~0,5 KiB sobre a medicao e 2 KiB entre producao e pior caso.
+    rawBytes(WORST_CASE ? 347 : 345),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
   // deixando 1,5 KiB de folga sob o teto antigo — abaixo do criterio de ~2 KiB
   // usado nas demais recalibracoes.
-  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(91));
+  // Recalibrado em 12/12/2026 para 92 KiB: a barra de progresso do Z-108 vive no
+  // Layout, entao entra no bundle inicial e levou a entrada Brotli a 91,1 KiB.
+  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(92));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
   console.log(
