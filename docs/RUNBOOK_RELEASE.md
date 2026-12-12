@@ -7,7 +7,9 @@ Gifts não participa deste pipeline.
 ## Ordem protegida
 
 1. O PR só pode entrar em `main` após `validate`, `cross-browser`, `Migrations and
-   pgTAP` e `Build structural Graphify map` passarem. A proteção exige branch atualizada.
+   pgTAP` e `Build structural Graphify map` passarem. A proteção **não** exige branch
+   atualizada (`strict=false`, WF85): faça rebase na `main` antes do merge para que o
+   SHA publicado tenha sido testado contra o código que está no ar.
 2. O próprio `release.yml` (job `verify-db`, passo "Apply versioned migrations to the
    isolated database") aplica `site-supabase/supabase/migrations` no banco isolado com a
    CLI fixada `supabase@2.115.0` e o secret `SITE_SUPABASE_DB_URL`: `db push --dry-run`
