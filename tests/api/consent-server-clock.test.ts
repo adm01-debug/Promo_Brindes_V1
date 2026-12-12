@@ -11,7 +11,7 @@ function contactBody(consent: Record<string, unknown>, submittedAt = SERVER_NOW.
     clientRequestId: 'consent-server-clock-1',
     submittedAt,
     pageUrl: '',
-    consent: { accepted: true, noticeVersion: '2026-09-08', ...consent },
+    consent: { accepted: true, noticeVersion: '2026-12-09', ...consent },
     contact: { name: 'Ana Silva', email: 'ana@empresa.com.br', phone: '(11) 99999-9999', message: 'Quero um kit.', responseChannel: 'email' },
   };
 }
@@ -47,6 +47,6 @@ describe('recibo de consentimento datado pelo servidor (E-188)', () => {
 
   it('não exige mais que o front envie acceptedAt', () => {
     const normalized = normalizeLeadPayload('contact', contactBody({}));
-    expect(normalized.consent).toEqual({ accepted: true, noticeVersion: '2026-09-08', acceptedAt: SERVER_NOW.toISOString() });
+    expect(normalized.consent).toEqual({ accepted: true, noticeVersion: '2026-12-09', acceptedAt: SERVER_NOW.toISOString() });
   });
 });

@@ -7,7 +7,7 @@ const productId = '11111111-1111-4111-8111-111111111111';
 function payload(overrides: Partial<NormalizedQuotePayload['items'][number]> = {}): NormalizedQuotePayload {
   return {
     source: 'site-promo-brindes', submittedAt: new Date().toISOString(), pageUrl: 'https://promo-brindes-v1.vercel.app/orcamento', clientRequestId: 'catalog-validation-test-001',
-    consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: new Date().toISOString() },
+    consent: { accepted: true, noticeVersion: '2026-12-09', acceptedAt: new Date().toISOString() },
     contact: { name: 'Ana Teste', company: 'Empresa Teste', email: 'ana@example.test', phone: '11955551111', city: '', deadline: '', notes: '' },
     notificationPreferences: { emailCopy: true, whatsappCopy: false },
     items: [{ key: `${productId}::azul-petroleo`, productId, slug: 'legado', name: 'Legado', sku: 'LEG-1', imageUrl: '', quantity: 50, minQuantity: 1, decisionGroup: 'primary', colorName: 'Azul petróleo', ...overrides }],

@@ -28,7 +28,7 @@ export function leadRequest(body: unknown, headers: Record<string, string> = {})
 export const FROZEN_NOW = '2026-09-08T12:00:00.000Z';
 
 const common = {
-  consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: FROZEN_NOW },
+  consent: { accepted: true, noticeVersion: '2026-12-09', acceptedAt: FROZEN_NOW },
   submittedAt: FROZEN_NOW,
   pageUrl: 'https://www.promobrindes.com.br/',
 };

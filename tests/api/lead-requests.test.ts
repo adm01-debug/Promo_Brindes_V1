@@ -29,7 +29,7 @@ function request(body: unknown, overrides: Partial<ApiRequest> = {}): ApiRequest
 }
 
 const common = {
-  consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: '2026-09-08T12:00:00.000Z' },
+  consent: { accepted: true, noticeVersion: '2026-12-09', acceptedAt: '2026-09-08T12:00:00.000Z' },
   submittedAt: '2026-09-08T12:00:00.000Z',
   pageUrl: 'https://www.promobrindes.com.br/',
 };

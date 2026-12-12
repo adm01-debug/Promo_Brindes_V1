@@ -33,7 +33,7 @@ describe('E-166: validação de contato igual nas duas camadas', () => {
     submittedAt: '2026-12-05T12:00:00.000Z',
     pageUrl: 'https://promobrindes.com.br/contato',
     clientRequestId: 'parity-20261205-0001',
-    consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: '2026-12-05T12:00:00.000Z' },
+    consent: { accepted: true, noticeVersion: '2026-12-09', acceptedAt: '2026-12-05T12:00:00.000Z' },
     source: 'site-promo-brindes-contact',
     contact: { name: 'Fulano Teste', email, phone },
   });
