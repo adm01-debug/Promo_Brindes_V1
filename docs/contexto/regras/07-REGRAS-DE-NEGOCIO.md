@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f6154d861` · branch `main` · 2026-12-12 12:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2de477c15` · branch `main` · 2026-12-12 13:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -848,6 +848,9 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `state` | `copied` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `shared` | compara | `src/components/QuoteDrawer.tsx` |
+| `stage` | `briefing` | compara | `src/lib/progressTrail.ts` |
+| `stage` | `kit` | compara | `src/lib/progressTrail.ts` |
+| `stage` | `selecao` | compara | `src/lib/progressTrail.ts` |
 
 ### E.4 Enums e listas de valores
 
@@ -907,6 +910,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ExperimentCohort | a \| b | `src/lib/experiments.ts` |
 | FeatureFlag | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed | `src/lib/featureFlags.ts` |
 | ProductBadgeKind | new \| kit \| personalizable | `src/lib/productBadges.ts` |
+| TrailStage | ideia \| selecao \| kit \| briefing | `src/lib/progressTrail.ts` |
 | ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
 | RouteSkeletonKind | grid \| detail \| form \| list | `src/lib/routeSkeletonKind.ts` |
 | CatalogHistoryPolicy | push \| replace | `src/lib/useCatalogPageState.ts` |
@@ -1281,6 +1285,7 @@ _nenhum item encontrado_
 | `CUSTOMER_AREA_LABEL` | `'Meus orçamentos'` | `src/lib/navigation.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
+| `KIT_CATEGORY_THRESHOLD` | `3` | `src/lib/progressTrail.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/quoteDraft.ts` |
 | `QUOTE_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/quoteDraft.ts` |
 | `MAX_DRAFT_ASSETS` | `10` | `src/lib/quoteDraft.ts` |
@@ -1714,7 +1719,7 @@ _nenhum item encontrado_
 | `anon` | `shared/catalogAccess.ts` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (3997 testes em 359 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4005 testes em 360 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1857,6 +1862,7 @@ _nenhum item encontrado_
 | `tests/ui/aviso-de-rascunho.test.ts` | 9 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
 | `src/components/CatalogFeedback.test.tsx` | 8 | nova tentativa com estado próprio (N-093) · mostra que está tentando e não aceita novo clique · sem nova tentativa (produto inexistente) não mostra o botão · estado vazio com remoção filtro a filtro (N-169) … |
+| `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
 | `src/context/QuoteCartNotices.test.tsx` | 8 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · aviso da limpeza total (N-129) … |
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
@@ -2017,8 +2023,7 @@ _nenhum item encontrado_
 | `tests/orphan-refs.node.mjs` | 3 | aponta só o blob que não está na main nem na linha de base · linha de base ausente não é erro; inválida falha com a causa · a linha de base versionada tem veredito legível em toda entrada |
 | `tests/queue-concurrency.node.mjs` | 3 | duas reivindicações concorrentes da fila obtêm conjuntos disjuntos de jobs · recuperação de lease expirada: duas conexões disputam o MESMO job preso, só uma vence · exhausted sob concorrência: duas conexões terminalizam o mesmo job preso, nenhuma o reivindica como novo |
 | `tests/run-node-tests.node.mjs` | 3 | E-173: toda suíte tests/*.node.mjs entra no gate ou tem exclusão justificada · E-173: cada exclusão aponta um script npm existente que roda a suíte em outro workflow · E-173: o gate check usa o alvo único e não reenumera suítes node |
-| `tests/supplier-text.test.ts` | 3 | cleanSupplierText (CA 053) · tag aninhada não sobrevive a uma passada só (alerta CodeQL de sanitização incompleta) · mantém comparações que não parecem tag |
-| … +59 linhas — lista completa em `context.json` | | |
+| … +60 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

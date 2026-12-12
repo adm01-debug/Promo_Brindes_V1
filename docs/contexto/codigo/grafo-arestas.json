@@ -405,6 +405,7 @@
    "src/components/GiftLoversSignature.tsx",
    "src/components/OverlayCloseButton.tsx",
    "src/components/PrefetchLink.tsx",
+   "src/components/ProgressTrail.tsx",
    "src/components/QuoteDrawer.tsx",
    "src/components/SearchAutocomplete.tsx",
    "src/context/quoteCart.ts",
@@ -448,6 +449,10 @@
   ],
   "src/components/ProductLimits.tsx": [
    "src/lib/productLimits.ts",
+   "src/types.ts"
+  ],
+  "src/components/ProgressTrail.tsx": [
+   "src/lib/progressTrail.ts",
    "src/types.ts"
   ],
   "src/components/QuoteDrawer.tsx": [
@@ -685,6 +690,9 @@
   "src/lib/productSeo.ts": [
    "shared/structuredData.ts",
    "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/lib/progressTrail.ts": [
    "src/types.ts"
   ],
   "src/lib/quoteBriefing.ts": [

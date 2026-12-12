@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 151,
+ "total": 152,
  "por_camada": {
   "api": 52,
   "context": 3,
-  "lib": 93,
+  "lib": 94,
   "python": 3
  },
  "arquivos": [
@@ -3401,6 +3401,35 @@
     "pages"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/progressTrail.ts",
+   "camada": "lib",
+   "exports": [
+    "KIT_CATEGORY_THRESHOLD",
+    "TRAIL_STEPS",
+    "TrailSentenceInput",
+    "TrailStage",
+    "selectionCategoryIds",
+    "trailSentence",
+    "trailStage"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

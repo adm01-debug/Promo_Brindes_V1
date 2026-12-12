@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 61,
+ "total": 62,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -296,7 +296,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 455,
+   "linhas": 459,
    "dominio": "components",
    "hooks_locais": [
     "useBackgroundInert",
@@ -421,6 +421,20 @@
    ],
    "export_default": null,
    "linhas": 22,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProgressTrail.tsx",
+   "exports": [
+    "ProgressTrail"
+   ],
+   "export_default": null,
+   "linhas": 36,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -569,7 +583,7 @@
     "QuoteCartProvider"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "context",
    "hooks_locais": [],
    "tabelas": [],

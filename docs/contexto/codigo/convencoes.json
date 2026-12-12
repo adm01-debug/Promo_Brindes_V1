@@ -6,7 +6,7 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (35)",
+   "src/components (36)",
    "src/pages (23)",
    "src/context (2)"
   ],
@@ -15,13 +15,13 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (93)",
+   "src/lib (94)",
    "api/_lib (34)",
    "src/context (3)"
   ],
   "testes": [
    "tests/ (149)",
-   "co-localizado (*.test) (141)",
+   "co-localizado (*.test) (142)",
    "e2e/ (26)"
   ],
   "edge_functions": null,
@@ -46,17 +46,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (61)"
+  ".tsx (62)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)",
    "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)",
    "chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)",
    "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)",
-   "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)",
-   "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)"
+   "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
