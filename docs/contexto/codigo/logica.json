@@ -2072,7 +2072,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "context",
     "lib",
@@ -3432,7 +3432,6 @@
    "camada": "lib",
    "exports": [
     "EMPTY_QUOTE_BRIEFING",
-    "MINIMUM_PRODUCTION_BUSINESS_DAYS",
     "QuoteBriefingValidationError",
     "ShortDeadlineNotice",
     "addBusinessDays",
@@ -3447,7 +3446,7 @@
     "shortDeadlineNotice"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 212,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

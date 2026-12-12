@@ -870,7 +870,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 865,
+   "linhas": 893,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

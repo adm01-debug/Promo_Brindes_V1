@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efc813135c` · branch `main` · 2026-12-12 09:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2caa8f70a8` · branch `main` · 2026-12-12 10:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1281,7 +1281,6 @@ _nenhum item encontrado_
 | `CUSTOMER_AREA_LABEL` | `'Meus orçamentos'` | `src/lib/navigation.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
-| `MINIMUM_PRODUCTION_BUSINESS_DAYS` | `10` | `src/lib/quoteBriefing.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/quoteDraft.ts` |
 | `QUOTE_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/quoteDraft.ts` |
 | `MAX_DRAFT_ASSETS` | `10` | `src/lib/quoteDraft.ts` |
@@ -2201,10 +2200,11 @@ _nenhum item encontrado_
 | de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do | `src/lib/productSeo.ts` |
 | * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
 | eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |
-| * Prazo mínimo de produção comunicado ao cliente: 10 dias úteis entre o fechamento e a entrega. */ | `src/lib/quoteBriefing.ts` |
 | * Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */ | `src/lib/quoteBriefing.ts` |
 | * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time), | `src/lib/quoteBriefing.ts` |
-| mas deixa claro que a data escolhida está abaixo do prazo mínimo de produção. | `src/lib/quoteBriefing.ts` |
+| mas deixa claro que a data escolhida está abaixo do prazo de produção do item. | `src/lib/quoteBriefing.ts` |
+| * UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico. | `src/lib/quoteBriefing.ts` |
+| Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar. | `src/lib/quoteBriefing.ts` |
 | * O rascunho vive somente nesta aba e expira em 24 horas. */ | `src/lib/quoteDraft.ts` |
 | * N-152: anexos já enviados que o briefing retomado deve continuar usando. */ | `src/lib/quoteDraft.ts` |
 | recuperar referências avulsas de dados antigos, mas uma transmissão nunca deve | `src/lib/quoteItems.ts` |
@@ -2246,6 +2246,8 @@ _nenhum item encontrado_
 | Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode | `src/pages/KitBuilderPage.tsx` |
 | Uma âncora só desloca a mesma página; ela não pode invalidar uma | `src/pages/QuotePage.tsx` |
 | N-047: o que já foi digitado não pode se perder por uma saída acidental. Um | `src/pages/QuotePage.tsx` |
+| UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um | `src/pages/QuotePage.tsx` |
+| produto não publica prazo, a seleção não recebe aviso. | `src/pages/QuotePage.tsx` |
 | A navegação não pode deixar uma solicitação antiga concluir em segundo | `src/pages/QuotePage.tsx` |
 | deve invalidar os dados pessoais ativos deste formulário. Sem isto, o | `src/pages/QuotePage.tsx` |
 | efeitos deste projeto); só a troca de titular deve disparar este reset. | `src/pages/QuotePage.tsx` |

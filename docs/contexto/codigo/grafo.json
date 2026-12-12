@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 295,
- "arestas": 742,
+ "arestas": 743,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -21,11 +21,11 @@
    "importado_por": 21
   },
   {
-   "arquivo": "api/_lib/observability.ts",
-   "importado_por": 17
+   "arquivo": "src/lib/catalog.ts",
+   "importado_por": 18
   },
   {
-   "arquivo": "src/lib/catalog.ts",
+   "arquivo": "api/_lib/observability.ts",
    "importado_por": 17
   },
   {

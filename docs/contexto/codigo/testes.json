@@ -1105,7 +1105,7 @@
   {
    "arquivo": "src/lib/quoteBriefing.test.ts",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 101,
    "testa": [
     "src/lib/quoteBriefing.ts"
    ],
@@ -2278,9 +2278,9 @@
   {
    "arquivo": "tests/planos-indice.node.mjs",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 81,
    "testa": [],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "tests/queue-concurrency.node.mjs",

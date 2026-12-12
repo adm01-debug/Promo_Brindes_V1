@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "efc813135cebb9f3a66904013c0552024328b51b",
+  "sha": "2caa8f70a8beb91a2dedc7a880e16193faac7d09",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 09:03 UTC",
+  "generated_at": "2026-12-12 10:37 UTC",
   "files_total": 1111,
   "code_files": 775,
-  "code_lines": 121663,
+  "code_lines": 121710,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3ef6593fdbb87579",
+ "facts_hash": "772b7cd33c70623f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10075,7 +10075,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 59
+    "deps_count": 65
    },
    {
     "path": "",
@@ -10348,7 +10348,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 56
+    "deps_count": 62
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -11700,7 +11700,7 @@
   {
    "module": "src/lib",
    "files": 176,
-   "lines": 16860,
+   "lines": 16868,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11853,7 +11853,7 @@
   {
    "module": "src/pages",
    "files": 47,
-   "lines": 8653,
+   "lines": 8681,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11966,7 +11966,7 @@
   {
    "module": "tests",
    "files": 149,
-   "lines": 20758,
+   "lines": 20769,
    "tables": [
     "constructor",
     "quote_requests",
@@ -15462,10 +15462,6 @@
    },
    {
     "file": "src/lib/quoteBriefing.ts",
-    "text": "* Prazo mínimo de produção comunicado ao cliente: 10 dias úteis entre o fechamento e a entrega. */"
-   },
-   {
-    "file": "src/lib/quoteBriefing.ts",
     "text": "* Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */"
    },
    {
@@ -15474,7 +15470,15 @@
    },
    {
     "file": "src/lib/quoteBriefing.ts",
-    "text": "mas deixa claro que a data escolhida está abaixo do prazo mínimo de produção."
+    "text": "mas deixa claro que a data escolhida está abaixo do prazo de produção do item."
+   },
+   {
+    "file": "src/lib/quoteBriefing.ts",
+    "text": "* UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico."
+   },
+   {
+    "file": "src/lib/quoteBriefing.ts",
+    "text": "Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar."
    },
    {
     "file": "src/lib/quoteDraft.ts",
@@ -15639,6 +15643,14 @@
    {
     "file": "src/pages/QuotePage.tsx",
     "text": "N-047: o que já foi digitado não pode se perder por uma saída acidental. Um"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
+    "text": "UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
+    "text": "produto não publica prazo, a seleção não recebe aviso."
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -17616,11 +17628,6 @@
     "file": "src/lib/productBadges.ts",
     "name": "MS_PER_DAY",
     "value": "86_400_000"
-   },
-   {
-    "file": "src/lib/quoteBriefing.ts",
-    "name": "MINIMUM_PRODUCTION_BUSINESS_DAYS",
-    "value": "10"
    },
    {
     "file": "src/lib/quoteDraft.ts",
@@ -27601,7 +27608,7 @@
    },
    {
     "file": "src/lib/quoteBriefing.test.ts",
-    "name": "CRIT-1-7: avisa prazo curto abaixo do mínimo de produção e mantém o envio"
+    "name": "UX63: avisa prazo curto apenas contra o prazo de produção do produto"
    },
    {
     "file": "src/lib/quoteConfirmation.test.ts",
@@ -53880,8 +53887,13 @@
   },
   "src/lib/quoteBriefing.test.ts": {
    "path": "src/lib/quoteBriefing.test.ts",
-   "lines": 95,
+   "lines": 101,
    "is_test": true,
+   "rule_comments": [
+    "UX63/ZD-11: o limite vem do prazo publicado do produto, não de um número genérico.",
+    "Sem prazo publicado na seleção, nenhum número é inventado.",
+    "Data fora da janela do prazo do produto."
+   ],
    "temporal": [
     "expect(addBusinessDays('2026-12-04', 0)).toBe('2026-12-04');",
     "expect(addBusinessDays('2026-12-04', 1)).toBe('2026-12-07');",
@@ -53900,17 +53912,16 @@
     "explica o padrao quando nada foi escolhido",
     "ignora canal fora da lista aceita",
     "conta dias úteis pulando o fim de semana",
-    "CRIT-1-7: avisa prazo curto abaixo do mínimo de produção e mantém o envio"
+    "UX63: avisa prazo curto apenas contra o prazo de produção do produto"
    ]
   },
   "src/lib/quoteBriefing.ts": {
    "path": "src/lib/quoteBriefing.ts",
-   "lines": 210,
+   "lines": 212,
    "exports": [
     "const EMPTY_QUOTE_BRIEFING",
     "const quoteBriefingLabels",
     "interface QuoteBriefingValidationError",
-    "const MINIMUM_PRODUCTION_BUSINESS_DAYS",
     "function businessDay",
     "function addBusinessDays",
     "interface ShortDeadlineNotice",
@@ -53922,17 +53933,12 @@
     "function quoteBriefingChannelNotice",
     "function quoteBriefingSummary"
    ],
-   "params": [
-    {
-     "name": "MINIMUM_PRODUCTION_BUSINESS_DAYS",
-     "value": "10"
-    }
-   ],
    "rule_comments": [
-    "* Prazo mínimo de produção comunicado ao cliente: 10 dias úteis entre o fechamento e a entrega. */",
     "* Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */",
     "* Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),",
-    "mas deixa claro que a data escolhida está abaixo do prazo mínimo de produção."
+    "mas deixa claro que a data escolhida está abaixo do prazo de produção do item.",
+    "* UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico.",
+    "Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar."
    ]
   },
   "src/lib/quoteCalendar.ts": {
@@ -56077,7 +56083,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 865,
+   "lines": 893,
    "exports": [
     "function QuotePage"
    ],
@@ -56145,6 +56151,8 @@
    "rule_comments": [
     "Uma âncora só desloca a mesma página; ela não pode invalidar uma",
     "N-047: o que já foi digitado não pode se perder por uma saída acidental. Um",
+    "UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um",
+    "produto não publica prazo, a seleção não recebe aviso.",
     "A navegação não pode deixar uma solicitação antiga concluir em segundo",
     "deve invalidar os dados pessoais ativos deste formulário. Sem isto, o",
     "efeitos deste projeto); só a troca de titular deve disparar este reset.",
@@ -56814,7 +56822,7 @@
   },
   "tests/planos-indice.node.mjs": {
    "path": "tests/planos-indice.node.mjs",
-   "lines": 70,
+   "lines": 81,
    "is_test": true,
    "params": [
     {
@@ -59470,10 +59478,32 @@
   }
  },
  "git": {
-  "sha": "efc813135cebb9f3a66904013c0552024328b51b",
+  "sha": "2caa8f70a8beb91a2dedc7a880e16193faac7d09",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2caa8f7",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/quoteBriefing.test.ts",
+     "src/lib/quoteBriefing.ts",
+     "src/pages/QuotePage.tsx"
+    ]
+   },
+   {
+    "sha": "ff4c341",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/planos-indice.node.mjs"
+    ]
+   },
    {
     "sha": "efc8131",
     "date": "2026-12-12",
@@ -59999,32 +60029,12 @@
     "files": [
      ".github/workflows/database-drift.yml"
     ]
-   },
-   {
-    "sha": "46489ae",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#521)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/vercel-deploy.md"
-    ]
-   },
-   {
-    "sha": "02330b9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "ci(vercel): workflows apontam para a equipe Vercel Pro promo-brindes-2027 (#518)",
-    "files": [
-     ".github/workflows/production-drift.yml",
-     ".github/workflows/release.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    20
+    22
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -60059,10 +60069,6 @@
     3
    ],
    [
-    ".github/workflows/release.yml",
-    3
-   ],
-   [
     "docs/AUTOMACAO_LOCAL.md",
     3
    ],
@@ -60073,6 +60079,14 @@
    [
     "vercel.json",
     3
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    2
+   ],
+   [
+    "tests/planos-indice.node.mjs",
+    2
    ],
    [
     "src/components/QuoteDrawer.tsx",
@@ -60096,10 +60110,6 @@
    ],
    [
     "shared/privacyNotice.ts",
-    2
-   ],
-   [
-    "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
     2
    ]
   ]

@@ -1031,6 +1031,7 @@
    "src/lib/briefingAssets.ts",
    "src/lib/campaignBrief.ts",
    "src/lib/campaignPresets.ts",
+   "src/lib/catalog.ts",
    "src/lib/http.ts",
    "src/lib/images.ts",
    "src/lib/navigation.ts",

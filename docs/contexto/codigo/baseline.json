@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "efc813135cebb9f3a66904013c0552024328b51b",
+  "commit": "2caa8f70a8beb91a2dedc7a880e16193faac7d09",
   "branch": "main",
-  "data_commit": "2026-12-12T08:39:14Z",
+  "data_commit": "2026-12-12T10:11:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "2caa8f7",
+    "data": "2026-12-12",
+    "assunto": "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)"
+   },
+   {
+    "sha": "ff4c341",
+    "data": "2026-12-12",
+    "assunto": "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)"
+   },
    {
     "sha": "efc8131",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "786027f",
     "data": "2026-12-11",
     "assunto": "feat(plano-z): camada de conteudo editorial por SKU (Z-136..Z-141) (#531)"
-   },
-   {
-    "sha": "749b358",
-    "data": "2026-12-11",
-    "assunto": "feat(geo): conteúdo das rotas no HTML do servidor e resumo para agentes (Z-021..Z-024, Z-026) (#530)"
-   },
-   {
-    "sha": "1e4b605",
-    "data": "2026-12-10",
-    "assunto": "docs: marca o lote L0 do plano Z como entregue (#528)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 98
+    "mudancas": 100
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "package.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 98
+    "mudancas": 100
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -259,7 +259,7 @@
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 289
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1294,
   "arquivos_codigo": 620,
-  "linhas_codigo": 94577,
+  "linhas_codigo": 94624,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -796,7 +796,7 @@
   },
   "src/lib": {
    "arquivos": 176,
-   "linhas": 16860
+   "linhas": 16868
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -804,7 +804,7 @@
   },
   "src/pages": {
    "arquivos": 47,
-   "linhas": 8653
+   "linhas": 8681
   },
   "src/test": {
    "arquivos": 1,
@@ -880,7 +880,7 @@
   },
   "tests/planos-indice.node.mjs": {
    "arquivos": 1,
-   "linhas": 70
+   "linhas": 81
   },
   "tests/queue-concurrency.node.mjs": {
    "arquivos": 1,
@@ -1046,7 +1046,7 @@
   },
   {
    "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 865
+   "linhas": 893
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",

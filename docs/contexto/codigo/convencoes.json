@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)",
+   "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)",
    "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)",
    "docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)",
-   "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)",
-   "fix: e-mail comercial num unico helper (D12/PF-126) (#550)",
-   "fix: voltar pelo historico medido com a superficie back (N-027) (#552)"
+   "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
