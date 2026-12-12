@@ -6,6 +6,10 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
   trackFunnelEvent: trackMock,
 }));
+vi.mock('../lib/siteFeatureFlags', () => ({
+  persistentSharedSelectionsEnabled: false,
+  quoteDecisionGroupsEnabled: true,
+}));
 import { Link, MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { QuoteDrawer } from './QuoteDrawer';
@@ -79,6 +83,25 @@ describe('QuoteDrawer', () => {
     expect(trackMock).not.toHaveBeenCalledWith('selection_item_removed', expect.anything());
     fireEvent.click(screen.getByRole('button', { name: 'Limpar produtos' }));
     expect(trackMock).toHaveBeenCalledWith('selection_item_removed', { item_count: 0, via: 'clear' });
+  });
+
+  it('usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54)', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+
+    // O orçamento chama esse campo de "Como considerar"; o drawer não pode
+    // chamar de outra coisa.
+    expect(screen.queryByText('Prioridade')).not.toBeInTheDocument();
+    const seletor = screen.getByRole('combobox', { name: 'Como considerar Mochila' });
+    expect(seletor).toBeVisible();
+    expect(seletor).toHaveValue('primary');
+    expect(screen.getByRole('option', { name: 'Referência principal' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Alternativa para comparar' })).toBeInTheDocument();
+
+    fireEvent.change(seletor, { target: { value: 'alternative' } });
+
+    expect(seletor).toHaveValue('alternative');
+    const salvos = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') as { items?: Array<{ decisionGroup?: string }> };
+    expect(salvos.items?.[0]?.decisionGroup).toBe('alternative');
   });
 
   it('mostra o briefing da campanha junto da selecao', () => {
