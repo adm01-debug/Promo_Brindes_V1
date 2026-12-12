@@ -17,9 +17,12 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
+import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
 import { ReturnActions } from '../components/ReturnActions';
 import { ProductGallery } from '../components/ProductGallery';
+import { ShortVideo } from '../components/media/ShortVideo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { Seo } from '../components/Seo';
 import { useQuoteCart } from '../context/quoteCart';
@@ -28,6 +31,7 @@ import { defaultQuoteQuantity } from '../lib/catalog';
 import { rankRelatedProducts } from '../lib/catalogRanking';
 import { parseCampaignSelectionFromPath, type CampaignSelection } from '../lib/campaignPresets';
 import { trackFunnelEvent } from '../lib/analytics';
+import { loadProductContent, type ProductContent } from '../lib/productContent';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { CatalogProduct, ProductColor } from '../types';
@@ -118,6 +122,19 @@ export default function ProductPage() {
       category_id: product.mainCategoryId || product.categoryId || 'nao-informada',
     });
   }, [product]);
+
+  // Z-067: o video de uso vem do conteudo editorial do SKU e so ocupa a tela quando existe.
+  const [videoUso, setVideoUso] = useState<ProductContent['videoUso'] | null>(null);
+  useEffect(() => {
+    setVideoUso(null);
+    const sku = product?.sku;
+    if (!sku) return;
+    let active = true;
+    void loadProductContent(sku)
+      .then((content) => { if (active) setVideoUso(content?.videoUso ?? null); })
+      .catch(() => { if (active) setVideoUso(null); });
+    return () => { active = false; };
+  }, [product?.sku]);
 
   const categoryName = categories.data.find((category) => category.id === product?.mainCategoryId)?.name;
   const productImages = useMemo(() => {
@@ -214,6 +231,10 @@ export default function ProductPage() {
             </div>
 
             <button className="button button--green button--wide button--large" type="button" onClick={() => { const alreadySelected = cart.items.some((item) => item.productId === product.id); cart.addProduct(product, commitQuantityDraft(), selectedColor); if (alreadySelected) cart.setDrawerOpen(true, 'product'); }}><Plus size={19} /> Adicionar à minha seleção</button>
+            <div className="product-share-actions">
+              <DownloadPackButton product={product} color={selectedColor} />
+              <ShareProductButton product={product} color={selectedColor} />
+            </div>
             <ul className="product-reassurance">
               <li><Check /> Sem checkout</li>
               {product.allowsPersonalization && <li><Check /> Pode receber sua marca</li>}
@@ -243,6 +264,13 @@ export default function ProductPage() {
             </div>
           </section>
         </div>
+
+        {videoUso?.mp4 && (
+          <section className="product-video section" aria-labelledby="product-video-title">
+            <div className="section-heading"><div><span className="section-kicker">Como fica no dia a dia</span><h2 id="product-video-title">O brinde em uso</h2></div></div>
+            <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
+          </section>
+        )}
 
         <ProductApplications product={product} campaign={cart.campaign} />
 

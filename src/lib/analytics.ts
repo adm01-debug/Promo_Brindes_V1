@@ -153,6 +153,7 @@ export interface FunnelEventMap {
   duel_open: { origem: ExperienceOrigin };
   duel_decide: { posicao_faixa: PositionBand };
   product_video_play: { product_id: string };
+  product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
   kit_box_pick: { quantity: number };
   kit_open_box: { item_count: number };
@@ -273,6 +274,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   duel_open: ['origem'],
   duel_decide: ['posicao_faixa'],
   product_video_play: ['product_id'],
+  product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
   kit_box_pick: ['quantity'],
   kit_open_box: ['item_count'],
