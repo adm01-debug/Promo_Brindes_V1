@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0f73052eebca5ef3629e26595a6e1ef38575fdc` (2026-12-12T07:16:16Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `efc813135cebb9f3a66904013c0552024328b51b` (2026-12-12T08:39:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1294 |
 | arquivos_codigo | 620 |
-| linhas_codigo | 94549 |
+| linhas_codigo | 94577 |
 | rotas | 41 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
@@ -183,10 +183,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (97)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (98)
 - e2e/smoke.spec.ts (50)
-- package.json (42)
-- src/styles.css (37)
+- package.json (41)
+- src/styles.css (38)
 - src/pages/QuotePage.tsx (33)
 - scripts/check-performance-budget.mjs (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
@@ -195,9 +195,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - analise-prs/funcionalidades.csv (26)
 - src/components/Layout.tsx (23)
 - docs/DATABASE_SCHEMA.md (20)
-- package-lock.json (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
-- src/pages/ProductPage.tsx (19)
+- docs/DATABASE_FUNCTION_CONTRACTS.md (19)
+- package-lock.json (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -361,7 +361,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (99 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (592 linhas)
-- `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (304 linhas)
+- `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (308 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (85 linhas)
 - `docs/DATABASE_SCHEMA.md` — Diagrama entidade-relacionamento — site_private (Etapa 48) (73 linhas)
@@ -437,6 +437,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `efc8131` fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)
+- 2026-12-12 `ed92c17` docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)
 - 2026-12-12 `b0f7305` fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)
 - 2026-12-12 `8f2e810` fix: e-mail comercial num unico helper (D12/PF-126) (#550)
 - 2026-12-12 `11ea110` fix: voltar pelo historico medido com a superficie back (N-027) (#552)
@@ -450,8 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `8b64b28` fix(produto): 404 de produto com mensagem própria (PF-114) (#544)
 - 2026-12-11 `e3e104e` fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)
 - 2026-12-11 `ccaaf7f` feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)
-- 2026-12-11 `3efd125` feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)
-- 2026-12-11 `94b3c0d` feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

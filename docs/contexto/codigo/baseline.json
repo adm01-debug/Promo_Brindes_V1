@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0f73052eebca5ef3629e26595a6e1ef38575fdc",
+  "commit": "efc813135cebb9f3a66904013c0552024328b51b",
   "branch": "main",
-  "data_commit": "2026-12-12T07:16:16Z",
+  "data_commit": "2026-12-12T08:39:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "efc8131",
+    "data": "2026-12-12",
+    "assunto": "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)"
+   },
+   {
+    "sha": "ed92c17",
+    "data": "2026-12-12",
+    "assunto": "docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)"
+   },
    {
     "sha": "b0f7305",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "1e4b605",
     "data": "2026-12-10",
     "assunto": "docs: marca o lote L0 do plano Z como entregue (#528)"
-   },
-   {
-    "sha": "843510e",
-    "data": "2026-12-10",
-    "assunto": "Plano Z, lote L0: fundação (Z-001..Z-014, Z-019) (#526)"
-   },
-   {
-    "sha": "21c3bb0",
-    "data": "2026-12-10",
-    "assunto": "docs(release): runbook aponta para a equipe Vercel promo-brindes-2027 (#527)"
    }
   ],
   "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 97
+    "mudancas": 98
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 97
+    "mudancas": 98
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -246,11 +246,15 @@
     "mudancas": 20
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 20
+    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
    },
    {
-    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 19
    },
    {
@@ -258,19 +262,15 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 17
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
-    "mudancas": 16
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": ".github/workflows/quality.yml",
     "mudancas": 16
    },
    {
@@ -280,10 +280,6 @@
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 16
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/PrivacyPage.tsx",
     "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/QuotePage.context.test.tsx",
+    "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 287
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1294,
   "arquivos_codigo": 620,
-  "linhas_codigo": 94549,
+  "linhas_codigo": 94577,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 64,
-   "linhas": 6166
+   "linhas": 6192
   },
   "src/context": {
    "arquivos": 10,
@@ -896,7 +896,7 @@
   },
   "tests/scripts": {
    "arquivos": 15,
-   "linhas": 1420
+   "linhas": 1422
   },
   "tests/session-start-hook.node.mjs": {
    "arquivos": 1,

@@ -434,7 +434,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 325,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",

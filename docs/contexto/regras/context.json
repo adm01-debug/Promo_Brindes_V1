@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b0f73052eebca5ef3629e26595a6e1ef38575fdc",
+  "sha": "efc813135cebb9f3a66904013c0552024328b51b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 08:06 UTC",
+  "generated_at": "2026-12-12 09:03 UTC",
   "files_total": 1111,
   "code_files": 775,
-  "code_lines": 121635,
+  "code_lines": 121663,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "d22a350073a41f33",
+ "facts_hash": "3ef6593fdbb87579",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11533,7 +11533,7 @@
   {
    "module": "src/components",
    "files": 64,
-   "lines": 6166,
+   "lines": 6192,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11966,7 +11966,7 @@
   {
    "module": "tests",
    "files": 149,
-   "lines": 20756,
+   "lines": 20758,
    "tables": [
     "constructor",
     "quote_requests",
@@ -25478,6 +25478,10 @@
    {
     "file": "src/components/QuoteDrawer.test.tsx",
     "name": "registra a limpeza da seleção somente depois da confirmação"
+   },
+   {
+    "file": "src/components/QuoteDrawer.test.tsx",
+    "name": "usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54)"
    },
    {
     "file": "src/components/QuoteDrawer.test.tsx",
@@ -50990,12 +50994,16 @@
   },
   "src/components/QuoteDrawer.test.tsx": {
    "path": "src/components/QuoteDrawer.test.tsx",
-   "lines": 203,
+   "lines": 226,
    "is_test": true,
+   "rule_comments": [
+    "O orçamento chama esse campo de \"Como considerar\"; o drawer não pode"
+   ],
    "tests": [
     "QuoteDrawer",
     "registra a remoção de um item com a contagem restante",
     "registra a limpeza da seleção somente depois da confirmação",
+    "usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54)",
     "mostra o briefing da campanha junto da selecao",
     "nao mostra briefing quando a selecao nao veio de uma campanha",
     "deixa substituir a quantidade inteira antes de aplicar o mínimo no blur",
@@ -51009,7 +51017,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 322,
+   "lines": 325,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -58589,7 +58597,7 @@
   },
   "tests/scripts/docs-inventarios.test.ts": {
    "path": "tests/scripts/docs-inventarios.test.ts",
-   "lines": 237,
+   "lines": 239,
    "is_test": true,
    "rule_comments": [
     "Cada RN só pode ficar RESOLVIDA/PARCIAL enquanto a prova existir; e não pode voltar"
@@ -59462,10 +59470,32 @@
   }
  },
  "git": {
-  "sha": "b0f73052eebca5ef3629e26595a6e1ef38575fdc",
+  "sha": "efc813135cebb9f3a66904013c0552024328b51b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "efc8131",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/QuoteDrawer.test.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/styles.css"
+    ]
+   },
+   {
+    "sha": "ed92c17",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)",
+    "files": [
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "tests/scripts/docs-inventarios.test.ts"
+    ]
+   },
    {
     "sha": "b0f7305",
     "date": "2026-12-12",
@@ -59989,34 +60019,6 @@
      ".github/workflows/production-drift.yml",
      ".github/workflows/release.yml"
     ]
-   },
-   {
-    "sha": "3a2f18f",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(release): passo de rollback diz qual alias da Vercel não resolveu (#519)",
-    "files": [
-     ".github/workflows/release.yml"
-    ]
-   },
-   {
-    "sha": "4648788",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): devolve ao site as cadências de cron que o plano Hobby recusa (#517)",
-    "files": [
-     ".github/workflows/cron-commercial-alerts.yml",
-     ".github/workflows/cron-cron-watchdog.yml",
-     ".github/workflows/cron-notifications.yml",
-     "README.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/agentes/vercel-deploy.md",
-     "docs/ci/README.md",
-     "docs/prod-readiness.md",
-     "tests/api/vercelContract.test.ts",
-     "tests/scripts/operational-docs.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -60029,6 +60031,10 @@
     5
    ],
    [
+    "src/styles.css",
+    4
+   ],
+   [
     "src/pages/PrivacyPage.tsx",
     4
    ],
@@ -60038,14 +60044,6 @@
    ],
    [
     "e2e/smoke.spec.ts",
-    4
-   ],
-   [
-    ".github/workflows/release.yml",
-    4
-   ],
-   [
-    "vercel.json",
     4
    ],
    [
@@ -60061,7 +60059,7 @@
     3
    ],
    [
-    "src/styles.css",
+    ".github/workflows/release.yml",
     3
    ],
    [
@@ -60073,8 +60071,20 @@
     3
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "vercel.json",
     3
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    2
+   ],
+   [
+    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    2
+   ],
+   [
+    "tests/scripts/docs-inventarios.test.ts",
+    2
    ],
    [
     "src/components/Layout.tsx",
@@ -60090,14 +60100,6 @@
    ],
    [
     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    2
-   ],
-   [
-    "tests/api/contracts/leadContractHarness.ts",
-    2
-   ],
-   [
-    "docs/DATABASE_DICTIONARY.md",
     2
    ]
   ]

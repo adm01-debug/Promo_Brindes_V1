@@ -478,14 +478,14 @@
   {
    "arquivo": "src/components/QuoteDrawer.test.tsx",
    "tipo": "unit",
-   "linhas": 203,
+   "linhas": 226,
    "testa": [
     "src/components/QuoteDrawer.tsx",
     "src/context/QuoteCartContext.tsx",
     "src/context/quoteCart.ts",
     "src/lib/analytics.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/RouteAnnouncer.test.tsx",
@@ -2338,7 +2338,7 @@
   {
    "arquivo": "tests/scripts/docs-inventarios.test.ts",
    "tipo": "unit",
-   "linhas": 237,
+   "linhas": 239,
    "testa": [],
    "casos": 29
   },
