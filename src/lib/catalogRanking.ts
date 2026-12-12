@@ -113,13 +113,14 @@ function rankProducts(products: CatalogProduct[], context: CatalogRankingContext
 }
 
 /** Curadoria da página de produto: prioriza a mesma família, mas mistura materiais e novidades. */
-export function rankRelatedProducts(products: CatalogProduct[], product: CatalogProduct): CatalogProduct[] {
+export function rankRelatedProducts(products: CatalogProduct[], product: CatalogProduct, campaign?: CampaignSelection): CatalogProduct[] {
   const anchorMaterials = new Set(product.materials.map(normalizeSearchText).filter(Boolean));
   // Afinidade e diversidade participam da mesma ordenação. Um segundo sort
   // após diversify() parecia inocente, mas recolocava materiais/famílias
   // repetidos no topo e anulava a escolha de descoberta.
   return rankProducts(products.filter((candidate) => candidate.id !== product.id), {
     query: product.name,
+    campaign,
   }, (candidate) => Number(candidate.mainCategoryId === product.mainCategoryId) * 10
     + Number(candidate.isNew) * 2
     + Number(candidate.materials.some((material) => anchorMaterials.has(normalizeSearchText(material)))));

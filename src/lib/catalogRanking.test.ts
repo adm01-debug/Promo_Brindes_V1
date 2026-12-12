@@ -48,6 +48,16 @@ describe('catalog ranking', () => {
     expect(ranked.map((item) => item.id)).toEqual(['c', 'b']);
   });
 
+  it('usa a campanha de origem para desempatar os relacionados', () => {
+    const anchor = product('anchor', { name: 'Base', mainCategoryId: 'evento', materials: ['Outro'] });
+    const candidates = [
+      product('a', { name: 'A', mainCategoryId: 'evento', materials: ['Aço'] }),
+      product('b', { name: 'B', mainCategoryId: 'evento', materials: ['Bambu'], allowsPersonalization: true }),
+    ];
+    expect(rankRelatedProducts(candidates, anchor)[0]?.id).toBe('a');
+    expect(rankRelatedProducts(candidates, anchor, { audience: 'publico-evento', scale: '500-mais' })[0]?.id).toBe('b');
+  });
+
   it('mantém diversidade de material depois de priorizar afinidade dos relacionados', () => {
     const anchor = product('anchor', { name: 'Base', mainCategoryId: 'categoria', materials: ['Outro'] });
     const ranked = rankRelatedProducts([
