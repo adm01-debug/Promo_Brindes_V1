@@ -147,13 +147,43 @@
 
 .feed--message p { margin: 0; }
 
+/* Z-079 — aviso de catalogo fora do ar, acima do conteudo local. */
+.feed-offline {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--surface-2, #f3f4f6);
+  color: var(--text-1, #111827);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.feed-offline__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.feed-offline__item {
+  display: flex;
+  justify-content: center;
+}
+
+.feed-offline__retry {
+  align-self: center;
+  margin: 12px auto;
+}
+
 /* Z-053 — barra inferior: 44 px de toque, safe-area e contador da seleção. */
 .feed-bar {
   position: sticky;
   bottom: 0;
   z-index: var(--z-fab, 45);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   align-items: center;
   height: calc(var(--feed-bar-height) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -365,11 +395,13 @@
   text-align: center;
 }
 
-/* Toque longo: ficha em folha inferior, sem sair do feed. */
+/* Toque longo: ficha em folha inferior, sem sair do feed. A camada fica acima
+   do painel de seleção (z-overlay 100) porque guardar a primeira peça abre o
+   painel (N-031) e a folha do motivo (Z-073) precisa ser respondível por cima. */
 .feed-sheet {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 130;
   display: flex;
   align-items: flex-end;
   justify-content: center;

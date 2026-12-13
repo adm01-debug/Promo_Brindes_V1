@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   track: vi.fn(),
   addProduct: vi.fn(),
   openDrawer: vi.fn(),
+  setItemReason: vi.fn(),
   cart: { items: [] as Array<{ productId: string }>, itemCount: 0, selectionLimitReached: false },
   pointerCoarse: false,
 }));
@@ -22,6 +23,7 @@ vi.mock('../../context/quoteCart', () => ({
     selectionLimitReached: mocks.cart.selectionLimitReached,
     addProduct: mocks.addProduct,
     setDrawerOpen: mocks.openDrawer,
+    setItemReason: mocks.setItemReason,
   }),
 }));
 
@@ -67,6 +69,7 @@ afterEach(() => {
   mocks.track.mockReset();
   mocks.addProduct.mockReset();
   mocks.openDrawer.mockReset();
+  mocks.setItemReason.mockReset();
   Reflect.deleteProperty(navigator, 'share');
 });
 
@@ -98,6 +101,24 @@ describe('barra lateral do item (Z-054)', () => {
     expect(mocks.addProduct).not.toHaveBeenCalled();
   });
 
+  it('depois de guardar pergunta o motivo e grava o de um toque (Z-073)', () => {
+    renderActions();
+    fireEvent.click(screen.getByRole('button', { name: /Guardar Caneca térmica/ }));
+
+    const folha = screen.getByRole('dialog', { name: /Por que Caneca térmica\?/ });
+    fireEvent.click(within(folha).getByRole('button', { name: 'Útil no dia a dia' }));
+
+    expect(mocks.setItemReason).toHaveBeenCalledWith(`${product.id}::sem-cor`, 'Útil no dia a dia');
+    expect(screen.queryByRole('dialog', { name: /Por que Caneca/ })).not.toBeInTheDocument();
+  });
+
+  it('fecha a folha do motivo sem gravar quando a pessoa pula (Z-073)', () => {
+    renderActions();
+    fireEvent.click(screen.getByRole('button', { name: /Guardar Caneca térmica/ }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Agora não' }));
+    expect(mocks.setItemReason).toHaveBeenCalledWith(`${product.id}::sem-cor`, undefined);
+  });
+
   it('item já guardado vira "Na seleção: revisar"', () => {
     mocks.cart.items = [{ productId: product.id }];
     mocks.cart.itemCount = 1;
@@ -121,7 +142,7 @@ describe('barra lateral do item (Z-054)', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Compartilhar Caneca térmica/ }));
     });
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('https://promo.test/produto/caneca-termica');
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('https://promo.test/produto/caneca-termica?o=feed');
     expect(mocks.track).toHaveBeenCalledWith('feed_item_share', { item_tipo: 'produto', mode: 'copy' });
   });
 
@@ -135,7 +156,7 @@ describe('barra lateral do item (Z-054)', () => {
     expect(share).toHaveBeenCalledWith({
       title: 'Caneca térmica',
       text: 'Aço inox 500 ml',
-      url: 'https://promo.test/produto/caneca-termica',
+      url: 'https://promo.test/produto/caneca-termica?o=feed',
     });
     expect(mocks.track).toHaveBeenCalledWith('feed_item_share', { item_tipo: 'produto', mode: 'native' });
   });

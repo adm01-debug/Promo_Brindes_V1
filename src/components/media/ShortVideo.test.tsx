@@ -1,9 +1,12 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ShortVideo } from './ShortVideo';
+import { forgetSoundOptIn, hasSoundOptIn } from '../../lib/soundSession';
 
 const { trackFunnelEvent } = vi.hoisted(() => ({ trackFunnelEvent: vi.fn() }));
 vi.mock('../../lib/analytics', () => ({ trackFunnelEvent }));
+
+beforeEach(() => forgetSoundOptIn());
 
 type ObserverCallback = (entries: Array<{ intersectionRatio: number }>) => void;
 const observers: Array<{ callback: ObserverCallback; observed: Element[] }> = [];
@@ -129,5 +132,52 @@ describe('ShortVideo (Z-067)', () => {
     fireEvent.click(sound);
     expect(video.muted).toBe(false);
     expect(screen.getByRole('button', { name: 'Desativar som do vídeo' })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+describe('ShortVideo (Z-071)', () => {
+  beforeEach(() => {
+    observers.length = 0;
+    stubMatchMedia(false);
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    Object.defineProperty(HTMLMediaElement.prototype, 'play', { configurable: true, writable: true, value: vi.fn().mockResolvedValue(undefined) });
+    Object.defineProperty(HTMLMediaElement.prototype, 'pause', { configurable: true, writable: true, value: vi.fn() });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('ligar o som num item nao liga nos demais e cada botao responde pelo seu video', () => {
+    render(
+      <>
+        <ShortVideo video={VIDEO} productId="prod-1" productName="Caneca" />
+        <ShortVideo video={VIDEO} productId="prod-2" productName="Garrafa" />
+      </>,
+    );
+    const [caneca, garrafa] = Array.from(document.querySelectorAll('video')) as HTMLVideoElement[];
+    const [somCaneca, somGarrafa] = screen.getAllByRole('button', { name: /Ativar som/ });
+    if (!caneca || !garrafa || !somCaneca || !somGarrafa) throw new Error('esperava dois videos e dois botoes de som');
+    expect(somCaneca).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(somCaneca);
+    expect(caneca.muted).toBe(false);
+    expect(garrafa.muted).toBe(true);
+    expect(somGarrafa).toHaveAttribute('aria-pressed', 'false');
+    expect(hasSoundOptIn()).toBe(true);
+  });
+
+  it('quem ja pediu som ve "Reproduzir com som" e o toque liga so aquele video', async () => {
+    const first = renderVideo();
+    fireEvent.click(screen.getByRole('button', { name: /Ativar som/ }));
+    first.unmount();
+    stubMatchMedia(true);
+    render(<ShortVideo video={VIDEO} productId="prod-3" productName="Caneca T?rmica" />);
+    const video = screen.getByLabelText(/V?deo de uso:/) as HTMLVideoElement;
+    expect(video.muted).toBe(true);
+    const playWithSound = screen.getByRole('button', { name: 'Reproduzir com som' });
+    fireEvent.click(playWithSound);
+    await waitFor(() => expect(video.muted).toBe(false));
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
   });
 });

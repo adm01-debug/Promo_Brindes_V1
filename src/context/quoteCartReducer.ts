@@ -1,5 +1,5 @@
 import { STORAGE_KEYS } from '../lib/storageKeys';
-import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems } from '../lib/quoteItems';
+import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems, normalizeQuoteReason } from '../lib/quoteItems';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
 import type { CampaignBrief, QuoteItem } from '../types';
 
@@ -25,7 +25,9 @@ export type CartAction =
   | { type: 'restore'; item: QuoteItem; index: number }
   | { type: 'campaign'; campaign?: CampaignBrief }
   | { type: 'selection-title'; title?: string }
-  | { type: 'decision-group'; key: string; group: 'primary' | 'alternative' };
+  | { type: 'decision-group'; key: string; group: 'primary' | 'alternative' }
+  /** Z-073: motivo opcional do item, guardado só na seleção local. */
+  | { type: 'reason'; key: string; motivo?: string };
 
 const initialState: CartState = { items: [] };
 
@@ -119,6 +121,20 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       const raw = action.title?.slice(0, 100);
       const title = raw?.trim() ? raw : undefined;
       return state.selectionTitle === title ? state : { ...state, selectionTitle: title };
+    }
+    case 'reason': {
+      const motivo = normalizeQuoteReason(action.motivo);
+      let changed = false;
+      const items = state.items.map((item) => {
+        if (item.key !== action.key || item.motivo === motivo) return item;
+        changed = true;
+        if (!motivo) {
+          const { motivo: _motivo, ...rest } = item;
+          return rest;
+        }
+        return { ...item, motivo };
+      });
+      return changed ? { ...state, items } : state;
     }
     case 'decision-group':
       return {

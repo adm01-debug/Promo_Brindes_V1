@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
 import { MobileHomeGate } from './MobileHomeGate';
 import { MOBILE_VIEWPORT_QUERY } from '../lib/useIsMobileViewport';
+import { clearClassicPreference, setClassicPreference } from '../lib/feedClassic';
+import { STORAGE_KEYS } from '../lib/storageKeys';
 
 /**
  * Z-055: a porta decide entre a home clássica e o feed. As duas páginas são
@@ -34,14 +36,19 @@ function stubMatchMedia(initial: boolean) {
   };
 }
 
-function renderGate() {
-  render(<MemoryRouter><MobileHomeGate><div data-testid="home">home</div></MobileHomeGate></MemoryRouter>);
+function renderGate(path = '/') {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <MobileHomeGate><div data-testid="home">home</div></MobileHomeGate>
+    </MemoryRouter>,
+  );
 }
 
 describe('porta da home mobile (Z-055)', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
+    clearClassicPreference();
   });
 
   it('flag desligada mantém a home mesmo no celular', () => {
@@ -85,5 +92,32 @@ describe('porta da home mobile (Z-055)', () => {
     expect(screen.getByTestId('home')).toBeInTheDocument();
     act(() => media.change(true));
     expect(await screen.findByTestId('feed')).toBeInTheDocument();
+  });
+
+  // --- Z-080
+  it('?classico=1 mantem a home classica no celular e grava a escolha', () => {
+    vi.stubEnv('VITE_FEED_MOBILE', 'on');
+    stubMatchMedia(true);
+    renderGate('/?classico=1');
+    expect(screen.getByTestId('home')).toBeInTheDocument();
+    expect(window.localStorage.getItem(STORAGE_KEYS.feedClassic.name)).not.toBeNull();
+  });
+
+  it('escolha gravada vale na visita seguinte, sem o parametro', () => {
+    vi.stubEnv('VITE_FEED_MOBILE', 'on');
+    setClassicPreference();
+    stubMatchMedia(true);
+    renderGate();
+    expect(screen.getByTestId('home')).toBeInTheDocument();
+  });
+
+  it('?classico=0 volta ao feed e apaga a escolha', async () => {
+    vi.stubEnv('VITE_FEED_MOBILE', 'on');
+    setClassicPreference();
+    stubMatchMedia(true);
+    renderGate('/?classico=0');
+    expect(screen.queryByTestId('home')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('feed')).toHaveTextContent('feed-raiz');
+    expect(window.localStorage.getItem(STORAGE_KEYS.feedClassic.name)).toBeNull();
   });
 });

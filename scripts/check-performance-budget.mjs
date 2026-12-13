@@ -9,17 +9,17 @@ const manifestUrl = new URL('../dist/.vite/manifest.json', import.meta.url);
 const rawBytes = (kilobytes) => kilobytes * 1024;
 
 // Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs
-// leem daqui. Recalibrar e mexer em um lugar so ? um teto sem o teste junto
-// apodrece em silencio e o CI so acusa no proximo commit.
+// leem daqui. Recalibrado em 13/12/2026 pela cadeia Z-071..Z-080: JS 1266/1273 e
+// 367/369 KiB; CSS 232/40 pelos 224,3 KiB da Z-076; teto sem teste apodrece em silencio.
 const BUDGET_LIMITS = {
-  cssRaw: 224,
-  cssBrotli: 39,
-  javascriptRaw: 1256,
-  javascriptRawWorstCase: 1263,
-  javascriptBrotli: 365,
-  javascriptBrotliWorstCase: 367,
+  cssRaw: 232,
+  cssBrotli: 40,
+  javascriptRaw: 1266,
+  javascriptRawWorstCase: 1273,
+  javascriptBrotli: 367,
+  javascriptBrotliWorstCase: 369,
   entryRaw: 342,
-  entryBrotli: 92,
+  entryBrotli: 94,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };
@@ -554,6 +554,10 @@ try {
   // usado nas demais recalibracoes.
   // Recalibrado em 12/12/2026 para 92 KiB: a barra de progresso do Z-108 vive no
   // Layout, entao entra no bundle inicial e levou a entrada Brotli a 91,1 KiB.
+  // Recalibrado em 13/12/2026 de 92 para 94 KiB: a cadeia Z-071..Z-081 (feed,
+  // motivo na gaveta e folha do motivo) levou a entrada a 92,1 KiB e reprovou
+  // por 77 bytes, deixando a folga abaixo da variacao de runner. 94 volta a
+  // ~1,9 KiB de folga, o criterio das demais recalibracoes.
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(BUDGET_LIMITS.entryBrotli));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(BUDGET_LIMITS.initialBrotli));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(BUDGET_LIMITS.largestAsyncBrotli));

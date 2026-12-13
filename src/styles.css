@@ -398,7 +398,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .compare-tray__header h2 { margin: 3px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.03em; }
 .compare-tray__header-actions > button,
 .compare-tray__item > button { color: #fff; background: transparent; border: 0; cursor: pointer; }
-.compare-tray__header-actions > button { min-height: 44px; color: #d4d8d4; font-size: 0.7rem; font-weight: 750; text-decoration: underline; }.compare-tray__header-actions, .quote-section-heading > div{ display: flex; align-items:center; gap: 14px; }.compare-tray__toggle, .quote-print-identity, .quote-print-summary, .quote-item__print-decision, .quote-item__print-quantity, .mobile-filter-trigger, .contextual-faq summary::-webkit-details-marker{ display: none; }
+.compare-tray__header-actions > button { min-height: 44px; color: #d4d8d4; font-size: 0.7rem; font-weight: 750; text-decoration: underline; }.compare-tray__header-actions, .quote-section-heading > div{ display: flex; align-items:center; gap: 14px; }.compare-tray__toggle, .quote-print-identity, .quote-print-summary, .quote-item__print-decision, .quote-item__print-reason, .quote-item__print-quantity, .mobile-filter-trigger, .contextual-faq summary::-webkit-details-marker{ display: none; }
 .compare-tray__items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .compare-tray__item { min-width: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr) 32px; gap: 10px; align-items:center; padding: 8px; background: #292d2a; border: 1px solid #3e4540; border-radius: 10px; }
 .compare-tray__item img { width: 56px; height: 56px; padding: 3px; object-fit: contain; background: #f5f2ea; border-radius: 7px; }
@@ -916,6 +916,22 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .drawer-item__decision select,
 .quote-item__decision select { width: min(100%, 218px); min-height: 32px; padding: 5px 26px 5px 8px; color: var(--ink); background: #f4f2ec; border: 1px solid var(--line); border-radius: 7px; font: inherit; font-size: .65rem; }
+
+/* Z-073: motivo opcional do item, na gaveta e no feed. */
+.drawer-item__reason { margin: 6px 0 2px; color: #3c4740; font-size: .66rem; line-height: 1.4; }
+.quote-item__reason { margin: 4px 0 0; color: #3c4740; font-size: .72rem; line-height: 1.4; }
+.drawer-item__reason-toggle { justify-self: start; margin-bottom: 8px; font-size: .66rem; }
+
+.quote-reason { display: grid; gap: 8px; margin: 10px 0 4px; padding: 12px; background: #f7f6f1; border: 1px solid var(--line); border-radius: 10px; }
+.quote-reason__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: 1rem; font-weight: 500; }
+.quote-reason__hint { color: var(--muted); font-size: .66rem; line-height: 1.4; }
+.quote-reason__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.quote-reason__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 6px 11px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: .68rem; font-weight: 600; cursor: pointer; }
+.quote-reason__chip.is-selected { color: #0f4c2b; background: #e3f7eb; border-color: #9dd6b5; }
+.quote-reason__text { display: grid; gap: 4px; }
+.quote-reason__text span { color: var(--muted); font-size: .625rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.quote-reason__text input { min-height: 34px; padding: 6px 9px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 7px; font: inherit; font-size: .7rem; }
+.quote-reason__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .drawer-item__remove { width: 42px; height: 42px; display: grid; place-items: center; color: var(--danger); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
 
@@ -2820,6 +2836,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
   .quote-item__image { width: 28mm !important; height: 28mm !important; }
   .quote-item__image img { width: 100%; height: 100%; object-fit: contain; }
   .quote-item__print-decision { display: block; margin-top: 2mm; font-size: 8pt; font-weight: 700; }
+  .quote-item__print-reason { display: block; margin-top: 1mm; font-size: 8pt; }
   .quote-item__print-quantity { display: block; align-self: center; text-align: right; font-size: 10pt; }
   .quote-item a[href]::after { content: none !important; }
   a { color: #000; text-decoration: none; }
@@ -2829,6 +2846,13 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
    o estado ativo/selecionado ganha contorno para continuar perceptível. Só vale
    com cores forçadas; o visual padrão não muda. */
 @media (forced-colors: active) {
+  /* Z-076/X06: o sistema troca fundo e texto, entao o contorno de botoes e
+     chips precisa vir do sistema para a area de toque continuar visivel. */
+  .feed-bar .feed-bar__action,
+  .feed-actions .feed-actions__action,
+  .feed-card .feed-card__skip,
+  .active-filters button,
+  .active-filters .active-filters__clear { border: 1px solid ButtonText; }
   [aria-pressed='true'],
   [aria-selected='true'],
   [aria-current='page'],

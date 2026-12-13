@@ -1,7 +1,9 @@
-import { Bookmark, House, Info, Search, UserRound } from 'lucide-react';
+import { Bookmark, House, Info, Monitor, Search, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { useQuoteCart } from '../../context/quoteCart';
+import { trackFunnelEvent } from '../../lib/analytics';
+import { setClassicPreference } from '../../lib/feedClassic';
 import { MAX_QUOTE_ITEMS } from '../../lib/quoteItems';
 
 /**
@@ -44,6 +46,20 @@ export function FeedBar() {
       <Link className="feed-bar__action" to={accountTo}>
         <UserRound size={22} aria-hidden="true" />
         <span>{auth.user ? 'Conta' : 'Entrar'}</span>
+      </Link>
+      {/* Z-080: quem quer a pagina classica no celular tem por onde sair do feed;
+          a escolha fica gravada por 7 dias e `?classico=0` desfaz. */}
+      <Link
+        className="feed-bar__action"
+        to="/?classico=1"
+        aria-label="Ver a versão completa do site"
+        onClick={() => {
+          setClassicPreference();
+          trackFunnelEvent('feed_classic_open', { origem: 'feed' });
+        }}
+      >
+        <Monitor size={22} aria-hidden="true" />
+        <span>Completo</span>
       </Link>
     </nav>
   );

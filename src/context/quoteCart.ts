@@ -18,6 +18,8 @@ export interface QuoteCartValue {
   updateQuantity: (key: string, quantity: number) => void;
   updateKitQuantity: (kitGroupId: string, quantity: number) => void;
   setItemDecisionGroup: (key: string, group: 'primary' | 'alternative') => void;
+  /** Z-073: grava (ou apaga) o motivo do item; fica só na seleção local. */
+  setItemReason: (key: string, motivo?: string) => void;
   replaceItems: (items: QuoteItem[]) => void;
   replaceSelection: (items: QuoteItem[]) => void;
   restoreSavedSelection: (items: QuoteItem[], campaign?: CampaignBrief, title?: string) => void;

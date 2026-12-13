@@ -38,7 +38,7 @@ const categories = [
 
 type WebVitals = { lcp: number; cls: number; inp: number; interactions: number };
 
-async function measure(page: Page, path: string): Promise<WebVitals> {
+async function installVitals(page: Page) {
   // O observador entra antes de qualquer script da página: com buffered: true
   // ele ainda recebe as entradas anteriores ao próprio registro.
   await page.addInitScript(() => {
@@ -66,6 +66,10 @@ async function measure(page: Page, path: string): Promise<WebVitals> {
     // do TypeScript não declara o campo, por isso o objeto vai tipado na chamada.
     }).observe({ type: 'event', buffered: true, durationThreshold: 16 } as PerformanceObserverInit);
   });
+}
+
+async function measure(page: Page, path: string): Promise<WebVitals> {
+  await installVitals(page);
   await page.goto(path);
   // O LCP só é definitivo quando a página para de desenhar. Espera a rede
   // ociosa e dá folga para fontes e imagens assentarem antes de ler.
@@ -112,3 +116,46 @@ for (const [label, path] of pages) {
     expect(Number.isFinite(vitals.inp), `INP medido em ${label}`).toBe(true);
   });
 }
+
+// Z-077: o feed chega com 10 itens em 4G simulado e a rolagem por teclado mede o
+// INP de verdade. O teto de rede é o do 4G "bom" (9 Mbps de descida, 70 ms de
+// latência), emulado pelo CDP porque o Playwright não tem perfil de rede.
+const feedProducts = Array.from({ length: 10 }, (_, indice) => ({
+  ...product,
+  id: `${String(indice).padStart(8, '0')}-b462-4c9e-8108-663f7fd11e70`,
+  sku: `FD-${String(indice + 1).padStart(2, '0')}`,
+  slug: `brinde-feed-${indice + 1}`,
+}));
+
+test('feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-chromium', 'o feed é experiência de celular; a medição roda uma vez, no Pixel 7');
+  await mockCatalog(page, { categories, products: feedProducts });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 70,
+    downloadThroughput: (9 * 1024 * 1024) / 8,
+    uploadThroughput: (1.5 * 1024 * 1024) / 8,
+  });
+  await installVitals(page);
+
+  await page.goto('/feed');
+  await expect(page.getByRole('main').getByRole('status')).toHaveText(/Item 1 de \d+/);
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1_000);
+
+  const area = page.getByRole('group', { name: 'Feed de brindes' });
+  await area.focus();
+  for (let passo = 0; passo < 4; passo += 1) {
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(300);
+  }
+
+  const vitals = await page.evaluate(() => (window as unknown as { __webVitals: WebVitals }).__webVitals);
+  testInfo.annotations.push({ type: 'web-vitals', description: `/feed (4G) CLS ${vitals.cls.toFixed(4)} · LCP ${Math.round(vitals.lcp)} ms · INP ${Math.round(vitals.inp)} ms (${vitals.interactions} interacao(oes) medidas)` });
+  expect.soft(vitals.lcp, 'LCP do feed em 4G em ms').toBeLessThanOrEqual(LCP_LIMIT_MS);
+  expect.soft(vitals.inp, 'INP do feed em 4G em ms').toBeLessThanOrEqual(INP_LIMIT_MS);
+  expect(vitals.lcp, 'LCP do feed em 4G em ms').toBeGreaterThan(0);
+  // 4 trocas de item: sem interação registrada o INP mediria 0 por falta de dado.
+  expect(vitals.interactions, 'a rolagem do feed não gerou interação medida').toBeGreaterThan(0);
+});

@@ -1,12 +1,23 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { positionBand, trackFunnelEvent } from '../../lib/analytics';
+import { positionBand, selectFeedViewSession, shouldTrackFeedItemView, trackFunnelEvent } from '../../lib/analytics';
+import { FEED_VIEW_DWELL_MS, hasSeenFeedItem, markFeedItemSeen } from '../../lib/feedViews';
 import type { CampaignAudience, CampaignBrief } from '../../types';
 import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
+import {
+  FEED_DWELL_MS,
+  rankFeedTail,
+  readFeedAffinityProfile,
+  recordFeedAffinity,
+  writeFeedAffinityProfile,
+} from '../../lib/feedRanking';
 import { FeedItemSlot } from './FeedItemActions';
 import { FeedJourneyChip } from './FeedJourneyChip';
 import { useFeedPosition } from './useFeedPosition';
 import { preloadFeedWindow, resetFeedPreload } from './feedPreload';
+import { ideaLandings } from '../../lib/ideaLandings';
+import { ideaFeedItem } from '../../lib/feedEditorial';
+import { catalogEditorialEntries } from '../../../shared/catalogEditorial';
 import './feed.css';
 
 export interface FeedShellProps {
@@ -22,6 +33,25 @@ export interface FeedShellProps {
   onChangeJourney?: () => void;
 }
 
+/** Z-079: o que existe no aparelho — ideia do arquivo editorial e o radar de
+ * novidades do catalogo. Serve de tela quando o catalogo nao responde. */
+function offlineFeedItems(): FeedItem[] {
+  const items: FeedItem[] = [];
+  const idea = ideaLandings[0];
+  if (idea) items.push(ideaFeedItem(idea, []));
+  const trend = catalogEditorialEntries['novas-tendencias'];
+  if (trend) {
+    items.push({
+      kind: 'tendencia',
+      id: 'tendencia-offline',
+      title: trend.title,
+      summary: trend.description,
+      href: '/catalogo?perfil=novos&origem=colecao',
+    });
+  }
+  return items;
+}
+
 /** G16: esqueleto com a forma do item — nunca spinner — e sem salto na troca. */
 function FeedSkeleton() {
   return (
@@ -35,22 +65,32 @@ function FeedSkeleton() {
 }
 
 /**
- * Mede o cabeçalho do layout para o feed ocupar o resto da tela sem número
- * mágico: em tela baixa ou fonte grande o cabeçalho cresce e o item encolhe.
+ * Mede o que fica acima do feed (cabeçalho e faixas do layout) para o feed
+ * ocupar o resto da tela sem número mágico: em tela baixa ou fonte grande o
+ * cabeçalho cresce e o item encolhe.
  */
 function useHeaderOffset() {
   const [offset, setOffset] = useState(0);
   useEffect(() => {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-    const measure = () => setOffset(header.getBoundingClientRect().height);
+    // Z-077: medir só o cabeçalho deixava de fora a trilha de progresso da
+    // seleção, que fica entre ele e o <main>; o feed passava por baixo da barra
+    // inferior. O topo do <main> cobre o cabeçalho e todas as faixas.
+    const measure = () => {
+      const main = document.querySelector('main');
+      // getBoundingClientRect guarda a fração de pixel: offsetTop é inteiro e
+      // sobrava uma faixa de 0,3 px entre o feed e a barra.
+      if (main) setOffset(main.getBoundingClientRect().top + window.scrollY);
+    };
     measure();
     if (typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', measure);
       return () => window.removeEventListener('resize', measure);
     }
     const observer = new ResizeObserver(measure);
-    observer.observe(header);
+    const header = document.querySelector('.site-header');
+    if (header) observer.observe(header);
+    // Faixa que aparece depois (trilha de progresso) muda a altura do body.
+    observer.observe(document.body);
     return () => observer.disconnect();
   }, []);
   return offset;
@@ -70,10 +110,45 @@ export function FeedShell({
   onAnswer,
   onChangeJourney,
 }: FeedShellProps) {
-  const count = items.length;
+  // Z-074: a ordem comeca igual ao que veio do servidor e so a cauda muda,
+  // conforme o que a pessoa le, guarda ou abre nesta visita.
+  const [order, setOrder] = useState<FeedItem[]>(items);
+  const affinityRef = useRef(readFeedAffinityProfile());
+  const count = order.length;
   const headerOffset = useHeaderOffset();
   const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count);
-  const viewedRef = useRef(new Set<string>());
+
+  useEffect(() => {
+    setOrder(items);
+  }, [items]);
+
+  const engage = useCallback((item: FeedItem, weight: number) => {
+    const profile = recordFeedAffinity(affinityRef.current, item, weight);
+    affinityRef.current = profile;
+    writeFeedAffinityProfile(profile);
+    setOrder((current) => {
+      const index = current.findIndex((entry) => entry.id === item.id);
+      if (index < 0) return current;
+      const tail = rankFeedTail(current.slice(index + 1), profile);
+      return [...current.slice(0, index + 1), ...tail];
+    });
+  }, []);
+
+  // Z-074: ler por 3 s ja conta; nunca reordena o item que esta na tela.
+  useEffect(() => {
+    const item = order[activeIndex];
+    if (!item) return;
+    const timer = window.setTimeout(() => engage(item, 1), FEED_DWELL_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, order, engage]);
+  // Z-079: `recovered` solta a tela do aviso assim que a pessoa tenta de novo —
+  // sem isso o aviso de falha ficaria preso mesmo depois da recarga.
+  const [recovered, setRecovered] = useState(false);
+  useEffect(() => {
+    if (failed) return;
+    setRecovered(false);
+    attemptedRef.current = false;
+  }, [failed]);
   // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas.
   const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null);
 
@@ -85,6 +160,21 @@ export function FeedShell({
 
   useEffect(() => resetFeedPreload, []);
 
+  // Z-079: sem servidor, o proprio navegador avisa quando a rede volta e essa e
+  // a deixa para tentar de novo — uma tentativa por episodio de falha.
+  const attemptedRef = useRef(false);
+  useEffect(() => {
+    if (!failed || !onRetry || typeof window === 'undefined') return;
+    const attempt = () => {
+      if (attemptedRef.current) return;
+      attemptedRef.current = true;
+      setRecovered(true);
+      onRetry();
+    };
+    window.addEventListener('online', attempt);
+    return () => window.removeEventListener('online', attempt);
+  }, [failed, onRetry]);
+
   // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé
   // da seleção, que fica fora da rota do feed.
   useEffect(() => {
@@ -93,17 +183,27 @@ export function FeedShell({
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada —
-  // rolar para cima e para baixo não infla `feed_item_view`.
+  // Z-075: a visualização só conta depois de o item ficar 1 s na tela e uma vez
+  // por item na sessão (memória + sessionStorage); o StrictMode remonta o efeito
+  // e o segundo timer encontra o item já marcado. Z-008 mantém a amostragem: os
+  // 20 primeiros itens sempre, o resto em 20% das sessões.
+  const sampledSession = useRef<boolean | null>(null);
+  if (sampledSession.current === null) sampledSession.current = selectFeedViewSession();
   useEffect(() => {
-    const item = items[activeIndex];
-    if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) return;
-    viewedRef.current.add(item.id);
-    trackFunnelEvent('feed_item_view', {
-      item_tipo: feedAnalyticsType(item.kind),
-      posicao_faixa: positionBand(activeIndex + 1),
-    });
-  }, [activeIndex, items]);
+    const item = order[activeIndex];
+    if (!item || !feedRendererFor(item.kind)) return;
+    if (!shouldTrackFeedItemView(activeIndex + 1, sampledSession.current === true)) return;
+    if (hasSeenFeedItem(item.id)) return;
+    const timer = window.setTimeout(() => {
+      if (hasSeenFeedItem(item.id)) return;
+      markFeedItemSeen(item.id);
+      trackFunnelEvent('feed_item_view', {
+        item_tipo: feedAnalyticsType(item.kind),
+        posicao_faixa: positionBand(activeIndex + 1),
+      });
+    }, FEED_VIEW_DWELL_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, order]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.key === 'ArrowDown' || event.key === 'PageDown' ? 1
@@ -132,11 +232,25 @@ export function FeedShell({
     );
   }
 
-  if (failed) {
+  // Z-079: catalogo fora do ar nao deixa a tela vazia — a ideia e a tendencia
+  // sao conteudo local (mesmo `ideaLandings` do item editorial) e aparecem junto
+  // com o aviso honesto; a tentativa automatica entra quando a rede volta.
+  if (failed && !recovered) {
+    const fallback = offlineFeedItems();
     return (
-      <div className="feed feed--message" style={offsetStyle}>
-        <p>Não conseguimos carregar o feed agora.</p>
-        {onRetry && <button type="button" className="button button--outline" onClick={onRetry}>Tentar de novo</button>}
+      <div className="feed" style={offsetStyle}>
+        <h1 className="sr-only">Feed de brindes</h1>
+        <p className="feed-offline" role="status">
+          A loja está fora do ar agora. Estes conteúdos ficam no seu aparelho e você pode seguir por eles.
+        </p>
+        <div className="feed-offline__list">
+          {fallback.map((item, index) => (
+            <div key={item.id} className="feed-offline__item">
+              <FeedItemSlot item={item} context={{ index, count: fallback.length, onAnswer }} onNotice={() => {}} />
+            </div>
+          ))}
+        </div>
+        {onRetry && <button type="button" className="button button--outline feed-offline__retry" onClick={onRetry}>Tentar de novo</button>}
       </div>
     );
   }
@@ -171,7 +285,7 @@ export function FeedShell({
         onKeyDown={handleKeyDown}
       >
         <div className="feed__track" style={{ height: itemHeight > 0 ? `${count * itemHeight}px` : undefined }}>
-          {itemHeight > 0 && items.slice(visible.start, visible.end + 1).map((item, offset) => {
+          {itemHeight > 0 && order.slice(visible.start, visible.end + 1).map((item, offset) => {
             const index = visible.start + offset;
             return (
               <div
@@ -182,7 +296,7 @@ export function FeedShell({
                 aria-label={`Item ${index + 1} de ${count}`}
                 style={{ height: `${itemHeight}px`, transform: `translateY(${index * itemHeight}px)` }}
               >
-                <FeedItemSlot item={item} context={{ index, count, onAnswer }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} />
+                <FeedItemSlot item={item} context={{ index, count, onAnswer }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} onEngage={() => engage(item, 2)} />
               </div>
             );
           })}

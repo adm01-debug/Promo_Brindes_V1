@@ -115,5 +115,7 @@ export function useFeedSource(): FeedSource {
     if (typeof window !== 'undefined') window.location.reload();
   };
 
-  return { items, loading, error: catalog.error ?? categories.error, retry };
+  // Z-079: `catalog` cai para `all`, que só carrega quando `featured` vem vazio —
+  // entao a falha de `featured` precisa aparecer mesmo com `all` parado.
+  return { items, loading, error: featured.error ?? catalog.error ?? categories.error, retry };
 }
