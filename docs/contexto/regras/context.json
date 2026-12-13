@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d5338e55ea8f1fe2768f19cb82f19a8f8a1f8f60",
+  "sha": "ce83dbb645a13a30834f5368a44fe99699391067",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 15:21 UTC",
-  "files_total": 1202,
-  "code_files": 860,
-  "code_lines": 130235,
+  "generated_at": "2026-12-13 16:00 UTC",
+  "files_total": 1204,
+  "code_files": 862,
+  "code_lines": 130394,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "53e55e5de10009ab",
+ "facts_hash": "a410ba00c8106b22",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 415,
+   ".ts": 417,
    ".tsx": 185,
    ".sql": 154,
    ".mjs": 97,
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "/ideias",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 111,
+  "components_count": 113,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11587,8 +11587,8 @@
   },
   {
    "module": "src/components",
-   "files": 105,
-   "lines": 9516,
+   "files": 107,
+   "lines": 9675,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -17806,6 +17806,11 @@
     "value": "10"
    },
    {
+    "file": "src/components/feed/feedPreload.ts",
+    "name": "MAX_PRELOADED_VIDEOS",
+    "value": "2"
+   },
+   {
     "file": "src/components/feed/useFeedPosition.ts",
     "name": "FEED_OVERSCAN",
     "value": "2"
@@ -19290,7 +19295,7 @@
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedShell",
     "params": "{ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps",
-    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …"
+    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-070: o item seguinte tem poster e video pedidos antes de o visitante // rolar. A memoria fica presa a dois videos …"
    },
    {
     "file": "src/components/feed/feedItems.ts",
@@ -19303,6 +19308,30 @@
     "name": "feedRendererFor",
     "params": "kind: string",
     "body": "return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;"
+   },
+   {
+    "file": "src/components/feed/feedPreload.ts",
+    "name": "feedMediaOf",
+    "params": "item: FeedItem",
+    "body": "poster?: string; video?: string"
+   },
+   {
+    "file": "src/components/feed/feedPreload.ts",
+    "name": "preloadFeedWindow",
+    "params": "items: FeedItem[], activeIndex: number",
+    "body": "posters: string[]; videos: string[]"
+   },
+   {
+    "file": "src/components/feed/feedPreload.ts",
+    "name": "preloadedFeedMedia",
+    "params": "",
+    "body": "posters: string[]; videos: string[]"
+   },
+   {
+    "file": "src/components/feed/feedPreload.ts",
+    "name": "resetFeedPreload",
+    "params": "",
+    "body": "posters.clear(); videos.clear();"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -26715,6 +26744,34 @@
    {
     "file": "src/components/feed/feedItems.test.tsx",
     "name": "pergunta deixa "
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "preloadFeedWindow (Z-070)"
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "pede poster e video do item atual e do seguinte"
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "nao passa de dois videos em memoria ao rolar 200 itens"
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "mantem so a janela corrente, soltando o que ficou para tras"
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "no fim da lista nao inventa item seguinte"
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "pede a foto do produto e da ideia e ignora item sem midia"
+   },
+   {
+    "file": "src/components/feed/feedPreload.test.ts",
+    "name": "esvazia a memoria no reinicio"
    },
    {
     "file": "src/components/feed/useFeedSource.test.tsx",
@@ -53423,7 +53480,7 @@
   },
   "src/components/feed/FeedShell.tsx": {
    "path": "src/components/feed/FeedShell.tsx",
-   "lines": 189,
+   "lines": 198,
    "exports": [
     "interface FeedShellProps",
     "function FeedShell"
@@ -53437,7 +53494,7 @@
     {
      "name": "FeedShell",
      "params": "{ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps",
-     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …"
+     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-070: o item seguinte tem poster e video pedidos antes de o visitante // rolar. A memoria fica presa a dois videos …"
     }
    ],
    "temporal": [
@@ -53515,6 +53572,59 @@
      "name": "feedRendererFor",
      "params": "kind: string",
      "body": "return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;"
+    }
+   ]
+  },
+  "src/components/feed/feedPreload.test.ts": {
+   "path": "src/components/feed/feedPreload.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "preloadFeedWindow (Z-070)",
+    "pede poster e video do item atual e do seguinte",
+    "nao passa de dois videos em memoria ao rolar 200 itens",
+    "mantem so a janela corrente, soltando o que ficou para tras",
+    "no fim da lista nao inventa item seguinte",
+    "pede a foto do produto e da ideia e ignora item sem midia",
+    "esvazia a memoria no reinicio"
+   ]
+  },
+  "src/components/feed/feedPreload.ts": {
+   "path": "src/components/feed/feedPreload.ts",
+   "lines": 68,
+   "exports": [
+    "const MAX_PRELOADED_VIDEOS",
+    "function feedMediaOf",
+    "function preloadFeedWindow",
+    "function preloadedFeedMedia",
+    "function resetFeedPreload"
+   ],
+   "params": [
+    {
+     "name": "MAX_PRELOADED_VIDEOS",
+     "value": "2"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "feedMediaOf",
+     "params": "item: FeedItem",
+     "body": "poster?: string; video?: string"
+    },
+    {
+     "name": "preloadFeedWindow",
+     "params": "items: FeedItem[], activeIndex: number",
+     "body": "posters: string[]; videos: string[]"
+    },
+    {
+     "name": "preloadedFeedMedia",
+     "params": "",
+     "body": "posters: string[]; videos: string[]"
+    },
+    {
+     "name": "resetFeedPreload",
+     "params": "",
+     "body": "posters.clear(); videos.clear();"
     }
    ]
   },
@@ -62723,10 +62833,23 @@
   }
  },
  "git": {
-  "sha": "d5338e55ea8f1fe2768f19cb82f19a8f8a1f8f60",
+  "sha": "ce83dbb645a13a30834f5368a44fe99699391067",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ce83dbb",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: feed pede poster e video do item seguinte e nao passa de dois videos (Z-070) (#605)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/feedPreload.test.ts",
+     "src/components/feed/feedPreload.ts"
+    ]
+   },
    {
     "sha": "d5338e5",
     "date": "2026-12-13",
@@ -63243,17 +63366,6 @@
      "docs/DATABASE_FUNCTION_CONTRACTS.md",
      "tests/scripts/docs-inventarios.test.ts"
     ]
-   },
-   {
-    "sha": "b0f7305",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)",
-    "files": [
-     "api/sitemap.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/sitemap.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -63263,7 +63375,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    10
+    11
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -63290,11 +63402,11 @@
     6
    ],
    [
-    "e2e/feed-shell.mobile.spec.ts",
-    4
+    "src/components/feed/FeedShell.tsx",
+    5
    ],
    [
-    "src/components/feed/FeedShell.tsx",
+    "e2e/feed-shell.mobile.spec.ts",
     4
    ],
    [

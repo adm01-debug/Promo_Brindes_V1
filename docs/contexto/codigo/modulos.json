@@ -355,9 +355,9 @@
   },
   {
    "modulo": "components/feed",
-   "arquivos": 16,
-   "testes": 9,
-   "linhas": 1377,
+   "arquivos": 17,
+   "testes": 10,
+   "linhas": 1454,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

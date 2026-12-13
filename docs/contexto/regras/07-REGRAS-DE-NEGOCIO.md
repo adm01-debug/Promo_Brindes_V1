@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5338e55ea` · branch `main` · 2026-12-13 15:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce83dbb645` · branch `main` · 2026-12-13 16:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1106,7 +1106,7 @@ _nenhum item encontrado_
   ```
 - **FeedShell({ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps)** — `src/components/feed/FeedShell.tsx`
   ```
-  const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …
+  const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-070: o item seguinte tem poster e video pedidos antes de o visitante // rolar. A memoria fica presa a dois videos …
   ```
 - **feedAnalyticsType(kind: FeedItemKind)** — `src/components/feed/feedItems.ts`
   ```
@@ -1115,6 +1115,22 @@ _nenhum item encontrado_
 - **feedRendererFor(kind: string)** — `src/components/feed/feedItems.ts`
   ```
   return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;
+  ```
+- **feedMediaOf(item: FeedItem)** — `src/components/feed/feedPreload.ts`
+  ```
+  poster?: string; video?: string
+  ```
+- **preloadFeedWindow(items: FeedItem[], activeIndex: number)** — `src/components/feed/feedPreload.ts`
+  ```
+  posters: string[]; videos: string[]
+  ```
+- **preloadedFeedMedia()** — `src/components/feed/feedPreload.ts`
+  ```
+  posters: string[]; videos: string[]
+  ```
+- **resetFeedPreload()** — `src/components/feed/feedPreload.ts`
+  ```
+  posters.clear(); videos.clear();
   ```
 - **shouldTrackFeedItemView(position: number, sessionSelected: boolean)** — `src/lib/analytics.ts`
   ```
@@ -1354,6 +1370,7 @@ _nenhum item encontrado_
 | `DOUBLE_TAP_MS` | `400` | `src/components/feed/FeedItemActions.tsx` |
 | `LONG_PRESS_MS` | `500` | `src/components/feed/FeedItemActions.tsx` |
 | `MOVE_TOLERANCE_PX` | `10` | `src/components/feed/FeedItemActions.tsx` |
+| `MAX_PRELOADED_VIDEOS` | `2` | `src/components/feed/feedPreload.ts` |
 | `FEED_OVERSCAN` | `2` | `src/components/feed/useFeedPosition.ts` |
 | `FEED_PAGE_SIZE` | `24` | `src/components/feed/useFeedSource.ts` |
 | `PLACEHOLDER_SIZE` | `32` | `src/components/media/BlurImage.tsx` |
@@ -1844,7 +1861,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4255 testes em 397 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4262 testes em 398 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2019,6 +2036,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
 | `src/components/feed/FeedShell.test.tsx` | 7 | FeedShell (Z-051) · anuncia o carrossel vertical e a posição do item · avança e volta um item pelas setas e por PageDown/PageUp · devolve a posição salva na sessão ao voltar para o feed … |
+| `src/components/feed/feedPreload.test.ts` | 7 | preloadFeedWindow (Z-070) · pede poster e video do item atual e do seguinte · nao passa de dois videos em memoria ao rolar 200 itens · mantem so a janela corrente, soltando o que ficou para tras … |
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
 | `src/lib/catalogRanking.test.ts` | 7 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
 | `src/lib/clientObservability.test.ts` | 7 | telemetria de erro da interface · envia apenas classe do erro e pathname, nunca mensagem ou query pessoal · não envia o identificador privado nem rotas arbitrárias ao reportar erros · passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92) … |
@@ -2147,8 +2165,7 @@ _nenhum item encontrado_
 | `tests/ui/menu-movel-rolagem.test.tsx` | 4 | E-144: o menu móvel rola dentro da janela · limita a altura pelo tamanho visível · permite rolagem interna e isola o gesto do resto da página · o último item do menu está dentro do diálogo que rola |
 | `tests/ui/pontos-de-quebra-relativos.test.ts` | 4 | N-134 · pontos de quebra em unidades relativas · nenhuma media query de largura fica em pixels · mantém os cortes históricos em em (base 16) · o componente que reage ao layout usa a mesma unidade |
 | `tests/ui/retorno-historico-overlay.test.tsx` | 4 | histórico de sobreposição (N-029) · empilha uma entrada ao abrir a sobreposição · fecha a sobreposição quando o visitante volta no histórico · não empilha nada enquanto a sobreposição está fechada |
-| `tests/ui/roles-e-nomes-de-navegacao.test.ts` | 4 | N-126 · contêineres nomeados têm papel · $className declara role junto do aria-label · N-123 · fundo inerte nas sobreposições · o hook cobre cabeçalho, conteúdo e rodapé e é usado nas três camadas |
-| … +97 linhas — lista completa em `context.json` | | |
+| … +98 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

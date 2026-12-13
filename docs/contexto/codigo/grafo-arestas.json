@@ -550,6 +550,7 @@
    "src/components/feed/FeedJourneyChip.tsx",
    "src/components/feed/feed.css",
    "src/components/feed/feedItems.ts",
+   "src/components/feed/feedPreload.ts",
    "src/components/feed/useFeedPosition.ts",
    "src/lib/analytics.ts",
    "src/types.ts"
@@ -564,6 +565,9 @@
    "src/components/feed/renderers/QuestionFeedItem.tsx",
    "src/components/feed/renderers/TrendFeedItem.tsx",
    "src/types.ts"
+  ],
+  "src/components/feed/feedPreload.ts": [
+   "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/AccountFeedItem.tsx": [
    "src/components/feed/feedItems.ts"

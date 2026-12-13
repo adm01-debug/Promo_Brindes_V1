@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 412,
+ "total": 413,
  "por_tipo": {
   "contrato": 12,
   "e2e": 31,
   "pytest": 4,
-  "unit": 316
+  "unit": 317
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 170
+   "arquivos": 171
   },
   {
    "padrao": "tests/",
@@ -474,6 +474,16 @@
     "src/components/feed/FeedJourneyChip.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/feed/feedPreload.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/feed/feedItems.ts",
+    "src/components/feed/feedPreload.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/feed/FeedShell.test.tsx",
@@ -3515,7 +3525,8 @@
   "src/components/feed/FeedJourneyChip.tsx": 1,
   "src/components/feed/FeedShell.tsx": 1,
   "src/components/feed/FilterChips.tsx": 1,
-  "src/components/feed/feedItems.ts": 4,
+  "src/components/feed/feedItems.ts": 5,
+  "src/components/feed/feedPreload.ts": 1,
   "src/components/feed/renderers/IdeaFeedItem.tsx": 1,
   "src/components/feed/renderers/KitFeedItem.tsx": 1,
   "src/components/feed/renderers/QuestionFeedItem.tsx": 1,

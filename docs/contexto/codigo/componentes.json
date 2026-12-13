@@ -301,7 +301,7 @@
     "FeedShellProps"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 198,
    "dominio": "components/feed",
    "hooks_locais": [
     "useFeedPosition"

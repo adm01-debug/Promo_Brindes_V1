@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 341,
- "arestas": 887,
+ "nos": 342,
+ "arestas": 889,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -29,12 +29,12 @@
    "importado_por": 21
   },
   {
-   "arquivo": "api/_lib/observability.ts",
-   "importado_por": 18
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 19
   },
   {
-   "arquivo": "src/components/feed/feedItems.ts",
-   "importado_por": 17
+   "arquivo": "api/_lib/observability.ts",
+   "importado_por": 18
   },
   {
    "arquivo": "src/lib/hooks.ts",
