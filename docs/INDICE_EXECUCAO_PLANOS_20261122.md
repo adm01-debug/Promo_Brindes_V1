@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 17:12 UTC · HEAD em `26ea0bed` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 17:12 UTC · HEAD em `90761262` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -477,7 +477,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-073` | Salvar com motivo (opcional) | `src/components/QuoteDrawer.test.tsx:107`<br>`src/components/QuoteDrawer.tsx:44`<br>`src/components/QuoteReasonPicker.tsx:14` |
 | `Z-074` | Ranking local da visita | `src/components/feed/FeedItemActions.tsx:43`<br>`src/components/feed/FeedItemActions.tsx:228`<br>`src/components/feed/FeedShell.tsx:81` |
 | `Z-075` | Eventos de visualização | `src/components/feed/FeedShell.tsx:131`<br>`src/lib/feedViews.test.ts:11`<br>`src/lib/feedViews.ts:4` |
-| `Z-076` | Acessibilidade do feed | `scripts/check-performance-budget.mjs:13` |
+| `Z-076` | Acessibilidade do feed | `e2e/feed-a11y.mobile.spec.ts:5`<br>`scripts/check-performance-budget.mjs:13` |
 | `Z-080` | Link "versão completa" no mobile | `scripts/check-performance-budget.mjs:12` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`scripts/check-performance-budget.mjs:555` |

@@ -2844,6 +2844,13 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
    o estado ativo/selecionado ganha contorno para continuar perceptível. Só vale
    com cores forçadas; o visual padrão não muda. */
 @media (forced-colors: active) {
+  /* Z-076/X06: o sistema troca fundo e texto, entao o contorno de botoes e
+     chips precisa vir do sistema para a area de toque continuar visivel. */
+  .feed-bar .feed-bar__action,
+  .feed-actions .feed-actions__action,
+  .feed-card .feed-card__skip,
+  .active-filters button,
+  .active-filters .active-filters__clear { border: 1px solid ButtonText; }
   [aria-pressed='true'],
   [aria-selected='true'],
   [aria-current='page'],
