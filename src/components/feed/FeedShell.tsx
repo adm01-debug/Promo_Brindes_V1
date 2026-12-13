@@ -6,6 +6,7 @@ import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
 import { FeedItemSlot } from './FeedItemActions';
 import { FeedJourneyChip } from './FeedJourneyChip';
 import { useFeedPosition } from './useFeedPosition';
+import { preloadFeedWindow, resetFeedPreload } from './feedPreload';
 import './feed.css';
 
 export interface FeedShellProps {
@@ -75,6 +76,14 @@ export function FeedShell({
   const viewedRef = useRef(new Set<string>());
   // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas.
   const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null);
+
+  // Z-070: o item seguinte tem poster e video pedidos antes de o visitante
+  // rolar. A memoria fica presa a dois videos e volta a zero ao sair do feed.
+  useEffect(() => {
+    preloadFeedWindow(items, activeIndex);
+  }, [activeIndex, items]);
+
+  useEffect(() => resetFeedPreload, []);
 
   // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé
   // da seleção, que fica fora da rota do feed.
