@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "399f0dc2ffbd0e4cdc62d19a3f5180d60948d76e",
+  "sha": "29a64094a86644802f2e97a35613ee129f0581ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 05:43 UTC",
-  "files_total": 1175,
-  "code_files": 833,
-  "code_lines": 127787,
+  "generated_at": "2026-12-13 07:14 UTC",
+  "files_total": 1183,
+  "code_files": 841,
+  "code_lines": 128209,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "474fa40ff7a9960f",
+ "facts_hash": "89505cd41dd49bb6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 402,
-   ".tsx": 174,
+   ".ts": 406,
+   ".tsx": 178,
    ".sql": 154,
    ".mjs": 94,
    ".py": 8,
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 53
    },
    {
     "path": "/ideias",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 101,
+  "components_count": 105,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11159,7 +11159,7 @@
   {
    "module": "e2e",
    "files": 29,
-   "lines": 5434,
+   "lines": 5470,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11580,8 +11580,8 @@
   },
   {
    "module": "src/components",
-   "files": 95,
-   "lines": 8878,
+   "files": 99,
+   "lines": 9135,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11720,12 +11720,12 @@
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/FeedItemActions.test.tsx",
     "src/components/feed/FeedItemActions.tsx",
+    "src/components/feed/FeedJourneyChip.test.tsx",
+    "src/components/feed/FeedJourneyChip.tsx",
     "src/components/feed/FeedShell.test.tsx",
     "src/components/feed/FeedShell.tsx",
     "src/components/feed/feedItems.test.tsx",
-    "src/components/feed/feedItems.ts",
-    "src/components/feed/useFeedPosition.ts",
-    "src/components/feed/useFeedSource.ts"
+    "src/components/feed/feedItems.ts"
    ]
   },
   {
@@ -11769,8 +11769,8 @@
   },
   {
    "module": "src/lib",
-   "files": 189,
-   "lines": 18568,
+   "files": 193,
+   "lines": 18690,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11809,10 +11809,10 @@
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "feedItemShare.ts: isInAppWebview, externalBrowserUrl, FeedItemTarget, feedItemTarget",
+    "feedJourneyIdentity.ts: JourneyIdentity, loadJourneyIdentity, saveJourneyIdentity",
     "hooks.ts: clearCatalogCache, useCatalog, useCategories, useAllCategories, useProduct",
     "http.ts: REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE, SubmissionAttempt, createClientRequestId, getOrCreateSubmissionAttempt, clearSubmissionAttempt",
-    "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding, ideaCatalogUrl",
-    "images.ts: replaceBrokenProductImage"
+    "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding, ideaCatalogUrl"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11912,20 +11912,20 @@
     "src/lib/featureFlags.test.ts",
     "src/lib/featureFlags.ts",
     "src/lib/feedItemShare.ts",
+    "src/lib/feedJourneyIdentity.test.ts",
+    "src/lib/feedJourneyIdentity.ts",
     "src/lib/hooks.catalogCache.test.tsx",
     "src/lib/hooks.categories.test.tsx",
     "src/lib/hooks.ts",
     "src/lib/http.test.ts",
     "src/lib/http.ts",
-    "src/lib/ideaLandings.test.ts",
-    "src/lib/ideaLandings.ts",
-    "src/lib/images.ts"
+    "src/lib/ideaLandings.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 49,
-   "lines": 8806,
+   "lines": 8813,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -13155,7 +13155,7 @@
     "file": "api/_lib/schemas/lead.ts",
     "name": "campaignSchema",
     "kind": "object",
-    "body": "{ source: z.enum(['finder', 'commemorative_date']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }",
+    "body": "{ source: z.enum(['finder', 'commemorative_date', 'feed']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -15603,6 +15603,10 @@
    {
     "file": "src/lib/duel.ts",
     "text": "Mínimo até o dobro do pedido ainda é negociável; acima disso, penalidade."
+   },
+   {
+    "file": "src/lib/feedJourneyIdentity.ts",
+    "text": "com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar."
    },
    {
     "file": "src/lib/http.ts",
@@ -19233,6 +19237,12 @@
     "body": "const cart = useQuoteCart(); const [previewOpen, setPreviewOpen] = useState(false); const [flash, setFlash] = useState(false); const longPressTimer = useRef<number | null>(null); const tapTimer = useRef<number | null>(null); const pressedAnchor = useRef<HTMLAnchorElement | null>(null); const replaying = useRef(false); const suppressClick = useRef(false); const startPoint = useRef<{ x: number; y: number } | null>(null); const Renderer = feedRendererFor(item.kind); if (!Renderer) { reportClientErr …"
    },
    {
+    "file": "src/components/feed/FeedJourneyChip.tsx",
+    "name": "FeedJourneyChip",
+    "params": "{ campaign, onChange }: { campaign?: CampaignBrief; onChange: (",
+    "body": "void }) {"
+   },
+   {
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedSkeleton",
     "params": "",
@@ -19241,7 +19251,7 @@
    {
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedShell",
-    "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
+    "params": "{ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps",
     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …"
    },
    {
@@ -19374,7 +19384,7 @@
     "file": "src/pages/FeedPage.tsx",
     "name": "FeedPage",
     "params": "{ asHome = false }: { asHome?: boolean }",
-    "body": "const source = useFeedSource(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
+    "body": "const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => cart.setCampaign({ .. …"
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -19881,6 +19891,10 @@
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
     "name": "toque longo abre a ficha em folha inferior"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "a resposta da pergunta aparece no chip e pode ser trocada"
    },
    {
     "file": "e2e/filter-labels.spec.ts",
@@ -26511,6 +26525,22 @@
     "name": "toque longo abre a ficha em folha inferior"
    },
    {
+    "file": "src/components/feed/FeedJourneyChip.test.tsx",
+    "name": "FeedJourneyChip (Z-058)"
+   },
+   {
+    "file": "src/components/feed/FeedJourneyChip.test.tsx",
+    "name": "nao aparece antes de uma escolha"
+   },
+   {
+    "file": "src/components/feed/FeedJourneyChip.test.tsx",
+    "name": "mostra o nome da jornada escolhida"
+   },
+   {
+    "file": "src/components/feed/FeedJourneyChip.test.tsx",
+    "name": "trocar devolve a pergunta"
+   },
+   {
     "file": "src/components/feed/FeedShell.test.tsx",
     "name": "FeedShell (Z-051)"
    },
@@ -26561,6 +26591,42 @@
    {
     "file": "src/components/feed/feedItems.test.tsx",
     "name": "pergunta deixa "
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "useFeedSource (Z-052/Z-058)"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "abre com a pergunta de campanha antes dos produtos"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "depois da resposta a pergunta some e o feed segue reordenado pelo ranking"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "produto sem imagem nao entra no feed"
+   },
+   {
+    "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+    "name": "QuestionFeedItem (Z-058)"
+   },
+   {
+    "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+    "name": "grava o publico escolhido sem sair do feed"
+   },
+   {
+    "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+    "name": "opcao sem publico continua sendo link para o catalogo"
+   },
+   {
+    "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+    "name": "oferece pular a pergunta"
+   },
+   {
+    "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+    "name": "guarda nome e empresa no aparelho quando a pessoa aceita"
    },
    {
     "file": "src/components/media/ShortVideo.test.tsx",
@@ -28127,6 +28193,26 @@
     "name": "só valores inequívocos ligam a flag"
    },
    {
+    "file": "src/lib/feedJourneyIdentity.test.ts",
+    "name": "feedJourneyIdentity (Z-058)"
+   },
+   {
+    "file": "src/lib/feedJourneyIdentity.test.ts",
+    "name": "comeca vazio"
+   },
+   {
+    "file": "src/lib/feedJourneyIdentity.test.ts",
+    "name": "guarda nome e empresa normalizados"
+   },
+   {
+    "file": "src/lib/feedJourneyIdentity.test.ts",
+    "name": "apagar o campo remove o dado do aparelho"
+   },
+   {
+    "file": "src/lib/feedJourneyIdentity.test.ts",
+    "name": "corta em 80 caracteres"
+   },
+   {
     "file": "src/lib/hooks.catalogCache.test.tsx",
     "name": "E-126: useCatalog guarda o último resultado por consulta"
    },
@@ -28281,6 +28367,26 @@
    {
     "file": "src/lib/ideaLandings.test.ts",
     "name": "ignora origem desconhecida ou ideia inexistente sem destino arbitrário"
+   },
+   {
+    "file": "src/lib/journeyName.test.ts",
+    "name": "journeyName (Z-058/G07)"
+   },
+   {
+    "file": "src/lib/journeyName.test.ts",
+    "name": "cai em "
+   },
+   {
+    "file": "src/lib/journeyName.test.ts",
+    "name": "usa o nome da jornada para cada publico escolhido"
+   },
+   {
+    "file": "src/lib/journeyName.test.ts",
+    "name": "momento sazonal vence o publico"
+   },
+   {
+    "file": "src/lib/journeyName.test.ts",
+    "name": "hasChosenJourney exige alguma escolha real"
    },
    {
     "file": "src/lib/kitBuilder.test.ts",
@@ -45600,7 +45706,7 @@
     {
      "name": "campaignSchema",
      "kind": "object",
-     "body": "{ source: z.enum(['finder', 'commemorative_date']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }",
+     "body": "{ source: z.enum(['finder', 'commemorative_date', 'feed']), moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(), audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(), scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(), mood: z.enum(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']).optional(), occasion: z.object({ id: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/i), name: z.string().trim().min(1).max(120), date: calendarDate, }).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -45919,7 +46025,7 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "path": "e2e/feed-shell.mobile.spec.ts",
-   "lines": 143,
+   "lines": 179,
    "is_test": true,
    "rule_comments": [
     "Z-051/Z-054: a casca do feed só existe no celular, então este arquivo roda apenas"
@@ -45934,7 +46040,8 @@
     "o último item fecha o feed com as saídas institucionais",
     "a barra leva ao conteúdo institucional que saiu da raiz",
     "toque duplo no card guarda o brinde",
-    "toque longo abre a ficha em folha inferior"
+    "toque longo abre a ficha em folha inferior",
+    "a resposta da pergunta aparece no chip e pode ser trocada"
    ]
   },
   "e2e/filter-labels.spec.ts": {
@@ -52875,6 +52982,31 @@
     }
    ]
   },
+  "src/components/feed/FeedJourneyChip.test.tsx": {
+   "path": "src/components/feed/FeedJourneyChip.test.tsx",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "FeedJourneyChip (Z-058)",
+    "nao aparece antes de uma escolha",
+    "mostra o nome da jornada escolhida",
+    "trocar devolve a pergunta"
+   ]
+  },
+  "src/components/feed/FeedJourneyChip.tsx": {
+   "path": "src/components/feed/FeedJourneyChip.tsx",
+   "lines": 22,
+   "exports": [
+    "function FeedJourneyChip"
+   ],
+   "calc_fns": [
+    {
+     "name": "FeedJourneyChip",
+     "params": "{ campaign, onChange }: { campaign?: CampaignBrief; onChange: (",
+     "body": "void }) {"
+    }
+   ]
+  },
   "src/components/feed/FeedShell.test.tsx": {
    "path": "src/components/feed/FeedShell.test.tsx",
    "lines": 98,
@@ -52891,7 +53023,7 @@
   },
   "src/components/feed/FeedShell.tsx": {
    "path": "src/components/feed/FeedShell.tsx",
-   "lines": 172,
+   "lines": 189,
    "exports": [
     "interface FeedShellProps",
     "function FeedShell"
@@ -52904,7 +53036,7 @@
     },
     {
      "name": "FeedShell",
-     "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
+     "params": "{ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps",
      "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …"
     }
    ],
@@ -52927,7 +53059,7 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 160,
+   "lines": 162,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -52984,9 +53116,20 @@
     "useFeedPosition"
    ]
   },
+  "src/components/feed/useFeedSource.test.tsx": {
+   "path": "src/components/feed/useFeedSource.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "useFeedSource (Z-052/Z-058)",
+    "abre com a pergunta de campanha antes dos produtos",
+    "depois da resposta a pergunta some e o feed segue reordenado pelo ranking",
+    "produto sem imagem nao entra no feed"
+   ]
+  },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 90,
+   "lines": 122,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -53043,9 +53186,21 @@
     "function ProductFeedItem"
    ]
   },
+  "src/components/feed/renderers/QuestionFeedItem.test.tsx": {
+   "path": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "QuestionFeedItem (Z-058)",
+    "grava o publico escolhido sem sair do feed",
+    "opcao sem publico continua sendo link para o catalogo",
+    "oferece pular a pergunta",
+    "guarda nome e empresa no aparelho quando a pessoa aceita"
+   ]
+  },
   "src/components/feed/renderers/QuestionFeedItem.tsx": {
    "path": "src/components/feed/renderers/QuestionFeedItem.tsx",
-   "lines": 27,
+   "lines": 74,
    "exports": [
     "function QuestionFeedItem"
    ]
@@ -55403,6 +55558,30 @@
     }
    ]
   },
+  "src/lib/feedJourneyIdentity.test.ts": {
+   "path": "src/lib/feedJourneyIdentity.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "feedJourneyIdentity (Z-058)",
+    "comeca vazio",
+    "guarda nome e empresa normalizados",
+    "apagar o campo remove o dado do aparelho",
+    "corta em 80 caracteres"
+   ]
+  },
+  "src/lib/feedJourneyIdentity.ts": {
+   "path": "src/lib/feedJourneyIdentity.ts",
+   "lines": 37,
+   "exports": [
+    "interface JourneyIdentity",
+    "function loadJourneyIdentity",
+    "function saveJourneyIdentity"
+   ],
+   "rule_comments": [
+    "com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar."
+   ]
+  },
   "src/lib/hooks.catalogCache.test.tsx": {
    "path": "src/lib/hooks.catalogCache.test.tsx",
    "lines": 96,
@@ -55569,6 +55748,26 @@
      "name": "PRODUCT_PLACEHOLDER",
      "value": "'/images/product-placeholder.svg'"
     }
+   ]
+  },
+  "src/lib/journeyName.test.ts": {
+   "path": "src/lib/journeyName.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "journeyName (Z-058/G07)",
+    "cai em ",
+    "usa o nome da jornada para cada publico escolhido",
+    "momento sazonal vence o publico",
+    "hasChosenJourney exige alguma escolha real"
+   ]
+  },
+  "src/lib/journeyName.ts": {
+   "path": "src/lib/journeyName.ts",
+   "lines": 24,
+   "exports": [
+    "function journeyName",
+    "function hasChosenJourney"
    ]
   },
   "src/lib/kitBuilder.test.ts": {
@@ -58064,7 +58263,7 @@
   },
   "src/pages/FeedPage.tsx": {
    "path": "src/pages/FeedPage.tsx",
-   "lines": 37,
+   "lines": 44,
    "exports": [
     "function FeedPage"
    ],
@@ -58072,7 +58271,7 @@
     {
      "name": "FeedPage",
      "params": "{ asHome = false }: { asHome?: boolean }",
-     "body": "const source = useFeedSource(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
+     "body": "const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => cart.setCampaign({ .. …"
     }
    ]
   },
@@ -61879,10 +62078,39 @@
   }
  },
  "git": {
-  "sha": "399f0dc2ffbd0e4cdc62d19a3f5180d60948d76e",
+  "sha": "29a64094a86644802f2e97a35613ee129f0581ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "29a6409",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: pergunta de campanha abre o feed e reordena na hora (Z-058) (#587)",
+    "files": [
+     "api/_lib/contracts.ts",
+     "api/_lib/schemas/lead.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/feed-shell.mobile.spec.ts",
+     "src/components/feed/FeedJourneyChip.test.tsx",
+     "src/components/feed/FeedJourneyChip.tsx",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+     "src/components/feed/renderers/QuestionFeedItem.tsx",
+     "src/components/feed/useFeedSource.test.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/campaignBrief.ts",
+     "src/lib/feedJourneyIdentity.test.ts",
+     "src/lib/feedJourneyIdentity.ts",
+     "src/lib/journeyName.test.ts",
+     "src/lib/journeyName.ts",
+     "src/pages/FeedPage.tsx",
+     "src/types.ts"
+    ]
+   },
    {
     "sha": "399f0dc",
     "date": "2026-12-13",
@@ -62329,20 +62557,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "tests/api/lead-requests.test.ts"
     ]
-   },
-   {
-    "sha": "b7b9743",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)",
-    "files": [
-     "api/_lib/siteDatabase.ts",
-     "api/notification-events-resend.ts",
-     "api/notification-events-whatsapp.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/notification-events-resend.test.ts",
-     "tests/api/notification-events-whatsapp.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -62360,7 +62574,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    8
    ],
    [
     "src/styles.css",
@@ -62368,26 +62582,30 @@
    ],
    [
     "src/components/feed/feed.css",
-    4
+    5
    ],
    [
     "e2e/feed-shell.mobile.spec.ts",
-    3
+    4
+   ],
+   [
+    "src/components/feed/FeedShell.tsx",
+    4
    ],
    [
     "src/components/feed/feedItems.ts",
-    3
+    4
    ],
    [
     "src/components/feed/useFeedSource.ts",
+    4
+   ],
+   [
+    "src/pages/FeedPage.tsx",
     3
    ],
    [
     "scripts/analytics-contract-baseline.json",
-    3
-   ],
-   [
-    "src/components/feed/FeedShell.tsx",
     3
    ],
    [
@@ -62403,6 +62621,14 @@
     3
    ],
    [
+    "src/components/feed/renderers/QuestionFeedItem.tsx",
+    2
+   ],
+   [
+    "src/types.ts",
+    2
+   ],
+   [
     "docs/inventario-afirmacoes/INVENTARIO.md",
     2
    ],
@@ -62412,18 +62638,6 @@
    ],
    [
     "src/App.tsx",
-    2
-   ],
-   [
-    "src/components/feed/FeedBar.tsx",
-    2
-   ],
-   [
-    "src/components/feed/feedItems.test.tsx",
-    2
-   ],
-   [
-    "src/pages/FeedPage.tsx",
     2
    ]
   ]

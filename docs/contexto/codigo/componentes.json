@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 80,
+ "total": 81,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -282,13 +282,27 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/feed/FeedJourneyChip.tsx",
+   "exports": [
+    "FeedJourneyChip"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/feed/FeedShell.tsx",
    "exports": [
     "FeedShell",
     "FeedShellProps"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 189,
    "dominio": "components/feed",
    "hooks_locais": [
     "useFeedPosition"
@@ -390,7 +404,7 @@
     "QuestionFeedItem"
    ],
    "export_default": null,
-   "linhas": 27,
+   "linhas": 74,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -1029,10 +1043,11 @@
     "FeedPage"
    ],
    "export_default": "FeedPage",
-   "linhas": 37,
+   "linhas": 44,
    "dominio": "pages",
    "hooks_locais": [
-    "useFeedSource"
+    "useFeedSource",
+    "useQuoteCart"
    ],
    "tabelas": [],
    "edges": [],

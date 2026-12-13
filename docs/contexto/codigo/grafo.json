@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 330,
- "arestas": 852,
+ "nos": 333,
+ "arestas": 863,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 83
+   "importado_por": 87
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 19
+   "importado_por": 21
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -37,15 +37,15 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/visitorErrors.ts",
    "importado_por": 16
   },
   {
    "arquivo": "api/_lib/leadHandler.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/components/feed/feedItems.ts",
    "importado_por": 15
   },
   {
@@ -129,6 +129,10 @@
    "importado_por": 9
   },
   {
+   "arquivo": "src/lib/localStore.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 9
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "api/_lib/operationalAlerts.ts",
-   "importado_por": 7
-  },
-  {
-   "arquivo": "api/_lib/siteOrigin.ts",
    "importado_por": 7
   }
  ],

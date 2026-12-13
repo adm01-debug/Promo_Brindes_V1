@@ -6,7 +6,7 @@
    "src/pages (24)"
   ],
   "componentes": [
-   "src/components (53)",
+   "src/components (54)",
    "src/pages (24)",
    "src/context (2)"
   ],
@@ -16,12 +16,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (102)",
+   "src/lib (104)",
    "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (158)",
+   "co-localizado (*.test) (163)",
    "tests/ (151)",
    "e2e/ (29)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (80)"
+  ".tsx (81)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: pergunta de campanha abre o feed e reordena na hora (Z-058) (#587)",
    "feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)",
    "feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)",
    "feat: registro de renderizadores do feed (Z-052) (#583)",
-   "fix: entrada para a fila de contatos no back-office (#582)",
-   "feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)"
+   "fix: entrada para a fila de contatos no back-office (#582)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

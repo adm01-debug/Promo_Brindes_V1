@@ -31,7 +31,7 @@
    "hooks_exportados": [
     "useFeedSource"
    ],
-   "linhas": 90,
+   "linhas": 122,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],
@@ -39,14 +39,15 @@
    "hooks_internos": [
     "useAllCategories",
     "useCatalog",
-    "useCustomerAuth"
+    "useCustomerAuth",
+    "useQuoteCart"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/FeedPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/context/customerAuth.ts",
@@ -93,7 +94,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 16,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
@@ -102,9 +103,11 @@
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/FeedItemActions.tsx",
     "src/components/feed/renderers/ProductFeedItem.tsx",
+    "src/components/feed/useFeedSource.ts",
     "src/context/QuoteCartContext.tsx",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CustomerQuotePage.tsx",
+    "src/pages/FeedPage.tsx",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx",
     "src/pages/QuotePage.tsx",

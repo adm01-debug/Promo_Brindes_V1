@@ -537,12 +537,18 @@
    "src/lib/quoteItems.ts",
    "src/lib/siteOrigin.ts"
   ],
+  "src/components/feed/FeedJourneyChip.tsx": [
+   "src/lib/journeyName.ts",
+   "src/types.ts"
+  ],
   "src/components/feed/FeedShell.tsx": [
    "src/components/feed/FeedItemActions.tsx",
+   "src/components/feed/FeedJourneyChip.tsx",
    "src/components/feed/feed.css",
    "src/components/feed/feedItems.ts",
    "src/components/feed/useFeedPosition.ts",
-   "src/lib/analytics.ts"
+   "src/lib/analytics.ts",
+   "src/types.ts"
   ],
   "src/components/feed/feedItems.ts": [
    "src/components/feed/renderers/AccountFeedItem.tsx",
@@ -580,7 +586,8 @@
    "src/lib/productBadges.ts"
   ],
   "src/components/feed/renderers/QuestionFeedItem.tsx": [
-   "src/components/feed/feedItems.ts"
+   "src/components/feed/feedItems.ts",
+   "src/lib/feedJourneyIdentity.ts"
   ],
   "src/components/feed/renderers/TrendFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
@@ -591,6 +598,9 @@
   "src/components/feed/useFeedSource.ts": [
    "src/components/feed/feedItems.ts",
    "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/catalogRanking.ts",
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
    "src/lib/kitBuilder.ts"
@@ -783,6 +793,9 @@
   "src/lib/feedItemShare.ts": [
    "src/components/feed/feedItems.ts"
   ],
+  "src/lib/feedJourneyIdentity.ts": [
+   "src/lib/localStore.ts"
+  ],
   "src/lib/hooks.ts": [
    "src/lib/catalog.ts",
    "src/types.ts"
@@ -793,6 +806,9 @@
   "src/lib/ideaLandings.ts": [
    "shared/ideaLandingPages.ts",
    "src/lib/catalog.ts"
+  ],
+  "src/lib/journeyName.ts": [
+   "src/types.ts"
   ],
   "src/lib/kitBuilder.ts": [
    "src/lib/quoteItems.ts",
@@ -1087,7 +1103,8 @@
    "src/components/Seo.tsx",
    "src/components/feed/FeedBar.tsx",
    "src/components/feed/FeedShell.tsx",
-   "src/components/feed/useFeedSource.ts"
+   "src/components/feed/useFeedSource.ts",
+   "src/context/quoteCart.ts"
   ],
   "src/pages/HomePage.tsx": [
    "src/components/BrandManifesto.tsx",
