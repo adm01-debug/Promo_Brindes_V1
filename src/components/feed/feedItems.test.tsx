@@ -34,6 +34,7 @@ const samples: Record<FeedItemKind, FeedItem> = {
   },
   bastidores: { kind: 'bastidores', id: 'i-bastidores', title: 'Como gravamos', line: 'Gravura a laser na bancada.' },
   conta: { kind: 'conta', id: 'i-conta' },
+  prazo: { kind: 'prazo', id: 'i-prazo', occasionName: 'Natal', occasionDay: '25/12', deadlineDay: '13/11', late: false, href: '/datas-comemorativas?q=Natal' },
   fecho: {
     kind: 'fecho',
     id: 'i-fecho',

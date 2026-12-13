@@ -44,7 +44,7 @@ export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderC
       </Link>
       <div className="feed-product__body">
         <p className="feed-product__eyebrow">
-          <span>{categoryName || 'Brindes corporativos'}</span><span> · Cód. </span><span>{product.sku}</span>
+          <span>{categoryName || 'Brindes corporativos'}</span>
         </p>
         <h2 className="feed-product__title">
           <Link to={`/produto/${product.slug}`} state={linkState}><span>{product.name}</span></Link>
