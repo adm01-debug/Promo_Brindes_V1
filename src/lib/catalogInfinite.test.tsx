@@ -11,7 +11,7 @@ vi.mock('./catalog', () => ({
   fetchProduct: vi.fn(),
 }));
 
-const { useCatalogInfinite } = await import('./hooks');
+const { useCatalogInfinite } = await import('./catalogInfinite');
 
 function produtos(prefix: string, count: number) {
   return Array.from({ length: count }, (_, index) => ({
