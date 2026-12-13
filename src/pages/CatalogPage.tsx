@@ -21,12 +21,16 @@ import { navLabelFor } from '../lib/navigation';
 import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
 import { featureFlagEnabled } from '../lib/featureFlags';
 import { useIsMobileViewport } from '../lib/useIsMobileViewport';
-import { useCatalogContinuity } from '../lib/useCatalogContinuity';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
 export default function CatalogPage() {
-  const state = useCatalogPageState();
+  // Z-060/Z-061: no celular a grade rola em lista continua atras da flag; o
+  // desktop mantem a paginacao numerada. A decisao vem antes do estado porque
+  // no modo continuo a lista e montada pelo cursor, nao pela pagina da URL.
+  const isMobileViewport = useIsMobileViewport();
+  const catalogoContinuo = featureFlagEnabled('catalogoContinuo') && isMobileViewport;
+  const state = useCatalogPageState({ catalogoContinuo });
   const location = useLocation();
   // N-192: abrir/fechar o superfiltro é sobreposição como as demais; a via de
   // fechamento vem do ponto do clique.
@@ -80,18 +84,28 @@ export default function CatalogPage() {
   } = state;
   useBackgroundInert(mobileFiltersOpen);
 
-  // Z-060: no celular a grade rola em lista continua atras da flag; o desktop
-  // mantem a paginacao numerada. O hook roda sempre (regra dos hooks) e so
-  // entra na tela quando o modo continuo esta ligado.
-  const isMobileViewport = useIsMobileViewport();
-  const catalogoContinuo = featureFlagEnabled('catalogoContinuo') && isMobileViewport;
-  const continuity = useCatalogContinuity({
-    queryKey: state.catalogQueryKey,
-    page,
-    products: catalog.data.products,
-    loading: catalogLoading,
-  });
-  const listProducts = catalogoContinuo ? continuity.products : catalog.data.products;
+  const listProducts = catalog.data.products;
+  const catalogMore = state.catalogMore;
+  // onItemVisible e estavel (useCallback); o objeto catalogMore nao e, e o
+  // observador nao pode ser recriado a cada render.
+  const onCatalogItemVisible = catalogMore.onItemVisible;
+  const resultsGridRef = useRef<HTMLDivElement>(null);
+  // Z-061: o proximo recorte entra sozinho quando a pessoa chega a quatro itens
+  // do fim; o botao continua ali para quem preferir pedir na mao.
+  useEffect(() => {
+    if (!catalogoContinuo) return;
+    const grid = resultsGridRef.current;
+    if (!grid || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const index = Array.from(grid.children).indexOf(entry.target as Element);
+        if (index >= 0) onCatalogItemVisible(index);
+      }
+    }, { rootMargin: '0px 0px 200px 0px' });
+    Array.from(grid.children).forEach((child) => observer.observe(child));
+    return () => observer.disconnect();
+  }, [catalogoContinuo, listProducts.length, onCatalogItemVisible]);
 
   // N-172: quem usa leitor de tela ouve o total e quantos filtros o explicam.
   const resultsSummary = catalogResultsSummary({ loading: catalogLoading, error: catalogError, total: catalog.data.total, activeFilterCount });
@@ -190,7 +204,7 @@ export default function CatalogPage() {
             <div ref={mobileDialogRef} className="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
               <div className="filter-drawer__header"><div><span>Superfiltro</span><h2 id="mobile-filter-title">Filtros</h2></div><button ref={mobileCloseRef} type="button" aria-label="Fechar filtros" onClick={() => closeFilters('close_button')}><X /></button></div>
               <div className="filter-drawer__body"><CatalogFilterPanel instanceId="mobile" {...filterPanelProps} /></div>
-              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => closeFilters('action')}>{catalogLoading ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
+              <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => closeFilters('action')}>{catalogMore.loadingMore ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
             </div>
           </div>}
           <div className="catalog-toolbar"><div>
@@ -236,11 +250,11 @@ export default function CatalogPage() {
           {!catalogError && listProducts.length > 0 && (!catalogLoading || catalogoContinuo) && <>
             {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
                 vez de virar esqueleto — o visitante não perde a referência. */}
-            <div className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || catalogLoading || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{listProducts.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
+            <div ref={resultsGridRef} className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || catalogLoading || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{listProducts.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
             {catalogoContinuo && listProducts.length > 0 && (
               <div className="catalog-load-more">
-                {(page < totalPages || catalogLoading) && (
-                <button type="button" className="button button--dark" disabled={catalogLoading} onClick={() => updateParams({ pagina: String(page + 1) })}>
+                {(catalogMore.hasMore || catalogMore.loadingMore) && (
+                <button type="button" className="button button--dark" disabled={catalogMore.loadingMore} onClick={() => catalogMore.fetchNext()}>
                   {catalogLoading ? 'Carregando mais produtos…' : 'Ver mais produtos'}
                 </button>
                 )}
