@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 404,
+ "total": 412,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 30,
+  "e2e": 31,
   "pytest": 4,
-  "unit": 309
+  "unit": 316
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 165
+   "arquivos": 170
   },
   {
    "padrao": "tests/",
-   "arquivos": 151
+   "arquivos": 153
   },
   {
    "padrao": "e2e/",
-   "arquivos": 30
+   "arquivos": 31
   },
   {
    "padrao": "outro",
@@ -58,6 +58,13 @@
    "linhas": 140,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "e2e/catalog-continuo.spec.ts",
+   "tipo": "e2e",
+   "linhas": 151,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "e2e/concurrency.spec.ts",
@@ -174,7 +181,7 @@
   {
    "arquivo": "e2e/performance-network.spec.ts",
    "tipo": "e2e",
-   "linhas": 111,
+   "linhas": 115,
    "testa": [],
    "casos": 5
   },
@@ -209,9 +216,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2401,
+   "linhas": 2404,
    "testa": [],
-   "casos": 108
+   "casos": 109
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -393,11 +400,11 @@
   {
    "arquivo": "src/components/CatalogFeedback.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 70,
    "testa": [
     "src/components/CatalogFeedback.tsx"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/components/ClearSelectionConfirm.test.tsx",
@@ -480,6 +487,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/feed/FilterChips.test.tsx",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/components/feed/FilterChips.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/feed/renderers/EditorialFeedItems.test.tsx",
    "tipo": "unit",
    "linhas": 76,
@@ -505,13 +521,13 @@
   {
    "arquivo": "src/components/feed/useFeedSource.test.tsx",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 74,
    "testa": [
     "src/components/feed/useFeedSource.ts",
     "src/lib/catalogRanking.ts",
     "src/types.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/InternalBreadcrumbs.test.tsx",
@@ -567,6 +583,16 @@
     "src/lib/hooks.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/media/BlurImage.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/media/BlurImage.tsx",
+    "src/lib/blurhash.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/media/ShortVideo.test.tsx",
@@ -829,6 +855,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/blurhash.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/lib/blurhash.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/briefingAssets.prune.test.ts",
    "tipo": "unit",
    "linhas": 20,
@@ -907,6 +942,18 @@
    "linhas": 60,
    "testa": [
     "src/lib/catalogFilters.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/catalogInfinite.test.tsx",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "src/lib/catalog.ts",
+    "src/lib/catalogInfinite.ts",
+    "src/lib/hooks.ts",
+    "src/types.ts"
    ],
    "casos": 5
   },
@@ -1138,7 +1185,7 @@
   {
    "arquivo": "src/lib/featureFlags.test.ts",
    "tipo": "unit",
-   "linhas": 40,
+   "linhas": 41,
    "testa": [
     "src/lib/featureFlags.ts"
    ],
@@ -1502,6 +1549,15 @@
     "src/lib/storageKeys.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/searchIntent.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/lib/searchIntent.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/searchRelevance.test.ts",
@@ -2455,7 +2511,7 @@
   {
    "arquivo": "tests/check-performance-budget.node.mjs",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 285,
    "testa": [],
    "casos": 13
   },
@@ -2494,6 +2550,15 @@
     "scripts/database-drift-diff.mjs"
    ],
    "casos": 19
+  },
+  {
+   "arquivo": "tests/generate-blurhashes.node.mjs",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "scripts/generate-blurhashes.mjs"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/generate-database-docs.node.mjs",
@@ -2620,9 +2685,9 @@
   {
    "arquivo": "tests/scripts/catalogo-refino-sem-esqueleto.test.ts",
    "tipo": "unit",
-   "linhas": 19,
+   "linhas": 26,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "tests/scripts/docs-inventarios.test.ts",
@@ -2697,9 +2762,9 @@
   {
    "arquivo": "tests/scripts/verify-vercel-artifact.test.ts",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 209,
    "testa": [],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "tests/session-start-hook.node.mjs",
@@ -2938,7 +3003,7 @@
   {
    "arquivo": "tests/ui/foco-em-resultados.test.ts",
    "tipo": "unit",
-   "linhas": 26,
+   "linhas": 29,
    "testa": [],
    "casos": 3
   },
@@ -3216,6 +3281,15 @@
    "casos": 14
   },
   {
+   "arquivo": "tests/validate-product-content-curados.node.mjs",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "scripts/validate-product-content.mjs"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/validate-product-content.node.mjs",
    "tipo": "unit",
    "linhas": 222,
@@ -3364,6 +3438,7 @@
   "scripts/ci/render-workflow-docs.mjs": 1,
   "scripts/content/import-sheet.mjs": 1,
   "scripts/database-drift-diff.mjs": 1,
+  "scripts/generate-blurhashes.mjs": 1,
   "scripts/graphify-local.mjs": 1,
   "scripts/graphify.mjs": 1,
   "scripts/inventario/gerar-banco.mjs": 2,
@@ -3384,7 +3459,7 @@
   "scripts/validate-error-catalog.mjs": 1,
   "scripts/validate-migration-names.mjs": 1,
   "scripts/validate-persuasion-limits.mjs": 1,
-  "scripts/validate-product-content.mjs": 1,
+  "scripts/validate-product-content.mjs": 2,
   "scripts/validate-visual-approvals.mjs": 1,
   "scripts/validate-voice.mjs": 1,
   "shared/businessHours.ts": 1,
@@ -3439,11 +3514,13 @@
   "src/components/feed/FeedItemActions.tsx": 1,
   "src/components/feed/FeedJourneyChip.tsx": 1,
   "src/components/feed/FeedShell.tsx": 1,
+  "src/components/feed/FilterChips.tsx": 1,
   "src/components/feed/feedItems.ts": 4,
   "src/components/feed/renderers/IdeaFeedItem.tsx": 1,
   "src/components/feed/renderers/KitFeedItem.tsx": 1,
   "src/components/feed/renderers/QuestionFeedItem.tsx": 1,
   "src/components/feed/useFeedSource.ts": 1,
+  "src/components/media/BlurImage.tsx": 1,
   "src/components/media/ShortVideo.tsx": 1,
   "src/components/product/DownloadPackButton.tsx": 1,
   "src/components/product/DownloadPackLink.tsx": 1,
@@ -3454,13 +3531,15 @@
   "src/context/quoteCartReducer.ts": 1,
   "src/lib/analytics.ts": 11,
   "src/lib/analyticsConsent.ts": 1,
+  "src/lib/blurhash.ts": 2,
   "src/lib/briefingAssets.ts": 3,
   "src/lib/browserCompat.ts": 1,
   "src/lib/campaignBrief.ts": 3,
   "src/lib/campaignPresets.ts": 1,
-  "src/lib/catalog.ts": 8,
+  "src/lib/catalog.ts": 9,
   "src/lib/catalogComparison.ts": 1,
   "src/lib/catalogFilters.ts": 1,
+  "src/lib/catalogInfinite.ts": 1,
   "src/lib/catalogLibrary.ts": 2,
   "src/lib/catalogRanking.ts": 2,
   "src/lib/catalogReturn.ts": 1,
@@ -3487,7 +3566,7 @@
   "src/lib/featureFlags.ts": 1,
   "src/lib/feedEditorial.ts": 1,
   "src/lib/feedJourneyIdentity.ts": 2,
-  "src/lib/hooks.ts": 7,
+  "src/lib/hooks.ts": 8,
   "src/lib/http.ts": 4,
   "src/lib/ideaLandings.ts": 3,
   "src/lib/image/palette.ts": 1,
@@ -3525,6 +3604,7 @@
   "src/lib/scrollRestoration.ts": 1,
   "src/lib/search.ts": 2,
   "src/lib/searchDraft.ts": 2,
+  "src/lib/searchIntent.ts": 1,
   "src/lib/searchRelevance.ts": 1,
   "src/lib/serverFieldErrors.ts": 1,
   "src/lib/session.ts": 1,
@@ -3565,7 +3645,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 33
+  "src/types.ts": 34
  },
  "sem_teste": {
   "telas": [

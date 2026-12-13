@@ -58,7 +58,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": false,
@@ -838,12 +838,14 @@
     "useBackgroundInert",
     "useCallback",
     "useCatalog",
+    "useCatalogInfinite",
     "useCatalogPageState",
     "useCategories",
     "useContext",
     "useDialogLayer",
     "useEffect",
     "useId",
+    "useIsMobileViewport",
     "useLocation",
     "useMemo",
     "useOverlayHistory",
@@ -858,9 +860,11 @@
     "useAllCategories",
     "useBackgroundInert",
     "useCatalog",
+    "useCatalogInfinite",
     "useCatalogPageState",
     "useCategories",
     "useDialogLayer",
+    "useIsMobileViewport",
     "useOverlayHistory",
     "useProduct",
     "useQuoteCart",
@@ -871,12 +875,13 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 56
   },
   {
    "protegida": false,
@@ -918,7 +923,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -995,7 +1000,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "protegida": false,
@@ -1127,7 +1132,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -1156,7 +1161,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -1202,7 +1207,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": false,
@@ -1230,7 +1235,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -1287,7 +1292,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -1344,7 +1349,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": false,
@@ -1389,7 +1394,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -1556,7 +1561,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": false,
@@ -1599,7 +1604,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,

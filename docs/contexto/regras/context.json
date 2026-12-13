@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "db1b1eaf328b12e7bdf4de0c4d54cf93602c6aeb",
+  "sha": "d5338e55ea8f1fe2768f19cb82f19a8f8a1f8f60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 11:13 UTC",
-  "files_total": 1187,
-  "code_files": 845,
-  "code_lines": 128505,
+  "generated_at": "2026-12-13 15:21 UTC",
+  "files_total": 1202,
+  "code_files": 860,
+  "code_lines": 130235,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4097801ff7a9785d",
+ "facts_hash": "53e55e5de10009ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,10 +365,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 409,
-   ".tsx": 179,
+   ".ts": 415,
+   ".tsx": 185,
    ".sql": 154,
-   ".mjs": 94,
+   ".mjs": 97,
    ".py": 8,
    ".js": 1
   },
@@ -9856,7 +9856,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -9868,7 +9868,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -9880,7 +9880,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -9956,7 +9956,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -9977,7 +9977,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -9998,7 +9998,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -10007,7 +10007,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -10016,7 +10016,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -10025,7 +10025,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -10070,7 +10070,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -10079,7 +10079,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -10111,7 +10111,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -10201,7 +10201,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 50
+    "deps_count": 56
    },
    {
     "path": "/catalogos",
@@ -10210,7 +10210,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "/contato",
@@ -10231,7 +10231,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "/definir-senha",
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "/ideias",
@@ -10279,7 +10279,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/ideias/:topic",
@@ -10288,7 +10288,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 37
    },
    {
     "path": "/mapa-do-site",
@@ -10297,7 +10297,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "/minha-conta",
@@ -10343,7 +10343,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "/montar-kit",
@@ -10352,7 +10352,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/orcamento",
@@ -10393,7 +10393,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10402,7 +10402,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "/sobre",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 106,
+  "components_count": 111,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -10735,6 +10735,10 @@
    {
     "name": "useQuoteCart",
     "file": "src/context/quoteCart.ts"
+   },
+   {
+    "name": "useCatalogInfinite",
+    "file": "src/lib/catalogInfinite.ts"
    },
    {
     "name": "useDialogLayer",
@@ -10945,7 +10949,7 @@
   {
    "module": "(raiz)",
    "files": 4,
-   "lines": 286,
+   "lines": 288,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -11158,8 +11162,8 @@
   },
   {
    "module": "e2e",
-   "files": 30,
-   "lines": 5526,
+   "files": 31,
+   "lines": 5684,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11182,6 +11186,7 @@
     "e2e/account-switch.spec.ts",
     "e2e/backoffice.spec.ts",
     "e2e/briefing-upload.spec.ts",
+    "e2e/catalog-continuo.spec.ts",
     "e2e/concurrency.spec.ts",
     "e2e/customer-adjustment.spec.ts",
     "e2e/favorites.spec.ts",
@@ -11212,8 +11217,8 @@
   },
   {
    "module": "scripts",
-   "files": 58,
-   "lines": 25377,
+   "files": 59,
+   "lines": 25646,
    "tables": [
     "a",
     "contacts",
@@ -11239,6 +11244,7 @@
     "check-orphan-refs.mjs: BASELINE_PATH, WATCHED_NAMESPACES, readBaseline, objectsOf, blobsOfRef, findOrphans",
     "ci-health-metrics.mjs: calculateCiHealthMetrics, isDirectExecution",
     "database-drift-diff.mjs: ARQUIVOS, SCHEMAS, OBJETOS_EXTRA, COLUNAS, MODOS, PRODUCAO_VELHA_HORAS",
+    "generate-blurhashes.mjs: readProducts, collectTextures, audit, main",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "graphify-quality.mjs: stageCorpusFiles, splitGraphSourceFiles, enrichTypeScriptReferences, projectGapMetrics, normalizeGraphReport, validateSeparatedCorpora",
     "graphify.mjs: GRAPH_FINGERPRINT_CONFIG_FILES, assertSafeRoot, readProjectConfig, loadGraphIgnorePatterns, isGraphIgnored, listSourceFiles",
@@ -11272,16 +11278,15 @@
     "test_generate.py: CurrentSqlSourcesTests, SqlFixture, SqlFinalStateTests, CodeHeuristicsTests, CliTests, load_tests",
     "test_indice.py: stamp, IndexTests",
     "test_publish.py: PublishTests",
-    "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, lock_output_directory, release_output_lock",
-    "test_snapshot.py: OfflineConnection, function, migration, structural_records, load_snapshot, run_main"
+    "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, lock_output_directory, release_output_lock"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
     "check-orphan-refs.mjs: !/usr/bin/env node Trabalho de agente estacionado fora de `refs/heads` e `refs/pull` não aparece em nenhuma PR e não é revisado por ninguém. Foi assim que a correção de repetição de 401 na sonda do contrato ficou quatro dias só em `refs/autosave/claude/fix-contract-401-retry-261114-1605` — ver docs/ …",
     "database-drift-diff.mjs: !/usr/bin/env node R8-b (database-drift.yml, job 2): compara grants.md, policies.md e functions.md do banco LOCAL (só migrations da main) com os mesmos arquivos da branch contexto (produção), filtrados para public e site_private, mais as policies de storage.objects/realtime.messages (as do briefing …",
+    "generate-blurhashes.mjs: !/usr/bin/env node Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts). `--check` valida, sem rede e sem dependência: toda textura publicada precisa de hash; o modo de geração precisa de `sharp` para dec …",
     "generate-social-cards.mjs: Gera as capas sociais 1200x630 das colecoes de /catalogos e das datas da agenda. A lista abaixo espelha src/lib/catalogLibrary.ts (id, eyebrow, titulo, descricao e paleta). O mapa de runtime e shared/socialImages.ts; o teste tests/api/site-page.test.ts falha se um id ficar sem arquivo em public/imag …",
-    "gerar-indice-etapas.mjs: !/usr/bin/env node Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste documento foi executada\" meses depois de dezenas de etapas terem entrado na main, e os anexos 11 e 12 da auditoria de 20/11 congel …",
-    "graphify-local.mjs: !/usr/bin/env node"
+    "gerar-indice-etapas.mjs: !/usr/bin/env node Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste documento foi executada\" meses depois de dezenas de etapas terem entrado na main, e os anexos 11 e 12 da auditoria de 20/11 congel …"
    ],
    "deps": [
     "#",
@@ -11331,6 +11336,7 @@
     "scripts/check-performance-budget.mjs",
     "scripts/ci-health-metrics.mjs",
     "scripts/database-drift-diff.mjs",
+    "scripts/generate-blurhashes.mjs",
     "scripts/generate-database-dictionary.mjs",
     "scripts/generate-database-schema-doc.mjs",
     "scripts/generate-site-api-jwt.mjs",
@@ -11548,7 +11554,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 432,
+   "lines": 434,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -11581,8 +11587,8 @@
   },
   {
    "module": "src/components",
-   "files": 100,
-   "lines": 9223,
+   "files": 105,
+   "lines": 9516,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11594,7 +11600,7 @@
     "BriefingAssetUploader.tsx: BriefingAssetUploader",
     "CampaignFinder.tsx: CampaignFinder",
     "CatalogComparisonTray.tsx: CatalogComparisonTray",
-    "CatalogFeedback.tsx: LoadingSurface, ProductDetailSkeleton, ProductGridSkeleton, CatalogError, CatalogEmptyFilter, CatalogEmpty",
+    "CatalogFeedback.tsx: ProductDetailSkeleton, ProductGridSkeleton, CatalogError, CatalogEmptyFilter, CatalogEmpty",
     "CatalogFilterPanel.tsx: CatalogFilterPanel",
     "ClearSelectionConfirm.tsx: ClearSelectionConfirmProps, ClearSelectionConfirm",
     "ContextualFaq.tsx: ContextualFaq",
@@ -11605,6 +11611,7 @@
     "GlitchText.tsx: GlitchText",
     "InternalBreadcrumbs.tsx: BreadcrumbStep, InternalBreadcrumbs",
     "Layout.tsx: Layout",
+    "LoadingSurface.tsx: LoadingSurface",
     "MobileHomeGate.tsx: MobileHomeGate",
     "OfflineBanner.tsx: OfflineBanner",
     "OverlayCloseButton.tsx: OverlayCloseButton",
@@ -11623,8 +11630,7 @@
     "RouteTransition.tsx: RouteTransition",
     "SavedSelections.tsx: SavedSelections",
     "SearchAutocomplete.tsx: SearchAutocomplete",
-    "Seo.tsx: Seo",
-    "FeedBar.tsx: FeedBar"
+    "Seo.tsx: Seo"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11682,6 +11688,7 @@
     "src/components/Layout.scrollLock.test.tsx",
     "src/components/Layout.tsx",
     "src/components/Layout.viewportHeight.test.tsx",
+    "src/components/LoadingSurface.tsx",
     "src/components/MobileHomeGate.test.tsx",
     "src/components/MobileHomeGate.tsx",
     "src/components/OfflineBanner.test.tsx",
@@ -11725,8 +11732,7 @@
     "src/components/feed/FeedJourneyChip.tsx",
     "src/components/feed/FeedShell.test.tsx",
     "src/components/feed/FeedShell.tsx",
-    "src/components/feed/feedItems.test.tsx",
-    "src/components/feed/feedItems.ts"
+    "src/components/feed/FilterChips.test.tsx"
    ]
   },
   {
@@ -11770,12 +11776,13 @@
   },
   {
    "module": "src/lib",
-   "files": 195,
-   "lines": 18822,
+   "files": 201,
+   "lines": 19574,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
     "analyticsConsent.ts: navigationRefusesMeasurement, measurementRefused, setMeasurementRefused",
+    "blurhash.ts: decodeBlurhash, encodeBlurhash",
     "briefingAssets.ts: BRIEFING_ASSET_BUCKET, MAX_BRIEFING_ASSET_BYTES, MAX_BRIEFING_ASSETS, BRIEFING_ASSET_MIME_TYPES, BriefingAssetKind, BriefingAsset",
     "browserCompat.ts: anyAbortSignal, randomUuid",
     "campaignBrief.ts: normalizeCampaignBrief, campaignBriefLabels, occasionAudienceContext, occasionCatalogUrl",
@@ -11783,8 +11790,9 @@
     "catalog.ts: resolveSupabaseUrl, resolvePublicApiKey, resolveProductResource, PRODUCT_FIELDS, PREVIEW_PRODUCT_FIELDS, ProductRow",
     "catalogComparison.ts: MAX_COMPARISON_ITEMS, normalizeComparison, loadComparisonIds, loadCatalogComparison, saveCatalogComparison",
     "catalogFilters.ts: ProfileParam, PROFILE_OPTIONS, ColorFilterOption, MaterialFilterOption, COLOR_FILTERS, MATERIAL_FILTERS",
+    "catalogInfinite.ts: CatalogInfiniteOptions, CatalogInfiniteState, useCatalogInfinite",
     "catalogLibrary.ts: CatalogCollectionFormat, CatalogCollectionTheme, CatalogCollection, catalogThemeOptions, catalogCollections, publicCatalogCollections",
-    "catalogRanking.ts: CatalogRankingContext, rankCatalogProducts, rankRelatedProducts",
+    "catalogRanking.ts: CatalogRankingContext, rankCatalogProducts, rankRelatedProducts, CatalogCursor, catalogCursorOf, compareCatalogCursor",
     "catalogReturn.ts: ProductLinkState, isReturnableListPath, rememberListLocation, lastListLocation, productLinkState, resolveListReturn",
     "catalogTransport.ts: activeProductResource, setActiveProductResource, isPublicProductResource, parseContentRange, CATALOG_REQUEST_TIMEOUT_MS, fetchRestResponse",
     "chunkFailure.ts: reportChunkFailure",
@@ -11811,17 +11819,15 @@
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "feedEditorial.ts: pickIdeaProducts, ideaFeedItem, kitFeedItem",
     "feedItemShare.ts: isInAppWebview, externalBrowserUrl, FeedItemTarget, feedItemTarget",
-    "feedJourneyIdentity.ts: JourneyIdentity, loadJourneyIdentity, saveJourneyIdentity",
-    "hooks.ts: clearCatalogCache, useCatalog, useCategories, useAllCategories, useProduct",
-    "http.ts: REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE, SubmissionAttempt, createClientRequestId, getOrCreateSubmissionAttempt, clearSubmissionAttempt"
+    "feedJourneyIdentity.ts: JourneyIdentity, loadJourneyIdentity, saveJourneyIdentity"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
+    "blurhash.ts: Z-069 ? Blurhash sem dependência: decodifica no navegador e codifica no script de geração (scripts/generate-blurhashes.mjs). Porta do algoritmo de referência (base 83, componentes DC + AC em cosseno transformado).",
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
     "clientObservability.ts: N-200: a recusa de medição (GPC/DNT/recusa do visitante) é aplicada dentro de trackFunnelEvent, por onde esta função passa — não há segundo caminho.",
     "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …",
-    "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir.",
-    "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\"."
+    "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -11845,6 +11851,8 @@
     "src/lib/analytics.ts",
     "src/lib/analyticsConsent.test.ts",
     "src/lib/analyticsConsent.ts",
+    "src/lib/blurhash.test.ts",
+    "src/lib/blurhash.ts",
     "src/lib/briefingAssets.prune.test.ts",
     "src/lib/briefingAssets.test.ts",
     "src/lib/briefingAssets.ts",
@@ -11861,6 +11869,8 @@
     "src/lib/catalogComparison.ts",
     "src/lib/catalogFilters.test.ts",
     "src/lib/catalogFilters.ts",
+    "src/lib/catalogInfinite.test.tsx",
+    "src/lib/catalogInfinite.ts",
     "src/lib/catalogLibrary.test.ts",
     "src/lib/catalogLibrary.ts",
     "src/lib/catalogRanking.test.ts",
@@ -11916,17 +11926,13 @@
     "src/lib/feedEditorial.ts",
     "src/lib/feedItemShare.ts",
     "src/lib/feedJourneyIdentity.test.ts",
-    "src/lib/feedJourneyIdentity.ts",
-    "src/lib/hooks.catalogCache.test.tsx",
-    "src/lib/hooks.categories.test.tsx",
-    "src/lib/hooks.ts",
-    "src/lib/http.test.ts"
+    "src/lib/feedJourneyIdentity.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 49,
-   "lines": 8833,
+   "lines": 8904,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12054,8 +12060,8 @@
   },
   {
    "module": "tests",
-   "files": 151,
-   "lines": 21053,
+   "files": 153,
+   "lines": 21236,
    "tables": [
     "constructor",
     "quote_requests",
@@ -12067,12 +12073,12 @@
     "postEndpoints.ts: ASSET_ID, PROPOSAL_ID, SELECTION_, MANAGEMENT_, SELECTION_ITEM, PostEndpoint"
    ],
    "docs": [
+    "generate-blurhashes.node.mjs: Z-069 ? o gerador de blurhash de texturas não pode publicar foto sem hash.",
     "inventario-banco-sql.node.mjs: scripts/inventario/banco.sql contra um PostgreSQL de verdade, descartável, com as migrations reais de site-supabase/supabase/migrations. Prova o que o teste estático não prova: a consulta roda inteira numa transação SOMENTE LEITURA, como papel de leitura, e devolve o que promete. Precisa de initdb/p …",
     "inventario-estado.node.mjs: Guarda do inventário do estado real: funções puras e CLI de scripts/inventario/. Nenhum teste toca banco, rede externa ou credencial — respostas sintéticas, `fetch` falso e, nos testes de CLI, um servidor HTTP em 127.0.0.1 e um repositório git descartável. O banco.sql contra um PostgreSQL de verdade …",
     "vendor-pg4-headers.node.mjs: Gate do plano Z (Z-005): todo arquivo portado do Promo Gifts V4 carrega o cabeçalho de origem. Sem isso, correção feita no V4 não é rastreável aqui e vira duas verdades sobre a mesma regra de catálogo.",
     "aiProvider.test.ts: Z-029 · Testes do adaptador do Fator X",
-    "fatorx-smoke.test.ts: Z-029 · Smoke do Fator X (ZD-02) Depende de credenciais reais: roda so quando FATORX_URL, FATORX_API_KEY e os tres agentes estao no ambiente (local com `vercel env pull` ou job manual com secrets). Na CI sem segredo ele fica pulado — nao e uma falha.",
-    "rateLimit.test.ts: Z-029 · Testes do rateLimit"
+    "fatorx-smoke.test.ts: Z-029 · Smoke do Fator X (ZD-02) Depende de credenciais reais: roda so quando FATORX_URL, FATORX_API_KEY e os tres agentes estao no ambiente (local com `vercel env pull` ou job manual com secrets). Na CI sem segredo ele fica pulado — nao e uma falha."
    ],
    "deps": [
     "@testing-library/react",
@@ -12109,6 +12115,7 @@
     "tests/closure-ledger.node.mjs",
     "tests/content-import-sheet.node.mjs",
     "tests/database-drift-diff.node.mjs",
+    "tests/generate-blurhashes.node.mjs",
     "tests/generate-database-docs.node.mjs",
     "tests/generate-site-api-jwt.node.mjs",
     "tests/graphify-tools.node.mjs",
@@ -12138,6 +12145,7 @@
     "tests/validate-error-catalog.node.mjs",
     "tests/validate-migration-names.node.mjs",
     "tests/validate-persuasion-limits.node.mjs",
+    "tests/validate-product-content-curados.node.mjs",
     "tests/validate-product-content.node.mjs",
     "tests/validate-site-supabase-target.node.mjs",
     "tests/validate-visual-approvals.node.mjs",
@@ -12179,9 +12187,7 @@
     "tests/api/serverless-hardening.test.ts",
     "tests/api/shared-selections.test.ts",
     "tests/api/site-origin.test.ts",
-    "tests/api/site-page.test.ts",
-    "tests/api/sitemap-idea-landings.test.ts",
-    "tests/api/sitemap.test.ts"
+    "tests/api/site-page.test.ts"
    ]
   }
  ],
@@ -12350,6 +12356,7 @@
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY": [
     "docs/audits/plan-review-20260912/reproduce.mjs",
+    "tests/validate-product-content-curados.node.mjs",
     "tests/validate-product-content.node.mjs"
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY_V2": [
@@ -12767,6 +12774,7 @@
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "tests/catalog-public-contract.node.mjs",
+    "tests/validate-product-content-curados.node.mjs",
     "tests/validate-product-content.node.mjs"
    ],
    "VITE_SUPABASE_URL": [
@@ -12774,7 +12782,8 @@
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/validate-product-content.mjs",
-    "tests/catalog-public-contract.node.mjs"
+    "tests/catalog-public-contract.node.mjs",
+    "tests/validate-product-content-curados.node.mjs"
    ],
    "WHATSAPP_ACCESS_TOKEN": [
     "api/_lib/notificationProviders.ts"
@@ -13617,7 +13626,7 @@
    {
     "file": "src/lib/featureFlags.ts",
     "name": "FeatureFlag",
-    "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed"
+    "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed | catalogoContinuo"
    },
    {
     "file": "src/lib/productBadges.ts",
@@ -14472,6 +14481,10 @@
    {
     "file": "scripts/verify-vercel-artifact.mjs",
     "msg": "Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint}"
+   },
+   {
+    "file": "scripts/verify-vercel-artifact.mjs",
+    "msg": "Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático."
    },
    {
     "file": "scripts/verify-vercel-artifact.mjs",
@@ -15848,6 +15861,10 @@
    {
     "file": "src/pages/BackofficePage.tsx",
     "text": "nao pode herdar a recusa do anterior no formulario novo."
+   },
+   {
+    "file": "src/pages/CatalogPage.tsx",
+    "text": "observador nao pode ser recriado a cada render."
    },
    {
     "file": "src/pages/CustomerQuotePage.tsx",
@@ -17769,6 +17786,11 @@
     "value": "2_000"
    },
    {
+    "file": "src/components/SearchAutocomplete.tsx",
+    "name": "SUGGESTION_LIMIT",
+    "value": "6"
+   },
+   {
     "file": "src/components/feed/FeedItemActions.tsx",
     "name": "DOUBLE_TAP_MS",
     "value": "400"
@@ -17792,6 +17814,11 @@
     "file": "src/components/feed/useFeedSource.ts",
     "name": "FEED_PAGE_SIZE",
     "value": "24"
+   },
+   {
+    "file": "src/components/media/BlurImage.tsx",
+    "name": "PLACEHOLDER_SIZE",
+    "value": "32"
    },
    {
     "file": "src/components/media/ShortVideo.tsx",
@@ -18122,6 +18149,11 @@
     "file": "src/lib/searchDraft.ts",
     "name": "DELAY_MS",
     "value": "400"
+   },
+   {
+    "file": "src/lib/searchIntent.ts",
+    "name": "CACHE_LIMIT",
+    "value": "40"
    },
    {
     "file": "src/lib/session.ts",
@@ -19357,6 +19389,18 @@
     "body": "if (typeof navigator === 'undefined') return false; const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection; // Economia de dados ou rede lenta: o download só começa no clique. return Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? '');"
    },
    {
+    "file": "src/lib/searchIntent.ts",
+    "name": "axisCount",
+    "params": "campaign: CampaignSelection",
+    "body": "return Number(Boolean(campaign.moment)) + Number(Boolean(campaign.audience)) + Number(Boolean(campaign.scale)) + Number(Boolean(campaign.mood));"
+   },
+   {
+    "file": "src/lib/searchIntent.ts",
+    "name": "rankIntentPhrases",
+    "params": "tokens: string[], strict: boolean, limit: number, idPrefix = ''",
+    "body": "if (tokens.length === 0) return []; return PHRASES .map((phrase) => { const haystack = normalizeSearchText(`${phrase.label} ${phrase.keywords}`); const hits = tokens.filter((token) => haystack.includes(token)).length; if (strict ? hits !== tokens.length : hits === 0) return { phrase, score: 0 }; return { phrase, score: hits * 10 + axisCount(phrase.campaign) }; }) .filter((candidate) => candidate.score > 0) .sort((a, b) => b.score - a.score || a.phrase.label.length - b.phrase.label.length) .slice …"
+   },
+   {
     "file": "src/lib/useCatalogPageState.ts",
     "name": "validProfile",
     "params": "value: string | null",
@@ -19379,6 +19423,12 @@
     "name": "validStatus",
     "params": "value: string | null",
     "body": "return value && (SITE_QUOTE_STATUSES as readonly string[]).includes(value) ? (value as SiteQuoteStatus) : null;"
+   },
+   {
+    "file": "src/pages/CatalogPage.tsx",
+    "name": "applyCampaign",
+    "params": "campaign: CampaignSelection",
+    "body": "const { moment, audience, scale, mood } = campaign; setSearchInput(''); updateParams({ q: null, sku: null, categorias: null, categoria: null, nome: null, momento: moment ?? null, publico: audience ?? null, escala: scale ?? null, clima: mood ?? null }, true);"
    },
    {
     "file": "src/pages/CatalogsPage.tsx",
@@ -19841,6 +19891,18 @@
    {
     "file": "e2e/briefing-upload.spec.ts",
     "name": "verificação recusa o conteúdo: o cliente é avisado e o arquivo não fica para trás"
+   },
+   {
+    "file": "e2e/catalog-continuo.spec.ts",
+    "name": "no celular o catalogo empilha lotes de 12 sem paginacao numerada (Z-061)"
+   },
+   {
+    "file": "e2e/catalog-continuo.spec.ts",
+    "name": "rolar o catalogo continuo nao rouba o foco de quem esta lendo (Z-061)"
+   },
+   {
+    "file": "e2e/catalog-continuo.spec.ts",
+    "name": "chips de filtro no topo do catalogo mobile (Z-062)"
    },
    {
     "file": "e2e/concurrency.spec.ts",
@@ -25991,6 +26053,18 @@
     "name": "não oferece revisar o briefing sem busca ativa"
    },
    {
+    "file": "src/components/CatalogFeedback.test.tsx",
+    "name": "estado vazio inteligente (Z-064)"
+   },
+   {
+    "file": "src/components/CatalogFeedback.test.tsx",
+    "name": "oferece ate 3 buscas parecidas e aplica a escolhida"
+   },
+   {
+    "file": "src/components/CatalogFeedback.test.tsx",
+    "name": "nao repete a correcao de digitacao ja oferecida e leva a descrever a busca"
+   },
+   {
     "file": "src/components/ClearSelectionConfirm.test.tsx",
     "name": "confirmacao ao limpar a selecao (PF-44)"
    },
@@ -26599,6 +26673,26 @@
     "name": "mostra o esqueleto do item enquanto carrega, nunca spinner"
    },
    {
+    "file": "src/components/feed/FilterChips.test.tsx",
+    "name": "FilterChips (Z-062)"
+   },
+   {
+    "file": "src/components/feed/FilterChips.test.tsx",
+    "name": "mostra o painel completo pelo "
+   },
+   {
+    "file": "src/components/feed/FilterChips.test.tsx",
+    "name": "sem filtro aplicado a faixa continua com a entrada do painel"
+   },
+   {
+    "file": "src/components/feed/FilterChips.test.tsx",
+    "name": "remove um filtro em um toque, sem mexer nos outros"
+   },
+   {
+    "file": "src/components/feed/FilterChips.test.tsx",
+    "name": "limpa todos os filtros pelo botao da faixa"
+   },
+   {
     "file": "src/components/feed/feedItems.test.tsx",
     "name": "registro do feed (Z-052)"
    },
@@ -26639,6 +26733,10 @@
     "name": "produto sem imagem nao entra no feed"
    },
    {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "Z-065: no fim do feed a selecao guardada vira saida para fechar"
+   },
+   {
     "file": "src/components/feed/renderers/EditorialFeedItems.test.tsx",
     "name": "IdeaFeedItem (Z-059)"
    },
@@ -26677,6 +26775,22 @@
    {
     "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
     "name": "guarda nome e empresa no aparelho quando a pessoa aceita"
+   },
+   {
+    "file": "src/components/media/BlurImage.test.tsx",
+    "name": "BlurImage"
+   },
+   {
+    "file": "src/components/media/BlurImage.test.tsx",
+    "name": "sem blurhash mantém o quadro com proporção fixa e esconde o canvas"
+   },
+   {
+    "file": "src/components/media/BlurImage.test.tsx",
+    "name": "desenha o placeholder 32x32 e só mostra a foto depois do load"
+   },
+   {
+    "file": "src/components/media/BlurImage.test.tsx",
+    "name": "com blurhash inválido não tenta desenhar nada"
    },
    {
     "file": "src/components/media/ShortVideo.test.tsx",
@@ -27159,6 +27273,26 @@
     "name": "emite normalmente quando a medição não foi recusada"
    },
    {
+    "file": "src/lib/blurhash.test.ts",
+    "name": "blurhash"
+   },
+   {
+    "file": "src/lib/blurhash.test.ts",
+    "name": "decodifica um hash conhecido em RGBA opaco do tamanho pedido"
+   },
+   {
+    "file": "src/lib/blurhash.test.ts",
+    "name": "recusa hash vazio, curto ou fora do alfabeto base83"
+   },
+   {
+    "file": "src/lib/blurhash.test.ts",
+    "name": "ida e volta preserva a cor média"
+   },
+   {
+    "file": "src/lib/blurhash.test.ts",
+    "name": "recusa componentes fora da faixa 1..9"
+   },
+   {
     "file": "src/lib/briefingAssets.prune.test.ts",
     "name": "poda dos anexos do rascunho (N-152)"
    },
@@ -27493,6 +27627,30 @@
    {
     "file": "src/lib/catalogFilters.test.ts",
     "name": "inclui todos os descendentes de uma categoria sem entrar em loop"
+   },
+   {
+    "file": "src/lib/catalogInfinite.test.tsx",
+    "name": "Z-061: useCatalogInfinite"
+   },
+   {
+    "file": "src/lib/catalogInfinite.test.tsx",
+    "name": "carrega 12 no primeiro recorte e anexa o próximo sem repetir item"
+   },
+   {
+    "file": "src/lib/catalogInfinite.test.tsx",
+    "name": "o primeiro render já se declara carregando e o estado não herda o recorte anterior"
+   },
+   {
+    "file": "src/lib/catalogInfinite.test.tsx",
+    "name": "troca de recorte marca o estado anterior como desatualizado até a resposta nova"
+   },
+   {
+    "file": "src/lib/catalogInfinite.test.tsx",
+    "name": "pede o próximo recorte a quatro itens do fim e não dispara duas vezes"
+   },
+   {
+    "file": "src/lib/catalogInfinite.test.tsx",
+    "name": "expõe a posição estável do último item carregado"
    },
    {
     "file": "src/lib/catalogLibrary.test.ts",
@@ -28232,7 +28390,7 @@
    },
    {
     "file": "src/lib/featureFlags.test.ts",
-    "name": "declara as sete flags do plano"
+    "name": "declara as oito flags do plano"
    },
    {
     "file": "src/lib/featureFlags.test.ts",
@@ -29269,6 +29427,42 @@
    {
     "file": "src/lib/searchDraft.test.ts",
     "name": "apaga o rascunho quando o campo fica vazio ou só com espaços"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "buildIntentSuggestions (Z-063)"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "traduz o pedido falado no recorte de campanha"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "encontra o publico pelo nome"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "mantem codigo de produto como codigo e ignora texto curto"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "devolve a mesma lista guardada em cache para a mesma digitacao"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "buildSimilarIntentSuggestions (Z-064)"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "oferece ate 3 intencoes parecidas com o termo que nao achou nada"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "quando o termo ja diz a intencao, ela vem primeiro e o recorte resolve o vazio"
+   },
+   {
+    "file": "src/lib/searchIntent.test.ts",
+    "name": "mantem codigo de produto como codigo"
    },
    {
     "file": "src/lib/searchRelevance.test.ts",
@@ -31103,6 +31297,18 @@
     "name": "CLI recusa uso inválido"
    },
    {
+    "file": "tests/generate-blurhashes.node.mjs",
+    "name": "conta texturas e denuncia as que estão sem blurhash"
+   },
+   {
+    "file": "tests/generate-blurhashes.node.mjs",
+    "name": "produto sem a camada de textura não conta"
+   },
+   {
+    "file": "tests/generate-blurhashes.node.mjs",
+    "name": "collectTextures mantém o índice original da textura"
+   },
+   {
     "file": "tests/generate-database-docs.node.mjs",
     "name": "ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado"
    },
@@ -32653,6 +32859,26 @@
    {
     "file": "tests/validate-persuasion-limits.node.mjs",
     "name": "interface real do repositorio respeita os seis limites"
+   },
+   {
+    "file": "tests/validate-product-content-curados.node.mjs",
+    "name": "Z-066: curadoria bem formada vira lista de SKUs sem erro"
+   },
+   {
+    "file": "tests/validate-product-content-curados.node.mjs",
+    "name": "Z-066: SKU repetido e posicao vazia reprovam a curadoria"
+   },
+   {
+    "file": "tests/validate-product-content-curados.node.mjs",
+    "name": "Z-066: formato diferente de {"
+   },
+   {
+    "file": "tests/validate-product-content-curados.node.mjs",
+    "name": "Z-066: SKU que nao existe na view publica e erro, nao aviso"
+   },
+   {
+    "file": "tests/validate-product-content-curados.node.mjs",
+    "name": "Z-066: sem chave da view a conferencia da curadoria vira aviso"
    },
    {
     "file": "tests/validate-product-content.node.mjs",
@@ -35231,6 +35457,10 @@
     "name": "a grade anterior fica marcada como em atualização e anuncia o estado"
    },
    {
+    "file": "tests/scripts/catalogo-refino-sem-esqueleto.test.ts",
+    "name": "a lista continua nunca troca a grade pelo esqueleto"
+   },
+   {
     "file": "tests/scripts/docs-inventarios.test.ts",
     "name": "matriz risco → camada de teste (PF-103, NOVO-DOC-03)"
    },
@@ -35657,6 +35887,14 @@
    {
     "file": "tests/scripts/verify-vercel-artifact.test.ts",
     "name": "exige o app shell somente das funções de página declaradas em vercel.json"
+   },
+   {
+    "file": "tests/scripts/verify-vercel-artifact.test.ts",
+    "name": "remove o index.html estático quando vercel.json manda a raiz para uma função"
+   },
+   {
+    "file": "tests/scripts/verify-vercel-artifact.test.ts",
+    "name": "mantém o index.html estático quando a raiz não tem rewrite para função"
    },
    {
     "file": "tests/scripts/verify-vercel-artifact.test.ts",
@@ -44258,7 +44496,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 38,
+   "lines": 40,
    "exports": [
     "default defineConfig"
    ],
@@ -46068,6 +46306,19 @@
     "verificação recusa o conteúdo: o cliente é avisado e o arquivo não fica para trás"
    ]
   },
+  "e2e/catalog-continuo.spec.ts": {
+   "path": "e2e/catalog-continuo.spec.ts",
+   "lines": 151,
+   "is_test": true,
+   "rule_comments": [
+    "provar que a lista cresce, a resposta precisa respeitar offset e limit."
+   ],
+   "tests": [
+    "no celular o catalogo empilha lotes de 12 sem paginacao numerada (Z-061)",
+    "rolar o catalogo continuo nao rouba o foco de quem esta lendo (Z-061)",
+    "chips de filtro no topo do catalogo mobile (Z-062)"
+   ]
+  },
   "e2e/concurrency.spec.ts": {
    "path": "e2e/concurrency.spec.ts",
    "lines": 119,
@@ -46249,8 +46500,11 @@
   },
   "e2e/performance-network.spec.ts": {
    "path": "e2e/performance-network.spec.ts",
-   "lines": 111,
+   "lines": 115,
    "is_test": true,
+   "rule_comments": [
+    "segundo plano nao pode ser confundida com carregamento vazio."
+   ],
    "temporal": [
     "await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 2_000 }).toBeGreaterThan(saved - 10);"
    ],
@@ -46327,7 +46581,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2401,
+   "lines": 2404,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -46683,7 +46937,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 546,
+   "lines": 580,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -46708,10 +46962,10 @@
     "feed) somou o bloco .feed-slot/.feed-actions/.feed-sheet/.feed-limit/",
     "(.feed-slot*, .feed-actions*, .feed-sheet*, .feed-limit, .feed-toast),",
     "nenhuma regra legada alterada; 222 KiB mantem ~1,4 KiB de folga.",
+    "So ha classes novas, nenhuma regra legada alterada; 224 mantem ~1,4 KiB de",
     "(back-office minimo em /admin/orcamentos) adicionou uma rota lazy inteira",
     "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de",
-    "(37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga.",
-    "bloco novo do item do feed; 39 mantem ~0,9 KiB de folga e nenhuma regra"
+    "(37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga."
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -46767,6 +47021,30 @@
      "name": "validarAllowlist",
      "params": "dados",
      "body": "const erros = []; if (!dados || typeof dados !== 'object' || Array.isArray(dados)) return ['allowlist não é um objeto JSON']; if (!MODOS.includes(dados.modo)) erros.push(`modo deve ser um de: ${MODOS.join(', ')}`); if (typeof dados.so_relatorio_ate !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(dados.so_relatorio_ate)) { erros.push('so_relatorio_ate deve ser uma data AAAA-MM-DD'); } if (!Array.isArray(dados.aceitas)) { erros.push('aceitas deve ser uma lista'); } else { dados.aceitas.forEach((item, …"
+    }
+   ]
+  },
+  "scripts/generate-blurhashes.mjs": {
+   "path": "scripts/generate-blurhashes.mjs",
+   "lines": 121,
+   "exports": [
+    "function readProducts",
+    "function collectTextures",
+    "function audit",
+    "function main"
+   ],
+   "params": [
+    {
+     "name": "SIZE",
+     "value": "32"
+    }
+   ],
+   "doc": "!/usr/bin/env node Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts). `--check` valida, sem rede e sem dependência: toda textura publicada precisa de hash; o modo de geração precisa de `sharp` para dec …",
+   "calc_fns": [
+    {
+     "name": "generate",
+     "params": "allowRemote",
+     "body": "const encodeBlurhash = await loadEncoder(); const rows = collectTextures(); if (!rows.length) { console.log('blurhash: nenhum produto em content/produtos, nada a gerar'); return; } let updated = 0; for (const { data, index, texture } of rows) { const photo = await photoPixels(texture.foto, allowRemote); if (!photo) { console.warn(`pulado (URL remota sem --remote): ${texture.foto}`); continue; } const hash = encodeBlurhash(photo.pixels, photo.width, photo.height, 4, 3); if (!hash) continue; if (d …"
     }
    ]
   },
@@ -47470,7 +47748,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "path": "scripts/validate-product-content.mjs",
-   "lines": 412,
+   "lines": 509,
    "exports": [
     "function validateProductSchema",
     "function checkMediaAndOrigin",
@@ -47479,6 +47757,8 @@
     "function validateTrendSchema",
     "function checkTrendRules",
     "function checkViewPresence",
+    "function readCurados",
+    "function checkCuradosPresence",
     "function agendaYearWarnings",
     "function validateAll"
    ],
@@ -47590,7 +47870,7 @@
   },
   "scripts/verify-vercel-artifact.mjs": {
    "path": "scripts/verify-vercel-artifact.mjs",
-   "lines": 78,
+   "lines": 95,
    "errors": [
     "${relativePath} não é um JSON válido: ${error.message}",
     "A função ${name}, que exige o app shell, não foi encontrada no artefato Vercel.",
@@ -47598,6 +47878,7 @@
     "Nenhuma função declarou ${expected} em vercel.json.",
     "Nenhuma função encontrada em .vercel/output/functions/api/",
     "Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint}",
+    "Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático.",
     "O app shell das funções diverge do HTML publicado estaticamente.",
     "O app shell não foi incluído no artefato da função ${name}.",
     "vercel.json declara ${expected} pelo padrão "
@@ -51997,7 +52278,7 @@
   },
   "src/types.ts": {
    "path": "src/types.ts",
-   "lines": 180,
+   "lines": 182,
    "exports": [
     "interface ProductColor",
     "interface CatalogProduct",
@@ -52319,7 +52600,7 @@
   },
   "src/components/CatalogFeedback.test.tsx": {
    "path": "src/components/CatalogFeedback.test.tsx",
-   "lines": 53,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "nova tentativa com estado próprio (N-093)",
@@ -52329,14 +52610,16 @@
     "oferece remover cada filtro sem perder os demais",
     "estado vazio do catálogo (NOVO-CA-22)",
     "oferece revisar o briefing quando a busca não devolveu nada",
-    "não oferece revisar o briefing sem busca ativa"
+    "não oferece revisar o briefing sem busca ativa",
+    "estado vazio inteligente (Z-064)",
+    "oferece ate 3 buscas parecidas e aplica a escolhida",
+    "nao repete a correcao de digitacao ja oferecida e leva a descrever a busca"
    ]
   },
   "src/components/CatalogFeedback.tsx": {
    "path": "src/components/CatalogFeedback.tsx",
-   "lines": 121,
+   "lines": 120,
    "exports": [
-    "function LoadingSurface",
     "function ProductDetailSkeleton",
     "function ProductGridSkeleton",
     "function CatalogError",
@@ -52552,6 +52835,13 @@
    "tests": [
     "Layout — altura da janela visual (N-182)",
     "publica a altura da janela visual e acompanha o teclado"
+   ]
+  },
+  "src/components/LoadingSurface.tsx": {
+   "path": "src/components/LoadingSurface.tsx",
+   "lines": 13,
+   "exports": [
+    "function LoadingSurface"
    ]
   },
   "src/components/MobileHomeGate.test.tsx": {
@@ -52989,9 +53279,15 @@
   },
   "src/components/SearchAutocomplete.tsx": {
    "path": "src/components/SearchAutocomplete.tsx",
-   "lines": 204,
+   "lines": 222,
    "exports": [
     "function SearchAutocomplete"
+   ],
+   "params": [
+    {
+     "name": "SUGGESTION_LIMIT",
+     "value": "6"
+    }
    ]
   },
   "src/components/Seo.tsx": {
@@ -53148,6 +53444,27 @@
     "const timer = window.setTimeout(() => setNotice(null), 2600);"
    ]
   },
+  "src/components/feed/FilterChips.test.tsx": {
+   "path": "src/components/feed/FilterChips.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "FilterChips (Z-062)",
+    "mostra o painel completo pelo ",
+    "sem filtro aplicado a faixa continua com a entrada do painel",
+    "remove um filtro em um toque, sem mexer nos outros",
+    "limpa todos os filtros pelo botao da faixa"
+   ]
+  },
+  "src/components/feed/FilterChips.tsx": {
+   "path": "src/components/feed/FilterChips.tsx",
+   "lines": 46,
+   "exports": [
+    "interface FilterChip",
+    "interface FilterChipsProps",
+    "function FilterChips"
+   ]
+  },
   "src/components/feed/feedItems.test.tsx": {
    "path": "src/components/feed/feedItems.test.tsx",
    "lines": 103,
@@ -53163,7 +53480,7 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 168,
+   "lines": 169,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -53222,18 +53539,19 @@
   },
   "src/components/feed/useFeedSource.test.tsx": {
    "path": "src/components/feed/useFeedSource.test.tsx",
-   "lines": 59,
+   "lines": 74,
    "is_test": true,
    "tests": [
     "useFeedSource (Z-052/Z-058)",
     "abre com a pergunta de campanha antes dos produtos",
     "depois da resposta a pergunta some e o feed segue reordenado pelo ranking",
-    "produto sem imagem nao entra no feed"
+    "produto sem imagem nao entra no feed",
+    "Z-065: no fim do feed a selecao guardada vira saida para fechar"
    ]
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 110,
+   "lines": 119,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -53283,7 +53601,7 @@
   },
   "src/components/feed/renderers/IdeaFeedItem.tsx": {
    "path": "src/components/feed/renderers/IdeaFeedItem.tsx",
-   "lines": 44,
+   "lines": 41,
    "exports": [
     "function IdeaFeedItem"
    ]
@@ -53297,7 +53615,7 @@
   },
   "src/components/feed/renderers/ProductFeedItem.tsx": {
    "path": "src/components/feed/renderers/ProductFeedItem.tsx",
-   "lines": 70,
+   "lines": 67,
    "exports": [
     "function ProductFeedItem"
    ]
@@ -53326,6 +53644,30 @@
    "lines": 18,
    "exports": [
     "function TrendFeedItem"
+   ]
+  },
+  "src/components/media/BlurImage.test.tsx": {
+   "path": "src/components/media/BlurImage.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "BlurImage",
+    "sem blurhash mantém o quadro com proporção fixa e esconde o canvas",
+    "desenha o placeholder 32x32 e só mostra a foto depois do load",
+    "com blurhash inválido não tenta desenhar nada"
+   ]
+  },
+  "src/components/media/BlurImage.tsx": {
+   "path": "src/components/media/BlurImage.tsx",
+   "lines": 77,
+   "exports": [
+    "function BlurImage"
+   ],
+   "params": [
+    {
+     "name": "PLACEHOLDER_SIZE",
+     "value": "32"
+    }
    ]
   },
   "src/components/media/ShortVideo.test.tsx": {
@@ -54132,6 +54474,27 @@
    ],
    "doc": "N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal)."
   },
+  "src/lib/blurhash.test.ts": {
+   "path": "src/lib/blurhash.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "blurhash",
+    "decodifica um hash conhecido em RGBA opaco do tamanho pedido",
+    "recusa hash vazio, curto ou fora do alfabeto base83",
+    "ida e volta preserva a cor média",
+    "recusa componentes fora da faixa 1..9"
+   ]
+  },
+  "src/lib/blurhash.ts": {
+   "path": "src/lib/blurhash.ts",
+   "lines": 152,
+   "exports": [
+    "function decodeBlurhash",
+    "function encodeBlurhash"
+   ],
+   "doc": "Z-069 ? Blurhash sem dependência: decodifica no navegador e codifica no script de geração (scripts/generate-blurhashes.mjs). Porta do algoritmo de referência (base 83, componentes DC + AC em cosseno transformado)."
+  },
   "src/lib/briefingAssets.prune.test.ts": {
    "path": "src/lib/briefingAssets.prune.test.ts",
    "lines": 20,
@@ -54371,7 +54734,7 @@
   },
   "src/lib/catalog.ts": {
    "path": "src/lib/catalog.ts",
-   "lines": 460,
+   "lines": 463,
    "exports": [
     "function resolveSupabaseUrl",
     "function resolvePublicApiKey",
@@ -54481,6 +54844,34 @@
     }
    ]
   },
+  "src/lib/catalogInfinite.test.tsx": {
+   "path": "src/lib/catalogInfinite.test.tsx",
+   "lines": 145,
+   "is_test": true,
+   "rule_comments": [
+    "O cache E-126 e do modulo: um teste nao pode herdar a lista do anterior."
+   ],
+   "tests": [
+    "Z-061: useCatalogInfinite",
+    "carrega 12 no primeiro recorte e anexa o próximo sem repetir item",
+    "o primeiro render já se declara carregando e o estado não herda o recorte anterior",
+    "troca de recorte marca o estado anterior como desatualizado até a resposta nova",
+    "pede o próximo recorte a quatro itens do fim e não dispara duas vezes",
+    "expõe a posição estável do último item carregado"
+   ]
+  },
+  "src/lib/catalogInfinite.ts": {
+   "path": "src/lib/catalogInfinite.ts",
+   "lines": 154,
+   "exports": [
+    "interface CatalogInfiniteOptions",
+    "interface CatalogInfiniteState",
+    "function useCatalogInfinite"
+   ],
+   "hooks": [
+    "useCatalogInfinite"
+   ]
+  },
   "src/lib/catalogLibrary.test.ts": {
    "path": "src/lib/catalogLibrary.test.ts",
    "lines": 74,
@@ -54541,11 +54932,15 @@
   },
   "src/lib/catalogRanking.ts": {
    "path": "src/lib/catalogRanking.ts",
-   "lines": 128,
+   "lines": 163,
    "exports": [
     "interface CatalogRankingContext",
     "function rankCatalogProducts",
-    "function rankRelatedProducts"
+    "function rankRelatedProducts",
+    "interface CatalogCursor",
+    "function catalogCursorOf",
+    "function compareCatalogCursor",
+    "function appendCatalogPage"
    ],
    "rule_comments": [
     "* Camada determinística de curadoria do cliente. Ela somente reorganiza",
@@ -55627,18 +56022,18 @@
   },
   "src/lib/featureFlags.test.ts": {
    "path": "src/lib/featureFlags.test.ts",
-   "lines": 40,
+   "lines": 41,
    "is_test": true,
    "tests": [
     "flags de experiência (Z-007)",
-    "declara as sete flags do plano",
+    "declara as oito flags do plano",
     "nasce tudo desligado quando o ambiente não define nada",
     "só valores inequívocos ligam a flag"
    ]
   },
   "src/lib/featureFlags.ts": {
    "path": "src/lib/featureFlags.ts",
-   "lines": 52,
+   "lines": 55,
    "exports": [
     "type FeatureFlag",
     "const FEATURE_FLAG_VALUES",
@@ -55649,7 +56044,7 @@
    "enums": [
     {
      "name": "FeatureFlag",
-     "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed"
+     "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed | catalogoContinuo"
     }
    ],
    "doc": "Z-007: ligar e desligar experiências por ambiente, sem redeploy de código. Todas nascem desligadas: a experiência só entra em produção quando a flag do projeto (Preview ou Production) recebe `on`, e a janela de mudança é terça a quinta de manhã com smoke e /api/health acompanhados por 60 min (Q13). …",
@@ -55769,8 +56164,11 @@
   },
   "src/lib/hooks.ts": {
    "path": "src/lib/hooks.ts",
-   "lines": 128,
+   "lines": 133,
    "exports": [
+    "function errorMessage",
+    "function peekCatalog",
+    "function rememberCatalog",
     "function clearCatalogCache",
     "function useCatalog",
     "function useCategories",
@@ -57124,7 +57522,7 @@
   },
   "src/lib/search.ts": {
    "path": "src/lib/search.ts",
-   "lines": 229,
+   "lines": 232,
    "exports": [
     "interface SearchSuggestion",
     "function normalizeSearchText",
@@ -57166,6 +57564,48 @@
     {
      "name": "DELAY_MS",
      "value": "400"
+    }
+   ]
+  },
+  "src/lib/searchIntent.test.ts": {
+   "path": "src/lib/searchIntent.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "buildIntentSuggestions (Z-063)",
+    "traduz o pedido falado no recorte de campanha",
+    "encontra o publico pelo nome",
+    "mantem codigo de produto como codigo e ignora texto curto",
+    "devolve a mesma lista guardada em cache para a mesma digitacao",
+    "buildSimilarIntentSuggestions (Z-064)",
+    "oferece ate 3 intencoes parecidas com o termo que nao achou nada",
+    "quando o termo ja diz a intencao, ela vem primeiro e o recorte resolve o vazio",
+    "mantem codigo de produto como codigo"
+   ]
+  },
+  "src/lib/searchIntent.ts": {
+   "path": "src/lib/searchIntent.ts",
+   "lines": 108,
+   "exports": [
+    "function buildIntentSuggestions",
+    "const buildSimilarIntentSuggestions"
+   ],
+   "params": [
+    {
+     "name": "CACHE_LIMIT",
+     "value": "40"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "axisCount",
+     "params": "campaign: CampaignSelection",
+     "body": "return Number(Boolean(campaign.moment)) + Number(Boolean(campaign.audience)) + Number(Boolean(campaign.scale)) + Number(Boolean(campaign.mood));"
+    },
+    {
+     "name": "rankIntentPhrases",
+     "params": "tokens: string[], strict: boolean, limit: number, idPrefix = ''",
+     "body": "if (tokens.length === 0) return []; return PHRASES .map((phrase) => { const haystack = normalizeSearchText(`${phrase.label} ${phrase.keywords}`); const hits = tokens.filter((token) => haystack.includes(token)).length; if (strict ? hits !== tokens.length : hits === 0) return { phrase, score: 0 }; return { phrase, score: hits * 10 + axisCount(phrase.campaign) }; }) .filter((candidate) => candidate.score > 0) .sort((a, b) => b.score - a.score || a.phrase.label.length - b.phrase.label.length) .slice …"
     }
    ]
   },
@@ -57564,7 +58004,7 @@
   },
   "src/lib/useCatalogPageState.ts": {
    "path": "src/lib/useCatalogPageState.ts",
-   "lines": 524,
+   "lines": 571,
    "exports": [
     "interface ActiveFilter",
     "type CatalogHistoryPolicy",
@@ -58083,9 +58523,19 @@
   },
   "src/pages/CatalogPage.tsx": {
    "path": "src/pages/CatalogPage.tsx",
-   "lines": 227,
+   "lines": 298,
    "exports": [
     "function CatalogPage"
+   ],
+   "rule_comments": [
+    "observador nao pode ser recriado a cada render."
+   ],
+   "calc_fns": [
+    {
+     "name": "applyCampaign",
+     "params": "campaign: CampaignSelection",
+     "body": "const { moment, audience, scale, mood } = campaign; setSearchInput(''); updateParams({ q: null, sku: null, categorias: null, categoria: null, nome: null, momento: moment ?? null, publico: audience ?? null, escala: scale ?? null, clima: mood ?? null }, true);"
+    }
    ]
   },
   "src/pages/CatalogsPage.tsx": {
@@ -59119,7 +59569,7 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "path": "tests/check-performance-budget.node.mjs",
-   "lines": 245,
+   "lines": 285,
    "is_test": true,
    "rule_comments": [
     "cwd fora do workspace: o script não pode depender do diretório corrente.",
@@ -59220,6 +59670,20 @@
     "CLI recusa uso inválido"
    ],
    "uses_service_role": true
+  },
+  "tests/generate-blurhashes.node.mjs": {
+   "path": "tests/generate-blurhashes.node.mjs",
+   "lines": 44,
+   "is_test": true,
+   "rule_comments": [
+    "Z-069 ? o gerador de blurhash de texturas não pode publicar foto sem hash."
+   ],
+   "doc": "Z-069 ? o gerador de blurhash de texturas não pode publicar foto sem hash.",
+   "tests": [
+    "conta texturas e denuncia as que estão sem blurhash",
+    "produto sem a camada de textura não conta",
+    "collectTextures mantém o índice original da textura"
+   ]
   },
   "tests/generate-database-docs.node.mjs": {
    "path": "tests/generate-database-docs.node.mjs",
@@ -60013,6 +60477,23 @@
     "comentario que cita o padrao nao conta como promessa na tela",
     "arquivo de teste nao entra na varredura da interface",
     "interface real do repositorio respeita os seis limites"
+   ]
+  },
+  "tests/validate-product-content-curados.node.mjs": {
+   "path": "tests/validate-product-content-curados.node.mjs",
+   "lines": 64,
+   "is_test": true,
+   "env": [
+    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "tests": [
+    "Z-066: curadoria bem formada vira lista de SKUs sem erro",
+    "Z-066: SKU repetido e posicao vazia reprovam a curadoria",
+    "Z-066: formato diferente de {",
+    "Z-066: SKU que nao existe na view publica e erro, nao aviso",
+    "Z-066: sem chave da view a conferencia da curadoria vira aviso"
    ]
   },
   "tests/validate-product-content.node.mjs": {
@@ -61352,7 +61833,7 @@
   },
   "tests/scripts/catalogo-refino-sem-esqueleto.test.ts": {
    "path": "tests/scripts/catalogo-refino-sem-esqueleto.test.ts",
-   "lines": 19,
+   "lines": 26,
    "is_test": true,
    "rule_comments": [
     "N-090: refinar filtro ou página não pode apagar a grade exibida."
@@ -61361,7 +61842,8 @@
    "tests": [
     "refino sem apagar a grade (N-090)",
     "o esqueleto só aparece quando a consulta ainda descreve o que está em tela",
-    "a grade anterior fica marcada como em atualização e anuncia o estado"
+    "a grade anterior fica marcada como em atualização e anuncia o estado",
+    "a lista continua nunca troca a grade pelo esqueleto"
    ]
   },
   "tests/scripts/docs-inventarios.test.ts": {
@@ -61580,12 +62062,14 @@
   },
   "tests/scripts/verify-vercel-artifact.test.ts": {
    "path": "tests/scripts/verify-vercel-artifact.test.ts",
-   "lines": 184,
+   "lines": 209,
    "is_test": true,
    "doc": "@vitest-environment node",
    "tests": [
     "verificador do artefato Vercel",
     "exige o app shell somente das funções de página declaradas em vercel.json",
+    "remove o index.html estático quando vercel.json manda a raiz para uma função",
+    "mantém o index.html estático quando a raiz não tem rewrite para função",
     "aceita includeFiles como lista sem perder o contrato do app shell",
     "falha quando uma função de página declarada não existe no artefato",
     "falha quando uma função de página declarada não empacota o app shell",
@@ -61873,7 +62357,7 @@
   },
   "tests/ui/foco-em-resultados.test.ts": {
    "path": "tests/ui/foco-em-resultados.test.ts",
-   "lines": 26,
+   "lines": 29,
    "is_test": true,
    "tests": [
     "N-138 · foco programático em resultados, vazio e erro",
@@ -62239,10 +62723,78 @@
   }
  },
  "git": {
-  "sha": "db1b1eaf328b12e7bdf4de0c4d54cf93602c6aeb",
+  "sha": "d5338e55ea8f1fe2768f19cb82f19a8f8a1f8f60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d5338e5",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)",
+    "files": [
+     ".env.example",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/agentes/vercel-deploy.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/catalog-continuo.spec.ts",
+     "e2e/performance-network.spec.ts",
+     "e2e/smoke.spec.ts",
+     "playwright.config.ts",
+     "scripts/automation.config.json",
+     "scripts/check-performance-budget.mjs",
+     "scripts/generate-blurhashes.mjs",
+     "scripts/validate-product-content.mjs",
+     "src/components/CatalogFeedback.test.tsx",
+     "src/components/CatalogFeedback.tsx",
+     "src/components/LoadingSurface.tsx",
+     "src/components/RouteSkeleton.tsx",
+     "src/components/SearchAutocomplete.tsx",
+     "src/components/feed/FilterChips.test.tsx",
+     "src/components/feed/FilterChips.tsx",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/ClosingFeedItem.tsx",
+     "src/components/feed/renderers/IdeaFeedItem.tsx",
+     "src/components/feed/renderers/ProductFeedItem.tsx",
+     "src/components/feed/useFeedSource.test.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/components/media/BlurImage.test.tsx",
+     "src/components/media/BlurImage.tsx",
+     "src/components/media/media.css",
+     "src/lib/blurhash.test.ts",
+     "src/lib/blurhash.ts",
+     "src/lib/catalog.ts",
+     "src/lib/catalogInfinite.test.tsx",
+     "src/lib/catalogInfinite.ts",
+     "src/lib/catalogRanking.ts",
+     "src/lib/featureFlags.test.ts",
+     "src/lib/featureFlags.ts",
+     "src/lib/hooks.ts",
+     "src/lib/search.ts",
+     "src/lib/searchIntent.test.ts",
+     "src/lib/searchIntent.ts",
+     "src/lib/useCatalogPageState.ts",
+     "src/pages/CatalogPage.tsx",
+     "src/styles.css",
+     "src/types.ts",
+     "tests/check-performance-budget.node.mjs",
+     "tests/generate-blurhashes.node.mjs",
+     "tests/scripts/catalogo-refino-sem-esqueleto.test.ts",
+     "tests/ui/foco-em-resultados.test.ts",
+     "tests/validate-product-content-curados.node.mjs"
+    ]
+   },
+   {
+    "sha": "bbe7ded",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: raiz sai do artefato estático para a home ser servida pela função (#599)",
+    "files": [
+     "scripts/verify-vercel-artifact.mjs",
+     "tests/scripts/verify-vercel-artifact.test.ts"
+    ]
+   },
    {
     "sha": "db1b1ea",
     "date": "2026-12-13",
@@ -62702,67 +63254,40 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "tests/api/sitemap.test.ts"
     ]
-   },
-   {
-    "sha": "8f2e810",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: e-mail comercial num unico helper (D12/PF-126) (#550)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/Layout.tsx",
-     "src/lib/contactEmail.ts",
-     "src/lib/contactRequest.ts",
-     "src/lib/controllerIdentity.ts",
-     "src/lib/quoteRequest.ts",
-     "src/pages/ContactPage.tsx",
-     "src/pages/PrivacyPage.tsx"
-    ]
-   },
-   {
-    "sha": "11ea110",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: voltar pelo historico medido com a superficie back (N-027) (#552)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/ReturnActions.tsx",
-     "src/lib/analytics.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    26
+    25
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    9
+    10
    ],
    [
     "scripts/check-performance-budget.mjs",
-    9
+    10
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    9
+    10
+   ],
+   [
+    "src/styles.css",
+    7
+   ],
+   [
+    "src/components/feed/feedItems.ts",
+    6
+   ],
+   [
+    "src/components/feed/useFeedSource.ts",
+    6
    ],
    [
     "src/components/feed/feed.css",
     6
-   ],
-   [
-    "src/styles.css",
-    6
-   ],
-   [
-    "src/components/feed/feedItems.ts",
-    5
-   ],
-   [
-    "src/components/feed/useFeedSource.ts",
-    5
    ],
    [
     "e2e/feed-shell.mobile.spec.ts",
@@ -62771,6 +63296,14 @@
    [
     "src/components/feed/FeedShell.tsx",
     4
+   ],
+   [
+    "src/components/feed/renderers/IdeaFeedItem.tsx",
+    3
+   ],
+   [
+    "src/types.ts",
+    3
    ],
    [
     "src/pages/FeedPage.tsx",
@@ -62793,23 +63326,15 @@
     3
    ],
    [
-    "src/components/feed/renderers/IdeaFeedItem.tsx",
+    "e2e/smoke.spec.ts",
     2
    ],
    [
-    "src/components/feed/renderers/KitFeedItem.tsx",
+    "scripts/validate-product-content.mjs",
     2
    ],
    [
-    "src/components/feed/renderers/QuestionFeedItem.tsx",
-    2
-   ],
-   [
-    "src/types.ts",
-    2
-   ],
-   [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
+    "src/components/feed/renderers/ClosingFeedItem.tsx",
     2
    ]
   ]

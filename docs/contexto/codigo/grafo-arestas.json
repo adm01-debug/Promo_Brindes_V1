@@ -251,6 +251,9 @@
   "scripts/ai-context/cenarios.mjs": [
    "src/types.ts"
   ],
+  "scripts/generate-blurhashes.mjs": [
+   "src/lib/blurhash.ts"
+  ],
   "scripts/generate-database-dictionary.mjs": [
    "scripts/_lib/supabaseDbQuery.mjs"
   ],
@@ -371,6 +374,7 @@
    "src/types.ts"
   ],
   "src/components/CatalogFeedback.tsx": [
+   "src/components/LoadingSurface.tsx",
    "src/lib/analytics.ts"
   ],
   "src/components/CatalogFilterPanel.tsx": [
@@ -497,7 +501,7 @@
    "src/lib/routeAnnouncement.ts"
   ],
   "src/components/RouteSkeleton.tsx": [
-   "src/components/CatalogFeedback.tsx",
+   "src/components/LoadingSurface.tsx",
    "src/lib/routeSkeletonKind.ts"
   ],
   "src/components/SavedSelections.tsx": [
@@ -572,17 +576,17 @@
   ],
   "src/components/feed/renderers/IdeaFeedItem.tsx": [
    "src/components/feed/feedItems.ts",
-   "src/lib/images.ts"
+   "src/components/media/BlurImage.tsx"
   ],
   "src/components/feed/renderers/KitFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/ProductFeedItem.tsx": [
    "src/components/feed/feedItems.ts",
+   "src/components/media/BlurImage.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/catalogReturn.ts",
-   "src/lib/images.ts",
    "src/lib/productBadges.ts"
   ],
   "src/components/feed/renderers/QuestionFeedItem.tsx": [
@@ -605,6 +609,12 @@
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
    "src/lib/kitBuilder.ts"
+  ],
+  "src/components/media/BlurImage.tsx": [
+   "src/components/media/media.css",
+   "src/lib/blurhash.ts",
+   "src/lib/clientObservability.ts",
+   "src/lib/images.ts"
   ],
   "src/components/media/ShortVideo.tsx": [
    "src/components/media/media.css",
@@ -694,6 +704,12 @@
    "src/types.ts"
   ],
   "src/lib/catalogFilters.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/catalogInfinite.ts": [
+   "src/lib/catalog.ts",
+   "src/lib/catalogRanking.ts",
+   "src/lib/hooks.ts",
    "src/types.ts"
   ],
   "src/lib/catalogLibrary.ts": [
@@ -915,10 +931,15 @@
    "src/pages/QuotePage.tsx"
   ],
   "src/lib/search.ts": [
+   "src/lib/campaignPresets.ts",
    "src/types.ts"
   ],
   "src/lib/searchDraft.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/searchIntent.ts": [
+   "src/lib/campaignPresets.ts",
+   "src/lib/search.ts"
   ],
   "src/lib/searchRelevance.ts": [
    "src/lib/search.ts"
@@ -951,6 +972,7 @@
    "src/lib/catalog.ts",
    "src/lib/catalogComparison.ts",
    "src/lib/catalogFilters.ts",
+   "src/lib/catalogInfinite.ts",
    "src/lib/catalogRanking.ts",
    "src/lib/dialogLayer.ts",
    "src/lib/hooks.ts",
@@ -1003,12 +1025,17 @@
    "src/components/ProductCard.tsx",
    "src/components/SearchAutocomplete.tsx",
    "src/components/Seo.tsx",
+   "src/components/feed/FilterChips.tsx",
    "src/lib/analytics.ts",
+   "src/lib/campaignPresets.ts",
    "src/lib/catalogReturn.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/navigation.ts",
    "src/lib/overlayDismiss.ts",
+   "src/lib/searchIntent.ts",
    "src/lib/useBackgroundInert.ts",
    "src/lib/useCatalogPageState.ts",
+   "src/lib/useIsMobileViewport.ts",
    "src/lib/useSlowLoadingNotice.ts",
    "src/types.ts"
   ],

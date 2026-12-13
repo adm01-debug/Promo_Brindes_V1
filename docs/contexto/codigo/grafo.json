@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 334,
- "arestas": 868,
+ "nos": 341,
+ "arestas": 887,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 90
+   "importado_por": 92
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/catalog.ts",
-   "importado_por": 19
+   "importado_por": 21
   },
   {
    "arquivo": "api/_lib/observability.ts",
@@ -34,6 +34,10 @@
   },
   {
    "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 17
+  },
+  {
+   "arquivo": "src/lib/hooks.ts",
    "importado_por": 17
   },
   {
@@ -46,10 +50,6 @@
   },
   {
    "arquivo": "api/_lib/leadHandler.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/lib/hooks.ts",
    "importado_por": 15
   },
   {
@@ -73,10 +73,6 @@
    "importado_por": 13
   },
   {
-   "arquivo": "src/lib/images.ts",
-   "importado_por": 13
-  },
-  {
    "arquivo": "shared/ideaLandingPages.ts",
    "importado_por": 12
   },
@@ -86,6 +82,10 @@
   },
   {
    "arquivo": "src/lib/customerAccount.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "src/lib/images.ts",
    "importado_por": 12
   },
   {
@@ -105,15 +105,19 @@
    "importado_por": 11
   },
   {
+   "arquivo": "src/lib/search.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "api/_lib/publicProductPage.ts",
    "importado_por": 10
   },
   {
-   "arquivo": "src/lib/dialogLayer.ts",
+   "arquivo": "src/lib/campaignPresets.ts",
    "importado_por": 10
   },
   {
-   "arquivo": "src/lib/search.ts",
+   "arquivo": "src/lib/dialogLayer.ts",
    "importado_por": 10
   },
   {
@@ -159,14 +163,10 @@
   {
    "arquivo": "api/_lib/contracts.ts",
    "importado_por": 7
-  },
-  {
-   "arquivo": "api/_lib/cronHeartbeats.ts",
-   "importado_por": 7
   }
  ],
  "ciclos": {
-  "total": 3,
+  "total": 4,
   "maiores": [
    {
     "tamanho": 9,
@@ -194,6 +194,13 @@
      "src/components/feed/renderers/ProductFeedItem.tsx",
      "src/components/feed/renderers/QuestionFeedItem.tsx",
      "src/components/feed/renderers/TrendFeedItem.tsx"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/campaignPresets.ts",
+     "src/lib/search.ts"
     ]
    },
    {
@@ -232,7 +239,7 @@
   },
   {
    "modulo": "components/feed",
-   "depende_de": 3,
+   "depende_de": 4,
    "importado_por": 2
   },
   {
@@ -263,7 +270,7 @@
   {
    "modulo": "components/media",
    "depende_de": 1,
-   "importado_por": 1
+   "importado_por": 2
   },
   {
    "modulo": "lib/image",

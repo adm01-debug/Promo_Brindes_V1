@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 52,
+ "total": 53,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -117,8 +117,8 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "descricao": "Dois artefatos distintos passam por este script e por isso cada um tem o seu teto, em vez de compartilharem um numero:",
-   "linhas": 546,
+   "descricao": "Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs leem daqui. Recalibrar e mexer em um lugar so ? um teto sem o teste junto",
+   "linhas": 580,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -169,6 +169,15 @@
    "workflows": [
     "database-drift.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-blurhashes.mjs",
+   "descricao": "Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts).",
+   "linhas": 121,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -620,7 +629,7 @@
   {
    "arquivo": "scripts/validate-product-content.mjs",
    "descricao": "Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao",
-   "linhas": 412,
+   "linhas": 509,
    "env": [
     "CONTENT_CHECK_SKIP_NETWORK",
     "VITE_SUPABASE_URL"
@@ -669,7 +678,7 @@
   {
    "arquivo": "scripts/verify-vercel-artifact.mjs",
    "descricao": null,
-   "linhas": 78,
+   "linhas": 95,
    "env": [],
    "npm_scripts": [],
    "workflows": [

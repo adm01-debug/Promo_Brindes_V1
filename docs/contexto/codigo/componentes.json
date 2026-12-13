@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 81,
+ "total": 84,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -156,17 +156,16 @@
     "CatalogEmpty",
     "CatalogEmptyFilter",
     "CatalogError",
-    "LoadingSurface",
     "ProductDetailSkeleton",
     "ProductGridSkeleton"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 120,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -313,6 +312,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/feed/FilterChips.tsx",
+   "exports": [
+    "FilterChip",
+    "FilterChips",
+    "FilterChipsProps"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/feed/renderers/AccountFeedItem.tsx",
    "exports": [
     "AccountFeedItem"
@@ -360,7 +375,7 @@
     "IdeaFeedItem"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 41,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -388,7 +403,7 @@
     "ProductFeedItem"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 67,
    "dominio": "components/feed",
    "hooks_locais": [
     "useQuoteCart"
@@ -503,6 +518,34 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/LoadingSurface.tsx",
+   "exports": [
+    "LoadingSurface"
+   ],
+   "export_default": null,
+   "linhas": 13,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/media/BlurImage.tsx",
+   "exports": [
+    "BlurImage"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "dominio": "components/media",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -825,7 +868,7 @@
     "SearchAutocomplete"
    ],
    "export_default": null,
-   "linhas": 204,
+   "linhas": 222,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -912,11 +955,12 @@
     "CatalogPage"
    ],
    "export_default": "CatalogPage",
-   "linhas": 227,
+   "linhas": 298,
    "dominio": "pages",
    "hooks_locais": [
     "useBackgroundInert",
     "useCatalogPageState",
+    "useIsMobileViewport",
     "useSlowLoadingNotice"
    ],
    "tabelas": [],

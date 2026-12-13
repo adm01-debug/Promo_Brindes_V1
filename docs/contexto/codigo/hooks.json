@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 16,
+ "total": 17,
  "hooks": [
   {
    "arquivo": "src/components/feed/useFeedPosition.ts",
@@ -31,7 +31,7 @@
    "hooks_exportados": [
     "useFeedSource"
    ],
-   "linhas": 110,
+   "linhas": 119,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],
@@ -116,6 +116,29 @@
    "coberto_por_testes": 5
   },
   {
+   "arquivo": "src/lib/catalogInfinite.ts",
+   "hooks_exportados": [
+    "useCatalogInfinite"
+   ],
+   "linhas": 154,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/lib/useCatalogPageState.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/lib/dialogLayer.ts",
    "hooks_exportados": [
     "useDialogLayer"
@@ -153,7 +176,7 @@
     "useCategories",
     "useProduct"
    ],
-   "linhas": 128,
+   "linhas": 133,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -162,10 +185,11 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/feed/useFeedSource.ts",
+    "src/lib/catalogInfinite.ts",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CatalogsPage.tsx",
     "src/pages/HomePage.tsx",
@@ -173,7 +197,7 @@
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/lib/useBackgroundInert.ts",
@@ -201,7 +225,7 @@
    "hooks_exportados": [
     "useCatalogPageState"
    ],
-   "linhas": 524,
+   "linhas": 571,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -209,6 +233,7 @@
    "hooks_internos": [
     "useAllCategories",
     "useCatalog",
+    "useCatalogInfinite",
     "useDialogLayer",
     "useEffect",
     "useMemo",
@@ -261,9 +286,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/MobileHomeGate.tsx"
+    "src/components/MobileHomeGate.tsx",
+    "src/pages/CatalogPage.tsx"
    ],
    "coberto_por_testes": 2
   },

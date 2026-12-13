@@ -249,17 +249,18 @@
   },
   {
    "modulo": "components",
-   "arquivos": 39,
+   "arquivos": 40,
    "testes": 31,
-   "linhas": 4077,
+   "linhas": 4107,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 38,
+   "componentes": 39,
    "hooks_locais": [
     "useAllCategories",
     "useBackgroundInert",
     "useCatalog",
+    "useCatalogInfinite",
     "useCatalogPageState",
     "useCategories",
     "useCustomerAuth",
@@ -354,13 +355,13 @@
   },
   {
    "modulo": "components/feed",
-   "arquivos": 15,
-   "testes": 8,
-   "linhas": 1327,
+   "arquivos": 16,
+   "testes": 9,
+   "linhas": 1377,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 12,
+   "componentes": 13,
    "hooks_locais": [
     "useAllCategories",
     "useCatalog",
@@ -403,6 +404,7 @@
    ],
    "depende_de_modulos": [
     "components",
+    "components/media",
     "context",
     "lib"
    ],
@@ -413,13 +415,13 @@
   },
   {
    "modulo": "components/media",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 142,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 219,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -438,6 +440,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/feed",
     "pages"
    ],
    "depende_de_modulos": [
@@ -560,9 +563,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 103,
-   "testes": 88,
-   "linhas": 11477,
+   "arquivos": 106,
+   "testes": 91,
+   "linhas": 11987,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -571,6 +574,7 @@
     "useAllCategories",
     "useBackgroundInert",
     "useCatalog",
+    "useCatalogInfinite",
     "useCatalogPageState",
     "useCategories",
     "useCustomerAuth",
@@ -586,6 +590,7 @@
     "useUnsavedExitGuard"
    ],
    "hooks_definidos": [
+    "useCatalogInfinite",
     "useDialogLayer",
     "useAllCategories",
     "useCatalog",
@@ -757,7 +762,7 @@
    "modulo": "pages",
    "arquivos": 24,
    "testes": 25,
-   "linhas": 5996,
+   "linhas": 6067,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -800,6 +805,7 @@
     "useAllCategories",
     "useBackgroundInert",
     "useCatalog",
+    "useCatalogInfinite",
     "useCatalogPageState",
     "useCategories",
     "useCustomerAuth",
@@ -807,6 +813,7 @@
     "useFeedPosition",
     "useFeedSource",
     "useInitialSuccessScroll",
+    "useIsMobileViewport",
     "useOccasionFavorites",
     "useOverlayHistory",
     "useProduct",
@@ -871,6 +878,7 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
