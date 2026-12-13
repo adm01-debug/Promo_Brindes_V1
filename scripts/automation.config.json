@@ -855,6 +855,22 @@
       ]
     },
     {
+      "id": "legacy-generate-blurhashes",
+      "kind": "legacy",
+      "files": [
+        "scripts/generate-blurhashes.mjs",
+        "tests/generate-blurhashes.node.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/generate-blurhashes.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-069 do plano Z: preenche `blurhash` de cada textura publicada em content/produtos/<SKU>.json; `--check` audita sem rede e o modo de geracao precisa de `sharp`. Testado em tests/generate-blurhashes.node.mjs. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-site-operator",
       "kind": "legacy",
       "files": [
