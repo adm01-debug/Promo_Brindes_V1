@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { positionBand, trackFunnelEvent } from '../../lib/analytics';
+import { positionBand, selectFeedViewSession, shouldTrackFeedItemView, trackFunnelEvent } from '../../lib/analytics';
+import { FEED_VIEW_DWELL_MS, hasSeenFeedItem, markFeedItemSeen } from '../../lib/feedViews';
 import type { CampaignAudience, CampaignBrief } from '../../types';
 import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
 import {
@@ -108,7 +109,6 @@ export function FeedShell({
     const timer = window.setTimeout(() => engage(item, 1), FEED_DWELL_MS);
     return () => window.clearTimeout(timer);
   }, [activeIndex, order, engage]);
-  const viewedRef = useRef(new Set<string>());
   // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas.
   const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null);
 
@@ -128,16 +128,26 @@ export function FeedShell({
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada —
-  // rolar para cima e para baixo não infla `feed_item_view`.
+  // Z-075: a visualização só conta depois de o item ficar 1 s na tela e uma vez
+  // por item na sessão (memória + sessionStorage); o StrictMode remonta o efeito
+  // e o segundo timer encontra o item já marcado. Z-008 mantém a amostragem: os
+  // 20 primeiros itens sempre, o resto em 20% das sessões.
+  const sampledSession = useRef<boolean | null>(null);
+  if (sampledSession.current === null) sampledSession.current = selectFeedViewSession();
   useEffect(() => {
     const item = order[activeIndex];
-    if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) return;
-    viewedRef.current.add(item.id);
-    trackFunnelEvent('feed_item_view', {
-      item_tipo: feedAnalyticsType(item.kind),
-      posicao_faixa: positionBand(activeIndex + 1),
-    });
+    if (!item || !feedRendererFor(item.kind)) return;
+    if (!shouldTrackFeedItemView(activeIndex + 1, sampledSession.current === true)) return;
+    if (hasSeenFeedItem(item.id)) return;
+    const timer = window.setTimeout(() => {
+      if (hasSeenFeedItem(item.id)) return;
+      markFeedItemSeen(item.id);
+      trackFunnelEvent('feed_item_view', {
+        item_tipo: feedAnalyticsType(item.kind),
+        posicao_faixa: positionBand(activeIndex + 1),
+      });
+    }, FEED_VIEW_DWELL_MS);
+    return () => window.clearTimeout(timer);
   }, [activeIndex, order]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {

@@ -1,7 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FeedShell } from './FeedShell';
+import { clearFeedViews } from '../../lib/feedViews';
 import type { FeedItem } from './feedItems';
 import type { CatalogProduct } from '../../types';
 
@@ -13,6 +15,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../lib/analytics', () => ({
   positionBand: (position: number) => (position <= 3 ? 'topo' : 'meio'),
+  // A amostragem entra sempre e o limite de 20 itens fica fora do caminho.
+  selectFeedViewSession: () => true,
+  shouldTrackFeedItemView: () => true,
   trackFunnelEvent: mocks.track,
 }));
 vi.mock('../../lib/clientObservability', () => ({ reportClientError: mocks.report }));
@@ -38,9 +43,11 @@ describe('FeedShell (Z-051)', () => {
     // O jsdom não calcula layout: a altura do item vem da medida do contêiner.
     Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, get: () => 600 });
     window.sessionStorage.clear();
+    clearFeedViews();
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     mocks.track.mockReset();
     mocks.report.mockReset();
     mocks.addProduct.mockReset();
@@ -74,13 +81,48 @@ describe('FeedShell (Z-051)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Item 3 de 3');
   });
 
-  it('registra uma visualização por item, sem inflar ao rolar para cima e para baixo', () => {
+  it('só conta a visualização depois de 1 s com o item na tela', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    expect(mocks.track).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(999); });
+    expect(mocks.track).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(mocks.track).toHaveBeenCalledWith('feed_item_view', { item_tipo: 'produto', posicao_faixa: 'topo' });
+  });
+
+  it('não infla a contagem ao rolar para cima e para baixo, nem ao voltar depois', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    act(() => { vi.advanceTimersByTime(1000); });
     const viewport = screen.getByRole('group', { name: 'Feed de brindes' });
     fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    act(() => { vi.advanceTimersByTime(1000); });
     fireEvent.keyDown(viewport, { key: 'ArrowUp' });
+    act(() => { vi.advanceTimersByTime(1000); });
+    fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    act(() => { vi.advanceTimersByTime(1000); });
     const viewed = mocks.track.mock.calls.filter(([name]) => name === 'feed_item_view').map(([, payload]) => payload.item_tipo);
     expect(viewed).toEqual(['produto', 'combinacao']);
+  });
+
+  it('o StrictMode não dobra a visualização do mesmo item', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    render(<StrictMode><MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter></StrictMode>);
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(mocks.track.mock.calls.filter(([name]) => name === 'feed_item_view')).toHaveLength(1);
+  });
+
+  it('rolar rápido pelo item não mede a visualização', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    const viewport = screen.getByRole('group', { name: 'Feed de brindes' });
+    act(() => { vi.advanceTimersByTime(300); });
+    fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    act(() => { vi.advanceTimersByTime(300); });
+    fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    act(() => { vi.advanceTimersByTime(300); });
+    expect(mocks.track).not.toHaveBeenCalled();
   });
 
   it('não quebra com tipo de item desconhecido e reporta o erro', () => {
