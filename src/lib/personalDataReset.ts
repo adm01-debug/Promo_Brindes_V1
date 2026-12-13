@@ -4,6 +4,7 @@ import { clearQuoteRepeat } from './quoteRepeat';
 import { clearContactDraft } from './contactDraft';
 import { STORAGE_KEYS } from './storageKeys';
 import { clearLocalPrefix } from './localStore';
+import { forgetSoundOptIn } from './soundSession';
 
 const QUOTE_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.quoteAttempt.name;
 const CONTACT_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.contactAttempt.name;
@@ -27,6 +28,8 @@ export function clearPersonalQuoteStorage(): void {
   // prefixo `pb:` fica por último, para que nada que ela alcance seja pulado
   // caso um dia uma chave pessoal passe a viver no localStore.
   clearLocalPrefix();
+  // Z-071: a memoria de "ja pedi som" tambem e do titular, nao do navegador.
+  forgetSoundOptIn();
   clearQuoteDraft();
   clearSubmissionAttempt(QUOTE_ATTEMPT_STORAGE_KEY);
   clearQuoteRepeat();
