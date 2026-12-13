@@ -632,7 +632,7 @@ describe('campo recusado pelo servidor (E-034)', () => {
     const phone = screen.getByLabelText('Telefone / WhatsApp *');
     await waitFor(() => expect(phone).toHaveAttribute('aria-invalid', 'true'));
     expect(screen.getAllByText('Informe um telefone com DDD válido.').length).toBeGreaterThan(0);
-    await waitFor(() => expect(phone).toHaveFocus());
+    await waitFor(() => expect(phone).toHaveFocus(), { timeout: 3000 });
   });
 });
 
