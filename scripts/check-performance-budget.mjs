@@ -7,6 +7,22 @@ import { promisify } from 'node:util';
 const assetsDirectory = new URL('../dist/assets/', import.meta.url);
 const manifestUrl = new URL('../dist/.vite/manifest.json', import.meta.url);
 const rawBytes = (kilobytes) => kilobytes * 1024;
+
+// Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs
+// leem daqui. Recalibrar e mexer em um lugar so ? um teto sem o teste junto
+// apodrece em silencio e o CI so acusa no proximo commit.
+const BUDGET_LIMITS = {
+  cssRaw: 224,
+  cssBrotli: 39,
+  javascriptRaw: 1256,
+  javascriptRawWorstCase: 1263,
+  javascriptBrotli: 363,
+  javascriptBrotliWorstCase: 365,
+  entryRaw: 342,
+  entryBrotli: 92,
+  initialBrotli: 150,
+  largestAsyncBrotli: 50,
+};
 // Dois artefatos distintos passam por este script e por isso cada um tem o seu
 // teto, em vez de compartilharem um numero:
 //   - build de PRODUCAO (o que o visitante baixa hoje, com os tres recursos
@@ -189,7 +205,12 @@ try {
   // .feed-toast, e o build desta branch mediu 220,6 KiB. So ha prefixos novos
   // (.feed-slot*, .feed-actions*, .feed-sheet*, .feed-limit, .feed-toast),
   // nenhuma regra legada alterada; 222 KiB mantem ~1,4 KiB de folga.
-  assertBudget('CSS total', css, rawBytes(222));
+  // Recalibrado em 13/12/2026 de 222 para 224 KiB: a Z-069 (placeholder
+  // blurhash no feed) somou .blur-image/.blur-image__placeholder/
+  // .blur-image__photo/.feed-card__thumbs .blur-image e o build mediu 222,6 KiB.
+  // So ha classes novas, nenhuma regra legada alterada; 224 mantem ~1,4 KiB de
+  // folga e o gate de custo de transferencia segue no teto de Brotli.
+  assertBudget('CSS total', css, rawBytes(BUDGET_LIMITS.cssRaw));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -362,7 +383,7 @@ try {
   // somam o modulo de intencao ao chunk do catalogo; o build desta branch mediu
   // 1249,5 KiB raw em producao. 1256 mantem ~6,5 KiB de folga e o pior caso
   // segue 7 KiB acima, o criterio das recalibracoes anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1263 : 1256));
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? BUDGET_LIMITS.javascriptRawWorstCase : BUDGET_LIMITS.javascriptRaw));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -399,7 +420,7 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
-  assertBudget('Bundle de entrada', entry, rawBytes(342));
+  assertBudget('Bundle de entrada', entry, rawBytes(BUDGET_LIMITS.entryRaw));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
@@ -420,7 +441,7 @@ try {
   // Recalibrado em 13/12/2026 de 38 para 39 KiB: a Z-054 mediu 38,1 KiB com o
   // bloco novo do item do feed; 39 mantem ~0,9 KiB de folga e nenhuma regra
   // legada mudou.
-  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(39));
+  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(BUDGET_LIMITS.cssBrotli));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.
   // A base equivalente à produção, com os três recursos persistentes e as
@@ -468,16 +489,16 @@ try {
     // Recalibrado em 30/11/2026 de 289/291 para 291/293 KiB no mesmo merge: com a
     // branch integrada a medicao local deu 289,0 KiB em producao e 290,4 KiB no
     // pior caso, ou seja os tetos anteriores reprovavam sem folga. Mantem ~2 KiB
-    // sobre a medicao e o pior caso continua 2 KiB acima do de producao.
+    // 2 KiB acima do de produção.
     // Recalibrado em 01/12/2026 de 291/293 para 295/297 KiB: a main (apos #279)
     // mede 291,0 KiB em producao localmente e 290,9-291,1 KiB no runner, ou seja
     // zero folga — toda PR de fila (#290, #292) reprovava sem custo proprio
     // relevante (+0,1 KiB). Volta a ~4 KiB de folga, o criterio das demais
-    // recalibracoes; o pior caso segue 2 KiB acima do de producao. Reducao real
+    // 2 KiB acima do de produção.
     // do bundle fica registrada como proximo passo, nao como aperto deste teto.
     // Recalibrado em 01/12/2026 de 295/297 para 300/302 KiB pela mesma razao do teto
     // raw acima: main em 292,5 KiB (producao) e 293,4 KiB (pior caso) com ~20 PRs na
-    // fila (~0,3 KiB cada). Pior caso segue 2 KiB acima do de producao.
+    // 2 KiB acima do de produção.
     // Recalibrado em 03/12/2026 de 300/302 para 305/307 KiB na fila de contatos do
     // back-office (CRIT-2-4): a rota lazy nova pesa 4,0 KiB Brotli (main em
     // 297,3 KiB -> 301,3 KiB), entao o teto de 300 reprovava com 1,3 KiB de
@@ -493,7 +514,7 @@ try {
     // 309,1 KiB nesta branch, sem folga sobre o teto de 309. Mesmo criterio.
     // Recalibrado em 06/12/2026 de 313/315 para 326/328 KiB pelo mesmo motivo do
     // teto raw acima: a mesma medicao comparada deu 309,4 KiB Brotli na main e
-    // 322,1 KiB nesta branch. O pior caso continua 2 KiB acima do de producao.
+    // 2 KiB acima do de produção.
     // Recalibrado em 09/12/2026 de 326/328 para 330/332 KiB: telas do titular e
     // consulta de supressao (main 324,1 -> 327,0 KiB Brotli em producao), ~3 KiB de folga.
     // Recalibrado em 10/12/2026 de 330/332 para 332/334 KiB pelo mesmo motivo
@@ -510,17 +531,17 @@ try {
     // a medicao foi 348,7 KiB Brotli; 351 mantem ~2,3 KiB de folga.
     // Recalibrado em 13/12/2026 para 355/357 KiB: o chunk do feed (Z-051) mede
     // 353,5 KiB Brotli no build desta branch; 355 volta a ~1,5 KiB de folga e o
-    // pior caso segue 2 KiB acima do de producao.
+    // 2 KiB acima do de produção.
     // Recalibrado em 13/12/2026 para 357/359 KiB: os cinco renderizadores da
     // Z-052 levam o build desta branch a 355,0 KiB Brotli; 357 mantém ~2 KiB de
-    // folga e o pior caso segue 2 KiB acima do de produção.
+    // 2 KiB acima do de produção.
     // Recalibrado em 13/12/2026 para 361/363 KiB: a Z-054 leva o build desta
     // branch a 359,0 KiB Brotli; 361 mantém ~2 KiB de folga e o pior caso segue
-    // 2 KiB acima do de produ??o.
+    // 2 KiB acima do de produção.
     // Recalibrado em 13/12/2026 de 361/363 para 363/365 KiB pela mesma razao do
     // teto raw acima (Z-063/Z-064): o build desta branch mediu 361,5 KiB Brotli
     // em producao; 363 volta a ~1,5 KiB de folga e o pior caso segue 2 KiB acima.
-    rawBytes(WORST_CASE ? 365 : 363),
+    rawBytes(WORST_CASE ? BUDGET_LIMITS.javascriptBrotliWorstCase : BUDGET_LIMITS.javascriptBrotli),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
@@ -528,9 +549,9 @@ try {
   // usado nas demais recalibracoes.
   // Recalibrado em 12/12/2026 para 92 KiB: a barra de progresso do Z-108 vive no
   // Layout, entao entra no bundle inicial e levou a entrada Brotli a 91,1 KiB.
-  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(92));
-  assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(150));
-  assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(50));
+  assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(BUDGET_LIMITS.entryBrotli));
+  assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(BUDGET_LIMITS.initialBrotli));
+  assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(BUDGET_LIMITS.largestAsyncBrotli));
   const routeMeasurements = [];
   for (const budget of ROUTE_BUDGETS) {
     const key = Object.keys(manifest).find((name) => name === budget.module || manifest[name]?.src === budget.module);

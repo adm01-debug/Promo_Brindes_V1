@@ -15,6 +15,8 @@ export interface CatalogProduct {
   description: string;
   shortDescription: string;
   imageUrl: string;
+  /** Z-069 ? placeholder blurhash da foto principal, quando a curadoria publicou o hash. */
+  blurhash?: string;
   images: string[];
   categoryId: string | null;
   mainCategoryId: string | null;
