@@ -104,6 +104,24 @@ describe('QuoteDrawer', () => {
     expect(salvos.items?.[0]?.decisionGroup).toBe('alternative');
   });
 
+  it('grava e remove o motivo do item na gaveta (Z-073/D11)', () => {
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dizer por que Mochila está na seleção' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cabe na verba' }));
+
+    expect(screen.getByText('Por que: Cabe na verba')).toBeVisible();
+    const salvo = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') as { items?: Array<{ motivo?: string }> };
+    expect(salvo.items?.[0]?.motivo).toBe('Cabe na verba');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ajustar por que Mochila está na seleção' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remover motivo' }));
+
+    expect(screen.queryByText('Por que: Cabe na verba')).not.toBeInTheDocument();
+    const limpo = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') as { items?: Array<{ motivo?: string }> };
+    expect(limpo.items?.[0]?.motivo).toBeUndefined();
+  });
+
   it('mostra o briefing da campanha junto da selecao', () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
       items: [{
