@@ -18,12 +18,24 @@ async function abrirFeed(page: Page) {
   await expect(page.getByRole('main').getByRole('status')).toHaveText(/Item 1 de \d+/);
 }
 
-// A pergunta de campanha e o item 1; os testes de produto comecam no item seguinte.
+// A pergunta de campanha e o item 1; depois dela o feed pode trazer prazo,
+// ideia ou conta (Z-052/Z-056/Z-058/B21), entao avancar ate o primeiro item
+// com acoes de produto em vez de supor que o item 2 e um brinde.
 async function avancarParaProduto(page: Page) {
   const viewport = page.getByRole('group', { name: 'Feed de brindes' });
   await viewport.focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('main').getByRole('status')).toHaveText(/Item 2 de/);
+  for (let passo = 0; passo < 6; passo += 1) {
+    const ativo = page.getByRole('group', { name: /^Item \d+ de/ }).first();
+    if (await ativo.locator('.feed-product__title').count()) {
+      return Number(/^Item (\d+)/.exec((await ativo.getAttribute('aria-label')) || '')?.[1] || 0);
+    }
+    await viewport.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('main').getByRole('status')).toHaveText(new RegExp(`Item ${passo + 3} de`));
+  }
+  throw new Error('o feed nao trouxe nenhum item de produto');
 }
 
 function itemAtivo(page: Page, posicao: number) {
@@ -48,9 +60,9 @@ test.describe('acessibilidade do feed', () => {
   test('o foco atravessa as acoes do item na ordem em que elas aparecem', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.includes('mobile'), 'o feed so existe no celular');
     await abrirFeed(page);
-    await avancarParaProduto(page);
+    const posicao = await avancarParaProduto(page);
 
-    const item = itemAtivo(page, 2);
+    const item = itemAtivo(page, posicao);
     const controles = item.locator('.feed-actions button, .feed-actions a');
     const total = await controles.count();
     expect(total).toBeGreaterThanOrEqual(2);
@@ -107,9 +119,9 @@ test.describe('acessibilidade do feed', () => {
   test('todo botao de icone do feed tem nome de voz igual ao texto ou ao titulo do item', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.includes('mobile'), 'o feed so existe no celular');
     await abrirFeed(page);
-    await avancarParaProduto(page);
+    const posicao = await avancarParaProduto(page);
 
-    const item = itemAtivo(page, 2);
+    const item = itemAtivo(page, posicao);
     const titulo = (await item.locator('.feed-product__title').first().innerText()).trim();
     const acoes = await item.locator('.feed-actions__action').evaluateAll((nos) => nos.map((no) => ({
       nome: no.getAttribute('aria-label') || '',

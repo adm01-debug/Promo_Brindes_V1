@@ -6,6 +6,7 @@ import { useAllCategories, useCatalog } from '../../lib/hooks';
 import { ideaLandings } from '../../lib/ideaLandings';
 import { kitTemplates } from '../../lib/kitBuilder';
 import type { CampaignSelection } from '../../lib/campaignPresets';
+import { feedDeadline } from '../../lib/feedDeadline';
 import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
 import type { FeedItem } from './feedItems';
 
@@ -84,6 +85,13 @@ export function useFeedSource(): FeedSource {
     // troca o item pelo feed já reordenado, sem recarregar a rota.
     if (!campaign?.audience) {
       feedItems.unshift({ kind: 'pergunta', id: 'pergunta-campanha', ...QUESTION_ITEM });
+    }
+    // Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo
+    // entra depois dos primeiros brindes — avisa antes de a pessoa se apegar a
+    // um item, sem ocupar o segundo lugar (onde a casca do feed ancora as ações).
+    const deadline = feedDeadline();
+    if (deadline) {
+      feedItems.splice(Math.min(4, feedItems.length), 0, { kind: 'prazo', id: `prazo-${deadline.occasionDay}`, ...deadline });
     }
     // B21: quem já entrou não recebe o convite de conta no meio do feed.
     if (!auth.user) feedItems.splice(Math.min(2, feedItems.length), 0, { kind: 'conta', id: 'conta-convite' });
