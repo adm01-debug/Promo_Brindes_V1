@@ -23,7 +23,7 @@ export function FilterChips({ filters, count, onOpenFilters, onClear }: FilterCh
   const total = count ?? filters.length;
   return (
     <div className="active-filters filter-chips" role="group" aria-label="Filtros aplicados">
-      <button type="button" className="filter-chips__more" aria-haspopup="dialog" onClick={onOpenFilters}>
+      <button type="button" className="button button--outline button--compact" aria-haspopup="dialog" onClick={onOpenFilters}>
         <SlidersHorizontal size={14} aria-hidden="true" />
         {total > 0 ? `Mais filtros (${total})` : 'Mais filtros'}
       </button>
