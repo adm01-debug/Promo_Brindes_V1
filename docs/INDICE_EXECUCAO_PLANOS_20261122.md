@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 13:45 UTC · HEAD em `a4b2f731` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 15:30 UTC · HEAD em `d8fef79e` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 60 | 240 |
-| **Total** | **690** | **450** | **240** |
+| Plano Z — `docs/plano-z/` | 300 | 61 | 239 |
+| **Total** | **690** | **451** | **239** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -215,7 +215,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:149` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:7` |
 | `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:387`<br>`src/lib/personalDataReset.ts:33`<br>`src/lib/storageKeys.ts:1` |
-| `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:169`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
+| `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:181`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
 | `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
 | `E-175` | Camada de funções importa tipos do front | `api/_lib/siteRpcContract.ts:1` |
@@ -247,12 +247,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-011` | [médio · S] · Retorno na área do cliente com sessão visível | `src/pages/CustomerQuotePage.return.test.tsx:46` |
 | `N-012` | [médio · S] · Mensagem contextual quando o link de acesso expirou | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:39` |
 | `N-013` | [médio · S] · Saída explícita para o catálogo na seleção compartilhada | `src/pages/SharedSelectionPage.tsx:180` |
-| `N-014` | [médio · M] · Rota própria para a confirmação do orçamento | `api/site-page.ts:83`<br>`scripts/check-performance-budget.mjs:307`<br>`src/App.tsx:188` |
+| `N-014` | [médio · M] · Rota própria para a confirmação do orçamento | `api/site-page.ts:83`<br>`scripts/check-performance-budget.mjs:307`<br>`src/App.tsx:200` |
 | `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:313` |
 | `N-016` | [médio · S] · Política explícita de empilhar ou substituir no histórico | `src/lib/useCatalogPageState.ts:61`<br>`src/lib/useCatalogPageState.ts:472` |
 | `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:680` |
 | `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:181` |
-| `N-019` | [baixo · S] · Persistir a posição de rolagem entre recarregamentos | `src/App.tsx:52`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
+| `N-019` | [baixo · S] · Persistir a posição de rolagem entre recarregamentos | `src/App.tsx:53`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1417` |
 | `N-021` | [médio · S] · Retorno visível no cabeçalho das landings de ideias | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | [médio · S] · Retorno no cabeçalho das coleções e das datas | `src/pages/CatalogsPage.tsx:201` |
@@ -308,10 +308,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-072` | [baixo · S] · Rótulo ambíguo de abertura da seleção na home | `e2e/home-labels.spec.ts:21` |
 | `N-073` | [médio · S] · Eventos de orientação | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-074` | [médio · M] · Testes de orientação | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |
-| `N-075` | [alto · S] · Barra de progresso de rota no topo | `src/App.tsx:172`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
+| `N-075` | [alto · S] · Barra de progresso de rota no topo | `src/App.tsx:184`<br>`src/components/RouteProgress.test.tsx:14`<br>`src/components/RouteProgress.tsx:8` |
 | `N-076` | [alto · M] · Conteúdo inicial no documento em vez de tela branca | `src/main.tsx:9`<br>`tests/scripts/app-shell-sem-tela-branca.test.ts:5`<br>`tests/scripts/app-shell-sem-tela-branca.test.ts:9` |
-| `N-077` | [alto · M] · Esqueleto por rota, com a silhueta da página de destino | `src/App.tsx:123`<br>`src/App.tsx:174`<br>`src/components/RouteSkeleton.test.tsx:6` |
-| `N-078` | [alto · M] · Manter a tela atual durante a troca de rota | `src/App.tsx:127`<br>`src/components/RouteTransition.test.tsx:6`<br>`src/components/RouteTransition.tsx:5` |
+| `N-077` | [alto · M] · Esqueleto por rota, com a silhueta da página de destino | `src/App.tsx:124`<br>`src/App.tsx:186`<br>`src/components/RouteSkeleton.test.tsx:6` |
+| `N-078` | [alto · M] · Manter a tela atual durante a troca de rota | `src/App.tsx:128`<br>`src/components/RouteTransition.test.tsx:6`<br>`src/components/RouteTransition.tsx:5` |
 | `N-079` | [alto · S] · Indicador de carregamento que sobrevive à preferência de menos movimento | `tests/scripts/reduced-motion-feedback.test.ts:6`<br>`tests/scripts/reduced-motion-feedback.test.ts:9`<br>`tests/scripts/reduced-motion-feedback.test.ts:11` |
 | `N-080` | [alto · S] · Estado pressionado em toda a camada de ação | `tests/scripts/reduced-motion-feedback.test.ts:5`<br>`tests/scripts/reduced-motion-feedback.test.ts:25`<br>`tests/scripts/reduced-motion-feedback.test.ts:29` |
 | `N-081` | [alto · S] · Indicador de envio no botão do briefing | `tests/scripts/reduced-motion-feedback.test.ts:37` |
@@ -321,7 +321,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-085` | [alto · S] · Esqueleto do produto alinhado ao layout real | `src/components/CatalogFeedback.tsx:15`<br>`src/pages/ProductPage.tsx:166` |
 | `N-086` | [médio · S] · Esqueleto da ficha anunciado para leitor de tela | `src/pages/ProductPage.tsx:166` |
 | `N-087` | [médio · S] · Contrato único de acessibilidade dos esqueletos | `src/components/CatalogFeedback.tsx:15`<br>`src/components/LoadingSurface.tsx:3` |
-| `N-088` | [médio · S] · Região de espera com texto real | `src/App.tsx:102`<br>`src/App.tsx:105`<br>`src/components/RouteFallback.test.tsx:1` |
+| `N-088` | [médio · S] · Região de espera com texto real | `src/App.tsx:103`<br>`src/App.tsx:106`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-089` | [médio · M] · Transições de elemento entre lista e ficha | `src/components/ProductCard.tsx:45`<br>`src/components/ProductGallery.tsx:87` |
 | `N-090` | [médio · S] · Paginar e filtrar sem apagar a grade | `src/pages/CatalogPage.tsx:272`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:5`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:8` |
 | `N-091` | [médio · S] · Comportamento de rolagem respeitando a preferência de movimento | `src/lib/scrollBehavior.test.ts:8`<br>`src/lib/scrollBehavior.ts:1`<br>`src/lib/useCatalogPageState.ts:474` |
@@ -424,16 +424,16 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-188` | [médio · M] · Rolagem aninhada no painel de filtros | `tests/scripts/areas-seguras-e-camadas.test.ts:55` |
 | `N-189` | [médio · M] · Modo horizontal e faixa de tablet | `tests/scripts/areas-seguras-e-camadas.test.ts:69` |
 | `N-190` | [médio · M] · Testes em tablet, modo horizontal e largura estreita | `e2e/viewports.spec.ts:4`<br>`e2e/viewports.spec.ts:41`<br>`e2e/viewports.spec.ts:55` |
-| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:75`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
+| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:77`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
 | `N-192` | [alto · M] · Abrir a seleção passa a ser um evento | `src/components/Layout.tsx:220`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | [alto · S] · Abandono de etapa visível | `src/lib/analytics.ts:21` |
-| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:383` |
+| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:387` |
 | `N-195` | [alto · S] · Evento de navegação por destino e superfície | `src/components/Layout.tsx:263`<br>`src/lib/analytics.ts:10` |
 | `N-196` | [médio · M] · Falha de carregamento e nova tentativa medidas | `src/components/CatalogFeedback.tsx:49`<br>`src/lib/analytics.test.ts:155`<br>`src/lib/analytics.ts:18` |
 | `N-197` | [médio · M] · Asserção de evento nos testes de jornada | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
 | `N-198` | [médio · S] · Guarda de contrato dos eventos | `scripts/validate-analytics-contract.mjs:2` |
 | `N-199` | [médio · M] · Base técnica para comparar duas variantes | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:32` |
-| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:457`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
+| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:462`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
 | `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:418`<br>`src/components/MobileHomeGate.tsx:9`<br>`src/lib/featureFlags.test.ts:4` |
@@ -444,7 +444,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`scripts/check-performance-budget.mjs:418`<br>`src/components/MobileHomeGate.tsx:9` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/feedJourneyIdentity.ts:17`<br>`src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
-| `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:336`<br>`scripts/check-performance-budget.mjs:403`<br>`src/App.tsx:141` |
+| `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:336`<br>`scripts/check-performance-budget.mjs:403`<br>`src/App.tsx:142` |
 | `Z-020` | Pack do produto em um clique (pedido do dono, 02/12; número reaproveitado da etapa Clarity, cancelada por ZD-04) | `e2e/product-detail.spec.ts:39`<br>`e2e/product-pack.spec.ts:83`<br>`scripts/check-performance-budget.mjs:353` |
 | `Z-021` | Conteúdo do produto no HTML do servidor (GEO) | `api/_lib/pageShell.ts:18`<br>`api/_lib/pageShell.ts:41`<br>`api/_lib/pageShell.ts:100` |
 | `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:109`<br>`api/site-page.ts:39`<br>`api/site-page.ts:55` |
@@ -458,7 +458,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-052` | Tipos de item do feed e registro de renderizadores | `scripts/check-performance-budget.mjs:371`<br>`scripts/check-performance-budget.mjs:536`<br>`src/components/feed/feedItems.test.tsx:46` |
 | `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:13`<br>`src/components/feed/FeedBar.tsx:8` |
 | `Z-054` | Barra lateral do item (salvar, compartilhar, abrir) | `e2e/feed-shell.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:203`<br>`scripts/check-performance-budget.mjs:376` |
-| `Z-055` | Home mobile passa a ser o feed (atrás da flag) | `scripts/check-performance-budget.mjs:416`<br>`src/App.tsx:178`<br>`src/components/BrandManifesto.tsx:5` |
+| `Z-055` | Home mobile passa a ser o feed (atrás da flag) | `scripts/check-performance-budget.mjs:416`<br>`src/App.tsx:190`<br>`src/components/BrandManifesto.tsx:5` |
 | `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `e2e/feed-shell.mobile.spec.ts:12`<br>`e2e/feed-shell.mobile.spec.ts:157`<br>`src/components/feed/FeedJourneyChip.test.tsx:5` |
 | `Z-059` | Item "ideia" e item "kit" | `e2e/feed-editorial.mobile.spec.ts:4`<br>`src/components/feed/feedItems.ts:41`<br>`src/components/feed/feedItems.ts:43` |
 | `Z-060` | Catálogo mobile vira rolagem contínua (atrás da flag) | `e2e/catalog-continuo.spec.ts:4`<br>`e2e/performance-network.spec.ts:95`<br>`e2e/smoke.spec.ts:2346` |
@@ -472,6 +472,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:208`<br>`scripts/check-performance-budget.mjs:546`<br>`scripts/generate-blurhashes.mjs:2` |
 | `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:80`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
+| `Z-072` | Compartilhar item do feed | `src/App.tsx:159`<br>`src/components/feed/FeedItemActions.tsx:65`<br>`src/lib/analytics.test.ts:253` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`scripts/check-performance-budget.mjs:555` |
 | `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |
