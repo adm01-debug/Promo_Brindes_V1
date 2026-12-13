@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 10:48 UTC · HEAD em `70d3f97c` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 10:48 UTC · HEAD em `4d157f70` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 56 | 244 |
-| **Total** | **690** | **446** | **244** |
+| Plano Z — `docs/plano-z/` | 300 | 57 | 243 |
+| **Total** | **690** | **447** | **243** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -467,6 +467,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:360`<br>`scripts/check-performance-budget.mjs:521`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:361`<br>`scripts/check-performance-budget.mjs:521`<br>`src/components/CatalogFeedback.test.tsx:54` |
 | `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:94`<br>`src/components/feed/useFeedSource.test.tsx:60`<br>`src/components/feed/useFeedSource.ts:111` |
+| `Z-066` | Os 40 curados primeiro | `scripts/validate-product-content.mjs:325`<br>`scripts/validate-product-content.mjs:360`<br>`tests/validate-product-content-curados.node.mjs:18` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`scripts/check-performance-budget.mjs:529` |
@@ -489,4 +490,4 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |
-| `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`scripts/validate-product-content.mjs:207` |
+| `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`scripts/validate-product-content.mjs:209` |
