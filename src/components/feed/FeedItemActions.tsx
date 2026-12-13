@@ -11,6 +11,7 @@ import { MAX_QUOTE_ITEMS } from '../../lib/quoteItems';
 import { reportClientError } from '../../lib/clientObservability';
 import { publicSiteOrigin } from '../../lib/siteOrigin';
 import { externalBrowserUrl, feedItemTarget, isInAppWebview } from '../../lib/feedItemShare';
+import { withShareOrigin } from '../../lib/shareLanding';
 import { OverlayCloseButton } from '../OverlayCloseButton';
 import { feedAnalyticsType, feedRendererFor, type FeedItem, type FeedRenderContext } from './feedItems';
 
@@ -61,7 +62,8 @@ export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsPr
 
   async function share() {
     if (!target) return;
-    const url = `${publicSiteOrigin()}${target.href}`;
+    // Z-072: o link leva a origem para a página aberta contar `share_landing`.
+    const url = `${publicSiteOrigin()}${withShareOrigin(target.href, 'feed')}`;
     const nav = navigator as Navigator & { share?: (data: ShareData) => Promise<void> };
     if (!webview && typeof nav.share === 'function') {
       try {
@@ -84,7 +86,7 @@ export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsPr
 
   function openInBrowser() {
     if (!target) return;
-    window.location.href = externalBrowserUrl(`${publicSiteOrigin()}${target.href}`);
+    window.location.href = externalBrowserUrl(`${publicSiteOrigin()}${withShareOrigin(target.href, 'feed')}`);
   }
 
   return (

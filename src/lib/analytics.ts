@@ -39,6 +39,8 @@ export type FeedItemType = 'produto' | 'tendencia' | 'combinacao';
 export type PositionBand = '1-5' | '6-20' | '21+';
 /** De onde a experiência nova foi aberta. */
 export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'produto';
+/** Z-072: de onde veio o link compartilhado que abriu a pagina. */
+export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente';
 /** Superfície que pediu criação de conta. */
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
@@ -141,6 +143,7 @@ export interface FunnelEventMap {
   feed_item_view: { item_tipo: FeedItemType; posicao_faixa: PositionBand };
   feed_item_save: { item_tipo: FeedItemType; origem: ExperienceOrigin };
   feed_item_share: { item_tipo: FeedItemType; mode: ShareMode };
+  share_landing: { origem: ShareLandingOrigin };
   quiz_start: { origem: ExperienceOrigin };
   quiz_step: { posicao_faixa: PositionBand };
   quiz_finish: { posicao_faixa: PositionBand };
@@ -262,6 +265,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   feed_item_view: ['item_tipo', 'posicao_faixa'],
   feed_item_save: ['item_tipo', 'origem'],
   feed_item_share: ['item_tipo', 'mode'],
+  share_landing: ['origem'],
   quiz_start: ['origem'],
   quiz_step: ['posicao_faixa'],
   quiz_finish: ['posicao_faixa'],
@@ -442,6 +446,7 @@ export const Z_FUNNEL_EVENTS = [
   'idea_request', 'idea_result', 'idea_combine', 'idea_to_briefing', 'idea_to_contact', 'idea_error',
   'trend_view', 'trend_save',
   'present_page_open',
+  'share_landing',
 ] as const satisfies ReadonlyArray<FunnelEventName>;
 
 /**

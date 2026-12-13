@@ -250,12 +250,13 @@ describe('eventos das experiências novas (Z-008)', () => {
 
   it('os eventos do anexo C estão todos no mapa, sem repetição', () => {
     // A lista do anexo é o contrato: o texto do plano fala em "45 eventos", mas
-    // ela enumera 46. Comparar com o documento impede que os dois divirjam.
+    // ela enumera 46 ate a Z-072 somar `share_landing`. Comparar com o documento
+    // impede que os dois divirjam.
     const anexo = anexoC
       .split('\n')
       .find((linha) => linha.startsWith('`feed_item_view`')) ?? '';
     const doAnexo = [...anexo.matchAll(/`([a-z_]+)`/g)].map((match) => match[1]);
-    expect(doAnexo).toHaveLength(46);
+    expect(doAnexo).toHaveLength(47);
     expect([...Z_FUNNEL_EVENTS].sort()).toEqual([...doAnexo].sort());
     expect(new Set(Z_FUNNEL_EVENTS).size).toBe(Z_FUNNEL_EVENTS.length);
     for (const name of Z_FUNNEL_EVENTS) {
