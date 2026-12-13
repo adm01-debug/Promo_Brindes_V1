@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -21,6 +21,7 @@ function fixture(options: {
   symlinkedFunction?: string;
   functionsOverride?: unknown;
   rawFunctionConfig?: Record<string, string>;
+  rewrites?: unknown;
   withoutFunctionsDir?: boolean;
 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'promo-vercel-artifact-'));
@@ -53,7 +54,10 @@ function fixture(options: {
       ? { maxDuration: 15, includeFiles: options.includeFilesAsArray ? [shellPath] : shellPath }
       : { maxDuration: 15 },
   ]));
-  writeFileSync(join(root, 'vercel.json'), JSON.stringify({ functions: options.functionsOverride ?? functions }));
+  writeFileSync(join(root, 'vercel.json'), JSON.stringify({
+    functions: options.functionsOverride ?? functions,
+    ...(options.rewrites === undefined ? {} : { rewrites: options.rewrites }),
+  }));
   return root;
 }
 
@@ -72,6 +76,27 @@ describe('verificador do artefato Vercel', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('3 funções de página');
     expect(result.stdout).toContain('5 funções no total');
+  });
+
+  // A raiz precisa sair do artefato estático, senão a Vercel responde "/" pelo
+  // sistema de arquivos e a função da home — a que publica o bloco servido —
+  // nunca roda.
+  it('remove o index.html estático quando vercel.json manda a raiz para uma função', () => {
+    const root = fixture({ rewrites: [{ source: '/', destination: '/api/site-page?page=home' }] });
+    const result = verify(root);
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('index.html estático removido do artefato');
+    expect(existsSync(join(root, '.vercel', 'output', 'static', 'index.html'))).toBe(false);
+  });
+
+  it('mantém o index.html estático quando a raiz não tem rewrite para função', () => {
+    const root = fixture({ rewrites: [{ source: '/catalogo', destination: '/api/site-page?page=catalogo' }] });
+    const result = verify(root);
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).not.toContain('removido do artefato');
+    expect(existsSync(join(root, '.vercel', 'output', 'static', 'index.html'))).toBe(true);
   });
 
   it('aceita includeFiles como lista sem perder o contrato do app shell', () => {
