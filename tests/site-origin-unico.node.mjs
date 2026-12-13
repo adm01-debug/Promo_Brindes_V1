@@ -12,10 +12,11 @@ const FONTE_UNICA = 'shared/siteOrigin.ts';
 // imagem, não origem de requisição. Mudá-lo altera arte gerada.
 const DIRETORIOS = ['api', 'src', 'shared'];
 
+// A busca é literal (-F): o texto procurado é endereço, não padrão.
 function ocorrencias(padrao) {
   try {
     return execFileSync('grep', [
-      '-rln', '--include=*.ts', '--include=*.tsx', '--include=*.mjs', padrao, ...DIRETORIOS,
+      '-rlnF', '--include=*.ts', '--include=*.tsx', '--include=*.mjs', padrao, ...DIRETORIOS,
     ], { encoding: 'utf8' }).split('\n').filter(Boolean);
   } catch (error) {
     if (error.status === 1) return []; // nenhuma ocorrência
@@ -24,7 +25,7 @@ function ocorrencias(padrao) {
 }
 
 test('o endereço público de produção aparece em um arquivo só no código que resolve origem', () => {
-  const arquivos = ocorrencias('promo-brindes-v1\\.vercel\\.app')
+  const arquivos = ocorrencias('promo-brindes-v1.vercel.app')
     // Teste pode (e deve) afirmar o valor literal esperado.
     .filter((arquivo) => !/\.test\.|\.node\.mjs$/.test(arquivo));
   assert.deepEqual(
@@ -38,7 +39,7 @@ test('a regra de resolução da origem também não é reimplementada', () => {
   // Quem resolve é publicSiteOrigin (cliente) e configuredSiteOrigin
   // (servidor). Ler VITE_PUBLIC_URL em qualquer outro lugar recria a
   // divergência que a etapa fechou.
-  const clientes = ocorrencias('import\\.meta\\.env\\.VITE_PUBLIC_URL')
+  const clientes = ocorrencias('import.meta.env.VITE_PUBLIC_URL')
     .filter((arquivo) => !/\.test\.|\.node\.mjs$/.test(arquivo));
   assert.deepEqual(
     clientes,
