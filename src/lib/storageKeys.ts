@@ -21,6 +21,8 @@ export const STORAGE_KEYS = {
   feedAffinity: { name: 'promo-brindes:feed-affinity:v1', storage: 'session', personal: false },
   // Z-075: quais itens j? contaram visualiza??o nesta sess?o, para n?o medir duas vezes.
   feedViewed: { name: 'promo-brindes:feed-viewed:v1', storage: 'session', personal: true },
+  // Z-080: escolha da versao classica no celular, com prazo de 7 dias.
+  feedClassic: { name: 'promo-brindes:feed-classic:v1', storage: 'local', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
   quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },

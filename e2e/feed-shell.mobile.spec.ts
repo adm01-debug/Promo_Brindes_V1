@@ -175,4 +175,19 @@ test.describe('feed de tela cheia', () => {
     await expect(page.getByRole('heading', { name: 'Para quem é a sua campanha?' })).toBeVisible();
     await expect(page.getByText('seu kit de boas-vindas')).toBeHidden();
   });
+
+  // Z-080: quem quer a pagina classica no celular sai do feed pela barra.
+  test('a barra leva a pagina classica e a escolha fica gravada', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed e a experiencia de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+    const link = page.getByRole('link', { name: 'Ver a vers\u00e3o completa do site' });
+    await expect(link).toHaveAttribute('href', '/?classico=1');
+    await link.click();
+    await expect(page).toHaveURL(/\?classico=1$/);
+    // A home classica e a unica que tem o CTA do catalogo; o feed nao.
+    await expect(page.getByRole('link', { name: 'Explorar o cat\u00e1logo' })).toBeVisible();
+    const gravado = await page.evaluate(() => window.localStorage.getItem('promo-brindes:feed-classic:v1'));
+    expect(gravado).not.toBeNull();
+  });
 });
