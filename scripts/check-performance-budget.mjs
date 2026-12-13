@@ -387,7 +387,14 @@ try {
   // (5ea84109) no mesmo build comparado. O acrescimo de 1,4 KiB raw e o proprio
   // componente; o motor do PDF continua em chunk sob demanda, sem peso antes do
   // clique. O teto de Brotli da entrada NAO mudou (92 KiB).
-  assertBudget('Bundle de entrada', entry, rawBytes(340));
+  // Recalibrado em 13/12/2026 de 340 para 342 KiB (Z-055): a raiz passa a
+  // decidir entre home e feed, e a porta (componente + leitura das flags e do
+  // viewport, reaproveitadas de Z-007/Z-012) somou 1,8 KiB raw ao chunk de
+  // entrada: 341,3 KiB raw no build com as flags do CI (339,8 KiB no build
+  // local sem elas), contra 339,2 KiB antes desta etapa. O
+  // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
+  // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
+  assertBudget('Bundle de entrada', entry, rawBytes(342));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o

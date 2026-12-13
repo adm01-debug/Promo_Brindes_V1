@@ -42,7 +42,7 @@
         },
         {
           "file": "src/pages/AboutPage.tsx",
-          "line": 23,
+          "line": 24,
           "snippet": "Este site não é uma loja virtual"
         }
       ],
@@ -85,7 +85,7 @@
       "where": [
         {
           "file": "src/pages/HomePage.tsx",
-          "line": 371,
+          "line": 335,
           "snippet": "Explore sem login"
         },
         {

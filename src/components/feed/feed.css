@@ -153,7 +153,7 @@
   bottom: 0;
   z-index: var(--z-fab, 45);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   height: calc(var(--feed-bar-height) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -407,4 +407,26 @@
 @media (prefers-reduced-motion: reduce) {
   /* B29: quem pediu menos movimento não recebe a piscada do guardado. */
   .feed-slot__saved { animation: none; }
+}
+/* Z-055/G15: o fecho do feed é uma tela legítima, não uma repetição — três
+   saídas em coluna única para o polegar, com 44 px de alvo. */
+.feed-closing__links {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-closing__links .button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-closing__links .button {
+    transition: none;
+  }
 }

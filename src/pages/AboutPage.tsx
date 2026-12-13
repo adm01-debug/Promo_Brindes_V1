@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, Headphones, PackageSearch, Palette, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BrandManifesto } from '../components/BrandManifesto';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -34,6 +35,8 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
+      {/* Z-055: no celular a home passa a ser o feed; o manifesto continua aqui. */}
+      <BrandManifesto />
       <section className="principles-section section">
         <div className="container principles-grid">
           <div className="principles-title"><span className="section-kicker section-kicker--light">O que orienta a escolha</span><h2>Bom brinde é aquele que encontra um lugar na rotina.</h2></div>

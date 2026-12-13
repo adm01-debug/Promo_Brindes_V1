@@ -34,7 +34,7 @@ test.describe('feed de tela cheia', () => {
     await expect(status).toHaveText(/Item 2 de \d+/);
   });
 
-  test('a barra inferior tem as quatro saídas e o contador da seleção', async ({ page }, testInfo) => {
+  test('a barra inferior tem as cinco saídas e o contador da seleção', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
     await mockCatalog(page, feedProducts);
     await page.goto('/feed');
@@ -43,6 +43,7 @@ test.describe('feed de tela cheia', () => {
     await expect(bar).toBeVisible();
     await expect(bar.getByRole('link', { name: /Início/ })).toHaveAttribute('href', '/');
     await expect(bar.getByRole('link', { name: /Buscar/ })).toHaveAttribute('href', '/catalogo');
+    await expect(bar.getByRole('link', { name: /Sobre/ })).toHaveAttribute('href', '/sobre');
     await expect(bar.getByRole('link', { name: /Entrar/ })).toHaveAttribute('href', '/entrar');
     await expect(bar.getByRole('button', { name: /Salvar/ })).toContainText('de 50');
   });
@@ -80,6 +81,33 @@ test.describe('feed de tela cheia', () => {
     // O card tambem mostra o estado guardado; a barra lateral e a que passou a "Guardado".
     await expect(item.getByRole('button', { name: /Na seleção: revisar/ }).first()).toBeVisible();
     await expect(item.getByRole('group', { name: 'Ações do item' }).getByRole('button', { name: /Na seleção: revisar/ })).toHaveText('Guardado');
+  });
+
+  test('o último item fecha o feed com as saídas institucionais', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+
+    const viewport = page.getByRole('group', { name: 'Feed de brindes' });
+    await viewport.focus();
+    await page.keyboard.press('End');
+
+    const closing = page.getByRole('region', { name: 'Você chegou ao fim do feed' });
+    await expect(closing).toBeVisible();
+    await expect(closing.getByRole('link', { name: /Como funciona a Promo/ })).toHaveAttribute('href', '/sobre');
+    await expect(closing.getByRole('link', { name: /Falar com o time/ })).toHaveAttribute('href', '/contato');
+    await expect(closing.getByRole('link', { name: /Catálogo inteiro/ })).toHaveAttribute('href', '/catalogo');
+  });
+
+  test('a barra leva ao conteúdo institucional que saiu da raiz', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+
+    await page.getByRole('navigation', { name: 'Navegação do feed' }).getByRole('link', { name: /Sobre/ }).click();
+    await expect(page).toHaveURL(/\/sobre$/);
+    await expect(page.getByRole('heading', { name: /Entender para atender/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Clareza em cada etapa/ })).toBeVisible();
   });
 
   test('toque duplo no card guarda o brinde', async ({ page }, testInfo) => {

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { CatalogProduct } from '../../types';
 import { AccountFeedItem } from './renderers/AccountFeedItem';
+import { ClosingFeedItem } from './renderers/ClosingFeedItem';
 import { BehindTheScenesFeedItem } from './renderers/BehindTheScenesFeedItem';
 import { IdeaFeedItem } from './renderers/IdeaFeedItem';
 import { KitFeedItem } from './renderers/KitFeedItem';
@@ -13,7 +14,7 @@ import { TrendFeedItem } from './renderers/TrendFeedItem';
  * conta. O tipo vive aqui, e não em cada renderizador, porque o registro precisa
  * da união completa para recusar um `kind` desconhecido sem quebrar a lista.
  */
-export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta';
+export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta' | 'fecho';
 
 export interface FeedQuestionItem {
   kind: 'pergunta';
@@ -79,6 +80,20 @@ export interface FeedAccountItem {
   id: string;
 }
 
+/**
+ * Z-055/G15: o feed termina e diz isso. Três saídas fixas — como a gente
+ * trabalha (`/sobre`), falar com o time (`/contato`) e o catálogo inteiro —
+ * para quem entrou pelo celular não perder o conteúdo institucional que a home
+ * clássica oferecia. Nada de repetir itens para simular feed infinito.
+ */
+export interface FeedClosingItem {
+  kind: 'fecho';
+  id: string;
+  title: string;
+  summary: string;
+  links: Array<{ label: string; href: string }>;
+}
+
 export type FeedItem =
   | FeedProductItem
   | FeedIdeaItem
@@ -86,7 +101,8 @@ export type FeedItem =
   | FeedTrendItem
   | FeedQuestionItem
   | FeedBehindTheScenesItem
-  | FeedAccountItem;
+  | FeedAccountItem
+  | FeedClosingItem;
 
 export interface FeedRenderContext {
   index: number;
@@ -108,6 +124,7 @@ export const FEED_RENDERERS: Record<FeedItemKind, FeedRenderer> = {
   pergunta: QuestionFeedItem,
   bastidores: BehindTheScenesFeedItem,
   conta: AccountFeedItem,
+  fecho: ClosingFeedItem,
 };
 
 /**
@@ -123,6 +140,7 @@ const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao
   bastidores: 'tendencia',
   kit: 'combinacao',
   conta: 'combinacao',
+  fecho: 'combinacao',
 };
 
 export function feedAnalyticsType(kind: FeedItemKind) {
