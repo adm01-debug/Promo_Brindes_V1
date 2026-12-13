@@ -204,3 +204,20 @@ describe('causas do erro ao levar o kit para a seleção (N-157)', () => {
     expect(componentesEmConflito([item('p1', 'Mochila Aurora'), item('p2', 'Caneca Lume')], doKit)).toBe('Caneca Lume');
   });
 });
+
+// Z-059: o item "kit" do feed abre o modelo que a pessoa viu, em vez do padrão.
+describe('modelo escolhido pela URL (Z-059)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); });
+
+  it('abre a estrutura pedida em ?modelo=', () => {
+    clearKitDraft();
+    render(<MemoryRouter initialEntries={['/kit?modelo=completo']}><KitBuilderPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: /Composição flexível/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('modelo desconhecido cai no padrao da tela', () => {
+    clearKitDraft();
+    render(<MemoryRouter initialEntries={['/kit?modelo=inexistente']}><KitBuilderPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+});

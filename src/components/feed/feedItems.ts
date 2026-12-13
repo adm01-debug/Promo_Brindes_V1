@@ -40,6 +40,8 @@ export interface FeedIdeaItem {
   href: string;
   /** Z-059: três produtos da curadoria; opcional porque a ideia abre antes. */
   products?: CatalogProduct[];
+  /** Z-059: saída para o catálogo já no contexto da ideia. */
+  catalogHref?: string;
 }
 
 export interface FeedKitItem {
@@ -49,6 +51,10 @@ export interface FeedKitItem {
   itemCount: number;
   href: string;
   description?: string;
+  /** Z-059: o que o modelo pede, na ordem em que a pessoa vai escolher. */
+  slotLabels?: string[];
+  /** Z-059: saída para o catálogo sem modelo escolhido. */
+  catalogHref?: string;
 }
 
 export interface FeedTrendItem {

@@ -1,6 +1,6 @@
 import { ArrowRight, Check, PackagePlus, Plus, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { useQuoteCart } from '../context/quoteCart';
@@ -28,14 +28,18 @@ function escolhidosParaTroca(next: { slots: { id: string }[] }, escolhidos: stri
 export default function KitBuilderPage() {
   const cart = useQuoteCart();
   const navigate = useNavigate();
+  // Z-059: o item "kit" do feed chega com `?modelo=`; o rascunho da sessão
+  // manda mais, porque trocar a estrutura apagaria o que já foi escolhido.
+  const [searchParams] = useSearchParams();
+  const requestedTemplate = kitTemplates.find((item) => item.id === searchParams.get('modelo'));
   const [pendingTemplate, setPendingTemplateState] = useState<{ id: string; lostSlotIds: string[] } | null>(null);
   // N-146: o estado e unico (estrutura + espacos + produtos) para o clique do produto e a troca
   // de estrutura nao se perderem entre lotes de eventos.
   // N-142: a composição volta do rascunho de sessão quando existe e ainda cabe na estrutura.
   const [restoredDraft] = useState(loadKitDraft);
   const [{ templateId, activeSlotId, selected }, setKitState] = useState(() => ({
-    templateId: restoredDraft?.templateId ?? kitTemplates[1]!.id,
-    activeSlotId: restoredDraft?.activeSlotId ?? kitTemplates[1]!.slots[0]!.id,
+    templateId: restoredDraft?.templateId ?? requestedTemplate?.id ?? kitTemplates[1]!.id,
+    activeSlotId: restoredDraft?.activeSlotId ?? requestedTemplate?.slots[0]?.id ?? kitTemplates[1]!.slots[0]!.id,
     selected: {} as Record<string, SelectedComponent>,
   }));
   const template = kitTemplates.find((item) => item.id === templateId) || kitTemplates[1]!;
