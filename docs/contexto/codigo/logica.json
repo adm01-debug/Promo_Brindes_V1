@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 159,
+ "total": 160,
  "por_camada": {
   "api": 53,
   "context": 3,
-  "lib": 100,
+  "lib": 101,
   "python": 3
  },
  "arquivos": [
@@ -2109,8 +2109,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
+    "components/product",
     "context",
     "lib",
     "pages"
@@ -3447,6 +3448,7 @@
    "usado_por": 3,
    "usado_por_modulos": [
     "components/product",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 2,
@@ -3530,9 +3532,34 @@
    "papeis": [],
    "usado_por": 2,
    "usado_por_modulos": [
-    "components/product"
+    "components/product",
+    "lib"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productPackDownload.ts",
+   "camada": "lib",
+   "exports": [
+    "colorSlug",
+    "downloadProductPack"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -3556,7 +3583,8 @@
    "papeis": [],
    "usado_por": 2,
    "usado_por_modulos": [
-    "components/product"
+    "components/product",
+    "lib"
    ],
    "coberto_por_testes": 0,
    "orfao": false

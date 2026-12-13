@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 65,
+ "total": 66,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -374,12 +374,26 @@
     "DownloadPackButton"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 44,
    "dominio": "components/product",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/DownloadPackLink.tsx",
+   "exports": [
+    "DownloadPackLink"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -495,7 +509,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 327,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",
@@ -982,7 +996,7 @@
     "SharedSelectionPage"
    ],
    "export_default": "SharedSelectionPage",
-   "linhas": 202,
+   "linhas": 203,
    "dominio": "pages",
    "hooks_locais": [
     "useDialogLayer",

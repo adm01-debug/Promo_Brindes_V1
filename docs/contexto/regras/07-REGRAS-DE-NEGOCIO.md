@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43509fe278` · branch `main` · 2026-12-12 21:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d8f974799` · branch `main` · 2026-12-12 23:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -846,10 +846,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `type` | `text` | escreve | `api/_lib/notificationProviders.ts` |
 | `role` | `anon` | compara | `shared/catalogAccess.ts`<br>`src/lib/siteSupabaseConfig.ts` |
 | `state` | `copied` | compara | `src/components/QuoteDrawer.tsx` |
-| `state` | `error` | compara | `src/components/product/DownloadPackButton.tsx` |
+| `state` | `error` | compara | `src/components/product/DownloadPackButton.tsx`<br>`src/components/product/DownloadPackLink.tsx` |
 | `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `shared` | compara | `src/components/QuoteDrawer.tsx` |
-| `state` | `working` | compara | `src/components/product/DownloadPackButton.tsx` |
+| `state` | `working` | compara | `src/components/product/DownloadPackButton.tsx`<br>`src/components/product/DownloadPackLink.tsx` |
 | `stage` | `briefing` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `kit` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `selecao` | compara | `src/lib/progressTrail.ts` |
@@ -1731,6 +1731,7 @@ _nenhum item encontrado_
 | Etapa de briefing inválida. | `src/components/CampaignFinder.tsx` |
 | legacy_link_too_large | `src/components/QuoteDrawer.tsx` |
 | not_revoked | `src/components/QuoteDrawer.tsx` |
+| produto indisponivel | `src/components/product/DownloadPackLink.tsx` |
 | carrossel vazio | `src/components/product/ShareProductSheet.tsx` |
 | Site Supabase client unavailable during auth initialization | `src/context/CustomerAuthContext.tsx` |
 | useCustomerAuth must be used inside CustomerAuthProvider | `src/context/customerAuth.ts` |
@@ -1758,8 +1759,7 @@ _nenhum item encontrado_
 | commercial_backoffice_invalid_reprocessing_result | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_status_change | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_suppression | `src/lib/commercialBackofficeContract.ts` |
-| commercial_backoffice_unavailable | `src/lib/commercialBackofficeContract.ts` |
-| … +29 linhas — lista completa em `context.json` | |
+| … +30 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1769,7 +1769,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4110 testes em 374 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4120 testes em 375 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1865,6 +1865,7 @@ _nenhum item encontrado_
 | `src/lib/customerAccount.rpc.test.ts` | 13 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
 | `src/pages/CustomerQuotePage.dados.test.tsx` | 13 | Seus dados neste pedido (Área do Cliente) · mostra a seção com o pedido em aberto (%s) · esconde a seção quando o pedido está encerrado · telefone inválido mostra a frase do contrato e a página não recarrega … |
+| `tests/check-performance-budget.node.mjs` | 13 | aprova um dist coerente e imprime o resumo em uma linha de stdout · é determinístico e funciona em caminho com espaço e acento · mede a entrada declarada no manifest mesmo quando ela não se chama index-* · não confunde um chunk lazy chamado index-* com a entrada … |
 | `tests/closure-ledger.node.mjs` | 13 | ledger atual contém todos os IDs, commits e fontes locais · não aceita trocar uma referência por um ID inexistente mantendo o total · fontes inexistentes e caminhos fora do site não passam como evidência · fonte atual que não existia no commit auditado não passa como evidência histórica … |
 | `tests/metrics-weekly.node.mjs` | 13 | a semana ISO comeca na segunda e fecha no domingo 23:59:59.999 · a virada de ano respeita a semana ISO, nao o mes · --week aponta para a segunda-feira daquela semana · --since/--until precisam andar juntos e na ordem certa … |
 | `tests/session-start-hook.node.mjs` | 13 | hook: fora da sessão remota sai com 0 sem saída e sem criar nada · hook: grafo já carimbado no commit atual responde async e não instala nem gera · hook: grafo de outro commit dispara o build e carimba o commit novo · hook: carimbo sem o mapa de banco não conta como grafo pronto … |
@@ -1899,7 +1900,6 @@ _nenhum item encontrado_
 | `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
 | `src/lib/quoteItems.test.ts` | 10 | revalidação de itens históricos · preserva referência removida como bloqueio visível · marca produto removido sem apagá-lo silenciosamente · mantém os marcadores ao normalizar armazenamento local … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
-| `tests/check-performance-budget.node.mjs` | 10 | aprova um dist coerente e imprime o resumo em uma linha de stdout · é determinístico e funciona em caminho com espaço e acento · mede a entrada declarada no manifest mesmo quando ela não se chama index-* · não confunde um chunk lazy chamado index-* com a entrada … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
 | `tests/ui/estilos-legibilidade.test.ts` | 10 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) · alvo de toque (E-153) … |
@@ -1955,6 +1955,7 @@ _nenhum item encontrado_
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
+| `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
@@ -2013,6 +2014,7 @@ _nenhum item encontrado_
 | `tests/ui/reenvio-acesso.test.tsx` | 5 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
+| `e2e/product-pack.spec.ts` | 4 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF · pack tambem sai da selecao, sem abrir a pagina do produto |
 | `shared/catalogIndexing.test.ts` | 4 | catalogIndexDecision (N-177) · mantém o catálogo puro indexável em /catalogo · dá canonical próprio a um único momento validado · consolida e desindexa busca, outro filtro ou combinação |
 | `shared/dates.test.ts` | 4 | parseLocalDate (Z-281/Y04) · lê AAAA-MM-DD como meio-dia local, sem cair no dia anterior · recusa formato errado e data impossível · mantém o dia do calendário nos meses de borda |
 | `src/components/AppErrorBoundary.test.tsx` | 4 | padrao de manutencao do erro de interface (CA 089) · explica manutencao programada e mostra codigo do incidente · N-084: fica dentro do layout, sem assumir o papel de conteudo principal, e oferece a volta · gera codigos sem caracteres ambiguos e sempre com 8 simbolos |
@@ -2055,7 +2057,6 @@ _nenhum item encontrado_
 | `e2e/favorites.spec.ts` | 3 | favorito sobrevive ao recarregar a pagina, sem conta · favorito salvo numa aba aparece na outra sem recarregar · data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53) |
 | `e2e/kit-journeys.spec.ts` | 3 | kit montado chega inteiro ao briefing enviado e à confirmação (FE049) · kit enviado aparece no histórico, abre no detalhe e volta inteiro ao repetir (FE049) · impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018) |
 | `e2e/performance-network.spec.ts` | 3 | home faz no máximo duas consultas de catálogo antes da primeira rolagem (E-110/E-114) · ficha consulta relacionados só quando a seção chega perto da tela (E-115/E-117) · voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126) |
-| `e2e/product-pack.spec.ts` | 3 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF |
 | `e2e/viewports.spec.ts` | 3 | rotas principais não rolam na horizontal no perfil atual (N-190) · estados de decisão em 360px não rolam na horizontal (N-190) · a navegação principal alcança o último link no perfil atual (N-190) |
 | `site-supabase/supabase/tests/database/force_rls_hygiene.test.sql` | 3 | toda tabela de site_private tem row level security habilitada (rowsecurity) · toda tabela de site_private tem row level security FORÇADA (Etapa 26) — nem o dono bypassa sem bypassrls explícito · nenhuma tabela de site_private concede select/insert/update/delete a public, anon ou authenticated |
 | `site-supabase/supabase/tests/database/site_api_timeouts.test.sql` | 3 | site_api tem statement_timeout de 8s · site_api tem lock_timeout de 2s · site_api tem idle_in_transaction_session_timeout de 10s |
@@ -2072,8 +2073,7 @@ _nenhum item encontrado_
 | `src/lib/contactChannels.test.ts` | 3 | canais de contato comercial (CRIT-1-4) · mantém o telefone fixo igual ao WhatsApp padrão já publicado · declara o horário de atendimento no texto e no schema.org |
 | `src/lib/customerAccount.delete.test.ts` | 3 | exclusão de conta (E-083) · aceita o próprio e-mail digitado com maiúsculas e espaços · recusa e-mail de outra conta sem chamar a RPC |
 | `src/lib/hooks.categories.test.tsx` | 3 | nova tentativa de categorias (E-078) · volta a mostrar carregamento em vez de manter o erro anterior · mantém as categorias já carregadas quando a busca de produtos é repetida |
-| `src/lib/personalDataReset.test.ts` | 3 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo |
-| … +74 linhas — lista completa em `context.json` | | |
+| … +75 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2204,6 +2204,7 @@ _nenhum item encontrado_
 | Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha. | `src/components/QuoteDrawer.tsx` |
 | devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel. | `src/components/QuoteDrawer.tsx` |
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
+| compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas | `src/components/product/DownloadPackLink.tsx` |
 | * Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */ | `src/components/product/ShareProductSheet.tsx` |
 | pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de | `src/context/CustomerAuthContext.tsx` |
 | mas a falha não pode desaparecer sem telemetria (Etapa 39). | `src/context/CustomerAuthContext.tsx` |

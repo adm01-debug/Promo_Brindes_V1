@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43509fe278` · branch `main` · 2026-12-12 21:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d8f974799` · branch `main` · 2026-12-12 23:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -124,8 +124,8 @@ _nenhum item encontrado_
 | status | valor `copied` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `shared` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
-| status | valor `working` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx` |
-| status | valor `error` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx` |
+| status | valor `working` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx`<br>`compara:src/components/product/DownloadPackLink.tsx` |
+| status | valor `error` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx`<br>`compara:src/components/product/DownloadPackLink.tsx` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -467,6 +467,7 @@
   "src/components/QuoteDrawer.tsx": [
    "src/components/ClearSelectionConfirm.tsx",
    "src/components/OverlayCloseButton.tsx",
+   "src/components/product/DownloadPackLink.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignBrief.ts",
@@ -512,11 +513,12 @@
    "src/lib/analytics.ts"
   ],
   "src/components/product/DownloadPackButton.tsx": [
-   "src/lib/analytics.ts",
-   "src/lib/productContent.ts",
-   "src/lib/productPack.ts",
-   "src/lib/productPackData.ts",
-   "src/lib/productPackMedia.ts",
+   "src/lib/productPackDownload.ts",
+   "src/types.ts"
+  ],
+  "src/components/product/DownloadPackLink.tsx": [
+   "src/lib/catalog.ts",
+   "src/lib/productPackDownload.ts",
    "src/types.ts"
   ],
   "src/components/product/ShareProductSheet.tsx": [
@@ -733,6 +735,14 @@
    "src/lib/contactChannels.ts",
    "src/lib/productPack.ts",
    "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/lib/productPackDownload.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/productContent.ts",
+   "src/lib/productPack.ts",
+   "src/lib/productPackData.ts",
+   "src/lib/productPackMedia.ts",
    "src/types.ts"
   ],
   "src/lib/productSeo.ts": [
@@ -1131,6 +1141,7 @@
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
+   "src/components/product/DownloadPackLink.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/catalog.ts",

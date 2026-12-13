@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43509fe2782ab9aa74a31fad58d6811724b94769",
+  "commit": "5d8f97479950f60ba61412e98780ced43b525863",
   "branch": "main",
-  "data_commit": "2026-12-12T21:22:44Z",
+  "data_commit": "2026-12-12T23:09:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5d8f974",
+    "data": "2026-12-12",
+    "assunto": "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)"
+   },
+   {
+    "sha": "5ea8410",
+    "data": "2026-12-12",
+    "assunto": "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)"
+   },
    {
     "sha": "43509fe",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "dcdecb5",
     "data": "2026-12-12",
     "assunto": "feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)"
-   },
-   {
-    "sha": "12c4e4b",
-    "data": "2026-12-12",
-    "assunto": "fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)"
-   },
-   {
-    "sha": "33f2baf",
-    "data": "2026-12-11",
-    "assunto": "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)"
    }
   ],
-  "arquivos_mudados_7d": 491,
+  "arquivos_mudados_7d": 486,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 110
+    "mudancas": 112
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -164,11 +164,15 @@
     "mudancas": 34
    },
    {
+    "pasta": "scripts/check-performance-budget.mjs",
+    "mudancas": 33
+   },
+   {
     "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 32
    },
    {
-    "pasta": "scripts/check-performance-budget.mjs",
+    "pasta": "tests/check-performance-budget.node.mjs",
     "mudancas": 31
    },
    {
@@ -177,10 +181,6 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 29
-   },
-   {
-    "pasta": "tests/check-performance-budget.node.mjs",
     "mudancas": 29
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 110
+    "mudancas": 112
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 33
+    "mudancas": 35
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 30
+    "mudancas": 32
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -258,20 +258,20 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 17
-   },
-   {
     "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 17
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 17
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 16
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 300
+    "commits": 302
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1329,
-  "arquivos_codigo": 650,
-  "linhas_codigo": 98383,
+  "arquivos_total": 1332,
+  "arquivos_codigo": 653,
+  "linhas_codigo": 98645,
   "rotas": 41,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "modulos": 11,
-  "componentes": 65,
+  "componentes": 66,
   "hooks": 14,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 389,
+  "testes": 390,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 223
@@ -496,7 +496,7 @@
   },
   "e2e/product-pack.spec.ts": {
    "arquivos": 1,
-   "linhas": 81
+   "linhas": 101
   },
   "e2e/product-share.spec.ts": {
    "arquivos": 1,
@@ -556,7 +556,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 452
+   "linhas": 499
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -815,16 +815,16 @@
    "linhas": 210
   },
   "src/components": {
-   "arquivos": 72,
-   "linhas": 6992
+   "arquivos": 74,
+   "linhas": 7109
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1128
   },
   "src/lib": {
-   "arquivos": 187,
-   "linhas": 18484
+   "arquivos": 188,
+   "linhas": 18518
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -832,7 +832,7 @@
   },
   "src/pages": {
    "arquivos": 48,
-   "linhas": 8801
+   "linhas": 8802
   },
   "src/test": {
    "arquivos": 1,
@@ -856,7 +856,7 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "arquivos": 1,
-   "linhas": 202
+   "linhas": 245
   },
   "tests/ci-health-metrics.node.mjs": {
    "arquivos": 1,
@@ -1097,6 +1097,10 @@
    "linhas": 524
   },
   {
+   "arquivo": "scripts/check-performance-budget.mjs",
+   "linhas": 499
+  },
+  {
    "arquivo": "scripts/check-catalog-public-contract.mjs",
    "linhas": 472
   },
@@ -1115,10 +1119,6 @@
   {
    "arquivo": "scripts/soak-test-notification-queue.mjs",
    "linhas": 458
-  },
-  {
-   "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 452
   },
   {
    "arquivo": "api/_lib/commercialTeamAlerts.ts",

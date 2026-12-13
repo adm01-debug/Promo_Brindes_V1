@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "43509fe2782ab9aa74a31fad58d6811724b94769",
+  "sha": "5d8f97479950f60ba61412e98780ced43b525863",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 21:39 UTC",
-  "files_total": 1146,
-  "code_files": 806,
-  "code_lines": 125480,
+  "generated_at": "2026-12-12 23:41 UTC",
+  "files_total": 1149,
+  "code_files": 809,
+  "code_lines": 125742,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a43d985d5abac5ba",
+ "facts_hash": "2dae797bc3c9db3d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,9 +365,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 396,
+   ".ts": 397,
+   ".tsx": 155,
    ".sql": 154,
-   ".tsx": 153,
    ".mjs": 94,
    ".py": 8,
    ".js": 1
@@ -10102,7 +10102,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -10393,7 +10393,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "/sobre",
@@ -10702,7 +10702,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 77,
+  "components_count": 79,
   "hooks": [
    {
     "name": "useCustomerAuth",
@@ -11135,7 +11135,7 @@
   {
    "module": "e2e",
    "files": 28,
-   "lines": 5249,
+   "lines": 5269,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11187,7 +11187,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25283,
+   "lines": 25330,
    "tables": [
     "a",
     "contacts",
@@ -11555,8 +11555,8 @@
   },
   {
    "module": "src/components",
-   "files": 72,
-   "lines": 6992,
+   "files": 74,
+   "lines": 7109,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11598,7 +11598,7 @@
     "Seo.tsx: Seo",
     "ShortVideo.tsx: ShortVideoSource, ShortVideo",
     "DownloadPackButton.tsx: DownloadPackButton",
-    "ShareProductSheet.tsx: ShareProductSheetProps, ShareProductSheet, ShareProductButton"
+    "DownloadPackLink.tsx: DownloadPackLink"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11692,6 +11692,8 @@
     "src/components/media/ShortVideo.tsx",
     "src/components/product/DownloadPackButton.test.tsx",
     "src/components/product/DownloadPackButton.tsx",
+    "src/components/product/DownloadPackLink.test.tsx",
+    "src/components/product/DownloadPackLink.tsx",
     "src/components/product/ShareProductSheet.tsx"
    ]
   },
@@ -11736,8 +11738,8 @@
   },
   {
    "module": "src/lib",
-   "files": 187,
-   "lines": 18484,
+   "files": 188,
+   "lines": 18518,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11891,7 +11893,7 @@
   {
    "module": "src/pages",
    "files": 48,
-   "lines": 8801,
+   "lines": 8802,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12018,7 +12020,7 @@
   {
    "module": "tests",
    "files": 151,
-   "lines": 21005,
+   "lines": 21048,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14708,6 +14710,10 @@
     "msg": "not_revoked"
    },
    {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "msg": "produto indisponivel"
+   },
+   {
     "file": "src/components/product/ShareProductSheet.tsx",
     "msg": "carrossel vazio"
    },
@@ -15378,6 +15384,10 @@
    {
     "file": "src/components/Seo.tsx",
     "text": "E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts."
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "text": "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
    },
    {
     "file": "src/components/product/ShareProductSheet.tsx",
@@ -18421,6 +18431,36 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "field": "state",
+    "value": "working",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "field": "state",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "field": "state",
+    "value": "working",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "field": "state",
+    "value": "working",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.tsx",
+    "field": "state",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
     "file": "src/context/QuoteCartContext.tsx",
     "field": "type",
     "value": "reset",
@@ -19813,6 +19853,10 @@
    {
     "file": "e2e/product-pack.spec.ts",
     "name": "foto PNG do produto entra embutida no PDF"
+   },
+   {
+    "file": "e2e/product-pack.spec.ts",
+    "name": "pack tambem sai da selecao, sem abrir a pagina do produto"
    },
    {
     "file": "e2e/product-share.spec.ts",
@@ -26255,6 +26299,30 @@
     "name": "falha de rede na foto não trava o pack"
    },
    {
+    "file": "src/components/product/DownloadPackLink.test.tsx",
+    "name": "DownloadPackLink"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.test.tsx",
+    "name": "busca o produto so no clique e monta o pack com a cor da selecao"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.test.tsx",
+    "name": "usa o slug quando o item salvo nao tem id do catalogo"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.test.tsx",
+    "name": "produto fora do catalogo vira tentativa de novo, sem baixar arquivo"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.test.tsx",
+    "name": "falha ao montar o PDF nao deixa o botao travado"
+   },
+   {
+    "file": "src/components/product/DownloadPackLink.test.tsx",
+    "name": "o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)"
+   },
+   {
     "file": "src/context/CustomerAuthContext.test.tsx",
     "name": "inicialização da autenticação do cliente"
    },
@@ -30301,6 +30369,18 @@
    {
     "file": "tests/check-performance-budget.node.mjs",
     "name": "o perfil de pior caso só existe se diferenciar um bundle que a produção reprova"
+   },
+   {
+    "file": "tests/check-performance-budget.node.mjs",
+    "name": "cada tela nova tem teto proprio e reprova pelo nome da rota"
+   },
+   {
+    "file": "tests/check-performance-budget.node.mjs",
+    "name": "rota ausente do manifest nao entra na conta nem no resumo"
+   },
+   {
+    "file": "tests/check-performance-budget.node.mjs",
+    "name": "chunk compartilhado com a carga inicial nao e cobrado duas vezes na rota"
    },
    {
     "file": "tests/check-performance-budget.node.mjs",
@@ -39488,10 +39568,12 @@
       "compara:src/components/QuoteDrawer.tsx"
      ],
      "working": [
-      "compara:src/components/product/DownloadPackButton.tsx"
+      "compara:src/components/product/DownloadPackButton.tsx",
+      "compara:src/components/product/DownloadPackLink.tsx"
      ],
      "error": [
-      "compara:src/components/product/DownloadPackButton.tsx"
+      "compara:src/components/product/DownloadPackButton.tsx",
+      "compara:src/components/product/DownloadPackLink.tsx"
      ]
     },
     "stage": {
@@ -43612,14 +43694,16 @@
     "kind": "status",
     "msg": "valor `working` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/product/DownloadPackButton.tsx"
+     "compara:src/components/product/DownloadPackButton.tsx",
+     "compara:src/components/product/DownloadPackLink.tsx"
     ]
    },
    {
     "kind": "status",
     "msg": "valor `error` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/product/DownloadPackButton.tsx"
+     "compara:src/components/product/DownloadPackButton.tsx",
+     "compara:src/components/product/DownloadPackLink.tsx"
     ]
    }
   ],
@@ -45650,12 +45734,13 @@
   },
   "e2e/product-pack.spec.ts": {
    "path": "e2e/product-pack.spec.ts",
-   "lines": 81,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "pack do produto baixa um PDF de uma página com o código e sem preço",
     "pack sai com o aviso da foto quando a imagem não pode ser embutida",
-    "foto PNG do produto entra embutida no PDF"
+    "foto PNG do produto entra embutida no PDF",
+    "pack tambem sai da selecao, sem abrir a pagina do produto"
    ]
   },
   "e2e/product-share.spec.ts": {
@@ -46054,7 +46139,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 452,
+   "lines": 499,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -46068,6 +46153,7 @@
     "dist/assets não existe: rode "
    ],
    "rule_comments": [
+    "entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite",
     "quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD",
     "variacao de runner sem mascarar regressao acima disso; o limite de",
     "somam ~0,6 KiB raw sobre a main de 189,0 KiB; o lote seguinte (aviso de minimo,",
@@ -52091,7 +52177,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 325,
+   "lines": 327,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -52370,7 +52456,7 @@
   },
   "src/components/product/DownloadPackButton.tsx": {
    "path": "src/components/product/DownloadPackButton.tsx",
-   "lines": 66,
+   "lines": 44,
    "exports": [
     "function DownloadPackButton"
    ],
@@ -52392,6 +52478,59 @@
     }
    ],
    "doc": "Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique."
+  },
+  "src/components/product/DownloadPackLink.test.tsx": {
+   "path": "src/components/product/DownloadPackLink.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "tests": [
+    "DownloadPackLink",
+    "busca o produto so no clique e monta o pack com a cor da selecao",
+    "usa o slug quando o item salvo nao tem id do catalogo",
+    "produto fora do catalogo vira tentativa de novo, sem baixar arquivo",
+    "falha ao montar o PDF nao deixa o botao travado",
+    "o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)"
+   ]
+  },
+  "src/components/product/DownloadPackLink.tsx": {
+   "path": "src/components/product/DownloadPackLink.tsx",
+   "lines": 60,
+   "exports": [
+    "function DownloadPackLink"
+   ],
+   "errors": [
+    "produto indisponivel"
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "working",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "working",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "working",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "error",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
+   ]
   },
   "src/components/product/ShareProductSheet.tsx": {
    "path": "src/components/product/ShareProductSheet.tsx",
@@ -55216,6 +55355,14 @@
    ],
    "doc": "Z-020: junta a view publica (`CatalogProduct`), a camada editorial por SKU (`ProductContent`) e os canais de contato num `PackData` que o motor (`productPack.ts`) transforma em PDF. Nenhuma chamada de rede aqui — foto e QR sao resolvidos pelo botao."
   },
+  "src/lib/productPackDownload.ts": {
+   "path": "src/lib/productPackDownload.ts",
+   "lines": 34,
+   "exports": [
+    "function colorSlug",
+    "function downloadProductPack"
+   ]
+  },
   "src/lib/productPackMedia.ts": {
    "path": "src/lib/productPackMedia.ts",
    "lines": 45,
@@ -57814,7 +57961,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 202,
+   "lines": 203,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -57934,10 +58081,11 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "path": "tests/check-performance-budget.node.mjs",
-   "lines": 202,
+   "lines": 245,
    "is_test": true,
    "rule_comments": [
-    "cwd fora do workspace: o script não pode depender do diretório corrente."
+    "cwd fora do workspace: o script não pode depender do diretório corrente.",
+    "QuizPage ainda nao existe no src/: o limite de 30 KiB do quiz so passa a ser"
    ],
    "tests": [
     "aprova um dist coerente e imprime o resumo em uma linha de stdout",
@@ -57946,6 +58094,9 @@
     "não confunde um chunk lazy chamado index-* com a entrada",
     "falha fechado quando o manifest aponta chunk que não foi medido",
     "o perfil de pior caso só existe se diferenciar um bundle que a produção reprova",
+    "cada tela nova tem teto proprio e reprova pelo nome da rota",
+    "rota ausente do manifest nao entra na conta nem no resumo",
+    "chunk compartilhado com a carga inicial nao e cobrado duas vezes na rota",
     "cada teto reprova com exit 1 e nomeia a métrica estourada",
     "valor exatamente no teto é aprovado",
     "dist ou manifest ausente, inválido ou sem entrada gera erro acionável",
@@ -61050,10 +61201,41 @@
   }
  },
  "git": {
-  "sha": "43509fe2782ab9aa74a31fad58d6811724b94769",
+  "sha": "5d8f97479950f60ba61412e98780ced43b525863",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5d8f974",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/product-pack.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/product/DownloadPackButton.tsx",
+     "src/components/product/DownloadPackLink.test.tsx",
+     "src/components/product/DownloadPackLink.tsx",
+     "src/lib/productPackDownload.ts",
+     "src/pages/SharedSelectionPage.tsx",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
+   {
+    "sha": "5ea8410",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/01-blocos-A-B.md",
+     "scripts/check-performance-budget.mjs",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "43509fe",
     "date": "2026-12-12",
@@ -61442,41 +61624,6 @@
      "tests/api/contracts/leadContractHarness.ts",
      "tests/api/lead-requests.test.ts"
     ]
-   },
-   {
-    "sha": "3efd125",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(db): estúdio de marca Z-239 + apagamento/consentimento Z-253 + contador da revista Z-249 (#541)",
-    "files": [
-     "api/_lib/sharedSelections.ts",
-     "api/shared-selections.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_PEDIDO_TITULAR.md",
-     "docs/RUNBOOK_RESTORE_SITE.md",
-     "docs/RUNBOOK_VERIFICACAO_DB.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
-     "site-supabase/supabase/tests/database/brand_studio.test.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "tests/api/shared-selections.test.ts"
-    ]
-   },
-   {
-    "sha": "94b3c0d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(api): Z-029 — validatedHandler Zod + rateLimit com observability (#539)",
-    "files": [
-     "api/_lib/rateLimit.ts",
-     "api/_lib/validatedHandler.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/rateLimit.test.ts",
-     "tests/api/validatedHandler.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -61489,15 +61636,23 @@
     8
    ],
    [
+    "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    5
+   ],
+   [
     "src/pages/ProductPage.tsx",
     5
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "src/components/product/DownloadPackButton.tsx",
     3
    ],
    [
-    "tests/check-performance-budget.node.mjs",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     3
    ],
    [
@@ -61505,15 +61660,23 @@
     3
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "e2e/product-pack.spec.ts",
+    2
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    2
+   ],
+   [
+    "src/pages/SharedSelectionPage.tsx",
+    2
+   ],
+   [
+    "docs/plano-z/01-blocos-A-B.md",
     2
    ],
    [
     "e2e/product-detail.spec.ts",
-    2
-   ],
-   [
-    "src/components/product/DownloadPackButton.tsx",
     2
    ],
    [
@@ -61533,10 +61696,6 @@
     2
    ],
    [
-    "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    2
-   ],
-   [
     "src/pages/PrivacyPage.tsx",
     2
    ],
@@ -61545,19 +61704,7 @@
     2
    ],
    [
-    "api/_lib/aiProvider.ts",
-    1
-   ],
-   [
-    "docs/plano-z/01-blocos-A-B.md",
-    1
-   ],
-   [
-    "tests/api/aiProvider.test.ts",
-    1
-   ],
-   [
-    "tests/api/fatorx-smoke.test.ts",
+    "src/components/product/DownloadPackLink.test.tsx",
     1
    ]
   ]

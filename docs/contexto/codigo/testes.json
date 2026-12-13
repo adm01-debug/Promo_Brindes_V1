@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 389,
+ "total": 390,
  "por_tipo": {
   "contrato": 12,
   "e2e": 28,
   "pytest": 4,
-  "unit": 296
+  "unit": 297
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 152
+   "arquivos": 153
   },
   {
    "padrao": "tests/",
@@ -174,9 +174,9 @@
   {
    "arquivo": "e2e/product-pack.spec.ts",
    "tipo": "e2e",
-   "linhas": 81,
+   "linhas": 101,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "e2e/product-share.spec.ts",
@@ -507,6 +507,16 @@
     "src/types.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/product/DownloadPackLink.test.tsx",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/components/product/DownloadPackLink.tsx",
+    "src/types.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/ProductCard.compare.test.tsx",
@@ -2306,9 +2316,9 @@
   {
    "arquivo": "tests/check-performance-budget.node.mjs",
    "tipo": "unit",
-   "linhas": 202,
+   "linhas": 245,
    "testa": [],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "tests/ci-health-metrics.node.mjs",
@@ -3287,6 +3297,7 @@
   "src/components/Seo.tsx": 4,
   "src/components/media/ShortVideo.tsx": 1,
   "src/components/product/DownloadPackButton.tsx": 1,
+  "src/components/product/DownloadPackLink.tsx": 1,
   "src/context/CustomerAuthContext.tsx": 1,
   "src/context/QuoteCartContext.tsx": 12,
   "src/context/customerAuth.ts": 1,
@@ -3402,7 +3413,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 26
+  "src/types.ts": 27
  },
  "sem_teste": {
   "telas": [
