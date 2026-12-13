@@ -4,6 +4,7 @@ import { clearQuoteRepeat } from './quoteRepeat';
 import { clearContactDraft } from './contactDraft';
 import { STORAGE_KEYS } from './storageKeys';
 import { clearLocalPrefix } from './localStore';
+import { clearFeedViews } from './feedViews';
 
 const QUOTE_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.quoteAttempt.name;
 const CONTACT_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.contactAttempt.name;
@@ -33,4 +34,6 @@ export function clearPersonalQuoteStorage(): void {
   // E-171: chaves que existiam no navegador e esta rotina não alcançava.
   clearContactDraft();
   clearSubmissionAttempt(CONTACT_ATTEMPT_STORAGE_KEY);
+  // Z-075: a mem?ria de itens j? vistos ? comportamento do titular.
+  clearFeedViews();
 }
