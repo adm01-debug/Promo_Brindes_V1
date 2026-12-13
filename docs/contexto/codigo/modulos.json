@@ -355,8 +355,8 @@
   {
    "modulo": "components/feed",
    "arquivos": 15,
-   "testes": 7,
-   "linhas": 1315,
+   "testes": 8,
+   "linhas": 1327,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -560,9 +560,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 102,
-   "testes": 87,
-   "linhas": 11405,
+   "arquivos": 103,
+   "testes": 88,
+   "linhas": 11477,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -757,7 +757,7 @@
    "modulo": "pages",
    "arquivos": 24,
    "testes": 25,
-   "linhas": 5992,
+   "linhas": 5996,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

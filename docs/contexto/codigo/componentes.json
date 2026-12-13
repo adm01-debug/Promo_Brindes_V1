@@ -360,7 +360,7 @@
     "IdeaFeedItem"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 44,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -374,7 +374,7 @@
     "KitFeedItem"
    ],
    "export_default": null,
-   "linhas": 20,
+   "linhas": 32,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -1108,7 +1108,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 315,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

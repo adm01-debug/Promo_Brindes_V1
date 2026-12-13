@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 333,
- "arestas": 863,
+ "nos": 334,
+ "arestas": 868,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 87
+   "importado_por": 90
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -33,11 +33,11 @@
    "importado_por": 18
   },
   {
-   "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 16
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 17
   },
   {
-   "arquivo": "src/components/feed/feedItems.ts",
+   "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 16
   },
   {
@@ -129,6 +129,14 @@
    "importado_por": 9
   },
   {
+   "arquivo": "src/lib/ideaLandings.ts",
+   "importado_por": 9
+  },
+  {
+   "arquivo": "src/lib/kitBuilder.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/lib/localStore.ts",
    "importado_por": 9
   },
@@ -154,14 +162,6 @@
   },
   {
    "arquivo": "api/_lib/cronHeartbeats.ts",
-   "importado_por": 7
-  },
-  {
-   "arquivo": "api/_lib/curatedPagePreviews.ts",
-   "importado_por": 7
-  },
-  {
-   "arquivo": "api/_lib/operationalAlerts.ts",
    "importado_por": 7
   }
  ],

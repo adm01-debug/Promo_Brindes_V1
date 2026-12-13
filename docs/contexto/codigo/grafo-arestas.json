@@ -601,6 +601,7 @@
    "src/context/quoteCart.ts",
    "src/lib/campaignPresets.ts",
    "src/lib/catalogRanking.ts",
+   "src/lib/feedEditorial.ts",
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
    "src/lib/kitBuilder.ts"
@@ -789,6 +790,12 @@
   ],
   "src/lib/experiments.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/feedEditorial.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/kitBuilder.ts",
+   "src/types.ts"
   ],
   "src/lib/feedItemShare.ts": [
    "src/components/feed/feedItems.ts"

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 401,
+ "total": 404,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 29,
+  "e2e": 30,
   "pytest": 4,
-  "unit": 307
+  "unit": 309
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 163
+   "arquivos": 165
   },
   {
    "padrao": "tests/",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 29
+   "arquivos": 30
   },
   {
    "padrao": "outro",
@@ -79,6 +79,13 @@
    "linhas": 84,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "e2e/feed-editorial.mobile.spec.ts",
+   "tipo": "e2e",
+   "linhas": 56,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/feed-shell.mobile.spec.ts",
@@ -471,6 +478,17 @@
     "src/types.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/feed/renderers/EditorialFeedItems.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/components/feed/renderers/IdeaFeedItem.tsx",
+    "src/components/feed/renderers/KitFeedItem.tsx",
+    "src/types.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
@@ -1127,6 +1145,18 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/feedEditorial.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/lib/feedEditorial.ts",
+    "src/lib/ideaLandings.ts",
+    "src/lib/kitBuilder.ts",
+    "src/types.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/feedJourneyIdentity.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -1781,7 +1811,7 @@
   {
    "arquivo": "src/pages/KitBuilderPage.test.tsx",
    "tipo": "unit",
-   "linhas": 207,
+   "linhas": 223,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/kitBuilder.ts",
@@ -1790,7 +1820,7 @@
     "src/pages/KitBuilderPage.tsx",
     "src/types.ts"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "src/pages/NotFoundPage.test.tsx",
@@ -3410,6 +3440,8 @@
   "src/components/feed/FeedJourneyChip.tsx": 1,
   "src/components/feed/FeedShell.tsx": 1,
   "src/components/feed/feedItems.ts": 4,
+  "src/components/feed/renderers/IdeaFeedItem.tsx": 1,
+  "src/components/feed/renderers/KitFeedItem.tsx": 1,
   "src/components/feed/renderers/QuestionFeedItem.tsx": 1,
   "src/components/feed/useFeedSource.ts": 1,
   "src/components/media/ShortVideo.tsx": 1,
@@ -3453,14 +3485,15 @@
   "src/lib/duel.ts": 1,
   "src/lib/experiments.ts": 1,
   "src/lib/featureFlags.ts": 1,
+  "src/lib/feedEditorial.ts": 1,
   "src/lib/feedJourneyIdentity.ts": 2,
   "src/lib/hooks.ts": 7,
   "src/lib/http.ts": 4,
-  "src/lib/ideaLandings.ts": 2,
+  "src/lib/ideaLandings.ts": 3,
   "src/lib/image/palette.ts": 1,
   "src/lib/image/whiteToAlpha.ts": 1,
   "src/lib/journeyName.ts": 1,
-  "src/lib/kitBuilder.ts": 3,
+  "src/lib/kitBuilder.ts": 4,
   "src/lib/kitDraft.ts": 2,
   "src/lib/localStore.ts": 6,
   "src/lib/navigation.ts": 3,
@@ -3532,7 +3565,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 31
+  "src/types.ts": 33
  },
  "sem_teste": {
   "telas": [

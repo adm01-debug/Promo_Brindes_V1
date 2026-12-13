@@ -16,14 +16,14 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (104)",
+   "src/lib (105)",
    "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (163)",
+   "co-localizado (*.test) (165)",
    "tests/ (151)",
-   "e2e/ (29)"
+   "e2e/ (30)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: ideia e kit do feed chegam montados (Z-059) (#588)",
    "feat: pergunta de campanha abre o feed e reordena na hora (Z-058) (#587)",
    "feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)",
    "feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)",
-   "feat: registro de renderizadores do feed (Z-052) (#583)",
-   "fix: entrada para a fila de contatos no back-office (#582)"
+   "feat: registro de renderizadores do feed (Z-052) (#583)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "29a64094a86644802f2e97a35613ee129f0581ba",
+  "commit": "db1b1eaf328b12e7bdf4de0c4d54cf93602c6aeb",
   "branch": "main",
-  "data_commit": "2026-12-13T06:23:46Z",
+  "data_commit": "2026-12-13T10:41:27Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "db1b1ea",
+    "data": "2026-12-13",
+    "assunto": "feat: ideia e kit do feed chegam montados (Z-059) (#588)"
+   },
    {
     "sha": "29a6409",
     "data": "2026-12-13",
@@ -126,22 +131,21 @@
     "sha": "ff4c341",
     "data": "2026-12-12",
     "assunto": "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)"
-   },
-   {
-    "sha": "efc8131",
-    "data": "2026-12-12",
-    "assunto": "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)"
    }
   ],
-  "arquivos_mudados_7d": 512,
+  "arquivos_mudados_7d": 516,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 119
+    "mudancas": 120
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 68
+   },
+   {
+    "pasta": "src/components/feed",
+    "mudancas": 47
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -154,10 +158,6 @@
    {
     "pasta": "public/images/og",
     "mudancas": 43
-   },
-   {
-    "pasta": "src/components/feed",
-    "mudancas": 41
    },
    {
     "pasta": "src/styles.css",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 119
+    "mudancas": 120
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 311
+    "commits": 312
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1366,
-  "arquivos_codigo": 685,
-  "linhas_codigo": 101112,
+  "arquivos_total": 1370,
+  "arquivos_codigo": 689,
+  "linhas_codigo": 101408,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 401,
+  "testes": 404,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 224
@@ -445,6 +445,10 @@
   "e2e/favorites.spec.ts": {
    "arquivos": 1,
    "linhas": 84
+  },
+  "e2e/feed-editorial.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 56
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "arquivos": 1,
@@ -819,16 +823,16 @@
    "linhas": 215
   },
   "src/components": {
-   "arquivos": 99,
-   "linhas": 9135
+   "arquivos": 100,
+   "linhas": 9223
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1128
   },
   "src/lib": {
-   "arquivos": 193,
-   "linhas": 18690
+   "arquivos": 195,
+   "linhas": 18822
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -836,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 49,
-   "linhas": 8813
+   "linhas": 8833
   },
   "src/test": {
    "arquivos": 1,
