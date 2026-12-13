@@ -5,11 +5,12 @@ import { rankCatalogProducts } from '../../lib/catalogRanking';
 
 const mocks = vi.hoisted(() => ({
   campaign: undefined as CampaignBrief | undefined,
+  itemCount: 0,
   products: [] as Array<{ id: string; imageUrl?: string; mainCategoryId?: string; materials?: string[]; name?: string }>,
 }));
 
 vi.mock('../../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null, loading: false }) }));
-vi.mock('../../context/quoteCart', () => ({ useQuoteCart: () => ({ campaign: mocks.campaign }) }));
+vi.mock('../../context/quoteCart', () => ({ useQuoteCart: () => ({ campaign: mocks.campaign, itemCount: mocks.itemCount }) }));
 vi.mock('../../lib/hooks', () => ({
   useAllCategories: () => ({ data: [{ id: 'papelaria', name: 'Papelaria' }], loading: false, error: null }),
   useCatalog: () => ({
@@ -54,5 +55,19 @@ describe('useFeedSource (Z-052/Z-058)', () => {
     mocks.products = products;
     const { result } = renderHook(() => useFeedSource());
     expect(result.current.items.some((item) => item.id === 'produto-sem-imagem')).toBe(false);
+  });
+
+  it('Z-065: no fim do feed a selecao guardada vira saida para fechar', () => {
+    mocks.campaign = undefined;
+    mocks.products = products;
+    mocks.itemCount = 0;
+    const semSelecao = renderHook(() => useFeedSource()).result.current.items.at(-1);
+    expect(semSelecao?.kind).toBe('fecho');
+    expect(semSelecao?.kind === 'fecho' && semSelecao.links.map((link) => link.href)).not.toContain('/orcamento');
+
+    mocks.itemCount = 2;
+    const comSelecao = renderHook(() => useFeedSource()).result.current.items.at(-1);
+    expect(comSelecao?.kind === 'fecho' && comSelecao.links[0]).toMatchObject({ href: '/orcamento', icon: 'selecao' });
+    expect(comSelecao?.kind === 'fecho' && comSelecao.links.map((link) => link.label)).toContain('Quero ajuda para fechar');
   });
 });

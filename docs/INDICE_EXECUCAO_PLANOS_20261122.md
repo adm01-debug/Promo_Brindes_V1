@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 08:50 UTC · HEAD em `55461a52` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 08:54 UTC · HEAD em `4e0f7da9` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 55 | 245 |
-| **Total** | **690** | **445** | **245** |
+| Plano Z — `docs/plano-z/` | 300 | 56 | 244 |
+| **Total** | **690** | **446** | **244** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -466,6 +466,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:6`<br>`src/components/feed/FilterChips.tsx:18` |
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:360`<br>`scripts/check-performance-budget.mjs:521`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:361`<br>`scripts/check-performance-budget.mjs:521`<br>`src/components/CatalogFeedback.test.tsx:54` |
+| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:94`<br>`src/components/feed/useFeedSource.test.tsx:60`<br>`src/components/feed/useFeedSource.ts:111` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`scripts/check-performance-budget.mjs:529` |
