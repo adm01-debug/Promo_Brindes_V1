@@ -91,7 +91,8 @@ export interface FeedClosingItem {
   id: string;
   title: string;
   summary: string;
-  links: Array<{ label: string; href: string }>;
+  /** Z-065: `selecao` marca a saida que abre a selecao ja montada. */
+  links: Array<{ label: string; href: string; icon?: 'selecao' }>;
 }
 
 export type FeedItem =
