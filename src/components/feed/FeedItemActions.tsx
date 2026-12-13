@@ -40,13 +40,15 @@ interface FeedItemActionsProps {
   item: FeedItem;
   onPreview: () => void;
   onNotice?: (message: string) => void;
+  /** Z-074: guardar conta mais que so ver, e o ranking local usa isso. */
+  onEngage?: () => void;
 }
 
 /**
  * Z-054: barra lateral do item — guardar, compartilhar e abrir. Ela mora à
  * direita da foto, com 44 px de toque e rótulo embaixo do ícone.
  */
-export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsProps) {
+export function FeedItemActions({ item, onPreview, onNotice, onEngage }: FeedItemActionsProps) {
   const cart = useQuoteCart();
   const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id);
   const location = useLocation();
@@ -62,6 +64,7 @@ export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsPr
     trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' });
     vibrate();
     onNotice?.(`${item.product.name} entrou na seleção.`);
+    onEngage?.();
     setReasonFor(item.product);
   }
 
@@ -222,6 +225,8 @@ interface FeedItemSlotProps {
   item: FeedItem;
   context: FeedRenderContext;
   onNotice: (message: string) => void;
+  /** Z-074: sinal de interesse para o ranking local da visita. */
+  onEngage?: () => void;
 }
 
 /**
@@ -229,7 +234,7 @@ interface FeedItemSlotProps {
  * abre a ficha. Num link, o primeiro toque espera a janela do duplo toque — no
  * desktop (`pointer: fine`) a navegação continua acontecendo no mesmo toque.
  */
-export function FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps) {
+export function FeedItemSlot({ item, context, onNotice, onEngage }: FeedItemSlotProps) {
   const cart = useQuoteCart();
   const [previewOpen, setPreviewOpen] = useState(false);
   const [flash, setFlash] = useState(false);
@@ -264,6 +269,7 @@ export function FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps) {
     vibrate();
     setFlash(true);
     window.setTimeout(() => setFlash(false), 280);
+    onEngage?.();
     onNotice(`${item.product.name} entrou na seleção.`);
   }
 
@@ -347,7 +353,7 @@ export function FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps) {
         onContextMenu={(event) => { if (isTouchDevice()) event.preventDefault(); }}
       >
         <Renderer item={item} context={context} />
-        <FeedItemActions item={item} onPreview={() => setPreviewOpen(true)} onNotice={onNotice} />
+        <FeedItemActions item={item} onPreview={() => setPreviewOpen(true)} onNotice={onNotice} onEngage={onEngage} />
         {flash && <span className="feed-slot__saved" aria-hidden="true"><Bookmark size={34} /></span>}
       </div>
       {previewOpen && <FeedPreviewSheet item={item} onClose={() => setPreviewOpen(false)} />}
