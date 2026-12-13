@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 08:04 UTC · HEAD em `2ad55126` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 08:27 UTC · HEAD em `6cd5920b` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 53 | 247 |
-| **Total** | **690** | **443** | **247** |
+| Plano Z — `docs/plano-z/` | 300 | 54 | 246 |
+| **Total** | **690** | **444** | **246** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -168,7 +168,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-122` | Imagem ampliada sem dimensão declarada no elemento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:52` |
 | `E-123` | Logotipo de 800 por 420 pixels servido em tamanho pequeno | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:41`<br>`e2e/smoke.spec.ts:143` |
 | `E-124` | Fonte carregada em toda página para uma assinatura do rodapé | `e2e/performance-fonts.spec.ts:3`<br>`tests/ui/gift-lovers-signature.test.tsx:7` |
-| `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:106`<br>`src/pages/CatalogPage.tsx:152`<br>`tests/ui/product-card-memo.test.tsx:24` |
+| `E-125` | 24 cartões re-renderizam a cada tecla digitada na busca | `src/components/ProductCard.tsx:106`<br>`src/pages/CatalogPage.tsx:156`<br>`tests/ui/product-card-memo.test.tsx:24` |
 | `E-126` | Voltar ao catálogo refaz a consulta e mostra esqueleto | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:93`<br>`src/lib/hooks.catalogCache.test.tsx:20` |
 | `E-127` | Medir o que o usuário sente, não só os bytes **[regra 8]** | `e2e/web-vitals.spec.ts:4` |
 | `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:46`<br>`api/site-page.ts:160`<br>`shared/pageMeta.ts:5` |
@@ -299,7 +299,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:646`<br>`src/pages/HomePage.tsx:320` |
 | `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/catalog-continuo.spec.ts:124`<br>`e2e/smoke.spec.ts:2329`<br>`e2e/smoke.spec.ts:2345` |
 | `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:124`<br>`api/sitemap.ts:57`<br>`e2e/smoke.spec.ts:690` |
-| `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:191`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
+| `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:203`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | [médio · S] · 404 com busca e caminhos populares | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
 | `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:79`<br>`api/sitemap.ts:64`<br>`e2e/smoke.spec.ts:710` |
 | `N-069` | [baixo · S] · Trilha e sessão na área do cliente | `src/pages/CustomerQuotePage.return.test.tsx:55` |
@@ -323,9 +323,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-087` | [médio · S] · Contrato único de acessibilidade dos esqueletos | `src/components/CatalogFeedback.tsx:14`<br>`src/components/CatalogFeedback.tsx:25` |
 | `N-088` | [médio · S] · Região de espera com texto real | `src/App.tsx:102`<br>`src/App.tsx:105`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-089` | [médio · M] · Transições de elemento entre lista e ficha | `src/components/ProductCard.tsx:45`<br>`src/components/ProductGallery.tsx:87` |
-| `N-090` | [médio · S] · Paginar e filtrar sem apagar a grade | `src/pages/CatalogPage.tsx:255`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:5`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:8` |
+| `N-090` | [médio · S] · Paginar e filtrar sem apagar a grade | `src/pages/CatalogPage.tsx:267`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:5`<br>`tests/scripts/catalogo-refino-sem-esqueleto.test.ts:8` |
 | `N-091` | [médio · S] · Comportamento de rolagem respeitando a preferência de movimento | `src/lib/scrollBehavior.test.ts:8`<br>`src/lib/scrollBehavior.ts:1`<br>`src/lib/useCatalogPageState.ts:474` |
-| `N-092` | [médio · S] · Mensagem escalonada para espera longa | `src/lib/useSlowLoadingNotice.test.tsx:5`<br>`src/lib/useSlowLoadingNotice.ts:3`<br>`src/pages/CatalogPage.tsx:116` |
+| `N-092` | [médio · S] · Mensagem escalonada para espera longa | `src/lib/useSlowLoadingNotice.test.tsx:5`<br>`src/lib/useSlowLoadingNotice.ts:3`<br>`src/pages/CatalogPage.tsx:120` |
 | `N-093` | [médio · S] · Nova tentativa com estado próprio | `src/components/CatalogFeedback.test.tsx:8`<br>`src/components/CatalogFeedback.tsx:75` |
 | `N-094` | [baixo · S] · Declarar as dimensões da imagem ampliada | `src/components/ProductGallery.tsx:107`<br>`tests/scripts/galeria-dimensoes.test.ts:5`<br>`tests/scripts/galeria-dimensoes.test.ts:8` |
 | `N-095` | [médio · S] · Foco no título ao chegar à confirmação | `src/lib/useInitialSuccessScroll.test.tsx:54`<br>`src/lib/useInitialSuccessScroll.test.tsx:70`<br>`src/lib/useInitialSuccessScroll.ts:4` |
@@ -359,7 +359,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-123` | [alto · M] · Neutralizar o fundo das sobreposições | `tests/ui/roles-e-nomes-de-navegacao.test.ts:27`<br>`tests/ui/roles-e-nomes-de-navegacao.test.ts:28` |
 | `N-124` | [alto · S] · Rolagem interna no painel do menu de celular | `tests/scripts/menu-rolagem-propria.test.ts:5`<br>`tests/ui/menu-celular-modal.test.ts:29`<br>`tests/ui/menu-celular-modal.test.ts:30` |
 | `N-125` | [médio · S] · Menu de celular: escolher entre revelação e modal | `src/components/Layout.tsx:55`<br>`src/components/Layout.tsx:333`<br>`tests/ui/menu-celular-modal.test.ts:9` |
-| `N-126` | [médio · S] · Papel nos contêineres que hoje têm nome ignorado | `e2e/filter-labels.spec.ts:8`<br>`src/pages/CatalogPage.tsx:197`<br>`tests/ui/roles-e-nomes-de-navegacao.test.ts:10` |
+| `N-126` | [médio · S] · Papel nos contêineres que hoje têm nome ignorado | `e2e/filter-labels.spec.ts:8`<br>`src/pages/CatalogPage.tsx:209`<br>`tests/ui/roles-e-nomes-de-navegacao.test.ts:10` |
 | `N-127` | [médio · S] · Anunciar a nova página na troca de rota | `src/components/RouteAnnouncer.tsx:6` |
 | `N-128` | [médio · M] · Altura do cabeçalho medida de verdade | `src/components/Layout.tsx:152`<br>`src/components/Layout.tsx:232`<br>`tests/ui/altura-do-cabecalho.test.ts:8` |
 | `N-129` | [médio · S] · Aviso de desfazer com tempo suficiente e foco gerenciado | `src/components/Layout.tsx:202`<br>`src/context/QuoteCartContext.tsx:79`<br>`src/context/QuoteCartNotices.test.tsx:54` |
@@ -371,7 +371,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-135` | [baixo · S] · Miniaturas da galeria navegáveis por teclado | `src/components/ProductGallery.tsx:98`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
 | `N-136` | [baixo · S] · Setas de navegação também na galeria em linha | `src/components/ProductGallery.tsx:26`<br>`tests/ui/galeria-e-trilha.test.tsx:5` |
 | `N-137` | [médio · M] · Testes de acessibilidade da navegação | `e2e/smoke.spec.ts:317` |
-| `N-138` | [médio · M] · Foco programático nos estados vazio e de erro | `src/components/CatalogFeedback.tsx:103`<br>`src/pages/CatalogPage.tsx:132`<br>`src/pages/CatalogPage.tsx:145` |
+| `N-138` | [médio · M] · Foco programático nos estados vazio e de erro | `src/components/CatalogFeedback.tsx:103`<br>`src/pages/CatalogPage.tsx:136`<br>`src/pages/CatalogPage.tsx:149` |
 | `N-139` | [alto · S] · Aviso de rascunho recuperado, com data e saída | `src/lib/quoteDraft.test.ts:68`<br>`src/lib/quoteDraft.ts:28`<br>`src/pages/QuotePage.tsx:499` |
 | `N-140` | [alto · S] · Progresso textual e etapa atual marcada | `src/pages/QuotePage.tsx:743`<br>`tests/ui/aviso-de-rascunho.test.ts:31`<br>`tests/ui/aviso-de-rascunho.test.ts:32` |
 | `N-141` | [alto · M] · Protocolo com endereço próprio, sobrevivente a recarregar | `src/lib/quoteReceipt.ts:3` |
@@ -396,17 +396,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-160` | [médio · S] · Eventos de funil dentro dos fluxos de várias etapas | `src/lib/quoteDraft.test.ts:15`<br>`src/lib/quoteDraft.test.ts:30`<br>`src/lib/quoteDraft.test.ts:63` |
 | `N-161` | [alto · S] · Histórico granular: substituir ao refinar, empilhar ao buscar | `src/lib/useCatalogPageState.ts:59` |
 | `N-162` | [alto · S] · Resultados anteriores em estado desatualizado, não esqueleto | `src/lib/useCatalogPageState.ts:440` |
-| `N-163` | [alto · S] · Compartilhar a busca filtrada | `src/pages/CatalogPage.tsx:46` |
+| `N-163` | [alto · S] · Compartilhar a busca filtrada | `src/pages/CatalogPage.tsx:47` |
 | `N-164` | [alto · M] · Chips como fonte única dos filtros ativos | `src/lib/useCatalogPageState.test.tsx:37`<br>`src/lib/useCatalogPageState.ts:43`<br>`src/lib/useCatalogPageState.ts:271` |
 | `N-165` | [médio · S] · "Limpar tudo" não deve apagar a ordenação | `src/lib/useCatalogPageState.test.tsx:53`<br>`src/lib/useCatalogPageState.ts:490` |
 | `N-166` | [médio · M] · Comparação na URL e sincronizada entre abas | `src/lib/catalogComparison.test.ts:23`<br>`src/lib/catalogComparison.ts:32`<br>`src/lib/catalogComparison.ts:43` |
-| `N-167` | [médio · S] · Foco preservado ao remover um chip de filtro | `src/pages/CatalogPage.tsx:235` |
+| `N-167` | [médio · S] · Foco preservado ao remover um chip de filtro | `src/pages/CatalogPage.tsx:247` |
 | `N-168` | [médio · M] · Painel de filtros de celular no histórico | `src/lib/useCatalogPageState.test.tsx:63`<br>`src/lib/useCatalogPageState.ts:452` |
 | `N-169` | [médio · M] · Estado vazio que remove um filtro por vez | `src/components/CatalogFeedback.test.tsx:26`<br>`src/components/CatalogFeedback.tsx:110` |
-| `N-170` | [médio · M] · Buscas recentes no campo de busca | `src/components/SearchAutocomplete.recent.test.tsx:29`<br>`src/components/SearchAutocomplete.tsx:35`<br>`src/lib/recentSearches.ts:3` |
+| `N-170` | [médio · M] · Buscas recentes no campo de busca | `src/components/SearchAutocomplete.recent.test.tsx:29`<br>`src/components/SearchAutocomplete.tsx:44`<br>`src/lib/recentSearches.ts:3` |
 | `N-171` | [médio · S] · Primeira sugestão sempre "buscar o termo digitado" | `e2e/smoke.spec.ts:882`<br>`src/components/SearchAutocomplete.test.tsx:98`<br>`src/components/SearchAutocomplete.test.tsx:106` |
-| `N-172` | [médio · S] · Anunciar a contagem de filtros junto ao total de resultados | `src/lib/useCatalogPageState.test.tsx:74`<br>`src/lib/useCatalogPageState.ts:90`<br>`src/pages/CatalogPage.tsx:111` |
-| `N-173` | [médio · M] · Paginar com âncora nos resultados | `src/pages/CatalogPage.tsx:126` |
+| `N-172` | [médio · S] · Anunciar a contagem de filtros junto ao total de resultados | `src/lib/useCatalogPageState.test.tsx:74`<br>`src/lib/useCatalogPageState.ts:90`<br>`src/pages/CatalogPage.tsx:112` |
+| `N-173` | [médio · M] · Paginar com âncora nos resultados | `src/pages/CatalogPage.tsx:130` |
 | `N-174` | [médio · M] · Sinais do briefing como chips removíveis | `src/lib/campaignPresets.ts:179`<br>`src/lib/useCatalogPageState.test.tsx:83`<br>`src/lib/useCatalogPageState.ts:188` |
 | `N-175` | [baixo · S] · Vocabulário único de parâmetro de categoria | `src/lib/useCatalogPageState.test.tsx:97`<br>`src/lib/useCatalogPageState.ts:431` |
 | `N-176` | [baixo · S] · Rascunho do termo de busca por sessão | `src/lib/searchDraft.test.ts:9`<br>`src/lib/searchDraft.ts:3`<br>`src/lib/useCatalogPageState.test.tsx:104` |
@@ -464,6 +464,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-060` | Catálogo mobile vira rolagem contínua (atrás da flag) | `e2e/catalog-continuo.spec.ts:4`<br>`e2e/smoke.spec.ts:2346`<br>`e2e/smoke.spec.ts:2348` |
 | `Z-061` | Cursor em vez de página no `useCatalog` | `e2e/catalog-continuo.spec.ts:87`<br>`e2e/catalog-continuo.spec.ts:101`<br>`e2e/catalog-continuo.spec.ts:114` |
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:6`<br>`src/components/feed/FilterChips.tsx:18` |
+| `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `src/components/SearchAutocomplete.tsx:19`<br>`src/lib/search.ts:58`<br>`src/lib/searchIntent.test.ts:4` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:498`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:498`<br>`scripts/check-performance-budget.mjs:521` |

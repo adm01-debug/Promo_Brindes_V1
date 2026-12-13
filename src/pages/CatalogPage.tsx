@@ -11,6 +11,7 @@ import { catalogIndexDecision } from '../../shared/catalogIndexing';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { catalogResultsSummary, useCatalogPageState } from '../lib/useCatalogPageState';
+import { buildIntentSuggestions } from '../lib/searchIntent';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
@@ -110,6 +111,9 @@ export default function CatalogPage() {
 
   // N-172: quem usa leitor de tela ouve o total e quantos filtros o explicam.
   const resultsSummary = catalogResultsSummary({ loading: catalogLoading, error: catalogError, total: catalog.data.total, activeFilterCount });
+  // Z-063: sugestoes de intencao montadas dos presets de campanha, so aqui (o
+  // modulo pesado nao entra na carga inicial nem no cabecalho).
+  const intentSuggestions = useMemo(() => buildIntentSuggestions(searchInput), [searchInput]);
 
   // N-064: trocar de página devolve o foco ao título dos resultados; sem isso o
   // teclado continuava no "Próxima" que acabou de perder a posição na lista.
@@ -177,10 +181,18 @@ export default function CatalogPage() {
         <SearchAutocomplete
           variant="catalog" inputId="catalog-search" label="Buscar no catálogo" value={searchInput} placeholder="Camiseta, kit, squeeze, tech ou código…"
           categories={filterPanelProps.categories} onChange={setSearchInput} onSubmit={(value) => submitSearch(value)}
+          extraSuggestions={intentSuggestions}
           onClear={() => { setSearchInput(''); updateParams({ q: null, sku: null }); }}
           onSelect={(suggestion) => {
             trackFunnelEvent('search_started', { source: 'catalog', query_length: suggestion.value.length, suggestion: true });
             if (suggestion.kind === 'category' && suggestion.categoryId) { setSearchInput(''); updateParams({ q: null, sku: null, categorias: suggestion.categoryId, categoria: null, nome: suggestion.label }, true); }
+            else if (suggestion.kind === 'campaign' && suggestion.campaign) {
+              // Z-063: a intencao vira o recorte de campanha que o catalogo ja aplica,
+              // em vez de uma busca textual que perderia o momento e o publico.
+              const { moment, audience, scale, mood } = suggestion.campaign;
+              setSearchInput('');
+              updateParams({ q: null, sku: null, categorias: null, categoria: null, nome: null, momento: moment ?? null, publico: audience ?? null, escala: scale ?? null, clima: mood ?? null }, true);
+            }
             else { setSearchInput(suggestion.value); updateParams({ q: suggestion.value, sku: null }, true); }
           }}
         />
