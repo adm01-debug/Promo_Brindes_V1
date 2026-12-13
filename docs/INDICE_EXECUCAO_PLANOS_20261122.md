@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 17:13 UTC · HEAD em `9c6bc15f` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 17:15 UTC · HEAD em `188cf732` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -478,7 +478,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-074` | Ranking local da visita | `src/components/feed/FeedItemActions.tsx:43`<br>`src/components/feed/FeedItemActions.tsx:228`<br>`src/components/feed/FeedShell.tsx:103` |
 | `Z-075` | Eventos de visualização | `src/components/feed/FeedShell.tsx:176`<br>`src/lib/feedViews.test.ts:11`<br>`src/lib/feedViews.ts:4` |
 | `Z-076` | Acessibilidade do feed | `e2e/feed-a11y.mobile.spec.ts:5`<br>`scripts/check-performance-budget.mjs:13` |
-| `Z-079` | Experiência 12 no feed: falha de carga | `e2e/feed-shell.mobile.spec.ts:14`<br>`e2e/feed-shell.mobile.spec.ts:196`<br>`src/components/feed/FeedShell.test.tsx:137` |
+| `Z-079` | Experiência 12 no feed: falha de carga | `e2e/feed-shell.mobile.spec.ts:14`<br>`e2e/feed-shell.mobile.spec.ts:198`<br>`src/components/feed/FeedShell.test.tsx:137` |
 | `Z-080` | Link "versão completa" no mobile | `e2e/feed-shell.mobile.spec.ts:183`<br>`scripts/check-performance-budget.mjs:12`<br>`src/components/MobileHomeGate.test.tsx:97` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`scripts/check-performance-budget.mjs:555` |
