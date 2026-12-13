@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62ad553f6603bd1acbf68145b1e5cad28132b4d1` (2026-12-13T04:21:13Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `399f0dc2ffbd0e4cdc62d19a3f5180d60948d76e` (2026-12-13T05:28:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (572), Markdown (224), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (13), Python (8)
+- linguagens: TypeScript (576), Markdown (224), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (13), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1354 |
-| arquivos_codigo | 673 |
-| linhas_codigo | 100435 |
+| arquivos_total | 1358 |
+| arquivos_codigo | 677 |
+| linhas_codigo | 100690 |
 | rotas | 42 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
 | itens_menu | 8 |
 | modulos | 12 |
-| componentes | 77 |
+| componentes | 80 |
 | hooks | 16 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 97 |
 | cron_jobs | 0 |
-| testes | 395 |
+| testes | 396 |
 | workflows | 22 |
 | scripts | 52 |
 | docs_md | 224 |
 
 ## Onde ficam as coisas
 - telas: src/pages (24)
-- componentes: src/components (50), src/pages (24), src/context (2)
+- componentes: src/components (53), src/pages (24), src/context (2)
 - hooks: src/lib (12), src/components (2), src/context (2)
 - servicos_logica: src/lib (102), api/_lib (35), src/context (3)
-- testes: co-localizado (*.test) (157), tests/ (151), e2e/ (29)
+- testes: co-localizado (*.test) (158), tests/ (151), e2e/ (29)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -71,8 +71,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | api | 0 | 18 | 18 | 0 | 0 | 0 |
 | api/_lib | 0 | 0 | 35 | 0 | 1 | 0 |
-| components | 0 | 0 | 37 | 14 | 0 | 0 |
-| components/feed | 0 | 0 | 13 | 9 | 0 | 0 |
+| components | 0 | 0 | 39 | 17 | 0 | 0 |
+| components/feed | 0 | 0 | 14 | 9 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
 | lib | 0 | 0 | 100 | 16 | 0 | 0 |
 | pages | 8 | 24 | 24 | 16 | 0 | 0 |
@@ -185,12 +185,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (117)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (118)
 - e2e/smoke.spec.ts (47)
+- scripts/check-performance-budget.mjs (39)
 - src/styles.css (39)
-- scripts/check-performance-budget.mjs (38)
 - package.json (36)
-- tests/check-performance-budget.node.mjs (35)
+- tests/check-performance-budget.node.mjs (36)
 - src/pages/QuotePage.tsx (33)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `399f0dc` feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)
 - 2026-12-13 `62ad553` feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)
 - 2026-12-13 `8531de8` feat: registro de renderizadores do feed (Z-052) (#583)
 - 2026-12-12 `7ce0262` fix: entrada para a fila de contatos no back-office (#582)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `b6fa92e` chore(z): consolida a fila do plano Z (Z-127, Z-281, Z-227, Z-107) (#574)
 - 2026-12-12 `3d46065` feat(produto): pack do produto em PDF de um clique (Z-020) (#567)
 - 2026-12-12 `f91e23d` feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)
-- 2026-12-12 `7899970` feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

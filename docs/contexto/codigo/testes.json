@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 395,
+ "total": 396,
  "por_tipo": {
   "contrato": 12,
   "e2e": 29,
   "pytest": 4,
-  "unit": 301
+  "unit": 302
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 157
+   "arquivos": 158
   },
   {
    "padrao": "tests/",
@@ -83,9 +83,9 @@
   {
    "arquivo": "e2e/feed-shell.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 115,
+   "linhas": 143,
    "testa": [],
-   "casos": 14
+   "casos": 18
   },
   {
    "arquivo": "e2e/filter-labels.spec.ts",
@@ -445,7 +445,7 @@
   {
    "arquivo": "src/components/feed/feedItems.test.tsx",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 103,
    "testa": [
     "src/components/feed/feedItems.ts",
     "src/types.ts"
@@ -526,6 +526,16 @@
     "src/components/media/ShortVideo.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/MobileHomeGate.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/components/MobileHomeGate.tsx",
+    "src/lib/useIsMobileViewport.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/OfflineBanner.test.tsx",
@@ -2707,7 +2717,7 @@
   {
    "arquivo": "tests/ui/ancoras-de-rolagem.test.ts",
    "tipo": "unit",
-   "linhas": 32,
+   "linhas": 37,
    "testa": [],
    "casos": 3
   },
@@ -3328,6 +3338,7 @@
   "src/components/GiftLoversSignature.tsx": 1,
   "src/components/InternalBreadcrumbs.tsx": 1,
   "src/components/Layout.tsx": 4,
+  "src/components/MobileHomeGate.tsx": 1,
   "src/components/OfflineBanner.tsx": 1,
   "src/components/PrefetchLink.tsx": 1,
   "src/components/ProductCard.tsx": 2,
@@ -3437,7 +3448,7 @@
   "src/lib/useBackgroundInert.ts": 1,
   "src/lib/useCatalogPageState.ts": 2,
   "src/lib/useInitialSuccessScroll.ts": 1,
-  "src/lib/useIsMobileViewport.ts": 1,
+  "src/lib/useIsMobileViewport.ts": 2,
   "src/lib/useNearViewport.ts": 1,
   "src/lib/useOccasionFavorites.ts": 1,
   "src/lib/useOnlineStatus.ts": 1,

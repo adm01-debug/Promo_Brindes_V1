@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62ad553f6603bd1acbf68145b1e5cad28132b4d1",
+  "commit": "399f0dc2ffbd0e4cdc62d19a3f5180d60948d76e",
   "branch": "main",
-  "data_commit": "2026-12-13T04:21:13Z",
+  "data_commit": "2026-12-13T05:28:51Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "399f0dc",
+    "data": "2026-12-13",
+    "assunto": "feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)"
+   },
    {
     "sha": "62ad553",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "ed92c17",
     "data": "2026-12-12",
     "assunto": "docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)"
-   },
-   {
-    "sha": "b0f7305",
-    "data": "2026-12-12",
-    "assunto": "fix(seo): sitemap sem lastmod nos produtos até haver updated_at (LK48, D16b) (#548)"
    }
   ],
-  "arquivos_mudados_7d": 499,
+  "arquivos_mudados_7d": 504,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -161,15 +161,19 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 36
+    "mudancas": 37
+   },
+   {
+    "pasta": "tests/check-performance-budget.node.mjs",
+    "mudancas": 35
    },
    {
     "pasta": "site-supabase/supabase/migrations",
     "mudancas": 34
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 34
+    "pasta": "src/components/feed",
+    "mudancas": 32
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -188,10 +192,6 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/feed",
-    "mudancas": 26
-   },
-   {
     "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 24
    }
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 47
    },
    {
-    "arquivo": "src/styles.css",
+    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 39
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 38
+    "arquivo": "src/styles.css",
+    "mudancas": 39
    },
    {
     "arquivo": "package.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -259,7 +259,7 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -286,22 +286,22 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 15
-   },
-   {
-    "arquivo": "src/lib/customerAccount.ts",
-    "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 309
+    "commits": 310
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1354,
-  "arquivos_codigo": 673,
-  "linhas_codigo": 100435,
+  "arquivos_total": 1358,
+  "arquivos_codigo": 677,
+  "linhas_codigo": 100690,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "modulos": 12,
-  "componentes": 77,
+  "componentes": 80,
   "hooks": 16,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 395,
+  "testes": 396,
   "workflows": 22,
   "scripts": 52,
   "docs_md": 224
@@ -448,7 +448,7 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 115
+   "linhas": 143
   },
   "e2e/filter-labels.spec.ts": {
    "arquivos": 1,
@@ -560,7 +560,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 539
+   "linhas": 546
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -816,11 +816,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 213
+   "linhas": 215
   },
   "src/components": {
-   "arquivos": 91,
-   "linhas": 8636
+   "arquivos": 95,
+   "linhas": 8878
   },
   "src/context": {
    "arquivos": 10,
@@ -836,7 +836,7 @@
   },
   "src/pages": {
    "arquivos": 49,
-   "linhas": 8835
+   "linhas": 8806
   },
   "src/test": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/ui": {
    "arquivos": 44,
-   "linhas": 2275
+   "linhas": 2280
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -1094,7 +1094,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 539
+   "linhas": 546
   },
   {
    "arquivo": "api/notifications.ts",

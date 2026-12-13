@@ -3031,10 +3031,12 @@
     "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/feedItemShare.ts",
@@ -4686,10 +4688,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/useNearViewport.ts",

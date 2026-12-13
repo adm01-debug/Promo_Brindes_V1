@@ -300,6 +300,7 @@
   "src/App.tsx": [
    "src/components/AppErrorBoundary.tsx",
    "src/components/Layout.tsx",
+   "src/components/MobileHomeGate.tsx",
    "src/components/RouteAnnouncer.tsx",
    "src/components/RouteProgress.tsx",
    "src/components/RouteSkeleton.tsx",
@@ -347,6 +348,9 @@
   "src/components/BackofficeSuppressionLookup.tsx": [
    "src/lib/commercialBackoffice.ts",
    "src/lib/commercialBackofficeContract.ts"
+  ],
+  "src/components/BrandManifesto.tsx": [
+   "src/components/GiftLoversSignature.tsx"
   ],
   "src/components/Breadcrumbs.tsx": [
    "src/lib/analytics.ts"
@@ -431,6 +435,11 @@
    "src/lib/useOnlineStatus.ts",
    "src/lib/useOverlayHistory.ts",
    "src/lib/whatsappContact.ts"
+  ],
+  "src/components/MobileHomeGate.tsx": [
+   "src/lib/featureFlags.ts",
+   "src/lib/useIsMobileViewport.ts",
+   "src/pages/FeedPage.tsx"
   ],
   "src/components/OfflineBanner.tsx": [
    "src/components/OfflineBanner.css",
@@ -538,6 +547,7 @@
   "src/components/feed/feedItems.ts": [
    "src/components/feed/renderers/AccountFeedItem.tsx",
    "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+   "src/components/feed/renderers/ClosingFeedItem.tsx",
    "src/components/feed/renderers/IdeaFeedItem.tsx",
    "src/components/feed/renderers/KitFeedItem.tsx",
    "src/components/feed/renderers/ProductFeedItem.tsx",
@@ -549,6 +559,9 @@
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/BehindTheScenesFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/ClosingFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/IdeaFeedItem.tsx": [
@@ -938,6 +951,7 @@
   ],
   "src/pages/AboutPage.tsx": [
    "shared/pageMeta.ts",
+   "src/components/BrandManifesto.tsx",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/lib/navigation.ts",
@@ -1076,11 +1090,11 @@
    "src/components/feed/useFeedSource.ts"
   ],
   "src/pages/HomePage.tsx": [
+   "src/components/BrandManifesto.tsx",
    "src/components/CampaignFinder.tsx",
    "src/components/CatalogFeedback.tsx",
    "src/components/ConversationForm.tsx",
    "src/components/FoldText.tsx",
-   "src/components/GiftLoversSignature.tsx",
    "src/components/GlitchText.tsx",
    "src/components/ProductCard.tsx",
    "src/components/SearchAutocomplete.tsx",

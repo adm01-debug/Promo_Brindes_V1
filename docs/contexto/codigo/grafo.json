@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 327,
- "arestas": 844,
+ "nos": 330,
+ "arestas": 852,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -45,12 +45,12 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/lib/hooks.ts",
+   "arquivo": "src/components/feed/feedItems.ts",
    "importado_por": 15
   },
   {
-   "arquivo": "src/components/feed/feedItems.ts",
-   "importado_por": 14
+   "arquivo": "src/lib/hooks.ts",
+   "importado_por": 15
   },
   {
    "arquivo": "src/lib/navigation.ts",
@@ -183,11 +183,12 @@
     ]
    },
    {
-    "tamanho": 8,
+    "tamanho": 9,
     "arquivos": [
      "src/components/feed/feedItems.ts",
      "src/components/feed/renderers/AccountFeedItem.tsx",
      "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+     "src/components/feed/renderers/ClosingFeedItem.tsx",
      "src/components/feed/renderers/IdeaFeedItem.tsx",
      "src/components/feed/renderers/KitFeedItem.tsx",
      "src/components/feed/renderers/ProductFeedItem.tsx",
@@ -209,11 +210,9 @@
   "api/_lib/rateLimit.ts",
   "api/_lib/validatedHandler.ts",
   "src/components/OfflineBanner.tsx",
-  "src/lib/featureFlags.ts",
   "src/lib/image/palette.ts",
   "src/lib/image/whiteToAlpha.ts",
-  "src/lib/searchRelevance.ts",
-  "src/lib/useIsMobileViewport.ts"
+  "src/lib/searchRelevance.ts"
  ],
  "modulos_mais_acoplados": [
   {
@@ -224,11 +223,11 @@
   {
    "modulo": "pages",
    "depende_de": 8,
-   "importado_por": 1
+   "importado_por": 2
   },
   {
    "modulo": "components",
-   "depende_de": 4,
+   "depende_de": 5,
    "importado_por": 3
   },
   {

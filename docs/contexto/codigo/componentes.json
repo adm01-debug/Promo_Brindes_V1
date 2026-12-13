@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 77,
+ "total": 80,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 213,
+   "linhas": 215,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -74,6 +74,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BrandManifesto.tsx",
+   "exports": [
+    "BrandManifesto"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -238,7 +252,7 @@
     "FeedBar"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 50,
    "dominio": "components/feed",
    "hooks_locais": [
     "useCustomerAuth",
@@ -305,6 +319,20 @@
    ],
    "export_default": null,
    "linhas": 32,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/ClosingFeedItem.tsx",
+   "exports": [
+    "ClosingFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 35,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -473,6 +501,22 @@
    "linhas": 142,
    "dominio": "components/media",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/MobileHomeGate.tsx",
+   "exports": [
+    "MobileHomeGate"
+   ],
+   "export_default": null,
+   "linhas": 21,
+   "dominio": "components",
+   "hooks_locais": [
+    "useIsMobileViewport"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -810,7 +854,7 @@
     "AboutPage"
    ],
    "export_default": "AboutPage",
-   "linhas": 47,
+   "linhas": 50,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -985,14 +1029,14 @@
     "FeedPage"
    ],
    "export_default": "FeedPage",
-   "linhas": 33,
+   "linhas": 37,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedSource"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1001,7 +1045,7 @@
     "HomePage"
    ],
    "export_default": "HomePage",
-   "linhas": 382,
+   "linhas": 346,
    "dominio": "pages",
    "hooks_locais": [
     "useAllCategories",

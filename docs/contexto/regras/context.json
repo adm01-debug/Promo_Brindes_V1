@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "62ad553f6603bd1acbf68145b1e5cad28132b4d1",
+  "sha": "399f0dc2ffbd0e4cdc62d19a3f5180d60948d76e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 04:42 UTC",
-  "files_total": 1171,
-  "code_files": 829,
-  "code_lines": 127532,
+  "generated_at": "2026-12-13 05:43 UTC",
+  "files_total": 1175,
+  "code_files": 833,
+  "code_lines": 127787,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f9f0d8254035ba7a",
+ "facts_hash": "474fa40ff7a9960f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 402,
-   ".tsx": 170,
+   ".tsx": 174,
    ".sql": 154,
    ".mjs": 94,
    ".py": 8,
@@ -10007,7 +10007,16 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 47
+   },
+   {
+    "path": "",
+    "file": "src/pages/HomePage.tsx",
+    "component": "HomePage",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 50
    },
    {
     "path": "",
@@ -10121,15 +10130,6 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 13
-   },
-   {
-    "path": "/",
-    "file": "src/pages/HomePage.tsx",
-    "component": "HomePage",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 49
    },
    {
     "path": "/admin/contatos",
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "/ideias",
@@ -10411,7 +10411,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 17
    }
   ],
   "edge_functions": [],
@@ -10426,7 +10426,7 @@
    },
    {
     "path": "/",
-    "component": "HomePage",
+    "component": "MobileHomeGate",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 97,
+  "components_count": 101,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11159,7 +11159,7 @@
   {
    "module": "e2e",
    "files": 29,
-   "lines": 5406,
+   "lines": 5434,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11212,7 +11212,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25370,
+   "lines": 25377,
    "tables": [
     "a",
     "contacts",
@@ -11547,7 +11547,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 430,
+   "lines": 432,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -11580,14 +11580,15 @@
   },
   {
    "module": "src/components",
-   "files": 91,
-   "lines": 8636,
+   "files": 95,
+   "lines": 8878,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
     "BackLink.tsx: BackLink",
     "BackToTop.tsx: BackToTop",
     "BackofficeSuppressionLookup.tsx: BackofficeSuppressionLookup",
+    "BrandManifesto.tsx: BrandManifesto",
     "Breadcrumbs.tsx: BreadcrumbItem, BreadcrumbsProps, Breadcrumbs",
     "BriefingAssetUploader.tsx: BriefingAssetUploader",
     "CampaignFinder.tsx: CampaignFinder",
@@ -11603,6 +11604,7 @@
     "GlitchText.tsx: GlitchText",
     "InternalBreadcrumbs.tsx: BreadcrumbStep, InternalBreadcrumbs",
     "Layout.tsx: Layout",
+    "MobileHomeGate.tsx: MobileHomeGate",
     "OfflineBanner.tsx: OfflineBanner",
     "OverlayCloseButton.tsx: OverlayCloseButton",
     "PrefetchLink.tsx: PrefetchLink",
@@ -11621,9 +11623,7 @@
     "SavedSelections.tsx: SavedSelections",
     "SearchAutocomplete.tsx: SearchAutocomplete",
     "Seo.tsx: Seo",
-    "FeedBar.tsx: FeedBar",
-    "FeedItemActions.tsx: FeedItemActions, FeedItemSlot",
-    "FeedShell.tsx: FeedShellProps, FeedShell"
+    "FeedBar.tsx: FeedBar"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11652,6 +11652,7 @@
     "src/components/BackToTop.tsx",
     "src/components/BackofficeSuppressionLookup.test.tsx",
     "src/components/BackofficeSuppressionLookup.tsx",
+    "src/components/BrandManifesto.tsx",
     "src/components/Breadcrumbs.test.tsx",
     "src/components/Breadcrumbs.tsx",
     "src/components/BriefingAssetUploader.test.tsx",
@@ -11680,6 +11681,8 @@
     "src/components/Layout.scrollLock.test.tsx",
     "src/components/Layout.tsx",
     "src/components/Layout.viewportHeight.test.tsx",
+    "src/components/MobileHomeGate.test.tsx",
+    "src/components/MobileHomeGate.tsx",
     "src/components/OfflineBanner.test.tsx",
     "src/components/OfflineBanner.tsx",
     "src/components/OverlayCloseButton.tsx",
@@ -11722,10 +11725,7 @@
     "src/components/feed/feedItems.test.tsx",
     "src/components/feed/feedItems.ts",
     "src/components/feed/useFeedPosition.ts",
-    "src/components/feed/useFeedSource.ts",
-    "src/components/feed/renderers/AccountFeedItem.tsx",
-    "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
-    "src/components/feed/renderers/IdeaFeedItem.tsx"
+    "src/components/feed/useFeedSource.ts"
    ]
   },
   {
@@ -11925,7 +11925,7 @@
   {
    "module": "src/pages",
    "files": 49,
-   "lines": 8835,
+   "lines": 8806,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12054,7 +12054,7 @@
   {
    "module": "tests",
    "files": 151,
-   "lines": 21048,
+   "lines": 21053,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13436,7 +13436,7 @@
    {
     "file": "src/components/feed/feedItems.ts",
     "name": "FeedItemKind",
-    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta"
+    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -15395,6 +15395,10 @@
    {
     "file": "src/components/Layout.tsx",
     "text": "N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite."
+   },
+   {
+    "file": "src/components/MobileHomeGate.tsx",
+    "text": "viewport de celular e não pode encontrar `noindex` na página inicial."
    },
    {
     "file": "src/components/ProductDescription.tsx",
@@ -19369,8 +19373,8 @@
    {
     "file": "src/pages/FeedPage.tsx",
     "name": "FeedPage",
-    "params": "",
-    "body": "const source = useFeedSource(); return ( <> <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
+    "params": "{ asHome = false }: { asHome?: boolean }",
+    "body": "const source = useFeedSource(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -19848,7 +19852,7 @@
    },
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
-    "name": "a barra inferior tem as quatro saídas e o contador da seleção"
+    "name": "a barra inferior tem as cinco saídas e o contador da seleção"
    },
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
@@ -19861,6 +19865,14 @@
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
     "name": "a barra lateral guarda o item e mantém o foco no feed"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "o último item fecha o feed com as saídas institucionais"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "a barra leva ao conteúdo institucional que saiu da raiz"
    },
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
@@ -26085,6 +26097,30 @@
    {
     "file": "src/components/Layout.viewportHeight.test.tsx",
     "name": "publica a altura da janela visual e acompanha o teclado"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "porta da home mobile (Z-055)"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "flag desligada mantém a home mesmo no celular"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "flag ligada no celular abre o feed como raiz indexável"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "flag ligada em tela larga continua na home"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "girar o celular sem flag não troca a home"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "girar para paisagem com flag troca para a home e volta ao feed"
    },
    {
     "file": "src/components/OfflineBanner.test.tsx",
@@ -45883,7 +45919,7 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "path": "e2e/feed-shell.mobile.spec.ts",
-   "lines": 115,
+   "lines": 143,
    "is_test": true,
    "rule_comments": [
     "Z-051/Z-054: a casca do feed só existe no celular, então este arquivo roda apenas"
@@ -45891,10 +45927,12 @@
    "tests": [
     "feed de tela cheia",
     "mostra um item por tela, anuncia a posição e avança pelas setas",
-    "a barra inferior tem as quatro saídas e o contador da seleção",
+    "a barra inferior tem as cinco saídas e o contador da seleção",
     "o feed não rola na horizontal no celular",
     "salvar um brinde do feed coloca o item na seleção",
     "a barra lateral guarda o item e mantém o foco no feed",
+    "o último item fecha o feed com as saídas institucionais",
+    "a barra leva ao conteúdo institucional que saiu da raiz",
     "toque duplo no card guarda o brinde",
     "toque longo abre a ficha em folha inferior"
    ]
@@ -46434,7 +46472,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 539,
+   "lines": 546,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -51583,7 +51621,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 213,
+   "lines": 215,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -51591,7 +51629,7 @@
    "routes": [
     {
      "path": "/",
-     "component": "HomePage",
+     "component": "MobileHomeGate",
      "guard": "",
      "roles": []
     },
@@ -51915,6 +51953,13 @@
    "rule_comments": [
     "O banco pode registrar o bounce sem data: a restrição existe e não pode sumir da tela.",
     "Os resultados ficam apenas em memória — nada é gravado no navegador."
+   ]
+  },
+  "src/components/BrandManifesto.tsx": {
+   "path": "src/components/BrandManifesto.tsx",
+   "lines": 54,
+   "exports": [
+    "function BrandManifesto"
    ]
   },
   "src/components/Breadcrumbs.test.tsx": {
@@ -52296,6 +52341,36 @@
    "tests": [
     "Layout — altura da janela visual (N-182)",
     "publica a altura da janela visual e acompanha o teclado"
+   ]
+  },
+  "src/components/MobileHomeGate.test.tsx": {
+   "path": "src/components/MobileHomeGate.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "FeedPage",
+     "params": "{ asHome }: { asHome?: boolean }",
+     "body": "("
+    }
+   ],
+   "tests": [
+    "porta da home mobile (Z-055)",
+    "flag desligada mantém a home mesmo no celular",
+    "flag ligada no celular abre o feed como raiz indexável",
+    "flag ligada em tela larga continua na home",
+    "girar o celular sem flag não troca a home",
+    "girar para paisagem com flag troca para a home e volta ao feed"
+   ]
+  },
+  "src/components/MobileHomeGate.tsx": {
+   "path": "src/components/MobileHomeGate.tsx",
+   "lines": 21,
+   "exports": [
+    "function MobileHomeGate"
+   ],
+   "rule_comments": [
+    "viewport de celular e não pode encontrar `noindex` na página inicial."
    ]
   },
   "src/components/OfflineBanner.test.tsx": {
@@ -52730,7 +52805,7 @@
   },
   "src/components/feed/FeedBar.tsx": {
    "path": "src/components/feed/FeedBar.tsx",
-   "lines": 44,
+   "lines": 50,
    "exports": [
     "function FeedBar"
    ],
@@ -52839,7 +52914,7 @@
   },
   "src/components/feed/feedItems.test.tsx": {
    "path": "src/components/feed/feedItems.test.tsx",
-   "lines": 96,
+   "lines": 103,
    "is_test": true,
    "tests": [
     "registro do feed (Z-052)",
@@ -52852,7 +52927,7 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 142,
+   "lines": 160,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -52862,6 +52937,7 @@
     "interface FeedTrendItem",
     "interface FeedBehindTheScenesItem",
     "interface FeedAccountItem",
+    "interface FeedClosingItem",
     "type FeedItem",
     "interface FeedRenderContext",
     "type FeedRenderer",
@@ -52873,7 +52949,7 @@
    "enums": [
     {
      "name": "FeedItemKind",
-     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta"
+     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho"
     }
    ],
    "calc_fns": [
@@ -52910,7 +52986,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 78,
+   "lines": 90,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -52937,6 +53013,13 @@
    "lines": 32,
    "exports": [
     "function BehindTheScenesFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/ClosingFeedItem.tsx": {
+   "path": "src/components/feed/renderers/ClosingFeedItem.tsx",
+   "lines": 35,
+   "exports": [
+    "function ClosingFeedItem"
    ]
   },
   "src/components/feed/renderers/IdeaFeedItem.tsx": {
@@ -57499,7 +57582,7 @@
   },
   "src/pages/AboutPage.tsx": {
    "path": "src/pages/AboutPage.tsx",
-   "lines": 47,
+   "lines": 50,
    "exports": [
     "function AboutPage"
    ]
@@ -57981,15 +58064,15 @@
   },
   "src/pages/FeedPage.tsx": {
    "path": "src/pages/FeedPage.tsx",
-   "lines": 33,
+   "lines": 37,
    "exports": [
     "function FeedPage"
    ],
    "calc_fns": [
     {
      "name": "FeedPage",
-     "params": "",
-     "body": "const source = useFeedSource(); return ( <> <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
+     "params": "{ asHome = false }: { asHome?: boolean }",
+     "body": "const source = useFeedSource(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
     }
    ]
   },
@@ -58007,7 +58090,7 @@
   },
   "src/pages/HomePage.tsx": {
    "path": "src/pages/HomePage.tsx",
-   "lines": 382,
+   "lines": 346,
    "exports": [
     "function HomePage"
    ]
@@ -61188,7 +61271,7 @@
   },
   "tests/ui/ancoras-de-rolagem.test.ts": {
    "path": "tests/ui/ancoras-de-rolagem.test.ts",
-   "lines": 32,
+   "lines": 37,
    "is_test": true,
    "tests": [
     "N-116 · âncoras de rolagem se distinguem da troca de rota",
@@ -61796,10 +61879,39 @@
   }
  },
  "git": {
-  "sha": "62ad553f6603bd1acbf68145b1e5cad28132b4d1",
+  "sha": "399f0dc2ffbd0e4cdc62d19a3f5180d60948d76e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "399f0dc",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "e2e/feed-shell.mobile.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/App.tsx",
+     "src/components/BrandManifesto.tsx",
+     "src/components/MobileHomeGate.test.tsx",
+     "src/components/MobileHomeGate.tsx",
+     "src/components/feed/FeedBar.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/feedItems.test.tsx",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/ClosingFeedItem.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/pages/AboutPage.tsx",
+     "src/pages/FeedPage.tsx",
+     "src/pages/HomePage.tsx",
+     "tests/check-performance-budget.node.mjs",
+     "tests/ui/ancoras-de-rolagem.test.ts"
+    ]
+   },
    {
     "sha": "62ad553",
     "date": "2026-12-13",
@@ -62231,17 +62343,6 @@
      "tests/api/notification-events-resend.test.ts",
      "tests/api/notification-events-whatsapp.test.ts"
     ]
-   },
-   {
-    "sha": "199ba9c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/customerAccount.rpc.test.ts",
-     "src/lib/customerAccount.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -62251,19 +62352,35 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    8
+    9
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    8
+    9
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    7
    ],
    [
     "src/styles.css",
     6
+   ],
+   [
+    "src/components/feed/feed.css",
+    4
+   ],
+   [
+    "e2e/feed-shell.mobile.spec.ts",
+    3
+   ],
+   [
+    "src/components/feed/feedItems.ts",
+    3
+   ],
+   [
+    "src/components/feed/useFeedSource.ts",
+    3
    ],
    [
     "scripts/analytics-contract-baseline.json",
@@ -62271,10 +62388,6 @@
    ],
    [
     "src/components/feed/FeedShell.tsx",
-    3
-   ],
-   [
-    "src/components/feed/feed.css",
     3
    ],
    [
@@ -62290,39 +62403,27 @@
     3
    ],
    [
-    "e2e/feed-shell.mobile.spec.ts",
+    "docs/inventario-afirmacoes/INVENTARIO.md",
     2
    ],
    [
-    "src/components/feed/useFeedPosition.ts",
+    "docs/inventario-afirmacoes/afirmacoes.json",
     2
    ],
    [
-    "src/components/feed/FeedShell.test.tsx",
+    "src/App.tsx",
     2
    ],
    [
-    "src/components/feed/feedItems.ts",
+    "src/components/feed/FeedBar.tsx",
     2
    ],
    [
-    "src/components/feed/useFeedSource.ts",
+    "src/components/feed/feedItems.test.tsx",
     2
    ],
    [
-    "src/pages/BackofficePage.tsx",
-    2
-   ],
-   [
-    "src/lib/storageKeys.ts",
-    2
-   ],
-   [
-    "src/pages/QuotePage.context.test.tsx",
-    2
-   ],
-   [
-    "e2e/product-pack.spec.ts",
+    "src/pages/FeedPage.tsx",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62ad553f66` · branch `main` · 2026-12-13 04:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `399f0dc2ff` · branch `main` · 2026-12-13 05:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -879,7 +879,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | QuoteResponseChannel | whatsapp \| email \| telefone \| sem-preferencia | `src/types.ts` |
 | QuoteBrandAssetStatus | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda | `src/types.ts` |
 | QuoteDeadlineFlexibility | flexivel \| data-fixa | `src/types.ts` |
-| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta | `src/components/feed/feedItems.ts` |
+| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho | `src/components/feed/feedItems.ts` |
 | NavigationSurface | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results | `src/lib/analytics.ts` |
 | OverlayName | selection \| mobile_menu \| filters \| comparison \| dialog | `src/lib/analytics.ts` |
 | OverlayTrigger | header \| floating \| card \| product \| kit \| auto \| button | `src/lib/analytics.ts` |
@@ -1188,9 +1188,9 @@ _nenhum item encontrado_
   ```
   const updated = new URLSearchParams(params); if (next.q !== undefined) next.q ? updated.set('q', next.q) : updated.delete('q'); if (next.status !== undefined) next.status ? updated.set('status', next.status) : updated.delete('status'); if (next.page !== undefined && next.page > 1) updated.set('page', String(next.page)); else updated.delete('page'); setParams(updated, { replace: true });
   ```
-- **FeedPage()** — `src/pages/FeedPage.tsx`
+- **FeedPage({ asHome = false }: { asHome?: boolean })** — `src/pages/FeedPage.tsx`
   ```
-  const source = useFeedSource(); return ( <> <Seo title="Feed de brindes — Promo Brindes" description="Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha." path="/feed" noIndex /> <FeedShell items={source.items} label="Feed de brindes" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );
+  const source = useFeedSource(); return ( <> {asHome ? ( <Seo path="/" /> ) : ( <Seo title="Feed de brindes — Promo Brindes" description="Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha." path="/feed" noIndex /> )} <FeedShell items={source.items} label="Feed de brindes" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );
   ```
 - **applyPending(id: string)** — `src/pages/KitBuilderPage.tsx`
   ```
@@ -1816,7 +1816,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4157 testes em 380 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4165 testes em 381 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1943,6 +1943,7 @@ _nenhum item encontrado_
 | `tests/api/health.test.ts` | 11 | PF-75: /api/health confere a configuração do banco sem expor segredo · responde 200 quando o deployment aponta para o projeto isolado do site · responde 503 backend_not_configured quando falta variável obrigatória · rejeita o banco canônico com unsafe_database_target … |
 | `tests/api/site-origin.test.ts` | 11 | allowedSiteOrigins · sem configuracao devolve conjunto vazio (falha fechada) · producao aceita exatamente a origem configurada · rejeita origin com caminho, com barra final ou com porta implicita … |
 | `tests/ui/pagina-atual-e-aviso.test.ts` | 11 | N-131 · página atual nas três superfícies · a ficha de produto e as rotas filhas contam como a seção dona · o orçamento e a área do cliente contam com suas rotas filhas · o rodapé usa a mesma regra do menu … |
+| `e2e/feed-shell.mobile.spec.ts` | 10 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql` | 10 | anon não marca intenção de disparo · worker limitado pode marcar a intenção antes de chamar a Meta · orçamento com opt-in WhatsApp é criado · worker reivindica o WhatsApp … |
 | `src/components/ProductDescription.test.tsx` | 10 | descrição compacta e segura do produto · preserva texto curto sem exigir expansão · usa o resumo editorial no estado compacto e revela a descrição integral · limita um resumo longo antes de revelar a descrição integral … |
 | `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
@@ -1963,7 +1964,6 @@ _nenhum item encontrado_
 | `tests/stage-app-shell.node.mjs` | 9 | copia o HTML do build byte a byte e não deixa arquivo temporário · aceita as variações de marcação que a função serverless aceita · reprova build sem root ou sem script de /assets e não grava o destino · reprova página de proteção da Vercel, que a função recusaria com 503 … |
 | `tests/api/product-page.test.ts` | 9 | HTML inicial de fichas de produto · escapa conteúdo de catálogo no head e no JSON-LD · Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript · entrega produto com metadados específicos e schema sem virar checkout … |
 | `tests/ui/aviso-de-rascunho.test.ts` | 9 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
-| `e2e/feed-shell.mobile.spec.ts` | 8 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as quatro saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
 | `src/components/CatalogFeedback.test.tsx` | 8 | nova tentativa com estado próprio (N-093) · mostra que está tentando e não aceita novo clique · sem nova tentativa (produto inexistente) não mostra o botão · estado vazio com remoção filtro a filtro (N-169) … |
 | `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
@@ -2004,6 +2004,7 @@ _nenhum item encontrado_
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
+| `src/components/MobileHomeGate.test.tsx` | 6 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
 | `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
@@ -2119,8 +2120,7 @@ _nenhum item encontrado_
 | `src/components/RouteProgress.test.tsx` | 3 | RouteProgress (N-075) · não aparece numa troca rápida · aparece com papel de progresso depois do atraso e some ao trocar de rota |
 | `src/components/SearchAutocomplete.recent.test.tsx` | 3 | buscas recentes (N-170) · lista os termos guardados e permite limpar o histórico · guarda o termo submetido e reenvia ao escolher a recente |
 | `src/components/feed/FeedBar.test.tsx` | 3 | FeedBar (Z-053) · leva ao início, à busca, à seleção e ao login, mostrando o contador · troca o login pela conta quando o cliente já entrou |
-| `src/components/product/DownloadPackButton.test.tsx` | 3 | DownloadPackButton · gera o PDF no clique, salva o arquivo e registra o evento com sku e cor · falha de rede na foto não trava o pack |
-| … +80 linhas — lista completa em `context.json` | | |
+| … +81 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2244,6 +2244,7 @@ _nenhum item encontrado_
 | excluímos somente os modificadores/targets que o React Router deixa o | `src/components/Layout.tsx` |
 | N-060: o item ativo do menu de celular é marcado por aria-current (regra em styles.css). | `src/components/Layout.tsx` |
 | N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite. | `src/components/Layout.tsx` |
+| viewport de celular e não pode encontrar `noindex` na página inicial. | `src/components/MobileHomeGate.tsx` |
 | Catálogo é conteúdo externo: apenas texto e negrito, nunca HTML executável. | `src/components/ProductDescription.tsx` |
 | Move apenas a faixa de miniaturas, sem puxar a rolagem da página. | `src/components/ProductGallery.tsx` |
 | N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode | `src/components/QuoteDrawer.tsx` |

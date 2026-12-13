@@ -11,7 +11,9 @@
  "urls": [
   {
    "protegida": false,
-   "wrappers": [],
+   "wrappers": [
+    "MobileHomeGate"
+   ],
    "pai": null,
    "indice": false,
    "lazy": true,
@@ -56,7 +58,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 54
   },
   {
    "protegida": false,
@@ -1125,7 +1127,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -1622,7 +1624,7 @@
     "EXPERIMENTS_ENABLED"
    ],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 19
   }
  ],
  "rotas_http_backend": [

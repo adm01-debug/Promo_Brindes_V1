@@ -31,7 +31,7 @@
    "hooks_exportados": [
     "useFeedSource"
    ],
-   "linhas": 78,
+   "linhas": 90,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],
@@ -258,9 +258,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 1
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/MobileHomeGate.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/lib/useNearViewport.ts",
