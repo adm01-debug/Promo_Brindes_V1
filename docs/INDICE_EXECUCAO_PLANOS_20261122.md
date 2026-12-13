@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 21:02 UTC · HEAD em `238e2609` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 21:58 UTC · HEAD em `d9ea034f` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 70 | 230 |
-| **Total** | **690** | **460** | **230** |
+| Plano Z — `docs/plano-z/` | 300 | 71 | 229 |
+| **Total** | **690** | **461** | **229** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -479,6 +479,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-075` | Eventos de visualização | `src/components/feed/FeedShell.tsx:186`<br>`src/lib/feedViews.test.ts:11`<br>`src/lib/feedViews.ts:4` |
 | `Z-076` | Acessibilidade do feed | `e2e/feed-a11y.mobile.spec.ts:5`<br>`scripts/check-performance-budget.mjs:13` |
 | `Z-077` | Desempenho do feed | `e2e/feed-viewports.mobile.spec.ts:5`<br>`e2e/feed-viewports.mobile.spec.ts:48`<br>`e2e/helpers/overflow.ts:3` |
+| `Z-078` | Desktop inalterado | `e2e/desktop-inalterado.spec.ts:4`<br>`e2e/desktop-inalterado.spec.ts:73` |
 | `Z-079` | Experiência 12 no feed: falha de carga | `e2e/feed-shell.mobile.spec.ts:14`<br>`e2e/feed-shell.mobile.spec.ts:198`<br>`src/components/feed/FeedShell.test.tsx:137` |
 | `Z-080` | Link "versão completa" no mobile | `e2e/feed-shell.mobile.spec.ts:183`<br>`scripts/check-performance-budget.mjs:12`<br>`src/components/MobileHomeGate.test.tsx:97` |
 | `Z-081` | Spec e2e do fluxo feed → salvar → briefing | `e2e/feed-to-briefing.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:557` |

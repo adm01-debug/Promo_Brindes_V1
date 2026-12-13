@@ -163,7 +163,7 @@ Depende: Z-076 · Gate: C
 
 ### Z-078 · Desktop inalterado
 Depende: Z-055, Z-060 · Gate: C
-- [ ] Snapshots Playwright de `desktop-chromium` para `/`, `/catalogo` e `/produto/<sku>` idênticos ao `main` anterior ao bloco (diff visual zero)
+- [x] Snapshots Playwright de `desktop-chromium` para `/`, `/catalogo` e `/produto/<sku>` idênticos ao `main` anterior ao bloco (diff visual zero)
 
 ### Z-079 · Experiência 12 no feed: falha de carga
 Origem: `HomePage.loadFailure.test.tsx`, `OfflineBanner.tsx` · Toca: `FeedShell.tsx` · Depende: Z-056 · Gate: C, T
