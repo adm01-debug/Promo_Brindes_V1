@@ -1,0 +1,165 @@
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { positionBand, trackFunnelEvent } from '../../lib/analytics';
+import { reportClientError } from '../../lib/clientObservability';
+import { FEED_RENDERERS, feedAnalyticsType, type FeedItem } from './feedItems';
+import { useFeedPosition } from './useFeedPosition';
+import './feed.css';
+
+export interface FeedShellProps {
+  items: FeedItem[];
+  /** Nome do feed anunciado ao leitor de tela; vem da página. */
+  label: string;
+  loading?: boolean;
+  failed?: boolean;
+  onRetry?: () => void;
+}
+
+/** G16: esqueleto com a forma do item — nunca spinner — e sem salto na troca. */
+function FeedSkeleton() {
+  return (
+    <div className="feed-skeleton" aria-hidden="true">
+      <span className="feed-skeleton__media" />
+      <span className="feed-skeleton__line" />
+      <span className="feed-skeleton__line feed-skeleton__line--short" />
+      <span className="feed-skeleton__actions" />
+    </div>
+  );
+}
+
+/**
+ * Mede o cabeçalho do layout para o feed ocupar o resto da tela sem número
+ * mágico: em tela baixa ou fonte grande o cabeçalho cresce e o item encolhe.
+ */
+function useHeaderOffset() {
+  const [offset, setOffset] = useState(0);
+  useEffect(() => {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const measure = () => setOffset(header.getBoundingClientRect().height);
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+  return offset;
+}
+
+/**
+ * Z-051: casca do feed — um item por tela, com a janela virtual de cinco itens
+ * (atual + dois de cada lado) e a posição devolvida ao voltar para a aba.
+ */
+export function FeedShell({ items, label, loading = false, failed = false, onRetry }: FeedShellProps) {
+  const count = items.length;
+  const headerOffset = useHeaderOffset();
+  const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count);
+  const viewedRef = useRef(new Set<string>());
+
+  // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada —
+  // rolar para cima e para baixo não infla `feed_item_view`.
+  useEffect(() => {
+    const item = items[activeIndex];
+    if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) return;
+    viewedRef.current.add(item.id);
+    trackFunnelEvent('feed_item_view', {
+      item_tipo: feedAnalyticsType(item.kind),
+      posicao_faixa: positionBand(activeIndex + 1),
+    });
+  }, [activeIndex, items]);
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const step = event.key === 'ArrowDown' || event.key === 'PageDown' ? 1
+      : event.key === 'ArrowUp' || event.key === 'PageUp' ? -1 : 0;
+    if (step !== 0) {
+      event.preventDefault();
+      goTo(activeIndex + step);
+      return;
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      goTo(count - 1);
+    }
+  }
+
+  const offsetStyle = { '--feed-top-offset': `${headerOffset}px` } as CSSProperties;
+
+  if (loading) {
+    return (
+    <div className="feed" style={offsetStyle}>
+        <FeedSkeleton />
+      </div>
+    );
+  }
+
+  if (failed) {
+    return (
+      <div className="feed feed--message" style={offsetStyle}>
+        <p>Não conseguimos carregar o feed agora.</p>
+        {onRetry && <button type="button" className="button button--outline" onClick={onRetry}>Tentar de novo</button>}
+      </div>
+    );
+  }
+
+  if (!count) {
+    return (
+      <div className="feed feed--message" style={offsetStyle}>
+        <p>Nenhum item para mostrar agora.</p>
+        <Link className="button button--outline" to="/catalogo">Ver o catálogo</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="feed" style={offsetStyle}>
+      {/* O feed é visual: o título existe para leitores de tela e para as
+          checagens de "toda rota tem h1" da suíte. */}
+      <h1 className="sr-only">Feed de brindes</h1>
+      {/* WCAG 2.1.1: a lista rola por teclado, então precisa receber foco e
+        escutar as setas; o container é o próprio controle de rolagem. */}
+      {/* eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions */}
+      <div
+        className="feed__viewport"
+        ref={containerRef}
+        // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
+        tabIndex={0}
+        role="group"
+        aria-roledescription="carrossel vertical"
+        aria-label={label}
+        onKeyDown={handleKeyDown}
+      >
+        <div className="feed__track" style={{ height: itemHeight > 0 ? `${count * itemHeight}px` : undefined }}>
+          {itemHeight > 0 && items.slice(visible.start, visible.end + 1).map((item, offset) => {
+            const index = visible.start + offset;
+            const Renderer = FEED_RENDERERS[item.kind];
+            if (!Renderer) {
+              reportClientError(new Error(`Tipo de item do feed sem renderizador: ${String(item.kind)}`));
+              return null;
+            }
+            return (
+              <div
+                key={item.id}
+                className="feed__item"
+                role="group"
+                aria-roledescription="item"
+                aria-label={`Item ${index + 1} de ${count}`}
+                style={{ height: `${itemHeight}px`, transform: `translateY(${index * itemHeight}px)` }}
+              >
+                <Renderer item={item} context={{ index, count }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <p className="feed__status" role="status" aria-live="polite">
+        <span>Item </span><span>{activeIndex + 1}</span><span> de </span><span>{count}</span>
+      </p>
+    </div>
+  );
+}

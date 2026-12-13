@@ -64,13 +64,13 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-048 | Mockup: feed de tendências e página do presente | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-049 | Registro das aprovações | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-050 | Relatório do bloco B | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-051 | Casca `FeedShell` | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
-| Z-052 | Tipos de item do feed e registro de renderizadores | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
-| Z-053 | Barra inferior fixa | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-051 | Casca `FeedShell` | em revisao (PR) | #581 | `64eaa0c7` | casca, janela de 5, teclado, esqueleto, tema escuro, paisagem e fallback de `dvh` em `src/components/feed/`; 8 testes unitarios + 4 e2e mobile + 4 e2e paisagem/tablet verdes; build e orcamento de assets aprovados. Pendente: `browserslist` explicito (X19) e conferencia manual do modo escuro forcado (X03) |
+| Z-052 | Tipos de item do feed e registro de renderizadores | parcial (uniao `FeedItem` + `FEED_RENDERERS` na PR da Z-051; faltam renderizadores de ideia/kit/tendencia/pergunta) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-053 | Barra inferior fixa | parcial (`FeedBar.tsx` na PR da Z-051; falta a barra lateral Z-054) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-054 | Barra lateral do item (salvar, compartilhar, abrir) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-055 | Home mobile passa a ser o feed (atrás da flag) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
-| Z-056 | Fonte de dados do feed inicial | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
-| Z-057 | Card-quadro de produto | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-056 | Fonte de dados do feed inicial | parcial (`useFeedSource.ts` curadoria -> featured -> catalogo) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-057 | Card-quadro de produto | parcial (`renderers/ProductFeedItem.tsx`) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-058 | Item "pergunta" (Experiência 1, CA016/CA021) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-059 | Item "ideia" e item "kit" | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-060 | Catálogo mobile vira rolagem contínua (atrás da flag) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |

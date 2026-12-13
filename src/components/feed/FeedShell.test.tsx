@@ -1,0 +1,98 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { FeedShell } from './FeedShell';
+import type { FeedItem } from './feedItems';
+import type { CatalogProduct } from '../../types';
+
+const mocks = vi.hoisted(() => ({
+  track: vi.fn(),
+  report: vi.fn(),
+  addProduct: vi.fn(),
+}));
+
+vi.mock('../../lib/analytics', () => ({
+  positionBand: (position: number) => (position <= 3 ? 'topo' : 'meio'),
+  trackFunnelEvent: mocks.track,
+}));
+vi.mock('../../lib/clientObservability', () => ({ reportClientError: mocks.report }));
+vi.mock('../../context/quoteCart', () => ({
+  useQuoteCart: () => ({ items: [], itemCount: 0, addProduct: mocks.addProduct, setDrawerOpen: vi.fn() }),
+}));
+
+const product = {
+  id: 'p1', name: 'Caneca térmica', sku: 'P-1', slug: 'caneca-termica',
+  imageUrl: 'https://example.test/caneca.webp', shortDescription: 'Aço inox 500 ml',
+  mainCategoryId: null, minQuantity: 50, colors: [], isNew: false, isFeatured: true,
+  isBestseller: false, isKit: false, allowsPersonalization: true,
+} as unknown as CatalogProduct;
+
+const items: FeedItem[] = [
+  { kind: 'produto', id: 'a', product },
+  { kind: 'conta', id: 'b' },
+  { kind: 'produto', id: 'c', product: { ...product, id: 'p2', name: 'Garrafa', slug: 'garrafa' } },
+];
+
+describe('FeedShell (Z-051)', () => {
+  beforeEach(() => {
+    // O jsdom não calcula layout: a altura do item vem da medida do contêiner.
+    Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, get: () => 600 });
+    window.sessionStorage.clear();
+  });
+
+  afterEach(() => {
+    mocks.track.mockReset();
+    mocks.report.mockReset();
+    mocks.addProduct.mockReset();
+  });
+
+  it('anuncia o carrossel vertical e a posição do item', () => {
+    render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    const viewport = screen.getByRole('group', { name: 'Feed de brindes' });
+    expect(viewport).toHaveAttribute('aria-roledescription', 'carrossel vertical');
+    expect(screen.getByRole('group', { name: 'Item 1 de 3' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Item 1 de 3');
+  });
+
+  it('avança e volta um item pelas setas e por PageDown/PageUp', () => {
+    render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    const viewport = screen.getByRole('group', { name: 'Feed de brindes' });
+    fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    expect(screen.getByRole('status')).toHaveTextContent('Item 2 de 3');
+    fireEvent.keyDown(viewport, { key: 'PageDown' });
+    expect(screen.getByRole('status')).toHaveTextContent('Item 3 de 3');
+    // No fim da lista a seta não escapa do intervalo.
+    fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    expect(screen.getByRole('status')).toHaveTextContent('Item 3 de 3');
+    fireEvent.keyDown(viewport, { key: 'ArrowUp' });
+    expect(screen.getByRole('status')).toHaveTextContent('Item 2 de 3');
+  });
+
+  it('devolve a posição salva na sessão ao voltar para o feed', () => {
+    window.sessionStorage.setItem('promo-brindes:feed-position:v1', '2');
+    render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    expect(screen.getByRole('status')).toHaveTextContent('Item 3 de 3');
+  });
+
+  it('registra uma visualização por item, sem inflar ao rolar para cima e para baixo', () => {
+    render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
+    const viewport = screen.getByRole('group', { name: 'Feed de brindes' });
+    fireEvent.keyDown(viewport, { key: 'ArrowDown' });
+    fireEvent.keyDown(viewport, { key: 'ArrowUp' });
+    const viewed = mocks.track.mock.calls.filter(([name]) => name === 'feed_item_view').map(([, payload]) => payload.item_tipo);
+    expect(viewed).toEqual(['produto', 'combinacao']);
+  });
+
+  it('não quebra com tipo de item desconhecido e reporta o erro', () => {
+    const desconhecido = { kind: 'bastidores', id: 'x' } as unknown as FeedItem;
+    render(<MemoryRouter><FeedShell items={[desconhecido]} label="Feed de brindes" /></MemoryRouter>);
+    expect(screen.getByRole('status')).toHaveTextContent('Item 1 de 1');
+    expect(mocks.report).toHaveBeenCalled();
+  });
+
+  it('mostra o esqueleto do item enquanto carrega, nunca spinner', () => {
+    render(<MemoryRouter><FeedShell items={[]} label="Feed de brindes" loading /></MemoryRouter>);
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Feed de brindes' })).not.toBeInTheDocument();
+  });
+});

@@ -34,6 +34,8 @@ const routes = [
   { path: '/datas-comemorativas', label: 'agenda de datas' },
   { path: '/contato', label: 'contato' },
   { path: '/entrar', label: 'acesso do cliente' },
+  // Z-051: a casca do feed também precisa caber em tela baixa (paisagem).
+  { path: '/feed', label: 'feed' },
 ];
 
 test('rotas principais não rolam na horizontal no perfil atual (N-190)', async ({ page }) => {
@@ -108,4 +110,24 @@ test('a navegação principal alcança o último link no perfil atual (N-190)', 
   const href = String(await lastLink.getAttribute('href'));
   await lastLink.click();
   await expect(page).toHaveURL(new RegExp(`${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+});
+
+test('feed em tela baixa: foto à esquerda e texto à direita (B03)', async ({ page }) => {
+  const size = page.viewportSize();
+  // Mesma condição da media query em feed.css: deitado e baixo.
+  test.skip(!size || size.width <= size.height || size.height > 620, 'medição só faz sentido em tela deitada e baixa');
+
+  await mockCatalog(page);
+  await page.goto('/feed');
+
+  const item = page.locator('.feed-product').first();
+  await expect(item).toBeVisible();
+  const [media, body] = await Promise.all([
+    item.locator('.feed-product__media').boundingBox(),
+    item.locator('.feed-product__body').boundingBox(),
+  ]);
+  expect(media, 'o item do feed não tem foto').not.toBeNull();
+  expect(body, 'o item do feed não tem texto').not.toBeNull();
+  // Foto termina antes de o texto começar: lado a lado, não empilhados.
+  expect(media!.x + media!.width).toBeLessThanOrEqual(body!.x + 1);
 });
