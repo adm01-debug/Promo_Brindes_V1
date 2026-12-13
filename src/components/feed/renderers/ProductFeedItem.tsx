@@ -3,8 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../../../context/quoteCart';
 import { trackFunnelEvent } from '../../../lib/analytics';
 import { productLinkState } from '../../../lib/catalogReturn';
-import { replaceBrokenProductImage } from '../../../lib/images';
 import { resolveProductBadge } from '../../../lib/productBadges';
+import { BlurImage } from '../../media/BlurImage';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
 
 /** Z-052: produto ocupa a tela inteira, um por vez, com a imagem em 560 px. */
@@ -29,17 +29,14 @@ export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderC
   return (
     <article className="feed-product">
       <Link className="feed-product__media" to={`/produto/${product.slug}`} state={linkState} aria-label={`Ver ${product.name}`}>
-        <img
+        <BlurImage
           src={product.imageUrl}
           alt={product.name}
-          width="560"
-          height="560"
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="feed-product__image"
+          width={560}
+          height={560}
+          blurhash={product.blurhash}
+          imageClassName="feed-product__image"
           style={{ viewTransitionName: 'product-photo' }}
-          onError={replaceBrokenProductImage}
         />
         {badge === 'new' && <span className="badge badge--new feed-product__badge">Novidade</span>}
         {badge === 'kit' && <span className="badge badge--kit feed-product__badge">Kit</span>}

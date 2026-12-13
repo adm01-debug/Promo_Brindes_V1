@@ -1,6 +1,6 @@
 ﻿import { Lightbulb } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { replaceBrokenProductImage } from '../../../lib/images';
+import { BlurImage } from '../../media/BlurImage';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
 
 /** Z-052/Z-059: ideia editorial — título, uma frase e a curadoria que abre o tema. */
@@ -17,15 +17,12 @@ export function IdeaFeedItem({ item }: { item: FeedItem; context: FeedRenderCont
           <ul className="feed-card__thumbs">
             {products.map((product) => (
               <li key={product.id}>
-                <img
+                <BlurImage
                   src={product.imageUrl}
                   alt={product.name}
-                  width="96"
-                  height="96"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={replaceBrokenProductImage}
+                  width={96}
+                  height={96}
+                  blurhash={product.blurhash}
                 />
               </li>
             ))}
