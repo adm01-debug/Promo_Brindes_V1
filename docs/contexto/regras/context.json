@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7ce02621b0c80341a7f0b0d5bfc9dbf61f9a3606",
+  "sha": "8531de8da13855704726f66612a75a0fd31087cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 02:57 UTC",
-  "files_total": 1162,
-  "code_files": 820,
-  "code_lines": 126596,
+  "generated_at": "2026-12-13 03:31 UTC",
+  "files_total": 1168,
+  "code_files": 826,
+  "code_lines": 126902,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3af4e76687d56312",
+ "facts_hash": "3d67b6eb66a253cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 401,
-   ".tsx": 162,
+   ".tsx": 168,
    ".sql": 154,
    ".mjs": 94,
    ".py": 8,
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 41
    },
    {
     "path": "/ideias",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 89,
+  "components_count": 95,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11212,7 +11212,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25346,
+   "lines": 25354,
    "tables": [
     "a",
     "contacts",
@@ -11580,8 +11580,8 @@
   },
   {
    "module": "src/components",
-   "files": 83,
-   "lines": 7817,
+   "files": 89,
+   "lines": 8115,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11717,15 +11717,15 @@
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/FeedShell.test.tsx",
     "src/components/feed/FeedShell.tsx",
+    "src/components/feed/feedItems.test.tsx",
     "src/components/feed/feedItems.ts",
     "src/components/feed/useFeedPosition.ts",
     "src/components/feed/useFeedSource.ts",
     "src/components/feed/renderers/AccountFeedItem.tsx",
-    "src/components/feed/renderers/ProductFeedItem.tsx",
-    "src/components/media/ShortVideo.test.tsx",
-    "src/components/media/ShortVideo.tsx",
-    "src/components/product/DownloadPackButton.test.tsx",
-    "src/components/product/DownloadPackButton.tsx"
+    "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+    "src/components/feed/renderers/IdeaFeedItem.tsx",
+    "src/components/feed/renderers/KitFeedItem.tsx",
+    "src/components/feed/renderers/ProductFeedItem.tsx"
    ]
   },
   {
@@ -13435,7 +13435,7 @@
    {
     "file": "src/components/feed/feedItems.ts",
     "name": "FeedItemKind",
-    "values": "produto | ideia | kit | tendencia | pergunta | conta"
+    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -19204,13 +19204,19 @@
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedShell",
     "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
-    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) retu …"
+    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) ret …"
    },
    {
     "file": "src/components/feed/feedItems.ts",
     "name": "feedAnalyticsType",
     "params": "kind: FeedItemKind",
     "body": "return ANALYTICS_TYPE[kind];"
+   },
+   {
+    "file": "src/components/feed/feedItems.ts",
+    "name": "feedRendererFor",
+    "params": "kind: string",
+    "body": "return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -26391,6 +26397,30 @@
    {
     "file": "src/components/feed/FeedShell.test.tsx",
     "name": "mostra o esqueleto do item enquanto carrega, nunca spinner"
+   },
+   {
+    "file": "src/components/feed/feedItems.test.tsx",
+    "name": "registro do feed (Z-052)"
+   },
+   {
+    "file": "src/components/feed/feedItems.test.tsx",
+    "name": "todo tipo da união tem renderizador"
+   },
+   {
+    "file": "src/components/feed/feedItems.test.tsx",
+    "name": "tipo desconhecido não quebra: devolve undefined em vez de renderizador"
+   },
+   {
+    "file": "src/components/feed/feedItems.test.tsx",
+    "name": "todo tipo vira um dos três tipos do funil"
+   },
+   {
+    "file": "src/components/feed/feedItems.test.tsx",
+    "name": "bastidores mostra a linha de "
+   },
+   {
+    "file": "src/components/feed/feedItems.test.tsx",
+    "name": "pergunta deixa "
    },
    {
     "file": "src/components/media/ShortVideo.test.tsx",
@@ -46297,7 +46327,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 515,
+   "lines": 523,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -52631,13 +52661,26 @@
     {
      "name": "FeedShell",
      "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
-     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) retu …"
+     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) ret …"
     }
+   ]
+  },
+  "src/components/feed/feedItems.test.tsx": {
+   "path": "src/components/feed/feedItems.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "registro do feed (Z-052)",
+    "todo tipo da união tem renderizador",
+    "tipo desconhecido não quebra: devolve undefined em vez de renderizador",
+    "todo tipo vira um dos três tipos do funil",
+    "bastidores mostra a linha de ",
+    "pergunta deixa "
    ]
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 101,
+   "lines": 142,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -52645,18 +52688,20 @@
     "interface FeedIdeaItem",
     "interface FeedKitItem",
     "interface FeedTrendItem",
+    "interface FeedBehindTheScenesItem",
     "interface FeedAccountItem",
     "type FeedItem",
     "interface FeedRenderContext",
     "type FeedRenderer",
     "const FEED_RENDERERS",
     "function feedAnalyticsType",
-    "function isFeedItemKind"
+    "function isFeedItemKind",
+    "function feedRendererFor"
    ],
    "enums": [
     {
      "name": "FeedItemKind",
-     "values": "produto | ideia | kit | tendencia | pergunta | conta"
+     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta"
     }
    ],
    "calc_fns": [
@@ -52664,6 +52709,11 @@
      "name": "feedAnalyticsType",
      "params": "kind: FeedItemKind",
      "body": "return ANALYTICS_TYPE[kind];"
+    },
+    {
+     "name": "feedRendererFor",
+     "params": "kind: string",
+     "body": "return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;"
     }
    ]
   },
@@ -52688,7 +52738,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 52,
+   "lines": 78,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -52710,11 +52760,46 @@
     "function AccountFeedItem"
    ]
   },
+  "src/components/feed/renderers/BehindTheScenesFeedItem.tsx": {
+   "path": "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+   "lines": 32,
+   "exports": [
+    "function BehindTheScenesFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/IdeaFeedItem.tsx": {
+   "path": "src/components/feed/renderers/IdeaFeedItem.tsx",
+   "lines": 38,
+   "exports": [
+    "function IdeaFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/KitFeedItem.tsx": {
+   "path": "src/components/feed/renderers/KitFeedItem.tsx",
+   "lines": 20,
+   "exports": [
+    "function KitFeedItem"
+   ]
+  },
   "src/components/feed/renderers/ProductFeedItem.tsx": {
    "path": "src/components/feed/renderers/ProductFeedItem.tsx",
    "lines": 70,
    "exports": [
     "function ProductFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/QuestionFeedItem.tsx": {
+   "path": "src/components/feed/renderers/QuestionFeedItem.tsx",
+   "lines": 27,
+   "exports": [
+    "function QuestionFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/TrendFeedItem.tsx": {
+   "path": "src/components/feed/renderers/TrendFeedItem.tsx",
+   "lines": 18,
+   "exports": [
+    "function TrendFeedItem"
    ]
   },
   "src/components/media/ShortVideo.test.tsx": {
@@ -61522,10 +61607,35 @@
   }
  },
  "git": {
-  "sha": "7ce02621b0c80341a7f0b0d5bfc9dbf61f9a3606",
+  "sha": "8531de8da13855704726f66612a75a0fd31087cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8531de8",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: registro de renderizadores do feed (Z-052) (#583)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "scripts/check-performance-budget.mjs",
+     "src/components/feed/FeedShell.test.tsx",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/feedItems.test.tsx",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+     "src/components/feed/renderers/IdeaFeedItem.tsx",
+     "src/components/feed/renderers/KitFeedItem.tsx",
+     "src/components/feed/renderers/QuestionFeedItem.tsx",
+     "src/components/feed/renderers/TrendFeedItem.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "7ce0262",
     "date": "2026-12-12",
@@ -61935,20 +62045,6 @@
      "vite.config.ts",
      "vitest.node.config.ts"
     ]
-   },
-   {
-    "sha": "dcdecb5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/campaignPresets.test.ts",
-     "src/lib/campaignPresets.ts",
-     "src/lib/catalogRanking.test.ts",
-     "src/lib/catalogRanking.ts",
-     "src/pages/ProductPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -61958,11 +62054,11 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    6
+    7
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    6
+    7
    ],
    [
     "src/styles.css",
@@ -61970,11 +62066,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    4
-   ],
-   [
-    "src/pages/ProductPage.tsx",
-    4
+    5
    ],
    [
     "src/lib/analytics.ts",
@@ -61983,6 +62075,30 @@
    [
     "src/components/product/DownloadPackButton.tsx",
     3
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    3
+   ],
+   [
+    "src/components/feed/FeedShell.test.tsx",
+    2
+   ],
+   [
+    "src/components/feed/FeedShell.tsx",
+    2
+   ],
+   [
+    "src/components/feed/feed.css",
+    2
+   ],
+   [
+    "src/components/feed/feedItems.ts",
+    2
+   ],
+   [
+    "src/components/feed/useFeedSource.ts",
+    2
    ],
    [
     "src/pages/BackofficePage.tsx",
@@ -62011,26 +62127,6 @@
    [
     "docs/plano-z/01-blocos-A-B.md",
     2
-   ],
-   [
-    "e2e/product-detail.spec.ts",
-    2
-   ],
-   [
-    "src/pages/QuotePage.tsx",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    "src/components/Layout.tsx",
-    2
-   ],
-   [
-    "e2e/feed-shell.mobile.spec.ts",
-    1
    ]
   ]
  }

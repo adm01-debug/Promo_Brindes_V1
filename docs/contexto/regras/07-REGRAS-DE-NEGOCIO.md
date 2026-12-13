@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ce02621b0` · branch `main` · 2026-12-13 02:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8531de8da1` · branch `main` · 2026-12-13 03:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -879,7 +879,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | QuoteResponseChannel | whatsapp \| email \| telefone \| sem-preferencia | `src/types.ts` |
 | QuoteBrandAssetStatus | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda | `src/types.ts` |
 | QuoteDeadlineFlexibility | flexivel \| data-fixa | `src/types.ts` |
-| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| conta | `src/components/feed/feedItems.ts` |
+| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta | `src/components/feed/feedItems.ts` |
 | NavigationSurface | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results | `src/lib/analytics.ts` |
 | OverlayName | selection \| mobile_menu \| filters \| comparison \| dialog | `src/lib/analytics.ts` |
 | OverlayTrigger | header \| floating \| card \| product \| kit \| auto \| button | `src/lib/analytics.ts` |
@@ -1090,11 +1090,15 @@ _nenhum item encontrado_
   ```
 - **FeedShell({ items, label, loading = false, failed = false, onRetry }: FeedShellProps)** — `src/components/feed/FeedShell.tsx`
   ```
-  const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) retu …
+  const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) ret …
   ```
 - **feedAnalyticsType(kind: FeedItemKind)** — `src/components/feed/feedItems.ts`
   ```
   return ANALYTICS_TYPE[kind];
+  ```
+- **feedRendererFor(kind: string)** — `src/components/feed/feedItems.ts`
+  ```
+  return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;
   ```
 - **shouldTrackFeedItemView(position: number, sessionSelected: boolean)** — `src/lib/analytics.ts`
   ```
@@ -1792,7 +1796,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4136 testes em 378 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4142 testes em 379 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1979,6 +1983,7 @@ _nenhum item encontrado_
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
+| `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
@@ -2095,8 +2100,7 @@ _nenhum item encontrado_
 | `src/components/feed/FeedBar.test.tsx` | 3 | FeedBar (Z-053) · leva ao início, à busca, à seleção e ao login, mostrando o contador · troca o login pela conta quando o cliente já entrou |
 | `src/components/product/DownloadPackButton.test.tsx` | 3 | DownloadPackButton · gera o PDF no clique, salva o arquivo e registra o evento com sku e cor · falha de rede na foto não trava o pack |
 | `src/lib/briefingAssets.prune.test.ts` | 3 | poda dos anexos do rascunho (N-152) · mantém só os anexos que ainda existem na conta · não consulta a conta quando o rascunho não tem anexo |
-| `src/lib/browserCompat.test.ts` | 3 | compatibilidade com navegadores antigos (E-071/E-081) · combina sinais de cancelamento mesmo sem AbortSignal.any · gera UUID v4 válido sem crypto.randomUUID |
-| … +78 linhas — lista completa em `context.json` | | |
+| … +79 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

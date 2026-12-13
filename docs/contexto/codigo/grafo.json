@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 320,
- "arestas": 818,
+ "nos": 325,
+ "arestas": 831,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 81
+   "importado_por": 82
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -81,6 +81,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/lib/images.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "api/_lib/apiTypes.ts",
    "importado_por": 11
   },
@@ -89,11 +93,11 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/lib/http.ts",
+   "arquivo": "src/components/feed/feedItems.ts",
    "importado_por": 11
   },
   {
-   "arquivo": "src/lib/images.ts",
+   "arquivo": "src/lib/http.ts",
    "importado_por": 11
   },
   {
@@ -159,10 +163,6 @@
   {
    "arquivo": "api/_lib/siteOrigin.ts",
    "importado_por": 7
-  },
-  {
-   "arquivo": "shared/catalogAccess.ts",
-   "importado_por": 7
   }
  ],
  "ciclos": {
@@ -183,11 +183,16 @@
     ]
    },
    {
-    "tamanho": 3,
+    "tamanho": 8,
     "arquivos": [
      "src/components/feed/feedItems.ts",
      "src/components/feed/renderers/AccountFeedItem.tsx",
-     "src/components/feed/renderers/ProductFeedItem.tsx"
+     "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+     "src/components/feed/renderers/IdeaFeedItem.tsx",
+     "src/components/feed/renderers/KitFeedItem.tsx",
+     "src/components/feed/renderers/ProductFeedItem.tsx",
+     "src/components/feed/renderers/QuestionFeedItem.tsx",
+     "src/components/feed/renderers/TrendFeedItem.tsx"
     ]
    },
    {

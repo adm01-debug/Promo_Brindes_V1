@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 71,
+ "total": 76,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -281,6 +281,48 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+   "exports": [
+    "BehindTheScenesFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/IdeaFeedItem.tsx",
+   "exports": [
+    "IdeaFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 38,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/KitFeedItem.tsx",
+   "exports": [
+    "KitFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/feed/renderers/ProductFeedItem.tsx",
    "exports": [
     "ProductFeedItem"
@@ -291,6 +333,34 @@
    "hooks_locais": [
     "useQuoteCart"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/QuestionFeedItem.tsx",
+   "exports": [
+    "QuestionFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 27,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/TrendFeedItem.tsx",
+   "exports": [
+    "TrendFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "dominio": "components/feed",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

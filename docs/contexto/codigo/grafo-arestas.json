@@ -523,10 +523,25 @@
   ],
   "src/components/feed/feedItems.ts": [
    "src/components/feed/renderers/AccountFeedItem.tsx",
+   "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+   "src/components/feed/renderers/IdeaFeedItem.tsx",
+   "src/components/feed/renderers/KitFeedItem.tsx",
    "src/components/feed/renderers/ProductFeedItem.tsx",
+   "src/components/feed/renderers/QuestionFeedItem.tsx",
+   "src/components/feed/renderers/TrendFeedItem.tsx",
    "src/types.ts"
   ],
   "src/components/feed/renderers/AccountFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/BehindTheScenesFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/IdeaFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/lib/images.ts"
+  ],
+  "src/components/feed/renderers/KitFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/ProductFeedItem.tsx": [
@@ -537,13 +552,21 @@
    "src/lib/images.ts",
    "src/lib/productBadges.ts"
   ],
+  "src/components/feed/renderers/QuestionFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/TrendFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
   "src/components/feed/useFeedPosition.ts": [
    "src/lib/storageKeys.ts"
   ],
   "src/components/feed/useFeedSource.ts": [
    "src/components/feed/feedItems.ts",
    "src/context/customerAuth.ts",
-   "src/lib/hooks.ts"
+   "src/lib/hooks.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/kitBuilder.ts"
   ],
   "src/components/media/ShortVideo.tsx": [
    "src/components/media/media.css",
