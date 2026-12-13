@@ -64,7 +64,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-048 | Mockup: feed de tendências e página do presente | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-049 | Registro das aprovações | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-050 | Relatório do bloco B | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-051 | Casca `FeedShell` | em revisao (PR) | #__PR__ | `__SHA__` | casca, janela de 5, teclado, esqueleto, tema escuro, paisagem e fallback de `dvh` em `src/components/feed/`; 8 testes unitarios + 4 e2e mobile + 4 e2e paisagem/tablet verdes; build e orcamento de assets aprovados. Pendente: `browserslist` explicito (X19) e conferencia manual do modo escuro forcado (X03) |
+| Z-051 | Casca `FeedShell` | em revisao (PR) | #581 | `64eaa0c7` | casca, janela de 5, teclado, esqueleto, tema escuro, paisagem e fallback de `dvh` em `src/components/feed/`; 8 testes unitarios + 4 e2e mobile + 4 e2e paisagem/tablet verdes; build e orcamento de assets aprovados. Pendente: `browserslist` explicito (X19) e conferencia manual do modo escuro forcado (X03) |
 | Z-052 | Tipos de item do feed e registro de renderizadores | parcial (uniao `FeedItem` + `FEED_RENDERERS` na PR da Z-051; faltam renderizadores de ideia/kit/tendencia/pergunta) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-053 | Barra inferior fixa | parcial (`FeedBar.tsx` na PR da Z-051; falta a barra lateral Z-054) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-054 | Barra lateral do item (salvar, compartilhar, abrir) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
