@@ -251,6 +251,10 @@
 
 .feed-card__options { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; width: 100%; }
 
+/* Z-059: os itens que o modelo de kit pede, antes de escolher cada peça. */
+.feed-card__slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.feed-card__slots li { padding: 6px 10px; border: 1px solid #d7d8d2; border-radius: 999px; background: #fafaf7; font-size: 0.78rem; color: var(--ink); }
+
 .feed-card__options .button { width: 100%; justify-content: center; }
 
 .feed-card__skip { font-size: 0.85rem; opacity: 0.75; }

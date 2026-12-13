@@ -6,6 +6,7 @@ import { useAllCategories, useCatalog } from '../../lib/hooks';
 import { ideaLandings } from '../../lib/ideaLandings';
 import { kitTemplates } from '../../lib/kitBuilder';
 import type { CampaignSelection } from '../../lib/campaignPresets';
+import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
@@ -89,23 +90,10 @@ export function useFeedSource(): FeedSource {
     // Z-052: ideia e kit quebram a sequência de produtos. Sem produto carregado
     // o feed fica só com o que existe — item editorial sozinho não é tela.
     if (feedItems.length > 6 && EDITORIAL_IDEA) {
-      feedItems.splice(6, 0, {
-        kind: 'ideia',
-        id: `ideia-${EDITORIAL_IDEA.id}`,
-        title: EDITORIAL_IDEA.title,
-        summary: EDITORIAL_IDEA.description,
-        href: `/ideias/${EDITORIAL_IDEA.id}`,
-      });
+      feedItems.splice(6, 0, ideaFeedItem(EDITORIAL_IDEA, products));
     }
     if (feedItems.length > 13 && EDITORIAL_KIT) {
-      feedItems.splice(13, 0, {
-        kind: 'kit',
-        id: `kit-${EDITORIAL_KIT.id}`,
-        name: EDITORIAL_KIT.name,
-        description: EDITORIAL_KIT.description,
-        itemCount: EDITORIAL_KIT.slots.length,
-        href: '/montar-kit',
-      });
+      feedItems.splice(13, 0, kitFeedItem(EDITORIAL_KIT));
     }
     // Z-055/G15: o feed termina com uma saída declarada, nunca com repetição.
     // Z-065: no fim do feed a saída inclui a seleção da pessoa quando ela
