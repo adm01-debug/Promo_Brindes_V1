@@ -1,6 +1,7 @@
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Filter, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { CatalogComparisonTray } from '../components/CatalogComparisonTray';
 import { CatalogFilterPanel } from '../components/CatalogFilterPanel';
+import { FilterChips } from '../components/feed/FilterChips';
 import { CatalogEmpty, CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { ProductCard } from '../components/ProductCard';
@@ -207,6 +208,9 @@ export default function CatalogPage() {
               <div className="filter-drawer__footer">{activeFilterCount > 0 && <button className="filter-drawer__clear" type="button" onClick={clearAll}>Limpar filtros</button>}<button className="filter-drawer__apply" type="button" onClick={() => closeFilters('action')}>{catalogMore.loadingMore ? 'Atualizando produtos…' : `Ver ${catalog.data.total.toLocaleString('pt-BR')} ${catalog.data.total === 1 ? 'produto' : 'produtos'}`}</button></div>
             </div>
           </div>}
+          {/* Z-062: no celular os filtros aplicados ficam no topo, em uma faixa que
+              rola, e cada chip remove so o que aplicou sem sair da lista. */}
+          {catalogoContinuo && <FilterChips filters={activeFilters} count={activeFilterCount} onOpenFilters={openFilters} onClear={clearAll} />}
           <div className="catalog-toolbar"><div>
             <h2 id="catalog-results-title" ref={resultsTitleRef} tabIndex={-1}>{skuQueryActive ? `SKU “${exactSku}”` : query ? `Resultados para “${query}”` : campaignCount > 0 ? 'Sugestões para a sua campanha' : selectedCategoryIds.length > 1 ? 'Seu recorte de campanha' : selectedCategoryName || (filterPanelProfile === 'kits' ? 'Kits & combos' : filterPanelProfile === 'novos' ? 'Novidades' : filterPanelProfile === 'destaques' ? 'Destaques' : 'Todos os produtos')}</h2>
             <p aria-live="polite" aria-atomic="true">{resultsSummary}</p>
@@ -219,7 +223,7 @@ export default function CatalogPage() {
             )}
           </div>
           <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
-          {activeFilterCount > 0 && <div className="active-filters" role="group" aria-label="Filtros aplicados">
+          {activeFilterCount > 0 && !catalogoContinuo && <div className="active-filters" role="group" aria-label="Filtros aplicados">
             <span>Filtros:</span>
             {/* N-164: cada chip diz de onde veio e remove exatamente o que aplicou. */}
             {activeFilters.map((item, index) => (

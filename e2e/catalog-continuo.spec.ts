@@ -127,3 +127,24 @@ test('rolar o catalogo continuo nao rouba o foco de quem esta lendo (Z-061)', as
   await expect(page.locator('#catalog-results-title')).not.toBeFocused();
   await expect(page.locator('.product-card').first()).toContainText('Mochila 1');
 });
+
+test('chips de filtro no topo do catalogo mobile (Z-062)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'Cenario dedicado ao celular.');
+  await mockPaginated(page, muitosProdutos(30));
+  await page.goto('/catalogo?cores=verde');
+  const faixa = page.getByRole('group', { name: 'Filtros aplicados' });
+  await expect(faixa).toBeVisible();
+  const chip = page.getByRole('button', { name: /^Remover filtro Cor: Verde/ });
+  await expect(chip).toBeVisible();
+
+  // "Mais filtros" abre o painel completo sem sair da lista.
+  await page.getByRole('button', { name: /^Mais filtros/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible();
+  await page.getByRole('button', { name: 'Fechar filtros' }).click();
+  await expect(page.getByRole('dialog', { name: 'Filtros' })).toHaveCount(0);
+
+  // Remover o filtro em um toque tira a cor da URL e a lista volta ao recorte.
+  await chip.click();
+  await expect(page).not.toHaveURL(/cores=/);
+  await expect(page.getByRole('button', { name: /^Remover filtro Cor: Verde/ })).toHaveCount(0);
+});
