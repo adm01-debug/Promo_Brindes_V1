@@ -41,7 +41,7 @@ Objetivo: Experiência 0 no ar para quem tem a flag · Toca: `src/pages/HomePage
 
 ### Z-056 · Fonte de dados do feed inicial
 Objetivo: ordem de partida sem servidor novo · Origem: `src/lib/catalog.ts` (`useCatalog` com `profile: 'featured'`), `content/curados.json`, `content/tendencias/` · Toca: `src/components/feed/useFeedSource.ts` · Depende: Z-055, Z-004 · Gate: C
-- [ ] Sequência inicial: item pergunta → 3 produtos curados → 1 ideia → 3 produtos → 1 tendência → 1 kit → …; curados primeiro, depois `featured`, depois catálogo por cursor (Z-061) — **bloqueado**: `content/curados.json` está vazio (`{"skus": []}`), a lista é conteúdo do dono (Z-066)
+- [x] Sequência inicial: item pergunta → 3 produtos curados → 1 ideia → 3 produtos → 1 tendência → 1 kit → …; curados primeiro, depois `featured`, depois catálogo por cursor (Z-061) — `src/lib/feedCurados.ts` lê `content/curados.json` no build e `useFeedSource.ts` busca a lista por SKU (`CatalogQuery.skus` → `sku.in.`), então o curado aparece mesmo fora dos 24 destaques; `orderByCurados` põe a lista escrita à mão na frente e mantém o resto do feed, sem perder nem dobrar item
 - [x] Produto sem foto ou fora de `v_site_products_public` nunca entra (filtro no cliente com teste) — `useFeedSource.ts` + `useFeedSource.test.tsx` ("produto sem imagem nao entra no feed")
 - [x] Item automático de prazo: quando a próxima data comemorativa (Z-227) estiver a menos de 60 dias e houver prazo de produção (Z-158), entra um item "para chegar até <data>, peça até <data limite>"; some quando a data passa (Q03) — `src/lib/feedDeadline.ts` + `renderers/DeadlineFeedItem.tsx`
 - [ ] Os 10 primeiros itens do feed vêm do índice gerado no build (Z-022: `content.generated.json` + HTML do servidor), sem consulta ao BD Gold; só a rolagem a partir do 11º consulta o catálogo por cursor; o pedido ZD-09 inclui conferir o limite de conexões do projeto BD Gold (R01)
@@ -96,8 +96,8 @@ Toca: `renderers/EndFeedItem.tsx` · Depende: Z-056 · Gate: C, T
 
 ### Z-066 · Os 40 curados primeiro
 Toca: `content/curados.json`, `src/components/feed/useFeedSource.ts` · Depende: ZD-11, Z-056 · Gate: C
-- [ ] Lista preenchida pelo dono; teste garante que todo SKU existe em `v_site_products_public` no build (`scripts/validate-product-content.mjs`)
-- [ ] Mínimo viável para ligar o feed: os 10 produtos do lote 1 de conteúdo (Z-144) com vídeo no ar; sem isso o feed estreia com as mesmas fotos de sempre e a hipótese não é testada
+- [x] Lista preenchida: `content/curados.json` com os 40 SKUs (um por família de categoria — 91 famílias, ordenadas por nº de bestsellers, abrindo em Squeeze, Kit Churrasco e Canecas; 4 kits mantidos de propósito); os 40 conferidos ativos, com foto e presentes em `v_site_products_public` (`node scripts/validate-product-content.mjs` com a chave do catálogo: 40 curados aprovados, zero erro) e consumidos pelo feed por `src/lib/feedCurados.ts` — `tests` cobrem lista vazia, SKU repetido e produto curado fora dos destaques
+- [ ] Mínimo viável para ligar o feed: os 10 produtos do lote 1 de conteúdo (Z-144) com vídeo no ar; sem isso o feed estreia com as mesmas fotos de sempre e a hipótese não é testada — **conteúdo do dono** (fichas em `content/produtos/`), ainda aberto: `validate-product-content.mjs` avisa que os 40 curados não têm ficha
 
 ### Z-067 · Componente de vídeo curto
 Origem: lib nativa · Toca: `src/components/media/ShortVideo.tsx`, `media.css` · Depende: Z-011, ZD-05 · Gate: C

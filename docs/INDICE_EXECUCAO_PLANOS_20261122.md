@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 22:40 UTC · HEAD em `01e02f6f` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 00:09 UTC · HEAD em `2acc5a1e` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 73 | 227 |
-| **Total** | **690** | **463** | **227** |
+| Plano Z — `docs/plano-z/` | 300 | 74 | 226 |
+| **Total** | **690** | **464** | **226** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -468,8 +468,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:5`<br>`src/components/feed/FilterChips.tsx:18` |
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:384`<br>`scripts/check-performance-budget.mjs:545`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:385`<br>`scripts/check-performance-budget.mjs:545`<br>`src/components/CatalogFeedback.test.tsx:54` |
-| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:119`<br>`src/components/feed/useFeedSource.test.tsx:60`<br>`src/components/feed/useFeedSource.ts:107` |
-| `Z-066` | Os 40 curados primeiro | `scripts/validate-product-content.mjs:325`<br>`scripts/validate-product-content.mjs:360`<br>`tests/validate-product-content-curados.node.mjs:26` |
+| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:119`<br>`src/components/feed/useFeedSource.test.tsx:77`<br>`src/components/feed/useFeedSource.ts:119` |
+| `Z-066` | Os 40 curados primeiro | `scripts/validate-product-content.mjs:325`<br>`scripts/validate-product-content.mjs:360`<br>`src/components/feed/useFeedSource.test.tsx:42` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:356`<br>`scripts/check-performance-budget.mjs:527`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:211`<br>`scripts/check-performance-budget.mjs:549`<br>`scripts/generate-blurhashes.mjs:2` |
@@ -494,6 +494,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
+| `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:352`<br>`scripts/check-performance-budget.mjs:356`<br>`scripts/check-performance-budget.mjs:527` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:356`<br>`scripts/check-performance-budget.mjs:527` |

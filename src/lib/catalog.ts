@@ -125,6 +125,8 @@ export interface CatalogQuery {
   pageSize?: number;
   search?: string;
   exactSku?: string;
+  /** Z-066: lista escrita à mão (`content/curados.json`) — filtra por igualdade de SKU. */
+  skus?: string[];
   categoryId?: string;
   categoryIds?: string[];
   colors?: string[];
@@ -281,6 +283,19 @@ export function buildCatalogParams(query: CatalogQuery = {}): URLSearchParams {
   const andGroups: string[] = [];
   const search = sanitizeSearch(query.search ?? '');
   const exactSku = normalizeSku(query.exactSku ?? '');
+  // Z-066: a curadoria é uma lista de SKUs; o código é normalizado como na
+  // busca exata e só entra no `in` o que é seguro para a expressão PostgREST
+  // (`,` `(` `)` quebram a lista e derrubariam o feed inteiro).
+  const curatedSeen = new Set<string>();
+  const curatedSkus: string[] = [];
+  for (const raw of query.skus ?? []) {
+    const sku = normalizeSku(raw);
+    const key = sku.toLowerCase();
+    if (!sku || curatedSeen.has(key) || /[,()]/.test(sku)) continue;
+    curatedSeen.add(key);
+    curatedSkus.push(sku);
+    if (curatedSkus.length === 200) break;
+  }
   const categoryIds = [...new Set([...(query.categoryIds ?? []), ...(query.categoryId ? [query.categoryId] : [])]
     .map(safeCatalogId)
     .filter(Boolean))]
@@ -300,6 +315,9 @@ export function buildCatalogParams(query: CatalogQuery = {}): URLSearchParams {
       // `category_id` é completo no contrato público; `main_category_id` da origem não é.
       andGroups.push(`category_id.in.(${list})`);
     }
+    // Z-066: curadoria do feed — o produto entra mesmo que não esteja entre os
+    // destaques da primeira página do catálogo.
+    if (curatedSkus.length) andGroups.push(`sku.in.(${curatedSkus.join(',')})`);
     buildCatalogSearchGroups(search).forEach((alternatives) => {
       const fields = alternatives.flatMap((term) => {
         const pattern = accentInsensitivePattern(term);

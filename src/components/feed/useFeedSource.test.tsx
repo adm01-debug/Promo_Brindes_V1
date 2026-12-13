@@ -2,19 +2,21 @@ import { renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { CampaignBrief } from '../../types';
 import { rankCatalogProducts } from '../../lib/catalogRanking';
+import { CURADOS_SKUS } from '../../lib/feedCurados';
 
 const mocks = vi.hoisted(() => ({
   campaign: undefined as CampaignBrief | undefined,
   itemCount: 0,
-  products: [] as Array<{ id: string; imageUrl?: string; mainCategoryId?: string; materials?: string[]; name?: string }>,
+  products: [] as Array<{ id: string; imageUrl?: string; mainCategoryId?: string; materials?: string[]; name?: string; sku?: string }>,
+  curated: [] as Array<{ id: string; imageUrl?: string; mainCategoryId?: string; materials?: string[]; name?: string; sku?: string }>,
 }));
 
 vi.mock('../../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null, loading: false }) }));
 vi.mock('../../context/quoteCart', () => ({ useQuoteCart: () => ({ campaign: mocks.campaign, itemCount: mocks.itemCount }) }));
 vi.mock('../../lib/hooks', () => ({
   useAllCategories: () => ({ data: [{ id: 'papelaria', name: 'Papelaria' }], loading: false, error: null }),
-  useCatalog: () => ({
-    data: { products: mocks.products },
+  useCatalog: (query?: { skus?: string[] }) => ({
+    data: { products: query?.skus ? mocks.curated : mocks.products },
     loading: false,
     error: null,
   }),
@@ -35,6 +37,21 @@ describe('useFeedSource (Z-052/Z-058)', () => {
     const { result } = renderHook(() => useFeedSource());
     expect(result.current.items[0]).toMatchObject({ kind: 'pergunta', id: 'pergunta-campanha' });
     expect(result.current.items.filter((item) => item.kind === 'produto')).toHaveLength(2);
+  });
+
+  it('Z-066: produto curado abre o feed mesmo fora dos destaques', () => {
+    mocks.campaign = undefined;
+    mocks.products = products;
+    mocks.curated = [{ id: 'curado', imageUrl: '/curado.png', mainCategoryId: 'papelaria', materials: [], name: 'Squeeze', sku: CURADOS_SKUS[0] }];
+    const { result } = renderHook(() => useFeedSource());
+    const feedProducts = result.current.items.filter((item) => item.kind === 'produto').map((item) => item.id);
+    expect(feedProducts[0]).toBe('produto-curado');
+    expect(feedProducts).toContain('produto-caneca');
+    // curado repetido na página de destaques não vira item dobrado
+    mocks.curated = [{ id: 'caneca', imageUrl: '/caneca.png', mainCategoryId: 'papelaria', materials: [], name: 'Caneca', sku: CURADOS_SKUS[0] }];
+    const repetido = renderHook(() => useFeedSource()).result.current.items.filter((item) => item.kind === 'produto');
+    expect(repetido.map((item) => item.id)).toEqual(['produto-caneca', 'produto-caderno']);
+    mocks.curated = [];
   });
 
   it('depois da resposta a pergunta some e o feed segue reordenado pelo ranking', () => {
