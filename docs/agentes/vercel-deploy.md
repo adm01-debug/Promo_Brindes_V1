@@ -60,8 +60,8 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 
 ## Flags de experiência: janela de mudança
 
-- Sete flags em `src/lib/featureFlags.ts` (`VITE_FEED_MOBILE`, `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_IDEAS_AI`,
-  `VITE_MAGAZINE`, `VITE_BRAND_STUDIO`, `VITE_TRENDS_FEED`), todas desligadas por padrão; `on`/`true`/`1`/`yes`
+- Oito flags em `src/lib/featureFlags.ts` (`VITE_FEED_MOBILE`, `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_IDEAS_AI`,
+  `VITE_MAGAZINE`, `VITE_BRAND_STUDIO`, `VITE_TRENDS_FEED`, `VITE_CATALOGO_CONTINUO`), todas desligadas por padrão; `on`/`true`/`1`/`yes`
   ligam, qualquer outro valor desliga.
 - Flag só muda em produção de **terça a quinta, de manhã**, com o smoke e `/api/health` acompanhados por
   **60 min** (Q13). Mudança de flag é item de "chame o dono" (regra 8 do Fluxo Git).

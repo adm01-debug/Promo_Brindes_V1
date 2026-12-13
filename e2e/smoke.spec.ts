@@ -2342,7 +2342,10 @@ test('voltar ao topo aparece depois da rolagem e devolve o foco ao conteúdo (N-
   await expect(page.locator('#conteudo')).toBeFocused();
 });
 
-test('paginar o catálogo leva o foco ao título dos resultados (N-064)', async ({ page }) => {
+test('paginar o catálogo leva o foco ao título dos resultados (N-064)', async ({ page }, testInfo) => {
+  // Z-060: no celular o catalogo usa lista continua, sem paginacao numerada;
+  // o foco na troca de pagina continua coberto no desktop.
+  test.skip(testInfo.project.name.includes('mobile'), 'No celular o catalogo e lista continua (Z-060).');
   // Trinta produtos garantem duas páginas de 24 no catálogo.
   const muitos = Array.from({ length: 30 }, (_, index) => ({ ...product, id: `${product.id.slice(0, 24)}${String(index + 1).padStart(12, '0')}`, sku: `MO-${index + 1}`, slug: `mochila-${index + 1}`, name: `Mochila ${index + 1}` }));
   await mockProducts(page, muitos);

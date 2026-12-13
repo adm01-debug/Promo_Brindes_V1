@@ -19,6 +19,9 @@ import type { RefCallback } from 'react';
 import type { CatalogProduct } from '../types';
 import { navLabelFor } from '../lib/navigation';
 import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
+import { featureFlagEnabled } from '../lib/featureFlags';
+import { useIsMobileViewport } from '../lib/useIsMobileViewport';
+import { useCatalogContinuity } from '../lib/useCatalogContinuity';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
 
@@ -77,6 +80,19 @@ export default function CatalogPage() {
   } = state;
   useBackgroundInert(mobileFiltersOpen);
 
+  // Z-060: no celular a grade rola em lista continua atras da flag; o desktop
+  // mantem a paginacao numerada. O hook roda sempre (regra dos hooks) e so
+  // entra na tela quando o modo continuo esta ligado.
+  const isMobileViewport = useIsMobileViewport();
+  const catalogoContinuo = featureFlagEnabled('catalogoContinuo') && isMobileViewport;
+  const continuity = useCatalogContinuity({
+    queryKey: state.catalogQueryKey,
+    page,
+    products: catalog.data.products,
+    loading: catalogLoading,
+  });
+  const listProducts = catalogoContinuo ? continuity.products : catalog.data.products;
+
   // N-172: quem usa leitor de tela ouve o total e quantos filtros o explicam.
   const resultsSummary = catalogResultsSummary({ loading: catalogLoading, error: catalogError, total: catalog.data.total, activeFilterCount });
 
@@ -89,20 +105,26 @@ export default function CatalogPage() {
   useEffect(() => {
     if (resultsPageRef.current === page) return;
     resultsPageRef.current = page;
+    // Z-060: na lista continua a proxima pagina entra abaixo do que ja estava
+    // na tela; puxar foco e scroll para o titulo faria a pessoa perder o lugar.
+    if (catalogoContinuo) return;
     // N-173: rola até o título dos resultados (não até o topo absoluto), então o
     // cabeçalho e os filtros saem da tela e a pessoa continua onde estava lendo.
     resultsTitleRef.current?.focus({ preventScroll: true });
     resultsTitleRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  }, [page]);
+  }, [catalogoContinuo, page]);
 
   // N-138: nova busca ou nova consulta leva o foco ao título dos resultados, mesmo que a
   // paginação não tenha mudado — quem usa leitor de tela precisa saber que a lista mudou.
-  const resultsQueryRef = useRef(`${query}|${exactSku}|${catalogLoading}`);
+  // Z-060: a referencia guarda so a consulta (q/sku). Antes ela incluia o
+  // estado de carregamento, entao "ver mais produtos" na lista continua
+  // devolvia o foco ao titulo depois de cada pagina.
+  const resultsQueryRef = useRef(`${query}|${exactSku}`);
   useEffect(() => {
-    const key = `${query}|${exactSku}|${catalogLoading}`;
+    const key = `${query}|${exactSku}`;
+    if (catalogLoading) return;
     if (resultsQueryRef.current === key) return;
     resultsQueryRef.current = key;
-    if (catalogLoading) return;
     const title = resultsTitleRef.current;
     if (!title) return;
     // N-138: quando a busca termina vazia ou com erro, o foco vai para o bloco que
@@ -207,15 +229,29 @@ export default function CatalogPage() {
             ))}
             <button className="active-filters__clear" type="button" onClick={clearAll}>Limpar filtros</button>
           </div>}
-          {catalogLoading && !catalog.stale && <ProductGridSkeleton count={12} />}
+          {catalogLoading && !catalog.stale && (!catalogoContinuo || listProducts.length === 0) && <ProductGridSkeleton count={12} />}
           {slowCatalog && <p role="status" aria-live="polite" className="catalog-slow-note">Estamos buscando os produtos — a rede está mais lenta que o normal.</p>}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
-          {!catalogLoading && !catalogError && catalog.data.products.length === 0 && <CatalogEmpty onClear={clearAll} filters={activeFilters} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
-          {!catalogLoading && !catalogError && catalog.data.products.length > 0 && <>
+          {!catalogLoading && !catalogError && listProducts.length === 0 && <CatalogEmpty onClear={clearAll} filters={activeFilters} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
+          {!catalogError && listProducts.length > 0 && (!catalogLoading || catalogoContinuo) && <>
             {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
                 vez de virar esqueleto — o visitante não perde a referência. */}
-            <div className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{catalog.data.products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
-            {totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo">{totalPages <= 7 ? Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => (<button key={numero} type="button" className="pagination__jump" aria-current={numero === page ? 'page' : undefined} aria-label={`Ir para a página ${numero}`} onClick={() => updateParams({ pagina: numero === 1 ? null : String(numero) }, true)}>{numero}</button>)) : (<label className="pagination__select"><span className="sr-only">Ir para a página</span><select value={page} onChange={(event) => { const numero = Number(event.target.value); updateParams({ pagina: numero === 1 ? null : String(numero) }, true); }} aria-label="Ir para a página">{Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => <option key={numero} value={numero}>Página {numero}</option>)}</select></label>)}<button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
+            <div className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || catalogLoading || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{listProducts.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
+            {catalogoContinuo && listProducts.length > 0 && (
+              <div className="catalog-load-more">
+                {(page < totalPages || catalogLoading) && (
+                <button type="button" className="pagination__more" disabled={catalogLoading} onClick={() => updateParams({ pagina: String(page + 1) })}>
+                  {catalogLoading ? 'Carregando mais produtos…' : 'Ver mais produtos'}
+                </button>
+                )}
+                {/* A contagem fica mesmo quando a lista acaba: e o aviso de fim
+                    para quem esta rolando e o progresso para o leitor de tela. */}
+                <span className="catalog-load-more__count" role="status" aria-live="polite">
+                  Mostrando {listProducts.length} de {catalog.data.total} {catalog.data.total === 1 ? 'produto' : 'produtos'}
+                </span>
+              </div>
+            )}
+            {!catalogoContinuo && totalPages > 1 && <nav className="pagination" aria-label="Paginação do catálogo">{totalPages <= 7 ? Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => (<button key={numero} type="button" className="pagination__jump" aria-current={numero === page ? 'page' : undefined} aria-label={`Ir para a página ${numero}`} onClick={() => updateParams({ pagina: numero === 1 ? null : String(numero) }, true)}>{numero}</button>)) : (<label className="pagination__select"><span className="sr-only">Ir para a página</span><select value={page} onChange={(event) => { const numero = Number(event.target.value); updateParams({ pagina: numero === 1 ? null : String(numero) }, true); }} aria-label="Ir para a página">{Array.from({ length: totalPages }, (_, index) => index + 1).map((numero) => <option key={numero} value={numero}>Página {numero}</option>)}</select></label>)}<button type="button" disabled={page <= 1} onClick={() => updateParams({ pagina: String(page - 1) }, true)}><ChevronLeft size={18} /> Anterior</button><span>Página <strong>{page}</strong> de {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => updateParams({ pagina: String(page + 1) }, true)}>Próxima <ChevronRight size={18} /></button></nav>}
           </>}
         </section>
       </div>

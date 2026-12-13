@@ -97,6 +97,7 @@ export function catalogResultsSummary(input: { loading: boolean; error: unknown;
 export function useCatalogPageState() {
   const cart = useQuoteCart();
   const [params, setParams] = useSearchParams();
+  const paramsKey = params.toString();
   const rawQuery = params.get('q') || '';
   const query = sanitizeSearch(rawQuery);
   const rawExactSku = params.get('sku') || '';
@@ -214,10 +215,15 @@ export function useCatalogPageState() {
   // editoriais quebraria o contrato visual e faria a página 1 parecer correta
   // enquanto a ordem global permanecesse inconsistente. Curadoria é aplicada
   // apenas quando essa é a ordem selecionada.
+  // `campaignSelection` e recriado a cada render, mas deriva so de `params`:
+  // usar a URL como dependencia mantem a identidade da lista estavel entre
+  // renders do mesmo recorte (o catalogo continuo do celular depende dela) e
+  // evita refazer o ranking sem necessidade.
   const rankedCatalogProducts = useMemo(() => sort === 'curadoria'
     ? rankCatalogProducts(catalog.data.products, { query, campaign: campaignSelection })
     : catalog.data.products,
-  [campaignSelection, catalog.data.products, query, sort]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [catalog.data.products, paramsKey, query, sort]);
   const rankedCatalog = useMemo(() => ({
     ...catalog,
     data: { ...catalog.data, products: rankedCatalogProducts },
@@ -226,6 +232,14 @@ export function useCatalogPageState() {
   const selectedCategoryId = selectedCategoryIds[0];
   const selectedCategoryName = selectedCategoryIds.length === 1 && selectedCategoryId ? categoryNameById.get(selectedCategoryId) || categoryNameParam : '';
   const totalPages = Math.max(1, Math.ceil(catalog.data.total / catalog.data.pageSize));
+  // Z-060: identidade do recorte (tudo menos a pagina). A lista continua do
+  // celular reinicia quando o recorte muda e continua ao avancar de pagina.
+  const catalogQueryKey = useMemo(() => {
+    const next = new URLSearchParams(params);
+    next.delete('pagina');
+    return next.toString();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.toString()]);
   const selectedCampaignLabels = campaignLabels(campaignSelection);
   const profileLabel = PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil';
   const occasionLabel = occasionCampaign?.occasion?.name || '';
@@ -247,7 +261,6 @@ export function useCatalogPageState() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [occasionLabel, query, campaignSelection, campaignSignalChips, selectedCategoryIds, categoryNameById, profileWasExplicitlySet, profile, selectedColors, selectedMaterials, effectivePersonalizable, giftPackaging]);
   const activeFilterCount = activeFilters.length;
-  const paramsKey = params.toString();
   // N-178: só o total de filtros (`catalog_result_viewed.active_filters`) não diz
   // qual dimensão o visitante usou. A comparação é feita sobre a URL, então o
   // mesmo evento cobre chip, painel, link compartilhado e o botão voltar.
@@ -511,7 +524,7 @@ export function useCatalogPageState() {
   };
 
   return {
-    activeFilterCount, campaignCount, campaignSignals, occasionLabel: occasionCampaign?.occasion?.name || '', catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
+    activeFilterCount, campaignCount, campaignSignals, catalogQueryKey, occasionLabel: occasionCampaign?.occasion?.name || '', catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
     giftPackaging, isSkuQueryActive: Boolean(query) && isSkuQuery(query) && catalog.data.products.length === 0, mobileCloseRef, mobileDialogRef, mobileFiltersOpen,
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,

@@ -6,7 +6,7 @@ describe('flags de experiência (Z-007)', () => {
     vi.unstubAllEnvs();
   });
 
-  it('declara as sete flags do plano', () => {
+  it('declara as oito flags do plano', () => {
     expect(Object.values(FEATURE_FLAG_VALUES)).toEqual([
       'VITE_FEED_MOBILE',
       'VITE_QUIZ_V2',
@@ -15,6 +15,7 @@ describe('flags de experiência (Z-007)', () => {
       'VITE_MAGAZINE',
       'VITE_BRAND_STUDIO',
       'VITE_TRENDS_FEED',
+      'VITE_CATALOGO_CONTINUO',
     ]);
   });
 

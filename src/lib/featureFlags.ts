@@ -12,7 +12,8 @@ export type FeatureFlag =
   | 'ideasAi'
   | 'magazine'
   | 'brandStudio'
-  | 'trendsFeed';
+  | 'trendsFeed'
+  | 'catalogoContinuo';
 
 export const FEATURE_FLAG_VALUES = {
   feedMobile: 'VITE_FEED_MOBILE',
@@ -22,6 +23,8 @@ export const FEATURE_FLAG_VALUES = {
   magazine: 'VITE_MAGAZINE',
   brandStudio: 'VITE_BRAND_STUDIO',
   trendsFeed: 'VITE_TRENDS_FEED',
+  // Z-060: catalogo do celular em rolagem continua, sem paginacao numerada.
+  catalogoContinuo: 'VITE_CATALOGO_CONTINUO',
 } as const satisfies Record<FeatureFlag, string>;
 
 const TRUTHY = new Set(['on', 'true', '1', 'yes']);
@@ -38,7 +41,7 @@ export function featureFlagEnabled(flag: FeatureFlag): boolean {
   return value !== undefined && TRUTHY.has(value);
 }
 
-/** Fotografia das sete flags para o painel interno e para os testes. */
+/** Fotografia das oito flags para o painel interno e para os testes. */
 export function featureFlagsSnapshot(): Record<FeatureFlag, boolean> {
   return Object.fromEntries(
     (Object.keys(FEATURE_FLAG_VALUES) as FeatureFlag[]).map((flag) => [flag, featureFlagEnabled(flag)]),
