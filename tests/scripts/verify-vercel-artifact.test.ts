@@ -22,6 +22,7 @@ function fixture(options: {
   functionsOverride?: unknown;
   rawFunctionConfig?: Record<string, string>;
   rewrites?: unknown;
+  estaticosExtra?: Record<string, string>;
   withoutFunctionsDir?: boolean;
 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'promo-vercel-artifact-'));
@@ -33,6 +34,9 @@ function fixture(options: {
   mkdirSync(join(root, '.vercel', 'output', 'static'), { recursive: true });
   writeFileSync(join(root, 'api', '_lib', 'app-shell.generated.html'), options.shellBytes ?? '<main>shell</main>');
   writeFileSync(join(root, '.vercel', 'output', 'static', 'index.html'), options.staticBytes ?? (options.mismatchedHtml ? '<main>outro</main>' : '<main>shell</main>'));
+  for (const [nome, conteudo] of Object.entries(options.estaticosExtra ?? {})) {
+    writeFileSync(join(root, '.vercel', 'output', 'static', nome), conteudo);
+  }
 
   for (const name of options.withoutFunctionsDir ? [] : allFunctions) {
     if (options.missingFunctionFromArtifact === name || options.symlinkedFunction === name) continue;
@@ -86,7 +90,7 @@ describe('verificador do artefato Vercel', () => {
     const result = verify(root);
 
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain('index.html estático removido do artefato');
+    expect(result.stdout).toContain('/ por /api/site-page?page=home');
     expect(existsSync(join(root, '.vercel', 'output', 'static', 'index.html'))).toBe(false);
   });
 
@@ -97,6 +101,36 @@ describe('verificador do artefato Vercel', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).not.toContain('removido do artefato');
     expect(existsSync(join(root, '.vercel', 'output', 'static', 'index.html'))).toBe(true);
+  });
+
+  // Mesma causa da raiz: public/robots.txt vencia o rewrite /robots.txt e o
+  // estático respondia sem o resumo para agentes que a função publica.
+  it('remove todo estático de caminho literal que o vercel.json manda para função', () => {
+    const root = fixture({
+      rewrites: [
+        { source: '/robots.txt', destination: '/api/robots' },
+        { source: '/sitemap.xml', destination: '/api/sitemap' },
+      ],
+      estaticosExtra: { 'robots.txt': 'User-agent: *\n' },
+    });
+    const result = verify(root);
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('/robots.txt por /api/robots');
+    expect(existsSync(join(root, '.vercel', 'output', 'static', 'robots.txt'))).toBe(false);
+    // /sitemap.xml não tem estático concorrente: nada a remover, nada a relatar.
+    expect(result.stdout).not.toContain('/sitemap.xml por');
+  });
+
+  it('não toca estático cujo caminho não é servido por função', () => {
+    const root = fixture({
+      rewrites: [{ source: '/robots.txt', destination: '/api/robots' }],
+      estaticosExtra: { 'llms.txt': '# Promo Brindes\n' },
+    });
+    const result = verify(root);
+
+    expect(result.status).toBe(0);
+    expect(existsSync(join(root, '.vercel', 'output', 'static', 'llms.txt'))).toBe(true);
   });
 
   it('aceita includeFiles como lista sem perder o contrato do app shell', () => {
