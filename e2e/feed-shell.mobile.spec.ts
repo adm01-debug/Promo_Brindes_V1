@@ -193,6 +193,8 @@ test.describe('feed de tela cheia', () => {
     await expect(page.getByRole('link', { name: 'Explorar o cat\u00e1logo' })).toBeVisible();
     const gravado = await page.evaluate(() => window.localStorage.getItem('promo-brindes:feed-classic:v1'));
     expect(gravado).not.toBeNull();
+  });
+
   test('falha do catalogo mostra conteudo local e volta sozinho quando a rede retorna (Z-079)', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed e a experiencia de celular');
     // Categorias respondem; os produtos caem. Sem o mock do catalogo inteiro
