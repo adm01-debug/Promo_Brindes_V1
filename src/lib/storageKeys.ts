@@ -17,6 +17,8 @@ export const STORAGE_KEYS = {
   kitDraft: { name: 'promo-brindes:kit-draft:v1', storage: 'session', personal: false },
   // Z-051: posição do item no feed, para voltar ao mesmo ponto na mesma aba.
   feedPosition: { name: 'promo-brindes:feed-position:v1', storage: 'session', personal: false },
+  // Z-080: escolha da versao classica no celular, com prazo de 7 dias.
+  feedClassic: { name: 'promo-brindes:feed-classic:v1', storage: 'local', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
   quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },

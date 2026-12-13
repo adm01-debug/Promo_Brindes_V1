@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 13:45 UTC · HEAD em `a4b2f731` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 16:13 UTC · HEAD em `ce83dbb6` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 60 | 240 |
-| **Total** | **690** | **450** | **240** |
+| Plano Z — `docs/plano-z/` | 300 | 61 | 239 |
+| **Total** | **690** | **451** | **239** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -427,21 +427,21 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:75`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
 | `N-192` | [alto · M] · Abrir a seleção passa a ser um evento | `src/components/Layout.tsx:220`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | [alto · S] · Abandono de etapa visível | `src/lib/analytics.ts:21` |
-| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:383` |
+| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:387` |
 | `N-195` | [alto · S] · Evento de navegação por destino e superfície | `src/components/Layout.tsx:263`<br>`src/lib/analytics.ts:10` |
 | `N-196` | [médio · M] · Falha de carregamento e nova tentativa medidas | `src/components/CatalogFeedback.tsx:49`<br>`src/lib/analytics.test.ts:155`<br>`src/lib/analytics.ts:18` |
 | `N-197` | [médio · M] · Asserção de evento nos testes de jornada | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
 | `N-198` | [médio · S] · Guarda de contrato dos eventos | `scripts/validate-analytics-contract.mjs:2` |
-| `N-199` | [médio · M] · Base técnica para comparar duas variantes | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:32` |
-| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:457`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
+| `N-199` | [médio · M] · Base técnica para comparar duas variantes | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:34` |
+| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:462`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
-| `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:418`<br>`src/components/MobileHomeGate.tsx:9`<br>`src/lib/featureFlags.test.ts:4` |
+| `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:418`<br>`src/components/MobileHomeGate.tsx:11`<br>`src/lib/featureFlags.test.ts:4` |
 | `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:336`<br>`scripts/check-performance-budget.mjs:403`<br>`scripts/check-performance-budget.mjs:552` |
 | `Z-009` | Dois limites novos no verificador de persuasão | `scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42`<br>`scripts/validate-persuasion-limits.mjs:225` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
 | `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
-| `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`scripts/check-performance-budget.mjs:418`<br>`src/components/MobileHomeGate.tsx:9` |
+| `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`scripts/check-performance-budget.mjs:418`<br>`src/components/MobileHomeGate.tsx:11` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/feedJourneyIdentity.ts:17`<br>`src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
 | `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:336`<br>`scripts/check-performance-budget.mjs:403`<br>`src/App.tsx:141` |
@@ -456,7 +456,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/aiProvider.ts:2`<br>`api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2` |
 | `Z-051` | Casca `FeedShell` | `e2e/feed-shell.mobile.spec.ts:4`<br>`e2e/viewports.spec.ts:37`<br>`scripts/check-performance-budget.mjs:198` |
 | `Z-052` | Tipos de item do feed e registro de renderizadores | `scripts/check-performance-budget.mjs:371`<br>`scripts/check-performance-budget.mjs:536`<br>`src/components/feed/feedItems.test.tsx:46` |
-| `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:13`<br>`src/components/feed/FeedBar.tsx:8` |
+| `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:14`<br>`src/components/feed/FeedBar.tsx:10` |
 | `Z-054` | Barra lateral do item (salvar, compartilhar, abrir) | `e2e/feed-shell.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:203`<br>`scripts/check-performance-budget.mjs:376` |
 | `Z-055` | Home mobile passa a ser o feed (atrás da flag) | `scripts/check-performance-budget.mjs:416`<br>`src/App.tsx:178`<br>`src/components/BrandManifesto.tsx:5` |
 | `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `e2e/feed-shell.mobile.spec.ts:12`<br>`e2e/feed-shell.mobile.spec.ts:157`<br>`src/components/feed/FeedJourneyChip.test.tsx:5` |
@@ -472,6 +472,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:208`<br>`scripts/check-performance-budget.mjs:546`<br>`scripts/generate-blurhashes.mjs:2` |
 | `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:80`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
+| `Z-080` | Link "versão completa" no mobile | `e2e/feed-shell.mobile.spec.ts:179`<br>`src/components/MobileHomeGate.test.tsx:97`<br>`src/components/MobileHomeGate.tsx:21` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`scripts/check-performance-budget.mjs:555` |
 | `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |

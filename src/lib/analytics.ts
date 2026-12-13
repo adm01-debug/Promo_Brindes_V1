@@ -141,6 +141,9 @@ export interface FunnelEventMap {
   feed_item_view: { item_tipo: FeedItemType; posicao_faixa: PositionBand };
   feed_item_save: { item_tipo: FeedItemType; origem: ExperienceOrigin };
   feed_item_share: { item_tipo: FeedItemType; mode: ShareMode };
+  // Z-080: quantos trocam o feed pela pagina classica no celular; sem isso nao
+  // se sabe se o link e usado ou so ocupa espaco na barra.
+  feed_classic_open: { origem: ExperienceOrigin };
   quiz_start: { origem: ExperienceOrigin };
   quiz_step: { posicao_faixa: PositionBand };
   quiz_finish: { posicao_faixa: PositionBand };
@@ -262,6 +265,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   feed_item_view: ['item_tipo', 'posicao_faixa'],
   feed_item_save: ['item_tipo', 'origem'],
   feed_item_share: ['item_tipo', 'mode'],
+  feed_classic_open: ['origem'],
   quiz_start: ['origem'],
   quiz_step: ['posicao_faixa'],
   quiz_finish: ['posicao_faixa'],
@@ -442,6 +446,7 @@ export const Z_FUNNEL_EVENTS = [
   'idea_request', 'idea_result', 'idea_combine', 'idea_to_briefing', 'idea_to_contact', 'idea_error',
   'trend_view', 'trend_save',
   'present_page_open',
+  'feed_classic_open',
 ] as const satisfies ReadonlyArray<FunnelEventName>;
 
 /**
