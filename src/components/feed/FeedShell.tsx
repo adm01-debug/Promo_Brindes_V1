@@ -65,22 +65,32 @@ function FeedSkeleton() {
 }
 
 /**
- * Mede o cabeçalho do layout para o feed ocupar o resto da tela sem número
- * mágico: em tela baixa ou fonte grande o cabeçalho cresce e o item encolhe.
+ * Mede o que fica acima do feed (cabeçalho e faixas do layout) para o feed
+ * ocupar o resto da tela sem número mágico: em tela baixa ou fonte grande o
+ * cabeçalho cresce e o item encolhe.
  */
 function useHeaderOffset() {
   const [offset, setOffset] = useState(0);
   useEffect(() => {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-    const measure = () => setOffset(header.getBoundingClientRect().height);
+    // Z-077: medir só o cabeçalho deixava de fora a trilha de progresso da
+    // seleção, que fica entre ele e o <main>; o feed passava por baixo da barra
+    // inferior. O topo do <main> cobre o cabeçalho e todas as faixas.
+    const measure = () => {
+      const main = document.querySelector('main');
+      // getBoundingClientRect guarda a fração de pixel: offsetTop é inteiro e
+      // sobrava uma faixa de 0,3 px entre o feed e a barra.
+      if (main) setOffset(main.getBoundingClientRect().top + window.scrollY);
+    };
     measure();
     if (typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', measure);
       return () => window.removeEventListener('resize', measure);
     }
     const observer = new ResizeObserver(measure);
-    observer.observe(header);
+    const header = document.querySelector('.site-header');
+    if (header) observer.observe(header);
+    // Faixa que aparece depois (trilha de progresso) muda a altura do body.
+    observer.observe(document.body);
     return () => observer.disconnect();
   }, []);
   return offset;

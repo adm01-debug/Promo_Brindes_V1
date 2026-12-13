@@ -1,29 +1,11 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { SELECTION_STORAGE_KEY, catalogProduct, mockCatalog } from './helpers/customerAccount';
+import { expectNoHorizontalOverflow } from './helpers/overflow';
 
 // N-190: a suíte rodava só em desktop e em celular na vertical. Este arquivo é
 // o único que os perfis tablet-chromium e mobile-landscape-chromium executam
 // (playwright.config.ts), para medir as larguras intermediárias e a tela baixa
 // sem repetir a suíte inteira em mais dois perfis.
-
-async function expectNoHorizontalOverflow(page: Page, label: string) {
-  const { scrollWidth, clientWidth, culprits } = await page.evaluate(() => {
-    const width = document.documentElement.clientWidth;
-    const culprits = Array.from(document.querySelectorAll<HTMLElement>('body *'))
-      .filter((element) => {
-        if (element.getBoundingClientRect().right <= width + 0.5 || getComputedStyle(element).position === 'fixed') return false;
-        // Carrosséis e tabelas com rolagem própria não empurram a página.
-        for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
-          if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(parent).overflowX)) return false;
-        }
-        return true;
-      })
-      .slice(0, 6)
-      .map((element) => `${element.tagName.toLowerCase()}.${String(element.className).split(' ').join('.')} → ${Math.round(element.getBoundingClientRect().right)}px`);
-    return { scrollWidth: document.documentElement.scrollWidth, clientWidth: width, culprits };
-  });
-  expect(scrollWidth, `${label}: a página rola na horizontal (${scrollWidth}px > ${clientWidth}px): ${culprits.join(' | ')}`).toBeLessThanOrEqual(clientWidth);
-}
 
 const routes = [
   { path: '/', label: 'home' },
@@ -109,7 +91,19 @@ test('a navegação principal alcança o último link no perfil atual (N-190)', 
   await expect(lastLink).toBeInViewport();
   const href = String(await lastLink.getAttribute('href'));
   await lastLink.click();
-  await expect(page).toHaveURL(new RegExp(`${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+  // Alguns destinos ("Minha conta") exigem sessao e passam por /entrar?next=<href>
+  // antes de chegar la; a prova de N-190 e que o ultimo link leva ao destino dele.
+  const destino = href.replace(/\/$/, '');
+  await expect
+    .poll(
+      () => {
+        const url = new URL(page.url());
+        return url.pathname.replace(/\/$/, '') + url.search === destino
+          || url.searchParams.get('next') === destino;
+      },
+      { message: `o ultimo link (${href}) precisa chegar ao destino ou ao login que o guarda` },
+    )
+    .toBe(true);
 });
 
 test('feed em tela baixa: foto à esquerda e texto à direita (B03)', async ({ page }) => {
