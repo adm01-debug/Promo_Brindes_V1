@@ -17,6 +17,8 @@ const SCHEMA_PATH = path.join(ROOT, 'content/schema/produto.schema.json');
 const TREND_SCHEMA_PATH = path.join(ROOT, 'content/schema/tendencia.schema.json');
 const TRENDS_DIR = path.join(ROOT, 'content/tendencias');
 const PRODUCTS_DIR = path.join(ROOT, 'content/produtos');
+const CURADOS_PATH = path.join(ROOT, 'content/curados.json');
+const CURADOS_CACHE_PATH = path.join(ROOT, '.cache/content-curados-presence.json');
 const ALIASES_PATH = path.join(ROOT, 'content/aliases.json');
 const DATES_DIR = path.join(ROOT, 'content/datas');
 // Z-227/Q11: dezembro chegando sem a agenda do ano seguinte publicada.
@@ -252,10 +254,10 @@ export function checkTrendRules(trend, { hoje = new Date() } = {}) {
   return { errors, warnings };
 }
 
-function readViewCache() {
-  if (!existsSync(VIEW_CACHE_PATH)) return null;
+function readViewCache(file = VIEW_CACHE_PATH) {
+  if (!existsSync(file)) return null;
   try {
-    const cache = loadJson(VIEW_CACHE_PATH);
+    const cache = loadJson(file);
     if (Date.now() - cache.timestamp > VIEW_CACHE_TTL_MS) return null;
     return cache;
   } catch {
@@ -263,10 +265,10 @@ function readViewCache() {
   }
 }
 
-function writeViewCache(skus, warnings) {
+function writeViewCache(skus, warnings, file = VIEW_CACHE_PATH) {
   try {
-    mkdirSync(path.dirname(VIEW_CACHE_PATH), { recursive: true });
-    writeFileSync(VIEW_CACHE_PATH, JSON.stringify({ timestamp: Date.now(), skus, warnings }), 'utf8');
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify({ timestamp: Date.now(), skus, warnings }), 'utf8');
   } catch {
     // cache e so performance; falha ao escrever nao pode derrubar o verificador.
   }
@@ -317,6 +319,87 @@ export async function checkViewPresence(skus, aliases, { fetchImpl = fetch } = {
   }
   writeViewCache(sortedSkus, warnings);
   return warnings;
+}
+
+/**
+ * Z-066: a curadoria do feed (`content/curados.json`) e uma ordem escrita a mao.
+ * SKU que nao existe em `v_site_products_public` e erro, nao aviso: a lista e do
+ * dono, entao um SKU morto estreia o feed com a foto errada. Sem chave/rede a
+ * conferencia vira aviso, porque `npm run check` roda offline (`--skip-network`).
+ */
+export function readCurados(file = CURADOS_PATH) {
+  const errors = [];
+  const warnings = [];
+  if (!existsSync(file)) return { skus: [], errors, warnings };
+  let data;
+  try {
+    data = loadJson(file);
+  } catch (error) {
+    return { skus: [], errors: [`curados.json: JSON invalido (${error.message})`], warnings };
+  }
+  const list = Array.isArray(data?.skus) ? data.skus : null;
+  if (!list) return { skus: [], errors: ['curados.json: o formato e {"skus": [...]}'], warnings };
+  const skus = [];
+  const seen = new Set();
+  for (const [index, entry] of list.entries()) {
+    if (typeof entry !== 'string' || entry.trim() === '') {
+      errors.push(`curados.json: posicao ${index + 1} nao e um SKU de texto`);
+      continue;
+    }
+    const sku = entry.trim();
+    if (seen.has(sku)) {
+      errors.push(`curados.json: SKU "${sku}" repetido`);
+      continue;
+    }
+    seen.add(sku);
+    skus.push(sku);
+  }
+  return { skus, errors, warnings };
+}
+
+/** Confere os SKUs da curadoria na view publica; ausente e erro (Z-066). */
+export async function checkCuradosPresence(skus, aliases = {}, { fetchImpl = fetch } = {}) {
+  if (skus.length === 0) return { errors: [], warnings: [] };
+  const sortedSkus = [...skus].sort();
+  const cache = readViewCache(CURADOS_CACHE_PATH);
+  if (cache && JSON.stringify(cache.skus) === JSON.stringify(sortedSkus)) return { errors: cache.errors ?? [], warnings: cache.warnings ?? [] };
+
+  const errors = [];
+  const warnings = [];
+  const key = resolveCatalogApiKey(process.env);
+  if (!key) {
+    warnings.push('curados.json: conferencia na view publica pulada: sem CATALOG_SUPABASE_PUBLISHABLE_KEY/VITE_SUPABASE_PUBLISHABLE_KEY configurada');
+    return { errors, warnings };
+  }
+  const effective = new Map(sortedSkus.map((sku) => [sku, aliases[sku] ?? sku]));
+  for (const [sku, aliased] of effective) {
+    if (aliased !== sku) warnings.push(`curados.json: SKU "${sku}" tem alias mais novo "${aliased}" ? atualize a curadoria (V06)`);
+  }
+  const baseUrl = resolveCatalogBaseUrl(process.env.VITE_SUPABASE_URL);
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    const list = [...new Set(effective.values())].map((sku) => `"${sku.replaceAll('"', '')}"`).join(',');
+    const endpoint = `${baseUrl}/rest/v1/${PUBLIC_PRODUCT_RESOURCE}?select=sku&sku=in.(${list})`;
+    const response = await fetchImpl(endpoint, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    if (!response.ok) {
+      warnings.push(`curados.json: conferencia na view publica falhou: HTTP ${response.status}`);
+    } else {
+      const rows = await response.json();
+      const present = new Set(rows.map((row) => row.sku));
+      for (const [sku, aliased] of effective) {
+        if (!present.has(aliased)) errors.push(`curados.json: SKU "${sku}" nao existe em v_site_products_public`);
+      }
+    }
+  } catch (error) {
+    warnings.push(`curados.json: conferencia na view publica indisponivel: ${error.message}`);
+  }
+  writeViewCache(sortedSkus, warnings, CURADOS_CACHE_PATH);
+  return { errors, warnings };
 }
 
 /**
@@ -385,26 +468,40 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     warnings.push(...rules.warnings.map((message) => `${file}: ${message}`));
   }
 
+  const curados = readCurados();
+  errors.push(...curados.errors);
+  warnings.push(...curados.warnings);
+  for (const sku of curados.skus) {
+    if (!existsSync(path.join(PRODUCTS_DIR, `${sku}.json`))) {
+      warnings.push(`curados.json: SKU "${sku}" ainda nao tem ficha em content/produtos (Z-137)`);
+    }
+  }
+
   if (!skipNetwork && skus.length > 0) {
     warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
+  }
+  if (!skipNetwork && curados.skus.length > 0) {
+    const curadosPresence = await checkCuradosPresence(curados.skus, aliases, { fetchImpl });
+    errors.push(...curadosPresence.errors);
+    warnings.push(...curadosPresence.warnings);
   }
 
   warnings.push(...agendaYearWarnings(now));
 
-  return { errors, warnings, fileCount: files.length, trendFileCount: trendFiles.length };
+  return { errors, warnings, fileCount: files.length, trendFileCount: trendFiles.length, curatedCount: curados.skus.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const skipNetwork = process.argv.includes('--skip-network') || process.env.CONTENT_CHECK_SKIP_NETWORK === '1';
-  validateAll({ skipNetwork }).then(({ errors, warnings, fileCount, trendFileCount }) => {
+  validateAll({ skipNetwork }).then(({ errors, warnings, fileCount, trendFileCount, curatedCount }) => {
     for (const warning of warnings) console.warn(`aviso: ${warning}`);
     if (errors.length > 0) {
       for (const error of errors) console.error(`erro: ${error}`);
-      console.error(`${errors.length} erro(s) em ${fileCount} produto(s) e ${trendFileCount} tendencia(s) de conteudo`);
+      console.error(`${errors.length} erro(s) em ${fileCount} produto(s), ${trendFileCount} tendencia(s) e ${curatedCount} curado(s) de conteudo`);
       process.exitCode = 1;
       return;
     }
-    console.log(`conteudo aprovado: ${fileCount} produto(s) e ${trendFileCount} tendencia(s), ${warnings.length} aviso(s)`);
+    console.log(`conteudo aprovado: ${fileCount} produto(s), ${trendFileCount} tendencia(s) e ${curatedCount} curado(s), ${warnings.length} aviso(s)`);
   }).catch((error) => {
     console.error(`verificador de conteudo falhou: ${error.message}`);
     process.exitCode = 1;
