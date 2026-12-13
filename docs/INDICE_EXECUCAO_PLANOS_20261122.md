@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 12:49 UTC · HEAD em `ca89e440` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 13:45 UTC · HEAD em `a4b2f731` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 59 | 241 |
-| **Total** | **690** | **449** | **241** |
+| Plano Z — `docs/plano-z/` | 300 | 60 | 240 |
+| **Total** | **690** | **450** | **240** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -471,6 +471,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:208`<br>`scripts/check-performance-budget.mjs:546`<br>`scripts/generate-blurhashes.mjs:2` |
+| `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:80`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`scripts/check-performance-budget.mjs:555` |
 | `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |
