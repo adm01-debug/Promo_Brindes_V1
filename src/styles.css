@@ -563,8 +563,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .pagination span { color: var(--muted); font-size: 0.76rem; }
 .pagination__jump.is-active, .pagination__jump[aria-current='page'] { color: var(--ink); background: var(--acid); }
 .catalog-load-more { display: grid; justify-items: center; gap: 10px; margin-top: 40px; }
-.catalog-load-more .pagination__more { min-height: 46px; padding-inline: 22px; color: #fff; background: var(--ink); border: 0; border-radius: 999px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-.catalog-load-more .pagination__more:disabled { color: #8a8e8b; background: #dfddd5; cursor: not-allowed; }
 .catalog-load-more__count { color: var(--muted); font-size: 0.76rem; }
 .pagination__select select { min-height: 46px; padding-inline: 14px; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 999px; font-size: 0.76rem; font-weight: 750; }
 

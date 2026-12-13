@@ -240,7 +240,7 @@ export default function CatalogPage() {
             {catalogoContinuo && listProducts.length > 0 && (
               <div className="catalog-load-more">
                 {(page < totalPages || catalogLoading) && (
-                <button type="button" className="pagination__more" disabled={catalogLoading} onClick={() => updateParams({ pagina: String(page + 1) })}>
+                <button type="button" className="button button--dark" disabled={catalogLoading} onClick={() => updateParams({ pagina: String(page + 1) })}>
                   {catalogLoading ? 'Carregando mais produtos…' : 'Ver mais produtos'}
                 </button>
                 )}
