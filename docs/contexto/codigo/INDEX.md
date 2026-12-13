@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8531de8da13855704726f66612a75a0fd31087cf` (2026-12-13T03:16:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62ad553f6603bd1acbf68145b1e5cad28132b4d1` (2026-12-13T04:21:13Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (569), Markdown (224), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (13), Python (8)
+- linguagens: TypeScript (572), Markdown (224), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (13), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1351 |
-| arquivos_codigo | 670 |
-| linhas_codigo | 99805 |
+| arquivos_total | 1354 |
+| arquivos_codigo | 673 |
+| linhas_codigo | 100435 |
 | rotas | 42 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
 | itens_menu | 8 |
 | modulos | 12 |
-| componentes | 76 |
+| componentes | 77 |
 | hooks | 16 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 97 |
 | cron_jobs | 0 |
-| testes | 394 |
+| testes | 395 |
 | workflows | 22 |
 | scripts | 52 |
 | docs_md | 224 |
 
 ## Onde ficam as coisas
 - telas: src/pages (24)
-- componentes: src/components (49), src/pages (24), src/context (2)
+- componentes: src/components (50), src/pages (24), src/context (2)
 - hooks: src/lib (12), src/components (2), src/context (2)
-- servicos_logica: src/lib (101), api/_lib (35), src/context (3)
-- testes: co-localizado (*.test) (156), tests/ (151), e2e/ (29)
+- servicos_logica: src/lib (102), api/_lib (35), src/context (3)
+- testes: co-localizado (*.test) (157), tests/ (151), e2e/ (29)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -72,9 +72,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | api | 0 | 18 | 18 | 0 | 0 | 0 |
 | api/_lib | 0 | 0 | 35 | 0 | 1 | 0 |
 | components | 0 | 0 | 37 | 14 | 0 | 0 |
-| components/feed | 0 | 0 | 12 | 8 | 0 | 0 |
+| components/feed | 0 | 0 | 13 | 9 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 99 | 16 | 0 | 0 |
+| lib | 0 | 0 | 100 | 16 | 0 | 0 |
 | pages | 8 | 24 | 24 | 16 | 0 | 0 |
 | shared | 0 | 0 | 22 | 0 | 0 | 0 |
 
@@ -185,12 +185,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (116)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (117)
 - e2e/smoke.spec.ts (47)
 - src/styles.css (39)
-- package.json (37)
-- scripts/check-performance-budget.mjs (37)
-- tests/check-performance-budget.node.mjs (34)
+- scripts/check-performance-budget.mjs (38)
+- package.json (36)
+- tests/check-performance-budget.node.mjs (35)
 - src/pages/QuotePage.tsx (33)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - analise-prs/funcionalidades.csv (26)
@@ -383,7 +383,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (486 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (487 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `62ad553` feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)
 - 2026-12-13 `8531de8` feat: registro de renderizadores do feed (Z-052) (#583)
 - 2026-12-12 `7ce0262` fix: entrada para a fila de contatos no back-office (#582)
 - 2026-12-12 `644ed54` feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `3d46065` feat(produto): pack do produto em PDF de um clique (Z-020) (#567)
 - 2026-12-12 `f91e23d` feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)
 - 2026-12-12 `7899970` feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)
-- 2026-12-12 `fcaa03c` fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

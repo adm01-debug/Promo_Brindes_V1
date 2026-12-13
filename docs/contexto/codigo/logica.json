@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 160,
+ "total": 161,
  "por_camada": {
   "api": 53,
   "context": 3,
-  "lib": 101,
+  "lib": 102,
   "python": 3
  },
  "arquivos": [
@@ -1810,7 +1810,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -1903,7 +1903,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -2270,7 +2270,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -2942,9 +2942,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "components/product",
     "lib",
     "pages"
@@ -3034,6 +3035,32 @@
    "usado_por_modulos": [],
    "coberto_por_testes": 1,
    "orfao": true
+  },
+  {
+   "arquivo": "src/lib/feedItemShare.ts",
+   "camada": "lib",
+   "exports": [
+    "FeedItemTarget",
+    "externalBrowserUrl",
+    "feedItemTarget",
+    "isInAppWebview"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/feed"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/hooks.ts",
@@ -3193,7 +3220,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -3346,9 +3373,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "components/product",
     "lib",
     "pages"
@@ -3851,7 +3879,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/feed",
     "context",
@@ -4399,9 +4427,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "components/product",
     "lib",
     "pages"

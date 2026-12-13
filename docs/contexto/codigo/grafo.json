@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 325,
- "arestas": 831,
+ "nos": 327,
+ "arestas": 844,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 49
+   "importado_por": 50
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -21,15 +21,15 @@
    "importado_por": 22
   },
   {
+   "arquivo": "src/context/quoteCart.ts",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/lib/catalog.ts",
    "importado_por": 19
   },
   {
    "arquivo": "api/_lib/observability.ts",
-   "importado_por": 18
-  },
-  {
-   "arquivo": "src/context/quoteCart.ts",
    "importado_por": 18
   },
   {
@@ -49,7 +49,15 @@
    "importado_por": 15
   },
   {
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 14
+  },
+  {
    "arquivo": "src/lib/navigation.ts",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 14
   },
   {
@@ -65,7 +73,7 @@
    "importado_por": 13
   },
   {
-   "arquivo": "src/lib/quoteItems.ts",
+   "arquivo": "src/lib/images.ts",
    "importado_por": 13
   },
   {
@@ -81,7 +89,7 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/images.ts",
+   "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 12
   },
   {
@@ -93,15 +101,7 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/components/feed/feedItems.ts",
-   "importado_por": 11
-  },
-  {
    "arquivo": "src/lib/http.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 11
   },
   {
@@ -109,7 +109,15 @@
    "importado_por": 10
   },
   {
+   "arquivo": "src/lib/dialogLayer.ts",
+   "importado_por": 10
+  },
+  {
    "arquivo": "src/lib/search.ts",
+   "importado_por": 10
+  },
+  {
+   "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 10
   },
   {
@@ -118,14 +126,6 @@
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/dialogLayer.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 9
   },
   {
@@ -218,7 +218,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 3,
+   "depende_de": 4,
    "importado_por": 6
   },
   {
@@ -229,6 +229,11 @@
   {
    "modulo": "components",
    "depende_de": 4,
+   "importado_por": 3
+  },
+  {
+   "modulo": "components/feed",
+   "depende_de": 3,
    "importado_por": 2
   },
   {
@@ -253,11 +258,6 @@
   },
   {
    "modulo": "api",
-   "depende_de": 2,
-   "importado_por": 1
-  },
-  {
-   "modulo": "components/feed",
    "depende_de": 2,
    "importado_por": 1
   },

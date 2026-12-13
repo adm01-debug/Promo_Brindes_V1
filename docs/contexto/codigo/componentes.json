@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 76,
+ "total": 77,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -250,13 +250,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/feed/FeedItemActions.tsx",
+   "exports": [
+    "FeedItemActions",
+    "FeedItemSlot"
+   ],
+   "export_default": null,
+   "linhas": 322,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/feed/FeedShell.tsx",
    "exports": [
     "FeedShell",
     "FeedShellProps"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 172,
    "dominio": "components/feed",
    "hooks_locais": [
     "useFeedPosition"
@@ -485,7 +503,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {

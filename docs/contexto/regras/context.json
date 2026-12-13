@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8531de8da13855704726f66612a75a0fd31087cf",
+  "sha": "62ad553f6603bd1acbf68145b1e5cad28132b4d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 03:31 UTC",
-  "files_total": 1168,
-  "code_files": 826,
-  "code_lines": 126902,
+  "generated_at": "2026-12-13 04:42 UTC",
+  "files_total": 1171,
+  "code_files": 829,
+  "code_lines": 127532,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3d67b6eb66a253cd",
+ "facts_hash": "f9f0d8254035ba7a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 401,
-   ".tsx": 168,
+   ".ts": 402,
+   ".tsx": 170,
    ".sql": 154,
    ".mjs": 94,
    ".py": 8,
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 47
    },
    {
     "path": "/ideias",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 95,
+  "components_count": 97,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11159,7 +11159,7 @@
   {
    "module": "e2e",
    "files": 29,
-   "lines": 5361,
+   "lines": 5406,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11212,7 +11212,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25354,
+   "lines": 25370,
    "tables": [
     "a",
     "contacts",
@@ -11580,8 +11580,8 @@
   },
   {
    "module": "src/components",
-   "files": 89,
-   "lines": 8115,
+   "files": 91,
+   "lines": 8636,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11622,8 +11622,8 @@
     "SearchAutocomplete.tsx: SearchAutocomplete",
     "Seo.tsx: Seo",
     "FeedBar.tsx: FeedBar",
-    "FeedShell.tsx: FeedShellProps, FeedShell",
-    "feedItems.ts: FeedItemKind, FeedQuestionItem, FeedProductItem, FeedIdeaItem, FeedKitItem, FeedTrendItem"
+    "FeedItemActions.tsx: FeedItemActions, FeedItemSlot",
+    "FeedShell.tsx: FeedShellProps, FeedShell"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11715,6 +11715,8 @@
     "src/components/Seo.tsx",
     "src/components/feed/FeedBar.test.tsx",
     "src/components/feed/FeedBar.tsx",
+    "src/components/feed/FeedItemActions.test.tsx",
+    "src/components/feed/FeedItemActions.tsx",
     "src/components/feed/FeedShell.test.tsx",
     "src/components/feed/FeedShell.tsx",
     "src/components/feed/feedItems.test.tsx",
@@ -11723,9 +11725,7 @@
     "src/components/feed/useFeedSource.ts",
     "src/components/feed/renderers/AccountFeedItem.tsx",
     "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
-    "src/components/feed/renderers/IdeaFeedItem.tsx",
-    "src/components/feed/renderers/KitFeedItem.tsx",
-    "src/components/feed/renderers/ProductFeedItem.tsx"
+    "src/components/feed/renderers/IdeaFeedItem.tsx"
    ]
   },
   {
@@ -11769,8 +11769,8 @@
   },
   {
    "module": "src/lib",
-   "files": 188,
-   "lines": 18520,
+   "files": 189,
+   "lines": 18568,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11808,11 +11808,11 @@
     "duel.ts: DuelCriterionId, DuelCriterion, DuelResult, DuelOptions, duelProducts",
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
+    "feedItemShare.ts: isInAppWebview, externalBrowserUrl, FeedItemTarget, feedItemTarget",
     "hooks.ts: clearCatalogCache, useCatalog, useCategories, useAllCategories, useProduct",
     "http.ts: REQUEST_TIMEOUT_MS, SUBMISSION_TIMEOUT_MESSAGE, SubmissionAttempt, createClientRequestId, getOrCreateSubmissionAttempt, clearSubmissionAttempt",
     "ideaLandings.ts: IdeaLanding, ideaLandings, getIdeaLanding, ideaCatalogUrl",
-    "images.ts: replaceBrokenProductImage",
-    "kitBuilder.ts: KitSlotDefinition, KitTemplate, KitComponent, kitTemplates, missingRequiredKitSlots, minimumKitQuantity"
+    "images.ts: replaceBrokenProductImage"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11835,6 +11835,7 @@
     "docs",
     "shared",
     "src/App.tsx?raw",
+    "src/components",
     "src/context",
     "src/types"
    ],
@@ -11910,6 +11911,7 @@
     "src/lib/experiments.ts",
     "src/lib/featureFlags.test.ts",
     "src/lib/featureFlags.ts",
+    "src/lib/feedItemShare.ts",
     "src/lib/hooks.catalogCache.test.tsx",
     "src/lib/hooks.categories.test.tsx",
     "src/lib/hooks.ts",
@@ -11917,8 +11919,7 @@
     "src/lib/http.ts",
     "src/lib/ideaLandings.test.ts",
     "src/lib/ideaLandings.ts",
-    "src/lib/images.ts",
-    "src/lib/kitBuilder.test.ts"
+    "src/lib/images.ts"
    ]
   },
   {
@@ -17759,6 +17760,21 @@
     "value": "2_000"
    },
    {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "DOUBLE_TAP_MS",
+    "value": "400"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "LONG_PRESS_MS",
+    "value": "500"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "MOVE_TOLERANCE_PX",
+    "value": "10"
+   },
+   {
     "file": "src/components/feed/useFeedPosition.ts",
     "name": "FEED_OVERSCAN",
     "value": "2"
@@ -19195,6 +19211,24 @@
     "body": "const cart = useQuoteCart(); const auth = useCustomerAuth(); const accountTo = auth.user ? '/minha-conta' : '/entrar'; return ( <nav className=\"feed-bar\" aria-label=\"Navegação do feed\"> <Link className=\"feed-bar__action\" to=\"/\"> <House size={22} aria-hidden=\"true\" /> <span>Início</span> </Link> <Link className=\"feed-bar__action\" to=\"/catalogo\"> <Search size={22} aria-hidden=\"true\" /> <span>Buscar</span> </Link> <button type=\"button\" className=\"feed-bar__action\" onClick={() => cart.setDrawerOpen( …"
    },
    {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "FeedItemActions",
+    "params": "{ item, onPreview, onNotice }: FeedItemActionsProps",
+    "body": "const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; const webview = isInAppWebview(); function save() { if (item.kind !== 'produto' || limited) return; cart.addProduct(item.product); trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' }); …"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "FeedPreviewSheet",
+    "params": "{ item, onClose }: { item: FeedItem; onClose: (",
+    "body": "void }) {"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "FeedItemSlot",
+    "params": "{ item, context, onNotice }: FeedItemSlotProps",
+    "body": "const cart = useQuoteCart(); const [previewOpen, setPreviewOpen] = useState(false); const [flash, setFlash] = useState(false); const longPressTimer = useRef<number | null>(null); const tapTimer = useRef<number | null>(null); const pressedAnchor = useRef<HTMLAnchorElement | null>(null); const replaying = useRef(false); const suppressClick = useRef(false); const startPoint = useRef<{ x: number; y: number } | null>(null); const Renderer = feedRendererFor(item.kind); if (!Renderer) { reportClientErr …"
+   },
+   {
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedSkeleton",
     "params": "",
@@ -19204,7 +19238,7 @@
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedShell",
     "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
-    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) ret …"
+    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …"
    },
    {
     "file": "src/components/feed/feedItems.ts",
@@ -19259,6 +19293,12 @@
     "name": "invalid",
     "params": "",
     "body": "throw new Error('invalid_customer_quote_response');"
+   },
+   {
+    "file": "src/lib/feedItemShare.ts",
+    "name": "feedItemTarget",
+    "params": "item: FeedItem",
+    "body": "switch (item.kind) { case 'produto': return { href: `/produto/${item.product.slug}`, title: item.product.name, text: item.product.shortDescription || 'Referência de brinde corporativo da Promo Brindes.', openLabel: 'Abrir o produto', }; case 'ideia': return { href: item.href, title: item.title, text: item.summary, openLabel: 'Abrir a ideia' }; case 'kit': return { href: item.href, title: item.name, text: item.description || 'Kit montado pela Promo Brindes.', openLabel: 'Abrir o kit' }; case 'ten …"
    },
    {
     "file": "src/lib/http.ts",
@@ -19631,6 +19671,10 @@
     "line": "'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'"
    },
    {
+    "file": "src/components/feed/FeedShell.tsx",
+    "line": "const timer = window.setTimeout(() => setNotice(null), 2600);"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
    },
@@ -19813,6 +19857,18 @@
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
     "name": "salvar um brinde do feed coloca o item na seleção"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "a barra lateral guarda o item e mantém o foco no feed"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "toque duplo no card guarda o brinde"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "toque longo abre a ficha em folha inferior"
    },
    {
     "file": "e2e/filter-labels.spec.ts",
@@ -26369,6 +26425,54 @@
    {
     "file": "src/components/feed/FeedBar.test.tsx",
     "name": "troca o login pela conta quando o cliente já entrou"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "barra lateral do item (Z-054)"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "mostra guardar, compartilhar, abrir e ficha quando o item é produto"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "guardar usa o reducer do carrinho e registra feed_item_save"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "no limite de itens mostra o aviso e leva ao briefing sem guardar"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "item já guardado vira "
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "em webview de Instagram troca o compartilhamento por copiar link e abrir no navegador"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "sem Web Share o compartilhar copia o link e registra mode copy"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "com Web Share o menu do sistema é usado e o evento sai como native"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "item editorial não oferece guardar, mas abre e compartilha"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "gestos do item (Z-054/G14)"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "toque duplo no card guarda o produto uma vez"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "toque longo abre a ficha em folha inferior"
    },
    {
     "file": "src/components/feed/FeedShell.test.tsx",
@@ -45779,17 +45883,20 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "path": "e2e/feed-shell.mobile.spec.ts",
-   "lines": 70,
+   "lines": 115,
    "is_test": true,
    "rule_comments": [
-    "Z-051: a casca do feed só existe no celular, então este arquivo roda apenas no"
+    "Z-051/Z-054: a casca do feed só existe no celular, então este arquivo roda apenas"
    ],
    "tests": [
     "feed de tela cheia",
     "mostra um item por tela, anuncia a posição e avança pelas setas",
     "a barra inferior tem as quatro saídas e o contador da seleção",
     "o feed não rola na horizontal no celular",
-    "salvar um brinde do feed coloca o item na seleção"
+    "salvar um brinde do feed coloca o item na seleção",
+    "a barra lateral guarda o item e mantém o foco no feed",
+    "toque duplo no card guarda o brinde",
+    "toque longo abre a ficha em folha inferior"
    ]
   },
   "e2e/filter-labels.spec.ts": {
@@ -46327,7 +46434,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 523,
+   "lines": 539,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -46349,9 +46456,13 @@
     "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
     "nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de",
     "mediu 216,6 KiB. So ha prefixos novos, nenhuma regra legada alterada; 218",
+    "feed) somou o bloco .feed-slot/.feed-actions/.feed-sheet/.feed-limit/",
+    "(.feed-slot*, .feed-actions*, .feed-sheet*, .feed-limit, .feed-toast),",
+    "nenhuma regra legada alterada; 222 KiB mantem ~1,4 KiB de folga.",
     "(back-office minimo em /admin/orcamentos) adicionou uma rota lazy inteira",
     "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de",
-    "(37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga."
+    "(37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga.",
+    "bloco novo do item do feed; 39 mantem ~0,9 KiB de folga e nenhuma regra"
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -52631,6 +52742,64 @@
     }
    ]
   },
+  "src/components/feed/FeedItemActions.test.tsx": {
+   "path": "src/components/feed/FeedItemActions.test.tsx",
+   "lines": 181,
+   "is_test": true,
+   "tests": [
+    "barra lateral do item (Z-054)",
+    "mostra guardar, compartilhar, abrir e ficha quando o item é produto",
+    "guardar usa o reducer do carrinho e registra feed_item_save",
+    "no limite de itens mostra o aviso e leva ao briefing sem guardar",
+    "item já guardado vira ",
+    "em webview de Instagram troca o compartilhamento por copiar link e abrir no navegador",
+    "sem Web Share o compartilhar copia o link e registra mode copy",
+    "com Web Share o menu do sistema é usado e o evento sai como native",
+    "item editorial não oferece guardar, mas abre e compartilha",
+    "gestos do item (Z-054/G14)",
+    "toque duplo no card guarda o produto uma vez",
+    "toque longo abre a ficha em folha inferior"
+   ]
+  },
+  "src/components/feed/FeedItemActions.tsx": {
+   "path": "src/components/feed/FeedItemActions.tsx",
+   "lines": 322,
+   "exports": [
+    "function FeedItemActions",
+    "function FeedItemSlot"
+   ],
+   "params": [
+    {
+     "name": "DOUBLE_TAP_MS",
+     "value": "400"
+    },
+    {
+     "name": "LONG_PRESS_MS",
+     "value": "500"
+    },
+    {
+     "name": "MOVE_TOLERANCE_PX",
+     "value": "10"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "FeedItemActions",
+     "params": "{ item, onPreview, onNotice }: FeedItemActionsProps",
+     "body": "const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; const webview = isInAppWebview(); function save() { if (item.kind !== 'produto' || limited) return; cart.addProduct(item.product); trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' }); …"
+    },
+    {
+     "name": "FeedPreviewSheet",
+     "params": "{ item, onClose }: { item: FeedItem; onClose: (",
+     "body": "void }) {"
+    },
+    {
+     "name": "FeedItemSlot",
+     "params": "{ item, context, onNotice }: FeedItemSlotProps",
+     "body": "const cart = useQuoteCart(); const [previewOpen, setPreviewOpen] = useState(false); const [flash, setFlash] = useState(false); const longPressTimer = useRef<number | null>(null); const tapTimer = useRef<number | null>(null); const pressedAnchor = useRef<HTMLAnchorElement | null>(null); const replaying = useRef(false); const suppressClick = useRef(false); const startPoint = useRef<{ x: number; y: number } | null>(null); const Renderer = feedRendererFor(item.kind); if (!Renderer) { reportClientErr …"
+    }
+   ]
+  },
   "src/components/feed/FeedShell.test.tsx": {
    "path": "src/components/feed/FeedShell.test.tsx",
    "lines": 98,
@@ -52647,7 +52816,7 @@
   },
   "src/components/feed/FeedShell.tsx": {
    "path": "src/components/feed/FeedShell.tsx",
-   "lines": 166,
+   "lines": 172,
    "exports": [
     "interface FeedShellProps",
     "function FeedShell"
@@ -52661,8 +52830,11 @@
     {
      "name": "FeedShell",
      "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
-     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) ret …"
+     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé // da seleção, que fica fora da rota do …"
     }
+   ],
+   "temporal": [
+    "const timer = window.setTimeout(() => setNotice(null), 2600);"
    ]
   },
   "src/components/feed/feedItems.test.tsx": {
@@ -52719,7 +52891,7 @@
   },
   "src/components/feed/useFeedPosition.ts": {
    "path": "src/components/feed/useFeedPosition.ts",
-   "lines": 124,
+   "lines": 136,
    "exports": [
     "const FEED_OVERSCAN",
     "interface FeedWindow",
@@ -55129,6 +55301,23 @@
    "doc": "Z-007: ligar e desligar experiências por ambiente, sem redeploy de código. Todas nascem desligadas: a experiência só entra em produção quando a flag do projeto (Preview ou Production) recebe `on`, e a janela de mudança é terça a quinta de manhã com smoke e /api/health acompanhados por 60 min (Q13). …",
    "percents": [
     "// 10% depois de 30 dias é desligada pela flag e volta para \"adiada\"."
+   ]
+  },
+  "src/lib/feedItemShare.ts": {
+   "path": "src/lib/feedItemShare.ts",
+   "lines": 48,
+   "exports": [
+    "function isInAppWebview",
+    "function externalBrowserUrl",
+    "interface FeedItemTarget",
+    "function feedItemTarget"
+   ],
+   "calc_fns": [
+    {
+     "name": "feedItemTarget",
+     "params": "item: FeedItem",
+     "body": "switch (item.kind) { case 'produto': return { href: `/produto/${item.product.slug}`, title: item.product.name, text: item.product.shortDescription || 'Referência de brinde corporativo da Promo Brindes.', openLabel: 'Abrir o produto', }; case 'ideia': return { href: item.href, title: item.title, text: item.summary, openLabel: 'Abrir a ideia' }; case 'kit': return { href: item.href, title: item.name, text: item.description || 'Kit montado pela Promo Brindes.', openLabel: 'Abrir o kit' }; case 'ten …"
+    }
    ]
   },
   "src/lib/hooks.catalogCache.test.tsx": {
@@ -61607,10 +61796,30 @@
   }
  },
  "git": {
-  "sha": "8531de8da13855704726f66612a75a0fd31087cf",
+  "sha": "62ad553f6603bd1acbf68145b1e5cad28132b4d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "62ad553",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/feed-shell.mobile.spec.ts",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/check-performance-budget.mjs",
+     "src/components/feed/FeedItemActions.test.tsx",
+     "src/components/feed/FeedItemActions.tsx",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/useFeedPosition.ts",
+     "src/lib/feedItemShare.ts",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "8531de8",
     "date": "2026-12-13",
@@ -62033,18 +62242,6 @@
      "src/lib/customerAccount.rpc.test.ts",
      "src/lib/customerAccount.ts"
     ]
-   },
-   {
-    "sha": "6fa09fe",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "package.json",
-     "vite.config.ts",
-     "vitest.node.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -62054,19 +62251,31 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    7
+    8
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    7
+    8
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    6
    ],
    [
     "src/styles.css",
     6
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    5
+    "scripts/analytics-contract-baseline.json",
+    3
+   ],
+   [
+    "src/components/feed/FeedShell.tsx",
+    3
+   ],
+   [
+    "src/components/feed/feed.css",
+    3
    ],
    [
     "src/lib/analytics.ts",
@@ -62081,15 +62290,15 @@
     3
    ],
    [
+    "e2e/feed-shell.mobile.spec.ts",
+    2
+   ],
+   [
+    "src/components/feed/useFeedPosition.ts",
+    2
+   ],
+   [
     "src/components/feed/FeedShell.test.tsx",
-    2
-   ],
-   [
-    "src/components/feed/FeedShell.tsx",
-    2
-   ],
-   [
-    "src/components/feed/feed.css",
     2
    ],
    [
@@ -62105,10 +62314,6 @@
     2
    ],
    [
-    "scripts/analytics-contract-baseline.json",
-    2
-   ],
-   [
     "src/lib/storageKeys.ts",
     2
    ],
@@ -62118,14 +62323,6 @@
    ],
    [
     "e2e/product-pack.spec.ts",
-    2
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
-    2
-   ],
-   [
-    "docs/plano-z/01-blocos-A-B.md",
     2
    ]
   ]

@@ -8,7 +8,7 @@
    "hooks_exportados": [
     "useFeedPosition"
    ],
-   "linhas": 124,
+   "linhas": 136,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],
@@ -93,13 +93,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
     "src/components/QuoteDrawer.tsx",
     "src/components/SavedSelections.tsx",
     "src/components/feed/FeedBar.tsx",
+    "src/components/feed/FeedItemActions.tsx",
     "src/components/feed/renderers/ProductFeedItem.tsx",
     "src/context/QuoteCartContext.tsx",
     "src/lib/useCatalogPageState.ts",
@@ -126,12 +127,13 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/ClearSelectionConfirm.tsx",
     "src/components/Layout.tsx",
     "src/components/QuoteDrawer.tsx",
     "src/components/SavedSelections.tsx",
+    "src/components/feed/FeedItemActions.tsx",
     "src/components/product/ShareProductSheet.tsx",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CommemorativeDatesPage.tsx",

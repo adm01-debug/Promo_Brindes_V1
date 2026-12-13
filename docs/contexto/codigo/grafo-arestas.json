@@ -514,12 +514,26 @@
    "src/context/quoteCart.ts",
    "src/lib/quoteItems.ts"
   ],
+  "src/components/feed/FeedItemActions.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/feed/feedItems.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/clientObservability.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/feedItemShare.ts",
+   "src/lib/images.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/siteOrigin.ts"
+  ],
   "src/components/feed/FeedShell.tsx": [
+   "src/components/feed/FeedItemActions.tsx",
    "src/components/feed/feed.css",
    "src/components/feed/feedItems.ts",
    "src/components/feed/useFeedPosition.ts",
-   "src/lib/analytics.ts",
-   "src/lib/clientObservability.ts"
+   "src/lib/analytics.ts"
   ],
   "src/components/feed/feedItems.ts": [
    "src/components/feed/renderers/AccountFeedItem.tsx",
@@ -752,6 +766,9 @@
   ],
   "src/lib/experiments.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/feedItemShare.ts": [
+   "src/components/feed/feedItems.ts"
   ],
   "src/lib/hooks.ts": [
    "src/lib/catalog.ts",

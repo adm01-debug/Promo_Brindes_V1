@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 394,
+ "total": 395,
  "por_tipo": {
   "contrato": 12,
   "e2e": 29,
   "pytest": 4,
-  "unit": 300
+  "unit": 301
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 156
+   "arquivos": 157
   },
   {
    "padrao": "tests/",
@@ -83,9 +83,9 @@
   {
    "arquivo": "e2e/feed-shell.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 70,
+   "linhas": 115,
    "testa": [],
-   "casos": 8
+   "casos": 14
   },
   {
    "arquivo": "e2e/filter-labels.spec.ts",
@@ -430,6 +430,17 @@
     "src/components/feed/FeedBar.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/feed/FeedItemActions.test.tsx",
+   "tipo": "unit",
+   "linhas": 181,
+   "testa": [
+    "src/components/feed/FeedItemActions.tsx",
+    "src/components/feed/feedItems.ts",
+    "src/types.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/components/feed/feedItems.test.tsx",
@@ -3333,8 +3344,9 @@
   "src/components/SearchAutocomplete.tsx": 2,
   "src/components/Seo.tsx": 4,
   "src/components/feed/FeedBar.tsx": 1,
+  "src/components/feed/FeedItemActions.tsx": 1,
   "src/components/feed/FeedShell.tsx": 1,
-  "src/components/feed/feedItems.ts": 2,
+  "src/components/feed/feedItems.ts": 3,
   "src/components/media/ShortVideo.tsx": 1,
   "src/components/product/DownloadPackButton.tsx": 1,
   "src/components/product/DownloadPackLink.tsx": 1,
@@ -3453,7 +3465,7 @@
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
-  "src/types.ts": 29
+  "src/types.ts": 30
  },
  "sem_teste": {
   "telas": [
