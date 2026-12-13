@@ -52,11 +52,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: estabiliza o teste de foco do campo recusado no briefing (#580)",
+   "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)",
+   "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)",
    "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)",
-   "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)",
-   "feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)",
-   "feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)",
-   "chore(z): consolida a fila do plano Z (Z-127, Z-281, Z-227, Z-107) (#574)"
+   "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

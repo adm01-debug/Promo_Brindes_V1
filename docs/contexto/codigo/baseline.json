@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d8f97479950f60ba61412e98780ced43b525863",
+  "commit": "5b956b80a788715058783a8b1e6307be6e2f9914",
   "branch": "main",
-  "data_commit": "2026-12-12T23:09:46Z",
+  "data_commit": "2026-12-13T02:05:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5b956b8",
+    "data": "2026-12-12",
+    "assunto": "fix: estabiliza o teste de foco do campo recusado no briefing (#580)"
+   },
+   {
+    "sha": "02b2e2e",
+    "data": "2026-12-12",
+    "assunto": "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)"
+   },
+   {
+    "sha": "883aa78",
+    "data": "2026-12-12",
+    "assunto": "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)"
+   },
    {
     "sha": "5d8f974",
     "data": "2026-12-12",
@@ -116,28 +131,13 @@
     "sha": "b7b9743",
     "data": "2026-12-12",
     "assunto": "fix: recusa permanente da RPC de webhook nao vira 5xx (PF-09) (#551)"
-   },
-   {
-    "sha": "199ba9c",
-    "data": "2026-12-12",
-    "assunto": "fix(conta): estouro de 5 ajustes por hora tem mensagem propria (#557)"
-   },
-   {
-    "sha": "6fa09fe",
-    "data": "2026-12-12",
-    "assunto": "chore(ci): suite node da API entra no gate com cobertura de api (E-045) (#553)"
-   },
-   {
-    "sha": "dcdecb5",
-    "data": "2026-12-12",
-    "assunto": "feat(catalogo): relacionados herdam a campanha escolhida (UX49) (#561)"
    }
   ],
-  "arquivos_mudados_7d": 486,
+  "arquivos_mudados_7d": 485,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 112
+    "mudancas": 114
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 112
+    "mudancas": 114
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -270,6 +270,10 @@
     "mudancas": 17
    },
    {
+    "arquivo": "src/pages/QuotePage.context.test.tsx",
+    "mudancas": 17
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 16
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/pages/CustomerQuotePage.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 16
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 302
+    "commits": 305
    },
    {
     "autor": "Claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1332,
+  "arquivos_total": 1333,
   "arquivos_codigo": 653,
   "linhas_codigo": 98645,
   "rotas": 41,
@@ -335,7 +335,7 @@
   "testes": 390,
   "workflows": 22,
   "scripts": 52,
-  "docs_md": 223
+  "docs_md": 224
  },
  "por_pasta": {
   "api/_lib": {

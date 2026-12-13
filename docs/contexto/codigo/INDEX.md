@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d8f97479950f60ba61412e98780ced43b525863` (2026-12-12T23:09:46Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b956b80a788715058783a8b1e6307be6e2f9914` (2026-12-13T02:05:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (552), Markdown (223), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (12), Python (8)
+- linguagens: TypeScript (552), Markdown (224), SQL (154), JavaScript (95), JSON (40), YAML (26), CSS (12), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1332 |
+| arquivos_total | 1333 |
 | arquivos_codigo | 653 |
 | linhas_codigo | 98645 |
 | rotas | 41 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 390 |
 | workflows | 22 |
 | scripts | 52 |
-| docs_md | 223 |
+| docs_md | 224 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23)
@@ -183,7 +183,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (112)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (114)
 - e2e/smoke.spec.ts (47)
 - src/styles.css (39)
 - package.json (37)
@@ -433,10 +433,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (70), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
+- subpastas de docs/: docs/audits (71), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
 
 
 ## Últimos commits
+- 2026-12-12 `5b956b8` fix: estabiliza o teste de foco do campo recusado no briefing (#580)
+- 2026-12-12 `02b2e2e` docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)
+- 2026-12-12 `883aa78` docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)
 - 2026-12-12 `5d8f974` feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)
 - 2026-12-12 `5ea8410` feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)
 - 2026-12-12 `43509fe` feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)
@@ -449,9 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `8401cde` docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)
 - 2026-12-12 `d2de477` feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)
 - 2026-12-12 `4f6154d` chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)
-- 2026-12-12 `6d0c543` chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)
-- 2026-12-12 `2caa8f7` fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)
-- 2026-12-12 `ff4c341` fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

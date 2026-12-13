@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "5d8f97479950f60ba61412e98780ced43b525863",
+  "sha": "5b956b80a788715058783a8b1e6307be6e2f9914",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-12 23:41 UTC",
-  "files_total": 1149,
+  "generated_at": "2026-12-13 02:12 UTC",
+  "files_total": 1150,
   "code_files": 809,
   "code_lines": 125742,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -57664,6 +57664,7 @@
     "E-184: o nome técnico do campo (`items[0].quantity`) não pode aparecer na"
    ],
    "temporal": [
+    "await waitFor(() => expect(phone).toHaveFocus(), { timeout: 3000 });",
     "mocks.draftAgeMs = 2 * 60 * 60 * 1000;",
     "mocks.draftAgeMs = 30 * 60 * 1000;"
    ],
@@ -61201,10 +61202,39 @@
   }
  },
  "git": {
-  "sha": "5d8f97479950f60ba61412e98780ced43b525863",
+  "sha": "5b956b80a788715058783a8b1e6307be6e2f9914",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5b956b8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: estabiliza o teste de foco do campo recusado no briefing (#580)",
+    "files": [
+     "src/pages/QuotePage.context.test.tsx"
+    ]
+   },
+   {
+    "sha": "02b2e2e",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/audits/zero-perda/2026-12-13-fechamento.md"
+    ]
+   },
+   {
+    "sha": "883aa78",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "5d8f974",
     "date": "2026-12-12",
@@ -61583,47 +61613,6 @@
      "src/styles.css",
      "tests/scripts/impressao-sem-controles.test.ts"
     ]
-   },
-   {
-    "sha": "8b64b28",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(produto): 404 de produto com mensagem própria (PF-114) (#544)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "src/components/CatalogFeedback.tsx",
-     "src/pages/ProductPage.tsx"
-    ]
-   },
-   {
-    "sha": "e3e104e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): campos voltam a 16px para o iPhone não ampliar ao focar (E-145/N-180) (#543)",
-    "files": [
-     "src/styles.css"
-    ]
-   },
-   {
-    "sha": "ccaaf7f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(privacidade): aviso cobre o estúdio de marca e sobe a versão aceita (Z-254) (#542)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "shared/privacyNotice.ts",
-     "site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql",
-     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-     "src/pages/PrivacyPage.tsx",
-     "tests/api/catalog-validation.test.ts",
-     "tests/api/consent-server-clock.test.ts",
-     "tests/api/contact-parity.test.ts",
-     "tests/api/contracts/leadContractHarness.ts",
-     "tests/api/lead-requests.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -61633,7 +61622,7 @@
    ],
    [
     "src/styles.css",
-    8
+    7
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -61645,19 +61634,19 @@
    ],
    [
     "src/pages/ProductPage.tsx",
-    5
-   ],
-   [
-    "src/components/product/DownloadPackButton.tsx",
-    3
+    4
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
     3
    ],
    [
-    "e2e/smoke.spec.ts",
+    "src/components/product/DownloadPackButton.tsx",
     3
+   ],
+   [
+    "src/pages/QuotePage.context.test.tsx",
+    2
    ],
    [
     "e2e/product-pack.spec.ts",
@@ -61684,6 +61673,10 @@
     2
    ],
    [
+    "e2e/smoke.spec.ts",
+    2
+   ],
+   [
     "src/pages/QuotePage.tsx",
     2
    ],
@@ -61696,12 +61689,8 @@
     2
    ],
    [
-    "src/pages/PrivacyPage.tsx",
-    2
-   ],
-   [
-    "tests/api/lead-requests.test.ts",
-    2
+    "docs/audits/zero-perda/2026-12-13-fechamento.md",
+    1
    ],
    [
     "src/components/product/DownloadPackLink.test.tsx",
