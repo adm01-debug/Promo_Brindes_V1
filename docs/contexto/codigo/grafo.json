@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 312,
- "arestas": 791,
+ "nos": 320,
+ "arestas": 818,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 79
+   "importado_por": 81
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 47
+   "importado_por": 49
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 28
+   "importado_por": 29
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
-   "importado_por": 21
+   "importado_por": 22
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -29,11 +29,11 @@
    "importado_por": 18
   },
   {
-   "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 16
+   "arquivo": "src/context/quoteCart.ts",
+   "importado_por": 18
   },
   {
-   "arquivo": "src/context/quoteCart.ts",
+   "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 16
   },
   {
@@ -46,11 +46,15 @@
   },
   {
    "arquivo": "src/lib/hooks.ts",
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "arquivo": "src/lib/navigation.ts",
    "importado_por": 14
+  },
+  {
+   "arquivo": "src/context/customerAuth.ts",
+   "importado_por": 13
   },
   {
    "arquivo": "src/context/QuoteCartContext.tsx",
@@ -58,6 +62,10 @@
   },
   {
    "arquivo": "src/lib/campaignBrief.ts",
+   "importado_por": 13
+  },
+  {
+   "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 13
   },
   {
@@ -73,10 +81,6 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/quoteItems.ts",
-   "importado_por": 12
-  },
-  {
    "arquivo": "api/_lib/apiTypes.ts",
    "importado_por": 11
   },
@@ -85,11 +89,11 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/context/customerAuth.ts",
+   "arquivo": "src/lib/http.ts",
    "importado_por": 11
   },
   {
-   "arquivo": "src/lib/http.ts",
+   "arquivo": "src/lib/images.ts",
    "importado_por": 11
   },
   {
@@ -98,10 +102,6 @@
   },
   {
    "arquivo": "api/_lib/publicProductPage.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "src/lib/images.ts",
    "importado_por": 10
   },
   {
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 2,
+  "total": 3,
   "maiores": [
    {
     "tamanho": 9,
@@ -180,6 +180,14 @@
      "api/_lib/leadHandler.ts",
      "api/_lib/siteDatabase.ts",
      "api/notifications.ts"
+    ]
+   },
+   {
+    "tamanho": 3,
+    "arquivos": [
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/AccountFeedItem.tsx",
+     "src/components/feed/renderers/ProductFeedItem.tsx"
     ]
    },
    {
@@ -206,17 +214,22 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 5
+   "importado_por": 6
   },
   {
    "modulo": "pages",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 1
   },
   {
    "modulo": "components",
    "depende_de": 4,
    "importado_por": 2
+  },
+  {
+   "modulo": "context",
+   "depende_de": 1,
+   "importado_por": 4
   },
   {
    "modulo": "shared",
@@ -234,12 +247,12 @@
    "importado_por": 2
   },
   {
-   "modulo": "context",
-   "depende_de": 1,
-   "importado_por": 3
+   "modulo": "api",
+   "depende_de": 2,
+   "importado_por": 1
   },
   {
-   "modulo": "api",
+   "modulo": "components/feed",
    "depende_de": 2,
    "importado_por": 1
   },

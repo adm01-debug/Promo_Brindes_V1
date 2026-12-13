@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 41,
+  "urls": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
-  "lazy": 23
+  "lazy": 24
  },
  "urls": [
   {
@@ -1073,6 +1073,57 @@
     "anon"
    ],
    "arquivos_puxados": 25
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/feed",
+   "componente": "FeedPage",
+   "arquivo": "src/pages/FeedPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useFeedPosition",
+    "useFeedSource",
+    "useHeaderOffset",
+    "useLocation",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useCustomerAuth",
+    "useFeedPosition",
+    "useFeedSource",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 36
   },
   {
    "protegida": false,
@@ -2570,6 +2621,7 @@
   "CustomerAccountPage": "src/pages/CustomerAccountPage.tsx",
   "CustomerLoginPage": "src/pages/CustomerLoginPage.tsx",
   "CustomerQuotePage": "src/pages/CustomerQuotePage.tsx",
+  "FeedPage": "src/pages/FeedPage.tsx",
   "HomePage": "src/pages/HomePage.tsx",
   "IdeaIndexPage": "src/pages/IdeaIndexPage.tsx",
   "IdeaLandingPage": "src/pages/IdeaLandingPage.tsx",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5b956b80a788715058783a8b1e6307be6e2f9914",
+  "sha": "644ed548a4bf5c41ddcaaf61c60b126d690e8162",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 02:12 UTC",
-  "files_total": 1150,
-  "code_files": 809,
-  "code_lines": 125742,
+  "generated_at": "2026-12-13 02:37 UTC",
+  "files_total": 1162,
+  "code_files": 820,
+  "code_lines": 126596,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "2dae797bc3c9db3d",
+ "facts_hash": "3af4e76687d56312",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 397,
-   ".tsx": 155,
+   ".ts": 401,
+   ".tsx": 162,
    ".sql": 154,
    ".mjs": 94,
    ".py": 8,
@@ -10264,6 +10264,15 @@
     "deps_count": 25
    },
    {
+    "path": "/feed",
+    "file": "src/pages/FeedPage.tsx",
+    "component": "FeedPage",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 34
+   },
+   {
     "path": "/ideias",
     "file": "src/pages/IdeaIndexPage.tsx",
     "component": "IdeaIndexPage",
@@ -10486,6 +10495,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/feed",
+    "component": "FeedPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/ideias",
     "component": "IdeaIndexPage",
     "guard": "",
@@ -10702,8 +10718,16 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 79,
+  "components_count": 89,
   "hooks": [
+   {
+    "name": "useFeedPosition",
+    "file": "src/components/feed/useFeedPosition.ts"
+   },
+   {
+    "name": "useFeedSource",
+    "file": "src/components/feed/useFeedSource.ts"
+   },
    {
     "name": "useCustomerAuth",
     "file": "src/context/customerAuth.ts"
@@ -11134,8 +11158,8 @@
   },
   {
    "module": "e2e",
-   "files": 28,
-   "lines": 5269,
+   "files": 29,
+   "lines": 5361,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11161,6 +11185,7 @@
     "e2e/concurrency.spec.ts",
     "e2e/customer-adjustment.spec.ts",
     "e2e/favorites.spec.ts",
+    "e2e/feed-shell.mobile.spec.ts",
     "e2e/filter-labels.spec.ts",
     "e2e/geo-no-js.spec.ts",
     "e2e/home-labels.spec.ts",
@@ -11187,7 +11212,7 @@
   {
    "module": "scripts",
    "files": 58,
-   "lines": 25330,
+   "lines": 25346,
    "tables": [
     "a",
     "contacts",
@@ -11522,7 +11547,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 427,
+   "lines": 430,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -11555,8 +11580,8 @@
   },
   {
    "module": "src/components",
-   "files": 74,
-   "lines": 7109,
+   "files": 83,
+   "lines": 7817,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11596,9 +11621,9 @@
     "SavedSelections.tsx: SavedSelections",
     "SearchAutocomplete.tsx: SearchAutocomplete",
     "Seo.tsx: Seo",
-    "ShortVideo.tsx: ShortVideoSource, ShortVideo",
-    "DownloadPackButton.tsx: DownloadPackButton",
-    "DownloadPackLink.tsx: DownloadPackLink"
+    "FeedBar.tsx: FeedBar",
+    "FeedShell.tsx: FeedShellProps, FeedShell",
+    "feedItems.ts: FeedItemKind, FeedQuestionItem, FeedProductItem, FeedIdeaItem, FeedKitItem, FeedTrendItem"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11688,13 +11713,19 @@
     "src/components/SearchAutocomplete.test.tsx",
     "src/components/SearchAutocomplete.tsx",
     "src/components/Seo.tsx",
+    "src/components/feed/FeedBar.test.tsx",
+    "src/components/feed/FeedBar.tsx",
+    "src/components/feed/FeedShell.test.tsx",
+    "src/components/feed/FeedShell.tsx",
+    "src/components/feed/feedItems.ts",
+    "src/components/feed/useFeedPosition.ts",
+    "src/components/feed/useFeedSource.ts",
+    "src/components/feed/renderers/AccountFeedItem.tsx",
+    "src/components/feed/renderers/ProductFeedItem.tsx",
     "src/components/media/ShortVideo.test.tsx",
     "src/components/media/ShortVideo.tsx",
     "src/components/product/DownloadPackButton.test.tsx",
-    "src/components/product/DownloadPackButton.tsx",
-    "src/components/product/DownloadPackLink.test.tsx",
-    "src/components/product/DownloadPackLink.tsx",
-    "src/components/product/ShareProductSheet.tsx"
+    "src/components/product/DownloadPackButton.tsx"
    ]
   },
   {
@@ -11739,7 +11770,7 @@
   {
    "module": "src/lib",
    "files": 188,
-   "lines": 18518,
+   "lines": 18520,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11892,8 +11923,8 @@
   },
   {
    "module": "src/pages",
-   "files": 48,
-   "lines": 8802,
+   "files": 49,
+   "lines": 8835,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -11907,6 +11938,7 @@
     "CustomerAccountPage.tsx: CustomerAccountPage",
     "CustomerLoginPage.tsx: RESEND_COOLDOWN_SECONDS, CustomerLoginPage",
     "CustomerQuotePage.tsx: CustomerQuotePage",
+    "FeedPage.tsx: FeedPage",
     "HomePage.tsx: HomePage",
     "IdeaIndexPage.tsx: IdeaIndexPage",
     "IdeaLandingPage.tsx: IdeaLandingPage",
@@ -11962,6 +11994,7 @@
     "src/pages/CustomerQuotePage.dados.test.tsx",
     "src/pages/CustomerQuotePage.return.test.tsx",
     "src/pages/CustomerQuotePage.tsx",
+    "src/pages/FeedPage.tsx",
     "src/pages/HomePage.loadFailure.test.tsx",
     "src/pages/HomePage.tsx",
     "src/pages/IdeaIndexPage.tsx",
@@ -13398,6 +13431,11 @@
     "file": "src/types.ts",
     "name": "QuoteDeadlineFlexibility",
     "values": "flexivel | data-fixa"
+   },
+   {
+    "file": "src/components/feed/feedItems.ts",
+    "name": "FeedItemKind",
+    "values": "produto | ideia | kit | tendencia | pergunta | conta"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -17721,6 +17759,16 @@
     "value": "2_000"
    },
    {
+    "file": "src/components/feed/useFeedPosition.ts",
+    "name": "FEED_OVERSCAN",
+    "value": "2"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.ts",
+    "name": "FEED_PAGE_SIZE",
+    "value": "24"
+   },
+   {
     "file": "src/components/media/ShortVideo.tsx",
     "name": "VISIBLE_RATIO",
     "value": "0.6"
@@ -19141,6 +19189,30 @@
     "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …"
    },
    {
+    "file": "src/components/feed/FeedBar.tsx",
+    "name": "FeedBar",
+    "params": "",
+    "body": "const cart = useQuoteCart(); const auth = useCustomerAuth(); const accountTo = auth.user ? '/minha-conta' : '/entrar'; return ( <nav className=\"feed-bar\" aria-label=\"Navegação do feed\"> <Link className=\"feed-bar__action\" to=\"/\"> <House size={22} aria-hidden=\"true\" /> <span>Início</span> </Link> <Link className=\"feed-bar__action\" to=\"/catalogo\"> <Search size={22} aria-hidden=\"true\" /> <span>Buscar</span> </Link> <button type=\"button\" className=\"feed-bar__action\" onClick={() => cart.setDrawerOpen( …"
+   },
+   {
+    "file": "src/components/feed/FeedShell.tsx",
+    "name": "FeedSkeleton",
+    "params": "",
+    "body": "return ( <div className=\"feed-skeleton\" aria-hidden=\"true\"> <span className=\"feed-skeleton__media\" /> <span className=\"feed-skeleton__line\" /> <span className=\"feed-skeleton__line feed-skeleton__line--short\" /> <span className=\"feed-skeleton__actions\" /> </div> );"
+   },
+   {
+    "file": "src/components/feed/FeedShell.tsx",
+    "name": "FeedShell",
+    "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
+    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) retu …"
+   },
+   {
+    "file": "src/components/feed/feedItems.ts",
+    "name": "feedAnalyticsType",
+    "params": "kind: FeedItemKind",
+    "body": "return ANALYTICS_TYPE[kind];"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "name": "shouldTrackFeedItemView",
     "params": "position: number, sessionSelected: boolean",
@@ -19247,6 +19319,12 @@
     "name": "apply",
     "params": "next: { q?: string; status?: string; page?: number }",
     "body": "const updated = new URLSearchParams(params); if (next.q !== undefined) next.q ? updated.set('q', next.q) : updated.delete('q'); if (next.status !== undefined) next.status ? updated.set('status', next.status) : updated.delete('status'); if (next.page !== undefined && next.page > 1) updated.set('page', String(next.page)); else updated.delete('page'); setParams(updated, { replace: true });"
+   },
+   {
+    "file": "src/pages/FeedPage.tsx",
+    "name": "FeedPage",
+    "params": "",
+    "body": "const source = useFeedSource(); return ( <> <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -19709,6 +19787,26 @@
    {
     "file": "e2e/favorites.spec.ts",
     "name": "data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53)"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "feed de tela cheia"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "mostra um item por tela, anuncia a posição e avança pelas setas"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "a barra inferior tem as quatro saídas e o contador da seleção"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "o feed não rola na horizontal no celular"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "salvar um brinde do feed coloca o item na seleção"
    },
    {
     "file": "e2e/filter-labels.spec.ts",
@@ -20237,6 +20335,10 @@
    {
     "file": "e2e/viewports.spec.ts",
     "name": "a navegação principal alcança o último link no perfil atual (N-190)"
+   },
+   {
+    "file": "e2e/viewports.spec.ts",
+    "name": "feed em tela baixa: foto à esquerda e texto à direita (B03)"
    },
    {
     "file": "e2e/web-vitals.spec.ts",
@@ -26249,6 +26351,46 @@
    {
     "file": "src/components/SearchAutocomplete.test.tsx",
     "name": "oferece a busca pelo termo digitado como primeira opção (N-171)"
+   },
+   {
+    "file": "src/components/feed/FeedBar.test.tsx",
+    "name": "FeedBar (Z-053)"
+   },
+   {
+    "file": "src/components/feed/FeedBar.test.tsx",
+    "name": "leva ao início, à busca, à seleção e ao login, mostrando o contador"
+   },
+   {
+    "file": "src/components/feed/FeedBar.test.tsx",
+    "name": "troca o login pela conta quando o cliente já entrou"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "FeedShell (Z-051)"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "anuncia o carrossel vertical e a posição do item"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "avança e volta um item pelas setas e por PageDown/PageUp"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "devolve a posição salva na sessão ao voltar para o feed"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "registra uma visualização por item, sem inflar ao rolar para cima e para baixo"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "não quebra com tipo de item desconhecido e reporta o erro"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "mostra o esqueleto do item enquanto carrega, nunca spinner"
    },
    {
     "file": "src/components/media/ShortVideo.test.tsx",
@@ -45605,6 +45747,21 @@
     "data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53)"
    ]
   },
+  "e2e/feed-shell.mobile.spec.ts": {
+   "path": "e2e/feed-shell.mobile.spec.ts",
+   "lines": 70,
+   "is_test": true,
+   "rule_comments": [
+    "Z-051: a casca do feed só existe no celular, então este arquivo roda apenas no"
+   ],
+   "tests": [
+    "feed de tela cheia",
+    "mostra um item por tela, anuncia a posição e avança pelas setas",
+    "a barra inferior tem as quatro saídas e o contador da seleção",
+    "o feed não rola na horizontal no celular",
+    "salvar um brinde do feed coloca o item na seleção"
+   ]
+  },
   "e2e/filter-labels.spec.ts": {
    "path": "e2e/filter-labels.spec.ts",
    "lines": 29,
@@ -45910,12 +46067,13 @@
   },
   "e2e/viewports.spec.ts": {
    "path": "e2e/viewports.spec.ts",
-   "lines": 112,
+   "lines": 134,
    "is_test": true,
    "tests": [
     "rotas principais não rolam na horizontal no perfil atual (N-190)",
     "estados de decisão em 360px não rolam na horizontal (N-190)",
-    "a navegação principal alcança o último link no perfil atual (N-190)"
+    "a navegação principal alcança o último link no perfil atual (N-190)",
+    "feed em tela baixa: foto à esquerda e texto à direita (B03)"
    ]
   },
   "e2e/web-vitals.spec.ts": {
@@ -46139,7 +46297,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 499,
+   "lines": 515,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -46160,8 +46318,10 @@
     "regra duplicada entre chunks nem seletor orfao em quantidade (26 candidatos,",
     "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
     "nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de",
+    "mediu 216,6 KiB. So ha prefixos novos, nenhuma regra legada alterada; 218",
     "(back-office minimo em /admin/orcamentos) adicionou uma rota lazy inteira",
-    "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de"
+    "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de",
+    "(37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga."
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -51282,7 +51442,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 210,
+   "lines": 213,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -51291,6 +51451,12 @@
     {
      "path": "/",
      "component": "HomePage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/feed",
+     "component": "FeedPage",
      "guard": "",
      "roles": []
     },
@@ -52409,6 +52575,146 @@
    ],
    "rule_comments": [
     "E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts."
+   ]
+  },
+  "src/components/feed/FeedBar.test.tsx": {
+   "path": "src/components/feed/FeedBar.test.tsx",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "FeedBar (Z-053)",
+    "leva ao início, à busca, à seleção e ao login, mostrando o contador",
+    "troca o login pela conta quando o cliente já entrou"
+   ]
+  },
+  "src/components/feed/FeedBar.tsx": {
+   "path": "src/components/feed/FeedBar.tsx",
+   "lines": 44,
+   "exports": [
+    "function FeedBar"
+   ],
+   "calc_fns": [
+    {
+     "name": "FeedBar",
+     "params": "",
+     "body": "const cart = useQuoteCart(); const auth = useCustomerAuth(); const accountTo = auth.user ? '/minha-conta' : '/entrar'; return ( <nav className=\"feed-bar\" aria-label=\"Navegação do feed\"> <Link className=\"feed-bar__action\" to=\"/\"> <House size={22} aria-hidden=\"true\" /> <span>Início</span> </Link> <Link className=\"feed-bar__action\" to=\"/catalogo\"> <Search size={22} aria-hidden=\"true\" /> <span>Buscar</span> </Link> <button type=\"button\" className=\"feed-bar__action\" onClick={() => cart.setDrawerOpen( …"
+    }
+   ]
+  },
+  "src/components/feed/FeedShell.test.tsx": {
+   "path": "src/components/feed/FeedShell.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "FeedShell (Z-051)",
+    "anuncia o carrossel vertical e a posição do item",
+    "avança e volta um item pelas setas e por PageDown/PageUp",
+    "devolve a posição salva na sessão ao voltar para o feed",
+    "registra uma visualização por item, sem inflar ao rolar para cima e para baixo",
+    "não quebra com tipo de item desconhecido e reporta o erro",
+    "mostra o esqueleto do item enquanto carrega, nunca spinner"
+   ]
+  },
+  "src/components/feed/FeedShell.tsx": {
+   "path": "src/components/feed/FeedShell.tsx",
+   "lines": 166,
+   "exports": [
+    "interface FeedShellProps",
+    "function FeedShell"
+   ],
+   "calc_fns": [
+    {
+     "name": "FeedSkeleton",
+     "params": "",
+     "body": "return ( <div className=\"feed-skeleton\" aria-hidden=\"true\"> <span className=\"feed-skeleton__media\" /> <span className=\"feed-skeleton__line\" /> <span className=\"feed-skeleton__line feed-skeleton__line--short\" /> <span className=\"feed-skeleton__actions\" /> </div> );"
+    },
+    {
+     "name": "FeedShell",
+     "params": "{ items, label, loading = false, failed = false, onRetry }: FeedShellProps",
+     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada — // rolar para cima e para baixo não infla `feed_item_view`. useEffect(() => { const item = items[activeIndex]; if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) retu …"
+    }
+   ]
+  },
+  "src/components/feed/feedItems.ts": {
+   "path": "src/components/feed/feedItems.ts",
+   "lines": 101,
+   "exports": [
+    "type FeedItemKind",
+    "interface FeedQuestionItem",
+    "interface FeedProductItem",
+    "interface FeedIdeaItem",
+    "interface FeedKitItem",
+    "interface FeedTrendItem",
+    "interface FeedAccountItem",
+    "type FeedItem",
+    "interface FeedRenderContext",
+    "type FeedRenderer",
+    "const FEED_RENDERERS",
+    "function feedAnalyticsType",
+    "function isFeedItemKind"
+   ],
+   "enums": [
+    {
+     "name": "FeedItemKind",
+     "values": "produto | ideia | kit | tendencia | pergunta | conta"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "feedAnalyticsType",
+     "params": "kind: FeedItemKind",
+     "body": "return ANALYTICS_TYPE[kind];"
+    }
+   ]
+  },
+  "src/components/feed/useFeedPosition.ts": {
+   "path": "src/components/feed/useFeedPosition.ts",
+   "lines": 124,
+   "exports": [
+    "const FEED_OVERSCAN",
+    "interface FeedWindow",
+    "interface FeedPosition",
+    "function useFeedPosition"
+   ],
+   "params": [
+    {
+     "name": "FEED_OVERSCAN",
+     "value": "2"
+    }
+   ],
+   "hooks": [
+    "useFeedPosition"
+   ]
+  },
+  "src/components/feed/useFeedSource.ts": {
+   "path": "src/components/feed/useFeedSource.ts",
+   "lines": 52,
+   "exports": [
+    "interface FeedSource",
+    "function useFeedSource"
+   ],
+   "params": [
+    {
+     "name": "FEED_PAGE_SIZE",
+     "value": "24"
+    }
+   ],
+   "hooks": [
+    "useFeedSource"
+   ]
+  },
+  "src/components/feed/renderers/AccountFeedItem.tsx": {
+   "path": "src/components/feed/renderers/AccountFeedItem.tsx",
+   "lines": 25,
+   "exports": [
+    "function AccountFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/ProductFeedItem.tsx": {
+   "path": "src/components/feed/renderers/ProductFeedItem.tsx",
+   "lines": 70,
+   "exports": [
+    "function ProductFeedItem"
    ]
   },
   "src/components/media/ShortVideo.test.tsx": {
@@ -56434,7 +56740,7 @@
   },
   "src/lib/storageKeys.ts": {
    "path": "src/lib/storageKeys.ts",
-   "lines": 42,
+   "lines": 44,
    "exports": [
     "interface StorageKey",
     "const STORAGE_KEYS",
@@ -57397,6 +57703,20 @@
    "rule_comments": [
     "O estouro do limite de downloads tem conserto proprio: tentar de novo",
     "\"em alguns instantes\" renova o limite em vez de abrir a proposta."
+   ]
+  },
+  "src/pages/FeedPage.tsx": {
+   "path": "src/pages/FeedPage.tsx",
+   "lines": 33,
+   "exports": [
+    "function FeedPage"
+   ],
+   "calc_fns": [
+    {
+     "name": "FeedPage",
+     "params": "",
+     "body": "const source = useFeedSource(); return ( <> <Seo title=\"Feed de brindes — Promo Brindes\" description=\"Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.\" path=\"/feed\" noIndex /> <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} /> <FeedBar /> </> );"
+    }
    ]
   },
   "src/pages/HomePage.loadFailure.test.tsx": {
@@ -61202,10 +61522,39 @@
   }
  },
  "git": {
-  "sha": "5b956b80a788715058783a8b1e6307be6e2f9914",
+  "sha": "644ed548a4bf5c41ddcaaf61c60b126d690e8162",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "644ed54",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/feed-shell.mobile.spec.ts",
+     "e2e/viewports.spec.ts",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/check-performance-budget.mjs",
+     "src/App.tsx",
+     "src/components/feed/FeedBar.test.tsx",
+     "src/components/feed/FeedBar.tsx",
+     "src/components/feed/FeedShell.test.tsx",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/AccountFeedItem.tsx",
+     "src/components/feed/renderers/ProductFeedItem.tsx",
+     "src/components/feed/useFeedPosition.ts",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/analytics.ts",
+     "src/lib/storageKeys.ts",
+     "src/pages/FeedPage.tsx",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "5b956b8",
     "date": "2026-12-12",
@@ -61603,46 +61952,48 @@
      "src/pages/SharedSelectionPage.test.tsx",
      "src/pages/SharedSelectionPage.tsx"
     ]
-   },
-   {
-    "sha": "33f2baf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(impressao): atalhos de teclado nao saem no PDF do orcamento (UX55) (#547)",
-    "files": [
-     "src/styles.css",
-     "tests/scripts/impressao-sem-controles.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    26
-   ],
-   [
-    "src/styles.css",
-    7
+    27
    ],
    [
     "scripts/check-performance-budget.mjs",
-    5
+    6
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    5
+    6
+   ],
+   [
+    "src/styles.css",
+    6
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    4
    ],
    [
     "src/pages/ProductPage.tsx",
     4
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "src/lib/analytics.ts",
     3
    ],
    [
     "src/components/product/DownloadPackButton.tsx",
     3
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    2
+   ],
+   [
+    "src/lib/storageKeys.ts",
+    2
    ],
    [
     "src/pages/QuotePage.context.test.tsx",
@@ -61669,10 +62020,6 @@
     2
    ],
    [
-    "src/lib/analytics.ts",
-    2
-   ],
-   [
     "e2e/smoke.spec.ts",
     2
    ],
@@ -61687,14 +62034,6 @@
    [
     "src/components/Layout.tsx",
     2
-   ],
-   [
-    "docs/audits/zero-perda/2026-12-13-fechamento.md",
-    1
-   ],
-   [
-    "src/components/product/DownloadPackLink.test.tsx",
-    1
    ]
   ]
  }

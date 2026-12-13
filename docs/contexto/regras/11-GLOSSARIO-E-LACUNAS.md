@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5b956b80a7` · branch `main` · 2026-12-13 02:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `644ed548a4` · branch `main` · 2026-12-13 02:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -61,6 +61,7 @@
 | `QuoteResponseChannel` (TS) | whatsapp \| email \| telefone \| sem-preferencia |  | `src/types.ts` |
 | `QuoteBrandAssetStatus` (TS) | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda |  | `src/types.ts` |
 | `QuoteDeadlineFlexibility` (TS) | flexivel \| data-fixa |  | `src/types.ts` |
+| `FeedItemKind` (TS) | produto \| ideia \| kit \| tendencia \| pergunta \| conta |  | `src/components/feed/feedItems.ts` |
 | `NavigationSurface` (TS) | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results |  | `src/lib/analytics.ts` |
 | `OverlayName` (TS) | selection \| mobile_menu \| filters \| comparison \| dialog |  | `src/lib/analytics.ts` |
 | `OverlayTrigger` (TS) | header \| floating \| card \| product \| kit \| auto \| button |  | `src/lib/analytics.ts` |

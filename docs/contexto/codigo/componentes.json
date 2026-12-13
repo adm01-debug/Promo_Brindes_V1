@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 66,
+ "total": 71,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 210,
+   "linhas": 213,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -230,6 +230,70 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FeedBar.tsx",
+   "exports": [
+    "FeedBar"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FeedShell.tsx",
+   "exports": [
+    "FeedShell",
+    "FeedShellProps"
+   ],
+   "export_default": null,
+   "linhas": 166,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useFeedPosition"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/AccountFeedItem.tsx",
+   "exports": [
+    "AccountFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/ProductFeedItem.tsx",
+   "exports": [
+    "ProductFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -821,6 +885,22 @@
     "useCustomerAuth",
     "useDialogLayer",
     "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/FeedPage.tsx",
+   "exports": [
+    "FeedPage"
+   ],
+   "export_default": "FeedPage",
+   "linhas": 33,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useFeedSource"
    ],
    "tabelas": [],
    "edges": [],

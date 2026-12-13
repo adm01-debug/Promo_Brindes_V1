@@ -3,15 +3,16 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (23)"
+   "src/pages (24)"
   ],
   "componentes": [
-   "src/components (40)",
-   "src/pages (23)",
+   "src/components (44)",
+   "src/pages (24)",
    "src/context (2)"
   ],
   "hooks": [
    "src/lib (12)",
+   "src/components (2)",
    "src/context (2)"
   ],
   "servicos_logica": [
@@ -20,9 +21,9 @@
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (153)",
+   "co-localizado (*.test) (155)",
    "tests/ (151)",
-   "e2e/ (28)"
+   "e2e/ (29)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -46,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (66)"
+  ".tsx (71)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)",
    "fix: estabiliza o teste de foco do campo recusado no briefing (#580)",
    "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)",
    "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)",
-   "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)",
-   "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)"
+   "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

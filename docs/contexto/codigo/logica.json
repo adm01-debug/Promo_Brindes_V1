@@ -1780,9 +1780,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "context",
     "pages"
    ],
@@ -1809,9 +1810,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "context",
     "lib",
     "pages"
@@ -1901,9 +1903,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 36,
+   "usado_por": 38,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "components/media",
     "components/product",
     "context",
@@ -2267,9 +2270,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -2346,9 +2350,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "context"
    ],
    "coberto_por_testes": 1,
@@ -3052,9 +3057,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "lib",
     "pages"
    ],
@@ -3186,9 +3192,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "pages"
    ],
    "coberto_por_testes": 0,
@@ -3421,9 +3428,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "lib"
    ],
    "coberto_por_testes": 1,
@@ -3841,8 +3849,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
+    "components/feed",
     "context",
     "lib",
     "pages"
@@ -4498,7 +4507,7 @@
     "StorageKey"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 44,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4507,9 +4516,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "context",
     "lib",
     "pages"

@@ -347,6 +347,61 @@
    ]
   },
   {
+   "modulo": "components/feed",
+   "arquivos": 7,
+   "testes": 2,
+   "linhas": 582,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 4,
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useCustomerAuth",
+    "useFeedPosition",
+    "useFeedSource",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "hooks_definidos": [
+    "useFeedPosition",
+    "useFeedSource"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "context",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
    "modulo": "components/media",
    "arquivos": 1,
    "testes": 1,
@@ -482,6 +537,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/feed",
     "lib",
     "pages"
    ],
@@ -496,7 +552,7 @@
    "modulo": "lib",
    "arquivos": 99,
    "testes": 85,
-   "linhas": 11294,
+   "linhas": 11296,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -640,6 +696,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/feed",
     "components/media",
     "components/product",
     "context",
@@ -687,9 +744,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 23,
+   "arquivos": 24,
    "testes": 25,
-   "linhas": 5981,
+   "linhas": 6014,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -712,6 +769,7 @@
     "/datas-comemorativas",
     "/definir-senha",
     "/entrar",
+    "/feed",
     "/ideias",
     "/ideias/:topic",
     "/mapa-do-site",
@@ -726,7 +784,7 @@
     "/sobre"
    ],
    "rotas_http": [],
-   "componentes": 23,
+   "componentes": 24,
    "hooks_locais": [
     "useAllCategories",
     "useBackgroundInert",
@@ -735,6 +793,8 @@
     "useCategories",
     "useCustomerAuth",
     "useDialogLayer",
+    "useFeedPosition",
+    "useFeedSource",
     "useInitialSuccessScroll",
     "useOccasionFavorites",
     "useOverlayHistory",
@@ -818,6 +878,7 @@
    "depende_de_modulos": [
     "api/_lib",
     "components",
+    "components/feed",
     "components/media",
     "components/product",
     "context",

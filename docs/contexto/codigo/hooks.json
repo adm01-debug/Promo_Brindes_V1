@@ -1,8 +1,53 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 14,
+ "total": 16,
  "hooks": [
+  {
+   "arquivo": "src/components/feed/useFeedPosition.ts",
+   "hooks_exportados": [
+    "useFeedPosition"
+   ],
+   "linhas": 124,
+   "dominio": "components/feed",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/feed/FeedShell.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/feed/useFeedSource.ts",
+   "hooks_exportados": [
+    "useFeedSource"
+   ],
+   "linhas": 52,
+   "dominio": "components/feed",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAllCategories",
+    "useCatalog",
+    "useCustomerAuth"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/FeedPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
   {
    "arquivo": "src/context/customerAuth.ts",
    "hooks_exportados": [
@@ -17,10 +62,12 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CustomerRoute.tsx",
+    "src/components/feed/FeedBar.tsx",
+    "src/components/feed/useFeedSource.ts",
     "src/context/CustomerAuthContext.tsx",
     "src/pages/AuthConfirmPage.tsx",
     "src/pages/CommemorativeDatesPage.tsx",
@@ -46,12 +93,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 11,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
     "src/components/QuoteDrawer.tsx",
     "src/components/SavedSelections.tsx",
+    "src/components/feed/FeedBar.tsx",
+    "src/components/feed/renderers/ProductFeedItem.tsx",
     "src/context/QuoteCartContext.tsx",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CustomerQuotePage.tsx",
@@ -108,9 +157,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
+    "src/components/feed/useFeedSource.ts",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CatalogsPage.tsx",
     "src/pages/HomePage.tsx",

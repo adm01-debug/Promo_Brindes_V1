@@ -321,6 +321,7 @@
    "src/pages/CustomerAccountPage.tsx",
    "src/pages/CustomerLoginPage.tsx",
    "src/pages/CustomerQuotePage.tsx",
+   "src/pages/FeedPage.tsx",
    "src/pages/HomePage.tsx",
    "src/pages/IdeaIndexPage.tsx",
    "src/pages/IdeaLandingPage.tsx",
@@ -507,6 +508,42 @@
    "shared/socialMeta.ts",
    "src/lib/routeAnnouncement.ts",
    "src/lib/siteOrigin.ts"
+  ],
+  "src/components/feed/FeedBar.tsx": [
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/quoteItems.ts"
+  ],
+  "src/components/feed/FeedShell.tsx": [
+   "src/components/feed/feed.css",
+   "src/components/feed/feedItems.ts",
+   "src/components/feed/useFeedPosition.ts",
+   "src/lib/analytics.ts",
+   "src/lib/clientObservability.ts"
+  ],
+  "src/components/feed/feedItems.ts": [
+   "src/components/feed/renderers/AccountFeedItem.tsx",
+   "src/components/feed/renderers/ProductFeedItem.tsx",
+   "src/types.ts"
+  ],
+  "src/components/feed/renderers/AccountFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/ProductFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/images.ts",
+   "src/lib/productBadges.ts"
+  ],
+  "src/components/feed/useFeedPosition.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/components/feed/useFeedSource.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/hooks.ts"
   ],
   "src/components/media/ShortVideo.tsx": [
    "src/components/media/media.css",
@@ -991,6 +1028,12 @@
    "src/lib/siteFeatureFlags.ts",
    "src/lib/siteSupabase.ts",
    "src/lib/visitorErrors.ts"
+  ],
+  "src/pages/FeedPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/components/feed/FeedBar.tsx",
+   "src/components/feed/FeedShell.tsx",
+   "src/components/feed/useFeedSource.ts"
   ],
   "src/pages/HomePage.tsx": [
    "src/components/CampaignFinder.tsx",
