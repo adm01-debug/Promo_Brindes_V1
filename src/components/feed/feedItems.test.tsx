@@ -34,6 +34,13 @@ const samples: Record<FeedItemKind, FeedItem> = {
   },
   bastidores: { kind: 'bastidores', id: 'i-bastidores', title: 'Como gravamos', line: 'Gravura a laser na bancada.' },
   conta: { kind: 'conta', id: 'i-conta' },
+  fecho: {
+    kind: 'fecho',
+    id: 'i-fecho',
+    title: 'Você chegou ao fim do feed',
+    summary: 'Escolha o próximo passo.',
+    links: [{ label: 'Falar com o time', href: '/contato' }],
+  },
 };
 
 describe('registro do feed (Z-052)', () => {

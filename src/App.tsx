@@ -7,6 +7,7 @@ import { RouteProgress } from './components/RouteProgress';
 import { RouteTransition } from './components/RouteTransition';
 import { RouteSkeleton } from './components/RouteSkeleton';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
+import { MobileHomeGate } from './components/MobileHomeGate';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
@@ -174,7 +175,8 @@ export default function App() {
               <Suspense fallback={<RouteSkeletonForLocation />}>
                 <RouteBoundary>
                   <Routes>
-                    <Route path="/" element={<HomePage />} />
+                    {/* Z-055: no celular com a flag ligada, a raiz é o feed. */}
+                    <Route path="/" element={<MobileHomeGate><HomePage /></MobileHomeGate>} />
                     {/* Z-051: feed de tela cheia, um brinde por tela. */}
                     <Route path="/feed" element={<FeedPage />} />
                     <Route path="/catalogo" element={<CatalogPage />} />

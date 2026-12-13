@@ -3,7 +3,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
-const PAGES = ['src/pages/HomePage.tsx', 'src/pages/CatalogsPage.tsx', 'src/pages/CommemorativeDatesPage.tsx'];
+const PAGES = [
+  'src/pages/HomePage.tsx',
+  'src/components/BrandManifesto.tsx',
+  'src/pages/CatalogsPage.tsx',
+  'src/pages/CommemorativeDatesPage.tsx',
+];
 const IN_PAGE_ANCHORS = PAGES.flatMap((path) => read(path)
   .split('\n')
   .filter((line) => line.includes('href="#'))

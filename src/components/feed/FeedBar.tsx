@@ -1,12 +1,14 @@
-import { Bookmark, House, Search, UserRound } from 'lucide-react';
+import { Bookmark, House, Info, Search, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { useQuoteCart } from '../../context/quoteCart';
 import { MAX_QUOTE_ITEMS } from '../../lib/quoteItems';
 
 /**
- * Z-053: barra inferior fixa do feed — Início, Buscar, Salvar, Conta. Ela só
- * existe nas rotas de feed; a área de toque respeita 44 px e a safe-area.
+ * Z-053/Z-055: barra inferior fixa do feed — Início, Buscar, Salvar, Sobre e
+ * Conta. Ela só existe nas rotas de feed; a área de toque respeita 44 px e a
+ * safe-area. `Sobre` é a porta do conteúdo institucional para quem entra pelo
+ * celular, onde a raiz é o feed.
  */
 export function FeedBar() {
   const cart = useQuoteCart();
@@ -35,6 +37,10 @@ export function FeedBar() {
           {cart.itemCount} de {MAX_QUOTE_ITEMS}
         </span>
       </button>
+      <Link className="feed-bar__action" to="/sobre">
+        <Info size={22} aria-hidden="true" />
+        <span>Sobre</span>
+      </Link>
       <Link className="feed-bar__action" to={accountTo}>
         <UserRound size={22} aria-hidden="true" />
         <span>{auth.user ? 'Conta' : 'Entrar'}</span>

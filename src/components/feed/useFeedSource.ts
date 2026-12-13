@@ -6,6 +6,16 @@ import { kitTemplates } from '../../lib/kitBuilder';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
+/** Z-055/G15: título e resumo do último item; a lista de saídas é fixa aqui. */
+const CLOSING_ITEM = {
+  title: 'Você chegou ao fim do feed',
+  summary: 'A gente não repete brinde para fingir que a lista não acaba. Escolha o próximo passo: ver como trabalhamos, falar com nosso time ou abrir o catálogo inteiro.',
+  links: [
+    { label: 'Como funciona a Promo', href: '/sobre' },
+    { label: 'Falar com o time', href: '/contato' },
+    { label: 'Catálogo inteiro', href: '/catalogo' },
+  ],
+};
 /** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
 const EDITORIAL_IDEA = ideaLandings[0];
 const EDITORIAL_KIT = kitTemplates[1] ?? kitTemplates[0];
@@ -65,6 +75,8 @@ export function useFeedSource(): FeedSource {
         href: '/montar-kit',
       });
     }
+    // Z-055/G15: o feed termina com uma saída declarada, nunca com repetição.
+    feedItems.push({ kind: 'fecho', id: 'fecho-feed', ...CLOSING_ITEM });
     return feedItems;
   }, [auth.user, catalog.data.products, categories.data]);
 
