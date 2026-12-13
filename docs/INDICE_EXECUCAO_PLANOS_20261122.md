@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 01:58 UTC · HEAD em `41baddf2` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 02:48 UTC · HEAD em `5c806469` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 47 | 253 |
-| **Total** | **690** | **437** | **253** |
+| Plano Z — `docs/plano-z/` | 300 | 49 | 251 |
+| **Total** | **690** | **439** | **251** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -156,7 +156,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
 | `E-111` | Script bloqueante no topo de todas as rotas para agir só na home | `api/_lib/pageShell.ts:156`<br>`e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25` |
 | `E-112` | Fontes dos títulos sem pré-carregamento | `e2e/performance-document.spec.ts:3`<br>`e2e/performance-document.spec.ts:25`<br>`tests/api/page-shell-preload.test.ts:7` |
-| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:376` |
+| `E-113` | Folha de estilo única de 183 KB entregue em toda rota | `e2e/performance-css.spec.ts:3`<br>`e2e/performance-css.spec.ts:12`<br>`scripts/check-performance-budget.mjs:381` |
 | `E-114` | Tabela de categorias buscada três vezes na home | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`src/lib/catalog.requests.test.ts:71` |
 | `E-115` | Contagem exata pedida em toda consulta, inclusive nas de um item | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:70`<br>`e2e/performance-network.spec.ts:76` |
 | `E-116` | Ficha de produto não pré-carrega a imagem que o servidor já conhece | `api/_lib/pageShell.ts:39`<br>`api/_lib/pageShell.ts:159`<br>`tests/api/page-shell-preload.test.ts:7` |
@@ -214,7 +214,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:149` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:7` |
-| `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:346`<br>`src/lib/personalDataReset.ts:33`<br>`src/lib/storageKeys.ts:1` |
+| `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:351`<br>`src/lib/personalDataReset.ts:33`<br>`src/lib/storageKeys.ts:1` |
 | `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:168`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
 | `E-174` | Registro direto no console em 16 pontos das funções | `api/_lib/observability.ts:25`<br>`src/components/AppErrorBoundary.tsx:43`<br>`tests/api/architecture-boundaries.test.ts:134` |
@@ -280,7 +280,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-044` | [baixo · S] · Dois diálogos de seleções salvas compartilham a mesma referência | `src/components/SavedSelections.tsx:38`<br>`src/components/SavedSelections.tsx:57`<br>`src/components/SavedSelections.tsx:62` |
 | `N-045` | [baixo · S] · Gatilhos declarando que abrem diálogo | `e2e/smoke.spec.ts:1460` |
 | `N-046` | [médio · M] · Alternativa de histórico via URL para o painel de seleção | `e2e/smoke.spec.ts:1492`<br>`src/components/QuoteDrawer.test.tsx:46`<br>`src/components/QuoteDrawer.test.tsx:202` |
-| `N-047` | [médio · S] · Guarda de saída com dados não salvos | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:462`<br>`src/components/ConversationForm.tsx:48` |
+| `N-047` | [médio · S] · Guarda de saída com dados não salvos | `e2e/journey.spec.ts:145`<br>`scripts/check-performance-budget.mjs:467`<br>`src/components/ConversationForm.tsx:48` |
 | `N-048` | [médio · S] · Rascunho do formulário de contato | `src/components/ConversationForm.tsx:44`<br>`src/lib/contactDraft.ts:7` |
 | `N-049` | [médio · S] · Instrumentar abertura e fechamento de sobreposição | `src/lib/analytics.ts:12` |
 | `N-050` | [médio · S] · Testes de sobreposição: retorno, foco e empilhamento | `e2e/smoke.spec.ts:1489`<br>`e2e/smoke.spec.ts:1504`<br>`src/components/Layout.tsx:51` |
@@ -437,14 +437,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
 | `Z-007` | Flags de experiência | `src/lib/featureFlags.test.ts:4`<br>`src/lib/featureFlags.ts:1` |
-| `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:310`<br>`scripts/check-performance-budget.mjs:362`<br>`scripts/check-performance-budget.mjs:487` |
+| `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:310`<br>`scripts/check-performance-budget.mjs:367`<br>`scripts/check-performance-budget.mjs:495` |
 | `Z-009` | Dois limites novos no verificador de persuasão | `scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42`<br>`scripts/validate-persuasion-limits.mjs:225` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
 | `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
 | `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`src/lib/useIsMobileViewport.test.tsx:25`<br>`src/lib/useIsMobileViewport.ts:1` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1`<br>`src/lib/personalDataReset.test.ts:7` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
-| `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:310`<br>`scripts/check-performance-budget.mjs:362`<br>`src/App.tsx:140` |
+| `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:310`<br>`scripts/check-performance-budget.mjs:367`<br>`src/App.tsx:140` |
 | `Z-020` | Pack do produto em um clique (pedido do dono, 02/12; número reaproveitado da etapa Clarity, cancelada por ZD-04) | `e2e/product-detail.spec.ts:39`<br>`e2e/product-pack.spec.ts:83`<br>`scripts/check-performance-budget.mjs:327` |
 | `Z-021` | Conteúdo do produto no HTML do servidor (GEO) | `api/_lib/pageShell.ts:18`<br>`api/_lib/pageShell.ts:41`<br>`api/_lib/pageShell.ts:100` |
 | `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:109`<br>`api/site-page.ts:39`<br>`api/site-page.ts:55` |
@@ -455,12 +455,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-028` | Orçamento de performance por rota nova | `scripts/check-performance-budget.mjs:27` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/aiProvider.ts:2`<br>`api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2` |
 | `Z-051` | Casca `FeedShell` | `e2e/feed-shell.mobile.spec.ts:4`<br>`e2e/viewports.spec.ts:37`<br>`scripts/check-performance-budget.mjs:182` |
-| `Z-052` | Tipos de item do feed e registro de renderizadores | `src/components/feed/feedItems.ts:7`<br>`src/components/feed/feedItems.ts:72`<br>`src/components/feed/renderers/ProductFeedItem.tsx:10` |
+| `Z-052` | Tipos de item do feed e registro de renderizadores | `scripts/check-performance-budget.mjs:345`<br>`scripts/check-performance-budget.mjs:490`<br>`src/components/feed/feedItems.test.tsx:39` |
 | `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:13`<br>`src/components/feed/FeedBar.tsx:8` |
 | `Z-055` | Home mobile passa a ser o feed (atrás da flag) | `src/pages/FeedPage.tsx:7` |
-| `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:473`<br>`src/components/media/ShortVideo.test.tsx:52` |
+| `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `src/components/feed/renderers/QuestionFeedItem.tsx:6` |
+| `Z-059` | Item "ideia" e item "kit" | `src/components/feed/feedItems.ts:40`<br>`src/components/feed/renderers/IdeaFeedItem.tsx:6`<br>`src/components/feed/renderers/KitFeedItem.tsx:5` |
+| `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:478`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
-| `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:473`<br>`scripts/check-performance-budget.mjs:490` |
+| `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:478`<br>`scripts/check-performance-budget.mjs:498` |
 | `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |
 | `Z-127` | Duelo de brindes: lógica | `e2e/smoke.spec.ts:1571`<br>`scripts/check-performance-budget.mjs:323`<br>`scripts/check-performance-budget.mjs:327` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
@@ -469,8 +471,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
-| `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:323`<br>`scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:473` |
-| `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:473` |
+| `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:323`<br>`scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:478` |
+| `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:478` |
 | `Z-239` | DDL lote ZD-07: tabelas do estúdio | `api/_lib/rateLimit.ts:5`<br>`api/_lib/rateLimit.ts:5`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:1` |
 | `Z-240` | Upload do logo com consentimento | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:23`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:184` |
 | `Z-241` | Fundo branco → transparente | `src/lib/image/whiteToAlpha.ts:2` |
@@ -480,4 +482,4 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14` |
 | `Z-269` | Verificadores sobre a saída da IA | `scripts/validate-persuasion-limits.mjs:22`<br>`shared/persuasionLimits.ts:3` |
-| `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:473`<br>`scripts/validate-product-content.mjs:207` |
+| `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:327`<br>`scripts/check-performance-budget.mjs:478`<br>`scripts/validate-product-content.mjs:207` |

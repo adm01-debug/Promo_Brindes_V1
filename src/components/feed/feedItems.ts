@@ -1,18 +1,27 @@
 import type { ComponentType } from 'react';
 import type { CatalogProduct } from '../../types';
 import { AccountFeedItem } from './renderers/AccountFeedItem';
+import { BehindTheScenesFeedItem } from './renderers/BehindTheScenesFeedItem';
+import { IdeaFeedItem } from './renderers/IdeaFeedItem';
+import { KitFeedItem } from './renderers/KitFeedItem';
 import { ProductFeedItem } from './renderers/ProductFeedItem';
+import { QuestionFeedItem } from './renderers/QuestionFeedItem';
+import { TrendFeedItem } from './renderers/TrendFeedItem';
 
 /**
- * Z-052: um só feed para produto, ideia, tendência, kit, pergunta e conta.
- * O tipo vive aqui, e não em cada renderizador, porque o registro precisa da
- * união completa para recusar um `kind` desconhecido sem quebrar a lista.
+ * Z-052: um só feed para produto, ideia, tendência, kit, pergunta, bastidores e
+ * conta. O tipo vive aqui, e não em cada renderizador, porque o registro precisa
+ * da união completa para recusar um `kind` desconhecido sem quebrar a lista.
  */
-export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'conta';
+export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta';
 
 export interface FeedQuestionItem {
   kind: 'pergunta';
   id: string;
+  question: string;
+  /** Respostas de um toque; o destino já vem resolvido pela fonte. */
+  options: Array<{ id: string; label: string; href: string }>;
+  skipHref: string;
 }
 
 export interface FeedProductItem {
@@ -28,7 +37,8 @@ export interface FeedIdeaItem {
   title: string;
   summary: string;
   href: string;
-  products: CatalogProduct[];
+  /** Z-059: três produtos da curadoria; opcional porque a ideia abre antes. */
+  products?: CatalogProduct[];
 }
 
 export interface FeedKitItem {
@@ -37,6 +47,7 @@ export interface FeedKitItem {
   name: string;
   itemCount: number;
   href: string;
+  description?: string;
 }
 
 export interface FeedTrendItem {
@@ -45,6 +56,21 @@ export interface FeedTrendItem {
   title: string;
   summary: string;
   href: string;
+}
+
+/**
+ * G09: bastidores é vídeo de processo com uma linha de "como fazemos". Existe no
+ * registro desde o início, mesmo sem conteúdo no lote 1, para o lote 2 entrar sem
+ * tocar no contrato do feed.
+ */
+export interface FeedBehindTheScenesItem {
+  kind: 'bastidores';
+  id: string;
+  title: string;
+  line: string;
+  videoUrl?: string;
+  posterUrl?: string;
+  href?: string;
 }
 
 /** B21: item de conta aparece só para quem ainda não entrou. */
@@ -59,6 +85,7 @@ export type FeedItem =
   | FeedKitItem
   | FeedTrendItem
   | FeedQuestionItem
+  | FeedBehindTheScenesItem
   | FeedAccountItem;
 
 export interface FeedRenderContext {
@@ -73,14 +100,19 @@ export type FeedRenderer = ComponentType<{ item: FeedItem; context: FeedRenderCo
  * `useFeedSource` já não o produz — e tipo que foge da união vira erro de
  * cliente, nunca tela branca no meio da lista.
  */
-export const FEED_RENDERERS: Partial<Record<FeedItemKind, FeedRenderer>> = {
+export const FEED_RENDERERS: Record<FeedItemKind, FeedRenderer> = {
   produto: ProductFeedItem,
+  ideia: IdeaFeedItem,
+  kit: KitFeedItem,
+  tendencia: TrendFeedItem,
+  pergunta: QuestionFeedItem,
+  bastidores: BehindTheScenesFeedItem,
   conta: AccountFeedItem,
 };
 
 /**
  * O mapa de eventos do funil aceita três tipos (`produto`, `tendencia`,
- * `combinacao`); o feed tem seis. A tradução fica num lugar só para o
+ * `combinacao`); o feed tem sete. A tradução fica num lugar só para o
  * contrato de `feed_item_view`/`feed_item_save` não divergir do analytics.
  */
 const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao'> = {
@@ -88,6 +120,7 @@ const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao
   tendencia: 'tendencia',
   ideia: 'tendencia',
   pergunta: 'tendencia',
+  bastidores: 'tendencia',
   kit: 'combinacao',
   conta: 'combinacao',
 };
@@ -98,4 +131,12 @@ export function feedAnalyticsType(kind: FeedItemKind) {
 
 export function isFeedItemKind(value: unknown): value is FeedItemKind {
   return typeof value === 'string' && value in ANALYTICS_TYPE;
+}
+
+/**
+ * Busca tolerante ao tipo: um `kind` que foge da união devolve `undefined` em vez
+ * de tela branca — quem chama reporta o erro de cliente e segue para o próximo.
+ */
+export function feedRendererFor(kind: string): FeedRenderer | undefined {
+  return isFeedItemKind(kind) ? FEED_RENDERERS[kind] : undefined;
 }

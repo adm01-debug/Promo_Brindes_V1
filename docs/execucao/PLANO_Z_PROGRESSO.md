@@ -1,4 +1,4 @@
-# Progresso do plano Z (300 etapas)
+﻿# Progresso do plano Z (300 etapas)
 
 > Arquivo de rastreabilidade da etapa Z-002 do plano `docs/plano-z/`. **Regra:**
 > atualizado a cada PR mergeada do plano. Antes de abrir a branch de um lote,
@@ -64,8 +64,8 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-048 | Mockup: feed de tendências e página do presente | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-049 | Registro das aprovações | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-050 | Relatório do bloco B | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
-| Z-051 | Casca `FeedShell` | em revisao (PR) | #581 | `64eaa0c7` | casca, janela de 5, teclado, esqueleto, tema escuro, paisagem e fallback de `dvh` em `src/components/feed/`; 8 testes unitarios + 4 e2e mobile + 4 e2e paisagem/tablet verdes; build e orcamento de assets aprovados. Pendente: `browserslist` explicito (X19) e conferencia manual do modo escuro forcado (X03) |
-| Z-052 | Tipos de item do feed e registro de renderizadores | parcial (uniao `FeedItem` + `FEED_RENDERERS` na PR da Z-051; faltam renderizadores de ideia/kit/tendencia/pergunta) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-051 | Casca `FeedShell` | concluida | #581 | `644ed548` | casca, janela de 5, teclado, esqueleto, tema escuro, paisagem e fallback de `dvh` em `src/components/feed/`; 8 testes unitarios + 4 e2e mobile + 4 e2e paisagem/tablet verdes; orcamento de assets recalibrado (CSS 218, JS 1227, Brotli 355). Pendente manual: modo escuro forcado do Samsung Internet (X03) e `browserslist` explicito (X19, sem consumidor no build) |
+| Z-052 | Tipos de item do feed e registro de renderizadores | em revisao (PR) | #583 | 5c806469 | uniao discriminada com sete tipos, `FEED_RENDERERS` completo, `feedRendererFor` tolerante a tipo desconhecido com `reportClientError`, ideia e kit vindos de `ideaLandings`/`kitTemplates` no `useFeedSource`, bastidores registrado para o lote 2 (G09); 12 testes de registro/renderizacao. Falta conteudo real para tendencia e pergunta (Z-058, Z-036) |
 | Z-053 | Barra inferior fixa | parcial (`FeedBar.tsx` na PR da Z-051; falta a barra lateral Z-054) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-054 | Barra lateral do item (salvar, compartilhar, abrir) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-055 | Home mobile passa a ser o feed (atrás da flag) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |

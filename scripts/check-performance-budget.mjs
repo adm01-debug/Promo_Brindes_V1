@@ -342,7 +342,12 @@ try {
   // com a casca, a janela virtual, a barra inferior e o renderizador de produto;
   // o build desta branch mediu 1223,4 KiB raw. 1227 mantem ~3,6 KiB de folga e
   // preserva a diferenca de 7 KiB entre producao e pior caso.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1234 : 1227));
+  // Recalibrado em 13/12/2026 de 1227/1234 para 1233/1240 KiB: a Z-052
+  // (registro de renderizadores do feed) traz ideia, kit, tendência, pergunta e
+  // bastidores ao chunk sob demanda e o build desta branch mediu 1228,3 KiB raw.
+  // 1233 mantém ~4,7 KiB de folga e os 7 KiB de diferença entre produção e pior
+  // caso das recalibrações anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1240 : 1233));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -481,7 +486,10 @@ try {
     // Recalibrado em 13/12/2026 para 355/357 KiB: o chunk do feed (Z-051) mede
     // 353,5 KiB Brotli no build desta branch; 355 volta a ~1,5 KiB de folga e o
     // pior caso segue 2 KiB acima do de producao.
-    rawBytes(WORST_CASE ? 357 : 355),
+    // Recalibrado em 13/12/2026 para 357/359 KiB: os cinco renderizadores da
+    // Z-052 levam o build desta branch a 355,0 KiB Brotli; 357 mantém ~2 KiB de
+    // folga e o pior caso segue 2 KiB acima do de produção.
+    rawBytes(WORST_CASE ? 359 : 357),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
