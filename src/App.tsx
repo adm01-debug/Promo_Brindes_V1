@@ -19,6 +19,7 @@ import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosi
 // estática (import direto), arrastando QuoteDrawer/ConversationForm/
 // CampaignFinder/lógica de catálogo para o chunk de entrada e estourando o
 // orçamento de performance. Alinhada ao padrão lazy() de todas as outras rotas.
+const FeedPage = lazy(() => import('./pages/FeedPage'));
 const HomePage = lazy(() => import('./pages/HomePage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const CatalogsPage = lazy(() => import('./pages/CatalogsPage'));
@@ -174,6 +175,8 @@ export default function App() {
                 <RouteBoundary>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
+                    {/* Z-051: feed de tela cheia, um brinde por tela. */}
+                    <Route path="/feed" element={<FeedPage />} />
                     <Route path="/catalogo" element={<CatalogPage />} />
                     <Route path="/catalogos" element={<CatalogsPage />} />
                     <Route path="/montar-kit" element={<KitBuilderPage />} />

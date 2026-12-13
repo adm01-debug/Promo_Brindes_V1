@@ -328,7 +328,7 @@ function safeProperties<Name extends FunnelEventName>(name: Name, properties: Fu
 const PUBLIC_ANALYTICS_PATHS = new Set([
   '/', '/catalogo', '/catalogos', '/montar-kit', '/datas-comemorativas', '/orcamento',
   '/selecoes/compartilhada', '/ideias', '/sobre', '/contato', '/privacidade', '/mapa-do-site',
-  '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta',
+  '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
 ]);
 
 // Rotas que existem no roteador mas não entram no painel com o próprio nome.
