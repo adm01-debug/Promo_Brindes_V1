@@ -265,10 +265,10 @@ function readViewCache(file = VIEW_CACHE_PATH) {
   }
 }
 
-function writeViewCache(skus, warnings, file = VIEW_CACHE_PATH) {
+function writeViewCache(skus, warnings, file = VIEW_CACHE_PATH, errors = []) {
   try {
     mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ timestamp: Date.now(), skus, warnings }), 'utf8');
+    writeFileSync(file, JSON.stringify({ timestamp: Date.now(), skus, warnings, errors }), 'utf8');
   } catch {
     // cache e so performance; falha ao escrever nao pode derrubar o verificador.
   }
@@ -279,10 +279,10 @@ function writeViewCache(skus, warnings, file = VIEW_CACHE_PATH) {
  * catalogo do Promo Gifts V4 pode estar em ajuste. Cache de 1h evita bater na
  * view publica a cada execucao do `check` em CI.
  */
-export async function checkViewPresence(skus, aliases, { fetchImpl = fetch } = {}) {
+export async function checkViewPresence(skus, aliases, { fetchImpl = fetch, cacheFile = VIEW_CACHE_PATH } = {}) {
   if (skus.length === 0) return [];
   const sortedSkus = [...skus].sort();
-  const cache = readViewCache();
+  const cache = readViewCache(cacheFile);
   if (cache && JSON.stringify(cache.skus) === JSON.stringify(sortedSkus)) return cache.warnings;
 
   const key = resolveCatalogApiKey(process.env);
@@ -317,7 +317,7 @@ export async function checkViewPresence(skus, aliases, { fetchImpl = fetch } = {
   } catch (error) {
     warnings.push(`conferencia de SKU na view publica indisponivel: ${error.message}`);
   }
-  writeViewCache(sortedSkus, warnings);
+  writeViewCache(sortedSkus, warnings, cacheFile);
   return warnings;
 }
 
@@ -358,10 +358,10 @@ export function readCurados(file = CURADOS_PATH) {
 }
 
 /** Confere os SKUs da curadoria na view publica; ausente e erro (Z-066). */
-export async function checkCuradosPresence(skus, aliases = {}, { fetchImpl = fetch } = {}) {
+export async function checkCuradosPresence(skus, aliases = {}, { fetchImpl = fetch, cacheFile = CURADOS_CACHE_PATH } = {}) {
   if (skus.length === 0) return { errors: [], warnings: [] };
   const sortedSkus = [...skus].sort();
-  const cache = readViewCache(CURADOS_CACHE_PATH);
+  const cache = readViewCache(cacheFile);
   if (cache && JSON.stringify(cache.skus) === JSON.stringify(sortedSkus)) return { errors: cache.errors ?? [], warnings: cache.warnings ?? [] };
 
   const errors = [];
@@ -398,7 +398,7 @@ export async function checkCuradosPresence(skus, aliases = {}, { fetchImpl = fet
   } catch (error) {
     warnings.push(`curados.json: conferencia na view publica indisponivel: ${error.message}`);
   }
-  writeViewCache(sortedSkus, warnings, CURADOS_CACHE_PATH);
+  writeViewCache(sortedSkus, warnings, cacheFile, errors);
   return { errors, warnings };
 }
 
