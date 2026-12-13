@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "644ed548a4bf5c41ddcaaf61c60b126d690e8162",
+  "commit": "7ce02621b0c80341a7f0b0d5bfc9dbf61f9a3606",
   "branch": "main",
-  "data_commit": "2026-12-13T02:35:47Z",
+  "data_commit": "2026-12-13T02:47:12Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "7ce0262",
+    "data": "2026-12-12",
+    "assunto": "fix: entrada para a fila de contatos no back-office (#582)"
+   },
    {
     "sha": "644ed54",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "11ea110",
     "data": "2026-12-12",
     "assunto": "fix: voltar pelo historico medido com a superficie back (N-027) (#552)"
-   },
-   {
-    "sha": "a8fdc0b",
-    "data": "2026-12-12",
-    "assunto": "test(contrato): fixa que sem-preferencia nao vira canal persistido (PF-42) (#554)"
    }
   ],
   "arquivos_mudados_7d": 497,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 306
+    "commits": 307
    },
    {
     "autor": "Claude",

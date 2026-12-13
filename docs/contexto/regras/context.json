@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "644ed548a4bf5c41ddcaaf61c60b126d690e8162",
+  "sha": "7ce02621b0c80341a7f0b0d5bfc9dbf61f9a3606",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 02:37 UTC",
+  "generated_at": "2026-12-13 02:57 UTC",
   "files_total": 1162,
   "code_files": 820,
   "code_lines": 126596,
@@ -61522,10 +61522,19 @@
   }
  },
  "git": {
-  "sha": "644ed548a4bf5c41ddcaaf61c60b126d690e8162",
+  "sha": "7ce02621b0c80341a7f0b0d5bfc9dbf61f9a3606",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "7ce0262",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: entrada para a fila de contatos no back-office (#582)",
+    "files": [
+     "src/pages/BackofficePage.tsx"
+    ]
+   },
    {
     "sha": "644ed54",
     "date": "2026-12-12",
@@ -61940,24 +61949,12 @@
      "src/lib/catalogRanking.ts",
      "src/pages/ProductPage.tsx"
     ]
-   },
-   {
-    "sha": "12c4e4b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(compartilhada): link expirado oferece o catálogo, sem repetir e sem copiar (UX57) (#546)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "src/pages/SharedSelectionPage.test.tsx",
-     "src/pages/SharedSelectionPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    27
+    26
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -61988,6 +61985,10 @@
     3
    ],
    [
+    "src/pages/BackofficePage.tsx",
+    2
+   ],
+   [
     "scripts/analytics-contract-baseline.json",
     2
    ],
@@ -62008,19 +62009,11 @@
     2
    ],
    [
-    "src/pages/SharedSelectionPage.tsx",
-    2
-   ],
-   [
     "docs/plano-z/01-blocos-A-B.md",
     2
    ],
    [
     "e2e/product-detail.spec.ts",
-    2
-   ],
-   [
-    "e2e/smoke.spec.ts",
     2
    ],
    [
@@ -62034,6 +62027,10 @@
    [
     "src/components/Layout.tsx",
     2
+   ],
+   [
+    "e2e/feed-shell.mobile.spec.ts",
+    1
    ]
   ]
  }

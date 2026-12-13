@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `644ed548a4bf5c41ddcaaf61c60b126d690e8162` (2026-12-13T02:35:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ce02621b0c80341a7f0b0d5bfc9dbf61f9a3606` (2026-12-13T02:47:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `7ce0262` fix: entrada para a fila de contatos no back-office (#582)
 - 2026-12-12 `644ed54` feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)
 - 2026-12-12 `5b956b8` fix: estabiliza o teste de foco do campo recusado no briefing (#580)
 - 2026-12-12 `02b2e2e` docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `7899970` feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)
 - 2026-12-12 `fcaa03c` fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)
 - 2026-12-12 `8401cde` docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)
-- 2026-12-12 `d2de477` feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
