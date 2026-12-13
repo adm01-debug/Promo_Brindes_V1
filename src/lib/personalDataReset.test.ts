@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getLocal, LOCAL_STORE_PREFIX, setLocal } from './localStore';
 import { clearPersonalQuoteStorage } from './personalDataReset';
+import { hasSoundOptIn, markSoundOptIn } from './soundSession';
 import { STORAGE_KEYS } from './storageKeys';
 
 /**
@@ -31,5 +32,14 @@ describe('limpeza de dados pessoais alcança o prefixo pb: (Z-013)', () => {
     expect(STORAGE_KEYS.quoteSelection.name.startsWith(LOCAL_STORE_PREFIX)).toBe(false);
     clearPersonalQuoteStorage();
     expect(window.localStorage.getItem(STORAGE_KEYS.quoteSelection.name)).toBe('selecao');
+  });
+});
+
+describe('limpeza de dados pessoais esquece o som pedido (Z-071)', () => {
+  it('quem pediu som volta a ficar mudo depois de apagar os dados', () => {
+    markSoundOptIn();
+    expect(hasSoundOptIn()).toBe(true);
+    clearPersonalQuoteStorage();
+    expect(hasSoundOptIn()).toBe(false);
   });
 });

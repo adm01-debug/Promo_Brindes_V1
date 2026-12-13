@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Volume2, VolumeX } from 'lucide-react';
 import { trackFunnelEvent } from '../../lib/analytics';
+import { hasSoundOptIn, markSoundOptIn } from '../../lib/soundSession';
 import './media.css';
 
 // Z-067: video curto de uso do brinde. O quadro so ocupa a tela quando o
@@ -48,6 +49,9 @@ export function ShortVideo({
   const [blocked, setBlocked] = useState(false);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(true);
+  // Z-071: quem ja pediu som nesta visita ve "Reproduzir com som"; os outros
+  // videos seguem mudos ate o proprio toque.
+  const [soundKnown] = useState(() => hasSoundOptIn());
 
   const play = useCallback(() => {
     const element = elementRef.current;
@@ -92,7 +96,19 @@ export function ShortVideo({
     const nextMuted = !muted;
     element.muted = nextMuted;
     setMuted(nextMuted);
+    if (!nextMuted) markSoundOptIn();
     if (!nextMuted && element.paused) play();
+  }
+
+  // Z-071: toque com som num item so, a pedido; o estado do proximo item nao muda.
+  function playWithSound() {
+    const element = elementRef.current;
+    if (element) {
+      element.muted = false;
+      setMuted(false);
+    }
+    markSoundOptIn();
+    play();
   }
 
   if (!video.mp4) return null;
@@ -120,8 +136,9 @@ export function ShortVideo({
           </p>
         )}
         {!failed && (blocked || !autoplayAllowed) && (
-          <button type="button" className="short-video__play" onClick={play}>
-            <Play size={18} aria-hidden /> Reproduzir
+          <button type="button" className="short-video__play" onClick={soundKnown ? playWithSound : play}>
+            {soundKnown ? <Volume2 size={18} aria-hidden /> : <Play size={18} aria-hidden />}
+            {soundKnown ? 'Reproduzir com som' : 'Reproduzir'}
           </button>
         )}
         {!failed && (
