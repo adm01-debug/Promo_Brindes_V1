@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { CampaignAudience, CatalogProduct } from '../../types';
 import { AccountFeedItem } from './renderers/AccountFeedItem';
 import { ClosingFeedItem } from './renderers/ClosingFeedItem';
+import { DeadlineFeedItem } from './renderers/DeadlineFeedItem';
 import { BehindTheScenesFeedItem } from './renderers/BehindTheScenesFeedItem';
 import { IdeaFeedItem } from './renderers/IdeaFeedItem';
 import { KitFeedItem } from './renderers/KitFeedItem';
@@ -14,7 +15,7 @@ import { TrendFeedItem } from './renderers/TrendFeedItem';
  * conta. O tipo vive aqui, e não em cada renderizador, porque o registro precisa
  * da união completa para recusar um `kind` desconhecido sem quebrar a lista.
  */
-export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta' | 'fecho';
+export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta' | 'fecho' | 'prazo';
 
 export interface FeedQuestionItem {
   kind: 'pergunta';
@@ -87,6 +88,24 @@ export interface FeedAccountItem {
 }
 
 /**
+ * Z-056/Q03: item automático de prazo — "para chegar até <data>, peça até
+ * <data limite>". Só existe enquanto a próxima data comemorativa está a menos
+ * de 60 dias; some sozinho depois que a data passa.
+ */
+export interface FeedDeadlineItem {
+  kind: 'prazo';
+  id: string;
+  occasionName: string;
+  /** dia/mês da data comemorativa */
+  occasionDay: string;
+  /** dia/mês da data-limite sugerida */
+  deadlineDay: string;
+  /** a janela editorial já encurtou: o texto pede decisão agora */
+  late: boolean;
+  href: string;
+}
+
+/**
  * Z-055/G15: o feed termina e diz isso. Três saídas fixas — como a gente
  * trabalha (`/sobre`), falar com o time (`/contato`) e o catálogo inteiro —
  * para quem entrou pelo celular não perder o conteúdo institucional que a home
@@ -109,7 +128,8 @@ export type FeedItem =
   | FeedQuestionItem
   | FeedBehindTheScenesItem
   | FeedAccountItem
-  | FeedClosingItem;
+  | FeedClosingItem
+  | FeedDeadlineItem;
 
 export interface FeedRenderContext {
   index: number;
@@ -134,11 +154,12 @@ export const FEED_RENDERERS: Record<FeedItemKind, FeedRenderer> = {
   bastidores: BehindTheScenesFeedItem,
   conta: AccountFeedItem,
   fecho: ClosingFeedItem,
+  prazo: DeadlineFeedItem,
 };
 
 /**
  * O mapa de eventos do funil aceita três tipos (`produto`, `tendencia`,
- * `combinacao`); o feed tem sete. A tradução fica num lugar só para o
+ * `combinacao`); o feed tem nove. A tradução fica num lugar só para o
  * contrato de `feed_item_view`/`feed_item_save` não divergir do analytics.
  */
 const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao'> = {
@@ -150,6 +171,7 @@ const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao
   kit: 'combinacao',
   conta: 'combinacao',
   fecho: 'combinacao',
+  prazo: 'tendencia',
 };
 
 export function feedAnalyticsType(kind: FeedItemKind) {

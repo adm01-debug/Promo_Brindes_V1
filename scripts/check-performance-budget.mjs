@@ -11,13 +11,16 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs
 // leem daqui. Recalibrado em 13/12/2026 pela cadeia Z-071..Z-080: JS 1266/1273 e
 // 367/369 KiB; CSS 232/40 pelos 224,3 KiB da Z-076; teto sem teste apodrece em silencio.
+// 14/12/2026 (Z-056/Z-057): o item de prazo e a capa sem `Cód.` medem 1267,2 KiB
+// de JS — teto 1270/1277, mantendo a folga de 7 KiB do pior caso; teto sem teste
+// apodrece em silencio.
 const BUDGET_LIMITS = {
   cssRaw: 232,
   cssBrotli: 40,
-  javascriptRaw: 1266,
-  javascriptRawWorstCase: 1273,
-  javascriptBrotli: 367,
-  javascriptBrotliWorstCase: 369,
+  javascriptRaw: 1270,
+  javascriptRawWorstCase: 1277,
+  javascriptBrotli: 369,
+  javascriptBrotliWorstCase: 371,
   entryRaw: 342,
   entryBrotli: 94,
   initialBrotli: 150,

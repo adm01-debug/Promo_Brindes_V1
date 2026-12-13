@@ -41,17 +41,17 @@ Objetivo: Experiência 0 no ar para quem tem a flag · Toca: `src/pages/HomePage
 
 ### Z-056 · Fonte de dados do feed inicial
 Objetivo: ordem de partida sem servidor novo · Origem: `src/lib/catalog.ts` (`useCatalog` com `profile: 'featured'`), `content/curados.json`, `content/tendencias/` · Toca: `src/components/feed/useFeedSource.ts` · Depende: Z-055, Z-004 · Gate: C
-- [ ] Sequência inicial: item pergunta → 3 produtos curados → 1 ideia → 3 produtos → 1 tendência → 1 kit → …; curados primeiro, depois `featured`, depois catálogo por cursor (Z-061)
-- [ ] Produto sem foto ou fora de `v_site_products_public` nunca entra (filtro no cliente com teste)
-- [ ] Item automático de prazo: quando a próxima data comemorativa (Z-227) estiver a menos de 60 dias e houver prazo de produção (Z-158), entra um item "para chegar até <data>, peça até <data limite>"; some quando a data passa (Q03)
+- [ ] Sequência inicial: item pergunta → 3 produtos curados → 1 ideia → 3 produtos → 1 tendência → 1 kit → …; curados primeiro, depois `featured`, depois catálogo por cursor (Z-061) — **bloqueado**: `content/curados.json` está vazio (`{"skus": []}`), a lista é conteúdo do dono (Z-066)
+- [x] Produto sem foto ou fora de `v_site_products_public` nunca entra (filtro no cliente com teste) — `useFeedSource.ts` + `useFeedSource.test.tsx` ("produto sem imagem nao entra no feed")
+- [x] Item automático de prazo: quando a próxima data comemorativa (Z-227) estiver a menos de 60 dias e houver prazo de produção (Z-158), entra um item "para chegar até <data>, peça até <data limite>"; some quando a data passa (Q03) — `src/lib/feedDeadline.ts` + `renderers/DeadlineFeedItem.tsx`
 - [ ] Os 10 primeiros itens do feed vêm do índice gerado no build (Z-022: `content.generated.json` + HTML do servidor), sem consulta ao BD Gold; só a rolagem a partir do 11º consulta o catálogo por cursor; o pedido ZD-09 inclui conferir o limite de conexões do projeto BD Gold (R01)
-- [ ] Último item do feed: "você viu os 40 que a gente mais indica" com três saídas (monte sua ação, catálogo inteiro, falar com a Promo); nunca repete itens para simular feed infinito (G15)
+- [x] Último item do feed: "você viu os 40 que a gente mais indica" com três saídas (monte sua ação, catálogo inteiro, falar com a Promo); nunca repete itens para simular feed infinito (G15) — `CLOSING_ITEM` em `useFeedSource.ts` + `renderers/ClosingFeedItem.tsx`
 
 ### Z-057 · Card-quadro de produto
 Objetivo: um produto por tela, foto ou vídeo grande, uma linha de "por que" · Origem: `src/components/ProductCard.tsx` (ações e badges reaproveitados), mockup Z-035 · Toca: `src/components/feed/renderers/ProductFeedItem.tsx` · Depende: Z-052, Z-056 · Gate: C, T
-- [ ] Mostra nome, categoria, "por que" (`content.vidaDoBrinde.resumo` ou descrição curta), mínimo só ao abrir; código nunca na capa
-- [ ] Badge única por card (contrato preservado); `productBadges.ts` reaproveitado
-- [ ] Texto passa `persuasion:check`
+- [x] Mostra nome, categoria, "por que" (`content.vidaDoBrinde.resumo` ou descrição curta), mínimo só ao abrir; código nunca na capa — `renderers/ProductFeedItem.tsx` (o `Cód.` saiu da capa no commit desta PR)
+- [x] Badge única por card (contrato preservado); `productBadges.ts` reaproveitado — `resolveProductBadge` em `ProductFeedItem.tsx:13`
+- [x] Texto passa `persuasion:check` — `npm run persuasion:check` verde nesta branch
 
 ### Z-058 · Item "pergunta" (Experiência 1, CA016/CA021)
 Objetivo: "para quem é a sua campanha?" como primeiro item, pulável · Origem: `src/lib/campaignPresets.ts` (AUDIENCES) · Toca: `src/components/feed/renderers/QuestionFeedItem.tsx`, `src/lib/campaignBrief.ts` · Depende: Z-052 · Gate: C, T
