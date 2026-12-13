@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 const root = process.cwd();
@@ -31,6 +31,22 @@ const vercelConfig = readJson('vercel.json', 'Execute o verificador na raiz do r
 // Comparação por bytes: decodificar como UTF-8 igualaria sequências inválidas distintas.
 if (!functionHtml.equals(staticHtml)) {
   throw new Error('O app shell das funções diverge do HTML publicado estaticamente.');
+}
+
+// A Vercel resolve o sistema de arquivos antes dos rewrites, então um
+// index.html estático responde "/" e a função da home nunca roda — foi o que
+// deixou a raiz sem o bloco #server-content que o smoke exige. O shell já foi
+// conferido byte a byte acima e viaja dentro da função, então aqui ele sai do
+// artefato para o rewrite da raiz alcançar api/site-page. `dist/` não é
+// tocado: `vite preview` e o e2e continuam servindo a home estática.
+const rewrites = Array.isArray(vercelConfig?.rewrites) ? vercelConfig.rewrites : [];
+const homeRewrite = rewrites.find((rewrite) => rewrite?.source === '/'
+  && typeof rewrite?.destination === 'string' && rewrite.destination.startsWith('/api/'));
+if (homeRewrite) {
+  rmSync(join(root, staticIndex), { force: true });
+  if (existsSync(join(root, staticIndex))) {
+    throw new Error(`Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático.`);
+  }
 }
 
 const functionsDir = join(root, functionsRoot);
@@ -74,4 +90,5 @@ for (const name of appShellFunctions) {
   }
 }
 
-console.log(`App shell idêntico ao HTML estático e mapeado nas ${appShellFunctions.length} funções de página: ${appShellFunctions.join(', ')}. Artefato contém ${funcNames.length} funções no total.`);
+const rootNote = homeRewrite ? ` Raiz entregue por ${homeRewrite.destination}: index.html estático removido do artefato.` : '';
+console.log(`App shell idêntico ao HTML estático e mapeado nas ${appShellFunctions.length} funções de página: ${appShellFunctions.join(', ')}. Artefato contém ${funcNames.length} funções no total.${rootNote}`);
