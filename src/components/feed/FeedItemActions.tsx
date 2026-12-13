@@ -7,13 +7,15 @@ import { useDialogLayer } from '../../lib/dialogLayer';
 import { backdropDismissProps } from '../../lib/overlayDismiss';
 import { productLinkState } from '../../lib/catalogReturn';
 import { replaceBrokenProductImage } from '../../lib/images';
-import { MAX_QUOTE_ITEMS } from '../../lib/quoteItems';
+import { MAX_QUOTE_ITEMS, quoteItemKey } from '../../lib/quoteItems';
 import { reportClientError } from '../../lib/clientObservability';
 import { publicSiteOrigin } from '../../lib/siteOrigin';
 import { externalBrowserUrl, feedItemTarget, isInAppWebview } from '../../lib/feedItemShare';
 import { withShareOrigin } from '../../lib/shareLanding';
 import { OverlayCloseButton } from '../OverlayCloseButton';
+import { QuoteReasonPicker } from '../QuoteReasonPicker';
 import { feedAnalyticsType, feedRendererFor, type FeedItem, type FeedRenderContext } from './feedItems';
+import type { CatalogProduct } from '../../types';
 
 /** Z-054: janela do toque duplo. Fica acima dos 300 ms da animação para o
  *  segundo toque ainda contar num aparelho lento. */
@@ -38,18 +40,22 @@ interface FeedItemActionsProps {
   item: FeedItem;
   onPreview: () => void;
   onNotice?: (message: string) => void;
+  /** Z-074: guardar conta mais que so ver, e o ranking local usa isso. */
+  onEngage?: () => void;
 }
 
 /**
  * Z-054: barra lateral do item — guardar, compartilhar e abrir. Ela mora à
  * direita da foto, com 44 px de toque e rótulo embaixo do ícone.
  */
-export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsProps) {
+export function FeedItemActions({ item, onPreview, onNotice, onEngage }: FeedItemActionsProps) {
   const cart = useQuoteCart();
   const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id);
   const location = useLocation();
   const target = feedItemTarget(item);
   const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS;
+  // Z-073: depois de guardar, o item pergunta o motivo uma vez, sem obrigar.
+  const [reasonFor, setReasonFor] = useState<CatalogProduct | null>(null);
   const webview = isInAppWebview();
 
   function save() {
@@ -58,6 +64,8 @@ export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsPr
     trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' });
     vibrate();
     onNotice?.(`${item.product.name} entrou na seleção.`);
+    onEngage?.();
+    setReasonFor(item.product);
   }
 
   async function share() {
@@ -151,8 +159,35 @@ export function FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsPr
           <Link to="/orcamento">Pedir briefing</Link>
         </p>
       )}
-
+      {reasonFor && <FeedReasonSheet product={reasonFor} onClose={() => setReasonFor(null)} />}
     </>
+  );
+}
+
+/** Z-073: folha do motivo, aberta uma vez depois de guardar. */
+function FeedReasonSheet({ product, onClose }: { product: CatalogProduct; onClose: () => void }) {
+  const cart = useQuoteCart();
+  const layerRef = useRef<HTMLDivElement | null>(null);
+  useDialogLayer({ open: true, layerRef, onEscape: onClose });
+  const key = quoteItemKey(product.id);
+
+  function done(motivo?: string) {
+    cart.setItemReason(key, motivo);
+    onClose();
+  }
+
+  return (
+    <div className="feed-sheet" {...backdropDismissProps(onClose)}>
+      <div className="feed-sheet__panel" ref={layerRef} role="dialog" aria-modal="true" aria-labelledby="feed-reason-title">
+        <OverlayCloseButton onClick={onClose} aria-label="Fechar o motivo" />
+        <QuoteReasonPicker
+          itemName={product.name}
+          titleId="feed-reason-title"
+          onSave={done}
+          onSkip={() => done(undefined)}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -190,6 +225,8 @@ interface FeedItemSlotProps {
   item: FeedItem;
   context: FeedRenderContext;
   onNotice: (message: string) => void;
+  /** Z-074: sinal de interesse para o ranking local da visita. */
+  onEngage?: () => void;
 }
 
 /**
@@ -197,7 +234,7 @@ interface FeedItemSlotProps {
  * abre a ficha. Num link, o primeiro toque espera a janela do duplo toque — no
  * desktop (`pointer: fine`) a navegação continua acontecendo no mesmo toque.
  */
-export function FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps) {
+export function FeedItemSlot({ item, context, onNotice, onEngage }: FeedItemSlotProps) {
   const cart = useQuoteCart();
   const [previewOpen, setPreviewOpen] = useState(false);
   const [flash, setFlash] = useState(false);
@@ -232,6 +269,7 @@ export function FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps) {
     vibrate();
     setFlash(true);
     window.setTimeout(() => setFlash(false), 280);
+    onEngage?.();
     onNotice(`${item.product.name} entrou na seleção.`);
   }
 
@@ -315,7 +353,7 @@ export function FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps) {
         onContextMenu={(event) => { if (isTouchDevice()) event.preventDefault(); }}
       >
         <Renderer item={item} context={context} />
-        <FeedItemActions item={item} onPreview={() => setPreviewOpen(true)} onNotice={onNotice} />
+        <FeedItemActions item={item} onPreview={() => setPreviewOpen(true)} onNotice={onNotice} onEngage={onEngage} />
         {flash && <span className="feed-slot__saved" aria-hidden="true"><Bookmark size={34} /></span>}
       </div>
       {previewOpen && <FeedPreviewSheet item={item} onClose={() => setPreviewOpen(false)} />}

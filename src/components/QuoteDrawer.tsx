@@ -15,6 +15,7 @@ import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { quoteLinkState } from '../lib/quoteOrigin';
 import { OverlayCloseButton } from './OverlayCloseButton';
+import { QuoteReasonPicker } from './QuoteReasonPicker';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -40,6 +41,8 @@ export function QuoteDrawer() {
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
+  // Z-073/D11: o motivo se edita na própria gaveta, um item por vez.
+  const [reasonEditor, setReasonEditor] = useState<string | null>(null);
   // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
   // sumir quando o painel fecha por Esc, clique fora, botão ou troca de rota.
   const quantityDraftsRef = useRef(quantityDrafts);
@@ -264,6 +267,30 @@ export function QuoteDrawer() {
                   <div className="drawer-item__content">
                     <Link to={`/produto/${item.slug}`} className="drawer-item__name">{item.name}</Link>
                     <p>Cód. {item.sku}{item.colorName ? ` · ${item.colorName}` : ''}</p>
+                    {item.motivo && <p className="drawer-item__reason">Por que: {item.motivo}</p>}
+                    <button
+                      type="button"
+                      className="text-button drawer-item__reason-toggle"
+                      onClick={() => setReasonEditor((current) => (current === item.key ? null : item.key))}
+                      aria-expanded={reasonEditor === item.key}
+                      aria-label={`${item.motivo ? 'Ajustar' : 'Dizer'} por que ${item.name} está na seleção`}
+                    >
+                      {item.motivo ? 'Ajustar motivo' : 'Dizer por quê'}
+                    </button>
+                    {reasonEditor === item.key && (
+                      <QuoteReasonPicker
+                        itemName={item.name}
+                        value={item.motivo}
+                        onSave={(motivo) => {
+                          cart.setItemReason(item.key, motivo);
+                          setReasonEditor(null);
+                        }}
+                        onSkip={() => {
+                          cart.setItemReason(item.key, undefined);
+                          setReasonEditor(null);
+                        }}
+                      />
+                    )}
                     {!item.productUnavailable && <DownloadPackLink productId={item.productId} slug={item.slug} name={item.name} colorName={item.colorName} colorHex={item.colorHex} />}
                     {/* UX54: o mesmo campo tinha dois nomes na jornada ("Prioridade"
                         no drawer, "Como considerar" no orçamento). Um só rótulo, e a

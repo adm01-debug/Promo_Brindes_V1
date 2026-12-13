@@ -199,6 +199,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       updateQuantity: (key, quantity) => dispatch({ type: 'quantity', key, quantity }),
       updateKitQuantity: (kitGroupId, quantity) => dispatch({ type: 'kit-quantity', kitGroupId, quantity }),
       setItemDecisionGroup: (key, group) => dispatch({ type: 'decision-group', key, group }),
+      setItemReason: (key, motivo) => dispatch({ type: 'reason', key, motivo }),
       replaceItems: (items) => dispatch({ type: 'replace', items }),
       replaceSelection: (items) => dispatch({ type: 'replace-selection', items }),
       restoreSavedSelection: (items, campaign, title) => dispatch({ type: 'restore-saved-selection', items, campaign, title }),

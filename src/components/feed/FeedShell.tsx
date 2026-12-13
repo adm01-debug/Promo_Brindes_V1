@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { positionBand, trackFunnelEvent } from '../../lib/analytics';
 import type { CampaignAudience, CampaignBrief } from '../../types';
 import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
+import {
+  FEED_DWELL_MS,
+  rankFeedTail,
+  readFeedAffinityProfile,
+  recordFeedAffinity,
+  writeFeedAffinityProfile,
+} from '../../lib/feedRanking';
 import { FeedItemSlot } from './FeedItemActions';
 import { FeedJourneyChip } from './FeedJourneyChip';
 import { useFeedPosition } from './useFeedPosition';
@@ -70,9 +77,37 @@ export function FeedShell({
   onAnswer,
   onChangeJourney,
 }: FeedShellProps) {
-  const count = items.length;
+  // Z-074: a ordem comeca igual ao que veio do servidor e so a cauda muda,
+  // conforme o que a pessoa le, guarda ou abre nesta visita.
+  const [order, setOrder] = useState<FeedItem[]>(items);
+  const affinityRef = useRef(readFeedAffinityProfile());
+  const count = order.length;
   const headerOffset = useHeaderOffset();
   const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count);
+
+  useEffect(() => {
+    setOrder(items);
+  }, [items]);
+
+  const engage = useCallback((item: FeedItem, weight: number) => {
+    const profile = recordFeedAffinity(affinityRef.current, item, weight);
+    affinityRef.current = profile;
+    writeFeedAffinityProfile(profile);
+    setOrder((current) => {
+      const index = current.findIndex((entry) => entry.id === item.id);
+      if (index < 0) return current;
+      const tail = rankFeedTail(current.slice(index + 1), profile);
+      return [...current.slice(0, index + 1), ...tail];
+    });
+  }, []);
+
+  // Z-074: ler por 3 s ja conta; nunca reordena o item que esta na tela.
+  useEffect(() => {
+    const item = order[activeIndex];
+    if (!item) return;
+    const timer = window.setTimeout(() => engage(item, 1), FEED_DWELL_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, order, engage]);
   const viewedRef = useRef(new Set<string>());
   // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas.
   const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null);
@@ -96,14 +131,14 @@ export function FeedShell({
   // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada —
   // rolar para cima e para baixo não infla `feed_item_view`.
   useEffect(() => {
-    const item = items[activeIndex];
+    const item = order[activeIndex];
     if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) return;
     viewedRef.current.add(item.id);
     trackFunnelEvent('feed_item_view', {
       item_tipo: feedAnalyticsType(item.kind),
       posicao_faixa: positionBand(activeIndex + 1),
     });
-  }, [activeIndex, items]);
+  }, [activeIndex, order]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.key === 'ArrowDown' || event.key === 'PageDown' ? 1
@@ -171,7 +206,7 @@ export function FeedShell({
         onKeyDown={handleKeyDown}
       >
         <div className="feed__track" style={{ height: itemHeight > 0 ? `${count * itemHeight}px` : undefined }}>
-          {itemHeight > 0 && items.slice(visible.start, visible.end + 1).map((item, offset) => {
+          {itemHeight > 0 && order.slice(visible.start, visible.end + 1).map((item, offset) => {
             const index = visible.start + offset;
             return (
               <div
@@ -182,7 +217,7 @@ export function FeedShell({
                 aria-label={`Item ${index + 1} de ${count}`}
                 style={{ height: `${itemHeight}px`, transform: `translateY(${index * itemHeight}px)` }}
               >
-                <FeedItemSlot item={item} context={{ index, count, onAnswer }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} />
+                <FeedItemSlot item={item} context={{ index, count, onAnswer }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} onEngage={() => engage(item, 2)} />
               </div>
             );
           })}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeRepeatQuantityChanges, normalizeQuoteItems, normalizeQuoteItemsForTransmission, reconcileHistoricalQuoteItems } from './quoteItems';
+import { describeRepeatQuantityChanges, normalizeQuoteItems, normalizeQuoteItemsForTransmission, normalizeQuoteReason, reconcileHistoricalQuoteItems } from './quoteItems';
 import type { CatalogProduct, QuoteItem } from '../types';
 
 const item: QuoteItem = {
@@ -53,6 +53,24 @@ describe('revalidação de itens históricos', () => {
   it('falha fechado quando a transmissão precisaria arredondar ou limitar quantidade', () => {
     expect(() => normalizeQuoteItemsForTransmission([{ ...item, quantity: 10.5 }])).toThrow('itens inválidos');
     expect(() => normalizeQuoteItemsForTransmission([{ ...item, quantity: 2_000_000 }])).toThrow('itens inválidos');
+  });
+});
+
+describe('motivo do item (Z-073)', () => {
+  it('guarda o motivo na seleção local, sem espaços sobrando', () => {
+    expect(normalizeQuoteItems([{ ...item, motivo: '  Cabe na   verba  ' }])[0]?.motivo).toBe('Cabe na verba');
+  });
+
+  it('corta o motivo em 80 caracteres e descarta o que não é texto', () => {
+    expect(normalizeQuoteReason('x'.repeat(120))).toHaveLength(80);
+    expect(normalizeQuoteReason(42)).toBeUndefined();
+    expect(normalizeQuoteReason('   ')).toBeUndefined();
+    expect(normalizeQuoteReason('texto\u202Eescondido')).toBeUndefined();
+  });
+
+  it('não transmite o motivo: o pedido continua com o contrato de itens', () => {
+    const transmitted = normalizeQuoteItemsForTransmission([{ ...item, motivo: 'Bonito de dar' }]);
+    expect(transmitted[0]).not.toHaveProperty('motivo');
   });
 });
 

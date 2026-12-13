@@ -4,6 +4,7 @@ import { clearQuoteRepeat } from './quoteRepeat';
 import { clearContactDraft } from './contactDraft';
 import { STORAGE_KEYS } from './storageKeys';
 import { clearLocalPrefix } from './localStore';
+import { clearFeedAffinityProfile } from './feedRanking';
 import { forgetSoundOptIn } from './soundSession';
 
 const QUOTE_ATTEMPT_STORAGE_KEY = STORAGE_KEYS.quoteAttempt.name;
@@ -27,6 +28,7 @@ export function clearPersonalQuoteStorage(): void {
   // Z-013: dados do titular saem primeiro por chave explícita; a varredura do
   // prefixo `pb:` fica por último, para que nada que ela alcance seja pulado
   // caso um dia uma chave pessoal passe a viver no localStore.
+  clearFeedAffinityProfile();
   clearLocalPrefix();
   // Z-071: a memoria de "ja pedi som" tambem e do titular, nao do navegador.
   forgetSoundOptIn();
