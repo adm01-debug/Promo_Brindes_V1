@@ -6,7 +6,7 @@
    "src/pages (24)"
   ],
   "componentes": [
-   "src/components (57)",
+   "src/components (58)",
    "src/pages (24)",
    "src/context (2)"
   ],
@@ -16,14 +16,14 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (108)",
+   "src/lib (113)",
    "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (171)",
+   "co-localizado (*.test) (175)",
    "tests/ (153)",
-   "e2e/ (31)"
+   "e2e/ (35)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (84)"
+  ".tsx (85)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)",
+   "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)",
    "fix: home servida pela funcao nao repete o noscript do shell (#606)",
    "feat: feed pede poster e video do item seguinte e nao passa de dois videos (Z-070) (#605)",
-   "feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)",
-   "fix: raiz sai do artefato estático para a home ser servida pela função (#599)",
-   "feat: ideia e kit do feed chegam montados (Z-059) (#588)"
+   "feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

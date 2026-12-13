@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 342,
- "arestas": 889,
+ "nos": 348,
+ "arestas": 913,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 92
+   "importado_por": 95
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 50
+   "importado_por": 52
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -18,7 +18,11 @@
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
-   "importado_por": 22
+   "importado_por": 28
+  },
+  {
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 21
   },
   {
    "arquivo": "src/context/quoteCart.ts",
@@ -27,10 +31,6 @@
   {
    "arquivo": "src/lib/catalog.ts",
    "importado_por": 21
-  },
-  {
-   "arquivo": "src/components/feed/feedItems.ts",
-   "importado_por": 19
   },
   {
    "arquivo": "api/_lib/observability.ts",
@@ -53,11 +53,11 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/lib/navigation.ts",
-   "importado_por": 14
+   "arquivo": "src/lib/quoteItems.ts",
+   "importado_por": 15
   },
   {
-   "arquivo": "src/lib/quoteItems.ts",
+   "arquivo": "src/lib/navigation.ts",
    "importado_por": 14
   },
   {
@@ -105,6 +105,10 @@
    "importado_por": 11
   },
   {
+   "arquivo": "src/lib/ideaLandings.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "src/lib/search.ts",
    "importado_por": 11
   },
@@ -125,15 +129,15 @@
    "importado_por": 10
   },
   {
+   "arquivo": "shared/catalogEditorial.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "shared/privacyNotice.ts",
    "importado_por": 9
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/ideaLandings.ts",
    "importado_por": 9
   },
   {
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/lib/quoteBriefing.ts",
    "importado_por": 8
-  },
-  {
-   "arquivo": "api/_lib/contracts.ts",
-   "importado_por": 7
   }
  ],
  "ciclos": {
@@ -239,18 +239,18 @@
   },
   {
    "modulo": "components/feed",
-   "depende_de": 4,
+   "depende_de": 5,
    "importado_por": 2
+  },
+  {
+   "modulo": "shared",
+   "depende_de": 0,
+   "importado_por": 6
   },
   {
    "modulo": "context",
    "depende_de": 1,
    "importado_por": 4
-  },
-  {
-   "modulo": "shared",
-   "depende_de": 0,
-   "importado_por": 5
   },
   {
    "modulo": "api/_lib",

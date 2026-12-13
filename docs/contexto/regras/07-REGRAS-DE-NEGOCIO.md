@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c214fe31d` · branch `main` · 2026-12-13 16:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `238e260968` · branch `main` · 2026-12-13 21:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -834,6 +834,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `type` | `occasion` | escreve | `src/lib/analytics.ts` |
 | `type` | `paragraph` | escreve | `src/components/ProductDescription.tsx` |
 | `type` | `quantity` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
+| `type` | `reason` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `remove` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `replace` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
 | `type` | `replace-selection` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
@@ -893,6 +894,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | FeedItemType | produto \| tendencia \| combinacao | `src/lib/analytics.ts` |
 | PositionBand | 1-5 \| 6-20 \| 21+ | `src/lib/analytics.ts` |
 | ExperienceOrigin | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto | `src/lib/analytics.ts` |
+| ShareLandingOrigin | feed \| quiz \| swipe \| revista \| aprovacao \| presente | `src/lib/analytics.ts` |
 | ExperienceSurface | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao | `src/lib/analytics.ts` |
 | ShareMode | native \| copy | `src/lib/analytics.ts` |
 | TechniqueGroup | impressao \| gravacao \| bordado \| outra | `src/lib/analytics.ts` |
@@ -921,6 +923,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ShareFormat | feed \| story | `src/lib/productShareCard.ts` |
 | TrailStage | ideia \| selecao \| kit \| briefing | `src/lib/progressTrail.ts` |
 | ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
+| QUOTE_REASON_CHOICES | { id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' }, | `src/lib/quoteItems.ts` |
 | RouteSkeletonKind | grid \| detail \| form \| list | `src/lib/routeSkeletonKind.ts` |
 | CatalogHistoryPolicy | push \| replace | `src/lib/useCatalogPageState.ts` |
 | VisitorErrorContext | quote \| contact | `src/lib/visitorErrors.ts` |
@@ -1084,15 +1087,19 @@ _nenhum item encontrado_
   ```
   const cart = useQuoteCart(); const auth = useCustomerAuth(); const accountTo = auth.user ? '/minha-conta' : '/entrar'; return ( <nav className="feed-bar" aria-label="Navegação do feed"> <Link className="feed-bar__action" to="/"> <House size={22} aria-hidden="true" /> <span>Início</span> </Link> <Link className="feed-bar__action" to="/catalogo"> <Search size={22} aria-hidden="true" /> <span>Buscar</span> </Link> <button type="button" className="feed-bar__action" onClick={() => cart.setDrawerOpen( …
   ```
-- **FeedItemActions({ item, onPreview, onNotice }: FeedItemActionsProps)** — `src/components/feed/FeedItemActions.tsx`
+- **FeedItemActions({ item, onPreview, onNotice, onEngage }: FeedItemActionsProps)** — `src/components/feed/FeedItemActions.tsx`
   ```
-  const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; const webview = isInAppWebview(); function save() { if (item.kind !== 'produto' || limited) return; cart.addProduct(item.product); trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' }); …
+  const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; // Z-073: depois de guardar, o item pergunta o motivo uma vez, sem obrigar. const [reasonFor, setReasonFor] = useState<CatalogProduct | null>(null); const webview = isInAppWebview(); function save() { if (item.kind …
+  ```
+- **FeedReasonSheet({ product, onClose }: { product: CatalogProduct; onClose: ()** — `src/components/feed/FeedItemActions.tsx`
+  ```
+  void }) {
   ```
 - **FeedPreviewSheet({ item, onClose }: { item: FeedItem; onClose: ()** — `src/components/feed/FeedItemActions.tsx`
   ```
   void }) {
   ```
-- **FeedItemSlot({ item, context, onNotice }: FeedItemSlotProps)** — `src/components/feed/FeedItemActions.tsx`
+- **FeedItemSlot({ item, context, onNotice, onEngage }: FeedItemSlotProps)** — `src/components/feed/FeedItemActions.tsx`
   ```
   const cart = useQuoteCart(); const [previewOpen, setPreviewOpen] = useState(false); const [flash, setFlash] = useState(false); const longPressTimer = useRef<number | null>(null); const tapTimer = useRef<number | null>(null); const pressedAnchor = useRef<HTMLAnchorElement | null>(null); const replaying = useRef(false); const suppressClick = useRef(false); const startPoint = useRef<{ x: number; y: number } | null>(null); const Renderer = feedRendererFor(item.kind); if (!Renderer) { reportClientErr …
   ```
@@ -1100,13 +1107,17 @@ _nenhum item encontrado_
   ```
   void }) {
   ```
+- **offlineFeedItems()** — `src/components/feed/FeedShell.tsx`
+  ```
+  const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;
+  ```
 - **FeedSkeleton()** — `src/components/feed/FeedShell.tsx`
   ```
   return ( <div className="feed-skeleton" aria-hidden="true"> <span className="feed-skeleton__media" /> <span className="feed-skeleton__line" /> <span className="feed-skeleton__line feed-skeleton__line--short" /> <span className="feed-skeleton__actions" /> </div> );
   ```
 - **FeedShell({ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps)** — `src/components/feed/FeedShell.tsx`
   ```
-  const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-070: o item seguinte tem poster e video pedidos antes de o visitante // rolar. A memoria fica presa a dois videos …
+  // Z-074: a ordem comeca igual ao que veio do servidor e so a cauda muda, // conforme o que a pessoa le, guarda ou abre nesta visita. const [order, setOrder] = useState<FeedItem[]>(items); const affinityRef = useRef(readFeedAffinityProfile()); const count = order.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); useEffect(() => { setOrder(items); }, [items]); const engage = useCallback((item: FeedItem, …
   ```
 - **feedAnalyticsType(kind: FeedItemKind)** — `src/components/feed/feedItems.ts`
   ```
@@ -1171,6 +1182,50 @@ _nenhum item encontrado_
 - **feedItemTarget(item: FeedItem)** — `src/lib/feedItemShare.ts`
   ```
   switch (item.kind) { case 'produto': return { href: `/produto/${item.product.slug}`, title: item.product.name, text: item.product.shortDescription || 'Referência de brinde corporativo da Promo Brindes.', openLabel: 'Abrir o produto', }; case 'ideia': return { href: item.href, title: item.title, text: item.summary, openLabel: 'Abrir a ideia' }; case 'kit': return { href: item.href, title: item.name, text: item.description || 'Kit montado pela Promo Brindes.', openLabel: 'Abrir o kit' }; case 'ten …
+  ```
+- **emptyFeedAffinityProfile()** — `src/lib/feedRanking.ts`
+  ```
+  return { categoria: {}, material: {}, cor: {} };
+  ```
+- **feedAffinityAttributes(item: FeedItem)** — `src/lib/feedRanking.ts`
+  ```
+  if (item.kind !== 'produto') return {}; const product = item.product; const color: ProductColor | undefined = product.colors?.[0]; return { categoria: normalizeLabel(item.categoryName) ?? normalizeLabel(product.categoryId), material: normalizeLabel(product.materials?.[0]), cor: normalizeLabel(color?.name), };
+  ```
+- **feedAffinityIsEmpty(profile: FeedAffinityProfile)** — `src/lib/feedRanking.ts`
+  ```
+  return (Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) .every((signal) => Object.keys(profile[signal] ?? {}).length === 0);
+  ```
+- **recordFeedAffinity(profile: FeedAffinityProfile, item: FeedItem, weight = 1)** — `src/lib/feedRanking.ts`
+  ```
+  if (weight <= 0) return profile; const attributes = feedAffinityAttributes(item); const next: FeedAffinityProfile = { categoria: { ...profile.categoria }, material: { ...profile.material }, cor: { ...profile.cor }, }; for (const signal of Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) { const value = attributes[signal]; if (!value) continue; next[signal][value] = Math.min(MAX_SIGNAL_COUNT, (next[signal][value] ?? 0) + weight); } return next;
+  ```
+- **feedAffinityScore(profile: FeedAffinityProfile, item: FeedItem)** — `src/lib/feedRanking.ts`
+  ```
+  const attributes = feedAffinityAttributes(item); let score = 0; for (const signal of Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) { const value = attributes[signal]; if (!value) continue; score += (profile[signal]?.[value] ?? 0) * SIGNAL_WEIGHT[signal]; } return score;
+  ```
+- **readFeedAffinityProfile()** — `src/lib/feedRanking.ts`
+  ```
+  if (typeof window === 'undefined') return emptyFeedAffinityProfile(); try { return parseProfile(window.sessionStorage.getItem(STORAGE_KEYS.feedAffinity.name)); } catch { return emptyFeedAffinityProfile(); }
+  ```
+- **writeFeedAffinityProfile(profile: FeedAffinityProfile)** — `src/lib/feedRanking.ts`
+  ```
+  if (typeof window === 'undefined') return; try { window.sessionStorage.setItem(STORAGE_KEYS.feedAffinity.name, JSON.stringify(profile)); } catch { // Sem armazenamento (modo privado) o ranking vale so para esta montagem. }
+  ```
+- **clearFeedAffinityProfile()** — `src/lib/feedRanking.ts`
+  ```
+  if (typeof window === 'undefined') return; try { window.sessionStorage.removeItem(STORAGE_KEYS.feedAffinity.name); } catch { // nada a fazer }
+  ```
+- **markFeedItemSeen(id: string)** — `src/lib/feedViews.ts`
+  ```
+  const current = seen(); if (current.has(id)) return; current.add(id); try { const kept = [...current].slice(-FEED_VIEW_MEMORY_LIMIT); sessionStorageSafe()?.setItem(STORAGE_KEYS.feedViewed.name, JSON.stringify(kept)); } catch { // Sem storage a memória da aba continua valendo. }
+  ```
+- **clearFeedViews()** — `src/lib/feedViews.ts`
+  ```
+  memory = null; try { sessionStorageSafe()?.removeItem(STORAGE_KEYS.feedViewed.name); } catch { // Sem storage não há o que apagar. }
+  ```
+- **resetFeedViewsForTests()** — `src/lib/feedViews.ts`
+  ```
+  memory = null;
   ```
 - **validHttpsEndpoint(endpoint: string, label: string)** — `src/lib/http.ts`
   ```
@@ -1264,9 +1319,11 @@ _nenhum item encontrado_
 | `// denominador com 0% sem que nenhuma linha tivesse sido removida.` | `vite.config.ts` |
 | `// 1000 jobs sintéticos, 10% de falha injetada, duas rodadas) — p95 real de tempo de` | `api/notifications.ts` |
 | `'--glitch-before-duration': `${speed * 0.85}s`,` | `src/components/GlitchText.tsx` |
+| `// 20 primeiros itens sempre, o resto em 20% das sessões.` | `src/components/feed/FeedShell.tsx` |
 | `// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,` | `src/components/media/ShortVideo.tsx` |
 | `* mais o feed inteiro em 20% das sessões. O `random` entra por parâmetro para o` | `src/lib/analytics.ts` |
 | `// 10% depois de 30 dias é desligada pela flag e volta para "adiada".` | `src/lib/featureFlags.ts` |
+| `* aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a` | `src/lib/feedRanking.ts` |
 | `canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …` | `src/lib/productPack.ts` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
 
@@ -1397,6 +1454,12 @@ _nenhum item encontrado_
 | `DATA_PROTECTION_AUTHORITY` | `'Autoridade Nacional de Proteção de Dados (ANPD)'` | `src/lib/controllerIdentity.ts` |
 | `MAX_MATERIAL_POINTS` | `3` | `src/lib/duel.ts` |
 | `IDEA_PRODUCTS` | `3` | `src/lib/feedEditorial.ts` |
+| `FEED_DWELL_MS` | `3000` | `src/lib/feedRanking.ts` |
+| `FEED_RANK_WINDOW` | `10` | `src/lib/feedRanking.ts` |
+| `FEED_SIMILAR_CEILING` | `0.4` | `src/lib/feedRanking.ts` |
+| `MAX_SIGNAL_COUNT` | `20` | `src/lib/feedRanking.ts` |
+| `FEED_VIEW_DWELL_MS` | `1000` | `src/lib/feedViews.ts` |
+| `FEED_VIEW_MEMORY_LIMIT` | `200` | `src/lib/feedViews.ts` |
 | `CATALOG_CACHE_LIMIT` | `30` | `src/lib/hooks.ts` |
 | `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
 | `FIELD_RECUSADO_MESSAGE` | `'Confira os campos destacados e tente novamente.'` | `src/lib/http.ts` |
@@ -1429,6 +1492,7 @@ _nenhum item encontrado_
 | `MAX_DRAFT_ASSETS` | `10` | `src/lib/quoteDraft.ts` |
 | `MAX_QUOTE_ITEMS` | `50` | `src/lib/quoteItems.ts` |
 | `MAX_QUANTITY` | `999_999` | `src/lib/quoteItems.ts` |
+| `QUOTE_REASON_MAX` | `80` | `src/lib/quoteItems.ts` |
 | `MAX_AGE_MS` | `7 * 24 * 60 * 60 * 1000` | `src/lib/quoteReceipt.ts` |
 | `MAX_AGE_MS` | `30 * 60 * 1_000` | `src/lib/quoteRepeat.ts` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/lib/recentSearches.ts` |
@@ -1445,6 +1509,7 @@ _nenhum item encontrado_
 | `RETURNING_TTL_MS` | `365 * 24 * 60 * 60 * 1000` | `src/lib/session.ts` |
 | `ACTIVITY_WRITE_MS` | `60 * 1000` | `src/lib/session.ts` |
 | `DAY_MS` | `24 * 60 * 60 * 1000` | `src/lib/session.ts` |
+| `SHARE_ORIGIN_PARAM` | `'o'` | `src/lib/shareLanding.ts` |
 | `VERSION` | `2` | `src/lib/sharedSelection.ts` |
 | `MAX_SHARED_SELECTION_ITEMS` | `50` | `src/lib/sharedSelection.ts` |
 | `MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH` | `8_000` | `src/lib/sharedSelection.ts` |
@@ -1534,6 +1599,7 @@ _nenhum item encontrado_
 | `const timer = window.setTimeout(() => setNotice(null), 2600);` | `src/components/feed/FeedShell.tsx` |
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
+| `export const CLASSIC_PREFERENCE_MS = CLASSIC_PREFERENCE_DAYS * 24 * 60 * 60 * 1000;` | `src/lib/feedClassic.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/kitDraft.ts` |
 | `const TTL_MS = 30 * 24 * 60 * 60 * 1000;` | `src/lib/localStore.ts` |
 | `setTimeout(() => URL.revokeObjectURL(href), 4000);` | `src/lib/productPackMedia.ts` |
@@ -1754,7 +1820,7 @@ _nenhum item encontrado_
 | Nenhuma função declarou ${expected} em vercel.json. | `scripts/verify-vercel-artifact.mjs` |
 | Nenhuma função encontrada em .vercel/output/functions/api/ | `scripts/verify-vercel-artifact.mjs` |
 | Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint} | `scripts/verify-vercel-artifact.mjs` |
-| Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático. | `scripts/verify-vercel-artifact.mjs` |
+| Não foi possível remover ${estatico}; ${rewrite.source} continuaria servido como arquivo estático. | `scripts/verify-vercel-artifact.mjs` |
 | O app shell das funções diverge do HTML publicado estaticamente. | `scripts/verify-vercel-artifact.mjs` |
 | O app shell não foi incluído no artefato da função ${name}. | `scripts/verify-vercel-artifact.mjs` |
 | vercel.json declara ${expected} pelo padrão  | `scripts/verify-vercel-artifact.mjs` |
@@ -1861,7 +1927,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4262 testes em 398 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4326 testes em 405 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1929,6 +1995,7 @@ _nenhum item encontrado_
 | `tests/api/site-page.test.ts` | 18 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `tests/api/contracts/validation-matrix.contract.test.ts` | 18 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
 | `tests/scripts/operational-docs.test.ts` | 18 | instruções de agente batem com os workflows e o vercel.json · descreve a cadência real do contexto.yml (push em main + cron horário), não  · não diz que falta SITE_SUPABASE_DB_URL, do qual o release depende · lista em vercel-deploy.md todos os crons do vercel.json … |
+| `tests/scripts/verify-vercel-artifact.test.ts` | 18 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · remove o index.html estático quando vercel.json manda a raiz para uma função · mantém o index.html estático quando a raiz não tem rewrite para função … |
 | `site-supabase/supabase/tests/database/quote_protocol.test.sql` | 17 | dígito verificador de 26000001 é determinístico e conhecido (conferido manualmente) · mod11_check_digit é determinística: mesma entrada, mesma saída · entradas diferentes tendem a produzir dígitos diferentes (não uma prova geral, só o par de teste) · soma zero cai no ramo remainder<2 e retorna 0 … |
 | `site-supabase/supabase/tests/database/selection_asset_integrity.test.sql` | 17 | leitura limitada recebe hash do solicitante · revogação limitada recebe hash do solicitante · site_api usa leitura limitada · anônimo não chama leitura limitada diretamente … |
 | `site-supabase/supabase/tests/database/site_api_privileges.test.sql` | 17 | anon continua sem create_site_quote_request · authenticated continua sem create_site_quote_request · site_api não tem acesso a customer_profiles (fora do escopo das 13 RPCs) · site_api não insere proposal_documents (isso é fluxo administrativo) … |
@@ -1938,22 +2005,24 @@ _nenhum item encontrado_
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
 | `src/lib/sharedSelection.test.ts` | 16 | sharedSelection · preserva prioridade alternativa no link e na seleção reconstruída · preserva cor sem variantId e bloqueia fallback ambíguo ou removido · aceita nomes Unicode e mantém links Latin-1 antigos legíveis … |
-| `tests/scripts/verify-vercel-artifact.test.ts` | 16 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · remove o index.html estático quando vercel.json manda a raiz para uma função · mantém o index.html estático quando a raiz não tem rewrite para função … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `src/components/ConversationForm.test.tsx` | 15 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
 | `tests/api/aiProvider.test.ts` | 15 | readAiConfig · exige URL, chave e os tres agentes · remove a barra final da URL para nao duplicar o caminho · callAgent … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
+| `src/components/QuoteDrawer.test.tsx` | 14 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
+| `src/components/feed/FeedItemActions.test.tsx` | 14 | barra lateral do item (Z-054) · mostra guardar, compartilhar, abrir e ficha quando o item é produto · guardar usa o reducer do carrinho e registra feed_item_save · no limite de itens mostra o aviso e leva ao briefing sem guardar … |
 | `src/lib/campaignPresets.test.ts` | 14 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
+| `src/lib/quoteItems.test.ts` | 14 | revalidação de itens históricos · preserva referência removida como bloqueio visível · marca produto removido sem apagá-lo silenciosamente · mantém os marcadores ao normalizar armazenamento local … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/validate-persuasion-limits.node.mjs` | 14 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
 | `tests/api/shared-selections.test.ts` | 14 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
+| `e2e/feed-shell.mobile.spec.ts` | 13 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `site-supabase/supabase/tests/database/kit_composition.test.sql` | 13 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
-| `src/components/QuoteDrawer.test.tsx` | 13 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
 | `src/lib/customerAccount.rpc.test.ts` | 13 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
 | `src/pages/CustomerQuotePage.dados.test.tsx` | 13 | Seus dados neste pedido (Área do Cliente) · mostra a seção com o pedido em aberto (%s) · esconde a seção quando o pedido está encerrado · telefone inválido mostra a frase do contrato e a página não recarrega … |
@@ -1970,13 +2039,13 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql` | 12 | confirmação do anexo saneado existe com a assinatura do contrato · API limitada confirma o anexo saneado · service_role confirma o anexo saneado · cliente não confirma o próprio anexo: a limpeza é server-side … |
 | `site-supabase/supabase/tests/database/kit_persistence_guards.test.sql` | 12 | guarda estrutural de kits existe no schema privado · rascunho valida kits no insert · rascunho valida kits no update · link compartilhado valida kits no insert … |
 | `src/components/BackofficeSuppressionLookup.test.tsx` | 12 | consulta de supressão de e-mail no back-office · mostra o estado vazio antes da primeira consulta · recusa e-mail inválido sem chamar o banco · consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data … |
-| `src/components/feed/FeedItemActions.test.tsx` | 12 | barra lateral do item (Z-054) · mostra guardar, compartilhar, abrir e ficha quando o item é produto · guardar usa o reducer do carrinho e registra feed_item_save · no limite de itens mostra o aviso e leva ao briefing sem guardar … |
+| `src/components/feed/FeedShell.test.tsx` | 12 | FeedShell (Z-051) · anuncia o carrossel vertical e a posição do item · avança e volta um item pelas setas e por PageDown/PageUp · devolve a posição salva na sessão ao voltar para o feed … |
+| `src/components/media/ShortVideo.test.tsx` | 12 | ShortVideo (Z-067) · não renderiza nada quando o conteúdo não tem vídeo · carrega sob demanda, sem som e com a legenda em texto · toca ao entrar 60% na tela e registra o play uma única vez … |
 | `src/lib/kitBuilder.test.ts` | 12 | composição de kits · permite omitir extras, mas exige os dois componentes obrigatórios · recusa estouro de unidades sem degradar o kit para itens avulsos · calcula o mínimo pelo componente mais restritivo … |
 | `src/lib/overlayDismiss.test.ts` | 12 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/api/vercelContract.test.ts` | 12 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
-| `e2e/feed-shell.mobile.spec.ts` | 11 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
 | `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
 | `site-supabase/supabase/tests/database/query_plans.test.sql` | 11 | consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17) · recuperação de leases expiradas usa acesso indexado · reconciliação de webhook pelo identificador do provedor usa acesso indexado · histórico do cliente usa acesso indexado por titular e data … |
@@ -1993,7 +2062,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql` | 10 | anon não marca intenção de disparo · worker limitado pode marcar a intenção antes de chamar a Meta · orçamento com opt-in WhatsApp é criado · worker reivindica o WhatsApp … |
 | `src/components/ProductDescription.test.tsx` | 10 | descrição compacta e segura do produto · preserva texto curto sem exigir expansão · usa o resumo editorial no estado compacto e revela a descrição integral · limita um resumo longo antes de revelar a descrição integral … |
 | `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
-| `src/lib/quoteItems.test.ts` | 10 | revalidação de itens históricos · preserva referência removida como bloqueio visível · marca produto removido sem apagá-lo silenciosamente · mantém os marcadores ao normalizar armazenamento local … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
@@ -2001,9 +2069,10 @@ _nenhum item encontrado_
 | `shared/businessHours.test.ts` | 9 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
+| `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
-| `src/components/media/ShortVideo.test.tsx` | 9 | ShortVideo (Z-067) · não renderiza nada quando o conteúdo não tem vídeo · carrega sob demanda, sem som e com a legenda em texto · toca ao entrar 60% na tela e registra o play uma única vez … |
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
+| `src/lib/feedClassic.test.ts` | 9 | versao classica no celular (Z-080) · a janela da escolha e de 7 dias · ?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide · grava a escolha e le de volta dentro dos 7 dias … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
@@ -2035,7 +2104,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 7 | versão vigente (Z-254) está sem prazo de expiração · versão anterior (2026-12-09) tem data-limite de 30 dias após o merge · versão de 2026-09-08 mantém a data-limite original · RPC aceita a versão vigente do aviso … |
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
-| `src/components/feed/FeedShell.test.tsx` | 7 | FeedShell (Z-051) · anuncia o carrossel vertical e a posição do item · avança e volta um item pelas setas e por PageDown/PageUp · devolve a posição salva na sessão ao voltar para o feed … |
 | `src/components/feed/feedPreload.test.ts` | 7 | preloadFeedWindow (Z-070) · pede poster e video do item atual e do seguinte · nao passa de dois videos em memoria ao rolar 200 itens · mantem so a janela corrente, soltando o que ficou para tras … |
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
 | `src/lib/catalogRanking.test.ts` | 7 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
@@ -2051,8 +2119,8 @@ _nenhum item encontrado_
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
+| `e2e/feed-a11y.mobile.spec.ts` | 6 | acessibilidade do feed · a home e o catalogo mobile nao tem violacao seria de acessibilidade · o foco atravessa as acoes do item na ordem em que elas aparecem · com texto a 200% o item nao corta o texto nem cria rolagem horizontal … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
-| `src/components/MobileHomeGate.test.tsx` | 6 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
 | `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
@@ -2062,6 +2130,8 @@ _nenhum item encontrado_
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
 | `src/lib/customerOccasionFavorites.test.ts` | 6 | favoritos de datas na conta · lê apenas IDs editoriais e elimina duplicidades · normaliza a escrita e exige confirmação idempotente do servidor · rejeita payloads e identificadores que não podem representar uma data editorial … |
 | `src/lib/duel.test.ts` | 6 | duelo de brindes · prefere quem aceita o volume da campanha · desempata por personalização e técnica publicadas · admite empate … |
+| `src/lib/feedRanking.test.ts` | 6 | ranking local da visita (Z-074) · mantem a ordem inicial quando o historico esta vazio · sobe para a frente o item parecido com o que foi visto · nao deixa mais de 40% de itens parecidos na janela da frente … |
+| `src/lib/feedViews.test.ts` | 6 | memoria de visualizacao do feed (Z-075) · conta uma vez por item, mesmo chamando de novo · sobrevive ao remonte da mesma sessao, lendo o sessionStorage · guarda no maximo 200 itens e mantem os mais recentes … |
 | `src/lib/kitDraft.test.ts` | 6 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
 | `src/lib/productPackData.test.ts` | 6 | buildPackData · leva ficha, prazo, mínimo e contato e deixa o preço fora · sem prazo na view usa a frase de consulta, nunca um número inventado · produto de cor única sai com ela, e sem cor fica o aviso de definir com o time … |
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
@@ -2099,8 +2169,10 @@ _nenhum item encontrado_
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |
 | `src/lib/feedJourneyIdentity.test.ts` | 5 | feedJourneyIdentity (Z-058) · comeca vazio · guarda nome e empresa normalizados · apagar o campo remove o dado do aparelho … |
 | `src/lib/journeyName.test.ts` | 5 | journeyName (Z-058/G07) · cai em  · usa o nome da jornada para cada publico escolhido · momento sazonal vence o publico … |
+| `src/lib/personalDataReset.test.ts` | 5 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo · limpeza de dados pessoais esquece o som pedido (Z-071) … |
 | `src/lib/productContent.test.ts` | 5 | loadProductContent (Z-138) · retorna null quando o SKU nao tem arquivo de conteudo · retorna null quando o SKU esta vazio, sem consultar o mapa de modulos · importa o JSON do SKU aberto via import dinamico … |
 | `src/lib/productPack.test.ts` | 5 | buildPackPdf · gera um PDF de uma página com o nome, o código e os acentos no conteúdo · não carrega preço e nomeia o arquivo com slug e cor · nunca trava quando a foto falta ou o conteúdo é mínimo … |
+| `src/lib/shareLanding.test.ts` | 5 | shareLanding (Z-072) · le so as origens conhecidas · acrescenta a origem no link sem quebrar a query existente · conta a abertura uma unica vez por sessao … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
 | `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
@@ -2122,6 +2194,7 @@ _nenhum item encontrado_
 | `tests/ui/ordenacao-chave-catalogo.test.ts` | 5 | E-169 / ordem unica da chave do catalogo · as tres camadas leem a mesma chave, nas mesmas ordens · chave secreta nunca e aceita, venha de qual variavel vier · recursos e origem seguem a mesma regra em todas as camadas … |
 | `tests/ui/reenvio-acesso.test.tsx` | 5 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
+| `e2e/feed-viewports.mobile.spec.ts` | 4 | feed na matriz de telas (Z-077) · feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte · a barra inferior do feed reserva a safe-area no motor Safari · a barra inferior cabe em 320px sem quebrar as acoes |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
 | `e2e/product-pack.spec.ts` | 4 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF · pack tambem sai da selecao, sem abrir a pagina do produto |
 | `e2e/viewports.spec.ts` | 4 | rotas principais não rolam na horizontal no perfil atual (N-190) · estados de decisão em 360px não rolam na horizontal (N-190) · a navegação principal alcança o último link no perfil atual (N-190) · feed em tela baixa: foto à esquerda e texto à direita (B03) |
@@ -2130,6 +2203,7 @@ _nenhum item encontrado_
 | `src/components/AppErrorBoundary.test.tsx` | 4 | padrao de manutencao do erro de interface (CA 089) · explica manutencao programada e mostra codigo do incidente · N-084: fica dentro do layout, sem assumir o papel de conteudo principal, e oferece a volta · gera codigos sem caracteres ambiguos e sempre com 8 simbolos |
 | `src/components/ClearSelectionConfirm.test.tsx` | 4 | confirmacao ao limpar a selecao (PF-44) · pede confirmacao antes de limpar e deixa a pessoa desistir · cancela com Escape e descreve o item unico no singular · nao renderiza nada quando esta fechado |
 | `src/components/RouteSkeleton.test.tsx` | 4 | esqueleto por rota (N-077) · reconhece a forma de cada destino · anuncia com texto real e mantém os quadros decorativos · a ficha reserva foto e painel |
+| `src/components/feed/FeedBar.test.tsx` | 4 | FeedBar (Z-053) · leva ao início, à busca, à seleção e ao login, mostrando o contador · troca o login pela conta quando o cliente já entrou · tem link para a versao completa e grava a escolha por 7 dias |
 | `src/components/feed/FeedJourneyChip.test.tsx` | 4 | FeedJourneyChip (Z-058) · nao aparece antes de uma escolha · mostra o nome da jornada escolhida · trocar devolve a pergunta |
 | `src/components/media/BlurImage.test.tsx` | 4 | BlurImage · sem blurhash mantém o quadro com proporção fixa e esconde o canvas · desenha o placeholder 32x32 e só mostra a foto depois do load · com blurhash inválido não tenta desenhar nada |
 | `src/context/QuoteCartFirstSelection.test.tsx` | 4 | first_selection_made (PF-120) · sai na primeira seleção da visita, com a faixa do tempo decorrido · não repete na segunda seleção da mesma visita · não sai quando o carrinho veio restaurado: a primeira seleção foi em outra visita |
@@ -2157,15 +2231,7 @@ _nenhum item encontrado_
 | `tests/ui/ancoras-de-rolagem.test.ts` | 4 | N-116 · âncoras de rolagem se distinguem da troca de rota · toda âncora de mesma página tem o modificador de rolagem · a seta para a direita não aparece em âncora de mesma página · o modificador é declarado no CSS com respeito a movimento reduzido |
 | `tests/ui/anel-de-foco-unico.test.ts` | 4 | N-120 · token único de anel de foco · o token é declarado com variante clara para os blocos escuros · o foco global usa o token · nenhum campo redeclara o próprio halo azul |
 | `tests/ui/atalho-de-resultados.test.ts` | 4 | N-130 · atalhos do catálogo · publica o atalho nomeado com os dois destinos · os destinos existem e o título dos resultados recebe foco programático · o atalho só aparece no foco, sem ocupar espaço em repouso |
-| `tests/ui/busca-sugestoes-padrao.test.ts` | 4 | N-121 · sugestões como opções do combobox · a lista é um listbox com opções que não recebem foco · N-122 · contagem anunciada · a região de status está fora do listbox e ligada ao texto dinâmico |
-| `tests/ui/chip-de-filtro-unico.test.ts` | 4 | N-115 · um só padrão de chip de filtro · as três famílias compartilham a mesma regra base · o estado ativo tem a mesma receita nas três famílias · nenhuma família redeclara altura ou borda própria |
-| `tests/ui/estados-botao.test.ts` | 4 | N-109 · estados do botão de texto · tem passagem e desabilitado próprios · N-110 · cursor coerente com o motivo do bloqueio · bloqueio comum usa cursor de indisponível; espera só no estado ocupado |
-| `tests/ui/foco-em-resultados.test.ts` | 4 | N-138 · foco programático em resultados, vazio e erro · nova busca ou nova carga leva o foco ao resultado · vazio e erro são focáveis e identificados · o foco escolhe o bloco de resultado em vez do título quando a lista não veio |
-| `tests/ui/galeria-e-trilha.test.tsx` | 4 | galeria de fotos por teclado · a faixa de miniaturas tem nome e o teclado chega pelas próprias miniaturas · as setas trocam a foto ativa dentro da faixa · outras teclas não mexem na seleção |
-| `tests/ui/menu-movel-rolagem.test.tsx` | 4 | E-144: o menu móvel rola dentro da janela · limita a altura pelo tamanho visível · permite rolagem interna e isola o gesto do resto da página · o último item do menu está dentro do diálogo que rola |
-| `tests/ui/pontos-de-quebra-relativos.test.ts` | 4 | N-134 · pontos de quebra em unidades relativas · nenhuma media query de largura fica em pixels · mantém os cortes históricos em em (base 16) · o componente que reage ao layout usa a mesma unidade |
-| `tests/ui/retorno-historico-overlay.test.tsx` | 4 | histórico de sobreposição (N-029) · empilha uma entrada ao abrir a sobreposição · fecha a sobreposição quando o visitante volta no histórico · não empilha nada enquanto a sobreposição está fechada |
-| … +98 linhas — lista completa em `context.json` | | |
+| … +105 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2342,6 +2408,8 @@ _nenhum item encontrado_
 | na tela e não pode tirar o foco de quem já começou a digitar nela. | `src/lib/dialogLayer.ts` |
 | Mínimo até o dobro do pedido ainda é negociável; acima disso, penalidade. | `src/lib/duel.ts` |
 | com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar. | `src/lib/feedJourneyIdentity.ts` |
+| * Reordena somente a cauda (o que ainda nao foi visto). A janela da frente | `src/lib/feedRanking.ts` |
+| aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a | `src/lib/feedRanking.ts` |
 | Um envio que estourou o prazo pode ter sido gravado do outro lado. Pedir | `src/lib/http.ts` |
 | E-184: as mensagens da validação citam o nome interno do campo | `src/lib/http.ts` |
 | Um armazenamento indisponível não pode impedir o envio do formulário. | `src/lib/http.ts` |
@@ -2384,6 +2452,8 @@ _nenhum item encontrado_
 | * Nome da cor legado, usado somente quando o fornecedor não publica variantId. */ | `src/lib/sharedSelection.ts` |
 | * E-070: sem prazo, uma rede presa deixava "Preparando link…" na tela para sempre. */ | `src/lib/sharedSelection.ts` |
 | * Executa uma consulta PostgREST com deadline real. O AbortSignal chega até o | `src/lib/siteRpc.ts` |
+| guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som | `src/lib/soundSession.ts` |
+| Z-080: escolha da versao classica no celular, com prazo de 7 dias. | `src/lib/storageKeys.ts` |
 | a lista acompanha apenas os sinais calculados. | `src/lib/useCatalogPageState.ts` |
 | `exactSku` assume — um código de produto não deve ser reinterpretado como | `src/lib/useCatalogPageState.ts` |
 | apenas quando essa é a ordem selecionada. | `src/lib/useCatalogPageState.ts` |

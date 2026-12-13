@@ -314,6 +314,7 @@
    "src/lib/chunkFailure.ts",
    "src/lib/scrollRestoration.ts",
    "src/lib/session.ts",
+   "src/lib/shareLanding.ts",
    "src/pages/AboutPage.tsx",
    "src/pages/AuthConfirmPage.tsx",
    "src/pages/BackofficePage.tsx",
@@ -442,6 +443,7 @@
   ],
   "src/components/MobileHomeGate.tsx": [
    "src/lib/featureFlags.ts",
+   "src/lib/feedClassic.ts",
    "src/lib/useIsMobileViewport.ts",
    "src/pages/FeedPage.tsx"
   ],
@@ -481,6 +483,7 @@
   "src/components/QuoteDrawer.tsx": [
    "src/components/ClearSelectionConfirm.tsx",
    "src/components/OverlayCloseButton.tsx",
+   "src/components/QuoteReasonPicker.tsx",
    "src/components/product/DownloadPackLink.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
@@ -493,6 +496,9 @@
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/useOverlayHistory.ts"
+  ],
+  "src/components/QuoteReasonPicker.tsx": [
+   "src/lib/quoteItems.ts"
   ],
   "src/components/ReturnActions.tsx": [
    "src/lib/analytics.ts"
@@ -525,10 +531,13 @@
   "src/components/feed/FeedBar.tsx": [
    "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/feedClassic.ts",
    "src/lib/quoteItems.ts"
   ],
   "src/components/feed/FeedItemActions.tsx": [
    "src/components/OverlayCloseButton.tsx",
+   "src/components/QuoteReasonPicker.tsx",
    "src/components/feed/feedItems.ts",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
@@ -539,13 +548,16 @@
    "src/lib/images.ts",
    "src/lib/overlayDismiss.ts",
    "src/lib/quoteItems.ts",
-   "src/lib/siteOrigin.ts"
+   "src/lib/shareLanding.ts",
+   "src/lib/siteOrigin.ts",
+   "src/types.ts"
   ],
   "src/components/feed/FeedJourneyChip.tsx": [
    "src/lib/journeyName.ts",
    "src/types.ts"
   ],
   "src/components/feed/FeedShell.tsx": [
+   "shared/catalogEditorial.ts",
    "src/components/feed/FeedItemActions.tsx",
    "src/components/feed/FeedJourneyChip.tsx",
    "src/components/feed/feed.css",
@@ -553,6 +565,10 @@
    "src/components/feed/feedPreload.ts",
    "src/components/feed/useFeedPosition.ts",
    "src/lib/analytics.ts",
+   "src/lib/feedEditorial.ts",
+   "src/lib/feedRanking.ts",
+   "src/lib/feedViews.ts",
+   "src/lib/ideaLandings.ts",
    "src/types.ts"
   ],
   "src/components/feed/feedItems.ts": [
@@ -622,7 +638,8 @@
   ],
   "src/components/media/ShortVideo.tsx": [
    "src/components/media/media.css",
-   "src/lib/analytics.ts"
+   "src/lib/analytics.ts",
+   "src/lib/soundSession.ts"
   ],
   "src/components/product/DownloadPackButton.tsx": [
    "src/lib/productPackDownload.ts",
@@ -811,6 +828,9 @@
   "src/lib/experiments.ts": [
    "src/lib/storageKeys.ts"
   ],
+  "src/lib/feedClassic.ts": [
+   "src/lib/storageKeys.ts"
+  ],
   "src/lib/feedEditorial.ts": [
    "src/components/feed/feedItems.ts",
    "src/lib/ideaLandings.ts",
@@ -822,6 +842,14 @@
   ],
   "src/lib/feedJourneyIdentity.ts": [
    "src/lib/localStore.ts"
+  ],
+  "src/lib/feedRanking.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/feedViews.ts": [
+   "src/lib/storageKeys.ts"
   ],
   "src/lib/hooks.ts": [
    "src/lib/catalog.ts",
@@ -848,10 +876,13 @@
   ],
   "src/lib/personalDataReset.ts": [
    "src/lib/contactDraft.ts",
+   "src/lib/feedRanking.ts",
+   "src/lib/feedViews.ts",
    "src/lib/http.ts",
    "src/lib/localStore.ts",
    "src/lib/quoteDraft.ts",
    "src/lib/quoteRepeat.ts",
+   "src/lib/soundSession.ts",
    "src/lib/storageKeys.ts"
   ],
   "src/lib/productApplications.ts": [
@@ -954,6 +985,9 @@
   "src/lib/session.ts": [
    "src/lib/analytics.ts",
    "src/lib/localStore.ts"
+  ],
+  "src/lib/shareLanding.ts": [
+   "src/lib/analytics.ts"
   ],
   "src/lib/sharedSelection.ts": [
    "src/lib/quoteItems.ts",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5c214fe31d01af767dc0b617f3b8705670101150",
+  "sha": "238e2609685131d383059e66fbfcc9b1d3ff2d05",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 16:50 UTC",
-  "files_total": 1204,
-  "code_files": 862,
-  "code_lines": 130394,
+  "generated_at": "2026-12-13 21:07 UTC",
+  "files_total": 1219,
+  "code_files": 876,
+  "code_lines": 132149,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a410ba00c8106b22",
+ "facts_hash": "4d91ba1c5d8fd031",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 417,
-   ".tsx": 185,
+   ".ts": 430,
+   ".tsx": 186,
    ".sql": 154,
    ".mjs": 97,
    ".py": 8,
@@ -10070,7 +10070,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -10079,7 +10079,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -10093,7 +10093,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 65
+    "deps_count": 69
    },
    {
     "path": "",
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 62
    },
    {
     "path": "/ideias",
@@ -10366,7 +10366,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 62
+    "deps_count": 74
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -10393,7 +10393,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 113,
+  "components_count": 114,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11162,12 +11162,13 @@
   },
   {
    "module": "e2e",
-   "files": 31,
-   "lines": 5684,
+   "files": 35,
+   "lines": 6161,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
     "customerAccount.ts: catalogProduct, CatalogProduct, mockCatalog, CustomerFixture, authUser, novoTitular",
+    "overflow.ts: expectNoHorizontalOverflow",
     "axe.ts: AxeBuilder",
     "catalog-mocks.ts: CATEGORIES_ROUTE, PRODUCTS_ROUTE, mockCategories, mockProducts, mockCatalog"
    ],
@@ -11190,8 +11191,11 @@
     "e2e/concurrency.spec.ts",
     "e2e/customer-adjustment.spec.ts",
     "e2e/favorites.spec.ts",
+    "e2e/feed-a11y.mobile.spec.ts",
     "e2e/feed-editorial.mobile.spec.ts",
     "e2e/feed-shell.mobile.spec.ts",
+    "e2e/feed-to-briefing.mobile.spec.ts",
+    "e2e/feed-viewports.mobile.spec.ts",
     "e2e/filter-labels.spec.ts",
     "e2e/geo-no-js.spec.ts",
     "e2e/home-labels.spec.ts",
@@ -11211,6 +11215,7 @@
     "e2e/web-vitals.spec.ts",
     "e2e/helpers/analytics.ts",
     "e2e/helpers/customerAccount.ts",
+    "e2e/helpers/overflow.ts",
     "e2e/support/axe.ts",
     "e2e/support/catalog-mocks.ts"
    ]
@@ -11218,7 +11223,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25646,
+   "lines": 25657,
    "tables": [
     "a",
     "contacts",
@@ -11554,7 +11559,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 434,
+   "lines": 448,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -11587,8 +11592,8 @@
   },
   {
    "module": "src/components",
-   "files": 107,
-   "lines": 9675,
+   "files": 108,
+   "lines": 10178,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11623,14 +11628,14 @@
     "ProductLimits.tsx: ProductLimits",
     "ProgressTrail.tsx: ProgressTrail",
     "QuoteDrawer.tsx: QuoteDrawer",
+    "QuoteReasonPicker.tsx: QuoteReasonPicker",
     "ReturnActions.tsx: ReturnActions",
     "RouteAnnouncer.tsx: RouteAnnouncer",
     "RouteProgress.tsx: ROUTE_PROGRESS_DELAY_MS, RouteProgress",
     "RouteSkeleton.tsx: RouteSkeleton",
     "RouteTransition.tsx: RouteTransition",
     "SavedSelections.tsx: SavedSelections",
-    "SearchAutocomplete.tsx: SearchAutocomplete",
-    "Seo.tsx: Seo"
+    "SearchAutocomplete.tsx: SearchAutocomplete"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11642,6 +11647,7 @@
     "@testing-library/react",
     "lucide-react",
     "react",
+    "react-dom",
     "react-router-dom",
     "vitest"
    ],
@@ -11708,6 +11714,7 @@
     "src/components/ProgressTrail.tsx",
     "src/components/QuoteDrawer.test.tsx",
     "src/components/QuoteDrawer.tsx",
+    "src/components/QuoteReasonPicker.tsx",
     "src/components/ReturnActions.tsx",
     "src/components/RouteAnnouncer.test.tsx",
     "src/components/RouteAnnouncer.tsx",
@@ -11731,14 +11738,13 @@
     "src/components/feed/FeedJourneyChip.test.tsx",
     "src/components/feed/FeedJourneyChip.tsx",
     "src/components/feed/FeedShell.test.tsx",
-    "src/components/feed/FeedShell.tsx",
-    "src/components/feed/FilterChips.test.tsx"
+    "src/components/feed/FeedShell.tsx"
    ]
   },
   {
    "module": "src/context",
    "files": 10,
-   "lines": 1128,
+   "lines": 1147,
    "tables": [],
    "exports": [
     "CustomerAuthContext.tsx: CustomerAuthProvider",
@@ -11776,8 +11782,8 @@
   },
   {
    "module": "src/lib",
-   "files": 201,
-   "lines": 19574,
+   "files": 210,
+   "lines": 20271,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11817,9 +11823,9 @@
     "duel.ts: DuelCriterionId, DuelCriterion, DuelResult, DuelOptions, duelProducts",
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
+    "feedClassic.ts: CLASSIC_PREFERENCE_DAYS, CLASSIC_PREFERENCE_MS, classicFromQuery, readClassicPreference, setClassicPreference, clearClassicPreference",
     "feedEditorial.ts: pickIdeaProducts, ideaFeedItem, kitFeedItem",
-    "feedItemShare.ts: isInAppWebview, externalBrowserUrl, FeedItemTarget, feedItemTarget",
-    "feedJourneyIdentity.ts: JourneyIdentity, loadJourneyIdentity, saveJourneyIdentity"
+    "feedItemShare.ts: isInAppWebview, externalBrowserUrl, FeedItemTarget, feedItemTarget"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11922,11 +11928,11 @@
     "src/lib/experiments.ts",
     "src/lib/featureFlags.test.ts",
     "src/lib/featureFlags.ts",
+    "src/lib/feedClassic.test.ts",
+    "src/lib/feedClassic.ts",
     "src/lib/feedEditorial.test.ts",
     "src/lib/feedEditorial.ts",
-    "src/lib/feedItemShare.ts",
-    "src/lib/feedJourneyIdentity.test.ts",
-    "src/lib/feedJourneyIdentity.ts"
+    "src/lib/feedItemShare.ts"
    ]
   },
   {
@@ -12061,7 +12067,7 @@
   {
    "module": "tests",
    "files": 153,
-   "lines": 21236,
+   "lines": 21270,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13515,6 +13521,11 @@
    },
    {
     "file": "src/lib/analytics.ts",
+    "name": "ShareLandingOrigin",
+    "values": "feed | quiz | swipe | revista | aprovacao | presente"
+   },
+   {
+    "file": "src/lib/analytics.ts",
     "name": "ExperienceSurface",
     "values": "feed | quiz | kit | revista | ideias | tendencias | combinacao"
    },
@@ -13652,6 +13663,11 @@
     "file": "src/lib/quoteConfirmation.ts",
     "name": "ConfirmationDeliveryStatus",
     "values": "sent | pending | not_requested | unavailable"
+   },
+   {
+    "file": "src/lib/quoteItems.ts",
+    "name": "QUOTE_REASON_CHOICES",
+    "values": "{ id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' },"
    },
    {
     "file": "src/lib/routeSkeletonKind.ts",
@@ -14484,7 +14500,7 @@
    },
    {
     "file": "scripts/verify-vercel-artifact.mjs",
-    "msg": "Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático."
+    "msg": "Não foi possível remover ${estatico}; ${rewrite.source} continuaria servido como arquivo estático."
    },
    {
     "file": "scripts/verify-vercel-artifact.mjs",
@@ -15623,6 +15639,14 @@
     "text": "com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar."
    },
    {
+    "file": "src/lib/feedRanking.ts",
+    "text": "* Reordena somente a cauda (o que ainda nao foi visto). A janela da frente"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "text": "aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a"
+   },
+   {
     "file": "src/lib/http.ts",
     "text": "Um envio que estourou o prazo pode ter sido gravado do outro lado. Pedir"
    },
@@ -15789,6 +15813,14 @@
    {
     "file": "src/lib/siteRpc.ts",
     "text": "* Executa uma consulta PostgREST com deadline real. O AbortSignal chega até o"
+   },
+   {
+    "file": "src/lib/soundSession.ts",
+    "text": "guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som"
+   },
+   {
+    "file": "src/lib/storageKeys.ts",
+    "text": "Z-080: escolha da versao classica no celular, com prazo de 7 dias."
    },
    {
     "file": "src/lib/useCatalogPageState.ts",
@@ -17941,6 +17973,36 @@
     "value": "3"
    },
    {
+    "file": "src/lib/feedRanking.ts",
+    "name": "FEED_DWELL_MS",
+    "value": "3000"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "FEED_RANK_WINDOW",
+    "value": "10"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "FEED_SIMILAR_CEILING",
+    "value": "0.4"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "MAX_SIGNAL_COUNT",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/feedViews.ts",
+    "name": "FEED_VIEW_DWELL_MS",
+    "value": "1000"
+   },
+   {
+    "file": "src/lib/feedViews.ts",
+    "name": "FEED_VIEW_MEMORY_LIMIT",
+    "value": "200"
+   },
+   {
     "file": "src/lib/hooks.ts",
     "name": "CATALOG_CACHE_LIMIT",
     "value": "30"
@@ -18101,6 +18163,11 @@
     "value": "999_999"
    },
    {
+    "file": "src/lib/quoteItems.ts",
+    "name": "QUOTE_REASON_MAX",
+    "value": "80"
+   },
+   {
     "file": "src/lib/quoteReceipt.ts",
     "name": "MAX_AGE_MS",
     "value": "7 * 24 * 60 * 60 * 1000"
@@ -18179,6 +18246,11 @@
     "file": "src/lib/session.ts",
     "name": "DAY_MS",
     "value": "24 * 60 * 60 * 1000"
+   },
+   {
+    "file": "src/lib/shareLanding.ts",
+    "name": "SHARE_ORIGIN_PARAM",
+    "value": "'o'"
    },
    {
     "file": "src/lib/sharedSelection.ts",
@@ -18638,6 +18710,12 @@
    {
     "file": "src/context/QuoteCartContext.tsx",
     "field": "type",
+    "value": "reason",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/context/QuoteCartContext.tsx",
+    "field": "type",
     "value": "replace",
     "kind": "escreve"
    },
@@ -18776,6 +18854,12 @@
    {
     "file": "src/context/quoteCartReducer.ts",
     "field": "type",
+    "value": "reason",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/context/quoteCartReducer.ts",
+    "field": "type",
     "value": "kit-quantity",
     "kind": "escreve"
    },
@@ -18855,6 +18939,12 @@
     "file": "src/context/quoteCartReducer.ts",
     "field": "type",
     "value": "selection-title",
+    "kind": "compara"
+   },
+   {
+    "file": "src/context/quoteCartReducer.ts",
+    "field": "type",
+    "value": "reason",
     "kind": "compara"
    },
    {
@@ -19264,8 +19354,14 @@
    {
     "file": "src/components/feed/FeedItemActions.tsx",
     "name": "FeedItemActions",
-    "params": "{ item, onPreview, onNotice }: FeedItemActionsProps",
-    "body": "const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; const webview = isInAppWebview(); function save() { if (item.kind !== 'produto' || limited) return; cart.addProduct(item.product); trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' }); …"
+    "params": "{ item, onPreview, onNotice, onEngage }: FeedItemActionsProps",
+    "body": "const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; // Z-073: depois de guardar, o item pergunta o motivo uma vez, sem obrigar. const [reasonFor, setReasonFor] = useState<CatalogProduct | null>(null); const webview = isInAppWebview(); function save() { if (item.kind …"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.tsx",
+    "name": "FeedReasonSheet",
+    "params": "{ product, onClose }: { product: CatalogProduct; onClose: (",
+    "body": "void }) {"
    },
    {
     "file": "src/components/feed/FeedItemActions.tsx",
@@ -19276,7 +19372,7 @@
    {
     "file": "src/components/feed/FeedItemActions.tsx",
     "name": "FeedItemSlot",
-    "params": "{ item, context, onNotice }: FeedItemSlotProps",
+    "params": "{ item, context, onNotice, onEngage }: FeedItemSlotProps",
     "body": "const cart = useQuoteCart(); const [previewOpen, setPreviewOpen] = useState(false); const [flash, setFlash] = useState(false); const longPressTimer = useRef<number | null>(null); const tapTimer = useRef<number | null>(null); const pressedAnchor = useRef<HTMLAnchorElement | null>(null); const replaying = useRef(false); const suppressClick = useRef(false); const startPoint = useRef<{ x: number; y: number } | null>(null); const Renderer = feedRendererFor(item.kind); if (!Renderer) { reportClientErr …"
    },
    {
@@ -19284,6 +19380,12 @@
     "name": "FeedJourneyChip",
     "params": "{ campaign, onChange }: { campaign?: CampaignBrief; onChange: (",
     "body": "void }) {"
+   },
+   {
+    "file": "src/components/feed/FeedShell.tsx",
+    "name": "offlineFeedItems",
+    "params": "",
+    "body": "const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;"
    },
    {
     "file": "src/components/feed/FeedShell.tsx",
@@ -19295,7 +19397,7 @@
     "file": "src/components/feed/FeedShell.tsx",
     "name": "FeedShell",
     "params": "{ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps",
-    "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-070: o item seguinte tem poster e video pedidos antes de o visitante // rolar. A memoria fica presa a dois videos …"
+    "body": "// Z-074: a ordem comeca igual ao que veio do servidor e so a cauda muda, // conforme o que a pessoa le, guarda ou abre nesta visita. const [order, setOrder] = useState<FeedItem[]>(items); const affinityRef = useRef(readFeedAffinityProfile()); const count = order.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); useEffect(() => { setOrder(items); }, [items]); const engage = useCallback((item: FeedItem, …"
    },
    {
     "file": "src/components/feed/feedItems.ts",
@@ -19392,6 +19494,72 @@
     "name": "feedItemTarget",
     "params": "item: FeedItem",
     "body": "switch (item.kind) { case 'produto': return { href: `/produto/${item.product.slug}`, title: item.product.name, text: item.product.shortDescription || 'Referência de brinde corporativo da Promo Brindes.', openLabel: 'Abrir o produto', }; case 'ideia': return { href: item.href, title: item.title, text: item.summary, openLabel: 'Abrir a ideia' }; case 'kit': return { href: item.href, title: item.name, text: item.description || 'Kit montado pela Promo Brindes.', openLabel: 'Abrir o kit' }; case 'ten …"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "emptyFeedAffinityProfile",
+    "params": "",
+    "body": "return { categoria: {}, material: {}, cor: {} };"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "feedAffinityAttributes",
+    "params": "item: FeedItem",
+    "body": "if (item.kind !== 'produto') return {}; const product = item.product; const color: ProductColor | undefined = product.colors?.[0]; return { categoria: normalizeLabel(item.categoryName) ?? normalizeLabel(product.categoryId), material: normalizeLabel(product.materials?.[0]), cor: normalizeLabel(color?.name), };"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "feedAffinityIsEmpty",
+    "params": "profile: FeedAffinityProfile",
+    "body": "return (Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) .every((signal) => Object.keys(profile[signal] ?? {}).length === 0);"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "recordFeedAffinity",
+    "params": "profile: FeedAffinityProfile, item: FeedItem, weight = 1",
+    "body": "if (weight <= 0) return profile; const attributes = feedAffinityAttributes(item); const next: FeedAffinityProfile = { categoria: { ...profile.categoria }, material: { ...profile.material }, cor: { ...profile.cor }, }; for (const signal of Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) { const value = attributes[signal]; if (!value) continue; next[signal][value] = Math.min(MAX_SIGNAL_COUNT, (next[signal][value] ?? 0) + weight); } return next;"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "feedAffinityScore",
+    "params": "profile: FeedAffinityProfile, item: FeedItem",
+    "body": "const attributes = feedAffinityAttributes(item); let score = 0; for (const signal of Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) { const value = attributes[signal]; if (!value) continue; score += (profile[signal]?.[value] ?? 0) * SIGNAL_WEIGHT[signal]; } return score;"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "readFeedAffinityProfile",
+    "params": "",
+    "body": "if (typeof window === 'undefined') return emptyFeedAffinityProfile(); try { return parseProfile(window.sessionStorage.getItem(STORAGE_KEYS.feedAffinity.name)); } catch { return emptyFeedAffinityProfile(); }"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "writeFeedAffinityProfile",
+    "params": "profile: FeedAffinityProfile",
+    "body": "if (typeof window === 'undefined') return; try { window.sessionStorage.setItem(STORAGE_KEYS.feedAffinity.name, JSON.stringify(profile)); } catch { // Sem armazenamento (modo privado) o ranking vale so para esta montagem. }"
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "name": "clearFeedAffinityProfile",
+    "params": "",
+    "body": "if (typeof window === 'undefined') return; try { window.sessionStorage.removeItem(STORAGE_KEYS.feedAffinity.name); } catch { // nada a fazer }"
+   },
+   {
+    "file": "src/lib/feedViews.ts",
+    "name": "markFeedItemSeen",
+    "params": "id: string",
+    "body": "const current = seen(); if (current.has(id)) return; current.add(id); try { const kept = [...current].slice(-FEED_VIEW_MEMORY_LIMIT); sessionStorageSafe()?.setItem(STORAGE_KEYS.feedViewed.name, JSON.stringify(kept)); } catch { // Sem storage a memória da aba continua valendo. }"
+   },
+   {
+    "file": "src/lib/feedViews.ts",
+    "name": "clearFeedViews",
+    "params": "",
+    "body": "memory = null; try { sessionStorageSafe()?.removeItem(STORAGE_KEYS.feedViewed.name); } catch { // Sem storage não há o que apagar. }"
+   },
+   {
+    "file": "src/lib/feedViews.ts",
+    "name": "resetFeedViewsForTests",
+    "params": "",
+    "body": "memory = null;"
    },
    {
     "file": "src/lib/http.ts",
@@ -19794,6 +19962,10 @@
     "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    },
    {
+    "file": "src/lib/feedClassic.ts",
+    "line": "export const CLASSIC_PREFERENCE_MS = CLASSIC_PREFERENCE_DAYS * 24 * 60 * 60 * 1000;"
+   },
+   {
     "file": "src/lib/kitDraft.ts",
     "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    },
@@ -19840,6 +20012,10 @@
     "line": "'--glitch-before-duration': `${speed * 0.85}s`,"
    },
    {
+    "file": "src/components/feed/FeedShell.tsx",
+    "line": "// 20 primeiros itens sempre, o resto em 20% das sessões."
+   },
+   {
     "file": "src/components/media/ShortVideo.tsx",
     "line": "// visitante chega nele (60% visivel) e vai embora calado: sem som por padrao,"
    },
@@ -19850,6 +20026,10 @@
    {
     "file": "src/lib/featureFlags.ts",
     "line": "// 10% depois de 30 dias é desligada pela flag e volta para \"adiada\"."
+   },
+   {
+    "file": "src/lib/feedRanking.ts",
+    "line": "* aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a"
    },
    {
     "file": "src/lib/productPack.ts",
@@ -19962,6 +20142,30 @@
     "name": "data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53)"
    },
    {
+    "file": "e2e/feed-a11y.mobile.spec.ts",
+    "name": "acessibilidade do feed"
+   },
+   {
+    "file": "e2e/feed-a11y.mobile.spec.ts",
+    "name": "a home e o catalogo mobile nao tem violacao seria de acessibilidade"
+   },
+   {
+    "file": "e2e/feed-a11y.mobile.spec.ts",
+    "name": "o foco atravessa as acoes do item na ordem em que elas aparecem"
+   },
+   {
+    "file": "e2e/feed-a11y.mobile.spec.ts",
+    "name": "com texto a 200% o item nao corta o texto nem cria rolagem horizontal"
+   },
+   {
+    "file": "e2e/feed-a11y.mobile.spec.ts",
+    "name": "com cores forcadas os botoes do feed ganham borda visivel do sistema"
+   },
+   {
+    "file": "e2e/feed-a11y.mobile.spec.ts",
+    "name": "todo botao de icone do feed tem nome de voz igual ao texto ou ao titulo do item"
+   },
+   {
     "file": "e2e/feed-editorial.mobile.spec.ts",
     "name": "itens editoriais do feed"
    },
@@ -20016,6 +20220,38 @@
    {
     "file": "e2e/feed-shell.mobile.spec.ts",
     "name": "a resposta da pergunta aparece no chip e pode ser trocada"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "a barra leva a pagina classica e a escolha fica gravada"
+   },
+   {
+    "file": "e2e/feed-shell.mobile.spec.ts",
+    "name": "falha do catalogo mostra conteudo local e volta sozinho quando a rede retorna (Z-079)"
+   },
+   {
+    "file": "e2e/feed-to-briefing.mobile.spec.ts",
+    "name": "feed até o briefing"
+   },
+   {
+    "file": "e2e/feed-to-briefing.mobile.spec.ts",
+    "name": "rola cinco itens, guarda dois com motivo e chega ao briefing com os dois"
+   },
+   {
+    "file": "e2e/feed-viewports.mobile.spec.ts",
+    "name": "feed na matriz de telas (Z-077)"
+   },
+   {
+    "file": "e2e/feed-viewports.mobile.spec.ts",
+    "name": "feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte"
+   },
+   {
+    "file": "e2e/feed-viewports.mobile.spec.ts",
+    "name": "a barra inferior do feed reserva a safe-area no motor Safari"
+   },
+   {
+    "file": "e2e/feed-viewports.mobile.spec.ts",
+    "name": "a barra inferior cabe em 320px sem quebrar as acoes"
    },
    {
     "file": "e2e/filter-labels.spec.ts",
@@ -20552,6 +20788,10 @@
    {
     "file": "e2e/web-vitals.spec.ts",
     "name": "${label} fica dentro do teto de CLS e LCP"
+   },
+   {
+    "file": "e2e/web-vitals.spec.ts",
+    "name": "feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)"
    },
    {
     "file": "shared/businessHours.test.ts",
@@ -26270,6 +26510,18 @@
     "name": "girar para paisagem com flag troca para a home e volta ao feed"
    },
    {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "?classico=1 mantem a home classica no celular e grava a escolha"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "escolha gravada vale na visita seguinte, sem o parametro"
+   },
+   {
+    "file": "src/components/MobileHomeGate.test.tsx",
+    "name": "?classico=0 volta ao feed e apaga a escolha"
+   },
+   {
     "file": "src/components/OfflineBanner.test.tsx",
     "name": "readConnectionStatus"
    },
@@ -26412,6 +26664,10 @@
    {
     "file": "src/components/QuoteDrawer.test.tsx",
     "name": "usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54)"
+   },
+   {
+    "file": "src/components/QuoteDrawer.test.tsx",
+    "name": "grava e remove o motivo do item na gaveta (Z-073/D11)"
    },
    {
     "file": "src/components/QuoteDrawer.test.tsx",
@@ -26610,6 +26866,10 @@
     "name": "troca o login pela conta quando o cliente já entrou"
    },
    {
+    "file": "src/components/feed/FeedBar.test.tsx",
+    "name": "tem link para a versao completa e grava a escolha por 7 dias"
+   },
+   {
     "file": "src/components/feed/FeedItemActions.test.tsx",
     "name": "barra lateral do item (Z-054)"
    },
@@ -26624,6 +26884,14 @@
    {
     "file": "src/components/feed/FeedItemActions.test.tsx",
     "name": "no limite de itens mostra o aviso e leva ao briefing sem guardar"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "depois de guardar pergunta o motivo e grava o de um toque (Z-073)"
+   },
+   {
+    "file": "src/components/feed/FeedItemActions.test.tsx",
+    "name": "fecha a folha do motivo sem gravar quando a pessoa pula (Z-073)"
    },
    {
     "file": "src/components/feed/FeedItemActions.test.tsx",
@@ -26691,11 +26959,31 @@
    },
    {
     "file": "src/components/feed/FeedShell.test.tsx",
-    "name": "registra uma visualização por item, sem inflar ao rolar para cima e para baixo"
+    "name": "só conta a visualização depois de 1 s com o item na tela"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "não infla a contagem ao rolar para cima e para baixo, nem ao voltar depois"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "o StrictMode não dobra a visualização do mesmo item"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "rolar rápido pelo item não mede a visualização"
    },
    {
     "file": "src/components/feed/FeedShell.test.tsx",
     "name": "não quebra com tipo de item desconhecido e reporta o erro"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "na falha do catalogo mostra ideia e tendencia locais com aviso honesto (Z-079)"
+   },
+   {
+    "file": "src/components/feed/FeedShell.test.tsx",
+    "name": "tenta de novo sozinho quando a rede volta (Z-079)"
    },
    {
     "file": "src/components/feed/FeedShell.test.tsx",
@@ -26884,6 +27172,18 @@
    {
     "file": "src/components/media/ShortVideo.test.tsx",
     "name": "o botão de som liga e desliga o áudio com rótulo acessível"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "ShortVideo (Z-071)"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "ligar o som num item nao liga nos demais e cada botao responde pelo seu video"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "quem ja pediu som ve "
    },
    {
     "file": "src/components/product/DownloadPackButton.test.tsx",
@@ -28458,6 +28758,42 @@
     "name": "só valores inequívocos ligam a flag"
    },
    {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "versao classica no celular (Z-080)"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "a janela da escolha e de 7 dias"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "grava a escolha e le de volta dentro dos 7 dias"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "vence depois de 7 dias e sai do armazenamento"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "clear apaga a escolha"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "arquivo corrompido nao quebra a home"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "resolve aplica o parametro e devolve a escolha gravada"
+   },
+   {
+    "file": "src/lib/feedClassic.test.ts",
+    "name": "sem armazenamento disponivel a visita segue no feed"
+   },
+   {
     "file": "src/lib/feedEditorial.test.ts",
     "name": "pickIdeaProducts (Z-059)"
    },
@@ -28508,6 +28844,54 @@
    {
     "file": "src/lib/feedJourneyIdentity.test.ts",
     "name": "corta em 80 caracteres"
+   },
+   {
+    "file": "src/lib/feedRanking.test.ts",
+    "name": "ranking local da visita (Z-074)"
+   },
+   {
+    "file": "src/lib/feedRanking.test.ts",
+    "name": "mantem a ordem inicial quando o historico esta vazio"
+   },
+   {
+    "file": "src/lib/feedRanking.test.ts",
+    "name": "sobe para a frente o item parecido com o que foi visto"
+   },
+   {
+    "file": "src/lib/feedRanking.test.ts",
+    "name": "nao deixa mais de 40% de itens parecidos na janela da frente"
+   },
+   {
+    "file": "src/lib/feedRanking.test.ts",
+    "name": "nao inventa afinidade para item sem atributos"
+   },
+   {
+    "file": "src/lib/feedRanking.test.ts",
+    "name": "guarda o perfil na aba e sabe apagar"
+   },
+   {
+    "file": "src/lib/feedViews.test.ts",
+    "name": "memoria de visualizacao do feed (Z-075)"
+   },
+   {
+    "file": "src/lib/feedViews.test.ts",
+    "name": "conta uma vez por item, mesmo chamando de novo"
+   },
+   {
+    "file": "src/lib/feedViews.test.ts",
+    "name": "sobrevive ao remonte da mesma sessao, lendo o sessionStorage"
+   },
+   {
+    "file": "src/lib/feedViews.test.ts",
+    "name": "guarda no maximo 200 itens e mantem os mais recentes"
+   },
+   {
+    "file": "src/lib/feedViews.test.ts",
+    "name": "a limpeza de dados do titular apaga a memoria"
+   },
+   {
+    "file": "src/lib/feedViews.test.ts",
+    "name": "espera um segundo antes de contar"
    },
    {
     "file": "src/lib/hooks.catalogCache.test.tsx",
@@ -28844,6 +29228,14 @@
    {
     "file": "src/lib/personalDataReset.test.ts",
     "name": "preserva a seleção de produtos, que vive fora do prefixo"
+   },
+   {
+    "file": "src/lib/personalDataReset.test.ts",
+    "name": "limpeza de dados pessoais esquece o som pedido (Z-071)"
+   },
+   {
+    "file": "src/lib/personalDataReset.test.ts",
+    "name": "quem pediu som volta a ficar mudo depois de apagar os dados"
    },
    {
     "file": "src/lib/privacyNotice.test.ts",
@@ -29184,6 +29576,22 @@
    {
     "file": "src/lib/quoteItems.test.ts",
     "name": "falha fechado quando a transmissão precisaria arredondar ou limitar quantidade"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "motivo do item (Z-073)"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "guarda o motivo na seleção local, sem espaços sobrando"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "corta o motivo em 80 caracteres e descarta o que não é texto"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "não transmite o motivo: o pedido continua com o contrato de itens"
    },
    {
     "file": "src/lib/quoteItems.test.ts",
@@ -29572,6 +29980,26 @@
    {
     "file": "src/lib/session.test.ts",
     "name": "a flag de retorno apaga sem tocar em dado pessoal (botão de apagar dados)"
+   },
+   {
+    "file": "src/lib/shareLanding.test.ts",
+    "name": "shareLanding (Z-072)"
+   },
+   {
+    "file": "src/lib/shareLanding.test.ts",
+    "name": "le so as origens conhecidas"
+   },
+   {
+    "file": "src/lib/shareLanding.test.ts",
+    "name": "acrescenta a origem no link sem quebrar a query existente"
+   },
+   {
+    "file": "src/lib/shareLanding.test.ts",
+    "name": "conta a abertura uma unica vez por sessao"
+   },
+   {
+    "file": "src/lib/shareLanding.test.ts",
+    "name": "sem origem no link nao conta nada"
    },
    {
     "file": "src/lib/sharedSelection.test.ts",
@@ -35955,6 +36383,14 @@
    },
    {
     "file": "tests/scripts/verify-vercel-artifact.test.ts",
+    "name": "remove todo estático de caminho literal que o vercel.json manda para função"
+   },
+   {
+    "file": "tests/scripts/verify-vercel-artifact.test.ts",
+    "name": "não toca estático cujo caminho não é servido por função"
+   },
+   {
+    "file": "tests/scripts/verify-vercel-artifact.test.ts",
     "name": "aceita includeFiles como lista sem perder o contrato do app shell"
    },
    {
@@ -40316,6 +40752,11 @@
       "escreve:src/context/quoteCartReducer.ts"
      ],
      "decision-group": [
+      "compara:src/context/quoteCartReducer.ts",
+      "escreve:src/context/QuoteCartContext.tsx",
+      "escreve:src/context/quoteCartReducer.ts"
+     ],
+     "reason": [
       "compara:src/context/quoteCartReducer.ts",
       "escreve:src/context/QuoteCartContext.tsx",
       "escreve:src/context/quoteCartReducer.ts"
@@ -46425,6 +46866,26 @@
     "data salva sem conta não some em silêncio quando a conta já tem 100 datas (PF-53)"
    ]
   },
+  "e2e/feed-a11y.mobile.spec.ts": {
+   "path": "e2e/feed-a11y.mobile.spec.ts",
+   "lines": 131,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "abrirFeed",
+     "params": "page: Page",
+     "body": "await mockCatalog(page, feedProducts); await page.goto('/feed'); await expect(page.getByRole('main').getByRole('status')).toHaveText(/Item 1 de \\d+/);"
+    }
+   ],
+   "tests": [
+    "acessibilidade do feed",
+    "a home e o catalogo mobile nao tem violacao seria de acessibilidade",
+    "o foco atravessa as acoes do item na ordem em que elas aparecem",
+    "com texto a 200% o item nao corta o texto nem cria rolagem horizontal",
+    "com cores forcadas os botoes do feed ganham borda visivel do sistema",
+    "todo botao de icone do feed tem nome de voz igual ao texto ou ao titulo do item"
+   ]
+  },
   "e2e/feed-editorial.mobile.spec.ts": {
    "path": "e2e/feed-editorial.mobile.spec.ts",
    "lines": 56,
@@ -46437,7 +46898,7 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "path": "e2e/feed-shell.mobile.spec.ts",
-   "lines": 179,
+   "lines": 230,
    "is_test": true,
    "rule_comments": [
     "Z-051/Z-054: a casca do feed só existe no celular, então este arquivo roda apenas"
@@ -46453,7 +46914,52 @@
     "a barra leva ao conteúdo institucional que saiu da raiz",
     "toque duplo no card guarda o brinde",
     "toque longo abre a ficha em folha inferior",
-    "a resposta da pergunta aparece no chip e pode ser trocada"
+    "a resposta da pergunta aparece no chip e pode ser trocada",
+    "a barra leva a pagina classica e a escolha fica gravada",
+    "falha do catalogo mostra conteudo local e volta sozinho quando a rede retorna (Z-079)"
+   ]
+  },
+  "e2e/feed-to-briefing.mobile.spec.ts": {
+   "path": "e2e/feed-to-briefing.mobile.spec.ts",
+   "lines": 89,
+   "is_test": true,
+   "rule_comments": [
+    "O briefing ordena por regra própria, então o par nome↔motivo é o que vale."
+   ],
+   "temporal": [
+    "await expect(page.getByRole('region', { name: 'Produto adicionado' })).toBeHidden({ timeout: 20000 });"
+   ],
+   "tests": [
+    "feed até o briefing",
+    "rola cinco itens, guarda dois com motivo e chega ao briefing com os dois"
+   ]
+  },
+  "e2e/feed-viewports.mobile.spec.ts": {
+   "path": "e2e/feed-viewports.mobile.spec.ts",
+   "lines": 143,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ALTURA_BARRA",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "A safe-area nao pode ser emulada por viewport (nao ha notch no WebKit do",
+    "Playwright), entao a prova e no motor Safari: a regra entregue no bundle"
+   ],
+   "calc_fns": [
+    {
+     "name": "abrirFeed",
+     "params": "page: Page, tela: { width: number; height: number }",
+     "body": "await page.setViewportSize({ width: tela.width, height: tela.height }); await mockCatalog(page, feedProducts); await page.goto('/feed'); await expect(page.getByRole('main').getByRole('status')).toHaveText(/Item 1 de \\d+/);"
+    }
+   ],
+   "tests": [
+    "feed na matriz de telas (Z-077)",
+    "feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte",
+    "a barra inferior do feed reserva a safe-area no motor Safari",
+    "a barra inferior cabe em 320px sem quebrar as acoes"
    ]
   },
   "e2e/filter-labels.spec.ts": {
@@ -46764,7 +47270,7 @@
   },
   "e2e/viewports.spec.ts": {
    "path": "e2e/viewports.spec.ts",
-   "lines": 134,
+   "lines": 128,
    "is_test": true,
    "tests": [
     "rotas principais não rolam na horizontal no perfil atual (N-190)",
@@ -46775,7 +47281,7 @@
   },
   "e2e/web-vitals.spec.ts": {
    "path": "e2e/web-vitals.spec.ts",
-   "lines": 115,
+   "lines": 162,
    "is_test": true,
    "params": [
     {
@@ -46796,7 +47302,8 @@
     "do CI precisa dizer quanto foi, não só que passou do limite."
    ],
    "tests": [
-    "${label} fica dentro do teto de CLS e LCP"
+    "${label} fica dentro do teto de CLS e LCP",
+    "feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)"
    ]
   },
   "e2e/helpers/analytics.ts": {
@@ -46835,6 +47342,14 @@
    ],
    "temporal": [
     "expires_in: 3600,"
+   ]
+  },
+  "e2e/helpers/overflow.ts": {
+   "path": "e2e/helpers/overflow.ts",
+   "lines": 22,
+   "is_test": true,
+   "exports": [
+    "function expectNoHorizontalOverflow"
    ]
   },
   "e2e/support/axe.ts": {
@@ -46994,7 +47509,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 580,
+   "lines": 584,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -47927,7 +48442,7 @@
   },
   "scripts/verify-vercel-artifact.mjs": {
    "path": "scripts/verify-vercel-artifact.mjs",
-   "lines": 95,
+   "lines": 102,
    "errors": [
     "${relativePath} não é um JSON válido: ${error.message}",
     "A função ${name}, que exige o app shell, não foi encontrada no artefato Vercel.",
@@ -47935,7 +48450,7 @@
     "Nenhuma função declarou ${expected} em vercel.json.",
     "Nenhuma função encontrada em .vercel/output/functions/api/",
     "Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint}",
-    "Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático.",
+    "Não foi possível remover ${estatico}; ${rewrite.source} continuaria servido como arquivo estático.",
     "O app shell das funções diverge do HTML publicado estaticamente.",
     "O app shell não foi incluído no artefato da função ${name}.",
     "vercel.json declara ${expected} pelo padrão "
@@ -52170,7 +52685,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 215,
+   "lines": 227,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -52335,7 +52850,7 @@
   },
   "src/types.ts": {
    "path": "src/types.ts",
-   "lines": 182,
+   "lines": 184,
    "exports": [
     "interface ProductColor",
     "interface CatalogProduct",
@@ -52903,7 +53418,7 @@
   },
   "src/components/MobileHomeGate.test.tsx": {
    "path": "src/components/MobileHomeGate.test.tsx",
-   "lines": 89,
+   "lines": 124,
    "is_test": true,
    "calc_fns": [
     {
@@ -52918,12 +53433,15 @@
     "flag ligada no celular abre o feed como raiz indexável",
     "flag ligada em tela larga continua na home",
     "girar o celular sem flag não troca a home",
-    "girar para paisagem com flag troca para a home e volta ao feed"
+    "girar para paisagem com flag troca para a home e volta ao feed",
+    "?classico=1 mantem a home classica no celular e grava a escolha",
+    "escolha gravada vale na visita seguinte, sem o parametro",
+    "?classico=0 volta ao feed e apaga a escolha"
    ]
   },
   "src/components/MobileHomeGate.tsx": {
    "path": "src/components/MobileHomeGate.tsx",
-   "lines": 21,
+   "lines": 27,
    "exports": [
     "function MobileHomeGate"
    ],
@@ -53094,7 +53612,7 @@
   },
   "src/components/QuoteDrawer.test.tsx": {
    "path": "src/components/QuoteDrawer.test.tsx",
-   "lines": 226,
+   "lines": 244,
    "is_test": true,
    "rule_comments": [
     "O orçamento chama esse campo de \"Como considerar\"; o drawer não pode"
@@ -53104,6 +53622,7 @@
     "registra a remoção de um item com a contagem restante",
     "registra a limpeza da seleção somente depois da confirmação",
     "usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54)",
+    "grava e remove o motivo do item na gaveta (Z-073/D11)",
     "mostra o briefing da campanha junto da selecao",
     "nao mostra briefing quando a selecao nao veio de uma campanha",
     "deixa substituir a quantidade inteira antes de aplicar o mínimo no blur",
@@ -53117,7 +53636,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 327,
+   "lines": 354,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -53147,6 +53666,13 @@
     "A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável",
     "Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha.",
     "devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel."
+   ]
+  },
+  "src/components/QuoteReasonPicker.tsx": {
+   "path": "src/components/QuoteReasonPicker.tsx",
+   "lines": 71,
+   "exports": [
+    "function QuoteReasonPicker"
    ]
   },
   "src/components/ReturnActions.tsx": {
@@ -53359,17 +53885,18 @@
   },
   "src/components/feed/FeedBar.test.tsx": {
    "path": "src/components/feed/FeedBar.test.tsx",
-   "lines": 28,
+   "lines": 43,
    "is_test": true,
    "tests": [
     "FeedBar (Z-053)",
     "leva ao início, à busca, à seleção e ao login, mostrando o contador",
-    "troca o login pela conta quando o cliente já entrou"
+    "troca o login pela conta quando o cliente já entrou",
+    "tem link para a versao completa e grava a escolha por 7 dias"
    ]
   },
   "src/components/feed/FeedBar.tsx": {
    "path": "src/components/feed/FeedBar.tsx",
-   "lines": 50,
+   "lines": 66,
    "exports": [
     "function FeedBar"
    ],
@@ -53383,13 +53910,15 @@
   },
   "src/components/feed/FeedItemActions.test.tsx": {
    "path": "src/components/feed/FeedItemActions.test.tsx",
-   "lines": 181,
+   "lines": 202,
    "is_test": true,
    "tests": [
     "barra lateral do item (Z-054)",
     "mostra guardar, compartilhar, abrir e ficha quando o item é produto",
     "guardar usa o reducer do carrinho e registra feed_item_save",
     "no limite de itens mostra o aviso e leva ao briefing sem guardar",
+    "depois de guardar pergunta o motivo e grava o de um toque (Z-073)",
+    "fecha a folha do motivo sem gravar quando a pessoa pula (Z-073)",
     "item já guardado vira ",
     "em webview de Instagram troca o compartilhamento por copiar link e abrir no navegador",
     "sem Web Share o compartilhar copia o link e registra mode copy",
@@ -53402,7 +53931,7 @@
   },
   "src/components/feed/FeedItemActions.tsx": {
    "path": "src/components/feed/FeedItemActions.tsx",
-   "lines": 322,
+   "lines": 365,
    "exports": [
     "function FeedItemActions",
     "function FeedItemSlot"
@@ -53424,8 +53953,13 @@
    "calc_fns": [
     {
      "name": "FeedItemActions",
-     "params": "{ item, onPreview, onNotice }: FeedItemActionsProps",
-     "body": "const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; const webview = isInAppWebview(); function save() { if (item.kind !== 'produto' || limited) return; cart.addProduct(item.product); trackFunnelEvent('feed_item_save', { item_tipo: shareType(item), origem: 'feed' }); …"
+     "params": "{ item, onPreview, onNotice, onEngage }: FeedItemActionsProps",
+     "body": "const cart = useQuoteCart(); const saved = item.kind === 'produto' && cart.items.some((entry) => entry.productId === item.product.id); const location = useLocation(); const target = feedItemTarget(item); const limited = cart.selectionLimitReached || cart.itemCount >= MAX_QUOTE_ITEMS; // Z-073: depois de guardar, o item pergunta o motivo uma vez, sem obrigar. const [reasonFor, setReasonFor] = useState<CatalogProduct | null>(null); const webview = isInAppWebview(); function save() { if (item.kind …"
+    },
+    {
+     "name": "FeedReasonSheet",
+     "params": "{ product, onClose }: { product: CatalogProduct; onClose: (",
+     "body": "void }) {"
     },
     {
      "name": "FeedPreviewSheet",
@@ -53434,7 +53968,7 @@
     },
     {
      "name": "FeedItemSlot",
-     "params": "{ item, context, onNotice }: FeedItemSlotProps",
+     "params": "{ item, context, onNotice, onEngage }: FeedItemSlotProps",
      "body": "const cart = useQuoteCart(); const [previewOpen, setPreviewOpen] = useState(false); const [flash, setFlash] = useState(false); const longPressTimer = useRef<number | null>(null); const tapTimer = useRef<number | null>(null); const pressedAnchor = useRef<HTMLAnchorElement | null>(null); const replaying = useRef(false); const suppressClick = useRef(false); const startPoint = useRef<{ x: number; y: number } | null>(null); const Renderer = feedRendererFor(item.kind); if (!Renderer) { reportClientErr …"
     }
    ]
@@ -53466,26 +54000,39 @@
   },
   "src/components/feed/FeedShell.test.tsx": {
    "path": "src/components/feed/FeedShell.test.tsx",
-   "lines": 98,
+   "lines": 165,
    "is_test": true,
+   "rule_comments": [
+    "A amostragem entra sempre e o limite de 20 itens fica fora do caminho."
+   ],
    "tests": [
     "FeedShell (Z-051)",
     "anuncia o carrossel vertical e a posição do item",
     "avança e volta um item pelas setas e por PageDown/PageUp",
     "devolve a posição salva na sessão ao voltar para o feed",
-    "registra uma visualização por item, sem inflar ao rolar para cima e para baixo",
+    "só conta a visualização depois de 1 s com o item na tela",
+    "não infla a contagem ao rolar para cima e para baixo, nem ao voltar depois",
+    "o StrictMode não dobra a visualização do mesmo item",
+    "rolar rápido pelo item não mede a visualização",
     "não quebra com tipo de item desconhecido e reporta o erro",
+    "na falha do catalogo mostra ideia e tendencia locais com aviso honesto (Z-079)",
+    "tenta de novo sozinho quando a rede volta (Z-079)",
     "mostra o esqueleto do item enquanto carrega, nunca spinner"
    ]
   },
   "src/components/feed/FeedShell.tsx": {
    "path": "src/components/feed/FeedShell.tsx",
-   "lines": 198,
+   "lines": 312,
    "exports": [
     "interface FeedShellProps",
     "function FeedShell"
    ],
    "calc_fns": [
+    {
+     "name": "offlineFeedItems",
+     "params": "",
+     "body": "const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;"
+    },
     {
      "name": "FeedSkeleton",
      "params": "",
@@ -53494,11 +54041,14 @@
     {
      "name": "FeedShell",
      "params": "{ items, label, loading = false, failed = false, onRetry, campaign, onAnswer, onChangeJourney, }: FeedShellProps",
-     "body": "const count = items.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); const viewedRef = useRef(new Set<string>()); // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas. const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null); // Z-070: o item seguinte tem poster e video pedidos antes de o visitante // rolar. A memoria fica presa a dois videos …"
+     "body": "// Z-074: a ordem comeca igual ao que veio do servidor e so a cauda muda, // conforme o que a pessoa le, guarda ou abre nesta visita. const [order, setOrder] = useState<FeedItem[]>(items); const affinityRef = useRef(readFeedAffinityProfile()); const count = order.length; const headerOffset = useHeaderOffset(); const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count); useEffect(() => { setOrder(items); }, [items]); const engage = useCallback((item: FeedItem, …"
     }
    ],
    "temporal": [
     "const timer = window.setTimeout(() => setNotice(null), 2600);"
+   ],
+   "percents": [
+    "// 20 primeiros itens sempre, o resto em 20% das sessões."
    ]
   },
   "src/components/feed/FilterChips.test.tsx": {
@@ -53661,7 +54211,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 119,
+   "lines": 121,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -53782,8 +54332,11 @@
   },
   "src/components/media/ShortVideo.test.tsx": {
    "path": "src/components/media/ShortVideo.test.tsx",
-   "lines": 133,
+   "lines": 184,
    "is_test": true,
+   "errors": [
+    "esperava dois videos e dois botoes de som"
+   ],
    "tests": [
     "ShortVideo (Z-067)",
     "não renderiza nada quando o conteúdo não tem vídeo",
@@ -53793,12 +54346,15 @@
     "com menos animação, fica no poster até o visitante pedir play",
     "com play recusado pelo navegador, deixa o botão de reproduzir",
     "se o arquivo falha, fica o poster com aviso e sem controles",
-    "o botão de som liga e desliga o áudio com rótulo acessível"
+    "o botão de som liga e desliga o áudio com rótulo acessível",
+    "ShortVideo (Z-071)",
+    "ligar o som num item nao liga nos demais e cada botao responde pelo seu video",
+    "quem ja pediu som ve "
    ]
   },
   "src/components/media/ShortVideo.tsx": {
    "path": "src/components/media/ShortVideo.tsx",
-   "lines": 142,
+   "lines": 159,
    "exports": [
     "interface ShortVideoSource",
     "function ShortVideo"
@@ -53993,7 +54549,7 @@
   },
   "src/context/QuoteCartContext.tsx": {
    "path": "src/context/QuoteCartContext.tsx",
-   "lines": 242,
+   "lines": 243,
    "exports": [
     "const NOTICE_MIN_DURATION_MS",
     "function QuoteCartProvider"
@@ -54053,6 +54609,11 @@
     {
      "field": "type",
      "value": "decision-group",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "reason",
      "kind": "escreve"
     },
     {
@@ -54157,7 +54718,7 @@
   },
   "src/context/quoteCart.ts": {
    "path": "src/context/quoteCart.ts",
-   "lines": 48,
+   "lines": 50,
    "exports": [
     "interface QuoteCartValue",
     "const QuoteCartContext",
@@ -54172,7 +54733,7 @@
   },
   "src/context/quoteCartReducer.ts": {
    "path": "src/context/quoteCartReducer.ts",
-   "lines": 136,
+   "lines": 152,
    "exports": [
     "interface CartState",
     "type CartAction",
@@ -54252,6 +54813,11 @@
     },
     {
      "field": "type",
+     "value": "reason",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
      "value": "kit-quantity",
      "kind": "escreve"
     },
@@ -54322,6 +54888,11 @@
     },
     {
      "field": "type",
+     "value": "reason",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
      "value": "decision-group",
      "kind": "compara"
     }
@@ -54329,7 +54900,7 @@
   },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 370,
+   "lines": 373,
    "is_test": true,
    "routes": [
     {
@@ -54398,7 +54969,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 472,
+   "lines": 482,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -54415,6 +54986,7 @@
     "type FeedItemType",
     "type PositionBand",
     "type ExperienceOrigin",
+    "type ShareLandingOrigin",
     "type ExperienceSurface",
     "type ShareMode",
     "type TechniqueGroup",
@@ -54492,6 +55064,10 @@
     {
      "name": "ExperienceOrigin",
      "values": "feed | catalogo | quiz | swipe | duelo | kit | revista | ideias | tendencias | produto"
+    },
+    {
+     "name": "ShareLandingOrigin",
+     "values": "feed | quiz | swipe | revista | aprovacao | presente"
     },
     {
      "name": "ExperienceSurface",
@@ -56162,6 +56738,44 @@
     "// 10% depois de 30 dias é desligada pela flag e volta para \"adiada\"."
    ]
   },
+  "src/lib/feedClassic.test.ts": {
+   "path": "src/lib/feedClassic.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "errors": [
+    "bloqueado"
+   ],
+   "temporal": [
+    "expect(CLASSIC_PREFERENCE_MS).toBe(7 * 24 * 60 * 60 * 1000);"
+   ],
+   "tests": [
+    "versao classica no celular (Z-080)",
+    "a janela da escolha e de 7 dias",
+    "?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide",
+    "grava a escolha e le de volta dentro dos 7 dias",
+    "vence depois de 7 dias e sai do armazenamento",
+    "clear apaga a escolha",
+    "arquivo corrompido nao quebra a home",
+    "resolve aplica o parametro e devolve a escolha gravada",
+    "sem armazenamento disponivel a visita segue no feed"
+   ]
+  },
+  "src/lib/feedClassic.ts": {
+   "path": "src/lib/feedClassic.ts",
+   "lines": 81,
+   "exports": [
+    "const CLASSIC_PREFERENCE_DAYS",
+    "const CLASSIC_PREFERENCE_MS",
+    "function classicFromQuery",
+    "function readClassicPreference",
+    "function setClassicPreference",
+    "function clearClassicPreference",
+    "function resolveClassicMode"
+   ],
+   "temporal": [
+    "export const CLASSIC_PREFERENCE_MS = CLASSIC_PREFERENCE_DAYS * 24 * 60 * 60 * 1000;"
+   ]
+  },
   "src/lib/feedEditorial.test.ts": {
    "path": "src/lib/feedEditorial.test.ts",
    "lines": 60,
@@ -56243,6 +56857,166 @@
    ],
    "rule_comments": [
     "com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar."
+   ]
+  },
+  "src/lib/feedRanking.test.ts": {
+   "path": "src/lib/feedRanking.test.ts",
+   "lines": 86,
+   "is_test": true,
+   "doc": "Z-074: o ranking da visita precisa provar tres coisas: historico vazio nao mexe na ordem, afinidade sobe item parecido, e o teto de 40% segura a bolha.",
+   "calc_fns": [
+    {
+     "name": "feedItem",
+     "params": "id: string, options: { category?: string; material?: string; color?: string } = {}",
+     "body": "return { kind: 'produto', id, product: product(id, options), categoryName: options.category ?? 'categoria' };"
+    }
+   ],
+   "tests": [
+    "ranking local da visita (Z-074)",
+    "mantem a ordem inicial quando o historico esta vazio",
+    "sobe para a frente o item parecido com o que foi visto",
+    "nao deixa mais de 40% de itens parecidos na janela da frente",
+    "nao inventa afinidade para item sem atributos",
+    "guarda o perfil na aba e sabe apagar"
+   ]
+  },
+  "src/lib/feedRanking.ts": {
+   "path": "src/lib/feedRanking.ts",
+   "lines": 153,
+   "exports": [
+    "const FEED_DWELL_MS",
+    "const FEED_RANK_WINDOW",
+    "const FEED_SIMILAR_CEILING",
+    "type FeedAffinitySignal",
+    "interface FeedAffinityAttributes",
+    "type FeedAffinityProfile",
+    "function emptyFeedAffinityProfile",
+    "function feedAffinityAttributes",
+    "function feedAffinityIsEmpty",
+    "function recordFeedAffinity",
+    "function feedAffinityScore",
+    "function rankFeedTail",
+    "function readFeedAffinityProfile",
+    "function writeFeedAffinityProfile",
+    "function clearFeedAffinityProfile"
+   ],
+   "params": [
+    {
+     "name": "FEED_DWELL_MS",
+     "value": "3000"
+    },
+    {
+     "name": "FEED_RANK_WINDOW",
+     "value": "10"
+    },
+    {
+     "name": "FEED_SIMILAR_CEILING",
+     "value": "0.4"
+    },
+    {
+     "name": "MAX_SIGNAL_COUNT",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "* Reordena somente a cauda (o que ainda nao foi visto). A janela da frente",
+    "aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a"
+   ],
+   "calc_fns": [
+    {
+     "name": "emptyFeedAffinityProfile",
+     "params": "",
+     "body": "return { categoria: {}, material: {}, cor: {} };"
+    },
+    {
+     "name": "feedAffinityAttributes",
+     "params": "item: FeedItem",
+     "body": "if (item.kind !== 'produto') return {}; const product = item.product; const color: ProductColor | undefined = product.colors?.[0]; return { categoria: normalizeLabel(item.categoryName) ?? normalizeLabel(product.categoryId), material: normalizeLabel(product.materials?.[0]), cor: normalizeLabel(color?.name), };"
+    },
+    {
+     "name": "feedAffinityIsEmpty",
+     "params": "profile: FeedAffinityProfile",
+     "body": "return (Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) .every((signal) => Object.keys(profile[signal] ?? {}).length === 0);"
+    },
+    {
+     "name": "recordFeedAffinity",
+     "params": "profile: FeedAffinityProfile, item: FeedItem, weight = 1",
+     "body": "if (weight <= 0) return profile; const attributes = feedAffinityAttributes(item); const next: FeedAffinityProfile = { categoria: { ...profile.categoria }, material: { ...profile.material }, cor: { ...profile.cor }, }; for (const signal of Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) { const value = attributes[signal]; if (!value) continue; next[signal][value] = Math.min(MAX_SIGNAL_COUNT, (next[signal][value] ?? 0) + weight); } return next;"
+    },
+    {
+     "name": "feedAffinityScore",
+     "params": "profile: FeedAffinityProfile, item: FeedItem",
+     "body": "const attributes = feedAffinityAttributes(item); let score = 0; for (const signal of Object.keys(SIGNAL_WEIGHT) as FeedAffinitySignal[]) { const value = attributes[signal]; if (!value) continue; score += (profile[signal]?.[value] ?? 0) * SIGNAL_WEIGHT[signal]; } return score;"
+    },
+    {
+     "name": "readFeedAffinityProfile",
+     "params": "",
+     "body": "if (typeof window === 'undefined') return emptyFeedAffinityProfile(); try { return parseProfile(window.sessionStorage.getItem(STORAGE_KEYS.feedAffinity.name)); } catch { return emptyFeedAffinityProfile(); }"
+    },
+    {
+     "name": "writeFeedAffinityProfile",
+     "params": "profile: FeedAffinityProfile",
+     "body": "if (typeof window === 'undefined') return; try { window.sessionStorage.setItem(STORAGE_KEYS.feedAffinity.name, JSON.stringify(profile)); } catch { // Sem armazenamento (modo privado) o ranking vale so para esta montagem. }"
+    },
+    {
+     "name": "clearFeedAffinityProfile",
+     "params": "",
+     "body": "if (typeof window === 'undefined') return; try { window.sessionStorage.removeItem(STORAGE_KEYS.feedAffinity.name); } catch { // nada a fazer }"
+    }
+   ],
+   "percents": [
+    "* aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a"
+   ]
+  },
+  "src/lib/feedViews.test.ts": {
+   "path": "src/lib/feedViews.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "memoria de visualizacao do feed (Z-075)",
+    "conta uma vez por item, mesmo chamando de novo",
+    "sobrevive ao remonte da mesma sessao, lendo o sessionStorage",
+    "guarda no maximo 200 itens e mantem os mais recentes",
+    "a limpeza de dados do titular apaga a memoria",
+    "espera um segundo antes de contar"
+   ]
+  },
+  "src/lib/feedViews.ts": {
+   "path": "src/lib/feedViews.ts",
+   "lines": 70,
+   "exports": [
+    "const FEED_VIEW_DWELL_MS",
+    "function hasSeenFeedItem",
+    "function markFeedItemSeen",
+    "function clearFeedViews",
+    "function resetFeedViewsForTests"
+   ],
+   "params": [
+    {
+     "name": "FEED_VIEW_DWELL_MS",
+     "value": "1000"
+    },
+    {
+     "name": "FEED_VIEW_MEMORY_LIMIT",
+     "value": "200"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "markFeedItemSeen",
+     "params": "id: string",
+     "body": "const current = seen(); if (current.has(id)) return; current.add(id); try { const kept = [...current].slice(-FEED_VIEW_MEMORY_LIMIT); sessionStorageSafe()?.setItem(STORAGE_KEYS.feedViewed.name, JSON.stringify(kept)); } catch { // Sem storage a memória da aba continua valendo. }"
+    },
+    {
+     "name": "clearFeedViews",
+     "params": "",
+     "body": "memory = null; try { sessionStorageSafe()?.removeItem(STORAGE_KEYS.feedViewed.name); } catch { // Sem storage não há o que apagar. }"
+    },
+    {
+     "name": "resetFeedViewsForTests",
+     "params": "",
+     "body": "memory = null;"
+    }
    ]
   },
   "src/lib/hooks.catalogCache.test.tsx": {
@@ -56623,17 +57397,19 @@
   },
   "src/lib/personalDataReset.test.ts": {
    "path": "src/lib/personalDataReset.test.ts",
-   "lines": 36,
+   "lines": 46,
    "is_test": true,
    "tests": [
     "limpeza de dados pessoais alcança o prefixo pb: (Z-013)",
     "apaga tudo o que o localStore guarda sob o prefixo",
-    "preserva a seleção de produtos, que vive fora do prefixo"
+    "preserva a seleção de produtos, que vive fora do prefixo",
+    "limpeza de dados pessoais esquece o som pedido (Z-071)",
+    "quem pediu som volta a ficar mudo depois de apagar os dados"
    ]
   },
   "src/lib/personalDataReset.ts": {
    "path": "src/lib/personalDataReset.ts",
-   "lines": 37,
+   "lines": 45,
    "exports": [
     "function clearPersonalQuoteStorage"
    ]
@@ -57216,7 +57992,7 @@
   },
   "src/lib/quoteItems.test.ts": {
    "path": "src/lib/quoteItems.test.ts",
-   "lines": 71,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "revalidação de itens históricos",
@@ -57226,6 +58002,10 @@
     "não restaura um kit unitário ou com metadados divergentes como composição válida",
     "recusa controles invisíveis em nomes públicos de kit",
     "falha fechado quando a transmissão precisaria arredondar ou limitar quantidade",
+    "motivo do item (Z-073)",
+    "guarda o motivo na seleção local, sem espaços sobrando",
+    "corta o motivo em 80 caracteres e descarta o que não é texto",
+    "não transmite o motivo: o pedido continua com o contrato de itens",
     "quantidades ajustadas ao repetir (PF-43)",
     "mostra o que o catalogo atual mudou em vez de esconder o ajuste",
     "nao gera aviso quando a quantidade se mantem"
@@ -57233,11 +58013,15 @@
   },
   "src/lib/quoteItems.ts": {
    "path": "src/lib/quoteItems.ts",
-   "lines": 215,
+   "lines": 240,
    "exports": [
     "const MAX_QUOTE_ITEMS",
     "const UUID_PATTERN",
     "function normalizePublicLabel",
+    "const QUOTE_REASON_MAX",
+    "const QUOTE_REASON_CHOICES",
+    "function normalizeQuoteReason",
+    "function quoteItemKey",
     "function clampQuoteQuantity",
     "function normalizeQuoteItems",
     "function normalizeQuoteItemsForTransmission",
@@ -57249,6 +58033,12 @@
    "errors": [
     "A seleção contém itens inválidos, repetidos ou uma composição inválida. Revise antes de continuar."
    ],
+   "enums": [
+    {
+     "name": "QUOTE_REASON_CHOICES",
+     "values": "{ id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' },"
+    }
+   ],
    "params": [
     {
      "name": "MAX_QUOTE_ITEMS",
@@ -57257,6 +58047,10 @@
     {
      "name": "MAX_QUANTITY",
      "value": "999_999"
+    },
+    {
+     "name": "QUOTE_REASON_MAX",
+     "value": "80"
     }
    ],
    "rule_comments": [
@@ -57821,6 +58615,35 @@
     "export const SESSION_IDLE_MS = 30 * 60 * 1000;"
    ]
   },
+  "src/lib/shareLanding.test.ts": {
+   "path": "src/lib/shareLanding.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "shareLanding (Z-072)",
+    "le so as origens conhecidas",
+    "acrescenta a origem no link sem quebrar a query existente",
+    "conta a abertura uma unica vez por sessao",
+    "sem origem no link nao conta nada"
+   ]
+  },
+  "src/lib/shareLanding.ts": {
+   "path": "src/lib/shareLanding.ts",
+   "lines": 37,
+   "exports": [
+    "const SHARE_ORIGIN_PARAM",
+    "function shareOriginFromSearch",
+    "function withShareOrigin",
+    "function trackShareLandingOnce",
+    "function forgetShareLanding"
+   ],
+   "params": [
+    {
+     "name": "SHARE_ORIGIN_PARAM",
+     "value": "'o'"
+    }
+   ]
+  },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
    "lines": 224,
@@ -58002,14 +58825,30 @@
     "anon"
    ]
   },
+  "src/lib/soundSession.ts": {
+   "path": "src/lib/soundSession.ts",
+   "lines": 20,
+   "exports": [
+    "function hasSoundOptIn",
+    "function markSoundOptIn",
+    "function forgetSoundOptIn"
+   ],
+   "rule_comments": [
+    "guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som"
+   ],
+   "doc": "Z-071: o unico estado de som que atravessa videos. Cada video nasce mudo e guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som uma vez, para a proxima reproduzir com som num toque so. Nada toca sozinho e nada liga som em outro item. Sai junto com \"apagar meus dados locais\"."
+  },
   "src/lib/storageKeys.ts": {
    "path": "src/lib/storageKeys.ts",
-   "lines": 44,
+   "lines": 50,
    "exports": [
     "interface StorageKey",
     "const STORAGE_KEYS",
     "const STORAGE_KEY_PREFIXES",
     "const PERSONAL_STORAGE_KEYS"
+   ],
+   "rule_comments": [
+    "Z-080: escolha da versao classica no celular, com prazo de 7 dias."
    ],
    "doc": "E-171: as chaves de armazenamento estavam repetidas em onze arquivos e a rotina de limpeza de dados pessoais so cobria tres delas — uma chave nova entrava no navegador e nunca saia. Aqui ficam todas as chaves e a lista das que contem dado pessoal, consumida por `clearPersonalQuoteStorage`."
   },
@@ -62172,7 +63011,7 @@
   },
   "tests/scripts/verify-vercel-artifact.test.ts": {
    "path": "tests/scripts/verify-vercel-artifact.test.ts",
-   "lines": 209,
+   "lines": 243,
    "is_test": true,
    "doc": "@vitest-environment node",
    "tests": [
@@ -62180,6 +63019,8 @@
     "exige o app shell somente das funções de página declaradas em vercel.json",
     "remove o index.html estático quando vercel.json manda a raiz para uma função",
     "mantém o index.html estático quando a raiz não tem rewrite para função",
+    "remove todo estático de caminho literal que o vercel.json manda para função",
+    "não toca estático cujo caminho não é servido por função",
     "aceita includeFiles como lista sem perder o contrato do app shell",
     "falha quando uma função de página declarada não existe no artefato",
     "falha quando uma função de página declarada não empacota o app shell",
@@ -62833,10 +63674,78 @@
   }
  },
  "git": {
-  "sha": "5c214fe31d01af767dc0b617f3b8705670101150",
+  "sha": "238e2609685131d383059e66fbfcc9b1d3ff2d05",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "238e260",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/audits/zero-perda/2026-12-14-reauditoria-descartados.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/06-lotes-e-anexos.md",
+     "e2e/feed-a11y.mobile.spec.ts",
+     "e2e/feed-shell.mobile.spec.ts",
+     "e2e/feed-to-briefing.mobile.spec.ts",
+     "e2e/feed-viewports.mobile.spec.ts",
+     "e2e/helpers/overflow.ts",
+     "e2e/viewports.spec.ts",
+     "e2e/web-vitals.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/App.tsx",
+     "src/components/MobileHomeGate.test.tsx",
+     "src/components/MobileHomeGate.tsx",
+     "src/components/QuoteDrawer.test.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/QuoteReasonPicker.tsx",
+     "src/components/feed/FeedBar.test.tsx",
+     "src/components/feed/FeedBar.tsx",
+     "src/components/feed/FeedItemActions.test.tsx",
+     "src/components/feed/FeedItemActions.tsx",
+     "src/components/feed/FeedShell.test.tsx",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/useFeedSource.ts",
+     "src/components/media/ShortVideo.test.tsx",
+     "src/components/media/ShortVideo.tsx",
+     "src/context/QuoteCartContext.tsx",
+     "src/context/quoteCart.ts",
+     "src/context/quoteCartReducer.ts",
+     "src/lib/analytics.test.ts",
+     "src/lib/analytics.ts",
+     "src/lib/feedClassic.test.ts",
+     "src/lib/feedClassic.ts",
+     "src/lib/feedRanking.test.ts",
+     "src/lib/feedRanking.ts",
+     "src/lib/feedViews.test.ts",
+     "src/lib/feedViews.ts",
+     "src/lib/personalDataReset.test.ts",
+     "src/lib/personalDataReset.ts",
+     "src/lib/quoteItems.test.ts",
+     "src/lib/quoteItems.ts",
+     "src/lib/shareLanding.test.ts",
+     "src/lib/shareLanding.ts",
+     "src/lib/soundSession.ts",
+     "src/lib/storageKeys.ts",
+     "src/pages/QuotePage.tsx",
+     "src/styles.css",
+     "src/types.ts"
+    ]
+   },
+   {
+    "sha": "e2614d9",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)",
+    "files": [
+     "scripts/verify-vercel-artifact.mjs",
+     "tests/scripts/verify-vercel-artifact.test.ts"
+    ]
+   },
    {
     "sha": "5c214fe",
     "date": "2026-12-13",
@@ -63344,77 +64253,79 @@
      "src/lib/quoteBriefing.ts",
      "src/pages/QuotePage.tsx"
     ]
-   },
-   {
-    "sha": "ff4c341",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(docs): indice de planos aceita recorte de branch e reprova evidencia inventada (#572)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/planos-indice.node.mjs"
-    ]
-   },
-   {
-    "sha": "efc8131",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): seletor de decisão com um rótulo só e largura total no celular (UX54) (#549)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    25
+    24
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    11
+    12
    ],
    [
     "scripts/check-performance-budget.mjs",
-    10
+    11
    ],
    [
     "tests/check-performance-budget.node.mjs",
     10
    ],
    [
+    "src/components/feed/feed.css",
+    7
+   ],
+   [
+    "src/components/feed/useFeedSource.ts",
+    7
+   ],
+   [
     "src/styles.css",
     7
+   ],
+   [
+    "src/components/feed/FeedShell.tsx",
+    6
    ],
    [
     "src/components/feed/feedItems.ts",
     6
    ],
    [
-    "src/components/feed/useFeedSource.ts",
-    6
-   ],
-   [
-    "src/components/feed/feed.css",
-    6
-   ],
-   [
-    "src/components/feed/FeedShell.tsx",
+    "e2e/feed-shell.mobile.spec.ts",
     5
    ],
    [
-    "e2e/feed-shell.mobile.spec.ts",
+    "src/lib/analytics.ts",
     4
    ],
    [
-    "src/components/feed/renderers/IdeaFeedItem.tsx",
+    "src/types.ts",
+    4
+   ],
+   [
+    "src/App.tsx",
     3
    ],
    [
-    "src/types.ts",
+    "src/components/feed/FeedBar.tsx",
+    3
+   ],
+   [
+    "src/components/feed/FeedShell.test.tsx",
+    3
+   ],
+   [
+    "src/lib/storageKeys.ts",
+    3
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    3
+   ],
+   [
+    "src/components/feed/renderers/IdeaFeedItem.tsx",
     3
    ],
    [
@@ -63424,30 +64335,6 @@
    [
     "scripts/analytics-contract-baseline.json",
     3
-   ],
-   [
-    "src/lib/analytics.ts",
-    3
-   ],
-   [
-    "src/components/product/DownloadPackButton.tsx",
-    3
-   ],
-   [
-    "src/pages/ProductPage.tsx",
-    3
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    2
-   ],
-   [
-    "scripts/validate-product-content.mjs",
-    2
-   ],
-   [
-    "src/components/feed/renderers/ClosingFeedItem.tsx",
-    2
    ]
   ]
  }

@@ -31,7 +31,7 @@
    "hooks_exportados": [
     "useFeedSource"
    ],
-   "linhas": 119,
+   "linhas": 121,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],
@@ -85,7 +85,7 @@
    "hooks_exportados": [
     "useQuoteCart"
    ],
-   "linhas": 48,
+   "linhas": 50,
    "dominio": "context",
    "tabelas": [],
    "rpcs": [],

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 167,
+ "total": 172,
  "por_camada": {
   "api": 53,
   "context": 3,
-  "lib": 108,
+  "lib": 113,
   "python": 3
  },
  "arquivos": [
@@ -1799,7 +1799,7 @@
     "useQuoteCart"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 50,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1831,7 +1831,7 @@
     "loadInitialQuoteCartState"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 152,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1875,6 +1875,7 @@
     "QuoteFormField",
     "ReturnDayBand",
     "SessionReturn",
+    "ShareLandingOrigin",
     "ShareMode",
     "TechniqueGroup",
     "Z_FUNNEL_EVENTS",
@@ -1892,7 +1893,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 482,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1903,7 +1904,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 39,
+   "usado_por": 41,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -3098,6 +3099,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/feedClassic.ts",
+   "camada": "lib",
+   "exports": [
+    "CLASSIC_PREFERENCE_DAYS",
+    "CLASSIC_PREFERENCE_MS",
+    "classicFromQuery",
+    "clearClassicPreference",
+    "readClassicPreference",
+    "resolveClassicMode",
+    "setClassicPreference"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "components/feed"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/feedEditorial.ts",
    "camada": "lib",
    "exports": [
@@ -3115,7 +3146,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/feed"
    ],
@@ -3169,6 +3200,72 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/feed"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/feedRanking.ts",
+   "camada": "lib",
+   "exports": [
+    "FEED_DWELL_MS",
+    "FEED_RANK_WINDOW",
+    "FEED_SIMILAR_CEILING",
+    "FeedAffinityAttributes",
+    "FeedAffinityProfile",
+    "FeedAffinitySignal",
+    "clearFeedAffinityProfile",
+    "emptyFeedAffinityProfile",
+    "feedAffinityAttributes",
+    "feedAffinityIsEmpty",
+    "feedAffinityScore",
+    "rankFeedTail",
+    "readFeedAffinityProfile",
+    "recordFeedAffinity",
+    "writeFeedAffinityProfile"
+   ],
+   "export_default": null,
+   "linhas": 153,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/feed",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/feedViews.ts",
+   "camada": "lib",
+   "exports": [
+    "FEED_VIEW_DWELL_MS",
+    "clearFeedViews",
+    "hasSeenFeedItem",
+    "markFeedItemSeen",
+    "resetFeedViewsForTests"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/feed",
+    "lib"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -3260,13 +3357,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/feed",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3530,7 +3627,7 @@
     "clearPersonalQuoteStorage"
    ],
    "export_default": null,
-   "linhas": 37,
+   "linhas": 45,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3998,6 +4095,8 @@
    "camada": "lib",
    "exports": [
     "MAX_QUOTE_ITEMS",
+    "QUOTE_REASON_CHOICES",
+    "QUOTE_REASON_MAX",
     "UUID_PATTERN",
     "clampQuoteQuantity",
     "componentesEmConflito",
@@ -4006,10 +4105,12 @@
     "normalizePublicLabel",
     "normalizeQuoteItems",
     "normalizeQuoteItemsForTransmission",
+    "normalizeQuoteReason",
+    "quoteItemKey",
     "reconcileHistoricalQuoteItems"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 240,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4018,8 +4119,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
+    "components",
     "components/feed",
     "context",
     "lib",
@@ -4539,6 +4641,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/shareLanding.ts",
+   "camada": "lib",
+   "exports": [
+    "SHARE_ORIGIN_PARAM",
+    "forgetShareLanding",
+    "shareOriginFromSearch",
+    "trackShareLandingOnce",
+    "withShareOrigin"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/feed"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/siteFeatureFlags.ts",
    "camada": "lib",
    "exports": [
@@ -4692,6 +4821,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/soundSession.ts",
+   "camada": "lib",
+   "exports": [
+    "forgetSoundOptIn",
+    "hasSoundOptIn",
+    "markSoundOptIn"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/media",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/storageKeys.ts",
    "camada": "lib",
    "exports": [
@@ -4701,7 +4856,7 @@
     "StorageKey"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 50,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4710,7 +4865,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -4718,7 +4873,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 84,
+ "total": 85,
  "orfaos": 1,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 215,
+   "linhas": 227,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -251,7 +251,7 @@
     "FeedBar"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 66,
    "dominio": "components/feed",
    "hooks_locais": [
     "useCustomerAuth",
@@ -269,7 +269,7 @@
     "FeedItemSlot"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 365,
    "dominio": "components/feed",
    "hooks_locais": [
     "useDialogLayer",
@@ -301,7 +301,7 @@
     "FeedShellProps"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 312,
    "dominio": "components/feed",
    "hooks_locais": [
     "useFeedPosition"
@@ -555,7 +555,7 @@
     "ShortVideoSource"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 159,
    "dominio": "components/media",
    "hooks_locais": [],
    "tabelas": [],
@@ -569,7 +569,7 @@
     "MobileHomeGate"
    ],
    "export_default": null,
-   "linhas": 21,
+   "linhas": 27,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobileViewport"
@@ -762,7 +762,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 354,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",
@@ -772,6 +772,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/QuoteReasonPicker.tsx",
+   "exports": [
+    "QuoteReasonPicker"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -897,7 +911,7 @@
     "QuoteCartProvider"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 243,
    "dominio": "context",
    "hooks_locais": [],
    "tabelas": [],

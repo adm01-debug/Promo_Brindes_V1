@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c214fe31d` · branch `main` · 2026-12-13 16:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `238e260968` · branch `main` · 2026-12-13 21:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -75,6 +75,7 @@
 | `FeedItemType` (TS) | produto \| tendencia \| combinacao |  | `src/lib/analytics.ts` |
 | `PositionBand` (TS) | 1-5 \| 6-20 \| 21+ |  | `src/lib/analytics.ts` |
 | `ExperienceOrigin` (TS) | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto |  | `src/lib/analytics.ts` |
+| `ShareLandingOrigin` (TS) | feed \| quiz \| swipe \| revista \| aprovacao \| presente |  | `src/lib/analytics.ts` |
 | `ExperienceSurface` (TS) | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao |  | `src/lib/analytics.ts` |
 | `ShareMode` (TS) | native \| copy |  | `src/lib/analytics.ts` |
 | `TechniqueGroup` (TS) | impressao \| gravacao \| bordado \| outra |  | `src/lib/analytics.ts` |
@@ -103,6 +104,7 @@
 | `ShareFormat` (TS) | feed \| story |  | `src/lib/productShareCard.ts` |
 | `TrailStage` (TS) | ideia \| selecao \| kit \| briefing |  | `src/lib/progressTrail.ts` |
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
+| `QUOTE_REASON_CHOICES` (TS) | { id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' }, |  | `src/lib/quoteItems.ts` |
 | `RouteSkeletonKind` (TS) | grid \| detail \| form \| list |  | `src/lib/routeSkeletonKind.ts` |
 | `CatalogHistoryPolicy` (TS) | push \| replace |  | `src/lib/useCatalogPageState.ts` |
 | `VisitorErrorContext` (TS) | quote \| contact |  | `src/lib/visitorErrors.ts` |

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c214fe31d01af767dc0b617f3b8705670101150",
+  "commit": "238e2609685131d383059e66fbfcc9b1d3ff2d05",
   "branch": "main",
-  "data_commit": "2026-12-13T16:09:24Z",
+  "data_commit": "2026-12-13T21:00:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "238e260",
+    "data": "2026-12-13",
+    "assunto": "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)"
+   },
+   {
+    "sha": "e2614d9",
+    "data": "2026-12-13",
+    "assunto": "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)"
+   },
    {
     "sha": "5c214fe",
     "data": "2026-12-13",
@@ -121,23 +131,13 @@
     "sha": "fcaa03c",
     "data": "2026-12-12",
     "assunto": "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)"
-   },
-   {
-    "sha": "8401cde",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)"
-   },
-   {
-    "sha": "d2de477",
-    "data": "2026-12-12",
-    "assunto": "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)"
    }
   ],
-  "arquivos_mudados_7d": 540,
+  "arquivos_mudados_7d": 558,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 122
+    "mudancas": 123
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 58
+    "mudancas": 66
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -160,12 +160,12 @@
     "mudancas": 43
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "scripts/check-performance-budget.mjs",
     "mudancas": 39
    },
    {
-    "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 38
+    "pasta": "src/styles.css",
+    "mudancas": 39
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -177,18 +177,18 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "tests/api/contracts",
     "mudancas": 30
    },
    {
-    "pasta": "package.json",
-    "mudancas": 29
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 28
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "pasta": "package.json",
     "mudancas": 28
    },
    {
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 122
+    "mudancas": 123
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 48
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 40
+    "arquivo": "src/styles.css",
+    "mudancas": 41
    },
    {
-    "arquivo": "src/styles.css",
+    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 40
    },
    {
@@ -218,11 +218,11 @@
     "mudancas": 37
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 34
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
+    "arquivo": "package.json",
     "mudancas": 33
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 19
-   },
-   {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 19
    },
@@ -263,10 +259,18 @@
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 18
    },
    {
     "arquivo": "src/lib/analytics.ts",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 17
    },
    {
@@ -276,10 +280,6 @@
    {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
-   },
-   {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -294,7 +294,7 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/quality.yml",
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 15
    }
   ],
@@ -318,24 +318,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1387,
-  "arquivos_codigo": 706,
-  "linhas_codigo": 103297,
+  "arquivos_total": 1402,
+  "arquivos_codigo": 720,
+  "linhas_codigo": 105052,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "modulos": 12,
-  "componentes": 84,
+  "componentes": 85,
   "hooks": 17,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 413,
+  "testes": 421,
   "workflows": 22,
   "scripts": 53,
-  "docs_md": 224
+  "docs_md": 225
  },
  "por_pasta": {
   "api/_lib": {
@@ -450,13 +450,25 @@
    "arquivos": 1,
    "linhas": 84
   },
+  "e2e/feed-a11y.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 131
+  },
   "e2e/feed-editorial.mobile.spec.ts": {
    "arquivos": 1,
    "linhas": 56
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 179
+   "linhas": 230
+  },
+  "e2e/feed-to-briefing.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 89
+  },
+  "e2e/feed-viewports.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 143
   },
   "e2e/filter-labels.spec.ts": {
    "arquivos": 1,
@@ -467,8 +479,8 @@
    "linhas": 39
   },
   "e2e/helpers": {
-   "arquivos": 2,
-   "linhas": 218
+   "arquivos": 3,
+   "linhas": 240
   },
   "e2e/home-labels.spec.ts": {
    "arquivos": 1,
@@ -528,11 +540,11 @@
   },
   "e2e/viewports.spec.ts": {
    "arquivos": 1,
-   "linhas": 134
+   "linhas": 128
   },
   "e2e/web-vitals.spec.ts": {
    "arquivos": 1,
-   "linhas": 115
+   "linhas": 162
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -568,7 +580,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 580
+   "linhas": 584
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -724,7 +736,7 @@
   },
   "scripts/verify-vercel-artifact.mjs": {
    "arquivos": 1,
-   "linhas": 95
+   "linhas": 102
   },
   "shared/businessHours.test.ts": {
    "arquivos": 1,
@@ -828,19 +840,19 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 215
+   "linhas": 227
   },
   "src/components": {
-   "arquivos": 107,
-   "linhas": 9675
+   "arquivos": 108,
+   "linhas": 10178
   },
   "src/context": {
    "arquivos": 10,
-   "linhas": 1128
+   "linhas": 1147
   },
   "src/lib": {
-   "arquivos": 201,
-   "linhas": 19574
+   "arquivos": 210,
+   "linhas": 20271
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -856,7 +868,7 @@
   },
   "src/types.ts": {
    "arquivos": 1,
-   "linhas": 182
+   "linhas": 184
   },
   "tests/api": {
    "arquivos": 50,
@@ -944,7 +956,7 @@
   },
   "tests/scripts": {
    "arquivos": 15,
-   "linhas": 1454
+   "linhas": 1488
   },
   "tests/session-start-hook.node.mjs": {
    "arquivos": 1,
@@ -1101,12 +1113,12 @@
    "linhas": 893
   },
   {
-   "arquivo": "scripts/inventario/gerar-banco.mjs",
-   "linhas": 581
+   "arquivo": "scripts/check-performance-budget.mjs",
+   "linhas": 584
   },
   {
-   "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 580
+   "arquivo": "scripts/inventario/gerar-banco.mjs",
+   "linhas": 581
   },
   {
    "arquivo": "api/_lib/contracts.ts",
@@ -1129,11 +1141,11 @@
    "linhas": 509
   },
   {
-   "arquivo": "scripts/check-catalog-public-contract.mjs",
-   "linhas": 472
+   "arquivo": "src/lib/analytics.ts",
+   "linhas": 482
   },
   {
-   "arquivo": "src/lib/analytics.ts",
+   "arquivo": "scripts/check-catalog-public-contract.mjs",
    "linhas": 472
   },
   {
