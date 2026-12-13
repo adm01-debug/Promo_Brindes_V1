@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ce83dbb645a13a30834f5368a44fe99699391067",
+  "sha": "5c214fe31d01af767dc0b617f3b8705670101150",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 16:00 UTC",
+  "generated_at": "2026-12-13 16:50 UTC",
   "files_total": 1204,
   "code_files": 862,
   "code_lines": 130394,
@@ -62833,10 +62833,20 @@
   }
  },
  "git": {
-  "sha": "ce83dbb645a13a30834f5368a44fe99699391067",
+  "sha": "5c214fe31d01af767dc0b617f3b8705670101150",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5c214fe",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: home servida pela funcao nao repete o noscript do shell (#606)",
+    "files": [
+     "api/_lib/pageShell.ts",
+     "tests/fixtures/app-shell.html"
+    ]
+   },
    {
     "sha": "ce83dbb",
     "date": "2026-12-13",
@@ -63355,16 +63365,6 @@
      "src/components/QuoteDrawer.test.tsx",
      "src/components/QuoteDrawer.tsx",
      "src/styles.css"
-    ]
-   },
-   {
-    "sha": "ed92c17",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(db): et 32 descreve autoatendimento e drenagem automatica da fila (#555)",
-    "files": [
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "tests/scripts/docs-inventarios.test.ts"
     ]
    }
   ],

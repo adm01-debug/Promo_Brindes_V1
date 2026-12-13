@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce83dbb645a13a30834f5368a44fe99699391067` (2026-12-13T15:29:42Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c214fe31d01af767dc0b617f3b8705670101150` (2026-12-13T16:09:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `5c214fe` fix: home servida pela funcao nao repete o noscript do shell (#606)
 - 2026-12-13 `ce83dbb` feat: feed pede poster e video do item seguinte e nao passa de dois videos (Z-070) (#605)
 - 2026-12-13 `d5338e5` feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)
 - 2026-12-13 `bbe7ded` fix: raiz sai do artefato estático para a home ser servida pela função (#599)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `02b2e2e` docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)
 - 2026-12-12 `883aa78` docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)
 - 2026-12-12 `5d8f974` feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)
-- 2026-12-12 `5ea8410` feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

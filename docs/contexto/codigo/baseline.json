@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce83dbb645a13a30834f5368a44fe99699391067",
+  "commit": "5c214fe31d01af767dc0b617f3b8705670101150",
   "branch": "main",
-  "data_commit": "2026-12-13T15:29:42Z",
+  "data_commit": "2026-12-13T16:09:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5c214fe",
+    "data": "2026-12-13",
+    "assunto": "fix: home servida pela funcao nao repete o noscript do shell (#606)"
+   },
    {
     "sha": "ce83dbb",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "d2de477",
     "data": "2026-12-12",
     "assunto": "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)"
-   },
-   {
-    "sha": "4f6154d",
-    "data": "2026-12-12",
-    "assunto": "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 314
+    "commits": 315
    },
    {
     "autor": "Claude",
