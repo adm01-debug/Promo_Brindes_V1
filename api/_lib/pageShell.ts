@@ -99,11 +99,11 @@ function renderServerContent(content: ServerContent): string {
 /**
  * Z-021: o bloco entra dentro de `#root`, então o React o substitui na montagem
  * e o texto não aparece duas vezes. Shell sem `#root` recebe o bloco antes do
- * `</body>`: rastreador lê, navegador com JavaScript troca a página inteira.
+ * `</body>`. O `<noscript>` do shell sai: o bloco já cobre quem não executa JS.
  */
 function withServerContent(html: string, content: ServerContent): string {
   if (/<section\s+id="server-content"/i.test(html)) return html;
-  const block = renderServerContent(content);
+  const block = renderServerContent(content); html = html.replace(/[ \t]*<noscript>[\s\S]*?<\/noscript>\n?/i, '');
   const emptyRoot = /<div\s+id="root"\s*>\s*<\/div>/i;
   if (emptyRoot.test(html)) return html.replace(emptyRoot, () => `<div id="root">${block}</div>`);
   return html.replace('</body>', () => `${block}\n</body>`);

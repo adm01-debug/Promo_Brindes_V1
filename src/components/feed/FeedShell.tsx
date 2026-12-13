@@ -15,6 +15,9 @@ import { FeedItemSlot } from './FeedItemActions';
 import { FeedJourneyChip } from './FeedJourneyChip';
 import { useFeedPosition } from './useFeedPosition';
 import { preloadFeedWindow, resetFeedPreload } from './feedPreload';
+import { ideaLandings } from '../../lib/ideaLandings';
+import { ideaFeedItem } from '../../lib/feedEditorial';
+import { catalogEditorialEntries } from '../../../shared/catalogEditorial';
 import './feed.css';
 
 export interface FeedShellProps {
@@ -28,6 +31,25 @@ export interface FeedShellProps {
   campaign?: CampaignBrief;
   onAnswer?: (audience: CampaignAudience) => void;
   onChangeJourney?: () => void;
+}
+
+/** Z-079: o que existe no aparelho — ideia do arquivo editorial e o radar de
+ * novidades do catalogo. Serve de tela quando o catalogo nao responde. */
+function offlineFeedItems(): FeedItem[] {
+  const items: FeedItem[] = [];
+  const idea = ideaLandings[0];
+  if (idea) items.push(ideaFeedItem(idea, []));
+  const trend = catalogEditorialEntries['novas-tendencias'];
+  if (trend) {
+    items.push({
+      kind: 'tendencia',
+      id: 'tendencia-offline',
+      title: trend.title,
+      summary: trend.description,
+      href: '/catalogo?perfil=novos&origem=colecao',
+    });
+  }
+  return items;
 }
 
 /** G16: esqueleto com a forma do item — nunca spinner — e sem salto na troca. */
@@ -109,6 +131,14 @@ export function FeedShell({
     const timer = window.setTimeout(() => engage(item, 1), FEED_DWELL_MS);
     return () => window.clearTimeout(timer);
   }, [activeIndex, order, engage]);
+  // Z-079: `recovered` solta a tela do aviso assim que a pessoa tenta de novo —
+  // sem isso o aviso de falha ficaria preso mesmo depois da recarga.
+  const [recovered, setRecovered] = useState(false);
+  useEffect(() => {
+    if (failed) return;
+    setRecovered(false);
+    attemptedRef.current = false;
+  }, [failed]);
   // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas.
   const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null);
 
@@ -119,6 +149,21 @@ export function FeedShell({
   }, [activeIndex, items]);
 
   useEffect(() => resetFeedPreload, []);
+
+  // Z-079: sem servidor, o proprio navegador avisa quando a rede volta e essa e
+  // a deixa para tentar de novo — uma tentativa por episodio de falha.
+  const attemptedRef = useRef(false);
+  useEffect(() => {
+    if (!failed || !onRetry || typeof window === 'undefined') return;
+    const attempt = () => {
+      if (attemptedRef.current) return;
+      attemptedRef.current = true;
+      setRecovered(true);
+      onRetry();
+    };
+    window.addEventListener('online', attempt);
+    return () => window.removeEventListener('online', attempt);
+  }, [failed, onRetry]);
 
   // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé
   // da seleção, que fica fora da rota do feed.
@@ -177,11 +222,25 @@ export function FeedShell({
     );
   }
 
-  if (failed) {
+  // Z-079: catalogo fora do ar nao deixa a tela vazia — a ideia e a tendencia
+  // sao conteudo local (mesmo `ideaLandings` do item editorial) e aparecem junto
+  // com o aviso honesto; a tentativa automatica entra quando a rede volta.
+  if (failed && !recovered) {
+    const fallback = offlineFeedItems();
     return (
-      <div className="feed feed--message" style={offsetStyle}>
-        <p>Não conseguimos carregar o feed agora.</p>
-        {onRetry && <button type="button" className="button button--outline" onClick={onRetry}>Tentar de novo</button>}
+      <div className="feed" style={offsetStyle}>
+        <h1 className="sr-only">Feed de brindes</h1>
+        <p className="feed-offline" role="status">
+          A loja está fora do ar agora. Estes conteúdos ficam no seu aparelho e você pode seguir por eles.
+        </p>
+        <div className="feed-offline__list">
+          {fallback.map((item, index) => (
+            <div key={item.id} className="feed-offline__item">
+              <FeedItemSlot item={item} context={{ index, count: fallback.length, onAnswer }} onNotice={() => {}} />
+            </div>
+          ))}
+        </div>
+        {onRetry && <button type="button" className="button button--outline feed-offline__retry" onClick={onRetry}>Tentar de novo</button>}
       </div>
     );
   }

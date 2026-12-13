@@ -6,6 +6,8 @@ import { FeedShell } from './FeedShell';
 import { clearFeedViews } from '../../lib/feedViews';
 import type { FeedItem } from './feedItems';
 import type { CatalogProduct } from '../../types';
+import { ideaLandings } from '../../lib/ideaLandings';
+import { catalogEditorialEntries } from '../../../shared/catalogEditorial';
 
 const mocks = vi.hoisted(() => ({
   track: vi.fn(),
@@ -130,6 +132,29 @@ describe('FeedShell (Z-051)', () => {
     render(<MemoryRouter><FeedShell items={[desconhecido]} label="Feed de brindes" /></MemoryRouter>);
     expect(screen.getByRole('status')).toHaveTextContent('Item 1 de 1');
     expect(mocks.report).toHaveBeenCalled();
+  });
+
+  it('na falha do catalogo mostra ideia e tendencia locais com aviso honesto (Z-079)', () => {
+    render(<MemoryRouter><FeedShell items={[]} label="Feed de brindes" failed onRetry={() => {}} /></MemoryRouter>);
+    expect(screen.getByRole('status')).toHaveTextContent('A loja está fora do ar agora');
+    // Conteudo que mora no aparelho: a ideia do arquivo editorial e o radar de novidades.
+    const ideiaTitulo = ideaLandings[0]?.title ?? '';
+    expect(ideiaTitulo).not.toBe('');
+    expect(screen.getByText(ideiaTitulo)).toBeInTheDocument();
+    expect(screen.getByText(catalogEditorialEntries['novas-tendencias'].title)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument();
+    // Nada de tela morta de erro.
+    expect(screen.queryByText('Não conseguimos carregar o feed agora.')).not.toBeInTheDocument();
+  });
+
+  it('tenta de novo sozinho quando a rede volta (Z-079)', () => {
+    const retry = vi.fn();
+    render(<MemoryRouter><FeedShell items={[]} label="Feed de brindes" failed onRetry={retry} /></MemoryRouter>);
+    expect(retry).not.toHaveBeenCalled();
+    fireEvent(window, new Event('online'));
+    expect(retry).toHaveBeenCalledTimes(1);
+    fireEvent(window, new Event('online'));
+    expect(retry).toHaveBeenCalledTimes(1);
   });
 
   it('mostra o esqueleto do item enquanto carrega, nunca spinner', () => {
