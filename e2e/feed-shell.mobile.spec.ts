@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { catalogProduct, mockCatalog, type CatalogProduct } from './helpers/customerAccount';
 
-// Z-051: a casca do feed só existe no celular, então este arquivo roda apenas no
-// perfil mobile-chromium (Pixel 7) e é ignorado nos demais.
+// Z-051/Z-054: a casca do feed só existe no celular, então este arquivo roda apenas
+// no perfil mobile-chromium (Pixel 7) e é ignorado nos demais.
 const feedProducts: CatalogProduct[] = [
   catalogProduct,
   { ...catalogProduct, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', name: 'Garrafa Térmica 500 ml', sku: 'GA-07', slug: 'garrafa-termica-500' },
@@ -66,5 +66,50 @@ test.describe('feed de tela cheia', () => {
     const firstItem = page.getByRole('group', { name: 'Item 1 de' }).getByRole('article');
     await firstItem.getByRole('button', { name: /^Salvar / }).click();
     await expect(page.getByRole('navigation', { name: 'Navegação do feed' })).toContainText('1 de 50');
+  });
+
+  test('a barra lateral guarda o item e mantém o foco no feed', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+
+    const item = page.getByRole('group', { name: 'Item 1 de' });
+    await item.getByRole('button', { name: /^Guardar / }).click();
+    await expect(page.getByRole('navigation', { name: 'Navegação do feed' })).toContainText('1 de 50');
+    await expect(page.getByRole('status').filter({ hasText: 'entrou na seleção' })).toBeVisible();
+    // O card tambem mostra o estado guardado; a barra lateral e a que passou a "Guardado".
+    await expect(item.getByRole('button', { name: /Na seleção: revisar/ }).first()).toBeVisible();
+    await expect(item.getByRole('group', { name: 'Ações do item' }).getByRole('button', { name: /Na seleção: revisar/ })).toHaveText('Guardado');
+  });
+
+  test('toque duplo no card guarda o brinde', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+
+    const image = page.getByRole('group', { name: 'Item 1 de' }).getByRole('img', { name: 'Mochila Executiva Sustentável' });
+    await image.tap();
+    await image.tap();
+
+    await expect(page.getByRole('navigation', { name: 'Navegação do feed' })).toContainText('1 de 50');
+    await expect(page).toHaveURL(/\/feed$/);
+  });
+
+  test('toque longo abre a ficha em folha inferior', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+
+    const image = page.getByRole('group', { name: 'Item 1 de' }).getByRole('img', { name: 'Mochila Executiva Sustentável' });
+    const box = await image.boundingBox();
+    const point = { clientX: (box?.x ?? 0) + 10, clientY: (box?.y ?? 0) + 10, pointerType: 'touch', isPrimary: true, bubbles: true };
+    await image.dispatchEvent('pointerdown', point);
+    await page.waitForTimeout(650);
+
+    const sheet = page.getByRole('dialog', { name: 'Mochila Executiva Sustentável' });
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByRole('link', { name: 'Abrir o produto' })).toHaveAttribute('href', '/produto/mochila-executiva-sustentavel');
+    await page.getByRole('button', { name: 'Fechar a ficha' }).click();
+    await expect(sheet).toBeHidden();
   });
 });

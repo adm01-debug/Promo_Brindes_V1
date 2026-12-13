@@ -1,4 +1,4 @@
-﻿# Progresso do plano Z (300 etapas)
+# Progresso do plano Z (300 etapas)
 
 > Arquivo de rastreabilidade da etapa Z-002 do plano `docs/plano-z/`. **Regra:**
 > atualizado a cada PR mergeada do plano. Antes de abrir a branch de um lote,
@@ -65,9 +65,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-049 | Registro das aprovações | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-050 | Relatório do bloco B | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-051 | Casca `FeedShell` | concluida | #581 | `644ed548` | casca, janela de 5, teclado, esqueleto, tema escuro, paisagem e fallback de `dvh` em `src/components/feed/`; 8 testes unitarios + 4 e2e mobile + 4 e2e paisagem/tablet verdes; orcamento de assets recalibrado (CSS 218, JS 1227, Brotli 355). Pendente manual: modo escuro forcado do Samsung Internet (X03) e `browserslist` explicito (X19, sem consumidor no build) |
-| Z-052 | Tipos de item do feed e registro de renderizadores | em revisao (PR) | #583 | 5c806469 | uniao discriminada com sete tipos, `FEED_RENDERERS` completo, `feedRendererFor` tolerante a tipo desconhecido com `reportClientError`, ideia e kit vindos de `ideaLandings`/`kitTemplates` no `useFeedSource`, bastidores registrado para o lote 2 (G09); 12 testes de registro/renderizacao. Falta conteudo real para tendencia e pergunta (Z-058, Z-036) |
-| Z-053 | Barra inferior fixa | parcial (`FeedBar.tsx` na PR da Z-051; falta a barra lateral Z-054) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
-| Z-054 | Barra lateral do item (salvar, compartilhar, abrir) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-052 | Tipos de item do feed e registro de renderizadores | entregue | #583 | 5c806469 | uniao discriminada com sete tipos, `FEED_RENDERERS` completo, `feedRendererFor` tolerante a tipo desconhecido com `reportClientError`, ideia e kit vindos de `ideaLandings`/`kitTemplates` no `useFeedSource`, bastidores registrado para o lote 2 (G09); 12 testes de registro/renderizacao. Falta conteudo real para tendencia e pergunta (Z-058, Z-036) |
+| Z-053 | Barra inferior fixa | entregue | #581 / #584 | — | `FeedBar.tsx` (barra inferior: posição, voltar ao topo, filtros) entregue na #581; barra lateral entregue na #584 |
+| Z-054 | Barra lateral do item (salvar, compartilhar, abrir) | em revisao (PR) | #584 | — | `src/components/feed/FeedItemActions.tsx` (barra lateral Guardar/Enviar ou Copiar link/Abrir no navegador/Ficha, aviso de limite com link para `/orcamento`, `FeedPreviewSheet` com `useDialogLayer`, `FeedItemSlot` com toque duplo que guarda e toque longo que abre a ficha, `reportClientError` para tipo sem renderizador) + `src/lib/feedItemShare.ts` (`isInAppWebview`, `externalBrowserUrl`, `feedItemTarget`); 10 testes unitarios + 7 e2e mobile (2 de gesto) verdes; `feed_item_share` passa a disparar (removido do baseline do contrato de analytics); orcamento de assets recalibrado (CSS 220.6, JS 1243.2, Brotli 38.1/359.0 KiB). Corrigido quadro intermediario da rolagem suave em `useFeedPosition.ts` que regravava a posicao errada |
 | Z-055 | Home mobile passa a ser o feed (atrás da flag) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-056 | Fonte de dados do feed inicial | parcial (`useFeedSource.ts` curadoria -> featured -> catalogo) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-057 | Card-quadro de produto | parcial (`renderers/ProductFeedItem.tsx`) | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |

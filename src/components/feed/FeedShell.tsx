@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { positionBand, trackFunnelEvent } from '../../lib/analytics';
-import { reportClientError } from '../../lib/clientObservability';
 import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
+import { FeedItemSlot } from './FeedItemActions';
 import { useFeedPosition } from './useFeedPosition';
 import './feed.css';
 
@@ -58,6 +58,16 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
   const headerOffset = useHeaderOffset();
   const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count);
   const viewedRef = useRef(new Set<string>());
+  // `sequence` reinicia a contagem quando o mesmo aviso chega duas vezes seguidas.
+  const [notice, setNotice] = useState<{ message: string; sequence: number } | null>(null);
+
+  // Z-054: a confirmação de guardar/copiar some sozinha e não depende do rodapé
+  // da seleção, que fica fora da rota do feed.
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   // Z-008: os 20 primeiros itens de cada sessão entram no funil, uma vez cada —
   // rolar para cima e para baixo não infla `feed_item_view`.
@@ -137,11 +147,6 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
         <div className="feed__track" style={{ height: itemHeight > 0 ? `${count * itemHeight}px` : undefined }}>
           {itemHeight > 0 && items.slice(visible.start, visible.end + 1).map((item, offset) => {
             const index = visible.start + offset;
-            const Renderer = feedRendererFor(item.kind);
-            if (!Renderer) {
-              reportClientError(new Error(`Tipo de item do feed sem renderizador: ${String(item.kind)}`));
-              return null;
-            }
             return (
               <div
                 key={item.id}
@@ -151,7 +156,7 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
                 aria-label={`Item ${index + 1} de ${count}`}
                 style={{ height: `${itemHeight}px`, transform: `translateY(${index * itemHeight}px)` }}
               >
-                <Renderer item={item} context={{ index, count }} />
+                <FeedItemSlot item={item} context={{ index, count }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} />
               </div>
             );
           })}
@@ -160,6 +165,7 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
       <p className="feed__status" role="status" aria-live="polite">
         <span>Item </span><span>{activeIndex + 1}</span><span> de </span><span>{count}</span>
       </p>
+      {notice && <p className="feed-toast" role="status">{notice.message}</p>}
     </div>
   );
 }
