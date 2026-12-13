@@ -255,8 +255,7 @@ jobs:
           SMOKE_BASE_URL: ${{ steps.candidate.outputs.url }}
         run: |
           set -euo pipefail
-          npm run smoke:deployment > deployment-smoke.log 2>&1
-          cat deployment-smoke.log
+          npm run smoke:deployment 2>&1 | tee deployment-smoke.log
       - name: Promote only the candidate that passed smoke
         id: promote
         env:
@@ -313,15 +312,13 @@ jobs:
           SMOKE_BASE_URL: https://promo-brindes-v1.vercel.app
         run: |
           set -euo pipefail
-          npm run smoke:deployment > production-smoke.log 2>&1
-          cat production-smoke.log
+          npm run smoke:deployment 2>&1 | tee production-smoke.log
       - name: Smoke the main branch alias after synchronization
         env:
           SMOKE_BASE_URL: https://promo-brindes-v1-git-main-promo-brindes-2027.vercel.app
         run: |
           set -euo pipefail
-          npm run smoke:deployment > branch-alias-smoke.log 2>&1
-          cat branch-alias-smoke.log
+          npm run smoke:deployment 2>&1 | tee branch-alias-smoke.log
       - name: Roll back when post-promotion validation fails
         if: failure() && steps.promote.outputs.attempted == 'true'
         env:
