@@ -114,7 +114,8 @@ test('a navegação principal alcança o último link no perfil atual (N-190)', 
 
 test('feed em tela baixa: foto à esquerda e texto à direita (B03)', async ({ page }) => {
   const size = page.viewportSize();
-  test.skip(!size || size.width <= size.height, 'medição só faz sentido no celular deitado');
+  // Mesma condição da media query em feed.css: deitado e baixo.
+  test.skip(!size || size.width <= size.height || size.height > 620, 'medição só faz sentido em tela deitada e baixa');
 
   await mockCatalog(page);
   await page.goto('/feed');
