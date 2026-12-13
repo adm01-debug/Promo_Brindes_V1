@@ -55,6 +55,9 @@ export function useFeedPosition(count: number): FeedPosition {
   const [itemHeight, setItemHeight] = useState(0);
   const [activeIndex, setActiveIndex] = useState(() => (typeof window === 'undefined' ? 0 : readSavedPosition()));
   const restoredRef = useRef(false);
+  // Navegação programática em rolagem suave: os quadros intermediários não podem
+  // regravar a posição, senão a seta seguinte parte do item errado.
+  const pendingRef = useRef<{ index: number; expiresAt: number } | null>(null);
 
   // O feed abre com esqueleto e só depois monta o contêiner; sem a ref de
   // callback a medida ficaria presa no primeiro commit (altura zero).
@@ -88,6 +91,12 @@ export function useFeedPosition(count: number): FeedPosition {
   useEffect(() => {
     if (!node || itemHeight <= 0) return;
     const onScroll = () => {
+      const pending = pendingRef.current;
+      if (pending) {
+        const reached = Math.abs(node.scrollTop - pending.index * itemHeight) <= 1;
+        if (!reached && Date.now() < pending.expiresAt) return;
+        pendingRef.current = null;
+      }
       const index = Math.min(count - 1, Math.max(0, Math.round(node.scrollTop / itemHeight)));
       setActiveIndex(index);
       savePosition(index);
@@ -103,9 +112,12 @@ export function useFeedPosition(count: number): FeedPosition {
     // `scrollTo` com opções não existe em navegador antigo nem no jsdom; o
     // caminho direto por `scrollTop` mantém a navegação por teclado funcionando.
     if (typeof node.scrollTo === 'function') {
-      node.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      const smooth = !prefersReducedMotion();
+      pendingRef.current = smooth ? { index: target, expiresAt: Date.now() + 800 } : null;
+      node.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
     } else {
       node.scrollTop = top;
+      pendingRef.current = null;
     }
     setActiveIndex(target);
     savePosition(target);

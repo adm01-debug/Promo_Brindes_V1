@@ -184,7 +184,12 @@ try {
   // .feed*, .feed-bar* e .feed-skeleton*, e o build de producao desta branch
   // mediu 216,6 KiB. So ha prefixos novos, nenhuma regra legada alterada; 218
   // KiB mantem ~1,4 KiB de folga e o gate de custo ao usuario segue no Brotli.
-  assertBudget('CSS total', css, rawBytes(218));
+  // Recalibrado em 13/12/2026 para 222 KiB: a Z-054 (barra lateral do item no
+  // feed) somou o bloco .feed-slot/.feed-actions/.feed-sheet/.feed-limit/
+  // .feed-toast, e o build desta branch mediu 220,6 KiB. So ha prefixos novos
+  // (.feed-slot*, .feed-actions*, .feed-sheet*, .feed-limit, .feed-toast),
+  // nenhuma regra legada alterada; 222 KiB mantem ~1,4 KiB de folga.
+  assertBudget('CSS total', css, rawBytes(222));
   // Teto raw de JS recalibrado em 21/11/2026 de 950 para 960 KiB quando a F-30
   // (LGPD art. 18 na Area do Cliente) levou o build de producao a 953,7 KiB
   // (945 KiB base, +9 KiB da feature, arvore tree-shaken sem dependencia nova).
@@ -347,7 +352,12 @@ try {
   // bastidores ao chunk sob demanda e o build desta branch mediu 1228,3 KiB raw.
   // 1233 mantém ~4,7 KiB de folga e os 7 KiB de diferença entre produção e pior
   // caso das recalibrações anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1240 : 1233));
+  // Recalibrado em 13/12/2026 de 1233/1240 para 1250/1257 KiB: a Z-054 (barra
+  // lateral do item no feed) soma os gestos de guardar e de prévia, a folha
+  // inferior e a detecção de webview ao chunk do feed; o build desta branch
+  // mediu 1243,2 KiB raw. 1250 mantém ~6,8 KiB de folga e os 7 KiB de diferença
+  // entre produção e pior caso das recalibrações anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1257 : 1250));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -395,7 +405,10 @@ try {
   // Recalibrado em 13/12/2026 de 37 para 38 KiB de Brotli: a folha do feed
   // (Z-051) soma 0,7 KiB comprimido ao total medido no build desta branch
   // (37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga.
-  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(38));
+  // Recalibrado em 13/12/2026 de 38 para 39 KiB: a Z-054 mediu 38,1 KiB com o
+  // bloco novo do item do feed; 39 mantem ~0,9 KiB de folga e nenhuma regra
+  // legada mudou.
+  assertBudget('CSS total (Brotli)', cssBrotli, rawBytes(39));
   // O total é um teto de manutenção para todo o corpus lazy. O download real
   // da primeira visita é medido separadamente pelo grafo de imports estáticos.
   // A base equivalente à produção, com os três recursos persistentes e as
@@ -489,7 +502,10 @@ try {
     // Recalibrado em 13/12/2026 para 357/359 KiB: os cinco renderizadores da
     // Z-052 levam o build desta branch a 355,0 KiB Brotli; 357 mantém ~2 KiB de
     // folga e o pior caso segue 2 KiB acima do de produção.
-    rawBytes(WORST_CASE ? 359 : 357),
+    // Recalibrado em 13/12/2026 para 361/363 KiB: a Z-054 leva o build desta
+    // branch a 359,0 KiB Brotli; 361 mantém ~2 KiB de folga e o pior caso segue
+    // 2 KiB acima do de produção.
+    rawBytes(WORST_CASE ? 363 : 361),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,
