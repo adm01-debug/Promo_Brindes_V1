@@ -90,9 +90,11 @@ test('ficha consulta relacionados só quando a seção chega perto da tela (E-11
   expect(params(related()[0]!).get('limit')).toBe('12');
 });
 
-test('voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126)', async ({ page }) => {
+test('voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a rede (E-126)', async ({ page }, testInfo) => {
   await page.goto('/catalogo');
-  await expect(page.locator('.product-card')).toHaveCount(24);
+  // Z-060/Z-061: o celular empilha lotes de 12; o desktop segue com 24 por pagina.
+  const porRecorte = testInfo.project.name.includes('mobile') ? 12 : 24;
+  await expect(page.locator('.product-card')).toHaveCount(porRecorte);
   await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 900); });
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
   const saved = await page.evaluate(() => window.scrollY);
@@ -103,8 +105,10 @@ test('voltar da ficha mostra a lista guardada e restaura a rolagem sem esperar a
   // A revalidação da listagem fica presa: o que aparece ao voltar vem da memória.
   await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?.*offset=/, () => undefined);
   await page.goBack();
+  // Z-061: no modo continuo do celular a lista volta do cache e a revalidacao em
+  // segundo plano nao pode ser confundida com carregamento vazio.
   await expect(page.getByRole('heading', { name: 'Sua seleção começa aqui.' })).toBeVisible();
-  await expect(page.locator('.product-card')).toHaveCount(24);
+  await expect(page.locator('.product-card')).toHaveCount(porRecorte);
   await expect(page.locator('.product-grid-skeleton, [aria-busy="true"]')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 2_000 }).toBeGreaterThan(saved - 10);
 });

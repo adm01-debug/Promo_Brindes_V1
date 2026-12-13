@@ -1,4 +1,4 @@
-import { LoadingSurface } from './CatalogFeedback';
+import { LoadingSurface } from './LoadingSurface';
 import { routeSkeletonKind } from '../lib/routeSkeletonKind';
 
 // N-077: a espera de rota mostra a silhueta da tela de destino em vez de um

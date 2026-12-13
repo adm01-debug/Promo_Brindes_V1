@@ -28,7 +28,9 @@ import { loadCatalogComparison, loadComparisonIds, saveCatalogComparison } from 
 import { STORAGE_KEYS } from './storageKeys';
 import { rankCatalogProducts } from './catalogRanking';
 import { getIdeaLanding } from './ideaLandings';
+import type { CatalogQuery } from './catalog';
 import { useAllCategories, useCatalog } from './hooks';
+import { useCatalogInfinite } from './catalogInfinite';
 import { isSkuQuery, normalizeSku, suggestSearchCorrection } from './search';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
@@ -94,9 +96,12 @@ export function catalogResultsSummary(input: { loading: boolean; error: unknown;
   return filters > 0 ? `${total} com ${filters} ${filters === 1 ? 'filtro ativo' : 'filtros ativos'}` : total;
 }
 
-export function useCatalogPageState() {
+export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}) {
+  // Z-061: no modo continuo quem manda na lista e o cursor, nao a pagina da URL.
+  const catalogoContinuo = options.catalogoContinuo === true;
   const cart = useQuoteCart();
   const [params, setParams] = useSearchParams();
+  const paramsKey = params.toString();
   const rawQuery = params.get('q') || '';
   const query = sanitizeSearch(rawQuery);
   const rawExactSku = params.get('sku') || '';
@@ -194,7 +199,7 @@ export function useCatalogPageState() {
     [campaignSignals],
   );
   const filterPanelProfile: ProfileParam = effectiveProfile === 'featured' ? 'destaques' : effectiveProfile === 'new' ? 'novos' : effectiveProfile === 'kits' ? 'kits' : 'todos';
-  const catalog = useCatalog({
+  const catalogQuery: CatalogQuery = {
     // A busca digitada vence o termo da campanha: quem escreve na barra está
     // redefinindo o recorte, não acumulando sobre ele. Quando a busca textual
     // não encontrou correspondência e a pessoa optou pelo SKU exato, o
@@ -204,28 +209,62 @@ export function useCatalogPageState() {
     categoryIds: catalogCategoryIds, colors: effectiveColors, materials: effectiveMaterials,
     personalizable: effectivePersonalizable, giftPackaging, maxMinQuantity: campaignFilters.maxMinQuantity, profile: effectiveProfile,
     sort: sort === 'recentes' ? 'newest' : sort === 'nome' ? 'name' : 'curated',
-  }, retryKey, catalogEnabled);
+  };
+  // No modo continuo a pagina da URL deixa de valer: uma unica fonte (o cursor)
+  // monta a lista, entao o useCatalog fica desligado para nao pedir duas vezes.
+  const catalog = useCatalog(catalogQuery, retryKey, catalogEnabled && !catalogoContinuo);
+  // Z-061: 12 por recorte e a proxima pagina a quatro itens do fim.
+  const catalogInfinite = useCatalogInfinite(catalogQuery, {
+    pageSize: 12,
+    prefetchDistance: 4,
+    enabled: catalogoContinuo && catalogEnabled,
+    refreshKey: retryKey,
+  });
   const catalogError = campaignNeedsCategories
-    ? categories.error || (campaignCategoryMissing ? 'Não foi possível localizar a categoria de tecnologia neste momento.' : catalog.error)
-    : catalog.error;
-  const catalogLoading = !catalogError && ((campaignNeedsCategories && categories.loading) || catalog.loading);
+    ? categories.error || (campaignCategoryMissing ? 'Não foi possível localizar a categoria de tecnologia neste momento.' : (catalogoContinuo ? catalogInfinite.error : catalog.error))
+    : (catalogoContinuo ? catalogInfinite.error : catalog.error);
+  const catalogLoading = !catalogError && ((campaignNeedsCategories && categories.loading) || (catalogoContinuo ? catalogInfinite.loading : catalog.loading));
   // "Nome" e "Mais recentes" são escolhas explícitas da pessoa. A API já
   // ordena esse recorte (inclusive entre páginas); reordená-lo aqui por flags
   // editoriais quebraria o contrato visual e faria a página 1 parecer correta
   // enquanto a ordem global permanecesse inconsistente. Curadoria é aplicada
   // apenas quando essa é a ordem selecionada.
+  // `campaignSelection` e recriado a cada render, mas deriva so de `params`:
+  // usar a URL como dependencia mantem a identidade da lista estavel entre
+  // renders do mesmo recorte (o catalogo continuo do celular depende dela) e
+  // evita refazer o ranking sem necessidade.
+  const catalogSourceProducts = catalogoContinuo ? catalogInfinite.products : catalog.data.products;
   const rankedCatalogProducts = useMemo(() => sort === 'curadoria'
-    ? rankCatalogProducts(catalog.data.products, { query, campaign: campaignSelection })
-    : catalog.data.products,
-  [campaignSelection, catalog.data.products, query, sort]);
+    ? rankCatalogProducts(catalogSourceProducts, { query, campaign: campaignSelection })
+    : catalogSourceProducts,
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [catalogSourceProducts, paramsKey, query, sort]);
   const rankedCatalog = useMemo(() => ({
     ...catalog,
-    data: { ...catalog.data, products: rankedCatalogProducts },
-  }), [catalog, rankedCatalogProducts]);
+    data: {
+      ...catalog.data,
+      products: rankedCatalogProducts,
+      // No modo continuo o total e o da consulta inteira, nao o do recorte.
+      total: catalogoContinuo ? catalogInfinite.total : catalog.data.total,
+      pageSize: catalogoContinuo ? 12 : catalog.data.pageSize,
+    },
+    loading: catalogLoading,
+    error: catalogError,
+    stale: catalogoContinuo ? catalogInfinite.stale : catalog.stale,
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [catalog, catalogError, catalogInfinite.loading, catalogInfinite.products.length, catalogInfinite.stale, catalogInfinite.total, catalogoContinuo, rankedCatalogProducts]);
   const categoryNameById = useMemo(() => new Map(categories.data.map((item) => [item.id, item.name])), [categories.data]);
   const selectedCategoryId = selectedCategoryIds[0];
   const selectedCategoryName = selectedCategoryIds.length === 1 && selectedCategoryId ? categoryNameById.get(selectedCategoryId) || categoryNameParam : '';
   const totalPages = Math.max(1, Math.ceil(catalog.data.total / catalog.data.pageSize));
+  // Z-060: identidade do recorte (tudo menos a pagina). A lista continua do
+  // celular reinicia quando o recorte muda e continua ao avancar de pagina.
+  const catalogQueryKey = useMemo(() => {
+    const next = new URLSearchParams(params);
+    next.delete('pagina');
+    return next.toString();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.toString()]);
   const selectedCampaignLabels = campaignLabels(campaignSelection);
   const profileLabel = PROFILE_OPTIONS.find((item) => item.value === profile)?.label || 'Perfil';
   const occasionLabel = occasionCampaign?.occasion?.name || '';
@@ -247,7 +286,6 @@ export function useCatalogPageState() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [occasionLabel, query, campaignSelection, campaignSignalChips, selectedCategoryIds, categoryNameById, profileWasExplicitlySet, profile, selectedColors, selectedMaterials, effectivePersonalizable, giftPackaging]);
   const activeFilterCount = activeFilters.length;
-  const paramsKey = params.toString();
   // N-178: só o total de filtros (`catalog_result_viewed.active_filters`) não diz
   // qual dimensão o visitante usou. A comparação é feita sobre a URL, então o
   // mesmo evento cobre chip, painel, link compartilhado e o botão voltar.
@@ -511,7 +549,7 @@ export function useCatalogPageState() {
   };
 
   return {
-    activeFilterCount, campaignCount, campaignSignals, occasionLabel: occasionCampaign?.occasion?.name || '', catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
+    activeFilterCount, campaignCount, campaignSignals, catalogQueryKey, occasionLabel: occasionCampaign?.occasion?.name || '', catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
     comparisonControlRefs, comparisonExpanded, comparisonNotice, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
     giftPackaging, isSkuQueryActive: Boolean(query) && isSkuQuery(query) && catalog.data.products.length === 0, mobileCloseRef, mobileDialogRef, mobileFiltersOpen,
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,
@@ -519,5 +557,14 @@ export function useCatalogPageState() {
     // N-056: contexto de origem vindo da ideia, da coleção, do kit ou da home.
     origin, setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleCategory, toggleComparison, toggleParamValue, totalPages, updateParams,
     exactSku,
+    catalogMore: {
+      hasMore: catalogInfinite.hasMore,
+      // No modo continuo o recorte inicial tambem e "carregar mais" para o rodape;
+      // no modo paginado o estado vem do hook paginado, como antes.
+      loadingMore: catalogInfinite.loadingMore,
+      fetchNext: catalogInfinite.fetchNext,
+      onItemVisible: catalogInfinite.onItemVisible,
+      cursor: catalogInfinite.cursor,
+    },
   };
 }

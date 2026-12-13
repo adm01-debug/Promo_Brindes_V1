@@ -76,6 +76,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ci/render-workflow-docs.mjs`         | `node scripts/ci/render-workflow-docs.mjs --check`   | package.json:scripts (`npm run ci:docs`, `ci:docs:check`), .github/workflows/quality.yml; teste em `tests/render-workflow-docs.node.mjs` |
 | `scripts/database-drift-diff.mjs`             | `node scripts/database-drift-diff.mjs`               | .github/workflows/database-drift.yml; teste em `tests/database-drift-diff.node.mjs`                 |
 | `scripts/gerar-indice-etapas.mjs`             | `node scripts/gerar-indice-etapas.mjs`               | package.json:scripts (`npm run planos:indice`); guarda em `tests/planos-indice.node.mjs`            |
+| `scripts/generate-blurhashes.mjs`             | `node scripts/generate-blurhashes.mjs`               | Z-069: preenche o `blurhash` das texturas do feed; guarda em `tests/generate-blurhashes.node.mjs` (`--check` roda sem rede) |
 | `scripts/generate-database-dictionary.mjs`    | `node scripts/generate-database-dictionary.mjs`      | package.json:scripts                                                                 |
 | `scripts/generate-database-schema-doc.mjs`    | `node scripts/generate-database-schema-doc.mjs`      | package.json:scripts                                                                 |
 | `scripts/generate-site-api-jwt.mjs`           | `node scripts/generate-site-api-jwt.mjs`             | package.json:scripts                                                                 |

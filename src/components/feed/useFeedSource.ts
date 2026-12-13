@@ -14,12 +14,12 @@ const FEED_PAGE_SIZE = 24;
 /** Z-055/G15: título e resumo do último item; a lista de saídas é fixa aqui. */
 const CLOSING_ITEM = {
   title: 'Você chegou ao fim do feed',
-  summary: 'A gente não repete brinde para fingir que a lista não acaba. Escolha o próximo passo: ver como trabalhamos, falar com nosso time ou abrir o catálogo inteiro.',
+  summary: 'A gente não repete brinde para fingir que a lista não acaba. Quer ajuda para fechar? Escolha o próximo passo.',
   links: [
     { label: 'Como funciona a Promo', href: '/sobre' },
     { label: 'Falar com o time', href: '/contato' },
     { label: 'Catálogo inteiro', href: '/catalogo' },
-  ],
+  ] as Array<{ label: string; href: string; icon?: 'selecao' }>,
 };
 /**
  * Z-058/CA016: a primeira pergunta é "para quem é a sua campanha?" — quatro
@@ -96,9 +96,18 @@ export function useFeedSource(): FeedSource {
       feedItems.splice(13, 0, kitFeedItem(EDITORIAL_KIT));
     }
     // Z-055/G15: o feed termina com uma saída declarada, nunca com repetição.
-    feedItems.push({ kind: 'fecho', id: 'fecho-feed', ...CLOSING_ITEM });
+    // Z-065: no fim do feed a saída inclui a seleção da pessoa quando ela
+    // já guardou algo — o fecho ajuda a fechar, não só a navegar.
+    const closingLinks = cart.itemCount > 0
+      ? [
+          { label: `Ver minha seleção (${cart.itemCount})`, href: '/orcamento', icon: 'selecao' as const },
+          { label: 'Quero ajuda para fechar', href: '/contato' },
+          ...CLOSING_ITEM.links.slice(0, 1),
+        ]
+      : CLOSING_ITEM.links;
+    feedItems.push({ kind: 'fecho', id: 'fecho-feed', ...CLOSING_ITEM, links: closingLinks });
     return feedItems;
-  }, [auth.user, campaign, catalog.data.products, categories.data]);
+  }, [auth.user, campaign, cart.itemCount, catalog.data.products, categories.data]);
 
   const retry = () => {
     // `useCatalog` não expõe refetch; a Home também recarrega pela remontagem do

@@ -4,10 +4,21 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const script = resolve('scripts/check-performance-budget.mjs');
 const workspaces = [];
+
+// Os tetos moram no script (SSOT). Ler de la em vez de repetir os numeros aqui
+// evita que uma recalibracao aproveite no script e apodreca o teste em silencio.
+const scriptSource = readFileSync(script, 'utf8');
+function limit(name) {
+  const match = scriptSource.match(new RegExp(`\\b${name}: (\\d+)`));
+  assert.ok(match, `teto "${name}" nao encontrado em scripts/check-performance-budget.mjs`);
+  return Number(match[1]);
+}
+const kibPattern = (value) => value.toFixed(1).replace('.', '\\.');
 
 // O script localiza dist/ a partir do próprio caminho; cada cenário roda uma
 // cópia dele dentro de um workspace temporário com um dist/ sintético.
@@ -125,15 +136,19 @@ test('falha fechado quando o manifest aponta chunk que não foi medido', () => {
 });
 
 test('o perfil de pior caso só existe se diferenciar um bundle que a produção reprova', () => {
-  // 362,4 KiB de Brotli: acima do teto de produção (361) e abaixo do de pior
-  // caso (363). Sem este cenário, subir o teto de pior caso passaria despercebido por
-  // qualquer teste — os dois perfis devolveriam o mesmo veredito.
+  // Bundle no meio do caminho: acima do teto de producao e abaixo do de pior
+  // caso. Sem este cenario, o perfil de pior caso passaria sem prova de que muda
+  // o veredito ? os dois perfis devolveriam o mesmo resultado.
+  const size = (limit('javascriptBrotli') + limit('javascriptBrotliWorstCase')) / 2;
   const scenario = {
     files: { ...{ 'index-0a1b2c3d.js': compressible(1) },
-      ...Object.fromEntries(Array.from({ length: 8 }, (_, index) => [`lazy-${index}.js`, incompressible(45.3)])) },
+      ...Object.fromEntries(Array.from({ length: 8 }, (_, index) => [`lazy-${index}.js`, incompressible(size / 8)])) },
     manifest: entryOnly('index-0a1b2c3d.js'),
   };
-  assertRejected(check(scenario), /^JavaScript total \(Brotli\): 362\.4 KiB excede o limite de 361 KiB\.\n$/);
+  assertRejected(
+    check(scenario),
+    new RegExp(`^JavaScript total \\(Brotli\\): ${kibPattern(size)} KiB excede o limite de ${limit('javascriptBrotli')} KiB\\.\\n$`),
+  );
   assertApproved(check({ ...scenario, env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' } }));
 });
 
@@ -183,33 +198,58 @@ test('chunk compartilhado com a carga inicial nao e cobrado duas vezes na rota',
 test('cada teto reprova com exit 1 e nomeia a métrica estourada', () => {
   const entry = { 'index-0a1b2c3d.js': compressible(1) };
   const manifest = entryOnly('index-0a1b2c3d.js');
+  // A entrada (1 KiB) tambem entra na soma do JavaScript total.
+  const rawTotal = limit('javascriptRaw') + 2;
+  const brotliMid = (limit('javascriptBrotli') + limit('javascriptBrotliWorstCase')) / 2;
+  const entryRaw = limit('entryRaw') + 1;
+  const cssRaw = limit('cssRaw') + 1;
+  const cssBrotli = limit('cssBrotli') + 1;
+  const entryBrotli = limit('entryBrotli') + 1;
   for (const [scenario, pattern] of [
-    [{ files: { ...entry, 'a.css': compressible(223) }, manifest }, /^CSS total: 223\.0 KiB excede o limite de 222 KiB\.\n$/],
-    [{ files: { ...entry, 'a.js': compressible(617), 'b.js': compressible(634) }, manifest }, /^JavaScript total: 1252\.0 KiB excede o limite de 1250 KiB\.\n$/],
-    [{ files: { 'index-0a1b2c3d.js': compressible(343) }, manifest }, /^Bundle de entrada: 343\.0 KiB excede o limite de 342 KiB\.\n$/],
-    [{ files: { ...entry, 'a.css': incompressible(40) }, manifest }, /^CSS total \(Brotli\): 40\.0 KiB excede o limite de 39 KiB\.\n$/],
     [
-      { files: { ...entry, ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(51.8)])) }, manifest },
-      /^JavaScript total \(Brotli\): 362\.6 KiB excede o limite de 361 KiB\.\n$/,
+      { files: { ...entry, 'a.css': compressible(cssRaw) }, manifest },
+      new RegExp(`^CSS total: ${kibPattern(cssRaw)} KiB excede o limite de ${limit('cssRaw')} KiB\\.\\n$`),
     ],
-    [{ files: { 'index-0a1b2c3d.js': incompressible(93) }, manifest }, /^Bundle de entrada \(Brotli\): 93\.0 KiB excede o limite de 92 KiB\.\n$/],
+    [
+      { files: { ...entry, 'a.js': compressible((rawTotal - 1) / 2), 'b.js': compressible((rawTotal - 1) / 2) }, manifest },
+      new RegExp(`^JavaScript total: ${kibPattern(rawTotal)} KiB excede o limite de ${limit('javascriptRaw')} KiB\\.\\n$`),
+    ],
+    [
+      { files: { 'index-0a1b2c3d.js': compressible(entryRaw) }, manifest },
+      new RegExp(`^Bundle de entrada: ${kibPattern(entryRaw)} KiB excede o limite de ${limit('entryRaw')} KiB\\.\\n$`),
+    ],
+    [
+      { files: { ...entry, 'a.css': incompressible(cssBrotli) }, manifest },
+      new RegExp(`^CSS total \\(Brotli\\): ${kibPattern(cssBrotli)} KiB excede o limite de ${limit('cssBrotli')} KiB\\.\\n$`),
+    ],
     [
       {
-        files: { 'index-0a1b2c3d.js': incompressible(80), 'v1.js': incompressible(40), 'v2.js': incompressible(40) },
+        files: { ...entry, ...Object.fromEntries(Array.from({ length: 7 }, (_, index) => [`lazy-${index}.js`, incompressible(brotliMid / 7)])) },
+        manifest,
+      },
+      new RegExp(`^JavaScript total \\(Brotli\\): ${kibPattern(brotliMid)} KiB excede o limite de ${limit('javascriptBrotli')} KiB\\.\\n$`),
+    ],
+    [
+      { files: { 'index-0a1b2c3d.js': incompressible(entryBrotli) }, manifest },
+      new RegExp(`^Bundle de entrada \\(Brotli\\): ${kibPattern(entryBrotli)} KiB excede o limite de ${limit('entryBrotli')} KiB\\.\\n$`),
+    ],
+    [
+      {
+        files: { 'index-0a1b2c3d.js': incompressible((limit('initialBrotli') + 10) / 2), 'v1.js': incompressible((limit('initialBrotli') + 10) / 4), 'v2.js': incompressible((limit('initialBrotli') + 10) / 4) },
         manifest: {
           ...entryOnly('index-0a1b2c3d.js', { imports: ['a', 'b'] }),
           a: { file: 'assets/v1.js' },
           b: { file: 'assets/v2.js', imports: ['a', 'index.html'] },
         },
       },
-      /^JavaScript inicial \(Brotli\): 160\.0 KiB excede o limite de 150 KiB\.\n$/,
+      new RegExp(`^JavaScript inicial \\(Brotli\\): ${kibPattern(limit('initialBrotli') + 10)} KiB excede o limite de ${limit('initialBrotli')} KiB\\.\\n$`),
     ],
     [
       {
-        files: { ...entry, 'lazy.js': incompressible(51) },
+        files: { ...entry, 'lazy.js': incompressible(limit('largestAsyncBrotli') + 1) },
         manifest: { ...entryOnly('index-0a1b2c3d.js', { dynamicImports: ['l'] }), l: { file: 'assets/lazy.js', isDynamicEntry: true } },
       },
-      /^Maior chunk JavaScript assíncrono \(Brotli\): 51\.0 KiB excede o limite de 50 KiB\.\n$/,
+      new RegExp(`^Maior chunk JavaScript assíncrono \\(Brotli\\): ${kibPattern(limit('largestAsyncBrotli') + 1)} KiB excede o limite de ${limit('largestAsyncBrotli')} KiB\\.\\n$`),
     ],
   ]) {
     assertRejected(check(scenario), pattern);

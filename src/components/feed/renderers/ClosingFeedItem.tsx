@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, MessageCircleMore } from 'lucide-react';
+import { ArrowRight, ClipboardList, Compass, MessageCircleMore } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
 
@@ -22,7 +22,7 @@ export function ClosingFeedItem({ item }: { item: FeedItem; context: FeedRenderC
           {item.links.map((link) => (
             <li key={link.href}>
               <Link className="button button--outline button--compact" to={link.href}>
-                <MessageCircleMore size={16} aria-hidden="true" />
+                {link.icon === 'selecao' ? <ClipboardList size={16} aria-hidden="true" /> : <MessageCircleMore size={16} aria-hidden="true" />}
                 <span>{link.label}</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>

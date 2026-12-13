@@ -116,6 +116,8 @@ export interface ProductRow {
   capacity_ml: number | null;
   weight_g: number | null;
   created_at?: string | null;
+  /** Z-069: a view pode publicar o hash do placeholder; ausente = sem placeholder. */
+  blurhash?: string | null;
 }
 
 export interface CatalogQuery {
@@ -219,6 +221,7 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
       'Um brinde pensado para valorizar a presença da sua marca.',
     shortDescription,
     imageUrl: images[0] || '/images/product-placeholder.svg',
+    blurhash: typeof row.blurhash === 'string' && row.blurhash ? row.blurhash : undefined,
     images: images.length ? images : ['/images/product-placeholder.svg'],
     categoryId: row.category_id,
     mainCategoryId: row.main_category_id,

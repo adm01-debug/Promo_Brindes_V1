@@ -8,7 +8,10 @@ const feedback = readFileSync(join(process.cwd(), 'src/components/CatalogFeedbac
 /** N-138 (WCAG 2.4.3): o resultado de uma busca chega a quem não vê a tela. */
 describe('N-138 · foco programático em resultados, vazio e erro', () => {
   it('nova busca ou nova carga leva o foco ao resultado', () => {
-    expect(page).toContain('const key = `${query}|${exactSku}|${catalogLoading}`;');
+    // Z-060: a chave guarda so a consulta; o estado de carregamento virou guarda
+    // propria, senao "ver mais" na lista continua devolvia o foco ao titulo.
+    expect(page).toContain('const key = `${query}|${exactSku}`;');
+    expect(page).toContain('if (catalogLoading) return;');
     expect(page).toContain("querySelector<HTMLElement>('[data-catalog-outcome]')");
   });
 

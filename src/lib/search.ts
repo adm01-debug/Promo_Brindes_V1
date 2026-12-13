@@ -1,4 +1,5 @@
 import type { Category } from '../types';
+import type { CampaignSelection } from './campaignPresets';
 
 const CONTEXT_WORDS = new Set([
   'a', 'acao', 'acoes', 'as', 'ate', 'brinde', 'brindes', 'campanha', 'cliente', 'clientes',
@@ -52,8 +53,10 @@ export interface SearchSuggestion {
   id: string;
   label: string;
   value: string;
-  kind: 'query' | 'idea' | 'category';
+  kind: 'query' | 'idea' | 'category' | 'campaign';
   categoryId?: string;
+  /** Z-063: recorte de campanha que a sugestao de intencao aplica no catalogo. */
+  campaign?: CampaignSelection;
 }
 
 export function normalizeSearchText(value: string): string {

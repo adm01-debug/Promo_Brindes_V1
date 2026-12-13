@@ -18,7 +18,9 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
+    // Z-060: a flag entra no preview do e2e para o modo continuo do celular
+    // ser exercitado; no desktop a paginacao numerada continua igual.
+    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests VITE_CATALOGO_CONTINUO=on npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
     url: baseURL,
     // Em paralelo, use PLAYWRIGHT_PORT=4176 (ou outro valor) para isolar cada
     // execução. Reaproveitar um preview desconhecido mascara o build testado.
