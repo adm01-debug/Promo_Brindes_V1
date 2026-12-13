@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 17:15 UTC · HEAD em `188cf732` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 20:31 UTC · HEAD em `8a67c892` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 68 | 232 |
-| **Total** | **690** | **458** | **232** |
+| Plano Z — `docs/plano-z/` | 300 | 70 | 230 |
+| **Total** | **690** | **460** | **230** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -264,13 +264,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-028` | [baixo · S] · Documentar a política de retorno | `docs/agentes/regras-dominio.md:69`<br>`src/components/Layout.tsx:152` |
 | `N-029` | [alto · M] · Ligar as sobreposições ao histórico | `src/components/Layout.tsx:215`<br>`src/components/ProductGallery.tsx:44`<br>`src/components/QuoteDrawer.tsx:120` |
 | `N-030` | [alto · S] · Comitar o que foi digitado antes de qualquer fechamento | `src/components/QuoteDrawer.test.tsx:176`<br>`src/components/QuoteDrawer.tsx:46` |
-| `N-031` | [alto · S] · Não abrir o painel a cada produto adicionado | `src/components/Layout.addNotice.test.tsx:29`<br>`src/components/Layout.tsx:432`<br>`src/context/QuoteCartAddNotice.test.tsx:1` |
+| `N-031` | [alto · S] · Não abrir o painel a cada produto adicionado | `e2e/feed-to-briefing.mobile.spec.ts:60`<br>`src/components/Layout.addNotice.test.tsx:29`<br>`src/components/Layout.tsx:432` |
 | `N-032` | [alto · L] · Um componente único de sobreposição | `src/components/Layout.tsx:249`<br>`src/components/QuoteDrawer.tsx:123`<br>`src/components/SavedSelections.tsx:60` |
 | `N-033` | [médio · S] · Travamento de rolagem com contagem de camadas | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | [médio · M] · Impedir duas sobreposições modais ao mesmo tempo | `src/components/Layout.scrollLock.test.tsx:13`<br>`src/components/Layout.tsx:109` |
 | `N-035` | [médio · S] · Fundo escurecido e fechar ao toque fora no menu de celular | `src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.tsx:219`<br>`src/components/Layout.tsx:330` |
 | `N-036` | [médio · S] · Menu de celular com rolagem interna | `src/components/Layout.tsx:51`<br>`tests/scripts/menu-rolagem-propria.test.ts:5`<br>`tests/ui/menu-movel-rolagem.test.tsx:21` |
-| `N-037` | [médio · S] · Aviso de desfazer não pode ficar sob o painel | `src/components/Layout.tsx:434` |
+| `N-037` | [médio · S] · Aviso de desfazer não pode ficar sob o painel | `e2e/feed-to-briefing.mobile.spec.ts:75`<br>`src/components/Layout.tsx:434` |
 | `N-038` | [médio · S] · Escala de camadas em variáveis | `src/styles/README.md:6` |
 | `N-039` | [médio · S] · Avisos com pausa e duração mínima | `src/components/Layout.tsx:202`<br>`src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:54` |
 | `N-040` | [médio · S] · Retorno de foco com verificação de existência | `src/lib/overlayDismiss.test.ts:75`<br>`src/lib/overlayDismiss.ts:49` |
@@ -423,7 +423,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-187` | [médio · S] · Fechar sobreposição tocando fora, de forma confiável no iOS | `src/lib/overlayDismiss.test.ts:43`<br>`src/lib/overlayDismiss.ts:25` |
 | `N-188` | [médio · M] · Rolagem aninhada no painel de filtros | `tests/scripts/areas-seguras-e-camadas.test.ts:55` |
 | `N-189` | [médio · M] · Modo horizontal e faixa de tablet | `tests/scripts/areas-seguras-e-camadas.test.ts:69` |
-| `N-190` | [médio · M] · Testes em tablet, modo horizontal e largura estreita | `e2e/viewports.spec.ts:4`<br>`e2e/viewports.spec.ts:41`<br>`e2e/viewports.spec.ts:55` |
+| `N-190` | [médio · M] · Testes em tablet, modo horizontal e largura estreita | `e2e/helpers/overflow.ts:3`<br>`e2e/viewports.spec.ts:5`<br>`e2e/viewports.spec.ts:23` |
 | `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:77`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
 | `N-192` | [alto · M] · Abrir a seleção passa a ser um evento | `src/components/Layout.tsx:220`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | [alto · S] · Abandono de etapa visível | `src/lib/analytics.ts:21` |
@@ -454,13 +454,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-027` | Mandar o pack do produto (WhatsApp, Instagram) (pedido do dono, 02/12; número reaproveitado da etapa Tailwind, cancelada por ZD-01) | `e2e/product-detail.spec.ts:40`<br>`scripts/check-performance-budget.mjs:192`<br>`scripts/check-performance-budget.mjs:356` |
 | `Z-028` | Orçamento de performance por rota nova | `scripts/check-performance-budget.mjs:43` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/aiProvider.ts:2`<br>`api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2` |
-| `Z-051` | Casca `FeedShell` | `e2e/feed-shell.mobile.spec.ts:4`<br>`e2e/viewports.spec.ts:37`<br>`scripts/check-performance-budget.mjs:198` |
-| `Z-052` | Tipos de item do feed e registro de renderizadores | `scripts/check-performance-budget.mjs:371`<br>`scripts/check-performance-budget.mjs:536`<br>`src/components/feed/feedItems.test.tsx:46` |
+| `Z-051` | Casca `FeedShell` | `e2e/feed-shell.mobile.spec.ts:4`<br>`e2e/viewports.spec.ts:19`<br>`scripts/check-performance-budget.mjs:198` |
+| `Z-052` | Tipos de item do feed e registro de renderizadores | `e2e/feed-to-briefing.mobile.spec.ts:38`<br>`scripts/check-performance-budget.mjs:371`<br>`scripts/check-performance-budget.mjs:536` |
 | `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:14`<br>`src/components/feed/FeedBar.tsx:10` |
 | `Z-054` | Barra lateral do item (salvar, compartilhar, abrir) | `e2e/feed-shell.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:203`<br>`scripts/check-performance-budget.mjs:376` |
 | `Z-055` | Home mobile passa a ser o feed (atrás da flag) | `scripts/check-performance-budget.mjs:416`<br>`src/App.tsx:190`<br>`src/components/BrandManifesto.tsx:5` |
-| `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `e2e/feed-shell.mobile.spec.ts:12`<br>`e2e/feed-shell.mobile.spec.ts:161`<br>`src/components/feed/FeedJourneyChip.test.tsx:5` |
-| `Z-059` | Item "ideia" e item "kit" | `e2e/feed-editorial.mobile.spec.ts:4`<br>`src/components/feed/feedItems.ts:41`<br>`src/components/feed/feedItems.ts:43` |
+| `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `e2e/feed-shell.mobile.spec.ts:12`<br>`e2e/feed-shell.mobile.spec.ts:161`<br>`e2e/feed-to-briefing.mobile.spec.ts:33` |
+| `Z-059` | Item "ideia" e item "kit" | `e2e/feed-editorial.mobile.spec.ts:4`<br>`e2e/feed-to-briefing.mobile.spec.ts:38`<br>`src/components/feed/feedItems.ts:41` |
 | `Z-060` | Catálogo mobile vira rolagem contínua (atrás da flag) | `e2e/catalog-continuo.spec.ts:4`<br>`e2e/performance-network.spec.ts:95`<br>`e2e/smoke.spec.ts:2346` |
 | `Z-061` | Cursor em vez de página no `useCatalog` | `e2e/catalog-continuo.spec.ts:87`<br>`e2e/catalog-continuo.spec.ts:101`<br>`e2e/catalog-continuo.spec.ts:114` |
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:5`<br>`src/components/feed/FilterChips.tsx:18` |
@@ -471,15 +471,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:208`<br>`scripts/check-performance-budget.mjs:546`<br>`scripts/generate-blurhashes.mjs:2` |
-| `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:145`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
-| `Z-071` | Som nunca sozinho | `scripts/check-performance-budget.mjs:12`<br>`src/components/media/ShortVideo.test.tsx:138`<br>`src/components/media/ShortVideo.tsx:52` |
-| `Z-072` | Compartilhar item do feed | `src/App.tsx:159`<br>`src/components/feed/FeedItemActions.tsx:73`<br>`src/lib/analytics.test.ts:253` |
-| `Z-073` | Salvar com motivo (opcional) | `src/components/QuoteDrawer.test.tsx:107`<br>`src/components/QuoteDrawer.tsx:44`<br>`src/components/QuoteReasonPicker.tsx:14` |
-| `Z-074` | Ranking local da visita | `src/components/feed/FeedItemActions.tsx:43`<br>`src/components/feed/FeedItemActions.tsx:228`<br>`src/components/feed/FeedShell.tsx:103` |
-| `Z-075` | Eventos de visualização | `src/components/feed/FeedShell.tsx:176`<br>`src/lib/feedViews.test.ts:11`<br>`src/lib/feedViews.ts:4` |
+| `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:155`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
+| `Z-071` | Som nunca sozinho | `scripts/check-performance-budget.mjs:12`<br>`scripts/check-performance-budget.mjs:557`<br>`src/components/media/ShortVideo.test.tsx:138` |
+| `Z-072` | Compartilhar item do feed | `src/App.tsx:159`<br>`src/components/feed/FeedItemActions.tsx:74`<br>`src/lib/analytics.test.ts:253` |
+| `Z-073` | Salvar com motivo (opcional) | `e2e/feed-to-briefing.mobile.spec.ts:59`<br>`src/components/QuoteDrawer.test.tsx:107`<br>`src/components/QuoteDrawer.tsx:44` |
+| `Z-074` | Ranking local da visita | `src/components/feed/FeedItemActions.tsx:44`<br>`src/components/feed/FeedItemActions.tsx:231`<br>`src/components/feed/FeedShell.tsx:113` |
+| `Z-075` | Eventos de visualização | `src/components/feed/FeedShell.tsx:186`<br>`src/lib/feedViews.test.ts:11`<br>`src/lib/feedViews.ts:4` |
 | `Z-076` | Acessibilidade do feed | `e2e/feed-a11y.mobile.spec.ts:5`<br>`scripts/check-performance-budget.mjs:13` |
+| `Z-077` | Desempenho do feed | `e2e/feed-viewports.mobile.spec.ts:5`<br>`e2e/feed-viewports.mobile.spec.ts:48`<br>`e2e/helpers/overflow.ts:3` |
 | `Z-079` | Experiência 12 no feed: falha de carga | `e2e/feed-shell.mobile.spec.ts:14`<br>`e2e/feed-shell.mobile.spec.ts:198`<br>`src/components/feed/FeedShell.test.tsx:137` |
 | `Z-080` | Link "versão completa" no mobile | `e2e/feed-shell.mobile.spec.ts:183`<br>`scripts/check-performance-budget.mjs:12`<br>`src/components/MobileHomeGate.test.tsx:97` |
+| `Z-081` | Spec e2e do fluxo feed → salvar → briefing | `e2e/feed-to-briefing.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:557` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:353`<br>`scripts/check-performance-budget.mjs:524`<br>`scripts/check-performance-budget.mjs:555` |
 | `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |
