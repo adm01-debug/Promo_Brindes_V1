@@ -11,6 +11,10 @@ const feedProducts: CatalogProduct[] = [
 
 // Z-058: a pergunta de campanha é o item 1; os testes de produto começam no
 // item seguinte para continuarem falando do mesmo brinde de antes.
+// Z-079: o catalogo responde, mas a rede cai depois 'e a tela precisa continuar
+// com o conteudo que mora no aparelho.
+const PRODUCTS_ROUTE = /\/rest\/v1\/v_(?:site_)?products_public\?/;
+
 async function advancePastQuestion(page: import('@playwright/test').Page) {
   const viewport = page.getByRole('group', { name: 'Feed de brindes' });
   await viewport.focus();
@@ -174,5 +178,37 @@ test.describe('feed de tela cheia', () => {
     await page.getByRole('button', { name: /Trocar/ }).click();
     await expect(page.getByRole('heading', { name: 'Para quem é a sua campanha?' })).toBeVisible();
     await expect(page.getByText('seu kit de boas-vindas')).toBeHidden();
+  });
+
+  test('falha do catalogo mostra conteudo local e volta sozinho quando a rede retorna (Z-079)', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed e a experiencia de celular');
+    // Categorias respondem; os produtos caem. Sem o mock do catalogo inteiro
+    // para o abort nao disputar a mesma rota.
+    await page.route('**/rest/v1/categories?**', (route) => route.fulfill({
+      contentType: 'application/json',
+      headers: { 'content-range': '0-0/1' },
+      body: JSON.stringify([{ id: '11111111-1111-4111-8111-111111111111', name: 'Tecnologia', parent_id: null }]),
+    }));
+    const abortar = (route: import('@playwright/test').Route) => route.abort();
+    await page.route(PRODUCTS_ROUTE, abortar);
+    await page.goto('/feed');
+
+    const aviso = page.getByRole('main').getByRole('status');
+    await expect(aviso).toContainText('A loja está fora do ar agora');
+    // Ideia e radar de novidades ficam no bundle, entao aparecem mesmo sem servidor.
+    const local = page.getByRole('main');
+    await expect(local.getByRole('link', { name: 'Ver a ideia' })).toBeVisible();
+    await expect(local.getByRole('link', { name: 'Ver a tendência' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Tentar de novo' })).toBeVisible();
+
+    // Rede de volta: o proprio navegador avisa e a tela tenta de novo sozinha.
+    await page.unroute(PRODUCTS_ROUTE, abortar);
+    await page.route(PRODUCTS_ROUTE, (route) => route.fulfill({
+      contentType: 'application/json',
+      headers: { 'content-range': `0-${feedProducts.length - 1}/${feedProducts.length}` },
+      body: JSON.stringify(feedProducts),
+    }));
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect(local.getByRole('status')).toHaveText(/Item 1 de/);
   });
 });
