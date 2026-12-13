@@ -14,6 +14,7 @@ import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
+import { trackShareLandingOnce } from './lib/shareLanding';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
@@ -155,6 +156,16 @@ function SessionStartTracker() {
   return null;
 }
 
+// Z-072: quem chega por link compartilhado conta a origem uma vez por sessão;
+// o painel de UTM do Vercel s? existe no plano add-on.
+function ShareLandingTracker() {
+  const { search } = useLocation();
+  useEffect(() => {
+    trackShareLandingOnce(search);
+  }, [search]);
+  return null;
+}
+
 export default function App() {
   return (
     <StrictMode>
@@ -164,6 +175,7 @@ export default function App() {
             <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
+            <ShareLandingTracker />
             <ScrollManager />
             <RouteAnnouncer />
             {/* E-172: a barreira da rota fica dentro do layout, para que um erro

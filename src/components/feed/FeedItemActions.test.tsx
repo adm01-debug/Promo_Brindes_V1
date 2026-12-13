@@ -121,7 +121,7 @@ describe('barra lateral do item (Z-054)', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Compartilhar Caneca térmica/ }));
     });
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('https://promo.test/produto/caneca-termica');
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('https://promo.test/produto/caneca-termica?o=feed');
     expect(mocks.track).toHaveBeenCalledWith('feed_item_share', { item_tipo: 'produto', mode: 'copy' });
   });
 
@@ -135,7 +135,7 @@ describe('barra lateral do item (Z-054)', () => {
     expect(share).toHaveBeenCalledWith({
       title: 'Caneca térmica',
       text: 'Aço inox 500 ml',
-      url: 'https://promo.test/produto/caneca-termica',
+      url: 'https://promo.test/produto/caneca-termica?o=feed',
     });
     expect(mocks.track).toHaveBeenCalledWith('feed_item_share', { item_tipo: 'produto', mode: 'native' });
   });
