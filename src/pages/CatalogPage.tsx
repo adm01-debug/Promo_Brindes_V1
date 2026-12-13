@@ -271,7 +271,7 @@ export default function CatalogPage() {
           {!catalogError && listProducts.length > 0 && (!catalogLoading || catalogoContinuo) && <>
             {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
                 vez de virar esqueleto — o visitante não perde a referência. */}
-            <div ref={resultsGridRef} className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || catalogLoading || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{listProducts.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
+            <div ref={resultsGridRef} className={`product-grid${catalog.stale ? ' is-updating' : ''}`} aria-busy={catalog.stale || undefined} style={catalog.stale ? { opacity: 0.55 } : undefined}>{listProducts.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} categoryName={categoryNameById.get(product.mainCategoryId || '')} comparison={comparisonProps(product)} />)}</div>
             {catalogoContinuo && listProducts.length > 0 && (
               <div className="catalog-load-more">
                 {(catalogMore.hasMore || catalogMore.loadingMore) && (

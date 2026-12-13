@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogProduct } from '../types';
 import type { CatalogQuery, CatalogResult } from './catalog';
 
@@ -12,6 +12,10 @@ vi.mock('./catalog', () => ({
 }));
 
 const { useCatalogInfinite } = await import('./catalogInfinite');
+const { clearCatalogCache } = await import('./hooks');
+
+// O cache E-126 e do modulo: um teste nao pode herdar a lista do anterior.
+beforeEach(() => clearCatalogCache());
 
 function produtos(prefix: string, count: number) {
   return Array.from({ length: count }, (_, index) => ({
@@ -70,6 +74,47 @@ describe('Z-061: useCatalogInfinite', () => {
     // A página 2 repetiu o 12º item; ele não entra duas vezes.
     expect(result.current.products.map((item) => item.id).slice(11)).toEqual(['p12', 'q1', 'q2']);
     expect(result.current.hasMore).toBe(false);
+  });
+
+  it('o primeiro render já se declara carregando e o estado não herda o recorte anterior', async () => {
+    // Regressão Z-061: começando em loading:false a tela pintava "0 produtos" e o
+    // funil registrava catalog_result_viewed antes da primeira resposta.
+    let liberar = () => {};
+    fetchCatalog.mockImplementationOnce(() => new Promise((resolve) => {
+      liberar = () => resolve(pagina(1, produtos('p', 12), 24));
+    }));
+    const { result } = renderHook(() => useCatalogInfinite({ pageSize: 12 }));
+    expect(result.current.loading).toBe(true);
+    expect(result.current.products).toHaveLength(0);
+    // Nada carregado ainda: a tela mostra o esqueleto. `stale` so vale para uma
+    // lista de outro recorte (igual ao useCatalog); o funil depende de `loading`,
+    // que ja nasce verdadeiro, por isso o evento nao sai com total 0.
+    expect(result.current.stale).toBe(false);
+    liberar();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.products).toHaveLength(12);
+  });
+
+  it('troca de recorte marca o estado anterior como desatualizado até a resposta nova', async () => {
+    let liberarNova = () => {};
+    fetchCatalog
+      .mockResolvedValueOnce(pagina(1, produtos('p', 3), 3))
+      .mockImplementationOnce(() => new Promise((resolve) => {
+        liberarNova = () => resolve(pagina(1, produtos('q', 2), 2));
+      }));
+    const { result, rerender } = renderHook(({ search }) => useCatalogInfinite({ search, pageSize: 12 }), {
+      initialProps: { search: 'caneca' as string },
+    });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    rerender({ search: 'garrafa' });
+    // Enquanto a primeira pagina do recorte novo nao chega, a lista em tela e a
+    // anterior e por isso conta como desatualizada.
+    await waitFor(() => expect(fetchCatalog).toHaveBeenCalledTimes(2));
+    expect(result.current.stale).toBe(true);
+    expect(result.current.products.map((item) => item.id)).toEqual(['p1', 'p2', 'p3']);
+    liberarNova();
+    await waitFor(() => expect(result.current.stale).toBe(false));
+    expect(result.current.products.map((item) => item.id)).toEqual(['q1', 'q2']);
   });
 
   it('pede o próximo recorte a quatro itens do fim e não dispara duas vezes', async () => {

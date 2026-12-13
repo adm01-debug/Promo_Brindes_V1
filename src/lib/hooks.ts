@@ -19,6 +19,11 @@ export function errorMessage(error: unknown): string {
 const CATALOG_CACHE_LIMIT = 30;
 const catalogCache = new Map<string, CatalogResult>();
 
+/** E-126: leitura do cache pelo catalogo continuo do celular. */
+export function peekCatalog(queryKey: string): CatalogResult | undefined {
+  return catalogCache.get(queryKey);
+}
+
 export function rememberCatalog(queryKey: string, data: CatalogResult) {
   catalogCache.delete(queryKey);
   catalogCache.set(queryKey, data);

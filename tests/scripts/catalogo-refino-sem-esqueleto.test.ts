@@ -12,7 +12,9 @@ describe('refino sem apagar a grade (N-090)', () => {
 
   it('a grade anterior fica marcada como em atualização e anuncia o estado', () => {
     expect(fonte).toMatch(/catalog\.stale \? ' is-updating' : ''/);
-    expect(fonte).toMatch(/aria-busy=\{catalog\.stale \|\| catalogLoading \|\| undefined\}/);
+    // Z-061: so a lista que descreve outra consulta anuncia atualizacao; a
+    // revalidacao em segundo plano com a lista certa na tela nao marca a grade.
+    expect(fonte).toMatch(/aria-busy=\{catalog\.stale \|\| undefined\}/);
     expect(fonte).toMatch(/opacity: 0\.55/);
   });
 

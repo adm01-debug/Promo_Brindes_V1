@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchCatalog, type CatalogQuery } from './catalog';
 import { appendCatalogPage, catalogCursorOf, type CatalogCursor } from './catalogRanking';
-import { errorMessage, rememberCatalog } from './hooks';
+import { errorMessage, peekCatalog, rememberCatalog } from './hooks';
 import type { CatalogProduct } from '../types';
 
 export interface CatalogInfiniteOptions {
@@ -19,6 +19,7 @@ export interface CatalogInfiniteState {
   loading: boolean;
   loadingMore: boolean;
   error: string | null;
+  stale: boolean;
   hasMore: boolean;
   /** Posicao estavel do ultimo item carregado (pontuacao, id). */
   cursor: CatalogCursor | null;
@@ -33,11 +34,13 @@ interface InfiniteInternalState {
   loading: boolean;
   loadingMore: boolean;
   error: string | null;
+  /** Consulta que este estado descreve; alimenta `stale` como no useCatalog. */
+  queryKey: string;
 }
 
-const EMPTY_INFINITE: InfiniteInternalState = {
-  products: [], total: 0, page: 0, loading: false, loadingMore: false, error: null,
-};
+function emptyState(queryKey: string, loading = false): InfiniteInternalState {
+  return { products: [], total: 0, page: 0, loading, loadingMore: false, error: null, queryKey };
+}
 
 /**
  * Z-061: rolagem continua do catalogo. O chamador nao escolhe pagina: pede o
@@ -51,7 +54,17 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
   const refreshKey = options.refreshKey ?? 0;
   // query e literal novo a cada render: a chave estavel evita refazer a consulta.
   const queryKey = JSON.stringify({ ...query, pageSize });
-  const [state, setState] = useState<InfiniteInternalState>(EMPTY_INFINITE);
+  // Z-061 (correcao): o primeiro render precisa ja dizer que esta carregando.
+  // Sem isso a tela pintava "0 produtos" e o funil registrava
+  // `catalog_result_viewed` com total 0 antes da primeira resposta.
+  const [state, setState] = useState<InfiniteInternalState>(() => {
+    // E-126: voltar da ficha para o catalogo no celular mostra na hora a lista
+    // que ja estava carregada (o useCatalog faz o mesmo pelo cache).
+    const cached = enabled ? peekCatalog(queryKey) : undefined;
+    return cached
+      ? { products: cached.products, total: cached.total, page: 1, loading: false, loadingMore: false, error: null, queryKey }
+      : emptyState(queryKey, enabled);
+  });
   const stateRef = useRef(state);
   stateRef.current = state;
   const busyRef = useRef(false);
@@ -73,6 +86,7 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
           loading: false,
           loadingMore: false,
           error: null,
+          queryKey,
         }));
         if (!target.append) rememberCatalog(queryKey, data);
       })
@@ -80,7 +94,7 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
         busyRef.current = false;
         if (signal?.aborted) return;
         // Falha no meio da rolagem nao apaga o que ja esta na tela.
-        setState((current) => ({ ...current, loading: false, loadingMore: false, error: errorMessage(error) }));
+        setState((current) => ({ ...current, loading: false, loadingMore: false, error: errorMessage(error), queryKey }));
       });
     // query entra por closure junto da chave estavel, como no useCatalog.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,14 +103,17 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
   useEffect(() => {
     if (!enabled) {
       busyRef.current = false;
-      setState(EMPTY_INFINITE);
+      setState(emptyState(queryKey));
       return;
     }
     const controller = new AbortController();
-    setState(EMPTY_INFINITE);
+    // Z-061: a tela so volta ao esqueleto quando nao ha nada para mostrar; num
+    // recorte novo a lista anterior continua ate a primeira pagina chegar, e
+    // `stale` avisa quem consome que ela ainda descreve o recorte antigo.
+    setState((current) => (current.products.length > 0 ? current : emptyState(queryKey, true)));
     load(1, { append: false }, controller.signal);
     return () => controller.abort();
-  }, [enabled, load, refreshKey]);
+  }, [enabled, load, queryKey, refreshKey]);
 
   const fetchNext = useCallback(() => {
     const current = stateRef.current;
@@ -124,6 +141,10 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
     loading: state.loading,
     loadingMore: state.loadingMore,
     error: state.error,
+    // Z-061: `stale` tem o mesmo sentido do useCatalog - a lista em tela ainda
+    // descreve a consulta anterior. Semeada do cache, ela ja descreve a consulta
+    // atual e a revalidacao em segundo plano nao a marca como velha.
+    stale: state.queryKey !== queryKey,
     hasMore: state.total > 0 && state.products.length < state.total,
     cursor,
     fetchNext,

@@ -250,9 +250,9 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
     },
     loading: catalogLoading,
     error: catalogError,
-    stale: catalogoContinuo ? catalogInfinite.loading && catalogInfinite.products.length > 0 : catalog.stale,
+    stale: catalogoContinuo ? catalogInfinite.stale : catalog.stale,
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [catalog, catalogError, catalogInfinite.loading, catalogInfinite.products.length, catalogInfinite.total, catalogoContinuo, rankedCatalogProducts]);
+  }), [catalog, catalogError, catalogInfinite.loading, catalogInfinite.products.length, catalogInfinite.stale, catalogInfinite.total, catalogoContinuo, rankedCatalogProducts]);
   const categoryNameById = useMemo(() => new Map(categories.data.map((item) => [item.id, item.name])), [categories.data]);
   const selectedCategoryId = selectedCategoryIds[0];
   const selectedCategoryName = selectedCategoryIds.length === 1 && selectedCategoryId ? categoryNameById.get(selectedCategoryId) || categoryNameParam : '';
@@ -559,6 +559,8 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
     exactSku,
     catalogMore: {
       hasMore: catalogInfinite.hasMore,
+      // No modo continuo o recorte inicial tambem e "carregar mais" para o rodape;
+      // no modo paginado o estado vem do hook paginado, como antes.
       loadingMore: catalogInfinite.loadingMore,
       fetchNext: catalogInfinite.fetchNext,
       onItemVisible: catalogInfinite.onItemVisible,
