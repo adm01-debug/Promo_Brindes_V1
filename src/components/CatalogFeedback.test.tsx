@@ -50,3 +50,20 @@ describe('estado vazio do catálogo (NOVO-CA-22)', () => {
     expect(screen.queryByRole('link', { name: /briefing/i })).toBeNull();
   });
 });
+
+describe('estado vazio inteligente (Z-064)', () => {
+  it('oferece ate 3 buscas parecidas e aplica a escolhida', () => {
+    const aplicar = vi.fn();
+    render(<MemoryRouter><CatalogEmpty similarSearches={['Brinde tech para evento', 'Brinde para colaboradores', 'Brinde de fim de ano', 'quarta']} onApplySimilar={aplicar} /></MemoryRouter>);
+    const lista = screen.getByRole('list', { name: /buscas parecidas/i });
+    expect(lista.querySelectorAll('li')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: /brinde para colaboradores/i }));
+    expect(aplicar).toHaveBeenCalledWith('Brinde para colaboradores');
+  });
+
+  it('nao repete a correcao de digitacao ja oferecida e leva a descrever a busca', () => {
+    render(<MemoryRouter><CatalogEmpty suggestion="squeeze" onApplySuggestion={() => undefined} similarSearches={['squeeze']} onApplySimilar={() => undefined} describePath="/contato" /></MemoryRouter>);
+    expect(screen.queryByRole('list', { name: /buscas parecidas/i })).toBeNull();
+    expect(screen.getByRole('link', { name: /descrever o que procuro/i })).toHaveAttribute('href', '/contato');
+  });
+});

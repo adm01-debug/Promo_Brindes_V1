@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { LoadingSurface } from './LoadingSurface';
 import { Link } from 'react-router-dom';
 import { AlertCircle, PackageSearch, RefreshCw } from 'lucide-react';
 import { trackFunnelEvent, type LoadSurface } from '../lib/analytics';
@@ -9,17 +10,6 @@ function loadSurfaceFor(pathname: string): LoadSurface {
   if (/^\/produto\//i.test(pathname)) return 'product';
   if (/^\/ideias\//i.test(pathname)) return 'idea';
   return 'catalog';
-}
-
-// N-087: todo esqueleto nasce anunciado pelo mesmo contrato. Os quadros internos
-// são decorativos; a região carrega o texto que o leitor de tela lê.
-export function LoadingSurface({ label, busy = true, className, children }: { label: string; busy?: boolean; className?: string; children: ReactNode }) {
-  return (
-    <div className={className} role="status" aria-live="polite" aria-busy={busy} aria-label={label}>
-      <span className="sr-only">{label}…</span>
-      <div aria-hidden="true" className="loading-surface__frames">{children}</div>
-    </div>
-  );
 }
 
 // N-085..N-087: esqueleto da ficha com as três colunas reais e a linha da trilha
@@ -98,7 +88,10 @@ export interface CatalogEmptyFilter {
   remove: () => void;
 }
 
-export function CatalogEmpty({ onClear, filters, suggestion, onApplySuggestion, skuQuery, onApplySkuQuery, briefingPath }: { onClear?: () => void; filters?: CatalogEmptyFilter[]; suggestion?: string | null; onApplySuggestion?: () => void; skuQuery?: string | null; onApplySkuQuery?: () => void; briefingPath?: string | null }) {
+export function CatalogEmpty({ onClear, filters, suggestion, onApplySuggestion, similarSearches, onApplySimilar, describePath, skuQuery, onApplySkuQuery, briefingPath }: { onClear?: () => void; filters?: CatalogEmptyFilter[]; suggestion?: string | null; onApplySuggestion?: () => void; similarSearches?: string[]; onApplySimilar?: (label: string) => void; describePath?: string | null; skuQuery?: string | null; onApplySkuQuery?: () => void; briefingPath?: string | null }) {
+  // Z-064: ate 3 intencoes parecidas em vez de uma so correcao de digitacao; a
+  // primeira ja vem pela ordem de proximidade do corpus editorial.
+  const similar = (similarSearches ?? []).filter((item) => item !== suggestion).slice(0, 3);
   return (
     // N-138: o bloco vazio recebe foco programático quando aparece.
     <div className="catalog-message" tabIndex={-1} data-catalog-outcome="empty">
@@ -113,6 +106,12 @@ export function CatalogEmpty({ onClear, filters, suggestion, onApplySuggestion, 
           {filters.map((item) => <li key={item.key}><button type="button" className="text-button" onClick={item.remove} aria-label={`Remover filtro ${item.label}`}>Remover {item.label}</button></li>)}
         </ul>
       )}
+      {similar.length > 0 && onApplySimilar && (
+        <ul className="catalog-message__filters" aria-label="Buscas parecidas">
+          {similar.map((item) => <li key={item}><button type="button" className="text-button" onClick={() => onApplySimilar(item)}>Tente “{item}”</button></li>)}
+        </ul>
+      )}
+      {describePath && <Link className="text-button" to={describePath}>Descrever o que procuro</Link>}
       {onClear && <button type="button" className="button button--outline" onClick={onClear}>Limpar filtros</button>}
       {briefingPath && <Link className="text-button" to={briefingPath}>Nao achou? Revise o seu briefing</Link>}
     </div>

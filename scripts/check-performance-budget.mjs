@@ -357,7 +357,12 @@ try {
   // inferior e a detecção de webview ao chunk do feed; o build desta branch
   // mediu 1243,2 KiB raw. 1250 mantém ~6,8 KiB de folga e os 7 KiB de diferença
   // entre produção e pior caso das recalibrações anteriores.
-  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1257 : 1250));
+  // Recalibrado em 13/12/2026 de 1250/1257 para 1256/1263 KiB: a Z-063 (busca
+  // por intencao vira recorte de campanha) e a Z-064 (estado vazio inteligente)
+  // somam o modulo de intencao ao chunk do catalogo; o build desta branch mediu
+  // 1249,5 KiB raw em producao. 1256 mantem ~6,5 KiB de folga e o pior caso
+  // segue 7 KiB acima, o criterio das recalibracoes anteriores.
+  assertBudget('JavaScript total', javascript, rawBytes(WORST_CASE ? 1263 : 1256));
   // Recalibrado em 05/12/2026 de 300 para 303 KiB (E-171): a chave unica de
   // armazenamento soma 1,0 KiB real ao bundle de entrada (299,5 -> 300,5 KiB
   // medido aqui). A folga de ~2 KiB segue o criterio das demais recalibracoes.
@@ -511,8 +516,11 @@ try {
     // folga e o pior caso segue 2 KiB acima do de produção.
     // Recalibrado em 13/12/2026 para 361/363 KiB: a Z-054 leva o build desta
     // branch a 359,0 KiB Brotli; 361 mantém ~2 KiB de folga e o pior caso segue
-    // 2 KiB acima do de produção.
-    rawBytes(WORST_CASE ? 363 : 361),
+    // 2 KiB acima do de produ??o.
+    // Recalibrado em 13/12/2026 de 361/363 para 363/365 KiB pela mesma razao do
+    // teto raw acima (Z-063/Z-064): o build desta branch mediu 361,5 KiB Brotli
+    // em producao; 363 volta a ~1,5 KiB de folga e o pior caso segue 2 KiB acima.
+    rawBytes(WORST_CASE ? 365 : 363),
   );
   // Recalibrado em 10/12/2026 de 90 para 91 KiB: a entrada mediu 88,5 KiB
   // Brotli em producao e 88,7 no pior caso com o mapa de eventos de Z-008,

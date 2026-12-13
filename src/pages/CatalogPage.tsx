@@ -11,7 +11,8 @@ import { catalogIndexDecision } from '../../shared/catalogIndexing';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
 import { catalogResultsSummary, useCatalogPageState } from '../lib/useCatalogPageState';
-import { buildIntentSuggestions } from '../lib/searchIntent';
+import { buildIntentSuggestions, buildSimilarIntentSuggestions } from '../lib/searchIntent';
+import type { CampaignSelection } from '../lib/campaignPresets';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { rememberListLocation } from '../lib/catalogReturn';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
@@ -114,6 +115,16 @@ export default function CatalogPage() {
   // Z-063: sugestoes de intencao montadas dos presets de campanha, so aqui (o
   // modulo pesado nao entra na carga inicial nem no cabecalho).
   const intentSuggestions = useMemo(() => buildIntentSuggestions(searchInput), [searchInput]);
+  // Z-064: no estado vazio o corpus editorial vira saida; sem busca nao ha o
+  // que comparar, entao a lista so e calculada quando existe termo ativo.
+  const similarSuggestions = useMemo(() => buildSimilarIntentSuggestions(query), [query]);
+  // Z-063/Z-064: a intencao vira o recorte de campanha que o catalogo ja aplica,
+  // em vez de uma busca textual que perderia momento e publico.
+  const applyCampaign = (campaign: CampaignSelection) => {
+    const { moment, audience, scale, mood } = campaign;
+    setSearchInput('');
+    updateParams({ q: null, sku: null, categorias: null, categoria: null, nome: null, momento: moment ?? null, publico: audience ?? null, escala: scale ?? null, clima: mood ?? null }, true);
+  };
 
   // N-064: trocar de página devolve o foco ao título dos resultados; sem isso o
   // teclado continuava no "Próxima" que acabou de perder a posição na lista.
@@ -186,13 +197,7 @@ export default function CatalogPage() {
           onSelect={(suggestion) => {
             trackFunnelEvent('search_started', { source: 'catalog', query_length: suggestion.value.length, suggestion: true });
             if (suggestion.kind === 'category' && suggestion.categoryId) { setSearchInput(''); updateParams({ q: null, sku: null, categorias: suggestion.categoryId, categoria: null, nome: suggestion.label }, true); }
-            else if (suggestion.kind === 'campaign' && suggestion.campaign) {
-              // Z-063: a intencao vira o recorte de campanha que o catalogo ja aplica,
-              // em vez de uma busca textual que perderia o momento e o publico.
-              const { moment, audience, scale, mood } = suggestion.campaign;
-              setSearchInput('');
-              updateParams({ q: null, sku: null, categorias: null, categoria: null, nome: null, momento: moment ?? null, publico: audience ?? null, escala: scale ?? null, clima: mood ?? null }, true);
-            }
+            else if (suggestion.kind === 'campaign' && suggestion.campaign) applyCampaign(suggestion.campaign);
             else { setSearchInput(suggestion.value); updateParams({ q: suggestion.value, sku: null }, true); }
           }}
         />
@@ -262,7 +267,7 @@ export default function CatalogPage() {
           {catalogLoading && !catalog.stale && (!catalogoContinuo || listProducts.length === 0) && <ProductGridSkeleton count={12} />}
           {slowCatalog && <p role="status" aria-live="polite" className="catalog-slow-note">Estamos buscando os produtos — a rede está mais lenta que o normal.</p>}
           {catalogError && <CatalogError message={catalogError} onRetry={() => setRetryKey((key) => key + 1)} />}
-          {!catalogLoading && !catalogError && listProducts.length === 0 && <CatalogEmpty onClear={clearAll} filters={activeFilters} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
+          {!catalogLoading && !catalogError && listProducts.length === 0 && <CatalogEmpty onClear={clearAll} filters={activeFilters} suggestion={searchCorrection} onApplySuggestion={() => { if (!searchCorrection) return; setSearchInput(searchCorrection); submitSearch(searchCorrection, true); }} similarSearches={similarSuggestions.map((item) => item.label)} onApplySimilar={(label: string) => { const chosen = similarSuggestions.find((item) => item.label === label); if (chosen?.campaign) applyCampaign(chosen.campaign); }} describePath="/contato" skuQuery={isSkuQueryActive ? query : undefined} onApplySkuQuery={() => { if (!query) return; setSearchInput(query); submitSkuExact(query); }} briefingPath={query || skuQueryActive ? '/orcamento' : null} />}
           {!catalogError && listProducts.length > 0 && (!catalogLoading || catalogoContinuo) && <>
             {/* N-090: ao refinar, a grade anterior continua visível e esmaecida em
                 vez de virar esqueleto — o visitante não perde a referência. */}

@@ -68,16 +68,25 @@ function axisCount(campaign: CampaignSelection): number {
     + Number(Boolean(campaign.scale)) + Number(Boolean(campaign.mood));
 }
 
-function matchScore(tokens: string[], phrase: IntentPhrase): number {
-  if (!tokens.length) return 0;
-  const haystack = normalizeSearchText(`${phrase.label} ${phrase.keywords}`);
-  return tokens.every((token) => haystack.includes(token)) ? axisCount(phrase.campaign) : 0;
-}
-
 // Cache local da sessao: a mesma digitacao devolve a mesma lista, sem recomputar
 // 53 frases a cada tecla. Sem rede e sem storage: e memo de render, some no reload.
 const CACHE_LIMIT = 40;
 const cache = new Map<string, SearchSuggestion[]>();
+
+function rankIntentPhrases(tokens: string[], strict: boolean, limit: number, idPrefix = ''): SearchSuggestion[] {
+  if (tokens.length === 0) return [];
+  return PHRASES
+    .map((phrase) => {
+      const haystack = normalizeSearchText(`${phrase.label} ${phrase.keywords}`);
+      const hits = tokens.filter((token) => haystack.includes(token)).length;
+      if (strict ? hits !== tokens.length : hits === 0) return { phrase, score: 0 };
+      return { phrase, score: hits * 10 + axisCount(phrase.campaign) };
+    })
+    .filter((candidate) => candidate.score > 0)
+    .sort((a, b) => b.score - a.score || a.phrase.label.length - b.phrase.label.length)
+    .slice(0, limit)
+    .map(({ phrase }) => ({ id: `${idPrefix}${phrase.id}`, label: phrase.label, value: phrase.label, kind: 'campaign' as const, campaign: phrase.campaign }));
+}
 
 export function buildIntentSuggestions(input: string, limit = 4): SearchSuggestion[] {
   const query = normalizeSearchText(input);
@@ -86,22 +95,13 @@ export function buildIntentSuggestions(input: string, limit = 4): SearchSuggesti
   const key = `${limit}|${query}`;
   const cached = cache.get(key);
   if (cached) return cached;
-
-  const tokens = phraseTokens(query);
-  const suggestions = tokens.length === 0 ? [] : PHRASES
-    .map((phrase) => ({ phrase, score: matchScore(tokens, phrase) }))
-    .filter((candidate) => candidate.score > 0)
-    .sort((a, b) => b.score - a.score || a.phrase.label.length - b.phrase.label.length)
-    .slice(0, limit)
-    .map(({ phrase }) => ({
-      id: phrase.id,
-      label: phrase.label,
-      value: phrase.label,
-      kind: 'campaign' as const,
-      campaign: phrase.campaign,
-    }));
-
+  const suggestions = rankIntentPhrases(phraseTokens(query), true, limit);
   if (cache.size >= CACHE_LIMIT) cache.clear();
   cache.set(key, suggestions);
   return suggestions;
 }
+
+// Z-064: com zero resultados, o termo nao e beco: intencoes parecidas (casamento
+// parcial dos tokens) para trocar de recorte em um toque, sem digitar de novo.
+export const buildSimilarIntentSuggestions = (input: string, limit = 3): SearchSuggestion[] =>
+  isSkuQuery(input) ? [] : rankIntentPhrases(phraseTokens(normalizeSearchText(input)), false, limit, 'similar-');
