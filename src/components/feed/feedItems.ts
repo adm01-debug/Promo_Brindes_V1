@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { CatalogProduct } from '../../types';
+import type { CampaignAudience, CatalogProduct } from '../../types';
 import { AccountFeedItem } from './renderers/AccountFeedItem';
 import { ClosingFeedItem } from './renderers/ClosingFeedItem';
 import { BehindTheScenesFeedItem } from './renderers/BehindTheScenesFeedItem';
@@ -20,8 +20,8 @@ export interface FeedQuestionItem {
   kind: 'pergunta';
   id: string;
   question: string;
-  /** Respostas de um toque; o destino já vem resolvido pela fonte. */
-  options: Array<{ id: string; label: string; href: string }>;
+  /** Respostas de um toque: gravam o público (Z-058) ou levam a um destino resolvido. */
+  options: Array<{ id: string; label: string; audience?: CampaignAudience; href?: string }>;
   skipHref: string;
 }
 
@@ -107,6 +107,8 @@ export type FeedItem =
 export interface FeedRenderContext {
   index: number;
   count: number;
+  /** Z-058: a resposta da pergunta grava o público; ausente fora do item pergunta. */
+  onAnswer?: (audience: CampaignAudience) => void;
 }
 
 export type FeedRenderer = ComponentType<{ item: FeedItem; context: FeedRenderContext }>;

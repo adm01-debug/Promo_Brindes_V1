@@ -9,6 +9,15 @@ const feedProducts: CatalogProduct[] = [
   { ...catalogProduct, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e70', name: 'Caderno Executivo', sku: 'CA-12', slug: 'caderno-executivo' },
 ];
 
+// Z-058: a pergunta de campanha é o item 1; os testes de produto começam no
+// item seguinte para continuarem falando do mesmo brinde de antes.
+async function advancePastQuestion(page: import('@playwright/test').Page) {
+  const viewport = page.getByRole('group', { name: 'Feed de brindes' });
+  await viewport.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('main').getByRole('status')).toHaveText(/Item 2 de/);
+}
+
 test.describe('feed de tela cheia', () => {
   test('mostra um item por tela, anuncia a posição e avança pelas setas', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
@@ -63,8 +72,9 @@ test.describe('feed de tela cheia', () => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
     await mockCatalog(page, feedProducts);
     await page.goto('/feed');
+    await advancePastQuestion(page);
 
-    const firstItem = page.getByRole('group', { name: 'Item 1 de' }).getByRole('article');
+    const firstItem = page.getByRole('group', { name: 'Item 2 de' }).getByRole('article');
     await firstItem.getByRole('button', { name: /^Salvar / }).click();
     await expect(page.getByRole('navigation', { name: 'Navegação do feed' })).toContainText('1 de 50');
   });
@@ -73,8 +83,9 @@ test.describe('feed de tela cheia', () => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
     await mockCatalog(page, feedProducts);
     await page.goto('/feed');
+    await advancePastQuestion(page);
 
-    const item = page.getByRole('group', { name: 'Item 1 de' });
+    const item = page.getByRole('group', { name: 'Item 2 de' });
     await item.getByRole('button', { name: /^Guardar / }).click();
     await expect(page.getByRole('navigation', { name: 'Navegação do feed' })).toContainText('1 de 50');
     await expect(page.getByRole('status').filter({ hasText: 'entrou na seleção' })).toBeVisible();
@@ -114,8 +125,9 @@ test.describe('feed de tela cheia', () => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
     await mockCatalog(page, feedProducts);
     await page.goto('/feed');
+    await advancePastQuestion(page);
 
-    const image = page.getByRole('group', { name: 'Item 1 de' }).getByRole('img', { name: 'Mochila Executiva Sustentável' });
+    const image = page.getByRole('group', { name: 'Item 2 de' }).getByRole('img', { name: 'Mochila Executiva Sustentável' });
     await image.tap();
     await image.tap();
 
@@ -127,8 +139,9 @@ test.describe('feed de tela cheia', () => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
     await mockCatalog(page, feedProducts);
     await page.goto('/feed');
+    await advancePastQuestion(page);
 
-    const image = page.getByRole('group', { name: 'Item 1 de' }).getByRole('img', { name: 'Mochila Executiva Sustentável' });
+    const image = page.getByRole('group', { name: 'Item 2 de' }).getByRole('img', { name: 'Mochila Executiva Sustentável' });
     const box = await image.boundingBox();
     const point = { clientX: (box?.x ?? 0) + 10, clientY: (box?.y ?? 0) + 10, pointerType: 'touch', isPrimary: true, bubbles: true };
     await image.dispatchEvent('pointerdown', point);
@@ -139,5 +152,27 @@ test.describe('feed de tela cheia', () => {
     await expect(sheet.getByRole('link', { name: 'Abrir o produto' })).toHaveAttribute('href', '/produto/mochila-executiva-sustentavel');
     await page.getByRole('button', { name: 'Fechar a ficha' }).click();
     await expect(sheet).toBeHidden();
+  });
+
+  // Z-058: responder a pergunta grava a jornada e reordena o feed na hora.
+  test('a resposta da pergunta aparece no chip e pode ser trocada', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'a casca do feed é a experiência de celular');
+    await mockCatalog(page, feedProducts);
+    await page.goto('/feed');
+
+    const status = page.getByRole('main').getByRole('status');
+    await expect(page.getByRole('heading', { name: 'Para quem é a sua campanha?' })).toBeVisible();
+    const totalBefore = Number(/Item 1 de (\d+)/.exec((await status.textContent()) ?? '')?.[1] ?? 0);
+    expect(totalBefore).toBeGreaterThan(0);
+
+    await page.getByRole('button', { name: 'Time' }).click();
+    await expect(page.getByText('seu kit de boas-vindas')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Para quem é a sua campanha?' })).toBeHidden();
+    const totalAfter = Number(/Item 1 de (\d+)/.exec((await status.textContent()) ?? '')?.[1] ?? 0);
+    expect(totalAfter).toBe(totalBefore - 1);
+
+    await page.getByRole('button', { name: /Trocar/ }).click();
+    await expect(page.getByRole('heading', { name: 'Para quem é a sua campanha?' })).toBeVisible();
+    await expect(page.getByText('seu kit de boas-vindas')).toBeHidden();
   });
 });

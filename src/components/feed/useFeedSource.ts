@@ -1,11 +1,15 @@
 import { useMemo } from 'react';
 import { useCustomerAuth } from '../../context/customerAuth';
+import { useQuoteCart } from '../../context/quoteCart';
+import { rankCatalogProducts } from '../../lib/catalogRanking';
 import { useAllCategories, useCatalog } from '../../lib/hooks';
 import { ideaLandings } from '../../lib/ideaLandings';
 import { kitTemplates } from '../../lib/kitBuilder';
+import type { CampaignSelection } from '../../lib/campaignPresets';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
+
 /** Z-055/G15: título e resumo do último item; a lista de saídas é fixa aqui. */
 const CLOSING_ITEM = {
   title: 'Você chegou ao fim do feed',
@@ -15,6 +19,21 @@ const CLOSING_ITEM = {
     { label: 'Falar com o time', href: '/contato' },
     { label: 'Catálogo inteiro', href: '/catalogo' },
   ],
+};
+/**
+ * Z-058/CA016: a primeira pergunta é "para quem é a sua campanha?" — quatro
+ * respostas de um toque, "pular" visível e nenhuma delas bloqueia o feed.
+ * "Ainda não sei" não grava público: leva ao item de ideia/tendência seguinte.
+ */
+const QUESTION_ITEM = {
+  question: 'Para quem é a sua campanha?',
+  options: [
+    { id: 'time', label: 'Time', audience: 'colaboradores' as const },
+    { id: 'clientes', label: 'Clientes', audience: 'clientes' as const },
+    { id: 'evento', label: 'Evento', audience: 'publico-evento' as const },
+    { id: 'ainda-nao-sei', label: 'Ainda não sei', href: '/catalogo' },
+  ],
+  skipHref: '/catalogo',
 };
 /** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
 const EDITORIAL_IDEA = ideaLandings[0];
@@ -34,6 +53,8 @@ export interface FeedSource {
  */
 export function useFeedSource(): FeedSource {
   const auth = useCustomerAuth();
+  const cart = useQuoteCart();
+  const campaign = cart.campaign;
   const categories = useAllCategories();
   // Mesmo catálogo da home: 24 destaques, imagem obrigatória.
   const featured = useCatalog({ profile: 'featured', page: 1, pageSize: FEED_PAGE_SIZE });
@@ -45,13 +66,24 @@ export function useFeedSource(): FeedSource {
 
   const items = useMemo<FeedItem[]>(() => {
     const categoryById = new Map(categories.data.map((category) => [category.id, category.name]));
-    const products = catalog.data.products.filter((product) => Boolean(product.imageUrl));
+    const published = catalog.data.products.filter((product) => Boolean(product.imageUrl));
+    // Z-058: a resposta reordena o feed sem recarregar — o ranking já publicado
+    // (catalogRanking) reorganiza, sem inventar dado nem filtrar produto.
+    const selection: CampaignSelection | undefined = campaign
+      ? { audience: campaign.audience, moment: campaign.moment, scale: campaign.scale, mood: campaign.mood }
+      : undefined;
+    const products = campaign ? rankCatalogProducts(published, { campaign: selection }) : published;
     const feedItems: FeedItem[] = products.map((product) => ({
       kind: 'produto',
       id: `produto-${product.id}`,
       product,
       categoryName: product.mainCategoryId ? categoryById.get(product.mainCategoryId) : undefined,
     }));
+    // Z-058: a pergunta só existe enquanto a pessoa não respondeu; responder
+    // troca o item pelo feed já reordenado, sem recarregar a rota.
+    if (!campaign?.audience) {
+      feedItems.unshift({ kind: 'pergunta', id: 'pergunta-campanha', ...QUESTION_ITEM });
+    }
     // B21: quem já entrou não recebe o convite de conta no meio do feed.
     if (!auth.user) feedItems.splice(Math.min(2, feedItems.length), 0, { kind: 'conta', id: 'conta-convite' });
     // Z-052: ideia e kit quebram a sequência de produtos. Sem produto carregado
@@ -78,7 +110,7 @@ export function useFeedSource(): FeedSource {
     // Z-055/G15: o feed termina com uma saída declarada, nunca com repetição.
     feedItems.push({ kind: 'fecho', id: 'fecho-feed', ...CLOSING_ITEM });
     return feedItems;
-  }, [auth.user, catalog.data.products, categories.data]);
+  }, [auth.user, campaign, catalog.data.products, categories.data]);
 
   const retry = () => {
     // `useCatalog` não expõe refetch; a Home também recarrega pela remontagem do

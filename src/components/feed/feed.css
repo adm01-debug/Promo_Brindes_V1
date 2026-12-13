@@ -408,6 +408,7 @@
   /* B29: quem pediu menos movimento não recebe a piscada do guardado. */
   .feed-slot__saved { animation: none; }
 }
+
 /* Z-055/G15: o fecho do feed é uma tela legítima, não uma repetição — três
    saídas em coluna única para o polegar, com 44 px de alvo. */
 .feed-closing__links {
@@ -429,4 +430,55 @@
   .feed-closing__links .button {
     transition: none;
   }
+}
+
+/* Z-058 — chip da jornada no topo do feed: mostra a escolha e permite trocar
+   sem sair do feed. Fica acima da área de rolagem para não competir com o item. */
+.feed-journey-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border: 1px solid #e3e3df;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.feed-journey-chip__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.feed-journey-chip__change:focus-visible { outline: 3px solid var(--green, #00c853); outline-offset: 2px; }
+
+/* Z-058 — identidade opcional da jornada (nome e empresa), guardada só no aparelho. */
+.feed-card__identity { width: 100%; font-size: 0.85rem; }
+
+.feed-card__identity summary { cursor: pointer; opacity: 0.75; }
+
+.feed-card__identity form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+.feed-card__identity label { display: flex; flex-direction: column; gap: 4px; }
+
+.feed-card__identity input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d4;
+  border-radius: 12px;
+  font: inherit;
 }

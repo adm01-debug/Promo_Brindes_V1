@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 04:42 UTC · HEAD em `62ad553f` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 05:29 UTC · HEAD em `10103ae5` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -442,7 +442,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
 | `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
 | `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`scripts/check-performance-budget.mjs:392`<br>`src/components/MobileHomeGate.tsx:9` |
-| `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1`<br>`src/lib/personalDataReset.test.ts:7` |
+| `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/feedJourneyIdentity.ts:17`<br>`src/lib/localStore.test.ts:4`<br>`src/lib/localStore.ts:1` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
 | `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:315`<br>`scripts/check-performance-budget.mjs:377`<br>`src/App.tsx:141` |
 | `Z-020` | Pack do produto em um clique (pedido do dono, 02/12; número reaproveitado da etapa Clarity, cancelada por ZD-04) | `e2e/product-detail.spec.ts:39`<br>`e2e/product-pack.spec.ts:83`<br>`scripts/check-performance-budget.mjs:332` |
@@ -459,7 +459,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:13`<br>`src/components/feed/FeedBar.tsx:8` |
 | `Z-054` | Barra lateral do item (salvar, compartilhar, abrir) | `e2e/feed-shell.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:187`<br>`scripts/check-performance-budget.mjs:355` |
 | `Z-055` | Home mobile passa a ser o feed (atrás da flag) | `scripts/check-performance-budget.mjs:390`<br>`src/App.tsx:178`<br>`src/components/BrandManifesto.tsx:5` |
-| `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `src/components/feed/renderers/QuestionFeedItem.tsx:6` |
+| `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `e2e/feed-shell.mobile.spec.ts:12`<br>`e2e/feed-shell.mobile.spec.ts:157`<br>`src/components/feed/FeedJourneyChip.test.tsx:5` |
 | `Z-059` | Item "ideia" e item "kit" | `src/components/feed/feedItems.ts:41`<br>`src/components/feed/renderers/IdeaFeedItem.tsx:6`<br>`src/components/feed/renderers/KitFeedItem.tsx:5` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:498`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |

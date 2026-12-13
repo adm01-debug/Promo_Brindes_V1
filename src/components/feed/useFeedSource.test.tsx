@@ -1,0 +1,58 @@
+import { renderHook } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import type { CampaignBrief } from '../../types';
+import { rankCatalogProducts } from '../../lib/catalogRanking';
+
+const mocks = vi.hoisted(() => ({
+  campaign: undefined as CampaignBrief | undefined,
+  products: [] as Array<{ id: string; imageUrl?: string; mainCategoryId?: string; materials?: string[]; name?: string }>,
+}));
+
+vi.mock('../../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null, loading: false }) }));
+vi.mock('../../context/quoteCart', () => ({ useQuoteCart: () => ({ campaign: mocks.campaign }) }));
+vi.mock('../../lib/hooks', () => ({
+  useAllCategories: () => ({ data: [{ id: 'papelaria', name: 'Papelaria' }], loading: false, error: null }),
+  useCatalog: () => ({
+    data: { products: mocks.products },
+    loading: false,
+    error: null,
+  }),
+}));
+
+const { useFeedSource } = await import('./useFeedSource');
+
+const products = [
+  { id: 'caneca', imageUrl: '/caneca.png', mainCategoryId: 'papelaria', materials: [], name: 'Caneca' },
+  { id: 'caderno', imageUrl: '/caderno.png', mainCategoryId: 'papelaria', materials: [], name: 'Caneca' },
+  { id: 'sem-imagem', materials: [] },
+];
+
+describe('useFeedSource (Z-052/Z-058)', () => {
+  it('abre com a pergunta de campanha antes dos produtos', () => {
+    mocks.campaign = undefined;
+    mocks.products = products;
+    const { result } = renderHook(() => useFeedSource());
+    expect(result.current.items[0]).toMatchObject({ kind: 'pergunta', id: 'pergunta-campanha' });
+    expect(result.current.items.filter((item) => item.kind === 'produto')).toHaveLength(2);
+  });
+
+  it('depois da resposta a pergunta some e o feed segue reordenado pelo ranking', () => {
+    mocks.campaign = { source: 'feed', audience: 'colaboradores' };
+    mocks.products = products;
+    const { result } = renderHook(() => useFeedSource());
+    expect(result.current.items.every((item) => item.kind !== 'pergunta')).toBe(true);
+    const ranked = rankCatalogProducts(
+      products.filter((product) => product.imageUrl) as never,
+      { campaign: { audience: 'colaboradores' } },
+    );
+    const feedProducts = result.current.items.filter((item) => item.kind === 'produto').map((item) => item.id);
+    expect(feedProducts).toEqual(ranked.map((product) => `produto-${product.id}`));
+  });
+
+  it('produto sem imagem nao entra no feed', () => {
+    mocks.campaign = undefined;
+    mocks.products = products;
+    const { result } = renderHook(() => useFeedSource());
+    expect(result.current.items.some((item) => item.id === 'produto-sem-imagem')).toBe(false);
+  });
+});

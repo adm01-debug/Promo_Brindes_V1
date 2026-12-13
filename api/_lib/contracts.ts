@@ -46,7 +46,7 @@ interface NormalizedContactPayload extends NormalizedCommon {
 }
 
 export interface NormalizedCampaignBrief {
-  source: 'finder' | 'commemorative_date';
+  source: 'finder' | 'commemorative_date' | 'feed';
   moment?: 'onboarding' | 'evento' | 'relacionamento' | 'reconhecimento' | 'sazonal';
   audience?: 'clientes' | 'colaboradores' | 'lideranca' | 'parceiros' | 'publico-evento';
   scale?: 'ate-50' | '51-200' | '201-500' | '500-mais';
@@ -235,7 +235,7 @@ function optionalEnum<Value extends string>(value: unknown, field: string, value
 function campaignBrief(value: unknown): NormalizedCampaignBrief | undefined {
   if (value == null) return undefined;
   const raw = object(value, 'campaign');
-  const source = optionalEnum(raw.source, 'campaign.source', ['finder', 'commemorative_date'] as const);
+  const source = optionalEnum(raw.source, 'campaign.source', ['finder', 'commemorative_date', 'feed'] as const);
   if (!source) throw fieldError('campaign.source', 'required', 'O campo campaign.source é inválido.');
   const moment = optionalEnum(raw.moment, 'campaign.moment', ['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal'] as const);
   const audience = optionalEnum(raw.audience, 'campaign.audience', ['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento'] as const);
