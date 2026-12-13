@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 08:04 UTC · HEAD em `2ad55126` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 10:44 UTC · HEAD em `6cd5920b` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -463,7 +463,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-059` | Item "ideia" e item "kit" | `src/components/feed/feedItems.ts:41`<br>`src/components/feed/renderers/IdeaFeedItem.tsx:6`<br>`src/components/feed/renderers/KitFeedItem.tsx:5` |
 | `Z-060` | Catálogo mobile vira rolagem contínua (atrás da flag) | `e2e/catalog-continuo.spec.ts:4`<br>`e2e/smoke.spec.ts:2346`<br>`e2e/smoke.spec.ts:2348` |
 | `Z-061` | Cursor em vez de página no `useCatalog` | `e2e/catalog-continuo.spec.ts:87`<br>`e2e/catalog-continuo.spec.ts:101`<br>`e2e/catalog-continuo.spec.ts:114` |
-| `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:6`<br>`src/components/feed/FilterChips.tsx:18` |
+| `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:5`<br>`src/components/feed/FilterChips.tsx:18` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:498`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:498`<br>`scripts/check-performance-budget.mjs:521` |
