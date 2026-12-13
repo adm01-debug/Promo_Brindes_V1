@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { Link } from 'react-router-dom';
 import { positionBand, trackFunnelEvent } from '../../lib/analytics';
 import { reportClientError } from '../../lib/clientObservability';
-import { FEED_RENDERERS, feedAnalyticsType, type FeedItem } from './feedItems';
+import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
 import { useFeedPosition } from './useFeedPosition';
 import './feed.css';
 
@@ -63,7 +63,7 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
   // rolar para cima e para baixo não infla `feed_item_view`.
   useEffect(() => {
     const item = items[activeIndex];
-    if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !FEED_RENDERERS[item.kind]) return;
+    if (!item || activeIndex >= 20 || viewedRef.current.has(item.id) || !feedRendererFor(item.kind)) return;
     viewedRef.current.add(item.id);
     trackFunnelEvent('feed_item_view', {
       item_tipo: feedAnalyticsType(item.kind),
@@ -137,7 +137,7 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
         <div className="feed__track" style={{ height: itemHeight > 0 ? `${count * itemHeight}px` : undefined }}>
           {itemHeight > 0 && items.slice(visible.start, visible.end + 1).map((item, offset) => {
             const index = visible.start + offset;
-            const Renderer = FEED_RENDERERS[item.kind];
+            const Renderer = feedRendererFor(item.kind);
             if (!Renderer) {
               reportClientError(new Error(`Tipo de item do feed sem renderizador: ${String(item.kind)}`));
               return null;

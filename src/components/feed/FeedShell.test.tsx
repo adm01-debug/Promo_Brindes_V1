@@ -84,7 +84,7 @@ describe('FeedShell (Z-051)', () => {
   });
 
   it('não quebra com tipo de item desconhecido e reporta o erro', () => {
-    const desconhecido = { kind: 'bastidores', id: 'x' } as unknown as FeedItem;
+    const desconhecido = { kind: 'podcast', id: 'x' } as unknown as FeedItem;
     render(<MemoryRouter><FeedShell items={[desconhecido]} label="Feed de brindes" /></MemoryRouter>);
     expect(screen.getByRole('status')).toHaveTextContent('Item 1 de 1');
     expect(mocks.report).toHaveBeenCalled();

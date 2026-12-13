@@ -1,9 +1,14 @@
 import { useMemo } from 'react';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { useAllCategories, useCatalog } from '../../lib/hooks';
+import { ideaLandings } from '../../lib/ideaLandings';
+import { kitTemplates } from '../../lib/kitBuilder';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
+/** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
+const EDITORIAL_IDEA = ideaLandings[0];
+const EDITORIAL_KIT = kitTemplates[1] ?? kitTemplates[0];
 
 export interface FeedSource {
   items: FeedItem[];
@@ -39,6 +44,27 @@ export function useFeedSource(): FeedSource {
     }));
     // B21: quem já entrou não recebe o convite de conta no meio do feed.
     if (!auth.user) feedItems.splice(Math.min(2, feedItems.length), 0, { kind: 'conta', id: 'conta-convite' });
+    // Z-052: ideia e kit quebram a sequência de produtos. Sem produto carregado
+    // o feed fica só com o que existe — item editorial sozinho não é tela.
+    if (feedItems.length > 6 && EDITORIAL_IDEA) {
+      feedItems.splice(6, 0, {
+        kind: 'ideia',
+        id: `ideia-${EDITORIAL_IDEA.id}`,
+        title: EDITORIAL_IDEA.title,
+        summary: EDITORIAL_IDEA.description,
+        href: `/ideias/${EDITORIAL_IDEA.id}`,
+      });
+    }
+    if (feedItems.length > 13 && EDITORIAL_KIT) {
+      feedItems.splice(13, 0, {
+        kind: 'kit',
+        id: `kit-${EDITORIAL_KIT.id}`,
+        name: EDITORIAL_KIT.name,
+        description: EDITORIAL_KIT.description,
+        itemCount: EDITORIAL_KIT.slots.length,
+        href: '/montar-kit',
+      });
+    }
     return feedItems;
   }, [auth.user, catalog.data.products, categories.data]);
 
