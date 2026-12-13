@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   track: vi.fn(),
   addProduct: vi.fn(),
   openDrawer: vi.fn(),
+  setItemReason: vi.fn(),
   cart: { items: [] as Array<{ productId: string }>, itemCount: 0, selectionLimitReached: false },
   pointerCoarse: false,
 }));
@@ -22,6 +23,7 @@ vi.mock('../../context/quoteCart', () => ({
     selectionLimitReached: mocks.cart.selectionLimitReached,
     addProduct: mocks.addProduct,
     setDrawerOpen: mocks.openDrawer,
+    setItemReason: mocks.setItemReason,
   }),
 }));
 
@@ -67,6 +69,7 @@ afterEach(() => {
   mocks.track.mockReset();
   mocks.addProduct.mockReset();
   mocks.openDrawer.mockReset();
+  mocks.setItemReason.mockReset();
   Reflect.deleteProperty(navigator, 'share');
 });
 
@@ -96,6 +99,24 @@ describe('barra lateral do item (Z-054)', () => {
     expect(save).toBeDisabled();
     fireEvent.click(save);
     expect(mocks.addProduct).not.toHaveBeenCalled();
+  });
+
+  it('depois de guardar pergunta o motivo e grava o de um toque (Z-073)', () => {
+    renderActions();
+    fireEvent.click(screen.getByRole('button', { name: /Guardar Caneca térmica/ }));
+
+    const folha = screen.getByRole('dialog', { name: /Por que Caneca térmica\?/ });
+    fireEvent.click(within(folha).getByRole('button', { name: 'Útil no dia a dia' }));
+
+    expect(mocks.setItemReason).toHaveBeenCalledWith(`${product.id}::sem-cor`, 'Útil no dia a dia');
+    expect(screen.queryByRole('dialog', { name: /Por que Caneca/ })).not.toBeInTheDocument();
+  });
+
+  it('fecha a folha do motivo sem gravar quando a pessoa pula (Z-073)', () => {
+    renderActions();
+    fireEvent.click(screen.getByRole('button', { name: /Guardar Caneca térmica/ }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Agora não' }));
+    expect(mocks.setItemReason).toHaveBeenCalledWith(`${product.id}::sem-cor`, undefined);
   });
 
   it('item já guardado vira "Na seleção: revisar"', () => {

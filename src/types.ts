@@ -75,6 +75,8 @@ export interface QuoteItem {
   kitName?: string;
   kitQuantity?: number;
   unitsPerKit?: number;
+  /** Z-073: por que a pessoa quer este item, até 80 caracteres. Só local: não vai no pedido nem no link compartilhado. */
+  motivo?: string;
 }
 
 export type CampaignMoment = 'onboarding' | 'evento' | 'relacionamento' | 'reconhecimento' | 'sazonal';
