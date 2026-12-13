@@ -1,4 +1,5 @@
 import { useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Bookmark, Check, Info, Link2, Share2 } from 'lucide-react';
 import { useQuoteCart } from '../../context/quoteCart';
@@ -159,7 +160,9 @@ export function FeedItemActions({ item, onPreview, onNotice, onEngage }: FeedIte
           <Link to="/orcamento">Pedir briefing</Link>
         </p>
       )}
-      {reasonFor && <FeedReasonSheet product={reasonFor} onClose={() => setReasonFor(null)} />}
+      {/* A folha sai para o body: o trilho do feed anima com `transform`, que
+          prende `position: fixed` e deixaria a folha abaixo do painel de seleção. */}
+      {reasonFor && createPortal(<FeedReasonSheet product={reasonFor} onClose={() => setReasonFor(null)} />, document.body)}
     </>
   );
 }
@@ -356,7 +359,7 @@ export function FeedItemSlot({ item, context, onNotice, onEngage }: FeedItemSlot
         <FeedItemActions item={item} onPreview={() => setPreviewOpen(true)} onNotice={onNotice} onEngage={onEngage} />
         {flash && <span className="feed-slot__saved" aria-hidden="true"><Bookmark size={34} /></span>}
       </div>
-      {previewOpen && <FeedPreviewSheet item={item} onClose={() => setPreviewOpen(false)} />}
+      {previewOpen && createPortal(<FeedPreviewSheet item={item} onClose={() => setPreviewOpen(false)} />, document.body)}
     </>
   );
 }

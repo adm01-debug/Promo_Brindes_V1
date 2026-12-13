@@ -395,11 +395,13 @@
   text-align: center;
 }
 
-/* Toque longo: ficha em folha inferior, sem sair do feed. */
+/* Toque longo: ficha em folha inferior, sem sair do feed. A camada fica acima
+   do painel de seleção (z-overlay 100) porque guardar a primeira peça abre o
+   painel (N-031) e a folha do motivo (Z-073) precisa ser respondível por cima. */
 .feed-sheet {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 130;
   display: flex;
   align-items: flex-end;
   justify-content: center;

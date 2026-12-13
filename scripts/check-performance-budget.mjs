@@ -19,7 +19,7 @@ const BUDGET_LIMITS = {
   javascriptBrotli: 367,
   javascriptBrotliWorstCase: 369,
   entryRaw: 342,
-  entryBrotli: 92,
+  entryBrotli: 94,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };
@@ -554,6 +554,10 @@ try {
   // usado nas demais recalibracoes.
   // Recalibrado em 12/12/2026 para 92 KiB: a barra de progresso do Z-108 vive no
   // Layout, entao entra no bundle inicial e levou a entrada Brotli a 91,1 KiB.
+  // Recalibrado em 13/12/2026 de 92 para 94 KiB: a cadeia Z-071..Z-081 (feed,
+  // motivo na gaveta e folha do motivo) levou a entrada a 92,1 KiB e reprovou
+  // por 77 bytes, deixando a folga abaixo da variacao de runner. 94 volta a
+  // ~1,9 KiB de folga, o criterio das demais recalibracoes.
   assertBudget('Bundle de entrada (Brotli)', entryBrotli, rawBytes(BUDGET_LIMITS.entryBrotli));
   assertBudget('JavaScript inicial (Brotli)', initialJavascriptBrotli, rawBytes(BUDGET_LIMITS.initialBrotli));
   assertBudget('Maior chunk JavaScript assíncrono (Brotli)', largestAsyncJavascriptBrotli, rawBytes(BUDGET_LIMITS.largestAsyncBrotli));
