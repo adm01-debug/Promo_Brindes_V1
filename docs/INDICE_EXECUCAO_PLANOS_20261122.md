@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-13 10:48 UTC · HEAD em `4d157f70` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-13 10:48 UTC · HEAD em `77b00f06` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -467,7 +467,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:360`<br>`scripts/check-performance-budget.mjs:521`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:361`<br>`scripts/check-performance-budget.mjs:521`<br>`src/components/CatalogFeedback.test.tsx:54` |
 | `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:94`<br>`src/components/feed/useFeedSource.test.tsx:60`<br>`src/components/feed/useFeedSource.ts:111` |
-| `Z-066` | Os 40 curados primeiro | `scripts/validate-product-content.mjs:325`<br>`scripts/validate-product-content.mjs:360`<br>`tests/validate-product-content-curados.node.mjs:18` |
+| `Z-066` | Os 40 curados primeiro | `scripts/validate-product-content.mjs:325`<br>`scripts/validate-product-content.mjs:360`<br>`tests/validate-product-content-curados.node.mjs:26` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:332`<br>`scripts/check-performance-budget.mjs:503`<br>`scripts/check-performance-budget.mjs:529` |
