@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchAllCategories, fetchCatalog, fetchCategories, fetchProduct, type CatalogQuery, type CatalogResult } from './catalog';
+import { appendCatalogPage, catalogCursorOf, type CatalogCursor } from './catalogRanking';
 import type { CatalogProduct, Category } from '../types';
 
 interface AsyncState<T> {
@@ -124,4 +125,131 @@ export function useProduct(identifier: string, refreshKey = 0): AsyncState<Catal
     return () => controller.abort();
   }, [identifier, refreshKey]);
   return state;
+}
+
+export interface CatalogInfiniteOptions {
+  /** Itens por recorte. O catalogo do celular usa 12 (Z-061). */
+  pageSize?: number;
+  /** A quantos itens do fim a proxima pagina ja e pedida. */
+  prefetchDistance?: number;
+  enabled?: boolean;
+  refreshKey?: number;
+}
+
+export interface CatalogInfiniteState {
+  products: CatalogProduct[];
+  total: number;
+  loading: boolean;
+  loadingMore: boolean;
+  error: string | null;
+  hasMore: boolean;
+  /** Posicao estavel do ultimo item carregado (pontuacao, id). */
+  cursor: CatalogCursor | null;
+  fetchNext: () => void;
+  onItemVisible: (index: number) => void;
+}
+
+interface InfiniteInternalState {
+  products: CatalogProduct[];
+  total: number;
+  page: number;
+  loading: boolean;
+  loadingMore: boolean;
+  error: string | null;
+}
+
+const EMPTY_INFINITE: InfiniteInternalState = {
+  products: [], total: 0, page: 0, loading: false, loadingMore: false, error: null,
+};
+
+/**
+ * Z-061: rolagem continua do catalogo. O chamador nao escolhe pagina: pede o
+ * proximo recorte e o hook decide o deslocamento, acumulando sem repetir item.
+ * A posicao estavel (cursor composto) fica exposta para retomadas e diagnostico.
+ */
+export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInfiniteOptions = {}): CatalogInfiniteState {
+  const pageSize = Math.min(48, Math.max(1, options.pageSize ?? 12));
+  const prefetchDistance = Math.max(0, options.prefetchDistance ?? 4);
+  const enabled = options.enabled ?? true;
+  const refreshKey = options.refreshKey ?? 0;
+  // query e literal novo a cada render: a chave estavel evita refazer a consulta.
+  const queryKey = JSON.stringify({ ...query, pageSize });
+  const [state, setState] = useState<InfiniteInternalState>(EMPTY_INFINITE);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const busyRef = useRef(false);
+  const loadedQueryKeyRef = useRef('');
+
+  const load = useCallback((nextPage: number, target: { append: boolean }, signal?: AbortSignal) => {
+    busyRef.current = true;
+    setState((current) => (target.append
+      ? { ...current, loadingMore: true, error: null }
+      : { ...current, loading: true, loadingMore: false, error: null }));
+    void fetchCatalog({ ...query, pageSize, page: nextPage }, signal)
+      .then((data) => {
+        busyRef.current = false;
+        loadedQueryKeyRef.current = queryKey;
+        setState((current) => ({
+          products: target.append ? appendCatalogPage(current.products, data.products) : data.products,
+          total: data.total,
+          page: nextPage,
+          loading: false,
+          loadingMore: false,
+          error: null,
+        }));
+        if (!target.append) rememberCatalog(queryKey, data);
+      })
+      .catch((error: unknown) => {
+        busyRef.current = false;
+        if (signal?.aborted) return;
+        // Falha no meio da rolagem nao apaga o que ja esta na tela.
+        setState((current) => ({ ...current, loading: false, loadingMore: false, error: errorMessage(error) }));
+      });
+    // query entra por closure junto da chave estavel, como no useCatalog.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageSize, queryKey]);
+
+  useEffect(() => {
+    if (!enabled) {
+      busyRef.current = false;
+      setState(EMPTY_INFINITE);
+      return;
+    }
+    const controller = new AbortController();
+    setState(EMPTY_INFINITE);
+    load(1, { append: false }, controller.signal);
+    return () => controller.abort();
+  }, [enabled, load, refreshKey]);
+
+  const fetchNext = useCallback(() => {
+    const current = stateRef.current;
+    if (!enabled || busyRef.current || current.loading) return;
+    if (current.total > 0 && current.products.length >= current.total) return;
+    load(current.page + 1, { append: true });
+  }, [enabled, load]);
+
+  const onItemVisible = useCallback((index: number) => {
+    const loaded = stateRef.current.products.length;
+    if (loaded === 0) return;
+    if (index >= loaded - prefetchDistance) fetchNext();
+  }, [fetchNext, prefetchDistance]);
+
+  const cursor = useMemo(() => {
+    if (loadedQueryKeyRef.current !== queryKey || state.products.length === 0) return null;
+    return catalogCursorOf(state.products[state.products.length - 1]!, { query: query.search });
+    // query entra por closure junto da chave estavel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryKey, state.products]);
+
+  return {
+    products: state.products,
+    total: state.total,
+    loading: state.loading,
+    loadingMore: state.loadingMore,
+    error: state.error,
+    hasMore: state.total > 0 && state.products.length < state.total,
+    cursor,
+    fetchNext,
+    onItemVisible,
+  };
 }

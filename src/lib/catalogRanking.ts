@@ -125,3 +125,38 @@ export function rankRelatedProducts(products: CatalogProduct[], product: Catalog
     + Number(candidate.isNew) * 2
     + Number(candidate.materials.some((material) => anchorMaterials.has(normalizeSearchText(material)))));
 }
+
+/**
+ * Z-061: posicao estavel de um produto na lista, usada para retomar a paginacao
+ * sem repetir nem pular item. A pontuacao e a mesma que ordena o catalogo e o
+ * id desempata, entao dois itens de mesma pontuacao mantem a ordem entre
+ * requisicoes (a ordem da API nao e garantida).
+ */
+export interface CatalogCursor {
+  score: number;
+  id: string;
+}
+
+export function catalogCursorOf(product: CatalogProduct, context: CatalogRankingContext = {}): CatalogCursor {
+  return { score: scoreProduct(product, context), id: product.id };
+}
+
+export function compareCatalogCursor(left: CatalogCursor, right: CatalogCursor): number {
+  return right.score - left.score || left.id.localeCompare(right.id);
+}
+
+/**
+ * Junta uma pagina nova a lista ja carregada: descarta o que ja entrou (a API
+ * pode devolver o mesmo item em dois recortes quando o catalogo muda no meio da
+ * rolagem) e mantem a ordem de chegada, que e a ordem que o ranking ja define.
+ */
+export function appendCatalogPage(existing: CatalogProduct[], incoming: CatalogProduct[]): CatalogProduct[] {
+  const seen = new Set(existing.map((product) => product.id));
+  const merged = [...existing];
+  for (const product of incoming) {
+    if (seen.has(product.id)) continue;
+    seen.add(product.id);
+    merged.push(product);
+  }
+  return merged;
+}

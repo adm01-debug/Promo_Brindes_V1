@@ -84,40 +84,46 @@ function muitosProdutos(quantidade: number) {
   }));
 }
 
-test('no celular o catalogo empilha paginas sem paginacao numerada (Z-060)', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.includes('mobile'), 'Cenario dedicado ao celular (Z-060).');
+test('no celular o catalogo empilha lotes de 12 sem paginacao numerada (Z-061)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'Cenario dedicado ao celular.');
   await mockPaginated(page, muitosProdutos(30));
   await page.goto('/catalogo');
-  await expect(page.locator('.product-card')).toHaveCount(24);
+  await expect(page.locator('.product-card')).toHaveCount(12);
   // O desktop mantem a paginacao; no celular ela da lugar ao "ver mais".
   await expect(page.getByRole('navigation', { name: 'Paginação do catálogo' })).toHaveCount(0);
   const verMais = page.getByRole('button', { name: 'Ver mais produtos' });
   await expect(verMais).toBeVisible();
-  await expect(page.locator('.catalog-load-more__count')).toHaveText('Mostrando 24 de 30 produtos');
+  await expect(page.locator('.catalog-load-more__count')).toHaveText('Mostrando 12 de 30 produtos');
   const primeiroNaTela = page.locator('.product-card').first();
   await expect(primeiroNaTela).toContainText('Mochila 1');
 
   await verMais.click();
-  await expect(page).toHaveURL(/pagina=2/);
-  // A pagina nova entra abaixo: os 24 de antes continuam na tela e os 6 novos
-  // completam o catalogo, sem repetir produto.
-  await expect(page.locator('.product-card')).toHaveCount(30);
+  // Z-061: o lote novo entra pelo cursor, sem refazer a pagina pela URL. Como o
+  // gatilho automatico dispara a quatro itens do fim, o catalogo inteiro (30)
+  // pode chegar de uma vez; em ambos os casos nada se repete e nada se perde.
   await expect(page.locator('.catalog-load-more__count')).toHaveText('Mostrando 30 de 30 produtos');
+  await expect(page.locator('.product-card')).toHaveCount(30);
+  await expect(page).not.toHaveURL(/pagina=/);
   await expect(page.getByRole('button', { name: 'Ver mais produtos' })).toHaveCount(0);
   await expect(primeiroNaTela).toContainText('Mochila 1');
+  // Sem repeticao: 30 produtos distintos na lista.
+  const nomes = await page.locator('.product-card').evaluateAll((cards) => cards.map((card) => card.textContent || ''));
+  expect(new Set(nomes).size).toBe(30);
 });
 
-test('carregar mais nao rouba o foco nem o lugar de quem esta rolando (Z-060)', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.includes('mobile'), 'Cenario dedicado ao celular (Z-060).');
+test('rolar o catalogo continuo nao rouba o foco de quem esta lendo (Z-061)', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'Cenario dedicado ao celular.');
   await mockPaginated(page, muitosProdutos(30));
   await page.goto('/catalogo');
-  const verMais = page.getByRole('button', { name: 'Ver mais produtos' });
-  await expect(verMais).toBeVisible();
-  await verMais.scrollIntoViewIfNeeded();
-  await verMais.focus();
-  await verMais.click();
+  await expect(page.locator('.product-card')).toHaveCount(12);
+  const titulo = page.locator('#catalog-results-title');
+  const focadoAntes = await titulo.evaluate((node) => node === document.activeElement);
+  expect(focadoAntes).toBe(false);
+
+  // O gatilho automatico entra a quatro itens do fim: chegar ao rodape do lote
+  // carrega o resto sem mover o foco nem a posicao de leitura (N-064).
+  await page.locator('.product-card').last().scrollIntoViewIfNeeded();
   await expect(page.locator('.product-card')).toHaveCount(30);
-  // N-064 continua valendo para paginacao; na lista continua o titulo nao pode
-  // receber o foco, senao a pessoa perde a posicao onde estava lendo.
   await expect(page.locator('#catalog-results-title')).not.toBeFocused();
+  await expect(page.locator('.product-card').first()).toContainText('Mochila 1');
 });
