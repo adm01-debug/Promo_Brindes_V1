@@ -82,7 +82,7 @@ export type CampaignMood = 'util' | 'premium' | 'sustentavel' | 'tech' | 'afetiv
 
 /** Contexto sem dados pessoais, reaproveitado entre descoberta, seleção e briefing. */
 export interface CampaignBrief {
-  source: 'finder' | 'commemorative_date';
+  source: 'finder' | 'commemorative_date' | 'feed';
   moment?: CampaignMoment;
   audience?: CampaignAudience;
   scale?: CampaignScale;

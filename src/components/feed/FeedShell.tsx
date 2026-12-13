@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { positionBand, trackFunnelEvent } from '../../lib/analytics';
+import type { CampaignAudience, CampaignBrief } from '../../types';
 import { feedAnalyticsType, feedRendererFor, type FeedItem } from './feedItems';
 import { FeedItemSlot } from './FeedItemActions';
+import { FeedJourneyChip } from './FeedJourneyChip';
 import { useFeedPosition } from './useFeedPosition';
 import './feed.css';
 
@@ -13,6 +15,10 @@ export interface FeedShellProps {
   loading?: boolean;
   failed?: boolean;
   onRetry?: () => void;
+  /** Z-058: jornada escolhida no item pergunta, exibida no chip do topo. */
+  campaign?: CampaignBrief;
+  onAnswer?: (audience: CampaignAudience) => void;
+  onChangeJourney?: () => void;
 }
 
 /** G16: esqueleto com a forma do item — nunca spinner — e sem salto na troca. */
@@ -53,7 +59,16 @@ function useHeaderOffset() {
  * Z-051: casca do feed — um item por tela, com a janela virtual de cinco itens
  * (atual + dois de cada lado) e a posição devolvida ao voltar para a aba.
  */
-export function FeedShell({ items, label, loading = false, failed = false, onRetry }: FeedShellProps) {
+export function FeedShell({
+  items,
+  label,
+  loading = false,
+  failed = false,
+  onRetry,
+  campaign,
+  onAnswer,
+  onChangeJourney,
+}: FeedShellProps) {
   const count = items.length;
   const headerOffset = useHeaderOffset();
   const { containerRef, itemHeight, activeIndex, window: visible, goTo } = useFeedPosition(count);
@@ -131,6 +146,8 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
       {/* O feed é visual: o título existe para leitores de tela e para as
           checagens de "toda rota tem h1" da suíte. */}
       <h1 className="sr-only">Feed de brindes</h1>
+      {/* Z-058: a jornada escolhida fica visível e trocável sem sair do feed. */}
+      <FeedJourneyChip campaign={campaign} onChange={() => onChangeJourney?.()} />
       {/* WCAG 2.1.1: a lista rola por teclado, então precisa receber foco e
         escutar as setas; o container é o próprio controle de rolagem. */}
       {/* eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions */}
@@ -156,7 +173,7 @@ export function FeedShell({ items, label, loading = false, failed = false, onRet
                 aria-label={`Item ${index + 1} de ${count}`}
                 style={{ height: `${itemHeight}px`, transform: `translateY(${index * itemHeight}px)` }}
               >
-                <FeedItemSlot item={item} context={{ index, count }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} />
+                <FeedItemSlot item={item} context={{ index, count, onAnswer }} onNotice={(message) => setNotice((current) => ({ message, sequence: (current?.sequence ?? 0) + 1 }))} />
               </div>
             );
           })}

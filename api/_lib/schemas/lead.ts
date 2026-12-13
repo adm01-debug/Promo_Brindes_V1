@@ -74,7 +74,7 @@ const quoteItemSchema = z.looseObject({
 );
 
 const campaignSchema = z.object({
-  source: z.enum(['finder', 'commemorative_date']),
+  source: z.enum(['finder', 'commemorative_date', 'feed']),
   moment: z.enum(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']).optional(),
   audience: z.enum(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']).optional(),
   scale: z.enum(['ate-50', '51-200', '201-500', '500-mais']).optional(),

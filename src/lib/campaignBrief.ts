@@ -4,7 +4,7 @@ const momentValues = new Set<CampaignMoment>(['onboarding', 'evento', 'relaciona
 const audienceValues = new Set<CampaignAudience>(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']);
 const scaleValues = new Set<CampaignScale>(['ate-50', '51-200', '201-500', '500-mais']);
 const moodValues = new Set<CampaignMood>(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']);
-const sourceValues = new Set<CampaignBrief['source']>(['finder', 'commemorative_date']);
+const sourceValues = new Set<CampaignBrief['source']>(['finder', 'commemorative_date', 'feed']);
 
 const labels = {
   moment: { onboarding: 'Onboarding', evento: 'Evento', relacionamento: 'Relacionamento', reconhecimento: 'Reconhecimento', sazonal: 'Data especial' },
