@@ -17,6 +17,8 @@ export const STORAGE_KEYS = {
   kitDraft: { name: 'promo-brindes:kit-draft:v1', storage: 'session', personal: false },
   // Z-051: posição do item no feed, para voltar ao mesmo ponto na mesma aba.
   feedPosition: { name: 'promo-brindes:feed-position:v1', storage: 'session', personal: false },
+  // Z-074: afinidade aprendida na visita (categoria, material, cor); so na aba.
+  feedAffinity: { name: 'promo-brindes:feed-affinity:v1', storage: 'session', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
   quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },
