@@ -3,7 +3,8 @@ import { extname, join } from 'node:path';
 
 const root = process.cwd();
 const expected = 'api/_lib/app-shell.generated.html';
-const staticIndex = '.vercel/output/static/index.html';
+const staticRoot = '.vercel/output/static';
+const staticIndex = `${staticRoot}/index.html`;
 const functionsRoot = '.vercel/output/functions/api';
 
 function read(relativePath, hint) {
@@ -33,20 +34,26 @@ if (!functionHtml.equals(staticHtml)) {
   throw new Error('O app shell das funções diverge do HTML publicado estaticamente.');
 }
 
-// A Vercel resolve o sistema de arquivos antes dos rewrites, então um
-// index.html estático responde "/" e a função da home nunca roda — foi o que
-// deixou a raiz sem o bloco #server-content que o smoke exige. O shell já foi
-// conferido byte a byte acima e viaja dentro da função, então aqui ele sai do
-// artefato para o rewrite da raiz alcançar api/site-page. `dist/` não é
-// tocado: `vite preview` e o e2e continuam servindo a home estática.
+// A Vercel resolve o sistema de arquivos antes dos rewrites, então um arquivo
+// estático com o mesmo caminho responde no lugar da função e ela nunca roda —
+// foi o que deixou a raiz sem o bloco #server-content e o /robots.txt sem o
+// resumo para agentes de IA. O shell já foi conferido byte a byte acima e
+// viaja dentro da função, então todo concorrente de caminho literal sai do
+// artefato. `dist/` não é tocado: `vite preview` e o e2e continuam servindo os
+// arquivos estáticos.
 const rewrites = Array.isArray(vercelConfig?.rewrites) ? vercelConfig.rewrites : [];
-const homeRewrite = rewrites.find((rewrite) => rewrite?.source === '/'
+const porFuncao = rewrites.filter((rewrite) => typeof rewrite?.source === 'string'
+  && /^\/[\w.-]*(\/[\w.-]+)*$/.test(rewrite.source)
   && typeof rewrite?.destination === 'string' && rewrite.destination.startsWith('/api/'));
-if (homeRewrite) {
-  rmSync(join(root, staticIndex), { force: true });
-  if (existsSync(join(root, staticIndex))) {
-    throw new Error(`Não foi possível remover ${staticIndex}; a raiz continuaria servida como arquivo estático.`);
+const servidosPelaFuncao = [];
+for (const rewrite of porFuncao) {
+  const estatico = rewrite.source === '/' ? staticIndex : join(staticRoot, rewrite.source.slice(1));
+  if (!existsSync(join(root, estatico))) continue;
+  rmSync(join(root, estatico), { force: true });
+  if (existsSync(join(root, estatico))) {
+    throw new Error(`Não foi possível remover ${estatico}; ${rewrite.source} continuaria servido como arquivo estático.`);
   }
+  servidosPelaFuncao.push(`${rewrite.source} por ${rewrite.destination}`);
 }
 
 const functionsDir = join(root, functionsRoot);
@@ -90,5 +97,5 @@ for (const name of appShellFunctions) {
   }
 }
 
-const rootNote = homeRewrite ? ` Raiz entregue por ${homeRewrite.destination}: index.html estático removido do artefato.` : '';
+const rootNote = servidosPelaFuncao.length ? ` Entregues por função, estático removido do artefato: ${servidosPelaFuncao.join(', ')}.` : '';
 console.log(`App shell idêntico ao HTML estático e mapeado nas ${appShellFunctions.length} funções de página: ${appShellFunctions.join(', ')}. Artefato contém ${funcNames.length} funções no total.${rootNote}`);
