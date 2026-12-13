@@ -575,6 +575,7 @@
    "src/components/feed/renderers/AccountFeedItem.tsx",
    "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
    "src/components/feed/renderers/ClosingFeedItem.tsx",
+   "src/components/feed/renderers/DeadlineFeedItem.tsx",
    "src/components/feed/renderers/IdeaFeedItem.tsx",
    "src/components/feed/renderers/KitFeedItem.tsx",
    "src/components/feed/renderers/ProductFeedItem.tsx",
@@ -592,6 +593,9 @@
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/ClosingFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/DeadlineFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/IdeaFeedItem.tsx": [
@@ -625,6 +629,7 @@
    "src/context/quoteCart.ts",
    "src/lib/campaignPresets.ts",
    "src/lib/catalogRanking.ts",
+   "src/lib/feedDeadline.ts",
    "src/lib/feedEditorial.ts",
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
@@ -830,6 +835,9 @@
   ],
   "src/lib/feedClassic.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/feedDeadline.ts": [
+   "src/lib/commemorativeDates.ts"
   ],
   "src/lib/feedEditorial.ts": [
    "src/components/feed/feedItems.ts",

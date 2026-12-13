@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 421,
+ "total": 422,
  "por_tipo": {
   "contrato": 12,
   "e2e": 35,
   "pytest": 4,
-  "unit": 321
+  "unit": 322
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 175
+   "arquivos": 176
   },
   {
    "padrao": "tests/",
@@ -90,7 +90,7 @@
   {
    "arquivo": "e2e/feed-a11y.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 131,
+   "linhas": 143,
    "testa": [],
    "casos": 10
   },
@@ -487,7 +487,7 @@
   {
    "arquivo": "src/components/feed/feedItems.test.tsx",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 104,
    "testa": [
     "src/components/feed/feedItems.ts",
     "src/types.ts"
@@ -1244,6 +1244,16 @@
     "src/lib/storageKeys.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/feedDeadline.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/lib/commemorativeDates.ts",
+    "src/lib/feedDeadline.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/feedEditorial.test.ts",
@@ -2870,7 +2880,7 @@
   {
    "arquivo": "tests/site-origin-unico.node.mjs",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 50,
    "testa": [],
    "casos": 4
   },
@@ -3632,7 +3642,7 @@
   "src/lib/catalogTransport.ts": 1,
   "src/lib/chunkFailure.ts": 1,
   "src/lib/clientObservability.ts": 1,
-  "src/lib/commemorativeDates.ts": 3,
+  "src/lib/commemorativeDates.ts": 4,
   "src/lib/commercialBackoffice.ts": 2,
   "src/lib/commercialBackofficeContract.ts": 3,
   "src/lib/commercialSla.ts": 1,
@@ -3651,6 +3661,7 @@
   "src/lib/experiments.ts": 1,
   "src/lib/featureFlags.ts": 1,
   "src/lib/feedClassic.ts": 2,
+  "src/lib/feedDeadline.ts": 1,
   "src/lib/feedEditorial.ts": 1,
   "src/lib/feedJourneyIdentity.ts": 2,
   "src/lib/feedRanking.ts": 1,

@@ -6,7 +6,7 @@
    "src/pages (24)"
   ],
   "componentes": [
-   "src/components (58)",
+   "src/components (59)",
    "src/pages (24)",
    "src/context (2)"
   ],
@@ -16,12 +16,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (113)",
+   "src/lib (114)",
    "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (175)",
+   "co-localizado (*.test) (176)",
    "tests/ (153)",
    "e2e/ (35)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (85)"
+  ".tsx (86)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)",
+   "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)",
+   "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)",
    "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)",
-   "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)",
-   "fix: home servida pela funcao nao repete o noscript do shell (#606)",
-   "feat: feed pede poster e video do item seguinte e nao passa de dois videos (Z-070) (#605)",
-   "feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)"
+   "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

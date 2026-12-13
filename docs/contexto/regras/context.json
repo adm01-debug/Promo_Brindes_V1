@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "238e2609685131d383059e66fbfcc9b1d3ff2d05",
+  "sha": "bee55c4418068464375c2a217f8881e54fefed04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 21:07 UTC",
-  "files_total": 1219,
-  "code_files": 876,
-  "code_lines": 132149,
+  "generated_at": "2026-12-13 22:51 UTC",
+  "files_total": 1222,
+  "code_files": 879,
+  "code_lines": 132323,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4d91ba1c5d8fd031",
+ "facts_hash": "1c54744d75eb6f88",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 430,
-   ".tsx": 186,
+   ".ts": 432,
+   ".tsx": 187,
    ".sql": 154,
    ".mjs": 97,
    ".py": 8,
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 66
    },
    {
     "path": "/ideias",
@@ -10366,7 +10366,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 114,
+  "components_count": 115,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11163,7 +11163,7 @@
   {
    "module": "e2e",
    "files": 35,
-   "lines": 6161,
+   "lines": 6173,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11223,7 +11223,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25657,
+   "lines": 25660,
    "tables": [
     "a",
     "contacts",
@@ -11592,8 +11592,8 @@
   },
   {
    "module": "src/components",
-   "files": 108,
-   "lines": 10178,
+   "files": 109,
+   "lines": 10242,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11782,8 +11782,8 @@
   },
   {
    "module": "src/lib",
-   "files": 210,
-   "lines": 20271,
+   "files": 212,
+   "lines": 20365,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11824,8 +11824,8 @@
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "feedClassic.ts: CLASSIC_PREFERENCE_DAYS, CLASSIC_PREFERENCE_MS, classicFromQuery, readClassicPreference, setClassicPreference, clearClassicPreference",
-    "feedEditorial.ts: pickIdeaProducts, ideaFeedItem, kitFeedItem",
-    "feedItemShare.ts: isInAppWebview, externalBrowserUrl, FeedItemTarget, feedItemTarget"
+    "feedDeadline.ts: DEADLINE_HORIZON_DAYS, FeedDeadline, formatDay, feedDeadline",
+    "feedEditorial.ts: pickIdeaProducts, ideaFeedItem, kitFeedItem"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11930,9 +11930,9 @@
     "src/lib/featureFlags.ts",
     "src/lib/feedClassic.test.ts",
     "src/lib/feedClassic.ts",
-    "src/lib/feedEditorial.test.ts",
-    "src/lib/feedEditorial.ts",
-    "src/lib/feedItemShare.ts"
+    "src/lib/feedDeadline.test.ts",
+    "src/lib/feedDeadline.ts",
+    "src/lib/feedEditorial.test.ts"
    ]
   },
   {
@@ -12067,7 +12067,7 @@
   {
    "module": "tests",
    "files": 153,
-   "lines": 21270,
+   "lines": 21271,
    "tables": [
     "constructor",
     "quote_requests",
@@ -12749,7 +12749,8 @@
     "src/lib/catalogTransport.ts"
    ],
    "VITE_PUBLIC_URL": [
-    "src/lib/siteOrigin.ts"
+    "src/lib/siteOrigin.ts",
+    "tests/site-origin-unico.node.mjs"
    ],
    "VITE_QUOTE_DECISION_GROUPS_ENABLED": [
     "src/lib/siteFeatureFlags.ts"
@@ -13452,7 +13453,7 @@
    {
     "file": "src/components/feed/feedItems.ts",
     "name": "FeedItemKind",
-    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho"
+    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho | prazo"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -15459,6 +15460,30 @@
     "text": "E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts."
    },
    {
+    "file": "src/components/feed/feedItems.ts",
+    "text": "* Z-056/Q03: item automático de prazo — \"para chegar até <data>, peça até"
+   },
+   {
+    "file": "src/components/feed/feedItems.ts",
+    "text": "<data limite>\". Só existe enquanto a próxima data comemorativa está a menos"
+   },
+   {
+    "file": "src/components/feed/feedItems.ts",
+    "text": "* dia/mês da data-limite sugerida */"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.ts",
+    "text": "Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo"
+   },
+   {
+    "file": "src/components/feed/renderers/DeadlineFeedItem.tsx",
+    "text": "* Z-056/Q03: item automático de prazo. Não vende urgência: diz a data, a"
+   },
+   {
+    "file": "src/components/feed/renderers/DeadlineFeedItem.tsx",
+    "text": "data-limite editorial e deixa a decisão com quem está montando a ação."
+   },
+   {
     "file": "src/components/product/DownloadPackLink.tsx",
     "text": "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
    },
@@ -15633,6 +15658,18 @@
    {
     "file": "src/lib/duel.ts",
     "text": "Mínimo até o dobro do pedido ainda é negociável; acima disso, penalidade."
+   },
+   {
+    "file": "src/lib/feedDeadline.ts",
+    "text": "* Z-056/Q03: o item de prazo só aparece quando a data está perto o bastante. */"
+   },
+   {
+    "file": "src/lib/feedDeadline.ts",
+    "text": "* dia/mês da data-limite sugerida para pedir */"
+   },
+   {
+    "file": "src/lib/feedDeadline.ts",
+    "text": "* Z-056/Q03: \"para chegar até <data>, peça até <data limite>\". Devolve `null`"
    },
    {
     "file": "src/lib/feedJourneyIdentity.ts",
@@ -17966,6 +18003,16 @@
     "file": "src/lib/duel.ts",
     "name": "MAX_MATERIAL_POINTS",
     "value": "3"
+   },
+   {
+    "file": "src/lib/feedDeadline.ts",
+    "name": "DEADLINE_HORIZON_DAYS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/feedDeadline.ts",
+    "name": "DAY_MS",
+    "value": "86_400_000"
    },
    {
     "file": "src/lib/feedEditorial.ts",
@@ -28792,6 +28839,34 @@
    {
     "file": "src/lib/feedClassic.test.ts",
     "name": "sem armazenamento disponivel a visita segue no feed"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "feedDeadline (Z-056/Q03)"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "entra quando a próxima data está a menos de 60 dias"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "fica fora quando a data ainda está longe"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "some quando a data já passou"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "avisa que a janela editorial encurtou quando a data-limite já passou"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "formata o dia com dois dígitos"
+   },
+   {
+    "file": "src/lib/feedDeadline.test.ts",
+    "name": "sem data injetada usa a próxima data da agenda e nunca lança"
    },
    {
     "file": "src/lib/feedEditorial.test.ts",
@@ -46868,8 +46943,14 @@
   },
   "e2e/feed-a11y.mobile.spec.ts": {
    "path": "e2e/feed-a11y.mobile.spec.ts",
-   "lines": 131,
+   "lines": 143,
    "is_test": true,
+   "errors": [
+    "o feed nao trouxe nenhum item de produto"
+   ],
+   "rule_comments": [
+    "A pergunta de campanha e o item 1; depois dela o feed pode trazer prazo,"
+   ],
    "calc_fns": [
     {
      "name": "abrirFeed",
@@ -47509,7 +47590,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 584,
+   "lines": 587,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -47523,6 +47604,7 @@
     "dist/assets não existe: rode "
    ],
    "rule_comments": [
+    "14/12/2026 (Z-056/Z-057): o item de prazo e a capa sem `Cód.` medem 1267,2 KiB",
     "entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite",
     "quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD",
     "variacao de runner sem mascarar regressao acima disso; o limite de",
@@ -47536,8 +47618,7 @@
     "nenhuma regra legada alterada; 222 KiB mantem ~1,4 KiB de folga.",
     "So ha classes novas, nenhuma regra legada alterada; 224 mantem ~1,4 KiB de",
     "(back-office minimo em /admin/orcamentos) adicionou uma rota lazy inteira",
-    "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de",
-    "(37,4 KiB), sem regra legada alterada. 38 KiB mantem 0,6 KiB de folga."
+    "entrada NAO mudou: mediu 87,3 KiB contra o limite de 90, ou seja o custo de"
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -54074,7 +54155,7 @@
   },
   "src/components/feed/feedItems.test.tsx": {
    "path": "src/components/feed/feedItems.test.tsx",
-   "lines": 103,
+   "lines": 104,
    "is_test": true,
    "tests": [
     "registro do feed (Z-052)",
@@ -54087,7 +54168,7 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 169,
+   "lines": 191,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -54097,6 +54178,7 @@
     "interface FeedTrendItem",
     "interface FeedBehindTheScenesItem",
     "interface FeedAccountItem",
+    "interface FeedDeadlineItem",
     "interface FeedClosingItem",
     "type FeedItem",
     "interface FeedRenderContext",
@@ -54109,8 +54191,13 @@
    "enums": [
     {
      "name": "FeedItemKind",
-     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho"
+     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho | prazo"
     }
+   ],
+   "rule_comments": [
+    "* Z-056/Q03: item automático de prazo — \"para chegar até <data>, peça até",
+    "<data limite>\". Só existe enquanto a próxima data comemorativa está a menos",
+    "* dia/mês da data-limite sugerida */"
    ],
    "calc_fns": [
     {
@@ -54211,7 +54298,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 121,
+   "lines": 129,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -54221,6 +54308,9 @@
      "name": "FEED_PAGE_SIZE",
      "value": "24"
     }
+   ],
+   "rule_comments": [
+    "Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo"
    ],
    "hooks": [
     "useFeedSource"
@@ -54245,6 +54335,17 @@
    "lines": 35,
    "exports": [
     "function ClosingFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/DeadlineFeedItem.tsx": {
+   "path": "src/components/feed/renderers/DeadlineFeedItem.tsx",
+   "lines": 33,
+   "exports": [
+    "function DeadlineFeedItem"
+   ],
+   "rule_comments": [
+    "* Z-056/Q03: item automático de prazo. Não vende urgência: diz a data, a",
+    "data-limite editorial e deixa a decisão com quem está montando a ação."
    ]
   },
   "src/components/feed/renderers/EditorialFeedItems.test.tsx": {
@@ -56774,6 +56875,45 @@
    ],
    "temporal": [
     "export const CLASSIC_PREFERENCE_MS = CLASSIC_PREFERENCE_DAYS * 24 * 60 * 60 * 1000;"
+   ]
+  },
+  "src/lib/feedDeadline.test.ts": {
+   "path": "src/lib/feedDeadline.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "feedDeadline (Z-056/Q03)",
+    "entra quando a próxima data está a menos de 60 dias",
+    "fica fora quando a data ainda está longe",
+    "some quando a data já passou",
+    "avisa que a janela editorial encurtou quando a data-limite já passou",
+    "formata o dia com dois dígitos",
+    "sem data injetada usa a próxima data da agenda e nunca lança"
+   ]
+  },
+  "src/lib/feedDeadline.ts": {
+   "path": "src/lib/feedDeadline.ts",
+   "lines": 42,
+   "exports": [
+    "const DEADLINE_HORIZON_DAYS",
+    "interface FeedDeadline",
+    "function formatDay",
+    "function feedDeadline"
+   ],
+   "params": [
+    {
+     "name": "DEADLINE_HORIZON_DAYS",
+     "value": "60"
+    },
+    {
+     "name": "DAY_MS",
+     "value": "86_400_000"
+    }
+   ],
+   "rule_comments": [
+    "* Z-056/Q03: o item de prazo só aparece quando a data está perto o bastante. */",
+    "* dia/mês da data-limite sugerida para pedir */",
+    "* Z-056/Q03: \"para chegar até <data>, peça até <data limite>\". Devolve `null`"
    ]
   },
   "src/lib/feedEditorial.test.ts": {
@@ -61068,8 +61208,11 @@
   },
   "tests/site-origin-unico.node.mjs": {
    "path": "tests/site-origin-unico.node.mjs",
-   "lines": 49,
+   "lines": 50,
    "is_test": true,
+   "env": [
+    "VITE_PUBLIC_URL"
+   ],
    "params": [
     {
      "name": "FONTE_UNICA",
@@ -63674,10 +63817,51 @@
   }
  },
  "git": {
-  "sha": "238e2609685131d383059e66fbfcc9b1d3ff2d05",
+  "sha": "bee55c4418068464375c2a217f8881e54fefed04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "bee55c4",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/plano-z/02-blocos-C-D.md",
+     "e2e/feed-a11y.mobile.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/components/feed/feedItems.test.tsx",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/DeadlineFeedItem.tsx",
+     "src/components/feed/renderers/ProductFeedItem.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/feedDeadline.test.ts",
+     "src/lib/feedDeadline.ts"
+    ]
+   },
+   {
+    "sha": "d9ea034",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "9633da8",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)",
+    "files": [
+     "tests/site-origin-unico.node.mjs"
+    ]
+   },
    {
     "sha": "238e260",
     "date": "2026-12-13",
@@ -64219,40 +64403,6 @@
      "src/types.ts",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "4f6154d",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(contexto): snapshot publica a agenda real (de hora em hora) (#556)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     "docs/ci/README.md",
-     "scripts/supabase_snapshot/snapshot.py"
-    ]
-   },
-   {
-    "sha": "6d0c543",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(perf): devolve folga ao teto de JavaScript total (1162/1169 KiB) (#571)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "tests/check-performance-budget.node.mjs"
-    ]
-   },
-   {
-    "sha": "2caa8f7",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): aviso de prazo curto usa o prazo do produto, não número genérico (UX63) (#545)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/quoteBriefing.test.ts",
-     "src/lib/quoteBriefing.ts",
-     "src/pages/QuotePage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -64262,7 +64412,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    12
+    14
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -64270,14 +64420,18 @@
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    10
-   ],
-   [
-    "src/components/feed/feed.css",
-    7
+    9
    ],
    [
     "src/components/feed/useFeedSource.ts",
+    8
+   ],
+   [
+    "src/components/feed/feedItems.ts",
+    7
+   ],
+   [
+    "src/components/feed/feed.css",
     7
    ],
    [
@@ -64286,10 +64440,6 @@
    ],
    [
     "src/components/feed/FeedShell.tsx",
-    6
-   ],
-   [
-    "src/components/feed/feedItems.ts",
     6
    ],
    [
@@ -64305,6 +64455,22 @@
     4
    ],
    [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    3
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    3
+   ],
+   [
+    "src/components/feed/feedItems.test.tsx",
+    3
+   ],
+   [
+    "src/components/feed/renderers/ProductFeedItem.tsx",
+    3
+   ],
+   [
     "src/App.tsx",
     3
    ],
@@ -64318,22 +64484,6 @@
    ],
    [
     "src/lib/storageKeys.ts",
-    3
-   ],
-   [
-    "src/pages/QuotePage.tsx",
-    3
-   ],
-   [
-    "src/components/feed/renderers/IdeaFeedItem.tsx",
-    3
-   ],
-   [
-    "src/pages/FeedPage.tsx",
-    3
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
     3
    ]
   ]

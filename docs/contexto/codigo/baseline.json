@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "238e2609685131d383059e66fbfcc9b1d3ff2d05",
+  "commit": "bee55c4418068464375c2a217f8881e54fefed04",
   "branch": "main",
-  "data_commit": "2026-12-13T21:00:33Z",
+  "data_commit": "2026-12-13T22:39:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "bee55c4",
+    "data": "2026-12-13",
+    "assunto": "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)"
+   },
+   {
+    "sha": "d9ea034",
+    "data": "2026-12-13",
+    "assunto": "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)"
+   },
+   {
+    "sha": "9633da8",
+    "data": "2026-12-13",
+    "assunto": "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)"
+   },
    {
     "sha": "238e260",
     "data": "2026-12-13",
@@ -116,36 +131,21 @@
     "sha": "3d46065",
     "data": "2026-12-12",
     "assunto": "feat(produto): pack do produto em PDF de um clique (Z-020) (#567)"
-   },
-   {
-    "sha": "f91e23d",
-    "data": "2026-12-12",
-    "assunto": "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)"
-   },
-   {
-    "sha": "7899970",
-    "data": "2026-12-12",
-    "assunto": "feat(backoffice): idade do pedido em horas úteis com prazo de 4 h (Z-222) (#562)"
-   },
-   {
-    "sha": "fcaa03c",
-    "data": "2026-12-12",
-    "assunto": "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)"
    }
   ],
-  "arquivos_mudados_7d": 558,
+  "arquivos_mudados_7d": 563,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 123
+    "mudancas": 125
+   },
+   {
+    "pasta": "src/components/feed",
+    "mudancas": 71
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 68
-   },
-   {
-    "pasta": "src/components/feed",
-    "mudancas": 66
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/styles.css",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 123
+    "mudancas": 125
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 48
    },
    {
-    "arquivo": "src/styles.css",
+    "arquivo": "scripts/check-performance-budget.mjs",
     "mudancas": 41
    },
    {
-    "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 40
+    "arquivo": "src/styles.css",
+    "mudancas": 41
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -223,23 +223,27 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 26
-   },
-   {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 26
    },
    {
+    "arquivo": "analise-prs/funcionalidades.csv",
+    "mudancas": 24
+   },
+   {
     "arquivo": "src/components/Layout.tsx",
     "mudancas": 22
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -254,7 +258,7 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 19
    },
    {
@@ -270,16 +274,16 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 17
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -292,16 +296,12 @@
    {
     "arquivo": ".env.example",
     "mudancas": 15
-   },
-   {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 315
+    "commits": 317
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1402,
-  "arquivos_codigo": 720,
-  "linhas_codigo": 105052,
+  "arquivos_total": 1405,
+  "arquivos_codigo": 723,
+  "linhas_codigo": 105226,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "modulos": 12,
-  "componentes": 85,
+  "componentes": 86,
   "hooks": 17,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 421,
+  "testes": 422,
   "workflows": 22,
   "scripts": 53,
   "docs_md": 225
@@ -452,7 +452,7 @@
   },
   "e2e/feed-a11y.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 131
+   "linhas": 143
   },
   "e2e/feed-editorial.mobile.spec.ts": {
    "arquivos": 1,
@@ -580,7 +580,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 584
+   "linhas": 587
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -843,16 +843,16 @@
    "linhas": 227
   },
   "src/components": {
-   "arquivos": 108,
-   "linhas": 10178
+   "arquivos": 109,
+   "linhas": 10242
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1147
   },
   "src/lib": {
-   "arquivos": 210,
-   "linhas": 20271
+   "arquivos": 212,
+   "linhas": 20365
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -968,7 +968,7 @@
   },
   "tests/site-origin-unico.node.mjs": {
    "arquivos": 1,
-   "linhas": 49
+   "linhas": 50
   },
   "tests/smoke-deployment.node.mjs": {
    "arquivos": 1,
@@ -1114,7 +1114,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 584
+   "linhas": 587
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",

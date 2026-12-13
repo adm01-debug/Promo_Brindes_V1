@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `238e260968` · branch `main` · 2026-12-13 21:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bee55c4418` · branch `main` · 2026-12-13 22:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -880,7 +880,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | QuoteResponseChannel | whatsapp \| email \| telefone \| sem-preferencia | `src/types.ts` |
 | QuoteBrandAssetStatus | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda | `src/types.ts` |
 | QuoteDeadlineFlexibility | flexivel \| data-fixa | `src/types.ts` |
-| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho | `src/components/feed/feedItems.ts` |
+| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho \| prazo | `src/components/feed/feedItems.ts` |
 | NavigationSurface | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results | `src/lib/analytics.ts` |
 | OverlayName | selection \| mobile_menu \| filters \| comparison \| dialog | `src/lib/analytics.ts` |
 | OverlayTrigger | header \| floating \| card \| product \| kit \| auto \| button | `src/lib/analytics.ts` |
@@ -1453,6 +1453,8 @@ _nenhum item encontrado_
 | `CONTACT_DRAFT_RETENTION_LABEL` | `'24 horas nesta aba do navegador'` | `src/lib/contactDraft.ts` |
 | `DATA_PROTECTION_AUTHORITY` | `'Autoridade Nacional de Proteção de Dados (ANPD)'` | `src/lib/controllerIdentity.ts` |
 | `MAX_MATERIAL_POINTS` | `3` | `src/lib/duel.ts` |
+| `DEADLINE_HORIZON_DAYS` | `60` | `src/lib/feedDeadline.ts` |
+| `DAY_MS` | `86_400_000` | `src/lib/feedDeadline.ts` |
 | `IDEA_PRODUCTS` | `3` | `src/lib/feedEditorial.ts` |
 | `FEED_DWELL_MS` | `3000` | `src/lib/feedRanking.ts` |
 | `FEED_RANK_WINDOW` | `10` | `src/lib/feedRanking.ts` |
@@ -1927,7 +1929,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4326 testes em 405 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4333 testes em 406 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2111,6 +2113,7 @@ _nenhum item encontrado_
 | `src/lib/contactDraft.test.ts` | 7 | rascunho do contato · devolve o que o visitante digitou · nao guarda a autorizacao de contato sozinha · descarta rascunho com mais de 24 horas … |
 | `src/lib/contactRequest.test.ts` | 7 | contato rápido · separa o consentimento do contato e registra sua versão · não transmite query ou fragmento da página de contato · prepara fallback de e-mail sem depender de infraestrutura … |
 | `src/lib/customerSelections.test.ts` | 7 | seleções privadas da conta · envia somente referências públicas e preserva o grupo alternativo · preserva o nome da cor quando o catálogo não fornece variantId · lista, cria e atualiza usando a versão recebida do servidor … |
+| `src/lib/feedDeadline.test.ts` | 7 | feedDeadline (Z-056/Q03) · entra quando a próxima data está a menos de 60 dias · fica fora quando a data ainda está longe · some quando a data já passou … |
 | `src/lib/hooks.catalogCache.test.tsx` | 7 | E-126: useCatalog guarda o último resultado por consulta · ao voltar para a mesma consulta mostra a lista guardada e revalida em segundo plano · falha na revalidação não troca a lista exibida por erro · consulta nova continua passando pelo carregamento … |
 | `src/lib/localStore.test.ts` | 7 | armazenamento local com prefixo e expiração (Z-013) · grava sempre com o prefixo pb: · expira no prazo padrão de 30 dias · remove e limpa o prefixo inteiro sem tocar em chave de outro sistema … |
 | `src/lib/quoteRepeat.test.ts` | 7 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
@@ -2230,8 +2233,7 @@ _nenhum item encontrado_
 | `tests/ui/altura-do-cabecalho.test.ts` | 4 | N-128 · altura do cabeçalho medida · o layout publica a medida real da barra fixa · a rolagem de âncoras usa a medida, com a estimativa só como reserva · as colunas fixas e as camadas móveis acompanham a mesma medida |
 | `tests/ui/ancoras-de-rolagem.test.ts` | 4 | N-116 · âncoras de rolagem se distinguem da troca de rota · toda âncora de mesma página tem o modificador de rolagem · a seta para a direita não aparece em âncora de mesma página · o modificador é declarado no CSS com respeito a movimento reduzido |
 | `tests/ui/anel-de-foco-unico.test.ts` | 4 | N-120 · token único de anel de foco · o token é declarado com variante clara para os blocos escuros · o foco global usa o token · nenhum campo redeclara o próprio halo azul |
-| `tests/ui/atalho-de-resultados.test.ts` | 4 | N-130 · atalhos do catálogo · publica o atalho nomeado com os dois destinos · os destinos existem e o título dos resultados recebe foco programático · o atalho só aparece no foco, sem ocupar espaço em repouso |
-| … +105 linhas — lista completa em `context.json` | | |
+| … +106 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2363,6 +2365,12 @@ _nenhum item encontrado_
 | Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha. | `src/components/QuoteDrawer.tsx` |
 | devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel. | `src/components/QuoteDrawer.tsx` |
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
+| * Z-056/Q03: item automático de prazo — "para chegar até <data>, peça até | `src/components/feed/feedItems.ts` |
+| <data limite>". Só existe enquanto a próxima data comemorativa está a menos | `src/components/feed/feedItems.ts` |
+| * dia/mês da data-limite sugerida */ | `src/components/feed/feedItems.ts` |
+| Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo | `src/components/feed/useFeedSource.ts` |
+| * Z-056/Q03: item automático de prazo. Não vende urgência: diz a data, a | `src/components/feed/renderers/DeadlineFeedItem.tsx` |
+| data-limite editorial e deixa a decisão com quem está montando a ação. | `src/components/feed/renderers/DeadlineFeedItem.tsx` |
 | compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas | `src/components/product/DownloadPackLink.tsx` |
 | * Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */ | `src/components/product/ShareProductSheet.tsx` |
 | pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de | `src/context/CustomerAuthContext.tsx` |
@@ -2407,6 +2415,9 @@ _nenhum item encontrado_
 | catálogo mora em `useCatalogPageState` (também `lib`) — um componente não pode | `src/lib/dialogLayer.ts` |
 | na tela e não pode tirar o foco de quem já começou a digitar nela. | `src/lib/dialogLayer.ts` |
 | Mínimo até o dobro do pedido ainda é negociável; acima disso, penalidade. | `src/lib/duel.ts` |
+| * Z-056/Q03: o item de prazo só aparece quando a data está perto o bastante. */ | `src/lib/feedDeadline.ts` |
+| * dia/mês da data-limite sugerida para pedir */ | `src/lib/feedDeadline.ts` |
+| * Z-056/Q03: "para chegar até <data>, peça até <data limite>". Devolve `null` | `src/lib/feedDeadline.ts` |
 | com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar. | `src/lib/feedJourneyIdentity.ts` |
 | * Reordena somente a cauda (o que ainda nao foi visto). A janela da frente | `src/lib/feedRanking.ts` |
 | aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a | `src/lib/feedRanking.ts` |
