@@ -1,4 +1,4 @@
-# Progresso do plano Z (300 etapas)
+﻿# Progresso do plano Z (300 etapas)
 
 > Arquivo de rastreabilidade da etapa Z-002 do plano `docs/plano-z/`. **Regra:**
 > atualizado a cada PR mergeada do plano. Antes de abrir a branch de um lote,
@@ -224,7 +224,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-197 | Acessibilidade da revista | em execução · sessão 1f4928a2 | — | — | o leitor já lia página a página (`MagazineSheet.tsx:45-48`, `aria-label={pageLabel(page, total)}` + `aria-roledescription`), dava `alt` em cada item (`:102`, `alt={item.name}`) e tinha `aria-pressed` no favorito; o que faltava era o **zoom por teclado**: `MagazinePage.tsx` ganhou `MAGAZINE_ZOOM_STEPS` (100/115/130%) com os botões "Aumentar o texto"/"Diminuir o texto" (grupo rotulado, desabilitados nos limites), a variável `--magazine-zoom` no leitor e o aviso `aria-live` "Texto em N%"; `magazine.css` aplica `zoom: var(--magazine-zoom, 1)` no leitor (a página de impressão não é afetada porque não define a variável); `MagazinePage.test.tsx` cobre crescer, travar no topo e voltar |
 >>>>>>> origin/claude/feat-z197-acessibilidade-revista-261214-0815
 | Z-198 | Desempenho da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-199 | e2e da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-199 | e2e da revista | em execução · sessão 1f4928a2 | — | — | `e2e/` não tinha nenhum `magazine*.spec.ts`; agora tem dois: `magazine.mobile.spec.ts` (catálogo → produto → "Adicionar à minha seleção" → "Ver como revista" → "Abrir revista" → `/revista/<token>?modelo=` → "Grade de catálogo" → "Compartilhar" lê o link do clipboard → o link é aberto num contexto anônimo e confere `magazine_open.origem` `propria` no remetente e `link` no destinatário; link revogado mostra "não está mais disponível" em vez da revista) e `magazine.print.spec.ts` (4 folhas A4 para 1 produto na grade, `alt` com o nome do brinde, `window.print` chamado uma vez, `magazine_print` disparado, "Voltar à revista" preserva `modelo=grade`); o caso da jornada só passou depois de corrigir a prévia da gaveta (Z-193, commit `3afd3cef`); 6/6 verdes em `desktop-chromium` e `mobile-chromium` |
 | Z-200 | Teste com os 5 analistas: revista e aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-201 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-202 | Verificador cobre a revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
