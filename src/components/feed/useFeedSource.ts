@@ -9,6 +9,7 @@ import type { CampaignSelection } from '../../lib/campaignPresets';
 import { feedDeadline } from '../../lib/feedDeadline';
 import { CURADOS_SKUS, orderByCurados } from '../../lib/feedCurados';
 import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
+import { activeTrends, TREND_CARDS } from '../../lib/trends';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
@@ -41,6 +42,10 @@ const QUESTION_ITEM = {
 /** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
 const EDITORIAL_IDEA = ideaLandings[0];
 const EDITORIAL_KIT = kitTemplates[1] ?? kitTemplates[0];
+// Z-283: o cartão de tendência ativo alimenta o item `tendencia` do feed — o
+// renderizador já existia (Z-052) e não tinha produtor. A página `/tendencias`
+// é o destino, porque o cartão não tem rota própria.
+const EDITORIAL_TREND = activeTrends(TREND_CARDS)[0];
 
 export interface FeedSource {
   items: FeedItem[];
@@ -114,6 +119,16 @@ export function useFeedSource(): FeedSource {
     }
     if (feedItems.length > 13 && EDITORIAL_KIT) {
       feedItems.splice(13, 0, kitFeedItem(EDITORIAL_KIT));
+    }
+    // Z-283: a tendência entra depois da ideia e do kit, antes do miolo longo.
+    if (feedItems.length > 10 && EDITORIAL_TREND) {
+      feedItems.splice(10, 0, {
+        kind: 'tendencia',
+        id: `tendencia-${EDITORIAL_TREND.card.id}`,
+        title: EDITORIAL_TREND.card.titulo,
+        summary: EDITORIAL_TREND.card.oQueEstaAcontecendo ?? EDITORIAL_TREND.card.porQueImportaParaUmaCampanha ?? '',
+        href: '/tendencias',
+      });
     }
     // Z-055/G15: o feed termina com uma saída declarada, nunca com repetição.
     // Z-065: no fim do feed a saída inclui a seleção da pessoa quando ela

@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+﻿import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompress } from 'node:zlib';
@@ -21,24 +21,107 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // criterio das recalibracoes anteriores; CSS 234/42 mantem ~2,5 e ~1,7 KiB.
 // O teto da entrada fica em 344 KiB porque a #624 (Z-066) levou a lista de
 // curadoria a 342,1 KiB medidos.
-// Recalibrado em 14/12/2026 de 1290/1298 e 377/379 para 1295/1303 e 380/382
-// KiB: a Z-121/Z-122/Z-123 (vida do brinde com indice de uso e fonte) somou
-// `src/lib/usageIndex.ts`, `usageIndexSelection.ts` e o bloco na ficha; o build
-// de producao mediu JS 1291,1 KiB raw / 375,5 Brotli. Folgas ~3,9/~1,4 KiB raw e
-// ~4,5/~1,2 KiB Brotli, o criterio das recalibracoes anteriores; CSS e entrada
-// nao mudaram (232,7/40,4 e 344,0/93,3).
+// Recalibrado em 14/12/2026 de 234 para 237 KiB: a Z-243 (kit de marca na
+// conta) somou src/components/brand/brand-kit-account.css com as classes
+// .brand-account*, .brand-account__* e o keyframe do indicador de grava??o, e o
+// build de producao desta branch mediu 234,4 KiB. So ha classes novas, nenhuma
+// regra legada alterada; 237 KiB mantem ~2,6 KiB de folga e o gate de custo ao
+// usuario continua no teto de Brotli.
+// Recalibrado em 14/12/2026 de 1290/1298 e 377/379 para 1300/1308 e 380/382
+// KiB: a Z-243 (kit de marca na conta) somou BrandKitAccount (lista, gravar e
+// apagar marcas) e o modulo src/lib/brandKits.ts; o build de producao desta
+// branch mediu JS 1296,6 KiB raw / 377,2 Brotli e CSS 234,0 / 40,7, com a
+// entrada em 341,1 KiB (teto 344). As folgas ficam em ~3,4/~2,8 KiB no raw e no
+// Brotli, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 237/42, 1320/1330 e 392/394 (valores provisorios
+// usados so para medir) para 240/43 e 1312/1320 e 383/385 KiB: a Z-249 (Minhas
+// revistas) somou src/components/account/MyMagazines.tsx, o modulo
+// src/lib/magazines.ts e my-magazines.css; o build de producao desta branch
+// mediu CSS 236,6 KiB raw / 41,2 Brotli e JS 1308,1 KiB raw / 380,0 Brotli, com
+// a entrada em 341,8 KiB (teto 344). As folgas ficam em ~3,4/~1,8 KiB no CSS e
+// ~3,9/~3,0 KiB no JS, o criterio das recalibracoes anteriores. So ha classes e
+// componentes novos, nenhuma regra ou modulo legado alterado.
+// Recalibrado em 14/12/2026 de 240/43 para 249/44 KiB: a Z-187/Z-188/Z-189/Z-192
+// (leitor publico da revista, impressao A4 e conversor da selecao) somou
+// src/components/magazine/magazine.css com as classes .magazine-reader*,
+// .magazine-sheet* e as regras de @media print; o build de producao desta branch
+// mediu CSS 245,0 KiB raw / 42,9 Brotli. So ha classes novas, nenhuma regra
+// legada alterada; 249/44 mantem ~3,4 e ~1,1 KiB de folga, o criterio das
+// recalibracoes anteriores, e o gate de custo inicial continua onde estava.
+// Recalibrado em 14/12/2026 de 1312/1320 e 383/385 para 1332/1341 e 388/390 KiB:
+// o leitor da revista (Z-187..Z-192) somou as rotas lazy MagazinePage e
+// MagazinePrintPage com o modulo src/lib/magazineFromSelection.ts; o build de
+// producao desta branch mediu JS 1326,8 KiB raw / 386,0 Brotli. Folgas ~5,2/~6,7
+// KiB no raw e ~2,0/~2,6 no Brotli, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 344/94 para 346/96 KiB na entrada: a Z-193
+// ("Ver como revista" com a previa dos quatro modelos) trouxe
+// src/components/magazine/MagazineModelPreview.tsx e src/lib/magazineModelPreference.ts
+// para a gaveta, que vive no bundle de entrada; o build de producao desta branch
+// mediu entrada 350,3 raw / 94,5 Brotli. Folgas ~1,7/~1,5 KiB, o criterio das
+// recalibracoes anteriores. CSS 246,2 raw / 43,2 Brotli e JS 1327,8 raw / 385,7
+// Brotli seguem dentro dos tetos de 249/44 e 1332/388.
+// Recalibrado em 14/12/2026 de 249/44, 1332/1341, 388/390 e 346/96 KiB para
+// 251/44, 1336/1345, 390/392 e 353/98 KiB: a Z-190 (capa com "Catalogo
+// exclusivo para" e a ultima pagina com o que aprovar) somou as classes
+// .magazine-sheet__exclusive, __closing-title e __approval; o build de producao
+// desta branch mediu CSS 247,0 raw, JS 1329,1 raw e entrada 351,7 raw. Folgas
+// ~4,0/~3,0/~4,0/~1,3 KiB com o criterio das recalibracoes anteriores; so ha
+// classes e marcas novas.
+// Recalibrado em 14/12/2026 de 353/98 para 356/99 KiB na entrada: a Z-191 (capa
+// social propria no link da revista) leva shared/socialImages.magazineSocialImage
+// ao shell de metadados, que vive no bundle de entrada; o build de PIOR CASO
+// (tres flags ligadas) mediu 354,9 KiB raw, o mesmo perfil que o passo "Record
+// the performance budget evidence" de quality.yml mede. Folga ~1,1 KiB raw / ~1
+// KiB Brotli, o criterio das recalibracoes anteriores; CSS e JS nao mudaram.
+// Recalibrado em 14/12/2026 de 1336/1345 e 390/392 para 1345/1354 e 393/395
+// KiB: a Z-283 (pagina /tendencias) somou src/lib/trends.ts, a rota lazy e o
+// item de tendencia no feed; o build de producao mediu JS 1341,2 KiB raw /
+// 390,4 Brotli e CSS 249,2 / 43,9 (dentro dos tetos de CSS). Folgas ~3,8/~1,8
+// KiB no raw e ~2,6/~1,6 no Brotli, o criterio das recalibracoes anteriores; so
+// ha codigo novo de rota, nenhum modulo legado alterado.
+// Recalibrado em 14/12/2026 de 1336/1345 e 390/392 para 1357/1366 e 395/397
+// KiB: a Z-283 (pagina /tendencias) somou src/lib/trends.ts, a rota lazy e o
+// item de tendencia no feed, e a Z-089/Z-090 somou a rota /quiz com
+// `campaignResult.ts` e a pagina. O build de producao mediu JS 1353,3 KiB raw /
+// 394,4 Brotli, com folgas de ~3,7/~3,6 KiB no raw e ~0,6/0,6 no Brotli — o
+// mesmo criterio de ~2-4 KiB das recalibracoes anteriores, apertado no Brotli
+// porque ele e o numero que o visitante paga. CSS mediu 255,0 / 45,1 contra os
+// tetos de 251/44: so a folha do quiz entrou (+5,9 KiB raw, +1,2 Brotli), entao
+// `cssRaw` vai a 257 e `cssBrotli` a 46.
+// Recalibrado em 14/12/2026 de 257/46 para 261/47 KiB: a Z-111 (pagina
+// /escolher) somou `src/pages/swipe.css`, a rota lazy e a pilha de cartas. O
+// build de producao mediu CSS 258,6 KiB raw / 45,7 Brotli — o mesmo criterio de
+// ~2-4 KiB de folga das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 261/47 para 263/48 KiB: o merge de integracao
+// das revistas (Z-189/Z-190/Z-191) somou as capas sociais ao lado do swipe, e o
+// build mediu CSS 261,3 KiB raw / 46,0 Brotli — so folhas novas, nenhuma
+// classe legada alterada. A linha de base mediu JS 1379,4 raw / 403,5 Brotli e
+// entrada 354,3 / 95,5, entao JS vai a 1383/1392 raw e 405/407 Brotli com a
+// mesma folga de ~3-4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 234,
-  cssBrotli: 42,
-  javascriptRaw: 1295,
-  javascriptRawWorstCase: 1303,
-  javascriptBrotli: 380,
-  javascriptBrotliWorstCase: 382,
-  entryRaw: 344,
-  entryRawWorstCase: 348,
-  entryBrotli: 94,
+  // Recalibrado em 14/12/2026 de 263/48, 1383/1392 e 405/407, 356/360 e 99 KiB
+  // na entrada para 265/48, 1387/1397 e 407/410, 360/364 e 99 KiB: a main
+  // passou a incluir o indice de uso do brinde (Z-121/Z-122/Z-123 da #654), que
+  // soma `src/lib/usageIndex.ts`, `usageIndexSelection.ts` e os blocos na gaveta
+  // e na ficha. Build de producao medido aqui: CSS 262,5 raw / 46,9 Brotli, JS
+  // 1383,1 / 404,6 e entrada 357,2 / 96,5; com as tres flags persistentes
+  // ligadas (perfil de pior caso, o que a CI mede): CSS 262,5/46,9, JS
+  // 1392,8/407,2 e entrada 360,3/97,1. Folgas de ~2-4 KiB raw / ~1-2 KiB
+  // Brotli, o criterio das recalibracoes anteriores. O teto de Z-111 (o
+  // /escolher somou swipeDeck, swipeStyle, o gesto e a pagina) continua valendo
+  // e ficou absorvido nos numeros acima.
+  cssRaw: 265,
+  cssBrotli: 48,
+  javascriptRaw: 1387,
+  javascriptRawWorstCase: 1397,
+  javascriptBrotli: 407,
+  javascriptBrotliWorstCase: 410,
+  entryRaw: 360,
+  entryRawWorstCase: 364,
+  entryBrotli: 99,
   initialBrotli: 150,
-  largestAsyncBrotli: 50,
+  // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
+  largestAsyncBrotli: 53,
 };
 // Dois artefatos distintos passam por este script e por isso cada um tem o seu
 // teto, em vez de compartilharem um numero:
@@ -437,13 +520,12 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
-  // Recalibrado em 14/12/2026 (Z-121/Z-122/Z-123): o mesmo padrao do teto de JS
-  // total, que ja tinha valor proprio para pior caso. O indice de uso soma
-  // ~1,6 KiB raw ao chunk de entrada so com os tres recursos persistentes
-  // ligados (producao 344,0 KiB; pior caso 345,6 KiB medido aqui), e o passo
+  // Recalibrado em 14/12/2026: o teto de entrada era unico, mas o passo
   // "Record the performance budget evidence" de quality.yml mede com
-  // PERFORMANCE_BUDGET_PROFILE=worst-case. O teto de producao continua 344 e o
-  // de pior caso passa a 348, ~2,4 KiB de folga sobre a medicao local.
+  // PERFORMANCE_BUDGET_PROFILE=worst-case, e com as tres flags persistentes
+  // ligadas a mesma arvore mede 357,4 KiB (producao 356,0 KiB). Passa a ter
+  // valor proprio para pior caso, como o de JS total: 360 KiB, ~2,6 KiB de
+  // folga sobre a medicao local.
   assertBudget(
     'Bundle de entrada',
     entry,

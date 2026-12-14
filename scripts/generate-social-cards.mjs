@@ -13,6 +13,8 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = join(root, 'public', 'images', 'og');
 const catalogsSiteLabel = 'promo-brindes-v1.vercel.app/catalogos';
 const occasionsSiteLabel = 'promo-brindes-v1.vercel.app/datas-comemorativas';
+const magazinesSiteLabel = 'promo-brindes-v1.vercel.app/revista';
+const campaignsSiteLabel = 'promo-brindes-v1.vercel.app/campanha';
 
 const collections = [
   { id: 'onboarding-com-cultura', eyebrow: 'People experience', title: 'Onboarding com cultura', description: 'Boas-vindas que apresentam a empresa antes mesmo da primeira reunião.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
@@ -64,6 +66,20 @@ const occasions = [
   { id: 'dia-da-pessoa-com-deficiencia', eyebrow: '03 de dezembro', title: 'Dia Internacional da Pessoa com Deficiência', description: 'Promova inclusão com acessibilidade, escuta e escolhas coerentes.', palette: { background: '#bcebd0', accent: '#121511', ink: '#121511' } },
   { id: 'natal', eyebrow: '25 de dezembro', title: 'Natal', description: 'Encerre o ano com uma experiência afetiva que reconhece e aproxima.', palette: { background: '#ffd4dc', accent: '#ff553d', ink: '#121511' } },
   { id: 'confraternizacao', eyebrow: 'Temporada de dezembro', title: 'Confraternização de fim de ano', description: 'Celebre resultados e relações com um kit que traduz a cultura da empresa.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
+];
+
+// Z-191: capa social da revista compartilhada (/revista/:token). Card unico
+// porque o link anonimo guarda so o token; o titulo com o nome da campanha vai
+// no HTML quando o SPA abre a edicao. O mapa de runtime e shared/socialImages.ts.
+const magazines = [
+  { id: 'capa', eyebrow: 'Revista', title: 'Sua seleção em revista', description: 'Um catálogo montado a partir da sua seleção, pronto para apresentar, aprovar e imprimir.', palette: { background: '#111411', accent: '#d9ff3f', ink: '#f7f4ea' } },
+];
+
+// Z-092: capa social do resultado da campanha (/campanha/:token). Card unico
+// pelo mesmo motivo da revista: o link guarda so o token. O mapa de runtime e
+// shared/socialImages.ts.
+const campaigns = [
+  { id: 'capa', eyebrow: 'Modo escolha', title: 'Uma seleção para o time', description: 'Produtos escolhidos a dedo no Modo escolha, com estilo definido e próximos passos para orçar.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
 ];
 
 async function fontFace(family, file) {
@@ -141,6 +157,8 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     await renderCards(page, collections, 'colecao', catalogsSiteLabel, fonts);
     await renderCards(page, occasions, 'data', occasionsSiteLabel, fonts);
+    await renderCards(page, magazines, 'revista', magazinesSiteLabel, fonts);
+    await renderCards(page, campaigns, 'campanha', campaignsSiteLabel, fonts);
   } finally {
     await browser.close();
   }

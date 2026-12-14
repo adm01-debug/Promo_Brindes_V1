@@ -26,6 +26,7 @@
     "api/site-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
+    "api/campaign-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" }
   },
   "rewrites": [
@@ -37,10 +38,16 @@
     { "source": "/catalogos", "destination": "/api/site-page?page=catalogos" },
     { "source": "/montar-kit", "destination": "/api/site-page?page=montarKit" },
     { "source": "/datas-comemorativas", "destination": "/api/site-page?page=datas" },
+    { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
+    { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
+    { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
+    { "source": "/campanha/:token", "destination": "/api/site-page?page=campanha" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
+    { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
+    { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
     { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
     { "source": "/sobre", "destination": "/api/site-page?page=sobre" },
@@ -95,6 +102,14 @@
     },
     {
       "source": "/selecoes/compartilhada",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/revista/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/campanha/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

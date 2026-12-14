@@ -226,13 +226,13 @@ Toca: `content/schema/tendencia.schema.json`, `scripts/validate-product-content.
 
 ### Z-282 · Lote inicial: 12 cartões
 Toca: `content/tendencias/*.json` · Depende: Z-281, D22 (aceite editorial) · Gate: T
-- [ ] Referências brasileiras (The Town, CCXP, Dia do Cliente, festa junina, fim de ano); fonte em cada um; `claims:check`
+- [~] 3 de 12 cartões: Dia do Cliente (15/09), Volta ao trabalho (15/01) e Natal (25/12), recorrentes e com fonte; `claims:check` verde (#648). Faltam The Town, CCXP, festa junina e fim de ano (aceite D22)
 
 ### Z-283 · Item tendência no feed e página `/tendencias`
 Toca: `renderers/TrendFeedItem.tsx`, `src/pages/TrendsPage.tsx`, `IdeaLandingPage.tsx` (substitui o bloco "Tendências da vez" no mobile) · Depende: Z-052, Z-282 · Gate: C
-- [ ] Data visível; cartão expirado some; "salvar ideia" leva à seleção; `trend_view`, `trend_save`
-- [ ] Rota `/tendencias`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap; cartões com conteúdo no HTML do servidor (Z-022)
-- [ ] Cartão de tendência pode ser um bastidor (técnica em alta); mesmo esquema, `tipo: "bastidores"` (G09)
+- [x] Data visível; cartão expirado some; "Salvar ideia" grava em `STORAGE_KEYS.trendIdeas`; `trend_view`, `trend_save` (#648)
+- [~] Rota `/tendencias`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap e shell (`api/site-page.ts`) prontos; cartões ainda renderizam no cliente, não no HTML do servidor (Z-022)
+- [x] Cartão de tendência pode ser um bastidor: `tipo: "tendencia" | "bastidores"` no esquema e rótulo próprio na página (G09) (#648)
 
 ### Z-284 · Rotina semanal de um cartão
 Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T

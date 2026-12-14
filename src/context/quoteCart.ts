@@ -13,13 +13,19 @@ export interface QuoteCartValue {
   setDrawerOpen: (open: boolean, trigger?: OverlayTrigger) => void;
   closeDrawer: (via?: OverlayCloseVia) => void;
   dismissSelectionLimit: () => void;
-  addProduct: (product: CatalogProduct, quantity?: number, color?: ProductColor) => void;
+  /**
+   * Z-111: `quiet` guarda sem abrir a seleção — o modo escolha empilha várias
+   * cartas seguidas e a gaveta interromperia o gesto.
+   */
+  addProduct: (product: CatalogProduct, quantity?: number, color?: ProductColor, options?: { quiet?: boolean }) => void;
   removeItem: (key: string) => void;
   updateQuantity: (key: string, quantity: number) => void;
   updateKitQuantity: (kitGroupId: string, quantity: number) => void;
   setItemDecisionGroup: (key: string, group: 'primary' | 'alternative') => void;
   /** Z-073: grava (ou apaga) o motivo do item; fica só na seleção local. */
   setItemReason: (key: string, motivo?: string) => void;
+  /** Z-193: muda a posicao do item um degrau por vez (G14). */
+  moveItem: (key: string, delta: 1 | -1) => void;
   replaceItems: (items: QuoteItem[]) => void;
   replaceSelection: (items: QuoteItem[]) => void;
   restoreSavedSelection: (items: QuoteItem[], campaign?: CampaignBrief, title?: string) => void;

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
 import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
-import { catalogSocialImages, occasionSocialImage } from '../../shared/socialImages.js';
+import { campaignSocialImage, catalogSocialImages, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
@@ -39,7 +39,12 @@ function responseDouble() {
 describe('HTML inicial das páginas estáticas', () => {
   // A rota serverless lê o mesmo app shell que é empacotado no deploy. O
   // fixture existe só para que estes testes não dependam de um build prévio.
-  beforeEach(() => { vi.stubEnv('SITE_TEST_APP_SHELL', '1'); });
+  beforeEach(() => {
+    vi.stubEnv('SITE_TEST_APP_SHELL', '1');
+    // O segredo derivado depende do ambiente: assinar e verificar precisam dele fixo.
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubEnv('CAMPAIGN_SHARE_SECRET', 'segredo-de-teste-da-campanha');
+  });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
   it('Z-022: a home serve os itens do feed no HTML e publica ItemList', async () => {
@@ -320,12 +325,31 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(index.result.body).toContain(CATALOGS_INDEX_DESCRIPTION);
   });
 
+  it('serve a capa da revista compartilhada no shell de /revista/:token', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+
+    const magazine = responseDouble();
+    await handler({ method: 'GET', query: { page: 'revista' } }, magazine.response);
+    expect(magazine.result.statusCode).toBe(200);
+    expect(magazine.result.body).toContain('<title>Revista | Promo Brindes</title>');
+    expect(magazine.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/revista-capa.png"');
+    expect(magazine.result.body).not.toContain('hero-gen-z-v2.webp');
+    // O crawler recebe a mesma descrição que o Seo grava; o nome da campanha só
+    // aparece depois, quando o SPA monta a edição a partir do token.
+    expect(magazine.result.body).toContain('Revista de brindes montada a partir de uma seleção compartilhada.');
+  });
+
   it('mantém em public/ um card 1200x630 para cada card do mapa social', () => {
     expect(Object.keys(catalogSocialImages)).toHaveLength(10);
     expect(Object.keys(occasionPreviews)).toHaveLength(33);
     const entries = [
       ...Object.entries(catalogSocialImages),
       ...Object.keys(occasionPreviews).map((id) => [id, occasionSocialImage(id)!] as const),
+      // Z-191: a capa da revista compartilhada também é card social de verdade.
+      ['revista', magazineSocialImage] as const,
+      // Z-092: a capa do resultado da campanha também é card social de verdade.
+      ['campanha', campaignSocialImage] as const,
     ];
     for (const [id, path] of entries) {
       const bytes = readFileSync(join(process.cwd(), 'public', path));
@@ -361,5 +385,51 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(result.statusCode).toBe(200);
     expect(result.body).toContain('Produtos | Promo Brindes');
     expect(result.body).not.toContain('Log in to Vercel');
+  });
+});
+
+describe('Z-093: HTML da campanha compartilhada', () => {
+  beforeEach(() => {
+    vi.stubEnv('SITE_TEST_APP_SHELL', '1');
+    // O segredo derivado depende do ambiente: assinar e verificar precisam dele fixo.
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubEnv('CAMPAIGN_SHARE_SECRET', 'segredo-de-teste-da-campanha');
+  });
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  async function call(query: Record<string, string>) {
+    const { result, response } = responseDouble();
+    await handler({ method: 'GET', query }, response as never);
+    return result;
+  }
+
+  it('assinatura válida publica o nome da campanha com noindex', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const token = (await signCampaignToken({
+      n: 'Boas-vindas de janeiro',
+      r: ['Momento: onboarding', 'Público: time interno'],
+      s: 'Peças que duram e falam da cultura.',
+      k: ['SKU-1'],
+    }, campaignShareSecret()))!;
+    const result = await call({ page: 'campanha', token });
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toContain('Boas-vindas de janeiro');
+    expect(result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/campanha-capa.png"');
+    expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
+    expect(result.headers.get('Cache-Control')).toBe('no-store');
+  });
+
+  it('token adulterado ou ausente cai no 404 com noindex', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const token = (await signCampaignToken({ n: 'Campanha real' }, campaignShareSecret()))!;
+    const queries: Record<string, string>[] = [{ page: 'campanha' }, { page: 'campanha', token: `${token.slice(0, -2)}aa` }];
+    for (const query of queries) {
+      const result = await call(query);
+      expect(result.statusCode).toBe(404);
+      expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
+      expect(result.body).not.toContain('Campanha real');
+    }
   });
 });

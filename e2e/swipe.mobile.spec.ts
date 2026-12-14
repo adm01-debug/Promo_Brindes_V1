@@ -1,0 +1,65 @@
+import { expect, test, type Page } from '@playwright/test';
+import { catalogProduct, mockCatalog, type CatalogProduct } from './helpers/customerAccount';
+
+// Z-120: a escolha no olho precisa funcionar por botao do inicio ao fim —
+// oito cartas, resultado, selecao com tres itens e o link para o time (Z-094).
+const deck: CatalogProduct[] = Array.from({ length: 8 }, (_, index) => ({
+  ...catalogProduct,
+  id: `c74ae6e5-b462-4c9e-8108-663f7fd1${String(index).padStart(4, '0')}`,
+  name: `Brinde da rodada ${index + 1}`,
+  sku: `RD-${String(index + 1).padStart(2, '0')}`,
+  slug: `brinde-da-rodada-${index + 1}`,
+}));
+
+async function abrirEscolha(page: Page) {
+  await page.addInitScript(() => {
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+    } catch {
+      /* modo privado sem storage */
+    }
+  });
+  await mockCatalog(page, deck);
+  await page.goto('/escolher');
+  await expect(page.getByRole('heading', { name: /Escolha no olho/ })).toBeVisible();
+}
+
+async function decidir(page: Page, rotulo: 'Guardar' | 'Descartar', vezes = 1) {
+  for (let passo = 0; passo < vezes; passo += 1) {
+    await page.getByRole('group', { name: 'Ações da carta' }).getByRole('button', { name: rotulo }).click();
+  }
+}
+
+test.describe('escolha no olho', () => {
+  test('oito cartas por botao levam ao resultado com a selecao pronta', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'o swipe é a experiência de celular');
+    await abrirEscolha(page);
+
+    await expect(page.getByRole('region', { name: 'Pilha de cartas' })).toBeVisible();
+    await decidir(page, 'Guardar', 3);
+    await decidir(page, 'Descartar', 5);
+
+    await expect(page.getByRole('heading', { name: '3 itens na seleção' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Abrir a seleção' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ver tudo no catálogo' })).toHaveAttribute('href', /\/catalogo/);
+  });
+
+  test('a selecao vira link assinado para o time', async ({ page, context }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'o swipe é a experiência de celular');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.route('**/api/campaign-token', (route) =>
+      route.fulfill({ contentType: 'application/json', body: JSON.stringify({ token: 'tok-e2e-120' }) }));
+    await abrirEscolha(page);
+
+    await decidir(page, 'Guardar', 3);
+    await decidir(page, 'Descartar', 5);
+
+    await page.getByLabel('Nome da campanha').fill('Boas-vindas de janeiro');
+    await page.getByRole('button', { name: 'Copiar link' }).click();
+
+    await expect(page.getByRole('button', { name: 'Link copiado' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Abrir o link' }))
+      .toHaveAttribute('href', /\/campanha\/tok-e2e-120\?o=swipe$/);
+  });
+});

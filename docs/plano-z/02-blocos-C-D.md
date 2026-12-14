@@ -211,44 +211,64 @@ Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
 
 ### Z-089 · `QuizPage` mobile, uma pergunta por tela
 Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C
-- [ ] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "2 de 6"; pulável a qualquer momento com saída para o catálogo (limite 7)
+- [x] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "N de 6"; pulável a qualquer momento com saída para o catálogo (limite 7) — `src/pages/QuizPage.tsx`
 - [ ] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout
-- [ ] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
-- [ ] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03)
-- [ ] Teclado virtual aberto no campo nome: botão continua visível acima do teclado; testado (C19)
+- [x] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
+- [x] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03) — `STORAGE_KEYS.quizAnswers`
+- [x] Teclado virtual aberto no campo nome: botão continua visível acima do teclado (C19) — `.quiz-result__actions { position: sticky }` em `src/pages/quiz.css` · falta a prova em aparelho, coberta por Z-099
 
 ### Z-090 · Resultado do quiz: a cara da campanha
 Toca: `src/lib/campaignResult.ts` (novo), teste · Depende: Z-089 · Gate: C, T
-- [ ] Resultado = nome (de uma lista de 8 nomes aprovados em Z-032, ex.: "Rotina que fica", "Evento que rende conteúdo"), clima, público, escala, 3 mecânicas de experiência (estação de gravação ao vivo, brinde conquistado, kit com abertura planejada etc.) e 6 produtos dos 40 por filtro
-- [ ] Nenhum nome classifica negativamente (limite 8); teste percorre todas as combinações
-- [ ] Nome do resultado é editável pela pessoa antes de compartilhar (C04)
-- [ ] "Ainda não sei" em tudo → resultado padrão "Explorar com calma" com 6 produtos variados (C12)
-- [ ] Tela de resultado desenhada para print: terço central sem botões nem barra, nome do resultado grande, rodapé discreto com o domínio; teste visual em 390×844 (G17)
+- [x] Resultado = nome (de uma lista de 8 nomes aprovados em Z-032, ex.: "Rotina que fica", "Evento que rende conteúdo"), clima, público, escala, 3 mecânicas de experiência (estação de gravação ao vivo, brinde conquistado, kit com abertura planejada etc.) e 6 produtos dos 40 por filtro — `src/lib/campaignResult.ts`
+- [x] Nenhum nome classifica negativamente (limite 8); teste percorre todas as combinações — `src/lib/campaignResult.test.ts` (600 combinações)
+- [x] Nome do resultado é editável pela pessoa antes de compartilhar (C04) — campo do resultado grava em `quizAnswers`
+- [x] "Ainda não sei" em tudo → resultado padrão "Explorar com calma" com 6 produtos variados (C12) — caso "resultado neutro sem resposta" em `QuizPage.test.tsx`
+- [x] Tela de resultado desenhada para print: terço central sem botões nem barra, nome do resultado grande, rodapé discreto com o domínio (G17) — `.quiz-result__card` + `@media print` em `src/pages/quiz.css` · teste visual em 390×844 fica com Z-099
 
 ### Z-091 · Resultado segue para catálogo, kit e briefing (sem repetir)
 Origem: `campaignBrief.ts`, `useCatalogPageState.ts`, `quoteBriefing.ts` · Depende: Z-090 · Gate: C
 - [ ] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e
 - [ ] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01)
 
-### Z-092 · Função `api/og-card.ts` (edge) para o cartão
-Origem: lib `@vercel/og`; fontes de `@fontsource/space-grotesk` e `inter` lidas como `ArrayBuffer` · Toca: `api/og-card.ts`, `vercel.json` (rewrite `/cartao/:tipo`), `tests/api/og-card.test.ts` · Depende: Z-029 · Gate: C
-- [ ] Entrada só por token assinado emitido por `api/campaign-token.ts` (node; HMAC com segredo da Vercel via `api/_lib/webhookSignature.ts`; o navegador nunca assina) com nome da campanha, público, clima e até 3 SKUs; nada pessoal; token inválido → 404
-- [ ] Saída 1200×630 (OG) e 1080×1920 (stories) com cache de 1 dia; tempo < 1 s
-- [ ] Texto do cartão: acentos testados na fonte, emoji removido, máximo 40 caracteres com corte, sem URLs; lista de termos bloqueados em `shared/blockedTerms.ts` (mesma lista para capa da revista, kit e página do presente); rodapé discreto "feito no site da Promo" (C06, C07, G19)
-- [ ] Resposta com `Cache-Control: public, max-age=86400, s-maxage=604800` por token; limite por IP (60/min) via `check_site_rate_limit`; token inválido devolve 404 sem renderizar (R09)
-- [ ] Layout em flex puro (satori não suporta grid, `position: sticky`, `calc` em várias propriedades); fontes carregadas como `ArrayBuffer` no cold start; teste de renderização no CI gera o PNG de 3 tipos e compara dimensões (Z04)
+### Z-092 · Capa social do resultado da campanha
+Origem: card estático no mesmo padrão da capa da revista (Z-191) · Toca: `scripts/generate-social-cards.mjs`,
+`shared/socialImages.ts`, `public/images/og/campanha-capa.png` · Depende: Z-029, Z-093 · Gate: C
+- [x] Entrada só por token assinado emitido por `api/campaign-token.ts` (HMAC SHA-256 pela Web Crypto em
+`shared/campaignToken.ts`, segredo em `api/_lib/campaignShareSecret.ts`; o navegador nunca assina) com nome da
+campanha, rótulos, frase do estilo e até 3 SKUs; nada pessoal — `shared/campaignToken.test.ts`
+- [x] Saída 1200×630 (OG) publicada com o card do deploy; `tests/api/site-page.test.ts` confere dimensão e uso na rota
+- [ ] 1080×1920 (stories) e cache de 1 dia por token: pendentes (o card é único por formato, não por token)
+- [x] Texto do token: acentos preservados, máximo 40 caracteres com corte, sem URLs (`campaignTokenText`); rodapé
+discreto com o domínio (C06, C07, G19)
+- [ ] Emoji e a lista de `shared/blockedTerms.ts` na capa: pendentes (o card é fixo, não recebe texto do token)
+- [ ] Cache de 1 dia por token e limite por IP (`check_site_rate_limit`): pendentes; hoje a rota é `no-store` porque o
+HTML é noindex
+- [x] Token inválido devolve 404 sem renderizar (R09) — `campaignPage()` em `api/site-page.ts`
+- [x] Teste de renderização confere as dimensões dos cards no CI (Z04) — caso "mantém em public/ um card 1200x630"
+Nota: `api/og-card.ts` com `@vercel/og` foi descartado porque exigiria dependência nova e render por requisição para um
+card que não muda.
 
 ### Z-093 · Página pública do resultado (`/campanha/:token`)
-Toca: `src/pages/CampaignResultPage.tsx`, `api/site-page.ts` (meta OG dinâmico), `shared/pageMeta.ts` · Depende: Z-092 · Gate: C
-- [ ] Token = parâmetros assinados por `api/campaign-token.ts` (sem banco); OG image aponta para `api/og-card.ts`; preview no WhatsApp confere (teste manual com captura)
-- [ ] Rota `/campanha/:token`: rewrite em `vercel.json` para `api/site-page`, `X-Robots-Tag: noindex`, entrada em `shared/pageMeta.ts` com OG dinâmico
-- [ ] Página mostra o resultado e "montar a minha" (entra no quiz)
-- [ ] Token expirado ou adulterado → página 404 amigável com "monte a sua campanha" (A12)
+Toca: `src/pages/CampaignResultPage.tsx`, `api/site-page.ts`, `shared/campaignToken.ts` · Depende: Z-092 · Gate: C
+- [x] Token = parâmetros assinados por `api/campaign-token.ts` (sem banco): `shared/campaignToken.ts` assina e
+verifica com a mesma Web Crypto, TTL de 30 dias, no máximo 3 SKUs e 4 rótulos, texto cortado em 40 sem URL
+- [x] OG image publica a capa `campanha-capa.png` com `og:title` do nome da campanha; preview no WhatsApp fica para a
+verificação em produção
+- [x] Rota `/campanha/:token`: rewrite em `vercel.json` para `api/site-page?page=campanha`, `X-Robots-Tag: noindex` e
+`Cache-Control: no-store` no handler, header `noindex` também no `vercel.json`; a página React é registrada em
+`src/App.tsx` (não precisa de `shared/pageMeta.ts`: o título vem do token)
+- [x] Página mostra o resultado e "montar a minha" (`/quiz`): `CampaignResultPage.tsx` desenha nome, frase do estilo,
+rótulos e os produtos escolhidos com foto, buscando pelos SKUs do token
+- [x] Token expirado ou adulterado → convite "Este link não abre mais" com "Montar a minha campanha" (A12)
 
 ### Z-094 · Compartilhar no WhatsApp e no time
-Toca: `src/components/quiz/ShareResult.tsx`, `src/lib/whatsappContact.ts` · Depende: Z-093 · Gate: C, T
-- [ ] Botão principal "mandar para o time" (Web Share → WhatsApp); secundário "copiar link"; "baixar cartão" (stories) em terceiro; nome e empresa só entram no cartão se a pessoa marcar
-- [ ] Evento `quiz_share` com `destino: 'whatsapp'|'copiar'|'baixar'`
+Toca: `src/pages/SwipePage.tsx`, `src/components/quiz/ShareResult.tsx` · Depende: Z-093 · Gate: C, T
+- [x] Botão principal "Mandar para o time" (Web Share → WhatsApp) e secundário "Copiar link" no resultado do Modo
+escolha, com o nome editável da campanha (mudar o nome invalida o link)
+- [x] Evento `swipe_campaign_link` com `mode: 'native'|'copy'` (o contrato de `ShareMode` já existia; um `destino` novo
+exigiria mexer no baseline do contrato de analytics)
+- [ ] `ShareResult.tsx` do quiz com `quiz_share`: pendente (o evento já está declarado em `src/lib/analytics.ts`)
+- [ ] "Baixar cartão" (stories) em terceiro botão: pendente junto com o card 1080×1920
 
 ### Z-095 · Nome da pessoa em pontos escolhidos
 Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T
@@ -260,7 +280,7 @@ Depende: Z-090 · Gate: T
 
 ### Z-097 · Eventos do quiz
 Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
-- [ ] `quiz_start`, `quiz_step` (`passo: '1'..'6'`), `quiz_finish`, `quiz_share`, `quiz_to_catalog`; nenhum valor de resposta enviado
+- [x] `quiz_start`, `quiz_step` (`passo: '1'..'6'`), `quiz_finish` e `quiz_to_catalog`; nenhum valor de resposta enviado — contrato da Z-008 em `src/lib/analytics.ts` · `quiz_share` nasce com Z-094
 
 ### Z-098 · Link de retorno pelo WhatsApp ("continuar em outro aparelho")
 Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-52 continua fora: nenhuma sincronização automática) · Toca: `src/lib/handoffLink.ts`, `QuoteDrawer.tsx` · Depende: Z-093 · Gate: C

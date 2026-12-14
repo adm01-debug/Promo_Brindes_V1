@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { StudioPage } from './StudioPage';
 import { writeBrandKitDraft, type BrandKitDraft } from '../lib/brandKit';
+import { CustomerAuthContext, type CustomerAuthValue } from '../context/customerAuth';
 
 vi.mock('../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));
 
@@ -19,10 +20,23 @@ const kit: BrandKitDraft = {
   savedAt: '2026-12-14T00:00:00.000Z',
 };
 
+const authAnonimo: CustomerAuthValue = {
+  configured: true,
+  loading: false,
+  initializationFailed: false,
+  user: null,
+  identityEpoch: 0,
+  retryInitialization: () => undefined,
+  claimHistory: async () => 0,
+  signOut: async () => undefined,
+};
+
 function renderPage() {
   return render(
     <MemoryRouter>
-      <StudioPage />
+      <CustomerAuthContext.Provider value={authAnonimo}>
+        <StudioPage />
+      </CustomerAuthContext.Provider>
     </MemoryRouter>,
   );
 }

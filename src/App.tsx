@@ -26,6 +26,10 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const CatalogsPage = lazy(() => import('./pages/CatalogsPage'));
 const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage'));
+const TrendsPage = lazy(() => import('./pages/TrendsPage'));
+const QuizPage = lazy(() => import('./pages/QuizPage'));
+const SwipePage = lazy(() => import('./pages/SwipePage'));
+const CampaignResultPage = lazy(() => import('./pages/CampaignResultPage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
 const QuoteSentPage = lazy(() => import('./pages/QuoteSentPage'));
@@ -46,6 +50,9 @@ const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
+// Z-189: leitor público e versão de impressão da revista compartilhada.
+const MagazinePage = lazy(() => import('./pages/MagazinePage'));
+const MagazinePrintPage = lazy(() => import('./pages/MagazinePrintPage'));
 
 function ScrollManager() {
   const { key, pathname } = useLocation();
@@ -196,11 +203,18 @@ export default function App() {
                     <Route path="/catalogos" element={<CatalogsPage />} />
                     <Route path="/montar-kit" element={<KitBuilderPage />} />
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
+                    <Route path="/tendencias" element={<TrendsPage />} />
+                    <Route path="/quiz" element={<QuizPage />} />
+                    <Route path="/escolher" element={<SwipePage />} />
+                    {/* Z-093: resultado da campanha compartilhado por link assinado. */}
+                    <Route path="/campanha/:token" element={<CampaignResultPage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
                     <Route path="/orcamento" element={<QuotePage />} />
                     {/* N-014: confirmação do briefing com endereço próprio. */}
                     <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    <Route path="/revista/:token" element={<MagazinePage />} />
+                    <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     <Route path="/sobre" element={<AboutPage />} />

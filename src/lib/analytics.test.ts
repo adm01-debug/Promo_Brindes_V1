@@ -246,7 +246,14 @@ describe('eventos das experiências novas (Z-008)', () => {
     'item_tipo', 'posicao_faixa', 'origem', 'surface', 'mode', 'tecnica_grupo', 'reason',
     'retorno', 'faixa_dias', 'result_count', 'quantity', 'item_count', 'template', 'pages',
     'moments', 'colors', 'slide_count', 'product_id',
+    // Z-118: direcao da carta (guardar/descartar) e enum, nao texto livre.
+    'direcao',
   ]);
+
+  // Z-094: `swipe_campaign_link` mede o link da campanha do Modo escolha. Ele
+  // nasceu nesta sessao, entao nao esta no documento do anexo C; sai da
+  // comparacao literal para nao inventar linha no plano.
+  const DEPOIS_DO_ANEXO = new Set(['swipe_campaign_link']);
 
   it('os eventos do anexo C estão todos no mapa, sem repetição', () => {
     // A lista do anexo é o contrato: o texto do plano fala em "45 eventos", mas
@@ -258,8 +265,9 @@ describe('eventos das experiências novas (Z-008)', () => {
     const doAnexo = [...anexo.matchAll(/`([a-z_]+)`/g)].map((match) => match[1]);
     // A contagem do anexo acompanha o mapa: um lote novo que acrescente evento
     // não deixa este teste vermelho só porque o número ficou para trás.
-    expect(doAnexo).toHaveLength(Z_FUNNEL_EVENTS.length);
-    expect([...Z_FUNNEL_EVENTS].sort()).toEqual([...doAnexo].sort());
+    const noMapa = Z_FUNNEL_EVENTS.filter((name) => !DEPOIS_DO_ANEXO.has(name));
+    expect(doAnexo).toHaveLength(noMapa.length);
+    expect([...noMapa].sort()).toEqual([...doAnexo].sort());
     expect(new Set(Z_FUNNEL_EVENTS).size).toBe(Z_FUNNEL_EVENTS.length);
     for (const name of Z_FUNNEL_EVENTS) {
       expect(ALLOWED_PROPERTIES[name]).toBeDefined();

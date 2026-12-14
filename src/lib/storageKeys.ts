@@ -23,6 +23,13 @@ export const STORAGE_KEYS = {
   feedViewed: { name: 'promo-brindes:feed-viewed:v1', storage: 'session', personal: true },
   // Z-080: escolha da versao classica no celular, com prazo de 7 dias.
   feedClassic: { name: 'promo-brindes:feed-classic:v1', storage: 'local', personal: false },
+  // Z-111: onde a pessoa parou no baralho e o que ja decidiu nesta aba.
+  swipeCampaign: {
+    name: 'promo-brindes:swipe-campaign:v1',
+    storage: 'session',
+    personal: false,
+  },
+  swipeProgress: { name: 'promo-brindes:swipe-progress:v1', storage: 'session', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },
   quoteRepeat: { name: 'promo-brindes:quote-repeat:v1', storage: 'session', personal: true },
@@ -37,6 +44,17 @@ export const STORAGE_KEYS = {
   analyticsOptOut: { name: 'promo-brindes:analytics-opt-out:v1', storage: 'local', personal: false },
   // N-199: identificador local só para sortear a faixa do experimento.
   experimentVisitor: { name: 'promo-brindes:experiment-visitor:v1', storage: 'local', personal: false },
+  // Z-189: páginas que a pessoa marcou ao ler a revista compartilhada; a chave
+  // do token vive dentro do JSON, então não há dado do titular aqui.
+  magazineFavorites: { name: 'promo-brindes:magazine-favorites:v1', storage: 'local', personal: false },
+  magazineLastPage: { name: 'promo-brindes:magazine-last-page:v1', storage: 'session', personal: false },
+  // Z-193: modelo que a pessoa escolheu na previa da selecao; so uma etiqueta curta.
+  magazineModel: { name: 'promo-brindes:magazine-model:v1', storage: 'local', personal: false },
+  // Z-089: respostas do quiz de campanha e o nome que a pessoa deu a ela;
+  // o nome e texto do titular, entao a chave entra na limpeza.
+  quizAnswers: { name: 'promo-brindes:quiz-answers:v1', storage: 'local', personal: true },
+  // Z-283: ids dos cartoes de tendencia que a pessoa salvou; so etiquetas curtas.
+  trendIdeas: { name: 'promo-brindes:trend-ideas:v1', storage: 'local', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */

@@ -2,35 +2,35 @@
 
 ### Z-111 · Gesto de arrastar reutilizável
 Origem: lib `@use-gesture/react` + `gsap` · Toca: `src/components/gesture/useSwipeCard.ts`, teste · Depende: Z-028 · Gate: C
-- [ ] Direita = salvar, esquerda = descartar, cima = abrir; limiar 35% da largura ou velocidade; cancelamento ao soltar antes; mesma API para botões e teclado (←, →, ↑)
-- [ ] Trava de eixo (só horizontal após 10 px) e limiar maior para mouse/touchpad (`pointerType !== "touch"` → 80 px); touchpad horizontal no desktop não dispara swipe (X16)
+- [x] Direita = salvar, esquerda = descartar, cima = abrir; limiar 35% da largura ou velocidade; cancelamento ao soltar antes; mesma API para botões e teclado (←, →, ↑)
+- [x] Trava de eixo (só horizontal após 10 px) e limiar maior para mouse/touchpad (`pointerType !== "touch"` → 80 px); touchpad horizontal no desktop não dispara swipe (X16)
 
 ### Z-112 · `SwipePage` (`/escolher`)
 Origem: mockup Z-038 · Toca: `src/pages/SwipePage.tsx`, `src/components/swipe/*` · Depende: Z-111, Z-049 · Gate: C
-- [ ] Pilha de até 3 cartas renderizadas; fonte = 40 curados filtrados pelo `campaignBrief` quando houver; primeira carta ensina o gesto com animação de 1 s (pulável)
-- [ ] Botões visíveis equivalentes aos gestos; `aria-live` anuncia "salvo"/"descartado"
-- [ ] Rota `/escolher`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap (regra de rota nova)
-- [ ] Botão "desfazer" para a última carta (D02)
-- [ ] Filtro com menos de 8 cartas → completa com curados sem filtro e avisa (D03)
+- [x] Pilha de até 3 cartas renderizadas; fonte = 40 curados filtrados pelo `campaignBrief` quando houver; primeira carta ensina o gesto com animação de 1 s (pulável)
+- [x] Botões visíveis equivalentes aos gestos; `aria-live` anuncia "salvo"/"descartado"
+- [x] Rota `/escolher`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap (regra de rota nova)
+- [x] Botão "desfazer" para a última carta (D02)
+- [x] Filtro com menos de 8 cartas → completa com curados sem filtro e avisa (D03)
 
 ### Z-113 · Carta do swipe
 Toca: `src/components/swipe/SwipeCard.tsx` · Depende: Z-057 · Gate: C, T
-- [ ] Foto/vídeo grande, nome, categoria, "por que", índice de uso (Z-124) quando existir; código nunca
+- [x] Foto/vídeo grande, nome, categoria, "por que", índice de uso (Z-124) quando existir; código nunca
 
 ### Z-114 · Salvar com motivo no swipe
 Origem: Z-073 · Toca: `SwipePage.tsx` · Depende: Z-073 · Gate: C
-- [ ] Após "direita", 3 motivos de um toque, pulável; grava em `quoteItems` com `motivo`
+- [x] Após "direita", 3 motivos de um toque, pulável; grava em `quoteItems` com `motivo`
 
 ### Z-115 · Revelação de estilo após 8 cartas
 Toca: `src/lib/swipeStyle.ts`, teste · Depende: Z-112 · Gate: C, T
-- [ ] 8 estilos nomeados e aprovados em Z-032, derivados de material, categoria e cor dos salvos; cálculo determinístico testado; resultado fala da **campanha** ("sua campanha tem cara de…"), nunca da pessoa
-- [ ] Limite 8 (nenhum estilo negativo) coberto pelo verificador
-- [ ] Zero salvas após 8 cartas → "nada te convenceu? conte o que procura" (ideia ou contato), sem estilo forçado (D01)
-- [ ] Menos de 3 categorias entre os salvos → resultado fala de uso, não de estilo (D12)
+- [x] 8 estilos nomeados e aprovados em Z-032, derivados de material, categoria e cor dos salvos; cálculo determinístico testado; resultado fala da **campanha** ("sua campanha tem cara de…"), nunca da pessoa
+- [x] Limite 8 (nenhum estilo negativo) coberto pelo verificador
+- [x] Zero salvas após 8 cartas → "nada te convenceu? conte o que procura" (ideia ou contato), sem estilo forçado (D01)
+- [x] Menos de 3 categorias entre os salvos → resultado fala de uso, não de estilo (D12)
 
 ### Z-116 · Resultado do swipe = seleção pronta + cartão
 Toca: `SwipePage.tsx`, `api/og-card.ts` (tipo `swipe`) · Depende: Z-115, Z-092 · Gate: C
-- [ ] Seleção já na gaveta; "mandar para o time" (Z-094); "ver tudo no catálogo"
+- [x] Seleção já na gaveta; "mandar para o time" (Z-094); "ver tudo no catálogo" — o cartão de imagem sai pela capa estática da campanha (Z-092), sem `api/og-card.ts`
 
 ### Z-117 · Swipe fase 3: catálogo inteiro
 Depende: Z-116, sinal do Promo Gifts de banco pronto (ZD-09 anexo) · Gate: C, D
@@ -38,15 +38,15 @@ Depende: Z-116, sinal do Promo Gifts de banco pronto (ZD-09 anexo) · Gate: C, D
 
 ### Z-118 · Eventos do swipe
 Depende: Z-008 · Gate: C
-- [ ] `swipe_start`, `swipe_card` (`direcao`, `posicao_faixa`), `swipe_finish`, `swipe_share`; sem id de produto
+- [x] `swipe_start`, `swipe_card` (`direcao`, `posicao_faixa`), `swipe_finish`, `swipe_share`; sem id de produto — `direcao: 'guardar'|'descartar'` saiu no `swipe_card` (abrir ficha não é decisão), `swipe_share` dispara no envio nativo e no copiar do "Mandar para o time" (o "Copiar link" simples segue só com `swipe_campaign_link`), e `direcao` entrou na lista branca de `analytics.test.ts`
 
 ### Z-119 · Acessibilidade e movimento reduzido no swipe
-Depende: Z-112 · Gate: C
-- [ ] Sem animação de arrasto com `prefers-reduced-motion`; `axe` sem violações; foco preso na carta atual
+Depende: Z-112 · Gate: C · `e2e/swipe-a11y.mobile.spec.ts`
+- [x] Sem animação de arrasto com `prefers-reduced-motion`; `axe` sem violações; foco preso na carta atual
 
 ### Z-120 · e2e do swipe
 Toca: `e2e/swipe.mobile.spec.ts` · Depende: Z-116 · Gate: C
-- [ ] 8 cartas por botão, resultado, seleção com 3 itens, compartilhar
+- [x] 8 cartas por botão, resultado, seleção com 3 itens, compartilhar (`e2e/swipe.mobile.spec.ts`, verde em `mobile-chromium`)
 
 ### Z-121 · Índice de uso: regra com fonte
 Objetivo: "teste da gaveta" vira atributo do produto · Toca: `src/lib/usageIndex.ts`, teste, `docs/inventario-afirmacoes/` (fonte ASI 2026: retenção por categoria) · Depende: Z-004 · Gate: C, T

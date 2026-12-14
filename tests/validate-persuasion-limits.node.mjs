@@ -153,6 +153,23 @@ test('arquivo de teste nao entra na varredura da interface', () => {
   assert.match(files[0], /A\.tsx$/);
 });
 
+test('a revista entra na varredura do verificador (Z-202)', () => {
+  const files = listInterfaceFiles().map((file) => file.split(path.sep).join('/'));
+  const magazine = [
+    'src/lib/pg4/magazine/models.ts',
+    'src/lib/pg4/magazine/pagination.ts',
+    'src/lib/pg4/magazine/types.ts',
+    'src/components/magazine/MagazineSheet.tsx',
+    'src/pages/MagazinePage.tsx',
+  ];
+  for (const relative of magazine) {
+    assert.ok(
+      files.some((file) => file.endsWith(relative)),
+      `${relative} ficou fora da varredura do persuasion:check`,
+    );
+  }
+});
+
 test('interface real do repositorio respeita os seis limites', () => {
   const files = listInterfaceFiles();
   assert.equal(files.length > 50, true, `varredura deveria cobrir a interface toda (${files.length})`);

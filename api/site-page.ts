@@ -5,13 +5,15 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { campaignSocialImage, catalogSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
 import { catalogBaseline, catalogIndexDecision } from '../shared/catalogIndexing.js';
 import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, ideaIndexBreadcrumbs, ideaLandingBreadcrumbs, itemListJsonLd, jsonLdGraph, type BreadcrumbItem } from '../shared/structuredData.js';
 import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
+import { CAMPAIGN_TOKEN_MAX_LENGTH, campaignTokenText, verifyCampaignToken } from '../shared/campaignToken.js';
+import { campaignShareSecret } from './_lib/campaignShareSecret.js';
 
 interface VercelRequest {
   method?: string;
@@ -69,6 +71,9 @@ const pages: Record<string, StaticPage> = {
   catalogos: { path: '/catalogos', title: `${CATALOGS_INDEX_TITLE} | ${SITE_NAME}`, description: CATALOGS_INDEX_DESCRIPTION },
   montarKit: publicPage('/montar-kit', publicPageMeta.montarKit),
   datas: publicPage('/datas-comemorativas', publicPageMeta.datas),
+  tendencias: publicPage('/tendencias', publicPageMeta.tendencias),
+  quiz: publicPage('/quiz', publicPageMeta.quiz),
+  escolher: publicPage('/escolher', publicPageMeta.escolher),
   sobre: publicPage('/sobre', publicPageMeta.sobre),
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
@@ -84,6 +89,11 @@ const pages: Record<string, StaticPage> = {
   // visitante, então o shell só entrega o documento e os metadados da rota.
   orcamentoEnviado: { path: '/orcamento/enviado', title: 'Briefing enviado | Promo Brindes', description: 'Confirmação do envio do seu briefing para a Promo Brindes.', noIndex: true },
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
+  // Z-189: o shell do leitor publico da revista; o conteudo chega pelo SPA e o
+  // buscador recebe noindex porque o link e pessoal e temporario.
+  // Z-191: o preview do link e a capa da revista; o titulo real (com o nome da
+  // campanha) chega depois, quando o SPA abre a edicao.
+  revista: { path: '/revista', title: 'Revista | Promo Brindes', description: 'Revista de brindes montada a partir de uma seleção compartilhada.', noIndex: true, image: magazineSocialImage },
   entrar: { path: '/entrar', title: 'Acessar meus orçamentos | Promo Brindes', description: 'Acesse sua Área do Cliente para acompanhar seus briefings.', noIndex: true },
   confirmar: { path: '/auth/confirm', title: 'Confirmar acesso | Promo Brindes', description: 'Conclua seu acesso à Área do Cliente.', noIndex: true },
   senha: { path: '/definir-senha', title: 'Definir senha | Promo Brindes', description: 'Defina sua senha para acessar seus orçamentos.', noIndex: true },
@@ -146,10 +156,51 @@ function own<Value>(record: Record<string, Value>, key: string): Value | undefin
   return key && Object.hasOwn(record, key) ? record[key] : undefined;
 }
 
-function pageFrom(request: VercelRequest): StaticPage | null {
+/** Z-093: a pagina do resultado. O conteudo do cartao vem do token, nao do banco. */
+async function campaignPage(request: VercelRequest): Promise<StaticPage | null> {
+  // O token e base64url + assinatura, com ponto no meio: nao cabe no schema de
+  // slug (e nao precisa, aqui ele so vai para a verificacao HMAC).
+  const raw = request.query?.token;
+  const candidate = Array.isArray(raw) ? raw[0] : raw;
+  const token = typeof candidate === 'string' && candidate.length <= CAMPAIGN_TOKEN_MAX_LENGTH
+    ? candidate.trim()
+    : '';
+  if (!token) return null;
+  const payload = await verifyCampaignToken(token, { secret: campaignShareSecret() });
+  // Assinatura invalida ou link vencido: 404 amigavel, com `noindex`.
+  if (!payload) return null;
+  const labels = (payload.r ?? []).map((label) => campaignTokenText(label, 40)).filter(Boolean);
+  const style = campaignTokenText(payload.s);
+  return {
+    path: `/campanha/${token}`,
+    title: `${payload.n} | Promo Brindes`,
+    description: `Campanha "${payload.n}"${labels.length ? ` para ${labels.join(', ').toLowerCase()}` : ''}. Veja a 
+seleção e mande para o time.`,
+    // A12: resultado de uma pessoa aberto por outra — o link circula, o indice nao ve.
+    noIndex: true,
+    image: campaignSocialImage,
+    serverCopy: {
+      heading: payload.n,
+      summary: style || 'Uma campanha montada no Modo escolha da Promo Brindes.',
+      facts: labels.map((label) => {
+        const [name, ...rest] = label.split(': ');
+        return rest.length && name ? { label: name, value: rest.join(': ') } : { label: 'Contexto', value: label };
+      }),
+      links: [
+        { label: 'Ver as peças escolhidas', href: payload.k?.length
+          ? `/catalogo?busca=${encodeURIComponent(payload.k.join(' '))}`
+          : '/catalogo' },
+        { label: 'Montar a minha', href: '/escolher' },
+      ],
+    },
+  };
+}
+
+async function pageFrom(request: VercelRequest): Promise<StaticPage | null> {
   // E-013: `page` também vem do contrato; chave fora dele nem chega ao mapa.
   const page = pageParam(request.query, 'page');
   if (!page) return null;
+  if (page === 'campanha') return campaignPage(request);
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
   if (page === 'ideias') return ideaIndexPage;
   if (page === 'catalogos') {
@@ -254,7 +305,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     return;
   }
 
-  const page = pageFrom(request);
+  const page = await pageFrom(request);
   const resolvedMetadata = page ? metadata(page, await serverContent(page)) : notFoundMetadata();
   const status = page ? 200 : 404;
   try {
