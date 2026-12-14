@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3773a76df62eb62748f02a7716a80d586980f4ae",
+  "commit": "546962a07ea3f53ab60b097ae854128f7f6ecb5c",
   "branch": "main",
-  "data_commit": "2026-12-14T00:23:54Z",
+  "data_commit": "2026-12-14T01:03:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "546962a",
+    "data": "2026-12-13",
+    "assunto": "feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)"
+   },
    {
     "sha": "3773a76",
     "data": "2026-12-13",
@@ -126,22 +131,17 @@
     "sha": "43509fe",
     "data": "2026-12-12",
     "assunto": "feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)"
-   },
-   {
-    "sha": "ea18458",
-    "data": "2026-12-12",
-    "assunto": "feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)"
    }
   ],
-  "arquivos_mudados_7d": 565,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 126
+    "mudancas": 127
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 71
+    "mudancas": 73
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/styles.css",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 126
+    "mudancas": 127
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "src/styles.css",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -294,14 +294,14 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/lib/customerAccount.ts",
+    "arquivo": "src/lib/catalog.ts",
     "mudancas": 15
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 319
+    "commits": 320
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1406,
-  "arquivos_codigo": 724,
-  "linhas_codigo": 105336,
+  "arquivos_total": 1408,
+  "arquivos_codigo": 726,
+  "linhas_codigo": 105468,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 423,
+  "testes": 424,
   "workflows": 22,
   "scripts": 53,
   "docs_md": 225
@@ -584,7 +584,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 587
+   "linhas": 593
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -848,15 +848,15 @@
   },
   "src/components": {
    "arquivos": 109,
-   "linhas": 10242
+   "linhas": 10271
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1147
   },
   "src/lib": {
-   "arquivos": 212,
-   "linhas": 20365
+   "arquivos": 214,
+   "linhas": 20460
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -888,7 +888,7 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "arquivos": 1,
-   "linhas": 285
+   "linhas": 287
   },
   "tests/ci-health-metrics.node.mjs": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 587
+   "linhas": 593
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
@@ -1149,12 +1149,12 @@
    "linhas": 482
   },
   {
-   "arquivo": "scripts/check-catalog-public-contract.mjs",
-   "linhas": 472
+   "arquivo": "src/lib/catalog.ts",
+   "linhas": 481
   },
   {
-   "arquivo": "src/lib/catalog.ts",
-   "linhas": 463
+   "arquivo": "scripts/check-catalog-public-contract.mjs",
+   "linhas": 472
   },
   {
    "arquivo": "src/components/Layout.tsx",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3773a76df62eb62748f02a7716a80d586980f4ae",
+  "sha": "546962a07ea3f53ab60b097ae854128f7f6ecb5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 01:08 UTC",
-  "files_total": 1223,
-  "code_files": 880,
-  "code_lines": 132433,
+  "generated_at": "2026-12-14 01:52 UTC",
+  "files_total": 1225,
+  "code_files": 882,
+  "code_lines": 132565,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "648704c7db5b6bc8",
+ "facts_hash": "c1e409aec9bb9460",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 433,
+   ".ts": 435,
    ".tsx": 187,
    ".sql": 154,
    ".mjs": 97,
@@ -10270,7 +10270,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "/ideias",
@@ -11224,7 +11224,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25660,
+   "lines": 25666,
    "tables": [
     "a",
     "contacts",
@@ -11594,7 +11594,7 @@
   {
    "module": "src/components",
    "files": 109,
-   "lines": 10242,
+   "lines": 10271,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11783,8 +11783,8 @@
   },
   {
    "module": "src/lib",
-   "files": 212,
-   "lines": 20365,
+   "files": 214,
+   "lines": 20460,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11825,8 +11825,8 @@
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "feedClassic.ts: CLASSIC_PREFERENCE_DAYS, CLASSIC_PREFERENCE_MS, classicFromQuery, readClassicPreference, setClassicPreference, clearClassicPreference",
-    "feedDeadline.ts: DEADLINE_HORIZON_DAYS, FeedDeadline, formatDay, feedDeadline",
-    "feedEditorial.ts: pickIdeaProducts, ideaFeedItem, kitFeedItem"
+    "feedCurados.ts: parseCurados, CURADOS_SKUS, orderByCurados",
+    "feedDeadline.ts: DEADLINE_HORIZON_DAYS, FeedDeadline, formatDay, feedDeadline"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11931,9 +11931,9 @@
     "src/lib/featureFlags.ts",
     "src/lib/feedClassic.test.ts",
     "src/lib/feedClassic.ts",
-    "src/lib/feedDeadline.test.ts",
-    "src/lib/feedDeadline.ts",
-    "src/lib/feedEditorial.test.ts"
+    "src/lib/feedCurados.test.ts",
+    "src/lib/feedCurados.ts",
+    "src/lib/feedDeadline.test.ts"
    ]
   },
   {
@@ -12068,7 +12068,7 @@
   {
    "module": "tests",
    "files": 153,
-   "lines": 21271,
+   "lines": 21273,
    "tables": [
     "constructor",
     "quote_requests",
@@ -27135,6 +27135,10 @@
    },
    {
     "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "Z-066: produto curado abre o feed mesmo fora dos destaques"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
     "name": "depois da resposta a pergunta some e o feed segue reordenado pelo ranking"
    },
    {
@@ -27916,6 +27920,10 @@
    {
     "file": "src/lib/catalog.test.ts",
     "name": "expande sinônimos dentro de OR sem transformar alternativas em exigências simultâneas"
+   },
+   {
+    "file": "src/lib/catalog.test.ts",
+    "name": "Z-066: curadoria filtra por SKU normalizado e ignora lista vazia"
    },
    {
     "file": "src/lib/catalog.test.ts",
@@ -28856,6 +28864,26 @@
    {
     "file": "src/lib/feedClassic.test.ts",
     "name": "sem armazenamento disponivel a visita segue no feed"
+   },
+   {
+    "file": "src/lib/feedCurados.test.ts",
+    "name": "feedCurados (Z-066)"
+   },
+   {
+    "file": "src/lib/feedCurados.test.ts",
+    "name": "lê a lista de SKUs, tira espaço, vazio e repetido"
+   },
+   {
+    "file": "src/lib/feedCurados.test.ts",
+    "name": "lista vazia ou JSON inválido não reordena nada"
+   },
+   {
+    "file": "src/lib/feedCurados.test.ts",
+    "name": "curados vêm na ordem escrita e o resto do catálogo segue depois"
+   },
+   {
+    "file": "src/lib/feedCurados.test.ts",
+    "name": "curado fora da página não muda a lista nem some com produto"
    },
    {
     "file": "src/lib/feedDeadline.test.ts",
@@ -47621,7 +47649,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 587,
+   "lines": 593,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -54317,11 +54345,12 @@
   },
   "src/components/feed/useFeedSource.test.tsx": {
    "path": "src/components/feed/useFeedSource.test.tsx",
-   "lines": 74,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "useFeedSource (Z-052/Z-058)",
     "abre com a pergunta de campanha antes dos produtos",
+    "Z-066: produto curado abre o feed mesmo fora dos destaques",
     "depois da resposta a pergunta some e o feed segue reordenado pelo ranking",
     "produto sem imagem nao entra no feed",
     "Z-065: no fim do feed a selecao guardada vira saida para fechar"
@@ -54329,7 +54358,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 129,
+   "lines": 141,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -55504,7 +55533,7 @@
   },
   "src/lib/catalog.test.ts": {
    "path": "src/lib/catalog.test.ts",
-   "lines": 324,
+   "lines": 331,
    "is_test": true,
    "errors": [
     "A consulta esperada ao catálogo não ocorreu."
@@ -55524,6 +55553,7 @@
     "recupera uma página fora do intervalo sem deixar a tela em retry infinito",
     "compõe dimensões independentes do superfiltro com AND e alternativas com OR",
     "expande sinônimos dentro de OR sem transformar alternativas em exigências simultâneas",
+    "Z-066: curadoria filtra por SKU normalizado e ignora lista vazia",
     "CA 024: busca sem acento casa nome, título e resumo acentuados; SKU segue literal",
     "Garrafa Térmica 500 ml",
     "Garrafa termica",
@@ -55552,7 +55582,7 @@
   },
   "src/lib/catalog.ts": {
    "path": "src/lib/catalog.ts",
-   "lines": 463,
+   "lines": 481,
    "exports": [
     "function resolveSupabaseUrl",
     "function resolvePublicApiKey",
@@ -56907,6 +56937,28 @@
    "temporal": [
     "export const CLASSIC_PREFERENCE_MS = CLASSIC_PREFERENCE_DAYS * 24 * 60 * 60 * 1000;"
    ]
+  },
+  "src/lib/feedCurados.test.ts": {
+   "path": "src/lib/feedCurados.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "feedCurados (Z-066)",
+    "lê a lista de SKUs, tira espaço, vazio e repetido",
+    "lista vazia ou JSON inválido não reordena nada",
+    "curados vêm na ordem escrita e o resto do catálogo segue depois",
+    "curado fora da página não muda a lista nem some com produto"
+   ]
+  },
+  "src/lib/feedCurados.ts": {
+   "path": "src/lib/feedCurados.ts",
+   "lines": 40,
+   "exports": [
+    "function parseCurados",
+    "const CURADOS_SKUS",
+    "function orderByCurados"
+   ],
+   "doc": "Z-066: a curadoria do feed é uma ordem escrita à mão em `content/curados.json` (os 40 da Z-144). Lista vazia mantém o feed como estava — destaques do catálogo —, então o arquivo pode ser publicado antes da curadoria ficar pronta."
   },
   "src/lib/feedDeadline.test.ts": {
    "path": "src/lib/feedDeadline.test.ts",
@@ -60689,7 +60741,7 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "path": "tests/check-performance-budget.node.mjs",
-   "lines": 285,
+   "lines": 287,
    "is_test": true,
    "rule_comments": [
     "cwd fora do workspace: o script não pode depender do diretório corrente.",
@@ -63848,10 +63900,30 @@
   }
  },
  "git": {
-  "sha": "3773a76df62eb62748f02a7716a80d586980f4ae",
+  "sha": "546962a07ea3f53ab60b097ae854128f7f6ecb5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "546962a",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)",
+    "files": [
+     "content/curados.json",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/feed/useFeedSource.test.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/catalog.test.ts",
+     "src/lib/catalog.ts",
+     "src/lib/feedCurados.test.ts",
+     "src/lib/feedCurados.ts",
+     "tests/check-performance-budget.node.mjs"
+    ]
+   },
    {
     "sha": "3773a76",
     "date": "2026-12-13",
@@ -64419,17 +64491,6 @@
      "src/pages/BackofficePage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "fcaa03c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(contrato): fixture congela os campos de erro da v1 e detecta mudanca (E-043) (#558)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/contracts/backward-compatibility.contract.test.ts",
-     "tests/fixtures/api/v1/lead-error-fields.json"
-    ]
    }
   ],
   "hot_files": [
@@ -64439,19 +64500,19 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    15
+    16
    ],
    [
     "scripts/check-performance-budget.mjs",
-    10
+    11
    ],
    [
     "src/components/feed/useFeedSource.ts",
-    8
+    9
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    8
+    9
    ],
    [
     "src/components/feed/feedItems.ts",
@@ -64476,6 +64537,14 @@
    [
     "src/lib/analytics.ts",
     4
+   ],
+   [
+    "docs/plano-z/02-blocos-C-D.md",
+    3
+   ],
+   [
+    "src/components/feed/useFeedSource.test.tsx",
+    3
    ],
    [
     "docs/inventario-afirmacoes/INVENTARIO.md",
@@ -64503,14 +64572,6 @@
    ],
    [
     "src/components/feed/FeedShell.test.tsx",
-    3
-   ],
-   [
-    "src/lib/storageKeys.ts",
-    3
-   ],
-   [
-    "src/types.ts",
     3
    ]
   ]

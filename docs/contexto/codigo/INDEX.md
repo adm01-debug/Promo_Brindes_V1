@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3773a76df62eb62748f02a7716a80d586980f4ae` (2026-12-14T00:23:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `546962a07ea3f53ab60b097ae854128f7f6ecb5c` (2026-12-14T01:03:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (620), Markdown (225), SQL (154), JavaScript (98), JSON (40), YAML (26), CSS (13), Python (8)
+- linguagens: TypeScript (622), Markdown (225), SQL (154), JavaScript (98), JSON (40), YAML (26), CSS (13), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1406 |
-| arquivos_codigo | 724 |
-| linhas_codigo | 105336 |
+| arquivos_total | 1408 |
+| arquivos_codigo | 726 |
+| linhas_codigo | 105468 |
 | rotas | 42 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 97 |
 | cron_jobs | 0 |
-| testes | 423 |
+| testes | 424 |
 | workflows | 22 |
 | scripts | 53 |
 | docs_md | 225 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (24)
 - componentes: src/components (59), src/pages (24), src/context (2)
 - hooks: src/lib (13), src/components (2), src/context (2)
-- servicos_logica: src/lib (114), api/_lib (35), src/context (3)
-- testes: co-localizado (*.test) (176), tests/ (153), e2e/ (36)
+- servicos_logica: src/lib (115), api/_lib (35), src/context (3)
+- testes: co-localizado (*.test) (177), tests/ (153), e2e/ (36)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
 - docs: docs (82), (raiz) (9), .github (1)
-- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (92%)","edge_functions":null,"tabelas":"snake_case (97%)"}
+- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (93%)","edge_functions":null,"tabelas":"snake_case (97%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components | 0 | 0 | 41 | 18 | 0 | 0 |
 | components/feed | 0 | 0 | 18 | 9 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 112 | 17 | 0 | 0 |
+| lib | 0 | 0 | 113 | 17 | 0 | 0 |
 | pages | 8 | 24 | 24 | 18 | 0 | 0 |
 | shared | 0 | 0 | 22 | 0 | 0 | 0 |
 
@@ -185,18 +185,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (126)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (127)
 - e2e/smoke.spec.ts (48)
-- scripts/check-performance-budget.mjs (41)
+- scripts/check-performance-budget.mjs (42)
 - src/styles.css (41)
-- tests/check-performance-budget.node.mjs (37)
+- tests/check-performance-budget.node.mjs (38)
 - src/pages/QuotePage.tsx (34)
 - package.json (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/DATABASE_DICTIONARY.md (25)
 - analise-prs/funcionalidades.csv (24)
 - src/components/Layout.tsx (22)
-- docs/execucao/PLANO_Z_PROGRESSO.md (20)
+- docs/execucao/PLANO_Z_PROGRESSO.md (21)
 - docs/inventario-afirmacoes/afirmacoes.json (20)
 - src/pages/ProductPage.tsx (20)
 - docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md (19)
@@ -383,7 +383,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (510 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (511 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `546962a` feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)
 - 2026-12-13 `3773a76` docs(ci): registra que a protecao da main esta com strict desligado (#612)
 - 2026-12-13 `2acc5a1` feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)
 - 2026-12-13 `bee55c4` feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `db1b1ea` feat: ideia e kit do feed chegam montados (Z-059) (#588)
 - 2026-12-13 `29a6409` feat: pergunta de campanha abre o feed e reordena na hora (Z-058) (#587)
 - 2026-12-13 `399f0dc` feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)
-- 2026-12-13 `62ad553` feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

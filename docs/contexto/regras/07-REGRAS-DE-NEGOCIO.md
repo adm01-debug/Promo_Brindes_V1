@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3773a76df6` · branch `main` · 2026-12-14 01:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `546962a07e` · branch `main` · 2026-12-14 01:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1929,7 +1929,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4337 testes em 407 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4344 testes em 408 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -1953,7 +1953,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/customer_portal.test.sql` | 41 | orçamento possui titular autenticado opcional · perfil do cliente existe no schema privado · linha do tempo existe no schema privado · metadados de propostas existem no schema privado … |
 | `site-supabase/supabase/tests/database/notification_delivery_status_machine.test.sql` | 40 | pending -> pending (no-op) · pending -> processing · pending -> sent (rejeitado: pula processing) · pending -> failed (rejeitado: pula processing) … |
 | `tests/graphify-tools.node.mjs` | 37 | path encontra menor caminho, identidade e nós desconectados sem inventar relações · explain preserva fonte e confiança e identifica conexões de entrada · nomes ambíguos e símbolos ausentes não escolhem um resultado arbitrário · fingerprint muda ao mudar conteúdo e preserva ordem determinística … |
-| `src/lib/catalog.test.ts` | 34 | catálogo público · normaliza apenas os dados necessários para a experiência do cliente · marca como novidade um produto dentro da janela canônica mesmo sem flag explícita · não confirma personalização quando o dado público ainda é desconhecido … |
+| `src/lib/catalog.test.ts` | 35 | catálogo público · normaliza apenas os dados necessários para a experiência do cliente · marca como novidade um produto dentro da janela canônica mesmo sem flag explícita · não confirma personalização quando o dado público ainda é desconhecido … |
 | `tests/scripts/docs-inventarios.test.ts` | 33 | matriz risco → camada de teste (PF-103, NOVO-DOC-03) · não grava contagem fixa de arquivos na tabela de camadas · linha que cita um spec e2e existente não declara o risco sem e2e nem pendente de PR · cita o e2e do anexo do briefing, que existe desde o PR #206 … |
 | `tests/api/notifications.test.ts` | 31 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
 | `site-supabase/supabase/tests/database/notification_provider_events.test.sql` | 30 | entrega ganha estado terminal pós-aceite (Etapa 30) · devolução guarda a categoria curta do provedor · reclamação é rastreada independentemente da entrega · deduplicação de eventos de webhook fica em tabela própria … |
@@ -2126,6 +2126,7 @@ _nenhum item encontrado_
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
 | `src/components/OfflineBanner.test.tsx` | 6 | readConnectionStatus · so declara offline quando o navegador tem certeza · OfflineBanner · nao mostra nada quando o cliente ja abre online … |
 | `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
+| `src/components/feed/useFeedSource.test.tsx` | 6 | useFeedSource (Z-052/Z-058) · abre com a pergunta de campanha antes dos produtos · Z-066: produto curado abre o feed mesmo fora dos destaques · depois da resposta a pergunta some e o feed segue reordenado pelo ranking … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
@@ -2160,7 +2161,6 @@ _nenhum item encontrado_
 | `src/components/InternalBreadcrumbs.test.tsx` | 5 | trilha nomeada das paginas internas (NOVO-UX-02) · liga as etapas anteriores e deixa a pagina atual como texto · nao oferece link para a propria pagina, mesmo com destino declarado · uso da trilha medido (N-073) … |
 | `src/components/SavedSelections.test.tsx` | 5 | seleções salvas na Área do Cliente · mostra as seleções sem copiar automaticamente o carrinho para a conta · exige confirmação antes de substituir o carrinho e preserva a seleção ao cancelar · compara conflito entre dispositivos e permite preservar as duas versões … |
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
-| `src/components/feed/useFeedSource.test.tsx` | 5 | useFeedSource (Z-052/Z-058) · abre com a pergunta de campanha antes dos produtos · depois da resposta a pergunta some e o feed segue reordenado pelo ranking · produto sem imagem nao entra no feed … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
 | `src/context/QuoteCartAddNotice.test.tsx` | 5 | confirmação de produto adicionado (N-031) · abre o painel no primeiro item sem aviso de rodapé · no segundo item não abre o painel e confirma no rodapé · fechar a confirmação limpa o aviso … |
@@ -2170,6 +2170,7 @@ _nenhum item encontrado_
 | `src/lib/commercialBackoffice.suppression.test.ts` | 5 | consulta de supressão (cliente) · calcula o sha256 hex do e-mail normalizado como o banco (trim + lower) · envia só o hash à RPC e devolve o resultado validado · propaga o erro da RPC para o chamador tratar (42501 etc.) … |
 | `src/lib/commercialSla.test.ts` | 5 | idade do pedido na fila do back-office · não mostra nada fora dos estágios que esperam primeira resposta · conta horas úteis e escala o tom em 3 h e 4 h · pedido criado no fim de semana não nasce atrasado … |
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |
+| `src/lib/feedCurados.test.ts` | 5 | feedCurados (Z-066) · lê a lista de SKUs, tira espaço, vazio e repetido · lista vazia ou JSON inválido não reordena nada · curados vêm na ordem escrita e o resto do catálogo segue depois … |
 | `src/lib/feedJourneyIdentity.test.ts` | 5 | feedJourneyIdentity (Z-058) · comeca vazio · guarda nome e empresa normalizados · apagar o campo remove o dado do aparelho … |
 | `src/lib/journeyName.test.ts` | 5 | journeyName (Z-058/G07) · cai em  · usa o nome da jornada para cada publico escolhido · momento sazonal vence o publico … |
 | `src/lib/personalDataReset.test.ts` | 5 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo · limpeza de dados pessoais esquece o som pedido (Z-071) … |
@@ -2232,8 +2233,7 @@ _nenhum item encontrado_
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
 | `tests/scripts/catalogo-refino-sem-esqueleto.test.ts` | 4 | refino sem apagar a grade (N-090) · o esqueleto só aparece quando a consulta ainda descreve o que está em tela · a grade anterior fica marcada como em atualização e anuncia o estado · a lista continua nunca troca a grade pelo esqueleto |
 | `tests/ui/altura-do-cabecalho.test.ts` | 4 | N-128 · altura do cabeçalho medida · o layout publica a medida real da barra fixa · a rolagem de âncoras usa a medida, com a estimativa só como reserva · as colunas fixas e as camadas móveis acompanham a mesma medida |
-| `tests/ui/ancoras-de-rolagem.test.ts` | 4 | N-116 · âncoras de rolagem se distinguem da troca de rota · toda âncora de mesma página tem o modificador de rolagem · a seta para a direita não aparece em âncora de mesma página · o modificador é declarado no CSS com respeito a movimento reduzido |
-| … +107 linhas — lista completa em `context.json` | | |
+| … +108 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

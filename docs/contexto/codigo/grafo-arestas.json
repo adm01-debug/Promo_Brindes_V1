@@ -629,6 +629,7 @@
    "src/context/quoteCart.ts",
    "src/lib/campaignPresets.ts",
    "src/lib/catalogRanking.ts",
+   "src/lib/feedCurados.ts",
    "src/lib/feedDeadline.ts",
    "src/lib/feedEditorial.ts",
    "src/lib/hooks.ts",

@@ -16,12 +16,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (114)",
+   "src/lib (115)",
    "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (176)",
+   "co-localizado (*.test) (177)",
    "tests/ (153)",
    "e2e/ (36)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (100%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (92%)",
+  "servicos": "camelCase (93%)",
   "edge_functions": null,
   "tabelas": "snake_case (97%)"
  },
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)",
    "docs(ci): registra que a protecao da main esta com strict desligado (#612)",
    "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)",
    "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)",
-   "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)",
-   "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)"
+   "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

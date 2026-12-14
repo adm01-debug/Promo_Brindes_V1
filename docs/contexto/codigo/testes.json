@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 423,
+ "total": 424,
  "por_tipo": {
   "contrato": 12,
   "e2e": 36,
   "pytest": 4,
-  "unit": 322
+  "unit": 323
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 176
+   "arquivos": 177
   },
   {
    "padrao": "tests/",
@@ -569,13 +569,14 @@
   {
    "arquivo": "src/components/feed/useFeedSource.test.tsx",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 91,
    "testa": [
     "src/components/feed/useFeedSource.ts",
     "src/lib/catalogRanking.ts",
+    "src/lib/feedCurados.ts",
     "src/types.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/InternalBreadcrumbs.test.tsx",
@@ -971,11 +972,11 @@
   {
    "arquivo": "src/lib/catalog.test.ts",
    "tipo": "unit",
-   "linhas": 324,
+   "linhas": 331,
    "testa": [
     "src/lib/catalog.ts"
    ],
-   "casos": 33
+   "casos": 34
   },
   {
    "arquivo": "src/lib/catalogComparison.test.ts",
@@ -1251,6 +1252,15 @@
     "src/lib/storageKeys.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/feedCurados.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/lib/feedCurados.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/feedDeadline.test.ts",
@@ -2613,7 +2623,7 @@
   {
    "arquivo": "tests/check-performance-budget.node.mjs",
    "tipo": "unit",
-   "linhas": 285,
+   "linhas": 287,
    "testa": [],
    "casos": 13
   },
@@ -3668,6 +3678,7 @@
   "src/lib/experiments.ts": 1,
   "src/lib/featureFlags.ts": 1,
   "src/lib/feedClassic.ts": 2,
+  "src/lib/feedCurados.ts": 2,
   "src/lib/feedDeadline.ts": 1,
   "src/lib/feedEditorial.ts": 1,
   "src/lib/feedJourneyIdentity.ts": 2,
