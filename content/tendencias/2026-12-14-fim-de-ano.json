@@ -1,0 +1,16 @@
+{
+  "titulo": "Fim de ano: o brinde que sobrevive à festa da firma",
+  "oQueEstaAcontecendo": "Em 31 de dezembro fecha o calendário comercial e as empresas entregam a lembrança anual para equipe, clientes e parceiros. É o maior volume de brindes do ano.",
+  "porQueImportaParaUmaCampanha": "A lembrança de fim de ano é a que fica na mesa no ano seguinte; por isso o pedido precisa fechar entre outubro e novembro, com 8 a 12 semanas de produção.",
+  "categoria": "Fim de ano",
+  "recorrente": {
+    "mes": 12,
+    "dia": 31
+  },
+  "fonte": {
+    "url": "https://cliente.sebraees.com.br/calendario-promocional",
+    "nome": "Calendário Promocional Sebrae",
+    "data": "2026-12-14"
+  },
+  "publicadoEm": "2026-12-14"
+}

@@ -110,11 +110,19 @@ const BUDGET_LIMITS = {
   // Brotli, o criterio das recalibracoes anteriores. O teto de Z-111 (o
   // /escolher somou swipeDeck, swipeStyle, o gesto e a pagina) continua valendo
   // e ficou absorvido nos numeros acima.
+  // Recalibrado em 14/12/2026 de 1387/1397 e 407 para 1393/1403 e 409: o lote
+  // de tendencias da Z-282 somou nove fichas em content/tendencias (cada uma
+  // entra no bundle como texto cru por import.meta.glob de src/lib/trends.ts),
+  // 6,3 KiB de conteudo editorial novo e nenhuma regra de codigo. Build de
+  // producao desta branch medido aqui: CSS 262,5 raw / 46,9 Brotli, JS 1389,8
+  // / 406,0 e entrada 357,2 / 96,4. Folgas de ~3,2 KiB raw e ~3,0 KiB Brotli,
+  // o criterio das recalibracoes anteriores; teto sem teste apodrece em
+  // silencio.
   cssRaw: 265,
   cssBrotli: 48,
-  javascriptRaw: 1387,
-  javascriptRawWorstCase: 1397,
-  javascriptBrotli: 407,
+  javascriptRaw: 1393,
+  javascriptRawWorstCase: 1403,
+  javascriptBrotli: 409,
   javascriptBrotliWorstCase: 410,
   entryRaw: 360,
   entryRawWorstCase: 364,
