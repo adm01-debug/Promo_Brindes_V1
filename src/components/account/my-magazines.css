@@ -25,6 +25,6 @@
 .my-magazines__link { color: var(--green-dark); font-weight: 700; }
 .my-magazines__link.is-private { color: var(--muted); }
 .my-magazines__actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.my-magazines__actions button { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; padding: 6px 10px; }
+.my-magazines__actions button, .my-magazines__actions a { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; padding: 6px 10px; }
 .my-magazines__actions button.is-danger { border-color: var(--red, #b42318); color: var(--red, #b42318); }
 @media (max-width: 620px) { .my-magazines__submit { justify-self: stretch; justify-content: center; } }

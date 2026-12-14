@@ -136,6 +136,14 @@ describe('MyMagazines', () => {
     expect(screen.getByRole('button', { name: /copiar link/i })).toBeInTheDocument();
   });
 
+  it('abre a revista da conta no leitor publico, com o modelo escolhido', async () => {
+    vi.mocked(listMyMagazines).mockResolvedValue([revista]);
+    renderList();
+    const abrir = await screen.findByRole('link', { name: /abrir a revista campanha de fim de ano/i });
+    expect(abrir).toHaveAttribute('href', expect.stringContaining('/revista/11111111-1111-4111-8111-111111111111?modelo=editorial'));
+    expect(abrir).toHaveAttribute('target', '_blank');
+  });
+
   it('guarda a revista com link quando a selecao cabe no limite publico', async () => {
     renderList();
     await screen.findByText(/nenhuma revista ainda/i);
