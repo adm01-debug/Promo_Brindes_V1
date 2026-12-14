@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6bbde94d410fa227ab52beb3a8e524e510fe4e38",
+  "commit": "ed997b64e983570e11b88c5e162d0ffb64f97035",
   "branch": "main",
-  "data_commit": "2026-12-14T05:52:09Z",
+  "data_commit": "2026-12-14T06:15:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ed997b6",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)"
+   },
    {
     "sha": "6bbde94",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "883aa78",
     "data": "2026-12-12",
     "assunto": "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)"
-   },
-   {
-    "sha": "5d8f974",
-    "data": "2026-12-12",
-    "assunto": "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)"
    }
   ],
   "arquivos_mudados_7d": 574,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 322
+    "commits": 323
    },
    {
     "autor": "Claude",

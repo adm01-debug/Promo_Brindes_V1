@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6bbde94d410fa227ab52beb3a8e524e510fe4e38",
+  "sha": "ed997b64e983570e11b88c5e162d0ffb64f97035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 05:53 UTC",
+  "generated_at": "2026-12-14 06:53 UTC",
   "files_total": 1223,
   "code_files": 879,
   "code_lines": 132484,
@@ -63861,10 +63861,19 @@
   }
  },
  "git": {
-  "sha": "6bbde94d410fa227ab52beb3a8e524e510fe4e38",
+  "sha": "ed997b64e983570e11b88c5e162d0ffb64f97035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ed997b6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)",
+    "files": [
+     "docs/audits/zero-perda/2026-12-14-varredura-codigo-orfao.md"
+    ]
+   },
    {
     "sha": "6bbde94",
     "date": "2026-12-14",
@@ -64429,35 +64438,12 @@
      "src/styles.css",
      "tests/validate-product-content.node.mjs"
     ]
-   },
-   {
-    "sha": "3d46065",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(produto): pack do produto em PDF de um clique (Z-020) (#567)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/product-detail.spec.ts",
-     "e2e/product-pack.spec.ts",
-     "package-lock.json",
-     "package.json",
-     "src/components/product/DownloadPackButton.test.tsx",
-     "src/components/product/DownloadPackButton.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/productPack.test.ts",
-     "src/lib/productPack.ts",
-     "src/lib/productPackData.test.ts",
-     "src/lib/productPackData.ts",
-     "src/pages/ProductPage.tsx",
-     "src/styles.css",
-     "src/types/qrcode-core.d.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    22
+    21
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -64497,10 +64483,6 @@
    ],
    [
     "src/styles.css",
-    5
-   ],
-   [
-    "src/lib/analytics.ts",
     4
    ],
    [
@@ -64533,6 +64515,10 @@
    ],
    [
     "src/components/feed/FeedShell.test.tsx",
+    3
+   ],
+   [
+    "src/lib/analytics.ts",
     3
    ]
   ]
