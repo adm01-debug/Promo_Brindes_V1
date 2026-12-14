@@ -488,10 +488,13 @@
    "src/lib/dialogLayer.ts",
    "src/lib/images.ts",
    "src/lib/overlayDismiss.ts",
+   "src/lib/productContent.ts",
    "src/lib/quantityAdjustment.ts",
    "src/lib/quoteOrigin.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
+   "src/lib/usageIndex.ts",
+   "src/lib/usageIndexSelection.ts",
    "src/lib/useOverlayHistory.ts"
   ],
   "src/components/QuoteReasonPicker.tsx": [
@@ -1023,6 +1026,12 @@
    "shared/site-database.types.ts",
    "src/lib/siteSupabaseConfig.ts"
   ],
+  "src/lib/usageIndex.ts": [
+   "shared/productContentTypes.ts"
+  ],
+  "src/lib/usageIndexSelection.ts": [
+   "src/lib/usageIndex.ts"
+  ],
   "src/lib/useCatalogPageState.ts": [
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
@@ -1295,6 +1304,7 @@
    "src/lib/hooks.ts",
    "src/lib/productContent.ts",
    "src/lib/productSeo.ts",
+   "src/lib/usageIndex.ts",
    "src/lib/useNearViewport.ts",
    "src/types.ts"
   ],

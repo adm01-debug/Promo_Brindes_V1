@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1bdd37a1d542464622efe943f9af4f62420e6ab6",
+  "commit": "16b59dc47656c071e994433c3007e72a03ab07f1",
   "branch": "main",
-  "data_commit": "2026-12-14T10:08:02Z",
+  "data_commit": "2026-12-14T12:06:41Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "16b59dc",
+    "data": "2026-12-14",
+    "assunto": "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)"
+   },
    {
     "sha": "1bdd37a",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "5b956b8",
     "data": "2026-12-12",
     "assunto": "fix: estabiliza o teste de foco do campo recusado no briefing (#580)"
-   },
-   {
-    "sha": "02b2e2e",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)"
    }
   ],
-  "arquivos_mudados_7d": 584,
+  "arquivos_mudados_7d": 591,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "src/components/feed",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "src/styles.css",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/Layout.tsx",
@@ -247,18 +247,18 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 20
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 19
    },
    {
@@ -274,16 +274,16 @@
     "mudancas": 18
    },
    {
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 17
+   },
+   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
-   },
-   {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 324
+    "commits": 325
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1416,
-  "arquivos_codigo": 730,
-  "linhas_codigo": 106352,
+  "arquivos_total": 1422,
+  "arquivos_codigo": 736,
+  "linhas_codigo": 106852,
   "rotas": 43,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 426,
+  "testes": 430,
   "workflows": 22,
   "scripts": 53,
   "docs_md": 227
@@ -584,7 +584,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 594
+   "linhas": 612
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -847,24 +847,24 @@
    "linhas": 230
   },
   "src/components": {
-   "arquivos": 110,
-   "linhas": 10609
+   "arquivos": 111,
+   "linhas": 10717
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1147
   },
   "src/lib": {
-   "arquivos": 215,
-   "linhas": 20797
+   "arquivos": 219,
+   "linhas": 21053
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 51,
-   "linhas": 9100
+   "arquivos": 52,
+   "linhas": 9218
   },
   "src/test": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 594
+   "linhas": 612
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",

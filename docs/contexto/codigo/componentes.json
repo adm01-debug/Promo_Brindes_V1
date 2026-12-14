@@ -791,7 +791,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 354,
+   "linhas": 396,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",
@@ -1240,7 +1240,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 293,
+   "linhas": 327,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

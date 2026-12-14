@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1bdd37a1d542464622efe943f9af4f62420e6ab6",
+  "sha": "16b59dc47656c071e994433c3007e72a03ab07f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 10:20 UTC",
-  "files_total": 1233,
-  "code_files": 886,
-  "code_lines": 133449,
+  "generated_at": "2026-12-14 12:31 UTC",
+  "files_total": 1239,
+  "code_files": 892,
+  "code_lines": 133949,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3ef8e6d692360208",
+ "facts_hash": "3d3f12ee821af74e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 436,
-   ".tsx": 190,
+   ".ts": 440,
+   ".tsx": 192,
    ".sql": 154,
    ".mjs": 97,
    ".py": 8,
@@ -10070,7 +10070,16 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 64
+   },
+   {
+    "path": "",
+    "file": "src/pages/ProductPage.vida.test.tsx",
+    "component": "ProductPage.vida.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 64
    },
    {
     "path": "",
@@ -10079,7 +10088,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 64
    },
    {
     "path": "",
@@ -10411,7 +10420,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "/selecoes/compartilhada",
@@ -10743,7 +10752,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 117,
+  "components_count": 118,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11249,7 +11258,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25667,
+   "lines": 25685,
    "tables": [
     "a",
     "contacts",
@@ -11618,8 +11627,8 @@
   },
   {
    "module": "src/components",
-   "files": 110,
-   "lines": 10609,
+   "files": 111,
+   "lines": 10717,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11738,6 +11747,7 @@
     "src/components/ProgressTrail.tsx",
     "src/components/QuoteDrawer.test.tsx",
     "src/components/QuoteDrawer.tsx",
+    "src/components/QuoteDrawer.uso.test.tsx",
     "src/components/QuoteReasonPicker.tsx",
     "src/components/ReturnActions.tsx",
     "src/components/RouteAnnouncer.test.tsx",
@@ -11763,8 +11773,7 @@
     "src/components/feed/FeedItemActions.test.tsx",
     "src/components/feed/FeedItemActions.tsx",
     "src/components/feed/FeedJourneyChip.test.tsx",
-    "src/components/feed/FeedJourneyChip.tsx",
-    "src/components/feed/FeedShell.test.tsx"
+    "src/components/feed/FeedJourneyChip.tsx"
    ]
   },
   {
@@ -11808,8 +11817,8 @@
   },
   {
    "module": "src/lib",
-   "files": 215,
-   "lines": 20797,
+   "files": 219,
+   "lines": 21053,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11963,8 +11972,8 @@
   },
   {
    "module": "src/pages",
-   "files": 51,
-   "lines": 9100,
+   "files": 52,
+   "lines": 9218,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12050,6 +12059,7 @@
     "src/pages/PrivacyPage.tsx",
     "src/pages/ProductPage.quantity.test.tsx",
     "src/pages/ProductPage.tsx",
+    "src/pages/ProductPage.vida.test.tsx",
     "src/pages/ProductPage.video.test.tsx",
     "src/pages/QuotePage.context.test.tsx",
     "src/pages/QuotePage.test.ts",
@@ -13713,6 +13723,11 @@
     "file": "src/lib/routeSkeletonKind.ts",
     "name": "RouteSkeletonKind",
     "values": "grid | detail | form | list"
+   },
+   {
+    "file": "src/lib/usageIndex.ts",
+    "name": "UsageIndexFonte",
+    "values": "asi | cliente | interno | propria"
    },
    {
     "file": "src/lib/useCatalogPageState.ts",
@@ -15905,6 +15920,14 @@
    {
     "file": "src/lib/storageKeys.ts",
     "text": "Z-080: escolha da versao classica no celular, com prazo de 7 dias."
+   },
+   {
+    "file": "src/lib/usageIndex.ts",
+    "text": "* A regra nao inventa numero: quando o conteudo do SKU traz `indiceDeUso`"
+   },
+   {
+    "file": "src/lib/usageIndex.ts",
+    "text": "* O que o repositorio tem de medicao de uso hoje, e o limite dela. */"
    },
    {
     "file": "src/lib/useCatalogPageState.ts",
@@ -18407,6 +18430,11 @@
     "value": "40"
    },
    {
+    "file": "src/lib/usageIndexSelection.ts",
+    "name": "INDICE_VIVE_NA_ROTINA",
+    "value": "4"
+   },
+   {
     "file": "src/lib/useBackgroundInert.ts",
     "name": "BACKGROUND_SELECTOR",
     "value": "'header, main, footer'"
@@ -20164,6 +20192,10 @@
    {
     "file": "src/lib/productPack.ts",
     "line": "canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …"
+   },
+   {
+    "file": "src/lib/usageIndex.ts",
+    "line": "* `docs/plano-z/00-index.md` (78% guardam o brinde util; 85% lembram do"
    },
    {
     "file": "src/pages/IdeaLandingPage.tsx",
@@ -26828,6 +26860,18 @@
     "name": "fechar pelo Esc também tira o parâmetro da URL"
    },
    {
+    "file": "src/components/QuoteDrawer.uso.test.tsx",
+    "name": "indice de uso na selecao (Z-122)"
+   },
+   {
+    "file": "src/components/QuoteDrawer.uso.test.tsx",
+    "name": "resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco"
+   },
+   {
+    "file": "src/components/QuoteDrawer.uso.test.tsx",
+    "name": "nao mostra o bloco quando nenhum item declara vida do brinde"
+   },
+   {
     "file": "src/components/RouteAnnouncer.test.tsx",
     "name": "Seo avisa quando aplicou o título (N-055)"
    },
@@ -30368,6 +30412,58 @@
     "name": "o mouse fica de fora, para não capturar arrasto de seleção"
    },
    {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "indice de uso com fonte (Z-121)"
+   },
+   {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "o SKU que traz indiceDeUso manda, com a propria fonte"
+   },
+   {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado"
+   },
+   {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "o degrau mais longo vence quando o conteudo declara varios"
+   },
+   {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "sem conteudo ou sem vida declarada nao existe indice"
+   },
+   {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "a fonte da tese esta registrada com data e com a revisao anual marcada (Q19)"
+   },
+   {
+    "file": "src/lib/usageIndex.test.ts",
+    "name": "a linha da ficha fala de uso e cita de onde veio o numero"
+   },
+   {
+    "file": "src/lib/usageIndexSelection.test.ts",
+    "name": "resumo de uso da selecao (Z-122)"
+   },
+   {
+    "file": "src/lib/usageIndexSelection.test.ts",
+    "name": "conta quantos vivem na rotina e quantos precisam de contexto"
+   },
+   {
+    "file": "src/lib/usageIndexSelection.test.ts",
+    "name": "so fala de contexto quando nenhum item vive na rotina"
+   },
+   {
+    "file": "src/lib/usageIndexSelection.test.ts",
+    "name": "singular e plural corretos quando todos vivem na rotina"
+   },
+   {
+    "file": "src/lib/usageIndexSelection.test.ts",
+    "name": "item sem indice fica fora da conta, e sem indice nenhum nao existe bloco"
+   },
+   {
+    "file": "src/lib/usageIndexSelection.test.ts",
+    "name": "a frase nunca diz que o brinde vai para a gaveta (D09)"
+   },
+   {
     "file": "src/lib/useBackgroundInert.test.tsx",
     "name": "fundo inerte enquanto há sobreposição (N-043)"
    },
@@ -31302,6 +31398,22 @@
    {
     "file": "src/pages/ProductPage.quantity.test.tsx",
     "name": "nao anuncia ajuste quando a quantidade e aceita"
+   },
+   {
+    "file": "src/pages/ProductPage.vida.test.tsx",
+    "name": "vida do brinde e indice de uso na ficha (Z-123)"
+   },
+   {
+    "file": "src/pages/ProductPage.vida.test.tsx",
+    "name": "nao mostra o bloco quando o SKU nao declara vida nem indice"
+   },
+   {
+    "file": "src/pages/ProductPage.vida.test.tsx",
+    "name": "mostra indice 5 de 5 e os degraus quando o conteudo declara vida mensal"
+   },
+   {
+    "file": "src/pages/ProductPage.vida.test.tsx",
+    "name": "o indiceDeUso do SKU vence o tempo de vida e a fonte aparece na frase"
    },
    {
     "file": "src/pages/ProductPage.video.test.tsx",
@@ -47799,7 +47911,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 594,
+   "lines": 612,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -53912,7 +54024,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 354,
+   "lines": 396,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -53942,6 +54054,16 @@
     "A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável",
     "Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha.",
     "devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel."
+   ]
+  },
+  "src/components/QuoteDrawer.uso.test.tsx": {
+   "path": "src/components/QuoteDrawer.uso.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "indice de uso na selecao (Z-122)",
+    "resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco",
+    "nao mostra o bloco quando nenhum item declara vida do brinde"
    ]
   },
   "src/components/QuoteReasonPicker.tsx": {
@@ -59347,6 +59469,78 @@
    ],
    "doc": "N-185: deslize horizontal para trocar a foto do produto. O gesto só conta quando o movimento é claramente horizontal e passa do piso de distância; assim a rolagem vertical da página continua funcionando e um toque acidental não troca a imagem. Ponteiro de mouse fica de fora para não capturar arrasto …"
   },
+  "src/lib/usageIndex.test.ts": {
+   "path": "src/lib/usageIndex.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "rule_comments": [
+    "A tabela de retencao por categoria nao esta no repositorio: a regra le o",
+    "que o produto declara, e o texto da regra precisa dizer isso."
+   ],
+   "tests": [
+    "indice de uso com fonte (Z-121)",
+    "o SKU que traz indiceDeUso manda, com a propria fonte",
+    "sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado",
+    "o degrau mais longo vence quando o conteudo declara varios",
+    "sem conteudo ou sem vida declarada nao existe indice",
+    "a fonte da tese esta registrada com data e com a revisao anual marcada (Q19)",
+    "a linha da ficha fala de uso e cita de onde veio o numero"
+   ]
+  },
+  "src/lib/usageIndex.ts": {
+   "path": "src/lib/usageIndex.ts",
+   "lines": 108,
+   "exports": [
+    "const USAGE_INDEX_SOURCE",
+    "type UsageIndexFonte",
+    "interface UsageIndex",
+    "function usageIndex",
+    "function rotuloDoValor",
+    "function usageIndexLinha"
+   ],
+   "enums": [
+    {
+     "name": "UsageIndexFonte",
+     "values": "asi | cliente | interno | propria"
+    }
+   ],
+   "rule_comments": [
+    "* A regra nao inventa numero: quando o conteudo do SKU traz `indiceDeUso`",
+    "* O que o repositorio tem de medicao de uso hoje, e o limite dela. */"
+   ],
+   "percents": [
+    "* `docs/plano-z/00-index.md` (78% guardam o brinde util; 85% lembram do"
+   ]
+  },
+  "src/lib/usageIndexSelection.test.ts": {
+   "path": "src/lib/usageIndexSelection.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "resumo de uso da selecao (Z-122)",
+    "conta quantos vivem na rotina e quantos precisam de contexto",
+    "so fala de contexto quando nenhum item vive na rotina",
+    "singular e plural corretos quando todos vivem na rotina",
+    "item sem indice fica fora da conta, e sem indice nenhum nao existe bloco",
+    "a frase nunca diz que o brinde vai para a gaveta (D09)"
+   ]
+  },
+  "src/lib/usageIndexSelection.ts": {
+   "path": "src/lib/usageIndexSelection.ts",
+   "lines": 44,
+   "exports": [
+    "const INDICE_VIVE_NA_ROTINA",
+    "interface UsoDaSelecao",
+    "function resumirUsoDaSelecao"
+   ],
+   "params": [
+    {
+     "name": "INDICE_VIVE_NA_ROTINA",
+     "value": "4"
+    }
+   ],
+   "doc": "Z-122: a selecao fala de uso, nao de destino — \"vive na rotina\" e \"precisa de contexto\" (D09). Nunca \"vai pra gaveta\" na frente de quem aprova: a frase descreve o brinde, nao a pessoa que recebe, e so conta itens que declaram indice (numero sem prova nao entra na conta)."
+  },
   "src/lib/useBackgroundInert.test.tsx": {
    "path": "src/lib/useBackgroundInert.test.tsx",
    "lines": 71,
@@ -60527,7 +60721,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 293,
+   "lines": 327,
    "exports": [
     "function ProductPage"
    ],
@@ -60536,6 +60730,25 @@
      "field": "product-quantity",
      "rules": "type=number, min=product.minQuantity, max=999999, min"
     }
+   ]
+  },
+  "src/pages/ProductPage.vida.test.tsx": {
+   "path": "src/pages/ProductPage.vida.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/produto/:identifier",
+     "component": "ProductPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "vida do brinde e indice de uso na ficha (Z-123)",
+    "nao mostra o bloco quando o SKU nao declara vida nem indice",
+    "mostra indice 5 de 5 e os degraus quando o conteudo declara vida mensal",
+    "o indiceDeUso do SKU vence o tempo de vida e a fonte aparece na frase"
    ]
   },
   "src/pages/ProductPage.video.test.tsx": {
@@ -64168,10 +64381,35 @@
   }
  },
  "git": {
-  "sha": "1bdd37a1d542464622efe943f9af4f62420e6ab6",
+  "sha": "16b59dc47656c071e994433c3007e72a03ab07f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "16b59dc",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)",
+    "files": [
+     "content/schema/produto.schema.json",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/plano-z/03-blocos-E-F.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/productContentTypes.ts",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/QuoteDrawer.uso.test.tsx",
+     "src/lib/usageIndex.test.ts",
+     "src/lib/usageIndex.ts",
+     "src/lib/usageIndexSelection.test.ts",
+     "src/lib/usageIndexSelection.ts",
+     "src/pages/ProductPage.tsx",
+     "src/pages/ProductPage.vida.test.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "1bdd37a",
     "date": "2026-12-14",
@@ -64720,28 +64958,6 @@
      "tests/api/aiProvider.test.ts",
      "tests/api/fatorx-smoke.test.ts"
     ]
-   },
-   {
-    "sha": "ea18458",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(z-027): compartilhar o pack do produto em WhatsApp e Instagram (#573)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/product-detail.spec.ts",
-     "e2e/product-share.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/components/product/DownloadPackButton.tsx",
-     "src/components/product/ShareProductSheet.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/productPackMedia.ts",
-     "src/lib/productShareCard.ts",
-     "src/pages/ProductPage.tsx",
-     "src/styles.css",
-     "tests/check-performance-budget.node.mjs",
-     "tsconfig.node.json"
-    ]
    }
   ],
   "hot_files": [
@@ -64763,7 +64979,7 @@
    ],
    [
     "tests/check-performance-budget.node.mjs",
-    9
+    8
    ],
    [
     "src/components/feed/feedItems.ts",
@@ -64786,27 +65002,35 @@
     5
    ],
    [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    4
+   ],
+   [
     "src/App.tsx",
     4
    ],
    [
-    "src/lib/analytics.ts",
-    4
+    "src/components/QuoteDrawer.tsx",
+    3
+   ],
+   [
+    "src/styles.css",
+    3
    ],
    [
     "scripts/analytics-contract-baseline.json",
     3
    ],
    [
+    "src/lib/analytics.ts",
+    3
+   ],
+   [
     "src/components/feed/useFeedSource.test.tsx",
-    3
-   ],
-   [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    3
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
     3
    ],
    [
@@ -64815,14 +65039,6 @@
    ],
    [
     "src/components/feed/renderers/ProductFeedItem.tsx",
-    3
-   ],
-   [
-    "src/components/feed/FeedBar.tsx",
-    3
-   ],
-   [
-    "src/components/feed/FeedShell.test.tsx",
     3
    ]
   ]

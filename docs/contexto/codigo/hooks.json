@@ -113,7 +113,7 @@
     "src/pages/QuotePage.tsx",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/lib/catalogInfinite.ts",

@@ -16,12 +16,12 @@
    "src/context (2)"
   ],
   "servicos_logica": [
-   "src/lib (115)",
+   "src/lib (117)",
    "api/_lib (35)",
    "src/context (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (179)",
+   "co-localizado (*.test) (183)",
    "tests/ (153)",
    "e2e/ (36)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)",
    "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)",
    "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)",
    "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)",
-   "docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)",
-   "feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)"
+   "docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

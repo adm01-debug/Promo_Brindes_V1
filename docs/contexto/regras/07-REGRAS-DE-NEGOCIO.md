@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bdd37a1d5` · branch `main` · 2026-12-14 10:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16b59dc476` · branch `main` · 2026-12-14 12:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -927,6 +927,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
 | QUOTE_REASON_CHOICES | { id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' }, | `src/lib/quoteItems.ts` |
 | RouteSkeletonKind | grid \| detail \| form \| list | `src/lib/routeSkeletonKind.ts` |
+| UsageIndexFonte | asi \| cliente \| interno \| propria | `src/lib/usageIndex.ts` |
 | CatalogHistoryPolicy | push \| replace | `src/lib/useCatalogPageState.ts` |
 | VisitorErrorContext | quote \| contact | `src/lib/visitorErrors.ts` |
 
@@ -1331,6 +1332,7 @@ _nenhum item encontrado_
 | `// 10% depois de 30 dias é desligada pela flag e volta para "adiada".` | `src/lib/featureFlags.ts` |
 | `* aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a` | `src/lib/feedRanking.ts` |
 | `canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …` | `src/lib/productPack.ts` |
+| `* `docs/plano-z/00-index.md` (78% guardam o brinde util; 85% lembram do` | `src/lib/usageIndex.ts` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
@@ -1530,6 +1532,7 @@ _nenhum item encontrado_
 | `SHARED_SELECTION_TIMEOUT_MS` | `15_000` | `src/lib/sharedSelection.ts` |
 | `SITE_RPC_TIMEOUT_MS` | `12_000` | `src/lib/siteRpc.ts` |
 | `SWIPE_MIN_DISTANCE` | `40` | `src/lib/swipeGesture.ts` |
+| `INDICE_VIVE_NA_ROTINA` | `4` | `src/lib/usageIndexSelection.ts` |
 | `BACKGROUND_SELECTOR` | `'header, main, footer'` | `src/lib/useBackgroundInert.ts` |
 | `SKIP_LINK_SELECTOR` | `'.skip-link'` | `src/lib/useBackgroundInert.ts` |
 | `SLOW_LOADING_DELAY_MS` | `6000` | `src/lib/useSlowLoadingNotice.ts` |
@@ -1941,7 +1944,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4361 testes em 410 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4381 testes em 414 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2131,6 +2134,7 @@ _nenhum item encontrado_
 | `src/lib/localStore.test.ts` | 7 | armazenamento local com prefixo e expiração (Z-013) · grava sempre com o prefixo pb: · expira no prazo padrão de 30 dias · remove e limpa o prefixo inteiro sem tocar em chave de outro sistema … |
 | `src/lib/quoteRepeat.test.ts` | 7 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
+| `src/lib/usageIndex.test.ts` | 7 | indice de uso com fonte (Z-121) · o SKU que traz indiceDeUso manda, com a propria fonte · sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado · o degrau mais longo vence quando o conteudo declara varios … |
 | `src/pages/PrivacyPage.test.tsx` | 7 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
@@ -2152,6 +2156,7 @@ _nenhum item encontrado_
 | `src/lib/kitDraft.test.ts` | 6 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
 | `src/lib/productPackData.test.ts` | 6 | buildPackData · leva ficha, prazo, mínimo e contato e deixa o preço fora · sem prazo na view usa a frase de consulta, nunca um número inventado · produto de cor única sai com ela, e sem cor fica o aviso de definir com o time … |
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
+| `src/lib/usageIndexSelection.test.ts` | 6 | resumo de uso da selecao (Z-122) · conta quantos vivem na rotina e quantos precisam de contexto · so fala de contexto quando nenhum item vive na rotina · singular e plural corretos quando todos vivem na rotina … |
 | `src/lib/useBackgroundInert.test.tsx` | 6 | fundo inerte enquanto há sobreposição (N-043) · marca cabeçalho, conteúdo e rodapé enquanto a camada está aberta · só libera o fundo quando a última camada fecha · libera o fundo ao desmontar com a camada aberta … |
 | `src/lib/useUnsavedExitGuard.test.ts` | 6 | guarda de saída com dados não salvos (N-047) · sem conteúdo digitado não interrompe nada · pede confirmação ao sair da página com conteúdo digitado · confirmação recusada cancela a navegação … |
 | `src/lib/image/palette.test.ts` | 6 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
@@ -2237,15 +2242,13 @@ _nenhum item encontrado_
 | `src/lib/useIsMobileViewport.test.tsx` | 4 | detecção de viewport mobile (Z-012) · usa a mesma media query do CSS · nasce false e acompanha a mudança de largura · respeita o valor inicial de quem já abre em tela pequena |
 | `src/lib/image/whiteToAlpha.test.ts` | 4 | whiteToAlpha · torna branco transparente e retorna estatísticas · usa threshold padrão 245 · threshold personalizado respeita o valor informado |
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
+| `src/pages/ProductPage.vida.test.tsx` | 4 | vida do brinde e indice de uso na ficha (Z-123) · nao mostra o bloco quando o SKU nao declara vida nem indice · mostra indice 5 de 5 e os degraus quando o conteudo declara vida mensal · o indiceDeUso do SKU vence o tempo de vida e a fonte aparece na frase |
 | `src/pages/StudioPage.test.tsx` | 4 | StudioPage · abre com o convite de envio quando não há marca guardada · mostra a marca guardada com a cor primária · diz onde a marca fica e como apagar |
 | `tests/planos-indice.node.mjs` | 4 | o índice está regerado para o HEAD atual (nada de inventário apodrecido) · os cabeçalhos dos dois planos não afirmam que nada foi executado · o índice declara que  · o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ |
 | `tests/stage-content.node.mjs` | 4 | gera um indice vazio quando nao ha conteudo publicado · inclui um produto valido no indice, indexado pelo sku · build falha em erro de esquema e nao grava o indice · aviso de SKU ausente na view nunca quebra o build (roda sem rede) |
 | `tests/validate-analytics-contract.node.mjs` | 4 | extrai os eventos declarados no mapa, ignorando comentários · extrai disparos em aspas simples, duplas e ignora o nome fora de chamada · repo atual: nenhum disparo fora do mapa e linha de base em dia · linha de base antiga é reportada como desatualizada |
 | `tests/vendor-pg4-headers.node.mjs` | 4 | a pasta de código portado tem README com a política · todo arquivo em src/lib/pg4/ tem cabeçalho válido · o verificador reprova cabeçalho ausente, sha curto e alterações vazias · o verificador aceita cabeçalho válido mesmo com linha em branco acima |
-| `tests/api/product-content-metadata.test.ts` | 4 | productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141) · sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual) · com SEO proprio no indice, usa o titulo e a descricao do conteudo · SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141) |
-| `tests/api/robots.test.ts` | 4 | robots.txt servido pela função · Z-024: publica o sitemap na mesma origem configurada da página · não aceita método de escrita e responde HEAD sem corpo · mantém a linha do sitemap sempre absoluta |
-| `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
-| … +110 linhas — lista completa em `context.json` | | |
+| … +114 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2478,6 +2481,8 @@ _nenhum item encontrado_
 | * Executa uma consulta PostgREST com deadline real. O AbortSignal chega até o | `src/lib/siteRpc.ts` |
 | guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som | `src/lib/soundSession.ts` |
 | Z-080: escolha da versao classica no celular, com prazo de 7 dias. | `src/lib/storageKeys.ts` |
+| * A regra nao inventa numero: quando o conteudo do SKU traz `indiceDeUso` | `src/lib/usageIndex.ts` |
+| * O que o repositorio tem de medicao de uso hoje, e o limite dela. */ | `src/lib/usageIndex.ts` |
 | a lista acompanha apenas os sinais calculados. | `src/lib/useCatalogPageState.ts` |
 | `exactSku` assume — um código de produto não deve ser reinterpretado como | `src/lib/useCatalogPageState.ts` |
 | apenas quando essa é a ordem selecionada. | `src/lib/useCatalogPageState.ts` |
