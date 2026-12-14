@@ -50,18 +50,20 @@ Toca: `e2e/swipe.mobile.spec.ts` · Depende: Z-116 · Gate: C
 
 ### Z-121 · Índice de uso: regra com fonte
 Objetivo: "teste da gaveta" vira atributo do produto · Toca: `src/lib/usageIndex.ts`, teste, `docs/inventario-afirmacoes/` (fonte ASI 2026: retenção por categoria) · Depende: Z-004 · Gate: C, T
-- [ ] Índice 1–5 por categoria a partir da tabela de retenção da ASI (fonte citada no inventário), ajustável por `content.indiceDeUso` quando houver dado próprio; nunca número inventado
-- [ ] `claims:check` reconhece a fonte
-- [ ] Cada fonte traz data de publicação; o runbook (Z-299) marca revisão anual das fontes de índice de uso (Q19)
+- [x] Índice 1–5 por categoria a partir da tabela de retenção da ASI (fonte citada no inventário), ajustável por `content.indiceDeUso` quando houver dado próprio; nunca número inventado
+  - entregue em `src/lib/usageIndex.ts` + `src/lib/usageIndex.test.ts`: o índice sai do que o produto declara (`indiceDeUso` com fonte própria; senão a escada de `vidaDoBrinde`: um mês = 5, uma semana = 4, um dia = 3, só resumo = 2) e some quando não há declaração. A tabela de retenção **por categoria** da ASI 2026 não está no repositório — só as manchetes de `docs/plano-z/00-index.md` (78% guardam o brinde útil; 85% lembram do anunciante) —, então o módulo não escala categoria × índice nem inventa número; quando a tabela for registrada com data, entra em `USAGE_INDEX_SOURCE`.
+- [x] `claims:check` reconhece a fonte — `AC-13` em `docs/inventario-afirmacoes/afirmacoes.json` (onde: `ProductPage.tsx` "Vida do brinde" + `usageIndex.ts` com a afirmação da ASI)
+- [x] Cada fonte traz data de publicação; o runbook (Z-299) marca revisão anual das fontes de índice de uso (Q19) — `USAGE_INDEX_SOURCE.publicadoEm: '2026'` e `revisarEm: '2027-12-01'`
 
 ### Z-122 · Índice de uso na seleção
 Toca: `QuoteDrawer.tsx`, `src/lib/quoteItems.ts` · Depende: Z-121 · Gate: C, T
-- [ ] "3 dos 5 itens vivem na rotina; 2 têm risco de gaveta" com link para a regra; sugestão de troca aponta para item dos 40 com índice maior na mesma faixa de categoria (sem preço)
-- [ ] Vocabulário na seleção e na aprovação: "vive na rotina" / "precisa de contexto"; nunca "vai pra gaveta" na frente do chefe (D09)
+- [x] "3 dos 5 itens vivem na rotina; 2 têm risco de gaveta" com link para a regra — entregue em `src/lib/usageIndexSelection.ts` (frase "2 de 3 itens vivem na rotina; 1 precisa de contexto") + bloco `.quote-drawer__usage` na gaveta, com link para a vida do brinde do item mais fraco
+  - **pendente**: a sugestão de troca (item dos 40 com índice maior na mesma faixa de categoria) precisa do catálogo dos curados dentro da gaveta; fica para a próxima rodada deste bloco
+- [x] Vocabulário na seleção e na aprovação: "vive na rotina" / "precisa de contexto"; nunca "vai pra gaveta" na frente do chefe (D09) — regra no teste de `usageIndexSelection` (a frase não contém "gaveta")
 
 ### Z-123 · Índice de uso na página de produto
 Toca: `ProductPage.tsx` · Depende: Z-121 · Gate: C, T
-- [ ] Bloco "vida do brinde" mostra o índice, a fonte e o porquê em uma frase
+- [x] Bloco "vida do brinde" mostra o índice, a fonte e o porquê em uma frase — `ProductPage.tsx` (bloco `.product-life`: cinco pontos + "5 de 5 — vive na rotina (tempo de uso declarado pela curadoria)", resumo e os degraus declarados); testes em `src/pages/ProductPage.vida.test.tsx`
 
 ### Z-124 · Índice de uso no card e na carta
 Depende: Z-121, Z-057, Z-113 · Gate: C

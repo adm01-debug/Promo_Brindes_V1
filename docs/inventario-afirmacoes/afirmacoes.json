@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 204,
+          "line": 217,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -274,6 +274,30 @@
       },
       "checkedAt": "2026-12-10",
       "note": "D2 (docs/decisoes/2026-12-01-decisoes-delegadas.md): \"destaque\" e \"mais vendido\" refletem is_featured/is_bestseller do catalogo canonico (src/lib/catalog.ts:228-229), nao medicao de popularidade do site. Textos trocados (eram \"Selecionado pela curadoria\" e \"Escolhido com frequencia por aqui\") para nao sugerir curadoria humana nem dado de mercado que o site nao mede."
+    },
+    {
+      "id": "AC-13",
+      "claim": "Indice de uso do brinde (1 a 5) com a fonte a vista",
+      "where": [
+        {
+          "file": "src/pages/ProductPage.tsx",
+          "line": 270,
+          "snippet": "Vida do brinde"
+        },
+        {
+          "file": "src/lib/usageIndex.ts",
+          "line": 28,
+          "snippet": "78% dos recebedores guardam o brinde util"
+        }
+      ],
+      "owner": "adm01-debug (dono do negocio)",
+      "status": "confirmada",
+      "evidence": {
+        "file": "src/lib/usageIndex.ts",
+        "pattern": "USAGE_INDEX_SOURCE"
+      },
+      "checkedAt": "2026-12-14",
+      "note": "Z-121/Z-123: o numero mostrado na ficha sai do conteudo do SKU (vidaDoBrinde do proprio produto ou indiceDeUso declarado) e a frase diz de onde veio ('tempo de uso declarado pela curadoria', 'dado do proprio cliente', 'dado de uso da Promo' ou o nome da pesquisa). A tabela de retencao por categoria da ASI 2026 nao esta no repositorio; por isso o modulo nao escala categoria x indice e nao inventa numero - quando a tabela for registrada com data, ela entra em USAGE_INDEX_SOURCE e a revisao anual das fontes fica marcada ali (Q19, runbook Z-299)."
     }
   ]
 }
