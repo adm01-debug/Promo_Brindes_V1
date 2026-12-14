@@ -309,7 +309,7 @@ Toca: `quoteDraft.ts` (TTL 24 h → 7 dias para o rascunho de briefing, decisão
 
 ### Z-108 · Progresso que reconhece (Experiência 9)
 Toca: `src/components/ProgressTrail.tsx`, `Layout.tsx` · Depende: Z-044, Z-010 · Gate: C, T
-- [ ] Barra discreta ideia → seleção → kit → briefing; frase específica por etapa ("sua seleção cobre três momentos de uso", calculada de categorias reais); nunca "parabéns" genérico; `persuasion:check` cobre o arquivo
+- [x] Barra discreta ideia → seleção → kit → briefing; frase específica por etapa ("sua seleção cobre três momentos de uso", calculada de categorias reais); nunca "parabéns" genérico; `persuasion:check` cobre o arquivo
 
 ### Z-109 · e2e de erros e progresso
 Toca: `e2e/errors-progress.mobile.spec.ts` · Depende: Z-106..Z-108 · Gate: C

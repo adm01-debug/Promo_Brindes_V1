@@ -214,6 +214,15 @@ test('publicadoEm no futuro e permitido, apenas avisado (U13)', () => {
   assert.ok(warnings.some((w) => /futuro/.test(w)));
 });
 
+test('publicadoEm de hoje vale no dia local: ao meio-dia entra, de madrugada ainda espera (Y04)', () => {
+  const cartao = { ...BASE_TREND, publicadoEm: '2026-12-14', expiraEm: '2027-02-12' };
+  const madrugada = checkTrendRules(cartao, { hoje: new Date(2026, 11, 14, 3, 0, 0) });
+  assert.ok(madrugada.warnings.some((w) => /futuro/.test(w)), '03h local ainda nao publicou: data lida como meio-dia local');
+  const noite = checkTrendRules(cartao, { hoje: new Date(2026, 11, 14, 23, 0, 0) });
+  assert.deepEqual(noite.errors, []);
+  assert.ok(!noite.warnings.some((w) => /futuro/.test(w)), 'mesmo dia local ja mostra o cartao');
+});
+
 test('validateTrendSchema aceita recorrente previsto no esquema', () => {
   const semValidade = { ...BASE_TREND };
   delete semValidade.expiraEm;

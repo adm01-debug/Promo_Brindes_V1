@@ -237,8 +237,8 @@ Origem: `api/notification-events-whatsapp.ts`, fila `add_quote_notification_outb
 
 ### Z-222 · SLA visível no back-office
 Toca: `BackofficePage.tsx`, `commercialBackofficeContract.ts` · Depende: D4 · Gate: C
-- [ ] Idade do pedido e prazo (D4) na lista; alerta já existente (`commercial-alerts`) usa o mesmo prazo
-- [ ] SLA contado em dias úteis com o calendário de feriados do site (`shared/holidays.ts`, mesma fonte de Z-227); feriado prolongado não vira atraso (Q07)
+- [x] Idade do pedido e prazo (D4) na lista; alerta já existente (`commercial-alerts`) usa o mesmo prazo
+- [x] SLA contado em dias úteis com o calendário de feriados do site (`shared/holidays.ts`, mesma fonte de Z-227); feriado prolongado não vira atraso (Q07)
 - [ ] D4 respondida (02/12): SLA = 4 horas úteis; alerta no back-office em 3 h
 
 ### Z-223 · Roteiro do vendedor para briefing com contexto
