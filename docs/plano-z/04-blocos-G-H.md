@@ -84,10 +84,11 @@ Objetivo: `magazine_items.product_snapshot` a partir do contrato público · Toc
 
 ### Z-189 · Leitor público da revista no site
 Origem: V4 `PublicMagazineView.tsx`, `hooks/{useMagazineReaderState,useMagazineBookmarks,usePageZoom,usePresentationMode}.ts` (lógica); pele própria · Toca: `src/pages/MagazinePage.tsx` (`/revista/:token`), `src/lib/pg4/magazine/reader/*` · Depende: Z-188, Z-042 · Gate: C, V
-- [ ] Celular: uma página por tela com `scroll-snap`; última página lida lembrada; favoritar página; compartilhar (WhatsApp, copiar); imprimir
-- [ ] Token = token da seleção compartilhada já existente (`api/shared-selections.ts`), sem DDL; a revista anônima vive e morre com a seleção (retenção e revogação de `expand_shared_selection_retention`), e isso fica escrito na tela; a versão da conta (Z-249) guarda cópia própria
-- [ ] Rota `/revista/:token` e `/revista/:token/imprimir`: rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG dinâmico
-- [ ] CTA "monte a sua" para quem chega pelo link (A02)
+- [x] Celular: uma página por tela com `scroll-snap`; última página lida lembrada; favoritar página; compartilhar (WhatsApp, copiar); imprimir
+- [x] Token = token da seleção compartilhada já existente (`api/shared-selections.ts`), sem DDL; a revista anônima vive e morre com a seleção (retenção e revogação de `expand_shared_selection_retention`), e isso fica escrito na tela; a versão da conta (Z-249) guarda cópia própria
+- [x] Rota `/revista/:token` e `/revista/:token/imprimir`: rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG dinâmico
+- [x] CTA "monte a sua" para quem chega pelo link (A02)
+- Evidência: `src/components/magazine/magazine.css:95` (`scroll-snap-type`), `src/pages/MagazinePage.tsx:175` (última página), `:194` (favoritos), `:205-210` (`magazine_share` nativo e copiar), `:320` (link de imprimir), `:325` (CTA "Monte a sua") e `:13` (`fetchPersistentSharedSelection` — o token é o da seleção); `vercel.json:49-50` (rewrites) e `:108` (`X-Robots-Tag`); OG da revista em `shared/socialImages.ts:37` (`magazineSocialImage`) usado por `src/pages/MagazinePage.tsx:17`.
 
 ### Z-190 · Capa e última página
 Toca: `src/lib/pg4/magazine/templates/cover.tsx`, `approvalPage.tsx` · Depende: Z-189 · Gate: C, T
@@ -99,7 +100,8 @@ Toca: `api/og-card.ts` (tipo `revista`), `api/site-page.ts` · Depende: Z-092, Z
 
 ### Z-192 · Impressão/PDF da revista
 Origem: V4 `MagazinePrintPage.tsx`, `printReadiness.ts` · Toca: `src/pages/MagazinePrintPage.tsx` (`/revista/:token/imprimir`) · Depende: Z-189 · Gate: C
-- [ ] A4 por página, imagens carregadas antes de `window.print()` (readiness portado), sem menus; CA066 (PDF com objetivo e especificações) absorvido
+- [x] A4 por página, imagens carregadas antes de `window.print()` (readiness portado), sem menus; CA066 (PDF com objetivo e especificações) absorvido
+- Evidência: `src/pages/MagazinePrintPage.tsx:20-28` (espera `image.complete` com `Promise.race` antes de imprimir) e `:84` (`window.print()`); A4 em `src/components/magazine/magazine.css:529` (`size: A4 portrait`); contagem de páginas em A4 na tela em `:137`.
 
 ### Z-193 · Escolha de modelo na seleção
 Toca: `QuoteDrawer.tsx`, `MyMagazines.tsx`, `MagazineSheet.tsx`, `MagazineItemTuning.tsx`, `magazineItemTuning.ts` · Depende: Z-189 · Gate: C, V
@@ -119,7 +121,8 @@ Depende: Z-193, Z-116, Z-090 · Gate: C
 
 ### Z-196 · Eventos da revista
 Depende: Z-008 · Gate: C
-- [ ] `magazine_create` (`modelo`), `magazine_open` (`origem: 'link'|'propria'`), `magazine_share`, `magazine_print`
+- [x] `magazine_create` (`modelo`), `magazine_open` (`origem: 'link'|'própria'`), `magazine_share`, `magazine_print`
+- Evidência: contrato em `src/lib/analytics.ts:175-178` e disparos em `src/components/account/MyMagazines.tsx:180` (`magazine_create`), `src/pages/MagazinePage.tsx:161` (`magazine_open`), `:205` e `:210` (`magazine_share`), `src/pages/MagazinePrintPage.tsx:83` (`magazine_print`); o validador de contrato não lista nenhum dos quatro como sem disparo.
 
 ### Z-197 · Acessibilidade da revista
 Depende: Z-189 · Gate: C
