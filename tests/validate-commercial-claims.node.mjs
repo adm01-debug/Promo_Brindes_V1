@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { findLineDrift, fixLineDrift, validateClaims } from '../scripts/validate-commercial-claims.mjs';
+import { findLineDrift, fixLineDrift, listCodeFiles, validateClaims } from '../scripts/validate-commercial-claims.mjs';
 
 const FILES = {
   'src/a.tsx': ['linha um', 'Receba uma proposta real', 'outra linha'],
@@ -197,6 +197,15 @@ test('CLI reprova quando o inventario do repositorio quebra', () => {
       }),
     /Command failed/,
   );
+});
+
+test('a revista entra nas raizes varridas por afirmacao de ausencia (Z-202)', () => {
+  const files = listCodeFiles(['src/lib/pg4/magazine']);
+  assert.deepEqual(files.sort(), [
+    'src/lib/pg4/magazine/models.ts',
+    'src/lib/pg4/magazine/pagination.ts',
+    'src/lib/pg4/magazine/types.ts',
+  ]);
 });
 
 test('inventario real do repositorio esta integro', async () => {

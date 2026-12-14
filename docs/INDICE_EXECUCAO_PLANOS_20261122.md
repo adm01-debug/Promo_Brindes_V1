@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-14 07:02 UTC · HEAD em `97858a44` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 07:06 UTC · HEAD em `7d5d780e` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 87 | 213 |
-| **Total** | **690** | **477** | **213** |
+| Plano Z — `docs/plano-z/` | 300 | 88 | 212 |
+| **Total** | **690** | **478** | **212** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -505,6 +505,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:147`<br>`src/lib/analytics.ts:48`<br>`src/pages/MagazinePage.test.tsx:95` |
 | `Z-197` | Acessibilidade da revista | `src/pages/MagazinePage.test.tsx:165` |
 | `Z-199` | e2e da revista | `e2e/magazine.mobile.spec.ts:5`<br>`e2e/magazine.mobile.spec.ts:114`<br>`e2e/magazine.mobile.spec.ts:164` |
+| `Z-202` | Verificador cobre a revista | `tests/validate-commercial-claims.node.mjs:202`<br>`tests/validate-persuasion-limits.node.mjs:156` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:411`<br>`scripts/check-performance-budget.mjs:415`<br>`scripts/check-performance-budget.mjs:586` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:415`<br>`scripts/check-performance-budget.mjs:586` |
