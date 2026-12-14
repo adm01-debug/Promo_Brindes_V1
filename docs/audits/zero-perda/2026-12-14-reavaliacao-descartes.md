@@ -55,24 +55,57 @@ As 71 restantes caem em três grupos:
 | 5 commits soltos de 20–22/11 | só remoções de `styles.css` e renomeio de 1 migration | já absorvidos |
 | Z-241 `whiteToAlpha.ts`, Z-242 `palette.ts` | código existe, **nenhum importador** | registrado como pendência (abaixo) |
 
-## Pendência real: Z-241/Z-242 são código morto
+## Pendência real: Z-241/Z-242 são código morto — **RESOLVIDA**
 
 `src/lib/image/whiteToAlpha.ts` e `src/lib/image/palette.ts` (com testes, vindos da
-#604/#605 no trem #617) não são importados por nenhuma tela. O fluxo de upload do logo
+#604/#605 no trem #617) não eram importados por nenhuma tela. O fluxo de upload do logo
 do estúdio (Z-240) é que os usa, e ele depende de Z-239, cuja DDL está na #535.
 **Atualizado em 14/12/2026**: a DDL da Z-239 **já está aplicada em produção**. O PostgREST
 do projeto do site (`xlzmclcjdncjfdrjxclt`) expõe 74 funções, entre elas
 `increment_magazine_open()` e `revoke_my_brand_kit_consent()`, que só existem em
 `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql`; e o
-`check_cron_heartbeats()` responde com dados vivos (último OK em 13/12/2026). Logo, o que
-falta não é o banco: é a **tela** (Z-240..Z-242), pronta na PR #626 e travada por dois
-testes que a própria tela quebrou (rota `/estudio` fora do mapa N-196 em
-`src/lib/analytics.test.ts`, e foco do telefone em `QuotePage.context.test.tsx`).
+`check_cron_heartbeats()` responde com dados vivos (último OK em 13/12/2026).
 
-## Etapas do plano Z com marcador no código e estado "planejada"
+**Atualizado em 14/12/2026 (segunda varredura, sessão `1f4928a2`)**: a tela existe e o
+código deixou de ser morto. `src/lib/brandKit.ts:2-3` importa `extractPalette` e
+`whiteToAlphaCanvas` (`:190` usa a correção de fundo), e `src/components/brand/LogoUpload.tsx:15`
+importa `PaletteColor`; a rota `/estudio` está registrada em `src/App.tsx:221` e os dois
+testes que a #626 derrubou passam: `npx vitest run src/lib/analytics.test.ts
+src/pages/QuotePage.context.test.tsx src/pages/StudioPage.test.tsx src/lib/brandKit.test.ts`
+→ 94/94. Nada aqui é pendência: o estúdio viaja nas PRs da pilha (base #630).
+
+## Verificação repetida em 14/12/2026 (sessão `1f4928a2`, terceira varredura)
+
+Rodei a triagem de novo, agora sobre **106 PRs fechadas sem merge** e sobre as 45 branches
+vivas fora da `main`:
+
+- **PRs**: 29 já são ancestrais da `main`; 44 foram reconhecidas pelo título no log de
+  `main` (squash); 33 restantes foram conferidas por conteúdo. `#609` (Z-073/074): todos os
+  arquivos estão na `main` e ligados (`QuoteReasonPicker` em `FeedItemActions.tsx:186`,
+  `FeedShell.tsx:13`). `#626` (Z-240..Z-242): `StudioPage.tsx`, `brandKit.ts`,
+  `image/palette.ts` e `image/whiteToAlpha.ts` existem na pilha (commits `fd6e4e1a2` e
+  `90df225c2`) e a rota está em `App.tsx:221`; na `main` só entram quando a pilha mergear.
+- **Branches**: as 19 da cadeia Z-060..Z-080 que sobraram têm 0 a 3 linhas de 40 fora do
+  HEAD da pilha (versões intermediárias de índice/budget), com exceção de `z060` (24/40) e
+  `z063` (7/40) — nos dois casos o comportamento existe com outra implementação
+  (`catalogInfinite.ts` + `useCatalogPageState.ts`; `applyCampaign` em
+  `CatalogPage.tsx:200` e `updateParams({... momento ...})` em `:126`), como este documento
+  já registrava. `origin/contexto` é branch de bot (`chore(contexto) [skip ci]`), não é
+  trabalho de agente.
+- Nada foi apagado nesta varredura: todas as branches e PRs seguem no lugar, com as tags
+  `arquivo/2026-12-14/*` criadas na varredura anterior.
+
+## Etapas do plano Z com marcador no código e estado "planejada" — **CORRIGIDO**
 
 `Z-029`, `Z-107`, `Z-127`, `Z-239`, `Z-241`, `Z-242`, `Z-281`, `Z-227` têm evidência de
 código na `main` mas ainda aparecem como `planejada` no progresso; `Z-055`, `Z-056`,
 `Z-057`, `Z-058`, `Z-060`..`Z-066`, `Z-069`..`Z-077`, `Z-079`..`Z-081` aparecem como
 "entregue na branch" com a PR já mergeada. A tabela de progresso ficou para trás do
 código — corrigida nesta PR para o que a evidência prova.
+
+**Atualizado em 14/12/2026 (segunda varredura, sessão `1f4928a2`)**: conferido linha a linha
+em `docs/execucao/PLANO_Z_PROGRESSO.md` — `Z-029` (linha 45, `#577`), `Z-107` (134, `#569`),
+`Z-127` (154, `#563`), `Z-227` (254, `#566`), `Z-239` (266, `#541`), `Z-241` (268) e `Z-242`
+(269, ambos `#626`) e `Z-281` (308, `#574`) já estão como **entregue**, com commit e
+evidência. Nenhuma etapa com código segue marcada como `planejada`; a divergência abaixo
+ficou registrada como corrigida.
