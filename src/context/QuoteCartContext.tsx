@@ -133,7 +133,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addProduct = useCallback(
-    (product: CatalogProduct, quantity = defaultQuoteQuantity(product), color?: ProductColor) => {
+    (product: CatalogProduct, quantity = defaultQuoteQuantity(product), color?: ProductColor, options?: { quiet?: boolean }) => {
       const colorKey = color?.name.trim().toLocaleLowerCase('pt-BR') || 'sem-cor';
       const key = `${product.id}::${color?.variantId ? `variante-${color.variantId}` : colorKey}`;
       if (!state.items.some((item) => item.key === key) && state.items.length >= MAX_QUOTE_ITEMS) {
@@ -171,6 +171,8 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
           elapsed_band: firstSelectionBand(Date.now() - visitStartedAtRef.current),
         });
       }
+      // Z-111: guardar no baralho não abre a seleção no meio da pilha.
+      if (options?.quiet) return;
       // N-031: abrir o painel a cada produto interrompia quem montava um kit inteiro.
       if (state.items.length === 0) setDrawerOpen(true, 'auto');
       else setLastAdded({ name: product.name, count: state.items.length + 1 });

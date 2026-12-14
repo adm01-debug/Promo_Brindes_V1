@@ -88,28 +88,25 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // porque ele e o numero que o visitante paga. CSS mediu 255,0 / 45,1 contra os
 // tetos de 251/44: so a folha do quiz entrou (+5,9 KiB raw, +1,2 Brotli), entao
 // `cssRaw` vai a 257 e `cssBrotli` a 46.
-// Recalibrado em 14/12/2026 o teto de JS Brotli de pior caso de 397 para 399
-// KiB e medido o build de PIOR CASO desta branch: JS 1363,1 raw / 397,0 Brotli,
-// entrada 356,3 / 95,8, CSS 255,0 / 45,1. O 397,0 encostava no teto de 397 sem
-// folga; 399 devolve ~2 KiB, o criterio das recalibracoes anteriores.
-// Recalibrado em 14/12/2026 de 356/99 para 359/100 KiB na entrada: a rota
-// /quiz com a pagina da campanha vivia no bundle de entrada e o passo "Record
-// the performance budget evidence" do quality.yml, que mede o build de PIOR
-// CASO (tres flags), reprovou com "Bundle de entrada: 356.3 KiB excede o limite
-// de 356 KiB". Folga ~2,7 KiB raw / ~1 KiB Brotli, o mesmo criterio de ~2-3 KiB
-// das recalibracoes anteriores; so ha rota e modulo novos, nenhum legado
-// alterado.
+// Recalibrado em 14/12/2026 de 257/46 para 261/47 KiB: a Z-111 (pagina
+// /escolher) somou `src/pages/swipe.css`, a rota lazy e a pilha de cartas. O
+// build de producao mediu CSS 258,6 KiB raw / 45,7 Brotli — o mesmo criterio de
+// ~2-4 KiB de folga das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 257,
-  cssBrotli: 46,
-  javascriptRaw: 1357,
-  javascriptRawWorstCase: 1366,
-  javascriptBrotli: 395,
-  javascriptBrotliWorstCase: 399,
-  entryRaw: 359,
-  entryBrotli: 100,
+  cssRaw: 261,
+  cssBrotli: 47,
+  // Z-111: a rota /escolher somou `swipeDeck`, `swipeStyle`, o gesto e a
+  // pagina; o build mediu 1370,5 KiB raw, entao os tetos sobem com a mesma
+  // folga de ~4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
+  javascriptRaw: 1375,
+  javascriptRawWorstCase: 1384,
+  javascriptBrotli: 402,
+  javascriptBrotliWorstCase: 404,
+  entryRaw: 356,
+  entryBrotli: 99,
   initialBrotli: 150,
-  largestAsyncBrotli: 50,
+  // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
+  largestAsyncBrotli: 53,
 };
 // Dois artefatos distintos passam por este script e por isso cada um tem o seu
 // teto, em vez de compartilharem um numero:

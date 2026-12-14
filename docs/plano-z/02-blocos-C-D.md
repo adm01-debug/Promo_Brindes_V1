@@ -230,25 +230,45 @@ Origem: `campaignBrief.ts`, `useCatalogPageState.ts`, `quoteBriefing.ts` · Depe
 - [ ] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e
 - [ ] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01)
 
-### Z-092 · Função `api/og-card.ts` (edge) para o cartão
-Origem: lib `@vercel/og`; fontes de `@fontsource/space-grotesk` e `inter` lidas como `ArrayBuffer` · Toca: `api/og-card.ts`, `vercel.json` (rewrite `/cartao/:tipo`), `tests/api/og-card.test.ts` · Depende: Z-029 · Gate: C
-- [ ] Entrada só por token assinado emitido por `api/campaign-token.ts` (node; HMAC com segredo da Vercel via `api/_lib/webhookSignature.ts`; o navegador nunca assina) com nome da campanha, público, clima e até 3 SKUs; nada pessoal; token inválido → 404
-- [ ] Saída 1200×630 (OG) e 1080×1920 (stories) com cache de 1 dia; tempo < 1 s
-- [ ] Texto do cartão: acentos testados na fonte, emoji removido, máximo 40 caracteres com corte, sem URLs; lista de termos bloqueados em `shared/blockedTerms.ts` (mesma lista para capa da revista, kit e página do presente); rodapé discreto "feito no site da Promo" (C06, C07, G19)
-- [ ] Resposta com `Cache-Control: public, max-age=86400, s-maxage=604800` por token; limite por IP (60/min) via `check_site_rate_limit`; token inválido devolve 404 sem renderizar (R09)
-- [ ] Layout em flex puro (satori não suporta grid, `position: sticky`, `calc` em várias propriedades); fontes carregadas como `ArrayBuffer` no cold start; teste de renderização no CI gera o PNG de 3 tipos e compara dimensões (Z04)
+### Z-092 · Capa social do resultado da campanha
+Origem: card estático no mesmo padrão da capa da revista (Z-191) · Toca: `scripts/generate-social-cards.mjs`,
+`shared/socialImages.ts`, `public/images/og/campanha-capa.png` · Depende: Z-029, Z-093 · Gate: C
+- [x] Entrada só por token assinado emitido por `api/campaign-token.ts` (HMAC SHA-256 pela Web Crypto em
+`shared/campaignToken.ts`, segredo em `api/_lib/campaignShareSecret.ts`; o navegador nunca assina) com nome da
+campanha, rótulos, frase do estilo e até 3 SKUs; nada pessoal — `shared/campaignToken.test.ts`
+- [x] Saída 1200×630 (OG) publicada com o card do deploy; `tests/api/site-page.test.ts` confere dimensão e uso na rota
+- [ ] 1080×1920 (stories) e cache de 1 dia por token: pendentes (o card é único por formato, não por token)
+- [x] Texto do token: acentos preservados, máximo 40 caracteres com corte, sem URLs (`campaignTokenText`); rodapé
+discreto com o domínio (C06, C07, G19)
+- [ ] Emoji e a lista de `shared/blockedTerms.ts` na capa: pendentes (o card é fixo, não recebe texto do token)
+- [ ] Cache de 1 dia por token e limite por IP (`check_site_rate_limit`): pendentes; hoje a rota é `no-store` porque o
+HTML é noindex
+- [x] Token inválido devolve 404 sem renderizar (R09) — `campaignPage()` em `api/site-page.ts`
+- [x] Teste de renderização confere as dimensões dos cards no CI (Z04) — caso "mantém em public/ um card 1200x630"
+Nota: `api/og-card.ts` com `@vercel/og` foi descartado porque exigiria dependência nova e render por requisição para um
+card que não muda.
 
 ### Z-093 · Página pública do resultado (`/campanha/:token`)
-Toca: `src/pages/CampaignResultPage.tsx`, `api/site-page.ts` (meta OG dinâmico), `shared/pageMeta.ts` · Depende: Z-092 · Gate: C
-- [ ] Token = parâmetros assinados por `api/campaign-token.ts` (sem banco); OG image aponta para `api/og-card.ts`; preview no WhatsApp confere (teste manual com captura)
-- [ ] Rota `/campanha/:token`: rewrite em `vercel.json` para `api/site-page`, `X-Robots-Tag: noindex`, entrada em `shared/pageMeta.ts` com OG dinâmico
-- [ ] Página mostra o resultado e "montar a minha" (entra no quiz)
-- [ ] Token expirado ou adulterado → página 404 amigável com "monte a sua campanha" (A12)
+Toca: `src/pages/CampaignResultPage.tsx`, `api/site-page.ts`, `shared/campaignToken.ts` · Depende: Z-092 · Gate: C
+- [x] Token = parâmetros assinados por `api/campaign-token.ts` (sem banco): `shared/campaignToken.ts` assina e
+verifica com a mesma Web Crypto, TTL de 30 dias, no máximo 3 SKUs e 4 rótulos, texto cortado em 40 sem URL
+- [x] OG image publica a capa `campanha-capa.png` com `og:title` do nome da campanha; preview no WhatsApp fica para a
+verificação em produção
+- [x] Rota `/campanha/:token`: rewrite em `vercel.json` para `api/site-page?page=campanha`, `X-Robots-Tag: noindex` e
+`Cache-Control: no-store` no handler, header `noindex` também no `vercel.json`; a página React é registrada em
+`src/App.tsx` (não precisa de `shared/pageMeta.ts`: o título vem do token)
+- [x] Página mostra o resultado e "montar a minha" (`/quiz`): `CampaignResultPage.tsx` desenha nome, frase do estilo,
+rótulos e os produtos escolhidos com foto, buscando pelos SKUs do token
+- [x] Token expirado ou adulterado → convite "Este link não abre mais" com "Montar a minha campanha" (A12)
 
 ### Z-094 · Compartilhar no WhatsApp e no time
-Toca: `src/components/quiz/ShareResult.tsx`, `src/lib/whatsappContact.ts` · Depende: Z-093 · Gate: C, T
-- [ ] Botão principal "mandar para o time" (Web Share → WhatsApp); secundário "copiar link"; "baixar cartão" (stories) em terceiro; nome e empresa só entram no cartão se a pessoa marcar
-- [ ] Evento `quiz_share` com `destino: 'whatsapp'|'copiar'|'baixar'`
+Toca: `src/pages/SwipePage.tsx`, `src/components/quiz/ShareResult.tsx` · Depende: Z-093 · Gate: C, T
+- [x] Botão principal "Mandar para o time" (Web Share → WhatsApp) e secundário "Copiar link" no resultado do Modo
+escolha, com o nome editável da campanha (mudar o nome invalida o link)
+- [x] Evento `swipe_campaign_link` com `mode: 'native'|'copy'` (o contrato de `ShareMode` já existia; um `destino` novo
+exigiria mexer no baseline do contrato de analytics)
+- [ ] `ShareResult.tsx` do quiz com `quiz_share`: pendente (o evento já está declarado em `src/lib/analytics.ts`)
+- [ ] "Baixar cartão" (stories) em terceiro botão: pendente junto com o card 1080×1920
 
 ### Z-095 · Nome da pessoa em pontos escolhidos
 Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T

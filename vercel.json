@@ -26,6 +26,7 @@
     "api/site-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
+    "api/campaign-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" }
   },
   "rewrites": [
@@ -39,6 +40,8 @@
     { "source": "/datas-comemorativas", "destination": "/api/site-page?page=datas" },
     { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
     { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
+    { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
+    { "source": "/campanha/:token", "destination": "/api/site-page?page=campanha" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
@@ -103,6 +106,10 @@
     },
     {
       "source": "/revista/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/campanha/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

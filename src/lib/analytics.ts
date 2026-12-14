@@ -45,6 +45,8 @@ export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprova
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
 export type ShareMode = 'native' | 'copy';
+/** Z-118: direcao da carta que saiu do baralho. `open` nao conta como decisao. */
+export type SwipeCardDirection = 'guardar' | 'descartar';
 /** Z-196: `propria` quando quem abre é quem montou a revista; `link` para quem recebeu. */
 export type MagazineOpenOrigin = 'link' | 'propria';
 /** Grupo de técnica: a técnica exata vem do catálogo, nunca do evento. */
@@ -155,9 +157,11 @@ export interface FunnelEventMap {
   quiz_share: { mode: ShareMode };
   quiz_to_catalog: { result_count: number };
   swipe_start: { origem: ExperienceOrigin };
-  swipe_card: { posicao_faixa: PositionBand };
+  swipe_card: { direcao: SwipeCardDirection; posicao_faixa: PositionBand };
   swipe_finish: { posicao_faixa: PositionBand };
   swipe_share: { mode: ShareMode };
+  /** Z-094/Z-093: o link assinado da campanha foi gerado e o destino usado. */
+  swipe_campaign_link: { mode: ShareMode };
   duel_open: { origem: ExperienceOrigin };
   duel_decide: { posicao_faixa: PositionBand };
   product_video_play: { product_id: string };
@@ -278,9 +282,10 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   quiz_share: ['mode'],
   quiz_to_catalog: ['result_count'],
   swipe_start: ['origem'],
-  swipe_card: ['posicao_faixa'],
+  swipe_card: ['direcao', 'posicao_faixa'],
   swipe_finish: ['posicao_faixa'],
   swipe_share: ['mode'],
+  swipe_campaign_link: ['mode'],
   duel_open: ['origem'],
   duel_decide: ['posicao_faixa'],
   product_video_play: ['product_id'],
@@ -339,7 +344,7 @@ const PUBLIC_ANALYTICS_PATHS = new Set([
   '/', '/catalogo', '/catalogos', '/montar-kit', '/datas-comemorativas', '/orcamento',
   '/selecoes/compartilhada', '/ideias', '/sobre', '/contato', '/privacidade', '/mapa-do-site',
   // Z-283: a pagina de tendencias e publica e tem endereco proprio no painel.
-  '/tendencias', '/quiz',
+  '/tendencias', '/quiz', '/escolher',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
 ]);
 
@@ -359,6 +364,8 @@ export function redactAnalyticsPathname(pathname: string): string {
   // Z-189: o leitor da revista tem endereco publico por token, mas o token e o
   // modelo escolhido nao vao para o painel; a impressao usa o mesmo rotulo.
   if (/^\/revista\/[^/]+(\/imprimir)?\/?$/i.test(pathname)) return '/revista/:token';
+  // Z-093: quem recebe o link da campanha aparece no painel sem o token junto.
+  if (/^\/campanha\/[^/]+\/?$/i.test(pathname)) return '/campanha/:token';
   if (UNLISTED_APP_PATHS.has(normalized)) return '/rota-nao-listada';
   // N-196: qualquer outro caminho cai na página 404 do roteador (`path="*"`);
   // separado para revelar link interno quebrado em vez de sumir no agregado.
@@ -445,7 +452,7 @@ export function shouldTrackFeedItemView(position: number, sessionSelected: boole
 export const Z_FUNNEL_EVENTS = [
   'feed_item_view', 'feed_item_save', 'feed_item_share',
   'quiz_start', 'quiz_step', 'quiz_finish', 'quiz_share', 'quiz_to_catalog',
-  'swipe_start', 'swipe_card', 'swipe_finish', 'swipe_share',
+  'swipe_start', 'swipe_card', 'swipe_finish', 'swipe_share', 'swipe_campaign_link',
   'duel_open', 'duel_decide',
   'product_video_play',
   'kit_template_pick', 'kit_box_pick', 'kit_open_box', 'kit_ai_request', 'kit_share',
