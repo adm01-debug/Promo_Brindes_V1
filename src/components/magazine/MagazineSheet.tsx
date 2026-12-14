@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react';
 import type { MagazineEdition, MagazinePage } from '../../lib/pg4/magazine/types';
 import { magazineModelSpec } from '../../lib/pg4/magazine/models';
 
 interface MagazineSheetProps {
   page: MagazinePage;
-  edition: Pick<MagazineEdition, 'title' | 'subject' | 'createdAt' | 'model' | 'items' | 'unavailable' | 'expiresAt' | 'brand' | 'deadline' | 'contact'>;
+  edition: Pick<MagazineEdition, 'title' | 'subject' | 'createdAt' | 'model' | 'items' | 'unavailable' | 'expiresAt' | 'brand' | 'deadline' | 'contact' | 'accent'>;
   total: number;
   brand?: string | null;
   favorite?: boolean;
@@ -40,6 +41,9 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
   const audience = (edition.brand ?? '').trim();
   const deadline = edition.deadline ? shortDate(edition.deadline) : null;
   const contact = (edition.contact ?? '').trim();
+  // Z-243: o acento do kit de marca entra por variável CSS; sem marca, a folha
+  // mantém o acento padrão definido em `magazine.css`.
+  const accent = /^#[0-9a-f]{6}$/i.test(edition.accent ?? '') ? (edition.accent as string) : null;
 
   return (
     <section
@@ -48,6 +52,7 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
       aria-roledescription="página de revista"
       data-model={spec.id}
       data-kind={page.kind}
+      style={accent ? ({ '--magazine-accent': accent } as CSSProperties) : undefined}
     >
       {page.kind === 'capa' ? (
         <header className="magazine-sheet__masthead">

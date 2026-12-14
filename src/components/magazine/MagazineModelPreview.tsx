@@ -8,6 +8,9 @@ import MagazineSheet from './MagazineSheet';
 interface MagazineModelPreviewProps {
   items: MagazineItem[];
   model: string;
+  /** Z-243: marca do titular (nome no topo da capa) e cor de destaque do kit. */
+  brand?: string | null;
+  accent?: string | null;
   onModel: (id: string) => void;
   onOpen: () => void;
   opening?: boolean;
@@ -25,7 +28,7 @@ function firstSheet(pages: MagazinePage[], items: MagazineItem[]): MagazinePage 
  * Z-193: a previa usa o primeiro brinde da selecao em cada um dos quatro modelos,
  * do mesmo jeito que o `MagazineCardThumbnail` do V4: a pessoa escolhe olhando a
  * folha pronta, nao um nome de modelo.
- */export default function MagazineModelPreview({ items, model, onModel, onOpen, opening = false }: MagazineModelPreviewProps) {
+ */export default function MagazineModelPreview({ items, model, brand = null, accent = null, onModel, onOpen, opening = false }: MagazineModelPreviewProps) {
   const previews = useMemo(() => MAGAZINE_MODEL_IDS.map((id) => {
     const previewItems = items.slice(0, 1);
     const pages = paginateMagazine(previewItems, id);
@@ -37,10 +40,12 @@ function firstSheet(pages: MagazinePage[], items: MagazineItem[]): MagazinePage 
       model: id,
       items: previewItems,
       unavailable: 0,
+      ...(brand && brand.trim() ? { brand } : {}),
+      ...(accent ? { accent } : {}),
       pages,
     };
     return { id, page, edition, spec: magazineModelSpec(id) };
-  }), [items]);
+  }), [items, brand, accent]);
 
   return (
     <div className="magazine-model-preview">

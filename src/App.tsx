@@ -12,6 +12,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
+import { BrandKitProvider } from './context/BrandKitContext';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
 import { trackShareLandingOnce } from './lib/shareLanding';
@@ -180,6 +181,7 @@ export default function App() {
       <BrowserRouter>
         <QuoteCartProvider>
           <CustomerAuthProvider>
+            <BrandKitProvider>
             <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
@@ -235,6 +237,7 @@ export default function App() {
                 </RouteBoundary>
               </Suspense>
             </Layout>
+            </BrandKitProvider>
           </CustomerAuthProvider>
         </QuoteCartProvider>
       </BrowserRouter>

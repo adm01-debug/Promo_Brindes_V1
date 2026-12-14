@@ -2,7 +2,7 @@ import { Archive, BookOpen, Copy, ExternalLink, Link2, RotateCcw, Trash2 } from 
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
-import { listMyBrandKits } from '../../lib/brandKits';
+import { useBrandKit } from '../../context/brandKit';
 import { listMySelections, type SavedSelection } from '../../lib/customerSelections';
 import {
   MAGAZINE_LINK_ITEMS_MAX,
@@ -40,7 +40,7 @@ export function MyMagazines() {
   const { user } = useCustomerAuth();
   const [magazines, setMagazines] = useState<SavedMagazine[]>([]);
   const [selections, setSelections] = useState<SavedSelection[]>([]);
-  const [branding, setBranding] = useState<MagazineBranding>(VAZIO);
+  const { kits, active, setActiveKit } = useBrandKit();
   const [showArchived, setShowArchived] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
@@ -64,13 +64,11 @@ export function MyMagazines() {
     let active = true;
     if (!loadedRef.current) setLoading(true);
     setError('');
-    void Promise.all([listMyMagazines(showArchived), listMySelections(true), listMyBrandKits()])
-      .then(([revistas, salvas, kits]) => {
+    void Promise.all([listMyMagazines(showArchived), listMySelections(true)])
+      .then(([revistas, salvas]) => {
         if (!active) return;
         setMagazines(revistas);
         setSelections(salvas.filter((item) => !item.archivedAt));
-        const kit = kits[0];
-        if (kit) setBranding({ marca: kit.nome, paleta: kit.cores.paleta, principal: kit.cores.principal, secundaria: kit.cores.secundaria });
       })
       .catch((failure: unknown) => { if (active) setError(errorLabel(failure)); })
       .finally(() => { loadedRef.current = true; if (active) setLoading(false); });
@@ -80,6 +78,17 @@ export function MyMagazines() {
   const selected = selections.find((item) => item.id === selectionId) ?? null;
   const items = selected ? magazineItemsFrom(selected.references) : [];
   const comLink = items.length > 0 && items.length <= MAGAZINE_LINK_ITEMS_MAX;
+  // Z-243: a revista guarda a marca da campanha. Com mais de um kit (agência com
+  // vários clientes) a pessoa escolhe qual entra na capa; sem kit, sem marca.
+  const kitDaCampanha = kits.find((kit) => kit.id === active?.id) ?? kits[0] ?? null;
+  const branding: MagazineBranding = kitDaCampanha
+    ? {
+        marca: kitDaCampanha.nome,
+        paleta: kitDaCampanha.cores.paleta,
+        principal: kitDaCampanha.cores.principal,
+        secundaria: kitDaCampanha.cores.secundaria,
+      }
+    : VAZIO;
 
   function chooseSelection(id: string) {
     setSelectionId(id);
@@ -215,6 +224,16 @@ export function MyMagazines() {
               ))}
             </select>
           </label>
+          {kits.length > 1 ? (
+            <label>
+              Marca desta campanha
+              <select value={kitDaCampanha?.id ?? ''} onChange={(event) => setActiveKit(event.target.value)}>
+                {kits.map((kit) => (
+                  <option key={kit.id} value={kit.id}>{kit.nome}</option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           <p className="my-magazines__hint">
             {items.length
               ? `${items.length} produto(s) na revista.${comLink ? '' : ` Acima de ${MAGAZINE_LINK_ITEMS_MAX} produtos ela fica sem link público.`}`

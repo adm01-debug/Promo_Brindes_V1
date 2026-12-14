@@ -18,6 +18,7 @@ import { OverlayCloseButton } from './OverlayCloseButton';
 import { QuoteReasonPicker } from './QuoteReasonPicker';
 import MagazineModelPreview from './magazine/MagazineModelPreview';
 import { readMagazineModel, rememberMagazineModel } from '../lib/magazineModelPreference';
+import { useBrandKit } from '../context/brandKit';
 import { magazineItemsFromQuoteItems } from '../lib/magazineFromSelection';
 import { loadProductContent } from '../lib/productContent';
 import { usageIndex, type UsageIndex } from '../lib/usageIndex';
@@ -54,6 +55,9 @@ export function QuoteDrawer() {
   const [magazineModel, setMagazineModel] = useState(readMagazineModel);
   const [openingMagazine, setOpeningMagazine] = useState(false);
   const magazineItems = useMemo(() => magazineItemsFromQuoteItems(cart.items), [cart.items]);
+  // Z-243: a previa da revista usa o nome e a cor de destaque da marca ativa —
+  // o kit da conta quando ha sessao, o rascunho local quando nao ha.
+  const { active: marcaAtiva } = useBrandKit();
   // Z-073/D11: o motivo se edita na própria gaveta, um item por vez.
   const [reasonEditor, setReasonEditor] = useState<string | null>(null);
   // Z-122: a seleção avisa quanto do que foi escolhido vive na rotina. O índice
@@ -346,6 +350,8 @@ export function QuoteDrawer() {
                     <MagazineModelPreview
                       items={magazineItems}
                       model={magazineModel}
+                      brand={marcaAtiva?.nome || null}
+                      accent={marcaAtiva?.acento ?? null}
                       onModel={(id) => { setMagazineModel(id); rememberMagazineModel(id); }}
                       onOpen={() => void openMagazinePreview()}
                       opening={openingMagazine}

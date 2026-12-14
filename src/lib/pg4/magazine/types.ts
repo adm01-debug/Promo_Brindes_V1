@@ -50,5 +50,10 @@ export interface MagazineEdition {
   deadline?: string | null;
   /** Contato de quem manda a revista, como aparece na pagina de aprovacao. */
   contact?: string | null;
+  /**
+   * Z-243: cor de destaque do kit de marca do titular. Sem ela a folha usa o
+   * acento padrao; o link compartilhado ainda nao carrega a marca.
+   */
+  accent?: string | null;
   pages: MagazinePage[];
 }
