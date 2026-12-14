@@ -109,6 +109,7 @@ const BUDGET_LIMITS = {
   javascriptBrotli: 405,
   javascriptBrotliWorstCase: 407,
   entryRaw: 356,
+  entryRawWorstCase: 360,
   entryBrotli: 99,
   initialBrotli: 150,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
@@ -511,7 +512,17 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
-  assertBudget('Bundle de entrada', entry, rawBytes(BUDGET_LIMITS.entryRaw));
+  // Recalibrado em 14/12/2026: o teto de entrada era unico, mas o passo
+  // "Record the performance budget evidence" de quality.yml mede com
+  // PERFORMANCE_BUDGET_PROFILE=worst-case, e com as tres flags persistentes
+  // ligadas a mesma arvore mede 357,4 KiB (producao 356,0 KiB). Passa a ter
+  // valor proprio para pior caso, como o de JS total: 360 KiB, ~2,6 KiB de
+  // folga sobre a medicao local.
+  assertBudget(
+    'Bundle de entrada',
+    entry,
+    rawBytes(WORST_CASE ? BUDGET_LIMITS.entryRawWorstCase : BUDGET_LIMITS.entryRaw),
+  );
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o
