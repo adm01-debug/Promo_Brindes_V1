@@ -112,6 +112,16 @@ nenhuma linha ausente e 13 são a cadeia `claude/feat-z0xx`/`z240`, com 1 a 17 l
 (exceto `z060`, acima), todas nas classes da tabela. Nada foi apagado nesta varredura: branches,
 PRs e as tags `arquivo/2026-12-14/*` seguem no lugar.
 
+- **`#566`, `#569`, `#563`** são citados como evidência no
+  `docs/execucao/PLANO_Z_PROGRESSO.md` (linhas Z-227, Z-107, Z-127) apesar de
+  estarem fechadas sem merge. Conferido byte a byte: os arquivos divergentes são
+  versões **anteriores** do que a `main` já tem — `src/styles.css` (#563) traz 2
+  linhas (`.progress-trail__sentence`, `.compare-tray__header-actions > button`)
+  presentes em `:3061` e `:399-401`; `e2e/smoke.spec.ts` (#569) traz 1 teste
+  (foco ao título depois de paginar, N-064) presente em `:2345`;
+  `src/lib/storageKeys.ts` (#569) tem 0 linhas exclusivas; e o índice de
+  execução é regenerado por script. Zero conteúdo exclusivo nas três.
+
 Fechamento: **nenhum trabalho de agente perdido nas 106 PRs e 45 branches**. As pendências que
 restam são de entrega, não de recuperação — a pilha sobre a #631 (DDL da Z-239) continua travando
 o merge por regra 8.
