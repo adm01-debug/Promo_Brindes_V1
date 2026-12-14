@@ -1,4 +1,4 @@
-import { Archive, BookOpen, Copy, Link2, RotateCcw, Trash2 } from 'lucide-react';
+import { Archive, BookOpen, Copy, ExternalLink, Link2, RotateCcw, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
@@ -258,10 +258,20 @@ export function MyMagazines() {
                   {revista.archived ? <RotateCcw aria-hidden="true" size={15} /> : <Archive aria-hidden="true" size={15} />}
                   {busy === `archive:${revista.id}` ? 'Salvando' : revista.archived ? 'Restaurar' : 'Arquivar'}
                 </button>
-                {revista.hasLink ? (
-                  <button type="button" onClick={() => copyLink(revista)} disabled={Boolean(busy)}>
-                    <Link2 aria-hidden="true" size={15} /> Copiar link
-                  </button>
+                {revista.hasLink && revista.linkToken ? (
+                  <>
+                    <a
+                      href={magazineLinkUrl(revista.linkToken, revista.modelo)}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Abrir a revista ${revista.nome}`}
+                    >
+                      <ExternalLink aria-hidden="true" size={15} /> Abrir
+                    </a>
+                    <button type="button" onClick={() => copyLink(revista)} disabled={Boolean(busy)}>
+                      <Link2 aria-hidden="true" size={15} /> Copiar link
+                    </button>
+                  </>
                 ) : null}
                 {confirmingDelete === revista.id ? (
                   <>
