@@ -1,0 +1,160 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import MagazinePage from './MagazinePage';
+
+const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchAllCategories: vi.fn(), fetchPersistent: vi.fn() }));
+
+vi.mock('../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/analytics')>()),
+  trackFunnelEvent: mocks.track,
+}));
+vi.mock('../lib/catalog', () => ({ fetchProductsByIds: mocks.fetchProductsByIds, fetchAllCategories: mocks.fetchAllCategories }));
+vi.mock('../lib/siteFeatureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/siteFeatureFlags')>()),
+  persistentSharedSelectionsEnabled: true,
+}));
+vi.mock('../lib/sharedSelection', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/sharedSelection')>()),
+  fetchPersistentSharedSelection: mocks.fetchPersistent,
+}));
+
+const token = '11111111-1111-4111-8111-111111111111';
+
+function product(id: string, name: string) {
+  return {
+    id, name, sku: `SK-${id}`, slug: `slug-${id}`, description: '', shortDescription: '',
+    imageUrl: '/foto.webp', images: [], categoryId: 'c1', mainCategoryId: null, brand: null,
+    minQuantity: 50, isNew: false, isFeatured: false, isBestseller: false, isKit: false,
+    allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null,
+    engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {},
+  };
+}
+
+function renderReader(search = '') {
+  return render(
+    <MemoryRouter initialEntries={[`/revista/${token}${search}`]}>
+      <Routes>
+        <Route path="/revista/:token" element={<MagazinePage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe('MagazinePage (Z-189)', () => {
+  beforeEach(() => {
+    mocks.track.mockClear();
+    mocks.fetchPersistent.mockReset();
+    mocks.fetchProductsByIds.mockReset();
+    mocks.fetchAllCategories.mockReset();
+    mocks.fetchAllCategories.mockResolvedValue([{ id: 'c1', name: 'Canecas', parentId: null }]);
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+
+  it('mostra capa, páginas de itens e fecho a partir da seleção compartilhada', async () => {
+    mocks.fetchPersistent.mockResolvedValue({
+      expiresAt: '2026-12-21T00:00:00.000Z',
+      items: [
+        { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 100 },
+        { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', q: 50 },
+      ],
+    });
+    mocks.fetchProductsByIds.mockResolvedValue([
+      product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila'),
+      product('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'Caneca'),
+    ]);
+
+    renderReader();
+
+    expect(await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i })).toBeInTheDocument();
+    expect(screen.getByText('Mochila')).toBeInTheDocument();
+    expect(screen.getByText('Caneca')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Monte a sua/i }).length).toBeGreaterThan(0);
+    expect(document.querySelector('.magazine-reader__counter')?.textContent?.replace(/\\s+/g, ' ').trim()).toBe('1 / 3');
+    expect(screen.getByText(/vale até/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', expect.stringContaining('wa.me/?text='));
+    expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0 });
+  });
+
+  it('abre no modelo pedido pela consulta e deixa trocar de modelo', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+
+    renderReader('?modelo=grade');
+
+    await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i });
+    expect(document.querySelector('.magazine-sheet[data-model="grade"]')).not.toBeNull();
+    const editorial = screen.getByRole('button', { name: 'Editorial' });
+    expect(screen.getByRole('button', { name: 'Grade de catálogo' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(editorial);
+    await waitFor(() => expect(document.querySelector('.magazine-sheet[data-model="editorial"]')).not.toBeNull());
+  });
+
+  it('avisa quando o link expirou ou foi revogado', async () => {
+    mocks.fetchPersistent.mockResolvedValue(null);
+    renderReader();
+    expect(await screen.findByRole('heading', { name: /não está mais disponível/i })).toBeInTheDocument();
+    expect(mocks.track).not.toHaveBeenCalledWith('magazine_open', expect.anything());
+  });
+
+  it('avisa quantas referências saíram do catálogo', async () => {
+    mocks.fetchPersistent.mockResolvedValue({
+      expiresAt: '',
+      items: [
+        { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 },
+        { id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', q: 20 },
+      ],
+    });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    renderReader();
+    expect(await screen.findByText('1 brinde desta seleção saiu do catálogo.')).toBeInTheDocument();
+  });
+
+  it('favorita a página e guarda a marcação no navegador', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    renderReader();
+
+    const favorite = await screen.findByRole('button', { name: /Favoritar a página 1/i });
+    await userEvent.click(favorite);
+    expect(screen.getByRole('button', { name: /Remover a página 1 dos favoritos/i })).toHaveAttribute('aria-pressed', 'true');
+    const stored = JSON.parse(window.localStorage.getItem('promo-brindes:magazine-favorites:v1') ?? '{}');
+    expect(stored[token]).toEqual([1]);
+  });
+
+  it('compartilha copiando o endereço e registra o modo', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+
+    renderReader();
+    await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i });
+    await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }));
+
+    await waitFor(() => expect(screen.getByText('Link copiado.')).toBeInTheDocument());
+    expect(writeText).toHaveBeenCalled();
+    expect(mocks.track).toHaveBeenCalledWith('magazine_share', { mode: 'copy' });
+  });
+
+  it('leva a versão de impressão com o modelo atual', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    renderReader('?modelo=conjunto');
+    const print = await screen.findByRole('link', { name: 'Imprimir' });
+    expect(print).toHaveAttribute('href', `/revista/${token}/imprimir?modelo=conjunto`);
+  });
+
+  it('abre folha de secao com o nome real da categoria no modelo de grade', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Caneca ceramica')]);
+    mocks.fetchAllCategories.mockResolvedValue([{ id: 'c1', name: 'Canecas', parentId: null }]);
+
+    renderReader('?modelo=grade');
+
+    expect(await screen.findByRole('heading', { name: /Canecas/i })).toBeInTheDocument();
+  });
+});

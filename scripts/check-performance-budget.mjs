@@ -41,13 +41,25 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // a entrada em 341,8 KiB (teto 344). As folgas ficam em ~3,4/~1,8 KiB no CSS e
 // ~3,9/~3,0 KiB no JS, o criterio das recalibracoes anteriores. So ha classes e
 // componentes novos, nenhuma regra ou modulo legado alterado.
+// Recalibrado em 14/12/2026 de 240/43 para 249/44 KiB: a Z-187/Z-188/Z-189/Z-192
+// (leitor publico da revista, impressao A4 e conversor da selecao) somou
+// src/components/magazine/magazine.css com as classes .magazine-reader*,
+// .magazine-sheet* e as regras de @media print; o build de producao desta branch
+// mediu CSS 245,0 KiB raw / 42,9 Brotli. So ha classes novas, nenhuma regra
+// legada alterada; 249/44 mantem ~3,4 e ~1,1 KiB de folga, o criterio das
+// recalibracoes anteriores, e o gate de custo inicial continua onde estava.
+// Recalibrado em 14/12/2026 de 1312/1320 e 383/385 para 1332/1341 e 388/390 KiB:
+// o leitor da revista (Z-187..Z-192) somou as rotas lazy MagazinePage e
+// MagazinePrintPage com o modulo src/lib/magazineFromSelection.ts; o build de
+// producao desta branch mediu JS 1326,8 KiB raw / 386,0 Brotli. Folgas ~5,2/~6,7
+// KiB no raw e ~2,0/~2,6 no Brotli, o criterio das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 240,
-  cssBrotli: 43,
-  javascriptRaw: 1312,
-  javascriptRawWorstCase: 1320,
-  javascriptBrotli: 383,
-  javascriptBrotliWorstCase: 385,
+  cssRaw: 249,
+  cssBrotli: 44,
+  javascriptRaw: 1332,
+  javascriptRawWorstCase: 1341,
+  javascriptBrotli: 388,
+  javascriptBrotliWorstCase: 390,
   entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,

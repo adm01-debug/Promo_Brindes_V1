@@ -352,6 +352,9 @@ export function redactAnalyticsPathname(pathname: string): string {
   if (/^\/orcamento\/enviado\/[^/]+\/?$/i.test(pathname)) return '/orcamento/enviado/:protocol';
   if (/^\/produto\/[^/]+\/?$/i.test(pathname)) return '/produto/:identifier';
   if (/^\/ideias\/[^/]+\/?$/i.test(pathname)) return '/ideias/:topic';
+  // Z-189: o leitor da revista tem endereco publico por token, mas o token e o
+  // modelo escolhido nao vao para o painel; a impressao usa o mesmo rotulo.
+  if (/^\/revista\/[^/]+(\/imprimir)?\/?$/i.test(pathname)) return '/revista/:token';
   if (UNLISTED_APP_PATHS.has(normalized)) return '/rota-nao-listada';
   // N-196: qualquer outro caminho cai na página 404 do roteador (`path="*"`);
   // separado para revelar link interno quebrado em vez de sumir no agregado.

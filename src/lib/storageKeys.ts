@@ -37,6 +37,10 @@ export const STORAGE_KEYS = {
   analyticsOptOut: { name: 'promo-brindes:analytics-opt-out:v1', storage: 'local', personal: false },
   // N-199: identificador local só para sortear a faixa do experimento.
   experimentVisitor: { name: 'promo-brindes:experiment-visitor:v1', storage: 'local', personal: false },
+  // Z-189: páginas que a pessoa marcou ao ler a revista compartilhada; a chave
+  // do token vive dentro do JSON, então não há dado do titular aqui.
+  magazineFavorites: { name: 'promo-brindes:magazine-favorites:v1', storage: 'local', personal: false },
+  magazineLastPage: { name: 'promo-brindes:magazine-last-page:v1', storage: 'session', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */

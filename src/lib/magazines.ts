@@ -14,9 +14,9 @@ export const MAGAZINE_ITEMS_MAX = 50;
  */
 export const MAGAZINE_LINK_ITEMS_MAX = 8;
 
-/** O leitor publico da revista usa a mesma rota da selecao compartilhada (Z-188). */
-export function magazineLinkUrl(token: string, origin = window.location.origin): string {
-  return `${origin}/selecoes/compartilhada?s=${encodeURIComponent(token)}`;
+/** Z-189: o link da revista abre o leitor publico, com o modelo na consulta. */
+export function magazineLinkUrl(token: string, model = 'editorial', origin = window.location.origin): string {
+  return `${origin}/revista/${encodeURIComponent(token)}?modelo=${encodeURIComponent(model)}`;
 }
 
 /** Os quatro modelos portados em Z-187; `template` e o numero usado no analytics. */
