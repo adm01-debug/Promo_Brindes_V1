@@ -155,7 +155,7 @@ export async function runSmoke(baseUrl, options = {}) {
   }
 
   // E-178: montar kit e orçamento são rotas de conversão servidas por função.
-  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/tendencias', '/montar-kit', '/orcamento', '/ideias/onboarding'];
+  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/tendencias', '/quiz', '/montar-kit', '/orcamento', '/ideias/onboarding'];
   const routesWithServerContent = new Set(['/', '/ideias/onboarding']);
   for (const path of htmlRoutes) await assertHtmlPage(path, { serverContent: routesWithServerContent.has(path) });
 

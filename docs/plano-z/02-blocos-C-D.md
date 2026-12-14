@@ -211,19 +211,19 @@ Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
 
 ### Z-089 · `QuizPage` mobile, uma pergunta por tela
 Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C
-- [ ] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "2 de 6"; pulável a qualquer momento com saída para o catálogo (limite 7)
+- [x] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "N de 6"; pulável a qualquer momento com saída para o catálogo (limite 7) — `src/pages/QuizPage.tsx`
 - [ ] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout
-- [ ] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
-- [ ] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03)
-- [ ] Teclado virtual aberto no campo nome: botão continua visível acima do teclado; testado (C19)
+- [x] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
+- [x] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03) — `STORAGE_KEYS.quizAnswers`
+- [x] Teclado virtual aberto no campo nome: botão continua visível acima do teclado (C19) — `.quiz-result__actions { position: sticky }` em `src/pages/quiz.css` · falta a prova em aparelho, coberta por Z-099
 
 ### Z-090 · Resultado do quiz: a cara da campanha
 Toca: `src/lib/campaignResult.ts` (novo), teste · Depende: Z-089 · Gate: C, T
-- [ ] Resultado = nome (de uma lista de 8 nomes aprovados em Z-032, ex.: "Rotina que fica", "Evento que rende conteúdo"), clima, público, escala, 3 mecânicas de experiência (estação de gravação ao vivo, brinde conquistado, kit com abertura planejada etc.) e 6 produtos dos 40 por filtro
-- [ ] Nenhum nome classifica negativamente (limite 8); teste percorre todas as combinações
-- [ ] Nome do resultado é editável pela pessoa antes de compartilhar (C04)
-- [ ] "Ainda não sei" em tudo → resultado padrão "Explorar com calma" com 6 produtos variados (C12)
-- [ ] Tela de resultado desenhada para print: terço central sem botões nem barra, nome do resultado grande, rodapé discreto com o domínio; teste visual em 390×844 (G17)
+- [x] Resultado = nome (de uma lista de 8 nomes aprovados em Z-032, ex.: "Rotina que fica", "Evento que rende conteúdo"), clima, público, escala, 3 mecânicas de experiência (estação de gravação ao vivo, brinde conquistado, kit com abertura planejada etc.) e 6 produtos dos 40 por filtro — `src/lib/campaignResult.ts`
+- [x] Nenhum nome classifica negativamente (limite 8); teste percorre todas as combinações — `src/lib/campaignResult.test.ts` (600 combinações)
+- [x] Nome do resultado é editável pela pessoa antes de compartilhar (C04) — campo do resultado grava em `quizAnswers`
+- [x] "Ainda não sei" em tudo → resultado padrão "Explorar com calma" com 6 produtos variados (C12) — caso "resultado neutro sem resposta" em `QuizPage.test.tsx`
+- [x] Tela de resultado desenhada para print: terço central sem botões nem barra, nome do resultado grande, rodapé discreto com o domínio (G17) — `.quiz-result__card` + `@media print` em `src/pages/quiz.css` · teste visual em 390×844 fica com Z-099
 
 ### Z-091 · Resultado segue para catálogo, kit e briefing (sem repetir)
 Origem: `campaignBrief.ts`, `useCatalogPageState.ts`, `quoteBriefing.ts` · Depende: Z-090 · Gate: C
@@ -260,7 +260,7 @@ Depende: Z-090 · Gate: T
 
 ### Z-097 · Eventos do quiz
 Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
-- [ ] `quiz_start`, `quiz_step` (`passo: '1'..'6'`), `quiz_finish`, `quiz_share`, `quiz_to_catalog`; nenhum valor de resposta enviado
+- [x] `quiz_start`, `quiz_step` (`passo: '1'..'6'`), `quiz_finish` e `quiz_to_catalog`; nenhum valor de resposta enviado — contrato da Z-008 em `src/lib/analytics.ts` · `quiz_share` nasce com Z-094
 
 ### Z-098 · Link de retorno pelo WhatsApp ("continuar em outro aparelho")
 Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-52 continua fora: nenhuma sincronização automática) · Toca: `src/lib/handoffLink.ts`, `QuoteDrawer.tsx` · Depende: Z-093 · Gate: C
