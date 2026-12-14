@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import MagazineSheet from '../components/magazine/MagazineSheet';
@@ -14,6 +15,8 @@ import { STORAGE_KEYS } from '../lib/storageKeys';
 import { magazineSocialImage } from '../../shared/socialImages';
 
 type Phase = 'carregando' | 'pronto' | 'indisponivel' | 'erro';
+
+const MAGAZINE_ZOOM_STEPS = [1, 1.15, 1.3] as const;
 
 function readFavoriteMap(): Record<string, number[]> {
   try {
@@ -57,6 +60,8 @@ export default function MagazinePage() {
   const [current, setCurrent] = useState(0);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [feedback, setFeedback] = useState('');
+  const [zoomIndex, setZoomIndex] = useState(0);
+  const zoom = MAGAZINE_ZOOM_STEPS[zoomIndex] ?? 1;
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pageRefs = useRef<(HTMLElement | null)[]>([]);
   const openedRef = useRef(false);
@@ -210,7 +215,7 @@ export default function MagazinePage() {
   const title = edition?.title ?? 'Revista';
 
   return (
-    <main className="magazine-reader">
+    <main className="magazine-reader" style={{ '--magazine-zoom': zoom } as CSSProperties}>
       <Seo
         title={`${title} | Promo Brindes`}
         description="Revista de brindes montada a partir de uma seleção compartilhada."
@@ -266,6 +271,26 @@ export default function MagazinePage() {
                   {MAGAZINE_MODEL_SPECS[id].label}
                 </button>
               ))}
+              <div className="magazine-reader__zoom" role="group" aria-label="Tamanho do texto">
+                <button
+                  type="button"
+                  className="magazine-reader__button"
+                  aria-label="Diminuir o texto"
+                  onClick={() => setZoomIndex((index) => Math.max(0, index - 1))}
+                  disabled={zoomIndex === 0}
+                >
+                  A−
+                </button>
+                <button
+                  type="button"
+                  className="magazine-reader__button"
+                  aria-label="Aumentar o texto"
+                  onClick={() => setZoomIndex((index) => Math.min(MAGAZINE_ZOOM_STEPS.length - 1, index + 1))}
+                  disabled={zoomIndex === MAGAZINE_ZOOM_STEPS.length - 1}
+                >
+                  A+
+                </button>
+              </div>
               <button type="button" className="magazine-reader__button" onClick={() => void share()}>
                 Compartilhar
               </button>
@@ -288,6 +313,7 @@ export default function MagazinePage() {
               </Link>
             </div>
             {feedback ? <p className="magazine-reader__feedback" role="status">{feedback}</p> : null}
+            <p className="sr-only" aria-live="polite">{`Texto em ${Math.round(zoom * 100)}%`}</p>
           </div>
           <div className="magazine-reader__track" ref={trackRef} role="region" tabIndex={0} aria-label="Páginas da revista; role ou deslize para folhear">
             {edition.pages.map((page) => (
