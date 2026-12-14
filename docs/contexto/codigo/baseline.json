@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "546962a07ea3f53ab60b097ae854128f7f6ecb5c",
+  "commit": "7bd760f2b92960e9ee561b06c7ac17729f83fd3f",
   "branch": "main",
-  "data_commit": "2026-12-14T01:03:28Z",
+  "data_commit": "2026-12-14T02:06:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "7bd760f",
+    "data": "2026-12-13",
+    "assunto": "docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)"
+   },
    {
     "sha": "546962a",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "5ea8410",
     "data": "2026-12-12",
     "assunto": "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)"
-   },
-   {
-    "sha": "43509fe",
-    "data": "2026-12-12",
-    "assunto": "feat(z-029): adaptador do Fator X com JSON validado e repeticao (#577)"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 569,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 127
+    "mudancas": 128
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 127
+    "mudancas": 128
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -238,12 +238,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 22
    },
    {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 21
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 22
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -294,14 +294,14 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/lib/catalog.ts",
-    "mudancas": 15
+    "arquivo": "src/pages/PrivacyPage.tsx",
+    "mudancas": 16
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 320
+    "commits": 321
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1408,
+  "arquivos_total": 1409,
   "arquivos_codigo": 726,
-  "linhas_codigo": 105468,
+  "linhas_codigo": 105492,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
@@ -335,7 +335,7 @@
   "testes": 424,
   "workflows": 22,
   "scripts": 53,
-  "docs_md": 225
+  "docs_md": 226
  },
  "por_pasta": {
   "api/_lib": {
@@ -864,7 +864,7 @@
   },
   "src/pages": {
    "arquivos": 49,
-   "linhas": 8904
+   "linhas": 8919
   },
   "src/test": {
    "arquivos": 1,
@@ -1040,7 +1040,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "arquivos": 1,
-   "linhas": 222
+   "linhas": 231
   },
   "tests/validate-site-supabase-target.node.mjs": {
    "arquivos": 1,

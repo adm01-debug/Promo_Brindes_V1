@@ -2002,12 +2002,13 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 78,
+   "linhas": 92,
    "testa": [
     "src/lib/quoteConfirmation.ts",
+    "src/lib/quoteDraft.ts",
     "src/pages/PrivacyPage.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/ProductPage.quantity.test.tsx",
@@ -3404,11 +3405,11 @@
   {
    "arquivo": "tests/validate-product-content.node.mjs",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 231,
    "testa": [
     "scripts/validate-product-content.mjs"
    ],
-   "casos": 29
+   "casos": 32
   },
   {
    "arquivo": "tests/validate-site-supabase-target.node.mjs",
@@ -3707,7 +3708,7 @@
   "src/lib/quoteBriefing.ts": 3,
   "src/lib/quoteCalendar.ts": 2,
   "src/lib/quoteConfirmation.ts": 2,
-  "src/lib/quoteDraft.ts": 3,
+  "src/lib/quoteDraft.ts": 4,
   "src/lib/quoteItems.ts": 3,
   "src/lib/quoteOrigin.ts": 1,
   "src/lib/quoteReceipt.ts": 2,

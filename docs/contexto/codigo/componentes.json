@@ -1211,7 +1211,7 @@
     "PrivacyPage"
    ],
    "export_default": "PrivacyPage",
-   "linhas": 95,
+   "linhas": 96,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

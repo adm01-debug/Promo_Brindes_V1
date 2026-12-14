@@ -1256,7 +1256,8 @@
    "src/components/Seo.tsx",
    "src/lib/analyticsConsent.ts",
    "src/lib/contactEmail.ts",
-   "src/lib/controllerIdentity.ts"
+   "src/lib/controllerIdentity.ts",
+   "src/lib/quoteDraft.ts"
   ],
   "src/pages/ProductPage.tsx": [
    "src/components/Breadcrumbs.tsx",

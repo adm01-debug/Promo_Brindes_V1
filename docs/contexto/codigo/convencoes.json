@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)",
    "feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)",
    "docs(ci): registra que a protecao da main esta com strict desligado (#612)",
    "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)",
-   "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)",
-   "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)"
+   "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
