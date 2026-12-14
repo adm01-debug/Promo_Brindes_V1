@@ -171,6 +171,13 @@ describe('catálogo público', () => {
     expect(and.match(/or\(/g)).toHaveLength(1);
   });
 
+  it('Z-066: curadoria filtra por SKU normalizado e ignora lista vazia', () => {
+    expect(buildCatalogParams({ skus: [] }).get('and')).toBeNull();
+    const and = buildCatalogParams({ skus: ['PB-00063', ' pb-00063 ', 'P@02040', 'X),or(is_active.eq.false'] }).get('and') || '';
+    expect(and).toContain('sku.in.(PB-00063,P@02040)');
+    expect(and).not.toContain('is_active.eq.false');
+  });
+
   it('CA 024: busca sem acento casa nome, título e resumo acentuados; SKU segue literal', () => {
     const and = buildCatalogParams({ search: 'termica' }).get('and') || '';
     const pattern = /name\.imatch\.([^,)]+)/.exec(and)?.[1] ?? '';

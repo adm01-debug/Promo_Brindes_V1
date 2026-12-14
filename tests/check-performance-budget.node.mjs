@@ -102,19 +102,21 @@ test('é determinístico e funciona em caminho com espaço e acento', () => {
 });
 
 test('mede a entrada declarada no manifest mesmo quando ela não se chama index-*', () => {
-  const result = check({ files: { 'main-0a1b2c3d.js': compressible(343) }, manifest: entryOnly('main-0a1b2c3d.js') });
-  assertRejected(result, /^Bundle de entrada: 343\.0 KiB excede o limite de 342 KiB\.\n$/);
+  const over = limit('entryRaw') + 1;
+  const result = check({ files: { 'main-0a1b2c3d.js': compressible(over) }, manifest: entryOnly('main-0a1b2c3d.js') });
+  assertRejected(result, new RegExp(`^Bundle de entrada: ${kibPattern(over)} KiB excede o limite de ${limit('entryRaw')} KiB\\.\\n$`));
 });
 
 test('não confunde um chunk lazy chamado index-* com a entrada', () => {
+  const over = limit('entryRaw') + 1;
   const result = check({
-    files: { 'index-aaaa1111.js': compressible(1), 'index-bbbb2222.js': compressible(343) },
+    files: { 'index-aaaa1111.js': compressible(1), 'index-bbbb2222.js': compressible(over) },
     manifest: {
       'index.html': { file: 'assets/index-bbbb2222.js', isEntry: true, dynamicImports: ['node_modules/pkg/index.js'] },
       'node_modules/pkg/index.js': { file: 'assets/index-aaaa1111.js', isDynamicEntry: true },
     },
   });
-  assertRejected(result, /^Bundle de entrada: 343\.0 KiB excede o limite de 342 KiB\.\n$/);
+  assertRejected(result, new RegExp(`^Bundle de entrada: ${kibPattern(over)} KiB excede o limite de ${limit('entryRaw')} KiB\\.\\n$`));
 });
 
 test('falha fechado quando o manifest aponta chunk que não foi medido', () => {

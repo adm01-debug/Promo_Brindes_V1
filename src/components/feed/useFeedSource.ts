@@ -7,6 +7,7 @@ import { ideaLandings } from '../../lib/ideaLandings';
 import { kitTemplates } from '../../lib/kitBuilder';
 import type { CampaignSelection } from '../../lib/campaignPresets';
 import { feedDeadline } from '../../lib/feedDeadline';
+import { CURADOS_SKUS, orderByCurados } from '../../lib/feedCurados';
 import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
 import type { FeedItem } from './feedItems';
 
@@ -49,9 +50,10 @@ export interface FeedSource {
 }
 
 /**
- * Z-051/Z-052: a fonte do feed. Curadoria primeiro, depois os destaques do
+ * Z-051/Z-052/Z-066: a fonte do feed. Curadoria primeiro, depois os destaques do
  * catálogo e, se ainda estiver vazio, o catálogo inteiro — o feed nunca fica em
- * branco por falta de conteúdo editorial (`content/curados.json` está vazio).
+ * branco por falta de conteúdo editorial. A curadoria é buscada por SKU, então
+ * o produto escrito à mão aparece mesmo fora dos destaques da página.
  */
 export function useFeedSource(): FeedSource {
   const auth = useCustomerAuth();
@@ -62,19 +64,29 @@ export function useFeedSource(): FeedSource {
   const featured = useCatalog({ profile: 'featured', page: 1, pageSize: FEED_PAGE_SIZE });
   const featuredEmpty = !featured.loading && !featured.error && featured.data.products.length === 0;
   const all = useCatalog({ profile: 'all', page: 1, pageSize: FEED_PAGE_SIZE }, 0, featuredEmpty);
+  // Z-066: lista escrita à mão em `content/curados.json`; vazia, a consulta nem sai.
+  const curated = useCatalog({ profile: 'all', page: 1, pageSize: 48, skus: CURADOS_SKUS }, 0, CURADOS_SKUS.length > 0);
 
   const catalog = featuredEmpty || featured.error ? all : featured;
   const loading = categories.loading || (catalog.loading && catalog.data.products.length === 0);
 
   const items = useMemo<FeedItem[]>(() => {
     const categoryById = new Map(categories.data.map((category) => [category.id, category.name]));
-    const published = catalog.data.products.filter((product) => Boolean(product.imageUrl));
+    const withImage = [...curated.data.products, ...catalog.data.products].filter((product) => Boolean(product.imageUrl));
+    const seen = new Set<string>();
+    const published = withImage.filter((product) => {
+      if (seen.has(product.id)) return false;
+      seen.add(product.id);
+      return true;
+    });
     // Z-058: a resposta reordena o feed sem recarregar — o ranking já publicado
     // (catalogRanking) reorganiza, sem inventar dado nem filtrar produto.
     const selection: CampaignSelection | undefined = campaign
       ? { audience: campaign.audience, moment: campaign.moment, scale: campaign.scale, mood: campaign.mood }
       : undefined;
-    const products = campaign ? rankCatalogProducts(published, { campaign: selection }) : published;
+    const ranked = campaign ? rankCatalogProducts(published, { campaign: selection }) : published;
+    // Z-066: curados primeiro, na ordem escrita; o resto do feed segue como veio.
+    const products = orderByCurados(ranked);
     const feedItems: FeedItem[] = products.map((product) => ({
       kind: 'produto',
       id: `produto-${product.id}`,
@@ -115,7 +127,7 @@ export function useFeedSource(): FeedSource {
       : CLOSING_ITEM.links;
     feedItems.push({ kind: 'fecho', id: 'fecho-feed', ...CLOSING_ITEM, links: closingLinks });
     return feedItems;
-  }, [auth.user, campaign, cart.itemCount, catalog.data.products, categories.data]);
+  }, [auth.user, campaign, cart.itemCount, catalog.data.products, curated.data.products, categories.data]);
 
   const retry = () => {
     // `useCatalog` não expõe refetch; a Home também recarrega pela remontagem do

@@ -21,7 +21,7 @@ const BUDGET_LIMITS = {
   javascriptRawWorstCase: 1277,
   javascriptBrotli: 369,
   javascriptBrotliWorstCase: 371,
-  entryRaw: 342,
+  entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
@@ -423,6 +423,12 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
+  // Recalibrado em 13/12/2026 de 342 para 344 KiB (Z-066): a curadoria do feed
+  // (lista de SKUs + ordem lida de content/curados.json no import) somou 0,2 KiB
+  // raw ao chunk de entrada — build com as flags do CI mediu 342,2 KiB aqui e no
+  // runner, sobre 342,0 KiB da main (61c6c5f2) no mesmo build comparado. Como a
+  // main ja vivia a 0,03 KiB do teto, a etapa nao passava sem recalibrar. O teto
+  // de Brotli da entrada NAO mudou: 92,4 KiB medidos contra o limite de 94.
   assertBudget('Bundle de entrada', entry, rawBytes(BUDGET_LIMITS.entryRaw));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
