@@ -78,6 +78,22 @@ describe('MagazinePage (Z-189)', () => {
     expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0, origem: 'link' });
   });
 
+  it('oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07)', async () => {
+    mocks.fetchPersistent.mockResolvedValue({
+      expiresAt: '2026-12-21T00:00:00.000Z',
+      items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 100 }],
+    });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+
+    renderReader();
+
+    const report = await screen.findByRole('link', { name: /Denunciar uso indevido/i });
+    const href = report.getAttribute('href') ?? '';
+    expect(href.startsWith('mailto:')).toBe(true);
+    expect(decodeURIComponent(href)).toContain(`/revista/${token}`);
+    expect(decodeURIComponent(href)).toContain('Uso indevido');
+  });
+
   it('abre no modelo pedido pela consulta e deixa trocar de modelo', async () => {
     mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
     mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
