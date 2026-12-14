@@ -124,6 +124,7 @@ export type Database = {
         }
         Returns: Json
       }
+      delete_my_brand_kit: { Args: { p_id: string }; Returns: boolean }
       delete_my_briefing_asset: { Args: { p_id: string }; Returns: boolean }
       delete_my_data: { Args: never; Returns: Json }
       delete_my_selection: {
@@ -204,6 +205,7 @@ export type Database = {
         Returns: Json
       }
       increment_magazine_open: { Args: { p_token: string }; Returns: undefined }
+      list_my_brand_kits: { Args: never; Returns: Json }
       list_my_briefing_assets: { Args: never; Returns: Json }
       list_my_occasion_favorites: { Args: never; Returns: Json }
       list_my_selections: {
@@ -321,6 +323,10 @@ export type Database = {
           p_management_token_hash: string
           p_token: string
         }
+        Returns: Json
+      }
+      save_my_brand_kit: {
+        Args: { p_cores: Json; p_logo_asset_id?: string; p_nome: string }
         Returns: Json
       }
       save_my_selection: {
@@ -1627,6 +1633,7 @@ export type Database = {
         }
       }
       audit_actor: { Args: never; Returns: string }
+      brand_kit_colors_are_valid: { Args: { p_cores: Json }; Returns: boolean }
       cancel_ineligible_notification_backlog: {
         Args: {
           p_actor_label: string
