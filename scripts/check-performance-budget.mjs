@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+﻿import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompress } from 'node:zlib';
@@ -67,6 +67,12 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // desta branch mediu CSS 247,0 raw, JS 1329,1 raw e entrada 351,7 raw. Folgas
 // ~4,0/~3,0/~4,0/~1,3 KiB com o criterio das recalibracoes anteriores; so ha
 // classes e marcas novas.
+// Recalibrado em 14/12/2026 de 353/98 para 356/99 KiB na entrada: a Z-191 (capa
+// social propria no link da revista) leva shared/socialImages.magazineSocialImage
+// ao shell de metadados, que vive no bundle de entrada; o build de PIOR CASO
+// (tres flags ligadas) mediu 354,9 KiB raw, o mesmo perfil que o passo "Record
+// the performance budget evidence" de quality.yml mede. Folga ~1,1 KiB raw / ~1
+// KiB Brotli, o criterio das recalibracoes anteriores; CSS e JS nao mudaram.
 const BUDGET_LIMITS = {
   cssRaw: 251,
   cssBrotli: 44,
@@ -74,8 +80,8 @@ const BUDGET_LIMITS = {
   javascriptRawWorstCase: 1345,
   javascriptBrotli: 390,
   javascriptBrotliWorstCase: 392,
-  entryRaw: 353,
-  entryBrotli: 98,
+  entryRaw: 356,
+  entryBrotli: 99,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };
