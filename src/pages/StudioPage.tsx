@@ -1,6 +1,7 @@
 import { ArrowRight, Paintbrush, Palette, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BrandKitAccount } from '../components/brand/BrandKitAccount';
 import { LogoUpload } from '../components/brand/LogoUpload';
 import { Seo } from '../components/Seo';
 import { readBrandKitDraft, type BrandKitDraft } from '../lib/brandKit';
@@ -101,6 +102,20 @@ export function StudioPage() {
         </div>
       </section>
 
+      <section className="studio-section section" aria-labelledby="studio-account-title">
+        <div className="container">
+          <div className="studio-section__heading">
+            <span className="section-kicker">Passo 3</span>
+            <h2 id="studio-account-title">Na sua conta</h2>
+            <p>
+              Guarde o logo e as cores na Área do Cliente para usar em qualquer aparelho. A conta aceita até cinco
+              marcas.
+            </p>
+          </div>
+          <BrandKitAccount draft={draft} />
+        </div>
+      </section>
+
       <section className="studio-section studio-section--note section" aria-labelledby="studio-privacy-title">
         <div className="container">
           <h2 id="studio-privacy-title">
@@ -109,7 +124,7 @@ export function StudioPage() {
           <ul>
             <li>O logo e as cores ficam só neste navegador, até você apagar.</li>
             <li>"Apagar logo e cores" remove o arquivo e a paleta na hora.</li>
-            <li>A ligação com a sua conta do estúdio entra com as tabelas de marca do site, já criadas no repositório.</li>
+            <li>Guardar na conta é opcional: o rascunho deste navegador continua funcionando sem login.</li>
           </ul>
           <p className="studio-section__hint">
             <Paintbrush size={16} /> Dica: logo com fundo transparente fica melhor nos brindes escuros.
