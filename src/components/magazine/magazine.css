@@ -9,6 +9,12 @@
   background: var(--magazine-paper);
   color: var(--magazine-ink);
   min-height: 100dvh;
+  zoom: var(--magazine-zoom, 1);
+}
+
+.magazine-reader__zoom {
+  display: inline-flex;
+  gap: 0.3rem;
 }
 
 .magazine-reader__bar {

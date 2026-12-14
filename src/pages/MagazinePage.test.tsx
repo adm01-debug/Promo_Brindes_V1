@@ -162,6 +162,28 @@ describe('MagazinePage (Z-189)', () => {
     expect(print).toHaveAttribute('href', `/revista/${token}/imprimir?modelo=conjunto`);
   });
 
+  it('cresce e encolhe o texto do leitor pelo teclado, sem sair da revista (Z-197)', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    const user = userEvent.setup();
+    const { container } = renderReader();
+
+    const grow = await screen.findByRole('button', { name: 'Aumentar o texto' });
+    const shrink = screen.getByRole('button', { name: 'Diminuir o texto' });
+    const reader = container.querySelector('.magazine-reader') as HTMLElement;
+    expect(reader.style.getPropertyValue('--magazine-zoom')).toBe('1');
+    expect(shrink).toBeDisabled();
+
+    await user.click(grow);
+    await user.click(grow);
+    expect(reader.style.getPropertyValue('--magazine-zoom')).toBe('1.3');
+    expect(grow).toBeDisabled();
+    expect(screen.getByText('Texto em 130%')).toBeInTheDocument();
+
+    await user.click(shrink);
+    expect(reader.style.getPropertyValue('--magazine-zoom')).toBe('1.15');
+  });
+
   it('abre folha de secao com o nome real da categoria no modelo de grade', async () => {
     mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
     mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Caneca ceramica')]);
