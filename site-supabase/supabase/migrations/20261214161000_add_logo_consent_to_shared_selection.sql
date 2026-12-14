@@ -138,7 +138,9 @@ $$;
 comment on function public.create_site_shared_selection(jsonb, text, text, jsonb, boolean) is
   'Z-194: cria o link revogavel de uma selecao (1 a 50 referencias), guarda a marca da revista e registra o consentimento de uso do logo. Limite de 12 links por hora por solicitante.';
 
--- As assinaturas anteriores somem para nao existir caminho que descarte o consentimento.
+-- As assinaturas anteriores somem para nao existir caminho que descarte o consentimento
+-- (nem caminho ambiguo: 3 argumentos casaria com o default do 5o parametro).
+drop function if exists public.create_site_shared_selection(jsonb, text, text);
 drop function if exists public.create_site_shared_selection(jsonb, text, text, jsonb);
 drop function if exists site_private.normalize_shared_selection_branding(jsonb);
 

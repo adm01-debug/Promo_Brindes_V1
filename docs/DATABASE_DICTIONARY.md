@@ -469,8 +469,8 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `revoked_at` | `timestamp with time zone` | — |
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
-| `branding` | `jsonb` | — |
 | `logo_consent_at` | `timestamp with time zone` | Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido. |
+| `branding` | `jsonb` | — |
 
 ### `site_private.site_rate_limits`
 
