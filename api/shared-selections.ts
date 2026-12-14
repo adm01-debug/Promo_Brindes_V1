@@ -62,7 +62,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     const payload = body(request);
     const action = String(payload.action || '');
     if (action === 'create') {
-      const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
+      const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') }, payload.branding, payload.logoConsent === true);
       response.status(201).json(result);
       return;
     }

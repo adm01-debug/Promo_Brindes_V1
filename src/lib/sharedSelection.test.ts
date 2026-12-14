@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogProduct } from '../types';
-import { createPersistentSharedSelection, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, revokePersistentSharedSelection, SHARED_SELECTION_TIMEOUT_MS, sharedSelectionUrl } from './sharedSelection';
+import { createPersistentSharedSelection, createPersistentSharedSelectionFromReferences, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, normalizeSharedSelectionBranding, revokePersistentSharedSelection, SHARED_SELECTION_TIMEOUT_MS, sharedSelectionUrl } from './sharedSelection';
 
 const item = {
   key: '11111111-1111-4111-8111-111111111111::variante-azul',
@@ -127,9 +127,92 @@ describe('sharedSelection', () => {
     if (!createCall) throw new Error('A criação persistente esperada não ocorreu.');
     expect(JSON.stringify(createCall[1])).not.toContain('Garrafa');
 
-    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({ items: [{ id: item.productId, q: 25, v: 'azul' }], expiresAt });
+    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({ items: [{ id: item.productId, q: 25, v: 'azul' }], expiresAt, branding: null });
+
     await expect(revokePersistentSharedSelection(token)).resolves.toBe(true);
     expect(managedSharedSelectionToken(token)).toBeNull();
+
+    // Z-243: a marca da conta viaja com o link e volta normalizada na leitura.
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      token,
+      managementToken,
+      expiresAt,
+    }), { status: 201 }));
+    await createPersistentSharedSelectionFromReferences([{ id: item.productId, q: 100, v: 'azul' }], { marca: '  Atelie Aurora  ', principal: '#AABBCC', paleta: ['#112233', 'roxo'] });
+    const brandingCall = fetchMock.mock.calls[fetchMock.mock.calls.length - 1];
+    if (!brandingCall) throw new Error('A criacao com marca nao ocorreu.');
+    expect(JSON.parse(String(brandingCall[1]?.body)).branding).toEqual({ marca: 'Atelie Aurora', paleta: ['#112233'], principal: '#aabbcc' });
+
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      items: [{ id: item.productId, q: 25, v: 'azul' }],
+      expiresAt,
+      branding: { marca: 'Atelie Aurora', principal: '#aabbcc', chaveDesconhecida: 'x' },
+    }), { status: 200 }));
+    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({
+      items: [{ id: item.productId, q: 25, v: 'azul' }],
+      expiresAt,
+      branding: { marca: 'Atelie Aurora', principal: '#aabbcc' },
+    });
+
+    expect(normalizeSharedSelectionBranding({ marca: '   ', paleta: ['roxo'], principal: 'azul' })).toBeNull();
+  });
+
+  // Z-194: o logo do titular so viaja com o consentimento marcado e volta como
+  // URL assinada do proprio servico; qualquer outro destino e descartado.
+  it('envia o logo apenas com consentimento e descarta logo fora do caminho assinado', async () => {
+    const token = '55555555-5555-4555-8555-555555555555';
+    const managementToken = '66666666-6666-4666-8666-666666666666';
+    const logoAsset = '77777777-7777-4777-8777-777777777777';
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, managementToken, expiresAt }), { status: 201 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        items: [{ id: item.productId, q: 25, v: 'azul' }],
+        expiresAt,
+        branding: { marca: 'Atelie Aurora', logo: logoAsset },
+        logoUrl: 'https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/sign/customer-briefing-assets/brand-kit/x/logo.png?token=abc',
+      }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        items: [{ id: item.productId, q: 25, v: 'azul' }],
+        expiresAt,
+        branding: { marca: 'Atelie Aurora', logo: logoAsset },
+        logoUrl: 'https://evil.test/storage/v1/object/sign/logo.png?token=abc',
+      }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await createPersistentSharedSelectionFromReferences(
+      [{ id: item.productId, q: 25, v: 'azul' }],
+      { marca: 'Atelie Aurora', logo: logoAsset },
+      true,
+    );
+    const createCall = fetchMock.mock.calls[0];
+    if (!createCall) throw new Error('A criacao com logo nao ocorreu.');
+    expect(JSON.parse(String(createCall[1]?.body))).toMatchObject({
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoConsent: true,
+    });
+
+    await expect(fetchPersistentSharedSelection(token)).resolves.toMatchObject({
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoUrl: 'https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/sign/customer-briefing-assets/brand-kit/x/logo.png?token=abc',
+    });
+    const unsafe = await fetchPersistentSharedSelection(token);
+    expect(unsafe).toMatchObject({ branding: { marca: 'Atelie Aurora', logo: logoAsset } });
+    expect(unsafe?.logoUrl).toBeUndefined();
+
+    const withoutConsent = vi.fn().mockResolvedValueOnce(
+      new Response(JSON.stringify({ token, managementToken, expiresAt }), { status: 201 }),
+    );
+    vi.stubGlobal('fetch', withoutConsent);
+    await createPersistentSharedSelectionFromReferences(
+      [{ id: item.productId, q: 25, v: 'azul' }],
+      { marca: 'Atelie Aurora', logo: logoAsset },
+      false,
+    );
+    const plainCall = withoutConsent.mock.calls[0];
+    if (!plainCall) throw new Error('A criacao sem consentimento nao ocorreu.');
+    const plainBody = JSON.parse(String(plainCall[1]?.body));
+    expect(plainBody.logoConsent).toBeUndefined();
   });
 
   // D29: shared_selection_not_found vira null (link expirado/revogado), nunca

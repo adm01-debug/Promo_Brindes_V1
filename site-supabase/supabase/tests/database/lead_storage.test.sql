@@ -16,7 +16,7 @@ select has_table('site_private', 'shared_selection_rate_limits', 'criação de l
 select has_table('site_private', 'status_transitions', 'máquina de estados administrativa vive em tabela dedicada (Etapa 8)');
 select has_table('site_private', 'admin_audit_log', 'trilha de escrita administrativa vive em tabela dedicada (Etapa 36)');
 select ok(not pg_catalog.has_table_privilege('anon', 'site_private.shared_selections', 'select,insert,update,delete'), 'anon não lê nem altera links persistentes diretamente');
-select ok(pg_catalog.has_function_privilege('service_role', 'public.create_site_shared_selection(jsonb,text,text)', 'execute'), 'somente o backend cria links persistentes');
+select ok(pg_catalog.has_function_privilege('service_role', 'public.create_site_shared_selection(jsonb,text,text,jsonb,boolean)', 'execute'), 'somente o backend cria links persistentes');
 select ok(not pg_catalog.has_function_privilege('anon', 'public.get_site_shared_selection(uuid,text)', 'execute'), 'anon não consulta links persistentes diretamente');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.revoke_site_shared_selection(uuid,text,text)', 'execute'), 'usuário autenticado não revoga links sem backend');
 select ok(

@@ -7,6 +7,8 @@ interface MagazineSheetProps {
   edition: Pick<MagazineEdition, 'title' | 'subject' | 'createdAt' | 'model' | 'items' | 'unavailable' | 'expiresAt' | 'brand' | 'deadline' | 'contact' | 'accent'>;
   total: number;
   brand?: string | null;
+  /** Z-194: URL assinada do logo autorizado; sem consentimento o valor é nulo. */
+  logoSrc?: string | null;
   favorite?: boolean;
   onToggleFavorite?: (index: number) => void;
 }
@@ -33,7 +35,7 @@ function pageLabel(page: MagazinePage, total: number): string {
   return `Página ${page.index} de ${total}`;
 }
 
-export default function MagazineSheet({ page, edition, total, brand, favorite = false, onToggleFavorite }: MagazineSheetProps) {
+export default function MagazineSheet({ page, edition, total, brand, logoSrc, favorite = false, onToggleFavorite }: MagazineSheetProps) {
   const spec = magazineModelSpec(edition.model);
   const masthead = (brand ?? '').trim() || 'Promo Brindes';
   const portrait = portraitDate(edition.createdAt);
@@ -56,6 +58,14 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
     >
       {page.kind === 'capa' ? (
         <header className="magazine-sheet__masthead">
+          {logoSrc ? (
+            <img
+              className="magazine-sheet__logo"
+              src={logoSrc}
+              alt={audience ? `Logotipo de ${audience}` : 'Logotipo de quem enviou esta revista'}
+              decoding="async"
+            />
+          ) : null}
           <p className="magazine-sheet__brand">{masthead}</p>
           <h1 className="magazine-sheet__title">{edition.title}</h1>
           {audience ? <p className="magazine-sheet__exclusive">Cat&aacute;logo exclusivo para {audience}</p> : null}

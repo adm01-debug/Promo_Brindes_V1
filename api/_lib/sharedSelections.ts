@@ -22,6 +22,56 @@ export type SharedSelectionReference = {
   ku?: number;
 };
 
+// Z-243: marca que a revista leva no link; as mesmas quatro chaves aceitas em
+// site_private.magazine_branding_is_valid.
+// Z-194: `logo` é o identificador do arquivo do titular e só viaja junto com o
+// consentimento explícito de uso da marca.
+export type SharedSelectionBranding = {
+  marca?: string;
+  paleta?: string[];
+  principal?: string;
+  secundaria?: string;
+  logo?: string;
+};
+
+const BRANDING_HEX = /^#[0-9a-f]{6}$/i;
+const MAX_BRANDING_BYTES = 2048;
+
+/**
+ * Z-243: o servidor so repassa o contrato fechado da marca. Valor invalido vira
+ * ausencia, para o link continuar valido e a revista cair no padrao.
+ */
+export function normalizeSharedSelectionBranding(value: unknown): SharedSelectionBranding | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const source = value as Record<string, unknown>;
+  const marca = typeof source.marca === 'string' ? source.marca.trim().slice(0, 80) : '';
+  if (marca && hasUnsafeDisplayControls(marca)) return null;
+  const paleta = Array.isArray(source.paleta)
+    ? source.paleta
+      .filter((cor): cor is string => typeof cor === 'string' && BRANDING_HEX.test(cor))
+      .slice(0, 5)
+      .map((cor) => cor.toLowerCase())
+    : [];
+  const principal = typeof source.principal === 'string' && BRANDING_HEX.test(source.principal) ? source.principal.toLowerCase() : '';
+  const secundaria = typeof source.secundaria === 'string' && BRANDING_HEX.test(source.secundaria) ? source.secundaria.toLowerCase() : '';
+  const branding: SharedSelectionBranding = {
+    ...(marca ? { marca } : {}),
+    ...(paleta.length ? { paleta } : {}),
+    ...(principal ? { principal } : {}),
+    ...(secundaria ? { secundaria } : {}),
+    ...(typeof source.logo === 'string' && UUID_PATTERN.test(source.logo.trim())
+      ? { logo: source.logo.trim().toLowerCase() }
+      : {}),
+  };
+  if (!Object.keys(branding).length || Buffer.byteLength(JSON.stringify(branding)) > MAX_BRANDING_BYTES) return null;
+  return branding;
+}
+
+/** Z-194: o validador do banco só aceita o logo como uuid do arquivo do titular. */
+export function hasSharedSelectionLogo(branding: SharedSelectionBranding | null | undefined): boolean {
+  return Boolean(branding && typeof branding.logo === 'string' && UUID_PATTERN.test(branding.logo));
+}
+
 function hash(value: string) {
   return createHash('sha256').update(value).digest('hex');
 }
@@ -113,7 +163,12 @@ async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs
   }
 }
 
-export async function createSharedSelection(items: unknown, metadata: RequestMetadata) {
+export async function createSharedSelection(
+  items: unknown,
+  metadata: RequestMetadata,
+  branding?: unknown,
+  logoConsent = false,
+) {
   const references = normalizeSharedSelectionReferences(items);
   const managementToken = randomUUID();
   const config = getSiteDatabaseConfig();
@@ -121,6 +176,8 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
     p_items: references,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(metadata.ip, config.requestHashSalt),
+    p_branding: normalizeSharedSelectionBranding(branding),
+    p_logo_consent: Boolean(logoConsent),
   });
   if (!result.token || !UUID_PATTERN.test(result.token) || !result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) {
     throw new SiteDatabaseError('O serviço não confirmou um link válido.', 'invalid_shared_selection_response');
@@ -128,10 +185,69 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
   return { token: result.token, managementToken, expiresAt: result.expiresAt };
 }
 
+// Z-194: o blob do logo mora no bucket privado de anexos do titular. O link
+// público nunca recebe o arquivo: recebe uma URL assinada e curta, emitida só
+// depois que o banco confirma consentimento, dono e retenção do arquivo.
+const LOGO_BUCKET = 'customer-briefing-assets';
+const LOGO_SIGNED_URL_SECONDS = 600;
+const LOGO_PATH_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)+$/;
+
+function isSafeLogoPath(path: string): boolean {
+  return path.length >= 40 && path.length <= 160 && LOGO_PATH_PATTERN.test(path) && !path.includes('..');
+}
+
+async function signedSelectionLogoUrl(token: string, metadata: RequestMetadata): Promise<string | null> {
+  const config = getSiteDatabaseConfig();
+  const locator = await rpc<'get_site_shared_selection_logo', { bucket?: string; path?: string } | null>(
+    'get_site_shared_selection_logo',
+    {
+      p_token: token,
+      p_identifier_hash: identifierHash(`${metadata.ip}:logo`, config.requestHashSalt),
+    },
+  ).catch((error: unknown) => {
+    logServerError('shared_selection_logo_lookup_failed', { errorClass: errorClass(error) });
+    return null;
+  });
+  if (locator?.bucket !== LOGO_BUCKET || !locator.path || !isSafeLogoPath(locator.path)) return null;
+  // O JWT site_api só alcança RPCs; Storage exige credencial própria.
+  if (!config.storageDeleteCredential) {
+    logServerError('shared_selection_logo_credential_missing', {});
+    return null;
+  }
+  const encodedPath = locator.path.split('/').map(encodeURIComponent).join('/');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const signed = await fetch(`${config.url}/storage/v1/object/sign/${encodeURIComponent(LOGO_BUCKET)}/${encodedPath}`, {
+      method: 'POST',
+      headers: {
+        apikey: config.storageDeleteCredential,
+        Authorization: `Bearer ${config.storageDeleteCredential}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expiresIn: LOGO_SIGNED_URL_SECONDS }),
+      signal: controller.signal,
+    });
+    const payload = await signed.json().catch(() => null) as { signedURL?: string } | null;
+    if (!signed.ok || !payload?.signedURL) return null;
+    const relative = payload.signedURL.startsWith('/storage/v1/')
+      ? payload.signedURL
+      : `/storage/v1${payload.signedURL.startsWith('/') ? '' : '/'}${payload.signedURL}`;
+    const url = new URL(relative, config.url);
+    if (url.origin !== config.url || !url.pathname.startsWith(`/storage/v1/object/sign/${LOGO_BUCKET}/`)) return null;
+    return url.toString();
+  } catch (error) {
+    logServerError('shared_selection_logo_sign_failed', { errorClass: errorClass(error) });
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function readSharedSelection(token: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const config = getSiteDatabaseConfig();
-  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string } | null>('get_site_shared_selection', {
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; branding?: unknown } | null>('get_site_shared_selection', {
     p_token: token,
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
@@ -144,7 +260,14 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
     throw new SiteDatabaseError('Este link não está disponível agora.', 'invalid_shared_selection_response');
   }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
-  return { items, expiresAt: result.expiresAt };
+  const branding = normalizeSharedSelectionBranding(result.branding);
+  const logoUrl = hasSharedSelectionLogo(branding) ? await signedSelectionLogoUrl(token, metadata) : null;
+  return {
+    items,
+    expiresAt: result.expiresAt,
+    ...(branding ? { branding } : {}),
+    ...(logoUrl ? { logoUrl } : {}),
+  };
 }
 
 // Contador de aberturas da revista (Z-249). O analytics nao identifica o token,

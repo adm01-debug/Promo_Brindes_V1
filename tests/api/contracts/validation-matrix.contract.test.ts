@@ -372,7 +372,8 @@ const SUCCESS_CONTRACT: Record<string, (calls: DatabaseCall[], body: unknown) =>
   'shared-selections': (calls, body) => {
     const create = calls.filter((call) => call.url === `${SITE_URL}/rest/v1/rpc/create_site_shared_selection`);
     expect(create).toHaveLength(1);
-    expect(Object.keys(create[0]!.body ?? {}).sort()).toEqual(['p_identifier_hash', 'p_items', 'p_management_token_hash']);
+    expect(Object.keys(create[0]!.body ?? {}).sort()).toEqual(['p_branding', 'p_identifier_hash', 'p_items', 'p_logo_consent', 'p_management_token_hash']);
+    expect(create[0]!.body?.p_branding).toBeNull();
     expect(create[0]!.body?.p_items).toEqual([SELECTION_ITEM]);
     expect(body).toMatchObject({ token: SELECTION_TOKEN });
   },

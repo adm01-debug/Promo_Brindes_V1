@@ -55,6 +55,7 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `invalid_notification_provider_event_input` | `apply_site_notification_provider_event` | `api/notification-events-resend.ts`/`-whatsapp.ts`; o erro vem da RPC, depois da assinatura já validada | 500 (`apply_failed`, para o provedor reentregar; mesmo tratamento nos dois handlers). O 400 é outra coisa: payload malformado detectado antes da RPC (`invalid_json`, `invalid_payload`, `invalid_event_timestamp`) |
 | `invalid_retry_attempts`, `invalid_retry_jitter` | `site_private.next_retry_at` | Interno — só chamado por `finalize_site_notification_delivery`, nunca com input de usuário | n/a |
 | `invalid_shared_selection_payload`, `invalid_shared_selection_item`, `duplicate_shared_selection_item` | `create_site_shared_selection` | `api/_lib/sharedSelections.ts` | ver arquivo |
+| `invalid_shared_selection_branding` | `site_private.normalize_shared_selection_branding` via `create_site_shared_selection` | Defesa em profundidade: `api/_lib/sharedSelections.ts` normaliza e só envia o contrato fechado da marca; chegar aqui é payload forjado | genérico no link (o link continua válido sem marca) |
 | `invalid_shared_selection_management_token` | `revoke_site_shared_selection` | `api/shared-selections.ts` | ver arquivo |
 | `invalid_selection_reference_set` | `normalize_selection_references` | fronteira interna; wrappers convertem para o erro público do fluxo | não exposto diretamente |
 | `invalid_shared_selection_rate_limit` | `consume_shared_selection_action_limit` | `api/_lib/sharedSelections.ts` | erro de configuração; não expor detalhe |
@@ -297,6 +298,31 @@ sob a camada de banco isolada — o soak test da Etapa 38 mede a fila de notific
 não o rate limit especificamente. Se isto voltar à pauta, o ponto de partida é a
 configuração de Firewall da Vercel com limiares baseados em tráfego real observado, não
 um chute.
+
+## Contrato — logo no link público exige consentimento (Z-194)
+
+O link de seleção compartilhada agora pode mostrar o logo do titular, mas só com
+consentimento explícito dele. A regra vive em três camadas, todas fechadas por padrão:
+
+1. `site_private.shared_selections.logo_consent_at` (timestamptz, nulo) guarda o momento
+   do consentimento. `create_site_shared_selection` só a preenche quando recebe
+   `p_logo_consent = true` **e** o `p_branding` traz um `logo` uuid válido — sem logo a
+   autorização não é registrada.
+2. `public.get_site_shared_selection_logo(p_token uuid, p_rate_limit_key text)` devolve
+   `logo_bucket`/`logo_path` apenas se: seleção vive e não expirou, `logo_consent_at`
+   não é nulo, o asset é `kind = 'logo'`, o `customer_briefing_assets` está dentro da
+   retenção e o kit de marca dono do logo ainda tem `consent_at`. Revogar o kit ou a
+   seleção (`revoke_site_shared_selection`, já existente) faz o logo sumir junto.
+3. `api/_lib/sharedSelections.ts` assina a URL por 600 s no bucket privado
+   `customer-briefing-assets` com a credencial de serviço — `site_api` não assina. Se a
+   credencial faltar ou o storage falhar, o link continua válido e sai **sem** logo
+   (`shared_selection_logo_credential_missing`, logado no servidor): o consentimento
+   nunca vira erro visível para quem abriu o link.
+
+O texto do consentimento (checkbox desmarcado, declaração "tenho direito de usar esta
+marca", onde o logo aparece e como apagar) está em
+`src/components/magazine/LogoConsentField.tsx`; a revista pública mantém o link
+"denunciar uso indevido" que abre e-mail com o token (`src/lib/contactEmail.ts`).
 
 ## Convenção de versionamento de RPC
 

@@ -176,7 +176,7 @@ describe('MyMagazines', () => {
     expect(saveMyMagazine).toHaveBeenCalledWith(expect.objectContaining({
       items: [{ id: referencia(2).id, q: 1 }, { id: referencia(1).id, q: 1 }],
     }));
-    expect(createPersistentSharedSelectionFromReferences).toHaveBeenCalledWith([
+    expect(vi.mocked(createPersistentSharedSelectionFromReferences).mock.calls[0]?.[0]).toEqual([
       { id: referencia(2).id, q: 1 },
       { id: referencia(1).id, q: 1 },
     ]);
