@@ -21,14 +21,21 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // criterio das recalibracoes anteriores; CSS 234/42 mantem ~2,5 e ~1,7 KiB.
 // O teto da entrada fica em 344 KiB porque a #624 (Z-066) levou a lista de
 // curadoria a 342,1 KiB medidos.
+// Recalibrado em 14/12/2026 de 1290/1298 e 377/379 para 1295/1303 e 380/382
+// KiB: a Z-121/Z-122/Z-123 (vida do brinde com indice de uso e fonte) somou
+// `src/lib/usageIndex.ts`, `usageIndexSelection.ts` e o bloco na ficha; o build
+// de producao mediu JS 1291,1 KiB raw / 375,5 Brotli. Folgas ~3,9/~1,4 KiB raw e
+// ~4,5/~1,2 KiB Brotli, o criterio das recalibracoes anteriores; CSS e entrada
+// nao mudaram (232,7/40,4 e 344,0/93,3).
 const BUDGET_LIMITS = {
   cssRaw: 234,
   cssBrotli: 42,
-  javascriptRaw: 1290,
-  javascriptRawWorstCase: 1298,
-  javascriptBrotli: 377,
-  javascriptBrotliWorstCase: 379,
+  javascriptRaw: 1295,
+  javascriptRawWorstCase: 1303,
+  javascriptBrotli: 380,
+  javascriptBrotliWorstCase: 382,
   entryRaw: 344,
+  entryRawWorstCase: 348,
   entryBrotli: 94,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
@@ -430,7 +437,18 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
-  assertBudget('Bundle de entrada', entry, rawBytes(BUDGET_LIMITS.entryRaw));
+  // Recalibrado em 14/12/2026 (Z-121/Z-122/Z-123): o mesmo padrao do teto de JS
+  // total, que ja tinha valor proprio para pior caso. O indice de uso soma
+  // ~1,6 KiB raw ao chunk de entrada so com os tres recursos persistentes
+  // ligados (producao 344,0 KiB; pior caso 345,6 KiB medido aqui), e o passo
+  // "Record the performance budget evidence" de quality.yml mede com
+  // PERFORMANCE_BUDGET_PROFILE=worst-case. O teto de producao continua 344 e o
+  // de pior caso passa a 348, ~2,4 KiB de folga sobre a medicao local.
+  assertBudget(
+    'Bundle de entrada',
+    entry,
+    rawBytes(WORST_CASE ? BUDGET_LIMITS.entryRawWorstCase : BUDGET_LIMITS.entryRaw),
+  );
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
   // corpus em arquivos custa ~0,4 KiB de Brotli por arquivo (cada um paga o

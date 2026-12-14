@@ -145,9 +145,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-118 | Eventos do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-119 | Acessibilidade e movimento reduzido no swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-120 | e2e do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-121 | Índice de uso: regra com fonte | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-122 | Índice de uso na seleção | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-123 | Índice de uso na página de produto | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-121 | Índice de uso: regra com fonte | entregue · sessão 1f4928a2 | `src/lib/usageIndex.ts` lê `indiceDeUso`/`vidaDoBrinde` do SKU (nunca número inventado; tabela ASI por categoria ausente do repo, registrada como pendência com data) e o inventário ganhou AC-13 | `src/lib/usageIndex.ts`, `docs/inventario-afirmacoes/afirmacoes.json` |
+| Z-122 | Índice de uso na seleção | entregue · sessão 1f4928a2 | resumo "N de M vivem na rotina; K precisam de contexto" na gaveta com link para a vida do brinde do item mais fraco; sugestão de troca pendente (precisa do catálogo na gaveta) | `src/lib/usageIndexSelection.ts`, `QuoteDrawer.tsx` |
+| Z-123 | Índice de uso na página de produto | entregue · sessão 1f4928a2 | bloco "Vida do brinde" com índice de 1 a 5, a fonte na frase e os degraus de uso declarados | `src/pages/ProductPage.tsx`, `src/styles.css` |
 | Z-124 | Índice de uso no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-125 | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-126 | Dados próprios de uso (preparação) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
