@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { MagazineEdition, MagazinePage } from '../../lib/pg4/magazine/types';
 import { magazineModelSpec } from '../../lib/pg4/magazine/models';
+import { readableMagazineAccent } from '../../lib/magazineAccent';
 
 interface MagazineSheetProps {
   page: MagazinePage;
@@ -43,9 +44,9 @@ export default function MagazineSheet({ page, edition, total, brand, logoSrc, fa
   const audience = (edition.brand ?? '').trim();
   const deadline = edition.deadline ? shortDate(edition.deadline) : null;
   const contact = (edition.contact ?? '').trim();
-  // Z-243: o acento do kit de marca entra por variável CSS; sem marca, a folha
-  // mantém o acento padrão definido em `magazine.css`.
-  const accent = /^#[0-9a-f]{6}$/i.test(edition.accent ?? '') ? (edition.accent as string) : null;
+  // Z-243/Z-197: o acento do kit de marca entra por variável CSS, escurecido até
+  // passar AA contra o papel; sem marca, vale o acento padrão de `magazine.css`.
+  const accent = readableMagazineAccent(edition.accent);
 
   return (
     <section

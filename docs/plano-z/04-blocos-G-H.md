@@ -119,7 +119,7 @@ Depende: Z-008 · Gate: C
 
 ### Z-197 · Acessibilidade da revista
 Depende: Z-189 · Gate: C
-- [ ] Leitor de tela lê página a página; `alt` de cada item; zoom por teclado; contraste dos modelos revisado (o V4 tem `blue-premium.css` com fundos escuros)
+- [x] Leitor de tela lê página a página; `alt` de cada item; zoom por teclado; contraste dos modelos revisado (o V4  tem `blue-premium.css` com fundos escuros)
 
 ### Z-198 · Desempenho da revista
 Depende: Z-197 · Gate: C
