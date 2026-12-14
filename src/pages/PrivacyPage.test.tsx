@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import PrivacyPage from './PrivacyPage';
 import { confirmationDeliveryLabel } from '../lib/quoteConfirmation';
+import { QUOTE_DRAFT_RETENTION_LABEL } from '../lib/quoteDraft';
 
 function renderPage() {
   return render(
@@ -73,5 +74,18 @@ describe('PrivacyPage', () => {
     expect(text).toMatch(/global privacy control/i);
     expect(text).toMatch(/do not track/i);
     expect(text).toContain('não enviamos eventos de uso nem métricas de desempenho');
+  });
+  // Z-107: o rascunho do orçamento passou de 24 h na aba para 7 dias no
+  // navegador. A política precisa dizer o prazo que o código pratica — aqui a
+  // frase usa a própria constante, então mudar o prazo sem mudar a política
+  // não passa silencioso.
+  it('declara o prazo real de retenção do rascunho de orçamento (Z-107)', () => {
+    renderPage();
+    const section = screen.getByRole('heading', { name: /catálogo e armazenamento local/i }).closest('section');
+    expect(section).not.toBeNull();
+    const text = section?.textContent ?? '';
+    expect(text).toContain(`fica salvo por até ${QUOTE_DRAFT_RETENTION_LABEL}`);
+    expect(text).not.toMatch(/sessão desta aba/i);
+    expect(text).not.toMatch(/24 horas/i);
   });
 });
