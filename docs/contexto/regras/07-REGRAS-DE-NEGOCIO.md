@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4aad5dfc5c` · branch `main` · 2026-12-14 16:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c4bf53ddf` · branch `main` · 2026-12-14 17:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2009,7 +2009,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4616 testes em 440 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4621 testes em 441 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2260,6 +2260,7 @@ _nenhum item encontrado_
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
+| `src/context/BrandKitContext.test.tsx` | 5 | BrandKitProvider · sem conta usa o rascunho local e nao consulta a conta · com conta usa o primeiro kit quando ninguem escolheu · a marca escolhida vale para a proxima visita … |
 | `src/context/QuoteCartAddNotice.test.tsx` | 5 | confirmação de produto adicionado (N-031) · abre o painel no primeiro item sem aviso de rodapé · no segundo item não abre o painel e confirma no rodapé · fechar a confirmação limpa o aviso … |
 | `src/lib/blurhash.test.ts` | 5 | blurhash · decodifica um hash conhecido em RGBA opaco do tamanho pedido · recusa hash vazio, curto ou fora do alfabeto base83 · ida e volta preserva a cor média … |
 | `src/lib/campaignResult.test.ts` | 5 | resultado do quiz (Z-090) · percorre todas as combinacoes com nome aprovado, 3 mecanicas e 6 SKUs distintos dos curados · sem respostas entrega o resultado neutro com seis curados variados (C12) · o nome digitado vale sobre o sugerido e cabe em 40 caracteres sem URL (C04) … |
@@ -2312,8 +2313,7 @@ _nenhum item encontrado_
 | `src/components/feed/FeedBar.test.tsx` | 4 | FeedBar (Z-053) · leva ao início, à busca, à seleção e ao login, mostrando o contador · troca o login pela conta quando o cliente já entrou · tem link para a versao completa e grava a escolha por 7 dias |
 | `src/components/feed/FeedJourneyChip.test.tsx` | 4 | FeedJourneyChip (Z-058) · nao aparece antes de uma escolha · mostra o nome da jornada escolhida · trocar devolve a pergunta |
 | `src/components/media/BlurImage.test.tsx` | 4 | BlurImage · sem blurhash mantém o quadro com proporção fixa e esconde o canvas · desenha o placeholder 32x32 e só mostra a foto depois do load · com blurhash inválido não tenta desenhar nada |
-| `src/context/QuoteCartFirstSelection.test.tsx` | 4 | first_selection_made (PF-120) · sai na primeira seleção da visita, com a faixa do tempo decorrido · não repete na segunda seleção da mesma visita · não sai quando o carrinho veio restaurado: a primeira seleção foi em outra visita |
-| … +140 linhas — lista completa em `context.json` | | |
+| … +141 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2460,6 +2460,7 @@ _nenhum item encontrado_
 | — no desktop, um deslize de touchpad não pode salvar produto sem querer (X16). | `src/components/gesture/useSwipeCard.ts` |
 | compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas | `src/components/product/DownloadPackLink.tsx` |
 | * Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */ | `src/components/product/ShareProductSheet.tsx` |
+| Import dinamico: o cliente do Supabase (~227 KiB) nao pode entrar no | `src/context/BrandKitContext.tsx` |
 | pessoa e não deve apagar seu rascunho. Depois dela, toda mudança de | `src/context/CustomerAuthContext.tsx` |
 | mas a falha não pode desaparecer sem telemetria (Etapa 39). | `src/context/CustomerAuthContext.tsx` |
 | interrompe no primeiro item da seleção e no limite (N-039: expira em 10 s). | `src/context/QuoteCartContext.tsx` |

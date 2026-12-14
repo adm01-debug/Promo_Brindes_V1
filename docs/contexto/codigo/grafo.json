@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 381,
- "arestas": 1077,
+ "nos": 383,
+ "arestas": 1085,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/context/customerAuth.ts",
-   "importado_por": 20
+   "importado_por": 22
   },
   {
    "arquivo": "api/_lib/observability.ts",
@@ -89,6 +89,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/lib/localStore.ts",
+   "importado_por": 14
+  },
+  {
    "arquivo": "api/_lib/apiTypes.ts",
    "importado_por": 12
   },
@@ -105,16 +109,16 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/localStore.ts",
-   "importado_por": 12
-  },
-  {
    "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 12
   },
   {
    "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 12
+  },
+  {
+   "arquivo": "src/lib/brandKit.ts",
+   "importado_por": 11
   },
   {
    "arquivo": "src/lib/http.ts",
@@ -134,10 +138,6 @@
   },
   {
    "arquivo": "api/_lib/publicProductPage.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "src/lib/brandKit.ts",
    "importado_por": 10
   },
   {

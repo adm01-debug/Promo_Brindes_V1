@@ -8,20 +8,20 @@
   "componentes": [
    "src/components (65)",
    "src/pages (31)",
-   "src/context (2)"
+   "src/context (3)"
   ],
   "hooks": [
    "src/lib (13)",
    "src/components (3)",
-   "src/context (2)"
+   "src/context (3)"
   ],
   "servicos_logica": [
    "src/lib (128)",
    "api/_lib (36)",
-   "src/context (3)"
+   "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (203)",
+   "co-localizado (*.test) (204)",
    "tests/ (153)",
    "e2e/ (40)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (99)"
+  ".tsx (100)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)",
    "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)",
    "feat: integra estudio de marca, revista e swipe (16 PRs da cadeia numa so branch) (#655)",
    "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)",
-   "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)",
-   "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)"
+   "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

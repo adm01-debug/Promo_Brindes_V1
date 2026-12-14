@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 99,
+ "total": 100,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 244,
+   "linhas": 247,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -26,9 +26,10 @@
     "MyMagazines"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 315,
    "dominio": "components/account",
    "hooks_locais": [
+    "useBrandKit",
     "useCustomerAuth"
    ],
    "tabelas": [],
@@ -619,7 +620,7 @@
     "MagazineModelPreview"
    ],
    "export_default": "MagazineModelPreview",
-   "linhas": 70,
+   "linhas": 75,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -633,7 +634,7 @@
     "MagazineSheet"
    ],
    "export_default": "MagazineSheet",
-   "linhas": 185,
+   "linhas": 190,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -855,9 +856,10 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 459,
+   "linhas": 465,
    "dominio": "components",
    "hooks_locais": [
+    "useBrandKit",
     "useDialogLayer",
     "useOverlayHistory",
     "useQuoteCart"
@@ -993,6 +995,22 @@
    "linhas": 67,
    "dominio": "components/swipe",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/context/BrandKitContext.tsx",
+   "exports": [
+    "BrandKitProvider"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "context",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

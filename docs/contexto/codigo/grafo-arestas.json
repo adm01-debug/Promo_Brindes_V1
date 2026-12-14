@@ -317,6 +317,7 @@
    "src/components/RouteProgress.tsx",
    "src/components/RouteSkeleton.tsx",
    "src/components/RouteTransition.tsx",
+   "src/context/BrandKitContext.tsx",
    "src/context/CustomerAuthContext.tsx",
    "src/context/QuoteCartContext.tsx",
    "src/lib/analytics.ts",
@@ -498,6 +499,7 @@
    "src/components/QuoteReasonPicker.tsx",
    "src/components/magazine/MagazineModelPreview.tsx",
    "src/components/product/DownloadPackLink.tsx",
+   "src/context/brandKit.ts",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignBrief.ts",
@@ -548,9 +550,9 @@
   ],
   "src/components/account/MyMagazines.tsx": [
    "src/components/account/my-magazines.css",
+   "src/context/brandKit.ts",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
-   "src/lib/brandKits.ts",
    "src/lib/customerSelections.ts",
    "src/lib/magazines.ts",
    "src/lib/sharedSelection.ts"
@@ -735,6 +737,13 @@
    "src/components/media/BlurImage.tsx",
    "src/types.ts"
   ],
+  "src/context/BrandKitContext.tsx": [
+   "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/brandKits.ts",
+   "src/lib/localStore.ts"
+  ],
   "src/context/CustomerAuthContext.tsx": [
    "src/context/customerAuth.ts",
    "src/lib/clientObservability.ts",
@@ -752,6 +761,9 @@
    "src/lib/quoteItems.ts",
    "src/lib/storageKeys.ts",
    "src/types.ts"
+  ],
+  "src/context/brandKit.ts": [
+   "src/lib/brandKits.ts"
   ],
   "src/context/quoteCart.ts": [
    "src/lib/analytics.ts",

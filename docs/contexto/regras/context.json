@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4aad5dfc5cc261850566b15941f73de505eba3d5",
+  "sha": "0c4bf53ddfc825fc388f07989cfea21ca4bf377e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 16:53 UTC",
-  "files_total": 1314,
-  "code_files": 946,
-  "code_lines": 142304,
+  "generated_at": "2026-12-14 17:58 UTC",
+  "files_total": 1317,
+  "code_files": 949,
+  "code_lines": 142601,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "10413fc35ce908bc",
+ "facts_hash": "0175a9ce11eea65d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 467,
-   ".tsx": 215,
+   ".ts": 468,
+   ".tsx": 217,
    ".sql": 158,
    ".mjs": 97,
    ".py": 8,
@@ -10368,7 +10368,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -10894,7 +10894,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -11408,6 +11408,10 @@
     "file": "src/components/gesture/useSwipeCard.ts"
    },
    {
+    "name": "useBrandKit",
+    "file": "src/context/brandKit.ts"
+   },
+   {
     "name": "useCustomerAuth",
     "file": "src/context/customerAuth.ts"
    },
@@ -11917,7 +11921,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25798,
+   "lines": 25808,
    "tables": [
     "a",
     "contacts",
@@ -12256,7 +12260,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 465,
+   "lines": 468,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -12290,7 +12294,7 @@
   {
    "module": "src/components",
    "files": 125,
-   "lines": 12925,
+   "lines": 12963,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12443,12 +12447,14 @@
   },
   {
    "module": "src/context",
-   "files": 10,
-   "lines": 1197,
+   "files": 13,
+   "lines": 1433,
    "tables": [],
    "exports": [
+    "BrandKitContext.tsx: BrandKitProvider",
     "CustomerAuthContext.tsx: CustomerAuthProvider",
     "QuoteCartContext.tsx: NOTICE_MIN_DURATION_MS, QuoteCartProvider",
+    "brandKit.ts: ActiveBrand, BrandKitValue, BrandKitContext, useBrandKit",
     "customerAuth.ts: CustomerAuthValue, CustomerAuthContext, useCustomerAuth",
     "quoteCart.ts: QuoteCartValue, QuoteCartContext, useQuoteCart",
     "quoteCartReducer.ts: CartState, CartAction, loadInitialQuoteCartState, cartReducer"
@@ -12468,6 +12474,8 @@
     "src/types"
    ],
    "file_list": [
+    "src/context/BrandKitContext.test.tsx",
+    "src/context/BrandKitContext.tsx",
     "src/context/CustomerAuthContext.test.tsx",
     "src/context/CustomerAuthContext.tsx",
     "src/context/QuoteCartAddNotice.test.tsx",
@@ -12475,6 +12483,7 @@
     "src/context/QuoteCartContext.tsx",
     "src/context/QuoteCartFirstSelection.test.tsx",
     "src/context/QuoteCartNotices.test.tsx",
+    "src/context/brandKit.ts",
     "src/context/customerAuth.ts",
     "src/context/quoteCart.ts",
     "src/context/quoteCartReducer.ts"
@@ -12483,7 +12492,7 @@
   {
    "module": "src/lib",
    "files": 236,
-   "lines": 22781,
+   "lines": 22791,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -16395,6 +16404,10 @@
    {
     "file": "src/components/product/ShareProductSheet.tsx",
     "text": "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
+   },
+   {
+    "file": "src/context/BrandKitContext.tsx",
+    "text": "Import dinamico: o cliente do Supabase (~227 KiB) nao pode entrar no"
    },
    {
     "file": "src/context/CustomerAuthContext.tsx",
@@ -29186,6 +29199,26 @@
    {
     "file": "src/components/product/DownloadPackLink.test.tsx",
     "name": "o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)"
+   },
+   {
+    "file": "src/context/BrandKitContext.test.tsx",
+    "name": "BrandKitProvider"
+   },
+   {
+    "file": "src/context/BrandKitContext.test.tsx",
+    "name": "sem conta usa o rascunho local e nao consulta a conta"
+   },
+   {
+    "file": "src/context/BrandKitContext.test.tsx",
+    "name": "com conta usa o primeiro kit quando ninguem escolheu"
+   },
+   {
+    "file": "src/context/BrandKitContext.test.tsx",
+    "name": "a marca escolhida vale para a proxima visita"
+   },
+   {
+    "file": "src/context/BrandKitContext.test.tsx",
+    "name": "a falha da conta nao derruba a tela"
    },
    {
     "file": "src/context/CustomerAuthContext.test.tsx",
@@ -50655,7 +50688,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 702,
+   "lines": 712,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -55992,7 +56025,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 244,
+   "lines": 247,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -56966,7 +56999,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 459,
+   "lines": 465,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -57239,7 +57272,7 @@
   },
   "src/components/account/MyMagazines.test.tsx": {
    "path": "src/components/account/MyMagazines.test.tsx",
-   "lines": 198,
+   "lines": 201,
    "is_test": true,
    "tests": [
     "MyMagazines",
@@ -57255,7 +57288,7 @@
   },
   "src/components/account/MyMagazines.tsx": {
    "path": "src/components/account/MyMagazines.tsx",
-   "lines": 296,
+   "lines": 315,
    "exports": [
     "function MyMagazines"
    ],
@@ -57906,7 +57939,7 @@
   },
   "src/components/magazine/MagazineModelPreview.tsx": {
    "path": "src/components/magazine/MagazineModelPreview.tsx",
-   "lines": 70
+   "lines": 75
   },
   "src/components/magazine/MagazineSheet.test.tsx": {
    "path": "src/components/magazine/MagazineSheet.test.tsx",
@@ -57923,7 +57956,7 @@
   },
   "src/components/magazine/MagazineSheet.tsx": {
    "path": "src/components/magazine/MagazineSheet.tsx",
-   "lines": 185,
+   "lines": 190,
    "exports": [
     "function MagazineSheet"
    ],
@@ -58114,6 +58147,28 @@
      "name": "SwipeCardLayer",
      "values": "top | middle | bottom"
     }
+   ]
+  },
+  "src/context/BrandKitContext.test.tsx": {
+   "path": "src/context/BrandKitContext.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "BrandKitProvider",
+    "sem conta usa o rascunho local e nao consulta a conta",
+    "com conta usa o primeiro kit quando ninguem escolheu",
+    "a marca escolhida vale para a proxima visita",
+    "a falha da conta nao derruba a tela"
+   ]
+  },
+  "src/context/BrandKitContext.tsx": {
+   "path": "src/context/BrandKitContext.tsx",
+   "lines": 88,
+   "exports": [
+    "function BrandKitProvider"
+   ],
+   "rule_comments": [
+    "Import dinamico: o cliente do Supabase (~227 KiB) nao pode entrar no"
    ]
   },
   "src/context/CustomerAuthContext.test.tsx": {
@@ -58346,6 +58401,19 @@
     "desaparece só quando a pessoa fecha ou desfaz",
     "pausa dos avisos quando o aviso some sob o ponteiro",
     "fechar no X com o ponteiro no aviso também libera a pausa"
+   ]
+  },
+  "src/context/brandKit.ts": {
+   "path": "src/context/brandKit.ts",
+   "lines": 44,
+   "exports": [
+    "interface ActiveBrand",
+    "interface BrandKitValue",
+    "const BrandKitContext",
+    "function useBrandKit"
+   ],
+   "hooks": [
+    "useBrandKit"
    ]
   },
   "src/context/customerAuth.ts": {
@@ -61228,7 +61296,7 @@
   },
   "src/lib/magazineFromSelection.ts": {
    "path": "src/lib/magazineFromSelection.ts",
-   "lines": 90,
+   "lines": 95,
    "exports": [
     "interface MagazineBuildInput",
     "function magazineItemsFromQuoteItems",
@@ -63534,7 +63602,7 @@
   },
   "src/lib/pg4/magazine/types.ts": {
    "path": "src/lib/pg4/magazine/types.ts",
-   "lines": 54,
+   "lines": 59,
    "exports": [
     "interface MagazineItem",
     "type MagazinePageKind",
@@ -68280,10 +68348,34 @@
   }
  },
  "git": {
-  "sha": "4aad5dfc5cc261850566b15941f73de505eba3d5",
+  "sha": "0c4bf53ddfc825fc388f07989cfea21ca4bf377e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "0c4bf53",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "scripts/check-performance-budget.mjs",
+     "src/App.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/account/MyMagazines.test.tsx",
+     "src/components/account/MyMagazines.tsx",
+     "src/components/magazine/MagazineModelPreview.tsx",
+     "src/components/magazine/MagazineSheet.tsx",
+     "src/context/BrandKitContext.test.tsx",
+     "src/context/BrandKitContext.tsx",
+     "src/context/brandKit.ts",
+     "src/lib/magazineFromSelection.ts",
+     "src/lib/pg4/magazine/types.ts"
+    ]
+   },
    {
     "sha": "4aad5df",
     "date": "2026-12-14",
@@ -68966,24 +69058,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "5d8f974",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/product-pack.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/product/DownloadPackButton.tsx",
-     "src/components/product/DownloadPackLink.test.tsx",
-     "src/components/product/DownloadPackLink.tsx",
-     "src/lib/productPackDownload.ts",
-     "src/pages/SharedSelectionPage.tsx",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -68993,7 +69067,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    19
+    20
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -69004,10 +69078,6 @@
     10
    ],
    [
-    "tests/check-performance-budget.node.mjs",
-    7
-   ],
-   [
     "src/components/feed/feedItems.ts",
     7
    ],
@@ -69016,7 +69086,23 @@
     7
    ],
    [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    6
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    6
+   ],
+   [
+    "src/App.tsx",
+    6
+   ],
+   [
     "docs/plano-z/02-blocos-C-D.md",
+    6
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
     6
    ],
    [
@@ -69024,27 +69110,15 @@
     6
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    5
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    5
-   ],
-   [
-    "src/App.tsx",
-    5
-   ],
-   [
     "e2e/feed-shell.mobile.spec.ts",
     5
    ],
    [
-    "scripts/analytics-contract-baseline.json",
+    "src/components/QuoteDrawer.tsx",
     4
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "scripts/analytics-contract-baseline.json",
     4
    ],
    [

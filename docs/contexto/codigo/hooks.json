@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 18,
+ "total": 19,
  "hooks": [
   {
    "arquivo": "src/components/feed/useFeedPosition.ts",
@@ -73,6 +73,28 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/context/brandKit.ts",
+   "hooks_exportados": [
+    "useBrandKit"
+   ],
+   "linhas": 44,
+   "dominio": "context",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/QuoteDrawer.tsx",
+    "src/components/account/MyMagazines.tsx",
+    "src/context/BrandKitContext.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/context/customerAuth.ts",
    "hooks_exportados": [
     "useCustomerAuth"
@@ -86,7 +108,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_arquivos": [
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CustomerRoute.tsx",
@@ -95,6 +117,7 @@
     "src/components/brand/BrandKitCard.tsx",
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/useFeedSource.ts",
+    "src/context/BrandKitContext.tsx",
     "src/context/CustomerAuthContext.tsx",
     "src/pages/AuthConfirmPage.tsx",
     "src/pages/CommemorativeDatesPage.tsx",
@@ -104,7 +127,7 @@
     "src/pages/QuotePage.tsx",
     "src/pages/SetPasswordPage.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/context/quoteCart.ts",

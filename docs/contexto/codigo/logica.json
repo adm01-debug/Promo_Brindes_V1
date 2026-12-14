@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 189,
+ "total": 190,
  "por_camada": {
   "api": 55,
-  "context": 3,
+  "context": 4,
   "lib": 128,
   "python": 3
  },
@@ -1804,6 +1804,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/context/brandKit.ts",
+   "camada": "context",
+   "exports": [
+    "ActiveBrand",
+    "BrandKitContext",
+    "BrandKitValue",
+    "useBrandKit"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components",
+    "components/account",
+    "context"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/context/customerAuth.ts",
    "camada": "context",
    "exports": [
@@ -1824,7 +1854,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components",
     "components/account",
@@ -1833,7 +1863,7 @@
     "context",
     "pages"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -2045,9 +2075,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/brand",
+    "context",
     "lib",
     "pages"
    ],
@@ -2086,12 +2117,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "components/account",
-    "components/brand"
+    "components/brand",
+    "context"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3750,11 +3781,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "context",
     "lib"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -3766,7 +3798,7 @@
     "magazineItemsFromQuoteItems"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 95,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4003,7 +4035,7 @@
     "MagazinePageKind"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 59,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
