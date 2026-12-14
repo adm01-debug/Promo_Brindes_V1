@@ -43,6 +43,8 @@ export const STORAGE_KEYS = {
   magazineLastPage: { name: 'promo-brindes:magazine-last-page:v1', storage: 'session', personal: false },
   // Z-193: modelo que a pessoa escolheu na previa da selecao; so uma etiqueta curta.
   magazineModel: { name: 'promo-brindes:magazine-model:v1', storage: 'local', personal: false },
+  // Z-283: ids dos cartoes de tendencia que a pessoa salvou; so etiquetas curtas.
+  trendIdeas: { name: 'promo-brindes:trend-ideas:v1', storage: 'local', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */

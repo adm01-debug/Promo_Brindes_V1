@@ -1,0 +1,16 @@
+{
+  "titulo": "Natal: fechar o ano com um objeto que fica",
+  "oQueEstaAcontecendo": "O Natal, em 25 de dezembro, é a última grande data do calendário comercial antes do recesso. É quando a marca ainda consegue falar com clientes e equipes no mesmo gesto.",
+  "porQueImportaParaUmaCampanha": "A entrega de fim de ano é a mais lembrada do calendário, e por isso pede a maior antecedência editorial do ano: de 8 a 14 semanas no calendário do site.",
+  "categoria": "Fim de ano",
+  "recorrente": {
+    "mes": 12,
+    "dia": 25
+  },
+  "fonte": {
+    "url": "https://cliente.sebraees.com.br/calendario-promocional",
+    "nome": "Calendário Promocional Sebrae",
+    "data": "2026-12-14"
+  },
+  "publicadoEm": "2026-12-14"
+}

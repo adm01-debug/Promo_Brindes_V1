@@ -69,6 +69,7 @@ const pages: Record<string, StaticPage> = {
   catalogos: { path: '/catalogos', title: `${CATALOGS_INDEX_TITLE} | ${SITE_NAME}`, description: CATALOGS_INDEX_DESCRIPTION },
   montarKit: publicPage('/montar-kit', publicPageMeta.montarKit),
   datas: publicPage('/datas-comemorativas', publicPageMeta.datas),
+  tendencias: publicPage('/tendencias', publicPageMeta.tendencias),
   sobre: publicPage('/sobre', publicPageMeta.sobre),
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
