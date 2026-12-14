@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)",
    "feat: integra estudio de marca, revista e swipe (16 PRs da cadeia numa so branch) (#655)",
    "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)",
    "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)",
-   "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)",
-   "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)"
+   "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

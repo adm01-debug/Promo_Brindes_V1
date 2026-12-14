@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee15f447a498c5fc78d5257d1f438d0b5f170470",
+  "commit": "4aad5dfc5cc261850566b15941f73de505eba3d5",
   "branch": "main",
-  "data_commit": "2026-12-14T12:58:43Z",
+  "data_commit": "2026-12-14T16:15:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4aad5df",
+    "data": "2026-12-14",
+    "assunto": "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)"
+   },
    {
     "sha": "ee15f44",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "7ce0262",
     "data": "2026-12-12",
     "assunto": "fix: entrada para a fila de contatos no back-office (#582)"
-   },
-   {
-    "sha": "644ed54",
-    "data": "2026-12-12",
-    "assunto": "feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/components/feed",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/styles.css",
@@ -192,14 +192,14 @@
     "mudancas": 28
    },
    {
-    "pasta": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 25
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "src/styles.css",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1488,
+  "arquivos_total": 1499,
   "arquivos_codigo": 786,
-  "linhas_codigo": 114228,
+  "linhas_codigo": 114236,
   "rotas": 50,
   "rotas_http_backend": 19,
   "vistas_por_id": 0,
@@ -604,7 +604,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 694
+   "linhas": 702
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 694
+   "linhas": 702
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
