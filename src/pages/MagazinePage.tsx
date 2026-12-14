@@ -175,8 +175,11 @@ export default function MagazinePage() {
     setFavorites((previous) => {
       const next = previous.includes(index) ? previous.filter((value) => value !== index) : [...previous, index].sort((a, b) => a - b);
       try {
+        // O token vem da URL: escrever direto em `map[token]` deixaria `__proto__`
+        // ou `constructor` virar propriedade perigosa (prototype pollution).
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(token)) return previous;
         const map = readFavoriteMap();
-        map[token] = next;
+        Object.defineProperty(map, token, { value: next, enumerable: true, configurable: true, writable: true });
         window.localStorage.setItem(STORAGE_KEYS.magazineFavorites.name, JSON.stringify(map));
       } catch {
         /* favoritar é conveniência: sem armazenamento a sessão continua */
