@@ -3,7 +3,7 @@ import { magazineModelSpec } from '../../lib/pg4/magazine/models';
 
 interface MagazineSheetProps {
   page: MagazinePage;
-  edition: Pick<MagazineEdition, 'title' | 'subject' | 'createdAt' | 'model' | 'items' | 'unavailable' | 'expiresAt'>;
+  edition: Pick<MagazineEdition, 'title' | 'subject' | 'createdAt' | 'model' | 'items' | 'unavailable' | 'expiresAt' | 'brand' | 'deadline' | 'contact'>;
   total: number;
   brand?: string | null;
   favorite?: boolean;
@@ -11,10 +11,18 @@ interface MagazineSheetProps {
 }
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+const shortDateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
 function portraitDate(value: string): string | null {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : dateFormat.format(date);
+}
+
+function shortDate(value: string): string | null {
+  // `AAAA-MM-DD` sem hora fica em UTC no fuso de Brasilia; ancorar ao meio-dia
+  // evita o dia anterior na pagina de aprovacao.
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00` : value);
+  return Number.isNaN(date.getTime()) ? null : shortDateFormat.format(date);
 }
 
 function pageLabel(page: MagazinePage, total: number): string {
@@ -29,6 +37,9 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
   const masthead = (brand ?? '').trim() || 'Promo Brindes';
   const portrait = portraitDate(edition.createdAt);
   const expires = edition.expiresAt ? portraitDate(edition.expiresAt) : null;
+  const audience = (edition.brand ?? '').trim();
+  const deadline = edition.deadline ? shortDate(edition.deadline) : null;
+  const contact = (edition.contact ?? '').trim();
 
   return (
     <section
@@ -42,6 +53,7 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
         <header className="magazine-sheet__masthead">
           <p className="magazine-sheet__brand">{masthead}</p>
           <h1 className="magazine-sheet__title">{edition.title}</h1>
+          {audience ? <p className="magazine-sheet__exclusive">Cat&aacute;logo exclusivo para {audience}</p> : null}
           {edition.subject ? <p className="magazine-sheet__subject">{edition.subject}</p> : null}
           <p className="magazine-sheet__portrait">
             {portrait ? <>Retrato de <time dateTime={edition.createdAt}>{portrait}</time></> : null}
@@ -116,7 +128,30 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
       {page.kind === 'fecho' ? (
         <div className="magazine-sheet__closing">
           <p className="magazine-sheet__brand">{masthead}</p>
-          <p className="magazine-sheet__closing-text">Gostou? Monte a sua revista com os brindes da sua campanha.</p>
+          <h2 className="magazine-sheet__closing-title">O que voc&ecirc; aprova</h2>
+          <dl className="magazine-sheet__approval">
+            <div>
+              <dt>Brindes</dt>
+<dd>{`${edition.items.length} ${edition.items.length === 1 ? 'referência' : 'referências'}`}</dd>
+            </div>
+            <div>
+              <dt>Pe&ccedil;as</dt>
+              <dd>{edition.items.reduce((sum, item) => sum + (Number.isFinite(item.quantity) ? item.quantity : 0), 0)} unidades</dd>
+            </div>
+            {deadline ? (
+              <div>
+                <dt>Prazo pretendido</dt>
+                <dd><time dateTime={edition.deadline ?? ''}>{deadline}</time></dd>
+              </div>
+            ) : null}
+            {contact ? (
+              <div>
+                <dt>Falar com</dt>
+                <dd>{contact}</dd>
+              </div>
+            ) : null}
+          </dl>
+          <p className="magazine-sheet__closing-text">Quantidades, personaliza&ccedil;&atilde;o e frete s&atilde;o confirmados no briefing. Gostou? Monte a sua revista com os brindes da sua campanha.</p>
           <a className="magazine-sheet__cta" href="/montar-kit">
             Monte a sua
           </a>

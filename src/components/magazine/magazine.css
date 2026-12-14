@@ -340,11 +340,56 @@
   align-items: flex-start;
 }
 
+/* Z-190: capa com o cliente e ultima pagina com o que ele aprova. */
+.magazine-sheet__exclusive {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--magazine-accent);
+}
+
+.magazine-sheet__closing-title {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.magazine-sheet__approval {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.magazine-sheet__approval > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.magazine-sheet__approval dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--magazine-muted);
+}
+
+.magazine-sheet__approval dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
 .magazine-sheet__closing-text {
   margin: 0;
   font-family: 'DM Serif Display', Georgia, serif;
-  font-size: clamp(1.6rem, 6vw, 2.8rem);
-  line-height: 1.1;
+  font-size: clamp(1.1rem, 3.6vw, 1.6rem);
+  line-height: 1.2;
 }
 
 .magazine-sheet__cta,
