@@ -117,6 +117,26 @@
   color: var(--magazine-muted);
 }
 
+/* Z-194/T07: canal discreto para quem recebe a revista e reconhece uma marca alheia. */
+.magazine-reader__report {
+  margin: 0;
+  padding: 0 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--magazine-muted);
+}
+
+.magazine-reader__report a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.magazine-reader__report a:hover,
+.magazine-reader__report a:focus-visible {
+  color: var(--magazine-accent);
+}
+
 .magazine-reader__state {
   padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
   max-width: 46rem;

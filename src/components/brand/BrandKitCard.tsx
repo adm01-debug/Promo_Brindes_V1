@@ -25,7 +25,7 @@ function plural(quantidade: number, singular: string, muitos: string): string {
 
 function recadoDaRetirada({ brandKitsDeleted, mockupsDeleted }: BrandKitConsentRevoke): string {
   if (brandKitsDeleted === 0 && mockupsDeleted === 0) {
-    return 'Consentimento retirado. Nãao havia marca guardada nesta conta; nada mais é usado pelo estúdio.';
+    return 'Consentimento retirado. Não havia marca guardada nesta conta; nada mais é usado pelo estúdio.';
   }
   return `Consentimento retirado: ${plural(brandKitsDeleted, 'marca', 'marcas')} e ${plural(mockupsDeleted, 'mockup', 'mockups')} apagados, e os arquivos saem do armazenamento em instantes.`;
 }
@@ -73,7 +73,7 @@ export function BrandKitCard() {
       setRecado(recadoDaRetirada(resultado));
     } catch (erro) {
       setRetirada('confirmar');
-      setFalha(erro instanceof Error ? erro.message : 'Nãao foi possível retirar o consentimento agora. Tente de novo.');
+      setFalha(erro instanceof Error ? erro.message : 'Não foi possível retirar o consentimento agora. Tente de novo.');
     }
   }
 
@@ -143,7 +143,7 @@ export function BrandKitCard() {
               <div className="customer-brand-consent__confirm">
                 <p>
                   Retirar o consentimento apaga {plural(marcasNaConta, 'marca guardada', 'marcas guardadas')} e os
-                  mockups feitos com elas, junto com os arquivos enviados. Nãao dá para desfazer.
+                  mockups feitos com elas, junto com os arquivos enviados. Não dá para desfazer.
                 </p>
                 <div className="customer-brand-consent__actions">
                   <button

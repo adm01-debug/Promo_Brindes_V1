@@ -84,7 +84,7 @@ describe('BrandKitCard', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /retirar consentimento do estúdio/i }));
     expect(screen.getByText(/apaga 1 marca guardada/i)).toBeInTheDocument();
-    expect(screen.getByText(/Nãao dá para desfazer/i)).toBeInTheDocument();
+    expect(screen.getByText(/Não dá para desfazer/i)).toBeInTheDocument();
     expect(revokeMyBrandKitConsent).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: /confirmar retirada/i }));
@@ -102,7 +102,7 @@ describe('BrandKitCard', () => {
     fireEvent.click(screen.getByRole('button', { name: /retirar consentimento do estúdio/i }));
     fireEvent.click(screen.getByRole('button', { name: /^cancelar$/i }));
 
-    expect(screen.queryByText(/Nãao dá para desfazer/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Não dá para desfazer/i)).not.toBeInTheDocument();
     expect(revokeMyBrandKitConsent).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: /retirar consentimento do estúdio/i })).toBeInTheDocument();
   });

@@ -6,6 +6,7 @@ import MagazineSheet from '../components/magazine/MagazineSheet';
 import '../components/magazine/magazine.css';
 import { trackFunnelEvent } from '../lib/analytics';
 import { fetchAllCategories, fetchProductsByIds } from '../lib/catalog';
+import { misuseReportHref } from '../lib/contactEmail';
 import { magazineFromQuoteItems } from '../lib/magazineFromSelection';
 import { MAGAZINE_MODEL_SPECS, magazineModelSpec } from '../lib/pg4/magazine/models';
 import type { MagazineEdition } from '../lib/pg4/magazine/types';
@@ -353,6 +354,9 @@ export default function MagazinePage() {
               Próxima página
             </button>
           </div>
+          <p className="magazine-reader__report">
+            <a href={misuseReportHref(token)}>Denunciar uso indevido de marca</a>
+          </p>
         </>
       ) : null}
     </main>
