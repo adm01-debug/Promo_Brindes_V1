@@ -6,22 +6,22 @@
    "src/pages (31)"
   ],
   "componentes": [
-   "src/components (65)",
+   "src/components (66)",
    "src/pages (31)",
    "src/context (3)"
   ],
   "hooks": [
-   "src/lib (13)",
+   "src/lib (14)",
    "src/components (3)",
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (128)",
+   "src/lib (129)",
    "api/_lib (36)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (204)",
+   "co-localizado (*.test) (206)",
    "tests/ (153)",
    "e2e/ (40)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (100)"
+  ".tsx (101)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)",
    "feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)",
    "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)",
    "feat: integra estudio de marca, revista e swipe (16 PRs da cadeia numa so branch) (#655)",
-   "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)",
-   "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)"
+   "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

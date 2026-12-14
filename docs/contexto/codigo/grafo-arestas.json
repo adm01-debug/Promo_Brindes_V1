@@ -497,6 +497,7 @@
    "src/components/ClearSelectionConfirm.tsx",
    "src/components/OverlayCloseButton.tsx",
    "src/components/QuoteReasonPicker.tsx",
+   "src/components/magazine/MagazineItemTuning.tsx",
    "src/components/magazine/MagazineModelPreview.tsx",
    "src/components/product/DownloadPackLink.tsx",
    "src/context/brandKit.ts",
@@ -506,6 +507,7 @@
    "src/lib/dialogLayer.ts",
    "src/lib/images.ts",
    "src/lib/magazineFromSelection.ts",
+   "src/lib/magazineItemTuning.ts",
    "src/lib/magazineModelPreference.ts",
    "src/lib/overlayDismiss.ts",
    "src/lib/productContent.ts",
@@ -550,10 +552,12 @@
   ],
   "src/components/account/MyMagazines.tsx": [
    "src/components/account/my-magazines.css",
+   "src/components/magazine/MagazineItemTuning.tsx",
    "src/context/brandKit.ts",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
    "src/lib/customerSelections.ts",
+   "src/lib/magazineItemTuning.ts",
    "src/lib/magazines.ts",
    "src/lib/sharedSelection.ts"
   ],

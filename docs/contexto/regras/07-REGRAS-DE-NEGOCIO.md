@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c4bf53ddf` · branch `main` · 2026-12-14 17:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3a8bb8452` · branch `main` · 2026-12-14 21:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2009,7 +2009,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4621 testes em 441 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4633 testes em 443 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2149,6 +2149,7 @@ _nenhum item encontrado_
 | `tests/ui/pagina-atual-e-aviso.test.ts` | 11 | N-131 · página atual nas três superfícies · a ficha de produto e as rotas filhas contam como a seção dona · o orçamento e a área do cliente contam com suas rotas filhas · o rodapé usa a mesma regra do menu … |
 | `site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql` | 10 | anon não marca intenção de disparo · worker limitado pode marcar a intenção antes de chamar a Meta · orçamento com opt-in WhatsApp é criado · worker reivindica o WhatsApp … |
 | `src/components/ProductDescription.test.tsx` | 10 | descrição compacta e segura do produto · preserva texto curto sem exigir expansão · usa o resumo editorial no estado compacto e revela a descrição integral · limita um resumo longo antes de revelar a descrição integral … |
+| `src/components/account/MyMagazines.test.tsx` | 10 | MyMagazines · sem login convida a entrar e nao consulta a conta · lista vazia explica o estado e mostra a marca aplicada · mostra modelo, aberturas e o link publico de cada revista … |
 | `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
@@ -2159,7 +2160,6 @@ _nenhum item encontrado_
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
-| `src/components/account/MyMagazines.test.tsx` | 9 | MyMagazines · sem login convida a entrar e nao consulta a conta · lista vazia explica o estado e mostra a marca aplicada · mostra modelo, aberturas e o link publico de cada revista … |
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
 | `src/lib/feedClassic.test.ts` | 9 | versao classica no celular (Z-080) · a janela da escolha e de 7 dias · ?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide · grava a escolha e le de volta dentro dos 7 dias … |
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um Ãºnico item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
@@ -2232,6 +2232,7 @@ _nenhum item encontrado_
 | `src/lib/feedRanking.test.ts` | 6 | ranking local da visita (Z-074) · mantem a ordem inicial quando o historico esta vazio · sobe para a frente o item parecido com o que foi visto · nao deixa mais de 40% de itens parecidos na janela da frente … |
 | `src/lib/feedViews.test.ts` | 6 | memoria de visualizacao do feed (Z-075) · conta uma vez por item, mesmo chamando de novo · sobrevive ao remonte da mesma sessao, lendo o sessionStorage · guarda no maximo 200 itens e mantem os mais recentes … |
 | `src/lib/kitDraft.test.ts` | 6 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
+| `src/lib/magazineItemTuning.test.ts` | 6 | ordem da revista · reconcilia mantendo a ordem escolhida e pondo item novo no fim · descarta chave que saiu da selecao · move um item para cima e para baixo … |
 | `src/lib/productPackData.test.ts` | 6 | buildPackData · leva ficha, prazo, mínimo e contato e deixa o preço fora · sem prazo na view usa a frase de consulta, nunca um número inventado · produto de cor única sai com ela, e sem cor fica o aviso de definir com o time … |
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
 | `src/lib/swipeDeck.test.ts` | 6 | baralho do modo escolha (Z-112) · usa o resultado filtrado quando ele já passa do mínimo · completa com curados sem filtro, sem repetir carta, e avisa (D03) · respeita o teto do baralho … |
@@ -2260,6 +2261,7 @@ _nenhum item encontrado_
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
+| `src/components/magazine/MagazineItemTuning.test.tsx` | 5 | MagazineItemTuning · pede a troca de ordem com as setas · desabilita as setas nas bordas · alterna item oculto e nomeia o botao pelo estado … |
 | `src/context/BrandKitContext.test.tsx` | 5 | BrandKitProvider · sem conta usa o rascunho local e nao consulta a conta · com conta usa o primeiro kit quando ninguem escolheu · a marca escolhida vale para a proxima visita … |
 | `src/context/QuoteCartAddNotice.test.tsx` | 5 | confirmação de produto adicionado (N-031) · abre o painel no primeiro item sem aviso de rodapé · no segundo item não abre o painel e confirma no rodapé · fechar a confirmação limpa o aviso … |
 | `src/lib/blurhash.test.ts` | 5 | blurhash · decodifica um hash conhecido em RGBA opaco do tamanho pedido · recusa hash vazio, curto ou fora do alfabeto base83 · ida e volta preserva a cor média … |
@@ -2311,9 +2313,7 @@ _nenhum item encontrado_
 | `src/components/QuoteDrawerMagazine.test.tsx` | 4 | QuoteDrawer — Ver como revista (Z-193) · abre a previa dos modelos ao clicar em Ver como revista · guarda o modelo escolhido antes de abrir · cria o link persistente e abre o leitor no modelo escolhido |
 | `src/components/RouteSkeleton.test.tsx` | 4 | esqueleto por rota (N-077) · reconhece a forma de cada destino · anuncia com texto real e mantém os quadros decorativos · a ficha reserva foto e painel |
 | `src/components/feed/FeedBar.test.tsx` | 4 | FeedBar (Z-053) · leva ao início, à busca, à seleção e ao login, mostrando o contador · troca o login pela conta quando o cliente já entrou · tem link para a versao completa e grava a escolha por 7 dias |
-| `src/components/feed/FeedJourneyChip.test.tsx` | 4 | FeedJourneyChip (Z-058) · nao aparece antes de uma escolha · mostra o nome da jornada escolhida · trocar devolve a pergunta |
-| `src/components/media/BlurImage.test.tsx` | 4 | BlurImage · sem blurhash mantém o quadro com proporção fixa e esconde o canvas · desenha o placeholder 32x32 e só mostra a foto depois do load · com blurhash inválido não tenta desenhar nada |
-| … +141 linhas — lista completa em `context.json` | | |
+| … +143 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

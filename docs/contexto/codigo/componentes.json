@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 100,
+ "total": 101,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -26,11 +26,12 @@
     "MyMagazines"
    ],
    "export_default": null,
-   "linhas": 315,
+   "linhas": 331,
    "dominio": "components/account",
    "hooks_locais": [
     "useBrandKit",
-    "useCustomerAuth"
+    "useCustomerAuth",
+    "useMagazineItemTuning"
    ],
    "tabelas": [],
    "edges": [],
@@ -615,6 +616,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/magazine/MagazineItemTuning.tsx",
+   "exports": [
+    "MagazineItemTuning"
+   ],
+   "export_default": "MagazineItemTuning",
+   "linhas": 69,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/magazine/MagazineModelPreview.tsx",
    "exports": [
     "MagazineModelPreview"
@@ -856,11 +871,12 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 481,
    "dominio": "components",
    "hooks_locais": [
     "useBrandKit",
     "useDialogLayer",
+    "useMagazineItemTuning",
     "useOverlayHistory",
     "useQuoteCart"
    ],

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 190,
+ "total": 191,
  "por_camada": {
   "api": 55,
   "context": 4,
-  "lib": 128,
+  "lib": 129,
   "python": 3
  },
  "arquivos": [
@@ -3816,6 +3816,38 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/magazineItemTuning.ts",
+   "camada": "lib",
+   "exports": [
+    "MagazineItemKeyOf",
+    "MagazineItemTuning",
+    "TuneableMagazineItem",
+    "applyMagazineOrder",
+    "moveMagazineItem",
+    "reconcileMagazineOrder",
+    "useMagazineItemTuning"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "components/account"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/magazineModelPreference.ts",
    "camada": "lib",
    "exports": [
@@ -4051,7 +4083,7 @@
     "lib/pg4",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

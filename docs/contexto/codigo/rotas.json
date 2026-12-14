@@ -1401,11 +1401,14 @@
    "redireciona": null,
    "hooks": [
     "useBrandKit",
+    "useCallback",
     "useContext",
     "useCustomerAuth",
     "useDialogLayer",
     "useEffect",
     "useLocation",
+    "useMagazineItemTuning",
+    "useMemo",
     "useNavigate",
     "useQuoteCart",
     "useRef",
@@ -1416,6 +1419,7 @@
     "useBrandKit",
     "useCustomerAuth",
     "useDialogLayer",
+    "useMagazineItemTuning",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1457,7 +1461,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 57
   },
   {
    "protegida": false,

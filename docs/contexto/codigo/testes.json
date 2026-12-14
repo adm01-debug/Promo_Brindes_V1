@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 457,
+ "total": 459,
  "por_tipo": {
   "contrato": 12,
   "e2e": 40,
   "pytest": 4,
-  "unit": 350
+  "unit": 352
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 204
+   "arquivos": 206
   },
   {
    "padrao": "tests/",
@@ -414,7 +414,7 @@
   {
    "arquivo": "src/components/account/MyMagazines.test.tsx",
    "tipo": "unit",
-   "linhas": 201,
+   "linhas": 219,
    "testa": [
     "src/components/account/MyMagazines.tsx",
     "src/context/BrandKitContext.tsx",
@@ -425,7 +425,7 @@
     "src/lib/magazines.ts",
     "src/lib/sharedSelection.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/AppErrorBoundary.test.tsx",
@@ -740,6 +740,16 @@
     "src/lib/hooks.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/magazine/MagazineItemTuning.test.tsx",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/components/magazine/MagazineItemTuning.tsx",
+    "src/lib/pg4/magazine/types.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/magazine/MagazineModelPreview.test.tsx",
@@ -1600,6 +1610,15 @@
     "src/types.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/magazineItemTuning.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/lib/magazineItemTuning.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/magazinePages.test.ts",
@@ -3970,6 +3989,7 @@
   "src/components/feed/renderers/QuestionFeedItem.tsx": 1,
   "src/components/feed/useFeedSource.ts": 1,
   "src/components/gesture/useSwipeCard.ts": 1,
+  "src/components/magazine/MagazineItemTuning.tsx": 1,
   "src/components/magazine/MagazineModelPreview.tsx": 1,
   "src/components/magazine/MagazineSheet.tsx": 1,
   "src/components/media/BlurImage.tsx": 1,
@@ -4037,13 +4057,14 @@
   "src/lib/kitDraft.ts": 2,
   "src/lib/localStore.ts": 9,
   "src/lib/magazineFromSelection.ts": 1,
+  "src/lib/magazineItemTuning.ts": 1,
   "src/lib/magazineModelPreference.ts": 1,
   "src/lib/magazines.ts": 1,
   "src/lib/navigation.ts": 3,
   "src/lib/overlayDismiss.ts": 1,
   "src/lib/personalDataReset.ts": 3,
   "src/lib/pg4/magazine/pagination.ts": 1,
-  "src/lib/pg4/magazine/types.ts": 3,
+  "src/lib/pg4/magazine/types.ts": 4,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
   "src/lib/productContent.ts": 4,

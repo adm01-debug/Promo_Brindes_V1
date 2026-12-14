@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 19,
+ "total": 20,
  "hooks": [
   {
    "arquivo": "src/components/feed/useFeedPosition.ts",
@@ -252,6 +252,28 @@
     "src/pages/SwipePage.tsx"
    ],
    "coberto_por_testes": 8
+  },
+  {
+   "arquivo": "src/lib/magazineItemTuning.ts",
+   "hooks_exportados": [
+    "useMagazineItemTuning"
+   ],
+   "linhas": 97,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/QuoteDrawer.tsx",
+    "src/components/account/MyMagazines.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/lib/useBackgroundInert.ts",

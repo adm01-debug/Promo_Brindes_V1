@@ -252,7 +252,7 @@
    "modulo": "components",
    "arquivos": 40,
    "testes": 32,
-   "linhas": 4287,
+   "linhas": 4303,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -270,6 +270,7 @@
     "useFeedPosition",
     "useFeedSource",
     "useIsMobileViewport",
+    "useMagazineItemTuning",
     "useOccasionFavorites",
     "useOnlineStatus",
     "useOverlayHistory",
@@ -369,14 +370,15 @@
    "modulo": "components/account",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 315,
+   "linhas": 331,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
     "useBrandKit",
-    "useCustomerAuth"
+    "useCustomerAuth",
+    "useMagazineItemTuning"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -425,6 +427,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/magazine",
     "context",
     "lib"
    ],
@@ -602,13 +605,13 @@
   },
   {
    "modulo": "components/magazine",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 265,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 334,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -640,6 +643,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/account",
     "pages"
    ],
    "depende_de_modulos": [
@@ -860,9 +864,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 123,
-   "testes": 106,
-   "linhas": 13889,
+   "arquivos": 124,
+   "testes": 107,
+   "linhas": 13986,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -893,6 +897,7 @@
     "useCatalog",
     "useCategories",
     "useProduct",
+    "useMagazineItemTuning",
     "useBackgroundInert",
     "useCatalogPageState",
     "useInitialSuccessScroll",
@@ -1196,6 +1201,7 @@
     "useFeedSource",
     "useInitialSuccessScroll",
     "useIsMobileViewport",
+    "useMagazineItemTuning",
     "useOccasionFavorites",
     "useOverlayHistory",
     "useProduct",

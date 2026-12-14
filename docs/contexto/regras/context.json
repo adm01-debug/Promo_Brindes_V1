@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0c4bf53ddfc825fc388f07989cfea21ca4bf377e",
+  "sha": "e3a8bb8452037fa2e40a53a5b7d41ea76d7d14e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 17:58 UTC",
-  "files_total": 1317,
-  "code_files": 949,
-  "code_lines": 142601,
+  "generated_at": "2026-12-14 21:06 UTC",
+  "files_total": 1321,
+  "code_files": 953,
+  "code_lines": 142908,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "0175a9ce11eea65d",
+ "facts_hash": "41dd5b5c7ccd9721",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 468,
-   ".tsx": 217,
+   ".ts": 470,
+   ".tsx": 219,
    ".sql": 158,
    ".mjs": 97,
    ".py": 8,
@@ -10368,7 +10368,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 45
+    "deps_count": 47
    },
    {
     "path": "",
@@ -10894,7 +10894,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 51
+    "deps_count": 53
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -11393,7 +11393,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 135,
+  "components_count": 137,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11442,6 +11442,10 @@
    {
     "name": "useProduct",
     "file": "src/lib/hooks.ts"
+   },
+   {
+    "name": "useMagazineItemTuning",
+    "file": "src/lib/magazineItemTuning.ts"
    },
    {
     "name": "useBackgroundInert",
@@ -11921,7 +11925,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25808,
+   "lines": 25815,
    "tables": [
     "a",
     "contacts",
@@ -12293,8 +12297,8 @@
   },
   {
    "module": "src/components",
-   "files": 125,
-   "lines": 12963,
+   "files": 127,
+   "lines": 13135,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12491,8 +12495,8 @@
   },
   {
    "module": "src/lib",
-   "files": 236,
-   "lines": 22791,
+   "files": 238,
+   "lines": 22919,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -28646,6 +28650,10 @@
    },
    {
     "file": "src/components/account/MyMagazines.test.tsx",
+    "name": "guarda a revista na ordem escolhida e sem os produtos ocultos"
+   },
+   {
+    "file": "src/components/account/MyMagazines.test.tsx",
     "name": "acima de oito produtos guarda a revista sem link publico"
    },
    {
@@ -29047,6 +29055,26 @@
    {
     "file": "src/components/gesture/useSwipeCard.test.ts",
     "name": "teclado usa a mesma decisão do gesto"
+   },
+   {
+    "file": "src/components/magazine/MagazineItemTuning.test.tsx",
+    "name": "MagazineItemTuning"
+   },
+   {
+    "file": "src/components/magazine/MagazineItemTuning.test.tsx",
+    "name": "pede a troca de ordem com as setas"
+   },
+   {
+    "file": "src/components/magazine/MagazineItemTuning.test.tsx",
+    "name": "desabilita as setas nas bordas"
+   },
+   {
+    "file": "src/components/magazine/MagazineItemTuning.test.tsx",
+    "name": "alterna item oculto e nomeia o botao pelo estado"
+   },
+   {
+    "file": "src/components/magazine/MagazineItemTuning.test.tsx",
+    "name": "nao renderiza nada com um produto so"
    },
    {
     "file": "src/components/magazine/MagazineModelPreview.test.tsx",
@@ -31343,6 +31371,30 @@
    {
     "file": "src/lib/magazineFromSelection.test.ts",
     "name": "usa título padrão e conta as referências que saíram do catálogo"
+   },
+   {
+    "file": "src/lib/magazineItemTuning.test.ts",
+    "name": "ordem da revista"
+   },
+   {
+    "file": "src/lib/magazineItemTuning.test.ts",
+    "name": "reconcilia mantendo a ordem escolhida e pondo item novo no fim"
+   },
+   {
+    "file": "src/lib/magazineItemTuning.test.ts",
+    "name": "descarta chave que saiu da selecao"
+   },
+   {
+    "file": "src/lib/magazineItemTuning.test.ts",
+    "name": "move um item para cima e para baixo"
+   },
+   {
+    "file": "src/lib/magazineItemTuning.test.ts",
+    "name": "nao move alem das bordas"
+   },
+   {
+    "file": "src/lib/magazineItemTuning.test.ts",
+    "name": "aplica a ordem guardada sobre a lista atual"
    },
    {
     "file": "src/lib/magazinePages.test.ts",
@@ -50688,7 +50740,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 712,
+   "lines": 719,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -56999,7 +57051,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 465,
+   "lines": 481,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -57272,7 +57324,7 @@
   },
   "src/components/account/MyMagazines.test.tsx": {
    "path": "src/components/account/MyMagazines.test.tsx",
-   "lines": 201,
+   "lines": 219,
    "is_test": true,
    "tests": [
     "MyMagazines",
@@ -57281,6 +57333,7 @@
     "mostra modelo, aberturas e o link publico de cada revista",
     "abre a revista da conta no leitor publico, com o modelo escolhido",
     "guarda a revista com link quando a selecao cabe no limite publico",
+    "guarda a revista na ordem escolhida e sem os produtos ocultos",
     "acima de oito produtos guarda a revista sem link publico",
     "arquiva e so exclui depois da confirmacao em dois passos",
     "erro do servidor aparece no aviso e mantem a lista"
@@ -57288,7 +57341,7 @@
   },
   "src/components/account/MyMagazines.tsx": {
    "path": "src/components/account/MyMagazines.tsx",
-   "lines": 315,
+   "lines": 331,
    "exports": [
     "function MyMagazines"
    ],
@@ -57921,6 +57974,25 @@
    "percents": [
     "* 35% da largura, de uma sacudida rápida (toque) ou de 80 px com mouse/touchpad",
     "/** Largura da carta em px, para o limiar de 35%. */"
+   ]
+  },
+  "src/components/magazine/MagazineItemTuning.test.tsx": {
+   "path": "src/components/magazine/MagazineItemTuning.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "MagazineItemTuning",
+    "pede a troca de ordem com as setas",
+    "desabilita as setas nas bordas",
+    "alterna item oculto e nomeia o botao pelo estado",
+    "nao renderiza nada com um produto so"
+   ]
+  },
+  "src/components/magazine/MagazineItemTuning.tsx": {
+   "path": "src/components/magazine/MagazineItemTuning.tsx",
+   "lines": 69,
+   "exports": [
+    "function MagazineItemTuning"
    ]
   },
   "src/components/magazine/MagazineModelPreview.test.tsx": {
@@ -61310,6 +61382,35 @@
    ],
    "rule_comments": [
     "* Prazo pretendido, AAAA-MM-DD. */"
+   ]
+  },
+  "src/lib/magazineItemTuning.test.ts": {
+   "path": "src/lib/magazineItemTuning.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "ordem da revista",
+    "reconcilia mantendo a ordem escolhida e pondo item novo no fim",
+    "descarta chave que saiu da selecao",
+    "move um item para cima e para baixo",
+    "nao move alem das bordas",
+    "aplica a ordem guardada sobre a lista atual"
+   ]
+  },
+  "src/lib/magazineItemTuning.ts": {
+   "path": "src/lib/magazineItemTuning.ts",
+   "lines": 97,
+   "exports": [
+    "interface TuneableMagazineItem",
+    "type MagazineItemKeyOf",
+    "function reconcileMagazineOrder",
+    "function moveMagazineItem",
+    "function applyMagazineOrder",
+    "interface MagazineItemTuning",
+    "function useMagazineItemTuning"
+   ],
+   "hooks": [
+    "useMagazineItemTuning"
    ]
   },
   "src/lib/magazineModelPreference.ts": {
@@ -68348,10 +68449,30 @@
   }
  },
  "git": {
-  "sha": "0c4bf53ddfc825fc388f07989cfea21ca4bf377e",
+  "sha": "e3a8bb8452037fa2e40a53a5b7d41ea76d7d14e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "e3a8bb8",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/account/MyMagazines.test.tsx",
+     "src/components/account/MyMagazines.tsx",
+     "src/components/magazine/MagazineItemTuning.test.tsx",
+     "src/components/magazine/MagazineItemTuning.tsx",
+     "src/components/magazine/MagazineSheet.tsx",
+     "src/components/magazine/magazine.css",
+     "src/lib/magazineItemTuning.test.ts",
+     "src/lib/magazineItemTuning.ts"
+    ]
+   },
    {
     "sha": "0c4bf53",
     "date": "2026-12-14",
@@ -69048,16 +69169,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/audits/zero-perda/2026-12-13-fechamento.md"
     ]
-   },
-   {
-    "sha": "883aa78",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -69067,11 +69178,11 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    20
+    19
    ],
    [
     "scripts/check-performance-budget.mjs",
-    13
+    14
    ],
    [
     "src/components/feed/useFeedSource.ts",
@@ -69110,12 +69221,12 @@
     6
    ],
    [
-    "e2e/feed-shell.mobile.spec.ts",
+    "src/components/QuoteDrawer.tsx",
     5
    ],
    [
-    "src/components/QuoteDrawer.tsx",
-    4
+    "e2e/feed-shell.mobile.spec.ts",
+    5
    ],
    [
     "scripts/analytics-contract-baseline.json",
@@ -69134,11 +69245,11 @@
     4
    ],
    [
-    "docs/audits/zero-perda/2026-12-14-reavaliacao-descartes.md",
+    "src/components/account/MyMagazines.test.tsx",
     3
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
+    "src/components/account/MyMagazines.tsx",
     3
    ]
   ]
