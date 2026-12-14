@@ -1,0 +1,39 @@
+/* Estúdio da marca (Z-240..Z-242): a casa da tela que o código de imagem esperava. */
+.studio-hero { padding-block: clamp(48px, 7vw, 96px); background: var(--ink); color: var(--white); }
+.studio-hero__inner { max-width: 880px; }
+.studio-hero h1 { margin: 0 0 18px; font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.055em; line-height: 0.96; }
+.studio-hero h1 em { color: var(--green); font-style: normal; }
+.studio-hero p { max-width: 620px; margin: 0; color: #c3c8c3; line-height: 1.65; }
+.studio-hero .section-kicker { color: var(--ink); }
+
+.studio-section + .studio-section { border-top: 1px solid var(--line); }
+.studio-section__heading { max-width: 660px; margin-bottom: 30px; }
+.studio-section__heading h2 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.4vw, 3rem); letter-spacing: -0.04em; }
+.studio-section__heading p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+.studio-kit { display: grid; gap: 22px; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 26px; background: var(--white); border: 1px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); }
+.studio-kit__logo { display: grid; gap: 8px; place-items: start; padding: 18px; background: var(--paper-deep); border-radius: 12px; }
+.studio-kit__logo img { max-width: 220px; max-height: 120px; width: auto; height: auto; object-fit: contain; }
+.studio-kit__logo strong { font-family: var(--font-display); font-size: 1.15rem; }
+.studio-kit__logo span { color: var(--muted); font-size: 0.82rem; }
+.studio-kit__colors { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.studio-kit__colors li { display: flex; gap: 14px; align-items: center; }
+.studio-kit__chip { flex: 0 0 auto; width: 48px; height: 48px; border: 1px solid var(--ink); border-radius: 10px; }
+.studio-kit__colors code { font-size: 0.95rem; font-weight: 700; }
+.studio-kit__colors .section-kicker { margin-bottom: 4px; padding: 3px 7px; }
+.studio-kit__actions { grid-column: 1 / -1; }
+
+.studio-empty { display: grid; gap: 10px; justify-items: start; padding: 34px; background: var(--paper-deep); border: 1px dashed var(--ink); border-radius: var(--radius); }
+.studio-empty span { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; color: var(--muted); }
+.studio-empty h2 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; }
+.studio-empty p { margin: 0; color: var(--muted); }
+
+.studio-section--note { background: var(--paper-deep); }
+.studio-section--note h2 { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; font-size: 1.3rem; }
+.studio-section--note ul { display: grid; gap: 8px; max-width: 700px; margin: 0 0 16px; padding-left: 20px; color: var(--ink-soft); line-height: 1.55; }
+.studio-section__hint { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--muted); font-size: 0.86rem; }
+
+@media (max-width: 760px) {
+  .studio-kit { grid-template-columns: 1fr; padding: 18px; }
+  .studio-kit__actions .button { width: 100%; }
+}

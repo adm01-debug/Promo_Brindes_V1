@@ -45,3 +45,6 @@ graphify-local-out/
 # conteudo gerado no build (scripts/stage-content.mjs) — nunca versionados.
 /.cache/
 api/_lib/content.generated.json
+
+# impeccable: cache local do revisor de design, nao versionado
+.impeccable/

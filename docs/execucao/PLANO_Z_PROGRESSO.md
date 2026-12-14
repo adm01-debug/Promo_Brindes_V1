@@ -263,10 +263,10 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-236 | Login progressivo: pedir conta só no primeiro "guardar" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-237 | Entrar com Google e Microsoft (ZD-06) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-238 | Importar o estado local para a conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-239 | DDL lote ZD-07: tabelas do estúdio | entregue na main (aplicacao em producao depende da #535) | #535 | - | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` (6 tabelas, 2 RPCs, `storage_deletion_queue` e erasure estendido) e `20261212150000_bump_privacy_notice_brand_studio.sql` já estão na main; a aplicação no banco do site depende da autorização da #535 |
-| Z-240 | Upload do logo com consentimento | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-241 | Fundo branco → transparente | parcial: codigo na main, sem tela que o use (depende da Z-239/Z-240) | #617 | 238e2609 | `src/lib/image/whiteToAlpha.ts` e `.test.ts` na main; nenhum importador em `src/` — só entra em uso com o upload do logo (Z-240) |
-| Z-242 | Cores do logo sem IA | parcial: codigo na main, sem tela que o use (depende da Z-239/Z-240) | #617 | 238e2609 | `src/lib/image/palette.ts` e `.test.ts` na main; nenhum importador em `src/` — só entra em uso com o upload do logo (Z-240) |
+| Z-239 | DDL lote ZD-07: tabelas do estúdio | entregue e aplicada em produção | #541 | 3efd125e | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` (6 tabelas, 2 RPCs, `storage_deletion_queue` e erasure estendido) e `20261212150000_bump_privacy_notice_brand_studio.sql` estão na main e no banco do site: `increment_magazine_open()` e `revoke_my_brand_kit_consent()` respondem no PostgREST de `xlzmclcjdncjfdrjxclt` desde 14/12/2026 |
+| Z-240 | Upload do logo com consentimento | entregue | #626 | 95952494 | `src/components/brand/LogoUpload.tsx` (direitos declarados antes de guardar, previa, contraste AA) + `src/lib/brandKit.ts` (2 MB, PNG/JPG/SVG, consentimento) na rota `/estudio` |
+| Z-241 | Fundo branco -> transparente | entregue | #626 | 95952494 | `whiteToAlphaCanvas` dentro de `analyzeLogo` com controle 200-255 (padrao 245) e desfazer; aceita o canvas composto |
+| Z-242 | Cores do logo sem IA | entregue | #626 | 95952494 | `extractPalette` le a paleta do canvas e a UI mostra as 5 cores com a primaria e a secundaria escolhidas a mao |
 | Z-243 | Kit de marca aplicado em tudo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-244 | "Ver com minha marca": motor de composição | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-245 | "Ver com minha marca" na página de produto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

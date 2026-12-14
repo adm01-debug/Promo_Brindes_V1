@@ -14,13 +14,20 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // 14/12/2026 (Z-056/Z-057): o item de prazo e a capa sem `Cód.` medem 1267,2 KiB
 // de JS — teto 1270/1277, mantendo a folga de 7 KiB do pior caso; teto sem teste
 // apodrece em silencio.
+// 14/12/2026 (Z-240/Z-241/Z-242, estudio da marca): medido depois do rebuild
+// sobre a main que ja tinha a Z-066. Producao: CSS 231,5 KiB raw / 40,3 Brotli e
+// JS 1287,6 / 374,5; pior caso (tres flags): JS 1295,1 / 376,4 e entrada 342,6.
+// Tetos 1290/1298 e 377/379 deixam ~2,4 a ~2,9 KiB de folga em cada perfil, o
+// criterio das recalibracoes anteriores; CSS 234/42 mantem ~2,5 e ~1,7 KiB.
+// O teto da entrada fica em 344 KiB porque a #624 (Z-066) levou a lista de
+// curadoria a 342,1 KiB medidos.
 const BUDGET_LIMITS = {
-  cssRaw: 232,
-  cssBrotli: 40,
-  javascriptRaw: 1270,
-  javascriptRawWorstCase: 1277,
-  javascriptBrotli: 369,
-  javascriptBrotliWorstCase: 371,
+  cssRaw: 234,
+  cssBrotli: 42,
+  javascriptRaw: 1290,
+  javascriptRawWorstCase: 1298,
+  javascriptBrotli: 377,
+  javascriptBrotliWorstCase: 379,
   entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,
@@ -423,12 +430,6 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
-  // Recalibrado em 13/12/2026 de 342 para 344 KiB (Z-066): a curadoria do feed
-  // (lista de SKUs + ordem lida de content/curados.json no import) somou 0,2 KiB
-  // raw ao chunk de entrada — build com as flags do CI mediu 342,2 KiB aqui e no
-  // runner, sobre 342,0 KiB da main (61c6c5f2) no mesmo build comparado. Como a
-  // main ja vivia a 0,03 KiB do teto, a etapa nao passava sem recalibrar. O teto
-  // de Brotli da entrada NAO mudou: 92,4 KiB medidos contra o limite de 94.
   assertBudget('Bundle de entrada', entry, rawBytes(BUDGET_LIMITS.entryRaw));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o
