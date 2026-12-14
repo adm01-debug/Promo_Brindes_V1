@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 17,
+ "total": 18,
  "hooks": [
   {
    "arquivo": "src/components/feed/useFeedPosition.ts",
@@ -31,7 +31,7 @@
    "hooks_exportados": [
     "useFeedSource"
    ],
-   "linhas": 141,
+   "linhas": 156,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],
@@ -50,6 +50,29 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/components/gesture/useSwipeCard.ts",
+   "hooks_exportados": [
+    "useSwipeCard"
+   ],
+   "linhas": 185,
+   "dominio": "components/gesture",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/swipe/SwipeCard.tsx",
+    "src/pages/SwipePage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/context/customerAuth.ts",
    "hooks_exportados": [
     "useCustomerAuth"
@@ -63,10 +86,13 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CustomerRoute.tsx",
+    "src/components/account/MyMagazines.tsx",
+    "src/components/brand/BrandKitAccount.tsx",
+    "src/components/brand/BrandKitCard.tsx",
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/useFeedSource.ts",
     "src/context/CustomerAuthContext.tsx",
@@ -78,14 +104,14 @@
     "src/pages/QuotePage.tsx",
     "src/pages/SetPasswordPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/context/quoteCart.ts",
    "hooks_exportados": [
     "useQuoteCart"
    ],
-   "linhas": 50,
+   "linhas": 56,
    "dominio": "context",
    "tabelas": [],
    "rpcs": [],
@@ -94,7 +120,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
@@ -102,6 +128,7 @@
     "src/components/SavedSelections.tsx",
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/FeedItemActions.tsx",
+    "src/components/feed/renderers/ClosingFeedItem.tsx",
     "src/components/feed/renderers/ProductFeedItem.tsx",
     "src/components/feed/useFeedSource.ts",
     "src/context/QuoteCartContext.tsx",
@@ -110,10 +137,12 @@
     "src/pages/FeedPage.tsx",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx",
+    "src/pages/QuizPage.tsx",
     "src/pages/QuotePage.tsx",
-    "src/pages/SharedSelectionPage.tsx"
+    "src/pages/SharedSelectionPage.tsx",
+    "src/pages/SwipePage.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/lib/catalogInfinite.ts",
@@ -185,7 +214,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 11,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/feed/useFeedSource.ts",
@@ -195,7 +224,9 @@
     "src/pages/HomePage.tsx",
     "src/pages/IdeaLandingPage.tsx",
     "src/pages/KitBuilderPage.tsx",
-    "src/pages/ProductPage.tsx"
+    "src/pages/ProductPage.tsx",
+    "src/pages/QuizPage.tsx",
+    "src/pages/SwipePage.tsx"
    ],
    "coberto_por_testes": 8
   },

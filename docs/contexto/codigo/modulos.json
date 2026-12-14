@@ -5,13 +5,14 @@
  "modulos": [
   {
    "modulo": "api",
-   "arquivos": 18,
+   "arquivos": 19,
    "testes": 0,
-   "linhas": 2825,
+   "linhas": 2952,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
     "POST /api/briefing-assets",
+    "POST /api/campaign-token",
     "GET /api/commercial-alerts",
     "POST /api/contact-requests",
     "GET /api/cron-watchdog",
@@ -145,9 +146,9 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 35,
+   "arquivos": 36,
    "testes": 0,
-   "linhas": 4165,
+   "linhas": 4185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -250,8 +251,8 @@
   {
    "modulo": "components",
    "arquivos": 40,
-   "testes": 31,
-   "linhas": 4215,
+   "testes": 32,
+   "linhas": 4281,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -284,10 +285,13 @@
     "cancel_site_notification_backlog",
     "create_my_briefing_asset",
     "delete_my_briefing_asset",
+    "delete_my_magazine",
     "delete_my_selection",
+    "duplicate_my_magazine",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
     "list_my_briefing_assets",
+    "list_my_magazines",
     "list_my_occasion_favorites",
     "list_my_selections",
     "list_site_contact_requests",
@@ -296,7 +300,9 @@
     "publish_site_quote_proposal",
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
+    "save_my_magazine",
     "save_my_selection",
+    "set_my_magazine_archived",
     "set_my_occasion_favorite",
     "set_my_selection_archived",
     "update_site_contact_status",
@@ -341,6 +347,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/magazine",
     "components/product",
     "context",
     "lib",
@@ -354,26 +361,55 @@
    ]
   },
   {
-   "modulo": "components/brand",
-   "arquivos": 2,
+   "modulo": "components/account",
+   "arquivos": 1,
    "testes": 1,
-   "linhas": 358,
+   "linhas": 296,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
-   "hooks_locais": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_magazine",
+    "delete_my_selection",
+    "duplicate_my_magazine",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "list_my_selections",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
+    "save_my_selection",
+    "set_my_magazine_archived",
+    "set_my_selection_archived"
+   ],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
    "flags": [
     "EXPERIMENTS_ENABLED"
    ],
-   "papeis": [],
+   "papeis": [
+    "anon"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -383,6 +419,62 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "context",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/brand",
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 730,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "context",
     "lib",
     "lib/image"
    ],
@@ -394,8 +486,8 @@
   {
    "modulo": "components/feed",
    "arquivos": 18,
-   "testes": 10,
-   "linhas": 1704,
+   "testes": 11,
+   "linhas": 1766,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -417,16 +509,31 @@
    ],
    "edges": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "VITE_PRODUCT_CATALOG_RESOURCE",
     "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL"
    ],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
@@ -451,6 +558,89 @@
     "lucide-react",
     "react-router-dom"
    ]
+  },
+  {
+   "modulo": "components/gesture",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 185,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useSwipeCard"
+   ],
+   "hooks_definidos": [
+    "useSwipeCard"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/swipe",
+    "pages"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "components/magazine",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 255,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib",
+    "lib/pg4"
+   ],
+   "pacotes_externos": []
   },
   {
    "modulo": "components/media",
@@ -480,6 +670,7 @@
    },
    "importado_por_outros_modulos": [
     "components/feed",
+    "components/swipe",
     "pages"
    ],
    "depende_de_modulos": [
@@ -536,10 +727,47 @@
    ]
   },
   {
+   "modulo": "components/swipe",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 67,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useSwipeCard"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/gesture",
+    "components/media"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "context",
    "arquivos": 5,
    "testes": 5,
-   "linhas": 581,
+   "linhas": 613,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -559,25 +787,37 @@
     "correct_my_data",
     "correct_my_quote_phone",
     "delete_my_data",
+    "delete_my_magazine",
+    "duplicate_my_magazine",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "list_my_magazines",
     "request_my_quote_adjustment",
+    "save_my_magazine",
+    "set_my_magazine_archived",
     "withdraw_my_quote_contact_consent",
     "withdraw_my_whatsapp_consent"
    ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
     "VITE_SITE_DEPLOYMENT_ENV",
     "VITE_SITE_PREVIEW_PROJECT_REF",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL"
    ],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
@@ -589,6 +829,8 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/account",
+    "components/brand",
     "components/feed",
     "lib",
     "pages"
@@ -602,9 +844,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 115,
-   "testes": 100,
-   "linhas": 12850,
+   "arquivos": 123,
+   "testes": 106,
+   "linhas": 13884,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -655,16 +897,21 @@
     "correct_my_data",
     "correct_my_quote_phone",
     "create_my_briefing_asset",
+    "delete_my_brand_kit",
     "delete_my_briefing_asset",
     "delete_my_data",
+    "delete_my_magazine",
     "delete_my_selection",
+    "duplicate_my_magazine",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
+    "list_my_brand_kits",
     "list_my_briefing_assets",
+    "list_my_magazines",
     "list_my_occasion_favorites",
     "list_my_selections",
     "list_site_contact_requests",
@@ -674,7 +921,11 @@
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
     "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
     "save_my_selection",
+    "set_my_magazine_archived",
     "set_my_occasion_favorite",
     "set_my_selection_archived",
     "update_site_contact_status",
@@ -720,16 +971,21 @@
      "correct_my_data",
      "correct_my_quote_phone",
      "create_my_briefing_asset",
+     "delete_my_brand_kit",
      "delete_my_briefing_asset",
      "delete_my_data",
+     "delete_my_magazine",
      "delete_my_selection",
+     "duplicate_my_magazine",
      "export_my_data",
      "get_my_data_access",
      "get_my_quote_request",
      "get_my_quote_requests",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
+     "list_my_brand_kits",
      "list_my_briefing_assets",
+     "list_my_magazines",
      "list_my_occasion_favorites",
      "list_my_selections",
      "list_site_contact_requests",
@@ -739,7 +995,11 @@
      "reply_site_quote_adjustment",
      "reprocess_site_notification_deliveries",
      "request_my_quote_adjustment",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit",
+     "save_my_magazine",
      "save_my_selection",
+     "set_my_magazine_archived",
      "set_my_occasion_favorite",
      "set_my_selection_archived",
      "update_site_contact_status",
@@ -750,17 +1010,21 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/account",
     "components/brand",
     "components/feed",
+    "components/magazine",
     "components/media",
     "components/product",
     "context",
+    "lib/pg4",
     "pages"
    ],
    "depende_de_modulos": [
     "components/feed",
     "context",
     "lib/image",
+    "lib/pg4",
     "pages",
     "shared"
    ],
@@ -803,19 +1067,69 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/pg4",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 153,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/magazine",
+    "lib",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "pages",
-   "arquivos": 25,
-   "testes": 27,
-   "linhas": 6229,
+   "arquivos": 31,
+   "testes": 32,
+   "linhas": 7965,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
     "Contato",
     "Datas comemorativas",
     "Ideias",
+    "Modo escolha",
     "Montar kit",
     "Novidades",
-    "Produtos"
+    "Produtos",
+    "Tendências"
    ],
    "telas": [
     "/",
@@ -823,12 +1137,14 @@
     "/admin/contatos",
     "/admin/orcamentos",
     "/auth/confirm",
+    "/campanha/:token",
     "/catalogo",
     "/catalogos",
     "/contato",
     "/datas-comemorativas",
     "/definir-senha",
     "/entrar",
+    "/escolher",
     "/estudio",
     "/feed",
     "/ideias",
@@ -841,11 +1157,15 @@
     "/orcamento/enviado/:protocol",
     "/privacidade",
     "/produto/:identifier",
+    "/quiz",
+    "/revista/:token",
+    "/revista/:token/imprimir",
     "/selecoes/compartilhada",
-    "/sobre"
+    "/sobre",
+    "/tendencias"
    ],
    "rotas_http": [],
-   "componentes": 25,
+   "componentes": 31,
    "hooks_locais": [
     "useAllCategories",
     "useBackgroundInert",
@@ -864,6 +1184,7 @@
     "useProduct",
     "useQuoteCart",
     "useSlowLoadingNotice",
+    "useSwipeCard",
     "useUnsavedExitGuard"
    ],
    "hooks_definidos": [],
@@ -876,16 +1197,21 @@
     "correct_my_data",
     "correct_my_quote_phone",
     "create_my_briefing_asset",
+    "delete_my_brand_kit",
     "delete_my_briefing_asset",
     "delete_my_data",
+    "delete_my_magazine",
     "delete_my_selection",
+    "duplicate_my_magazine",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
+    "list_my_brand_kits",
     "list_my_briefing_assets",
+    "list_my_magazines",
     "list_my_occasion_favorites",
     "list_my_selections",
     "list_site_contact_requests",
@@ -895,7 +1221,11 @@
     "reply_site_quote_adjustment",
     "reprocess_site_notification_deliveries",
     "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
     "save_my_selection",
+    "set_my_magazine_archived",
     "set_my_occasion_favorite",
     "set_my_selection_archived",
     "update_site_contact_status",
@@ -943,12 +1273,17 @@
    "depende_de_modulos": [
     "api/_lib",
     "components",
+    "components/account",
     "components/brand",
     "components/feed",
+    "components/gesture",
+    "components/magazine",
     "components/media",
     "components/product",
+    "components/swipe",
     "context",
     "lib",
+    "lib/pg4",
     "shared"
    ],
    "pacotes_externos": [
@@ -958,9 +1293,9 @@
   },
   {
    "modulo": "shared",
-   "arquivos": 22,
-   "testes": 3,
-   "linhas": 2996,
+   "arquivos": 23,
+   "testes": 4,
+   "linhas": 3243,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

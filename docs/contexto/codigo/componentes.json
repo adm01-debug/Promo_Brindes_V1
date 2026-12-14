@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 88,
+ "total": 99,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,9 +12,25 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 230,
+   "linhas": 244,
    "dominio": null,
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/account/MyMagazines.tsx",
+   "exports": [
+    "MyMagazines"
+   ],
+   "export_default": null,
+   "linhas": 296,
+   "dominio": "components/account",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -77,14 +93,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/brand/BrandKitAccount.tsx",
+   "exports": [
+    "BrandKitAccount"
+   ],
+   "export_default": "BrandKitAccount",
+   "linhas": 242,
+   "dominio": "components/brand",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/brand/BrandKitCard.tsx",
    "exports": [
     "BrandKitCard"
    ],
    "export_default": "BrandKitCard",
-   "linhas": 56,
+   "linhas": 186,
    "dominio": "components/brand",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -390,9 +424,11 @@
     "ClosingFeedItem"
    ],
    "export_default": null,
-   "linhas": 35,
+   "linhas": 82,
    "dominio": "components/feed",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -539,7 +575,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -548,7 +584,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 459,
+   "linhas": 462,
    "dominio": "components",
    "hooks_locais": [
     "useBackgroundInert",
@@ -578,6 +614,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/magazine/MagazineModelPreview.tsx",
+   "exports": [
+    "MagazineModelPreview"
+   ],
+   "export_default": "MagazineModelPreview",
+   "linhas": 70,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/magazine/MagazineSheet.tsx",
+   "exports": [
+    "MagazineSheet"
+   ],
+   "export_default": "MagazineSheet",
+   "linhas": 185,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/media/BlurImage.tsx",
    "exports": [
     "BlurImage"
@@ -588,7 +652,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -791,7 +855,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 396,
+   "linhas": 459,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",
@@ -814,7 +878,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -920,6 +984,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/swipe/SwipeCard.tsx",
+   "exports": [
+    "SwipeCard",
+    "SwipeCardLayer"
+   ],
+   "export_default": null,
+   "linhas": 67,
+   "dominio": "components/swipe",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/context/CustomerAuthContext.tsx",
    "exports": [
     "CustomerAuthProvider"
@@ -940,7 +1019,7 @@
     "QuoteCartProvider"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 246,
    "dominio": "context",
    "hooks_locais": [],
    "tabelas": [],
@@ -985,6 +1064,20 @@
    ],
    "export_default": "BackofficePage",
    "linhas": 954,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CampaignResultPage.tsx",
+   "exports": [
+    "CampaignResultPage"
+   ],
+   "export_default": "CampaignResultPage",
+   "linhas": 124,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -1079,7 +1172,7 @@
     "CustomerAccountPage"
    ],
    "export_default": "CustomerAccountPage",
-   "linhas": 345,
+   "linhas": 348,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -1207,6 +1300,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/MagazinePage.tsx",
+   "exports": [
+    "MagazinePage"
+   ],
+   "export_default": "MagazinePage",
+   "linhas": 367,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MagazinePrintPage.tsx",
+   "exports": [
+    "MagazinePrintPage"
+   ],
+   "export_default": "MagazinePrintPage",
+   "linhas": 140,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/NotFoundPage.tsx",
    "exports": [
     "NotFoundPage"
@@ -1246,6 +1367,23 @@
     "useCatalog",
     "useCategories",
     "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/QuizPage.tsx",
+   "exports": [
+    "QuizPage"
+   ],
+   "export_default": "QuizPage",
+   "linhas": 334,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCatalog",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1310,7 +1448,7 @@
     "SharedSelectionPage"
    ],
    "export_default": "SharedSelectionPage",
-   "linhas": 203,
+   "linhas": 204,
    "dominio": "pages",
    "hooks_locais": [
     "useDialogLayer",
@@ -1341,7 +1479,41 @@
     "StudioPage"
    ],
    "export_default": "StudioPage",
-   "linhas": 124,
+   "linhas": 139,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/SwipePage.tsx",
+   "exports": [
+    "SWIPE_STYLE_AFTER",
+    "SwipePage"
+   ],
+   "export_default": "SwipePage",
+   "linhas": 590,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useQuoteCart",
+    "useSwipeCard"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/TrendsPage.tsx",
+   "exports": [
+    "TrendsPage"
+   ],
+   "export_default": "TrendsPage",
+   "linhas": 162,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

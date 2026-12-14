@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16b59dc476` · branch `main` · 2026-12-14 12:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee15f447a4` · branch `main` · 2026-12-14 13:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -62,6 +62,8 @@
 | `QuoteBrandAssetStatus` (TS) | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda |  | `src/types.ts` |
 | `QuoteDeadlineFlexibility` (TS) | flexivel \| data-fixa |  | `src/types.ts` |
 | `FeedItemKind` (TS) | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho \| prazo |  | `src/components/feed/feedItems.ts` |
+| `SwipeDirection` (TS) | save \| discard \| open |  | `src/components/gesture/useSwipeCard.ts` |
+| `SwipeCardLayer` (TS) | top \| middle \| bottom |  | `src/components/swipe/SwipeCard.tsx` |
 | `NavigationSurface` (TS) | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results |  | `src/lib/analytics.ts` |
 | `OverlayName` (TS) | selection \| mobile_menu \| filters \| comparison \| dialog |  | `src/lib/analytics.ts` |
 | `OverlayTrigger` (TS) | header \| floating \| card \| product \| kit \| auto \| button |  | `src/lib/analytics.ts` |
@@ -78,6 +80,8 @@
 | `ShareLandingOrigin` (TS) | feed \| quiz \| swipe \| revista \| aprovacao \| presente |  | `src/lib/analytics.ts` |
 | `ExperienceSurface` (TS) | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao |  | `src/lib/analytics.ts` |
 | `ShareMode` (TS) | native \| copy |  | `src/lib/analytics.ts` |
+| `SwipeCardDirection` (TS) | guardar \| descartar |  | `src/lib/analytics.ts` |
+| `MagazineOpenOrigin` (TS) | link \| propria |  | `src/lib/analytics.ts` |
 | `TechniqueGroup` (TS) | impressao \| gravacao \| bordado \| outra |  | `src/lib/analytics.ts` |
 | `IdeaErrorReason` (TS) | network \| timeout \| rate_limited \| server \| validation \| unknown |  | `src/lib/analytics.ts` |
 | `ProductShareFormat` (TS) | whatsapp_pdf \| whatsapp_link \| instagram_feed \| instagram_story \| instagram_carrossel \| copiar_link |  | `src/lib/analytics.ts` |
@@ -87,6 +91,7 @@
 | `LOGO_ACCEPTED_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/svg+xml' |  | `src/lib/brandKit.ts` |
 | `BriefingAssetKind` (TS) | logo \| reference |  | `src/lib/briefingAssets.ts` |
 | `BRIEFING_ASSET_MIME_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/webp' |  | `src/lib/briefingAssets.ts` |
+| `RESULT_NAMES` (TS) | 'Rotina que fica', 'Evento que rende conversa', 'Boas-vindas com a cara da cultura', 'Reconhecimento com acabamento', 'Data especial sem clichê', 'Relação que continua', 'Presença que representa', 'Kit que abre assunto', |  | `src/lib/campaignResult.ts` |
 | `ProfileParam` (TS) | todos \| destaques \| novos \| kits |  | `src/lib/catalogFilters.ts` |
 | `CatalogCollectionFormat` (TS) | online \| pdf \| digital |  | `src/lib/catalogLibrary.ts` |
 | `CatalogCollectionTheme` (TS) | people \| events \| impact \| products |  | `src/lib/catalogLibrary.ts` |
@@ -101,6 +106,7 @@
 | `DuelCriterionId` (TS) | minimum \| customization \| engraving \| bestseller \| colors \| materials \| novelty |  | `src/lib/duel.ts` |
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed \| catalogoContinuo |  | `src/lib/featureFlags.ts` |
+| `MAGAZINE_MODELS` (TS) | { id: 'editorial', label: 'Editorial', template: 0 }, { id: 'grade', label: 'Grade de catalogo', template: 1 }, { id: 'conjunto', label: 'Conjunto de presentes', template: 2 }, { id: 'corporativo', label: 'Corporativo', template: 3 }, |  | `src/lib/magazines.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `PhotoMime` (TS) | image/png \| image/jpeg |  | `src/lib/productPackMedia.ts` |
 | `ShareFormat` (TS) | feed \| story |  | `src/lib/productShareCard.ts` |
@@ -108,9 +114,12 @@
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
 | `QUOTE_REASON_CHOICES` (TS) | { id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' }, |  | `src/lib/quoteItems.ts` |
 | `RouteSkeletonKind` (TS) | grid \| detail \| form \| list |  | `src/lib/routeSkeletonKind.ts` |
+| `SwipeStyleKey` (TS) | util \| premium \| origem \| tech \| afetivo \| divertido \| rotina \| abertura |  | `src/lib/swipeStyle.ts` |
+| `SwipeStyleBasis` (TS) | estilo \| uso |  | `src/lib/swipeStyle.ts` |
 | `UsageIndexFonte` (TS) | asi \| cliente \| interno \| propria |  | `src/lib/usageIndex.ts` |
 | `CatalogHistoryPolicy` (TS) | push \| replace |  | `src/lib/useCatalogPageState.ts` |
 | `VisitorErrorContext` (TS) | quote \| contact |  | `src/lib/visitorErrors.ts` |
+| `MagazinePageKind` (TS) | capa \| secao \| itens \| fecho |  | `src/lib/pg4/magazine/types.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -127,11 +136,19 @@ _nenhum item encontrado_
 | status | valor `failing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts` |
 | status | valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/quoteReceipt.ts`<br>`compara:src/pages/QuoteSentPage.tsx`<br>`escreve:src/lib/quoteReceipt.ts`<br>`escreve:src/pages/QuotePage.tsx` |
 | status | valor `past` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/CommemorativeDatesPage.tsx` |
+| status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/SwipePage.tsx` |
+| status | valor `busy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
+| status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
+| status | valor `error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
 | status | valor `copied` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `shared` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `working` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx`<br>`compara:src/components/product/DownloadPackLink.tsx` |
 | status | valor `error` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx`<br>`compara:src/components/product/DownloadPackLink.tsx` |
+| status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `erro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

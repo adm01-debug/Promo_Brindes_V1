@@ -101,3 +101,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261210120000 | [revoke_legacy_briefing_asset_verification](migrations/20261210120000_revoke_legacy_briefing_asset_verification.sql) | 2 |
 | 20261212000000 | [add_brand_studio_tables](migrations/20261212000000_add_brand_studio_tables.sql) | 64 |
 | 20261212150000 | [bump_privacy_notice_brand_studio](migrations/20261212150000_bump_privacy_notice_brand_studio.sql) | 2 |
+| 20261214033000 | [add_brand_kit_account_rpcs](migrations/20261214033000_add_brand_kit_account_rpcs.sql) | 15 |
+| 20261214070000 | [add_account_magazine_rpcs](migrations/20261214070000_add_account_magazine_rpcs.sql) | 26 |

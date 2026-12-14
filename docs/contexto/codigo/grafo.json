@@ -1,47 +1,55 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 355,
- "arestas": 938,
+ "nos": 381,
+ "arestas": 1077,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 95
+   "importado_por": 105
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 54
+   "importado_por": 65
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 30
+   "importado_por": 36
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
-   "importado_por": 28
-  },
-  {
-   "arquivo": "src/components/feed/feedItems.ts",
-   "importado_por": 22
+   "importado_por": 35
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 22
+   "importado_por": 26
   },
   {
    "arquivo": "src/lib/catalog.ts",
-   "importado_por": 21
+   "importado_por": 25
+  },
+  {
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 23
+  },
+  {
+   "arquivo": "src/context/customerAuth.ts",
+   "importado_por": 20
   },
   {
    "arquivo": "api/_lib/observability.ts",
-   "importado_por": 18
+   "importado_por": 19
   },
   {
    "arquivo": "src/lib/hooks.ts",
-   "importado_por": 17
+   "importado_por": 19
   },
   {
    "arquivo": "api/_lib/siteDatabase.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/context/QuoteCartContext.tsx",
    "importado_por": 16
   },
   {
@@ -53,7 +61,11 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/context/QuoteCartContext.tsx",
+   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "importado_por": 15
+  },
+  {
+   "arquivo": "src/lib/navigation.ts",
    "importado_por": 15
   },
   {
@@ -61,23 +73,27 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/lib/navigation.ts",
+   "arquivo": "src/lib/sharedSelection.ts",
+   "importado_por": 15
+  },
+  {
+   "arquivo": "shared/pageMeta.ts",
    "importado_por": 14
   },
   {
-   "arquivo": "src/context/customerAuth.ts",
-   "importado_por": 13
-  },
-  {
    "arquivo": "src/lib/campaignBrief.ts",
-   "importado_por": 13
+   "importado_por": 14
   },
   {
-   "arquivo": "shared/ideaLandingPages.ts",
+   "arquivo": "src/lib/campaignPresets.ts",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "api/_lib/apiTypes.ts",
    "importado_por": 12
   },
   {
-   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "arquivo": "shared/ideaLandingPages.ts",
    "importado_por": 12
   },
   {
@@ -97,12 +113,8 @@
    "importado_por": 12
   },
   {
-   "arquivo": "api/_lib/apiTypes.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "shared/pageMeta.ts",
-   "importado_por": 11
+   "arquivo": "src/lib/siteOrigin.ts",
+   "importado_por": 12
   },
   {
    "arquivo": "src/lib/http.ts",
@@ -117,11 +129,15 @@
    "importado_por": 11
   },
   {
+   "arquivo": "src/lib/siteSupabase.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "api/_lib/publicProductPage.ts",
    "importado_por": 10
   },
   {
-   "arquivo": "src/lib/campaignPresets.ts",
+   "arquivo": "src/lib/brandKit.ts",
    "importado_por": 10
   },
   {
@@ -129,7 +145,7 @@
    "importado_por": 10
   },
   {
-   "arquivo": "src/lib/siteOrigin.ts",
+   "arquivo": "src/lib/siteFeatureFlags.ts",
    "importado_por": 10
   },
   {
@@ -147,22 +163,6 @@
   {
    "arquivo": "src/lib/kitBuilder.ts",
    "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/siteSupabase.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "api/_lib/identifiers.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "shared/campaignYears.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/lib/productContent.ts",
-   "importado_por": 8
   }
  ],
  "ciclos": {
@@ -222,17 +222,17 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 5,
-   "importado_por": 7
+   "depende_de": 6,
+   "importado_por": 10
   },
   {
    "modulo": "pages",
-   "depende_de": 9,
+   "depende_de": 14,
    "importado_por": 2
   },
   {
    "modulo": "components",
-   "depende_de": 5,
+   "depende_de": 6,
    "importado_por": 3
   },
   {
@@ -241,14 +241,14 @@
    "importado_por": 2
   },
   {
-   "modulo": "shared",
-   "depende_de": 0,
+   "modulo": "context",
+   "depende_de": 1,
    "importado_por": 6
   },
   {
-   "modulo": "context",
-   "depende_de": 1,
-   "importado_por": 4
+   "modulo": "shared",
+   "depende_de": 0,
+   "importado_por": 6
   },
   {
    "modulo": "api/_lib",
@@ -256,9 +256,29 @@
    "importado_por": 2
   },
   {
+   "modulo": "components/brand",
+   "depende_de": 3,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/magazine",
+   "depende_de": 2,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/media",
+   "depende_de": 1,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/product",
    "depende_de": 2,
    "importado_por": 2
+  },
+  {
+   "modulo": "lib/pg4",
+   "depende_de": 1,
+   "importado_por": 3
   },
   {
    "modulo": "api",
@@ -266,13 +286,18 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/brand",
+   "modulo": "components/account",
    "depende_de": 2,
    "importado_por": 1
   },
   {
-   "modulo": "components/media",
-   "depende_de": 1,
+   "modulo": "components/swipe",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/gesture",
+   "depende_de": 0,
    "importado_por": 2
   },
   {

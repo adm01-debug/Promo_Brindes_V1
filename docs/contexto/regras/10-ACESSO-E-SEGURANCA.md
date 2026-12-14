@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16b59dc476` · branch `main` · 2026-12-14 12:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee15f447a4` · branch `main` · 2026-12-14 13:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -86,9 +86,12 @@
 - `correct_my_quote_phone`
 - `create_my_briefing_asset`
 - `current_titular_verified_email`
+- `delete_my_brand_kit`
 - `delete_my_briefing_asset`
 - `delete_my_data`
+- `delete_my_magazine`
 - `delete_my_selection`
+- `duplicate_my_magazine`
 - `email_hash`
 - `enforce_valid_kit_reference_set`
 - `erase_customer_assets_on_profile_change`
@@ -108,7 +111,9 @@
 - `get_site_notification_suppression`
 - `get_site_quote_request`
 - `increment_magazine_open`
+- `list_my_brand_kits`
 - `list_my_briefing_assets`
+- `list_my_magazines`
 - `list_my_occasion_favorites`
 - `list_my_selections`
 - `list_site_contact_requests`
@@ -140,7 +145,10 @@
 - `require_verified_briefing_asset_attachment`
 - `revoke_my_brand_kit_consent`
 - `rls_auto_enable`
+- `save_my_brand_kit`
+- `save_my_magazine`
 - `save_my_selection`
+- `set_my_magazine_archived`
 - `set_my_occasion_favorite`
 - `set_my_selection_archived`
 - `suppress_notification_delivery`
@@ -153,13 +161,14 @@
 
 _nenhuma declarada em config.toml_
 
-## Funções serverless HTTP (Vercel `api/`) — 18
+## Funções serverless HTTP (Vercel `api/`) — 19
 
 > Toda função em `api/` é alcançável pela internet. A exigência de segredo, JWT ou assinatura fica no código de cada arquivo e NÃO é inferida aqui — leia o arquivo antes de assumir que a rota é protegida.
 
 | Rota | Arquivo | Métodos citados no código | Cron (vercel.json) |
 |---|---|---|---|
 | /api/briefing-assets | `api/briefing-assets.ts` | POST |  |
+| /api/campaign-token | `api/campaign-token.ts` | POST |  |
 | /api/commercial-alerts | `api/commercial-alerts.ts` | GET |  |
 | /api/contact-requests | `api/contact-requests.ts` |  |  |
 | /api/cron-watchdog | `api/cron-watchdog.ts` | GET |  |
@@ -192,7 +201,7 @@ Middleware matcher (Next.js): nenhum
 
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
-| grant | authenticated | execute | `list_my_selections`, `save_my_selection`, `set_my_selection_archived`, `delete_my_selection`, `create_my_briefing_asset`, `list_my_briefing_assets`, `owns_my_briefing_asset_path`, `delete_my_briefing_asset`, `attach_my_briefing_assets_to_quote`, `save_my_selection`, `save_my_selection`, `matches_my_briefing_asset_upload`, `get_my_briefing_asset_verification`, `can_delete_my_unverified_briefing_asset_path`, `list_my_occasion_favorites` … +8 |
+| grant | authenticated | execute | `list_my_selections`, `save_my_selection`, `set_my_selection_archived`, `delete_my_selection`, `create_my_briefing_asset`, `list_my_briefing_assets`, `owns_my_briefing_asset_path`, `delete_my_briefing_asset`, `attach_my_briefing_assets_to_quote`, `save_my_selection`, `save_my_selection`, `matches_my_briefing_asset_upload`, `get_my_briefing_asset_verification`, `can_delete_my_unverified_briefing_asset_path`, `list_my_occasion_favorites` … +16 |
 | grant | authenticated, anon, service_role | execute | `site_private.is_valid_proposal_storage_path` |
 | grant | authenticated, service_role | execute | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_data_access`, `export_my_data` … +22 |
 | grant | service_role | execute | `create_site_quote_request`, `create_site_contact_request`, `site_private.consume_rate_limit`, `site_private.set_updated_at`, `site_private.record_quote_status_event`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `claim_site_notification_deliveries` … +24 |
@@ -220,11 +229,11 @@ Middleware matcher (Next.js): nenhum
 | revoke | public, anon | all | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `list_my_selections`, `save_my_selection`, `set_my_selection_archived` … +24 |
 | revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +97 |
 | revoke | public, anon, authenticated, service_role | all | `rls_auto_enable` |
-| revoke | public, anon, authenticated, service_role, site_api | all | `site_private.queue_briefing_asset_deletion`, `site_private.erase_customer_assets_on_profile_change`, `site_private.enforce_valid_kit_reference_set`, `site_private.has_unsafe_display_controls`, `site_private.normalize_selection_references`, `site_private.require_verified_briefing_asset_attachment`, `site_private.audit_actor`, `site_private.erase_customer_occasion_favorites_on_profile_change`, `list_my_occasion_favorites`, `set_my_occasion_favorite`, `site_private.erase_titular_request_metadata`, `site_private.current_titular_verified_email`, `site_private.cancel_titular_withdrawn_notifications` |
+| revoke | public, anon, authenticated, service_role, site_api | all | `site_private.queue_briefing_asset_deletion`, `site_private.erase_customer_assets_on_profile_change`, `site_private.enforce_valid_kit_reference_set`, `site_private.has_unsafe_display_controls`, `site_private.normalize_selection_references`, `site_private.require_verified_briefing_asset_attachment`, `site_private.audit_actor`, `site_private.erase_customer_occasion_favorites_on_profile_change`, `list_my_occasion_favorites`, `set_my_occasion_favorite`, `site_private.erase_titular_request_metadata`, `site_private.current_titular_verified_email`, `site_private.cancel_titular_withdrawn_notifications`, `site_private.brand_kit_colors_are_valid`, `site_private.magazine_items_are_valid` … +1 |
 | revoke | public, anon, authenticated, site_api | all | `site_private.admin_audit_log`, `site_private.admin_ddl_log`, `site_private.erased_customer_identities`, `erase_customer_data`, `erase_customer_data`, `site_private.pii_read_audit_log`, `erase_customer_data`, `erase_customer_data`, `erase_customer_data` |
 | revoke | public, anon, authenticated, site_api, service_role | execute | `finalize_briefing_asset_retention`, `confirm_site_briefing_asset_verification` |
 | revoke | public, anon, service_role | all | `save_my_selection`, `save_my_selection` |
-| revoke | public, anon, service_role, site_api | all | `create_my_briefing_asset`, `list_my_briefing_assets`, `owns_my_briefing_asset_path`, `delete_my_briefing_asset`, `attach_my_briefing_assets_to_quote`, `matches_my_briefing_asset_upload`, `get_my_briefing_asset_verification`, `can_delete_my_unverified_briefing_asset_path`, `withdraw_my_whatsapp_consent`, `withdraw_my_quote_contact_consent`, `correct_my_quote_phone` |
+| revoke | public, anon, service_role, site_api | all | `create_my_briefing_asset`, `list_my_briefing_assets`, `owns_my_briefing_asset_path`, `delete_my_briefing_asset`, `attach_my_briefing_assets_to_quote`, `matches_my_briefing_asset_upload`, `get_my_briefing_asset_verification`, `can_delete_my_unverified_briefing_asset_path`, `withdraw_my_whatsapp_consent`, `withdraw_my_quote_contact_consent`, `correct_my_quote_phone`, `list_my_brand_kits`, `save_my_brand_kit`, `delete_my_brand_kit`, `list_my_magazines` … +4 |
 | revoke | service_role | all | `create_my_briefing_asset` |
 | revoke | service_role | execute | `list_my_selections`, `save_my_selection`, `set_my_selection_archived`, `delete_my_selection` |
 | revoke | service_role | update, delete, truncate | `site_private.commercial_audit_log` |

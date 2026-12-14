@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 97,
+ "migrations": 99,
  "seeds": [],
  "avisos": [
   "5 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -34,9 +34,12 @@
   "create_site_contact_request",
   "create_site_quote_request",
   "create_site_shared_selection",
+  "delete_my_brand_kit",
   "delete_my_briefing_asset",
   "delete_my_data",
+  "delete_my_magazine",
   "delete_my_selection",
+  "duplicate_my_magazine",
   "erase_customer_data",
   "export_my_data",
   "finalize_briefing_asset_retention",
@@ -55,7 +58,9 @@
   "get_site_quote_request",
   "get_site_shared_selection",
   "increment_magazine_open",
+  "list_my_brand_kits",
   "list_my_briefing_assets",
+  "list_my_magazines",
   "list_my_occasion_favorites",
   "list_my_selections",
   "list_site_contact_requests",
@@ -80,13 +85,17 @@
   "revoke_my_brand_kit_consent",
   "revoke_site_shared_selection",
   "rls_auto_enable",
+  "save_my_brand_kit",
+  "save_my_magazine",
   "save_my_selection",
+  "set_my_magazine_archived",
   "set_my_occasion_favorite",
   "set_my_selection_archived",
   "site_notification_queue_health",
   "site_private.assert_site_operator",
   "site_private.assign_quote_protocol",
   "site_private.audit_actor",
+  "site_private.brand_kit_colors_are_valid",
   "site_private.cancel_ineligible_notification_backlog",
   "site_private.cancel_titular_withdrawn_notifications",
   "site_private.commercial_team_adjustment_alert_payload",
@@ -113,6 +122,8 @@
   "site_private.log_admin_ddl",
   "site_private.log_admin_write",
   "site_private.log_pii_read",
+  "site_private.magazine_branding_is_valid",
+  "site_private.magazine_items_are_valid",
   "site_private.mod11_check_digit",
   "site_private.next_retry_at",
   "site_private.normalize_email",
@@ -3707,6 +3718,11 @@
    "usada_em": 1
   },
   {
+   "nome": "delete_my_brand_kit",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "delete_my_briefing_asset",
    "definida": true,
    "usada_em": 1
@@ -3717,7 +3733,17 @@
    "usada_em": 1
   },
   {
+   "nome": "delete_my_magazine",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "delete_my_selection",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "duplicate_my_magazine",
    "definida": true,
    "usada_em": 1
   },
@@ -3797,7 +3823,17 @@
    "usada_em": 1
   },
   {
+   "nome": "list_my_brand_kits",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "list_my_briefing_assets",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "list_my_magazines",
    "definida": true,
    "usada_em": 1
   },
@@ -3897,12 +3933,32 @@
    "usada_em": 1
   },
   {
+   "nome": "revoke_my_brand_kit_consent",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "revoke_site_shared_selection",
    "definida": true,
    "usada_em": 1
   },
   {
+   "nome": "save_my_brand_kit",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "save_my_magazine",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "save_my_selection",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "set_my_magazine_archived",
    "definida": true,
    "usada_em": 1
   },

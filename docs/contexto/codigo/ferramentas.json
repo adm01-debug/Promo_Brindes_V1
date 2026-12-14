@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (632)",
+   "TypeScript (682)",
    "Markdown (227)",
-   "SQL (154)",
+   "SQL (158)",
    "JavaScript (98)",
-   "JSON (40)",
+   "JSON (43)",
    "YAML (26)",
-   "CSS (15)",
+   "CSS (22)",
    "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
@@ -161,7 +161,7 @@
    "voz:check": "node scripts/validate-voice.mjs"
   },
   "dependencias": 12,
-  "dev_dependencias": 21,
+  "dev_dependencias": 22,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
    "react": "^19.3.1",
@@ -970,12 +970,12 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 592
+   "linhas": 600
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
    "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
-   "linhas": 308
+   "linhas": 322
   },
   {
    "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
@@ -1075,7 +1075,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 516
+   "linhas": 547
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1530,9 +1530,9 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 26,
+   "rewrites": 32,
    "redirects": 0,
-   "headers": 15,
+   "headers": 17,
    "ignore_command": null,
    "crons": [
     "0 3 * * * /api/retention",
@@ -1561,7 +1561,7 @@
   "hosts_externos": [
    {
     "host": "wa.me",
-    "arquivos": 3
+    "arquivos": 4
    },
    {
     "host": "api.resend.com",
@@ -1662,12 +1662,14 @@
    "/admin/contatos",
    "/admin/orcamentos",
    "/auth/confirm",
+   "/campanha/:token",
    "/catalogo",
    "/catalogos",
    "/contato",
    "/datas-comemorativas",
    "/definir-senha",
    "/entrar",
+   "/escolher",
    "/estudio",
    "/feed",
    "/ideias",
@@ -1680,8 +1682,12 @@
    "/orcamento/enviado/:protocol",
    "/privacidade",
    "/produto/:identifier",
+   "/quiz",
+   "/revista/:token",
+   "/revista/:token/imprimir",
    "/selecoes/compartilhada",
-   "/sobre"
+   "/sobre",
+   "/tendencias"
   ],
   "menu_com_papeis": [],
   "tabelas_sem_rls": []

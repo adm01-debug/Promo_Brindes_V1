@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 43,
-  "rotas_http_backend": 18,
+  "urls": 50,
+  "rotas_http_backend": 19,
   "vistas_por_id": 0,
-  "itens_menu": 8,
-  "lazy": 25
+  "itens_menu": 10,
+  "lazy": 31
  },
  "urls": [
   {
@@ -223,6 +223,27 @@
     "anon"
    ],
    "arquivos_puxados": 26
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/campaign-token",
+   "componente": "campaign-token",
+   "arquivo": "api/campaign-token.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 5
   },
   {
    "protegida": false,
@@ -750,7 +771,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -820,6 +841,33 @@
     "anon"
    ],
    "arquivos_puxados": 20
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/campanha/:token",
+   "componente": "CampaignResultPage",
+   "arquivo": "src/pages/CampaignResultPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useMemo"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -1088,17 +1136,35 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
-   "caminho": "/estudio",
-   "componente": "StudioPage",
-   "arquivo": "src/pages/StudioPage.tsx",
+   "caminho": "/escolher",
+   "componente": "SwipePage",
+   "arquivo": "src/pages/SwipePage.tsx",
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAllCategories",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
     "useEffect",
-    "useId",
-    "useState"
+    "useLayoutEffect",
+    "useMemo",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState",
+    "useSwipeCard"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart",
+    "useSwipeCard"
+   ],
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1106,8 +1172,54 @@
    "flags": [
     "EXPERIMENTS_ENABLED"
    ],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 42
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/estudio",
+   "componente": "StudioPage",
+   "arquivo": "src/pages/StudioPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useId",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -1134,6 +1246,7 @@
     "useFeedSource",
     "useHeaderOffset",
     "useLocation",
+    "useNavigate",
     "useProduct",
     "useQuoteCart",
     "useRef",
@@ -1151,16 +1264,25 @@
     "useQuoteCart"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 72
+   "arquivos_puxados": 83
   },
   {
    "protegida": false,
@@ -1296,18 +1418,31 @@
    ],
    "tabelas": [],
    "rpcs": [
+    "attach_my_briefing_assets_to_quote",
     "claim_my_quote_requests",
     "correct_my_data",
     "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
     "delete_my_data",
+    "delete_my_magazine",
     "delete_my_selection",
+    "duplicate_my_magazine",
     "export_my_data",
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
     "list_my_selections",
     "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
     "save_my_selection",
+    "set_my_magazine_archived",
     "set_my_selection_archived",
     "withdraw_my_quote_contact_consent",
     "withdraw_my_whatsapp_consent"
@@ -1320,7 +1455,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 54
   },
   {
    "protegida": false,
@@ -1443,6 +1578,7 @@
     "useEffect",
     "useLocation",
     "useMemo",
+    "useNavigate",
     "useQuoteCart",
     "useRef",
     "useSearchParams",
@@ -1462,7 +1598,12 @@
     "attach_my_briefing_assets_to_quote",
     "create_my_briefing_asset",
     "delete_my_briefing_asset",
-    "list_my_briefing_assets"
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -1475,7 +1616,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 85
   },
   {
    "protegida": false,
@@ -1598,6 +1739,131 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/quiz",
+   "componente": "QuizPage",
+   "arquivo": "src/pages/QuizPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 30
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/revista/:token",
+   "componente": "MagazinePage",
+   "arquivo": "src/pages/MagazinePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 40
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/revista/:token/imprimir",
+   "componente": "MagazinePrintPage",
+   "arquivo": "src/pages/MagazinePrintPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useSearchParams"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 37
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/selecoes/compartilhada",
    "componente": "SharedSelectionPage",
    "arquivo": "src/pages/SharedSelectionPage.tsx",
@@ -1620,7 +1886,13 @@
     "useQuoteCart"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
@@ -1632,7 +1904,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -1659,6 +1931,33 @@
    ],
    "papeis": [],
    "arquivos_puxados": 19
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/tendencias",
+   "componente": "TrendsPage",
+   "arquivo": "src/pages/TrendsPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 21
   }
  ],
  "rotas_http_backend": [
@@ -1724,6 +2023,31 @@
    "max_duration": 15,
    "chamada_por": [
     "src/lib/briefingAssets.ts"
+   ]
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/campaign-token",
+   "arquivo": "api/campaign-token.ts",
+   "tabelas": [],
+   "env": [
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": [
+    "src/pages/SwipePage.tsx"
    ]
   },
   {
@@ -2524,9 +2848,15 @@
     "/catalogos",
     "/montar-kit",
     "/datas-comemorativas",
+    "/tendencias",
+    "/quiz",
+    "/escolher",
+    "/campanha/:token",
     "/orcamento",
     "/orcamento/enviado/:protocol",
     "/selecoes/compartilhada",
+    "/revista/:token/imprimir",
+    "/revista/:token",
     "/ideias",
     "/ideias/:topic",
     "/sobre",
@@ -2620,6 +2950,15 @@
    "resolve_para": "src/pages/IdeaIndexPage.tsx"
   },
   {
+   "rotulo": "Modo escolha",
+   "destino": "/escolher",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/SwipePage.tsx"
+  },
+  {
    "rotulo": "Montar kit",
    "destino": "/montar-kit",
    "grupo": null,
@@ -2645,12 +2984,22 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/lib/navigation.ts",
    "resolve_para": "src/pages/CatalogPage.tsx"
+  },
+  {
+   "rotulo": "Tendências",
+   "destino": "/tendencias",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/TrendsPage.tsx"
   }
  ],
  "lazy": {
   "AboutPage": "src/pages/AboutPage.tsx",
   "AuthConfirmPage": "src/pages/AuthConfirmPage.tsx",
   "BackofficePage": "src/pages/BackofficePage.tsx",
+  "CampaignResultPage": "src/pages/CampaignResultPage.tsx",
   "CatalogPage": "src/pages/CatalogPage.tsx",
   "CatalogsPage": "src/pages/CatalogsPage.tsx",
   "CommemorativeDatesPage": "src/pages/CommemorativeDatesPage.tsx",
@@ -2664,14 +3013,19 @@
   "IdeaIndexPage": "src/pages/IdeaIndexPage.tsx",
   "IdeaLandingPage": "src/pages/IdeaLandingPage.tsx",
   "KitBuilderPage": "src/pages/KitBuilderPage.tsx",
+  "MagazinePage": "src/pages/MagazinePage.tsx",
+  "MagazinePrintPage": "src/pages/MagazinePrintPage.tsx",
   "NotFoundPage": "src/pages/NotFoundPage.tsx",
   "PrivacyPage": "src/pages/PrivacyPage.tsx",
   "ProductPage": "src/pages/ProductPage.tsx",
+  "QuizPage": "src/pages/QuizPage.tsx",
   "QuotePage": "src/pages/QuotePage.tsx",
   "QuoteSentPage": "src/pages/QuoteSentPage.tsx",
   "SetPasswordPage": "src/pages/SetPasswordPage.tsx",
   "SharedSelectionPage": "src/pages/SharedSelectionPage.tsx",
   "SiteMapPage": "src/pages/SiteMapPage.tsx",
-  "StudioPage": "src/pages/StudioPage.tsx"
+  "StudioPage": "src/pages/StudioPage.tsx",
+  "SwipePage": "src/pages/SwipePage.tsx",
+  "TrendsPage": "src/pages/TrendsPage.tsx"
  }
 }

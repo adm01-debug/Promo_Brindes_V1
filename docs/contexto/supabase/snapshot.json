@@ -7391,11 +7391,22 @@
             {
               "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.save_my_brand_kit",
+            "public.save_my_magazine"
+          ],
           "triggers": [],
           "views": []
         },
@@ -7862,6 +7873,45 @@
         "callers": {
           "code": [
             {
+              "file": "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/brandKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-243: remove um kit de marca do auth.uid(). Devolve false quando o id nao pertence a conta (ou ja nao existe). O anexo do logo continua na biblioteca do titular.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0df4370cdf7cac1d",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_my_brand_kit",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
               "file": "src/lib/briefingAssets.ts",
               "hits": 3
             }
@@ -7932,6 +7982,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/magazines.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: exclui uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. O link compartilhado segue a propria retencao.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "bba2b1e77a123e3d",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_my_magazine",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_id uuid, p_expected_version integer",
         "callers": {
           "code": [
@@ -7961,6 +8050,45 @@
         "name": "delete_my_selection",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/magazines.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: copia uma revista do auth.uid() com o snapshot, modelo e marca, sem o link compartilhado e comecando em zero aberturas. Devolve null quando o id nao pertence a conta e respeita o limite de 20 revistas ativas.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c7db5410f9bf40e9",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "duplicate_my_magazine",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -8604,6 +8732,45 @@
         "callers": {
           "code": [
             {
+              "file": "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/brandKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c582f47fab6e07c3",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "list_my_brand_kits",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "src/lib/briefingAssets.ts",
               "hits": 1
             }
@@ -8633,6 +8800,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_include_archived boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/magazines.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "06da48a46c7f5bed",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "list_my_magazines",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -9363,9 +9569,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
               "hits": 1
+            },
+            {
+              "file": "src/lib/brandKits.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -9466,6 +9676,84 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_nome text, p_cores jsonb, p_logo_asset_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/brandKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-243: cria ou atualiza o kit de marca do auth.uid() pelo nome (ate 80 caracteres, limite de 5 kits por conta), renovando o consentimento. O logo precisa ser anexo do proprio titular e, quando omitido, o anterior e preservado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8e96f4cd6361df89",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "save_my_brand_kit",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text, p_modelo text, p_items jsonb, p_branding jsonb, p_selection_token text",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/magazines.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: guarda uma revista digital do auth.uid() (nome ate 100, um dos quatro modelos, snapshot de 1 a 50 itens, marca aplicada e opcionalmente o token do link compartilhado), ate 20 revistas ativas por conta.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e1a5d9ab0acf5532",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "save_my_magazine",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer",
         "callers": {
           "code": [
@@ -9495,6 +9783,45 @@
         "name": "save_my_selection",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid, p_archived boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/magazines.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: arquiva ou desarquiva uma revista do auth.uid(). Devolve false quando o id nao pertence a conta.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b287d4b6b7afe6f6",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_my_magazine_archived",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -9921,6 +10248,48 @@
         "volatility": "stable"
       },
       {
+        "args": "p_cores jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.save_my_brand_kit",
+            "site_private.magazine_branding_is_valid"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-243: valida o jsonb de cores do kit de marca (paleta de ate 5 hex, principal e secundaria opcionais, nada alem dessas chaves, no maximo 2 kB).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d3ab88f27740b379",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "brand_kit_colors_are_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_request_kind text, p_request_id uuid, p_actor_label text, p_reason text, p_max_age interval",
         "callers": {
           "code": [
@@ -10301,17 +10670,33 @@
             {
               "file": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
               "hits": 2
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
+              "hits": 3
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.correct_my_data",
             "public.correct_my_quote_phone",
+            "public.delete_my_brand_kit",
             "public.delete_my_data",
+            "public.delete_my_magazine",
+            "public.duplicate_my_magazine",
             "public.export_my_data",
             "public.get_my_data_access",
+            "public.list_my_brand_kits",
+            "public.list_my_magazines",
             "public.revoke_my_brand_kit_consent",
+            "public.save_my_brand_kit",
+            "public.save_my_magazine",
+            "public.set_my_magazine_archived",
             "public.withdraw_my_quote_contact_consent",
             "public.withdraw_my_whatsapp_consent"
           ],
@@ -11116,6 +11501,80 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_branding jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_my_magazine"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: valida a marca aplicada a revista (nome da marca ate 80 caracteres e a mesma paleta do kit de marca, sem chave fora do contrato, ate 2 kB).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "50c89c3bfd2867bc",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "magazine_branding_is_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_items jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_my_magazine"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-249: valida o snapshot da revista (array de 1 a 50 referencias com id publico e quantidade, ate 16 kB, sem chave fora do contrato de selecao).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "704476322730577c",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "magazine_items_are_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_digits text",
@@ -14698,6 +15157,18 @@
         "statements": 2,
         "statements_sha": "2ef6c4753926090c",
         "version": "20261212150000"
+      },
+      {
+        "name": "add_brand_kit_account_rpcs",
+        "statements": 15,
+        "statements_sha": "f65cb9cc064e64c0",
+        "version": "20261214033000"
+      },
+      {
+        "name": "add_account_magazine_rpcs",
+        "statements": 26,
+        "statements_sha": "796887f389873d25",
+        "version": "20261214070000"
       }
     ],
     "policies": [

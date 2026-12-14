@@ -107,6 +107,13 @@
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteOrigin.ts"
   ],
+  "api/campaign-token.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/campaignToken.ts"
+  ],
   "api/commercial-alerts.ts": [
    "api/_lib/apiTypes.ts",
    "api/_lib/commercialTeamAlerts.ts",
@@ -204,10 +211,12 @@
    "api/_lib/siteOrigin.ts"
   ],
   "api/site-page.ts": [
+   "api/_lib/campaignShareSecret.ts",
    "api/_lib/curatedPagePreviews.ts",
    "api/_lib/pageShell.ts",
    "api/_lib/publicProductPage.ts",
    "api/_lib/schemas/pages.ts",
+   "shared/campaignToken.ts",
    "shared/campaignYears.ts",
    "shared/catalogEditorial.ts",
    "shared/catalogIndexing.ts",
@@ -318,6 +327,7 @@
    "src/pages/AboutPage.tsx",
    "src/pages/AuthConfirmPage.tsx",
    "src/pages/BackofficePage.tsx",
+   "src/pages/CampaignResultPage.tsx",
    "src/pages/CatalogPage.tsx",
    "src/pages/CatalogsPage.tsx",
    "src/pages/CommemorativeDatesPage.tsx",
@@ -331,15 +341,20 @@
    "src/pages/IdeaIndexPage.tsx",
    "src/pages/IdeaLandingPage.tsx",
    "src/pages/KitBuilderPage.tsx",
+   "src/pages/MagazinePage.tsx",
+   "src/pages/MagazinePrintPage.tsx",
    "src/pages/NotFoundPage.tsx",
    "src/pages/PrivacyPage.tsx",
    "src/pages/ProductPage.tsx",
+   "src/pages/QuizPage.tsx",
    "src/pages/QuotePage.tsx",
    "src/pages/QuoteSentPage.tsx",
    "src/pages/SetPasswordPage.tsx",
    "src/pages/SharedSelectionPage.tsx",
    "src/pages/SiteMapPage.tsx",
-   "src/pages/StudioPage.tsx"
+   "src/pages/StudioPage.tsx",
+   "src/pages/SwipePage.tsx",
+   "src/pages/TrendsPage.tsx"
   ],
   "src/components/AppErrorBoundary.tsx": [
    "src/lib/clientObservability.ts"
@@ -481,12 +496,15 @@
    "src/components/ClearSelectionConfirm.tsx",
    "src/components/OverlayCloseButton.tsx",
    "src/components/QuoteReasonPicker.tsx",
+   "src/components/magazine/MagazineModelPreview.tsx",
    "src/components/product/DownloadPackLink.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignBrief.ts",
    "src/lib/dialogLayer.ts",
    "src/lib/images.ts",
+   "src/lib/magazineFromSelection.ts",
+   "src/lib/magazineModelPreference.ts",
    "src/lib/overlayDismiss.ts",
    "src/lib/productContent.ts",
    "src/lib/quantityAdjustment.ts",
@@ -528,9 +546,26 @@
    "src/lib/routeAnnouncement.ts",
    "src/lib/siteOrigin.ts"
   ],
+  "src/components/account/MyMagazines.tsx": [
+   "src/components/account/my-magazines.css",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/brandKits.ts",
+   "src/lib/customerSelections.ts",
+   "src/lib/magazines.ts",
+   "src/lib/sharedSelection.ts"
+  ],
+  "src/components/brand/BrandKitAccount.tsx": [
+   "src/components/brand/brand-kit-account.css",
+   "src/context/customerAuth.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/brandKits.ts"
+  ],
   "src/components/brand/BrandKitCard.tsx": [
    "src/components/brand/brand-kit-card.css",
-   "src/lib/brandKit.ts"
+   "src/context/customerAuth.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/brandKits.ts"
   ],
   "src/components/brand/LogoUpload.tsx": [
    "src/components/brand/logo-upload.css",
@@ -603,7 +638,11 @@
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/ClosingFeedItem.tsx": [
-   "src/components/feed/feedItems.ts"
+   "src/components/feed/feedItems.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts"
   ],
   "src/components/feed/renderers/DeadlineFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
@@ -644,7 +683,19 @@
    "src/lib/feedEditorial.ts",
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
-   "src/lib/kitBuilder.ts"
+   "src/lib/kitBuilder.ts",
+   "src/lib/trends.ts"
+  ],
+  "src/components/magazine/MagazineModelPreview.tsx": [
+   "src/components/magazine/MagazineSheet.tsx",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/pagination.ts",
+   "src/lib/pg4/magazine/types.ts"
+  ],
+  "src/components/magazine/MagazineSheet.tsx": [
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts"
   ],
   "src/components/media/BlurImage.tsx": [
    "src/components/media/media.css",
@@ -677,6 +728,11 @@
    "src/lib/productPackMedia.ts",
    "src/lib/productShareCard.ts",
    "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/components/swipe/SwipeCard.tsx": [
+   "src/components/gesture/useSwipeCard.ts",
+   "src/components/media/BlurImage.tsx",
    "src/types.ts"
   ],
   "src/context/CustomerAuthContext.tsx": [
@@ -720,6 +776,13 @@
    "src/lib/image/whiteToAlpha.ts",
    "src/lib/localStore.ts"
   ],
+  "src/lib/brandKits.ts": [
+   "shared/site-database.types.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/briefingAssets.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
   "src/lib/briefingAssets.ts": [
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts",
@@ -730,6 +793,11 @@
   ],
   "src/lib/campaignPresets.ts": [
    "src/lib/search.ts",
+   "src/types.ts"
+  ],
+  "src/lib/campaignResult.ts": [
+   "src/lib/campaignPresets.ts",
+   "src/lib/feedCurados.ts",
    "src/types.ts"
   ],
   "src/lib/catalog.ts": [
@@ -797,6 +865,9 @@
   "src/lib/contactDraft.ts": [
    "src/lib/storageKeys.ts",
    "src/types.ts"
+  ],
+  "src/lib/contactEmail.ts": [
+   "src/lib/siteOrigin.ts"
   ],
   "src/lib/contactRequest.ts": [
    "shared/privacyNotice.ts",
@@ -898,6 +969,20 @@
    "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
+  "src/lib/magazineFromSelection.ts": [
+   "src/lib/pg4/magazine/pagination.ts",
+   "src/lib/pg4/magazine/types.ts",
+   "src/types.ts"
+  ],
+  "src/lib/magazineModelPreference.ts": [
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/magazines.ts": [
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
   "src/lib/personalDataReset.ts": [
    "src/lib/contactDraft.ts",
    "src/lib/feedRanking.ts",
@@ -908,6 +993,13 @@
    "src/lib/quoteRepeat.ts",
    "src/lib/soundSession.ts",
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/pg4/magazine/models.ts": [
+   "src/lib/magazines.ts"
+  ],
+  "src/lib/pg4/magazine/pagination.ts": [
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts"
   ],
   "src/lib/productApplications.ts": [
    "src/types.ts"
@@ -1026,6 +1118,15 @@
    "shared/site-database.types.ts",
    "src/lib/siteSupabaseConfig.ts"
   ],
+  "src/lib/swipeDeck.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/swipeStyle.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/trends.ts": [
+   "src/lib/commemorativeDates.ts"
+  ],
   "src/lib/usageIndex.ts": [
    "shared/productContentTypes.ts"
   ],
@@ -1082,6 +1183,14 @@
    "src/lib/commercialBackoffice.ts",
    "src/lib/commercialBackofficeContract.ts",
    "src/lib/commercialSla.ts"
+  ],
+  "src/pages/CampaignResultPage.tsx": [
+   "shared/campaignToken.ts",
+   "shared/socialImages.ts",
+   "src/components/Seo.tsx",
+   "src/lib/catalog.ts",
+   "src/pages/campaign.css",
+   "src/types.ts"
   ],
   "src/pages/CatalogPage.tsx": [
    "shared/catalogIndexing.ts",
@@ -1165,6 +1274,7 @@
    "src/components/CustomerRoute.tsx",
    "src/components/SavedSelections.tsx",
    "src/components/Seo.tsx",
+   "src/components/account/MyMagazines.tsx",
    "src/components/brand/BrandKitCard.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
@@ -1268,6 +1378,33 @@
    "src/lib/quoteItems.ts",
    "src/types.ts"
   ],
+  "src/pages/MagazinePage.tsx": [
+   "shared/socialImages.ts",
+   "src/components/Seo.tsx",
+   "src/components/magazine/MagazineSheet.tsx",
+   "src/components/magazine/magazine.css",
+   "src/lib/analytics.ts",
+   "src/lib/catalog.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/magazineFromSelection.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/pages/MagazinePrintPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/components/magazine/MagazineSheet.tsx",
+   "src/components/magazine/magazine.css",
+   "src/lib/analytics.ts",
+   "src/lib/catalog.ts",
+   "src/lib/magazineFromSelection.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts"
+  ],
   "src/pages/NotFoundPage.tsx": [
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx"
@@ -1307,6 +1444,19 @@
    "src/lib/usageIndex.ts",
    "src/lib/useNearViewport.ts",
    "src/types.ts"
+  ],
+  "src/pages/QuizPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/hooks.ts",
+   "src/lib/quoteDraft.ts",
+   "src/lib/storageKeys.ts",
+   "src/pages/quiz.css"
   ],
   "src/pages/QuotePage.tsx": [
    "shared/contactRules.ts",
@@ -1366,6 +1516,7 @@
    "src/lib/catalog.ts",
    "src/lib/dialogLayer.ts",
    "src/lib/images.ts",
+   "src/lib/magazineModelPreference.ts",
    "src/lib/overlayDismiss.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
@@ -1385,9 +1536,43 @@
   ],
   "src/pages/StudioPage.tsx": [
    "src/components/Seo.tsx",
+   "src/components/brand/BrandKitAccount.tsx",
    "src/components/brand/LogoUpload.tsx",
    "src/lib/brandKit.ts",
    "src/pages/studio.css"
+  ],
+  "src/pages/SwipePage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/QuoteReasonPicker.tsx",
+   "src/components/Seo.tsx",
+   "src/components/gesture/useSwipeCard.ts",
+   "src/components/swipe/SwipeCard.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/catalog.ts",
+   "src/lib/feedCurados.ts",
+   "src/lib/hooks.ts",
+   "src/lib/shareLanding.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/swipeDeck.ts",
+   "src/lib/swipeStyle.ts",
+   "src/pages/swipe.css",
+   "src/types.ts"
+  ],
+  "src/pages/TrendsPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/navigation.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/trends.ts",
+   "src/pages/trends.css"
   ],
   "src/types.ts": [
    "shared/privacyNotice.ts"
