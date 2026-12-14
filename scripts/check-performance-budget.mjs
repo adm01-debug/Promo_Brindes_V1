@@ -60,15 +60,22 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // mediu entrada 350,3 raw / 94,5 Brotli. Folgas ~1,7/~1,5 KiB, o criterio das
 // recalibracoes anteriores. CSS 246,2 raw / 43,2 Brotli e JS 1327,8 raw / 385,7
 // Brotli seguem dentro dos tetos de 249/44 e 1332/388.
+// Recalibrado em 14/12/2026 de 249/44, 1332/1341, 388/390 e 346/96 KiB para
+// 251/44, 1336/1345, 390/392 e 353/98 KiB: a Z-190 (capa com "Catalogo
+// exclusivo para" e a ultima pagina com o que aprovar) somou as classes
+// .magazine-sheet__exclusive, __closing-title e __approval; o build de producao
+// desta branch mediu CSS 247,0 raw, JS 1329,1 raw e entrada 351,7 raw. Folgas
+// ~4,0/~3,0/~4,0/~1,3 KiB com o criterio das recalibracoes anteriores; so ha
+// classes e marcas novas.
 const BUDGET_LIMITS = {
-  cssRaw: 249,
+  cssRaw: 251,
   cssBrotli: 44,
-  javascriptRaw: 1332,
-  javascriptRawWorstCase: 1341,
-  javascriptBrotli: 388,
-  javascriptBrotliWorstCase: 390,
-  entryRaw: 346,
-  entryBrotli: 96,
+  javascriptRaw: 1336,
+  javascriptRawWorstCase: 1345,
+  javascriptBrotli: 390,
+  javascriptBrotliWorstCase: 392,
+  entryRaw: 353,
+  entryBrotli: 98,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };

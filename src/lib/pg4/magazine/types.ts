@@ -1,4 +1,4 @@
-// Portado de Promo_Gifts_V4/src/types/magazine.ts @ 4d1c7c6 em 2026-12-14; alterações: recorte do site (sem pageOrder estruturado e sem snapshot completo), categoria como texto e item com a chave estável do orçamento
+// Portado de Promo_Gifts_V4/src/types/magazine.ts @ 4d1c7c6 em 2026-12-14; alterações: recorte do site (sem pageOrder estruturado e sem snapshot completo), categoria como texto e item com a chave estável do orçamento; Z-190 acrescenta a assinatura opcional da capa (brand, deadline, contact) e a página de aprovação passa a ser montada pela folha
 
 /** Item da revista: o catálogo de hoje cruzado com a escolha que veio do orçamento. */
 export interface MagazineItem {
@@ -40,5 +40,15 @@ export interface MagazineEdition {
   expiresAt?: string | null;
   /** Referências que saíram do catálogo desde o compartilhamento. */
   unavailable: number;
+  /**
+   * Z-190: a quem a revista se destina. O link compartilhado nao guarda empresa,
+   * entao hoje e o nome da campanha; a assinatura fica pronta para quem tiver
+   * uma marca (Minhas revistas) mandar o nome do cliente explicitamente.
+   */
+  brand?: string | null;
+  /** Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */
+  deadline?: string | null;
+  /** Contato de quem manda a revista, como aparece na pagina de aprovacao. */
+  contact?: string | null;
   pages: MagazinePage[];
 }

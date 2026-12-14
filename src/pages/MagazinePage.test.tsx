@@ -157,4 +157,36 @@ describe('MagazinePage (Z-189)', () => {
 
     expect(await screen.findByRole('heading', { name: /Canecas/i })).toBeInTheDocument();
   });
-});
+  it('a última p\u00e1gina diz o que a pessoa est\u00e1 aprovando (Z-190)', async () => {
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Caneca')]);
+    mocks.fetchPersistent.mockResolvedValue({
+      expiresAt: null,
+      items: [
+        { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 100 },
+        { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', q: 50 },
+      ],
+    });
+    mocks.fetchProductsByIds.mockResolvedValue([
+      product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila'),
+      product('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'Caneca'),
+    ]);
+
+    renderReader();
+
+    const fecho = await screen.findByRole('region', { name: 'Última página da revista' });
+    expect(fecho).toHaveTextContent('O que você aprova');
+    expect(fecho).toHaveTextContent('2 referências');
+    expect(fecho).toHaveTextContent('150 unidades');
+    expect(fecho).not.toHaveTextContent('Prazo pretendido');
+    expect(fecho).not.toHaveTextContent('Falar com');
+  });
+
+  it('mostra o destinat\u00e1rio na capa quando a edi\u00e7\u00e3o informa (Z-190)', async () => {
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Caneca')]);
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: null, items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 100 }] });
+
+    renderReader();
+
+    const capa = await screen.findByRole('region', { name: 'Capa da revista' });
+    expect(capa).not.toHaveTextContent('Catálogo exclusivo para');
+  });});

@@ -16,6 +16,32 @@ function item(overrides: Partial<QuoteItem> = {}): QuoteItem {
   };
 }
 
+describe('magazineFromQuoteItems — capa e aprovação (Z-190)', () => {
+  it('usa o nome da campanha como destinatário quando ninguém informa a empresa', () => {
+    const edition = magazineFromQuoteItems({ items: [item()], subject: 'Boas-vindas 2026' });
+    expect(edition.brand).toBe('Boas-vindas 2026');
+    expect(edition.deadline).toBeUndefined();
+    expect(edition.contact).toBeUndefined();
+  });
+
+  it('deixa a capa anônima quando não há empresa nem campanha', () => {
+    const edition = magazineFromQuoteItems({ items: [item()] });
+    expect(edition.brand).toBeUndefined();
+  });
+
+  it('leva empresa, prazo e contato para a página de aprovação', () => {
+    const edition = magazineFromQuoteItems({
+      items: [item()],
+      subject: 'Boas-vindas 2026',
+      brand: '  Acme Ltda  ',
+      deadline: ' 2026-12-20 ',
+      contact: ' Carla, (11) 99999-0000 ',
+    });
+    expect(edition.brand).toBe('Acme Ltda');
+    expect(edition.deadline).toBe('2026-12-20');
+    expect(edition.contact).toBe('Carla, (11) 99999-0000');
+  });
+});
 describe('magazineItemsFromQuoteItems (Z-188)', () => {
   it('leva a escolha do orçamento e resolve a categoria pelo id', () => {
     const entry = magazineItemsFromQuoteItems([item({ categoryId: 'c1', colorName: 'Azul' })], new Map([['c1', 'Mochilas']]))[0]!;
