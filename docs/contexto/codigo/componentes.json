@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 86,
- "orfaos": 1,
+ "total": 85,
+ "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
   {
@@ -592,20 +592,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/OfflineBanner.tsx",
-   "exports": [
-    "OfflineBanner"
-   ],
-   "export_default": null,
-   "linhas": 38,
-   "dominio": "components",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/OverlayCloseButton.tsx",

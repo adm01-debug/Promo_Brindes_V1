@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 174,
+ "total": 173,
  "por_camada": {
   "api": 53,
   "context": 3,
-  "lib": 115,
+  "lib": 114,
   "python": 3
  },
  "arquivos": [
@@ -2595,30 +2595,6 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/connection.ts",
-   "camada": "lib",
-   "exports": [
-    "OFFLINE_NOTICE",
-    "readConnectionStatus"
-   ],
-   "export_default": null,
-   "linhas": 14,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components"
    ],
    "coberto_por_testes": 1,
    "orfao": false

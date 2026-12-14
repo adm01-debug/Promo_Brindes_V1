@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7bd760f2b92960e9ee561b06c7ac17729f83fd3f",
+  "sha": "6bbde94d410fa227ab52beb3a8e524e510fe4e38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 02:08 UTC",
-  "files_total": 1226,
-  "code_files": 882,
-  "code_lines": 132589,
+  "generated_at": "2026-12-14 05:53 UTC",
+  "files_total": 1223,
+  "code_files": 879,
+  "code_lines": 132484,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "36104361f0744c3f",
+ "facts_hash": "9a03b5b7da5aa0e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 435,
-   ".tsx": 187,
+   ".ts": 434,
+   ".tsx": 185,
    ".sql": 154,
    ".mjs": 97,
    ".py": 8,
@@ -10718,7 +10718,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 115,
+  "components_count": 112,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11593,8 +11593,8 @@
   },
   {
    "module": "src/components",
-   "files": 109,
-   "lines": 10271,
+   "files": 107,
+   "lines": 10180,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -11619,7 +11619,6 @@
     "Layout.tsx: Layout",
     "LoadingSurface.tsx: LoadingSurface",
     "MobileHomeGate.tsx: MobileHomeGate",
-    "OfflineBanner.tsx: OfflineBanner",
     "OverlayCloseButton.tsx: OverlayCloseButton",
     "PrefetchLink.tsx: PrefetchLink",
     "ProductApplications.tsx: ProductApplications",
@@ -11636,7 +11635,8 @@
     "RouteSkeleton.tsx: RouteSkeleton",
     "RouteTransition.tsx: RouteTransition",
     "SavedSelections.tsx: SavedSelections",
-    "SearchAutocomplete.tsx: SearchAutocomplete"
+    "SearchAutocomplete.tsx: SearchAutocomplete",
+    "Seo.tsx: Seo"
    ],
    "docs": [
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
@@ -11698,8 +11698,6 @@
     "src/components/LoadingSurface.tsx",
     "src/components/MobileHomeGate.test.tsx",
     "src/components/MobileHomeGate.tsx",
-    "src/components/OfflineBanner.test.tsx",
-    "src/components/OfflineBanner.tsx",
     "src/components/OverlayCloseButton.tsx",
     "src/components/PrefetchLink.test.tsx",
     "src/components/PrefetchLink.tsx",
@@ -11739,7 +11737,9 @@
     "src/components/feed/FeedJourneyChip.test.tsx",
     "src/components/feed/FeedJourneyChip.tsx",
     "src/components/feed/FeedShell.test.tsx",
-    "src/components/feed/FeedShell.tsx"
+    "src/components/feed/FeedShell.tsx",
+    "src/components/feed/FilterChips.test.tsx",
+    "src/components/feed/FilterChips.tsx"
    ]
   },
   {
@@ -11783,8 +11783,8 @@
   },
   {
    "module": "src/lib",
-   "files": 214,
-   "lines": 20460,
+   "files": 213,
+   "lines": 20446,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -11808,7 +11808,6 @@
     "commercialBackoffice.ts: SiteQuoteListQuery, listSiteQuoteRequests, fetchSiteQuoteDetail, updateSiteQuoteStatus, SiteContactListQuery, listContactRequests",
     "commercialBackofficeContract.ts: SITE_QUOTE_STATUSES, SiteQuoteStatus, SITE_QUOTE_STATUS_LABELS, SiteQuoteListItem, SiteQuoteListPage, SiteQuoteItem",
     "commercialSla.ts: FIRST_REPLY_SLA_BUSINESS_HOURS, FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
-    "connection.ts: OFFLINE_NOTICE, readConnectionStatus",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
     "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
     "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft",
@@ -11826,7 +11825,8 @@
     "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
     "feedClassic.ts: CLASSIC_PREFERENCE_DAYS, CLASSIC_PREFERENCE_MS, classicFromQuery, readClassicPreference, setClassicPreference, clearClassicPreference",
     "feedCurados.ts: parseCurados, CURADOS_SKUS, orderByCurados",
-    "feedDeadline.ts: DEADLINE_HORIZON_DAYS, FeedDeadline, formatDay, feedDeadline"
+    "feedDeadline.ts: DEADLINE_HORIZON_DAYS, FeedDeadline, formatDay, feedDeadline",
+    "feedEditorial.ts: pickIdeaProducts, ideaFeedItem, kitFeedItem"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -11834,7 +11834,7 @@
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
     "clientObservability.ts: N-200: a recusa de medição (GPC/DNT/recusa do visitante) é aplicada dentro de trackFunnelEvent, por onde esta função passa — não há segundo caminho.",
     "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …",
-    "connection.ts: Texto do aviso de conexao, num lugar so para o teste conferir."
+    "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\"."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -11899,7 +11899,6 @@
     "src/lib/commercialBackofficeContract.ts",
     "src/lib/commercialSla.test.ts",
     "src/lib/commercialSla.ts",
-    "src/lib/connection.ts",
     "src/lib/contactBackofficeContract.test.ts",
     "src/lib/contactBackofficeContract.ts",
     "src/lib/contactChannels.test.ts",
@@ -11933,7 +11932,8 @@
     "src/lib/feedClassic.ts",
     "src/lib/feedCurados.test.ts",
     "src/lib/feedCurados.ts",
-    "src/lib/feedDeadline.test.ts"
+    "src/lib/feedDeadline.test.ts",
+    "src/lib/feedDeadline.ts"
    ]
   },
   {
@@ -26584,30 +26584,6 @@
    {
     "file": "src/components/MobileHomeGate.test.tsx",
     "name": "?classico=0 volta ao feed e apaga a escolha"
-   },
-   {
-    "file": "src/components/OfflineBanner.test.tsx",
-    "name": "readConnectionStatus"
-   },
-   {
-    "file": "src/components/OfflineBanner.test.tsx",
-    "name": "so declara offline quando o navegador tem certeza"
-   },
-   {
-    "file": "src/components/OfflineBanner.test.tsx",
-    "name": "OfflineBanner"
-   },
-   {
-    "file": "src/components/OfflineBanner.test.tsx",
-    "name": "nao mostra nada quando o cliente ja abre online"
-   },
-   {
-    "file": "src/components/OfflineBanner.test.tsx",
-    "name": "avisa antes do envio quando a conexao cai, e some quando ela volta"
-   },
-   {
-    "file": "src/components/OfflineBanner.test.tsx",
-    "name": "mostra o estado da conexao no primeiro render sem esperar um evento"
    },
    {
     "file": "src/components/PrefetchLink.test.tsx",
@@ -53597,26 +53573,6 @@
     "viewport de celular e não pode encontrar `noindex` na página inicial."
    ]
   },
-  "src/components/OfflineBanner.test.tsx": {
-   "path": "src/components/OfflineBanner.test.tsx",
-   "lines": 53,
-   "is_test": true,
-   "tests": [
-    "readConnectionStatus",
-    "so declara offline quando o navegador tem certeza",
-    "OfflineBanner",
-    "nao mostra nada quando o cliente ja abre online",
-    "avisa antes do envio quando a conexao cai, e some quando ela volta",
-    "mostra o estado da conexao no primeiro render sem esperar um evento"
-   ]
-  },
-  "src/components/OfflineBanner.tsx": {
-   "path": "src/components/OfflineBanner.tsx",
-   "lines": 38,
-   "exports": [
-    "function OfflineBanner"
-   ]
-  },
   "src/components/OverlayCloseButton.tsx": {
    "path": "src/components/OverlayCloseButton.tsx",
    "lines": 17,
@@ -56317,15 +56273,6 @@
     "* O prazo de primeira resposta vale até alguém assumir o pedido. */",
     "inválida ou quando o prazo já foi cumprido."
    ]
-  },
-  "src/lib/connection.ts": {
-   "path": "src/lib/connection.ts",
-   "lines": 14,
-   "exports": [
-    "const OFFLINE_NOTICE",
-    "function readConnectionStatus"
-   ],
-   "doc": "Texto do aviso de conexao, num lugar so para o teste conferir."
   },
   "src/lib/contactBackofficeContract.test.ts": {
    "path": "src/lib/contactBackofficeContract.test.ts",
@@ -63914,10 +63861,24 @@
   }
  },
  "git": {
-  "sha": "7bd760f2b92960e9ee561b06c7ac17729f83fd3f",
+  "sha": "6bbde94d410fa227ab52beb3a8e524e510fe4e38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "6bbde94",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)",
+    "files": [
+     "docs/audits/zero-perda/2026-12-14-varredura-codigo-orfao.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "src/components/OfflineBanner.css",
+     "src/components/OfflineBanner.test.tsx",
+     "src/components/OfflineBanner.tsx",
+     "src/lib/connection.ts"
+    ]
+   },
    {
     "sha": "7bd760f",
     "date": "2026-12-13",
@@ -64491,27 +64452,12 @@
      "src/styles.css",
      "src/types/qrcode-core.d.ts"
     ]
-   },
-   {
-    "sha": "f91e23d",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(produto): video curto de uso na ficha com carga sob demanda (Z-067) (#564)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/analytics-contract-baseline.json",
-     "src/components/media/ShortVideo.test.tsx",
-     "src/components/media/ShortVideo.tsx",
-     "src/components/media/media.css",
-     "src/pages/ProductPage.tsx",
-     "src/pages/ProductPage.video.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    22
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -64542,16 +64488,16 @@
     6
    ],
    [
+    "docs/plano-z/02-blocos-C-D.md",
+    5
+   ],
+   [
     "e2e/feed-shell.mobile.spec.ts",
     5
    ],
    [
     "src/styles.css",
     5
-   ],
-   [
-    "docs/plano-z/02-blocos-C-D.md",
-    4
    ],
    [
     "src/lib/analytics.ts",

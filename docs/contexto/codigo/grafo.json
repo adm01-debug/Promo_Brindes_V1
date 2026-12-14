@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 351,
- "arestas": 919,
+ "nos": 349,
+ "arestas": 917,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -217,7 +217,6 @@
   "api/_lib/aiProvider.ts",
   "api/_lib/rateLimit.ts",
   "api/_lib/validatedHandler.ts",
-  "src/components/OfflineBanner.tsx",
   "src/lib/image/palette.ts",
   "src/lib/image/whiteToAlpha.ts",
   "src/lib/searchRelevance.ts"

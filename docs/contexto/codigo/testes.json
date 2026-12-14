@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 424,
+ "total": 423,
  "por_tipo": {
   "contrato": 12,
   "e2e": 36,
   "pytest": 4,
-  "unit": 323
+  "unit": 322
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 177
+   "arquivos": 176
   },
   {
    "padrao": "tests/",
@@ -664,16 +664,6 @@
     "src/lib/useIsMobileViewport.ts"
    ],
    "casos": 8
-  },
-  {
-   "arquivo": "src/components/OfflineBanner.test.tsx",
-   "tipo": "unit",
-   "linhas": 53,
-   "testa": [
-    "src/components/OfflineBanner.tsx",
-    "src/lib/connection.ts"
-   ],
-   "casos": 4
   },
   {
    "arquivo": "src/components/PrefetchLink.test.tsx",
@@ -3608,7 +3598,6 @@
   "src/components/InternalBreadcrumbs.tsx": 1,
   "src/components/Layout.tsx": 4,
   "src/components/MobileHomeGate.tsx": 1,
-  "src/components/OfflineBanner.tsx": 1,
   "src/components/PrefetchLink.tsx": 1,
   "src/components/ProductCard.tsx": 2,
   "src/components/ProductDescription.tsx": 1,
@@ -3664,7 +3653,6 @@
   "src/lib/commercialBackoffice.ts": 2,
   "src/lib/commercialBackofficeContract.ts": 3,
   "src/lib/commercialSla.ts": 1,
-  "src/lib/connection.ts": 1,
   "src/lib/contactBackofficeContract.ts": 2,
   "src/lib/contactChannels.ts": 1,
   "src/lib/contactDraft.ts": 3,

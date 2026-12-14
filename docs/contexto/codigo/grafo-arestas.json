@@ -447,10 +447,6 @@
    "src/lib/useIsMobileViewport.ts",
    "src/pages/FeedPage.tsx"
   ],
-  "src/components/OfflineBanner.tsx": [
-   "src/components/OfflineBanner.css",
-   "src/lib/connection.ts"
-  ],
   "src/components/PrefetchLink.tsx": [
    "src/lib/routePrefetch.ts"
   ],

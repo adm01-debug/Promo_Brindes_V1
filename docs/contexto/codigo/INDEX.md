@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7bd760f2b92960e9ee561b06c7ac17729f83fd3f` (2026-12-14T02:06:33Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6bbde94d410fa227ab52beb3a8e524e510fe4e38` (2026-12-14T05:52:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (622), Markdown (226), SQL (154), JavaScript (98), JSON (40), YAML (26), CSS (13), Python (8)
+- linguagens: TypeScript (619), Markdown (227), SQL (154), JavaScript (98), JSON (40), YAML (26), CSS (12), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1409 |
-| arquivos_codigo | 726 |
-| linhas_codigo | 105492 |
+| arquivos_total | 1406 |
+| arquivos_codigo | 723 |
+| linhas_codigo | 105387 |
 | rotas | 42 |
 | rotas_http_backend | 18 |
 | vistas_por_id | 0 |
 | itens_menu | 8 |
 | modulos | 12 |
-| componentes | 86 |
+| componentes | 85 |
 | hooks | 17 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 97 |
 | cron_jobs | 0 |
-| testes | 424 |
+| testes | 423 |
 | workflows | 22 |
 | scripts | 53 |
-| docs_md | 226 |
+| docs_md | 227 |
 
 ## Onde ficam as coisas
 - telas: src/pages (24)
-- componentes: src/components (59), src/pages (24), src/context (2)
+- componentes: src/components (58), src/pages (24), src/context (2)
 - hooks: src/lib (13), src/components (2), src/context (2)
-- servicos_logica: src/lib (115), api/_lib (35), src/context (3)
-- testes: co-localizado (*.test) (177), tests/ (153), e2e/ (36)
+- servicos_logica: src/lib (114), api/_lib (35), src/context (3)
+- testes: co-localizado (*.test) (176), tests/ (153), e2e/ (36)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
 - docs: docs (82), (raiz) (9), .github (1)
-- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (93%)","edge_functions":null,"tabelas":"snake_case (97%)"}
+- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (92%)","edge_functions":null,"tabelas":"snake_case (97%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -71,10 +71,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | api | 0 | 18 | 18 | 0 | 0 | 0 |
 | api/_lib | 0 | 0 | 35 | 0 | 1 | 0 |
-| components | 0 | 0 | 41 | 18 | 0 | 0 |
+| components | 0 | 0 | 40 | 18 | 0 | 0 |
 | components/feed | 0 | 0 | 18 | 9 | 0 | 0 |
 | context | 0 | 0 | 5 | 2 | 0 | 0 |
-| lib | 0 | 0 | 113 | 17 | 0 | 0 |
+| lib | 0 | 0 | 112 | 17 | 0 | 0 |
 | pages | 8 | 24 | 24 | 18 | 0 | 0 |
 | shared | 0 | 0 | 22 | 0 | 0 | 0 |
 
@@ -174,7 +174,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 1 — ex.: site_private.site_rate_limits
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 1 — ex.: src/components/OfflineBanner.tsx
+- componentes_orfaos: 0
 - componentes_com_nome_duplicado: 0
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 1 — ex.: SITE_TEST_APP_SHELL
@@ -435,10 +435,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (73), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
+- subpastas de docs/: docs/audits (74), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
 
 
 ## Últimos commits
+- 2026-12-14 `6bbde94` chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)
 - 2026-12-13 `7bd760f` docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)
 - 2026-12-13 `546962a` feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)
 - 2026-12-13 `3773a76` docs(ci): registra que a protecao da main esta com strict desligado (#612)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `d5338e5` feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)
 - 2026-12-13 `bbe7ded` fix: raiz sai do artefato estático para a home ser servida pela função (#599)
 - 2026-12-13 `db1b1ea` feat: ideia e kit do feed chegam montados (Z-059) (#588)
-- 2026-12-13 `29a6409` feat: pergunta de campanha abre o feed e reordena na hora (Z-058) (#587)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

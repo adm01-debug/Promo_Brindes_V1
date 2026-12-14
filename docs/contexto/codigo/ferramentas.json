@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (622)",
-   "Markdown (226)",
+   "TypeScript (619)",
+   "Markdown (227)",
    "SQL (154)",
    "JavaScript (98)",
    "JSON (40)",
    "YAML (26)",
-   "CSS (13)",
+   "CSS (12)",
    "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1336,7 +1336,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/audits",
-   "arquivos_md": 73
+   "arquivos_md": 74
   },
   {
    "pasta": "docs/plano-z",

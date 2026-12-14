@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7bd760f2b92960e9ee561b06c7ac17729f83fd3f",
+  "commit": "6bbde94d410fa227ab52beb3a8e524e510fe4e38",
   "branch": "main",
-  "data_commit": "2026-12-14T02:06:33Z",
+  "data_commit": "2026-12-14T05:52:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "6bbde94",
+    "data": "2026-12-14",
+    "assunto": "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)"
+   },
    {
     "sha": "7bd760f",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "5d8f974",
     "data": "2026-12-12",
     "assunto": "feat(z-020): pack do produto tambem na selecao e no link compartilhado (#576)"
-   },
-   {
-    "sha": "5ea8410",
-    "data": "2026-12-12",
-    "assunto": "feat(z-028): orcamento de performance por rota, com teto proprio para cada tela (#575)"
    }
   ],
-  "arquivos_mudados_7d": 569,
+  "arquivos_mudados_7d": 574,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 321
+    "commits": 322
    },
    {
     "autor": "Claude",
@@ -318,24 +318,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1409,
-  "arquivos_codigo": 726,
-  "linhas_codigo": 105492,
+  "arquivos_total": 1406,
+  "arquivos_codigo": 723,
+  "linhas_codigo": 105387,
   "rotas": 42,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
   "modulos": 12,
-  "componentes": 86,
+  "componentes": 85,
   "hooks": 17,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 424,
+  "testes": 423,
   "workflows": 22,
   "scripts": 53,
-  "docs_md": 226
+  "docs_md": 227
  },
  "por_pasta": {
   "api/_lib": {
@@ -847,16 +847,16 @@
    "linhas": 227
   },
   "src/components": {
-   "arquivos": 109,
-   "linhas": 10271
+   "arquivos": 107,
+   "linhas": 10180
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1147
   },
   "src/lib": {
-   "arquivos": 214,
-   "linhas": 20460
+   "arquivos": 213,
+   "linhas": 20446
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1215,9 +1215,7 @@
    "site_private.site_rate_limits"
   ],
   "rpcs_sem_definicao": [],
-  "componentes_orfaos": [
-   "src/components/OfflineBanner.tsx"
-  ],
+  "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [],
   "scripts_orfaos": [],
   "env_usadas_nao_declaradas": [
