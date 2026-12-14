@@ -1,4 +1,4 @@
-import { ArrowRight, Copy, PackageOpen, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ArrowRight, BookOpen, Copy, PackageOpen, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -11,6 +11,7 @@ import { decodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSel
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import type { QuoteItem } from '../types';
 import { replaceBrokenProductImage } from '../lib/images';
+import { readMagazineModel } from '../lib/magazineModelPreference';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -182,7 +183,7 @@ export default function SharedSelectionPage() {
   return (
     <>
       <Seo title="Seleção compartilhada" description="Referências de brindes compartilhadas pela Promo Brindes." path="/selecoes/compartilhada" noIndex />
-      <header className="shared-selection-hero"><div className="container"><span className="section-kicker">Seleção compartilhada</span><h1>Uma direção para<br /><em>começar a conversa.</em></h1><p>Estas referências refletem o catálogo público no momento da abertura. Disponibilidade, personalização e condições são confirmadas no briefing.</p><div className="shared-selection-hero__actions"><button ref={duplicateTriggerRef} className="button button--light" type="button" onClick={duplicate} disabled={visibleLoading || Boolean(visibleError) || !visibleItems.length || requiresSelectionReview}><ShoppingBag size={18} /> Duplicar e ajustar</button>{!visibleTerminalError && <button className="button button--ghost-light" type="button" onClick={() => void copyLink()}><Copy size={17} /> {copyStatus.startsWith('Link copiado') ? 'Link copiado' : 'Copiar link'}</button>}</div><span className="sr-only" role="status" aria-live="polite">{copyStatus}</span></div></header>
+      <header className="shared-selection-hero"><div className="container"><span className="section-kicker">Seleção compartilhada</span><h1>Uma direção para<br /><em>começar a conversa.</em></h1><p>Estas referências refletem o catálogo público no momento da abertura. Disponibilidade, personalização e condições são confirmadas no briefing.</p><div className="shared-selection-hero__actions"><button ref={duplicateTriggerRef} className="button button--light" type="button" onClick={duplicate} disabled={visibleLoading || Boolean(visibleError) || !visibleItems.length || requiresSelectionReview}><ShoppingBag size={18} /> Duplicar e ajustar</button>{!visibleTerminalError && <>{persistentToken && <Link className="button button--ghost-light" to={`/revista/${persistentToken}?modelo=${readMagazineModel()}`}><BookOpen size={17} /> Ver como revista</Link>}<button className="button button--ghost-light" type="button" onClick={() => void copyLink()}><Copy size={17} /> {copyStatus.startsWith('Link copiado') ? 'Link copiado' : 'Copiar link'}</button></>}</div><span className="sr-only" role="status" aria-live="polite">{copyStatus}</span></div></header>
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Seleção compartilhada" }]} /></div>
       <section className="section shared-selection"><div className="container">
         <aside className="shared-selection__privacy"><ShieldCheck size={19} /><p>Qualquer pessoa com este link pode ver os produtos, quantidades, variantes, alternativas e nomes dos kits. Contato e observações do briefing não são compartilhados.</p></aside>

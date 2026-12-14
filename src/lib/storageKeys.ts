@@ -41,6 +41,8 @@ export const STORAGE_KEYS = {
   // do token vive dentro do JSON, então não há dado do titular aqui.
   magazineFavorites: { name: 'promo-brindes:magazine-favorites:v1', storage: 'local', personal: false },
   magazineLastPage: { name: 'promo-brindes:magazine-last-page:v1', storage: 'session', personal: false },
+  // Z-193: modelo que a pessoa escolheu na previa da selecao; so uma etiqueta curta.
+  magazineModel: { name: 'promo-brindes:magazine-model:v1', storage: 'local', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */
