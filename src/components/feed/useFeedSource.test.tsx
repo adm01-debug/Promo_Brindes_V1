@@ -67,6 +67,24 @@ describe('useFeedSource (Z-052/Z-058)', () => {
     expect(feedProducts).toEqual(ranked.map((product) => `produto-${product.id}`));
   });
 
+  it('Z-283: cartao de tendencia ativo vira item do feed e leva a /tendencias', () => {
+    mocks.campaign = undefined;
+    mocks.curated = [];
+    mocks.products = Array.from({ length: 12 }, (_, index) => ({
+      id: `brinde-${index}`,
+      imageUrl: `/brinde-${index}.png`,
+      mainCategoryId: 'papelaria',
+      materials: [],
+      name: `Brinde ${index}`,
+    }));
+    const { result } = renderHook(() => useFeedSource());
+    const trends = result.current.items.filter((item) => item.kind === 'tendencia');
+    expect(trends).toHaveLength(1);
+    expect(trends[0]).toMatchObject({ href: '/tendencias' });
+    expect(trends[0]?.kind === 'tendencia' && trends[0].title.length).toBeGreaterThan(0);
+    mocks.products = products;
+  });
+
   it('produto sem imagem nao entra no feed', () => {
     mocks.campaign = undefined;
     mocks.products = products;

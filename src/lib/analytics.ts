@@ -338,6 +338,8 @@ function safeProperties<Name extends FunnelEventName>(name: Name, properties: Fu
 const PUBLIC_ANALYTICS_PATHS = new Set([
   '/', '/catalogo', '/catalogos', '/montar-kit', '/datas-comemorativas', '/orcamento',
   '/selecoes/compartilhada', '/ideias', '/sobre', '/contato', '/privacidade', '/mapa-do-site',
+  // Z-283: a pagina de tendencias e publica e tem endereco proprio no painel.
+  '/tendencias', '/quiz',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
 ]);
 

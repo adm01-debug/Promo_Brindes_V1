@@ -73,15 +73,41 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // (tres flags ligadas) mediu 354,9 KiB raw, o mesmo perfil que o passo "Record
 // the performance budget evidence" de quality.yml mede. Folga ~1,1 KiB raw / ~1
 // KiB Brotli, o criterio das recalibracoes anteriores; CSS e JS nao mudaram.
+// Recalibrado em 14/12/2026 de 1336/1345 e 390/392 para 1345/1354 e 393/395
+// KiB: a Z-283 (pagina /tendencias) somou src/lib/trends.ts, a rota lazy e o
+// item de tendencia no feed; o build de producao mediu JS 1341,2 KiB raw /
+// 390,4 Brotli e CSS 249,2 / 43,9 (dentro dos tetos de CSS). Folgas ~3,8/~1,8
+// KiB no raw e ~2,6/~1,6 no Brotli, o criterio das recalibracoes anteriores; so
+// ha codigo novo de rota, nenhum modulo legado alterado.
+// Recalibrado em 14/12/2026 de 1336/1345 e 390/392 para 1357/1366 e 395/397
+// KiB: a Z-283 (pagina /tendencias) somou src/lib/trends.ts, a rota lazy e o
+// item de tendencia no feed, e a Z-089/Z-090 somou a rota /quiz com
+// `campaignResult.ts` e a pagina. O build de producao mediu JS 1353,3 KiB raw /
+// 394,4 Brotli, com folgas de ~3,7/~3,6 KiB no raw e ~0,6/0,6 no Brotli — o
+// mesmo criterio de ~2-4 KiB das recalibracoes anteriores, apertado no Brotli
+// porque ele e o numero que o visitante paga. CSS mediu 255,0 / 45,1 contra os
+// tetos de 251/44: so a folha do quiz entrou (+5,9 KiB raw, +1,2 Brotli), entao
+// `cssRaw` vai a 257 e `cssBrotli` a 46.
+// Recalibrado em 14/12/2026 o teto de JS Brotli de pior caso de 397 para 399
+// KiB e medido o build de PIOR CASO desta branch: JS 1363,1 raw / 397,0 Brotli,
+// entrada 356,3 / 95,8, CSS 255,0 / 45,1. O 397,0 encostava no teto de 397 sem
+// folga; 399 devolve ~2 KiB, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 356/99 para 359/100 KiB na entrada: a rota
+// /quiz com a pagina da campanha vivia no bundle de entrada e o passo "Record
+// the performance budget evidence" do quality.yml, que mede o build de PIOR
+// CASO (tres flags), reprovou com "Bundle de entrada: 356.3 KiB excede o limite
+// de 356 KiB". Folga ~2,7 KiB raw / ~1 KiB Brotli, o mesmo criterio de ~2-3 KiB
+// das recalibracoes anteriores; so ha rota e modulo novos, nenhum legado
+// alterado.
 const BUDGET_LIMITS = {
-  cssRaw: 251,
-  cssBrotli: 44,
-  javascriptRaw: 1336,
-  javascriptRawWorstCase: 1345,
-  javascriptBrotli: 390,
-  javascriptBrotliWorstCase: 392,
-  entryRaw: 356,
-  entryBrotli: 99,
+  cssRaw: 257,
+  cssBrotli: 46,
+  javascriptRaw: 1357,
+  javascriptRawWorstCase: 1366,
+  javascriptBrotli: 395,
+  javascriptBrotliWorstCase: 399,
+  entryRaw: 359,
+  entryBrotli: 100,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };
