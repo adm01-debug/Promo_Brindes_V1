@@ -57,3 +57,12 @@ Nenhuma linha exclusiva legítima sobrou fora da `#559`.
 
 `#559` — perímetro de CI documentado (`.github/CODEOWNERS`, `AGENTS.md`, `docs/RUNBOOK_RELEASE.md`,
 `docs/agentes/github-ci.md`). Toca CI/governança: regra 8, fica aberta até o aval do dono.
+
+**Atualizado em 14/12/2026 (sessão `1f4928a2`)**: a #559 foi fechada sem merge e o conteúdo
+**não se perdeu**. O commit `3575f010d` está preservado na branch e na tag
+`arquivo/2026-12-13/claude-docs-ci-perimetro-real-261213-0500`; comparando o diff contra a
+base (`43509fe2782`) com o HEAD atual, 11 das 12 linhas adicionadas (as ≥ 30 caracteres)
+existem tal e qual — só o cabeçalho de diff não bate, o que é falso positivo da checagem.
+As 5 alterações eram `strict=false` documentado, CODEOWNERS sem promessa falsa, runbook e
+o guia `docs/agentes/github-ci.md`; todas as versões atuais já trazem o texto corrigido.
+Nenhuma ação pendente aqui.
