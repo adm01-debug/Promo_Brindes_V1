@@ -100,7 +100,6 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = ''
-stable
 as $$
 declare
   v_user_id uuid := auth.uid();
