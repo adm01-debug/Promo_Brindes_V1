@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-14 06:35 UTC · HEAD em `3d13af6a` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 07:03 UTC · HEAD em `59c586a0` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 84 | 216 |
-| **Total** | **690** | **474** | **216** |
+| Plano Z — `docs/plano-z/` | 300 | 85 | 215 |
+| **Total** | **690** | **475** | **215** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -424,16 +424,16 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-188` | [médio · M] · Rolagem aninhada no painel de filtros | `tests/scripts/areas-seguras-e-camadas.test.ts:55` |
 | `N-189` | [médio · M] · Modo horizontal e faixa de tablet | `tests/scripts/areas-seguras-e-camadas.test.ts:69` |
 | `N-190` | [médio · M] · Testes em tablet, modo horizontal e largura estreita | `e2e/helpers/overflow.ts:3`<br>`e2e/viewports.spec.ts:5`<br>`e2e/viewports.spec.ts:23` |
-| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:77`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
+| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:79`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:642` |
 | `N-192` | [alto · M] · Abrir a seleção passa a ser um evento | `src/components/Layout.tsx:220`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | [alto · S] · Abandono de etapa visível | `src/lib/analytics.ts:21` |
-| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:394` |
+| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:396` |
 | `N-195` | [alto · S] · Evento de navegação por destino e superfície | `src/components/Layout.tsx:263`<br>`src/lib/analytics.ts:10` |
 | `N-196` | [médio · M] · Falha de carregamento e nova tentativa medidas | `src/components/CatalogFeedback.tsx:49`<br>`src/lib/analytics.test.ts:155`<br>`src/lib/analytics.ts:18` |
 | `N-197` | [médio · M] · Asserção de evento nos testes de jornada | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
 | `N-198` | [médio · S] · Guarda de contrato dos eventos | `scripts/validate-analytics-contract.mjs:2` |
 | `N-199` | [médio · M] · Base técnica para comparar duas variantes | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:38` |
-| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:470`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
+| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:472`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
 | `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:480`<br>`src/components/MobileHomeGate.tsx:11`<br>`src/lib/featureFlags.test.ts:4` |
@@ -502,6 +502,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-191` | OG da revista | `api/site-page.ts:89`<br>`scripts/check-performance-budget.mjs:70`<br>`scripts/generate-social-cards.mjs:70` |
 | `Z-192` | Impressão/PDF da revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`src/pages/MagazinePrintPage.test.tsx:34` |
 | `Z-193` | Escolha de modelo na seleção | `scripts/check-performance-budget.mjs:56`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168`<br>`src/components/QuoteDrawer.test.tsx:244` |
+| `Z-196` | Eventos da revista | `src/lib/analytics.ts:48`<br>`src/pages/MagazinePage.test.tsx:95`<br>`src/pages/MagazinePage.tsx:143` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:411`<br>`scripts/check-performance-budget.mjs:415`<br>`scripts/check-performance-budget.mjs:586` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:415`<br>`scripts/check-performance-budget.mjs:586` |
