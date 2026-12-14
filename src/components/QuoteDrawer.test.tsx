@@ -240,4 +240,29 @@ describe('QuoteDrawer', () => {
     await waitFor(() => expect(screen.getByTestId('url')).toHaveTextContent('/catalogo'));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
+
+  it('reordena a seleção com os botões de mover (Z-193)', () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: [
+      {
+        key: '11111111-1111-4111-8111-111111111111::sem-cor',
+        productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
+        imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
+      },
+      {
+        key: '22222222-2222-4222-8222-222222222222::sem-cor',
+        productId: '22222222-2222-4222-8222-222222222222', slug: 'caneca', name: 'Caneca', sku: 'CA-7',
+        imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
+      },
+    ] }));
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+
+    const nomes = () => Array.from(document.querySelectorAll('.drawer-item__name')).map((el) => el.textContent);
+
+    expect(screen.getByRole('button', { name: 'Mover Mochila para cima' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Mover Caneca para baixo' })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mover Mochila para baixo' }));
+    expect(nomes()).toEqual(['Caneca', 'Mochila']);
+    expect(screen.getByRole('button', { name: 'Mover Caneca para cima' })).toBeDisabled();
+  });
 });
