@@ -47,6 +47,11 @@ export const publicPageMeta = {
     title: 'Tendências para campanhas',
     description: 'Cartões de tendência com fonte e prazo de validade: o momento do calendário antes do produto.',
   },
+  // Z-111: /escolher é o baralho de cartas, uma decisão por gesto.
+  escolher: {
+    title: 'Modo escolha',
+    description: 'Uma carta por vez: guarde, descarte ou abra a ficha do produto e monte a seleção sem abrir dez abas.',
+  },
   // N-068: o mapa do site lê o par daqui, como as demais rotas públicas fixas.
   mapasite: {
     title: 'Mapa do site',

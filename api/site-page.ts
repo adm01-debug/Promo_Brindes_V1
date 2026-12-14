@@ -71,6 +71,7 @@ const pages: Record<string, StaticPage> = {
   datas: publicPage('/datas-comemorativas', publicPageMeta.datas),
   tendencias: publicPage('/tendencias', publicPageMeta.tendencias),
   quiz: publicPage('/quiz', publicPageMeta.quiz),
+  escolher: publicPage('/escolher', publicPageMeta.escolher),
   sobre: publicPage('/sobre', publicPageMeta.sobre),
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),

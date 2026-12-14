@@ -17,6 +17,7 @@ export const siteMapFixedLinks: Array<{ path: string; label: string }> = [
   { path: '/datas-comemorativas', label: 'Datas comemorativas' },
   { path: '/tendencias', label: 'Tendências' },
   { path: '/quiz', label: 'Quiz de campanha' },
+  { path: '/escolher', label: 'Modo escolha' },
   { path: '/montar-kit', label: 'Montar kit' },
   { path: IDEA_INDEX_PATH, label: 'Ideias' },
   { path: '/sobre', label: 'Como funciona' },

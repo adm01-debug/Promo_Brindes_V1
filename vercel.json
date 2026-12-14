@@ -39,6 +39,7 @@
     { "source": "/datas-comemorativas", "destination": "/api/site-page?page=datas" },
     { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
     { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
+    { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },

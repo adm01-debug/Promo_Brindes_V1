@@ -56,10 +56,10 @@ describe('sitemap público', () => {
     expect(fetchMock).toHaveBeenCalledTimes(50);
     const lastCall = fetchMock.mock.calls[fetchMock.mock.calls.length - 1];
     const lastUrl = new URL(String(lastCall?.[0]));
-    // 941 = 50.000 menos as 59 rotas fixas (STATIC_PAGES + prévias de coleção e
+    // 940 = 50.000 menos as 60 rotas fixas (STATIC_PAGES + prévias de coleção e
     // ocasião) e menos as 49 páginas de mil produtos já cheias; a Z-283 somou
-    // /tendencias e a Z-089/Z-090 somou /quiz ao bloco fixo.
-    expect(lastUrl.searchParams.get('limit')).toBe('941');
+    // /tendencias, a Z-089/Z-090 somou /quiz e a Z-111 somou /escolher.
+    expect(lastUrl.searchParams.get('limit')).toBe('940');
     expect(lastUrl.searchParams.get('order')).toBe('created_at.desc.nullslast,id.asc');
   });
 

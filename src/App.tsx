@@ -28,6 +28,7 @@ const CatalogsPage = lazy(() => import('./pages/CatalogsPage'));
 const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage'));
 const TrendsPage = lazy(() => import('./pages/TrendsPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
+const SwipePage = lazy(() => import('./pages/SwipePage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
 const QuoteSentPage = lazy(() => import('./pages/QuoteSentPage'));
@@ -203,6 +204,7 @@ export default function App() {
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
                     <Route path="/tendencias" element={<TrendsPage />} />
                     <Route path="/quiz" element={<QuizPage />} />
+                    <Route path="/escolher" element={<SwipePage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
                     <Route path="/orcamento" element={<QuotePage />} />
                     {/* N-014: confirmação do briefing com endereço próprio. */}

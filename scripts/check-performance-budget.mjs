@@ -88,17 +88,25 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // porque ele e o numero que o visitante paga. CSS mediu 255,0 / 45,1 contra os
 // tetos de 251/44: so a folha do quiz entrou (+5,9 KiB raw, +1,2 Brotli), entao
 // `cssRaw` vai a 257 e `cssBrotli` a 46.
+// Recalibrado em 14/12/2026 de 257/46 para 261/47 KiB: a Z-111 (pagina
+// /escolher) somou `src/pages/swipe.css`, a rota lazy e a pilha de cartas. O
+// build de producao mediu CSS 258,6 KiB raw / 45,7 Brotli — o mesmo criterio de
+// ~2-4 KiB de folga das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 257,
-  cssBrotli: 46,
-  javascriptRaw: 1357,
-  javascriptRawWorstCase: 1366,
-  javascriptBrotli: 395,
-  javascriptBrotliWorstCase: 397,
+  cssRaw: 261,
+  cssBrotli: 47,
+  // Z-111: a rota /escolher somou `swipeDeck`, `swipeStyle`, o gesto e a
+  // pagina; o build mediu 1370,5 KiB raw, entao os tetos sobem com a mesma
+  // folga de ~4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
+  javascriptRaw: 1375,
+  javascriptRawWorstCase: 1384,
+  javascriptBrotli: 402,
+  javascriptBrotliWorstCase: 404,
   entryRaw: 356,
   entryBrotli: 99,
   initialBrotli: 150,
-  largestAsyncBrotli: 50,
+  // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
+  largestAsyncBrotli: 53,
 };
 // Dois artefatos distintos passam por este script e por isso cada um tem o seu
 // teto, em vez de compartilharem um numero:

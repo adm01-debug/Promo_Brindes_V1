@@ -60,6 +60,7 @@ const STATIC_PAGES = [
   { path: '/datas-comemorativas', changeFrequency: 'monthly', priority: '0.8' },
   { path: '/tendencias', changeFrequency: 'weekly', priority: '0.7' },
   { path: '/quiz', changeFrequency: 'monthly', priority: '0.7' },
+  { path: '/escolher', changeFrequency: 'monthly', priority: '0.7' },
   { path: '/sobre', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/contato', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/privacidade', changeFrequency: 'yearly', priority: '0.2' },

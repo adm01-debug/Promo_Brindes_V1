@@ -13,7 +13,11 @@ export interface QuoteCartValue {
   setDrawerOpen: (open: boolean, trigger?: OverlayTrigger) => void;
   closeDrawer: (via?: OverlayCloseVia) => void;
   dismissSelectionLimit: () => void;
-  addProduct: (product: CatalogProduct, quantity?: number, color?: ProductColor) => void;
+  /**
+   * Z-111: `quiet` guarda sem abrir a seleção — o modo escolha empilha várias
+   * cartas seguidas e a gaveta interromperia o gesto.
+   */
+  addProduct: (product: CatalogProduct, quantity?: number, color?: ProductColor, options?: { quiet?: boolean }) => void;
   removeItem: (key: string) => void;
   updateQuantity: (key: string, quantity: number) => void;
   updateKitQuantity: (kitGroupId: string, quantity: number) => void;
