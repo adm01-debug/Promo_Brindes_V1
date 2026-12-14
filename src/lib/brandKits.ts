@@ -138,3 +138,30 @@ export async function deleteMyBrandKit(id: string): Promise<boolean> {
   if (error) throw rpcError(error.message);
   return data === true;
 }
+
+
+export interface BrandKitConsentRevoke {
+  /** Quantas marcas guardadas foram apagadas pela retirada. */
+  brandKitsDeleted: number;
+  /** Quantos mockups feitos com essas marcas foram apagados. */
+  mockupsDeleted: number;
+  /** Quantos arquivos do Storage entraram na fila de apagamento. */
+  storagePathsQueued: number;
+}
+
+/**
+ * Z-253 (MG6/I21): retirada de consentimento do estúdio. Apaga as marcas e os
+ * mockups do titular, enfileira logo e fotos para o Storage e registra o pedido
+ * em subject_right_requests.
+ */
+export async function revokeMyBrandKitConsent(): Promise<BrandKitConsentRevoke> {
+  const { data, error } = await runSiteRpc(client().rpc('revoke_my_brand_kit_consent'));
+  if (error) throw rpcError(error.message);
+  const fonte = (data && typeof data === 'object' && !Array.isArray(data) ? data : {}) as Record<string, unknown>;
+  const contar = (valor: unknown) => (typeof valor === 'number' && Number.isFinite(valor) ? valor : 0);
+  return {
+    brandKitsDeleted: contar(fonte.brandKitsDeleted),
+    mockupsDeleted: contar(fonte.mockupsDeleted),
+    storagePathsQueued: contar(fonte.storagePathsQueued),
+  };
+}

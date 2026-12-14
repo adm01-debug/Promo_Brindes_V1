@@ -4,3 +4,11 @@
 .customer-brand-card strong { font-family: var(--font-display); font-size: 1.05rem; }
 .customer-brand-card span { color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 620px) { .customer-brand-card { flex-direction: column; align-items: flex-start; } }
+
+/* Z-253 (MG6/I21): retirada de consentimento do estúdio na própria conta. */
+.customer-brand-consent { display: grid; gap: 10px; margin-top: 14px; }
+.customer-brand-consent__confirm { display: grid; gap: 12px; padding: 14px 16px; background: var(--cream); border: 1px dashed var(--danger); border-radius: 10px; }
+.customer-brand-consent__confirm p { margin: 0; font-size: 0.86rem; line-height: 1.45; }
+.customer-brand-consent__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.customer-brand-consent__notice { margin: 12px 0 0; color: var(--green-dark); font-size: 0.84rem; }
+.customer-brand-consent__error { margin: 12px 0 0; color: var(--danger); font-size: 0.84rem; }

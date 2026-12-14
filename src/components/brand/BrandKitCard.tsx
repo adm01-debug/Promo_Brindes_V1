@@ -2,18 +2,40 @@ import { ArrowRight, Palette } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCustomerAuth } from '../../context/customerAuth';
-import { readBrandKitDraft } from '../../lib/brandKit';
-import { listMyBrandKits, type SavedBrandKit } from '../../lib/brandKits';
+import { readBrandKitDraft, writeBrandKitDraft } from '../../lib/brandKit';
+import {
+  listMyBrandKits,
+  revokeMyBrandKitConsent,
+  type BrandKitConsentRevoke,
+  type SavedBrandKit,
+} from '../../lib/brandKits';
 import './brand-kit-card.css';
 
 /**
- * Z-240: a porta de entrada do estúdio dentro da Área do Cliente.
+ * Z-240: a porta de entrada do estúdio dentro da área do Cliente.
  * Z-243: quando a conta já tem marcas guardadas, mostra o que está na conta
- * (não apenas o rascunho deste navegador) e leva para a tela do estúdio.
+ * (nãao apenas o rascunho deste navegador) e leva para a tela do estúdio.
+ * Z-253 (MG6/I21): o consentimento que autoriza guardar a marca pode ser
+ * retirado aqui; a retirada apaga as marcas, os mockups e os arquivos enviados.
  */
+
+function plural(quantidade: number, singular: string, muitos: string): string {
+  return `${quantidade} ${quantidade === 1 ? singular : muitos}`;
+}
+
+function recadoDaRetirada({ brandKitsDeleted, mockupsDeleted }: BrandKitConsentRevoke): string {
+  if (brandKitsDeleted === 0 && mockupsDeleted === 0) {
+    return 'Consentimento retirado. Nãao havia marca guardada nesta conta; nada mais é usado pelo estúdio.';
+  }
+  return `Consentimento retirado: ${plural(brandKitsDeleted, 'marca', 'marcas')} e ${plural(mockupsDeleted, 'mockup', 'mockups')} apagados, e os arquivos saem do armazenamento em instantes.`;
+}
+
 export function BrandKitCard() {
   const auth = useCustomerAuth();
   const [conta, setConta] = useState<SavedBrandKit[] | null>(null);
+  const [retirada, setRetirada] = useState<'parada' | 'confirmar' | 'enviando'>('parada');
+  const [recado, setRecado] = useState<string | null>(null);
+  const [falha, setFalha] = useState<string | null>(null);
 
   useEffect(() => {
     if (!auth.user) {
@@ -37,6 +59,23 @@ export function BrandKitCard() {
   const kit = draft?.logoDataUrl ? draft : null;
   const guardada = conta?.[0] ?? null;
   const outras = conta ? conta.length - 1 : 0;
+  const marcasNaConta = conta?.length ?? 0;
+
+  async function retirarConsentimento() {
+    setRetirada('enviando');
+    setFalha(null);
+    setRecado(null);
+    try {
+      const resultado = await revokeMyBrandKitConsent();
+      writeBrandKitDraft(null);
+      setConta([]);
+      setRetirada('parada');
+      setRecado(recadoDaRetirada(resultado));
+    } catch (erro) {
+      setRetirada('confirmar');
+      setFalha(erro instanceof Error ? erro.message : 'Nãao foi possível retirar o consentimento agora. Tente de novo.');
+    }
+  }
 
   return (
     <section className="customer-dashboard section" aria-labelledby="customer-brand-title">
@@ -58,8 +97,8 @@ export function BrandKitCard() {
               <strong>{guardada.nome}</strong>
               <span>
                 Guardada na sua conta
-                {guardada.consentAt ? ' · consentimento registrado' : ''}
-                {outras > 0 ? ` · mais ${outras} marca${outras > 1 ? 's' : ''} guardada${outras > 1 ? 's' : ''}` : ''}
+                {guardada.consentAt ? ' — consentimento registrado' : ''}
+                {outras > 0 ? ` — mais ${outras} marca${outras > 1 ? 's' : ''} guardada${outras > 1 ? 's' : ''}` : ''}
               </span>
             </div>
           </div>
@@ -75,8 +114,8 @@ export function BrandKitCard() {
               <strong>{kit.name || 'Marca sem nome'}</strong>
               <span>
                 Guardada neste navegador
-                {kit.primary ? ` · cor primária ${kit.primary.hex}` : ''}
-                {kit.secondary ? ` · cor secundária ${kit.secondary.hex}` : ''}
+                {kit.primary ? ` — cor primária ${kit.primary.hex}` : ''}
+                {kit.secondary ? ` — cor secundária ${kit.secondary.hex}` : ''}
               </span>
             </div>
           </div>
@@ -86,6 +125,58 @@ export function BrandKitCard() {
             próprio logo sem enviar o arquivo para servidor nenhum — salvar na conta é opcional.
           </p>
         )}
+        {guardada?.consentAt ? (
+          <div className="customer-brand-consent">
+            {retirada === 'parada' ? (
+              <button
+                type="button"
+                className="text-button text-button--danger"
+                onClick={() => {
+                  setRecado(null);
+                  setFalha(null);
+                  setRetirada('confirmar');
+                }}
+              >
+                Retirar consentimento do estúdio
+              </button>
+            ) : (
+              <div className="customer-brand-consent__confirm">
+                <p>
+                  Retirar o consentimento apaga {plural(marcasNaConta, 'marca guardada', 'marcas guardadas')} e os
+                  mockups feitos com elas, junto com os arquivos enviados. Nãao dá para desfazer.
+                </p>
+                <div className="customer-brand-consent__actions">
+                  <button
+                    type="button"
+                    className="button button--ghost"
+                    onClick={() => void retirarConsentimento()}
+                    disabled={retirada === 'enviando'}
+                  >
+                    {retirada === 'enviando' ? 'Retirando…' : 'Confirmar retirada'}
+                  </button>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => setRetirada('parada')}
+                    disabled={retirada === 'enviando'}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
+        {recado ? (
+          <p className="customer-brand-consent__notice" role="status">
+            {recado}
+          </p>
+        ) : null}
+        {falha ? (
+          <p className="customer-brand-consent__error" role="alert">
+            {falha}
+          </p>
+        ) : null}
       </div>
     </section>
   );
