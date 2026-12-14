@@ -448,3 +448,86 @@
   size: A4 portrait;
   margin: 0;
 }
+
+/* Z-193: previa dos quatro modelos na gaveta da selecao. A folha real e
+   desenhada dentro do cartao e reduzida por escala, entao a miniatura nunca
+   diverge do modelo que abre no leitor. */
+.magazine-model-preview {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.magazine-model-preview__intro {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+.magazine-model-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.magazine-model-card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.magazine-model-card[aria-pressed='true'] {
+  border-color: currentColor;
+  box-shadow: 0 0 0 1px currentColor inset;
+}
+
+.magazine-model-card__sheet {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #fffdf8;
+  pointer-events: none;
+}
+
+.magazine-model-card__sheet > .magazine-sheet {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 420px;
+  height: 560px;
+  min-height: 0;
+  padding: 1.6rem;
+  overflow: hidden;
+  transform: scale(0.29);
+  transform-origin: top left;
+}
+
+.magazine-model-card__sheet .magazine-sheet__item img {
+  max-height: 96px;
+}
+
+.magazine-model-card__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (min-width: 30rem) {
+  .magazine-model-preview__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .magazine-model-card__sheet > .magazine-sheet {
+    transform: scale(0.22);
+  }
+}
