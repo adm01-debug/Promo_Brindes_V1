@@ -18,6 +18,8 @@ import { OverlayCloseButton } from './OverlayCloseButton';
 import { QuoteReasonPicker } from './QuoteReasonPicker';
 import MagazineModelPreview from './magazine/MagazineModelPreview';
 import { readMagazineModel, rememberMagazineModel } from '../lib/magazineModelPreference';
+import MagazineItemTuning from './magazine/MagazineItemTuning';
+import { useMagazineItemTuning } from '../lib/magazineItemTuning';
 import { useBrandKit } from '../context/brandKit';
 import { magazineItemsFromQuoteItems } from '../lib/magazineFromSelection';
 import { loadProductContent } from '../lib/productContent';
@@ -55,6 +57,8 @@ export function QuoteDrawer() {
   const [magazineModel, setMagazineModel] = useState(readMagazineModel);
   const [openingMagazine, setOpeningMagazine] = useState(false);
   const magazineItems = useMemo(() => magazineItemsFromQuoteItems(cart.items), [cart.items]);
+  // Z-193: a previa permite reordenar e ocultar itens sem mexer na selecao.
+  const magazineTuning = useMagazineItemTuning(magazineItems);
   // Z-243: a previa da revista usa o nome e a cor de destaque da marca ativa —
   // o kit da conta quando ha sessao, o rascunho local quando nao ha.
   const { active: marcaAtiva } = useBrandKit();
@@ -260,13 +264,17 @@ export function QuoteDrawer() {
   // abre o leitor ja no modelo escolhido na previa.
   async function openMagazinePreview() {
     if (openingMagazine) return;
-    if (cart.items.length > MAX_SHARED_SELECTION_ITEMS) {
+    // Z-193: o link nasce com a ordem escolhida e sem os itens ocultos.
+    const tunedItems = magazineTuning.visible
+      .map((item) => cart.items.find((cartItem) => cartItem.key === item.key))
+      .filter((item): item is typeof cart.items[number] => Boolean(item));
+    if (tunedItems.length > MAX_SHARED_SELECTION_ITEMS) {
       setShareState('limited');
       return;
     }
     try {
       setOpeningMagazine(true);
-      const persistent = await createPersistentSharedSelection(cart.items);
+      const persistent = await createPersistentSharedSelection(tunedItems);
       setManagedShareTokens(managedSharedSelectionTokens());
       void navigate(`/revista/${persistent.token}?modelo=${encodeURIComponent(magazineModel)}`);
     } catch {
@@ -347,8 +355,16 @@ export function QuoteDrawer() {
                 </button>
                 {showMagazinePreview && (
                   <div id="quote-drawer-magazine-preview">
+                    <MagazineItemTuning
+                      items={magazineTuning.all}
+                      hiddenKeys={magazineTuning.hiddenKeys}
+                      keyOf={(item) => item.key}
+                      labelOf={(item) => item.name}
+                      onMove={magazineTuning.move}
+                      onToggle={magazineTuning.toggleHidden}
+                    />
                     <MagazineModelPreview
-                      items={magazineItems}
+                      items={magazineTuning.visible}
                       model={magazineModel}
                       brand={marcaAtiva?.nome || null}
                       accent={marcaAtiva?.acento ?? null}

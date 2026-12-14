@@ -1,5 +1,5 @@
 import { Archive, BookOpen, Copy, ExternalLink, Link2, RotateCcw, Trash2 } from 'lucide-react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { useBrandKit } from '../../context/brandKit';
@@ -20,6 +20,9 @@ import {
   type MagazineModelId,
   type SavedMagazine,
 } from '../../lib/magazines';
+import MagazineItemTuning from '../magazine/MagazineItemTuning';
+import { useMagazineItemTuning } from '../../lib/magazineItemTuning';
+import type { SharedSelectionItem } from '../../lib/sharedSelection';
 import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedSelection';
 import './my-magazines.css';
 
@@ -77,7 +80,12 @@ export function MyMagazines() {
 
   const selected = selections.find((item) => item.id === selectionId) ?? null;
   const items = selected ? magazineItemsFrom(selected.references) : [];
-  const comLink = items.length > 0 && items.length <= MAGAZINE_LINK_ITEMS_MAX;
+  // Z-193: reordenar e ocultar valem so para esta revista; a selecao salva nao muda.
+  const chaveDoItem = useCallback((item: SharedSelectionItem) => `${item.id}:${item.v ?? ''}`, []);
+  const rotuloDoItem = useCallback((item: SharedSelectionItem) => item.kn ?? item.k ?? item.id, []);
+  const magazineTuning = useMagazineItemTuning(items, chaveDoItem);
+  const itensRevista = magazineTuning.visible;
+  const comLink = itensRevista.length > 0 && itensRevista.length <= MAGAZINE_LINK_ITEMS_MAX;
   // Z-243: a revista guarda a marca da campanha. Com mais de um kit (agência com
   // vários clientes) a pessoa escolhe qual entra na capa; sem kit, sem marca.
   const kitDaCampanha = kits.find((kit) => kit.id === active?.id) ?? kits[0] ?? null;
@@ -103,19 +111,19 @@ export function MyMagazines() {
     setNotice('');
     const nomeErro = magazineNameError(nome);
     if (nomeErro) { setError(nomeErro); return; }
-    if (!items.length) { setError('Escolha uma seleção com produtos para virar revista.'); return; }
+    if (!itensRevista.length) { setError('Escolha uma seleção com produtos para virar revista.'); return; }
     setBusy('save');
     let token: string | null = null;
     let linkFalhou = false;
     if (comLink) {
       try {
-        token = (await createPersistentSharedSelectionFromReferences(items)).token;
+        token = (await createPersistentSharedSelectionFromReferences(itensRevista)).token;
       } catch {
         linkFalhou = true;
       }
     }
     try {
-      const revista = await saveMyMagazine({ nome: nome.trim(), modelo, items, branding, selectionToken: token });
+      const revista = await saveMyMagazine({ nome: nome.trim(), modelo, items: itensRevista, branding, selectionToken: token });
       trackFunnelEvent('magazine_save', { template: magazineModel(revista.modelo).template });
       setNotice(token
         ? 'Revista guardada na conta com link público.'
@@ -235,12 +243,20 @@ export function MyMagazines() {
             </label>
           ) : null}
           <p className="my-magazines__hint">
-            {items.length
-              ? `${items.length} produto(s) na revista.${comLink ? '' : ` Acima de ${MAGAZINE_LINK_ITEMS_MAX} produtos ela fica sem link público.`}`
+            {itensRevista.length
+              ? `${itensRevista.length} produto(s) na revista.${comLink ? '' : ` Acima de ${MAGAZINE_LINK_ITEMS_MAX} produtos ela fica sem link público.`}`
               : 'Escolha uma seleção salva para ver os produtos.'}
             {branding.marca ? ` Marca aplicada: ${branding.marca}.` : ''}
           </p>
-          <button type="submit" className="my-magazines__submit" disabled={Boolean(busy) || !items.length}>
+          <MagazineItemTuning
+            items={magazineTuning.all}
+            hiddenKeys={magazineTuning.hiddenKeys}
+            keyOf={chaveDoItem}
+            labelOf={rotuloDoItem}
+            onMove={magazineTuning.move}
+            onToggle={magazineTuning.toggleHidden}
+          />
+          <button type="submit" className="my-magazines__submit" disabled={Boolean(busy) || !itensRevista.length}>
             <Archive aria-hidden="true" size={16} /> {busy === 'save' ? 'Guardando' : 'Guardar revista'}
           </button>
         </form>

@@ -602,3 +602,53 @@
     transform: scale(0.22);
   }
 }
+/* Z-193: ajuste de ordem e de itens ocultos antes de gerar o link da revista. */
+.magazine-tuning {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.magazine-tuning__hint {
+  margin: 0;
+  color: var(--ink-soft, #5b5b5b);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.magazine-tuning__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.magazine-tuning__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: 1px solid var(--line, #e2e2e2);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+
+.magazine-tuning__row--hidden {
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.magazine-tuning__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.magazine-tuning__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
