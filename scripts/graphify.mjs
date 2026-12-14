@@ -679,6 +679,11 @@ export function normalizeQuery(raw) {
     confirma: 'deliver quote confirmations',
     seleção: 'shared selection',
     selecao: 'shared selection',
+    // Z-249 (2026-12): as revistas da conta passaram a falar de 'seleção' e a página
+    // que abre o link compartilhado saiu da truncagem do orçamento de consulta.
+    // Desambiguação local, mesmo padrão do GR40-10 — não é bump no orçamento global.
+    'seleção compartilhada': 'SharedSelectionPage',
+    'selecao compartilhada': 'SharedSelectionPage',
     valida: 'normalizeLeadPayload contracts',
     retém: 'retention site_retention',
     retem: 'retention site_retention',

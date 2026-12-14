@@ -21,13 +21,33 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // criterio das recalibracoes anteriores; CSS 234/42 mantem ~2,5 e ~1,7 KiB.
 // O teto da entrada fica em 344 KiB porque a #624 (Z-066) levou a lista de
 // curadoria a 342,1 KiB medidos.
+// Recalibrado em 14/12/2026 de 234 para 237 KiB: a Z-243 (kit de marca na
+// conta) somou src/components/brand/brand-kit-account.css com as classes
+// .brand-account*, .brand-account__* e o keyframe do indicador de grava??o, e o
+// build de producao desta branch mediu 234,4 KiB. So ha classes novas, nenhuma
+// regra legada alterada; 237 KiB mantem ~2,6 KiB de folga e o gate de custo ao
+// usuario continua no teto de Brotli.
+// Recalibrado em 14/12/2026 de 1290/1298 e 377/379 para 1300/1308 e 380/382
+// KiB: a Z-243 (kit de marca na conta) somou BrandKitAccount (lista, gravar e
+// apagar marcas) e o modulo src/lib/brandKits.ts; o build de producao desta
+// branch mediu JS 1296,6 KiB raw / 377,2 Brotli e CSS 234,0 / 40,7, com a
+// entrada em 341,1 KiB (teto 344). As folgas ficam em ~3,4/~2,8 KiB no raw e no
+// Brotli, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 237/42, 1320/1330 e 392/394 (valores provisorios
+// usados so para medir) para 240/43 e 1312/1320 e 383/385 KiB: a Z-249 (Minhas
+// revistas) somou src/components/account/MyMagazines.tsx, o modulo
+// src/lib/magazines.ts e my-magazines.css; o build de producao desta branch
+// mediu CSS 236,6 KiB raw / 41,2 Brotli e JS 1308,1 KiB raw / 380,0 Brotli, com
+// a entrada em 341,8 KiB (teto 344). As folgas ficam em ~3,4/~1,8 KiB no CSS e
+// ~3,9/~3,0 KiB no JS, o criterio das recalibracoes anteriores. So ha classes e
+// componentes novos, nenhuma regra ou modulo legado alterado.
 const BUDGET_LIMITS = {
-  cssRaw: 234,
-  cssBrotli: 42,
-  javascriptRaw: 1290,
-  javascriptRawWorstCase: 1298,
-  javascriptBrotli: 377,
-  javascriptBrotliWorstCase: 379,
+  cssRaw: 240,
+  cssBrotli: 43,
+  javascriptRaw: 1312,
+  javascriptRawWorstCase: 1320,
+  javascriptBrotli: 383,
+  javascriptBrotliWorstCase: 385,
   entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,

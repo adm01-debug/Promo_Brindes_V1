@@ -1,0 +1,30 @@
+.my-magazines { display: grid; gap: 14px; padding: 20px; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; }
+.my-magazines > header { display: flex; gap: 12px; align-items: flex-start; }
+.my-magazines > header div { display: grid; gap: 3px; }
+.my-magazines h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.my-magazines > header p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.my-magazines__notice, .my-magazines__error { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; }
+.my-magazines__notice { background: var(--mint); color: var(--green-dark); }
+.my-magazines__error { background: var(--cream); color: var(--ink); border: 1px solid var(--ink); }
+.my-magazines__save { display: grid; gap: 12px; padding: 16px; background: var(--cream); border: 1px solid var(--line); border-radius: 10px; }
+.my-magazines__save label { display: grid; gap: 6px; font-size: 0.82rem; font-weight: 700; }
+.my-magazines__save select, .my-magazines__save input[type="text"] { padding: 9px 11px; font: inherit; font-weight: 400; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.my-magazines__save select:focus-visible, .my-magazines__save input:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 1px; }
+.my-magazines__hint { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+.my-magazines__submit { justify-self: start; display: inline-flex; gap: 8px; align-items: center; }
+.my-magazines__list-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 0.85rem; }
+.my-magazines__filter { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; cursor: pointer; }
+.my-magazines__filter input { width: 16px; height: 16px; accent-color: var(--green-dark); }
+.my-magazines__empty { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.my-magazines__items { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.my-magazines__items > li { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.my-magazines__items > li.is-archived { opacity: 0.7; background: var(--cream); }
+.my-magazines__info { display: grid; gap: 3px; }
+.my-magazines__info strong { font-family: var(--font-display); font-size: 0.98rem; }
+.my-magazines__info span { color: var(--muted); font-size: 0.78rem; }
+.my-magazines__link { color: var(--green-dark); font-weight: 700; }
+.my-magazines__link.is-private { color: var(--muted); }
+.my-magazines__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.my-magazines__actions button { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; padding: 6px 10px; }
+.my-magazines__actions button.is-danger { border-color: var(--red, #b42318); color: var(--red, #b42318); }
+@media (max-width: 620px) { .my-magazines__submit { justify-self: stretch; justify-content: center; } }
