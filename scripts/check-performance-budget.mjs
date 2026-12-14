@@ -14,13 +14,21 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // 14/12/2026 (Z-056/Z-057): o item de prazo e a capa sem `Cód.` medem 1267,2 KiB
 // de JS — teto 1270/1277, mantendo a folga de 7 KiB do pior caso; teto sem teste
 // apodrece em silencio.
+// 14/12/2026 (Z-240/Z-241/Z-242, estudio da marca): o chunk da rota `/estudio`,
+// o card "Minha marca" na conta e as folhas novas somam 18,6 KiB raw
+// (1267,2 -> 1285,8) e 6,1 KiB Brotli (367,5 -> 373,6) em producao; o pior caso
+// com as tres flags mediu 1288,2 / 374,4 KiB. Tetos 1288/1291 e 376/378 mantem
+// ~2,2 e ~2,8 KiB de folga sobre a medicao de cada perfil, o criterio das
+// recalibracoes anteriores. O CSS mede 231,5 raw / 40,3 Brotli (225,0 / 38,8 na
+// main), entao 234/42 mantem ~2,5 e ~1,7 KiB de folga. O teto da entrada
+// fica em 344 KiB porque a #624 (Z-066) levou a lista de curadoria a 342,2 KiB.
 const BUDGET_LIMITS = {
-  cssRaw: 232,
-  cssBrotli: 40,
-  javascriptRaw: 1270,
-  javascriptRawWorstCase: 1277,
-  javascriptBrotli: 369,
-  javascriptBrotliWorstCase: 371,
+  cssRaw: 234,
+  cssBrotli: 42,
+  javascriptRaw: 1288,
+  javascriptRawWorstCase: 1291,
+  javascriptBrotli: 376,
+  javascriptBrotliWorstCase: 378,
   entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,
@@ -423,12 +431,6 @@ try {
   // local sem elas), contra 339,2 KiB antes desta etapa. O
   // feed continua em chunk lazy pela porta, entao quem abre a home no desktop
   // nao baixa um byte do feed. O teto de Brotli da entrada NAO mudou (92 KiB).
-  // Recalibrado em 13/12/2026 de 342 para 344 KiB (Z-066): a curadoria do feed
-  // (lista de SKUs + ordem lida de content/curados.json no import) somou 0,2 KiB
-  // raw ao chunk de entrada — build com as flags do CI mediu 342,2 KiB aqui e no
-  // runner, sobre 342,0 KiB da main (61c6c5f2) no mesmo build comparado. Como a
-  // main ja vivia a 0,03 KiB do teto, a etapa nao passava sem recalibrar. O teto
-  // de Brotli da entrada NAO mudou: 92,4 KiB medidos contra o limite de 94.
   assertBudget('Bundle de entrada', entry, rawBytes(BUDGET_LIMITS.entryRaw));
   // Recalibrado em 05/12/2026 de 32 para 34 KiB (E-113): o estilo das rotas
   // sob demanda saiu do styles.css para o chunk da propria pagina. Dividir o

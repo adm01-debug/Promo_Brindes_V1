@@ -55,6 +55,48 @@ export function whiteToAlpha(
   };
 }
 
+/**
+ * Z-240: mesma correção, mas devolvendo o canvas antes da serialização. O
+ * rascunho do kit de marca guarda o PNG e a paleta vem do mesmo canvas, sem
+ * recodificar a imagem de novo para cada leitura.
+ */
+export function whiteToAlphaCanvas(
+  img: HTMLImageElement | HTMLCanvasElement,
+  options: WhiteToAlphaOptions = {},
+): { canvas: HTMLCanvasElement; pixelsRemoved: number; totalPixels: number } {
+  const { threshold = 245 } = options;
+
+  const width = img instanceof HTMLCanvasElement ? img.width : img.naturalWidth;
+  const height = img instanceof HTMLCanvasElement ? img.height : img.naturalHeight;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D não disponível');
+
+  ctx.drawImage(img, 0, 0);
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = imageData.data;
+  let pixelsRemoved = 0;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i]!;
+    const g = data[i + 1]!;
+    const b = data[i + 2]!;
+
+    if (r >= threshold && g >= threshold && b >= threshold) {
+      data[i + 3] = 0;
+      pixelsRemoved++;
+    }
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+
+  return { canvas, pixelsRemoved, totalPixels: canvas.width * canvas.height };
+}
+
 export async function whiteToAlphaFromUrl(
   url: string,
   options: WhiteToAlphaOptions = {},

@@ -29,17 +29,17 @@ Toca: `site-supabase/supabase/migrations/<ts>_add_brand_studio.sql` (+ pgTAP, ti
 
 ### Z-240 · Upload do logo com consentimento
 Origem: `BriefingAssetUploader.tsx`, `api/briefing-assets.ts`, V4 `secure-upload` (validação de assinatura de arquivo já existe em `api/_lib/fileSignatures.ts`) · Toca: `src/components/brand/LogoUpload.tsx` · Depende: Z-239, Z-194 · Gate: C, T
-- [ ] PNG/SVG/JPG ≤ 2 MB; consentimento explícito desmarcado; texto diz onde fica e como apagar; evento `brandkit_create`
-- [ ] SVG é rasterizado em canvas no navegador antes de qualquer upload; SVG cru nunca é armazenado nem renderizado (I04)
-- [ ] Declaração "tenho direito de usar esta marca" (G11)
+- [x] PNG/SVG/JPG ≤ 2 MB; consentimento explícito desmarcado; texto diz onde fica e como apagar; evento `brandkit_create`
+- [x] SVG é rasterizado em canvas no navegador antes de qualquer upload; SVG cru nunca é armazenado nem renderizado (I04)
+- [x] Declaração "tenho direito de usar esta marca" (G11)
 
 ### Z-241 · Fundo branco → transparente
 Toca: `src/lib/image/whiteToAlpha.ts`, teste com fixture · Depende: Z-240 · Gate: C
-- [ ] Limiar ajustável (padrão 245); antes/depois na tela; a pessoa pode desfazer; roda no navegador antes do upload
+- [x] Limiar ajustável (padrão 245); antes/depois na tela; a pessoa pode desfazer; roda no navegador antes do upload
 
 ### Z-242 · Cores do logo sem IA
 Toca: `src/lib/image/palette.ts` (median cut, 5 cores), teste · Depende: Z-240 · Gate: C
-- [ ] Paleta sugerida; a pessoa escolhe primária e secundária; contraste AA conferido contra branco e preto com aviso
+- [x] Paleta sugerida; a pessoa escolhe primária e secundária; contraste AA conferido contra branco e preto com aviso
 
 ### Z-243 · Kit de marca aplicado em tudo
 Toca: `src/context/BrandKitContext.tsx`, `magazineFromSelection.ts`, `ApprovalPage.tsx`, `api/og-card.ts` (cores) · Depende: Z-239..Z-242 · Gate: C
