@@ -1,6 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { readBrandKitDraft } from '../lib/brandKit';
-import { listMyBrandKits, type SavedBrandKit } from '../lib/brandKits';
+import type { SavedBrandKit } from '../lib/brandKits';
 import { getLocal, removeLocal, setLocal } from '../lib/localStore';
 import { BrandKitContext, type ActiveBrand, type BrandKitValue } from './brandKit';
 import { useCustomerAuth } from './customerAuth';
@@ -53,7 +53,10 @@ export function BrandKitProvider({ children }: { children: ReactNode }) {
     }
     let activeSearch = true;
     setLoading(true);
-    void listMyBrandKits()
+    // Import dinamico: o cliente do Supabase (~227 KiB) nao pode entrar no
+    // bundle de entrada por causa da marca — este provider vive no App.
+    void import('../lib/brandKits')
+      .then(({ listMyBrandKits }) => listMyBrandKits())
       .then((lista) => { if (activeSearch) setKits(lista); })
       // A marca nunca derruba a tela: sem kit, o site usa o padrao.
       .catch(() => { if (activeSearch) setKits([]); })
