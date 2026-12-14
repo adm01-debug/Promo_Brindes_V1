@@ -911,6 +911,13 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-drawer__share span { color: var(--muted); font-size: .66rem; line-height: 1.4; }
 .quote-drawer__share button { display: inline-flex; align-items:center; flex: 0 0 auto; gap: 5px; }
 .quote-drawer__share-actions { display: flex; flex-wrap: wrap; align-items:center; justify-content: flex-end; gap: 10px; }
+
+/* Z-194: consentimento do logo do titular, logo abaixo do bloco de compartilhar. */
+.quote-drawer .logo-consent { margin: 6px 24px 10px; }
+.logo-consent { display: grid; gap: 5px; }
+.logo-consent__choice { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); font-size: .7rem; line-height: 1.35; }
+.logo-consent__choice input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--green-dark, #2f6b34); }
+.logo-consent__hint { margin: 0; color: var(--muted); font-size: .625rem; line-height: 1.4; }
 /* Z-193: a previa da revista crescia sem limite dentro da gaveta de altura fixa e
    empurrava o botao de abrir a revista para fora da tela em viewport baixo. */
 .quote-drawer__magazine { display: grid; gap: 8px; min-height: 0; max-height: 44%; overflow-y: auto; overscroll-behavior: contain; padding: 10px 24px 4px; border-bottom: 1px solid var(--line); }

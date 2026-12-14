@@ -42,6 +42,8 @@ export interface SharedSelectionBranding {
   paleta?: string[];
   principal?: string | null;
   secundaria?: string | null;
+  /** Z-194: identificador do logo do titular; só vai com o consentimento marcado. */
+  logo?: string | null;
 }
 
 interface StoredManagementToken {
@@ -272,8 +274,12 @@ async function selectionApi<T>(body: Record<string, unknown>): Promise<T> {
   }
 }
 
-export async function createPersistentSharedSelection(items: QuoteItem[]): Promise<PersistentSharedSelection> {
-  return createPersistentSharedSelectionFromReferences(toReferences(items));
+export async function createPersistentSharedSelection(
+  items: QuoteItem[],
+  branding?: SharedSelectionBranding | null,
+  logoConsent = false,
+): Promise<PersistentSharedSelection> {
+  return createPersistentSharedSelectionFromReferences(toReferences(items), branding, logoConsent);
 }
 
 /**
@@ -298,17 +304,21 @@ export function normalizeSharedSelectionBranding(value: unknown): SharedSelectio
     : [];
   const principal = typeof source.principal === 'string' && BRANDING_HEX.test(source.principal) ? source.principal.toLowerCase() : '';
   const secundaria = typeof source.secundaria === 'string' && BRANDING_HEX.test(source.secundaria) ? source.secundaria.toLowerCase() : '';
-  if (!marca && !paleta.length && !principal && !secundaria) return null;
+  // Z-194: a chave do logo só existe com o consentimento marcado; sem ela a capa sai sem logotipo.
+  const logo = typeof source.logo === 'string' && UUID_PATTERN.test(source.logo) ? source.logo.toLowerCase() : '';
+  if (!marca && !paleta.length && !principal && !secundaria && !logo) return null;
   return {
     ...(marca ? { marca } : {}),
     ...(paleta.length ? { paleta } : {}),
     ...(principal ? { principal } : {}),
     ...(secundaria ? { secundaria } : {}),
+    ...(logo ? { logo } : {}),
   };
 }
 export async function createPersistentSharedSelectionFromReferences(
   references: SharedSelectionItem[],
   branding?: SharedSelectionBranding | null,
+  logoConsent = false,
 ): Promise<PersistentSharedSelection> {
   if (!references.length) throw new Error('Não há referências válidas para compartilhar.');
   const marca = normalizeSharedSelectionBranding(branding);
@@ -316,6 +326,7 @@ export async function createPersistentSharedSelectionFromReferences(
     action: 'create',
     items: references,
     ...(marca ? { branding: marca } : {}),
+    ...(logoConsent && marca?.logo ? { logoConsent: true } : {}),
   });
   if (!payload.token || !UUID_PATTERN.test(payload.token) || !payload.managementToken || !UUID_PATTERN.test(payload.managementToken) || !payload.expiresAt || Number.isNaN(Date.parse(payload.expiresAt))) {
     throw new Error('O serviço não confirmou um link válido.');
@@ -324,13 +335,29 @@ export async function createPersistentSharedSelectionFromReferences(
   return { token: payload.token, expiresAt: payload.expiresAt, url: persistentSelectionUrl(payload.token) };
 }
 
-export async function fetchPersistentSharedSelection(token: string): Promise<{ items: SharedSelectionItem[]; expiresAt: string; branding: SharedSelectionBranding | null } | null> {
+export async function fetchPersistentSharedSelection(token: string): Promise<{
+  items: SharedSelectionItem[];
+  expiresAt: string;
+  branding: SharedSelectionBranding | null;
+  /** Z-194: URL assinada e curta do logo autorizado, quando o link tem consentimento. */
+  logoUrl?: string | null;
+} | null> {
   if (!UUID_PATTERN.test(token)) return null;
   try {
-    const payload = await selectionApi<{ items?: unknown; expiresAt?: string; branding?: unknown }>({ action: 'read', token });
+    const payload = await selectionApi<{ items?: unknown; expiresAt?: string; branding?: unknown; logoUrl?: unknown }>({ action: 'read', token });
     const items = normalizeSharedSelectionItems(payload.items);
     if (!items.length) return null;
-    return { items, expiresAt: String(payload.expiresAt || ''), branding: normalizeSharedSelectionBranding(payload.branding) };
+    // A URL do logo só passa se apontar para o caminho assinado do bucket de anexos do titular.
+    const logoUrl = typeof payload.logoUrl === 'string'
+      && /^https:\/\/[^\s"\\]+\/storage\/v1\/object\/sign\/customer-briefing-assets\/[^\s"\\]+$/.test(payload.logoUrl)
+      ? payload.logoUrl
+      : null;
+    return {
+      items,
+      expiresAt: String(payload.expiresAt || ''),
+      branding: normalizeSharedSelectionBranding(payload.branding),
+      ...(logoUrl ? { logoUrl } : {}),
+    };
   } catch (error) {
     if (error instanceof SiteRpcError && error.code === 'shared_selection_not_found') return null;
     throw error;

@@ -104,10 +104,10 @@ Toca: `QuoteDrawer.tsx`, `MyMagazines.tsx`, `MagazineSheet.tsx`, `MagazineItemTu
 - [x] Tela do link lembra: "o link é um retrato de <data>; alterou? gere outro" (S17)
 
 ### Z-194 · Logo na revista exige consentimento no compartilhar
-Toca: `src/components/share/ConsentLogo.tsx`, `api/briefing-assets.ts` (reuso do bucket) · Depende: Z-189, LGPD 3.5 · Gate: C, T
-- [ ] Checkbox desmarcado por padrão (sem consentimento disfarçado); texto diz onde o logo fica e como apagar; sem marcar, a capa sai sem logo
-- [ ] Declaração "tenho direito de usar esta marca" no consentimento (G11)
-- [ ] Logo em página pública só com conta e consentimento marcado; a revista pública traz link "denunciar uso indevido" (abre e-mail com o token); o operador do back-office revoga qualquer seleção compartilhada pela revogação já existente, e a revista some junto (T07, T09)
+Toca: `src/components/magazine/LogoConsentField.tsx`, `src/lib/magazineLogo.ts`, `api/_lib/sharedSelections.ts`, `site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql` · Depende: Z-189, LGPD 3.5 · Gate: C, T
+- [x] Checkbox desmarcado por padrão (sem consentimento disfarçado); texto diz onde o logo fica e como apagar; sem marcar, a capa sai sem logo
+- [x] Declaração "tenho direito de usar esta marca" no consentimento (G11)
+- [x] Logo em página pública só com conta e consentimento marcado; a revista pública traz link "denunciar uso indevido" (abre e-mail com o token); o operador do back-office revoga qualquer seleção compartilhada pela revogação já existente, e a revista some junto (T07, T09)
 
 ### Z-195 · Revista no feed e no fim do swipe/quiz
 Depende: Z-193, Z-116, Z-090 · Gate: C

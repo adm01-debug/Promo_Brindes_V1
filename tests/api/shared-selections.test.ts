@@ -365,3 +365,138 @@ describe('links persistentes de seleção', () => {
     expect(JSON.stringify(crash.result.body)).not.toContain('socket');
   });
 });
+
+// Z-194: o logo do titular so acompanha o link com consentimento explicito e
+// volta para a revista como URL assinada e curta do proprio servico.
+const logoAsset = '66666666-6666-4666-8666-666666666666';
+const logoPath = 'brand-kit/66666666-6666-4666-8666-666666666666/logo.png';
+
+function jsonResponse(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status });
+}
+
+function logoFetchMock(options: { locator?: unknown; signedUrl?: string; signStatus?: number } = {}) {
+  return vi.fn<typeof fetch>(async (input) => {
+    const url = String(input);
+    if (url.includes('/rpc/get_site_shared_selection_logo')) return jsonResponse(options.locator ?? null);
+    if (url.includes('/rpc/get_site_shared_selection')) {
+      return jsonResponse({
+        items: [item],
+        expiresAt: '2030-01-01T00:00:00.000Z',
+        branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      });
+    }
+    if (url.includes('/storage/v1/object/sign/')) {
+      if (options.signStatus) return jsonResponse({ message: 'storage indisponivel' }, options.signStatus);
+      return jsonResponse({
+        signedURL: options.signedUrl ?? `/object/sign/customer-briefing-assets/${logoPath}?token=abc`,
+      });
+    }
+    if (url.includes('/rpc/increment_magazine_open')) return jsonResponse(null);
+    throw new Error(`fetch inesperado: ${url}`);
+  });
+}
+
+describe('logo do titular no link de revista (Z-194)', () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it('envia o consentimento junto da marca quando a pessoa marca a caixa', async () => {
+    configure();
+    const fetchMock = vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 },
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoConsent: true,
+    }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
+    expect(sent.p_logo_consent).toBe(true);
+    expect(sent.p_branding).toEqual({ marca: 'Atelie Aurora', logo: logoAsset });
+  });
+
+  it('sem a caixa marcada, ou com valor que nao e booleano, o consentimento vai falso', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response(
+      JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 },
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const unmarked = responseDouble();
+    await handler(request({ action: 'create', items: [item], branding: { marca: 'Atelie Aurora', logo: logoAsset } }),
+      unmarked.response);
+    expect(unmarked.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)).p_logo_consent).toBe(false);
+
+    const forged = responseDouble();
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoConsent: 'true',
+    }), forged.response);
+    expect(forged.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body)).p_logo_consent).toBe(false);
+  });
+
+  it('devolve o logo autorizado como URL assinada curta do proprio servico', async () => {
+    configure();
+    const fetchMock = logoFetchMock({ locator: { bucket: 'customer-briefing-assets', path: logoPath } });
+    vi.stubGlobal('fetch', fetchMock);
+    const read = responseDouble();
+
+    await handler(request({ action: 'read', token }), read.response);
+
+    expect(read.result.statusCode).toBe(200);
+    expect(read.result.body).toMatchObject({
+      items: [item],
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoUrl: `https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/sign/customer-briefing-assets/${logoPath}?token=abc`,
+    });
+    const signCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/storage/v1/object/sign/'));
+    if (!signCall) throw new Error('A assinatura do logo nao foi pedida.');
+    expect(String(signCall[0])).toBe(
+      `https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/sign/customer-briefing-assets/${logoPath}`,
+    );
+    expect(JSON.parse(String((signCall[1] as RequestInit).body))).toEqual({ expiresIn: 600 });
+    expect((signCall[1] as RequestInit).headers).toMatchObject({
+      apikey: `sb_secret_${'x'.repeat(40)}`,
+    });
+  });
+
+  it('recusa arquivo fora do bucket ou caminho suspeito sem pedir assinatura', async () => {
+    configure();
+    for (const locator of [
+      { bucket: 'outro-bucket', path: logoPath },
+      { bucket: 'customer-briefing-assets', path: '../etc/passwd' },
+      { bucket: 'customer-briefing-assets', path: 'curto.png' },
+    ]) {
+      const fetchMock = logoFetchMock({ locator });
+      vi.stubGlobal('fetch', fetchMock);
+      const read = responseDouble();
+      await handler(request({ action: 'read', token }), read.response);
+      expect(read.result.statusCode).toBe(200);
+      expect(read.result.body).not.toHaveProperty('logoUrl');
+      expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/storage/v1/object/sign/'))).toBe(false);
+    }
+  });
+
+  it('falha fechado quando a assinatura do storage nao responde', async () => {
+    configure();
+    vi.stubGlobal('fetch', logoFetchMock({
+      locator: { bucket: 'customer-briefing-assets', path: logoPath },
+      signStatus: 500,
+    }));
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.statusCode).toBe(200);
+    expect(read.result.body).not.toHaveProperty('logoUrl');
+    expect(JSON.stringify(read.result.body)).not.toContain('logo.png');
+  });
+});

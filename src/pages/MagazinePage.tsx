@@ -61,6 +61,8 @@ export default function MagazinePage() {
   const [edition, setEdition] = useState<MagazineEdition | null>(null);
   // Z-243: marca que veio no link, para a capa assinar com quem enviou.
   const [linkBranding, setLinkBranding] = useState<SharedSelectionBranding | null>(null);
+  // Z-194: logo autorizado do link; sem consentimento o servidor não devolve URL.
+  const [linkLogo, setLinkLogo] = useState<string | null>(null);
   const [current, setCurrent] = useState(0);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [feedback, setFeedback] = useState('');
@@ -99,6 +101,7 @@ export default function MagazinePage() {
         if (controller.signal.aborted) return;
         const hydration = hydrateSharedSelectionDetails(shared.items, products);
         setLinkBranding(shared.branding);
+        setLinkLogo(shared.logoUrl ?? null);
         const categoryByProduct = new Map(products.map((product) => [product.id, product.categoryId ?? '']));
         const categoryNames = new Map(categories.map((category) => [category.id, category.name]));
         setEdition(magazineFromQuoteItems({
@@ -337,6 +340,7 @@ export default function MagazinePage() {
                   edition={edition}
                   total={total}
                   brand={linkBranding?.marca ?? null}
+                  logoSrc={linkLogo}
                   favorite={favorites.includes(page.index)}
                   onToggleFavorite={toggleFavorite}
                 />

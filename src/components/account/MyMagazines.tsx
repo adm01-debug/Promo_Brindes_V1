@@ -24,6 +24,8 @@ import MagazineItemTuning from '../magazine/MagazineItemTuning';
 import { useMagazineItemTuning } from '../../lib/magazineItemTuning';
 import type { SharedSelectionItem } from '../../lib/sharedSelection';
 import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedSelection';
+import LogoConsentField from '../magazine/LogoConsentField';
+import { brandingWithLogoConsent, canConsentLogo } from '../../lib/magazineLogo';
 import './my-magazines.css';
 
 const VAZIO: MagazineBranding = { marca: null, paleta: [], principal: null, secundaria: null };
@@ -54,6 +56,8 @@ export function MyMagazines() {
   const [nome, setNome] = useState('');
   const [modelo, setModelo] = useState<MagazineModelId>(MAGAZINE_MODELS[0].id);
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
+  // Z-194: sem esta caixa o logo da conta não entra no link público. Nasce desmarcada.
+  const [logoConsent, setLogoConsent] = useState(false);
   // Recarregar depois de arquivar/duplicar nao pode trocar a lista por "carregando".
   const loadedRef = useRef(false);
 
@@ -117,7 +121,11 @@ export function MyMagazines() {
     let linkFalhou = false;
     if (comLink) {
       try {
-        token = (await createPersistentSharedSelectionFromReferences(itensRevista, branding)).token;
+        token = (await createPersistentSharedSelectionFromReferences(
+          itensRevista,
+          brandingWithLogoConsent(branding, kitDaCampanha?.logoAssetId, logoConsent),
+          logoConsent,
+        )).token;
       } catch {
         linkFalhou = true;
       }
@@ -256,6 +264,13 @@ export function MyMagazines() {
             onMove={magazineTuning.move}
             onToggle={magazineTuning.toggleHidden}
           />
+          {comLink && canConsentLogo(kitDaCampanha?.logoAssetId) ? (
+            <LogoConsentField
+              checked={logoConsent}
+              onChange={setLogoConsent}
+              marca={kitDaCampanha?.nome ?? null}
+            />
+          ) : null}
           <button type="submit" className="my-magazines__submit" disabled={Boolean(busy) || !itensRevista.length}>
             <Archive aria-hidden="true" size={16} /> {busy === 'save' ? 'Guardando' : 'Guardar revista'}
           </button>

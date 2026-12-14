@@ -4,9 +4,9 @@ set local search_path = public, extensions;
 select plan(7);
 
 select has_column('site_private', 'shared_selections', 'branding', 'link compartilhado guarda a marca da revista');
-select has_function('public', 'create_site_shared_selection', array['jsonb', 'text', 'text', 'jsonb'], 'criacao aceita a marca opcional');
+select has_function('public', 'create_site_shared_selection', array['jsonb', 'text', 'text', 'jsonb', 'boolean'], 'criacao aceita a marca opcional');
 select ok(
-  not pg_catalog.has_function_privilege('anon', 'public.create_site_shared_selection(jsonb,text,text,jsonb)', 'execute'),
+  not pg_catalog.has_function_privilege('anon', 'public.create_site_shared_selection(jsonb,text,text,jsonb,boolean)', 'execute'),
   'anonimo nao cria link direto'
 );
 

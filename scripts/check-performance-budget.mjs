@@ -118,19 +118,21 @@ const BUDGET_LIMITS = {
   // / 406,0 e entrada 357,2 / 96,4. Folgas de ~3,2 KiB raw e ~3,0 KiB Brotli,
   // o criterio das recalibracoes anteriores; teto sem teste apodrece em
   // silencio.
-  // Recalibrado em 14/12/2026 de 1393/1403 e 366/370 para 1396/1406 e 368/372:
-  // a Z-193 (ordem e itens ocultos na revista) somou `magazineItemTuning.ts` e
-  // `MagazineItemTuning.tsx`, e o ajuste aparece na gaveta de orcamento (entrada)
-  // e na tela de revistas. Build desta branch medida aqui nos dois perfis
-  // (nenhuma flag muda, as rotas da revista sao as mesmas): CSS 263,1 raw / 47,0
-  // Brotli, JS 1394,4 / 407,0 e entrada 366,3 / 99,0. Folgas de ~1,6 KiB raw na
-  // JS e ~1,7 KiB na entrada, o criterio das recalibracoes anteriores.
+  // Recalibrado em 14/12/2026 de 1393/1403 e 409/410 para 1399/1410 e 409/412:
+  // a Z-194 (logo do link so com consentimento) somou LogoConsentField,
+  // magazineLogo e as leituras de logoUrl, e a Z-193 (ordem e ocultos na
+  // revista) somou magazineItemTuning e MagazineItemTuning, todos na gaveta e
+  // nas duas telas de revista; nada de modulo legado foi substituido. Build
+  // desta branch medida aqui: CSS 263,6 raw / 47,1 Brotli, JS 1396,9 / 407,9 e
+  // entrada 368,5 / 99,7. Folgas de ~2,1 KiB raw na JS e ~1,5 KiB na entrada, o
+  // criterio das recalibracoes anteriores; nenhuma rota passou do teto dela.
   cssRaw: 265,
   cssBrotli: 48,
-  javascriptRaw: 1396,
-  javascriptRawWorstCase: 1406,
+  javascriptRaw: 1399,
+  javascriptRawWorstCase: 1410,
+
   javascriptBrotli: 409,
-  javascriptBrotliWorstCase: 410,
+  javascriptBrotliWorstCase: 412,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
@@ -141,8 +143,13 @@ const BUDGET_LIMITS = {
   // vai de 99 para 102 KiB: no perfil de pior caso, o que a CI mede, a mesma
   // build desta branch mediu 367,2 raw / 99,2 Brotli (JS 1395,0 / 407,7), entao
   // 102 mantem ~2,8 KiB de folga no numero que o visitante paga.
-  entryRaw: 368,
-  entryRawWorstCase: 372,
+  // Recalibrado em 14/12/2026 de 366/370 para 370/374 KiB na entrada: a Z-194
+  // leva a marca com logo para a gaveta de orcamento e a Z-193 leva o ajuste de
+  // itens para a mesma gaveta e para a revista da conta, tudo na entrada. Build
+  // desta branch medida aqui: entrada 368,5 raw / 99,7 Brotli, absorvida nos
+  // numeros acima.
+  entryRaw: 370,
+  entryRawWorstCase: 374,
   entryBrotli: 102,
   initialBrotli: 150,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.

@@ -299,6 +299,31 @@ não o rate limit especificamente. Se isto voltar à pauta, o ponto de partida �
 configuração de Firewall da Vercel com limiares baseados em tráfego real observado, não
 um chute.
 
+## Contrato — logo no link público exige consentimento (Z-194)
+
+O link de seleção compartilhada agora pode mostrar o logo do titular, mas só com
+consentimento explícito dele. A regra vive em três camadas, todas fechadas por padrão:
+
+1. `site_private.shared_selections.logo_consent_at` (timestamptz, nulo) guarda o momento
+   do consentimento. `create_site_shared_selection` só a preenche quando recebe
+   `p_logo_consent = true` **e** o `p_branding` traz um `logo` uuid válido — sem logo a
+   autorização não é registrada.
+2. `public.get_site_shared_selection_logo(p_token uuid, p_rate_limit_key text)` devolve
+   `logo_bucket`/`logo_path` apenas se: seleção vive e não expirou, `logo_consent_at`
+   não é nulo, o asset é `kind = 'logo'`, o `customer_briefing_assets` está dentro da
+   retenção e o kit de marca dono do logo ainda tem `consent_at`. Revogar o kit ou a
+   seleção (`revoke_site_shared_selection`, já existente) faz o logo sumir junto.
+3. `api/_lib/sharedSelections.ts` assina a URL por 600 s no bucket privado
+   `customer-briefing-assets` com a credencial de serviço — `site_api` não assina. Se a
+   credencial faltar ou o storage falhar, o link continua válido e sai **sem** logo
+   (`shared_selection_logo_credential_missing`, logado no servidor): o consentimento
+   nunca vira erro visível para quem abriu o link.
+
+O texto do consentimento (checkbox desmarcado, declaração "tenho direito de usar esta
+marca", onde o logo aparece e como apagar) está em
+`src/components/magazine/LogoConsentField.tsx`; a revista pública mantém o link
+"denunciar uso indevido" que abre e-mail com o token (`src/lib/contactEmail.ts`).
+
 ## Convenção de versionamento de RPC
 
 1. **Assinatura igual, comportamento diferente**: `create or replace function`. É o caso

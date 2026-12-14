@@ -121,6 +121,7 @@ export type Database = {
           p_branding?: Json
           p_identifier_hash: string
           p_items: Json
+          p_logo_consent?: boolean
           p_management_token_hash: string
         }
         Returns: Json
@@ -204,6 +205,10 @@ export type Database = {
       }
       get_site_quote_request: { Args: { p_request_id: string }; Returns: Json }
       get_site_shared_selection: {
+        Args: { p_identifier_hash: string; p_token: string }
+        Returns: Json
+      }
+      get_site_shared_selection_logo: {
         Args: { p_identifier_hash: string; p_token: string }
         Returns: Json
       }
@@ -1530,6 +1535,7 @@ export type Database = {
           created_at: string
           expires_at: string
           items: Json
+          logo_consent_at: string | null
           management_token_hash: string
           revoked_at: string | null
           token: string
@@ -1540,6 +1546,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           items: Json
+          logo_consent_at?: string | null
           management_token_hash: string
           revoked_at?: string | null
           token?: string
@@ -1550,6 +1557,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           items?: Json
+          logo_consent_at?: string | null
           management_token_hash?: string
           revoked_at?: string | null
           token?: string
@@ -1750,7 +1758,7 @@ export type Database = {
       normalize_email: { Args: { p_email: string }; Returns: string }
       normalize_selection_references: { Args: { p_items: Json }; Returns: Json }
       normalize_shared_selection_branding: {
-        Args: { p_branding: Json }
+        Args: { p_branding: Json; p_logo_consent?: boolean }
         Returns: Json
       }
       notification_consent_withdrawn: {
@@ -1809,6 +1817,10 @@ export type Database = {
           p_reason: string
         }
         Returns: Json
+      }
+      shared_selection_branding_is_valid: {
+        Args: { p_branding: Json }
+        Returns: boolean
       }
       suppress_notification_delivery: {
         Args: { p_delivery_id: string }

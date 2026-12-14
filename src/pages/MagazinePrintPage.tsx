@@ -38,6 +38,8 @@ export default function MagazinePrintPage() {
   const spec = magazineModelSpec(searchParams.get('modelo'));
   const [phase, setPhase] = useState<Phase>('carregando');
   const [edition, setEdition] = useState<MagazineEdition | null>(null);
+  // Z-194: o mesmo logo autorizado do link aparece na versão de impressão.
+  const [linkLogo, setLinkLogo] = useState<string | null>(null);
   const sheetsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -62,6 +64,7 @@ export default function MagazinePrintPage() {
         const products = await fetchProductsByIds(shared.items.map((item) => item.id), controller.signal, 50);
         if (controller.signal.aborted) return;
         const hydration = hydrateSharedSelectionDetails(shared.items, products);
+        setLinkLogo(shared.logoUrl ?? null);
         setEdition(magazineFromQuoteItems({
           items: hydration.items,
           model: spec.id,
@@ -127,7 +130,7 @@ export default function MagazinePrintPage() {
           </div>
           <div className="magazine-print__sheets" ref={sheetsRef}>
             {edition.pages.map((page) => (
-              <MagazineSheet key={page.index} page={page} edition={edition} total={total} />
+              <MagazineSheet key={page.index} page={page} edition={edition} total={total} logoSrc={linkLogo} />
             ))}
           </div>
           <p className="magazine-reader__counter" aria-live="polite">

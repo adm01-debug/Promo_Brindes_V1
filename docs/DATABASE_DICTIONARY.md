@@ -470,6 +470,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
 | `branding` | `jsonb` | — |
+| `logo_consent_at` | `timestamp with time zone` | Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido. |
 
 ### `site_private.site_rate_limits`
 
@@ -535,7 +536,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `create_my_briefing_asset` | `p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text` | Titular reserva um anexo de briefing (logo ou referencia). Limite por conta: 10 arquivos e 50 MB somando o tamanho que existe no Storage com o que sera enviado nesta tentativa; a confirmacao D11/PF-35 regrava o arquivo limpo e abate size_bytes, e a reserva nao pode voltar a cobrar o original. Caminho, MIME e nome sao normalizados aqui. Erros: invalid_briefing_asset, briefing_asset_limit_reached. |
 | `create_site_contact_request` | `p_payload jsonb, p_request_meta jsonb` | — |
 | `create_site_quote_request` | `p_payload jsonb, p_request_meta jsonb` | — |
-| `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb` | Z-243: cria o link revogavel de uma selecao (1 a 50 referencias) e guarda a marca da revista que o acompanha, com limite de 12 links por hora por solicitante. |
+| `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb, p_logo_consent boolean` | Z-194: cria o link revogavel de uma selecao (1 a 50 referencias), guarda a marca da revista e registra o consentimento de uso do logo. Limite de 12 links por hora por solicitante. |
 | `delete_my_brand_kit` | `p_id uuid` | Z-243: remove um kit de marca do auth.uid(). Devolve false quando o id nao pertence a conta (ou ja nao existe). O anexo do logo continua na biblioteca do titular. |
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
@@ -559,6 +560,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_notification_suppression` | `p_email_hash text` | F-12: lista de supressão consultável por sha256 do e-mail normalizado. Diz se o endereço já deu bounce ou reclamou de spam, quando, em quais canais e o último motivo — sem devolver o e-mail em claro. |
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
+| `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
 | `increment_magazine_open` | `p_token text` | Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |

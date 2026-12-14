@@ -21,6 +21,8 @@ import { readMagazineModel, rememberMagazineModel } from '../lib/magazineModelPr
 import MagazineItemTuning from './magazine/MagazineItemTuning';
 import { useMagazineItemTuning } from '../lib/magazineItemTuning';
 import { useBrandKit } from '../context/brandKit';
+import LogoConsentField from './magazine/LogoConsentField';
+import { brandingWithLogoConsent, canConsentLogo } from '../lib/magazineLogo';
 import { magazineItemsFromQuoteItems } from '../lib/magazineFromSelection';
 import { loadProductContent } from '../lib/productContent';
 import { usageIndex, type UsageIndex } from '../lib/usageIndex';
@@ -62,6 +64,19 @@ export function QuoteDrawer() {
   // Z-243: a previa da revista usa o nome e a cor de destaque da marca ativa —
   // o kit da conta quando ha sessao, o rascunho local quando nao ha.
   const { active: marcaAtiva } = useBrandKit();
+  // Z-194: o logo so entra no link com esta caixa marcada; nasce desmarcada.
+  const [logoConsent, setLogoConsent] = useState(false);
+  const linkBranding = marcaAtiva
+    ? brandingWithLogoConsent(
+      {
+        ...(marcaAtiva.nome ? { marca: marcaAtiva.nome } : {}),
+        ...(marcaAtiva.paleta.length ? { paleta: marcaAtiva.paleta } : {}),
+        ...(marcaAtiva.acento ? { principal: marcaAtiva.acento } : {}),
+      },
+      marcaAtiva.logoAssetId,
+      logoConsent,
+    )
+    : null;
   // Z-073/D11: o motivo se edita na própria gaveta, um item por vez.
   const [reasonEditor, setReasonEditor] = useState<string | null>(null);
   // Z-122: a seleção avisa quanto do que foi escolhido vive na rotina. O índice
@@ -197,7 +212,7 @@ export function QuoteDrawer() {
       setShareState('preparing');
       let url: string | null;
       if (persistentSharedSelectionsEnabled) {
-        const persistent = await createPersistentSharedSelection(cart.items);
+        const persistent = await createPersistentSharedSelection(cart.items, linkBranding, logoConsent);
         url = persistent.url;
         setManagedShareTokens(managedSharedSelectionTokens());
       } else {
@@ -274,7 +289,7 @@ export function QuoteDrawer() {
     }
     try {
       setOpeningMagazine(true);
-      const persistent = await createPersistentSharedSelection(tunedItems);
+      const persistent = await createPersistentSharedSelection(tunedItems, linkBranding, logoConsent);
       setManagedShareTokens(managedSharedSelectionTokens());
       void navigate(`/revista/${persistent.token}?modelo=${encodeURIComponent(magazineModel)}`);
     } catch {
@@ -341,7 +356,7 @@ export function QuoteDrawer() {
               <input value={cart.selectionTitle || ''} maxLength={100} placeholder="Ex.: Boas-vindas do time 2026" onChange={(event) => cart.setSelectionTitle(event.target.value)} />
               <small>Use um nome interno da campanha; evite nomes de pessoas, e-mails ou dados sensíveis.</small>
             </label>
-            <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>
+            <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>{canConsentLogo(marcaAtiva?.logoAssetId) ? <LogoConsentField checked={logoConsent} onChange={setLogoConsent} marca={marcaAtiva?.nome || null} /> : null}
             {persistentSharedSelectionsEnabled && cart.items.length > 0 && (
               <div className="quote-drawer__magazine">
                 <button
