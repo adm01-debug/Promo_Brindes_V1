@@ -215,7 +215,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-188 | Conversor seleção → revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-189 | Leitor público da revista no site | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-190 | Capa e última página | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-191 | OG da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-191 | OG da revista | em execução · sessão 1f4928a2 | — | — | implementado em `claude/feat-z191-og-revista-261214-0226` (base `3f011b24`): `shared/socialImages.ts` (`magazineSocialImage`) · `api/site-page.ts` (`image` do shell de `/revista/:token`) · `src/pages/MagazinePage.tsx` (Seo com a capa) · `scripts/generate-social-cards.mjs` (lista `magazines` → `public/images/og/revista-capa.png`, 1200x630) · `tests/api/site-page.test.ts` (shell não cai na capa genérica + card medido em `public/`); `tsc --noEmit` exit 0 e 24 testes do shell verdes. Vira `entregue` quando a pilha (base `3f011b24`) mergear |
 | Z-192 | Impressão/PDF da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-193 | Escolha de modelo na seleção | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-194 | Logo na revista exige consentimento no compartilhar | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
