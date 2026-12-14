@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (*.test) (176)",
    "tests/ (153)",
-   "e2e/ (35)"
+   "e2e/ (36)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(ci): registra que a protecao da main esta com strict desligado (#612)",
+   "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)",
    "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)",
    "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)",
-   "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)",
-   "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)",
-   "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)"
+   "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

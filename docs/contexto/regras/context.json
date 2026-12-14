@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bee55c4418068464375c2a217f8881e54fefed04",
+  "sha": "3773a76df62eb62748f02a7716a80d586980f4ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-13 22:51 UTC",
-  "files_total": 1222,
-  "code_files": 879,
-  "code_lines": 132323,
+  "generated_at": "2026-12-14 01:08 UTC",
+  "files_total": 1223,
+  "code_files": 880,
+  "code_lines": 132433,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1c54744d75eb6f88",
+ "facts_hash": "648704c7db5b6bc8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 432,
+   ".ts": 433,
    ".tsx": 187,
    ".sql": 154,
    ".mjs": 97,
@@ -11162,8 +11162,8 @@
   },
   {
    "module": "e2e",
-   "files": 35,
-   "lines": 6173,
+   "files": 36,
+   "lines": 6283,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -11190,6 +11190,7 @@
     "e2e/catalog-continuo.spec.ts",
     "e2e/concurrency.spec.ts",
     "e2e/customer-adjustment.spec.ts",
+    "e2e/desktop-inalterado.spec.ts",
     "e2e/favorites.spec.ts",
     "e2e/feed-a11y.mobile.spec.ts",
     "e2e/feed-editorial.mobile.spec.ts",
@@ -20175,6 +20176,22 @@
    {
     "file": "e2e/customer-adjustment.spec.ts",
     "name": "quarto ajuste pendente é recusado com o motivo e o caminho para falar com a equipe (PF-25)"
+   },
+   {
+    "file": "e2e/desktop-inalterado.spec.ts",
+    "name": "desktop inalterado (Z-078)"
+   },
+   {
+    "file": "e2e/desktop-inalterado.spec.ts",
+    "name": "/ continua sendo a home classica, sem feed"
+   },
+   {
+    "file": "e2e/desktop-inalterado.spec.ts",
+    "name": "/catalogo mantem a grade com paginacao numerada"
+   },
+   {
+    "file": "e2e/desktop-inalterado.spec.ts",
+    "name": "/produto/<slug> mantem a selecao com o botao de adicionar"
    },
    {
     "file": "e2e/favorites.spec.ts",
@@ -46927,6 +46944,20 @@
     "quarto ajuste pendente é recusado com o motivo e o caminho para falar com a equipe (PF-25)"
    ]
   },
+  "e2e/desktop-inalterado.spec.ts": {
+   "path": "e2e/desktop-inalterado.spec.ts",
+   "lines": 110,
+   "is_test": true,
+   "navigates": [
+    "/catalogo"
+   ],
+   "tests": [
+    "desktop inalterado (Z-078)",
+    "/ continua sendo a home classica, sem feed",
+    "/catalogo mantem a grade com paginacao numerada",
+    "/produto/<slug> mantem a selecao com o botao de adicionar"
+   ]
+  },
   "e2e/favorites.spec.ts": {
    "path": "e2e/favorites.spec.ts",
    "lines": 84,
@@ -63817,10 +63848,34 @@
   }
  },
  "git": {
-  "sha": "bee55c4418068464375c2a217f8881e54fefed04",
+  "sha": "3773a76df62eb62748f02a7716a80d586980f4ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3773a76",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(ci): registra que a protecao da main esta com strict desligado (#612)",
+    "files": [
+     ".github/CODEOWNERS",
+     "AGENTS.md",
+     "docs/RUNBOOK_RELEASE.md",
+     "docs/agentes/github-ci.md"
+    ]
+   },
+   {
+    "sha": "2acc5a1",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "e2e/desktop-inalterado.spec.ts"
+    ]
+   },
    {
     "sha": "bee55c4",
     "date": "2026-12-13",
@@ -64375,55 +64430,27 @@
      "tests/api/contracts/backward-compatibility.contract.test.ts",
      "tests/fixtures/api/v1/lead-error-fields.json"
     ]
-   },
-   {
-    "sha": "8401cde",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha o retrato de 05/12 com destino de cada item (#560)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/audits/pendencias-docs-x-codigo-20261205/README.md"
-    ]
-   },
-   {
-    "sha": "d2de477",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(progresso): barra ideia -> seleção -> kit -> briefing reconhece a seleção (Z-108) (#568)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/Layout.tsx",
-     "src/components/ProgressTrail.test.tsx",
-     "src/components/ProgressTrail.tsx",
-     "src/context/QuoteCartContext.tsx",
-     "src/lib/progressTrail.ts",
-     "src/styles.css",
-     "src/types.ts",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    23
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    14
+    15
    ],
    [
     "scripts/check-performance-budget.mjs",
-    11
-   ],
-   [
-    "tests/check-performance-budget.node.mjs",
-    9
+    10
    ],
    [
     "src/components/feed/useFeedSource.ts",
+    8
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
     8
    ],
    [
@@ -64435,11 +64462,11 @@
     7
    ],
    [
-    "src/styles.css",
-    7
+    "src/components/feed/FeedShell.tsx",
+    6
    ],
    [
-    "src/components/feed/FeedShell.tsx",
+    "src/styles.css",
     6
    ],
    [
@@ -64448,10 +64475,6 @@
    ],
    [
     "src/lib/analytics.ts",
-    4
-   ],
-   [
-    "src/types.ts",
     4
    ],
    [
@@ -64484,6 +64507,10 @@
    ],
    [
     "src/lib/storageKeys.ts",
+    3
+   ],
+   [
+    "src/types.ts",
     3
    ]
   ]

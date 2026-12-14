@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 422,
+ "total": 423,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 35,
+  "e2e": 36,
   "pytest": 4,
   "unit": 322
  },
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 35
+   "arquivos": 36
   },
   {
    "padrao": "outro",
@@ -79,6 +79,13 @@
    "linhas": 108,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "e2e/desktop-inalterado.spec.ts",
+   "tipo": "e2e",
+   "linhas": 110,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/favorites.spec.ts",
