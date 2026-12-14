@@ -11,6 +11,7 @@ import type { MagazineEdition } from '../lib/pg4/magazine/types';
 import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { STORAGE_KEYS } from '../lib/storageKeys';
+import { magazineSocialImage } from '../../shared/socialImages';
 
 type Phase = 'carregando' | 'pronto' | 'indisponivel' | 'erro';
 
@@ -211,6 +212,7 @@ export default function MagazinePage() {
         title={`${title} | Promo Brindes`}
         description="Revista de brindes montada a partir de uma seleção compartilhada."
         path={`/revista/${token}`}
+        image={magazineSocialImage}
         noIndex
       />
       {phase === 'carregando' ? (

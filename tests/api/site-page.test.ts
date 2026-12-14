@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
 import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
-import { catalogSocialImages, occasionSocialImage } from '../../shared/socialImages.js';
+import { catalogSocialImages, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
@@ -320,12 +320,29 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(index.result.body).toContain(CATALOGS_INDEX_DESCRIPTION);
   });
 
+  it('serve a capa da revista compartilhada no shell de /revista/:token', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+
+    const magazine = responseDouble();
+    await handler({ method: 'GET', query: { page: 'revista' } }, magazine.response);
+    expect(magazine.result.statusCode).toBe(200);
+    expect(magazine.result.body).toContain('<title>Revista | Promo Brindes</title>');
+    expect(magazine.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/revista-capa.png"');
+    expect(magazine.result.body).not.toContain('hero-gen-z-v2.webp');
+    // O crawler recebe a mesma descrição que o Seo grava; o nome da campanha só
+    // aparece depois, quando o SPA monta a edição a partir do token.
+    expect(magazine.result.body).toContain('Revista de brindes montada a partir de uma seleção compartilhada.');
+  });
+
   it('mantém em public/ um card 1200x630 para cada card do mapa social', () => {
     expect(Object.keys(catalogSocialImages)).toHaveLength(10);
     expect(Object.keys(occasionPreviews)).toHaveLength(33);
     const entries = [
       ...Object.entries(catalogSocialImages),
       ...Object.keys(occasionPreviews).map((id) => [id, occasionSocialImage(id)!] as const),
+      // Z-191: a capa da revista compartilhada também é card social de verdade.
+      ['revista', magazineSocialImage] as const,
     ];
     for (const [id, path] of entries) {
       const bytes = readFileSync(join(process.cwd(), 'public', path));
