@@ -19,6 +19,12 @@ export interface MagazineBuildInput {
   /** Validade do link compartilhado, mostrada na capa. */
   expiresAt?: string | null;
   unavailable?: number;
+  /** Z-190: nome do cliente para a capa; sem ele a capa usa o nome da campanha. */
+  brand?: string | null;
+  /** Prazo pretendido, AAAA-MM-DD. */
+  deadline?: string | null;
+  /** Contato de quem manda. */
+  contact?: string | null;
 }
 
 const OTHER_CATEGORY = 'Outros';
@@ -63,6 +69,11 @@ export function magazineFromQuoteItems(input: MagazineBuildInput): MagazineEditi
   const items = magazineItemsFromQuoteItems(input.items, input.categories);
   const subject = trimmed(input.subject ?? null);
   const title = trimmed(input.title) || 'Revista Promo Brindes';
+  // Z-190: quem recebe a revista. O link compartilhado nao guarda empresa, entao
+  // a capa anuncia a campanha; quem tem marca manda o nome do cliente.
+  const brand = trimmed(input.brand ?? null) || subject;
+  const deadline = trimmed(input.deadline ?? null);
+  const contact = trimmed(input.contact ?? null);
   return {
     title,
     subject: subject || null,
@@ -70,6 +81,9 @@ export function magazineFromQuoteItems(input: MagazineBuildInput): MagazineEditi
     model,
     items,
     ...(input.expiresAt ? { expiresAt: input.expiresAt } : {}),
+    ...(brand ? { brand } : {}),
+    ...(deadline ? { deadline } : {}),
+    ...(contact ? { contact } : {}),
     unavailable: Math.max(0, input.unavailable ?? 0),
     pages: paginateMagazine(items, model),
   };
