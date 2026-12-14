@@ -14,21 +14,20 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // 14/12/2026 (Z-056/Z-057): o item de prazo e a capa sem `Cód.` medem 1267,2 KiB
 // de JS — teto 1270/1277, mantendo a folga de 7 KiB do pior caso; teto sem teste
 // apodrece em silencio.
-// 14/12/2026 (Z-240/Z-241/Z-242, estudio da marca): o chunk da rota `/estudio`,
-// o card "Minha marca" na conta e as folhas novas somam 18,6 KiB raw
-// (1267,2 -> 1285,8) e 6,1 KiB Brotli (367,5 -> 373,6) em producao; o pior caso
-// com as tres flags mediu 1288,2 / 374,4 KiB. Tetos 1288/1291 e 376/378 mantem
-// ~2,2 e ~2,8 KiB de folga sobre a medicao de cada perfil, o criterio das
-// recalibracoes anteriores. O CSS mede 231,5 raw / 40,3 Brotli (225,0 / 38,8 na
-// main), entao 234/42 mantem ~2,5 e ~1,7 KiB de folga. O teto da entrada
-// fica em 344 KiB porque a #624 (Z-066) levou a lista de curadoria a 342,2 KiB.
+// 14/12/2026 (Z-240/Z-241/Z-242, estudio da marca): medido depois do rebuild
+// sobre a main que ja tinha a Z-066. Producao: CSS 231,5 KiB raw / 40,3 Brotli e
+// JS 1287,6 / 374,5; pior caso (tres flags): JS 1295,1 / 376,4 e entrada 342,6.
+// Tetos 1290/1298 e 377/379 deixam ~2,4 a ~2,9 KiB de folga em cada perfil, o
+// criterio das recalibracoes anteriores; CSS 234/42 mantem ~2,5 e ~1,7 KiB.
+// O teto da entrada fica em 344 KiB porque a #624 (Z-066) levou a lista de
+// curadoria a 342,1 KiB medidos.
 const BUDGET_LIMITS = {
   cssRaw: 234,
   cssBrotli: 42,
-  javascriptRaw: 1288,
-  javascriptRawWorstCase: 1291,
-  javascriptBrotli: 376,
-  javascriptBrotliWorstCase: 378,
+  javascriptRaw: 1290,
+  javascriptRawWorstCase: 1298,
+  javascriptBrotli: 377,
+  javascriptBrotliWorstCase: 379,
   entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,
