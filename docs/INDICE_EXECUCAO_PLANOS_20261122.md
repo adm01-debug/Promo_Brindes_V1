@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-14 07:09 UTC · HEAD em `b7881028` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 07:16 UTC · HEAD em `471888b7` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 89 | 211 |
-| **Total** | **690** | **479** | **211** |
+| Plano Z — `docs/plano-z/` | 300 | 90 | 210 |
+| **Total** | **690** | **480** | **210** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -502,9 +502,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-191` | OG da revista | `api/site-page.ts:89`<br>`scripts/check-performance-budget.mjs:70`<br>`scripts/generate-social-cards.mjs:70` |
 | `Z-192` | Impressão/PDF da revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`src/pages/MagazinePrintPage.test.tsx:34` |
 | `Z-193` | Escolha de modelo na seleção | `scripts/check-performance-budget.mjs:56`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168`<br>`src/components/QuoteDrawer.test.tsx:244` |
+| `Z-194` | Logo na revista exige consentimento no compartilhar | `src/lib/contactEmail.ts:24`<br>`src/pages/MagazinePage.test.tsx:81` |
 | `Z-195` | Revista no feed e no fim do swipe/quiz | `src/components/feed/ClosingFeedItem.test.tsx:53`<br>`src/components/feed/renderers/ClosingFeedItem.tsx:15` |
-| `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:147`<br>`src/lib/analytics.ts:48`<br>`src/pages/MagazinePage.test.tsx:95` |
-| `Z-197` | Acessibilidade da revista | `src/pages/MagazinePage.test.tsx:165` |
+| `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:147`<br>`src/lib/analytics.ts:48`<br>`src/pages/MagazinePage.test.tsx:111` |
+| `Z-197` | Acessibilidade da revista | `src/pages/MagazinePage.test.tsx:181` |
 | `Z-199` | e2e da revista | `e2e/magazine.mobile.spec.ts:5`<br>`e2e/magazine.mobile.spec.ts:114`<br>`e2e/magazine.mobile.spec.ts:164` |
 | `Z-202` | Verificador cobre a revista | `tests/validate-commercial-claims.node.mjs:202`<br>`tests/validate-persuasion-limits.node.mjs:156` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
