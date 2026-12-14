@@ -45,6 +45,8 @@ export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprova
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
 export type ShareMode = 'native' | 'copy';
+/** Z-118: direcao da carta que saiu do baralho. `open` nao conta como decisao. */
+export type SwipeCardDirection = 'guardar' | 'descartar';
 /** Z-196: `propria` quando quem abre é quem montou a revista; `link` para quem recebeu. */
 export type MagazineOpenOrigin = 'link' | 'propria';
 /** Grupo de técnica: a técnica exata vem do catálogo, nunca do evento. */
@@ -155,7 +157,7 @@ export interface FunnelEventMap {
   quiz_share: { mode: ShareMode };
   quiz_to_catalog: { result_count: number };
   swipe_start: { origem: ExperienceOrigin };
-  swipe_card: { posicao_faixa: PositionBand };
+  swipe_card: { direcao: SwipeCardDirection; posicao_faixa: PositionBand };
   swipe_finish: { posicao_faixa: PositionBand };
   swipe_share: { mode: ShareMode };
   /** Z-094/Z-093: o link assinado da campanha foi gerado e o destino usado. */
@@ -280,7 +282,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   quiz_share: ['mode'],
   quiz_to_catalog: ['result_count'],
   swipe_start: ['origem'],
-  swipe_card: ['posicao_faixa'],
+  swipe_card: ['direcao', 'posicao_faixa'],
   swipe_finish: ['posicao_faixa'],
   swipe_share: ['mode'],
   swipe_campaign_link: ['mode'],

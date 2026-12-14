@@ -243,7 +243,8 @@
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-text-soft, #6b6b6b);
+  /* Z-119: sobre o painel com 4% de preto o texto macio nao alcancava 4,5:1. */
+  color: var(--color-text-soft-strong, #4a4a4a);
 }
 
 .swipe-style h2 {

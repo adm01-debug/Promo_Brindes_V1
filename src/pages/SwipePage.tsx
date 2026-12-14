@@ -90,8 +90,13 @@ export default function SwipePage() {
   const [reasonFor, setReasonFor] = useState<CatalogProduct | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [width, setWidth] = useState(320);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => (
+    typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ));
   const pileRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLElement | null>(null);
 
   const campaign = cart.campaign;
   const filteredQuery = useMemo<CatalogQuery | null>(() => {
@@ -186,6 +191,8 @@ export default function SwipePage() {
       await navigator.clipboard.writeText(tracked);
       setLinkCopied(true);
       trackFunnelEvent('swipe_campaign_link', { mode: 'copy' });
+      // Z-118: o envio para o time tambem e um compartilhamento do resultado.
+      if (source === 'share') trackFunnelEvent('swipe_share', { mode: 'copy' });
       setAnnouncement(source === 'share'
         ? 'Link copiado — cole no WhatsApp ou no e-mail do time.'
         : 'Link copiado.');
@@ -205,6 +212,7 @@ export default function SwipePage() {
       try {
         await navigator.share({ title, text, url });
         trackFunnelEvent('swipe_campaign_link', { mode: 'native' });
+        trackFunnelEvent('swipe_share', { mode: 'native' });
         setAnnouncement('Link enviado.');
         return;
       } catch (error) {
@@ -242,6 +250,16 @@ export default function SwipePage() {
 
   const { addProduct, items: cartItems, removeItem, setItemReason } = cart;
 
+  // Z-119: quando o controle que agiu sai da tela com a carta, o foco nao pode
+  // cair no body — ele volta para a carta atual em vez de recomecar a pagina.
+  const keepFocusOnCard = useCallback(() => {
+    requestAnimationFrame(() => {
+      const active = typeof document === 'undefined' ? null : document.activeElement;
+      if (active && active !== document.body) return;
+      cardRef.current?.focus({ preventScroll: true });
+    });
+  }, []);
+
   const commit = useCallback((direction: SwipeDirection) => {
     const product = deck.cards[currentIndexRef.current];
     if (!product) return;
@@ -258,7 +276,11 @@ export default function SwipePage() {
     } else {
       setAnnouncement(`${product.name} descartado.`);
     }
-    trackFunnelEvent('swipe_card', { posicao_faixa: positionBand(currentIndexRef.current + 1) });
+    trackFunnelEvent('swipe_card', {
+      direcao: direction === 'save' ? 'guardar' : 'descartar',
+      posicao_faixa: positionBand(currentIndexRef.current + 1),
+    });
+    keepFocusOnCard();
     setProgress((state) => {
       const next: SwipeProgress = {
         index: state.index + 1,
@@ -273,6 +295,7 @@ export default function SwipePage() {
   const gesture = useSwipeCard(width, commit);
 
   const undo = useCallback(() => {
+    keepFocusOnCard();
     setProgress((state) => {
       const last = state.decisions[state.decisions.length - 1];
       if (!last) return state;
@@ -288,6 +311,17 @@ export default function SwipePage() {
     setReasonFor(null);
     setAnnouncement('Última carta desfeita.');
   }, [removeItem]);
+
+  // Z-119: sem animacao de arrasto quando o sistema pede movimento reduzido — a
+  // preferencia pode mudar com a pagina aberta.
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => setReducedMotion(query.matches);
+    apply();
+    query.addEventListener?.('change', apply);
+    return () => query.removeEventListener?.('change', apply);
+  }, []);
 
   // Z-118: o funil mede a entrada do modo escolha uma vez por visita.
   useEffect(() => {
@@ -404,6 +438,7 @@ export default function SwipePage() {
                       offset={gesture.offset}
                       dragging={gesture.dragging}
                       reducedMotion={reducedMotion}
+                      cardRef={layer === 'top' ? cardRef : undefined}
                       handlers={layer === 'top' ? gesture.handlers : undefined}
                     />
                   );

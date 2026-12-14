@@ -38,10 +38,10 @@ Depende: Z-116, sinal do Promo Gifts de banco pronto (ZD-09 anexo) · Gate: C, D
 
 ### Z-118 · Eventos do swipe
 Depende: Z-008 · Gate: C
-- [x] `swipe_start`, `swipe_card` (`posicao_faixa`), `swipe_finish`, `swipe_share`; sem id de produto (o `swipe_card` segue só com `posicao_faixa`, como o mapa declara; `swipe_share` entra com a Z-116/Z-094)
+- [x] `swipe_start`, `swipe_card` (`direcao`, `posicao_faixa`), `swipe_finish`, `swipe_share`; sem id de produto — `direcao: 'guardar'|'descartar'` saiu no `swipe_card` (abrir ficha não é decisão), `swipe_share` dispara no envio nativo e no copiar do "Mandar para o time" (o "Copiar link" simples segue só com `swipe_campaign_link`), e `direcao` entrou na lista branca de `analytics.test.ts`
 
 ### Z-119 · Acessibilidade e movimento reduzido no swipe
-Depende: Z-112 · Gate: C
+Depende: Z-112 · Gate: C · `e2e/swipe-a11y.mobile.spec.ts`
 - [x] Sem animação de arrasto com `prefers-reduced-motion`; `axe` sem violações; foco preso na carta atual
 
 ### Z-120 · e2e do swipe

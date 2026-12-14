@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, Ref } from 'react';
 import type { CatalogProduct } from '../../types';
 import type { SwipeCardHandlers } from '../gesture/useSwipeCard';
 import { BlurImage } from '../media/BlurImage';
@@ -16,13 +16,15 @@ interface SwipeCardProps {
   reducedMotion?: boolean;
   /** Só a carta do topo recebe ponteiro; as de trás são só imagem de pilha. */
   handlers?: SwipeCardHandlers;
+  /** Z-119: o foco volta para a carta atual quando o controle que agiu sumiu. */
+  cardRef?: Ref<HTMLElement>;
 }
 
 /**
  * Z-113: a carta do modo escolha. Foto grande, nome, frente e por que.
  * Nunca mostra código, preço ou estoque — a decisão aqui é de afeto, não de compra.
  */
-export function SwipeCard({ product, why, categoryName, layer, offset, dragging, reducedMotion, handlers }: SwipeCardProps) {
+export function SwipeCard({ product, why, categoryName, layer, offset, dragging, reducedMotion, handlers, cardRef }: SwipeCardProps) {
   const top = layer === 'top';
   const style = top && offset && !reducedMotion
     ? { transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${offset.x / 24}deg)` } as CSSProperties
@@ -33,6 +35,7 @@ export function SwipeCard({ product, why, categoryName, layer, offset, dragging,
       className={`swipe-card swipe-card--${layer}${dragging ? ' is-dragging' : ''}`}
       style={style}
       aria-hidden={top ? undefined : 'true'}
+      {...(top ? { ref: cardRef, tabIndex: -1 } : {})}
       {...(top ? handlers : {})}
     >
       <div className="swipe-card__media">
