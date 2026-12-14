@@ -92,16 +92,22 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // /escolher) somou `src/pages/swipe.css`, a rota lazy e a pilha de cartas. O
 // build de producao mediu CSS 258,6 KiB raw / 45,7 Brotli — o mesmo criterio de
 // ~2-4 KiB de folga das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 261/47 para 263/48 KiB: o merge de integracao
+// das revistas (Z-189/Z-190/Z-191) somou as capas sociais ao lado do swipe, e o
+// build mediu CSS 261,3 KiB raw / 46,0 Brotli — so folhas novas, nenhuma
+// classe legada alterada. A linha de base mediu JS 1379,4 raw / 403,5 Brotli e
+// entrada 354,3 / 95,5, entao JS vai a 1383/1392 raw e 405/407 Brotli com a
+// mesma folga de ~3-4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 261,
-  cssBrotli: 47,
+  cssRaw: 263,
+  cssBrotli: 48,
   // Z-111: a rota /escolher somou `swipeDeck`, `swipeStyle`, o gesto e a
   // pagina; o build mediu 1370,5 KiB raw, entao os tetos sobem com a mesma
   // folga de ~4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
-  javascriptRaw: 1375,
-  javascriptRawWorstCase: 1384,
-  javascriptBrotli: 402,
-  javascriptBrotliWorstCase: 404,
+  javascriptRaw: 1383,
+  javascriptRawWorstCase: 1392,
+  javascriptBrotli: 405,
+  javascriptBrotliWorstCase: 407,
   entryRaw: 356,
   entryBrotli: 99,
   initialBrotli: 150,

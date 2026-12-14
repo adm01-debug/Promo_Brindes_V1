@@ -290,7 +290,7 @@ export default function SwipePage() {
       writeProgress(next);
       return next;
     });
-  }, [addProduct, cartItems, deck.cards, navigate]);
+  }, [addProduct, cartItems, deck.cards, keepFocusOnCard, navigate]);
 
   const gesture = useSwipeCard(width, commit);
 
@@ -310,7 +310,7 @@ export default function SwipePage() {
     });
     setReasonFor(null);
     setAnnouncement('Última carta desfeita.');
-  }, [removeItem]);
+  }, [keepFocusOnCard, removeItem]);
 
   // Z-119: sem animacao de arrasto quando o sistema pede movimento reduzido — a
   // preferencia pode mudar com a pagina aberta.

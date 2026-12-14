@@ -25,15 +25,7 @@
     "mockup_create",
     "mockup_save",
     "present_page_open",
-    "quiz_share",
-<<<<<<< HEAD
-    "swipe_card",
-    "swipe_finish",
-    "swipe_share",
-    "swipe_start"
-=======
-    "swipe_share"
->>>>>>> origin/claude/feat-z112-swipe-escolher-261214-0540
+    "quiz_share"
   ],
   "nota": "Anexo C do plano Z: eventos declarados no mapa (`src/lib/analytics.ts`) cujo disparo entra numa etapa posterior. Cada etapa que instrumenta o evento remove o nome daqui, sob pena de `staleBaseline`. Mantido em ordem alfabetica para revisao."
 }
