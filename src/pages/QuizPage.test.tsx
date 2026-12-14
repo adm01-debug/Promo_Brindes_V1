@@ -89,7 +89,7 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     expect(within(card).getByRole('heading', { level: 1 })).toHaveTextContent('Kickoff 2027');
     expect(within(card).getByText(/Três mecânicas para a experiência/)).toBeInTheDocument();
     expect(within(card).getAllByRole('listitem').length).toBeGreaterThanOrEqual(3);
-    expect(within(card).getByText(/promobrindes\.com\.br/)).toBeInTheDocument();
+    expect(within(card).getByText(/^promobrindes\.com\.br/)).toBeInTheDocument();
     expect(setCampaign).toHaveBeenCalledWith(expect.objectContaining({ source: 'finder', moment: 'onboarding' }));
     await waitFor(() => expect(loadQuoteDraft().briefing.eventDate).toBe('2027-03-10'));
     expect(trackMock).toHaveBeenCalledWith('quiz_finish', expect.anything());
