@@ -75,7 +75,7 @@ describe('MagazinePage (Z-189)', () => {
     expect(document.querySelector('.magazine-reader__counter')?.textContent?.replace(/\\s+/g, ' ').trim()).toBe('1 / 3');
     expect(screen.getByText(/vale até/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', expect.stringContaining('wa.me/?text='));
-    expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0 });
+    expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0, origem: 'link' });
   });
 
   it('abre no modelo pedido pela consulta e deixa trocar de modelo', async () => {
@@ -90,6 +90,20 @@ describe('MagazinePage (Z-189)', () => {
     expect(screen.getByRole('button', { name: 'Grade de catálogo' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(editorial);
     await waitFor(() => expect(document.querySelector('.magazine-sheet[data-model="editorial"]')).not.toBeNull());
+  });
+
+  it('marca a abertura como própria quando quem abre é quem montou a revista (Z-196)', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    window.localStorage.setItem(
+      `promo-brindes:shared-selection-management:${token}`,
+      JSON.stringify({ managementToken: '22222222-2222-4222-8222-222222222222', expiresAt: '2999-01-01T00:00:00.000Z' }),
+    );
+
+    renderReader();
+
+    await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i });
+    await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0, origem: 'propria' }));
   });
 
   it('avisa quando o link expirou ou foi revogado', async () => {

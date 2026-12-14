@@ -45,6 +45,8 @@ export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprova
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
 export type ShareMode = 'native' | 'copy';
+/** Z-196: `propria` quando quem abre é quem montou a revista; `link` para quem recebeu. */
+export type MagazineOpenOrigin = 'link' | 'propria';
 /** Grupo de técnica: a técnica exata vem do catálogo, nunca do evento. */
 export type TechniqueGroup = 'impressao' | 'gravacao' | 'bordado' | 'outra';
 /** Motivo do erro de ideias, nas mesmas faixas de `quote_submission_failed`. */
@@ -166,7 +168,7 @@ export interface FunnelEventMap {
   kit_ai_request: { item_count: number };
   kit_share: { mode: ShareMode };
   magazine_create: { template: number };
-  magazine_open: { template: number };
+  magazine_open: { template: number; origem: MagazineOpenOrigin };
   magazine_share: { mode: ShareMode };
   magazine_print: { pages: number };
   approval_open: { item_count: number };
@@ -289,7 +291,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   kit_ai_request: ['item_count'],
   kit_share: ['mode'],
   magazine_create: ['template'],
-  magazine_open: ['template'],
+  magazine_open: ['template', 'origem'],
   magazine_share: ['mode'],
   magazine_print: ['pages'],
   approval_open: ['item_count'],
