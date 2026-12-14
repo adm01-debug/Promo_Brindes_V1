@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 42,
+  "urls": 43,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
-  "lazy": 24
+  "lazy": 25
  },
  "urls": [
   {
@@ -1088,6 +1088,34 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/estudio",
+   "componente": "StudioPage",
+   "arquivo": "src/pages/StudioPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useId",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 19
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/feed",
    "componente": "FeedPage",
    "arquivo": "src/pages/FeedPage.tsx",
@@ -1292,7 +1320,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -2643,6 +2671,7 @@
   "QuoteSentPage": "src/pages/QuoteSentPage.tsx",
   "SetPasswordPage": "src/pages/SetPasswordPage.tsx",
   "SharedSelectionPage": "src/pages/SharedSelectionPage.tsx",
-  "SiteMapPage": "src/pages/SiteMapPage.tsx"
+  "SiteMapPage": "src/pages/SiteMapPage.tsx",
+  "StudioPage": "src/pages/StudioPage.tsx"
  }
 }

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed997b64e9` · branch `main` · 2026-12-14 06:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bdd37a1d5` · branch `main` · 2026-12-14 10:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -902,6 +902,8 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ProductShareFormat | whatsapp_pdf \| whatsapp_link \| instagram_feed \| instagram_story \| instagram_carrossel \| copiar_link | `src/lib/analytics.ts` |
 | SessionReturn | sim \| nao | `src/lib/analytics.ts` |
 | ReturnDayBand | 1-7 \| 8-30 \| 31+ | `src/lib/analytics.ts` |
+| LogoRejection | tipo \| tamanho \| consentimento \| direitos | `src/lib/brandKit.ts` |
+| LOGO_ACCEPTED_TYPES | 'image/png', 'image/jpeg', 'image/svg+xml' | `src/lib/brandKit.ts` |
 | BriefingAssetKind | logo \| reference | `src/lib/briefingAssets.ts` |
 | BRIEFING_ASSET_MIME_TYPES | 'image/png', 'image/jpeg', 'image/webp' | `src/lib/briefingAssets.ts` |
 | ProfileParam | todos \| destaques \| novos \| kits | `src/lib/catalogFilters.ts` |
@@ -1146,6 +1148,10 @@ _nenhum item encontrado_
 - **shouldTrackFeedItemView(position: number, sessionSelected: boolean)** — `src/lib/analytics.ts`
   ```
   return position <= FEED_VIEW_ITEM_LIMIT || sessionSelected;
+  ```
+- **draftIsComplete(draft: BrandKitDraft | null)** — `src/lib/brandKit.ts`
+  ```
+  return Boolean(draft?.logoDataUrl && draft.primary && draft.rightsDeclared);
   ```
 - **campaignScore(product: CatalogProduct, campaign?: CampaignSelection)** — `src/lib/catalogRanking.ts`
   ```
@@ -1424,6 +1430,9 @@ _nenhum item encontrado_
 | `MAX_RESULTS` | `5` | `src/components/BackofficeSuppressionLookup.tsx` |
 | `CONFIRMATION_MS` | `2_000` | `src/components/BriefingAssetUploader.tsx` |
 | `SUGGESTION_LIMIT` | `6` | `src/components/SearchAutocomplete.tsx` |
+| `DEFAULT_THRESHOLD` | `245` | `src/components/brand/LogoUpload.tsx` |
+| `THRESHOLD_MIN` | `200` | `src/components/brand/LogoUpload.tsx` |
+| `THRESHOLD_MAX` | `255` | `src/components/brand/LogoUpload.tsx` |
 | `DOUBLE_TAP_MS` | `400` | `src/components/feed/FeedItemActions.tsx` |
 | `LONG_PRESS_MS` | `500` | `src/components/feed/FeedItemActions.tsx` |
 | `MOVE_TOLERANCE_PX` | `10` | `src/components/feed/FeedItemActions.tsx` |
@@ -1435,6 +1444,9 @@ _nenhum item encontrado_
 | `NOTICE_MIN_DURATION_MS` | `10_000` | `src/context/QuoteCartContext.tsx` |
 | `FEED_VIEW_ITEM_LIMIT` | `20` | `src/lib/analytics.ts` |
 | `FEED_VIEW_SESSION_RATE` | `0.2` | `src/lib/analytics.ts` |
+| `MAX_STORED_EDGE` | `512` | `src/lib/brandKit.ts` |
+| `LOGO_MAX_BYTES` | `2 * 1024 * 1024` | `src/lib/brandKit.ts` |
+| `MAX_SOURCE_EDGE` | `1200` | `src/lib/brandKit.ts` |
 | `BRIEFING_ASSET_BUCKET` | `'customer-briefing-assets'` | `src/lib/briefingAssets.ts` |
 | `MAX_BRIEFING_ASSET_BYTES` | `10 * 1024 * 1024` | `src/lib/briefingAssets.ts` |
 | `MAX_BRIEFING_ASSETS` | `10` | `src/lib/briefingAssets.ts` |
@@ -1897,6 +1909,7 @@ _nenhum item encontrado_
 | Site Supabase client unavailable during auth initialization | `src/context/CustomerAuthContext.tsx` |
 | useCustomerAuth must be used inside CustomerAuthProvider | `src/context/customerAuth.ts` |
 | useQuoteCart precisa estar dentro de QuoteCartProvider. | `src/context/quoteCart.ts` |
+| Canvas 2D não disponível | `src/lib/brandKit.ts` |
 | Entre na sua conta para enviar arquivos. | `src/lib/briefingAssets.ts` |
 | Este arquivo já faz parte de um briefing e não pode ser removido por aqui. | `src/lib/briefingAssets.ts` |
 | Não foi possível transferir o arquivo. Ele não foi anexado. | `src/lib/briefingAssets.ts` |
@@ -1918,8 +1931,7 @@ _nenhum item encontrado_
 | commercial_backoffice_invalid_proposal | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_proposal_publication | `src/lib/commercialBackofficeContract.ts` |
 | commercial_backoffice_invalid_reprocessing_result | `src/lib/commercialBackofficeContract.ts` |
-| commercial_backoffice_invalid_status_change | `src/lib/commercialBackofficeContract.ts` |
-| … +31 linhas — lista completa em `context.json` | |
+| … +32 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -1929,7 +1941,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4340 testes em 407 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4361 testes em 410 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2043,6 +2055,7 @@ _nenhum item encontrado_
 | `src/components/BackofficeSuppressionLookup.test.tsx` | 12 | consulta de supressão de e-mail no back-office · mostra o estado vazio antes da primeira consulta · recusa e-mail inválido sem chamar o banco · consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data … |
 | `src/components/feed/FeedShell.test.tsx` | 12 | FeedShell (Z-051) · anuncia o carrossel vertical e a posição do item · avança e volta um item pelas setas e por PageDown/PageUp · devolve a posição salva na sessão ao voltar para o feed … |
 | `src/components/media/ShortVideo.test.tsx` | 12 | ShortVideo (Z-067) · não renderiza nada quando o conteúdo não tem vídeo · carrega sob demanda, sem som e com a legenda em texto · toca ao entrar 60% na tela e registra o play uma única vez … |
+| `src/lib/brandKit.test.ts` | 12 | logoRejection · recusa formato fora de PNG, JPG e SVG · recusa arquivo acima do limite de 2 MB · exige o consentimento antes de qualquer leitura … |
 | `src/lib/kitBuilder.test.ts` | 12 | composição de kits · permite omitir extras, mas exige os dois componentes obrigatórios · recusa estouro de unidades sem degradar o kit para itens avulsos · calcula o mínimo pelo componente mais restritivo … |
 | `src/lib/overlayDismiss.test.ts` | 12 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
@@ -2159,6 +2172,7 @@ _nenhum item encontrado_
 | `src/components/ContextualFaq.test.tsx` | 5 | FAQ contextual de minimos (CA 049) · responde sobre pedido minimo no catalogo · explica o que acontece quando a quantidade fica abaixo do minimo · nao abre a resposta de amostra com um  … |
 | `src/components/InternalBreadcrumbs.test.tsx` | 5 | trilha nomeada das paginas internas (NOVO-UX-02) · liga as etapas anteriores e deixa a pagina atual como texto · nao oferece link para a propria pagina, mesmo com destino declarado · uso da trilha medido (N-073) … |
 | `src/components/SavedSelections.test.tsx` | 5 | seleções salvas na Área do Cliente · mostra as seleções sem copiar automaticamente o carrinho para a conta · exige confirmação antes de substituir o carrinho e preserva a seleção ao cancelar · compara conflito entre dispositivos e permite preservar as duas versões … |
+| `src/components/brand/LogoUpload.test.tsx` | 5 | LogoUpload · não guarda sem a declaração de direitos · guarda com direitos e registra o evento do funil · apaga o logo e as cores guardadas … |
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
@@ -2223,6 +2237,7 @@ _nenhum item encontrado_
 | `src/lib/useIsMobileViewport.test.tsx` | 4 | detecção de viewport mobile (Z-012) · usa a mesma media query do CSS · nasce false e acompanha a mudança de largura · respeita o valor inicial de quem já abre em tela pequena |
 | `src/lib/image/whiteToAlpha.test.ts` | 4 | whiteToAlpha · torna branco transparente e retorna estatísticas · usa threshold padrão 245 · threshold personalizado respeita o valor informado |
 | `src/pages/BackofficePage.history.test.tsx` | 4 | histórico do back-office (N-017) · abrir um pedido empilha: voltar fecha o pedido e avançar reabre · fechar pelo botão da tela também empilha: voltar reabre o pedido · filtro de estágio continua substituindo: voltar sai da fila em vez de desfazer o filtro |
+| `src/pages/StudioPage.test.tsx` | 4 | StudioPage · abre com o convite de envio quando não há marca guardada · mostra a marca guardada com a cor primária · diz onde a marca fica e como apagar |
 | `tests/planos-indice.node.mjs` | 4 | o índice está regerado para o HEAD atual (nada de inventário apodrecido) · os cabeçalhos dos dois planos não afirmam que nada foi executado · o índice declara que  · o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ |
 | `tests/stage-content.node.mjs` | 4 | gera um indice vazio quando nao ha conteudo publicado · inclui um produto valido no indice, indexado pelo sku · build falha em erro de esquema e nao grava o indice · aviso de SKU ausente na view nunca quebra o build (roda sem rede) |
 | `tests/validate-analytics-contract.node.mjs` | 4 | extrai os eventos declarados no mapa, ignorando comentários · extrai disparos em aspas simples, duplas e ignora o nome fora de chamada · repo atual: nenhum disparo fora do mapa e linha de base em dia · linha de base antiga é reportada como desatualizada |
@@ -2230,10 +2245,7 @@ _nenhum item encontrado_
 | `tests/api/product-content-metadata.test.ts` | 4 | productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141) · sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual) · com SEO proprio no indice, usa o titulo e a descricao do conteudo · SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141) |
 | `tests/api/robots.test.ts` | 4 | robots.txt servido pela função · Z-024: publica o sitemap na mesma origem configurada da página · não aceita método de escrita e responde HEAD sem corpo · mantém a linha do sitemap sempre absoluta |
 | `tests/api/serverless-hardening.test.ts` | 4 | endurecimento das funções serverless (bloco 2) · tipo de arquivo herdado de Object não vira assinatura válida (E-047) · referência corrompida vinda do banco vira 503, não erro do visitante (E-058) · status de batimento fora do contrato não passa como saudável (E-059) |
-| `tests/scripts/catalogo-refino-sem-esqueleto.test.ts` | 4 | refino sem apagar a grade (N-090) · o esqueleto só aparece quando a consulta ainda descreve o que está em tela · a grade anterior fica marcada como em atualização e anuncia o estado · a lista continua nunca troca a grade pelo esqueleto |
-| `tests/ui/altura-do-cabecalho.test.ts` | 4 | N-128 · altura do cabeçalho medida · o layout publica a medida real da barra fixa · a rolagem de âncoras usa a medida, com a estimativa só como reserva · as colunas fixas e as camadas móveis acompanham a mesma medida |
-| `tests/ui/ancoras-de-rolagem.test.ts` | 4 | N-116 · âncoras de rolagem se distinguem da troca de rota · toda âncora de mesma página tem o modificador de rolagem · a seta para a direita não aparece em âncora de mesma página · o modificador é declarado no CSS com respeito a movimento reduzido |
-| … +107 linhas — lista completa em `context.json` | | |
+| … +110 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2382,6 +2394,7 @@ _nenhum item encontrado_
 | Z-008: no máximo duas propriedades por evento — o plano de analytics cobra | `src/lib/analytics.ts` |
 | Faixa de tamanho, nunca o byte exato: o evento nao deve virar identificador | `src/lib/analytics.ts` |
 | ('a' \| 'b'), não dado do titular, e não pode ser descartado pelo filtro. | `src/lib/analytics.ts` |
+| Cota estourada nao pode derrubar a tela: a pessoa segue sem o rascunho. | `src/lib/brandKit.ts` |
 | compensatória não deve esconder o erro original do upload. | `src/lib/briefingAssets.ts` |
 | A reserva expira automaticamente; esta limpeza é apenas compensatória. | `src/lib/briefingAssets.ts` |
 | compartilhando a mesma regra de resolveCampaignFilters. Evita atribuir a | `src/lib/campaignPresets.ts` |

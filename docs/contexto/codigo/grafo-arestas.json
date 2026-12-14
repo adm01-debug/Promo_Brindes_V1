@@ -338,7 +338,8 @@
    "src/pages/QuoteSentPage.tsx",
    "src/pages/SetPasswordPage.tsx",
    "src/pages/SharedSelectionPage.tsx",
-   "src/pages/SiteMapPage.tsx"
+   "src/pages/SiteMapPage.tsx",
+   "src/pages/StudioPage.tsx"
   ],
   "src/components/AppErrorBoundary.tsx": [
    "src/lib/clientObservability.ts"
@@ -524,6 +525,16 @@
    "src/lib/routeAnnouncement.ts",
    "src/lib/siteOrigin.ts"
   ],
+  "src/components/brand/BrandKitCard.tsx": [
+   "src/components/brand/brand-kit-card.css",
+   "src/lib/brandKit.ts"
+  ],
+  "src/components/brand/LogoUpload.tsx": [
+   "src/components/brand/logo-upload.css",
+   "src/lib/analytics.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/image/palette.ts"
+  ],
   "src/components/feed/FeedBar.tsx": [
    "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
@@ -700,6 +711,11 @@
   ],
   "src/lib/analyticsConsent.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/brandKit.ts": [
+   "src/lib/image/palette.ts",
+   "src/lib/image/whiteToAlpha.ts",
+   "src/lib/localStore.ts"
   ],
   "src/lib/briefingAssets.ts": [
    "src/lib/siteRpc.ts",
@@ -1140,6 +1156,7 @@
    "src/components/CustomerRoute.tsx",
    "src/components/SavedSelections.tsx",
    "src/components/Seo.tsx",
+   "src/components/brand/BrandKitCard.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
    "src/lib/customerAccount.ts",
@@ -1355,6 +1372,12 @@
    "src/lib/ideaLandings.ts",
    "src/lib/navigation.ts",
    "src/pages/idea.css"
+  ],
+  "src/pages/StudioPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/components/brand/LogoUpload.tsx",
+   "src/lib/brandKit.ts",
+   "src/pages/studio.css"
   ],
   "src/types.ts": [
    "shared/privacyNotice.ts"

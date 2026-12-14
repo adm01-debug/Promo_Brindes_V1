@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 85,
+ "total": 88,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 227,
+   "linhas": 230,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -70,6 +70,35 @@
    "export_default": null,
    "linhas": 41,
    "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/brand/BrandKitCard.tsx",
+   "exports": [
+    "BrandKitCard"
+   ],
+   "export_default": "BrandKitCard",
+   "linhas": 56,
+   "dominio": "components/brand",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/brand/LogoUpload.tsx",
+   "exports": [
+    "LogoUpload",
+    "LogoUploadProps"
+   ],
+   "export_default": null,
+   "linhas": 302,
+   "dominio": "components/brand",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
@@ -1050,7 +1079,7 @@
     "CustomerAccountPage"
    ],
    "export_default": "CustomerAccountPage",
-   "linhas": 342,
+   "linhas": 345,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -1299,6 +1328,20 @@
    ],
    "export_default": "SiteMapPage",
    "linhas": 60,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/StudioPage.tsx",
+   "exports": [
+    "StudioPage"
+   ],
+   "export_default": "StudioPage",
+   "linhas": 124,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

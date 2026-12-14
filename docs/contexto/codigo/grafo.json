@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 349,
- "arestas": 917,
+ "nos": 353,
+ "arestas": 932,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 29
+   "importado_por": 30
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
@@ -89,6 +89,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/lib/localStore.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 12
   },
@@ -142,10 +146,6 @@
   },
   {
    "arquivo": "src/lib/kitBuilder.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/localStore.ts",
    "importado_por": 9
   },
   {
@@ -217,19 +217,17 @@
   "api/_lib/aiProvider.ts",
   "api/_lib/rateLimit.ts",
   "api/_lib/validatedHandler.ts",
-  "src/lib/image/palette.ts",
-  "src/lib/image/whiteToAlpha.ts",
   "src/lib/searchRelevance.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 4,
-   "importado_por": 6
+   "depende_de": 5,
+   "importado_por": 7
   },
   {
    "modulo": "pages",
-   "depende_de": 8,
+   "depende_de": 9,
    "importado_por": 2
   },
   {
@@ -268,6 +266,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/brand",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/media",
    "depende_de": 1,
    "importado_por": 2
@@ -275,7 +278,7 @@
   {
    "modulo": "lib/image",
    "depende_de": 0,
-   "importado_por": 0
+   "importado_por": 2
   },
   {
    "modulo": "test",

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 173,
+ "total": 174,
  "por_camada": {
   "api": 53,
   "context": 3,
-  "lib": 114,
+  "lib": 115,
   "python": 3
  },
  "arquivos": [
@@ -1904,9 +1904,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_modulos": [
     "components",
+    "components/brand",
     "components/feed",
     "components/media",
     "components/product",
@@ -1965,6 +1966,42 @@
     "components/media"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/brandKit.ts",
+   "camada": "lib",
+   "exports": [
+    "BrandKitDraft",
+    "BrandKitSwatch",
+    "LOGO_ACCEPTED_TYPES",
+    "LOGO_MAX_BYTES",
+    "LogoAnalysis",
+    "LogoRejection",
+    "analyzeLogo",
+    "draftIsComplete",
+    "hasSavedBrandKit",
+    "logoRejection",
+    "logoRejectionMessage",
+    "readBrandKitDraft",
+    "writeBrandKitDraft"
+   ],
+   "export_default": null,
+   "linhas": 215,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/brand",
+    "pages"
+   ],
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -3403,7 +3440,7 @@
     "extractPalette"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 140,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3412,10 +3449,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/brand",
+    "lib"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/image/whiteToAlpha.ts",
@@ -3424,10 +3464,11 @@
     "WhiteToAlphaOptions",
     "WhiteToAlphaResult",
     "whiteToAlpha",
+    "whiteToAlphaCanvas",
     "whiteToAlphaFromUrl"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 111,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3436,10 +3477,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/images.ts",
@@ -3582,11 +3625,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "lib"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {

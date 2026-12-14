@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed997b64e9` · branch `main` · 2026-12-14 06:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bdd37a1d5` · branch `main` · 2026-12-14 10:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -83,6 +83,8 @@
 | `ProductShareFormat` (TS) | whatsapp_pdf \| whatsapp_link \| instagram_feed \| instagram_story \| instagram_carrossel \| copiar_link |  | `src/lib/analytics.ts` |
 | `SessionReturn` (TS) | sim \| nao |  | `src/lib/analytics.ts` |
 | `ReturnDayBand` (TS) | 1-7 \| 8-30 \| 31+ |  | `src/lib/analytics.ts` |
+| `LogoRejection` (TS) | tipo \| tamanho \| consentimento \| direitos |  | `src/lib/brandKit.ts` |
+| `LOGO_ACCEPTED_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/svg+xml' |  | `src/lib/brandKit.ts` |
 | `BriefingAssetKind` (TS) | logo \| reference |  | `src/lib/briefingAssets.ts` |
 | `BRIEFING_ASSET_MIME_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/webp' |  | `src/lib/briefingAssets.ts` |
 | `ProfileParam` (TS) | todos \| destaques \| novos \| kits |  | `src/lib/catalogFilters.ts` |

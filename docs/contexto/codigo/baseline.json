@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed997b64e983570e11b88c5e162d0ffb64f97035",
+  "commit": "1bdd37a1d542464622efe943f9af4f62420e6ab6",
   "branch": "main",
-  "data_commit": "2026-12-14T06:15:56Z",
+  "data_commit": "2026-12-14T10:08:02Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1bdd37a",
+    "data": "2026-12-14",
+    "assunto": "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)"
+   },
    {
     "sha": "ed997b6",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "02b2e2e",
     "data": "2026-12-12",
     "assunto": "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)"
-   },
-   {
-    "sha": "883aa78",
-    "data": "2026-12-12",
-    "assunto": "docs(planos): Z-020, Z-028 e Z-029 entregues e relatorio do bloco A (#578)"
    }
   ],
-  "arquivos_mudados_7d": 574,
+  "arquivos_mudados_7d": 584,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/feed",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/styles.css",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "src/styles.css",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/Layout.tsx",
@@ -262,15 +262,15 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/lib/analytics.ts",
+    "mudancas": 19
+   },
+   {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 18
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "src/lib/analytics.ts",
     "mudancas": 18
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 323
+    "commits": 324
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1406,
-  "arquivos_codigo": 723,
-  "linhas_codigo": 105387,
-  "rotas": 42,
+  "arquivos_total": 1416,
+  "arquivos_codigo": 730,
+  "linhas_codigo": 106352,
+  "rotas": 43,
   "rotas_http_backend": 18,
   "vistas_por_id": 0,
   "itens_menu": 8,
-  "modulos": 12,
-  "componentes": 85,
+  "modulos": 13,
+  "componentes": 88,
   "hooks": 17,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 97,
   "cron_jobs": 0,
-  "testes": 423,
+  "testes": 426,
   "workflows": 22,
   "scripts": 53,
   "docs_md": 227
@@ -584,7 +584,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 593
+   "linhas": 594
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -844,27 +844,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 227
+   "linhas": 230
   },
   "src/components": {
-   "arquivos": 107,
-   "linhas": 10180
+   "arquivos": 110,
+   "linhas": 10609
   },
   "src/context": {
    "arquivos": 10,
    "linhas": 1147
   },
   "src/lib": {
-   "arquivos": 213,
-   "linhas": 20446
+   "arquivos": 215,
+   "linhas": 20797
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 49,
-   "linhas": 8919
+   "arquivos": 51,
+   "linhas": 9100
   },
   "src/test": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 593
+   "linhas": 594
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
