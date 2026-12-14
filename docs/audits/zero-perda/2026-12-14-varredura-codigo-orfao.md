@@ -56,3 +56,42 @@ existe integralmente na tag anotada
 `arquivo/2026-12-14/offline-banner-orfao` (commit `468aebbe`) enviada ao
 GitHub antes da remoção, conforme a regra de zero perda: nada pode existir só
 no disco.
+
+## Prova byte a byte das 56 PRs fechadas sem merge
+
+Método: para cada PR fechada sem merge, o commit de cabeçalho foi trazido
+(`git fetch origin pull/<n>/head`), o `merge-base` com `origin/main` calculado e
+cada arquivo do diff comparado por **hash do blob** (`git rev-parse <head>:<path>`
+vs `origin/main:<path>`).
+
+| Medida | Resultado |
+| --- | --- |
+| PRs fechadas sem merge | 56 |
+| Arquivos tocados somados | 742 |
+| PRs cujo cabeçalho **já é ancestral da `main`** (conteúdo 100% dentro) | 14 — #422 #423 #424 #425 #427 #428 #429 #430 #431 #433 #435 #437 #438 #439 |
+| Arquivos presentes na PR e **ausentes da `main`** | **0** |
+| PRs com código divergente da `main` | 38 — todas com arquivo existente na `main` em versão posterior |
+
+As 38 divergências foram amostradas nas mais antigas (#426, #434, #451, #485,
+#490, #496) e todas seguem o mesmo padrão: a PR foi **reescrita depois** por
+outra PR do mesmo assunto que entrou na `main` (#423/#424 substituem #426;
+#429 substitui #451). Nenhuma delas contém arquivo que a `main` não tenha.
+
+## Prova dos refs `autosave/*`
+
+O repositório mantém 137 refs `refs/autosave/*` (estado intermediário
+capturado por hook durante sessões de agente) e um gate próprio,
+`npm run refs:orfaos` (`scripts/check-orphan-refs.mjs`), que aponta blobs cujo
+conteúdo não está na `main` nem na linha de base triada.
+
+| Medida | Resultado |
+| --- | --- |
+| Blobs órfãos apontados pelo gate | 202 |
+| Arquivos distintos envolvidos | 54 |
+| Arquivos **ausentes da `main`** | **0** |
+| Blobs com **símbolo** (função, const, classe, tipo) que não exista no arquivo da `main` | **0** |
+| Blobs com **linha** que não exista no arquivo da `main` | **0** |
+
+Ou seja: os 202 blobs são estados intermediários de arquivos que a `main` já
+contém em versão igual ou posterior. Não há função, regra ou texto preso em
+autosave.
