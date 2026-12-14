@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { User } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MyMagazines } from './MyMagazines';
+import { BrandKitProvider } from '../../context/BrandKitContext';
 import { CustomerAuthContext, type CustomerAuthValue } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
 import type { SavedBrandKit } from '../../lib/brandKits';
@@ -55,7 +56,9 @@ function authValue(user: User | null): CustomerAuthValue {
 function renderList(user: User | null = usuario) {
   return render(
     <CustomerAuthContext.Provider value={authValue(user)}>
-      <MyMagazines />
+      <BrandKitProvider>
+        <MyMagazines />
+      </BrandKitProvider>
     </CustomerAuthContext.Provider>,
   );
 }

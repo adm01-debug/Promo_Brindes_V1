@@ -267,7 +267,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-240 | Upload do logo com consentimento | entregue | #626 | 95952494 | `src/components/brand/LogoUpload.tsx` (direitos declarados antes de guardar, previa, contraste AA) + `src/lib/brandKit.ts` (2 MB, PNG/JPG/SVG, consentimento) na rota `/estudio` |
 | Z-241 | Fundo branco -> transparente | entregue | #626 | 95952494 | `whiteToAlphaCanvas` dentro de `analyzeLogo` com controle 200-255 (padrao 245) e desfazer; aceita o canvas composto |
 | Z-242 | Cores do logo sem IA | entregue | #626 | 95952494 | `extractPalette` le a paleta do canvas e a UI mostra as 5 cores com a primaria e a secundaria escolhidas a mao |
-| Z-243 | Kit de marca aplicado em tudo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-243 | Kit de marca aplicado em tudo | parcial · sessão 1f4928a2 | — | — | `context/brandKit.ts` + `context/BrandKitContext.tsx` dao nome e cor da marca ao site (kit da conta ou rascunho local), previa da revista no orcamento e "marca desta campanha" em Minhas revistas ja usam; limite de 5 kits/conta já vigora desde `20261212`. Falta o cartao OG com as cores da conta (`api/og-card.ts`, ainda inexistente). |
 | Z-244 | "Ver com minha marca": motor de composição | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-245 | "Ver com minha marca" na página de produto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-246 | Interruptor "com minha marca" no feed e no catálogo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

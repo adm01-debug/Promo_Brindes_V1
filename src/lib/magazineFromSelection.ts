@@ -25,6 +25,8 @@ export interface MagazineBuildInput {
   deadline?: string | null;
   /** Contato de quem manda. */
   contact?: string | null;
+  /** Z-243: cor de destaque do kit de marca (`#rrggbb`); inválida cai no padrão. */
+  accent?: string | null;
 }
 
 const OTHER_CATEGORY = 'Outros';
@@ -74,6 +76,8 @@ export function magazineFromQuoteItems(input: MagazineBuildInput): MagazineEditi
   const brand = trimmed(input.brand ?? null) || subject;
   const deadline = trimmed(input.deadline ?? null);
   const contact = trimmed(input.contact ?? null);
+  // Z-243: só um hex entra no CSS da folha; qualquer outro valor é ignorado.
+  const accent = /^#[0-9a-f]{6}$/i.test(trimmed(input.accent ?? null)) ? trimmed(input.accent).toLowerCase() : '';
   return {
     title,
     subject: subject || null,
@@ -84,6 +88,7 @@ export function magazineFromQuoteItems(input: MagazineBuildInput): MagazineEditi
     ...(brand ? { brand } : {}),
     ...(deadline ? { deadline } : {}),
     ...(contact ? { contact } : {}),
+    ...(accent ? { accent } : {}),
     unavailable: Math.max(0, input.unavailable ?? 0),
     pages: paginateMagazine(items, model),
   };

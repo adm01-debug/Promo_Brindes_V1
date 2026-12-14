@@ -124,9 +124,19 @@ const BUDGET_LIMITS = {
   javascriptRawWorstCase: 1403,
   javascriptBrotli: 409,
   javascriptBrotliWorstCase: 410,
-  entryRaw: 360,
-  entryRawWorstCase: 364,
-  entryBrotli: 99,
+  // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
+  // (marca da conta na revista) somou o contexto da marca em src/context, que
+  // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
+  // cliente do Supabase ficou fora do entry (import dinamico em
+  // BrandKitContext); a build de producao desta branch mediu entrada 364,0 raw
+  // / 98,4 Brotli, JS 1385,2 / 405,0 e CSS 262,5 / 46,9. Folgas ~2,0 e ~2,4
+  // KiB, o criterio das recalibracoes anteriores. O teto de Brotli da entrada
+  // vai de 99 para 102 KiB: no perfil de pior caso, o que a CI mede, a mesma
+  // build desta branch mediu 367,2 raw / 99,2 Brotli (JS 1395,0 / 407,7), entao
+  // 102 mantem ~2,8 KiB de folga no numero que o visitante paga.
+  entryRaw: 366,
+  entryRawWorstCase: 370,
+  entryBrotli: 102,
   initialBrotli: 150,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
   largestAsyncBrotli: 53,
