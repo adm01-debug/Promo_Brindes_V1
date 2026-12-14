@@ -37,6 +37,11 @@ export const publicPageMeta = {
     title: 'Aviso de privacidade',
     description: 'Entenda como a Promo Brindes trata os dados usados em solicitações e na Área do Cliente.',
   },
+  // Z-283: a página /tendencias é rota pública fixa, com o par vindo daqui.
+  tendencias: {
+    title: 'Tendências para campanhas',
+    description: 'Cartões de tendência com fonte e prazo de validade: o momento do calendário antes do produto.',
+  },
   // N-068: o mapa do site lê o par daqui, como as demais rotas públicas fixas.
   mapasite: {
     title: 'Mapa do site',

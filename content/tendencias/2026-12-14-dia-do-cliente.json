@@ -1,0 +1,16 @@
+{
+  "titulo": "Dia do Cliente: agradecer quem já escolheu a marca",
+  "oQueEstaAcontecendo": "O Dia do Cliente é comemorado em 15 de setembro no calendário comercial brasileiro. A data olha para quem já compra, não para quem ainda não conhece.",
+  "porQueImportaParaUmaCampanha": "Uma ação nessa data chega a quem já tem relação com a marca. O brinde reconhece a parceria em vez de apresentar o catálogo outra vez.",
+  "categoria": "Relacionamento",
+  "recorrente": {
+    "mes": 9,
+    "dia": 15
+  },
+  "fonte": {
+    "url": "https://cliente.sebraees.com.br/calendario-promocional",
+    "nome": "Calendário Promocional Sebrae",
+    "data": "2026-12-14"
+  },
+  "publicadoEm": "2026-12-14"
+}

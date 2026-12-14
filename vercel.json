@@ -37,6 +37,7 @@
     { "source": "/catalogos", "destination": "/api/site-page?page=catalogos" },
     { "source": "/montar-kit", "destination": "/api/site-page?page=montarKit" },
     { "source": "/datas-comemorativas", "destination": "/api/site-page?page=datas" },
+    { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
