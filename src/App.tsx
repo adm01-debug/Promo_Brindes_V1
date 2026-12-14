@@ -12,6 +12,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
+import { BrandKitProvider } from './context/BrandKitContext';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
 import { trackShareLandingOnce } from './lib/shareLanding';
@@ -26,6 +27,10 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const CatalogsPage = lazy(() => import('./pages/CatalogsPage'));
 const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage'));
+const TrendsPage = lazy(() => import('./pages/TrendsPage'));
+const QuizPage = lazy(() => import('./pages/QuizPage'));
+const SwipePage = lazy(() => import('./pages/SwipePage'));
+const CampaignResultPage = lazy(() => import('./pages/CampaignResultPage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
 const QuoteSentPage = lazy(() => import('./pages/QuoteSentPage'));
@@ -36,6 +41,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const CustomerLoginPage = lazy(() => import('./pages/CustomerLoginPage'));
 const CustomerAccountPage = lazy(() => import('./pages/CustomerAccountPage'));
 const CustomerQuotePage = lazy(() => import('./pages/CustomerQuotePage'));
+const StudioPage = lazy(() => import('./pages/StudioPage'));
 const AuthConfirmPage = lazy(() => import('./pages/AuthConfirmPage'));
 const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
 const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
@@ -45,6 +51,9 @@ const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
+// Z-189: leitor público e versão de impressão da revista compartilhada.
+const MagazinePage = lazy(() => import('./pages/MagazinePage'));
+const MagazinePrintPage = lazy(() => import('./pages/MagazinePrintPage'));
 
 function ScrollManager() {
   const { key, pathname } = useLocation();
@@ -172,6 +181,7 @@ export default function App() {
       <BrowserRouter>
         <QuoteCartProvider>
           <CustomerAuthProvider>
+            <BrandKitProvider>
             <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
@@ -195,11 +205,18 @@ export default function App() {
                     <Route path="/catalogos" element={<CatalogsPage />} />
                     <Route path="/montar-kit" element={<KitBuilderPage />} />
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
+                    <Route path="/tendencias" element={<TrendsPage />} />
+                    <Route path="/quiz" element={<QuizPage />} />
+                    <Route path="/escolher" element={<SwipePage />} />
+                    {/* Z-093: resultado da campanha compartilhado por link assinado. */}
+                    <Route path="/campanha/:token" element={<CampaignResultPage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
                     <Route path="/orcamento" element={<QuotePage />} />
                     {/* N-014: confirmação do briefing com endereço próprio. */}
                     <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    <Route path="/revista/:token" element={<MagazinePage />} />
+                    <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     <Route path="/sobre" element={<AboutPage />} />
@@ -211,6 +228,8 @@ export default function App() {
                     <Route path="/definir-senha" element={<SetPasswordPage />} />
                     <Route path="/minha-conta" element={<CustomerAccountPage />} />
                     <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
+                    {/* Z-240: estúdio da marca — logo, fundo branco e paleta sem sair do navegador. */}
+                    <Route path="/estudio" element={<StudioPage />} />
                     <Route path="/admin/orcamentos" element={<BackofficePage />} />
                     <Route path="/admin/contatos" element={<ContactBackofficePage />} />
                     <Route path="*" element={<NotFoundPage />} />
@@ -218,6 +237,7 @@ export default function App() {
                 </RouteBoundary>
               </Suspense>
             </Layout>
+            </BrandKitProvider>
           </CustomerAuthProvider>
         </QuoteCartProvider>
       </BrowserRouter>

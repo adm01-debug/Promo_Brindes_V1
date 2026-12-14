@@ -1,0 +1,19 @@
+/* Z-283: pagina /tendencias. Mesmo vocabulario do indice de ideias: heroi
+   escuro curto e cartao com borda de tinta, sem repetir a escala gigante. */
+.trends-hero { padding-block: clamp(56px, 8vw, 104px); color: var(--white); background: var(--ink); }
+.trends-hero h1 { max-width: 900px; margin: 16px 0; font-size: clamp(2.6rem, 6vw, 6rem); letter-spacing: -.08em; line-height: .86; }
+.trends-hero p { max-width: 720px; margin: 0; color: #e4e2db; font-size: 1rem; line-height: 1.7; }
+.trends-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.trends-card { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 24px; color: var(--ink); background: var(--white); border: 1.5px solid var(--ink); border-radius: 18px; }
+.trends-card__eyebrow { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--blue); font-size: .67rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.trends-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.045em; line-height: 1.14; }
+.trends-card p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.trends-card .trends-card__why { padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-soft); }
+.trends-card .trends-card__date { display: flex; align-items: center; gap: 6px; color: var(--green-dark); font-size: .76rem; font-weight: 800; letter-spacing: .02em; }
+.trends-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.trends-card .trends-card__save { display: inline-flex; align-items: center; gap: 6px; }
+.trends-card .trends-card__source { font-size: .7rem; color: var(--muted); }
+.trends-card__source a { color: inherit; text-decoration: underline; }
+.trends-empty { padding: 32px; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--white); }
+.trends-empty h3 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -.045em; }
+.trends-empty p { margin: 0 0 12px; color: var(--muted); font-size: .86rem; line-height: 1.62; }

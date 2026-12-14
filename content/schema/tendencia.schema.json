@@ -61,6 +61,11 @@
       "type": "string",
       "maxLength": 40
     },
+    "tipo": {
+      "description": "G09: cartao de bastidor usa o mesmo esquema; muda so o rotulo e a midia de processo.",
+      "type": "string",
+      "enum": ["tendencia", "bastidores"]
+    },
     "midia": {
       "type": "object",
       "additionalProperties": false,

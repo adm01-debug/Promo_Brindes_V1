@@ -29,17 +29,17 @@ Toca: `site-supabase/supabase/migrations/<ts>_add_brand_studio.sql` (+ pgTAP, ti
 
 ### Z-240 · Upload do logo com consentimento
 Origem: `BriefingAssetUploader.tsx`, `api/briefing-assets.ts`, V4 `secure-upload` (validação de assinatura de arquivo já existe em `api/_lib/fileSignatures.ts`) · Toca: `src/components/brand/LogoUpload.tsx` · Depende: Z-239, Z-194 · Gate: C, T
-- [ ] PNG/SVG/JPG ≤ 2 MB; consentimento explícito desmarcado; texto diz onde fica e como apagar; evento `brandkit_create`
-- [ ] SVG é rasterizado em canvas no navegador antes de qualquer upload; SVG cru nunca é armazenado nem renderizado (I04)
-- [ ] Declaração "tenho direito de usar esta marca" (G11)
+- [x] PNG/SVG/JPG ≤ 2 MB; consentimento explícito desmarcado; texto diz onde fica e como apagar; evento `brandkit_create`
+- [x] SVG é rasterizado em canvas no navegador antes de qualquer upload; SVG cru nunca é armazenado nem renderizado (I04)
+- [x] Declaração "tenho direito de usar esta marca" (G11)
 
 ### Z-241 · Fundo branco → transparente
 Toca: `src/lib/image/whiteToAlpha.ts`, teste com fixture · Depende: Z-240 · Gate: C
-- [ ] Limiar ajustável (padrão 245); antes/depois na tela; a pessoa pode desfazer; roda no navegador antes do upload
+- [x] Limiar ajustável (padrão 245); antes/depois na tela; a pessoa pode desfazer; roda no navegador antes do upload
 
 ### Z-242 · Cores do logo sem IA
 Toca: `src/lib/image/palette.ts` (median cut, 5 cores), teste · Depende: Z-240 · Gate: C
-- [ ] Paleta sugerida; a pessoa escolhe primária e secundária; contraste AA conferido contra branco e preto com aviso
+- [x] Paleta sugerida; a pessoa escolhe primária e secundária; contraste AA conferido contra branco e preto com aviso
 
 ### Z-243 · Kit de marca aplicado em tudo
 Toca: `src/context/BrandKitContext.tsx`, `magazineFromSelection.ts`, `ApprovalPage.tsx`, `api/og-card.ts` (cores) · Depende: Z-239..Z-242 · Gate: C
@@ -226,13 +226,13 @@ Toca: `content/schema/tendencia.schema.json`, `scripts/validate-product-content.
 
 ### Z-282 · Lote inicial: 12 cartões
 Toca: `content/tendencias/*.json` · Depende: Z-281, D22 (aceite editorial) · Gate: T
-- [ ] Referências brasileiras (The Town, CCXP, Dia do Cliente, festa junina, fim de ano); fonte em cada um; `claims:check`
+- [~] 3 de 12 cartões: Dia do Cliente (15/09), Volta ao trabalho (15/01) e Natal (25/12), recorrentes e com fonte; `claims:check` verde (#648). Faltam The Town, CCXP, festa junina e fim de ano (aceite D22)
 
 ### Z-283 · Item tendência no feed e página `/tendencias`
 Toca: `renderers/TrendFeedItem.tsx`, `src/pages/TrendsPage.tsx`, `IdeaLandingPage.tsx` (substitui o bloco "Tendências da vez" no mobile) · Depende: Z-052, Z-282 · Gate: C
-- [ ] Data visível; cartão expirado some; "salvar ideia" leva à seleção; `trend_view`, `trend_save`
-- [ ] Rota `/tendencias`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap; cartões com conteúdo no HTML do servidor (Z-022)
-- [ ] Cartão de tendência pode ser um bastidor (técnica em alta); mesmo esquema, `tipo: "bastidores"` (G09)
+- [x] Data visível; cartão expirado some; "Salvar ideia" grava em `STORAGE_KEYS.trendIdeas`; `trend_view`, `trend_save` (#648)
+- [~] Rota `/tendencias`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap e shell (`api/site-page.ts`) prontos; cartões ainda renderizam no cliente, não no HTML do servidor (Z-022)
+- [x] Cartão de tendência pode ser um bastidor: `tipo: "tendencia" | "bastidores"` no esquema e rótulo próprio na página (G09) (#648)
 
 ### Z-284 · Rotina semanal de um cartão
 Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T

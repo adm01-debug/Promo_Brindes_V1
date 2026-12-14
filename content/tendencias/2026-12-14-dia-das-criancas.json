@@ -1,0 +1,16 @@
+{
+  "titulo": "Dia das Crianças: campanha que fala com o cliente e com a família dele",
+  "oQueEstaAcontecendo": "Em 12 de outubro muitas empresas fazem ação para filhos de colaboradores e para clientes com família. É uma data de alto volume e de orçamento apertado.",
+  "porQueImportaParaUmaCampanha": "Aqui o brinde precisa ser seguro, durável e barato por unidade; a decisão de compra acontece com 4 a 6 semanas de antecedência.",
+  "categoria": "Família",
+  "recorrente": {
+    "mes": 10,
+    "dia": 12
+  },
+  "fonte": {
+    "url": "https://cliente.sebraees.com.br/calendario-promocional",
+    "nome": "Calendário Promocional Sebrae",
+    "data": "2026-12-14"
+  },
+  "publicadoEm": "2026-12-14"
+}

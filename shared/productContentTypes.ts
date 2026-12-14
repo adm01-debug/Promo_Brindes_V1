@@ -20,7 +20,7 @@ export interface ProductContent {
   texturas?: Array<{ foto: string; origem: 'promo' | 'cliente-autorizado'; alt: string; blurhash?: string }>;
   tecnicas?: Array<{ id: string; amostra?: string; amostraOrigem?: 'promo' | 'cliente-autorizado'; serveParaLogoPequeno?: boolean }>;
   vidaDoBrinde?: { resumo?: string; umDia?: string; umaSemana?: string; umMes?: string };
-  indiceDeUso?: { valor: number; fonte: 'asi' | 'cliente' | 'interno' };
+  indiceDeUso?: { valor: number; fonte: 'asi' | 'cliente' | 'interno' | 'propria' };
   combinaCom?: string[];
   naVidaReal?: Array<{ foto: string; origem: 'promo' | 'cliente-autorizado'; legenda: string; autorizacao: { arquivo: string; data: string } }>;
   areaLogo?: { x: number; y: number; w: number; h: number; rotacao?: number; superficie?: 'plana' | 'curva' | 'tecido' | 'irregular' };

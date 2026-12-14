@@ -16,6 +16,7 @@ const auth = { user: { id: 'u1', email: 'ana@empresa.test' }, identityEpoch: 1, 
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
 vi.mock('../components/CustomerRoute', () => ({ CustomerRoute: ({ children }: { children: React.ReactNode }) => children }));
 vi.mock('../components/SavedSelections', () => ({ SavedSelections: () => null }));
+vi.mock('../components/account/MyMagazines', () => ({ MyMagazines: () => null }));
 vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => auth }));
 vi.mock('../lib/analytics', () => ({ trackFunnelEvent: mocks.track }));
 vi.mock('../lib/customerAccount', async (importOriginal) => ({

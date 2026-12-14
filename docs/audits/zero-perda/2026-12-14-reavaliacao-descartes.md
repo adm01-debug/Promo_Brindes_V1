@@ -55,18 +55,94 @@ As 71 restantes caem em três grupos:
 | 5 commits soltos de 20–22/11 | só remoções de `styles.css` e renomeio de 1 migration | já absorvidos |
 | Z-241 `whiteToAlpha.ts`, Z-242 `palette.ts` | código existe, **nenhum importador** | registrado como pendência (abaixo) |
 
-## Pendência real: Z-241/Z-242 são código morto
+## Pendência real: Z-241/Z-242 são código morto — **RESOLVIDA**
 
 `src/lib/image/whiteToAlpha.ts` e `src/lib/image/palette.ts` (com testes, vindos da
-#604/#605 no trem #617) não são importados por nenhuma tela. O fluxo de upload do logo
-do estúdio (Z-240) é que os usa, e ele depende de Z-239 — cuja DDL está na #535,
-aguardando autorização. Não é regressão: é trabalho parcial que continua parado no mesmo
-ponto onde outro agente deixou, e só sai de lá com a DDL liberada.
+#604/#605 no trem #617) não eram importados por nenhuma tela. O fluxo de upload do logo
+do estúdio (Z-240) é que os usa, e ele depende de Z-239, cuja DDL está na #535.
+**Atualizado em 14/12/2026**: a DDL da Z-239 **já está aplicada em produção**. O PostgREST
+do projeto do site (`xlzmclcjdncjfdrjxclt`) expõe 74 funções, entre elas
+`increment_magazine_open()` e `revoke_my_brand_kit_consent()`, que só existem em
+`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql`; e o
+`check_cron_heartbeats()` responde com dados vivos (último OK em 13/12/2026).
 
-## Etapas do plano Z com marcador no código e estado "planejada"
+**Atualizado em 14/12/2026 (segunda varredura, sessão `1f4928a2`)**: a tela existe e o
+código deixou de ser morto. `src/lib/brandKit.ts:2-3` importa `extractPalette` e
+`whiteToAlphaCanvas` (`:190` usa a correção de fundo), e `src/components/brand/LogoUpload.tsx:15`
+importa `PaletteColor`; a rota `/estudio` está registrada em `src/App.tsx:221` e os dois
+testes que a #626 derrubou passam: `npx vitest run src/lib/analytics.test.ts
+src/pages/QuotePage.context.test.tsx src/pages/StudioPage.test.tsx src/lib/brandKit.test.ts`
+→ 94/94. Nada aqui é pendência: o estúdio viaja nas PRs da pilha (base #630).
+
+## Verificação repetida em 14/12/2026 (sessão `1f4928a2`): a varredura definitiva
+
+Refiz a checagem com um método que não depende de `git cherry` nem de título de commit — **linha a
+linha contra o HEAD de trabalho**. Para cada PR fechada sem merge e cada branch remota fora da
+`main`: pego o diff contra a base comum, extraio as linhas adicionadas com 45+ caracteres em
+`src/`, `api/`, `site-supabase/supabase`, `e2e`, `tests`, `content` (descartando imports, chaves e
+comentários), monto o corpus de todos os arquivos de texto do HEAD e checo presença exata com
+`grep -Fx`. Linha ausente = ou o código foi superado por outra implementação, ou é trabalho perdido.
+
+**PRs fechadas sem merge: 106.** Resultado: nenhuma com trabalho perdido. O que aparece como
+"ausente" cai sempre em uma destas cinco classes, todas conferidas abrindo o arquivo atual:
+
+| Classe | Exemplo conferido | Conclusão |
+| --- | --- | --- |
+| registro gerado (`docs/INDICE_...`, tabelas de progresso) | #349, #390, #402 | regenerado com outro placar/commit |
+| número de orçamento de performance | #491, #592, #626 | teto recalculado a cada entrega |
+| refactor da mesma função | #602/#609 (`FeedReasonSheet` com `createPortal`), #593 (`applyCampaign`) | comportamento presente, mais limpo |
+| evolução do texto (copy e LGPD) | #383/#399/#523 (bloco E-186 de controlador/encarregado/ANPD) | conteúdo maior e correto |
+| substituição consciente | #535 (sobrecarga `cancel_ineligible_notification_backlog(uuid[],…)`) | a migration `20261212000000` usa o núcleo da função por pedido, com os guardas de envio incerto (linhas 283-284 e 482-493) |
+
+Casos maiores, um a um: **#589/Z-060** (49 de 103 linhas) — a rolagem contínua do celular hoje é
+`src/lib/catalogInfinite.ts` + `useCatalogPageState`, com `IntersectionObserver` em
+`CatalogPage.tsx:99-111` e paginação numerada só quando a flag está desligada (`:140`);
+`useCatalogContinuity` não existe mais. **#593/Z-063** (17 de 291) — `applyCampaign` está em
+`CatalogPage.tsx:270` e o recorte em `:126`. **#535** (46 de 308) — migration no HEAD apaga as seis
+tabelas do estúdio (`customer_brand_kits`, `customer_kits`, `customer_magazines`,
+`customer_mockups`, `customer_moments`, `site_rate_limits`) e mantém `increment_magazine_open`.
+**#372** (46 de 1096) — o único descarte real era um `console.log('DBCLICK', …)` de depuração, que
+saiu; `quote-repeat-notice`, `quote-form__account-hint` e `useInitialSuccessScroll` estão na main.
+**#485** (17 de 93) — `ReturnActions` e `BackLink` usados em 6 telas. **#390/E-154** (196 de 228) —
+os `font-size` subiram (`.signal-strip p` foi a `0.8rem`) e `tests/ui/estilos-legibilidade.test.ts`
+guarda a regra.
+
+**Branches remotas: 45 não mergeadas.** 14 já são ancestrais do HEAD; das 31 restantes, 18 não têm
+nenhuma linha ausente e 13 são a cadeia `claude/feat-z0xx`/`z240`, com 1 a 17 linhas ausentes cada
+(exceto `z060`, acima), todas nas classes da tabela. Nada foi apagado nesta varredura: branches,
+PRs e as tags `arquivo/2026-12-14/*` seguem no lugar.
+
+- **`#566`, `#569`, `#563`** são citados como evidência no
+  `docs/execucao/PLANO_Z_PROGRESSO.md` (linhas Z-227, Z-107, Z-127) apesar de
+  estarem fechadas sem merge. Conferido byte a byte: os arquivos divergentes são
+  versões **anteriores** do que a `main` já tem — `src/styles.css` (#563) traz 2
+  linhas (`.progress-trail__sentence`, `.compare-tray__header-actions > button`)
+  presentes em `:3061` e `:399-401`; `e2e/smoke.spec.ts` (#569) traz 1 teste
+  (foco ao título depois de paginar, N-064) presente em `:2345`;
+  `src/lib/storageKeys.ts` (#569) tem 0 linhas exclusivas; e o índice de
+  execução é regenerado por script. Zero conteúdo exclusivo nas três.
+
+- **Branches que existiam só no disco** (as únicas de toda a varredura): `claude/feat-z066-curados-feed-261214-1540`
+  e `claude/chore-auditoria-prova-563-569-261214-0630`. O conteúdo da primeira já está **byte a byte** no HEAD
+  (`md5sum` igual em `src/lib/feedCurados.ts`, `src/lib/catalog.ts`, `useFeedSource.ts` e `content/curados.json`);
+  o da segunda é redundante com a `main` e a prova das #563/#569/#566 foi incorporada acima. As duas foram
+  enviadas ao GitHub (`git push -u origin`) para que nada exista apenas em worktree.
+
+Fechamento: **nenhum trabalho de agente perdido nas 106 PRs e 45 branches**. As pendências que
+restam são de entrega, não de recuperação — a pilha sobre a #631 (DDL da Z-239) continua travando
+o merge por regra 8.
+
+## Etapas do plano Z com marcador no código e estado "planejada" — **CORRIGIDO**
 
 `Z-029`, `Z-107`, `Z-127`, `Z-239`, `Z-241`, `Z-242`, `Z-281`, `Z-227` têm evidência de
 código na `main` mas ainda aparecem como `planejada` no progresso; `Z-055`, `Z-056`,
 `Z-057`, `Z-058`, `Z-060`..`Z-066`, `Z-069`..`Z-077`, `Z-079`..`Z-081` aparecem como
 "entregue na branch" com a PR já mergeada. A tabela de progresso ficou para trás do
 código — corrigida nesta PR para o que a evidência prova.
+
+**Atualizado em 14/12/2026 (segunda varredura, sessão `1f4928a2`)**: conferido linha a linha
+em `docs/execucao/PLANO_Z_PROGRESSO.md` — `Z-029` (linha 45, `#577`), `Z-107` (134, `#569`),
+`Z-127` (154, `#563`), `Z-227` (254, `#566`), `Z-239` (266, `#541`), `Z-241` (268) e `Z-242`
+(269, ambos `#626`) e `Z-281` (308, `#574`) já estão como **entregue**, com commit e
+evidência. Nenhuma etapa com código segue marcada como `planejada`; a divergência abaixo
+ficou registrada como corrigida.

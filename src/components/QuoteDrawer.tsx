@@ -1,5 +1,5 @@
-import {ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { ClearSelectionConfirm } from './ClearSelectionConfirm';
@@ -16,6 +16,15 @@ import { backdropDismissProps } from '../lib/overlayDismiss';
 import { quoteLinkState } from '../lib/quoteOrigin';
 import { OverlayCloseButton } from './OverlayCloseButton';
 import { QuoteReasonPicker } from './QuoteReasonPicker';
+import MagazineModelPreview from './magazine/MagazineModelPreview';
+import { readMagazineModel, rememberMagazineModel } from '../lib/magazineModelPreference';
+import MagazineItemTuning from './magazine/MagazineItemTuning';
+import { useMagazineItemTuning } from '../lib/magazineItemTuning';
+import { useBrandKit } from '../context/brandKit';
+import { magazineItemsFromQuoteItems } from '../lib/magazineFromSelection';
+import { loadProductContent } from '../lib/productContent';
+import { usageIndex, type UsageIndex } from '../lib/usageIndex';
+import { resumirUsoDaSelecao } from '../lib/usageIndexSelection';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -41,8 +50,25 @@ export function QuoteDrawer() {
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
+  // Z-193: previa da revista dentro da gaveta, com o modelo ja escolhido pelo
+  // visitante lembrado no navegador; "Ver como revista" so existe quando o link
+  // persistente esta ligado, porque a revista vive em /revista/<token>.
+  const [showMagazinePreview, setShowMagazinePreview] = useState(false);
+  const [magazineModel, setMagazineModel] = useState(readMagazineModel);
+  const [openingMagazine, setOpeningMagazine] = useState(false);
+  const magazineItems = useMemo(() => magazineItemsFromQuoteItems(cart.items), [cart.items]);
+  // Z-193: a previa permite reordenar e ocultar itens sem mexer na selecao.
+  const magazineTuning = useMagazineItemTuning(magazineItems);
+  // Z-243: a previa da revista usa o nome e a cor de destaque da marca ativa —
+  // o kit da conta quando ha sessao, o rascunho local quando nao ha.
+  const { active: marcaAtiva } = useBrandKit();
   // Z-073/D11: o motivo se edita na própria gaveta, um item por vez.
   const [reasonEditor, setReasonEditor] = useState<string | null>(null);
+  // Z-122: a seleção avisa quanto do que foi escolhido vive na rotina. O índice
+  // vem do conteúdo do próprio SKU; item sem conteúdo não entra na conta.
+  const [usoPorSku, setUsoPorSku] = useState<Record<string, UsageIndex | null>>({});
+  const skusDaSelecao = cart.items.map((item) => item.sku);
+  const assinaturaSkus = [...new Set(skusDaSelecao)].sort().join('|');
   // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
   // sumir quando o painel fecha por Esc, clique fora, botão ou troca de rota.
   const quantityDraftsRef = useRef(quantityDrafts);
@@ -135,6 +161,31 @@ export function QuoteDrawer() {
     if (drawerOpen && cart.itemCount === 0) closeRef.current?.focus();
   }, [drawerOpen, cart.itemCount]);
 
+  useEffect(() => {
+    if (!drawerOpen || !assinaturaSkus) return;
+    const skus = assinaturaSkus.split('|');
+    let active = true;
+    void Promise.all(skus.map(async (sku) => {
+      const conteudo = await loadProductContent(sku).catch(() => null);
+      return [sku, usageIndex(conteudo)] as const;
+    })).then((pares) => {
+      if (!active) return;
+      setUsoPorSku(Object.fromEntries(pares));
+    }).catch(() => { if (active) setUsoPorSku({}); });
+    return () => { active = false; };
+  }, [drawerOpen, assinaturaSkus]);
+
+  const usoDaSelecao = resumirUsoDaSelecao(skusDaSelecao.map((sku) => usoPorSku[sku]));
+  const itemMaisFraco = usoDaSelecao
+    ? cart.items.reduce<typeof cart.items[number] | null>((fraco, item) => {
+      const indice = usoPorSku[item.sku];
+      if (!indice) return fraco;
+      if (!fraco) return item;
+      const atual = usoPorSku[fraco.sku];
+      return !atual || indice.valor < atual.valor ? item : fraco;
+    }, null)
+    : null;
+
   async function shareSelection() {
     if (shareState === 'preparing') return;
     if (cart.items.length > MAX_SHARED_SELECTION_ITEMS) {
@@ -209,6 +260,30 @@ export function QuoteDrawer() {
 
   if (!drawerOpen) return null;
 
+  // Z-193: "Ver como revista" gera o mesmo link persistente do Compartilhar e
+  // abre o leitor ja no modelo escolhido na previa.
+  async function openMagazinePreview() {
+    if (openingMagazine) return;
+    // Z-193: o link nasce com a ordem escolhida e sem os itens ocultos.
+    const tunedItems = magazineTuning.visible
+      .map((item) => cart.items.find((cartItem) => cartItem.key === item.key))
+      .filter((item): item is typeof cart.items[number] => Boolean(item));
+    if (tunedItems.length > MAX_SHARED_SELECTION_ITEMS) {
+      setShareState('limited');
+      return;
+    }
+    try {
+      setOpeningMagazine(true);
+      const persistent = await createPersistentSharedSelection(tunedItems);
+      setManagedShareTokens(managedSharedSelectionTokens());
+      void navigate(`/revista/${persistent.token}?modelo=${encodeURIComponent(magazineModel)}`);
+    } catch {
+      setShareState('error');
+    } finally {
+      setOpeningMagazine(false);
+    }
+  }
+
   return (
     <div
       className="drawer-backdrop"
@@ -245,6 +320,15 @@ export function QuoteDrawer() {
               <p>{cart.itemCount} {cart.itemCount === 1 ? 'produto selecionado' : 'produtos selecionados'}</p>
               <button ref={clearTriggerRef} className="text-button text-button--danger" type="button" onClick={() => setConfirmClear(true)}>Limpar seleção</button>
             </div>
+            {usoDaSelecao && (
+              <div className="quote-drawer__usage">
+                <p>{usoDaSelecao.frase}.</p>
+                <small>
+                  Vida do brinde: quanto tempo ele continua em uso, do que o próprio produto declara.
+                  {itemMaisFraco && <> Veja <Link to={`/produto/${itemMaisFraco.slug}`}>a vida do brinde de {itemMaisFraco.name}</Link> para ver de onde vem o número.</>}
+                </small>
+              </div>
+            )}
             {campaignLabels.length > 0 && (
               <div className="quote-drawer__campaign-context" role="group" aria-label="Briefing da campanha">
                 <strong>Briefing da campanha</strong>
@@ -258,8 +342,41 @@ export function QuoteDrawer() {
               <small>Use um nome interno da campanha; evite nomes de pessoas, e-mails ou dados sensíveis.</small>
             </label>
             <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>
-            <div className="quote-drawer__items">
-              {cart.items.map((item) => (
+            {persistentSharedSelectionsEnabled && cart.items.length > 0 && (
+              <div className="quote-drawer__magazine">
+                <button
+                  type="button"
+                  className="text-button"
+                  aria-expanded={showMagazinePreview}
+                  aria-controls="quote-drawer-magazine-preview"
+                  onClick={() => setShowMagazinePreview((current) => !current)}
+                >
+                  <BookOpen size={16} /> {showMagazinePreview ? 'Ocultar pr&eacute;via da revista' : 'Ver como revista'}
+                </button>
+                {showMagazinePreview && (
+                  <div id="quote-drawer-magazine-preview">
+                    <MagazineItemTuning
+                      items={magazineTuning.all}
+                      hiddenKeys={magazineTuning.hiddenKeys}
+                      keyOf={(item) => item.key}
+                      labelOf={(item) => item.name}
+                      onMove={magazineTuning.move}
+                      onToggle={magazineTuning.toggleHidden}
+                    />
+                    <MagazineModelPreview
+                      items={magazineTuning.visible}
+                      model={magazineModel}
+                      brand={marcaAtiva?.nome || null}
+                      accent={marcaAtiva?.acento ?? null}
+                      onModel={(id) => { setMagazineModel(id); rememberMagazineModel(id); }}
+                      onOpen={() => void openMagazinePreview()}
+                      opening={openingMagazine}
+                    />
+                  </div>
+                )}
+              </div>
+            )}            <div className="quote-drawer__items">
+              {cart.items.map((item, index) => (
                 <article className="drawer-item" key={item.key}>
                   <Link to={`/produto/${item.slug}`} className="drawer-item__image" aria-label={`Abrir ${item.name}`}>
                     <img src={item.imageUrl} alt="" width="96" height="96" loading="lazy" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
@@ -326,9 +443,19 @@ export function QuoteDrawer() {
                     {!item.kitGroupId && item.minQuantity > 1 && <small>Mín. {item.minQuantity.toLocaleString('pt-BR')} un.</small>}
                     {quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}
                   </div>
-                  <button className="drawer-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}>
-                    <Trash2 size={17} />
-                  </button>
+                  <div className="drawer-item__actions">
+                    <div className="drawer-item__move" role="group" aria-label={`Ordem de ${item.name} na seleção`}>
+                      <button type="button" disabled={index === 0} onClick={() => cart.moveItem(item.key, -1)} aria-label={`Mover ${item.name} para cima`}>
+                        <ChevronUp size={17} />
+                      </button>
+                      <button type="button" disabled={index === cart.items.length - 1} onClick={() => cart.moveItem(item.key, 1)} aria-label={`Mover ${item.name} para baixo`}>
+                        <ChevronDown size={17} />
+                      </button>
+                    </div>
+                    <button className="drawer-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}>
+                      <Trash2 size={17} />
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
