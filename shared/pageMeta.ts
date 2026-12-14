@@ -37,6 +37,11 @@ export const publicPageMeta = {
     title: 'Aviso de privacidade',
     description: 'Entenda como a Promo Brindes trata os dados usados em solicitações e na Área do Cliente.',
   },
+  // Z-089/Z-090: /quiz é uma pergunta por tela e termina no resultado imprimível.
+  quiz: {
+    title: 'Quiz de campanha',
+    description: 'Seis perguntas de um toque e um resultado com nome, clima e três mecânicas para a campanha.',
+  },
   // Z-283: a página /tendencias é rota pública fixa, com o par vindo daqui.
   tendencias: {
     title: 'Tendências para campanhas',

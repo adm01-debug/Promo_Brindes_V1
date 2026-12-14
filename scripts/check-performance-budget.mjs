@@ -79,13 +79,22 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // 390,4 Brotli e CSS 249,2 / 43,9 (dentro dos tetos de CSS). Folgas ~3,8/~1,8
 // KiB no raw e ~2,6/~1,6 no Brotli, o criterio das recalibracoes anteriores; so
 // ha codigo novo de rota, nenhum modulo legado alterado.
+// Recalibrado em 14/12/2026 de 1336/1345 e 390/392 para 1357/1366 e 395/397
+// KiB: a Z-283 (pagina /tendencias) somou src/lib/trends.ts, a rota lazy e o
+// item de tendencia no feed, e a Z-089/Z-090 somou a rota /quiz com
+// `campaignResult.ts` e a pagina. O build de producao mediu JS 1353,3 KiB raw /
+// 394,4 Brotli, com folgas de ~3,7/~3,6 KiB no raw e ~0,6/0,6 no Brotli — o
+// mesmo criterio de ~2-4 KiB das recalibracoes anteriores, apertado no Brotli
+// porque ele e o numero que o visitante paga. CSS mediu 255,0 / 45,1 contra os
+// tetos de 251/44: so a folha do quiz entrou (+5,9 KiB raw, +1,2 Brotli), entao
+// `cssRaw` vai a 257 e `cssBrotli` a 46.
 const BUDGET_LIMITS = {
-  cssRaw: 251,
-  cssBrotli: 44,
-  javascriptRaw: 1345,
-  javascriptRawWorstCase: 1354,
-  javascriptBrotli: 393,
-  javascriptBrotliWorstCase: 395,
+  cssRaw: 257,
+  cssBrotli: 46,
+  javascriptRaw: 1357,
+  javascriptRawWorstCase: 1366,
+  javascriptBrotli: 395,
+  javascriptBrotliWorstCase: 397,
   entryRaw: 356,
   entryBrotli: 99,
   initialBrotli: 150,
