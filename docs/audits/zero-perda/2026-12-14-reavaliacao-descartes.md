@@ -74,26 +74,47 @@ testes que a #626 derrubou passam: `npx vitest run src/lib/analytics.test.ts
 src/pages/QuotePage.context.test.tsx src/pages/StudioPage.test.tsx src/lib/brandKit.test.ts`
 → 94/94. Nada aqui é pendência: o estúdio viaja nas PRs da pilha (base #630).
 
-## Verificação repetida em 14/12/2026 (sessão `1f4928a2`, terceira varredura)
+## Verificação repetida em 14/12/2026 (sessão `1f4928a2`): a varredura definitiva
 
-Rodei a triagem de novo, agora sobre **106 PRs fechadas sem merge** e sobre as 45 branches
-vivas fora da `main`:
+Refiz a checagem com um método que não depende de `git cherry` nem de título de commit — **linha a
+linha contra o HEAD de trabalho**. Para cada PR fechada sem merge e cada branch remota fora da
+`main`: pego o diff contra a base comum, extraio as linhas adicionadas com 45+ caracteres em
+`src/`, `api/`, `site-supabase/supabase`, `e2e`, `tests`, `content` (descartando imports, chaves e
+comentários), monto o corpus de todos os arquivos de texto do HEAD e checo presença exata com
+`grep -Fx`. Linha ausente = ou o código foi superado por outra implementação, ou é trabalho perdido.
 
-- **PRs**: 29 já são ancestrais da `main`; 44 foram reconhecidas pelo título no log de
-  `main` (squash); 33 restantes foram conferidas por conteúdo. `#609` (Z-073/074): todos os
-  arquivos estão na `main` e ligados (`QuoteReasonPicker` em `FeedItemActions.tsx:186`,
-  `FeedShell.tsx:13`). `#626` (Z-240..Z-242): `StudioPage.tsx`, `brandKit.ts`,
-  `image/palette.ts` e `image/whiteToAlpha.ts` existem na pilha (commits `fd6e4e1a2` e
-  `90df225c2`) e a rota está em `App.tsx:221`; na `main` só entram quando a pilha mergear.
-- **Branches**: as 19 da cadeia Z-060..Z-080 que sobraram têm 0 a 3 linhas de 40 fora do
-  HEAD da pilha (versões intermediárias de índice/budget), com exceção de `z060` (24/40) e
-  `z063` (7/40) — nos dois casos o comportamento existe com outra implementação
-  (`catalogInfinite.ts` + `useCatalogPageState.ts`; `applyCampaign` em
-  `CatalogPage.tsx:200` e `updateParams({... momento ...})` em `:126`), como este documento
-  já registrava. `origin/contexto` é branch de bot (`chore(contexto) [skip ci]`), não é
-  trabalho de agente.
-- Nada foi apagado nesta varredura: todas as branches e PRs seguem no lugar, com as tags
-  `arquivo/2026-12-14/*` criadas na varredura anterior.
+**PRs fechadas sem merge: 106.** Resultado: nenhuma com trabalho perdido. O que aparece como
+"ausente" cai sempre em uma destas cinco classes, todas conferidas abrindo o arquivo atual:
+
+| Classe | Exemplo conferido | Conclusão |
+| --- | --- | --- |
+| registro gerado (`docs/INDICE_...`, tabelas de progresso) | #349, #390, #402 | regenerado com outro placar/commit |
+| número de orçamento de performance | #491, #592, #626 | teto recalculado a cada entrega |
+| refactor da mesma função | #602/#609 (`FeedReasonSheet` com `createPortal`), #593 (`applyCampaign`) | comportamento presente, mais limpo |
+| evolução do texto (copy e LGPD) | #383/#399/#523 (bloco E-186 de controlador/encarregado/ANPD) | conteúdo maior e correto |
+| substituição consciente | #535 (sobrecarga `cancel_ineligible_notification_backlog(uuid[],…)`) | a migration `20261212000000` usa o núcleo da função por pedido, com os guardas de envio incerto (linhas 283-284 e 482-493) |
+
+Casos maiores, um a um: **#589/Z-060** (49 de 103 linhas) — a rolagem contínua do celular hoje é
+`src/lib/catalogInfinite.ts` + `useCatalogPageState`, com `IntersectionObserver` em
+`CatalogPage.tsx:99-111` e paginação numerada só quando a flag está desligada (`:140`);
+`useCatalogContinuity` não existe mais. **#593/Z-063** (17 de 291) — `applyCampaign` está em
+`CatalogPage.tsx:270` e o recorte em `:126`. **#535** (46 de 308) — migration no HEAD apaga as seis
+tabelas do estúdio (`customer_brand_kits`, `customer_kits`, `customer_magazines`,
+`customer_mockups`, `customer_moments`, `site_rate_limits`) e mantém `increment_magazine_open`.
+**#372** (46 de 1096) — o único descarte real era um `console.log('DBCLICK', …)` de depuração, que
+saiu; `quote-repeat-notice`, `quote-form__account-hint` e `useInitialSuccessScroll` estão na main.
+**#485** (17 de 93) — `ReturnActions` e `BackLink` usados em 6 telas. **#390/E-154** (196 de 228) —
+os `font-size` subiram (`.signal-strip p` foi a `0.8rem`) e `tests/ui/estilos-legibilidade.test.ts`
+guarda a regra.
+
+**Branches remotas: 45 não mergeadas.** 14 já são ancestrais do HEAD; das 31 restantes, 18 não têm
+nenhuma linha ausente e 13 são a cadeia `claude/feat-z0xx`/`z240`, com 1 a 17 linhas ausentes cada
+(exceto `z060`, acima), todas nas classes da tabela. Nada foi apagado nesta varredura: branches,
+PRs e as tags `arquivo/2026-12-14/*` seguem no lugar.
+
+Fechamento: **nenhum trabalho de agente perdido nas 106 PRs e 45 branches**. As pendências que
+restam são de entrega, não de recuperação — a pilha sobre a #631 (DDL da Z-239) continua travando
+o merge por regra 8.
 
 ## Etapas do plano Z com marcador no código e estado "planejada" — **CORRIGIDO**
 
