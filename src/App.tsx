@@ -46,6 +46,9 @@ const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
+// Z-189: leitor público e versão de impressão da revista compartilhada.
+const MagazinePage = lazy(() => import('./pages/MagazinePage'));
+const MagazinePrintPage = lazy(() => import('./pages/MagazinePrintPage'));
 
 function ScrollManager() {
   const { key, pathname } = useLocation();
@@ -201,6 +204,8 @@ export default function App() {
                     {/* N-014: confirmação do briefing com endereço próprio. */}
                     <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    <Route path="/revista/:token" element={<MagazinePage />} />
+                    <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     <Route path="/sobre" element={<AboutPage />} />
