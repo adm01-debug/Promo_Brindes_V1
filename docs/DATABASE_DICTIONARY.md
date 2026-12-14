@@ -179,6 +179,7 @@ Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado vi
 | `archived` | `boolean` | — |
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
+| `last_open_at` | `timestamp with time zone` | Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu. |
 
 ### `site_private.customer_mockups`
 
@@ -558,7 +559,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_notification_suppression` | `p_email_hash text` | F-12: lista de supressão consultável por sha256 do e-mail normalizado. Diz se o endereço já deu bounce ou reclamou de spam, quando, em quais canais e o último motivo — sem devolver o e-mail em claro. |
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
-| `increment_magazine_open` | `p_token text` | Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
+| `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_magazines` | `p_include_archived boolean` | Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |

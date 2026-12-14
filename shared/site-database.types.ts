@@ -801,6 +801,7 @@ export type Database = {
           created_at: string
           id: string
           items_snapshot: Json
+          last_open_at: string | null
           modelo: string
           nome: string
           open_count: number
@@ -814,6 +815,7 @@ export type Database = {
           created_at?: string
           id?: string
           items_snapshot?: Json
+          last_open_at?: string | null
           modelo: string
           nome: string
           open_count?: number
@@ -827,6 +829,7 @@ export type Database = {
           created_at?: string
           id?: string
           items_snapshot?: Json
+          last_open_at?: string | null
           modelo?: string
           nome?: string
           open_count?: number
