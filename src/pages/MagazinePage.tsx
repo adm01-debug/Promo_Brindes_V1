@@ -8,7 +8,7 @@ import { fetchAllCategories, fetchProductsByIds } from '../lib/catalog';
 import { magazineFromQuoteItems } from '../lib/magazineFromSelection';
 import { MAGAZINE_MODEL_SPECS, magazineModelSpec } from '../lib/pg4/magazine/models';
 import type { MagazineEdition } from '../lib/pg4/magazine/types';
-import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails } from '../lib/sharedSelection';
+import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionTokens } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { magazineSocialImage } from '../../shared/socialImages';
@@ -140,8 +140,11 @@ export default function MagazinePage() {
   useEffect(() => {
     if (phase !== 'pronto' || openedRef.current) return;
     openedRef.current = true;
-    trackFunnelEvent('magazine_open', { template: spec.template });
-  }, [phase, spec.template]);
+    // Z-196: quem montou e abre a propria revista veio do gerenciamento do link;
+    // qualquer outra abertura e de quem recebeu o link.
+    const origem = managedSharedSelectionTokens().includes(token) ? 'propria' : 'link';
+    trackFunnelEvent('magazine_open', { template: spec.template, origem });
+  }, [phase, spec.template, token]);
 
   const total = edition?.pages.length ?? 0;
 

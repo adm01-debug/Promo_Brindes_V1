@@ -211,16 +211,16 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-184 | Teste com os 5 analistas: kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-185 | Ajustes do teste do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-186 | Relatório parcial: kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-187 | Porte dos modelos de revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-188 | Conversor seleção → revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-189 | Leitor público da revista no site | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-190 | Capa e última página | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-187 | Porte dos modelos de revista | entregue na pilha, PR aberta | #635 | — | `src/lib/pg4/magazine/{models,types,pagination}.ts` + `src/components/magazine/MagazineSheet.tsx` com os quatro modelos (`editorial`, `grade`, `conjunto`, `corporativo`); vira `entregue` quando a pilha (base `main` pela #631) mergear |
+| Z-188 | Conversor seleção → revista | entregue na pilha, PR aberta | #635 | — | `src/lib/magazineFromSelection.ts` monta a edição a partir da seleção compartilhada e marca o que saiu do catálogo; `src/components/magazine/MagazineSheet.tsx` mostra o aviso |
+| Z-189 | Leitor público da revista no site | entregue na pilha, PR aberta | #635 | — | `src/pages/MagazinePage.tsx` (`/revista/:token`): uma página por tela com `scroll-snap`, última página lembrada (`rememberLastPage`), favoritar, compartilhar (WhatsApp + copiar) e imprimir; `vercel.json` faz o rewrite da rota; CTA "Monte a sua" → `/montar-kit` existe no leitor e no fecho |
+| Z-190 | Capa e última página | entregue na pilha, PR aberta | #637 | — | `MagazineSheet.tsx`: capa com "Catálogo exclusivo para [Empresa]" e a última página com o que aprovar (itens, quantidades, prazo e contato); `src/components/magazine/magazine.css` recebeu `.magazine-sheet__exclusive`, `__closing-title` e `__approval` |
 | Z-191 | OG da revista | em execução · sessão 1f4928a2 | — | — | implementado em `claude/feat-z191-og-revista-261214-0226` (base `3f011b24`): `shared/socialImages.ts` (`magazineSocialImage`) · `api/site-page.ts` (`image` do shell de `/revista/:token`) · `src/pages/MagazinePage.tsx` (Seo com a capa) · `scripts/generate-social-cards.mjs` (lista `magazines` → `public/images/og/revista-capa.png`, 1200x630) · `tests/api/site-page.test.ts` (shell não cai na capa genérica + card medido em `public/`); `tsc --noEmit` exit 0 e 24 testes do shell verdes. Vira `entregue` quando a pilha (base `3f011b24`) mergear |
-| Z-192 | Impressão/PDF da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-193 | Escolha de modelo na seleção | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-192 | Impressão/PDF da revista | entregue na pilha, PR aberta | #635 | — | `src/pages/MagazinePrintPage.tsx` (`/revista/:token/imprimir`): A4 por página com `@media print`, espera as imagens antes de `window.print()` e dispara `magazine_print`; `MagazinePrintPage.test.tsx` cobre a prontidão |
+| Z-193 | Escolha de modelo na seleção | entregue na pilha, PR aberta | #634, #636 | — | `QuoteDrawer.tsx` e `SharedSelectionPage.tsx` com "Ver como revista"; `MagazineModelPreview.tsx` mostra as quatro miniaturas e `magazineModelPreference.ts` lembra a escolha; os botões de mover reordenam a seleção (G14) |
 | Z-194 | Logo na revista exige consentimento no compartilhar | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-195 | Revista no feed e no fim do swipe/quiz | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-196 | Eventos da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-196 | Eventos da revista | em execução · sessão 1f4928a2 | — | — | `magazine_create` (duplicar em `MyMagazines.tsx:154`), `magazine_share` (`MagazinePage.tsx:184,189`), `magazine_print` (`MagazinePrintPage.tsx:80`) e `magazine_open` já disparados; o que faltava era `origem: 'link'|'propria'` no `magazine_open`: `src/lib/analytics.ts` ganhou `MagazineOpenOrigin` e a propriedade na lista branca, e `MagazinePage.tsx` marca `propria` quando o token está nos links criados neste navegador (`managedSharedSelectionTokens`) — `MagazinePage.test.tsx` cobre os dois casos |
 | Z-197 | Acessibilidade da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-198 | Desempenho da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-199 | e2e da revista | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
