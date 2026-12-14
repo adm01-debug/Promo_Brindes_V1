@@ -166,7 +166,7 @@ Depende: Z-055, Z-060 · Gate: C
 - [x] Snapshots Playwright de `desktop-chromium` para `/`, `/catalogo` e `/produto/<sku>` idênticos ao `main` anterior ao bloco (diff visual zero)
 
 ### Z-079 · Experiência 12 no feed: falha de carga
-Origem: `HomePage.loadFailure.test.tsx`, `OfflineBanner.tsx` · Toca: `FeedShell.tsx` · Depende: Z-056 · Gate: C, T
+Origem: `HomePage.loadFailure.test.tsx`, aviso de conexao em `Layout.tsx` · Toca: `FeedShell.tsx` · Depende: Z-056 · Gate: C, T
 - [ ] Falha do catálogo mostra itens de ideia e tendência (locais) e aviso honesto; retorno automático quando volta a rede
 
 ### Z-080 · Link "versão completa" no mobile
