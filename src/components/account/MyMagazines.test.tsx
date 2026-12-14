@@ -164,6 +164,24 @@ describe('MyMagazines', () => {
     expect(trackFunnelEvent).toHaveBeenCalledWith('magazine_save', { template: 0 });
   });
 
+  it('guarda a revista na ordem escolhida e sem os produtos ocultos', async () => {
+    vi.mocked(listMySelections).mockResolvedValue([selection([referencia(1), referencia(2), referencia(3)])]);
+    renderList();
+    await screen.findByText(/nenhuma revista ainda/i);
+    fireEvent.change(screen.getByLabelText(/sele..o salva/i), { target: { value: 'sel-1' } });
+    fireEvent.click(screen.getByRole('button', { name: `Mover ${referencia(1).id} para baixo na revista` }));
+    fireEvent.click(screen.getByRole('button', { name: `Ocultar ${referencia(3).id} na revista` }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar revista/i }));
+    await waitFor(() => expect(saveMyMagazine).toHaveBeenCalledTimes(1));
+    expect(saveMyMagazine).toHaveBeenCalledWith(expect.objectContaining({
+      items: [{ id: referencia(2).id, q: 1 }, { id: referencia(1).id, q: 1 }],
+    }));
+    expect(createPersistentSharedSelectionFromReferences).toHaveBeenCalledWith([
+      { id: referencia(2).id, q: 1 },
+      { id: referencia(1).id, q: 1 },
+    ]);
+  });
+
   it('acima de oito produtos guarda a revista sem link publico', async () => {
     vi.mocked(listMySelections).mockResolvedValue([selection(Array.from({ length: 9 }, (_, i) => referencia(i + 1)))]);
     renderList();

@@ -68,7 +68,7 @@ export default function MagazineSheet({ page, edition, total, brand, favorite = 
           {expires ? (
             <p className="magazine-sheet__notice">
               Este link é um retrato do catálogo e vale até <time dateTime={edition.expiresAt ?? ''}>{expires}</time>.
-              Depois disso a revista some junto com a seleção.
+              Depois disso a revista some junto com a seleção. Alterou a seleção? Gere um link novo.
             </p>
           ) : null}
           {edition.unavailable > 0 ? (

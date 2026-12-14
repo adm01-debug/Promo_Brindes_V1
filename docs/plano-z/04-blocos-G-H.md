@@ -98,10 +98,10 @@ Origem: V4 `MagazinePrintPage.tsx`, `printReadiness.ts` · Toca: `src/pages/Maga
 - [ ] A4 por página, imagens carregadas antes de `window.print()` (readiness portado), sem menus; CA066 (PDF com objetivo e especificações) absorvido
 
 ### Z-193 · Escolha de modelo na seleção
-Toca: `QuoteDrawer.tsx`, `SharedSelectionPage.tsx` · Depende: Z-189 · Gate: C, V
-- [ ] "Ver como revista" com 4 miniaturas (renderizadas do próprio modelo com 1 item, como o `MagazineCardThumbnail` do V4); escolha lembrada localmente
-- [ ] Reordenar itens (mover para cima/baixo) e ocultar item só na revista, sem tirar da seleção (G14, G24)
-- [ ] Tela do link lembra: "o link é um retrato de <data>; alterou? gere outro" (S17)
+Toca: `QuoteDrawer.tsx`, `MyMagazines.tsx`, `MagazineSheet.tsx`, `MagazineItemTuning.tsx`, `magazineItemTuning.ts` · Depende: Z-189 · Gate: C, V
+- [x] "Ver como revista" com 4 miniaturas (renderizadas do próprio modelo com 1 item, como o `MagazineCardThumbnail` do V4); escolha lembrada localmente
+- [x] Reordenar itens (mover para cima/baixo) e ocultar item só na revista, sem tirar da seleção (G14, G24)
+- [x] Tela do link lembra: "o link é um retrato de <data>; alterou? gere outro" (S17)
 
 ### Z-194 · Logo na revista exige consentimento no compartilhar
 Toca: `src/components/share/ConsentLogo.tsx`, `api/briefing-assets.ts` (reuso do bucket) · Depende: Z-189, LGPD 3.5 · Gate: C, T
