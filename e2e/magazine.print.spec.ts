@@ -72,8 +72,8 @@ test('a versão de impressão monta folhas A4 e chama a impressão uma vez (Z-19
   await expect(page.getByRole('heading', { name: 'Revista Promo Brindes' })).toBeVisible();
 
   const sheets = page.locator('.magazine-print__sheets .magazine-sheet');
-  await expect(sheets).toHaveCount(3);
-  await expect(page.getByText('3 páginas em A4')).toBeVisible();
+  await expect(sheets).toHaveCount(4);
+  await expect(page.getByText('4 páginas em A4')).toBeVisible();
 
   // Cada imagem da revista sai com o nome do brinde, não com o nome do arquivo.
   const image = page.locator('.magazine-print__sheets img').first();
