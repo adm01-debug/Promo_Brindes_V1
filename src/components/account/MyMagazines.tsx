@@ -168,7 +168,7 @@ export function MyMagazines() {
 
   function copyLink(revista: SavedMagazine) {
     if (!revista.linkToken) return;
-    const url = magazineLinkUrl(revista.linkToken);
+    const url = magazineLinkUrl(revista.linkToken, revista.modelo);
     void navigator.clipboard?.writeText(url).then(
       () => setNotice('Link da revista copiado.'),
       () => setNotice(url),

@@ -9,22 +9,57 @@ const manifestUrl = new URL('../dist/.vite/manifest.json', import.meta.url);
 const rawBytes = (kilobytes) => kilobytes * 1024;
 
 // Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs
-// leem daqui. Teto sem teste apodrece em silencio.
-// 14/12/2026 (merge da cadeia Z-240..Z-253 sobre a main): o estudio da marca
-// (Z-240..Z-242), o kit de marca na conta (Z-243), Minhas revistas (Z-249) e a
-// retirada de consentimento (Z-253) somam as telas novas; o build de producao
-// medido neste merge ficou em CSS 237,5 KiB raw / 41,3 Brotli e JS 1311,2 /
-// 380,6, com a entrada em 342,9 KiB. Tetos 1315/1323 e 384/386 deixam ~3,1 e
-// ~2,9 KiB de folga no raw e no Brotli, o criterio das recalibracoes anteriores;
-// CSS 240/43 mantem ~2,5 e ~1,7 KiB. A entrada segue em 344 porque a #624
-// (Z-066) levou a lista de curadoria a 342,1 KiB medidos.
+// leem daqui. Recalibrado em 13/12/2026 pela cadeia Z-071..Z-080: JS 1266/1273 e
+// 367/369 KiB; CSS 232/40 pelos 224,3 KiB da Z-076; teto sem teste apodrece em silencio.
+// 14/12/2026 (Z-056/Z-057): o item de prazo e a capa sem `Cód.` medem 1267,2 KiB
+// de JS — teto 1270/1277, mantendo a folga de 7 KiB do pior caso; teto sem teste
+// apodrece em silencio.
+// 14/12/2026 (Z-240/Z-241/Z-242, estudio da marca): medido depois do rebuild
+// sobre a main que ja tinha a Z-066. Producao: CSS 231,5 KiB raw / 40,3 Brotli e
+// JS 1287,6 / 374,5; pior caso (tres flags): JS 1295,1 / 376,4 e entrada 342,6.
+// Tetos 1290/1298 e 377/379 deixam ~2,4 a ~2,9 KiB de folga em cada perfil, o
+// criterio das recalibracoes anteriores; CSS 234/42 mantem ~2,5 e ~1,7 KiB.
+// O teto da entrada fica em 344 KiB porque a #624 (Z-066) levou a lista de
+// curadoria a 342,1 KiB medidos.
+// Recalibrado em 14/12/2026 de 234 para 237 KiB: a Z-243 (kit de marca na
+// conta) somou src/components/brand/brand-kit-account.css com as classes
+// .brand-account*, .brand-account__* e o keyframe do indicador de grava??o, e o
+// build de producao desta branch mediu 234,4 KiB. So ha classes novas, nenhuma
+// regra legada alterada; 237 KiB mantem ~2,6 KiB de folga e o gate de custo ao
+// usuario continua no teto de Brotli.
+// Recalibrado em 14/12/2026 de 1290/1298 e 377/379 para 1300/1308 e 380/382
+// KiB: a Z-243 (kit de marca na conta) somou BrandKitAccount (lista, gravar e
+// apagar marcas) e o modulo src/lib/brandKits.ts; o build de producao desta
+// branch mediu JS 1296,6 KiB raw / 377,2 Brotli e CSS 234,0 / 40,7, com a
+// entrada em 341,1 KiB (teto 344). As folgas ficam em ~3,4/~2,8 KiB no raw e no
+// Brotli, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 237/42, 1320/1330 e 392/394 (valores provisorios
+// usados so para medir) para 240/43 e 1312/1320 e 383/385 KiB: a Z-249 (Minhas
+// revistas) somou src/components/account/MyMagazines.tsx, o modulo
+// src/lib/magazines.ts e my-magazines.css; o build de producao desta branch
+// mediu CSS 236,6 KiB raw / 41,2 Brotli e JS 1308,1 KiB raw / 380,0 Brotli, com
+// a entrada em 341,8 KiB (teto 344). As folgas ficam em ~3,4/~1,8 KiB no CSS e
+// ~3,9/~3,0 KiB no JS, o criterio das recalibracoes anteriores. So ha classes e
+// componentes novos, nenhuma regra ou modulo legado alterado.
+// Recalibrado em 14/12/2026 de 240/43 para 249/44 KiB: a Z-187/Z-188/Z-189/Z-192
+// (leitor publico da revista, impressao A4 e conversor da selecao) somou
+// src/components/magazine/magazine.css com as classes .magazine-reader*,
+// .magazine-sheet* e as regras de @media print; o build de producao desta branch
+// mediu CSS 245,0 KiB raw / 42,9 Brotli. So ha classes novas, nenhuma regra
+// legada alterada; 249/44 mantem ~3,4 e ~1,1 KiB de folga, o criterio das
+// recalibracoes anteriores, e o gate de custo inicial continua onde estava.
+// Recalibrado em 14/12/2026 de 1312/1320 e 383/385 para 1332/1341 e 388/390 KiB:
+// o leitor da revista (Z-187..Z-192) somou as rotas lazy MagazinePage e
+// MagazinePrintPage com o modulo src/lib/magazineFromSelection.ts; o build de
+// producao desta branch mediu JS 1326,8 KiB raw / 386,0 Brotli. Folgas ~5,2/~6,7
+// KiB no raw e ~2,0/~2,6 no Brotli, o criterio das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 240,
-  cssBrotli: 43,
-  javascriptRaw: 1315,
-  javascriptRawWorstCase: 1323,
-  javascriptBrotli: 384,
-  javascriptBrotliWorstCase: 386,
+  cssRaw: 249,
+  cssBrotli: 44,
+  javascriptRaw: 1332,
+  javascriptRawWorstCase: 1341,
+  javascriptBrotli: 388,
+  javascriptBrotliWorstCase: 390,
   entryRaw: 344,
   entryBrotli: 94,
   initialBrotli: 150,

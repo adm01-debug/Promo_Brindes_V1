@@ -41,6 +41,8 @@
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
+    { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
+    { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
     { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
     { "source": "/sobre", "destination": "/api/site-page?page=sobre" },
@@ -95,6 +97,10 @@
     },
     {
       "source": "/selecoes/compartilhada",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/revista/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

@@ -84,6 +84,9 @@ const pages: Record<string, StaticPage> = {
   // visitante, então o shell só entrega o documento e os metadados da rota.
   orcamentoEnviado: { path: '/orcamento/enviado', title: 'Briefing enviado | Promo Brindes', description: 'Confirmação do envio do seu briefing para a Promo Brindes.', noIndex: true },
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
+  // Z-189: o shell do leitor publico da revista; o conteudo chega pelo SPA e o
+  // buscador recebe noindex porque o link e pessoal e temporario.
+  revista: { path: '/revista', title: 'Revista | Promo Brindes', description: 'Revista de brindes montada a partir de uma selecao compartilhada.', noIndex: true },
   entrar: { path: '/entrar', title: 'Acessar meus orçamentos | Promo Brindes', description: 'Acesse sua Área do Cliente para acompanhar seus briefings.', noIndex: true },
   confirmar: { path: '/auth/confirm', title: 'Confirmar acesso | Promo Brindes', description: 'Conclua seu acesso à Área do Cliente.', noIndex: true },
   senha: { path: '/definir-senha', title: 'Definir senha | Promo Brindes', description: 'Defina sua senha para acessar seus orçamentos.', noIndex: true },
