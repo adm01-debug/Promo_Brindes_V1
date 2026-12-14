@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-14 20:55 UTC · HEAD em `79137117` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 21:28 UTC · HEAD em `93aedbe2` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -519,7 +519,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-190` | Capa e última página | `scripts/check-performance-budget.mjs:64`<br>`scripts/check-performance-budget.mjs:96`<br>`src/components/magazine/MagazineSheet.test.tsx:36` |
 | `Z-191` | OG da revista | `api/site-page.ts:94`<br>`scripts/check-performance-budget.mjs:70`<br>`scripts/check-performance-budget.mjs:96` |
 | `Z-192` | Impressão/PDF da revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`src/pages/MagazinePrintPage.test.tsx:34` |
-| `Z-193` | Escolha de modelo na seleção | `scripts/check-performance-budget.mjs:56`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168`<br>`src/components/QuoteDrawer.test.tsx:244` |
+| `Z-193` | Escolha de modelo na seleção | `scripts/check-performance-budget.mjs:56`<br>`scripts/check-performance-budget.mjs:123`<br>`scripts/check-performance-budget.mjs:147` |
 | `Z-194` | Logo na revista exige consentimento no compartilhar | `api/_lib/sharedSelections.ts:27`<br>`api/_lib/sharedSelections.ts:70`<br>`api/_lib/sharedSelections.ts:188` |
 | `Z-195` | Revista no feed e no fim do swipe/quiz | `src/components/feed/ClosingFeedItem.test.tsx:53`<br>`src/components/feed/renderers/ClosingFeedItem.tsx:15` |
 | `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:147`<br>`src/lib/analytics.ts:50`<br>`src/pages/MagazinePage.test.tsx:111` |
