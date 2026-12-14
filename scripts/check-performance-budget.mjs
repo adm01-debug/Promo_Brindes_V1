@@ -88,15 +88,26 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // porque ele e o numero que o visitante paga. CSS mediu 255,0 / 45,1 contra os
 // tetos de 251/44: so a folha do quiz entrou (+5,9 KiB raw, +1,2 Brotli), entao
 // `cssRaw` vai a 257 e `cssBrotli` a 46.
+// Recalibrado em 14/12/2026 o teto de JS Brotli de pior caso de 397 para 399
+// KiB e medido o build de PIOR CASO desta branch: JS 1363,1 raw / 397,0 Brotli,
+// entrada 356,3 / 95,8, CSS 255,0 / 45,1. O 397,0 encostava no teto de 397 sem
+// folga; 399 devolve ~2 KiB, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 356/99 para 359/100 KiB na entrada: a rota
+// /quiz com a pagina da campanha vivia no bundle de entrada e o passo "Record
+// the performance budget evidence" do quality.yml, que mede o build de PIOR
+// CASO (tres flags), reprovou com "Bundle de entrada: 356.3 KiB excede o limite
+// de 356 KiB". Folga ~2,7 KiB raw / ~1 KiB Brotli, o mesmo criterio de ~2-3 KiB
+// das recalibracoes anteriores; so ha rota e modulo novos, nenhum legado
+// alterado.
 const BUDGET_LIMITS = {
   cssRaw: 257,
   cssBrotli: 46,
   javascriptRaw: 1357,
   javascriptRawWorstCase: 1366,
   javascriptBrotli: 395,
-  javascriptBrotliWorstCase: 397,
-  entryRaw: 356,
-  entryBrotli: 99,
+  javascriptBrotliWorstCase: 399,
+  entryRaw: 359,
+  entryBrotli: 100,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };
