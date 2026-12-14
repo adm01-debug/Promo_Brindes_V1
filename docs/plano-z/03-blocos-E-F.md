@@ -30,7 +30,7 @@ Toca: `src/lib/swipeStyle.ts`, teste · Depende: Z-112 · Gate: C, T
 
 ### Z-116 · Resultado do swipe = seleção pronta + cartão
 Toca: `SwipePage.tsx`, `api/og-card.ts` (tipo `swipe`) · Depende: Z-115, Z-092 · Gate: C
-- [ ] Seleção já na gaveta; "mandar para o time" (Z-094); "ver tudo no catálogo"
+- [x] Seleção já na gaveta; "mandar para o time" (Z-094); "ver tudo no catálogo" — o cartão de imagem sai pela capa estática da campanha (Z-092), sem `api/og-card.ts`
 
 ### Z-117 · Swipe fase 3: catálogo inteiro
 Depende: Z-116, sinal do Promo Gifts de banco pronto (ZD-09 anexo) · Gate: C, D
@@ -46,7 +46,7 @@ Depende: Z-112 · Gate: C
 
 ### Z-120 · e2e do swipe
 Toca: `e2e/swipe.mobile.spec.ts` · Depende: Z-116 · Gate: C
-- [ ] 8 cartas por botão, resultado, seleção com 3 itens, compartilhar
+- [x] 8 cartas por botão, resultado, seleção com 3 itens, compartilhar (`e2e/swipe.mobile.spec.ts`, verde em `mobile-chromium`)
 
 ### Z-121 · Índice de uso: regra com fonte
 Objetivo: "teste da gaveta" vira atributo do produto · Toca: `src/lib/usageIndex.ts`, teste, `docs/inventario-afirmacoes/` (fonte ASI 2026: retenção por categoria) · Depende: Z-004 · Gate: C, T

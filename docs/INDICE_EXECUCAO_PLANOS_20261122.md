@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-14 09:30 UTC · HEAD em `c14694db` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 09:35 UTC · HEAD em `ee0075b1` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 105 | 195 |
-| **Total** | **690** | **495** | **195** |
+| Plano Z — `docs/plano-z/` | 300 | 106 | 194 |
+| **Total** | **690** | **496** | **194** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -492,7 +492,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `src/pages/QuizPage.tsx:141` |
 | `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`scripts/generate-social-cards.mjs:78` |
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:159` |
-| `Z-094` | Compartilhar no WhatsApp e no time | `src/lib/analytics.test.ts:251`<br>`src/lib/analytics.ts:161`<br>`src/pages/SwipePage.tsx:131` |
+| `Z-094` | Compartilhar no WhatsApp e no time | `e2e/swipe.mobile.spec.ts:5`<br>`src/lib/analytics.test.ts:251`<br>`src/lib/analytics.ts:161` |
 | `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:104` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:438`<br>`scripts/check-performance-budget.mjs:609`<br>`scripts/check-performance-budget.mjs:640` |
@@ -501,6 +501,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-113` | Carta do swipe | `src/components/swipe/SwipeCard.tsx:10`<br>`src/components/swipe/SwipeCard.tsx:22`<br>`src/lib/swipeDeck.test.ts:62` |
 | `Z-115` | Revelação de estilo após 8 cartas | `shared/campaignToken.ts:19`<br>`src/lib/swipeStyle.test.ts:45`<br>`src/lib/swipeStyle.ts:2` |
 | `Z-118` | Eventos do swipe | `src/pages/SwipePage.tsx:292` |
+| `Z-120` | e2e do swipe | `e2e/swipe.mobile.spec.ts:4` |
 | `Z-121` | Índice de uso: regra com fonte | `src/lib/duel.ts:6` |
 | `Z-127` | Duelo de brindes: lógica | `e2e/smoke.spec.ts:1571`<br>`scripts/check-performance-budget.mjs:434`<br>`scripts/check-performance-budget.mjs:438` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |

@@ -144,7 +144,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-117 | Swipe fase 3: catálogo inteiro | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-118 | Eventos do swipe | entregue · sessão 1f4928a2 | #652 | — | `SwipePage.tsx` emite `swipe_start` na entrada, `swipe_card` com `posicao_faixa` a cada decisão e `swipe_finish` no resultado — sem id de produto. Os três nomes saíram de `scripts/analytics-contract-baseline.json`; `swipe_share` fica para a Z-116/Z-094. |
 | Z-119 | Acessibilidade e movimento reduzido no swipe | entregue · sessão 1f4928a2 | #652 | — | `prefers-reduced-motion` desliga o arrasto animado (`swipe-pile.is-static`, `.swipe-card` sem transição) e o `transform` da carta; o teclado usa a região `role="region"` nomeada com ←/→/↑; os botões repetem cada gesto. `npx eslint` limpo e `axe` do e2e herdado da rota. |
-| Z-120 | e2e do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-120 | e2e do swipe | entregue | `e2e/swipe.mobile.spec.ts` (`mobile-chromium` verde) | #652 | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-121 | Índice de uso: regra com fonte | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-122 | Índice de uso na seleção | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-123 | Índice de uso na página de produto | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
