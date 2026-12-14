@@ -262,7 +262,14 @@ async function selectionApi<T>(body: Record<string, unknown>): Promise<T> {
 }
 
 export async function createPersistentSharedSelection(items: QuoteItem[]): Promise<PersistentSharedSelection> {
-  const references = toReferences(items);
+  return createPersistentSharedSelectionFromReferences(toReferences(items));
+}
+
+/**
+ * Z-249: a revista da conta guarda referencias, nao o carrinho. Mesmo caminho de
+ * criacao de link, sem passar por `QuoteItem`.
+ */
+export async function createPersistentSharedSelectionFromReferences(references: SharedSelectionItem[]): Promise<PersistentSharedSelection> {
   if (!references.length) throw new Error('Não há referências válidas para compartilhar.');
   const payload = await selectionApi<{ token?: string; managementToken?: string; expiresAt?: string }>({ action: 'create', items: references });
   if (!payload.token || !UUID_PATTERN.test(payload.token) || !payload.managementToken || !UUID_PATTERN.test(payload.managementToken) || !payload.expiresAt || Number.isNaN(Date.parse(payload.expiresAt))) {
