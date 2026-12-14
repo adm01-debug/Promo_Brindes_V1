@@ -305,7 +305,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-278 | Teste com os 5 analistas: ideia | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-279 | Ligar `VITE_IDEAS_AI` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-280 | IA v2: catálogo inteiro | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-281 | Esquema e verificador dos cartões de tendência | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-281 | Esquema e verificador dos cartões de tendência | entregue | #574 | b6fa92e4 | `content/schema/tendencia.schema.json` (fonte com URL/data, `recorrente`, `publicadoEm`/`expiraEm`) + `scripts/validate-product-content.mjs:209` (`validateTrendSchema`) e `:220` (`checkTrendRules`) + `tests/validate-product-content.node.mjs:170` (10 casos, inclusive `publicadoEm` de hoje lido como meio-dia local) |
 | Z-282 | Lote inicial: 12 cartões | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-283 | Item tendência no feed e página `/tendencias` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-284 | Rotina semanal de um cartão | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

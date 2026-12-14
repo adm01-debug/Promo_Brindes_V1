@@ -219,10 +219,10 @@ Depende: Z-279, sinal de banco pronto do Promo Gifts · Gate: D, C
 
 ### Z-281 · Esquema e verificador dos cartões de tendência
 Toca: `content/schema/tendencia.schema.json`, `scripts/validate-product-content.mjs` (mesmo script) · Depende: Z-004, Z-137 · Gate: C, T
-- [ ] Campos: título, o que está acontecendo, por que importa para uma campanha, fonte (URL e data), 1–3 SKUs ou categoria, mídia vertical, `publicadoEm`, `expiraEm` (padrão 60 dias)
-- [ ] Campo opcional `recorrente: { mes, dia }`: o cartão volta todo ano nessa data com a fonte marcada "revisar"; `expiraEm` continua obrigatório para cartão não recorrente (Q10)
-- [ ] `publicadoEm` futuro é permitido: o cartão só aparece a partir da data (U13)
-- [ ] Datas `AAAA-MM-DD` são interpretadas como data local ao meio-dia (`parseLocalDate` em `shared/dates.ts`), nunca como UTC; teste com `publicadoEm` igual a hoje (Y04)
+- [x] Campos: título, o que está acontecendo, por que importa para uma campanha, fonte (URL e data), 1–3 SKUs ou categoria, mídia vertical, `publicadoEm`, `expiraEm` (padrão 60 dias)
+- [x] Campo opcional `recorrente: { mes, dia }`: o cartão volta todo ano nessa data com a fonte marcada "revisar"; `expiraEm` continua obrigatório para cartão não recorrente (Q10)
+- [x] `publicadoEm` futuro é permitido: o cartão só aparece a partir da data (U13)
+- [x] Datas `AAAA-MM-DD` são interpretadas como data local ao meio-dia (`parseLocalDate` em `shared/dates.ts`), nunca como UTC; teste com `publicadoEm` igual a hoje (Y04)
 
 ### Z-282 · Lote inicial: 12 cartões
 Toca: `content/tendencias/*.json` · Depende: Z-281, D22 (aceite editorial) · Gate: T
