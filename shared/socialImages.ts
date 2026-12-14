@@ -29,3 +29,9 @@ export function catalogSocialImage(id: CatalogEditorialId | null | undefined): s
 export function occasionSocialImage(id: string | null | undefined): string | undefined {
   return id ? `/images/og/data-${id}.png` : undefined;
 }
+
+// Z-191: capa social da revista compartilhada (/revista/:token). O card e unico
+// porque o link anonimo guarda so o token: o servidor nao conhece empresa nem
+// selecao, entao a capa conta o formato e a assinatura fica com o titulo do Seo.
+// O arquivo sai de scripts/generate-social-cards.mjs (lista `magazines`).
+export const magazineSocialImage = '/images/og/revista-capa.png';

@@ -5,7 +5,7 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { catalogSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { catalogSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
 import { catalogBaseline, catalogIndexDecision } from '../shared/catalogIndexing.js';
@@ -86,7 +86,9 @@ const pages: Record<string, StaticPage> = {
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
   // Z-189: o shell do leitor publico da revista; o conteudo chega pelo SPA e o
   // buscador recebe noindex porque o link e pessoal e temporario.
-  revista: { path: '/revista', title: 'Revista | Promo Brindes', description: 'Revista de brindes montada a partir de uma selecao compartilhada.', noIndex: true },
+  // Z-191: o preview do link e a capa da revista; o titulo real (com o nome da
+  // campanha) chega depois, quando o SPA abre a edicao.
+  revista: { path: '/revista', title: 'Revista | Promo Brindes', description: 'Revista de brindes montada a partir de uma seleção compartilhada.', noIndex: true, image: magazineSocialImage },
   entrar: { path: '/entrar', title: 'Acessar meus orçamentos | Promo Brindes', description: 'Acesse sua Área do Cliente para acompanhar seus briefings.', noIndex: true },
   confirmar: { path: '/auth/confirm', title: 'Confirmar acesso | Promo Brindes', description: 'Conclua seu acesso à Área do Cliente.', noIndex: true },
   senha: { path: '/definir-senha', title: 'Definir senha | Promo Brindes', description: 'Defina sua senha para acessar seus orçamentos.', noIndex: true },
