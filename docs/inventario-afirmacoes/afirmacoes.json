@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 401,
+          "line": 443,
           "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 400,
+          "line": 442,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 204,
+          "line": 217,
           "snippet": "Você não paga nada pelo site."
         }
       ],

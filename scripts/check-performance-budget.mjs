@@ -99,17 +99,25 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // entrada 354,3 / 95,5, entao JS vai a 1383/1392 raw e 405/407 Brotli com a
 // mesma folga de ~3-4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
 const BUDGET_LIMITS = {
-  cssRaw: 263,
+  // Recalibrado em 14/12/2026 de 263/48, 1383/1392 e 405/407, 356/360 e 99 KiB
+  // na entrada para 265/48, 1387/1397 e 407/410, 360/364 e 99 KiB: a main
+  // passou a incluir o indice de uso do brinde (Z-121/Z-122/Z-123 da #654), que
+  // soma `src/lib/usageIndex.ts`, `usageIndexSelection.ts` e os blocos na gaveta
+  // e na ficha. Build de producao medido aqui: CSS 262,5 raw / 46,9 Brotli, JS
+  // 1383,1 / 404,6 e entrada 357,2 / 96,5; com as tres flags persistentes
+  // ligadas (perfil de pior caso, o que a CI mede): CSS 262,5/46,9, JS
+  // 1392,8/407,2 e entrada 360,3/97,1. Folgas de ~2-4 KiB raw / ~1-2 KiB
+  // Brotli, o criterio das recalibracoes anteriores. O teto de Z-111 (o
+  // /escolher somou swipeDeck, swipeStyle, o gesto e a pagina) continua valendo
+  // e ficou absorvido nos numeros acima.
+  cssRaw: 265,
   cssBrotli: 48,
-  // Z-111: a rota /escolher somou `swipeDeck`, `swipeStyle`, o gesto e a
-  // pagina; o build mediu 1370,5 KiB raw, entao os tetos sobem com a mesma
-  // folga de ~4 KiB raw / ~1-2 KiB Brotli das recalibracoes anteriores.
-  javascriptRaw: 1383,
-  javascriptRawWorstCase: 1392,
-  javascriptBrotli: 405,
-  javascriptBrotliWorstCase: 407,
-  entryRaw: 356,
-  entryRawWorstCase: 360,
+  javascriptRaw: 1387,
+  javascriptRawWorstCase: 1397,
+  javascriptBrotli: 407,
+  javascriptBrotliWorstCase: 410,
+  entryRaw: 360,
+  entryRawWorstCase: 364,
   entryBrotli: 99,
   initialBrotli: 150,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.

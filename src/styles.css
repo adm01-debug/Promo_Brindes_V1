@@ -786,6 +786,17 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .product-description__toggle { display: flex; align-items:center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--green-dark); font-size: 0.8rem; font-weight: 750; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
 .product-description__toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
 .product-specs-empty { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+/* Z-123: vida do brinde na ficha — indice com a fonte a vista, nunca numero solto. */
+.product-life { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.product-life h3 { margin: 0 0 12px; font-size: 0.85rem; }
+.product-life__index { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: #3f4540; font-size: 0.8rem; font-weight: 700; }
+.product-life__dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
+.product-life__dots span { width: 9px; height: 9px; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+.product-life__dots span.is-on { background: var(--green-dark); border-color: var(--green-dark); }
+.product-life__resumo { margin: 0 0 10px; color: #505752; font-size: 0.8rem; line-height: 1.6; }
+.product-life__steps { display: grid; gap: 6px; margin: 0; }
+.product-life__steps dt { color: var(--muted); font-size: 0.68rem; font-weight: 650; }
+.product-life__steps dd { margin: 2px 0 0; color: #505752; font-size: 0.8rem; line-height: 1.55; }
 
 .product-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
 
@@ -872,6 +883,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .icon-button { width: 46px; height: 46px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 
+/* Z-122: resumo de uso da selecao — fala do brinde, com a regra a vista. */
+.quote-drawer__usage { margin: 0 28px 12px; padding: 12px 14px; background: #f5f2ea; border-radius: 12px; }
+.quote-drawer__usage p { margin: 0; color: #3f4540; font-size: 0.82rem; font-weight: 700; line-height: 1.5; }
+.quote-drawer__usage small { display: block; margin-top: 6px; color: var(--muted); font-size: 0.72rem; line-height: 1.55; }
+.quote-drawer__usage a { color: var(--green-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .quote-drawer__intro { min-height: 54px; display: flex; align-items:center; justify-content:space-between; padding: 6px 24px; border-bottom: 1px solid var(--line); }
 
 .quote-drawer__notice { display: flex; align-items:center; justify-content:space-between; gap: 12px; margin: 0 28px 4px; padding: 11px 12px; color: #17351f; background: #d9f7dd; border: 1px solid #88ce94; border-radius: 10px; font-size: .72rem; font-weight: 650; line-height: 1.4; }

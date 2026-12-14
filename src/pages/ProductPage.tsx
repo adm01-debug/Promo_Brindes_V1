@@ -32,6 +32,7 @@ import { rankRelatedProducts } from '../lib/catalogRanking';
 import { parseCampaignSelectionFromPath, type CampaignSelection } from '../lib/campaignPresets';
 import { trackFunnelEvent } from '../lib/analytics';
 import { loadProductContent, type ProductContent } from '../lib/productContent';
+import { usageIndex, usageIndexLinha } from '../lib/usageIndex';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { CatalogProduct, ProductColor } from '../types';
@@ -123,18 +124,30 @@ export default function ProductPage() {
     });
   }, [product]);
 
-  // Z-067: o video de uso vem do conteudo editorial do SKU e so ocupa a tela quando existe.
-  const [videoUso, setVideoUso] = useState<ProductContent['videoUso'] | null>(null);
+  // Z-067/Z-123: o conteudo editorial do SKU alimenta o video de uso e a vida do brinde; sem conteudo, nada ocupa a tela.
+  const [content, setContent] = useState<ProductContent | null>(null);
   useEffect(() => {
-    setVideoUso(null);
+    setContent(null);
     const sku = product?.sku;
     if (!sku) return;
     let active = true;
     void loadProductContent(sku)
-      .then((content) => { if (active) setVideoUso(content?.videoUso ?? null); })
-      .catch(() => { if (active) setVideoUso(null); });
+      .then((loaded) => { if (active) setContent(loaded ?? null); })
+      .catch(() => { if (active) setContent(null); });
     return () => { active = false; };
   }, [product?.sku]);
+  const videoUso = content?.videoUso ?? null;
+  const vidaBrinde = content?.vidaDoBrinde;
+  // Z-121/Z-123: indice de uso 1-5 com a fonte que o sustenta, so quando o SKU declara algo.
+  const uso = useMemo(() => usageIndex(content), [content]);
+  const degrausVida = useMemo(
+    () => ([
+      ['umDia', 'No primeiro dia'],
+      ['umaSemana', 'Na primeira semana'],
+      ['umMes', 'Depois de um mes'],
+    ] as const).filter(([chave]) => Boolean(vidaBrinde?.[chave])),
+    [vidaBrinde],
+  );
 
   const categoryName = categories.data.find((category) => category.id === product?.mainCategoryId)?.name;
   const productImages = useMemo(() => {
@@ -252,6 +265,27 @@ export default function ProductPage() {
             <div className="product-overview__description">
               <h2 id="product-overview-title">Sobre o produto</h2>
               <ProductDescription key={product.id} text={product.description || product.shortDescription} summary={product.shortDescription} />
+              {(uso || vidaBrinde) && (
+                <div className="product-life">
+                  <h3>Vida do brinde</h3>
+                  {uso && (
+                    <p className="product-life__index">
+                      <span className="product-life__dots" aria-hidden="true">
+                        {[1, 2, 3, 4, 5].map((degrau) => <span key={degrau} className={degrau <= uso.valor ? 'is-on' : undefined} />)}
+                      </span>
+                      <span>{usageIndexLinha(uso)}</span>
+                    </p>
+                  )}
+                  {vidaBrinde?.resumo && <p className="product-life__resumo">{vidaBrinde.resumo}</p>}
+                  {degrausVida.length > 0 && (
+                    <dl className="product-life__steps">
+                      {degrausVida.map(([chave, rotulo]) => (
+                        <div key={chave}><dt>{rotulo}</dt><dd>{vidaBrinde?.[chave]}</dd></div>
+                      ))}
+                    </dl>
+                  )}
+                </div>
+              )}
             </div>
             <div className="product-overview__specs">
               <h3>Especificações</h3>
