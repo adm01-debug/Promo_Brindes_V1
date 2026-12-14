@@ -253,9 +253,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-237 | Entrar com Google e Microsoft (ZD-06) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-238 | Importar o estado local para a conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-239 | DDL lote ZD-07: tabelas do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-240 | Upload do logo com consentimento | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-241 | Fundo branco → transparente | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-242 | Cores do logo sem IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-240 | Upload do logo com consentimento | entregue | #626 | 1c7463b8 | `src/components/brand/LogoUpload.tsx` (direitos declarados antes de guardar, previa, contraste AA) + `src/lib/brandKit.ts` (2 MB, PNG/JPG/SVG, consentimento) na rota `/estudio` |
+| Z-241 | Fundo branco -> transparente | entregue | #626 | 1c7463b8 | `whiteToAlphaCanvas` dentro de `analyzeLogo` com controle 200-255 (padrao 245) e desfazer; aceita o canvas composto |
+| Z-242 | Cores do logo sem IA | entregue | #626 | 1c7463b8 | `extractPalette` le a paleta do canvas e a UI mostra as 5 cores com a primaria e a secundaria escolhidas a mao |
 | Z-243 | Kit de marca aplicado em tudo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-244 | "Ver com minha marca": motor de composição | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-245 | "Ver com minha marca" na página de produto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
