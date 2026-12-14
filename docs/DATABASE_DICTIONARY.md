@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-12). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-14). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -535,6 +535,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `create_site_contact_request` | `p_payload jsonb, p_request_meta jsonb` | — |
 | `create_site_quote_request` | `p_payload jsonb, p_request_meta jsonb` | — |
 | `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text` | — |
+| `delete_my_brand_kit` | `p_id uuid` | Z-243: remove um kit de marca do auth.uid(). Devolve false quando o id nao pertence a conta (ou ja nao existe). O anexo do logo continua na biblioteca do titular. |
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
@@ -556,6 +557,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `increment_magazine_open` | `p_token text` | Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
+| `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
@@ -581,6 +583,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `revoke_my_brand_kit_consent` | `` | Retirada de consentimento do estudio (Z-253, MG6/I21): apaga a marca e os mockups do titular, enfileira logo e fotos na storage_deletion_queue e registra revoke_consent em subject_right_requests. Identidade pelo e-mail confirmado, como as demais RPCs do titular (20261121110000). |
 | `revoke_site_shared_selection` | `p_token uuid, p_management_token_hash text, p_identifier_hash text` | — |
 | `rls_auto_enable` | `` | Guarda DDL do banco isolado: novas tabelas no schema public nascem com RLS habilitada. Sem EXECUTE para roles da API. |
+| `save_my_brand_kit` | `p_nome text, p_cores jsonb, p_logo_asset_id uuid` | Z-243: cria ou atualiza o kit de marca do auth.uid() pelo nome (ate 80 caracteres, limite de 5 kits por conta), renovando o consentimento. O logo precisa ser anexo do proprio titular e, quando omitido, o anterior e preservado. |
 | `save_my_selection` | `p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer` | — |
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |

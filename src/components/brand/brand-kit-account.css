@@ -1,0 +1,28 @@
+.brand-account { display: grid; gap: 18px; }
+.brand-account__gate { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 20px; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; }
+.brand-account__gate div { flex: 1 1 260px; }
+.brand-account__gate strong { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.brand-account__gate p { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+.brand-account__save { display: grid; gap: 14px; padding: 20px; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; }
+.brand-account__save label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 700; }
+.brand-account__save input[type="text"] { padding: 10px 12px; font: inherit; font-weight: 400; border: 1px solid var(--line); border-radius: 10px; }
+.brand-account__save input[type="text"]:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 1px; }
+.brand-account__consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; line-height: 1.45; cursor: pointer; }
+.brand-account__consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green-dark); }
+.brand-account__actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.brand-account__hint { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.brand-account__status { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--green-dark); font-size: 0.86rem; font-weight: 700; }
+.brand-account__error { margin: 0; padding: 10px 12px; color: var(--danger); background: rgb(163 44 36 / 0.08); border: 1px solid currentColor; border-radius: 10px; font-size: 0.86rem; }
+.brand-account__empty { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--muted); font-size: 0.88rem; }
+.brand-account__list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.brand-account__item { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px; background: var(--paper-deep); border: 1px solid var(--line); border-radius: 12px; }
+.brand-account__identity { flex: 1 1 220px; }
+.brand-account__identity strong { display: block; font-family: var(--font-display); font-size: 1rem; }
+.brand-account__identity span { color: var(--muted); font-size: 0.8rem; }
+.brand-account__swatches { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.brand-account__swatches li { display: grid; gap: 4px; justify-items: center; font-size: 0.7rem; }
+.brand-account__swatches span { width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 8px; }
+.brand-account__swatches code { font-size: 0.68rem; color: var(--ink-soft); }
+.brand-account__spin { animation: brand-account-spin 1s linear infinite; }
+@keyframes brand-account-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .brand-account__spin { animation: none; } }
