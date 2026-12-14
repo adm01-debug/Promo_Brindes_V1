@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogProduct } from '../types';
-import { createPersistentSharedSelection, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, revokePersistentSharedSelection, SHARED_SELECTION_TIMEOUT_MS, sharedSelectionUrl } from './sharedSelection';
+import { createPersistentSharedSelection, createPersistentSharedSelectionFromReferences, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, normalizeSharedSelectionBranding, revokePersistentSharedSelection, SHARED_SELECTION_TIMEOUT_MS, sharedSelectionUrl } from './sharedSelection';
 
 const item = {
   key: '11111111-1111-4111-8111-111111111111::variante-azul',
@@ -127,9 +127,34 @@ describe('sharedSelection', () => {
     if (!createCall) throw new Error('A criação persistente esperada não ocorreu.');
     expect(JSON.stringify(createCall[1])).not.toContain('Garrafa');
 
-    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({ items: [{ id: item.productId, q: 25, v: 'azul' }], expiresAt });
+    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({ items: [{ id: item.productId, q: 25, v: 'azul' }], expiresAt, branding: null });
+
     await expect(revokePersistentSharedSelection(token)).resolves.toBe(true);
     expect(managedSharedSelectionToken(token)).toBeNull();
+
+    // Z-243: a marca da conta viaja com o link e volta normalizada na leitura.
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      token,
+      managementToken,
+      expiresAt,
+    }), { status: 201 }));
+    await createPersistentSharedSelectionFromReferences([{ id: item.productId, q: 100, v: 'azul' }], { marca: '  Atelie Aurora  ', principal: '#AABBCC', paleta: ['#112233', 'roxo'] });
+    const brandingCall = fetchMock.mock.calls[fetchMock.mock.calls.length - 1];
+    if (!brandingCall) throw new Error('A criacao com marca nao ocorreu.');
+    expect(JSON.parse(String(brandingCall[1]?.body)).branding).toEqual({ marca: 'Atelie Aurora', paleta: ['#112233'], principal: '#aabbcc' });
+
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      items: [{ id: item.productId, q: 25, v: 'azul' }],
+      expiresAt,
+      branding: { marca: 'Atelie Aurora', principal: '#aabbcc', chaveDesconhecida: 'x' },
+    }), { status: 200 }));
+    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({
+      items: [{ id: item.productId, q: 25, v: 'azul' }],
+      expiresAt,
+      branding: { marca: 'Atelie Aurora', principal: '#aabbcc' },
+    });
+
+    expect(normalizeSharedSelectionBranding({ marca: '   ', paleta: ['roxo'], principal: 'azul' })).toBeNull();
   });
 
   // D29: shared_selection_not_found vira null (link expirado/revogado), nunca

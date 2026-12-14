@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-14 17:02 UTC · HEAD em `700a001e` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-14 18:12 UTC · HEAD em `0c4bf53d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -51,13 +51,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:402` |
 | `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:436`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:116` |
 | `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:436`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:137` |
-| `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:52`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:110` |
+| `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:91`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:154` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:4`<br>`api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:40` |
 | `E-012` | Schema Zod do webhook do WhatsApp | `api/_lib/schemas/whatsappEvent.ts:4`<br>`api/_lib/schemas/whatsappEvent.ts:35`<br>`api/notification-events-whatsapp.ts:26` |
 | `E-013` | Schema Zod dos parâmetros das rotas de HTML | `api/_lib/schemas/pages.ts:4`<br>`api/product-page.ts:63`<br>`api/site-page.ts:145` |
-| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:280`<br>`tests/api/contracts/validation-matrix.contract.test.ts:396` |
+| `E-014` | Matriz table-driven de validação por endpoint | `tests/api/contracts/validation-matrix.contract.test.ts:12`<br>`tests/api/contracts/validation-matrix.contract.test.ts:280`<br>`tests/api/contracts/validation-matrix.contract.test.ts:397` |
 | `E-015` | Casos de campo ausente em todos os blocos obrigatórios | `tests/api/contracts/validation-matrix.contract.test.ts:138` |
 | `E-016` | Casos de tipo incorreto por campo | `tests/api/contracts/validation-matrix.contract.test.ts:68`<br>`tests/api/contracts/validation-matrix.contract.test.ts:213`<br>`tests/api/contracts/validation-matrix.contract.test.ts:216` |
 | `E-017` | Casos de valor vazio e só espaços | `tests/api/contracts/validation-matrix.contract.test.ts:138` |
@@ -72,7 +72,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-026` | Relógio fixo na verificação de assinatura | `tests/api/notification-events-resend.test.ts:7`<br>`tests/api/webhookSignature.test.ts:14` |
 | `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:203`<br>`tests/api/commercial-alerts-cron.test.ts:215`<br>`tests/api/commercial-alerts-cron.test.ts:228` |
 | `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:311`<br>`tests/api/notification-events-resend.test.ts:312`<br>`tests/api/notification-events-resend.test.ts:322` |
-| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:78`<br>`tests/api/shared-selections.test.ts:254`<br>`tests/api/shared-selections.test.ts:267` |
+| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:78`<br>`tests/api/shared-selections.test.ts:342`<br>`tests/api/shared-selections.test.ts:355` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:293`<br>`tests/api/customer-proposals.test.ts:128` |
 | `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:819`<br>`tests/api/lead-requests.test.ts:831` |
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
@@ -101,7 +101,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:151`<br>`api/notification-events-whatsapp.ts:131`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:47`<br>`api/notification-events-whatsapp.ts:58`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:19`<br>`api/notification-events-whatsapp.ts:145`<br>`tests/api/notification-events-whatsapp.test.ts:359` |
-| `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:139`<br>`tests/api/serverless-hardening.test.ts:24` |
+| `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:179`<br>`tests/api/serverless-hardening.test.ts:24` |
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
 | `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:57`<br>`api/briefing-assets.ts:178` |
 | `E-061` | Preview por URL de branch recebe 403 nos formulários | `api/_lib/siteOrigin.ts:4`<br>`tests/api/site-origin.test.ts:88` |
@@ -113,7 +113,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:115`<br>`src/lib/customerAccount.ts:136` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:266` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
-| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:208`<br>`src/lib/sharedSelection.ts:238` |
+| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:233`<br>`src/lib/sharedSelection.ts:249` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:411` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:424` |
@@ -534,9 +534,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-240` | Upload do logo com consentimento | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:23`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:184` |
 | `Z-241` | Fundo branco → transparente | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql:1`<br>`src/components/brand/LogoUpload.tsx:41` |
 | `Z-242` | Cores do logo sem IA | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql:1`<br>`src/components/brand/LogoUpload.tsx:42` |
-| `Z-243` | Kit de marca aplicado em tudo | `scripts/check-performance-budget.mjs:24`<br>`scripts/check-performance-budget.mjs:31`<br>`scripts/check-performance-budget.mjs:127` |
+| `Z-243` | Kit de marca aplicado em tudo | `api/_lib/sharedSelections.ts:25`<br>`api/_lib/sharedSelections.ts:38`<br>`scripts/check-performance-budget.mjs:24` |
 | `Z-244` | "Ver com minha marca": motor de composição | `src/lib/brandKit.ts:118` |
-| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:150`<br>`api/shared-selections.ts:71`<br>`scripts/check-performance-budget.mjs:37` |
+| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:191`<br>`api/shared-selections.ts:71`<br>`scripts/check-performance-budget.mjs:37` |
 | `Z-253` | Apagamento e exportação cobrem o estúdio | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:21`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:22`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:422` |
 | `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14` |

@@ -11,6 +11,7 @@ import { magazineFromQuoteItems } from '../lib/magazineFromSelection';
 import { MAGAZINE_MODEL_SPECS, magazineModelSpec } from '../lib/pg4/magazine/models';
 import type { MagazineEdition } from '../lib/pg4/magazine/types';
 import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionTokens } from '../lib/sharedSelection';
+import type { SharedSelectionBranding } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { magazineSocialImage } from '../../shared/socialImages';
@@ -58,6 +59,8 @@ export default function MagazinePage() {
   const spec = magazineModelSpec(searchParams.get('modelo'));
   const [phase, setPhase] = useState<Phase>('carregando');
   const [edition, setEdition] = useState<MagazineEdition | null>(null);
+  // Z-243: marca que veio no link, para a capa assinar com quem enviou.
+  const [linkBranding, setLinkBranding] = useState<SharedSelectionBranding | null>(null);
   const [current, setCurrent] = useState(0);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [feedback, setFeedback] = useState('');
@@ -95,6 +98,7 @@ export default function MagazinePage() {
         ]);
         if (controller.signal.aborted) return;
         const hydration = hydrateSharedSelectionDetails(shared.items, products);
+        setLinkBranding(shared.branding);
         const categoryByProduct = new Map(products.map((product) => [product.id, product.categoryId ?? '']));
         const categoryNames = new Map(categories.map((category) => [category.id, category.name]));
         setEdition(magazineFromQuoteItems({
@@ -106,6 +110,8 @@ export default function MagazinePage() {
           }),
           categories: categoryNames,
           expiresAt: shared.expiresAt || null,
+          // Z-243: a marca que veio no link veste a revista, sem depender de conta.
+          accent: shared.branding?.principal ?? shared.branding?.paleta?.[0] ?? null,
           model: spec.id,
           unavailable: hydration.unavailableProductReferences.length + hydration.unavailableVariantReferences.length,
         }));
@@ -330,6 +336,7 @@ export default function MagazinePage() {
                   page={page}
                   edition={edition}
                   total={total}
+                  brand={linkBranding?.marca ?? null}
                   favorite={favorites.includes(page.index)}
                   onToggleFavorite={toggleFavorite}
                 />

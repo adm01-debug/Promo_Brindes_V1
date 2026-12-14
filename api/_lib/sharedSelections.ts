@@ -22,6 +22,45 @@ export type SharedSelectionReference = {
   ku?: number;
 };
 
+// Z-243: marca que a revista leva no link; as mesmas quatro chaves aceitas em
+// site_private.magazine_branding_is_valid.
+export type SharedSelectionBranding = {
+  marca?: string;
+  paleta?: string[];
+  principal?: string;
+  secundaria?: string;
+};
+
+const BRANDING_HEX = /^#[0-9a-f]{6}$/i;
+const MAX_BRANDING_BYTES = 2048;
+
+/**
+ * Z-243: o servidor so repassa o contrato fechado da marca. Valor invalido vira
+ * ausencia, para o link continuar valido e a revista cair no padrao.
+ */
+export function normalizeSharedSelectionBranding(value: unknown): SharedSelectionBranding | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const source = value as Record<string, unknown>;
+  const marca = typeof source.marca === 'string' ? source.marca.trim().slice(0, 80) : '';
+  if (marca && hasUnsafeDisplayControls(marca)) return null;
+  const paleta = Array.isArray(source.paleta)
+    ? source.paleta
+      .filter((cor): cor is string => typeof cor === 'string' && BRANDING_HEX.test(cor))
+      .slice(0, 5)
+      .map((cor) => cor.toLowerCase())
+    : [];
+  const principal = typeof source.principal === 'string' && BRANDING_HEX.test(source.principal) ? source.principal.toLowerCase() : '';
+  const secundaria = typeof source.secundaria === 'string' && BRANDING_HEX.test(source.secundaria) ? source.secundaria.toLowerCase() : '';
+  const branding: SharedSelectionBranding = {
+    ...(marca ? { marca } : {}),
+    ...(paleta.length ? { paleta } : {}),
+    ...(principal ? { principal } : {}),
+    ...(secundaria ? { secundaria } : {}),
+  };
+  if (!Object.keys(branding).length || Buffer.byteLength(JSON.stringify(branding)) > MAX_BRANDING_BYTES) return null;
+  return branding;
+}
+
 function hash(value: string) {
   return createHash('sha256').update(value).digest('hex');
 }
@@ -113,7 +152,7 @@ async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs
   }
 }
 
-export async function createSharedSelection(items: unknown, metadata: RequestMetadata) {
+export async function createSharedSelection(items: unknown, metadata: RequestMetadata, branding?: unknown) {
   const references = normalizeSharedSelectionReferences(items);
   const managementToken = randomUUID();
   const config = getSiteDatabaseConfig();
@@ -121,6 +160,7 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
     p_items: references,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(metadata.ip, config.requestHashSalt),
+    p_branding: normalizeSharedSelectionBranding(branding),
   });
   if (!result.token || !UUID_PATTERN.test(result.token) || !result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) {
     throw new SiteDatabaseError('O serviço não confirmou um link válido.', 'invalid_shared_selection_response');
@@ -131,7 +171,7 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
 export async function readSharedSelection(token: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const config = getSiteDatabaseConfig();
-  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string } | null>('get_site_shared_selection', {
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; branding?: unknown } | null>('get_site_shared_selection', {
     p_token: token,
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
@@ -144,7 +184,8 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
     throw new SiteDatabaseError('Este link não está disponível agora.', 'invalid_shared_selection_response');
   }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
-  return { items, expiresAt: result.expiresAt };
+  const branding = normalizeSharedSelectionBranding(result.branding);
+  return { items, expiresAt: result.expiresAt, ...(branding ? { branding } : {}) };
 }
 
 // Contador de aberturas da revista (Z-249). O analytics nao identifica o token,

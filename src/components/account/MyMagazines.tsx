@@ -109,7 +109,7 @@ export function MyMagazines() {
     let linkFalhou = false;
     if (comLink) {
       try {
-        token = (await createPersistentSharedSelectionFromReferences(items)).token;
+        token = (await createPersistentSharedSelectionFromReferences(items, branding)).token;
       } catch {
         linkFalhou = true;
       }

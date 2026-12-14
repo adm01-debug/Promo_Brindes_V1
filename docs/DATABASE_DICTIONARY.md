@@ -469,6 +469,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `revoked_at` | `timestamp with time zone` | — |
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
+| `branding` | `jsonb` | — |
 
 ### `site_private.site_rate_limits`
 
@@ -534,7 +535,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `create_my_briefing_asset` | `p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text` | Titular reserva um anexo de briefing (logo ou referencia). Limite por conta: 10 arquivos e 50 MB somando o tamanho que existe no Storage com o que sera enviado nesta tentativa; a confirmacao D11/PF-35 regrava o arquivo limpo e abate size_bytes, e a reserva nao pode voltar a cobrar o original. Caminho, MIME e nome sao normalizados aqui. Erros: invalid_briefing_asset, briefing_asset_limit_reached. |
 | `create_site_contact_request` | `p_payload jsonb, p_request_meta jsonb` | — |
 | `create_site_quote_request` | `p_payload jsonb, p_request_meta jsonb` | — |
-| `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text` | — |
+| `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb` | Z-243: cria o link revogavel de uma selecao (1 a 50 referencias) e guarda a marca da revista que o acompanha, com limite de 12 links por hora por solicitante. |
 | `delete_my_brand_kit` | `p_id uuid` | Z-243: remove um kit de marca do auth.uid(). Devolve false quando o id nao pertence a conta (ou ja nao existe). O anexo do logo continua na biblioteca do titular. |
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
