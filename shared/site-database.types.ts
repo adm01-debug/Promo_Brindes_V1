@@ -118,6 +118,7 @@ export type Database = {
       }
       create_site_shared_selection: {
         Args: {
+          p_branding?: Json
           p_identifier_hash: string
           p_items: Json
           p_management_token_hash: string
@@ -1525,6 +1526,7 @@ export type Database = {
       }
       shared_selections: {
         Row: {
+          branding: Json | null
           created_at: string
           expires_at: string
           items: Json
@@ -1534,6 +1536,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          branding?: Json | null
           created_at?: string
           expires_at?: string
           items: Json
@@ -1543,6 +1546,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          branding?: Json | null
           created_at?: string
           expires_at?: string
           items?: Json
@@ -1745,6 +1749,10 @@ export type Database = {
       }
       normalize_email: { Args: { p_email: string }; Returns: string }
       normalize_selection_references: { Args: { p_items: Json }; Returns: Json }
+      normalize_shared_selection_branding: {
+        Args: { p_branding: Json }
+        Returns: Json
+      }
       notification_consent_withdrawn: {
         Args: {
           p_audience: string

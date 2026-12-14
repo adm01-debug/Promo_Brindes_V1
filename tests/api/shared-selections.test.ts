@@ -95,6 +95,50 @@ describe('links persistentes de seleção', () => {
     expect(read.result.body).toMatchObject({ items: [alternative] });
   });
 
+  // Z-243: a marca da conta acompanha o link; so o contrato fechado chega ao banco.
+  it('leva a marca da conta no link e devolve na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        items: [item],
+        expiresAt: '2026-10-11T12:00:00.000Z',
+        branding: { marca: 'Atelie Aurora', principal: '#aabbcc', inventado: 'x' },
+      })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: '  Atelie Aurora  ', principal: '#AABBCC', paleta: ['#112233', 'roxo'], extra: 'ignorado' },
+    }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
+    expect(sent.p_branding).toEqual({ marca: 'Atelie Aurora', paleta: ['#112233'], principal: '#aabbcc' });
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toMatchObject({ items: [item], branding: { marca: 'Atelie Aurora', principal: '#aabbcc' } });
+    expect(JSON.stringify(read.result.body)).not.toContain('inventado');
+  });
+
+  it('marca invalida nao impede o link nem aparece na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z', branding: { marca: '\u202eAtelie' } })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({ action: 'create', items: [item], branding: { principal: 'azul', paleta: ['roxo'] } }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)).p_branding).toBeNull();
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toEqual({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z' });
+  });
   it.each([
     ['kit unitário', [kitItem]],
     ['nome divergente', [kitItem, { ...secondKitItem, kn: 'Outro kit' }]],
@@ -230,6 +274,50 @@ describe('links persistentes de seleção', () => {
     expect(retry.result.body).toMatchObject({ expiresAt: '2030-01-01T00:00:00.000Z' });
   });
 
+  // Z-243: a marca da conta acompanha o link; so o contrato fechado chega ao banco.
+  it('leva a marca da conta no link e devolve na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        items: [item],
+        expiresAt: '2026-10-11T12:00:00.000Z',
+        branding: { marca: 'Atelie Aurora', principal: '#aabbcc', inventado: 'x' },
+      })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: '  Atelie Aurora  ', principal: '#AABBCC', paleta: ['#112233', 'roxo'], extra: 'ignorado' },
+    }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
+    expect(sent.p_branding).toEqual({ marca: 'Atelie Aurora', paleta: ['#112233'], principal: '#aabbcc' });
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toMatchObject({ items: [item], branding: { marca: 'Atelie Aurora', principal: '#aabbcc' } });
+    expect(JSON.stringify(read.result.body)).not.toContain('inventado');
+  });
+
+  it('marca invalida nao impede o link nem aparece na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z', branding: { marca: '\u202eAtelie' } })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({ action: 'create', items: [item], branding: { principal: 'azul', paleta: ['roxo'] } }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)).p_branding).toBeNull();
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toEqual({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z' });
+  });
   it.each([
     ['q booleano', [{ ...item, q: true }]],
     ['q texto', [{ ...item, q: '5' }]],
