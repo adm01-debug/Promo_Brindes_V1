@@ -1,4 +1,4 @@
-import {ArrowRight, Check, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
+import {ArrowRight, Check, ChevronDown, ChevronUp, Copy, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
@@ -259,7 +259,7 @@ export function QuoteDrawer() {
             </label>
             <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>
             <div className="quote-drawer__items">
-              {cart.items.map((item) => (
+              {cart.items.map((item, index) => (
                 <article className="drawer-item" key={item.key}>
                   <Link to={`/produto/${item.slug}`} className="drawer-item__image" aria-label={`Abrir ${item.name}`}>
                     <img src={item.imageUrl} alt="" width="96" height="96" loading="lazy" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
@@ -326,9 +326,19 @@ export function QuoteDrawer() {
                     {!item.kitGroupId && item.minQuantity > 1 && <small>Mín. {item.minQuantity.toLocaleString('pt-BR')} un.</small>}
                     {quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}
                   </div>
-                  <button className="drawer-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}>
-                    <Trash2 size={17} />
-                  </button>
+                  <div className="drawer-item__actions">
+                    <div className="drawer-item__move" role="group" aria-label={`Ordem de ${item.name} na seleção`}>
+                      <button type="button" disabled={index === 0} onClick={() => cart.moveItem(item.key, -1)} aria-label={`Mover ${item.name} para cima`}>
+                        <ChevronUp size={17} />
+                      </button>
+                      <button type="button" disabled={index === cart.items.length - 1} onClick={() => cart.moveItem(item.key, 1)} aria-label={`Mover ${item.name} para baixo`}>
+                        <ChevronDown size={17} />
+                      </button>
+                    </div>
+                    <button className="drawer-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}>
+                      <Trash2 size={17} />
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
