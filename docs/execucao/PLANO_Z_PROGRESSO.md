@@ -132,7 +132,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-105 | Validação do formulário ao digitar (CA075) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-106 | Mensagens de falha que ajudam (CA089, D29) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-107 | Rascunho sobrevive à falha e ao fechamento | entregue | #569 | - | `src/lib/quoteDraft.ts` mantém `MAX_AGE_MS = 7 dias` e `QUOTE_DRAFT_RETENTION_LABEL`; `QuotePage.context.test.tsx:146` prova o aviso "salvos por 7 dias neste navegador" |
-| Z-108 | Progresso que reconhece (Experiência 9) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-108 | Progresso que reconhece (Experiência 9) | entregue | #568 | d2de477c | `src/lib/progressTrail.ts` (etapas + frase calculada das categorias reais, `KIT_CATEGORY_THRESHOLD = 3`) + `src/components/ProgressTrail.tsx` montado em `src/components/Layout.tsx:366`; `src/components/ProgressTrail.test.tsx`; `npm run persuasion:check` aprova o arquivo |
 | Z-109 | e2e de erros e progresso | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-110 | Relatório do bloco D e ligar `VITE_QUIZ_V2` | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-111 | Gesto de arrastar reutilizável | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
