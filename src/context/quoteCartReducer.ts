@@ -27,7 +27,9 @@ export type CartAction =
   | { type: 'selection-title'; title?: string }
   | { type: 'decision-group'; key: string; group: 'primary' | 'alternative' }
   /** Z-073: motivo opcional do item, guardado só na seleção local. */
-  | { type: 'reason'; key: string; motivo?: string };
+  | { type: 'reason'; key: string; motivo?: string }
+  /** Z-193: ordem dos itens na selecao e na revista (G14). */
+  | { type: 'move'; key: string; delta: 1 | -1 };
 
 const initialState: CartState = { items: [] };
 
@@ -135,6 +137,27 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
         return { ...item, motivo };
       });
       return changed ? { ...state, items } : state;
+    }
+    case 'move': {
+      // Os componentes de um mesmo kit andam juntos: a revista nunca separa o kit.
+      type Bloco = { chave: string; itens: QuoteItem[] };
+      const blocos = state.items.reduce<Bloco[]>((lista, item) => {
+        const chave = item.kitGroupId ? `kit:${item.kitGroupId}` : `item:${item.key}`;
+        const atual = lista[lista.length - 1];
+        if (atual && atual.chave === chave) atual.itens.push(item);
+        else lista.push({ chave, itens: [item] });
+        return lista;
+      }, []);
+      const posicao = blocos.findIndex((bloco) => bloco.itens.some((item) => item.key === action.key));
+      if (posicao < 0) return state;
+      const destino = posicao + action.delta;
+      if (destino < 0 || destino >= blocos.length) return state;
+      const reordenados = blocos.map((bloco, indice) => {
+        if (indice === posicao) return blocos[destino] ?? bloco;
+        if (indice === destino) return blocos[posicao] ?? bloco;
+        return bloco;
+      });
+      return { ...state, items: reordenados.flatMap((bloco) => bloco.itens) };
     }
     case 'decision-group':
       return {
