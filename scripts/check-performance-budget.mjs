@@ -53,6 +53,13 @@ const rawBytes = (kilobytes) => kilobytes * 1024;
 // MagazinePrintPage com o modulo src/lib/magazineFromSelection.ts; o build de
 // producao desta branch mediu JS 1326,8 KiB raw / 386,0 Brotli. Folgas ~5,2/~6,7
 // KiB no raw e ~2,0/~2,6 no Brotli, o criterio das recalibracoes anteriores.
+// Recalibrado em 14/12/2026 de 344/94 para 346/96 KiB na entrada: a Z-193
+// ("Ver como revista" com a previa dos quatro modelos) trouxe
+// src/components/magazine/MagazineModelPreview.tsx e src/lib/magazineModelPreference.ts
+// para a gaveta, que vive no bundle de entrada; o build de producao desta branch
+// mediu entrada 350,3 raw / 94,5 Brotli. Folgas ~1,7/~1,5 KiB, o criterio das
+// recalibracoes anteriores. CSS 246,2 raw / 43,2 Brotli e JS 1327,8 raw / 385,7
+// Brotli seguem dentro dos tetos de 249/44 e 1332/388.
 const BUDGET_LIMITS = {
   cssRaw: 249,
   cssBrotli: 44,
@@ -60,8 +67,8 @@ const BUDGET_LIMITS = {
   javascriptRawWorstCase: 1341,
   javascriptBrotli: 388,
   javascriptBrotliWorstCase: 390,
-  entryRaw: 344,
-  entryBrotli: 94,
+  entryRaw: 346,
+  entryBrotli: 96,
   initialBrotli: 150,
   largestAsyncBrotli: 50,
 };
