@@ -24,6 +24,11 @@ export const STORAGE_KEYS = {
   // Z-080: escolha da versao classica no celular, com prazo de 7 dias.
   feedClassic: { name: 'promo-brindes:feed-classic:v1', storage: 'local', personal: false },
   // Z-111: onde a pessoa parou no baralho e o que ja decidiu nesta aba.
+  swipeCampaign: {
+    name: 'promo-brindes:swipe-campaign:v1',
+    storage: 'session',
+    personal: false,
+  },
   swipeProgress: { name: 'promo-brindes:swipe-progress:v1', storage: 'session', personal: false },
   quoteAttempt: { name: 'promo-brindes:quote-attempt', storage: 'session', personal: true },
   contactAttempt: { name: 'promo-brindes:contact-attempt', storage: 'session', personal: true },

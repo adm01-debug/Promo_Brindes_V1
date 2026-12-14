@@ -14,6 +14,7 @@ const outDir = join(root, 'public', 'images', 'og');
 const catalogsSiteLabel = 'promo-brindes-v1.vercel.app/catalogos';
 const occasionsSiteLabel = 'promo-brindes-v1.vercel.app/datas-comemorativas';
 const magazinesSiteLabel = 'promo-brindes-v1.vercel.app/revista';
+const campaignsSiteLabel = 'promo-brindes-v1.vercel.app/campanha';
 
 const collections = [
   { id: 'onboarding-com-cultura', eyebrow: 'People experience', title: 'Onboarding com cultura', description: 'Boas-vindas que apresentam a empresa antes mesmo da primeira reunião.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
@@ -72,6 +73,13 @@ const occasions = [
 // no HTML quando o SPA abre a edicao. O mapa de runtime e shared/socialImages.ts.
 const magazines = [
   { id: 'capa', eyebrow: 'Revista', title: 'Sua seleção em revista', description: 'Um catálogo montado a partir da sua seleção, pronto para apresentar, aprovar e imprimir.', palette: { background: '#111411', accent: '#d9ff3f', ink: '#f7f4ea' } },
+];
+
+// Z-092: capa social do resultado da campanha (/campanha/:token). Card unico
+// pelo mesmo motivo da revista: o link guarda so o token. O mapa de runtime e
+// shared/socialImages.ts.
+const campaigns = [
+  { id: 'capa', eyebrow: 'Modo escolha', title: 'Uma seleção para o time', description: 'Produtos escolhidos a dedo no Modo escolha, com estilo definido e próximos passos para orçar.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
 ];
 
 async function fontFace(family, file) {
@@ -150,6 +158,7 @@ async function main() {
     await renderCards(page, collections, 'colecao', catalogsSiteLabel, fonts);
     await renderCards(page, occasions, 'data', occasionsSiteLabel, fonts);
     await renderCards(page, magazines, 'revista', magazinesSiteLabel, fonts);
+    await renderCards(page, campaigns, 'campanha', campaignsSiteLabel, fonts);
   } finally {
     await browser.close();
   }

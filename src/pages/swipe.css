@@ -278,3 +278,53 @@
     transition: none;
   }
 }
+
+/* Z-094: o link da campanha é o próximo passo do resultado — não um botão
+   solto, mas um bloco com nome editável, link e o que ele leva junto. */
+.swipe-team {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border, #e4e4e4);
+  border-radius: 1rem;
+  background: var(--color-surface-soft, #fafafa);
+}
+
+.swipe-team h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.swipe-team p {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-soft, #4a4a4a);
+}
+
+.swipe-team__label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.swipe-team__input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border, #d4d4d4);
+  border-radius: 0.625rem;
+  font: inherit;
+  background: #fff;
+}
+
+.swipe-team__input:focus-visible {
+  outline: 2px solid var(--color-focus, #1a56db);
+  outline-offset: 2px;
+}
+
+.swipe-team__error {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-danger, #b42318);
+}

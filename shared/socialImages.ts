@@ -35,3 +35,9 @@ export function occasionSocialImage(id: string | null | undefined): string | und
 // selecao, entao a capa conta o formato e a assinatura fica com o titulo do Seo.
 // O arquivo sai de scripts/generate-social-cards.mjs (lista `magazines`).
 export const magazineSocialImage = '/images/og/revista-capa.png';
+
+// Z-092: capa social do resultado da campanha (/campanha/:token). Mesmo motivo
+// da revista: o link carrega so o token, entao a capa conta o formato e o nome
+// da campanha vai no <title> quando o SPA abre o resultado.
+// O arquivo sai de scripts/generate-social-cards.mjs (lista `campaigns`).
+export const campaignSocialImage = '/images/og/campanha-capa.png';

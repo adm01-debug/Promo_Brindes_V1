@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUp, RotateCcw, Undo2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, RotateCcw, Share2, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { publicPageMeta } from '../../shared/pageMeta';
@@ -15,6 +15,10 @@ import { useCatalog, useAllCategories } from '../lib/hooks';
 import { SWIPE_MIN_CARDS, buildSwipeDeck, cardWhy } from '../lib/swipeDeck';
 import { swipeStyle } from '../lib/swipeStyle';
 import { STORAGE_KEYS } from '../lib/storageKeys';
+import { campaignBriefLabels } from '../lib/campaignBrief';
+import { cleanCampaignName } from '../lib/campaignResult';
+import { withShareOrigin } from '../lib/shareLanding';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CatalogProduct } from '../types';
 import type { CatalogQuery } from '../lib/catalog';
 import './swipe.css';
@@ -22,6 +26,9 @@ import './swipe.css';
 /** Z-115: depois de oito cartas a tela conta o estilo que apareceu. */
 export const SWIPE_STYLE_AFTER = 8;
 const PROGRESS_KEY = STORAGE_KEYS.swipeProgress.name;
+const CAMPAIGN_LINK_KEY = STORAGE_KEYS.swipeCampaign.name;
+/** Z-093: o nome do link tem o mesmo limite do cartao social. */
+const CAMPAIGN_NAME_LIMIT = 40;
 const CURADOS_QUERY: CatalogQuery = { profile: 'all', skus: CURADOS_SKUS, pageSize: 40 };
 
 interface SwipeDecision {
@@ -121,6 +128,12 @@ export default function SwipePage() {
   const currentIndexRef = useRef(index);
   currentIndexRef.current = index;
 
+  // Z-094: "mandar para o time" gera um link assinado com a campanha, sem gravar
+  // nada no banco e sem dado pessoal. O token mora na sessao, nao no historico.
+  const [share, setShare] = useState<{ status: 'idle' | 'busy' | 'ready' | 'error'; url?: string }>({ status: 'idle' });
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [campaignName, setCampaignName] = useState('');
+
   const savedProducts = useMemo(() => {
     const byId = new Map(deck.cards.map((product) => [product.id, product]));
     return progress.decisions
@@ -129,6 +142,79 @@ export default function SwipePage() {
       .filter((product): product is CatalogProduct => Boolean(product));
   }, [deck.cards, progress.decisions]);
   const style = useMemo(() => swipeStyle(savedProducts, categories.data), [savedProducts, categories.data]);
+
+  /** Z-093/Z-094: pede o token assinado ao servidor e devolve o link absoluto. */
+  const requestCampaignLink = useCallback(async (): Promise<string | null> => {
+    if (share.status === 'ready' && share.url) return share.url;
+    setShare({ status: 'busy' });
+    const payload = {
+      // C04: o nome editado vence; sem ele, a sugestao do estilo vira o nome.
+      n: cleanCampaignName(campaignName) || style?.name || 'Minha campanha',
+      r: campaignBriefLabels(campaign),
+      s: style?.statement,
+      k: savedProducts.slice(0, 3).map((product) => product.sku).filter(Boolean),
+      t: Math.floor(Date.now() / 1000),
+    };
+    try {
+      const response = await fetch('/api/campaign-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(`campaign_token_${response.status}`);
+      const result = (await response.json()) as { token?: string };
+      if (!result.token) throw new Error('campaign_token_empty');
+      const url = `${publicSiteOrigin()}/campanha/${result.token}`;
+      try { window.sessionStorage.setItem(CAMPAIGN_LINK_KEY, url); } catch { /* modo privado sem storage */ }
+      setShare({ status: 'ready', url });
+      return url;
+    } catch {
+      setShare({ status: 'error' });
+      return null;
+    }
+  }, [campaign, campaignName, savedProducts, share.status, share.url, style]);
+
+  const copyCampaignLink = useCallback(async (known?: string, source: 'share' | 'copy' = 'copy') => {
+    const url = known ?? (await requestCampaignLink());
+    if (!url) {
+      setAnnouncement('Não consegui gerar o link agora. Tente de novo em instantes.');
+      return;
+    }
+    // A origem vai colada ao link para a landing de espera contar de onde veio.
+    const tracked = withShareOrigin(url, 'swipe');
+    try {
+      await navigator.clipboard.writeText(tracked);
+      setLinkCopied(true);
+      trackFunnelEvent('swipe_campaign_link', { mode: 'copy' });
+      setAnnouncement(source === 'share'
+        ? 'Link copiado — cole no WhatsApp ou no e-mail do time.'
+        : 'Link copiado.');
+    } catch {
+      setAnnouncement('Não consegui copiar. O link está no botão "Abrir o link".');
+    }
+  }, [requestCampaignLink]);
+  const shareCampaign = useCallback(async () => {
+    const url = await requestCampaignLink();
+    if (!url) {
+      setAnnouncement('Não consegui gerar o link agora. Tente de novo em instantes.');
+      return;
+    }
+    const title = cleanCampaignName(campaignName) || style?.name || 'Minha campanha';
+    const text = `Montei "${title}" no Modo escolha da Promo Brindes. Dá uma olhada:`;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text, url });
+        trackFunnelEvent('swipe_campaign_link', { mode: 'native' });
+        setAnnouncement('Link enviado.');
+        return;
+      } catch (error) {
+        // Cancelou: nada aconteceu, e o link já existe para copiar depois.
+        if ((error as { name?: string }).name === 'AbortError') return;
+      }
+    }
+    await copyCampaignLink(url, 'share');
+  }, [campaignName, copyCampaignLink, requestCampaignLink, style]);
+
   const styleVisible = progress.decisions.length >= SWIPE_STYLE_AFTER || done;
 
   const categoryNameFor = useCallback((product: CatalogProduct) => {
@@ -395,11 +481,66 @@ export default function SwipePage() {
               </button>
               <Link className="swipe-actions__side" to={catalogUrl}>Ver tudo no catálogo</Link>
             </div>
+            {/* Z-094: o proximo passo depois de escolher e levar a selecao para o time. */}
+            <div className="swipe-team">
+              <h3 id="swipe-team-title">Levar a seleção para o time</h3>
+              <p id="swipe-team-help">
+                O link leva o nome da campanha, o estilo e as peças escolhidas. Não vai nome, e-mail nem telefone.
+              </p>
+              <label className="swipe-team__label" htmlFor="swipe-team-name">Nome da campanha</label>
+              <input
+                id="swipe-team-name"
+                className="swipe-team__input"
+                type="text"
+                maxLength={CAMPAIGN_NAME_LIMIT}
+                placeholder={style?.name ?? 'Ex.: Boas-vindas de janeiro'}
+                value={campaignName}
+                onChange={(event) => {
+                  setCampaignName(event.target.value);
+                  // Nome novo pede link novo: o anterior guarda o nome antigo.
+                  if (share.status === 'ready') setShare({ status: 'idle' });
+                }}
+                aria-describedby="swipe-team-help"
+              />
+              <div className="swipe-actions">
+                <button
+                  type="button"
+                  className="swipe-actions__primary"
+                  onClick={() => { void shareCampaign(); }}
+                  disabled={share.status === 'busy'}
+                  aria-describedby="swipe-team-help"
+                >
+                  <Share2 size={16} aria-hidden="true" />
+                  {share.status === 'busy' ? 'Preparando o link...' : 'Mandar para o time'}
+                </button>
+                <button
+                  type="button"
+                  className="swipe-actions__side"
+                  onClick={() => { void copyCampaignLink(); }}
+                  disabled={share.status === 'busy'}
+                >
+                  {linkCopied ? 'Link copiado' : 'Copiar link'}
+                </button>
+                {share.status === 'ready' && share.url && (
+                  <a className="swipe-actions__side" href={withShareOrigin(share.url, 'swipe')} target="_blank" 
+rel="noreferrer">
+                    Abrir o link
+                  </a>
+                )}
+              </div>
+              {share.status === 'error' && (
+                <p className="swipe-team__error" role="alert">
+                  O link não saiu agora. A seleção continua guardada neste navegador.
+                </p>
+              )}
+            </div>
             <button
               type="button"
               className="text-button swipe-undo"
               onClick={() => {
                 update({ ...EMPTY_PROGRESS, tutorialDone: true });
+                setShare({ status: 'idle' });
+                setLinkCopied(false);
                 setAnnouncement('Baralho reiniciado.');
               }}
             >
