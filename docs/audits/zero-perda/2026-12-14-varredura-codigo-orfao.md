@@ -43,6 +43,17 @@ são código de produto. Sobraram **4 candidatos**, todos investigados abaixo.
   `content/datas/README.md` estão **idênticos** (`git hash-object` ==
   `git rev-parse origin/main:<path>`), então o conteúdo entrou por outro
   caminho. `quoteDraft.ts` (#569) e `duel.ts` (#563) também estão na `main`.
+- **Arquivos divergentes da `#563` e da `#569`**: comparados linha a linha com
+  `origin/main` (`diff <(git show <sha>:<path>) <(git show origin/main:<path>)`).
+  Todos os "só na PR" são versões **anteriores** do que a `main` já tem:
+  `src/styles.css` (#563) traz 2 linhas — `.progress-trail__sentence` e
+  `.compare-tray__header-actions > button` — e as duas existem na `main`
+  (`:3053` e `:399-401`, esta última já com `.quote-item__print-reason`
+  acrescentado); `e2e/smoke.spec.ts` (#569) traz 1 teste — "paginar o catálogo
+  leva o foco ao título dos resultados (N-064)" — que está na `main` em
+  `e2e/smoke.spec.ts:2345`; `src/lib/storageKeys.ts` (#569) tem **0 linhas**
+  exclusivas; `docs/INDICE_EXECUCAO_PLANOS_20261122.md` é arquivo regenerado
+  por script nas duas PRs e não conta. Zero conteúdo exclusivo.
 - **`#626`** (Z-240/241/242) é o único caso em que o progresso aponta uma PR
   fechada cujo conteúdo **não** está na `main`; a UI correspondente vive em
   `#630` (aberta), com os 18 arquivos idênticos ao da #626.
