@@ -59,9 +59,15 @@ As 71 restantes caem em três grupos:
 
 `src/lib/image/whiteToAlpha.ts` e `src/lib/image/palette.ts` (com testes, vindos da
 #604/#605 no trem #617) não são importados por nenhuma tela. O fluxo de upload do logo
-do estúdio (Z-240) é que os usa, e ele depende de Z-239 — cuja DDL está na #535,
-aguardando autorização. Não é regressão: é trabalho parcial que continua parado no mesmo
-ponto onde outro agente deixou, e só sai de lá com a DDL liberada.
+do estúdio (Z-240) é que os usa, e ele depende de Z-239, cuja DDL está na #535.
+**Atualizado em 14/12/2026**: a DDL da Z-239 **já está aplicada em produção**. O PostgREST
+do projeto do site (`xlzmclcjdncjfdrjxclt`) expõe 74 funções, entre elas
+`increment_magazine_open()` e `revoke_my_brand_kit_consent()`, que só existem em
+`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql`; e o
+`check_cron_heartbeats()` responde com dados vivos (último OK em 13/12/2026). Logo, o que
+falta não é o banco: é a **tela** (Z-240..Z-242), pronta na PR #626 e travada por dois
+testes que a própria tela quebrou (rota `/estudio` fora do mapa N-196 em
+`src/lib/analytics.test.ts`, e foco do telefone em `QuotePage.context.test.tsx`).
 
 ## Etapas do plano Z com marcador no código e estado "planejada"
 

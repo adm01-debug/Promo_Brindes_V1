@@ -36,6 +36,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const CustomerLoginPage = lazy(() => import('./pages/CustomerLoginPage'));
 const CustomerAccountPage = lazy(() => import('./pages/CustomerAccountPage'));
 const CustomerQuotePage = lazy(() => import('./pages/CustomerQuotePage'));
+const StudioPage = lazy(() => import('./pages/StudioPage'));
 const AuthConfirmPage = lazy(() => import('./pages/AuthConfirmPage'));
 const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
 const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
@@ -211,6 +212,8 @@ export default function App() {
                     <Route path="/definir-senha" element={<SetPasswordPage />} />
                     <Route path="/minha-conta" element={<CustomerAccountPage />} />
                     <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
+                    {/* Z-240: estúdio da marca — logo, fundo branco e paleta sem sair do navegador. */}
+                    <Route path="/estudio" element={<StudioPage />} />
                     <Route path="/admin/orcamentos" element={<BackofficePage />} />
                     <Route path="/admin/contatos" element={<ContactBackofficePage />} />
                     <Route path="*" element={<NotFoundPage />} />

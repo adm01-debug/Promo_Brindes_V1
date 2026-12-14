@@ -1,0 +1,45 @@
+/* Z-240..Z-242: consentimento, antes/depois e paleta do logo. */
+.brand-logo-upload { display: grid; gap: 22px; }
+.brand-logo-upload__consent { display: grid; gap: 10px; padding: 18px 20px; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; }
+.brand-logo-upload__consent label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; line-height: 1.45; cursor: pointer; }
+.brand-logo-upload__consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green-dark); }
+.brand-logo-upload__note { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+.brand-logo-upload__picker { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.brand-logo-upload__hint { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.brand-logo-upload__status { margin: 0; color: var(--ink-soft); font-size: 0.86rem; }
+.brand-logo-upload__status--ok { color: var(--green-dark); font-weight: 700; }
+.brand-logo-upload__error { margin: 0; padding: 10px 12px; color: var(--danger); background: rgb(163 44 36 / 0.08); border: 1px solid currentColor; border-radius: 10px; font-size: 0.86rem; }
+.brand-logo-upload__warning { margin: 0; padding: 10px 12px; color: var(--ink); background: var(--yellow); border: 1px solid var(--ink); border-radius: 10px; font-size: 0.84rem; }
+
+.brand-logo-upload__preview { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.brand-logo-upload__preview figure { display: grid; gap: 8px; place-items: center; margin: 0; padding: 16px; border-radius: 10px; background:
+  linear-gradient(45deg, #e4e1d5 25%, transparent 25%, transparent 75%, #e4e1d5 75%) 0 0 / 16px 16px,
+  linear-gradient(45deg, #e4e1d5 25%, transparent 25%, transparent 75%, #e4e1d5 75%) 8px 8px / 16px 16px,
+  var(--white); }
+.brand-logo-upload__preview img { max-width: 100%; max-height: 190px; width: auto; height: auto; object-fit: contain; }
+.brand-logo-upload__preview figcaption { color: var(--muted); font-size: 0.76rem; text-align: center; }
+.brand-logo-upload__controls { display: grid; gap: 10px; align-content: start; }
+.brand-logo-upload__controls label { font-size: 0.82rem; font-weight: 700; }
+.brand-logo-upload__controls input[type='range'] { width: 100%; accent-color: var(--blue); }
+
+.brand-logo-upload__palette { padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.brand-logo-upload__palette h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 6px; font-size: 1rem; }
+.brand-logo-upload__palette ul { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.brand-logo-upload__palette li { display: grid; gap: 10px; grid-template-columns: 40px auto 1fr auto; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.brand-logo-upload__swatch { width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 8px; }
+.brand-logo-upload__contrast { color: var(--muted); font-size: 0.78rem; }
+.brand-logo-upload__roles { display: flex; gap: 6px; flex-wrap: wrap; }
+.brand-logo-upload__roles button { min-height: 34px; padding: 0 11px; background: var(--white); border: 1px solid var(--ink); border-radius: 999px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+.brand-logo-upload__roles button[aria-pressed='true'] { color: var(--ink); background: var(--green); }
+
+.brand-logo-upload__save { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; padding: 20px; background: var(--paper-deep); border-radius: 12px; }
+.brand-logo-upload__save label { flex-basis: 100%; font-size: 0.82rem; font-weight: 700; }
+.brand-logo-upload__save input[type='text'] { flex: 1 1 220px; min-height: 46px; padding: 0 14px; background: var(--white); border: 1px solid var(--ink); border-radius: 10px; font: inherit; }
+
+@media (max-width: 700px) {
+  .brand-logo-upload__preview { grid-template-columns: 1fr; }
+  .brand-logo-upload__palette li { grid-template-columns: 36px 1fr; }
+  .brand-logo-upload__roles { grid-column: 1 / -1; }
+  .brand-logo-upload__save .button { width: 100%; }
+}

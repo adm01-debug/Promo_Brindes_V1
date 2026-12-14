@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { SavedSelections } from '../components/SavedSelections';
+import { BrandKitCard } from '../components/brand/BrandKitCard';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
@@ -106,6 +107,8 @@ function AccountContent() {
       </div>
       {/* Chaves distintas entre irmãos: repetidas, a troca de titular deixava a seção de A montada ao lado da de B (NOVO-UX-03). */}
       <SavedSelections key={`selections:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda. */}
+      <BrandKitCard />
       <CustomerPrivacySection key={`privacy:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerDataSection key={`data:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       {params.get('senha') === 'alterada' && (

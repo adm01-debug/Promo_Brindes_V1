@@ -90,22 +90,24 @@ function bucketAverage(bucket: Bucket): { r: number; g: number; b: number } | nu
 }
 
 /**
- * Extrai a paleta de um HTMLImageElement já carregado (até 5 cores).
- * Pixels quase-brancos (todos os canais >= 240) são ignorados.
+ * Z-240: aceita o canvas que já saiu da correção de fundo (Z-241), para a
+ * paleta refletir o logo com transparência em vez do original com fundo branco.
  */
 export function extractPalette(
-  img: HTMLImageElement,
+  source: HTMLImageElement | HTMLCanvasElement,
   maxColors = 5,
 ): PaletteResult {
+  const width = source instanceof HTMLCanvasElement ? source.width : source.naturalWidth;
+  const height = source instanceof HTMLCanvasElement ? source.height : source.naturalHeight;
   const canvas = document.createElement('canvas');
-  const scale = Math.min(1, 200 / Math.max(img.naturalWidth, img.naturalHeight));
-  canvas.width = Math.round(img.naturalWidth * scale);
-  canvas.height = Math.round(img.naturalHeight * scale);
+  const scale = Math.min(1, 200 / Math.max(width, height));
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return { colors: [] };
 
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
   const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
   const pixels: Bucket = [];
