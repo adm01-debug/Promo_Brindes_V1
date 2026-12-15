@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "18f235c187cd3838a22742f8f080e5316b287f1b",
+  "sha": "ea2332bbd42da110919bceb0256b3b104619d28f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 21:14 UTC",
-  "files_total": 1388,
-  "code_files": 1002,
-  "code_lines": 148947,
+  "generated_at": "2026-12-15 23:16 UTC",
+  "files_total": 1397,
+  "code_files": 1011,
+  "code_lines": 149927,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "24e53a014c6005aa",
+ "facts_hash": "3e69a53bf4fd1742",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,9 +366,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 498,
-   ".tsx": 233,
-   ".sql": 164,
+   ".ts": 504,
+   ".tsx": 234,
+   ".sql": 166,
    ".mjs": 98,
    ".py": 8,
    ".js": 1
@@ -3177,10 +3177,10 @@
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
+    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
+    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'createdAt', selection.created_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
     "raises": [],
     "tables": [
      "site_private",
@@ -5570,6 +5570,7 @@
    "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
    "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
    "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
+   "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
    "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql"
   ],
   "rls": {
@@ -9243,6 +9244,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "list_my_magazines",
     "objkind": "function",
     "roles": "public, anon, service_role, site_api",
@@ -10772,7 +10789,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 43
+    "deps_count": 48
    },
    {
     "path": "",
@@ -11214,7 +11231,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 41
+    "deps_count": 46
    },
    {
     "path": "/sobre",
@@ -11595,7 +11612,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 147,
+  "components_count": 148,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11888,7 +11905,7 @@
   {
    "module": "api",
    "files": 61,
-   "lines": 8086,
+   "lines": 8147,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -12075,8 +12092,8 @@
   },
   {
    "module": "e2e",
-   "files": 41,
-   "lines": 6860,
+   "files": 42,
+   "lines": 6935,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -12116,6 +12133,7 @@
     "e2e/ideas.mobile.spec.ts",
     "e2e/journey.spec.ts",
     "e2e/kit-journeys.spec.ts",
+    "e2e/kit.mobile.spec.ts",
     "e2e/magazine.mobile.spec.ts",
     "e2e/magazine.print.spec.ts",
     "e2e/navigation.spec.ts",
@@ -12142,7 +12160,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 25976,
+   "lines": 26004,
    "tables": [
     "a",
     "contacts",
@@ -12317,8 +12335,8 @@
   },
   {
    "module": "shared",
-   "files": 30,
-   "lines": 3830,
+   "files": 32,
+   "lines": 3961,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -12339,11 +12357,12 @@
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL, AcceptedPrivacyNoticeVersion",
     "productContentTypes.ts: ProductContentMedia, ProductContent",
+    "sharedSelectionPreview.ts: SharedSelectionPreview, sharedSelectionPreview, sharedSelectionHeadline, sharedSelectionDescription",
     "site-database.types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums",
     "siteMap.ts: SITE_MAP_PATH, siteMapFixedLinks",
     "siteName.ts: SITE_NAME",
     "siteOrigin.ts: FALLBACK_SITE_ORIGIN",
-    "socialImages.ts: catalogSocialImages, catalogSocialImage, occasionSocialImage, magazineSocialImage, campaignSocialImage",
+    "socialImages.ts: catalogSocialImages, catalogSocialImage, occasionSocialImage, magazineSocialImage, campaignSocialImage, kitBoxSocialImage",
     "socialMeta.ts: DEFAULT_SOCIAL_IMAGE, SocialImageSize, socialImageSize, ogTypeForPath",
     "structuredData.ts: META_DESCRIPTION_MAX_LENGTH, PRODUCT_DESCRIPTION_FALLBACK, metaDescription, productMetaDescription, BreadcrumbItem, breadcrumbJsonLd",
     "supplierText.ts: cleanSupplierText"
@@ -12383,6 +12402,8 @@
     "shared/persuasionLimits.ts",
     "shared/privacyNotice.ts",
     "shared/productContentTypes.ts",
+    "shared/sharedSelectionPreview.test.ts",
+    "shared/sharedSelectionPreview.ts",
     "shared/site-database.types.ts",
     "shared/siteMap.ts",
     "shared/siteName.ts",
@@ -12395,8 +12416,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 156,
-   "lines": 27789,
+   "files": 158,
+   "lines": 27847,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -12488,7 +12509,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 502,
+   "lines": 508,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -12525,8 +12546,8 @@
   },
   {
    "module": "src/components",
-   "files": 137,
-   "lines": 13930,
+   "files": 138,
+   "lines": 13997,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12724,8 +12745,8 @@
   },
   {
    "module": "src/lib",
-   "files": 254,
-   "lines": 24386,
+   "files": 256,
+   "lines": 24764,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12881,7 +12902,7 @@
   {
    "module": "src/pages",
    "files": 66,
-   "lines": 12319,
+   "lines": 12398,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -13036,8 +13057,8 @@
   },
   {
    "module": "tests",
-   "files": 155,
-   "lines": 22133,
+   "files": 156,
+   "lines": 22230,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13145,6 +13166,7 @@
     "tests/api/ideas.adversarial.test.ts",
     "tests/api/ideas.test.ts",
     "tests/api/image-metadata.test.ts",
+    "tests/api/kit-packaging.test.ts",
     "tests/api/lead-requests.test.ts",
     "tests/api/llms-full.test.ts",
     "tests/api/maxDuration.test.ts",
@@ -13162,8 +13184,7 @@
     "tests/api/rateLimit.test.ts",
     "tests/api/retention.test.ts",
     "tests/api/robots.test.ts",
-    "tests/api/serverless-hardening.test.ts",
-    "tests/api/shared-selections.test.ts"
+    "tests/api/serverless-hardening.test.ts"
    ]
   }
  ],
@@ -14747,6 +14768,11 @@
     "file": "src/lib/featureFlags.ts",
     "name": "FeatureFlag",
     "values": "feedMobile | quizV2 | swipe | ideasAi | magazine | brandStudio | trendsFeed | catalogoContinuo"
+   },
+   {
+    "file": "src/lib/kitBuilder.ts",
+    "name": "KitBoxFit",
+    "values": "cabe | apertado | nao-cabe | sem-medida"
    },
    {
     "file": "src/lib/magazines.ts",
@@ -16573,6 +16599,10 @@
     "text": "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
    },
    {
+    "file": "api/_lib/schemas/pages.ts",
+    "text": "de dentro dele para o preview; o limite e o mesmo do cliente."
+   },
+   {
     "file": "api/_lib/schemas/whatsappEvent.ts",
     "text": "conferirem a regra num lugar só."
    },
@@ -17091,6 +17121,10 @@
    {
     "file": "src/lib/kitBuilder.ts",
     "text": "* Peças que o cliente precisa comprar de verdade (mínimo x unidades por kit). */"
+   },
+   {
+    "file": "src/lib/kitBuilder.ts",
+    "text": "nenhuma caixa e declarada \"cabe\" no limite exato. Nao ha foto nem SKU aqui:"
    },
    {
     "file": "src/lib/kitBuilder.ts",
@@ -19363,6 +19397,16 @@
     "file": "shared/privacyNotice.ts",
     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
     "value": "'2027-01-11T00:00:00.000Z'"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.ts",
+    "name": "DEFAULT_HEADLINE",
+    "value": "'Seleção compartilhada'"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.ts",
+    "name": "DEFAULT_DESCRIPTION",
+    "value": "'Referências de brindes compartilhadas pela Promo Brindes.'"
    },
    {
     "file": "shared/siteOrigin.ts",
@@ -22158,6 +22202,18 @@
     "line": "* aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a"
    },
    {
+    "file": "src/lib/kitBuilder.ts",
+    "line": "* entre 0% e 15% e \"nao-cabe\" quando nenhuma caixa serve. Sem nenhuma medida no"
+   },
+   {
+    "file": "src/lib/kitBuilder.ts",
+    "line": "* medidas internas menos uma folga de 10% para o papel e o acolchoado, entao"
+   },
+   {
+    "file": "src/lib/kitBuilder.ts",
+    "line": "const fit: KitBoxFit = spareLiters >= smallest.usableVolumeLiters * 0.15 ? 'cabe' : 'apertado';"
+   },
+   {
     "file": "src/lib/productPack.ts",
     "line": "canvas.ops.push(`BT ${fill} rg /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${left.toFixed(2)} ${(PAGE_HEIGHT - top - size * 0.82).toFixed(2)} Tm (${pdfText(text)} …"
    },
@@ -22466,6 +22522,18 @@
    {
     "file": "e2e/kit-journeys.spec.ts",
     "name": "impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018)"
+   },
+   {
+    "file": "e2e/kit.mobile.spec.ts",
+    "name": "monta o kit, escolhe a caixa e escreve o recado que vai para o briefing (Z-174)"
+   },
+   {
+    "file": "e2e/kit.mobile.spec.ts",
+    "name": "o link compartilhado abre a caixa com nome, itens e recado da tampa (Z-176, Z-182)"
+   },
+   {
+    "file": "e2e/kit.mobile.spec.ts",
+    "name": "link com kit sem recado abre a caixa sem inventar mensagem (Z-174, Z-182)"
    },
    {
     "file": "e2e/magazine.mobile.spec.ts",
@@ -23094,6 +23162,30 @@
    {
     "file": "shared/dates.test.ts",
     "name": "mantém o dia do calendário nos meses de borda"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.test.ts",
+    "name": "preview do link de selecao compartilhada (Z-176)"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.test.ts",
+    "name": "le o nome do kit e o recado do token v2"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.test.ts",
+    "name": "le o token v1 em Latin-1"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.test.ts",
+    "name": "ignora token vazio, de versao desconhecida ou quebrado"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.test.ts",
+    "name": "sem kit o titulo e a descricao continuam os padroes"
+   },
+   {
+    "file": "shared/sharedSelectionPreview.test.ts",
+    "name": "com kit o titulo nomeia a caixa e o recado vira a descricao"
    },
    {
     "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
@@ -27864,6 +27956,14 @@
     "name": "link sem marca continua aceito"
    },
    {
+    "file": "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql",
+    "name": "quem abre o link recebe a data de criacao do instantaneo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql",
+    "name": "a data devolvida e a da criacao registrada"
+   },
+   {
     "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
     "name": "link guarda quando o uso do logo foi consentido"
    },
@@ -32257,6 +32357,14 @@
    },
    {
     "file": "src/lib/kitBuilder.test.ts",
+    "name": "Z-174: leva caixa, recado cortado em 140 e embalagem personalizada para cada componente"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "Z-174: sem caixa, recado ou embalagem os campos ficam ausentes, nunca vazios"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
     "name": "não mistura silenciosamente componente de kit com item avulso existente"
    },
    {
@@ -32278,6 +32386,50 @@
    {
     "file": "src/lib/kitBuilder.test.ts",
     "name": "sem componentes nao inventa embalagem"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "kitBoxEstimate"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "caixa pequena e sobra grande: cabe"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "volume quase no limite da caixa: apertado"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "volume acima da maior caixa: nao cabe e sem caixa sugerida"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "item sem medida nao conta no volume e aparece na lista"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "nenhum item medido: sem-medida em vez de afirmar que nao cabe"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "unidades por kit multiplicam o volume"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "modelos de kit por ocasiao (Z-171)"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "todo modelo declara ocasiao e uma categoria para cada espaco obrigatorio"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "as sugestoes sao categorias de catalogo, nao ids de produto"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "os tres modelos continuam com id, nome e descricao unicos"
    },
    {
     "file": "src/lib/kitDraft.test.ts",
@@ -32302,6 +32454,46 @@
    {
     "file": "src/lib/kitDraft.test.ts",
     "name": "estrutura desconhecida é descartada em vez de quebrar a tela"
+   },
+   {
+    "file": "src/lib/kitDraft.test.ts",
+    "name": "caixa, recado e embalagem no rascunho (Z-174)"
+   },
+   {
+    "file": "src/lib/kitDraft.test.ts",
+    "name": "volta com a caixa, o recado cortado em 140 e a embalagem marcada"
+   },
+   {
+    "file": "src/lib/kitDraft.test.ts",
+    "name": "caixa desconhecida cai em "
+   },
+   {
+    "file": "src/lib/kitDraft.test.ts",
+    "name": "sem escolha, a caixa é automática e a embalagem desmarcada"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "kitShareItems (Z-176)"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "link sem kit nao abre caixa"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "nomeia o kit e lista os itens que saem da caixa"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "sem nome gravado usa um texto neutro em vez de undefined"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "leva o recado da tampa para a caixa que abre no link (Z-174)"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "sem recado nao inventa mensagem na caixa"
    },
    {
     "file": "src/lib/localStore.test.ts",
@@ -32988,6 +33180,22 @@
     "name": "nao gera aviso quando a quantidade se mantem"
    },
    {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "caixa e recado do kit no item do orçamento (Z-174)"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "normaliza o nome da caixa e corta o recado em 140 caracteres"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "descarta recado em branco e embalagem que não é booleana verdadeira"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "leva caixa e recado adiante: são parte do pedido, não anotação local"
+   },
+   {
     "file": "src/lib/quoteOrigin.test.ts",
     "name": "origem do retorno do briefing (N-007)"
    },
@@ -33410,6 +33618,14 @@
    {
     "file": "src/lib/sharedSelection.test.ts",
     "name": "serializa apenas referência pública, quantidade e variante"
+   },
+   {
+    "file": "src/lib/sharedSelection.test.ts",
+    "name": "leva o recado da tampa no link e o devolve na composicao hidratada (Z-174)"
+   },
+   {
+    "file": "src/lib/sharedSelection.test.ts",
+    "name": "recado solto, sem composicao, invalida o link e texto longo e cortado em 140"
    },
    {
     "file": "src/lib/sharedSelection.test.ts",
@@ -35126,6 +35342,10 @@
    {
     "file": "src/pages/SharedSelectionPage.test.tsx",
     "name": "link expirado oferece o catálogo, sem repetir e sem copiar"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "avisa de quando e o instantaneo do link"
    },
    {
     "file": "src/pages/SharedSelectionPage.test.tsx",
@@ -38236,6 +38456,22 @@
     "name": "tipo fora da lista volta intacto: quem recusa tipo é a assinatura, não esta função"
    },
    {
+    "file": "tests/api/kit-packaging.test.ts",
+    "name": "caixa e recado do kit na confirmação (Z-174)"
+   },
+   {
+    "file": "tests/api/kit-packaging.test.ts",
+    "name": "o item diz a caixa e o pedido de embalagem personalizada"
+   },
+   {
+    "file": "tests/api/kit-packaging.test.ts",
+    "name": "o recado aparece uma vez, não uma vez por componente"
+   },
+   {
+    "file": "tests/api/kit-packaging.test.ts",
+    "name": "kit sem caixa nem recado não inventa linha"
+   },
+   {
     "file": "tests/api/lead-requests.test.ts",
     "name": "APIs de leads isoladas"
    },
@@ -39201,6 +39437,10 @@
    },
    {
     "file": "tests/api/shared-selections.test.ts",
+    "name": "devolve a data de criacao do instantaneo junto com as referencias"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
     "name": "revoga apenas com a chave de gestão e não aceita origem ou referências forjadas"
    },
    {
@@ -39374,6 +39614,14 @@
    {
     "file": "tests/api/site-page.test.ts",
     "name": "serve a capa da revista compartilhada no shell de /revista/:token"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
+    "name": "Z-176: o shell do link com kit anuncia a caixa e usa o card da caixa"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
+    "name": "Z-176: link de selecao sem kit mantem titulo e capa padrao"
    },
    {
     "file": "tests/api/site-page.test.ts",
@@ -41893,10 +42141,10 @@
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
+    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
+    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'createdAt', selection.created_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
     "raises": [],
     "tables": [
      "site_private",
@@ -49313,6 +49561,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "list_my_magazines",
     "objkind": "function",
     "roles": "public, anon, service_role, site_api",
@@ -50150,7 +50414,7 @@
   },
   "api/notifications.ts": {
    "path": "api/notifications.ts",
-   "lines": 536,
+   "lines": 543,
    "exports": [
     "const OVERALL_TIME_BUDGET_MS",
     "const MIN_TIME_PER_JOB_MS",
@@ -50366,7 +50630,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 338,
+   "lines": 352,
    "exports": [
     "function handler",
     "default async"
@@ -50511,7 +50775,7 @@
   },
   "api/_lib/commercialTeamAlerts.ts": {
    "path": "api/_lib/commercialTeamAlerts.ts",
-   "lines": 430,
+   "lines": 435,
    "exports": [
     "const COMMERCIAL_ALERT_TIMEOUT_MS",
     "const DEFAULT_COMMERCIAL_ALERT_EMAIL",
@@ -50614,7 +50878,7 @@
   },
   "api/_lib/contracts.ts": {
    "path": "api/_lib/contracts.ts",
-   "lines": 576,
+   "lines": 591,
    "exports": [
     "type LeadKind",
     "interface NormalizedQuoteItem",
@@ -50918,7 +51182,7 @@
   },
   "api/_lib/notificationProviders.ts": {
    "path": "api/_lib/notificationProviders.ts",
-   "lines": 212,
+   "lines": 218,
    "exports": [
     "function safeText",
     "function safeDate",
@@ -50992,7 +51256,7 @@
   },
   "api/_lib/notificationTypes.ts": {
    "path": "api/_lib/notificationTypes.ts",
-   "lines": 52,
+   "lines": 55,
    "doc": "Tipos da fila de notificações, compartilhados entre api/notifications.ts e o transporte dos provedores (E-176)."
   },
   "api/_lib/observability.ts": {
@@ -51151,7 +51415,7 @@
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
-   "lines": 303,
+   "lines": 306,
    "exports": [
     "const TIMEOUT_MS",
     "type SharedSelectionReference",
@@ -51385,7 +51649,7 @@
   },
   "api/_lib/schemas/lead.ts": {
    "path": "api/_lib/schemas/lead.ts",
-   "lines": 167,
+   "lines": 170,
    "exports": [
     "const leadConsentSchema",
     "const quotePayloadSchema",
@@ -51479,7 +51743,7 @@
   },
   "api/_lib/schemas/pages.ts": {
    "path": "api/_lib/schemas/pages.ts",
-   "lines": 60,
+   "lines": 65,
    "exports": [
     "const pageIdentifierSchema",
     "const staticPageSchema",
@@ -51503,6 +51767,9 @@
      "refines": [],
      "chain": []
     }
+   ],
+   "rule_comments": [
+    "de dentro dele para o preview; o limite e o mesmo do cliente."
    ]
   },
   "api/_lib/schemas/resendEvent.ts": {
@@ -51964,6 +52231,16 @@
     "kit montado chega inteiro ao briefing enviado e à confirmação (FE049)",
     "kit enviado aparece no histórico, abre no detalhe e volta inteiro ao repetir (FE049)",
     "impressão com 50 itens, um kit e uma imagem ausente não corta nenhum item (FE018)"
+   ]
+  },
+  "e2e/kit.mobile.spec.ts": {
+   "path": "e2e/kit.mobile.spec.ts",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "monta o kit, escolhe a caixa e escreve o recado que vai para o briefing (Z-174)",
+    "o link compartilhado abre a caixa com nome, itens e recado da tampa (Z-176, Z-182)",
+    "link com kit sem recado abre a caixa sem inventar mensagem (Z-174, Z-182)"
    ]
   },
   "e2e/magazine.mobile.spec.ts": {
@@ -52515,7 +52792,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 774,
+   "lines": 793,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -52672,7 +52949,7 @@
   },
   "scripts/generate-social-cards.mjs": {
    "path": "scripts/generate-social-cards.mjs",
-   "lines": 167,
+   "lines": 176,
    "errors": [
     "Textos vazam do card de ${card.id}: revise o tamanho da fonte."
    ],
@@ -55350,6 +55627,40 @@
    ],
    "doc": "Z-136/Z-138: tipos da camada de conteudo editorial por SKU (Anexo A de docs/plano-z/03-blocos-E-F.md). Vive em shared/ (sem imports de Node) para que api/_lib/productContent.ts (servidor) e src/lib/productContent.ts (cliente, projeto tsconfig.app.json sem `types: node`) possam importar o mesmo tipo …"
   },
+  "shared/sharedSelectionPreview.test.ts": {
+   "path": "shared/sharedSelectionPreview.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "preview do link de selecao compartilhada (Z-176)",
+    "le o nome do kit e o recado do token v2",
+    "le o token v1 em Latin-1",
+    "ignora token vazio, de versao desconhecida ou quebrado",
+    "sem kit o titulo e a descricao continuam os padroes",
+    "com kit o titulo nomeia a caixa e o recado vira a descricao"
+   ]
+  },
+  "shared/sharedSelectionPreview.ts": {
+   "path": "shared/sharedSelectionPreview.ts",
+   "lines": 77,
+   "exports": [
+    "interface SharedSelectionPreview",
+    "function sharedSelectionPreview",
+    "function sharedSelectionHeadline",
+    "function sharedSelectionDescription"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_HEADLINE",
+     "value": "'Seleção compartilhada'"
+    },
+    {
+     "name": "DEFAULT_DESCRIPTION",
+     "value": "'Referências de brindes compartilhadas pela Promo Brindes.'"
+    }
+   ],
+   "doc": "Z-176: o preview do link de selecao compartilhada. O WhatsApp e o resto dos crawlers nao executam o SPA, entao o shell do servidor precisa ler o mesmo token `s` que o navegador le. Nada aqui consulta o banco: o token legado e um JSON em base64url; o link persistente nao carrega kit, entao cai no tit …"
+  },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
    "lines": 1968,
@@ -55400,13 +55711,14 @@
   },
   "shared/socialImages.ts": {
    "path": "shared/socialImages.ts",
-   "lines": 44,
+   "lines": 50,
    "exports": [
     "const catalogSocialImages",
     "function catalogSocialImage",
     "function occasionSocialImage",
     "const magazineSocialImage",
-    "const campaignSocialImage"
+    "const campaignSocialImage",
+    "const kitBoxSocialImage"
    ]
   },
   "shared/socialMeta.ts": {
@@ -56110,6 +56422,11 @@
   "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql": {
    "path": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
    "lines": 44,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql": {
+   "path": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
+   "lines": 30,
    "uses_service_role": true
   },
   "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql": {
@@ -57756,6 +58073,15 @@
     "link sem marca continua aceito"
    ]
   },
+  "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql": {
+   "path": "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "quem abre o link recebe a data de criacao do instantaneo",
+    "a data devolvida e a da criacao registrada"
+   ]
+  },
   "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql": {
    "path": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
    "lines": 102,
@@ -58282,7 +58608,7 @@
   },
   "src/types.ts": {
    "path": "src/types.ts",
-   "lines": 186,
+   "lines": 192,
    "exports": [
     "interface ProductColor",
     "interface CatalogProduct",
@@ -59050,7 +59376,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 586,
+   "lines": 588,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -60024,6 +60350,14 @@
    ],
    "doc": "Z-272 · entrada de voz sem serviço. Usa a Web Speech API do próprio navegador; nada do áudio sai do aparelho e o texto final cai no campo editável, onde a pessoa corrige antes de enviar. Onde o navegador não suporta (Firefox, Safari) o botão simplesmente não aparece — sem erro, sem aviso."
   },
+  "src/components/kit/BoxOpening.tsx": {
+   "path": "src/components/kit/BoxOpening.tsx",
+   "lines": 65,
+   "exports": [
+    "interface BoxOpeningProps",
+    "function BoxOpening"
+   ]
+  },
   "src/components/magazine/LogoConsentField.test.tsx": {
    "path": "src/components/magazine/LogoConsentField.test.tsx",
    "lines": 27,
@@ -60821,7 +61155,7 @@
   },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 381,
+   "lines": 383,
    "is_test": true,
    "routes": [
     {
@@ -63471,7 +63805,7 @@
   },
   "src/lib/kitBuilder.test.ts": {
    "path": "src/lib/kitBuilder.test.ts",
-   "lines": 90,
+   "lines": 187,
    "is_test": true,
    "tests": [
     "composição de kits",
@@ -63480,17 +63814,30 @@
     "calcula o mínimo pelo componente mais restritivo",
     "preserva kits × unidades por componente no item do orçamento",
     "recusa mínimo insuficiente, produto duplicado e composição incompleta",
+    "Z-174: leva caixa, recado cortado em 140 e embalagem personalizada para cada componente",
+    "Z-174: sem caixa, recado ou embalagem os campos ficam ausentes, nunca vazios",
     "não mistura silenciosamente componente de kit com item avulso existente",
     "kitPackagingAdvice",
     "uma embalagem por kit, nunca uma por peca",
     "separa quem tem embalagem propria de quem ainda depende do time",
     "quantidade invalida nao vira numero negativo na tela",
-    "sem componentes nao inventa embalagem"
+    "sem componentes nao inventa embalagem",
+    "kitBoxEstimate",
+    "caixa pequena e sobra grande: cabe",
+    "volume quase no limite da caixa: apertado",
+    "volume acima da maior caixa: nao cabe e sem caixa sugerida",
+    "item sem medida nao conta no volume e aparece na lista",
+    "nenhum item medido: sem-medida em vez de afirmar que nao cabe",
+    "unidades por kit multiplicam o volume",
+    "modelos de kit por ocasiao (Z-171)",
+    "todo modelo declara ocasiao e uma categoria para cada espaco obrigatorio",
+    "as sugestoes sao categorias de catalogo, nao ids de produto",
+    "os tres modelos continuam com id, nome e descricao unicos"
    ]
   },
   "src/lib/kitBuilder.ts": {
    "path": "src/lib/kitBuilder.ts",
-   "lines": 114,
+   "lines": 210,
    "exports": [
     "interface KitSlotDefinition",
     "interface KitTemplate",
@@ -63500,13 +63847,25 @@
     "function minimumKitQuantity",
     "interface KitPackagingAdvice",
     "function kitPackagingAdvice",
+    "interface KitBox",
+    "const kitBoxes",
+    "type KitBoxFit",
+    "interface KitBoxEstimate",
+    "function kitBoxEstimate",
     "function kitTotalUnits",
     "function buildKitQuoteItems",
     "function mergeKitIntoSelection"
    ],
+   "enums": [
+    {
+     "name": "KitBoxFit",
+     "values": "cabe | apertado | nao-cabe | sem-medida"
+    }
+   ],
    "rule_comments": [
     "Estruturas neutras de briefing: não recomendam SKU, preço, embalagem ou regra",
     "* Peças que o cliente precisa comprar de verdade (mínimo x unidades por kit). */",
+    "nenhuma caixa e declarada \"cabe\" no limite exato. Nao ha foto nem SKU aqui:",
     "Um mesmo produto/variante não pode representar simultaneamente um item"
    ],
    "calc_fns": [
@@ -63515,12 +63874,20 @@
      "params": "quantity: number, components: KitComponent[]",
      "body": "return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);"
     }
+   ],
+   "percents": [
+    "* entre 0% e 15% e \"nao-cabe\" quando nenhuma caixa serve. Sem nenhuma medida no",
+    "* medidas internas menos uma folga de 10% para o papel e o acolchoado, entao",
+    "const fit: KitBoxFit = spareLiters >= smallest.usableVolumeLiters * 0.15 ? 'cabe' : 'apertado';"
    ]
   },
   "src/lib/kitDraft.test.ts": {
    "path": "src/lib/kitDraft.test.ts",
-   "lines": 60,
+   "lines": 87,
    "is_test": true,
+   "rule_comments": [
+    "Z-174: trocar de aba não pode apagar a caixa escolhida nem o recado digitado."
+   ],
    "temporal": [
     "expect(restored?.ageMs).toBe(30 * 60 * 1000);"
    ],
@@ -63530,12 +63897,16 @@
     "composição vazia não vira rascunho",
     "expira em 24 horas",
     "descarta espaço que não existe na estrutura",
-    "estrutura desconhecida é descartada em vez de quebrar a tela"
+    "estrutura desconhecida é descartada em vez de quebrar a tela",
+    "caixa, recado e embalagem no rascunho (Z-174)",
+    "volta com a caixa, o recado cortado em 140 e a embalagem marcada",
+    "caixa desconhecida cai em ",
+    "sem escolha, a caixa é automática e a embalagem desmarcada"
    ]
   },
   "src/lib/kitDraft.ts": {
    "path": "src/lib/kitDraft.ts",
-   "lines": 160,
+   "lines": 178,
    "exports": [
     "interface KitDraftComponent",
     "interface KitDraft",
@@ -63556,6 +63927,27 @@
    ],
    "temporal": [
     "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
+   ]
+  },
+  "src/lib/kitShare.test.ts": {
+   "path": "src/lib/kitShare.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "kitShareItems (Z-176)",
+    "link sem kit nao abre caixa",
+    "nomeia o kit e lista os itens que saem da caixa",
+    "sem nome gravado usa um texto neutro em vez de undefined",
+    "leva o recado da tampa para a caixa que abre no link (Z-174)",
+    "sem recado nao inventa mensagem na caixa"
+   ]
+  },
+  "src/lib/kitShare.ts": {
+   "path": "src/lib/kitShare.ts",
+   "lines": 26,
+   "exports": [
+    "interface KitShareGroup",
+    "function kitShareItems"
    ]
   },
   "src/lib/localStore.test.ts": {
@@ -64542,7 +64934,7 @@
   },
   "src/lib/quoteItems.test.ts": {
    "path": "src/lib/quoteItems.test.ts",
-   "lines": 89,
+   "lines": 126,
    "is_test": true,
    "tests": [
     "revalidação de itens históricos",
@@ -64558,12 +64950,16 @@
     "não transmite o motivo: o pedido continua com o contrato de itens",
     "quantidades ajustadas ao repetir (PF-43)",
     "mostra o que o catalogo atual mudou em vez de esconder o ajuste",
-    "nao gera aviso quando a quantidade se mantem"
+    "nao gera aviso quando a quantidade se mantem",
+    "caixa e recado do kit no item do orçamento (Z-174)",
+    "normaliza o nome da caixa e corta o recado em 140 caracteres",
+    "descarta recado em branco e embalagem que não é booleana verdadeira",
+    "leva caixa e recado adiante: são parte do pedido, não anotação local"
    ]
   },
   "src/lib/quoteItems.ts": {
    "path": "src/lib/quoteItems.ts",
-   "lines": 240,
+   "lines": 249,
    "exports": [
     "const MAX_QUOTE_ITEMS",
     "const UUID_PATTERN",
@@ -65197,7 +65593,7 @@
   },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
-   "lines": 307,
+   "lines": 328,
    "is_test": true,
    "errors": [
     "A criacao com logo nao ocorreu.",
@@ -65215,6 +65611,8 @@
     "aceita nomes Unicode e mantém links Latin-1 antigos legíveis",
     "sinaliza composição descaracterizada por novo mínimo ou componente removido",
     "serializa apenas referência pública, quantidade e variante",
+    "leva o recado da tampa no link e o devolve na composicao hidratada (Z-174)",
+    "recado solto, sem composicao, invalida o link e texto longo e cortado em 140",
     "preserva a aritmética pública do kit sem expor dados do contato",
     "rejeita payloads inválidos e reidrata somente produtos publicados",
     "preserva variantes não publicadas e aponta produtos removidos sem perder quantidades",
@@ -65230,7 +65628,7 @@
   },
   "src/lib/sharedSelection.ts": {
    "path": "src/lib/sharedSelection.ts",
-   "lines": 424,
+   "lines": 434,
    "exports": [
     "const MAX_SHARED_SELECTION_ITEMS",
     "interface SharedSelectionItem",
@@ -66886,7 +67284,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 399,
+   "lines": 440,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -67575,13 +67973,14 @@
   },
   "src/pages/SharedSelectionPage.test.tsx": {
    "path": "src/pages/SharedSelectionPage.test.tsx",
-   "lines": 124,
+   "lines": 137,
    "is_test": true,
    "tests": [
     "SharedSelectionPage telemetria",
     "registra a abertura do link compartilhado com a contagem de itens",
     "nao registra a abertura quando a consulta falha",
     "link expirado oferece o catálogo, sem repetir e sem copiar",
+    "avisa de quando e o instantaneo do link",
     "falha de consulta continua sendo erro transitório, com repetir",
     "SharedSelectionPage retorno pelo WhatsApp (Z-098)",
     "junta com a seleção atual somando a quantidade do mesmo item",
@@ -67591,7 +67990,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 220,
+   "lines": 245,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -69369,6 +69768,17 @@
     "tipo fora da lista volta intacto: quem recusa tipo é a assinatura, não esta função"
    ]
   },
+  "tests/api/kit-packaging.test.ts": {
+   "path": "tests/api/kit-packaging.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "caixa e recado do kit na confirmação (Z-174)",
+    "o item diz a caixa e o pedido de embalagem personalizada",
+    "o recado aparece uma vez, não uma vez por componente",
+    "kit sem caixa nem recado não inventa linha"
+   ]
+  },
   "tests/api/lead-requests.test.ts": {
    "path": "tests/api/lead-requests.test.ts",
    "lines": 844,
@@ -69796,7 +70206,7 @@
   },
   "tests/api/shared-selections.test.ts": {
    "path": "tests/api/shared-selections.test.ts",
-   "lines": 502,
+   "lines": 514,
    "is_test": true,
    "errors": [
     "A assinatura do logo nao foi pedida.",
@@ -69815,6 +70225,7 @@
     "marca invalida nao impede o link nem aparece na leitura",
     "recusa %s antes de consultar o banco",
     "lê somente referências públicas e trata ausência como 404",
+    "devolve a data de criacao do instantaneo junto com as referencias",
     "revoga apenas com a chave de gestão e não aceita origem ou referências forjadas",
     "aceita somente o deployment Vercel atual em Preview, nunca o domínio de produção",
     "exige JSON e limita o payload antes de consultar o banco",
@@ -69859,7 +70270,7 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 454,
+   "lines": 488,
    "is_test": true,
    "navigates": [
     "/catalogo?momento=evento&amp;publico=publico-evento"
@@ -69885,6 +70296,8 @@
     "gera previews específicos para coleção e data compartilhadas",
     "troca a capa social genérica pelo card da coleção compartilhada",
     "serve a capa da revista compartilhada no shell de /revista/:token",
+    "Z-176: o shell do link com kit anuncia a caixa e usa o card da caixa",
+    "Z-176: link de selecao sem kit mantem titulo e capa padrao",
     "mantém em public/ um card 1200x630 para cada card do mapa social",
     "normaliza no HTML inicial um ano que a agenda da interface não suporta",
     "não consulta HTML de autenticação de terceiro para compor uma página estática",
@@ -71123,10 +71536,65 @@
   }
  },
  "git": {
-  "sha": "18f235c187cd3838a22742f8f080e5316b287f1b",
+  "sha": "ea2332bbd42da110919bceb0256b3b104619d28f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ea2332b",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)",
+    "files": [
+     "api/_lib/commercialTeamAlerts.ts",
+     "api/_lib/contracts.ts",
+     "api/_lib/notificationProviders.ts",
+     "api/_lib/notificationTypes.ts",
+     "api/_lib/schemas/lead.ts",
+     "api/_lib/schemas/pages.ts",
+     "api/_lib/sharedSelections.ts",
+     "api/notifications.ts",
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "e2e/kit.mobile.spec.ts",
+     "public/images/og/kit-caixa.png",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/check-performance-budget.mjs",
+     "scripts/generate-social-cards.mjs",
+     "shared/sharedSelectionPreview.test.ts",
+     "shared/sharedSelectionPreview.ts",
+     "shared/socialImages.ts",
+     "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
+     "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/kit/BoxOpening.tsx",
+     "src/context/quoteCartReducer.ts",
+     "src/lib/analytics.test.ts",
+     "src/lib/analytics.ts",
+     "src/lib/kitBuilder.test.ts",
+     "src/lib/kitBuilder.ts",
+     "src/lib/kitDraft.test.ts",
+     "src/lib/kitDraft.ts",
+     "src/lib/kitShare.test.ts",
+     "src/lib/kitShare.ts",
+     "src/lib/quoteItems.test.ts",
+     "src/lib/quoteItems.ts",
+     "src/lib/quoteRequest.ts",
+     "src/lib/sharedSelection.test.ts",
+     "src/lib/sharedSelection.ts",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SharedSelectionPage.test.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "src/pages/sharedselection.css",
+     "src/styles.css",
+     "src/types.ts",
+     "tests/api/kit-packaging.test.ts",
+     "tests/api/shared-selections.test.ts",
+     "tests/api/site-page.test.ts"
+    ]
+   },
    {
     "sha": "18f235c",
     "date": "2026-12-15",
@@ -71815,18 +72283,6 @@
      "docs/RUNBOOK_RELEASE.md",
      "docs/agentes/github-ci.md"
     ]
-   },
-   {
-    "sha": "2acc5a1",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "e2e/desktop-inalterado.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -71836,35 +72292,31 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    15
-   ],
-   [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    10
+    16
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
+    10
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     9
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    8
+   ],
+   [
+    "src/styles.css",
+    8
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
     8
    ],
    [
-    "src/styles.css",
-    7
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
-    7
-   ],
-   [
-    "docs/plano-z/02-blocos-C-D.md",
-    7
-   ],
-   [
     "src/lib/analytics.ts",
-    6
+    7
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -71875,8 +72327,20 @@
     6
    ],
    [
+    "docs/plano-z/02-blocos-C-D.md",
+    6
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    5
+   ],
+   [
     "src/components/magazine/MagazineSheet.tsx",
     5
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    4
    ],
    [
     "src/components/feed/useFeedSource.ts",
@@ -71891,10 +72355,6 @@
     4
    ],
    [
-    "scripts/analytics-contract-baseline.json",
-    4
-   ],
-   [
     "src/App.tsx",
     4
    ],
@@ -71903,11 +72363,7 @@
     4
    ],
    [
-    "src/components/feed/useFeedSource.test.tsx",
-    3
-   ],
-   [
-    "src/pages/ProductPage.tsx",
+    "api/site-page.ts",
     3
    ]
   ]

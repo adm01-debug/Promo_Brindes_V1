@@ -6,7 +6,7 @@
    "src/pages (32)"
   ],
   "componentes": [
-   "src/components (73)",
+   "src/components (74)",
    "src/pages (32)",
    "src/context (3)"
   ],
@@ -16,14 +16,14 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (138)",
+   "src/lib (139)",
    "api/_lib (41)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (219)",
-   "tests/ (155)",
-   "e2e/ (41)"
+   "co-localizado (*.test) (221)",
+   "tests/ (156)",
+   "e2e/ (42)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (109)"
+  ".tsx (110)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)",
    "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)",
    "feat(z287): bloco \"chegou esta semana\" no feed (#690)",
    "feat(z245): \"ver com minha marca\" na página de produto (#689)",
-   "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
-   "feat(z220): bloco \"quem atende você\" na página de contato (#688)"
+   "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18f235c187` · branch `main` · 2026-12-15 21:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea2332bbd4` · branch `main` · 2026-12-15 23:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -112,6 +112,7 @@
 | `DuelCriterionId` (TS) | minimum \| customization \| engraving \| bestseller \| colors \| materials \| novelty |  | `src/lib/duel.ts` |
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed \| catalogoContinuo |  | `src/lib/featureFlags.ts` |
+| `KitBoxFit` (TS) | cabe \| apertado \| nao-cabe \| sem-medida |  | `src/lib/kitBuilder.ts` |
 | `MAGAZINE_MODELS` (TS) | { id: 'editorial', label: 'Editorial', template: 0 }, { id: 'grade', label: 'Grade de catalogo', template: 1 }, { id: 'conjunto', label: 'Conjunto de presentes', template: 2 }, { id: 'corporativo', label: 'Corporativo', template: 3 }, |  | `src/lib/magazines.ts` |
 | `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `PhotoMime` (TS) | image/png \| image/jpeg |  | `src/lib/productPackMedia.ts` |

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 206,
+ "total": 207,
  "por_camada": {
   "api": 61,
   "context": 4,
-  "lib": 138,
+  "lib": 139,
   "python": 3
  },
  "arquivos": [
@@ -166,7 +166,7 @@
     "resetCommercialAlertWarnings"
    ],
    "export_default": null,
-   "linhas": 430,
+   "linhas": 435,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alert",
@@ -209,7 +209,7 @@
     "normalizeLeadPayload"
    ],
    "export_default": null,
-   "linhas": 576,
+   "linhas": 591,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -573,7 +573,7 @@
     "whatsappRequestConfig"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 218,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -595,7 +595,7 @@
    "usado_por_modulos": [
     "api"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -603,7 +603,7 @@
    "camada": "api",
    "exports": [],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -617,7 +617,7 @@
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -901,7 +901,7 @@
     "quotePayloadSchema"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 170,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -931,7 +931,7 @@
     "yearParam"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 65,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1019,7 +1019,7 @@
     "revokeSharedSelection"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 306,
    "tabelas": [],
    "rpcs": [
     "create_site_shared_selection",
@@ -1548,7 +1548,7 @@
     "whatsappChannelConfigured"
    ],
    "export_default": "handler",
-   "linhas": 536,
+   "linhas": 543,
    "tabelas": [],
    "rpcs": [
     "claim_site_notification_deliveries",
@@ -1712,7 +1712,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 338,
+   "linhas": 352,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4017,11 +4017,16 @@
    "arquivo": "src/lib/kitBuilder.ts",
    "camada": "lib",
    "exports": [
+    "KitBox",
+    "KitBoxEstimate",
+    "KitBoxFit",
     "KitComponent",
     "KitPackagingAdvice",
     "KitSlotDefinition",
     "KitTemplate",
     "buildKitQuoteItems",
+    "kitBoxEstimate",
+    "kitBoxes",
     "kitPackagingAdvice",
     "kitTemplates",
     "kitTotalUnits",
@@ -4030,7 +4035,7 @@
     "missingRequiredKitSlots"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 210,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4064,7 +4069,7 @@
     "saveKitDraft"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 178,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4078,6 +4083,30 @@
     "pages"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/kitShare.ts",
+   "camada": "lib",
+   "exports": [
+    "KitShareGroup",
+    "kitShareItems"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5008,7 +5037,7 @@
     "reconcileHistoricalQuoteItems"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 249,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5523,7 +5552,7 @@
     "sharedSelectionUrl"
    ],
    "export_default": null,
-   "linhas": 424,
+   "linhas": 434,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

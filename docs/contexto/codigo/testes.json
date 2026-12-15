@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 477,
+ "total": 482,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 41,
+  "e2e": 42,
   "pytest": 4,
-  "unit": 367
+  "unit": 370
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 219
+   "arquivos": 221
   },
   {
    "padrao": "tests/",
-   "arquivos": 155
+   "arquivos": 156
   },
   {
    "padrao": "e2e/",
-   "arquivos": 41
+   "arquivos": 42
   },
   {
    "padrao": "outro",
@@ -191,6 +191,13 @@
    "linhas": 152,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "e2e/kit.mobile.spec.ts",
+   "tipo": "e2e",
+   "linhas": 75,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "e2e/magazine.mobile.spec.ts",
@@ -417,6 +424,15 @@
     "shared/dates.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "shared/sharedSelectionPreview.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "shared/sharedSelectionPreview.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/account/MyMagazines.test.tsx",
@@ -1093,7 +1109,7 @@
   {
    "arquivo": "src/lib/analytics.test.ts",
    "tipo": "unit",
-   "linhas": 381,
+   "linhas": 383,
    "testa": [
     "src/lib/analytics.ts"
    ],
@@ -1630,21 +1646,30 @@
   {
    "arquivo": "src/lib/kitBuilder.test.ts",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 187,
    "testa": [
     "src/lib/kitBuilder.ts",
     "src/types.ts"
    ],
-   "casos": 10
+   "casos": 22
   },
   {
    "arquivo": "src/lib/kitDraft.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 87,
    "testa": [
     "src/lib/kitBuilder.ts",
     "src/lib/kitDraft.ts",
     "src/types.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/kitShare.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/lib/kitShare.ts"
    ],
    "casos": 5
   },
@@ -1862,12 +1887,12 @@
   {
    "arquivo": "src/lib/quoteItems.test.ts",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 126,
    "testa": [
     "src/lib/quoteItems.ts",
     "src/types.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "src/lib/quoteOrigin.test.ts",
@@ -2013,12 +2038,12 @@
   {
    "arquivo": "src/lib/sharedSelection.test.ts",
    "tipo": "unit",
-   "linhas": 307,
+   "linhas": 328,
    "testa": [
     "src/lib/sharedSelection.ts",
     "src/types.ts"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "src/lib/shareLanding.test.ts",
@@ -2522,7 +2547,7 @@
   {
    "arquivo": "src/pages/SharedSelectionPage.test.tsx",
    "tipo": "unit",
-   "linhas": 124,
+   "linhas": 137,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/analytics.ts",
@@ -2530,7 +2555,7 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/pages/SiteMapPage.test.tsx",
@@ -2844,6 +2869,16 @@
    "casos": 19
   },
   {
+   "arquivo": "tests/api/kit-packaging.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "api/_lib/notificationProviders.ts",
+    "api/_lib/notificationTypes.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/api/lead-requests.test.ts",
    "tipo": "unit",
    "linhas": 844,
@@ -3034,12 +3069,12 @@
   {
    "arquivo": "tests/api/shared-selections.test.ts",
    "tipo": "unit",
-   "linhas": 502,
+   "linhas": 514,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/shared-selections.ts"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "tests/api/site-origin.test.ts",
@@ -3053,7 +3088,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 454,
+   "linhas": 488,
    "testa": [
     "api/_lib/campaignShareSecret.ts",
     "api/_lib/curatedPagePreviews.ts",
@@ -3067,7 +3102,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 22
+   "casos": 24
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",
@@ -4010,6 +4045,7 @@
   "site-supabase/supabase/tests/database/quote_protocol.test.sql",
   "site-supabase/supabase/tests/database/selection_asset_integrity.test.sql",
   "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+  "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql",
   "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
   "site-supabase/supabase/tests/database/shared_selection_priorities.test.sql",
   "site-supabase/supabase/tests/database/site_api_privileges.test.sql",
@@ -4036,6 +4072,8 @@
   "api/_lib/identifiers.ts": 1,
   "api/_lib/imageMetadata.ts": 1,
   "api/_lib/leadHandler.ts": 12,
+  "api/_lib/notificationProviders.ts": 1,
+  "api/_lib/notificationTypes.ts": 1,
   "api/_lib/operationalAlerts.ts": 2,
   "api/_lib/pageShell.ts": 3,
   "api/_lib/persuasionGuard.ts": 1,
@@ -4113,6 +4151,7 @@
   "shared/knowledge.ts": 2,
   "shared/pageMeta.ts": 2,
   "shared/privacyNotice.ts": 4,
+  "shared/sharedSelectionPreview.ts": 1,
   "shared/siteMap.ts": 2,
   "shared/siteName.ts": 1,
   "shared/socialImages.ts": 2,
@@ -4235,6 +4274,7 @@
   "src/lib/journeyName.ts": 1,
   "src/lib/kitBuilder.ts": 4,
   "src/lib/kitDraft.ts": 3,
+  "src/lib/kitShare.ts": 1,
   "src/lib/localStore.ts": 9,
   "src/lib/magazineAccent.ts": 1,
   "src/lib/magazineFromSelection.ts": 1,

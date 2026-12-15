@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 109,
+ "total": 110,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -639,6 +639,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/kit/BoxOpening.tsx",
+   "exports": [
+    "BoxOpening",
+    "BoxOpeningProps"
+   ],
+   "export_default": "BoxOpening",
+   "linhas": 65,
+   "dominio": "components/kit",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/Layout.tsx",
    "exports": [
     "Layout"
@@ -973,7 +988,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 586,
+   "linhas": 588,
    "dominio": "components",
    "hooks_locais": [
     "useBrandKit",
@@ -1440,7 +1455,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 399,
+   "linhas": 440,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -1600,7 +1615,7 @@
     "SharedSelectionPage"
    ],
    "export_default": "SharedSelectionPage",
-   "linhas": 220,
+   "linhas": 245,
    "dominio": "pages",
    "hooks_locais": [
     "useDialogLayer",
