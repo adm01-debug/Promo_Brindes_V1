@@ -214,7 +214,7 @@ export default function IdeaAiPage() {
     <section className="idea-ai" aria-labelledby="idea-ai-title">
       <div className="container">
         <h2 id="idea-ai-title" className="sr-only">Descreva a campanha</h2>
-        <form className="idea-ai__form" onSubmit={pedir} noValidate>
+        <form className="idea-ai__form" onSubmit={(event) => void pedir(event)} noValidate>
           <label className="idea-ai__label" htmlFor="idea-ai-texto">
             O que a campanha precisa
             <span className="idea-ai__field">

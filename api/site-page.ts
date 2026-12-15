@@ -216,6 +216,7 @@ async function pageFrom(request: VercelRequest): Promise<StaticPage | null> {
   if (page === 'campanha') return campaignPage(request);
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
   if (page === 'ideias') return ideaIndexPage;
+  if (page === 'ideia-ia') return ideaAiPage;
   if (page === 'catalogos') {
     const collectionId = resolveCatalogEditorialId(queryValue(request, 'colecao'));
     const collection = collectionId ? catalogPreviews()[collectionId] : undefined;
