@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9039eab2e3056b992ee4a6d10c37a92bc8c170e7",
+  "commit": "8f1582256473103771ecb77b0c92d7129aba596c",
   "branch": "main",
-  "data_commit": "2026-12-15T05:55:10Z",
+  "data_commit": "2026-12-15T06:30:35Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8f15822",
+    "data": "2026-12-15",
+    "assunto": "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)"
+   },
    {
     "sha": "9039eab",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "e2614d9",
     "data": "2026-12-13",
     "assunto": "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)"
-   },
-   {
-    "sha": "5c214fe",
-    "data": "2026-12-13",
-    "assunto": "fix: home servida pela funcao nao repete o noscript do shell (#606)"
    }
   ],
   "arquivos_mudados_7d": 577,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1523,
   "arquivos_codigo": 806,
-  "linhas_codigo": 116451,
+  "linhas_codigo": 116482,
   "rotas": 50,
   "rotas_http_backend": 19,
   "vistas_por_id": 0,
@@ -892,7 +892,7 @@
   },
   "src/pages": {
    "arquivos": 65,
-   "linhas": 11820
+   "linhas": 11851
   },
   "src/test": {
    "arquivos": 1,

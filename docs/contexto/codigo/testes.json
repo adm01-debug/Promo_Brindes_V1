@@ -2311,7 +2311,7 @@
   {
    "arquivo": "src/pages/KitBuilderPage.test.tsx",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 250,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/kitBuilder.ts",
@@ -2320,7 +2320,7 @@
     "src/pages/KitBuilderPage.tsx",
     "src/types.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "src/pages/KitBuilderPageMagazine.test.tsx",

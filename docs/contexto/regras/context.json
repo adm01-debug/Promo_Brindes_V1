@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "9039eab2e3056b992ee4a6d10c37a92bc8c170e7",
+  "sha": "8f1582256473103771ecb77b0c92d7129aba596c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 06:12 UTC",
+  "generated_at": "2026-12-15 07:07 UTC",
   "files_total": 1338,
   "code_files": 970,
-  "code_lines": 144903,
+  "code_lines": 144934,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "36edcc4db9fdb300",
+ "facts_hash": "ae8b2de35fb376a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -12770,7 +12770,7 @@
   {
    "module": "src/pages",
    "files": 65,
-   "lines": 11820,
+   "lines": 11851,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -21185,7 +21185,7 @@
     "file": "src/pages/KitBuilderPage.tsx",
     "name": "applyPending",
     "params": "id: string",
-    "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {}; espacosDaNova.forEach((slotId) => { if (current[slotId]) kept[slotId] = current[slotId]!; }); return kept; }); patchKit({ templateId: next.id, activeSlotId: next.slots.find((slot) => !slot.optional && !selectedRef.current[slot.id])?.id || next.slots …"
+    "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } // Z-181: qual estrutura as pessoas escolhem, na ordem em que aparece na tela. if (next.id !== templateRef.current) { trackFunnelEvent('kit_template_pick', { posicao_faixa: positionBand(kitTemplates.findIndex((item) => item.id === next.id) + 1) }); } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {} …"
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -33860,6 +33860,18 @@
    {
     "file": "src/pages/KitBuilderPage.test.tsx",
     "name": "modelo desconhecido cai no padrao da tela"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "estrutura escolhida no funil (Z-181)"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "trocar a estrutura anuncia a posicao da nova na tela"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "abrir a tela nao anuncia escolha: a estrutura ja veio como padrao"
    },
    {
     "file": "src/pages/KitBuilderPageMagazine.test.tsx",
@@ -65129,7 +65141,7 @@
   },
   "src/pages/KitBuilderPage.test.tsx": {
    "path": "src/pages/KitBuilderPage.test.tsx",
-   "lines": 223,
+   "lines": 250,
    "is_test": true,
    "rule_comments": [
     "N-142: a composição sobrevive na aba; um teste não pode herdar o rascunho do anterior.",
@@ -65153,12 +65165,15 @@
     "nomeia o produto do kit que já está avulso na seleção",
     "modelo escolhido pela URL (Z-059)",
     "abre a estrutura pedida em ?modelo=",
-    "modelo desconhecido cai no padrao da tela"
+    "modelo desconhecido cai no padrao da tela",
+    "estrutura escolhida no funil (Z-181)",
+    "trocar a estrutura anuncia a posicao da nova na tela",
+    "abrir a tela nao anuncia escolha: a estrutura ja veio como padrao"
    ]
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 361,
+   "lines": 365,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -65174,7 +65189,7 @@
     {
      "name": "applyPending",
      "params": "id: string",
-     "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {}; espacosDaNova.forEach((slotId) => { if (current[slotId]) kept[slotId] = current[slotId]!; }); return kept; }); patchKit({ templateId: next.id, activeSlotId: next.slots.find((slot) => !slot.optional && !selectedRef.current[slot.id])?.id || next.slots …"
+     "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } // Z-181: qual estrutura as pessoas escolhem, na ordem em que aparece na tela. if (next.id !== templateRef.current) { trackFunnelEvent('kit_template_pick', { posicao_faixa: positionBand(kitTemplates.findIndex((item) => item.id === next.id) + 1) }); } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {} …"
     }
    ]
   },
@@ -69322,10 +69337,23 @@
   }
  },
  "git": {
-  "sha": "9039eab2e3056b992ee4a6d10c37a92bc8c170e7",
+  "sha": "8f1582256473103771ecb77b0c92d7129aba596c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8f15822",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/analytics-contract-baseline.json",
+     "src/pages/KitBuilderPage.test.tsx",
+     "src/pages/KitBuilderPage.tsx"
+    ]
+   },
    {
     "sha": "9039eab",
     "date": "2026-12-15",
@@ -70015,35 +70043,6 @@
      "src/pages/KitBuilderPage.test.tsx",
      "src/pages/KitBuilderPage.tsx"
     ]
-   },
-   {
-    "sha": "29a6409",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: pergunta de campanha abre o feed e reordena na hora (Z-058) (#587)",
-    "files": [
-     "api/_lib/contracts.ts",
-     "api/_lib/schemas/lead.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/feed-shell.mobile.spec.ts",
-     "src/components/feed/FeedJourneyChip.test.tsx",
-     "src/components/feed/FeedJourneyChip.tsx",
-     "src/components/feed/FeedShell.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/QuestionFeedItem.test.tsx",
-     "src/components/feed/renderers/QuestionFeedItem.tsx",
-     "src/components/feed/useFeedSource.test.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/campaignBrief.ts",
-     "src/lib/feedJourneyIdentity.test.ts",
-     "src/lib/feedJourneyIdentity.ts",
-     "src/lib/journeyName.test.ts",
-     "src/lib/journeyName.ts",
-     "src/pages/FeedPage.tsx",
-     "src/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -70053,7 +70052,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    16
+    15
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -70068,16 +70067,16 @@
     7
    ],
    [
-    "src/components/feed/useFeedSource.ts",
-    7
+    "docs/plano-z/04-blocos-G-H.md",
+    6
    ],
    [
     "src/styles.css",
     6
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
-    5
+    "src/components/feed/useFeedSource.ts",
+    6
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -70112,12 +70111,12 @@
     4
    ],
    [
-    "src/components/feed/useFeedSource.test.tsx",
-    4
+    "scripts/analytics-contract-baseline.json",
+    3
    ],
    [
-    "src/components/feed/feedItems.ts",
-    4
+    "src/pages/KitBuilderPage.tsx",
+    3
    ],
    [
     "shared/campaignToken.test.ts",

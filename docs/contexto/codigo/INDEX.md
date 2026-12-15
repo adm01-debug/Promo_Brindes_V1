@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9039eab2e3056b992ee4a6d10c37a92bc8c170e7` (2026-12-15T05:55:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8f1582256473103771ecb77b0c92d7129aba596c` (2026-12-15T06:30:35Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1523 |
 | arquivos_codigo | 806 |
-| linhas_codigo | 116451 |
+| linhas_codigo | 116482 |
 | rotas | 50 |
 | rotas_http_backend | 19 |
 | vistas_por_id | 0 |
@@ -194,7 +194,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (139)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (140)
 - scripts/check-performance-budget.mjs (50)
 - e2e/smoke.spec.ts (48)
 - src/styles.css (44)
@@ -392,7 +392,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (551 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (552 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `8f15822` feat(z181): kit_template_pick quando a estrutura do kit muda (#665)
 - 2026-12-15 `9039eab` feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)
 - 2026-12-15 `230084c` chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)
 - 2026-12-15 `060b459` feat(z255): secao vazia de revistas sugere o proximo passo (#676)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `16b59dc` feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)
 - 2026-12-14 `1bdd37a` feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)
 - 2026-12-14 `ed997b6` docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)
-- 2026-12-14 `6bbde94` chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

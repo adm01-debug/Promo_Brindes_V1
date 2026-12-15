@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)",
    "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)",
    "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)",
    "feat(z255): secao vazia de revistas sugere o proximo passo (#676)",
-   "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)",
-   "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)"
+   "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
