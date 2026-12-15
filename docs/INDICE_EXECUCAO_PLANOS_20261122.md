@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 04:01 UTC · HEAD em `060b4597` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 05:22 UTC · HEAD em `2c4a72a7` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 113 | 187 |
-| **Total** | **690** | **503** | **187** |
+| Plano Z — `docs/plano-z/` | 300 | 114 | 186 |
+| **Total** | **690** | **504** | **186** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -256,7 +256,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1417` |
 | `N-021` | [médio · S] · Retorno visível no cabeçalho das landings de ideias | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | [médio · S] · Retorno no cabeçalho das coleções e das datas | `src/pages/CatalogsPage.tsx:201` |
-| `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:254` |
+| `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:258` |
 | `N-024` | [baixo · S] · Rótulo de retorno que nomeia o destino | `src/components/BackLink.tsx:18`<br>`src/components/ReturnActions.tsx:9`<br>`src/components/ReturnActions.tsx:18` |
 | `N-025` | [baixo · S] · Área de toque e espaçamento do retorno no celular | `src/components/BackLink.tsx:18` |
 | `N-026` | [baixo · S] · Ordem de tabulação do retorno | `src/components/BackLink.tsx:17` |
@@ -513,6 +513,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
+| `Z-181` | Eventos do kit | `src/pages/KitBuilderPage.test.tsx:224`<br>`src/pages/KitBuilderPage.test.tsx:225`<br>`src/pages/KitBuilderPage.tsx:144` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
 | `Z-188` | Conversor seleção → revista | `scripts/check-performance-budget.mjs:44`<br>`src/lib/magazineFromSelection.test.ts:45`<br>`src/lib/magazineFromSelection.test.ts:80` |
 | `Z-189` | Leitor público da revista no site | `api/site-page.ts:92`<br>`scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:96` |
