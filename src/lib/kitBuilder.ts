@@ -152,8 +152,14 @@ export function buildKitQuoteItems(options: {
   name: string;
   quantity: number;
   components: KitComponent[];
+  /** Z-174: caixa escolhida e recado que acompanha o kit no briefing. */
+  boxName?: string;
+  message?: string;
+  customPackaging?: boolean;
 }): QuoteItem[] {
   const name = options.name.trim().slice(0, 100);
+  const boxName = options.boxName?.trim().slice(0, 60) || undefined;
+  const message = options.message?.trim().slice(0, 140) || undefined;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(options.id)
     || !name || !Number.isInteger(options.quantity) || options.quantity < minimumKitQuantity(options.components)
     || options.quantity > 999_999 || options.components.length < 2 || options.components.length > 8) return [];
@@ -176,6 +182,9 @@ export function buildKitQuoteItems(options: {
       kitName: name,
       kitQuantity: options.quantity,
       unitsPerKit: component.unitsPerKit,
+      ...(boxName ? { kitBoxName: boxName } : {}),
+      ...(message ? { kitMessage: message } : {}),
+      ...(options.customPackaging ? { kitCustomPackaging: true } : {}),
     } satisfies QuoteItem];
   });
   if (items.length !== options.components.length) return [];
