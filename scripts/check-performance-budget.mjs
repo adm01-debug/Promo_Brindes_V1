@@ -145,25 +145,23 @@ const BUDGET_LIMITS = {
   // mesma arvore com as tres flags ligadas (perfil de pior caso, o que a CI
   // mede) deu JS 1416,8 / 413,4 e entrada 377,3 / 101,9. Folgas entre ~3,2 e
   // ~3,7 KiB raw em cada perfil, o mesmo criterio das recalibracoes anteriores.
-  // Recalibrado em 17/12/2026 de 265/48 para 270/50 KiB de CSS: a tela
-  // `/ideia` (Z-270, bloco J) acrescenta `src/pages/idea.css` num chunk lazy
-  // proprio. Producao desta branch medida aqui: CSS 270,0 raw / 48,05 Brotli;
-  // a base equivalente sem a tela mede 264,9 raw, ou seja o delta real e de
-  // 5,1 KiB raw e ~0,7 KiB comprimido. 272/50 mantem ~2 e ~2 KiB de folga,
-  // o criterio das recalibracoes anteriores (acima da variacao de runner e
-  // abaixo do custo de uma feature nova, entao regressao real continua
-  // reprovando).
+  // Recalibrado em 17/12/2026 de 265 para 267 KiB no CSS: a Z-219 e a Z-160
+  // ("combina com" no kit) somam, cada uma, um bloco proprio de folha. Medido
+  // nesta arvore com o build de producao: CSS 266,0 raw / 47,4 Brotli, sobre o
+  // teto de 265 herdado da Z-098. 267 mantem ~1,0 KiB de folga, o criterio das
+  // recalibracoes anteriores, e nao afrouxa nada alem do custo medido.
+  // Recalibrado em 17/12/2026 de 267/48 para 272/50 KiB de CSS e de
+  // 1408/1420 para 1430/1442 KiB de JS (412/416 para 434/438 em Brotli): a
+  // tela `/ideia` (Z-270, bloco J) acrescenta `src/pages/idea.css` e a pagina
+  // num chunk lazy proprio. Producao desta branch medida aqui: CSS 270,0 raw /
+  // 48,05 Brotli, JS 1422,3 raw; pior caso (as tres flags persistentes
+  // ligadas, o que a CI mede): 1434,8 raw / 419,2 Brotli. Os dois tetos sobem
+  // os mesmos 22 KiB raw e de Brotli pela mesma feature e mantem ~2, ~7,7 e
+  // ~3 KiB de folga nos perfis de producao e de pior caso, o criterio das
+  // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
+  // de uma feature nova, entao regressao real continua reprovando).
   cssRaw: 272,
   cssBrotli: 50,
-  // Recalibrado em 17/12/2026 de 1408/1420 para 1430/1442 KiB: a tela `/ideia`
-  // (Z-270) soma a pagina em chunk lazy proprio. Producao desta branch medida
-  // aqui: JS 1422,3 raw; pior caso (as tres flags persistentes ligadas, o que a
-  // CI mede): 1434,8 raw. Os dois tetos sobem os mesmos 22 KiB e mantem ~7,7 e
-  // ~7,2 KiB de folga com os 12 KiB de diferenca entre perfis, o criterio das
-  // recalibracoes anteriores.
-  // Brotli dos dois perfis subiu os mesmos 22 KiB pela mesma Z-270; medido
-  // nesta branch no pior caso: 419,2 KiB, entao 434/438 mantem ~3 KiB de folga
-  // com os 4 KiB de diferenca entre perfis.
   javascriptRaw: 1430,
   javascriptRawWorstCase: 1442,
   javascriptBrotli: 434,

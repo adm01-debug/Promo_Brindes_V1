@@ -197,6 +197,28 @@ export function checkSustainabilityClaim(product, errors) {
   }
 }
 
+/**
+ * Z-160/E06: a curadoria "combina com" e manual, entao o SKU apontado pode ja
+ * ter saido do catalogo. Em runtime a camada esconde o que nao existe
+ * (`PairsWith`), e aqui o verificador avisa antes de publicar.
+ */
+export function checkPairsWith(product, { conhecidos = [] } = {}) {
+  const errors = [];
+  const warnings = [];
+  const vistos = new Set();
+  for (const sku of product?.combinaCom ?? []) {
+    if (sku === product.sku) {
+      errors.push(`"combina com" aponta para o proprio SKU "${sku}"`);
+    } else if (vistos.has(sku)) {
+      warnings.push(`"combina com" repete o SKU "${sku}" — o bloco so mostra cada produto uma vez`);
+    } else if (!conhecidos.includes(sku)) {
+      warnings.push(`"combina com": SKU "${sku}" nao tem ficha em content/produtos nem esta na curadoria — confira se ele ainda existe no catalogo (E06)`);
+    }
+    vistos.add(sku);
+  }
+  return { errors, warnings };
+}
+
 function loadJson(filePath) {
   return JSON.parse(readFileSync(filePath, 'utf8'));
 }
@@ -279,9 +301,10 @@ function writeViewCache(skus, warnings, file = VIEW_CACHE_PATH, errors = []) {
  * catalogo do Promo Gifts V4 pode estar em ajuste. Cache de 1h evita bater na
  * view publica a cada execucao do `check` em CI.
  */
-export async function checkViewPresence(skus, aliases, { fetchImpl = fetch, cacheFile = VIEW_CACHE_PATH } = {}) {
-  if (skus.length === 0) return [];
-  const sortedSkus = [...skus].sort();
+export async function checkViewPresence(skus, aliases, { fetchImpl = fetch, cacheFile = VIEW_CACHE_PATH, paresSkus = [] } = {}) {
+  const todos = [...new Set([...skus, ...paresSkus])];
+  if (todos.length === 0) return [];
+  const sortedSkus = [...todos].sort();
   const cache = readViewCache(cacheFile);
   if (cache && JSON.stringify(cache.skus) === JSON.stringify(sortedSkus)) return cache.warnings;
 
@@ -293,7 +316,8 @@ export async function checkViewPresence(skus, aliases, { fetchImpl = fetch, cach
     return warnings;
   }
   const baseUrl = resolveCatalogBaseUrl(process.env.VITE_SUPABASE_URL);
-  const effectiveSkus = skus.map((sku) => aliases[sku] ?? sku);
+  const effectiveSkus = todos.map((sku) => aliases[sku] ?? sku);
+  const effectivePares = new Set(paresSkus.map((sku) => aliases[sku] ?? sku));
   const warnings = [];
   try {
     const controller = new AbortController();
@@ -311,7 +335,11 @@ export async function checkViewPresence(skus, aliases, { fetchImpl = fetch, cach
       const rows = await response.json();
       const present = new Set(rows.map((row) => row.sku));
       for (const sku of effectiveSkus) {
-        if (!present.has(sku)) warnings.push(`SKU "${sku}" nao encontrado em v_site_products_public (aviso, catalogo pode estar em ajuste — Z-141)`);
+        if (!present.has(sku)) {
+          warnings.push(effectivePares.has(sku)
+            ? `"combina com": SKU "${sku}" nao existe mais no catalogo e sumiria do bloco em runtime (E06)`
+            : `SKU "${sku}" nao encontrado em v_site_products_public (aviso, catalogo pode estar em ajuste — Z-141)`);
+        }
       }
     }
   } catch (error) {
@@ -423,6 +451,18 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
   const errors = [];
   const warnings = [];
   const skus = [];
+  const paresSkus = [];
+  const conhecidos = new Set();
+  for (const file of files) {
+    try {
+      const product = loadJson(path.join(dir, file));
+      if (product.sku) conhecidos.add(product.sku);
+    } catch {
+      // JSON invalido ja vira erro no laco de baixo.
+    }
+  }
+  const curados = readCurados();
+  for (const sku of curados.skus) conhecidos.add(sku);
 
   for (const file of files) {
     const fullPath = path.join(dir, file);
@@ -440,6 +480,10 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     const claimErrors = [];
     checkSustainabilityClaim(product, claimErrors);
     errors.push(...claimErrors.map((message) => `${file}: ${message}`));
+    const pares = checkPairsWith(product, { conhecidos: [...conhecidos] });
+    errors.push(...pares.errors.map((message) => `${file}: ${message}`));
+    warnings.push(...pares.warnings.map((message) => `${file}: ${message}`));
+    for (const sku of product.combinaCom ?? []) paresSkus.push(sku);
     if (product.sku && file !== `${product.sku}.json`) {
       errors.push(`${file}: nome do arquivo nao bate com o sku ("${product.sku}")`);
     }
@@ -468,7 +512,6 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     warnings.push(...rules.warnings.map((message) => `${file}: ${message}`));
   }
 
-  const curados = readCurados();
   errors.push(...curados.errors);
   warnings.push(...curados.warnings);
   for (const sku of curados.skus) {
@@ -478,7 +521,7 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
   }
 
   if (!skipNetwork && skus.length > 0) {
-    warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
+    warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl, paresSkus }));
   }
   if (!skipNetwork && curados.skus.length > 0) {
     const curadosPresence = await checkCuradosPresence(curados.skus, aliases, { fetchImpl });
