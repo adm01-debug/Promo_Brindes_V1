@@ -2782,7 +2782,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-builder-state a { color: var(--ink); font-weight: 850; text-decoration: underline; }
 .kit-builder-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
 .kit-builder-more p { margin: 0; }
-.kit-builder-summary { position: sticky; top: 95px; grid-column: 2; grid-row: 1; align-self: start; display: grid; gap: 22px; padding: 28px; border: 2px solid var(--ink); border-radius: 20px; background: var(--acid); box-shadow: 8px 8px 0 var(--blue); /* Z-290: o resumo ganhou o botao do QR e passou a cobrir o grid de produtos; limitado a altura da tela, ele rola por dentro. */ max-height: calc(100vh - 115px); max-height: calc(100dvh - 115px); overflow-y: auto; overscroll-behavior: contain; }
+.kit-builder-summary { position: sticky; top: 95px; grid-column: 2; grid-row: 1; align-self: start; display: grid; gap: 22px; padding: 28px; border: 2px solid var(--ink); border-radius: 20px; background: var(--acid); box-shadow: 8px 8px 0 var(--blue); }
 .kit-builder-summary > div:first-child { display: flex; align-items: flex-start; gap: 11px; }
 .kit-builder-summary > div:first-child svg { flex: 0 0 24px; }
 .kit-builder-summary small { margin-top: 4px; font-size: .65rem; line-height: 1.45; }
@@ -2794,6 +2794,9 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-packaging-note { display: grid; gap: 4px; padding-top: 8px; border-top: 1px dashed currentColor; }
 .kit-packaging-note strong { font-size: 0.625rem; letter-spacing: .07em; text-transform: uppercase; }
 .kit-builder-summary .kit-builder-summary__error { color: #721f19; }
+/* Z-290: revista e QR lado a lado; empilhados o resumo ficava alto demais e cobria o grid. */
+.kit-builder-summary__actions { display: grid; gap: 10px; }
+@media (min-width: 61.25em) { .kit-builder-summary__actions { grid-template-columns: 1fr 1fr; } .kit-builder-summary__actions .button { width: 100%; padding-inline: 12px; font-size: .74rem; } }
 /* Z-290: QR do presente ao lado do resumo do kit, para imprimir e colar na caixa. */
 .kit-present-qr { display: grid; gap: 0.5rem; justify-items: center; margin-top: 0.75rem; }
 .kit-present-qr .text-button { justify-self: center; }
