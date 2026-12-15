@@ -239,7 +239,8 @@ Toca: `src/components/product/LeadTime.tsx`, `QuoteDrawer.tsx` · Depende: Z-158
 ### Z-160 · Camada "combina com"
 Toca: `content/produtos/<SKU>.json` (`combinaCom[]`), `src/components/product/PairsWith.tsx` · Depende: Z-144 · Gate: C, T
 - [ ] 2–3 SKUs curados por produto; botão "montar kit com esses" leva ao kit com os itens; curadoria manual
-- [ ] SKU de "combina com" fora do catálogo some em runtime; validador avisa (E06)
+- [x] SKU de "combina com" fora do catálogo some em runtime; validador avisa (E06) — `PairsWith` descarta o SKU que não veio do catálogo e o bloco desaparece com menos de dois; `checkPairsWith` avisa (E06) e `checkViewPresence` confere os SKUs do bloco na view pública
+- Evidência parcial (17/12/2026): o código e o link "montar kit com esses" (`/montar-kit?itens=SKU,SKU`, consumido por `KitBuilderPage`) estão prontos, mas `content/produtos/` segue sem ficha publicada — enquanto ninguém escrever `combinaCom[]`, a camada não aparece em produto nenhum
 
 ### Z-161 · Camada "na vida real" (D15)
 Toca: `content/produtos/<SKU>.json` (`naVidaReal[]` com `autorizacao`), `src/components/product/RealLife.tsx` · Depende: D15, Z-143 · Gate: T, D

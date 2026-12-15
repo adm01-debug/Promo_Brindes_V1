@@ -18,6 +18,7 @@ import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { PairsWith } from '../components/product/PairsWith';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
 import { ReturnActions } from '../components/ReturnActions';
@@ -311,6 +312,8 @@ export default function ProductPage() {
             <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
           </section>
         )}
+
+        {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
 
         <ProductApplications product={product} campaign={cart.campaign} />
 
