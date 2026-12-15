@@ -1,6 +1,7 @@
 import { ArrowRight, Clock3, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ConversationForm } from '../components/ConversationForm';
+import { WhoAnswers } from '../components/contact/WhoAnswers';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -19,7 +20,7 @@ export default function ContactPage() {
       <header className="content-hero">
         <div className="container content-hero__grid">
           <div><span className="section-kicker">{navLabelFor('/contato')}</span><h1>Uma boa ideia começa com um bom briefing.</h1></div>
-          <p>Se você já sabe o que procura, conte para a gente. Se ainda não sabe, nosso time de especialistas ajuda a transformar o contexto da sua ação em possibilidades.</p>
+          <p>Se você já sabe o que procura, conte para a gente. Se ainda não sabe, quem atende você ajuda a transformar o contexto da sua ação em possibilidades.</p>
         </div>
       </header>
       <section className="section contact-section">
@@ -31,8 +32,9 @@ export default function ContactPage() {
           <div className="contact-card"><span><Clock3 /></span><small>Comece quando quiser</small><strong>Catálogo sempre disponível</strong><p>Monte sua seleção no seu tempo e envie tudo junto.</p></div>
         </div>
       </section>
+      <WhoAnswers />
       <ConversationForm />
-      <section className="contact-prompt"><div className="container contact-prompt__inner"><div><span className="section-kicker section-kicker--light">Prefere começar pelos produtos?</span><h2>Monte uma seleção visual antes de falar com nosso time de especialistas.</h2><p>Você envia códigos, cores e quantidades em uma única solicitação.</p></div><Link className="button button--light button--large" to="/catalogo">Abrir catálogo <ArrowRight size={18} /></Link></div></section>
+      <section className="contact-prompt"><div className="container contact-prompt__inner"><div><span className="section-kicker section-kicker--light">Prefere começar pelos produtos?</span><h2>Monte uma seleção visual antes de falar com quem atende você.</h2><p>Você envia códigos, cores e quantidades em uma única solicitação.</p></div><Link className="button button--light button--large" to="/catalogo">Abrir catálogo <ArrowRight size={18} /></Link></div></section>
     </>
   );
 }
