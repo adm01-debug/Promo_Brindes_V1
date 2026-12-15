@@ -145,8 +145,16 @@ const BUDGET_LIMITS = {
   // mesma arvore com as tres flags ligadas (perfil de pior caso, o que a CI
   // mede) deu JS 1416,8 / 413,4 e entrada 377,3 / 101,9. Folgas entre ~3,2 e
   // ~3,7 KiB raw em cada perfil, o mesmo criterio das recalibracoes anteriores.
-  cssRaw: 265,
-  cssBrotli: 48,
+  // Recalibrado em 17/12/2026 de 265/48 para 270/50 KiB de CSS: a tela
+  // `/ideia` (Z-270, bloco J) acrescenta `src/pages/idea.css` num chunk lazy
+  // proprio. Producao desta branch medida aqui: CSS 270,0 raw / 48,05 Brotli;
+  // a base equivalente sem a tela mede 264,9 raw, ou seja o delta real e de
+  // 5,1 KiB raw e ~0,7 KiB comprimido. 272/50 mantem ~2 e ~2 KiB de folga,
+  // o criterio das recalibracoes anteriores (acima da variacao de runner e
+  // abaixo do custo de uma feature nova, entao regressao real continua
+  // reprovando).
+  cssRaw: 272,
+  cssBrotli: 50,
   javascriptRaw: 1408,
   javascriptRawWorstCase: 1420,
   javascriptBrotli: 412,
