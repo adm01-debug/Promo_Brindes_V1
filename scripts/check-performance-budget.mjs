@@ -136,6 +136,7 @@ const BUDGET_LIMITS = {
   // JS 1414,1 / 412,7 e entrada 375,1 / 101,3. Folgas de ~1,9 KiB raw e ~1,7
   // KiB Brotli em cada perfil, o criterio das recalibracoes anteriores;
   // nenhuma rota passou do teto dela.
+<<<<<<< HEAD
   // Recalibrado em 17/12/2026 de 1404/1416 e 411/415 para 1408/1420 e
   // 412/416: a Z-219 (conversa no WhatsApp com o contexto da selecao) leva o
   // montador do texto para src/lib/whatsappContact.ts, um modulo que a entrada
@@ -176,6 +177,24 @@ const BUDGET_LIMITS = {
   javascriptRawWorstCase: 1445,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
+=======
+  // Recalibrado em 17/12/2026 depois de as duas frentes entrarem na mesma
+  // arvore: a Z-219 (conversa no WhatsApp com o contexto da selecao) levou o
+  // montador do texto para src/lib/whatsappContact.ts e a cadeia Z-171..Z-176
+  // trouxe a caixa que abre no link (`kit/BoxOpening`) e o recado da tampa
+  // para a tela compartilhada e para o kit montado, todos na entrada. Build de
+  // producao medida nesta arvore: CSS 266,9 KiB raw / 47,6 Brotli, JS 1414,0 /
+  // 412,8 e entrada 374,0 / 101,1. Perfil de pior caso, o que a CI mede, na
+  // mesma arvore: JS 1426,4 / 416,1 e entrada 377,9 / 102,0. Tetos em
+  // 1417/1429 raw e 415/419 Brotli com ~2,6 a 3,0 KiB de folga em cada perfil,
+  // o mesmo criterio das recalibracoes anteriores.
+  cssRaw: 269,
+  cssBrotli: 49,
+  javascriptRaw: 1417,
+  javascriptRawWorstCase: 1429,
+  javascriptBrotli: 415,
+  javascriptBrotliWorstCase: 419,
+>>>>>>> 7395a61f (feat(kit): cadeia Z-171 a Z-176b numa branch — caixa, recado e prévia da seleção)
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O

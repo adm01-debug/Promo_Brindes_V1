@@ -35,6 +35,11 @@ export const sitePageQuerySchema = z.looseObject({
     z.uuid(),
     z.string().trim().min(1).max(199).regex(/^[a-z0-9](?:[a-z0-9-]{0,197}[a-z0-9])?$/i),
   ]).optional(),
+  /**
+   * Z-176: token base64url do link de selecao compartilhada. O shell le o kit
+   * de dentro dele para o preview; o limite e o mesmo do cliente.
+   */
+  s: z.string().trim().min(1).max(8000).regex(/^[A-Za-z0-9_-]+$/).optional(),
 });
 
 export type SitePageQuery = z.infer<typeof sitePageQuerySchema>;
