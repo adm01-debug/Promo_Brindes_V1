@@ -28,7 +28,7 @@ import {
   type IdeaResult,
 } from './_lib/ideasComposer.js';
 import { buildIdeaMessage, type IdeaCandidate } from './_lib/ideasPrompt.js';
-import { getSiteDatabaseConfig, requestSiteRpc } from './_lib/siteDatabase.js';
+import { getSiteDatabaseConfig, SiteDatabaseError, type SiteRpcName, type SiteRpcArgs } from './_lib/siteDatabase.js';
 import {
   IDEA_AUDIENCES,
   IDEA_BUDGET_BANDS,
@@ -116,9 +116,8 @@ function filterCandidates(rows: readonly CatalogRow[], input: IdeaRequest): Idea
   const [min, max] = QUANTITY_RANGE[input.quantidade] ?? QUANTITY_RANGE['a-definir'];
   return rows
     .filter((row) => typeof row.sku === 'string' && typeof row.name === 'string')
-    .filter((row) => (row.min_quantity ?? 1) <= max || true)
-    .filter((row) => (max === Number.MAX_SAFE_INTEGER ? true : (row.min_quantity ?? 0) <= max))
-    .filter((row) => (row.min_quantity ?? 0) >= Math.min(min, 1))
+    // Peça cujo mínimo não cabe na faixa pedida não entra na resposta.
+    .filter((row) => (row.min_quantity ?? 0) <= max && max >= Math.max(min, 1))
     .slice(0, 60)
     .map((row) => ({
       sku: row.sku,
@@ -130,12 +129,24 @@ function filterCandidates(rows: readonly CatalogRow[], input: IdeaRequest): Idea
 
 async function loadCandidatesFromDatabase(input: IdeaRequest, signal?: AbortSignal): Promise<IdeaCandidate[]> {
   const config = getSiteDatabaseConfig();
-  const rows = await requestSiteRpc('site_idea_products', {}, async (response) => {
-    if (!response.ok) throw new ApiError('O catálogo não respondeu; tente de novo.', 503, 'catalog_unavailable');
-    return response.json() as Promise<CatalogRow[]>;
-  }, { config, signal });
+  let rows: unknown;
+  try {
+    rows = await requestSiteRpc(
+      'site_idea_products' as SiteRpcName,
+      {} as SiteRpcArgs<SiteRpcName>,
+      async (response) => {
+        if (!response.ok) throw new ApiError('O catálogo não respondeu; tente de novo.', 503, 'catalog_unavailable');
+        return response.json() as Promise<unknown>;
+      },
+      { config, signal },
+    );
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    if (error instanceof SiteDatabaseError) throw new ApiError('O catálogo não respondeu; tente de novo.', 503, 'catalog_unavailable');
+    throw error;
+  }
   if (!Array.isArray(rows)) throw new ApiError('O catálogo respondeu em formato inesperado.', 502, 'catalog_invalid');
-  return filterCandidates(rows, input);
+  return filterCandidates(rows as CatalogRow[], input);
 }
 
 function catalogSkuSet(candidates: readonly IdeaCandidate[]): Set<string> {
