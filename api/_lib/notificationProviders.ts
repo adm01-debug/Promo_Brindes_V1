@@ -70,7 +70,11 @@ const briefingLabels = {
 export function confirmationContext(job: NotificationJob): string[] {
   const campaign = job.campaign;
   const briefing = job.briefing;
+  // Z-174: o recado da caixa e um por kit, nao um por componente.
+  const kitMessages = [...new Set(job.items.map((item) => item.kitMessage).filter((value): value is string => 
+Boolean(value)))];
   return [
+    ...kitMessages.map((message) => `Mensagem na caixa: "${message}"`),
     job.desiredDeadline ? `Recebimento desejado: ${localizedDate(job.desiredDeadline)}` : '',
     campaign?.occasion?.name ? `Data especial: ${campaign.occasion.name}${localizedDate(campaign.occasion.date) ? ` (${localizedDate(campaign.occasion.date)})` : ''}` : '',
     campaign?.moment ? campaignLabels.moment[campaign.moment] : '',
@@ -94,6 +98,8 @@ export function itemDescription(item: NotificationItem): string {
     item.colorName || '',
     item.decisionGroup === 'alternative' ? 'alternativa para comparar' : '',
     item.kitName && item.kitQuantity && item.unitsPerKit ? `kit ${item.kitName}: ${item.kitQuantity.toLocaleString('pt-BR')} kits × ${item.unitsPerKit} un.` : '',
+    item.kitBoxName ? `caixa ${item.kitBoxName}` : '',
+    item.kitCustomPackaging ? 'embalagem personalizada a combinar' : '',
   ].filter(Boolean);
   return details.join(' · ');
 }

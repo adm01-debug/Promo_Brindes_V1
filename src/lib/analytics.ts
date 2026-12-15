@@ -170,7 +170,7 @@ export interface FunnelEventMap {
   product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
   kit_box_pick: { quantity: number };
-  kit_open_box: { item_count: number };
+  kit_open_box: { item_count: number; pulou: 'sim' | 'nao' };
   kit_ai_request: { item_count: number };
   kit_share: { mode: ShareMode };
   magazine_create: { template: number };
@@ -296,7 +296,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
   kit_box_pick: ['quantity'],
-  kit_open_box: ['item_count'],
+  kit_open_box: ['item_count', 'pulou'],
   kit_ai_request: ['item_count'],
   kit_share: ['mode'],
   magazine_create: ['template'],
