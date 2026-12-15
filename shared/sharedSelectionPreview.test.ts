@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { sharedSelectionDescription, sharedSelectionHeadline, sharedSelectionPreview } from './sharedSelectionPreview.js';
 
+function toBase64Url(text: string): string {
+  return btoa(text).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+}
+
 function token(payload: unknown, version = 2): string {
-  return Buffer.from(JSON.stringify({ v: version, i: payload }), 'utf-8').toString('base64url');
+  const json = JSON.stringify({ v: version, i: payload });
+  const bytes = new TextEncoder().encode(json);
+  return toBase64Url(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''));
 }
 
 describe('preview do link de selecao compartilhada (Z-176)', () => {
@@ -16,7 +22,7 @@ describe('preview do link de selecao compartilhada (Z-176)', () => {
 
   it('le o token v1 em Latin-1', () => {
     const raw = JSON.stringify({ v: 1, i: [{ id: 'p1', q: 5, k: 'g1', kn: 'Onboarding' }] });
-    const preview = sharedSelectionPreview(Buffer.from(raw, 'latin1').toString('base64url'));
+    const preview = sharedSelectionPreview(toBase64Url(raw));
     expect(preview?.kitName).toBe('Onboarding');
     expect(preview?.kitMessage).toBeUndefined();
   });
@@ -26,7 +32,7 @@ describe('preview do link de selecao compartilhada (Z-176)', () => {
     expect(sharedSelectionPreview('')).toBeNull();
     expect(sharedSelectionPreview('nao-e-base64-!')).toBeNull();
     expect(sharedSelectionPreview(token([], 2))).toBeNull();
-    expect(sharedSelectionPreview(Buffer.from(JSON.stringify({ v: 9, i: [] })).toString('base64url'))).toBeNull();
+    expect(sharedSelectionPreview(toBase64Url(JSON.stringify({ v: 9, i: [] })))).toBeNull();
   });
 
   it('sem kit o titulo e a descricao continuam os padroes', () => {
