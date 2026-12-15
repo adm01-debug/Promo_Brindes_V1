@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 15:10 UTC · HEAD em `cf74ee83` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 16:55 UTC · HEAD em `b35a0819` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -546,7 +546,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:273`<br>`api/shared-selections.ts:71`<br>`scripts/check-performance-budget.mjs:37` |
 | `Z-253` | Apagamento e exportação cobrem o estúdio | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:21`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:22`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:422` |
 | `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
-| `Z-255` | Estados vazios da conta | `src/components/account/MyMagazines.test.tsx:134`<br>`src/components/account/MyMagazines.tsx:291` |
+| `Z-255` | Estados vazios da conta | `src/components/account/MyMagazines.test.tsx:135`<br>`src/components/account/MyMagazines.tsx:291` |
 | `Z-266` | Base de conhecimento própria da Promo | `api/_lib/knowledgeIndex.ts:2`<br>`scripts/build-knowledge.mjs:3`<br>`shared/knowledge.ts:2` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14`<br>`api/_lib/ideaCatalog.ts:2`<br>`api/_lib/ideasComposer.ts:2` |
 | `Z-268` | Persona e prompt no guia de voz | `api/_lib/ideasPrompt.ts:2` |
