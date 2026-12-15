@@ -1930,7 +1930,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -2073,6 +2073,7 @@
    "cron": null,
    "max_duration": 10,
    "chamada_por": [
+    "src/components/QuoteDrawer.tsx",
     "src/pages/SwipePage.tsx"
    ]
   },

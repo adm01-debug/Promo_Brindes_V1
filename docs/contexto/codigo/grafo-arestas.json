@@ -506,6 +506,7 @@
    "src/lib/analytics.ts",
    "src/lib/campaignBrief.ts",
    "src/lib/dialogLayer.ts",
+   "src/lib/handoffLink.ts",
    "src/lib/images.ts",
    "src/lib/magazineFromSelection.ts",
    "src/lib/magazineItemTuning.ts",
@@ -517,6 +518,7 @@
    "src/lib/quoteOrigin.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
+   "src/lib/siteOrigin.ts",
    "src/lib/usageIndex.ts",
    "src/lib/usageIndexSelection.ts",
    "src/lib/useOverlayHistory.ts"
@@ -966,6 +968,10 @@
   ],
   "src/lib/feedViews.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/handoffLink.ts": [
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
   ],
   "src/lib/hooks.ts": [
    "src/lib/catalog.ts",
@@ -1544,6 +1550,7 @@
    "src/lib/siteSupabase.ts"
   ],
   "src/pages/SharedSelectionPage.tsx": [
+   "shared/campaignToken.ts",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
@@ -1552,6 +1559,7 @@
    "src/lib/analytics.ts",
    "src/lib/catalog.ts",
    "src/lib/dialogLayer.ts",
+   "src/lib/handoffLink.ts",
    "src/lib/images.ts",
    "src/lib/magazineModelPreference.ts",
    "src/lib/overlayDismiss.ts",

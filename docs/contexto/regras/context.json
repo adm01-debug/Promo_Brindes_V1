@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "230084c41910042504015ef84f3f8226e7d0bb8e",
+  "sha": "9039eab2e3056b992ee4a6d10c37a92bc8c170e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 05:39 UTC",
-  "files_total": 1336,
-  "code_files": 968,
-  "code_lines": 144576,
+  "generated_at": "2026-12-15 06:12 UTC",
+  "files_total": 1338,
+  "code_files": 970,
+  "code_lines": 144903,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "5e221061958d437f",
+ "facts_hash": "36edcc4db9fdb300",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,7 +365,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 476,
+   ".ts": 478,
    ".tsx": 224,
    ".sql": 162,
    ".mjs": 97,
@@ -10714,7 +10714,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -11138,7 +11138,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 39
+    "deps_count": 41
    },
    {
     "path": "/sobre",
@@ -12044,7 +12044,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25822,
+   "lines": 25838,
    "tables": [
     "a",
     "contacts",
@@ -12219,11 +12219,11 @@
   {
    "module": "shared",
    "files": 27,
-   "lines": 3457,
+   "lines": 3504,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
-    "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_TTL_SECONDS, CAMPAIGN_TOKEN_MAX_LENGTH",
+    "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_MAX_MOTIVE, CAMPAIGN_TOKEN_TTL_SECONDS",
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
     "catalogAccess.ts: CANONICAL_PROJECT_ID, CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, CatalogEnv, resolveCatalogApiKey",
     "catalogEditorial.ts: CatalogEditorialStatus, CatalogEditorialEntry, CatalogEditorialId, catalogEditorialEntries, resolveCatalogEditorialId, isCatalogEditorialEntryPublic",
@@ -12417,7 +12417,7 @@
   {
    "module": "src/components",
    "files": 130,
-   "lines": 13297,
+   "lines": 13354,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12614,8 +12614,8 @@
   },
   {
    "module": "src/lib",
-   "files": 244,
-   "lines": 23383,
+   "files": 246,
+   "lines": 23531,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12770,7 +12770,7 @@
   {
    "module": "src/pages",
    "files": 65,
-   "lines": 11761,
+   "lines": 11820,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16304,6 +16304,10 @@
    },
    {
     "file": "shared/campaignToken.ts",
+    "text": "* Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */"
+   },
+   {
+    "file": "shared/campaignToken.ts",
     "text": "* Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */"
    },
    {
@@ -16481,6 +16485,10 @@
    {
     "file": "src/components/QuoteDrawer.tsx",
     "text": "devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel."
+   },
+   {
+    "file": "src/components/QuoteDrawer.tsx",
+    "text": "* Z-098: capa assinada (`?c=`) com nome, briefing, prazo e motivos por SKU. */"
    },
    {
     "file": "src/components/Seo.tsx",
@@ -16733,6 +16741,14 @@
    {
     "file": "src/lib/feedRanking.ts",
     "text": "aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a"
+   },
+   {
+    "file": "src/lib/handoffLink.ts",
+    "text": "* Itens do link que nao couberam no limite de `MAX_QUOTE_ITEMS`. */"
+   },
+   {
+    "file": "src/lib/handoffLink.ts",
+    "text": "limite de itens. Mesmo produto e mesma variante somam quantidade; o limite"
    },
    {
     "file": "src/lib/http.ts",
@@ -19243,6 +19259,16 @@
     "file": "src/lib/feedViews.ts",
     "name": "FEED_VIEW_MEMORY_LIMIT",
     "value": "200"
+   },
+   {
+    "file": "src/lib/handoffLink.ts",
+    "name": "HANDOFF_TITLE",
+    "value": "'Selecao de brindes | Promo Brindes'"
+   },
+   {
+    "file": "src/lib/handoffLink.ts",
+    "name": "HANDOFF_MAX_ITEM_LINES",
+    "value": "20"
    },
    {
     "file": "src/lib/hooks.ts",
@@ -22454,6 +22480,14 @@
    {
     "file": "shared/campaignToken.test.ts",
     "name": "corta o que o cartao nao aceita: URL no nome, SKU invalido e excesso de pecas"
+   },
+   {
+    "file": "shared/campaignToken.test.ts",
+    "name": "Z-098: leva prazo e motivo por SKU aceito na capa"
+   },
+   {
+    "file": "shared/campaignToken.test.ts",
+    "name": "Z-098: descarta prazo invalido e motivo acima do limite da capa"
    },
    {
     "file": "shared/campaignToken.test.ts",
@@ -31348,6 +31382,30 @@
     "name": "espera um segundo antes de contar"
    },
    {
+    "file": "src/lib/handoffLink.test.ts",
+    "name": "handoffLink"
+   },
+   {
+    "file": "src/lib/handoffLink.test.ts",
+    "name": "leva o link de retorno e um item por linha"
+   },
+   {
+    "file": "src/lib/handoffLink.test.ts",
+    "name": "resume o excedente em vez de colar a lista inteira"
+   },
+   {
+    "file": "src/lib/handoffLink.test.ts",
+    "name": "codifica a mensagem no wa.me sem numero"
+   },
+   {
+    "file": "src/lib/handoffLink.test.ts",
+    "name": "junta sem duplicar SKU e soma a quantidade do mesmo item"
+   },
+   {
+    "file": "src/lib/handoffLink.test.ts",
+    "name": "respeita o limite de itens distintos ao juntar"
+   },
+   {
     "file": "src/lib/hooks.catalogCache.test.tsx",
     "name": "E-126: useCatalog guarda o último resultado por consulta"
    },
@@ -34310,6 +34368,22 @@
    {
     "file": "src/pages/SharedSelectionPage.test.tsx",
     "name": "falha de consulta continua sendo erro transitório, com repetir"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "SharedSelectionPage retorno pelo WhatsApp (Z-098)"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "junta com a seleção atual somando a quantidade do mesmo item"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "carrinho vazio não oferece juntar: só a importação do link"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "mostra a capa assinada que veio junto do link"
    },
    {
     "file": "src/pages/SiteMapPage.test.tsx",
@@ -51243,7 +51317,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 726,
+   "lines": 742,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -53587,7 +53661,7 @@
   },
   "shared/campaignToken.test.ts": {
    "path": "shared/campaignToken.test.ts",
-   "lines": 88,
+   "lines": 117,
    "is_test": true,
    "rule_comments": [
     "'SKU-4' sobra porque o limite e tres. O valor com espaco nao gasta vaga."
@@ -53598,18 +53672,21 @@
     "recusa token adulterado, com outro segredo e com formato invalido",
     "vence depois de 30 dias e ignora emissao no futuro",
     "corta o que o cartao nao aceita: URL no nome, SKU invalido e excesso de pecas",
+    "Z-098: leva prazo e motivo por SKU aceito na capa",
+    "Z-098: descarta prazo invalido e motivo acima do limite da capa",
     "sem nome nao existe token",
     "campaignTokenText limpa espaco, URL e tamanho"
    ]
   },
   "shared/campaignToken.ts": {
    "path": "shared/campaignToken.ts",
-   "lines": 185,
+   "lines": 203,
    "exports": [
     "interface CampaignTokenPayload",
     "const CAMPAIGN_TOKEN_MAX_SKUS",
     "const CAMPAIGN_TOKEN_MAX_LABELS",
     "const CAMPAIGN_TOKEN_MAX_TEXT",
+    "const CAMPAIGN_TOKEN_MAX_MOTIVE",
     "const CAMPAIGN_TOKEN_TTL_SECONDS",
     "const CAMPAIGN_TOKEN_MAX_LENGTH",
     "function campaignTokenText",
@@ -53622,6 +53699,7 @@
     "Web Crypto indisponivel neste runtime."
    ],
    "rule_comments": [
+    "* Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */",
     "* Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */",
     "cadeia acima): um valor invalido nao pode gastar uma das tres vagas."
    ],
@@ -57605,7 +57683,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 496,
+   "lines": 553,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -57637,7 +57715,8 @@
     "N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode",
     "A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável",
     "Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha.",
-    "devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel."
+    "devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel.",
+    "* Z-098: capa assinada (`?c=`) com nome, briefing, prazo e motivos por SKU. */"
    ]
   },
   "src/components/QuoteDrawer.uso.test.tsx": {
@@ -59348,7 +59427,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 496,
+   "lines": 498,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -61605,6 +61684,48 @@
      "body": "memory = null;"
     }
    ]
+  },
+  "src/lib/handoffLink.test.ts": {
+   "path": "src/lib/handoffLink.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "handoffLink",
+    "leva o link de retorno e um item por linha",
+    "resume o excedente em vez de colar a lista inteira",
+    "codifica a mensagem no wa.me sem numero",
+    "junta sem duplicar SKU e soma a quantidade do mesmo item",
+    "respeita o limite de itens distintos ao juntar"
+   ]
+  },
+  "src/lib/handoffLink.ts": {
+   "path": "src/lib/handoffLink.ts",
+   "lines": 86,
+   "exports": [
+    "const HANDOFF_TITLE",
+    "const HANDOFF_MAX_ITEM_LINES",
+    "interface HandoffMessageInput",
+    "function handoffMessage",
+    "function whatsappHandoffUrl",
+    "function withCoverToken",
+    "interface MergeSelectionResult",
+    "function mergeSelectionItems"
+   ],
+   "params": [
+    {
+     "name": "HANDOFF_TITLE",
+     "value": "'Selecao de brindes | Promo Brindes'"
+    },
+    {
+     "name": "HANDOFF_MAX_ITEM_LINES",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "* Itens do link que nao couberam no limite de `MAX_QUOTE_ITEMS`. */",
+    "limite de itens. Mesmo produto e mesma variante somam quantidade; o limite"
+   ],
+   "doc": "Z-098: link de retorno pelo WhatsApp (\"continuar em outro aparelho\"). O link reaproveita a selecao compartilhada persistente (token, retencao e revogacao em `api/shared-selections.ts`); aqui so mora o texto da mensagem e a uniao de selecoes. Nada de sincronizacao automatica (D17/PF-52)."
   },
   "src/lib/hooks.catalogCache.test.tsx": {
    "path": "src/lib/hooks.catalogCache.test.tsx",
@@ -65725,19 +65846,23 @@
   },
   "src/pages/SharedSelectionPage.test.tsx": {
    "path": "src/pages/SharedSelectionPage.test.tsx",
-   "lines": 81,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "SharedSelectionPage telemetria",
     "registra a abertura do link compartilhado com a contagem de itens",
     "nao registra a abertura quando a consulta falha",
     "link expirado oferece o catálogo, sem repetir e sem copiar",
-    "falha de consulta continua sendo erro transitório, com repetir"
+    "falha de consulta continua sendo erro transitório, com repetir",
+    "SharedSelectionPage retorno pelo WhatsApp (Z-098)",
+    "junta com a seleção atual somando a quantidade do mesmo item",
+    "carrinho vazio não oferece juntar: só a importação do link",
+    "mostra a capa assinada que veio junto do link"
    ]
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 204,
+   "lines": 220,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -69197,10 +69322,31 @@
   }
  },
  "git": {
-  "sha": "230084c41910042504015ef84f3f8226e7d0bb8e",
+  "sha": "9039eab2e3056b992ee4a6d10c37a92bc8c170e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "9039eab",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/campaignToken.test.ts",
+     "shared/campaignToken.ts",
+     "src/components/QuoteDrawer.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/handoffLink.test.ts",
+     "src/lib/handoffLink.ts",
+     "src/pages/SharedSelectionPage.test.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "src/pages/sharedselection.css",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "230084c",
     "date": "2026-12-15",
@@ -69898,35 +70044,6 @@
      "src/pages/FeedPage.tsx",
      "src/types.ts"
     ]
-   },
-   {
-    "sha": "399f0dc",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: home mobile passa a ser o feed atrás da flag (Z-055) (#586)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "e2e/feed-shell.mobile.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/components/BrandManifesto.tsx",
-     "src/components/MobileHomeGate.test.tsx",
-     "src/components/MobileHomeGate.tsx",
-     "src/components/feed/FeedBar.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/feedItems.test.tsx",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/ClosingFeedItem.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/pages/AboutPage.tsx",
-     "src/pages/FeedPage.tsx",
-     "src/pages/HomePage.tsx",
-     "tests/check-performance-budget.node.mjs",
-     "tests/ui/ancoras-de-rolagem.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -69936,22 +70053,26 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    17
+    16
    ],
    [
     "scripts/check-performance-budget.mjs",
     12
    ],
    [
-    "src/components/feed/useFeedSource.ts",
+    "docs/plano-z/02-blocos-C-D.md",
     8
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
+    "src/components/QuoteDrawer.tsx",
     7
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "src/components/feed/useFeedSource.ts",
+    7
+   ],
+   [
+    "src/styles.css",
     6
    ],
    [
@@ -69971,27 +70092,23 @@
     5
    ],
    [
-    "src/styles.css",
-    5
-   ],
-   [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    5
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    5
-   ],
-   [
-    "src/App.tsx",
-    5
-   ],
-   [
-    "src/components/feed/feedItems.ts",
-    5
+    "src/lib/analytics.ts",
+    4
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    4
+   ],
+   [
+    "src/App.tsx",
     4
    ],
    [
@@ -69999,15 +70116,15 @@
     4
    ],
    [
-    "src/components/feed/feed.css",
+    "src/components/feed/feedItems.ts",
     4
    ],
    [
-    "docs/plano-z/03-blocos-E-F.md",
+    "shared/campaignToken.test.ts",
     3
    ],
    [
-    "src/lib/magazineFromSelection.ts",
+    "docs/plano-z/03-blocos-E-F.md",
     3
    ]
   ]

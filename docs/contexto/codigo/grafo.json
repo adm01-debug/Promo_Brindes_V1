@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 389,
- "arestas": 1106,
+ "nos": 390,
+ "arestas": 1112,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 107
+   "importado_por": 109
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -49,15 +49,15 @@
    "importado_por": 19
   },
   {
+   "arquivo": "src/lib/quoteItems.ts",
+   "importado_por": 17
+  },
+  {
    "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 16
   },
   {
    "arquivo": "src/context/QuoteCartContext.tsx",
-   "importado_por": 16
-  },
-  {
-   "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 16
   },
   {
@@ -93,6 +93,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/lib/siteOrigin.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "api/_lib/apiTypes.ts",
    "importado_por": 12
   },
@@ -114,10 +118,6 @@
   },
   {
    "arquivo": "src/lib/siteFeatureFlags.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 12
   },
   {

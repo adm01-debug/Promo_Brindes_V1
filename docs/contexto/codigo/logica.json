@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 194,
+ "total": 195,
  "por_camada": {
   "api": 55,
   "context": 4,
-  "lib": 132,
+  "lib": 133,
   "python": 3
  },
  "arquivos": [
@@ -1975,7 +1975,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 496,
+   "linhas": 498,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3496,6 +3496,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/handoffLink.ts",
+   "camada": "lib",
+   "exports": [
+    "HANDOFF_MAX_ITEM_LINES",
+    "HANDOFF_TITLE",
+    "HandoffMessageInput",
+    "MergeSelectionResult",
+    "handoffMessage",
+    "mergeSelectionItems",
+    "whatsappHandoffUrl",
+    "withCoverToken"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/hooks.ts",
    "camada": "lib",
    "exports": [
@@ -4641,7 +4672,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -5248,7 +5279,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components",
     "components/feed",

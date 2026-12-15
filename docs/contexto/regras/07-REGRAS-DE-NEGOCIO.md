@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `230084c419` · branch `main` · 2026-12-15 05:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9039eab2e3` · branch `main` · 2026-12-15 06:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1531,6 +1531,8 @@ _nenhum item encontrado_
 | `MAX_SIGNAL_COUNT` | `20` | `src/lib/feedRanking.ts` |
 | `FEED_VIEW_DWELL_MS` | `1000` | `src/lib/feedViews.ts` |
 | `FEED_VIEW_MEMORY_LIMIT` | `200` | `src/lib/feedViews.ts` |
+| `HANDOFF_TITLE` | `'Selecao de brindes \| Promo Brindes'` | `src/lib/handoffLink.ts` |
+| `HANDOFF_MAX_ITEM_LINES` | `20` | `src/lib/handoffLink.ts` |
 | `CATALOG_CACHE_LIMIT` | `30` | `src/lib/hooks.ts` |
 | `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
 | `FIELD_RECUSADO_MESSAGE` | `'Confira os campos destacados e tente novamente.'` | `src/lib/http.ts` |
@@ -2019,7 +2021,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4697 testes em 452 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4709 testes em 453 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2167,6 +2169,7 @@ _nenhum item encontrado_
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
 | `tests/ui/estilos-legibilidade.test.ts` | 10 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) · alvo de toque (E-153) … |
 | `shared/businessHours.test.ts` | 9 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
+| `shared/campaignToken.test.ts` | 9 | token da campanha compartilhada (Z-093) · assina e verifica o mesmo conteudo · recusa token adulterado, com outro segredo e com formato invalido · vence depois de 30 dias e ignora emissao no futuro … |
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
@@ -2176,6 +2179,7 @@ _nenhum item encontrado_
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um Ãºnico item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
+| `src/pages/SharedSelectionPage.test.tsx` | 9 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
 | `tests/normalize-vercel-deployment-url.node.mjs` | 9 | adiciona https somente quando a CLI devolve hostname · preserva URL https já completa sem duplicar o protocolo · recusa protocolo, credencial, porta, caminho e domínio inesperados · CLI imprime exatamente uma origem normalizada … |
 | `tests/stage-app-shell.node.mjs` | 9 | copia o HTML do build byte a byte e não deixa arquivo temporário · aceita as variações de marcação que a função serverless aceita · reprova build sem root ou sem script de /assets e não grava o destino · reprova página de proteção da Vercel, que a função recusaria com 503 … |
@@ -2202,7 +2206,6 @@ _nenhum item encontrado_
 | `tests/api/page-shell-preload.test.ts` | 8 | documento inicial (index.html) · E-111: pré-carrega a imagem da home sem script síncrono · E-112: pré-carrega os pesos 500 e 700 dos títulos com o mesmo endereço do @font-face · E-119: abre conexão antecipada com o host do catálogo liberado na CSP … |
 | `tests/api/rateLimit.test.ts` | 8 | createRateLimiter — in-memory (db=null) · permite requisições dentro do limite · bloqueia quando ultrapassa o limite · keys diferentes não interferem entre si … |
 | `e2e/account-journeys.spec.ts` | 7 | criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe · troca de senha valida as regras, grava a nova senha e mostra o recibo na conta … |
-| `shared/campaignToken.test.ts` | 7 | token da campanha compartilhada (Z-093) · assina e verifica o mesmo conteudo · recusa token adulterado, com outro segredo e com formato invalido · vence depois de 30 dias e ignora emissao no futuro … |
 | `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 7 | versão vigente (Z-254) está sem prazo de expiração · versão anterior (2026-12-09) tem data-limite de 30 dias após o merge · versão de 2026-09-08 mantém a data-limite original · RPC aceita a versão vigente do aviso … |
 | `site-supabase/supabase/tests/database/shared_selection_branding.test.sql` | 7 | link compartilhado guarda a marca da revista · criacao aceita a marca opcional · anonimo nao cria link direto · marca chega normalizada a quem abre o link … |
@@ -2245,6 +2248,7 @@ _nenhum item encontrado_
 | `src/lib/duel.test.ts` | 6 | duelo de brindes · prefere quem aceita o volume da campanha · desempata por personalização e técnica publicadas · admite empate … |
 | `src/lib/feedRanking.test.ts` | 6 | ranking local da visita (Z-074) · mantem a ordem inicial quando o historico esta vazio · sobe para a frente o item parecido com o que foi visto · nao deixa mais de 40% de itens parecidos na janela da frente … |
 | `src/lib/feedViews.test.ts` | 6 | memoria de visualizacao do feed (Z-075) · conta uma vez por item, mesmo chamando de novo · sobrevive ao remonte da mesma sessao, lendo o sessionStorage · guarda no maximo 200 itens e mantem os mais recentes … |
+| `src/lib/handoffLink.test.ts` | 6 | handoffLink · leva o link de retorno e um item por linha · resume o excedente em vez de colar a lista inteira · codifica a mensagem no wa.me sem numero … |
 | `src/lib/kitDraft.test.ts` | 6 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
 | `src/lib/magazineItemTuning.test.ts` | 6 | ordem da revista · reconcilia mantendo a ordem escolhida e pondo item novo no fim · descarta chave que saiu da selecao · move um item para cima e para baixo … |
 | `src/lib/productPackData.test.ts` | 6 | buildPackData · leva ficha, prazo, mínimo e contato e deixa o preço fora · sem prazo na view usa a frase de consulta, nunca um número inventado · produto de cor única sai com ela, e sem cor fica o aviso de definir com o time … |
@@ -2303,7 +2307,6 @@ _nenhum item encontrado_
 | `src/pages/CustomerQuotePage.return.test.tsx` | 5 | retorno à lista de orçamentos (N-008) · volta para a lista com o termo, o filtro e a página de origem · mostra a conta ativa com saída no detalhe do orçamento (N-069) · descarta parâmetro desconhecido em vez de repassá-lo … |
 | `src/pages/IdeaLandingPage.test.tsx` | 5 | telemetria da landing de ideias · conta as referências que a própria página mostrou, não o total do catalogQuery · emite uma única visualização por tópico, com a contagem do próprio tópico · não grava o tópico revisitado com a contagem do tópico que o visitante deixou … |
 | `src/pages/QuizPage.test.tsx` | 5 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · termina no resultado imprimivel e leva as respostas e o prazo ao briefing … |
-| `src/pages/SharedSelectionPage.test.tsx` | 5 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
 | `tests/content-import-sheet.node.mjs` | 5 | le a planilha modelo publicada no repositorio · campo vazio sai do JSON em vez de virar string vazia · reprova SKU sem data e indice sem fonte · lista composta usa \| e aceita planilha separada por virgula … |
 | `tests/validate-product-content-curados.node.mjs` | 5 | Z-066: curadoria bem formada vira lista de SKUs sem erro · Z-066: SKU repetido e posicao vazia reprovam a curadoria · Z-066: formato diferente de { · Z-066: SKU que nao existe na view publica e erro, nao aviso … |
 | `tests/api/consent-server-clock.test.ts` | 5 | recibo de consentimento datado pelo servidor (E-188) · grava o instante do servidor mesmo quando o cliente informa um dia atrás · grava o instante do servidor quando o relógio do visitante está adiantado · data o envio pelo servidor, mantendo a janela retroativa do cliente … |
@@ -2322,8 +2325,7 @@ _nenhum item encontrado_
 | `e2e/product-pack.spec.ts` | 4 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF · pack tambem sai da selecao, sem abrir a pagina do produto |
 | `e2e/viewports.spec.ts` | 4 | rotas principais não rolam na horizontal no perfil atual (N-190) · estados de decisão em 360px não rolam na horizontal (N-190) · a navegação principal alcança o último link no perfil atual (N-190) · feed em tela baixa: foto à esquerda e texto à direita (B03) |
 | `shared/catalogIndexing.test.ts` | 4 | catalogIndexDecision (N-177) · mantém o catálogo puro indexável em /catalogo · dá canonical próprio a um único momento validado · consolida e desindexa busca, outro filtro ou combinação |
-| `shared/dates.test.ts` | 4 | parseLocalDate (Z-281/Y04) · lê AAAA-MM-DD como meio-dia local, sem cair no dia anterior · recusa formato errado e data impossível · mantém o dia do calendário nos meses de borda |
-| … +152 linhas — lista completa em `context.json` | | |
+| … +153 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2413,6 +2415,7 @@ _nenhum item encontrado_
 | E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário | `api/_lib/schemas/lead.ts` |
 | conferirem a regra num lugar só. | `api/_lib/schemas/whatsappEvent.ts` |
 | * Minutos úteis decorridos entre dois instantes, contando apenas o expediente | `shared/businessHours.ts` |
+| * Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */ | `shared/campaignToken.ts` |
 | * Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */ | `shared/campaignToken.ts` |
 | cadeia acima): um valor invalido nao pode gastar uma das tres vagas. | `shared/campaignToken.ts` |
 | de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` | `shared/catalogAccess.ts` |
@@ -2458,6 +2461,7 @@ _nenhum item encontrado_
 | A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável | `src/components/QuoteDrawer.tsx` |
 | Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha. | `src/components/QuoteDrawer.tsx` |
 | devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel. | `src/components/QuoteDrawer.tsx` |
+| * Z-098: capa assinada (`?c=`) com nome, briefing, prazo e motivos por SKU. */ | `src/components/QuoteDrawer.tsx` |
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
 | Recarregar depois de arquivar/duplicar nao pode trocar a lista por "carregando". | `src/components/account/MyMagazines.tsx` |
 | (nãao apenas o rascunho deste navegador) e leva para a tela do estúdio. | `src/components/brand/BrandKitCard.tsx` |
@@ -2521,6 +2525,8 @@ _nenhum item encontrado_
 | com prefixo e prazo de Z-013) — o feed não pede identificação antes de ajudar. | `src/lib/feedJourneyIdentity.ts` |
 | * Reordena somente a cauda (o que ainda nao foi visto). A janela da frente | `src/lib/feedRanking.ts` |
 | aceita no maximo 40% de itens parecidos; o resto entra na ordem original, e a | `src/lib/feedRanking.ts` |
+| * Itens do link que nao couberam no limite de `MAX_QUOTE_ITEMS`. */ | `src/lib/handoffLink.ts` |
+| limite de itens. Mesmo produto e mesma variante somam quantidade; o limite | `src/lib/handoffLink.ts` |
 | Um envio que estourou o prazo pode ter sido gravado do outro lado. Pedir | `src/lib/http.ts` |
 | E-184: as mensagens da validação citam o nome interno do campo | `src/lib/http.ts` |
 | Um armazenamento indisponível não pode impedir o envio do formulário. | `src/lib/http.ts` |

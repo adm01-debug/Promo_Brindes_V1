@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (132)",
+   "src/lib (133)",
    "api/_lib (36)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (213)",
+   "co-localizado (*.test) (214)",
    "tests/ (153)",
    "e2e/ (40)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)",
    "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)",
    "feat(z255): secao vazia de revistas sugere o proximo passo (#676)",
    "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)",
-   "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)",
-   "feat(z-194): logo do link so com consentimento explicito do titular (#659)"
+   "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

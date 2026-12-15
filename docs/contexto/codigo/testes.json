@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 468,
+ "total": 469,
  "por_tipo": {
   "contrato": 12,
   "e2e": 40,
   "pytest": 4,
-  "unit": 359
+  "unit": 360
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 213
+   "arquivos": 214
   },
   {
    "padrao": "tests/",
@@ -387,11 +387,11 @@
   {
    "arquivo": "shared/campaignToken.test.ts",
    "tipo": "unit",
-   "linhas": 88,
+   "linhas": 117,
    "testa": [
     "shared/campaignToken.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "shared/catalogIndexing.test.ts",
@@ -1523,6 +1523,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/handoffLink.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/lib/handoffLink.ts",
+    "src/types.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/hooks.catalogCache.test.tsx",
    "tipo": "unit",
    "linhas": 96,
@@ -2465,7 +2475,7 @@
   {
    "arquivo": "src/pages/SharedSelectionPage.test.tsx",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 124,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/analytics.ts",
@@ -2473,7 +2483,7 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/pages/SiteMapPage.test.tsx",
@@ -4121,6 +4131,7 @@
   "src/lib/feedJourneyIdentity.ts": 2,
   "src/lib/feedRanking.ts": 1,
   "src/lib/feedViews.ts": 2,
+  "src/lib/handoffLink.ts": 1,
   "src/lib/hooks.ts": 8,
   "src/lib/http.ts": 4,
   "src/lib/ideaLandings.ts": 4,
@@ -4222,7 +4233,7 @@
   "src/pages/SiteMapPage.tsx": 1,
   "src/pages/StudioPage.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
-  "src/types.ts": 39
+  "src/types.ts": 40
  },
  "sem_teste": {
   "telas": [
