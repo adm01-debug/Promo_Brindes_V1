@@ -909,6 +909,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-drawer__share div { display: grid; gap: 3px; }
 .quote-drawer__share strong { font-size: .75rem; }
 .quote-drawer__share span { color: var(--muted); font-size: .66rem; line-height: 1.4; }
+.quote-drawer__share-note { display: block; margin: 2px 24px 0; color: var(--muted); font-size: .64rem; line-height: 1.4; }
 .quote-drawer__share button { display: inline-flex; align-items:center; flex: 0 0 auto; gap: 5px; }
 .quote-drawer__share-actions { display: flex; flex-wrap: wrap; align-items:center; justify-content: flex-end; gap: 10px; }
 

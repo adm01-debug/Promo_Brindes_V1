@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Copy, PackageOpen, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ArrowRight, BookOpen, Copy, PackageOpen, Plus, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -11,6 +11,8 @@ import { decodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSel
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import type { QuoteItem } from '../types';
 import { replaceBrokenProductImage } from '../lib/images';
+import { mergeSelectionItems } from '../lib/handoffLink';
+import { decodeCampaignToken } from '../../shared/campaignToken';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
@@ -44,6 +46,9 @@ export default function SharedSelectionPage() {
   const [retryKey, setRetryKey] = useState(0);
   const [copyStatus, setCopyStatus] = useState('');
   const [duplicateConfirmationOpen, setDuplicateConfirmationOpen] = useState(false);
+  // Z-098: capa assinada (`?c=`) que veio junto com o link de retorno.
+  const cover = useMemo(() => decodeCampaignToken(params.get('c')), [params]);
+  const [mergeStatus, setMergeStatus] = useState('');
   const duplicateDialogRef = useRef<HTMLElement>(null);
   const duplicateCancelRef = useRef<HTMLButtonElement>(null);
   const duplicateTriggerRef = useRef<HTMLButtonElement>(null);
@@ -166,6 +171,17 @@ export default function SharedSelectionPage() {
     cart.setDrawerOpen(true, 'auto');
   }
 
+  // Z-098/S08: "Juntar com a minha seleção" — união sem duplicar SKU.
+  function mergeIntoSelection() {
+    if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return;
+    const { items, somados, descartados } = mergeSelectionItems(cart.items, visibleItems);
+    cart.replaceItems(items);
+    const partes = [`${somados} ${somados === 1 ? 'referência somada à sua seleção' : 'referências somadas à sua seleção'}`];
+    if (descartados) partes.push(`${descartados} ${descartados === 1 ? 'ficou de fora' : 'ficaram de fora'} pelo limite de itens`);
+    setMergeStatus(`${partes.join('; ')}.`);
+    cart.setDrawerOpen(true, 'auto');
+  }
+
   function duplicate() {
     if (cart.itemCount > 0) {
       setDuplicateConfirmationOpen(true);
@@ -183,10 +199,10 @@ export default function SharedSelectionPage() {
   return (
     <>
       <Seo title="Seleção compartilhada" description="Referências de brindes compartilhadas pela Promo Brindes." path="/selecoes/compartilhada" noIndex />
-      <header className="shared-selection-hero"><div className="container"><span className="section-kicker">Seleção compartilhada</span><h1>Uma direção para<br /><em>começar a conversa.</em></h1><p>Estas referências refletem o catálogo público no momento da abertura. Disponibilidade, personalização e condições são confirmadas no briefing.</p><div className="shared-selection-hero__actions"><button ref={duplicateTriggerRef} className="button button--light" type="button" onClick={duplicate} disabled={visibleLoading || Boolean(visibleError) || !visibleItems.length || requiresSelectionReview}><ShoppingBag size={18} /> Duplicar e ajustar</button>{!visibleTerminalError && <>{persistentToken && <Link className="button button--ghost-light" to={`/revista/${persistentToken}?modelo=${readMagazineModel()}`}><BookOpen size={17} /> Ver como revista</Link>}<button className="button button--ghost-light" type="button" onClick={() => void copyLink()}><Copy size={17} /> {copyStatus.startsWith('Link copiado') ? 'Link copiado' : 'Copiar link'}</button></>}</div><span className="sr-only" role="status" aria-live="polite">{copyStatus}</span></div></header>
+      <header className="shared-selection-hero"><div className="container"><span className="section-kicker">Seleção compartilhada</span><h1>Uma direção para<br /><em>começar a conversa.</em></h1><p>Estas referências refletem o catálogo público no momento da abertura. Disponibilidade, personalização e condições são confirmadas no briefing.</p><div className="shared-selection-hero__actions"><button ref={duplicateTriggerRef} className="button button--light" type="button" onClick={duplicate} disabled={visibleLoading || Boolean(visibleError) || !visibleItems.length || requiresSelectionReview}><ShoppingBag size={18} /> {cart.itemCount > 0 ? 'Duplicar e ajustar' : 'Importar para a minha seleção'}</button>{cart.itemCount > 0 && <button className="button button--ghost-light" type="button" onClick={mergeIntoSelection} disabled={visibleLoading || Boolean(visibleError) || !visibleItems.length || requiresSelectionReview}><Plus size={17} /> Juntar com a minha seleção</button>}{!visibleTerminalError && <>{persistentToken && <Link className="button button--ghost-light" to={`/revista/${persistentToken}?modelo=${readMagazineModel()}`}><BookOpen size={17} /> Ver como revista</Link>}<button className="button button--ghost-light" type="button" onClick={() => void copyLink()}><Copy size={17} /> {copyStatus.startsWith('Link copiado') ? 'Link copiado' : 'Copiar link'}</button></>}</div><span className="sr-only" role="status" aria-live="polite">{copyStatus}{mergeStatus ? ` ${mergeStatus}` : ''}</span></div></header>
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Seleção compartilhada" }]} /></div>
       <section className="section shared-selection"><div className="container">
-        <aside className="shared-selection__privacy"><ShieldCheck size={19} /><p>Qualquer pessoa com este link pode ver os produtos, quantidades, variantes, alternativas e nomes dos kits. Contato e observações do briefing não são compartilhados.</p></aside>
+        {cover && <aside className="shared-selection__cover" aria-label="Capa da campanha compartilhada"><span className="section-kicker">Capa da campanha</span><h2>{cover.n}</h2>{cover.r?.length ? <p>{cover.r.join(' · ')}</p> : null}{cover.s ? <p>{cover.s}</p> : null}{cover.d ? <p>Prazo: {new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR')}</p> : null}{cover.k?.length && cover.e?.some(Boolean) ? <ul>{cover.k.map((sku, index) => cover.e?.[index] ? <li key={sku}><strong>{sku}</strong>: {cover.e[index]}</li> : null)}</ul> : null}<small>Os motivos aparecem aqui como referência; eles não entram na seleção importada.</small></aside>}<aside className="shared-selection__privacy"><ShieldCheck size={19} /><p>Qualquer pessoa com este link pode ver os produtos, quantidades, variantes, alternativas e nomes dos kits. Contato e observações do briefing não são compartilhados.</p></aside>
         {!visibleLoading && !visibleError && visibleInvalidKitReferences.length > 0 && <aside className="shared-selection__privacy shared-selection__privacy--warning" role="alert"><PackageOpen size={19} /><p><strong>A composição do kit precisa de revisão.</strong> Produtos ou mínimos mudaram desde a criação do link. Peça uma seleção atualizada para preservar a composição e as quantidades.</p></aside>}
         {!visibleLoading && !visibleError && (visibleUnavailableProducts.length > 0 || visibleUnavailableVariants.length > 0) && <aside className="shared-selection__privacy shared-selection__privacy--warning" role="alert"><PackageOpen size={19} /><p><strong>Esta seleção precisa de revisão.</strong> {visibleUnavailableProducts.length > 0 && `${visibleUnavailableProducts.length} ${visibleUnavailableProducts.length === 1 ? 'produto não está mais publicado' : 'produtos não estão mais publicados'}. `}{visibleUnavailableVariants.length > 0 && `${visibleUnavailableVariants.length} ${visibleUnavailableVariants.length === 1 ? 'variante não está mais disponível' : 'variantes não estão mais disponíveis'}. `}A duplicação fica protegida até você escolher alternativas atuais no catálogo.</p></aside>}
         {visibleLoading && <div className="shared-selection-state" role="status">Carregando referências…</div>}

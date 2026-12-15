@@ -20,6 +20,10 @@ export interface CampaignTokenPayload {
   s?: string;
   /** Ate tres SKUs do catalogo publico. */
   k?: string[];
+  /** Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */
+  d?: string;
+  /** Z-098: motivo curto de cada SKU de `k`, na mesma ordem (Z-073). */
+  e?: string[];
   /** Emissao em segundos desde a epoca. */
   t: number;
 }
@@ -27,6 +31,8 @@ export interface CampaignTokenPayload {
 export const CAMPAIGN_TOKEN_MAX_SKUS = 3;
 export const CAMPAIGN_TOKEN_MAX_LABELS = 4;
 export const CAMPAIGN_TOKEN_MAX_TEXT = 120;
+/** O motivo cabe numa linha da capa: acima disso nao e etiqueta, e texto. */
+export const CAMPAIGN_TOKEN_MAX_MOTIVE = 60;
 /** O link vale 30 dias: uma campanha planejada em um mes ainda abre no outro. */
 export const CAMPAIGN_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 export const CAMPAIGN_TOKEN_MAX_LENGTH = 2000;
@@ -91,6 +97,16 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
       .filter((sku) => /^(?=.*[A-Z])[A-Z0-9-]{2,20}$/.test(sku))
       .slice(0, CAMPAIGN_TOKEN_MAX_SKUS)
     : [];
+  // Z-098: os motivos acompanham os SKUs aceitos, entao a capa mostra "SKU: motivo"
+  // na mesma ordem em que os produtos aparecem no link.
+  const motives = skus.length && Array.isArray(raw.e)
+    ? raw.e
+      .slice(0, skus.length)
+      .map((motive) => campaignTokenText(motive, CAMPAIGN_TOKEN_MAX_MOTIVE))
+    : [];
+  const deadline = typeof raw.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.d.trim())
+    ? raw.d.trim()
+    : '';
   const issuedAt = typeof raw.t === 'number' && Number.isFinite(raw.t)
     ? Math.floor(raw.t)
     : Math.floor(Date.now() / 1000);
@@ -99,6 +115,8 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     ...(labels.length ? { r: labels } : {}),
     ...(style ? { s: style } : {}),
     ...(skus.length ? { k: skus } : {}),
+    ...(deadline ? { d: deadline } : {}),
+    ...(motives.some(Boolean) ? { e: motives } : {}),
     t: issuedAt,
   };
 }

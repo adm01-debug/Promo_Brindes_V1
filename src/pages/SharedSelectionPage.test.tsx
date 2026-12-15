@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import SharedSelectionPage from './SharedSelectionPage';
@@ -20,6 +20,7 @@ vi.mock('../lib/sharedSelection', async (importOriginal) => ({
   fetchPersistentSharedSelection: mocks.fetchPersistent,
 }));
 
+const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
 const persistentToken = '11111111-1111-4111-8111-111111111111';
 
 const product = {
@@ -76,5 +77,47 @@ describe('SharedSelectionPage telemetria', () => {
     render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
     expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Ver o catálogo' })).toBeNull();
+  });
+});
+
+describe('SharedSelectionPage retorno pelo WhatsApp (Z-098)', () => {
+  beforeEach(() => {
+    mocks.track.mockClear();
+    mocks.fetchProductsByIds.mockReset().mockResolvedValue([product]);
+    mocks.fetchPersistent.mockReset();
+  });
+  afterEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.removeItem(STORAGE_KEY);
+  });
+
+  it('junta com a seleção atual somando a quantidade do mesmo item', async () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: [{
+      key: '11111111-1111-4111-8111-111111111111::variante-var-1',
+      productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
+      imageUrl: '/m.webp', minQuantity: 50, quantity: 50, variantId: 'var-1', colorName: 'Azul', colorHex: '#00f',
+    }] }));
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'Juntar com a minha seleção' }));
+    expect(await screen.findByText(/1 referência somada à sua seleção/)).toBeInTheDocument();
+  });
+
+  it('carrinho vazio importa a seleção do link', async () => {
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByRole('button', { name: 'Importar para a minha seleção' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Juntar com a minha seleção' })).toBeNull();
+  });
+
+  it('mostra a capa assinada que veio junto do link', async () => {
+    // Mesma codificação do servidor: UTF-8 + base64url (btoa cru corromperia acentos).
+    const cover = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({
+      n: 'Boas-vindas 2026', r: ['Onboarding'], k: ['MO-42'], e: ['uso diário'], d: '2026-03-10', t: 1,
+    }))))
+      .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}&c=${cover}.assinatura`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByText('Boas-vindas 2026')).toBeInTheDocument();
+    expect(screen.getByText('Onboarding')).toBeInTheDocument();
+    expect(screen.getByText(/10\/03\/2026/)).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toHaveTextContent('MO-42: uso diário');
   });
 });
