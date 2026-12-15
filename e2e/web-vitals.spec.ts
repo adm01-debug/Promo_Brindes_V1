@@ -159,3 +159,29 @@ test('feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)', 
   // 4 trocas de item: sem interação registrada o INP mediria 0 por falta de dado.
   expect(vitals.interactions, 'a rolagem do feed não gerou interação medida').toBeGreaterThan(0);
 });
+
+// Z-198: o plano exige a capa da revista com LCP sob 2,5 s. A revista abre pelo
+// link compartilhado, então o caso devolve a seleção em /api/shared-selections e
+// mede a capa no mesmo observador das telas de entrada.
+const magazineToken = '66666666-6666-4666-8666-666666666666';
+const magazineExpiresAt = '2026-12-31T23:59:59.000Z';
+
+test('capa da revista fica dentro do teto de CLS e LCP (Z-198)', async ({ page }, testInfo) => {
+  await page.route('**/api/shared-selections', (route) => {
+    const body = route.request().postDataJSON() as { action?: string };
+    if (body.action === 'read') {
+      return route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({ items: [{ id: product.id, q: 100 }], expiresAt: magazineExpiresAt }),
+      });
+    }
+    return route.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"unsupported_action"}' });
+  });
+
+  const vitals = await measure(page, `/revista/${magazineToken}`);
+  testInfo.annotations.push({ type: 'web-vitals', description: `/revista (capa) CLS ${vitals.cls.toFixed(4)} · LCP ${Math.round(vitals.lcp)} ms · INP ${Math.round(vitals.inp)} ms (${vitals.interactions} interacao(oes) medidas)` });
+  expect.soft(vitals.cls, 'CLS da capa da revista').toBeLessThanOrEqual(CLS_LIMIT);
+  expect.soft(vitals.lcp, 'LCP da capa da revista em ms').toBeLessThanOrEqual(LCP_LIMIT_MS);
+  // Sem elemento maior pintado o LCP fica 0 e o teto passaria sem medir nada.
+  expect(vitals.lcp, 'LCP da capa da revista em ms').toBeGreaterThan(0);
+});

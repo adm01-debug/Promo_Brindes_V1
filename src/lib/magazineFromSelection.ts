@@ -1,6 +1,7 @@
 import type { QuoteItem } from '../types';
 import type { MagazineEdition, MagazineItem } from './pg4/magazine/types';
 import { paginateMagazine } from './pg4/magazine/pagination';
+import { readableMagazineAccent } from './magazineAccent';
 
 /**
  * Z-188: a revista nasce da mesma seleção que o orçamento carrega. O que vem do
@@ -76,8 +77,9 @@ export function magazineFromQuoteItems(input: MagazineBuildInput): MagazineEditi
   const brand = trimmed(input.brand ?? null) || subject;
   const deadline = trimmed(input.deadline ?? null);
   const contact = trimmed(input.contact ?? null);
-  // Z-243: só um hex entra no CSS da folha; qualquer outro valor é ignorado.
-  const accent = /^#[0-9a-f]{6}$/i.test(trimmed(input.accent ?? null)) ? trimmed(input.accent).toLowerCase() : '';
+  // Z-243/Z-197: só hex entra no CSS da folha e o acento é escurecido até passar
+  // AA contra o papel; qualquer outro valor é ignorado.
+  const accent = readableMagazineAccent(trimmed(input.accent ?? null)) ?? '';
   return {
     title,
     subject: subject || null,

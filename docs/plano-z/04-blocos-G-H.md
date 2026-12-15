@@ -111,7 +111,7 @@ Toca: `src/components/magazine/LogoConsentField.tsx`, `src/lib/magazineLogo.ts`,
 
 ### Z-195 · Revista no feed e no fim do swipe/quiz
 Depende: Z-193, Z-116, Z-090 · Gate: C
-- [ ] "Ver como revista" em todo lugar que termina com seleção
+- [x] "Ver como revista" em todo lugar que termina com seleção (`src/lib/magazinePreview.ts`, `src/pages/QuizPage.tsx`, `src/pages/KitBuilderPage.tsx`)
 
 ### Z-196 · Eventos da revista
 Depende: Z-008 · Gate: C
@@ -119,11 +119,11 @@ Depende: Z-008 · Gate: C
 
 ### Z-197 · Acessibilidade da revista
 Depende: Z-189 · Gate: C
-- [ ] Leitor de tela lê página a página; `alt` de cada item; zoom por teclado; contraste dos modelos revisado (o V4 tem `blue-premium.css` com fundos escuros)
+- [x] Leitor de tela lê página a página; `alt` de cada item; zoom por teclado; contraste dos modelos revisado (o V4  tem `blue-premium.css` com fundos escuros)
 
 ### Z-198 · Desempenho da revista
 Depende: Z-197 · Gate: C
-- [ ] Chunk ≤ 120 kB; imagens por página carregadas sob demanda; LCP da capa ≤ 2,5 s
+- [x] Chunk ≤ 120 kB; imagens por página carregadas sob demanda; LCP da capa ≤ 2,5 s (`scripts/check-performance-budget.mjs`: rota revista 3,7/120 KiB; `loading="lazy"` em `src/components/magazine/MagazineSheet.tsx`; teto medido no navegador por `e2e/web-vitals.spec.ts`)
 
 ### Z-199 · e2e da revista
 Toca: `e2e/magazine.mobile.spec.ts`, `e2e/magazine.print.spec.ts` · Depende: Z-192..Z-194 · Gate: C
