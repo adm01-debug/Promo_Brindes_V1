@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 192,
+ "total": 194,
  "por_camada": {
   "api": 55,
   "context": 4,
-  "lib": 130,
+  "lib": 132,
   "python": 3
  },
  "arquivos": [
@@ -1998,7 +1998,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 17,
+   "coberto_por_testes": 19,
    "orfao": false
   },
   {
@@ -2331,7 +2331,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/product",
     "context",
@@ -3760,7 +3760,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -3794,6 +3794,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/magazineAccent.ts",
+   "camada": "lib",
+   "exports": [
+    "magazineAccentContrast",
+    "parseMagazineHex",
+    "readableMagazineAccent"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/magazine",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/magazineFromSelection.ts",
    "camada": "lib",
    "exports": [
@@ -3802,7 +3828,7 @@
     "magazineItemsFromQuoteItems"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3894,11 +3920,35 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components",
     "components/feed",
     "components/magazine",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/magazinePreview.ts",
+   "camada": "lib",
+   "exports": [
+    "previewItemFromProduct",
+    "previewItemsFromProducts"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -4591,7 +4641,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -5106,7 +5156,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components",
     "components/account",
@@ -5114,7 +5164,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -5171,7 +5221,7 @@
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -5352,7 +5402,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {

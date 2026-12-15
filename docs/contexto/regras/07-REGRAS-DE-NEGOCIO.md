@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1635a2c2e` · branch `main` · 2026-12-14 23:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7171336a70` · branch `main` · 2026-12-15 01:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1537,6 +1537,11 @@ _nenhum item encontrado_
 | `PRODUCT_PLACEHOLDER` | `'/images/product-placeholder.svg'` | `src/lib/images.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/kitDraft.ts` |
 | `TTL_MS` | `30 * 24 * 60 * 60 * 1000` | `src/lib/localStore.ts` |
+| `AA_CONTRAST` | `4.5` | `src/lib/magazineAccent.ts` |
+| `DARKEN_START` | `0.96` | `src/lib/magazineAccent.ts` |
+| `DARKEN_STEP` | `0.04` | `src/lib/magazineAccent.ts` |
+| `DARKEN_STEPS` | `24` | `src/lib/magazineAccent.ts` |
+| `INK` | `'#14110f'` | `src/lib/magazineAccent.ts` |
 | `OTHER_CATEGORY` | `'Outros'` | `src/lib/magazineFromSelection.ts` |
 | `MAX_MAGAZINES` | `20` | `src/lib/magazines.ts` |
 | `MAGAZINE_ITEMS_MAX` | `50` | `src/lib/magazines.ts` |
@@ -2014,7 +2019,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4678 testes em 448 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4697 testes em 452 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2216,6 +2221,8 @@ _nenhum item encontrado_
 | `src/lib/feedDeadline.test.ts` | 7 | feedDeadline (Z-056/Q03) · entra quando a próxima data está a menos de 60 dias · fica fora quando a data ainda está longe · some quando a data já passou … |
 | `src/lib/hooks.catalogCache.test.tsx` | 7 | E-126: useCatalog guarda o último resultado por consulta · ao voltar para a mesma consulta mostra a lista guardada e revalida em segundo plano · falha na revalidação não troca a lista exibida por erro · consulta nova continua passando pelo carregamento … |
 | `src/lib/localStore.test.ts` | 7 | armazenamento local com prefixo e expiração (Z-013) · grava sempre com o prefixo pb: · expira no prazo padrão de 30 dias · remove e limpa o prefixo inteiro sem tocar em chave de outro sistema … |
+| `src/lib/magazineAccent.test.ts` | 7 | readableMagazineAccent (Z-197) · devolve null para valor inválido e a folha fica com o acento do CSS · mantém a cor da marca quando ela já passa AA contra o papel · escurece cor de marca clara até passar AA, preservando a matiz … |
+| `src/lib/magazinePreview.test.ts` | 7 | prévia da revista a partir do catálogo (Z-195) · leva para a revista os campos que a página imprime · usa a categoria principal quando existe e a categoria simples quando não · respeita a quantidade mínima do produto … |
 | `src/lib/quoteRepeat.test.ts` | 7 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
 | `src/lib/usageIndex.test.ts` | 7 | indice de uso com fonte (Z-121) · o SKU que traz indiceDeUso manda, com a propria fonte · sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado · o degrau mais longo vence quando o conteudo declara varios … |
@@ -2316,9 +2323,7 @@ _nenhum item encontrado_
 | `e2e/viewports.spec.ts` | 4 | rotas principais não rolam na horizontal no perfil atual (N-190) · estados de decisão em 360px não rolam na horizontal (N-190) · a navegação principal alcança o último link no perfil atual (N-190) · feed em tela baixa: foto à esquerda e texto à direita (B03) |
 | `shared/catalogIndexing.test.ts` | 4 | catalogIndexDecision (N-177) · mantém o catálogo puro indexável em /catalogo · dá canonical próprio a um único momento validado · consolida e desindexa busca, outro filtro ou combinação |
 | `shared/dates.test.ts` | 4 | parseLocalDate (Z-281/Y04) · lê AAAA-MM-DD como meio-dia local, sem cair no dia anterior · recusa formato errado e data impossível · mantém o dia do calendário nos meses de borda |
-| `src/components/AppErrorBoundary.test.tsx` | 4 | padrao de manutencao do erro de interface (CA 089) · explica manutencao programada e mostra codigo do incidente · N-084: fica dentro do layout, sem assumir o papel de conteudo principal, e oferece a volta · gera codigos sem caracteres ambiguos e sempre com 8 simbolos |
-| `src/components/ClearSelectionConfirm.test.tsx` | 4 | confirmacao ao limpar a selecao (PF-44) · pede confirmacao antes de limpar e deixa a pessoa desistir · cancela com Escape e descreve o item unico no singular · nao renderiza nada quando esta fechado |
-| … +148 linhas — lista completa em `context.json` | | |
+| … +152 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

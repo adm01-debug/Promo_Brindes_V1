@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 464,
+ "total": 468,
  "por_tipo": {
   "contrato": 12,
   "e2e": 40,
   "pytest": 4,
-  "unit": 355
+  "unit": 359
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 209
+   "arquivos": 213
   },
   {
    "padrao": "tests/",
@@ -307,9 +307,9 @@
   {
    "arquivo": "e2e/web-vitals.spec.ts",
    "tipo": "e2e",
-   "linhas": 162,
+   "linhas": 188,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "scripts/ai-context/gerar.unit.mjs",
@@ -1621,6 +1621,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/magazineAccent.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/lib/magazineAccent.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/magazineFromSelection.test.ts",
    "tipo": "unit",
    "linhas": 104,
@@ -1657,6 +1666,16 @@
     "src/lib/pg4/magazine/types.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/magazinePreview.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/lib/magazinePreview.ts",
+    "src/types.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/overlayDismiss.test.ts",
@@ -2294,6 +2313,18 @@
    "casos": 12
   },
   {
+   "arquivo": "src/pages/KitBuilderPageMagazine.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/lib/analytics.ts",
+    "src/lib/kitDraft.ts",
+    "src/lib/sharedSelection.ts",
+    "src/pages/KitBuilderPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/MagazinePage.test.tsx",
    "tipo": "unit",
    "linhas": 244,
@@ -2383,6 +2414,18 @@
     "src/pages/QuizPage.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/pages/QuizPageMagazine.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/lib/analytics.ts",
+    "src/lib/sharedSelection.ts",
+    "src/lib/storageKeys.ts",
+    "src/pages/QuizPage.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/pages/QuotePage.context.test.tsx",
@@ -4034,7 +4077,7 @@
   "src/context/customerAuth.ts": 6,
   "src/context/quoteCart.ts": 7,
   "src/context/quoteCartReducer.ts": 1,
-  "src/lib/analytics.ts": 17,
+  "src/lib/analytics.ts": 19,
   "src/lib/analyticsConsent.ts": 1,
   "src/lib/blurhash.ts": 2,
   "src/lib/brandKit.ts": 5,
@@ -4085,12 +4128,14 @@
   "src/lib/image/whiteToAlpha.ts": 1,
   "src/lib/journeyName.ts": 1,
   "src/lib/kitBuilder.ts": 4,
-  "src/lib/kitDraft.ts": 2,
+  "src/lib/kitDraft.ts": 3,
   "src/lib/localStore.ts": 9,
+  "src/lib/magazineAccent.ts": 1,
   "src/lib/magazineFromSelection.ts": 1,
   "src/lib/magazineItemTuning.ts": 1,
   "src/lib/magazineLogo.ts": 1,
   "src/lib/magazineModelPreference.ts": 1,
+  "src/lib/magazinePreview.ts": 1,
   "src/lib/magazines.ts": 1,
   "src/lib/navigation.ts": 3,
   "src/lib/overlayDismiss.ts": 1,
@@ -4128,12 +4173,12 @@
   "src/lib/serverFieldErrors.ts": 1,
   "src/lib/session.ts": 1,
   "src/lib/shareLanding.ts": 1,
-  "src/lib/sharedSelection.ts": 7,
+  "src/lib/sharedSelection.ts": 9,
   "src/lib/siteFeatureFlags.ts": 3,
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
   "src/lib/soundSession.ts": 2,
-  "src/lib/storageKeys.ts": 9,
+  "src/lib/storageKeys.ts": 10,
   "src/lib/swipeDeck.ts": 1,
   "src/lib/swipeGesture.ts": 1,
   "src/lib/swipeStyle.ts": 1,
@@ -4163,13 +4208,13 @@
   "src/pages/HomePage.tsx": 1,
   "src/pages/IdeaIndexPage.tsx": 1,
   "src/pages/IdeaLandingPage.tsx": 2,
-  "src/pages/KitBuilderPage.tsx": 2,
+  "src/pages/KitBuilderPage.tsx": 3,
   "src/pages/MagazinePage.tsx": 1,
   "src/pages/MagazinePrintPage.tsx": 1,
   "src/pages/NotFoundPage.tsx": 1,
   "src/pages/PrivacyPage.tsx": 2,
   "src/pages/ProductPage.tsx": 3,
-  "src/pages/QuizPage.tsx": 1,
+  "src/pages/QuizPage.tsx": 2,
   "src/pages/QuotePage.tsx": 1,
   "src/pages/QuoteSentPage.tsx": 1,
   "src/pages/SetPasswordPage.tsx": 1,
@@ -4177,7 +4222,7 @@
   "src/pages/SiteMapPage.tsx": 1,
   "src/pages/StudioPage.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
-  "src/types.ts": 38
+  "src/types.ts": 39
  },
  "sem_teste": {
   "telas": [

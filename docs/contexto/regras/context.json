@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c1635a2c2e9e9c1177da0f9c9ca171e90c91ed7c",
+  "sha": "7171336a7073dfce1af110b8f46e450cc59c2ff6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 23:54 UTC",
-  "files_total": 1330,
-  "code_files": 962,
-  "code_lines": 144033,
+  "generated_at": "2026-12-15 01:39 UTC",
+  "files_total": 1336,
+  "code_files": 968,
+  "code_lines": 144560,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c18028cf071de61b",
+ "facts_hash": "c9095cef328ff380",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,8 +365,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 472,
-   ".tsx": 222,
+   ".ts": 476,
+   ".tsx": 224,
    ".sql": 162,
    ".mjs": 97,
    ".py": 8,
@@ -10546,8 +10546,14 @@
     "component": "KitBuilderPage.e089.test",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 31
+    "rpc_transitive": [
+     "delete_my_magazine",
+     "duplicate_my_magazine",
+     "list_my_magazines",
+     "save_my_magazine",
+     "set_my_magazine_archived"
+    ],
+    "deps_count": 37
    },
    {
     "path": "",
@@ -10555,8 +10561,23 @@
     "component": "KitBuilderPage.test",
     "tables_transitive": [],
     "invokes_transitive": [],
+    "rpc_transitive": [
+     "delete_my_magazine",
+     "duplicate_my_magazine",
+     "list_my_magazines",
+     "save_my_magazine",
+     "set_my_magazine_archived"
+    ],
+    "deps_count": 37
+   },
+   {
+    "path": "",
+    "file": "src/pages/KitBuilderPageMagazine.test.tsx",
+    "component": "KitBuilderPageMagazine.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 6
    },
    {
     "path": "",
@@ -10571,7 +10592,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -10586,7 +10607,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -10639,8 +10660,23 @@
     "component": "QuizPage.test",
     "tables_transitive": [],
     "invokes_transitive": [],
+    "rpc_transitive": [
+     "delete_my_magazine",
+     "duplicate_my_magazine",
+     "list_my_magazines",
+     "save_my_magazine",
+     "set_my_magazine_archived"
+    ],
+    "deps_count": 38
+   },
+   {
+    "path": "",
+    "file": "src/pages/QuizPageMagazine.test.tsx",
+    "component": "QuizPageMagazine.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 1
    },
    {
     "path": "",
@@ -10994,8 +11030,14 @@
     "component": "KitBuilderPage",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 31
+    "rpc_transitive": [
+     "delete_my_magazine",
+     "duplicate_my_magazine",
+     "list_my_magazines",
+     "save_my_magazine",
+     "set_my_magazine_archived"
+    ],
+    "deps_count": 39
    },
    {
     "path": "/orcamento",
@@ -11044,8 +11086,14 @@
     "component": "QuizPage",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 29
+    "rpc_transitive": [
+     "delete_my_magazine",
+     "duplicate_my_magazine",
+     "list_my_magazines",
+     "save_my_magazine",
+     "set_my_magazine_archived"
+    ],
+    "deps_count": 40
    },
    {
     "path": "/revista/:token",
@@ -11060,7 +11108,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "/revista/:token/imprimir",
@@ -11075,7 +11123,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/selecoes/compartilhada",
@@ -11931,7 +11979,7 @@
   {
    "module": "e2e",
    "files": 40,
-   "lines": 6687,
+   "lines": 6713,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -12369,7 +12417,7 @@
   {
    "module": "src/components",
    "files": 130,
-   "lines": 13286,
+   "lines": 13287,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12566,8 +12614,8 @@
   },
   {
    "module": "src/lib",
-   "files": 240,
-   "lines": 23122,
+   "files": 244,
+   "lines": 23383,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12721,8 +12769,8 @@
   },
   {
    "module": "src/pages",
-   "files": 63,
-   "lines": 11522,
+   "files": 65,
+   "lines": 11761,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12811,6 +12859,7 @@
     "src/pages/KitBuilderPage.e089.test.tsx",
     "src/pages/KitBuilderPage.test.tsx",
     "src/pages/KitBuilderPage.tsx",
+    "src/pages/KitBuilderPageMagazine.test.tsx",
     "src/pages/MagazinePage.test.tsx",
     "src/pages/MagazinePage.tsx",
     "src/pages/MagazinePrintPage.test.tsx",
@@ -12825,6 +12874,7 @@
     "src/pages/ProductPage.video.test.tsx",
     "src/pages/QuizPage.test.tsx",
     "src/pages/QuizPage.tsx",
+    "src/pages/QuizPageMagazine.test.tsx",
     "src/pages/QuotePage.context.test.tsx",
     "src/pages/QuotePage.test.ts",
     "src/pages/QuotePage.tsx",
@@ -19225,6 +19275,31 @@
     "value": "30 * 24 * 60 * 60 * 1000"
    },
    {
+    "file": "src/lib/magazineAccent.ts",
+    "name": "AA_CONTRAST",
+    "value": "4.5"
+   },
+   {
+    "file": "src/lib/magazineAccent.ts",
+    "name": "DARKEN_START",
+    "value": "0.96"
+   },
+   {
+    "file": "src/lib/magazineAccent.ts",
+    "name": "DARKEN_STEP",
+    "value": "0.04"
+   },
+   {
+    "file": "src/lib/magazineAccent.ts",
+    "name": "DARKEN_STEPS",
+    "value": "24"
+   },
+   {
+    "file": "src/lib/magazineAccent.ts",
+    "name": "INK",
+    "value": "'#14110f'"
+   },
+   {
     "file": "src/lib/magazineFromSelection.ts",
     "name": "OTHER_CATEGORY",
     "value": "'Outros'"
@@ -22319,6 +22394,10 @@
    {
     "file": "e2e/web-vitals.spec.ts",
     "name": "feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)"
+   },
+   {
+    "file": "e2e/web-vitals.spec.ts",
+    "name": "capa da revista fica dentro do teto de CLS e LCP (Z-198)"
    },
    {
     "file": "shared/businessHours.test.ts",
@@ -31545,6 +31624,34 @@
     "name": "ignora valor corrompido em vez de vazar string qualquer"
    },
    {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "readableMagazineAccent (Z-197)"
+   },
+   {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "devolve null para valor inválido e a folha fica com o acento do CSS"
+   },
+   {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "mantém a cor da marca quando ela já passa AA contra o papel"
+   },
+   {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "escurece cor de marca clara até passar AA, preservando a matiz"
+   },
+   {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "continua deterministico: mesma entrada, mesmo resultado"
+   },
+   {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "nenhuma cor clara chega na folha abaixo de 4,5:1"
+   },
+   {
+    "file": "src/lib/magazineAccent.test.ts",
+    "name": "parseMagazineHex aceita só hex de seis dígitos"
+   },
+   {
     "file": "src/lib/magazineFromSelection.test.ts",
     "name": "magazineFromQuoteItems — capa e aprovação (Z-190)"
    },
@@ -31671,6 +31778,34 @@
    {
     "file": "src/lib/magazinePages.test.ts",
     "name": "numera as pÃ¡ginas na ordem de leitura"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "prévia da revista a partir do catálogo (Z-195)"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "leva para a revista os campos que a página imprime"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "usa a categoria principal quando existe e a categoria simples quando não"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "respeita a quantidade mínima do produto"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "pinta a foto da cor escolhida e segue a chave do carrinho"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "mantém a ordem dos produtos e não repete o mesmo produto"
+   },
+   {
+    "file": "src/lib/magazinePreview.test.ts",
+    "name": "aceita a quantidade que a página escolher"
    },
    {
     "file": "src/lib/overlayDismiss.test.ts",
@@ -33669,6 +33804,14 @@
     "name": "modelo desconhecido cai no padrao da tela"
    },
    {
+    "file": "src/pages/KitBuilderPageMagazine.test.tsx",
+    "name": "kit — Ver a composição como revista (Z-195)"
+   },
+   {
+    "file": "src/pages/KitBuilderPageMagazine.test.tsx",
+    "name": "abre a revista da composição completa com os componentes escolhidos"
+   },
+   {
     "file": "src/pages/MagazinePage.test.tsx",
     "name": "MagazinePage (Z-189)"
    },
@@ -33847,6 +33990,14 @@
    {
     "file": "src/pages/QuizPage.test.tsx",
     "name": "pular todas as perguntas entrega o resultado neutro e nao grava campanha"
+   },
+   {
+    "file": "src/pages/QuizPageMagazine.test.tsx",
+    "name": "quiz — Ver como revista (Z-195)"
+   },
+   {
+    "file": "src/pages/QuizPageMagazine.test.tsx",
+    "name": "abre a revista com os produtos sugeridos, sem alterar a seleção"
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
@@ -50860,7 +51011,7 @@
   },
   "e2e/web-vitals.spec.ts": {
    "path": "e2e/web-vitals.spec.ts",
-   "lines": 162,
+   "lines": 188,
    "is_test": true,
    "params": [
     {
@@ -50882,7 +51033,11 @@
    ],
    "tests": [
     "${label} fica dentro do teto de CLS e LCP",
-    "feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)"
+    "feed em 4G simulado mantém LCP e INP no teto durante a rolagem (Z-077)",
+    "capa da revista fica dentro do teto de CLS e LCP (Z-198)"
+   ],
+   "webhook_events": [
+    "read"
    ]
   },
   "e2e/helpers/analytics.ts": {
@@ -58455,7 +58610,7 @@
   },
   "src/components/magazine/MagazineSheet.tsx": {
    "path": "src/components/magazine/MagazineSheet.tsx",
-   "lines": 200,
+   "lines": 201,
    "exports": [
     "function MagazineSheet"
    ],
@@ -61774,6 +61929,52 @@
     "const TTL_MS = 30 * 24 * 60 * 60 * 1000;"
    ]
   },
+  "src/lib/magazineAccent.test.ts": {
+   "path": "src/lib/magazineAccent.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "readableMagazineAccent (Z-197)",
+    "devolve null para valor inválido e a folha fica com o acento do CSS",
+    "mantém a cor da marca quando ela já passa AA contra o papel",
+    "escurece cor de marca clara até passar AA, preservando a matiz",
+    "continua deterministico: mesma entrada, mesmo resultado",
+    "nenhuma cor clara chega na folha abaixo de 4,5:1",
+    "parseMagazineHex aceita só hex de seis dígitos"
+   ]
+  },
+  "src/lib/magazineAccent.ts": {
+   "path": "src/lib/magazineAccent.ts",
+   "lines": 76,
+   "exports": [
+    "function parseMagazineHex",
+    "function magazineAccentContrast",
+    "function readableMagazineAccent"
+   ],
+   "params": [
+    {
+     "name": "AA_CONTRAST",
+     "value": "4.5"
+    },
+    {
+     "name": "DARKEN_START",
+     "value": "0.96"
+    },
+    {
+     "name": "DARKEN_STEP",
+     "value": "0.04"
+    },
+    {
+     "name": "DARKEN_STEPS",
+     "value": "24"
+    },
+    {
+     "name": "INK",
+     "value": "'#14110f'"
+    }
+   ],
+   "doc": "Z-197 · contraste do acento da marca na revista. O acento do kit de marca (Z-243) entra na folha como `--magazine-accent` e é usado como texto sobre o papel claro e como fundo de botão com texto branco. Cor de marca muito clara (por exemplo `#fefefe`) desaparecia na página, então o acento é escureci …"
+  },
   "src/lib/magazineFromSelection.test.ts": {
    "path": "src/lib/magazineFromSelection.test.ts",
    "lines": 104,
@@ -61795,7 +61996,7 @@
   },
   "src/lib/magazineFromSelection.ts": {
    "path": "src/lib/magazineFromSelection.ts",
-   "lines": 95,
+   "lines": 97,
    "exports": [
     "interface MagazineBuildInput",
     "function magazineItemsFromQuoteItems",
@@ -61890,6 +62091,28 @@
     "no modelo de grade cada categoria abre uma seÃ§Ã£o prÃ³pria",
     "lista vazia ainda entrega capa e fecho",
     "numera as pÃ¡ginas na ordem de leitura"
+   ]
+  },
+  "src/lib/magazinePreview.test.ts": {
+   "path": "src/lib/magazinePreview.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "prévia da revista a partir do catálogo (Z-195)",
+    "leva para a revista os campos que a página imprime",
+    "usa a categoria principal quando existe e a categoria simples quando não",
+    "respeita a quantidade mínima do produto",
+    "pinta a foto da cor escolhida e segue a chave do carrinho",
+    "mantém a ordem dos produtos e não repete o mesmo produto",
+    "aceita a quantidade que a página escolher"
+   ]
+  },
+  "src/lib/magazinePreview.ts": {
+   "path": "src/lib/magazinePreview.ts",
+   "lines": 47,
+   "exports": [
+    "function previewItemFromProduct",
+    "function previewItemsFromProducts"
    ]
   },
   "src/lib/magazines.ts": {
@@ -64814,12 +65037,13 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 319,
+   "lines": 361,
    "exports": [
     "function KitBuilderPage"
    ],
    "navigates": [
-    "/orcamento"
+    "/orcamento",
+    "/revista/"
    ],
    "rule_comments": [
     "E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.",
@@ -64831,6 +65055,29 @@
      "params": "id: string",
      "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {}; espacosDaNova.forEach((slotId) => { if (current[slotId]) kept[slotId] = current[slotId]!; }); return kept; }); patchKit({ templateId: next.id, activeSlotId: next.slots.find((slot) => !slot.optional && !selectedRef.current[slot.id])?.id || next.slots …"
     }
+   ]
+  },
+  "src/pages/KitBuilderPageMagazine.test.tsx": {
+   "path": "src/pages/KitBuilderPageMagazine.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/montar-kit",
+     "component": "KitBuilderPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/revista/:token",
+     "component": "p",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "kit — Ver a composição como revista (Z-195)",
+    "abre a revista da composição completa com os componentes escolhidos"
    ]
   },
   "src/pages/MagazinePage.test.tsx": {
@@ -65131,9 +65378,12 @@
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 334,
+   "lines": 377,
    "exports": [
     "function QuizPage"
+   ],
+   "navigates": [
+    "/revista/"
    ],
    "html_constraints": [
     {
@@ -65148,6 +65398,29 @@
    "rule_comments": [
     "* Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */",
     "paralelo. O prazo so e gravado quando a pessoa informou uma data."
+   ]
+  },
+  "src/pages/QuizPageMagazine.test.tsx": {
+   "path": "src/pages/QuizPageMagazine.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/quiz",
+     "component": "QuizPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/revista/:token",
+     "component": "p",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "quiz — Ver como revista (Z-195)",
+    "abre a revista com os produtos sugeridos, sem alterar a seleção"
    ]
   },
   "src/pages/QuotePage.context.test.tsx": {
@@ -68924,10 +69197,32 @@
   }
  },
  "git": {
-  "sha": "c1635a2c2e9e9c1177da0f9c9ca171e90c91ed7c",
+  "sha": "7171336a7073dfce1af110b8f46e450cc59c2ff6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "7171336",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "e2e/web-vitals.spec.ts",
+     "src/components/magazine/MagazineSheet.tsx",
+     "src/lib/magazineAccent.test.ts",
+     "src/lib/magazineAccent.ts",
+     "src/lib/magazineFromSelection.ts",
+     "src/lib/magazinePreview.test.ts",
+     "src/lib/magazinePreview.ts",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/KitBuilderPageMagazine.test.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/QuizPageMagazine.test.tsx",
+     "src/pages/quiz.css"
+    ]
+   },
    {
     "sha": "c1635a2",
     "date": "2026-12-14",
@@ -69651,35 +69946,6 @@
     "files": [
      "src/pages/BackofficePage.tsx"
     ]
-   },
-   {
-    "sha": "644ed54",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat: casca do feed de tela cheia com janela virtual e barra inferior (Z-051) (#581)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/feed-shell.mobile.spec.ts",
-     "e2e/viewports.spec.ts",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/components/feed/FeedBar.test.tsx",
-     "src/components/feed/FeedBar.tsx",
-     "src/components/feed/FeedShell.test.tsx",
-     "src/components/feed/FeedShell.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/AccountFeedItem.tsx",
-     "src/components/feed/renderers/ProductFeedItem.tsx",
-     "src/components/feed/useFeedPosition.ts",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/analytics.ts",
-     "src/lib/storageKeys.ts",
-     "src/pages/FeedPage.tsx",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -69689,23 +69955,15 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    19
+    18
    ],
    [
     "scripts/check-performance-budget.mjs",
-    15
+    14
    ],
    [
     "src/components/feed/useFeedSource.ts",
-    10
-   ],
-   [
-    "src/components/feed/feedItems.ts",
-    7
-   ],
-   [
-    "src/components/feed/feed.css",
-    7
+    9
    ],
    [
     "src/components/QuoteDrawer.tsx",
@@ -69720,28 +69978,40 @@
     6
    ],
    [
-    "src/App.tsx",
-    6
-   ],
-   [
     "docs/plano-z/02-blocos-C-D.md",
     6
    ],
    [
-    "tests/check-performance-budget.node.mjs",
+    "src/components/feed/feedItems.ts",
     6
    ],
    [
-    "src/components/feed/FeedShell.tsx",
+    "src/components/feed/feed.css",
     6
+   ],
+   [
+    "src/components/magazine/MagazineSheet.tsx",
+    5
    ],
    [
     "src/styles.css",
     5
    ],
    [
-    "e2e/feed-shell.mobile.spec.ts",
+    "src/App.tsx",
     5
+   ],
+   [
+    "tests/check-performance-budget.node.mjs",
+    5
+   ],
+   [
+    "src/components/feed/FeedShell.tsx",
+    5
+   ],
+   [
+    "docs/plano-z/04-blocos-G-H.md",
+    4
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -69752,15 +70022,11 @@
     4
    ],
    [
-    "src/components/magazine/MagazineSheet.tsx",
-    4
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
-    4
-   ],
-   [
     "src/components/feed/useFeedSource.test.tsx",
+    4
+   ],
+   [
+    "e2e/feed-shell.mobile.spec.ts",
     4
    ]
   ]

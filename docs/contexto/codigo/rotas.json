@@ -1556,16 +1556,25 @@
     "useQuoteCart"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,
@@ -1773,16 +1782,25 @@
     "useQuoteCart"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -1824,7 +1842,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,
@@ -1863,7 +1881,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 38
   },
   {
    "protegida": false,

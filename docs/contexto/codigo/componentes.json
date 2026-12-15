@@ -663,7 +663,7 @@
     "MagazineSheet"
    ],
    "export_default": "MagazineSheet",
-   "linhas": 200,
+   "linhas": 201,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -1336,7 +1336,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 319,
+   "linhas": 361,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -1428,7 +1428,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 334,
+   "linhas": 377,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

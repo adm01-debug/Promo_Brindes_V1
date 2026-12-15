@@ -704,6 +704,7 @@
    "src/lib/pg4/magazine/types.ts"
   ],
   "src/components/magazine/MagazineSheet.tsx": [
+   "src/lib/magazineAccent.ts",
    "src/lib/pg4/magazine/models.ts",
    "src/lib/pg4/magazine/types.ts"
   ],
@@ -990,6 +991,7 @@
    "src/types.ts"
   ],
   "src/lib/magazineFromSelection.ts": [
+   "src/lib/magazineAccent.ts",
    "src/lib/pg4/magazine/pagination.ts",
    "src/lib/pg4/magazine/types.ts",
    "src/types.ts"
@@ -1000,6 +1002,11 @@
   "src/lib/magazineModelPreference.ts": [
    "src/lib/pg4/magazine/models.ts",
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/magazinePreview.ts": [
+   "src/lib/catalog.ts",
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
   ],
   "src/lib/magazines.ts": [
    "src/lib/sharedSelection.ts",
@@ -1397,8 +1404,11 @@
    "src/lib/images.ts",
    "src/lib/kitBuilder.ts",
    "src/lib/kitDraft.ts",
+   "src/lib/magazineModelPreference.ts",
    "src/lib/navigation.ts",
    "src/lib/quoteItems.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
    "src/types.ts"
   ],
   "src/pages/MagazinePage.tsx": [
@@ -1477,7 +1487,11 @@
    "src/lib/campaignPresets.ts",
    "src/lib/campaignResult.ts",
    "src/lib/hooks.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/magazinePreview.ts",
    "src/lib/quoteDraft.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
    "src/lib/storageKeys.ts",
    "src/pages/quiz.css"
   ],
