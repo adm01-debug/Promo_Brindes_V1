@@ -5,9 +5,28 @@
  * do WhatsApp: o que a pessoa escolheu na tela é o que o time lê, sem
  * reescrever no meio. Sem preço, sem promessa — só nome, ideia e SKUs.
  */
+import { IDEA_TEXT_LIMIT, quantityBandFromScale } from '../../shared/ideaBands';
 import type { IdeaPath } from '../../shared/ideaResult';
 
 /** Título do briefing quando o caminho leva o nome que veio do servidor. */
+/**
+ * Z-273: o fim do quiz e do swipe manda a pessoa para `/ideia` já com a faixa
+ * de verba e de quantidade preenchida. Só viajam as opções já publicadas nas
+ * duas telas, então valor adulterado no endereço é descartado na leitura
+ * (`budgetBandFromScale`/`quantityBandFromScale`).
+ */
+export function ideaPathFromCampaign(
+  selection: { audience?: string; scale?: string },
+  origem: 'quiz' | 'swipe',
+  texto?: string,
+): string {
+  const params = new URLSearchParams({ origem });
+  if (selection.scale) params.set('quantidade', quantityBandFromScale(selection.scale));
+  if (selection.audience) params.set('publico', selection.audience);
+  if (texto) params.set('texto', texto.slice(0, IDEA_TEXT_LIMIT));
+  return `/ideia?${params.toString()}`;
+}
+
 export const IDEA_BRIEFING_PREFIX = 'Ideia de campanha';
 
 export interface IdeaCampaignInput {
