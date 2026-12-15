@@ -164,12 +164,20 @@ const BUDGET_LIMITS = {
   // minha marca") somou o bloco `.see-brand` (previa antes/depois e gaveta)
   // em src/styles.css. Build desta branch medido aqui: CSS 272,2 raw /
   // 48,4 Brotli, JS 1428,9 raw / 418,2 Brotli e entrada 374,0 / 101,1.
-  cssRaw: 274,
+  // Recalibrado em 17/12/2026 de 274/50 e 1432/1442 para 276/50 e 1437/1448
+  // KiB: o rebase da Z-245 sobre a main que ja tinha a Z-226 (lembrete por
+  // .ics nas datas comemorativas) somou CSS e JS ao que esta branch ja media
+  // antes. Build desta branch medido aqui: producao CSS 272,7 raw / 48,4
+  // Brotli, JS 1433,9 raw / 419,4 Brotli e entrada 374,7 / 101,3; pior caso
+  // (as flags persistentes ligadas, o que a CI mede) JS 1444,4 raw / 422,1
+  // Brotli e entrada 378,2 / 102,2. Folgas ~3,1 a ~3,6 KiB, o criterio das
+  // recalibracoes anteriores.
+  cssRaw: 276,
   cssBrotli: 50,
   // Z-245: o motor de composicao e o botao entraram no chunk do produto
   // (build medido: 1428,9 raw / 418,2 Brotli).
-  javascriptRaw: 1432,
-  javascriptRawWorstCase: 1442,
+  javascriptRaw: 1437,
+  javascriptRawWorstCase: 1448,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
