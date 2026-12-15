@@ -521,7 +521,7 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
   }
 
   if (!skipNetwork && skus.length > 0) {
-    warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl }));
+    warnings.push(...await checkViewPresence(skus, aliases, { fetchImpl, paresSkus }));
   }
   if (!skipNetwork && curados.skus.length > 0) {
     const curadosPresence = await checkCuradosPresence(curados.skus, aliases, { fetchImpl });

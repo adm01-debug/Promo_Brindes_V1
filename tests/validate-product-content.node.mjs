@@ -7,6 +7,7 @@ import {
   validateProductSchema,
   checkMediaAndOrigin,
   checkSustainabilityClaim,
+  checkPairsWith,
   checkViewPresence,
   listProductFiles,
   validateAll,
@@ -227,4 +228,37 @@ test('validateTrendSchema aceita recorrente previsto no esquema', () => {
   const semValidade = { ...BASE_TREND };
   delete semValidade.expiraEm;
   assert.deepEqual(validateTrendSchema({ ...semValidade, recorrente: { mes: 12, dia: 1 } }, TREND_SCHEMA), []);
+});
+
+test('Z-160/E06: SKU de "combina com" fora da curadoria avisa, e apontar para si mesmo e erro', () => {
+  const { errors, warnings } = checkPairsWith(
+    { sku: '02469', combinaCom: ['02469', '03112', '03112'] },
+    { conhecidos: ['02469'] },
+  );
+  assert.match(errors[0], /proprio SKU/);
+  assert.match(warnings[0], /E06/);
+  assert.match(warnings[1], /repete o SKU/);
+});
+
+test('Z-160/E06: SKU de "combina com" que ainda existe no catalogo nao gera aviso', () => {
+  const { errors, warnings } = checkPairsWith({ sku: '02469', combinaCom: ['03112'] }, { conhecidos: ['02469', '03112'] });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings, []);
+});
+
+test('Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria', async () => {
+  const previous = { ...process.env };
+  process.env.CATALOG_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_teste';
+  process.env.VITE_SUPABASE_URL = 'https://exemplo.supabase.co';
+  try {
+    const warnings = await checkViewPresence([], {}, {
+      paresSkus: ['03112'],
+      cacheFile: path.join(tmpdir(), 'cache-combina-com-sem-hit.json'),
+      fetchImpl: async () => ({ ok: true, json: async () => [] }),
+    });
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /E06/);
+  } finally {
+    process.env = previous;
+  }
 });
