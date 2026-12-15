@@ -123,7 +123,7 @@ Depende: Z-189 · Gate: C
 
 ### Z-198 · Desempenho da revista
 Depende: Z-197 · Gate: C
-- [ ] Chunk ≤ 120 kB; imagens por página carregadas sob demanda; LCP da capa ≤ 2,5 s
+- [x] Chunk ≤ 120 kB; imagens por página carregadas sob demanda; LCP da capa ≤ 2,5 s (`scripts/check-performance-budget.mjs`: rota revista 3,7/120 KiB; `loading="lazy"` em `src/components/magazine/MagazineSheet.tsx`; teto medido no navegador por `e2e/web-vitals.spec.ts`)
 
 ### Z-199 · e2e da revista
 Toca: `e2e/magazine.mobile.spec.ts`, `e2e/magazine.print.spec.ts` · Depende: Z-192..Z-194 · Gate: C
