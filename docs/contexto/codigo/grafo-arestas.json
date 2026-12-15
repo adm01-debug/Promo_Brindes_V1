@@ -36,6 +36,25 @@
   "api/_lib/curatedPagePreviews.ts": [
    "shared/catalogEditorial.ts"
   ],
+  "api/_lib/ideaCatalog.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/ideasPrompt.ts",
+   "shared/catalogAccess.ts",
+   "shared/ideaBands.ts"
+  ],
+  "api/_lib/ideasComposer.ts": [
+   "api/_lib/ideasPrompt.ts",
+   "api/_lib/persuasionGuard.ts",
+   "shared/ideaBands.ts",
+   "shared/knowledge.ts"
+  ],
+  "api/_lib/ideasPrompt.ts": [
+   "shared/ideaBands.ts",
+   "shared/knowledge.ts"
+  ],
+  "api/_lib/knowledgeIndex.ts": [
+   "shared/knowledge.ts"
+  ],
   "api/_lib/leadHandler.ts": [
    "api/_lib/apiError.ts",
    "api/_lib/apiTypes.ts",
@@ -54,6 +73,9 @@
   "api/_lib/pageShell.ts": [
    "shared/siteName.ts",
    "shared/socialMeta.ts"
+  ],
+  "api/_lib/persuasionGuard.ts": [
+   "shared/persuasionLimits.ts"
   ],
   "api/_lib/productContent.ts": [
    "shared/productContentTypes.ts"
@@ -142,6 +164,22 @@
   ],
   "api/health.ts": [
    "api/_lib/siteDatabase.ts"
+  ],
+  "api/ideas.ts": [
+   "api/_lib/aiProvider.ts",
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/ideaCatalog.ts",
+   "api/_lib/ideasComposer.ts",
+   "api/_lib/ideasPrompt.ts",
+   "api/_lib/knowledgeIndex.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/ideaBands.ts",
+   "shared/ideaResult.ts",
+   "shared/knowledge.ts"
   ],
   "api/llms-full.ts": [
    "api/_lib/curatedPagePreviews.ts",
@@ -260,6 +298,9 @@
   "scripts/ai-context/cenarios.mjs": [
    "src/types.ts"
   ],
+  "scripts/build-knowledge.mjs": [
+   "shared/knowledge.ts"
+  ],
   "scripts/generate-blurhashes.mjs": [
    "src/lib/blurhash.ts"
   ],
@@ -298,6 +339,9 @@
   "shared/businessHours.ts": [
    "shared/holidays.ts"
   ],
+  "shared/ideaResult.ts": [
+   "shared/ideaBands.ts"
+  ],
   "shared/siteMap.ts": [
    "shared/ideaLandingPages.ts"
   ],
@@ -322,6 +366,7 @@
    "src/context/QuoteCartContext.tsx",
    "src/lib/analytics.ts",
    "src/lib/chunkFailure.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/scrollRestoration.ts",
    "src/lib/session.ts",
    "src/lib/shareLanding.ts",
@@ -339,6 +384,7 @@
    "src/pages/CustomerQuotePage.tsx",
    "src/pages/FeedPage.tsx",
    "src/pages/HomePage.tsx",
+   "src/pages/IdeaAiPage.tsx",
    "src/pages/IdeaIndexPage.tsx",
    "src/pages/IdeaLandingPage.tsx",
    "src/pages/KitBuilderPage.tsx",
@@ -699,6 +745,9 @@
    "src/lib/kitBuilder.ts",
    "src/lib/trends.ts"
   ],
+  "src/components/ideas/IdeaCard.tsx": [
+   "shared/ideaResult.ts"
+  ],
   "src/components/magazine/MagazineModelPreview.tsx": [
    "src/components/magazine/MagazineSheet.tsx",
    "src/lib/magazineModelPreference.ts",
@@ -985,6 +1034,10 @@
   ],
   "src/lib/http.ts": [
    "src/lib/browserCompat.ts"
+  ],
+  "src/lib/ideaCampaign.ts": [
+   "shared/ideaBands.ts",
+   "shared/ideaResult.ts"
   ],
   "src/lib/ideaLandings.ts": [
    "shared/ideaLandingPages.ts",
@@ -1377,6 +1430,22 @@
    "src/lib/useNearViewport.ts",
    "src/types.ts"
   ],
+  "src/pages/IdeaAiPage.tsx": [
+   "shared/ideaBands.ts",
+   "shared/ideaResult.ts",
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/components/ideas/IdeaCard.tsx",
+   "src/components/ideas/VoiceInput.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/ideaCampaign.ts",
+   "src/lib/navigation.ts",
+   "src/lib/quoteDraft.ts",
+   "src/lib/whatsappContact.ts",
+   "src/pages/idea.css"
+  ],
   "src/pages/IdeaIndexPage.tsx": [
    "shared/ideaLandingPages.ts",
    "shared/structuredData.ts",
@@ -1501,6 +1570,7 @@
    "src/lib/campaignPresets.ts",
    "src/lib/campaignResult.ts",
    "src/lib/hooks.ts",
+   "src/lib/ideaCampaign.ts",
    "src/lib/magazineModelPreference.ts",
    "src/lib/magazinePreview.ts",
    "src/lib/quoteDraft.ts",

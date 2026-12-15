@@ -5,9 +5,9 @@
  "modulos": [
   {
    "modulo": "api",
-   "arquivos": 19,
+   "arquivos": 20,
    "testes": 0,
-   "linhas": 2952,
+   "linhas": 3190,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -18,6 +18,7 @@
     "GET /api/cron-watchdog",
     "POST /api/customer-proposals",
     "GET,HEAD /api/health",
+    "POST /api/ideas",
     "GET,HEAD /api/llms-full",
     "GET,HEAD /api/not-found",
     "POST /api/notification-events-resend",
@@ -34,11 +35,14 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "widget-proxy"
+   ],
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event",
     "check_cron_heartbeats",
+    "check_site_rate_limit",
     "claim_site_commercial_team_alert",
     "claim_site_commercial_team_alerts",
     "claim_site_notification_deliveries",
@@ -73,6 +77,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "CATALOG_BASE_URL",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -142,14 +147,15 @@
     "shared"
    ],
    "pacotes_externos": [
-    "node:crypto"
+    "node:crypto",
+    "zod"
    ]
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 36,
+   "arquivos": 41,
    "testes": 0,
-   "linhas": 4308,
+   "linhas": 4896,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -183,6 +189,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "CATALOG_BASE_URL",
     "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -608,6 +615,40 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "components/ideas",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 172,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "shared"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "components/magazine",
    "arquivos": 4,
    "testes": 5,
@@ -869,9 +910,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 128,
+   "arquivos": 129,
    "testes": 111,
-   "linhas": 14364,
+   "linhas": 14445,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1142,15 +1183,16 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 31,
+   "arquivos": 32,
    "testes": 34,
-   "linhas": 8135,
+   "linhas": 8491,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
     "Contato",
     "Datas comemorativas",
     "Ideias",
+    "Me dá uma ideia",
     "Modo escolha",
     "Montar kit",
     "Novidades",
@@ -1173,6 +1215,7 @@
     "/escolher",
     "/estudio",
     "/feed",
+    "/ideia",
     "/ideias",
     "/ideias/:topic",
     "/mapa-do-site",
@@ -1191,7 +1234,7 @@
     "/tendencias"
    ],
    "rotas_http": [],
-   "componentes": 31,
+   "componentes": 32,
    "hooks_locais": [
     "useAllCategories",
     "useBackgroundInert",
@@ -1305,6 +1348,7 @@
     "components/brand",
     "components/feed",
     "components/gesture",
+    "components/ideas",
     "components/magazine",
     "components/media",
     "components/product",
@@ -1321,9 +1365,9 @@
   },
   {
    "modulo": "shared",
-   "arquivos": 23,
+   "arquivos": 26,
    "testes": 4,
-   "linhas": 3281,
+   "linhas": 3604,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1350,6 +1394,7 @@
     "api/_lib",
     "components",
     "components/feed",
+    "components/ideas",
     "lib",
     "pages"
    ],

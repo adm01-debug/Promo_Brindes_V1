@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c81cdbbe5` · branch `main` · 2026-12-15 12:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69a4df4513` · branch `main` · 2026-12-15 12:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -815,6 +815,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `status` | `busy` | compara, escreve | `src/pages/SwipePage.tsx` |
 | `status` | `closed` | compara, escreve | `src/lib/customerAccount.ts`<br>`src/pages/CustomerQuotePage.tsx` |
 | `status` | `delivered` | compara | `api/notification-events-whatsapp.ts` |
+| `status` | `done` | compara | `src/pages/IdeaAiPage.tsx` |
 | `status` | `error` | compara, escreve | `src/pages/SwipePage.tsx` |
 | `status` | `failed` | compara | `api/notification-events-whatsapp.ts` |
 | `status` | `failing` | compara | `api/cron-watchdog.ts` |
@@ -822,6 +823,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `status` | `in_progress` | compara | `src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
 | `status` | `invalid` | compara, escreve | `api/briefing-assets.ts` |
 | `status` | `late` | compara | `api/cron-watchdog.ts`<br>`src/pages/CommemorativeDatesPage.tsx` |
+| `status` | `loading` | compara | `src/pages/IdeaAiPage.tsx` |
 | `status` | `missing` | compara, escreve | `api/briefing-assets.ts` |
 | `status` | `new` | compara | `src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
 | `status` | `ok` | compara, escreve | `api/_lib/cronHeartbeats.ts`<br>`api/briefing-assets.ts` |
@@ -833,6 +835,9 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `status` | `sent` | compara, escreve | `api/_lib/commercialTeamAlerts.ts`<br>`api/notifications.ts`<br>`src/lib/quoteConfirmation.ts`<br>`src/pages/QuoteSentPage.tsx` |
 | `status` | `triaged` | compara, escreve | `src/lib/commercialBackoffice.ts`<br>`src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
 | `status` | `unavailable` | compara | `src/lib/quoteConfirmation.ts` |
+| `tipo` | `bastidores` | compara | `src/lib/trends.ts`<br>`src/pages/TrendsPage.tsx` |
+| `tipo` | `conteudo` | escreve | `shared/knowledge.ts` |
+| `tipo` | `tecnica` | compara | `api/_lib/ideasComposer.ts`<br>`api/ideas.ts`<br>`shared/knowledge.ts` |
 | `type` | `IEND` | compara | `api/_lib/imageMetadata.ts` |
 | `type` | `VP8X` | compara | `api/_lib/imageMetadata.ts` |
 | `type` | `add` | compara, escreve | `src/context/QuoteCartContext.tsx`<br>`src/context/quoteCartReducer.ts` |
@@ -872,7 +877,6 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `stage` | `briefing` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `kit` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `selecao` | compara | `src/lib/progressTrail.ts` |
-| `tipo` | `bastidores` | compara | `src/lib/trends.ts`<br>`src/pages/TrendsPage.tsx` |
 | `phase` | `carregando` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
 | `phase` | `erro` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
 | `phase` | `indisponivel` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
@@ -892,7 +896,13 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | OperationalAlertEvent | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed | `api/_lib/operationalAlerts.ts` |
 | ProviderEventApplyReason | duplicate \| delivery_not_found \| delivery_state_already_set | `api/_lib/siteDatabase.ts` |
 | CatalogEditorialStatus | published \| draft \| retired | `shared/catalogEditorial.ts` |
+| IDEA_BUDGET_BANDS | { value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' }, | `shared/ideaBands.ts` |
+| IDEA_QUANTITY_BANDS | { value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' }, | `shared/ideaBands.ts` |
+| IDEA_AUDIENCES | { value: 'colaboradores', label: 'Colaboradores' }, { value: 'clientes', label: 'Clientes' }, { value: 'lideranca', label: 'Liderança' }, { value: 'parceiros', label: 'Parceiros' }, { value: 'publico-evento', label: 'Público de evento' }, { value: 'a-definir', label: 'Ainda não sei' }, | `shared/ideaBands.ts` |
+| IDEA_DEADLINE_BANDS | { value: 'ate-15-dias', label: 'Até 15 dias' }, { value: 'ate-1-mes', label: 'Até 1 mês' }, { value: '1-a-3-meses', label: '1 a 3 meses' }, { value: 'acima-3-meses', label: 'Mais de 3 meses' }, { value: 'a-definir', label: 'Sem data definida' }, | `shared/ideaBands.ts` |
+| IDEA_ORIGINS | 'pagina', 'quiz', 'swipe', 'dica' | `shared/ideaBands.ts` |
 | IdeaLandingId | onboarding \| eventos \| clientes-vip \| sustentaveis | `shared/ideaLandingPages.ts` |
+| KnowledgeKind | tecnica \| material \| caixa \| prazo \| minimo | `shared/knowledge.ts` |
 | EXPERIENCE_EXIT_VALUES | 'catalogo', 'contato' | `shared/persuasionLimits.ts` |
 | CampaignMoment | onboarding \| evento \| relacionamento \| reconhecimento \| sazonal | `src/types.ts` |
 | CampaignAudience | clientes \| colaboradores \| lideranca \| parceiros \| publico-evento | `src/types.ts` |
@@ -967,9 +977,17 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 ### F.1 Schemas Zod
 
+- **ideaRequestSchema** (`api/ideas.ts`, z.object):
+  ```ts
+  { texto: z.string().trim().min(12, 'Conte um pouco mais sobre a campanha.').max(IDEA_TEXT_LIMIT), verba: z.enum(values(IDEA_BUDGET_BANDS)).default('a-definir'), quantidade: z.enum(values(IDEA_QUANTITY_BANDS)).default('a-definir'), publico: z.enum(values(IDEA_AUDIENCES)).default('a-definir'), prazo: z.enum(values(IDEA_DEADLINE_BANDS)).optional(), origem: z.enum(IDEA_ORIGINS).default('pagina'), }
+  ```
 - **replySchema** (`api/_lib/aiProvider.ts`, z.object):
   ```ts
   { response: z.string().min(1), session_id: z.string().optional(), }
+  ```
+- **ideaModelSchema** (`api/_lib/ideasComposer.ts`, z.object):
+  ```ts
+  { caminhos: z.array(z.object({ nome: z.string().trim().min(3).max(60), ideia: z.string().trim().min(10).max(240), mecanica: z.string().trim().min(5).max(240), tecnicaId: z.string().trim().max(60).nullable().optional(), skus: z.array(z.string().trim()).min(1).max(6), reuniao: z.string().trim().min(5).max(240), })).min(IDEA_PATHS).max(6), }
   ```
 - **calendarDate** (`api/_lib/schemas/lead.ts`, z.string, encadeia refine):
   ```ts
@@ -1042,6 +1060,7 @@ _nenhum item encontrado_
 | `customer-code` | max | `src/pages/CustomerLoginPage.tsx` |
 | `customer-adjustment-message` | disabled=adjustmentState === , max | `src/pages/CustomerQuotePage.tsx` |
 | `customer-phone-input` | type=tel, max, disabled=phoneState ===  | `src/pages/CustomerQuotePage.tsx` |
+| `idea-ai-texto` | max | `src/pages/IdeaAiPage.tsx` |
 | `product-quantity` | type=number, min=product.minQuantity, max=999999, min | `src/pages/ProductPage.tsx` |
 | `quiz-deadline` | type=date | `src/pages/QuizPage.tsx` |
 | `quiz-name` | max | `src/pages/QuizPage.tsx` |
@@ -1398,6 +1417,9 @@ _nenhum item encontrado_
 | `PROPOSAL_BUCKET` | `'customer-proposals'` | `api/customer-proposals.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/customer-proposals.ts` |
 | `MAX_PROPOSAL_BODY_BYTES` | `4 * 1024` | `api/customer-proposals.ts` |
+| `IDEA_DAILY_LIMIT` | `10` | `api/ideas.ts` |
+| `IDEA_GLOBAL_DAILY_LIMIT` | `200` | `api/ideas.ts` |
+| `IDEA_GLOBAL_ALERT_PERCENT` | `80` | `api/ideas.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/notification-events-resend.ts` |
 | `MAX_WEBHOOK_BODY_BYTES` | `256 * 1024` | `api/notification-events-resend.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/notification-events-whatsapp.ts` |
@@ -1434,6 +1456,9 @@ _nenhum item encontrado_
 | `V1_DEPRECATION` | `'@1796083200'` | `api/_lib/contractVersion.ts` |
 | `V1_SUNSET` | `'Mon, 01 Mar 2027 00:00:00 GMT'` | `api/_lib/contractVersion.ts` |
 | `CRON_HEARTBEAT_TIMEOUT_MS` | `2_000` | `api/_lib/cronHeartbeats.ts` |
+| `IDEA_CATALOG_LIMIT` | `400` | `api/_lib/ideaCatalog.ts` |
+| `IDEA_PROMPT_CANDIDATES` | `24` | `api/_lib/ideaCatalog.ts` |
+| `REQUEST_TIMEOUT_MS` | `8_000` | `api/_lib/ideaCatalog.ts` |
 | `VP8X_METADATA_FLAGS` | `0x0c` | `api/_lib/imageMetadata.ts` |
 | `ORIENTATION_TAG` | `0x0112` | `api/_lib/imageMetadata.ts` |
 | `TIFF_TYPE_SHORT` | `3` | `api/_lib/imageMetadata.ts` |
@@ -1467,6 +1492,9 @@ _nenhum item encontrado_
 | `CATALOGS_INDEX_TITLE` | `'Catálogos de brindes'` | `shared/catalogMeta.ts` |
 | `PHONE_MIN_DIGITS` | `10` | `shared/contactRules.ts` |
 | `PHONE_MAX_CHARS` | `24` | `shared/contactRules.ts` |
+| `IDEA_TEXT_LIMIT` | `600` | `shared/ideaBands.ts` |
+| `IDEA_AI_LABEL` | `'Gerado com IA, revisado pelas regras do site.'` | `shared/ideaBands.ts` |
+| `KNOWLEDGE_GENERATOR` | `'scripts/build-knowledge.mjs'` | `shared/knowledge.ts` |
 | `EXPERIENCE_ATTRIBUTE` | `'data-experiencia'` | `shared/persuasionLimits.ts` |
 | `EXPERIENCE_EXIT_ATTRIBUTE` | `'data-saida'` | `shared/persuasionLimits.ts` |
 | `PRIVACY_NOTICE_VERSION` | `'2026-12-12'` | `shared/privacyNotice.ts` |
@@ -1495,6 +1523,7 @@ _nenhum item encontrado_
 | `SWIPE_NON_TOUCH_MIN_PX` | `80` | `src/components/gesture/useSwipeCard.ts` |
 | `SWIPE_VELOCITY` | `0.6` | `src/components/gesture/useSwipeCard.ts` |
 | `VELOCITY_MIN_PX` | `20` | `src/components/gesture/useSwipeCard.ts` |
+| `SKU_LIMIT` | `3` | `src/components/ideas/IdeaCard.tsx` |
 | `PLACEHOLDER_SIZE` | `32` | `src/components/media/BlurImage.tsx` |
 | `VISIBLE_RATIO` | `0.6` | `src/components/media/ShortVideo.tsx` |
 | `MAX_PAIRS` | `8` | `src/components/product/PairsWith.tsx` |
@@ -1723,6 +1752,14 @@ _nenhum item encontrado_
 | proposal_storage_credential_missing | `api/customer-proposals.ts` |
 | sign_failed | `api/customer-proposals.ts` |
 | unsafe_signed_url | `api/customer-proposals.ts` |
+| A base de conhecimento não carregou; tente de novo em instantes. | `api/ideas.ts` |
+| Confira o pedido. | `api/ideas.ts` |
+| Envie o conteúdo como application/json. | `api/ideas.ts` |
+| Muitos pedidos em pouco tempo; tente de novo daqui a pouco. | `api/ideas.ts` |
+| Não deu para gerar agora; tente de novo em instantes. | `api/ideas.ts` |
+| Não encontramos produto para esse pedido; fale com quem atende. | `api/ideas.ts` |
+| O assistente ainda não está ligado; fale com quem atende. | `api/ideas.ts` |
+| Origem não autorizada. | `api/ideas.ts` |
 | invalid_notification_${name}_response | `api/notifications.ts` |
 | invalid_notification_item | `api/notifications.ts` |
 | invalid_notification_job | `api/notifications.ts` |
@@ -1755,6 +1792,9 @@ _nenhum item encontrado_
 | check_cron_heartbeats_failed | `api/_lib/cronHeartbeats.ts` |
 | invalid_cron_heartbeat_status | `api/_lib/cronHeartbeats.ts` |
 | invalid_cron_heartbeats_response | `api/_lib/cronHeartbeats.ts` |
+| O catálogo está indisponível; fale com quem atende. | `api/_lib/ideaCatalog.ts` |
+| O catálogo não respondeu; tente de novo. | `api/_lib/ideaCatalog.ts` |
+| O catálogo respondeu em formato inesperado. | `api/_lib/ideaCatalog.ts` |
 | A chave de idempotência não corresponde à solicitação. | `api/_lib/leadHandler.ts` |
 | A solicitação ultrapassa o limite permitido. | `api/_lib/leadHandler.ts` |
 | Envie o conteúdo como application/json. | `api/_lib/leadHandler.ts` |
@@ -2003,18 +2043,7 @@ _nenhum item encontrado_
 | Este arquivo já faz parte de um briefing e não pode ser removido por aqui. | `src/lib/briefingAssets.ts` |
 | Não foi possível transferir o arquivo. Ele não foi anexado. | `src/lib/briefingAssets.ts` |
 | O arquivo não recebeu um identificador válido. | `src/lib/briefingAssets.ts` |
-| Sua sessão expirou. Entre novamente. | `src/lib/briefingAssets.ts` |
-| Não foi possível consultar o catálogo. | `src/lib/catalogTransport.ts` |
-| O catálogo demorou além do esperado. Tente novamente. | `src/lib/catalogTransport.ts` |
-| Agenda de datas comemorativas indisponível. | `src/lib/commemorativeDates.ts` |
-| commercial_backoffice_hash_unavailable | `src/lib/commercialBackoffice.ts` |
-| commercial_backoffice_invalid_suppression | `src/lib/commercialBackoffice.ts` |
-| commercial_backoffice_unavailable | `src/lib/commercialBackoffice.ts` |
-| commercial_backoffice_invalid_adjustment | `src/lib/commercialBackofficeContract.ts` |
-| commercial_backoffice_invalid_audit | `src/lib/commercialBackofficeContract.ts` |
-| commercial_backoffice_invalid_backlog_cut | `src/lib/commercialBackofficeContract.ts` |
-| commercial_backoffice_invalid_delivery_report | `src/lib/commercialBackofficeContract.ts` |
-| … +43 linhas — lista completa em `context.json` | |
+| … +54 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2024,7 +2053,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4729 testes em 454 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4761 testes em 457 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2072,11 +2101,11 @@ _nenhum item encontrado_
 | `tests/validate-commercial-claims.node.mjs` | 24 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
 | `tests/api/shared-selections.test.ts` | 24 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
+| `tests/api/site-page.test.ts` | 23 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `src/context/QuoteCartContext.test.ts` | 22 | seleção para orçamento · adiciona e mantém uma linha por produto e cor · respeita a quantidade mínima do item · limita quantidades acidentalmente excessivas … |
 | `src/lib/visitorErrors.test.ts` | 22 | D29: SiteRpcError · guarda o código e usa como mensagem quando nenhuma é dada · aceita uma mensagem própria sem perder o código · D29: isUncertain … |
 | `tests/smoke-deployment.node.mjs` | 22 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
-| `tests/api/site-page.test.ts` | 22 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
 | `src/lib/http.test.ts` | 21 | transporte dos formulários · recusa endpoint malformado antes de chamar fetch · envia JSON com chave de idempotência apenas para a API do site · aceita rota server-side de mesma origem sem expor outro host … |
 | `site-supabase/supabase/tests/database/lead_preflight_rate_limit.test.sql` | 20 | preflight distribuído existe · anon não executa preflight · authenticated não executa preflight · service_role executa preflight … |
@@ -2106,6 +2135,7 @@ _nenhum item encontrado_
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
 | `src/components/QuoteDrawer.test.tsx` | 16 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
+| `tests/api/ideas.test.ts` | 16 | POST /api/ideas · devolve três caminhos com SKU do catálogo e mínimo/prazo da ficha, nunca preço · recusa texto curto com 422 e campo explícito · recusa faixa de verba inventada pelo navegador … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql` | 15 | link guarda quando o uso do logo foi consentido · criacao aceita o consentimento do logo · leitura do logo tem RPC propria · site_api consulta o logo autorizado … |
 | `src/components/ConversationForm.test.tsx` | 15 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
@@ -2150,6 +2180,7 @@ _nenhum item encontrado_
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/lib/whatsappContact.test.ts` | 12 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
+| `tests/api/ideas.adversarial.test.ts` | 12 | guard de números · recusa preço em real, prazo e mínimo fora da ficha · recusa promessa de resultado e prova social inventada · resposta do modelo sob ataque … |
 | `tests/api/vercelContract.test.ts` | 12 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
 | `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
 | `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
@@ -2326,9 +2357,7 @@ _nenhum item encontrado_
 | `e2e/feed-viewports.mobile.spec.ts` | 4 | feed na matriz de telas (Z-077) · feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte · a barra inferior do feed reserva a safe-area no motor Safari · a barra inferior cabe em 320px sem quebrar as acoes |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
 | `e2e/product-pack.spec.ts` | 4 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF · pack tambem sai da selecao, sem abrir a pagina do produto |
-| `e2e/viewports.spec.ts` | 4 | rotas principais não rolam na horizontal no perfil atual (N-190) · estados de decisão em 360px não rolam na horizontal (N-190) · a navegação principal alcança o último link no perfil atual (N-190) · feed em tela baixa: foto à esquerda e texto à direita (B03) |
-| `shared/catalogIndexing.test.ts` | 4 | catalogIndexDecision (N-177) · mantém o catálogo puro indexável em /catalogo · dá canonical próprio a um único momento validado · consolida e desindexa busca, outro filtro ou combinação |
-| … +154 linhas — lista completa em `context.json` | | |
+| … +157 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2366,6 +2395,8 @@ _nenhum item encontrado_
 | a leitura de propostas após o corte do privilégio mínimo. | `api/customer-proposals.ts` |
 | * PF-75: a validação de destino do banco do site existia só por requisição, dentro | `api/health.ts` |
 | endpoint expõe apenas o código do problema, nunca a URL, o projeto ou a | `api/health.ts` |
+| entre as técnicas da base de conhecimento; preço, prazo e mínimo são copiados | `api/ideas.ts` |
+| * Limite (Z-275): 10 pedidos por visitante por dia e teto diário global; quando | `api/ideas.ts` |
 | E-056: resposta de webhook nunca deve ser guardada em cache intermediário. | `api/notification-events-resend.ts` |
 | tocar em assinatura, limite de corpo nem resposta HTTP. | `api/notification-events-resend.ts` |
 | E-056: resposta de webhook nunca deve ser guardada em cache intermediário. | `api/notification-events-whatsapp.ts` |
@@ -2391,6 +2422,12 @@ _nenhum item encontrado_
 | * E-005: acumula os erros de campo na ordem em que a validação sempre os | `api/_lib/contracts.ts` |
 | * Best-effort de proposito: o heartbeat e observabilidade, nao pode derrubar a | `api/_lib/cronHeartbeats.ts` |
 | E-059: status fora do contrato não pode passar por saudável no vigia. | `api/_lib/cronHeartbeats.ts` |
+| * O filtro por faixa de quantidade é do código, não do modelo: peça cujo mínimo | `api/_lib/ideaCatalog.ts` |
+| * Teto de linhas lidas; o prompt recebe no máximo IDEA_PROMPT_CANDIDATES. */ | `api/_lib/ideaCatalog.ts` |
+| O mínimo da peça precisa caber no pedido; mínimo desconhecido entra. | `api/_lib/ideaCatalog.ts` |
+| 3. preço, prazo e mínimo nunca vêm do modelo: `minimoUnidades` e | `api/_lib/ideasComposer.ts` |
+| * SKUs que existem no catálogo, independentes dos candidatos (validação final). */ | `api/_lib/ideasComposer.ts` |
+| O mínimo e o prazo que podem aparecer são os das peças e técnicas oferecidas. | `api/_lib/ideasComposer.ts` |
 | Orientation de 2 a 8, é gravado um APP1 MÍNIMO novo só com essa tag. Ele é | `api/_lib/imageMetadata.ts` |
 | equivalente mínimo para gravar de volta sem reescrever o contêiner. A | `api/_lib/imageMetadata.ts` |
 | Limites conferidos antes de cada leitura: um EXIF forjado não pode fazer o | `api/_lib/imageMetadata.ts` |
@@ -2399,6 +2436,11 @@ _nenhum item encontrado_
 | bucket de rate limit; fora da Vercel, usamos somente o endereço do socket. | `api/_lib/leadHandler.ts` |
 | D26: o contador de uso da v1 só deve contar origem permitida — por isso | `api/_lib/leadHandler.ts` |
 | linha não foi atualizada (lease expirado ou status já mudou) e nunca deve | `api/_lib/notificationProviders.ts` |
+| - dinheiro, prazo e mínimo só podem ser os números que o código preencheu; | `api/_lib/persuasionGuard.ts` |
+| * Números que o código já calculou; o modelo não pode inventar outros. */ | `api/_lib/persuasionGuard.ts` |
+| * Mínimo de unidades aceito (vem do catálogo/conhecimento). */ | `api/_lib/persuasionGuard.ts` |
+| * Prazo em dias úteis (vem do catálogo/conhecimento). */ | `api/_lib/persuasionGuard.ts` |
+| * Regra de número: preço nunca vem do modelo (ZD-03) e prazo/mínimo só podem ser | `api/_lib/persuasionGuard.ts` |
 | O caminho alternativo existe somente sob Vitest e aponta para uma | `api/_lib/publicProductPage.ts` |
 | * Z-029 · Limite de uso por IP e por chave global | `api/_lib/rateLimit.ts` |
 | * Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do | `api/_lib/rateLimit.ts` |
@@ -2426,6 +2468,11 @@ _nenhum item encontrado_
 | * `true` quando o recorte não deve disputar indexação. */ | `shared/catalogIndexing.ts` |
 | E-166: a validação de contato estava copiada entre o front e as funções, e as | `shared/contactRules.ts` |
 | A regra fica aqui, compartilhada pelas duas camadas. | `shared/contactRules.ts` |
+| gerador — o log e o evento levam apenas a faixa. | `shared/ideaBands.ts` |
+| * O que o ChatGPT não sabe: qual técnica combina com qual material, o mínimo de | `shared/knowledge.ts` |
+| personalização e o prazo de produção. A fonte editorial é uma ficha por | `shared/knowledge.ts` |
+| * Regra do bloco J: número de preço, prazo e mínimo nunca vem do modelo de IA, | `shared/knowledge.ts` |
+| * Mínimo de personalização da técnica, quando a ficha declara um. */ | `shared/knowledge.ts` |
 | * Limite 7: experiência sem saída vira armadilha de navegação. */ | `shared/persuasionLimits.ts` |
 | * Limite 8: resultado de quiz/swipe não classifica a pessoa. "básico", | `shared/persuasionLimits.ts` |
 | "sem graça" e "errado" dizem que a escolha foi inferior — a regra é descrever | `shared/persuasionLimits.ts` |
@@ -2475,6 +2522,7 @@ _nenhum item encontrado_
 | * Z-056/Q03: item automático de prazo. Não vende urgência: diz a data, a | `src/components/feed/renderers/DeadlineFeedItem.tsx` |
 | data-limite editorial e deixa a decisão com quem está montando a ação. | `src/components/feed/renderers/DeadlineFeedItem.tsx` |
 | — no desktop, um deslize de touchpad não pode salvar produto sem querer (X16). | `src/components/gesture/useSwipeCard.ts` |
+| ficha, mínimo e prazo vindos do conhecimento. Preço não existe aqui (ZD-03). | `src/components/ideas/IdeaCard.tsx` |
 | compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas | `src/components/product/DownloadPackLink.tsx` |
 | * Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */ | `src/components/product/ShareProductSheet.tsx` |
 | Import dinamico: o cliente do Supabase (~227 KiB) nao pode entrar no | `src/context/BrandKitContext.tsx` |
@@ -2606,6 +2654,9 @@ _nenhum item encontrado_
 | observador nao pode ser recriado a cada render. | `src/pages/CatalogPage.tsx` |
 | O estouro do limite de downloads tem conserto proprio: tentar de novo | `src/pages/CustomerQuotePage.tsx` |
 | "em alguns instantes" renova o limite em vez de abrir a proposta. | `src/pages/CustomerQuotePage.tsx` |
+| atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento) e o | `src/pages/IdeaAiPage.tsx` |
+| Storage bloqueado não pode travar o caminho para o briefing. | `src/pages/IdeaAiPage.tsx` |
+| Storage bloqueado nao pode travar o caminho para o briefing. | `src/pages/IdeaAiPage.tsx` |
 | E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo. | `src/pages/KitBuilderPage.tsx` |
 | Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode | `src/pages/KitBuilderPage.tsx` |
 | * Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */ | `src/pages/QuizPage.tsx` |
@@ -2630,6 +2681,4 @@ _nenhum item encontrado_
 | * Z-093: o nome do link tem o mesmo limite do cartao social. */ | `src/pages/SwipePage.tsx` |
 | * O item já estava na seleção antes da carta: desfazer não pode apagar o anterior. */ | `src/pages/SwipePage.tsx` |
 | * A carta entra sem cor escolhida; a chave segue a regra do carrinho (`addProduct`). */ | `src/pages/SwipePage.tsx` |
-| Z-119: quando o controle que agiu sai da tela com a carta, o foco nao pode | `src/pages/SwipePage.tsx` |
-| Salvacao local e conveniencia; navegador sem storage nao pode quebrar a pagina. | `src/pages/TrendsPage.tsx` |
-| próximo acontecimento aparece, o cartão vencido sai (regra da Z-281) e "salvar | `src/pages/TrendsPage.tsx` |
+| … +3 linhas — lista completa em `context.json` | |

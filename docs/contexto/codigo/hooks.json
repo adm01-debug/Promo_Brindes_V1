@@ -143,7 +143,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
@@ -158,6 +158,7 @@
     "src/lib/useCatalogPageState.ts",
     "src/pages/CustomerQuotePage.tsx",
     "src/pages/FeedPage.tsx",
+    "src/pages/IdeaAiPage.tsx",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/ProductPage.tsx",
     "src/pages/QuizPage.tsx",

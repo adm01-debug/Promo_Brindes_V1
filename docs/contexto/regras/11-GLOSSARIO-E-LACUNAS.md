@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c81cdbbe5` · branch `main` · 2026-12-15 12:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69a4df4513` · branch `main` · 2026-12-15 12:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -50,7 +50,13 @@
 | `OperationalAlertEvent` (TS) | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed |  | `api/_lib/operationalAlerts.ts` |
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
 | `CatalogEditorialStatus` (TS) | published \| draft \| retired |  | `shared/catalogEditorial.ts` |
+| `IDEA_BUDGET_BANDS` (TS) | { value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
+| `IDEA_QUANTITY_BANDS` (TS) | { value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
+| `IDEA_AUDIENCES` (TS) | { value: 'colaboradores', label: 'Colaboradores' }, { value: 'clientes', label: 'Clientes' }, { value: 'lideranca', label: 'Liderança' }, { value: 'parceiros', label: 'Parceiros' }, { value: 'publico-evento', label: 'Público de evento' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
+| `IDEA_DEADLINE_BANDS` (TS) | { value: 'ate-15-dias', label: 'Até 15 dias' }, { value: 'ate-1-mes', label: 'Até 1 mês' }, { value: '1-a-3-meses', label: '1 a 3 meses' }, { value: 'acima-3-meses', label: 'Mais de 3 meses' }, { value: 'a-definir', label: 'Sem data definida' }, |  | `shared/ideaBands.ts` |
+| `IDEA_ORIGINS` (TS) | 'pagina', 'quiz', 'swipe', 'dica' |  | `shared/ideaBands.ts` |
 | `IdeaLandingId` (TS) | onboarding \| eventos \| clientes-vip \| sustentaveis |  | `shared/ideaLandingPages.ts` |
+| `KnowledgeKind` (TS) | tecnica \| material \| caixa \| prazo \| minimo |  | `shared/knowledge.ts` |
 | `EXPERIENCE_EXIT_VALUES` (TS) | 'catalogo', 'contato' |  | `shared/persuasionLimits.ts` |
 | `CampaignMoment` (TS) | onboarding \| evento \| relacionamento \| reconhecimento \| sazonal |  | `src/types.ts` |
 | `CampaignAudience` (TS) | clientes \| colaboradores \| lideranca \| parceiros \| publico-evento |  | `src/types.ts` |
@@ -136,6 +142,8 @@ _nenhum item encontrado_
 | status | valor `failing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts` |
 | status | valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/quoteReceipt.ts`<br>`compara:src/pages/QuoteSentPage.tsx`<br>`escreve:src/lib/quoteReceipt.ts`<br>`escreve:src/pages/QuotePage.tsx` |
 | status | valor `past` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/CommemorativeDatesPage.tsx` |
+| status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IdeaAiPage.tsx` |
+| status | valor `done` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IdeaAiPage.tsx` |
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/SwipePage.tsx` |
 | status | valor `busy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
 | status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |

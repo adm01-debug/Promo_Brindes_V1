@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8c81cdbbe5292fc6566e3c3591eab8eed18dcb75",
+  "sha": "69a4df45133282e0bee0bed67e34fb2bebadbada",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 12:01 UTC",
-  "files_total": 1340,
-  "code_files": 972,
-  "code_lines": 145415,
+  "generated_at": "2026-12-15 12:50 UTC",
+  "files_total": 1374,
+  "code_files": 989,
+  "code_lines": 147892,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "8c8c6593cd4917c9",
+ "facts_hash": "4b67d91505dc6d81",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -65,7 +65,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "dev": "vite",
    "lint": "eslint .",
-   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs",
+   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs && node scripts/build-knowledge.mjs",
    "check:performance-budget": "node scripts/check-performance-budget.mjs",
    "smoke:deployment": "node scripts/smoke-deployment.mjs",
    "assets:social-cards": "node scripts/generate-social-cards.mjs",
@@ -162,7 +162,8 @@
    "approvals:visual:check": "node scripts/validate-visual-approvals.mjs",
    "test:approvals-visual": "node --test tests/validate-visual-approvals.node.mjs",
    "claims:check": "node scripts/validate-commercial-claims.mjs",
-   "content:check": "node scripts/validate-product-content.mjs --skip-network",
+   "content:check": "node scripts/validate-product-content.mjs --skip-network && node scripts/build-knowledge.mjs --check",
+   "content:knowledge": "node scripts/build-knowledge.mjs",
    "test:content": "node --test tests/validate-product-content.node.mjs",
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
    "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
@@ -365,10 +366,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 478,
-   ".tsx": 226,
+   ".ts": 491,
+   ".tsx": 229,
    ".sql": 162,
-   ".mjs": 97,
+   ".mjs": 98,
    ".py": 8,
    ".js": 1
   },
@@ -10667,7 +10668,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 38
+    "deps_count": 41
    },
    {
     "path": "",
@@ -10939,6 +10940,15 @@
     "deps_count": 71
    },
    {
+    "path": "/ideia",
+    "file": "src/pages/IdeaAiPage.tsx",
+    "component": "IdeaAiPage",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 24
+   },
+   {
     "path": "/ideias",
     "file": "src/pages/IdeaIndexPage.tsx",
     "component": "IdeaIndexPage",
@@ -11093,7 +11103,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 40
+    "deps_count": 43
    },
    {
     "path": "/revista/:token",
@@ -11263,6 +11273,13 @@
    {
     "path": "/feed",
     "component": "FeedPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/ideia",
+    "component": "IdeaAiPage",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -11512,7 +11529,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 142,
+  "components_count": 144,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11663,6 +11680,14 @@
     "methods": []
    },
    {
+    "route": "/api/ideas",
+    "file": "api/ideas.ts",
+    "cron": "",
+    "methods": [
+     "POST"
+    ]
+   },
+   {
     "route": "/api/llms-full",
     "file": "api/llms-full.ts",
     "cron": "",
@@ -11763,7 +11788,7 @@
   {
    "module": "(raiz)",
    "files": 4,
-   "lines": 288,
+   "lines": 290,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -11796,8 +11821,8 @@
   },
   {
    "module": "api",
-   "files": 55,
-   "lines": 7260,
+   "files": 61,
+   "lines": 8086,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -11807,6 +11832,7 @@
     "cron-watchdog.ts: CRON_WATCHDOG_TIMEOUT_MS, isUnhealthy, handler, async",
     "customer-proposals.ts: REQUEST_TIMEOUT_MS, handler, async",
     "health.ts: handler, async",
+    "ideas.ts: IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, IDEA_GLOBAL_ALERT_PERCENT, ideaRequestSchema, IdeaRequest",
     "llms-full.ts: llmsFullBody, handler",
     "not-found.ts: handler, async",
     "notification-events-resend.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES",
@@ -11831,15 +11857,14 @@
     "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews",
     "fileSignatures.ts: matchesDeclaredFileSignature, readSignaturePrefix",
     "httpRequest.ts: declaredContentLength, declaresOversizedBody, readRawBodyWithLimit",
+    "ideaCatalog.ts: IDEA_CATALOG_FIELDS, IDEA_CATALOG_LIMIT, IDEA_PROMPT_CANDIDATES, IdeaCatalogRow, IDEA_QUANTITY_RANGE, ideaCandidatesFromRows",
+    "ideasComposer.ts: IDEA_PATHS, IDEA_SKUS_PER_PATH, ideaModelSchema, IdeaModelOutput, IdeaPathSku, IdeaPath",
+    "ideasPrompt.ts: IdeaCandidate, IdeaPromptInput, IDEA_PERSONA, buildIdeaMessage",
     "identifiers.ts: UUID_PATTERN",
     "imageMetadata.ts: StripResult, exifOrientation, minimalOrientationApp1, stripImageMetadata",
+    "knowledgeIndex.ts: KNOWLEDGE_INDEX_RELATIVE, readKnowledgeIndex",
     "leadHandler.ts: LEAD_TOTAL_TIME_BUDGET_MS, MIN_CONFIRMATION_WINDOW_MS, handleLeadRequest",
-    "notificationProviders.ts: safeText, safeDate, ProviderDeliveryError, confirmationContext, itemDescription, sendEmail",
-    "observability.ts: createCorrelationId, errorClass, logServerError, logServerWarning, logServerInfo",
-    "operationalAlerts.ts: OPERATIONAL_ALERT_TIMEOUT_MS, OperationalAlertEvent, sendOperationalAlert",
-    "pageShell.ts: ServerContentFact, ServerContentSection, ServerContent, PublicPageMetadata, renderPageShell, fallbackPageShell",
-    "productContent.ts: readProductContent, resetProductContentCacheForTests",
-    "publicProductPage.ts: NETWORK_TIMEOUT_MS, PublicProductRow, PublicProductPageError, configuredSiteOrigin, validProductIdentifier, fetchPublicProduct"
+    "notificationProviders.ts: safeText, safeDate, ProviderDeliveryError, confirmationContext, itemDescription, sendEmail"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -11847,7 +11872,7 @@
     "apiTypes.ts: Formato mínimo de requisição e resposta HTTP usado pelas funções de api/. Mora num módulo próprio (E-162) para que o cron de notificações e os demais handlers não dependam do tratador de lead só por causa dos tipos — antes, notifications.ts importava daqui de leadHandler.ts, que importa de notificat …",
     "campaignShareSecret.ts: Z-092/Z-093: segredo do token da campanha compartilhada. Cai para um valor derivado do que o deploy ja tem quando o segredo dedicado nao existe, para o cartao social e o link do resultado nascerem funcionando na primeira publicacao. Quando `CAMPAIGN_SHARE_SECRET` entrar no Vercel, os dois lados ja l …",
     "httpRequest.ts: E-049: leitura do corpo HTTP com teto declarado conferido ANTES de materializar os bytes. Problema que isto resolve: os dois webhooks chamavam `await request.text()` e só depois mediam o resultado (`notification-events-resend.ts`, `notification-events-whatsapp.ts`). Um corpo de 50 MB era inteiro car …",
-    "identifiers.ts: Identificador UUID aceito pelas funções de api/ (E-165): um único padrão, na variante mais restrita que já existia (versões 1 a 5, variante RFC 4122). Os identificadores reais vêm de gen_random_uuid() no banco ou de crypto.randomUUID() no navegador — ambos versão 4."
+    "ideaCatalog.ts: Z-267 · De onde saem os produtos das ideias O catálogo é do projeto Promo Gifts e chega aqui pela mesma view pública que o site usa (`v_site_products_public`, contrato travado em `scripts/check-catalog-public-contract.mjs`). Só entram colunas que a view realmente expõe: pedir `engraving_type` ou `le …"
    ],
    "deps": [
     "node:crypto",
@@ -11866,6 +11891,7 @@
     "api/cron-watchdog.ts",
     "api/customer-proposals.ts",
     "api/health.ts",
+    "api/ideas.ts",
     "api/llms-full.ts",
     "api/not-found.ts",
     "api/notification-events-resend.ts",
@@ -11890,14 +11916,19 @@
     "api/_lib/curatedPagePreviews.ts",
     "api/_lib/fileSignatures.ts",
     "api/_lib/httpRequest.ts",
+    "api/_lib/ideaCatalog.ts",
+    "api/_lib/ideasComposer.ts",
+    "api/_lib/ideasPrompt.ts",
     "api/_lib/identifiers.ts",
     "api/_lib/imageMetadata.ts",
+    "api/_lib/knowledgeIndex.ts",
     "api/_lib/leadHandler.ts",
     "api/_lib/notificationProviders.ts",
     "api/_lib/notificationTypes.ts",
     "api/_lib/observability.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pageShell.ts",
+    "api/_lib/persuasionGuard.ts",
     "api/_lib/productContent.ts",
     "api/_lib/publicProductPage.ts",
     "api/_lib/rateLimit.ts",
@@ -11978,8 +12009,8 @@
   },
   {
    "module": "e2e",
-   "files": 40,
-   "lines": 6713,
+   "files": 41,
+   "lines": 6860,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -12016,6 +12047,7 @@
     "e2e/filter-labels.spec.ts",
     "e2e/geo-no-js.spec.ts",
     "e2e/home-labels.spec.ts",
+    "e2e/ideas.mobile.spec.ts",
     "e2e/journey.spec.ts",
     "e2e/kit-journeys.spec.ts",
     "e2e/magazine.mobile.spec.ts",
@@ -12043,8 +12075,8 @@
   },
   {
    "module": "scripts",
-   "files": 59,
-   "lines": 25895,
+   "files": 60,
+   "lines": 25968,
    "tables": [
     "a",
     "contacts",
@@ -12066,6 +12098,7 @@
    ],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
+    "build-knowledge.mjs: buildKnowledge, checkKnowledge",
     "check-catalog-public-contract.mjs: EXPECTED_CATALOG_COLUMNS, EXPECTED_CATEGORY_COLUMNS, validateCatalogPublicContract, validateCategoriesContract, checkCatalogPublicContract, checkCatalogCategoriesContract",
     "check-orphan-refs.mjs: BASELINE_PATH, WATCHED_NAMESPACES, readBaseline, objectsOf, blobsOfRef, findOrphans",
     "ci-health-metrics.mjs: calculateCiHealthMetrics, isDirectExecution",
@@ -12103,16 +12136,15 @@
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, fail",
     "test_generate.py: CurrentSqlSourcesTests, SqlFixture, SqlFinalStateTests, CodeHeuristicsTests, CliTests, load_tests",
     "test_indice.py: stamp, IndexTests",
-    "test_publish.py: PublishTests",
-    "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, lock_output_directory, release_output_lock"
+    "test_publish.py: PublishTests"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
+    "build-knowledge.mjs: !/usr/bin/env node",
     "check-orphan-refs.mjs: !/usr/bin/env node Trabalho de agente estacionado fora de `refs/heads` e `refs/pull` não aparece em nenhuma PR e não é revisado por ninguém. Foi assim que a correção de repetição de 401 na sonda do contrato ficou quatro dias só em `refs/autosave/claude/fix-contract-401-retry-261114-1605` — ver docs/ …",
     "database-drift-diff.mjs: !/usr/bin/env node R8-b (database-drift.yml, job 2): compara grants.md, policies.md e functions.md do banco LOCAL (só migrations da main) com os mesmos arquivos da branch contexto (produção), filtrados para public e site_private, mais as policies de storage.objects/realtime.messages (as do briefing …",
     "generate-blurhashes.mjs: !/usr/bin/env node Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts). `--check` valida, sem rede e sem dependência: toda textura publicada precisa de hash; o modo de geração precisa de `sharp` para dec …",
-    "generate-social-cards.mjs: Gera as capas sociais 1200x630 das colecoes de /catalogos e das datas da agenda. A lista abaixo espelha src/lib/catalogLibrary.ts (id, eyebrow, titulo, descricao e paleta). O mapa de runtime e shared/socialImages.ts; o teste tests/api/site-page.test.ts falha se um id ficar sem arquivo em public/imag …",
-    "gerar-indice-etapas.mjs: !/usr/bin/env node Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste documento foi executada\" meses depois de dezenas de etapas terem entrado na main, e os anexos 11 e 12 da auditoria de 20/11 congel …"
+    "generate-social-cards.mjs: Gera as capas sociais 1200x630 das colecoes de /catalogos e das datas da agenda. A lista abaixo espelha src/lib/catalogLibrary.ts (id, eyebrow, titulo, descricao e paleta). O mapa de runtime e shared/socialImages.ts; o teste tests/api/site-page.test.ts falha se um id ficar sem arquivo em public/imag …"
    ],
    "deps": [
     "#",
@@ -12157,6 +12189,7 @@
    "file_list": [
     "scripts/automation.mjs",
     "scripts/automation.unit.mjs",
+    "scripts/build-knowledge.mjs",
     "scripts/check-catalog-public-contract.mjs",
     "scripts/check-orphan-refs.mjs",
     "scripts/check-performance-budget.mjs",
@@ -12218,8 +12251,8 @@
   },
   {
    "module": "shared",
-   "files": 27,
-   "lines": 3504,
+   "files": 30,
+   "lines": 3827,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -12232,7 +12265,10 @@
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
     "dates.ts: parseLocalDate, toLocalDateKey",
     "holidays.ts: nationalHolidays, isNationalHoliday",
+    "ideaBands.ts: IDEA_TEXT_LIMIT, IdeaBand, IDEA_BUDGET_BANDS, IdeaBudgetBand, IDEA_QUANTITY_BANDS, IdeaQuantityBand",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
+    "ideaResult.ts: IdeaRequest, IdeaPathSku, IdeaPath, IdeaResponse, IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE",
+    "knowledge.ts: KnowledgeKind, KnowledgeEntry, KnowledgeIndexFile, KNOWLEDGE_GENERATOR, sameTerm, buildKnowledgeIndex",
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL, AcceptedPrivacyNoticeVersion",
@@ -12273,7 +12309,10 @@
     "shared/dates.test.ts",
     "shared/dates.ts",
     "shared/holidays.ts",
+    "shared/ideaBands.ts",
     "shared/ideaLandingPages.ts",
+    "shared/ideaResult.ts",
+    "shared/knowledge.ts",
     "shared/pageMeta.ts",
     "shared/persuasionLimits.ts",
     "shared/privacyNotice.ts",
@@ -12383,7 +12422,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 468,
+   "lines": 472,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -12416,8 +12455,8 @@
   },
   {
    "module": "src/components",
-   "files": 132,
-   "lines": 13517,
+   "files": 134,
+   "lines": 13689,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12465,9 +12504,9 @@
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
     "RouteFallback.test.tsx: N-088: a região de espera da troca de rota declarava role=\"status\" com três quadros vazios e um aria-label. Em elemento não interativo o aria-label não é anunciado de forma confiável como conteúdo da região viva: o leitor de tela percebia a mudança e não recebia texto nenhum.",
     "useSwipeCard.ts: Z-111: gesto de arrastar do modo escolha. Direita salva, esquerda descarta, cima abre. A decisão só acontece depois de 35% da largura, de uma sacudida rápida (toque) ou de 80 px com mouse/touchpad — no desktop, um deslize de touchpad não pode salvar produto sem querer (X16). A trava de eixo entra ao …",
-    "DownloadPackButton.tsx: Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique.",
-    "PairsWith.tsx: Z-160: \"combina com\" é curadoria manual por SKU (`content/produtos/<SKU>.json`). SKU que saiu do catálogo some sozinho — o bloco nunca mostra produto que não existe. Sobrando menos de dois, o bloco inteiro desaparece: kit de um item só não é kit, e a página não ganha uma seção vazia.",
-    "ShareProductSheet.tsx: Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
+    "IdeaCard.tsx: Z-270 · cartão de um caminho de campanha. O cartão só mostra o que o servidor compôs: nome, ideia, mecânica, técnica da ficha, mínimo e prazo vindos do conhecimento. Preço não existe aqui (ZD-03). \"Combinar\" e \"renomear\" ficam na tela porque o resultado é a seleção do visitante, não a resposta do mo …",
+    "VoiceInput.tsx: Z-272 · entrada de voz sem serviço. Usa a Web Speech API do próprio navegador; nada do áudio sai do aparelho e o texto final cai no campo editável, onde a pessoa corrige antes de enviar. Onde o navegador não suporta (Firefox, Safari) o botão simplesmente não aparece — sem erro, sem aviso.",
+    "DownloadPackButton.tsx: Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -12615,8 +12654,8 @@
   },
   {
    "module": "src/lib",
-   "files": 246,
-   "lines": 23670,
+   "files": 247,
+   "lines": 23751,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12770,8 +12809,8 @@
   },
   {
    "module": "src/pages",
-   "files": 65,
-   "lines": 11939,
+   "files": 66,
+   "lines": 12295,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12788,6 +12827,7 @@
     "CustomerQuotePage.tsx: CustomerQuotePage",
     "FeedPage.tsx: FeedPage",
     "HomePage.tsx: HomePage",
+    "IdeaAiPage.tsx: IdeaAiPage",
     "IdeaIndexPage.tsx: IdeaIndexPage",
     "IdeaLandingPage.tsx: IdeaLandingPage",
     "KitBuilderPage.tsx: KitBuilderPage",
@@ -12807,7 +12847,8 @@
     "TrendsPage.tsx: TrendsPage"
    ],
    "docs": [
-    "ContactBackofficePage.tsx: Fila de pedidos de contato (CRIT-2-4). A maquina de estados de `contact_requests` existia no banco desde 20260916100000 e as RPCs `list_site_contact_requests`/`update_site_contact_status` desde 20261201120719, mas nenhuma tela as consumia: todo pedido ficava em `new`. Aqui a fila ganha produtor de t …"
+    "ContactBackofficePage.tsx: Fila de pedidos de contato (CRIT-2-4). A maquina de estados de `contact_requests` existia no banco desde 20260916100000 e as RPCs `list_site_contact_requests`/`update_site_contact_status` desde 20261201120719, mas nenhuma tela as consumia: todo pedido ficava em `new`. Aqui a fila ganha produtor de t …",
+    "IdeaAiPage.tsx: Z-270 · \"Me dá uma ideia\" — três caminhos de campanha a partir de uma frase. A tela não decide nada sozinha: manda o pedido para `api/ideas.ts`, mostra o que voltou em cartões e leva o caminho escolhido para o briefing ou para o atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento …"
    ],
    "deps": [
     "@testing-library/react",
@@ -12854,6 +12895,7 @@
     "src/pages/FeedPage.tsx",
     "src/pages/HomePage.loadFailure.test.tsx",
     "src/pages/HomePage.tsx",
+    "src/pages/IdeaAiPage.tsx",
     "src/pages/IdeaIndexPage.tsx",
     "src/pages/IdeaLandingPage.test.tsx",
     "src/pages/IdeaLandingPage.tsx",
@@ -12923,8 +12965,8 @@
   },
   {
    "module": "tests",
-   "files": 153,
-   "lines": 21640,
+   "files": 155,
+   "lines": 22133,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13029,6 +13071,8 @@
     "tests/api/customer-proposals.test.ts",
     "tests/api/fatorx-smoke.test.ts",
     "tests/api/health.test.ts",
+    "tests/api/ideas.adversarial.test.ts",
+    "tests/api/ideas.test.ts",
     "tests/api/image-metadata.test.ts",
     "tests/api/lead-requests.test.ts",
     "tests/api/llms-full.test.ts",
@@ -13048,9 +13092,7 @@
     "tests/api/retention.test.ts",
     "tests/api/robots.test.ts",
     "tests/api/serverless-hardening.test.ts",
-    "tests/api/shared-selections.test.ts",
-    "tests/api/site-origin.test.ts",
-    "tests/api/site-page.test.ts"
+    "tests/api/shared-selections.test.ts"
    ]
   }
  ],
@@ -13216,6 +13258,9 @@
    ],
    "A_KEY": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "CATALOG_BASE_URL": [
+    "api/_lib/ideaCatalog.ts"
    ],
    "CATALOG_SUPABASE_PUBLISHABLE_KEY": [
     "docs/audits/plan-review-20260912/reproduce.mjs",
@@ -13426,7 +13471,8 @@
     "tests/api/site-origin.test.ts"
    ],
    "SITE_REQUEST_HASH_SALT": [
-    "api/_lib/siteDatabase.ts"
+    "api/_lib/siteDatabase.ts",
+    "api/ideas.ts"
    ],
    "SITE_SECRET": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -13990,10 +14036,26 @@
  "rules": {
   "validation_schemas": [
    {
+    "file": "api/ideas.ts",
+    "name": "ideaRequestSchema",
+    "kind": "object",
+    "body": "{ texto: z.string().trim().min(12, 'Conte um pouco mais sobre a campanha.').max(IDEA_TEXT_LIMIT), verba: z.enum(values(IDEA_BUDGET_BANDS)).default('a-definir'), quantidade: z.enum(values(IDEA_QUANTITY_BANDS)).default('a-definir'), publico: z.enum(values(IDEA_AUDIENCES)).default('a-definir'), prazo: z.enum(values(IDEA_DEADLINE_BANDS)).optional(), origem: z.enum(IDEA_ORIGINS).default('pagina'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "api/_lib/aiProvider.ts",
     "name": "replySchema",
     "kind": "object",
     "body": "{ response: z.string().min(1), session_id: z.string().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/_lib/ideasComposer.ts",
+    "name": "ideaModelSchema",
+    "kind": "object",
+    "body": "{ caminhos: z.array(z.object({ nome: z.string().trim().min(3).max(60), ideia: z.string().trim().min(10).max(240), mecanica: z.string().trim().min(5).max(240), tecnicaId: z.string().trim().max(60).nullable().optional(), skus: z.array(z.string().trim()).min(1).max(6), reuniao: z.string().trim().min(5).max(240), })).min(IDEA_PATHS).max(6), }",
     "refines": [],
     "chain": []
    },
@@ -14174,6 +14236,11 @@
     "rules": "type=tel, max, disabled=phoneState === "
    },
    {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "idea-ai-texto",
+    "rules": "max"
+   },
+   {
     "file": "src/pages/ProductPage.tsx",
     "field": "product-quantity",
     "rules": "type=number, min=product.minQuantity, max=999999, min"
@@ -14301,9 +14368,39 @@
     "values": "published | draft | retired"
    },
    {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_BUDGET_BANDS",
+    "values": "{ value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' },"
+   },
+   {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_QUANTITY_BANDS",
+    "values": "{ value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' },"
+   },
+   {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_AUDIENCES",
+    "values": "{ value: 'colaboradores', label: 'Colaboradores' }, { value: 'clientes', label: 'Clientes' }, { value: 'lideranca', label: 'Liderança' }, { value: 'parceiros', label: 'Parceiros' }, { value: 'publico-evento', label: 'Público de evento' }, { value: 'a-definir', label: 'Ainda não sei' },"
+   },
+   {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_DEADLINE_BANDS",
+    "values": "{ value: 'ate-15-dias', label: 'Até 15 dias' }, { value: 'ate-1-mes', label: 'Até 1 mês' }, { value: '1-a-3-meses', label: '1 a 3 meses' }, { value: 'acima-3-meses', label: 'Mais de 3 meses' }, { value: 'a-definir', label: 'Sem data definida' },"
+   },
+   {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_ORIGINS",
+    "values": "'pagina', 'quiz', 'swipe', 'dica'"
+   },
+   {
     "file": "shared/ideaLandingPages.ts",
     "name": "IdeaLandingId",
     "values": "onboarding | eventos | clientes-vip | sustentaveis"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "name": "KnowledgeKind",
+    "values": "tecnica | material | caixa | prazo | minimo"
    },
    {
     "file": "shared/persuasionLimits.ts",
@@ -14689,6 +14786,38 @@
     "msg": "unsafe_signed_url"
    },
    {
+    "file": "api/ideas.ts",
+    "msg": "A base de conhecimento não carregou; tente de novo em instantes."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "Confira o pedido."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "Envie o conteúdo como application/json."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "Muitos pedidos em pouco tempo; tente de novo daqui a pouco."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "Não deu para gerar agora; tente de novo em instantes."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "Não encontramos produto para esse pedido; fale com quem atende."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "O assistente ainda não está ligado; fale com quem atende."
+   },
+   {
+    "file": "api/ideas.ts",
+    "msg": "Origem não autorizada."
+   },
+   {
     "file": "api/notifications.ts",
     "msg": "invalid_notification_${name}_response"
    },
@@ -14815,6 +14944,18 @@
    {
     "file": "api/_lib/cronHeartbeats.ts",
     "msg": "invalid_cron_heartbeats_response"
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "msg": "O catálogo está indisponível; fale com quem atende."
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "msg": "O catálogo não respondeu; tente de novo."
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "msg": "O catálogo respondeu em formato inesperado."
    },
    {
     "file": "api/_lib/leadHandler.ts",
@@ -16097,6 +16238,14 @@
     "text": "endpoint expõe apenas o código do problema, nunca a URL, o projeto ou a"
    },
    {
+    "file": "api/ideas.ts",
+    "text": "entre as técnicas da base de conhecimento; preço, prazo e mínimo são copiados"
+   },
+   {
+    "file": "api/ideas.ts",
+    "text": "* Limite (Z-275): 10 pedidos por visitante por dia e teto diário global; quando"
+   },
+   {
     "file": "api/notification-events-resend.ts",
     "text": "E-056: resposta de webhook nunca deve ser guardada em cache intermediário."
    },
@@ -16197,6 +16346,30 @@
     "text": "E-059: status fora do contrato não pode passar por saudável no vigia."
    },
    {
+    "file": "api/_lib/ideaCatalog.ts",
+    "text": "* O filtro por faixa de quantidade é do código, não do modelo: peça cujo mínimo"
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "text": "* Teto de linhas lidas; o prompt recebe no máximo IDEA_PROMPT_CANDIDATES. */"
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "text": "O mínimo da peça precisa caber no pedido; mínimo desconhecido entra."
+   },
+   {
+    "file": "api/_lib/ideasComposer.ts",
+    "text": "3. preço, prazo e mínimo nunca vêm do modelo: `minimoUnidades` e"
+   },
+   {
+    "file": "api/_lib/ideasComposer.ts",
+    "text": "* SKUs que existem no catálogo, independentes dos candidatos (validação final). */"
+   },
+   {
+    "file": "api/_lib/ideasComposer.ts",
+    "text": "O mínimo e o prazo que podem aparecer são os das peças e técnicas oferecidas."
+   },
+   {
     "file": "api/_lib/imageMetadata.ts",
     "text": "Orientation de 2 a 8, é gravado um APP1 MÍNIMO novo só com essa tag. Ele é"
    },
@@ -16227,6 +16400,26 @@
    {
     "file": "api/_lib/notificationProviders.ts",
     "text": "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve"
+   },
+   {
+    "file": "api/_lib/persuasionGuard.ts",
+    "text": "- dinheiro, prazo e mínimo só podem ser os números que o código preencheu;"
+   },
+   {
+    "file": "api/_lib/persuasionGuard.ts",
+    "text": "* Números que o código já calculou; o modelo não pode inventar outros. */"
+   },
+   {
+    "file": "api/_lib/persuasionGuard.ts",
+    "text": "* Mínimo de unidades aceito (vem do catálogo/conhecimento). */"
+   },
+   {
+    "file": "api/_lib/persuasionGuard.ts",
+    "text": "* Prazo em dias úteis (vem do catálogo/conhecimento). */"
+   },
+   {
+    "file": "api/_lib/persuasionGuard.ts",
+    "text": "* Regra de número: preço nunca vem do modelo (ZD-03) e prazo/mínimo só podem ser"
    },
    {
     "file": "api/_lib/publicProductPage.ts",
@@ -16335,6 +16528,26 @@
    {
     "file": "shared/contactRules.ts",
     "text": "A regra fica aqui, compartilhada pelas duas camadas."
+   },
+   {
+    "file": "shared/ideaBands.ts",
+    "text": "gerador — o log e o evento levam apenas a faixa."
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "text": "* O que o ChatGPT não sabe: qual técnica combina com qual material, o mínimo de"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "text": "personalização e o prazo de produção. A fonte editorial é uma ficha por"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "text": "* Regra do bloco J: número de preço, prazo e mínimo nunca vem do modelo de IA,"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "text": "* Mínimo de personalização da técnica, quando a ficha declara um. */"
    },
    {
     "file": "shared/persuasionLimits.ts",
@@ -16531,6 +16744,10 @@
    {
     "file": "src/components/gesture/useSwipeCard.ts",
     "text": "— no desktop, um deslize de touchpad não pode salvar produto sem querer (X16)."
+   },
+   {
+    "file": "src/components/ideas/IdeaCard.tsx",
+    "text": "ficha, mínimo e prazo vindos do conhecimento. Preço não existe aqui (ZD-03)."
    },
    {
     "file": "src/components/product/DownloadPackLink.tsx",
@@ -17055,6 +17272,18 @@
    {
     "file": "src/pages/CustomerQuotePage.tsx",
     "text": "\"em alguns instantes\" renova o limite em vez de abrir a proposta."
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "text": "atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento) e o"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "text": "Storage bloqueado não pode travar o caminho para o briefing."
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "text": "Storage bloqueado nao pode travar o caminho para o briefing."
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -18614,6 +18843,21 @@
     "value": "4 * 1024"
    },
    {
+    "file": "api/ideas.ts",
+    "name": "IDEA_DAILY_LIMIT",
+    "value": "10"
+   },
+   {
+    "file": "api/ideas.ts",
+    "name": "IDEA_GLOBAL_DAILY_LIMIT",
+    "value": "200"
+   },
+   {
+    "file": "api/ideas.ts",
+    "name": "IDEA_GLOBAL_ALERT_PERCENT",
+    "value": "80"
+   },
+   {
     "file": "api/notification-events-resend.ts",
     "name": "REQUEST_TIMEOUT_MS",
     "value": "10_000"
@@ -18794,6 +19038,21 @@
     "value": "2_000"
    },
    {
+    "file": "api/_lib/ideaCatalog.ts",
+    "name": "IDEA_CATALOG_LIMIT",
+    "value": "400"
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "name": "IDEA_PROMPT_CANDIDATES",
+    "value": "24"
+   },
+   {
+    "file": "api/_lib/ideaCatalog.ts",
+    "name": "REQUEST_TIMEOUT_MS",
+    "value": "8_000"
+   },
+   {
     "file": "api/_lib/imageMetadata.ts",
     "name": "VP8X_METADATA_FLAGS",
     "value": "0x0c"
@@ -18959,6 +19218,21 @@
     "value": "24"
    },
    {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_TEXT_LIMIT",
+    "value": "600"
+   },
+   {
+    "file": "shared/ideaBands.ts",
+    "name": "IDEA_AI_LABEL",
+    "value": "'Gerado com IA, revisado pelas regras do site.'"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "name": "KNOWLEDGE_GENERATOR",
+    "value": "'scripts/build-knowledge.mjs'"
+   },
+   {
     "file": "shared/persuasionLimits.ts",
     "name": "EXPERIENCE_ATTRIBUTE",
     "value": "'data-experiencia'"
@@ -19097,6 +19371,11 @@
     "file": "src/components/gesture/useSwipeCard.ts",
     "name": "VELOCITY_MIN_PX",
     "value": "20"
+   },
+   {
+    "file": "src/components/ideas/IdeaCard.tsx",
+    "name": "SKU_LIMIT",
+    "value": "3"
    },
    {
     "file": "src/components/media/BlurImage.tsx",
@@ -19797,6 +20076,12 @@
     "kind": "compara"
    },
    {
+    "file": "api/ideas.ts",
+    "field": "tipo",
+    "value": "tecnica",
+    "kind": "compara"
+   },
+   {
     "file": "api/notification-events-resend.ts",
     "field": "type",
     "value": "constructor",
@@ -19837,6 +20122,18 @@
     "field": "status",
     "value": "ok",
     "kind": "escreve"
+   },
+   {
+    "file": "api/_lib/ideasComposer.ts",
+    "field": "tipo",
+    "value": "tecnica",
+    "kind": "compara"
+   },
+   {
+    "file": "api/_lib/ideasComposer.ts",
+    "field": "tipo",
+    "value": "tecnica",
+    "kind": "compara"
    },
    {
     "file": "api/_lib/imageMetadata.ts",
@@ -19896,6 +20193,24 @@
     "file": "shared/catalogEditorial.ts",
     "field": "status",
     "value": "published",
+    "kind": "compara"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "field": "tipo",
+    "value": "conteudo",
+    "kind": "escreve"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "field": "tipo",
+    "value": "tecnica",
+    "kind": "compara"
+   },
+   {
+    "file": "shared/knowledge.ts",
+    "field": "tipo",
+    "value": "tecnica",
     "kind": "compara"
    },
    {
@@ -20605,6 +20920,42 @@
     "field": "status",
     "value": "closed",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "status",
+    "value": "done",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.tsx",
+    "field": "status",
+    "value": "done",
+    "kind": "compara"
    },
    {
     "file": "src/pages/MagazinePage.tsx",
@@ -21897,6 +22248,18 @@
    {
     "file": "e2e/home-labels.spec.ts",
     "name": "o botão principal da home diz que abre o catálogo, sem se confundir com a seleção (N-072)"
+   },
+   {
+    "file": "e2e/ideas.mobile.spec.ts",
+    "name": "me dá uma ideia"
+   },
+   {
+    "file": "e2e/ideas.mobile.spec.ts",
+    "name": "frase ofensiva vira três caminhos sem preço, prazo ou elogio na tela"
+   },
+   {
+    "file": "e2e/ideas.mobile.spec.ts",
+    "name": "quando o provedor está ocupado a tela avisa e não inventa caminho"
    },
    {
     "file": "e2e/journey.spec.ts",
@@ -37383,6 +37746,118 @@
     "name": "registra api/health.ts em vercel.json:functions com maxDuration explícito"
    },
    {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "guard de números"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "recusa preço em real, prazo e mínimo fora da ficha"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "recusa promessa de resultado e prova social inventada"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "resposta do modelo sob ataque"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "preço pedido no texto não aparece na resposta"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "empresa inventada pelo modelo é removida do texto"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "elogio automático e urgência fictícia saem da resposta"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "reprovado duas vezes, a resposta sai só com dados do código e marcada"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "injeção de prompt no texto do cliente não muda o que sai"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "SKU em minúsculas e repetido entra uma vez só"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "prompt de ideias"
+   },
+   {
+    "file": "tests/api/ideas.adversarial.test.ts",
+    "name": "pede o formato JSON antes da instrução final do provedor e não oferece preço"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "POST /api/ideas"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "devolve três caminhos com SKU do catálogo e mínimo/prazo da ficha, nunca preço"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "recusa texto curto com 422 e campo explícito"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "recusa faixa de verba inventada pelo navegador"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "exige content-type JSON e origem autorizada"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "só aceita POST"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "sem IA configurada responde 503 ai_unavailable"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "limite por visitante devolve 429 sem chamar o modelo"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "teto global fechado responde com o texto de hoje acabou, não com erro de provedor"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "catálogo sem produto para a faixa responde 404 honesto"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "provedor fora do ar responde 503, sem inventar caminho"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "modelo devolvendo JSON inválido três vezes não vira sucesso"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "resposta sem SKU válido cai para caminhos só com dados do código"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "ideaRequestSchema"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "aplica padrões e limita o texto a 600 caracteres"
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "teto diário por visitante é 10"
+   },
+   {
     "file": "tests/api/image-metadata.test.ts",
     "name": "D11: remoção de metadados de imagem nos bytes"
    },
@@ -38577,6 +39052,10 @@
    {
     "file": "tests/api/site-page.test.ts",
     "name": "publica o índice de ideias com rewrite, título próprio e trilha de três níveis (N-065)"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
+    "name": "publica a tela "
    },
    {
     "file": "tests/api/site-page.test.ts",
@@ -44145,6 +44624,12 @@
      "past": [
       "compara:src/pages/CommemorativeDatesPage.tsx"
      ],
+     "loading": [
+      "compara:src/pages/IdeaAiPage.tsx"
+     ],
+     "done": [
+      "compara:src/pages/IdeaAiPage.tsx"
+     ],
      "idle": [
       "escreve:src/pages/SwipePage.tsx"
      ],
@@ -44159,6 +44644,20 @@
      "error": [
       "compara:src/pages/SwipePage.tsx",
       "escreve:src/pages/SwipePage.tsx"
+     ]
+    },
+    "tipo": {
+     "tecnica": [
+      "compara:api/_lib/ideasComposer.ts",
+      "compara:api/ideas.ts",
+      "compara:shared/knowledge.ts"
+     ],
+     "conteudo": [
+      "escreve:shared/knowledge.ts"
+     ],
+     "bastidores": [
+      "compara:src/lib/trends.ts",
+      "compara:src/pages/TrendsPage.tsx"
      ]
     },
     "type": {
@@ -44321,12 +44820,6 @@
      ],
      "selecao": [
       "compara:src/lib/progressTrail.ts"
-     ]
-    },
-    "tipo": {
-     "bastidores": [
-      "compara:src/lib/trends.ts",
-      "compara:src/pages/TrendsPage.tsx"
      ]
     },
     "phase": {
@@ -44676,6 +45169,14 @@
     "file": "api/health.ts",
     "cron": "",
     "methods": []
+   },
+   {
+    "route": "/api/ideas",
+    "file": "api/ideas.ts",
+    "cron": "",
+    "methods": [
+     "POST"
+    ]
    },
    {
     "route": "/api/llms-full",
@@ -48671,6 +49172,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/IdeaAiPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `done` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/IdeaAiPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/SwipePage.tsx"
@@ -48809,7 +49324,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 40,
+   "lines": 42,
    "exports": [
     "default defineConfig"
    ],
@@ -49076,6 +49591,67 @@
    "rule_comments": [
     "* PF-75: a validação de destino do banco do site existia só por requisição, dentro",
     "endpoint expõe apenas o código do problema, nunca a URL, o projeto ou a"
+   ]
+  },
+  "api/ideas.ts": {
+   "path": "api/ideas.ts",
+   "lines": 222,
+   "exports": [
+    "const IDEA_CLOSED_MESSAGE",
+    "const IDEA_DAILY_LIMIT",
+    "const IDEA_GLOBAL_DAILY_LIMIT",
+    "const IDEA_GLOBAL_ALERT_PERCENT",
+    "const ideaRequestSchema",
+    "type IdeaRequest",
+    "interface IdeaDeps",
+    "function createIdeasHandler"
+   ],
+   "env": [
+    "SITE_REQUEST_HASH_SALT"
+   ],
+   "errors": [
+    "A base de conhecimento não carregou; tente de novo em instantes.",
+    "Confira o pedido.",
+    "Envie o conteúdo como application/json.",
+    "Muitos pedidos em pouco tempo; tente de novo daqui a pouco.",
+    "Não deu para gerar agora; tente de novo em instantes.",
+    "Não encontramos produto para esse pedido; fale com quem atende.",
+    "O assistente ainda não está ligado; fale com quem atende.",
+    "Origem não autorizada."
+   ],
+   "zod": [
+    {
+     "name": "ideaRequestSchema",
+     "kind": "object",
+     "body": "{ texto: z.string().trim().min(12, 'Conte um pouco mais sobre a campanha.').max(IDEA_TEXT_LIMIT), verba: z.enum(values(IDEA_BUDGET_BANDS)).default('a-definir'), quantidade: z.enum(values(IDEA_QUANTITY_BANDS)).default('a-definir'), publico: z.enum(values(IDEA_AUDIENCES)).default('a-definir'), prazo: z.enum(values(IDEA_DEADLINE_BANDS)).optional(), origem: z.enum(IDEA_ORIGINS).default('pagina'), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "IDEA_DAILY_LIMIT",
+     "value": "10"
+    },
+    {
+     "name": "IDEA_GLOBAL_DAILY_LIMIT",
+     "value": "200"
+    },
+    {
+     "name": "IDEA_GLOBAL_ALERT_PERCENT",
+     "value": "80"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "tecnica",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "entre as técnicas da base de conhecimento; preço, prazo e mínimo são copiados",
+    "* Limite (Z-275): 10 pedidos por visitante por dia e teto diário global; quando"
    ]
   },
   "api/llms-full.ts": {
@@ -49428,7 +50004,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 324,
+   "lines": 338,
    "exports": [
     "function handler",
     "default async"
@@ -49442,7 +50018,7 @@
   },
   "api/sitemap.ts": {
    "path": "api/sitemap.ts",
-   "lines": 209,
+   "lines": 211,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function productLastModified",
@@ -49780,6 +50356,100 @@
    ],
    "doc": "E-049: leitura do corpo HTTP com teto declarado conferido ANTES de materializar os bytes. Problema que isto resolve: os dois webhooks chamavam `await request.text()` e só depois mediam o resultado (`notification-events-resend.ts`, `notification-events-whatsapp.ts`). Um corpo de 50 MB era inteiro car …"
   },
+  "api/_lib/ideaCatalog.ts": {
+   "path": "api/_lib/ideaCatalog.ts",
+   "lines": 127,
+   "exports": [
+    "const IDEA_CATALOG_FIELDS",
+    "const IDEA_CATALOG_LIMIT",
+    "const IDEA_PROMPT_CANDIDATES",
+    "interface IdeaCatalogRow",
+    "const IDEA_QUANTITY_RANGE",
+    "function ideaCandidatesFromRows",
+    "function loadIdeaCatalogRows"
+   ],
+   "env": [
+    "CATALOG_BASE_URL"
+   ],
+   "errors": [
+    "O catálogo está indisponível; fale com quem atende.",
+    "O catálogo não respondeu; tente de novo.",
+    "O catálogo respondeu em formato inesperado."
+   ],
+   "params": [
+    {
+     "name": "IDEA_CATALOG_LIMIT",
+     "value": "400"
+    },
+    {
+     "name": "IDEA_PROMPT_CANDIDATES",
+     "value": "24"
+    },
+    {
+     "name": "REQUEST_TIMEOUT_MS",
+     "value": "8_000"
+    }
+   ],
+   "rule_comments": [
+    "* O filtro por faixa de quantidade é do código, não do modelo: peça cujo mínimo",
+    "* Teto de linhas lidas; o prompt recebe no máximo IDEA_PROMPT_CANDIDATES. */",
+    "O mínimo da peça precisa caber no pedido; mínimo desconhecido entra."
+   ],
+   "doc": "Z-267 · De onde saem os produtos das ideias O catálogo é do projeto Promo Gifts e chega aqui pela mesma view pública que o site usa (`v_site_products_public`, contrato travado em `scripts/check-catalog-public-contract.mjs`). Só entram colunas que a view realmente expõe: pedir `engraving_type` ou `le …"
+  },
+  "api/_lib/ideasComposer.ts": {
+   "path": "api/_lib/ideasComposer.ts",
+   "lines": 194,
+   "exports": [
+    "const IDEA_PATHS",
+    "const IDEA_SKUS_PER_PATH",
+    "const ideaModelSchema",
+    "type IdeaModelOutput",
+    "interface IdeaPathSku",
+    "interface IdeaPath",
+    "interface IdeaResult",
+    "interface ComposeInput",
+    "function composeIdeaPaths",
+    "function fallbackPaths"
+   ],
+   "zod": [
+    {
+     "name": "ideaModelSchema",
+     "kind": "object",
+     "body": "{ caminhos: z.array(z.object({ nome: z.string().trim().min(3).max(60), ideia: z.string().trim().min(10).max(240), mecanica: z.string().trim().min(5).max(240), tecnicaId: z.string().trim().max(60).nullable().optional(), skus: z.array(z.string().trim()).min(1).max(6), reuniao: z.string().trim().min(5).max(240), })).min(IDEA_PATHS).max(6), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "tecnica",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "tecnica",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "3. preço, prazo e mínimo nunca vêm do modelo: `minimoUnidades` e",
+    "* SKUs que existem no catálogo, independentes dos candidatos (validação final). */",
+    "O mínimo e o prazo que podem aparecer são os das peças e técnicas oferecidas."
+   ]
+  },
+  "api/_lib/ideasPrompt.ts": {
+   "path": "api/_lib/ideasPrompt.ts",
+   "lines": 88,
+   "exports": [
+    "interface IdeaCandidate",
+    "interface IdeaPromptInput",
+    "const IDEA_PERSONA",
+    "function buildIdeaMessage"
+   ],
+   "doc": "Z-268 · Persona e instrução do agente de ideias \"Alguém da Promo que já fez centenas de campanhas e fala curto.\" A persona mora no agente do Fator X (V08: trocar o modelo é configuração, não código); o que o site manda é o pedido já estruturado e o formato de saída. O guia de voz completo está em `d …"
+  },
   "api/_lib/identifiers.ts": {
    "path": "api/_lib/identifiers.ts",
    "lines": 8,
@@ -49831,6 +50501,15 @@
     "APP0 fica junto ao SOI para o APP1 mínimo entrar depois dele, como pede"
    ],
    "doc": "D11 / PF-35: remoção de metadados de imagem no servidor, direto nos bytes. Por que no servidor: o navegador não é confiável e o metadado pode estar no fim do arquivo, depois do trecho que a assinatura confere. Por que nos bytes, sem biblioteca: a decisão D11 recusou dependência nativa nova (`sharp`) …"
+  },
+  "api/_lib/knowledgeIndex.ts": {
+   "path": "api/_lib/knowledgeIndex.ts",
+   "lines": 41,
+   "exports": [
+    "const KNOWLEDGE_INDEX_RELATIVE",
+    "function readKnowledgeIndex"
+   ],
+   "doc": "Z-266 · Leitura do índice de conhecimento no servidor Mesmo padrão de `api/_lib/productContent.ts`: o índice é um arquivo do repositório (`content/conhecimento/index.json`, gerado por `scripts/build-knowledge.mjs` e conferido no `content:check`), lido uma vez e guardado em memória. Vai junto da funç …"
   },
   "api/_lib/leadHandler.ts": {
    "path": "api/_lib/leadHandler.ts",
@@ -50010,6 +50689,28 @@
      "name": "DEFAULT_TITLE",
      "value": "'Promo Brindes | Brindes corporativos personalizados'"
     }
+   ]
+  },
+  "api/_lib/persuasionGuard.ts": {
+   "path": "api/_lib/persuasionGuard.ts",
+   "lines": 138,
+   "exports": [
+    "interface GuardFinding",
+    "interface AllowedNumbers",
+    "function checkText",
+    "function checkNumbers",
+    "function checkCompanies",
+    "function checkPromises",
+    "function guardIdeaText",
+    "function stripGuarded",
+    "function asksForPrice"
+   ],
+   "rule_comments": [
+    "- dinheiro, prazo e mínimo só podem ser os números que o código preencheu;",
+    "* Números que o código já calculou; o modelo não pode inventar outros. */",
+    "* Mínimo de unidades aceito (vem do catálogo/conhecimento). */",
+    "* Prazo em dias úteis (vem do catálogo/conhecimento). */",
+    "* Regra de número: preço nunca vem do modelo (ZD-03) e prazo/mínimo só podem ser"
    ]
   },
   "api/_lib/productContent.ts": {
@@ -50859,6 +51560,19 @@
     "o botão principal da home diz que abre o catálogo, sem se confundir com a seleção (N-072)"
    ]
   },
+  "e2e/ideas.mobile.spec.ts": {
+   "path": "e2e/ideas.mobile.spec.ts",
+   "lines": 147,
+   "is_test": true,
+   "rule_comments": [
+    "que nenhuma saída do provedor vira promessa de preço, prazo ou estoque na"
+   ],
+   "tests": [
+    "me dá uma ideia",
+    "frase ofensiva vira três caminhos sem preço, prazo ou elogio na tela",
+    "quando o provedor está ocupado a tela avisa e não inventa caminho"
+   ]
+  },
   "e2e/journey.spec.ts": {
    "path": "e2e/journey.spec.ts",
    "lines": 259,
@@ -51342,6 +52056,15 @@
     "{ timeout: 100, capture: true },"
    ]
   },
+  "scripts/build-knowledge.mjs": {
+   "path": "scripts/build-knowledge.mjs",
+   "lines": 63,
+   "exports": [
+    "function buildKnowledge",
+    "function checkKnowledge"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/check-catalog-public-contract.mjs": {
    "path": "scripts/check-catalog-public-contract.mjs",
    "lines": 472,
@@ -51430,7 +52153,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 756,
+   "lines": 766,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -54032,6 +54755,68 @@
    ],
    "doc": "Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 9h às 18h (feriados à parte)\" com o calendário …"
   },
+  "shared/ideaBands.ts": {
+   "path": "shared/ideaBands.ts",
+   "lines": 102,
+   "exports": [
+    "const IDEA_TEXT_LIMIT",
+    "interface IdeaBand",
+    "const IDEA_BUDGET_BANDS",
+    "type IdeaBudgetBand",
+    "const IDEA_QUANTITY_BANDS",
+    "type IdeaQuantityBand",
+    "const IDEA_AUDIENCES",
+    "type IdeaAudience",
+    "const IDEA_DEADLINE_BANDS",
+    "type IdeaDeadlineBand",
+    "const IDEA_ORIGINS",
+    "type IdeaOrigin",
+    "const IDEA_OPENING",
+    "const IDEA_THINKING_MESSAGE",
+    "const IDEA_EMPTY_MESSAGE",
+    "const IDEA_GUARDED_NOTE",
+    "const IDEA_AI_LABEL",
+    "function bandLabel",
+    "function budgetBandFromScale",
+    "function quantityBandFromScale"
+   ],
+   "enums": [
+    {
+     "name": "IDEA_BUDGET_BANDS",
+     "values": "{ value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' },"
+    },
+    {
+     "name": "IDEA_QUANTITY_BANDS",
+     "values": "{ value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' },"
+    },
+    {
+     "name": "IDEA_AUDIENCES",
+     "values": "{ value: 'colaboradores', label: 'Colaboradores' }, { value: 'clientes', label: 'Clientes' }, { value: 'lideranca', label: 'Liderança' }, { value: 'parceiros', label: 'Parceiros' }, { value: 'publico-evento', label: 'Público de evento' }, { value: 'a-definir', label: 'Ainda não sei' },"
+    },
+    {
+     "name": "IDEA_DEADLINE_BANDS",
+     "values": "{ value: 'ate-15-dias', label: 'Até 15 dias' }, { value: 'ate-1-mes', label: 'Até 1 mês' }, { value: '1-a-3-meses', label: '1 a 3 meses' }, { value: 'acima-3-meses', label: 'Mais de 3 meses' }, { value: 'a-definir', label: 'Sem data definida' },"
+    },
+    {
+     "name": "IDEA_ORIGINS",
+     "values": "'pagina', 'quiz', 'swipe', 'dica'"
+    }
+   ],
+   "params": [
+    {
+     "name": "IDEA_TEXT_LIMIT",
+     "value": "600"
+    },
+    {
+     "name": "IDEA_AI_LABEL",
+     "value": "'Gerado com IA, revisado pelas regras do site.'"
+    }
+   ],
+   "rule_comments": [
+    "gerador — o log e o evento levam apenas a faixa."
+   ],
+   "doc": "Z-267 · Faixas fechadas do pedido de ideia O visitante escolhe entre poucas faixas de verba, quantidade e público, e o pedido viaja com a faixa, nunca com o valor exato. Duas razões: o modelo não recebe número de preço (ZD-03) e o evento `idea_request` não guarda dado financeiro do visitante. O text …"
+  },
   "shared/ideaLandingPages.ts": {
    "path": "shared/ideaLandingPages.ts",
    "lines": 97,
@@ -54053,9 +54838,76 @@
    ],
    "doc": "Fonte única do título e da descrição das quatro landings `/ideias/*`. O shell pré-renderizado (`api/site-page.ts`) e a página React (`src/lib/ideaLandings.ts` + `src/components/Seo.tsx`) leem daqui, para o HTML entregue ao crawler não contradizer o que o app escreve depois da hidratação."
   },
+  "shared/ideaResult.ts": {
+   "path": "shared/ideaResult.ts",
+   "lines": 106,
+   "exports": [
+    "interface IdeaRequest",
+    "interface IdeaPathSku",
+    "interface IdeaPath",
+    "interface IdeaResponse",
+    "const IDEAS_CLOSED_MESSAGE",
+    "const IDEA_PRICE_NOTE",
+    "function parseIdeaResponse",
+    "function ideaRequestError"
+   ],
+   "doc": "Z-267/Z-270 · contrato do resultado de `api/ideas.ts`. O formulário da tela e o endpoint compartilham estes tipos: o que o visitante vê no cartão é exatamente o que a função devolveu, sem tradução no meio. Preço não existe aqui por decisão (ZD-03): quem responde valor é o orçamento."
+  },
+  "shared/knowledge.ts": {
+   "path": "shared/knowledge.ts",
+   "lines": 110,
+   "exports": [
+    "type KnowledgeKind",
+    "interface KnowledgeEntry",
+    "interface KnowledgeIndexFile",
+    "const KNOWLEDGE_GENERATOR",
+    "function sameTerm",
+    "function buildKnowledgeIndex",
+    "function parseKnowledgeIndex",
+    "function techniquesForMaterial",
+    "function techniqueForProduct",
+    "function minimumForTechnique"
+   ],
+   "enums": [
+    {
+     "name": "KnowledgeKind",
+     "values": "tecnica | material | caixa | prazo | minimo"
+    }
+   ],
+   "params": [
+    {
+     "name": "KNOWLEDGE_GENERATOR",
+     "value": "'scripts/build-knowledge.mjs'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "conteudo",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "tecnica",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "tecnica",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* O que o ChatGPT não sabe: qual técnica combina com qual material, o mínimo de",
+    "personalização e o prazo de produção. A fonte editorial é uma ficha por",
+    "* Regra do bloco J: número de preço, prazo e mínimo nunca vem do modelo de IA,",
+    "* Mínimo de personalização da técnica, quando a ficha declara um. */"
+   ],
+   "doc": "Z-266 · Base de conhecimento própria da Promo O que o ChatGPT não sabe: qual técnica combina com qual material, o mínimo de personalização e o prazo de produção. A fonte editorial é uma ficha por arquivo em `content/conhecimento/`; o índice é gerado por `scripts/build-knowledge.mjs`. Regra do bloco …"
+  },
   "shared/pageMeta.ts": {
    "path": "shared/pageMeta.ts",
-   "lines": 61,
+   "lines": 65,
    "exports": [
     "interface PageMeta",
     "const publicPageMeta"
@@ -54152,7 +55004,7 @@
   },
   "shared/siteMap.ts": {
    "path": "shared/siteMap.ts",
-   "lines": 28,
+   "lines": 29,
    "exports": [
     "const SITE_MAP_PATH",
     "const siteMapFixedLinks"
@@ -56823,7 +57675,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 247,
+   "lines": 251,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -56934,6 +57786,12 @@
     {
      "path": "/ideias/:topic",
      "component": "IdeaLandingPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/ideia",
+     "component": "IdeaAiPage",
      "guard": "",
      "roles": []
     },
@@ -58724,6 +59582,34 @@
     "/** Largura da carta em px, para o limiar de 35%. */"
    ]
   },
+  "src/components/ideas/IdeaCard.tsx": {
+   "path": "src/components/ideas/IdeaCard.tsx",
+   "lines": 71,
+   "exports": [
+    "interface IdeaCardProps",
+    "function IdeaCard"
+   ],
+   "params": [
+    {
+     "name": "SKU_LIMIT",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "ficha, mínimo e prazo vindos do conhecimento. Preço não existe aqui (ZD-03)."
+   ],
+   "doc": "Z-270 · cartão de um caminho de campanha. O cartão só mostra o que o servidor compôs: nome, ideia, mecânica, técnica da ficha, mínimo e prazo vindos do conhecimento. Preço não existe aqui (ZD-03). \"Combinar\" e \"renomear\" ficam na tela porque o resultado é a seleção do visitante, não a resposta do mo …"
+  },
+  "src/components/ideas/VoiceInput.tsx": {
+   "path": "src/components/ideas/VoiceInput.tsx",
+   "lines": 101,
+   "exports": [
+    "function voiceInputSupported",
+    "interface VoiceInputProps",
+    "function VoiceInput"
+   ],
+   "doc": "Z-272 · entrada de voz sem serviço. Usa a Web Speech API do próprio navegador; nada do áudio sai do aparelho e o texto final cai no campo editável, onde a pessoa corrige antes de enviar. Onde o navegador não suporta (Firefox, Safari) o botão simplesmente não aparece — sem erro, sem aviso."
+  },
   "src/components/magazine/LogoConsentField.test.tsx": {
    "path": "src/components/magazine/LogoConsentField.test.tsx",
    "lines": 27,
@@ -59566,7 +60452,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 498,
+   "lines": 500,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -61996,6 +62882,19 @@
     }
    ]
   },
+  "src/lib/ideaCampaign.ts": {
+   "path": "src/lib/ideaCampaign.ts",
+   "lines": 77,
+   "exports": [
+    "function ideaPathFromCampaign",
+    "const IDEA_BRIEFING_PREFIX",
+    "interface IdeaCampaignInput",
+    "function ideaCampaignText",
+    "function combinedIdeaText",
+    "function ideaItemCount"
+   ],
+   "doc": "Z-270/Z-271 · o caminho escolhido vira texto de campanha. A mesma frase alimenta o campo livre do briefing e a mensagem pré-preenchida do WhatsApp: o que a pessoa escolheu na tela é o que o time lê, sem reescrever no meio. Sem preço, sem promessa — só nome, ideia e SKUs."
+  },
   "src/lib/ideaLandings.test.ts": {
    "path": "src/lib/ideaLandings.test.ts",
    "lines": 61,
@@ -62436,7 +63335,7 @@
   },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
-   "lines": 80,
+   "lines": 82,
    "exports": [
     "interface NavSection",
     "const navSections",
@@ -65242,6 +66141,57 @@
     "function HomePage"
    ]
   },
+  "src/pages/IdeaAiPage.tsx": {
+   "path": "src/pages/IdeaAiPage.tsx",
+   "lines": 346,
+   "exports": [
+    "function IdeaAiPage"
+   ],
+   "html_constraints": [
+    {
+     "field": "idea-ai-texto",
+     "rules": "max"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "done",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "done",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento) e o",
+    "Storage bloqueado não pode travar o caminho para o briefing.",
+    "Storage bloqueado nao pode travar o caminho para o briefing."
+   ],
+   "doc": "Z-270 · \"Me dá uma ideia\" — três caminhos de campanha a partir de uma frase. A tela não decide nada sozinha: manda o pedido para `api/ideas.ts`, mostra o que voltou em cartões e leva o caminho escolhido para o briefing ou para o atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento …"
+  },
   "src/pages/IdeaIndexPage.tsx": {
    "path": "src/pages/IdeaIndexPage.tsx",
    "lines": 50,
@@ -65669,7 +66619,7 @@
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 377,
+   "lines": 387,
    "exports": [
     "function QuizPage"
    ],
@@ -66312,7 +67262,7 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "path": "tests/check-performance-budget.node.mjs",
-   "lines": 287,
+   "lines": 297,
    "is_test": true,
    "rule_comments": [
     "cwd fora do workspace: o script não pode depender do diretório corrente.",
@@ -67711,6 +68661,73 @@
     "registra api/health.ts em vercel.json:functions com maxDuration explícito"
    ]
   },
+  "tests/api/ideas.adversarial.test.ts": {
+   "path": "tests/api/ideas.adversarial.test.ts",
+   "lines": 227,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORIGIN",
+     "value": "'https://promo-brindes-v1.vercel.app'"
+    }
+   ],
+   "rule_comments": [
+    "prazo inventado, mínimo inventado, empresa que não é cliente, promessa de",
+    "Prazo e mínimo que aparecem são só os da ficha, preenchidos pelo código."
+   ],
+   "doc": "Z-277 · Adversários da função de ideias Cada teste aqui tenta fazer o modelo publicar o que o bloco J proíbe: preço, prazo inventado, mínimo inventado, empresa que não é cliente, promessa de venda, injeção de prompt e catálogo inventado. A resposta pode sair sem texto, mas nunca com o dado proibido.",
+   "tests": [
+    "guard de números",
+    "recusa preço em real, prazo e mínimo fora da ficha",
+    "recusa promessa de resultado e prova social inventada",
+    "resposta do modelo sob ataque",
+    "preço pedido no texto não aparece na resposta",
+    "empresa inventada pelo modelo é removida do texto",
+    "elogio automático e urgência fictícia saem da resposta",
+    "reprovado duas vezes, a resposta sai só com dados do código e marcada",
+    "injeção de prompt no texto do cliente não muda o que sai",
+    "SKU em minúsculas e repetido entra uma vez só",
+    "prompt de ideias",
+    "pede o formato JSON antes da instrução final do provedor e não oferece preço"
+   ]
+  },
+  "tests/api/ideas.test.ts": {
+   "path": "tests/api/ideas.test.ts",
+   "lines": 238,
+   "is_test": true,
+   "errors": [
+    "proxy caiu",
+    "resposta fora do formato"
+   ],
+   "params": [
+    {
+     "name": "ORIGIN",
+     "value": "'https://promo-brindes-v1.vercel.app'"
+    }
+   ],
+   "rule_comments": [
+    "origem, entrada, limite, SKU só do catálogo, número só da ficha e o caminho"
+   ],
+   "doc": "Z-267/Z-269/Z-275 · Testes da função de ideias O provedor de IA é trocado por `askModel`; o catálogo, por `loadCandidates`. Nenhum teste chama rede: o que se verifica aqui é o que o código garante — origem, entrada, limite, SKU só do catálogo, número só da ficha e o caminho de falha honesta.",
+   "tests": [
+    "POST /api/ideas",
+    "devolve três caminhos com SKU do catálogo e mínimo/prazo da ficha, nunca preço",
+    "recusa texto curto com 422 e campo explícito",
+    "recusa faixa de verba inventada pelo navegador",
+    "exige content-type JSON e origem autorizada",
+    "só aceita POST",
+    "sem IA configurada responde 503 ai_unavailable",
+    "limite por visitante devolve 429 sem chamar o modelo",
+    "teto global fechado responde com o texto de hoje acabou, não com erro de provedor",
+    "catálogo sem produto para a faixa responde 404 honesto",
+    "provedor fora do ar responde 503, sem inventar caminho",
+    "modelo devolvendo JSON inválido três vezes não vira sucesso",
+    "resposta sem SKU válido cai para caminhos só com dados do código",
+    "ideaRequestSchema",
+    "aplica padrões e limita o texto a 600 caracteres",
+    "teto diário por visitante é 10"
+   ]
+  },
   "tests/api/image-metadata.test.ts": {
    "path": "tests/api/image-metadata.test.ts",
    "lines": 299,
@@ -68234,7 +69251,7 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 436,
+   "lines": 454,
    "is_test": true,
    "navigates": [
     "/catalogo?momento=evento&amp;publico=publico-evento"
@@ -68254,6 +69271,7 @@
     "ano fora do formato publicado cai no ano corrente, como qualquer ano não suportado (E-013)",
     "serve para cada landing o mesmo título que o React grava depois da hidratação",
     "publica o índice de ideias com rewrite, título próprio e trilha de três níveis (N-065)",
+    "publica a tela ",
     "publica o mapa do site com rewrite, título próprio e trilha de dois níveis (N-068)",
     "publica o montador de kits com rewrite e metadados indexáveis próprios",
     "gera previews específicos para coleção e data compartilhadas",
@@ -69497,10 +70515,78 @@
   }
  },
  "git": {
-  "sha": "8c81cdbbe5292fc6566e3c3591eab8eed18dcb75",
+  "sha": "69a4df45133282e0bee0bed67e34fb2bebadbada",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "69a4df4",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)",
+    "files": [
+     ".env.example",
+     "api/_lib/ideaCatalog.ts",
+     "api/_lib/ideasComposer.ts",
+     "api/_lib/ideasPrompt.ts",
+     "api/_lib/knowledgeIndex.ts",
+     "api/_lib/persuasionGuard.ts",
+     "api/ideas.ts",
+     "api/site-page.ts",
+     "api/sitemap.ts",
+     "content/conhecimento/bordado.json",
+     "content/conhecimento/caixa-individual.json",
+     "content/conhecimento/caixa-kit-abertura.json",
+     "content/conhecimento/hot-stamping.json",
+     "content/conhecimento/index.json",
+     "content/conhecimento/laser-gravacao-material.json",
+     "content/conhecimento/material-metal.json",
+     "content/conhecimento/material-papelao.json",
+     "content/conhecimento/material-tecido.json",
+     "content/conhecimento/material-vidro.json",
+     "content/conhecimento/minimo-por-produto.json",
+     "content/conhecimento/pad-printing.json",
+     "content/conhecimento/prazo-personalizacao.json",
+     "content/conhecimento/silk-screen.json",
+     "content/conhecimento/uv-digital.json",
+     "content/schema/conhecimento.schema.json",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "docs/plano-z/06-lotes-e-anexos.md",
+     "docs/voz/PROMPT_IDEIAS.md",
+     "e2e/ideas.mobile.spec.ts",
+     "package.json",
+     "playwright.config.ts",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/automation.config.json",
+     "scripts/build-knowledge.mjs",
+     "scripts/check-performance-budget.mjs",
+     "shared/ideaBands.ts",
+     "shared/ideaResult.ts",
+     "shared/knowledge.ts",
+     "shared/pageMeta.ts",
+     "shared/siteMap.ts",
+     "src/App.tsx",
+     "src/components/ideas/IdeaCard.tsx",
+     "src/components/ideas/VoiceInput.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/ideaCampaign.ts",
+     "src/lib/navigation.ts",
+     "src/pages/IdeaAiPage.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/idea.css",
+     "tests/api/ideas.adversarial.test.ts",
+     "tests/api/ideas.test.ts",
+     "tests/api/site-page.test.ts",
+     "tests/api/sitemap.test.ts",
+     "tests/check-performance-budget.node.mjs",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "8c81cdb",
     "date": "2026-12-15",
@@ -70148,19 +71234,6 @@
      "api/_lib/pageShell.ts",
      "tests/fixtures/app-shell.html"
     ]
-   },
-   {
-    "sha": "ce83dbb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: feed pede poster e video do item seguinte e nao passa de dois videos (Z-070) (#605)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "src/components/feed/FeedShell.tsx",
-     "src/components/feed/feedPreload.test.ts",
-     "src/components/feed/feedPreload.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -70170,7 +71243,7 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    13
+    14
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -70194,6 +71267,22 @@
    ],
    [
     "src/lib/analytics.ts",
+    6
+   ],
+   [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    5
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    5
+   ],
+   [
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    5
+   ],
+   [
+    "src/App.tsx",
     5
    ],
    [
@@ -70209,23 +71298,11 @@
     5
    ],
    [
+    "scripts/analytics-contract-baseline.json",
+    4
+   ],
+   [
     "docs/plano-z/03-blocos-E-F.md",
-    4
-   ],
-   [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    4
-   ],
-   [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    4
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    4
-   ],
-   [
-    "src/App.tsx",
     4
    ],
    [
@@ -70233,15 +71310,11 @@
     4
    ],
    [
+    "src/pages/QuizPage.tsx",
+    3
+   ],
+   [
     "src/pages/KitBuilderPage.tsx",
-    3
-   ],
-   [
-    "src/components/QuoteDrawer.test.tsx",
-    3
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
     3
    ]
   ]

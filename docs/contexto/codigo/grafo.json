@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 391,
- "arestas": 1119,
+ "nos": 405,
+ "arestas": 1167,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 36
+   "importado_por": 37
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 26
+   "importado_por": 27
   },
   {
    "arquivo": "src/components/feed/feedItems.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "api/_lib/observability.ts",
-   "importado_por": 19
+   "importado_por": 20
   },
   {
    "arquivo": "src/lib/hooks.ts",
@@ -57,7 +57,15 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/context/QuoteCartContext.tsx",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/lib/navigation.ts",
    "importado_por": 16
   },
   {
@@ -65,20 +73,16 @@
    "importado_por": 16
   },
   {
+   "arquivo": "api/_lib/apiTypes.ts",
+   "importado_por": 15
+  },
+  {
    "arquivo": "api/_lib/leadHandler.ts",
    "importado_por": 15
   },
   {
-   "arquivo": "src/components/InternalBreadcrumbs.tsx",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/lib/navigation.ts",
-   "importado_por": 15
-  },
-  {
    "arquivo": "shared/pageMeta.ts",
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "arquivo": "src/lib/campaignBrief.ts",
@@ -99,10 +103,6 @@
   {
    "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 13
-  },
-  {
-   "arquivo": "api/_lib/apiTypes.ts",
-   "importado_por": 12
   },
   {
    "arquivo": "shared/ideaLandingPages.ts",
@@ -153,15 +153,15 @@
    "importado_por": 10
   },
   {
+   "arquivo": "src/lib/quoteDraft.ts",
+   "importado_por": 10
+  },
+  {
+   "arquivo": "api/_lib/siteOrigin.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "shared/catalogEditorial.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "shared/privacyNotice.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/lib/commercialBackofficeContract.ts",
    "importado_por": 9
   }
  ],
@@ -214,21 +214,19 @@
   ]
  },
  "orfaos": [
-  "api/_lib/aiProvider.ts",
-  "api/_lib/rateLimit.ts",
   "api/_lib/validatedHandler.ts",
   "src/lib/searchRelevance.ts"
  ],
  "modulos_mais_acoplados": [
   {
+   "modulo": "pages",
+   "depende_de": 15,
+   "importado_por": 2
+  },
+  {
    "modulo": "lib",
    "depende_de": 6,
    "importado_por": 10
-  },
-  {
-   "modulo": "pages",
-   "depende_de": 14,
-   "importado_por": 2
   },
   {
    "modulo": "components",
@@ -248,7 +246,7 @@
   {
    "modulo": "shared",
    "depende_de": 0,
-   "importado_por": 6
+   "importado_por": 7
   },
   {
    "modulo": "components/magazine",
@@ -299,6 +297,11 @@
    "modulo": "components/gesture",
    "depende_de": 0,
    "importado_por": 2
+  },
+  {
+   "modulo": "components/ideas",
+   "depende_de": 1,
+   "importado_por": 1
   },
   {
    "modulo": "lib/image",

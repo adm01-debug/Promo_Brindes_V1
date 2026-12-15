@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (704)",
-   "Markdown (227)",
+   "TypeScript (720)",
+   "Markdown (228)",
    "SQL (162)",
-   "JavaScript (98)",
-   "JSON (54)",
+   "JavaScript (99)",
+   "JSON (70)",
    "YAML (26)",
    "CSS (22)",
    "Python (8)"
@@ -57,7 +57,7 @@
    "automation:status": "node scripts/automation.mjs graph status",
    "automation:test": "node scripts/automation.mjs test",
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
-   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs",
+   "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs && node scripts/build-knowledge.mjs",
    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
    "check:performance-budget": "node scripts/check-performance-budget.mjs",
@@ -65,7 +65,8 @@
    "ci:docs:check": "node scripts/ci/render-workflow-docs.mjs --check",
    "claims:check": "node scripts/validate-commercial-claims.mjs",
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
-   "content:check": "node scripts/validate-product-content.mjs --skip-network",
+   "content:check": "node scripts/validate-product-content.mjs --skip-network && node scripts/build-knowledge.mjs --check",
+   "content:knowledge": "node scripts/build-knowledge.mjs",
    "contexto:banco:test": "python3 scripts/supabase_snapshot/test_snapshot.py",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:cenarios": "node scripts/ai-context/cenarios.mjs",
@@ -955,7 +956,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 142
+   "linhas": 143
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1075,7 +1076,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 554
+   "linhas": 562
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1367,6 +1368,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/voz",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/aprovacoes-visuais",
    "arquivos_md": 1
   },
@@ -1385,15 +1390,12 @@
   {
    "pasta": "docs/metricas",
    "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/voz",
-   "arquivos_md": 1
   }
  ],
  "changelog_topo": null,
  "env": {
   "declaradas_no_env_example": [
+   "CATALOG_BASE_URL",
    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
    "COMMERCIAL_TEAM_ALERT_EMAIL",
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
@@ -1445,6 +1447,7 @@
    "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
   ],
   "usadas_no_front": [
+   "CATALOG_BASE_URL",
    "COMMERCIAL_TEAM_ALERT_EMAIL",
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
@@ -1530,7 +1533,7 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 32,
+   "rewrites": 33,
    "redirects": 0,
    "headers": 17,
    "ignore_command": null,
@@ -1672,6 +1675,7 @@
    "/escolher",
    "/estudio",
    "/feed",
+   "/ideia",
    "/ideias",
    "/ideias/:topic",
    "/mapa-do-site",

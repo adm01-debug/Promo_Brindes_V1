@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 470,
+ "total": 473,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 40,
+  "e2e": 41,
   "pytest": 4,
-  "unit": 361
+  "unit": 363
  },
  "onde_ficam": [
   {
@@ -19,11 +19,11 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 153
+   "arquivos": 155
   },
   {
    "padrao": "e2e/",
-   "arquivos": 40
+   "arquivos": 41
   },
   {
    "padrao": "outro",
@@ -170,6 +170,13 @@
    "linhas": 28,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "e2e/ideas.mobile.spec.ts",
+   "tipo": "e2e",
+   "linhas": 147,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/journey.spec.ts",
@@ -2759,6 +2766,34 @@
    "casos": 9
   },
   {
+   "arquivo": "tests/api/ideas.adversarial.test.ts",
+   "tipo": "unit",
+   "linhas": 227,
+   "testa": [
+    "api/_lib/aiProvider.ts",
+    "api/_lib/apiTypes.ts",
+    "api/_lib/ideasPrompt.ts",
+    "api/_lib/persuasionGuard.ts",
+    "api/ideas.ts",
+    "shared/knowledge.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "tests/api/ideas.test.ts",
+   "tipo": "unit",
+   "linhas": 238,
+   "testa": [
+    "api/_lib/aiProvider.ts",
+    "api/_lib/apiError.ts",
+    "api/_lib/apiTypes.ts",
+    "api/_lib/ideasPrompt.ts",
+    "api/ideas.ts",
+    "shared/knowledge.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "tests/api/image-metadata.test.ts",
    "tipo": "unit",
    "linhas": 299,
@@ -2977,7 +3012,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 436,
+   "linhas": 454,
    "testa": [
     "api/_lib/campaignShareSecret.ts",
     "api/_lib/curatedPagePreviews.ts",
@@ -2991,7 +3026,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",
@@ -3062,7 +3097,7 @@
   {
    "arquivo": "tests/check-performance-budget.node.mjs",
    "tipo": "unit",
-   "linhas": 287,
+   "linhas": 297,
    "testa": [],
    "casos": 13
   },
@@ -3945,7 +3980,9 @@
   "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql"
  ],
  "cobertura_por_arquivo": {
-  "api/_lib/aiProvider.ts": 2,
+  "api/_lib/aiProvider.ts": 4,
+  "api/_lib/apiError.ts": 1,
+  "api/_lib/apiTypes.ts": 2,
   "api/_lib/campaignShareSecret.ts": 1,
   "api/_lib/catalogValidation.ts": 3,
   "api/_lib/commercialTeamAlerts.ts": 3,
@@ -3954,11 +3991,13 @@
   "api/_lib/curatedPagePreviews.ts": 3,
   "api/_lib/fileSignatures.ts": 2,
   "api/_lib/httpRequest.ts": 1,
+  "api/_lib/ideasPrompt.ts": 2,
   "api/_lib/identifiers.ts": 1,
   "api/_lib/imageMetadata.ts": 1,
   "api/_lib/leadHandler.ts": 12,
   "api/_lib/operationalAlerts.ts": 2,
   "api/_lib/pageShell.ts": 3,
+  "api/_lib/persuasionGuard.ts": 1,
   "api/_lib/productContent.ts": 1,
   "api/_lib/publicProductPage.ts": 4,
   "api/_lib/rateLimit.ts": 1,
@@ -3974,6 +4013,7 @@
   "api/cron-watchdog.ts": 2,
   "api/customer-proposals.ts": 3,
   "api/health.ts": 1,
+  "api/ideas.ts": 2,
   "api/llms-full.ts": 1,
   "api/not-found.ts": 2,
   "api/notification-events-resend.ts": 1,
@@ -4029,6 +4069,7 @@
   "shared/dates.ts": 1,
   "shared/holidays.ts": 1,
   "shared/ideaLandingPages.ts": 5,
+  "shared/knowledge.ts": 2,
   "shared/pageMeta.ts": 2,
   "shared/privacyNotice.ts": 4,
   "shared/siteMap.ts": 2,
@@ -4255,6 +4296,7 @@
    "src/pages/CatalogsPage.tsx",
    "src/pages/ContactPage.tsx",
    "src/pages/FeedPage.tsx",
+   "src/pages/IdeaAiPage.tsx",
    "src/pages/SwipePage.tsx"
   ],
   "hooks": [

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 103,
+ "total": 106,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 247,
+   "linhas": 251,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -566,6 +566,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ideas/IdeaCard.tsx",
+   "exports": [
+    "IdeaCard",
+    "IdeaCardProps"
+   ],
+   "export_default": "IdeaCard",
+   "linhas": 71,
+   "dominio": "components/ideas",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ideas/VoiceInput.tsx",
+   "exports": [
+    "VoiceInput",
+    "VoiceInputProps"
+   ],
+   "export_default": "VoiceInput",
+   "linhas": 101,
+   "dominio": "components/ideas",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/InternalBreadcrumbs.tsx",
    "exports": [
     "BreadcrumbStep",
@@ -577,7 +607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -1315,6 +1345,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/IdeaAiPage.tsx",
+   "exports": [
+    "IdeaAiPage"
+   ],
+   "export_default": "IdeaAiPage",
+   "linhas": 346,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/IdeaIndexPage.tsx",
    "exports": [
     "IdeaIndexPage"
@@ -1442,7 +1488,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 377,
+   "linhas": 387,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

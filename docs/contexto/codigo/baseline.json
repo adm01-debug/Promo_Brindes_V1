@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c81cdbbe5292fc6566e3c3591eab8eed18dcb75",
+  "commit": "69a4df45133282e0bee0bed67e34fb2bebadbada",
   "branch": "main",
-  "data_commit": "2026-12-15T11:57:34Z",
+  "data_commit": "2026-12-15T12:50:15Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "69a4df4",
+    "data": "2026-12-15",
+    "assunto": "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)"
+   },
    {
     "sha": "8c81cdb",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "bee55c4",
     "data": "2026-12-13",
     "assunto": "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)"
-   },
-   {
-    "sha": "d9ea034",
-    "data": "2026-12-13",
-    "assunto": "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 602,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 143
+    "mudancas": 144
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -188,22 +188,22 @@
     "mudancas": 31
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 28
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 29
    },
    {
-    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 143
+    "mudancas": 144
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -215,26 +215,26 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 34
    },
    {
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 29
+   },
+   {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "arquivo": "package.json",
     "mudancas": 28
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 27
    },
    {
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/Layout.tsx",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -263,6 +263,10 @@
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 20
    },
    {
@@ -274,8 +278,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 19
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
@@ -288,14 +296,6 @@
    {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 16
    }
   ],
   "autores_30d": [
@@ -318,29 +318,29 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1525,
-  "arquivos_codigo": 808,
-  "linhas_codigo": 116963,
-  "rotas": 50,
-  "rotas_http_backend": 19,
+  "arquivos_total": 1559,
+  "arquivos_codigo": 825,
+  "linhas_codigo": 119440,
+  "rotas": 52,
+  "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 10,
-  "modulos": 18,
-  "componentes": 103,
+  "itens_menu": 11,
+  "modulos": 19,
+  "componentes": 106,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 101,
   "cron_jobs": 0,
-  "testes": 470,
+  "testes": 473,
   "workflows": 22,
-  "scripts": 53,
-  "docs_md": 227
+  "scripts": 54,
+  "docs_md": 228
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 36,
-   "linhas": 4308
+   "arquivos": 41,
+   "linhas": 4896
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -369,6 +369,10 @@
   "api/health.ts": {
    "arquivos": 1,
    "linhas": 32
+  },
+  "api/ideas.ts": {
+   "arquivos": 1,
+   "linhas": 222
   },
   "api/llms-full.ts": {
    "arquivos": 1,
@@ -412,11 +416,11 @@
   },
   "api/site-page.ts": {
    "arquivos": 1,
-   "linhas": 324
+   "linhas": 338
   },
   "api/sitemap.ts": {
    "arquivos": 1,
-   "linhas": 209
+   "linhas": 211
   },
   "docs/audits": {
    "arquivos": 12,
@@ -493,6 +497,10 @@
   "e2e/home-labels.spec.ts": {
    "arquivos": 1,
    "linhas": 28
+  },
+  "e2e/ideas.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 147
   },
   "e2e/journey.spec.ts": {
    "arquivos": 1,
@@ -576,7 +584,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 40
+   "linhas": 42
   },
   "scripts/_lib": {
    "arquivos": 1,
@@ -594,6 +602,10 @@
    "arquivos": 1,
    "linhas": 702
   },
+  "scripts/build-knowledge.mjs": {
+   "arquivos": 1,
+   "linhas": 63
+  },
   "scripts/check-catalog-public-contract.mjs": {
    "arquivos": 1,
    "linhas": 472
@@ -604,7 +616,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 756
+   "linhas": 766
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -818,13 +830,25 @@
    "arquivos": 1,
    "linhas": 75
   },
+  "shared/ideaBands.ts": {
+   "arquivos": 1,
+   "linhas": 102
+  },
   "shared/ideaLandingPages.ts": {
    "arquivos": 1,
    "linhas": 97
   },
+  "shared/ideaResult.ts": {
+   "arquivos": 1,
+   "linhas": 106
+  },
+  "shared/knowledge.ts": {
+   "arquivos": 1,
+   "linhas": 110
+  },
   "shared/pageMeta.ts": {
    "arquivos": 1,
-   "linhas": 61
+   "linhas": 65
   },
   "shared/persuasionLimits.ts": {
    "arquivos": 1,
@@ -844,7 +868,7 @@
   },
   "shared/siteMap.ts": {
    "arquivos": 1,
-   "linhas": 28
+   "linhas": 29
   },
   "shared/siteName.ts": {
    "arquivos": 1,
@@ -872,27 +896,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 247
+   "linhas": 251
   },
   "src/components": {
-   "arquivos": 132,
-   "linhas": 13517
+   "arquivos": 134,
+   "linhas": 13689
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 246,
-   "linhas": 23670
+   "arquivos": 247,
+   "linhas": 23751
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 65,
-   "linhas": 11939
+   "arquivos": 66,
+   "linhas": 12295
   },
   "src/test": {
    "arquivos": 1,
@@ -903,8 +927,8 @@
    "linhas": 184
   },
   "tests/api": {
-   "arquivos": 50,
-   "linhas": 9080
+   "arquivos": 52,
+   "linhas": 9563
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -916,7 +940,7 @@
   },
   "tests/check-performance-budget.node.mjs": {
    "arquivos": 1,
-   "linhas": 287
+   "linhas": 297
   },
   "tests/ci-health-metrics.node.mjs": {
    "arquivos": 1,
@@ -1146,7 +1170,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 756
+   "linhas": 766
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
@@ -1182,7 +1206,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 498
+   "linhas": 500
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -1203,7 +1227,7 @@
  ],
  "qualidade": {
   "any": 3,
-  "console_log": 119,
+  "console_log": 121,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,

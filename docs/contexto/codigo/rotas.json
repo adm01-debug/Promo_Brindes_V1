@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 50,
-  "rotas_http_backend": 19,
+  "urls": 52,
+  "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 10,
-  "lazy": 31
+  "itens_menu": 11,
+  "lazy": 32
  },
  "urls": [
   {
@@ -426,6 +426,45 @@
     "anon"
    ],
    "arquivos_puxados": 22
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/ideas",
+   "componente": "ideas",
+   "arquivo": "api/ideas.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [
+    "widget-proxy"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1292,6 +1331,40 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/ideia",
+   "componente": "IdeaAiPage",
+   "arquivo": "src/pages/IdeaAiPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useQuoteCart",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 25
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/ideias",
    "componente": "IdeaIndexPage",
    "arquivo": "src/pages/IdeaIndexPage.tsx",
@@ -1802,7 +1875,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 46
   },
   {
    "protegida": false,
@@ -2371,6 +2444,67 @@
    "chamada_por": []
   },
   {
+   "metodo": "POST",
+   "caminho": "/api/ideas",
+   "arquivo": "api/ideas.ts",
+   "tabelas": [],
+   "env": [
+    "CATALOG_BASE_URL",
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "SITE_REQUEST_HASH_SALT"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 30,
+   "chamada_por": [
+    "src/pages/IdeaAiPage.tsx"
+   ]
+  },
+  {
    "metodo": "GET,HEAD",
    "caminho": "/api/llms-full",
    "arquivo": "api/llms-full.ts",
@@ -2889,6 +3023,7 @@
     "/revista/:token",
     "/ideias",
     "/ideias/:topic",
+    "/ideia",
     "/sobre",
     "/contato",
     "/privacidade",
@@ -2980,6 +3115,15 @@
    "resolve_para": "src/pages/IdeaIndexPage.tsx"
   },
   {
+   "rotulo": "Me dá uma ideia",
+   "destino": "/ideia",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/IdeaAiPage.tsx"
+  },
+  {
    "rotulo": "Modo escolha",
    "destino": "/escolher",
    "grupo": null,
@@ -3040,6 +3184,7 @@
   "CustomerQuotePage": "src/pages/CustomerQuotePage.tsx",
   "FeedPage": "src/pages/FeedPage.tsx",
   "HomePage": "src/pages/HomePage.tsx",
+  "IdeaAiPage": "src/pages/IdeaAiPage.tsx",
   "IdeaIndexPage": "src/pages/IdeaIndexPage.tsx",
   "IdeaLandingPage": "src/pages/IdeaLandingPage.tsx",
   "KitBuilderPage": "src/pages/KitBuilderPage.tsx",

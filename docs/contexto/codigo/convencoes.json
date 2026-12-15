@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (31)"
+   "src/pages (32)"
   ],
   "componentes": [
-   "src/components (68)",
-   "src/pages (31)",
+   "src/components (70)",
+   "src/pages (32)",
    "src/context (3)"
   ],
   "hooks": [
@@ -16,14 +16,14 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (133)",
-   "api/_lib (36)",
+   "src/lib (134)",
+   "api/_lib (41)",
    "src/context (4)"
   ],
   "testes": [
    "co-localizado (*.test) (215)",
-   "tests/ (153)",
-   "e2e/ (40)"
+   "tests/ (155)",
+   "e2e/ (41)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (103)"
+  ".tsx (106)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)",
    "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)",
    "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)",
    "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)",
-   "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)",
-   "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)"
+   "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

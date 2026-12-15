@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c81cdbbe5292fc6566e3c3591eab8eed18dcb75` (2026-12-15T11:57:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `69a4df45133282e0bee0bed67e34fb2bebadbada` (2026-12-15T12:50:15Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (704), Markdown (227), SQL (162), JavaScript (98), JSON (54), YAML (26), CSS (22), Python (8)
+- linguagens: TypeScript (720), Markdown (228), SQL (162), JavaScript (99), JSON (70), YAML (26), CSS (22), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1525 |
-| arquivos_codigo | 808 |
-| linhas_codigo | 116963 |
-| rotas | 50 |
-| rotas_http_backend | 19 |
+| arquivos_total | 1559 |
+| arquivos_codigo | 825 |
+| linhas_codigo | 119440 |
+| rotas | 52 |
+| rotas_http_backend | 20 |
 | vistas_por_id | 0 |
-| itens_menu | 10 |
-| modulos | 18 |
-| componentes | 103 |
+| itens_menu | 11 |
+| modulos | 19 |
+| componentes | 106 |
 | hooks | 20 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 101 |
 | cron_jobs | 0 |
-| testes | 470 |
+| testes | 473 |
 | workflows | 22 |
-| scripts | 53 |
-| docs_md | 227 |
+| scripts | 54 |
+| docs_md | 228 |
 
 ## Onde ficam as coisas
-- telas: src/pages (31)
-- componentes: src/components (68), src/pages (31), src/context (3)
+- telas: src/pages (32)
+- componentes: src/components (70), src/pages (32), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
-- servicos_logica: src/lib (133), api/_lib (36), src/context (4)
-- testes: co-localizado (*.test) (215), tests/ (153), e2e/ (40)
+- servicos_logica: src/lib (134), api/_lib (41), src/context (4)
+- testes: co-localizado (*.test) (215), tests/ (155), e2e/ (41)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -69,14 +69,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| api | 0 | 19 | 19 | 0 | 0 | 0 |
-| api/_lib | 0 | 0 | 36 | 0 | 1 | 0 |
+| api | 0 | 20 | 20 | 0 | 1 | 0 |
+| api/_lib | 0 | 0 | 41 | 0 | 1 | 0 |
 | components | 0 | 0 | 40 | 20 | 0 | 0 |
 | components/feed | 0 | 0 | 18 | 9 | 0 | 0 |
 | context | 0 | 0 | 7 | 3 | 0 | 0 |
-| lib | 0 | 0 | 128 | 17 | 0 | 0 |
-| pages | 10 | 31 | 31 | 21 | 0 | 0 |
-| shared | 0 | 0 | 23 | 0 | 0 | 0 |
+| lib | 0 | 0 | 129 | 17 | 0 | 0 |
+| pages | 11 | 32 | 32 | 21 | 0 | 0 |
+| shared | 0 | 0 | 26 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/HomePage.tsx
@@ -90,6 +90,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/api/cron-watchdog` [api] → api/cron-watchdog.ts
 - `/api/customer-proposals` [api] → api/customer-proposals.ts
 - `/api/health` [api] → api/health.ts
+- `/api/ideas` [api] → api/ideas.ts
 - `/api/llms-full` [api] → api/llms-full.ts
 - `/api/not-found` [api] → api/not-found.ts
 - `/api/notification-events-resend` [api] → api/notification-events-resend.ts
@@ -113,6 +114,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/escolher` [tela] → src/pages/SwipePage.tsx
 - `/estudio` [tela] → src/pages/StudioPage.tsx
 - `/feed` [tela] → src/pages/FeedPage.tsx
+- `/ideia` [tela] → src/pages/IdeaAiPage.tsx
 - `/ideias` [tela] → src/pages/IdeaIndexPage.tsx
 - `/ideias/:topic` [tela] → src/pages/IdeaLandingPage.tsx
 - `/mapa-do-site` [tela] → src/pages/SiteMapPage.tsx
@@ -138,6 +140,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `GET /api/cron-watchdog` → api/cron-watchdog.ts
 - `POST /api/customer-proposals` → api/customer-proposals.ts
 - `GET,HEAD /api/health` → api/health.ts
+- `POST /api/ideas` → api/ideas.ts
 - `GET,HEAD /api/llms-full` → api/llms-full.ts (rewrites: /llms-full.txt)
 - `GET,HEAD /api/not-found` → api/not-found.ts (rewrites: /:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\.xml$|robots\.txt$|favicon\.svg$|manifest\.webmanifest$|icons/).*))
 - `POST /api/notification-events-resend` → api/notification-events-resend.ts
@@ -148,7 +151,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `GET /api/retention` → api/retention.ts (cron 0 3 * * *)
 - `GET,HEAD /api/robots` → api/robots.ts (rewrites: /robots.txt)
 - `POST /api/shared-selections` → api/shared-selections.ts
-- `GET,HEAD /api/site-page` → api/site-page.ts (rewrites: /, /catalogo, /catalogos, /montar-kit, /datas-comemorativas +22)
+- `GET,HEAD /api/site-page` → api/site-page.ts (rewrites: /, /catalogo, /catalogos, /montar-kit, /datas-comemorativas +23)
 - `GET,HEAD /api/sitemap` → api/sitemap.ts (rewrites: /sitemap.xml)
 
 ## Vistas por id (menu/ViewRouter → arquivo)
@@ -170,7 +173,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: anon (2), papel (1)
 - enums de papel: nenhum
-- guards: nenhum · rotas protegidas: 0 · públicas: /, /*, /admin/contatos, /admin/orcamentos, /auth/confirm, /campanha/:token, /catalogo, /catalogos, /contato, /datas-comemorativas, /definir-senha, /entrar, /escolher, /estudio, /feed, /ideias, /ideias/:topic, /mapa-do-site, /minha-conta, /minha-conta/orcamentos/:id, /montar-kit, /orcamento, /orcamento/enviado/:protocol, /privacidade, /produto/:identifier, /quiz, /revista/:token, /revista/:token/imprimir, /selecoes/compartilhada, /sobre, /tendencias
+- guards: nenhum · rotas protegidas: 0 · públicas: /, /*, /admin/contatos, /admin/orcamentos, /auth/confirm, /campanha/:token, /catalogo, /catalogos, /contato, /datas-comemorativas, /definir-senha, /entrar, /escolher, /estudio, /feed, /ideia, /ideias, /ideias/:topic, /mapa-do-site, /minha-conta, /minha-conta/orcamentos/:id, /montar-kit, /orcamento, /orcamento/enviado/:protocol, /privacidade, /produto/:identifier, /quiz, /revista/:token, /revista/:token/imprimir, /selecoes/compartilhada, /sobre, /tendencias
 - feature flags: CUSTOMER_ADJUSTMENTS_ENABLED, EXPERIMENTS_ENABLED, FEATURE_FLAG_VALUES, PERSISTENT_SHARED_SELECTIONS_ENABLED, QUOTE_DECISION_GROUPS_ENABLED
 
 ## Alertas (baseline.json → alertas)
@@ -194,21 +197,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (143)
-- scripts/check-performance-budget.mjs (52)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (144)
+- scripts/check-performance-budget.mjs (53)
 - e2e/smoke.spec.ts (48)
 - src/styles.css (46)
-- tests/check-performance-budget.node.mjs (38)
+- tests/check-performance-budget.node.mjs (39)
 - src/pages/QuotePage.tsx (34)
+- docs/execucao/PLANO_Z_PROGRESSO.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
-- docs/execucao/PLANO_Z_PROGRESSO.md (28)
+- package.json (28)
 - docs/DATABASE_DICTIONARY.md (27)
-- package.json (27)
 - src/components/QuoteDrawer.tsx (26)
 - analise-prs/funcionalidades.csv (24)
-- docs/inventario-afirmacoes/afirmacoes.json (23)
+- docs/inventario-afirmacoes/afirmacoes.json (24)
 - src/components/Layout.tsx (23)
-- src/lib/analytics.ts (22)
+- src/lib/analytics.ts (23)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -241,7 +244,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `test:maintenance`: `node --test scripts/maintenance/maintenance.unit.mjs`
 - `dev`: `vite`
 - `lint`: `eslint .`
-- `build`: `tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs`
+- `build`: `tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs && node scripts/build-knowledge.mjs`
 - `check:performance-budget`: `node scripts/check-performance-budget.mjs`
 - `smoke:deployment`: `node scripts/smoke-deployment.mjs`
 - `assets:social-cards`: `node scripts/generate-social-cards.mjs`
@@ -338,7 +341,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `approvals:visual:check`: `node scripts/validate-visual-approvals.mjs`
 - `test:approvals-visual`: `node --test tests/validate-visual-approvals.node.mjs`
 - `claims:check`: `node scripts/validate-commercial-claims.mjs`
-- `content:check`: `node scripts/validate-product-content.mjs --skip-network`
+- `content:check`: `node scripts/validate-product-content.mjs --skip-network && node scripts/build-knowledge.mjs --check`
+- `content:knowledge`: `node scripts/build-knowledge.mjs`
 - `test:content`: `node --test tests/validate-product-content.node.mjs`
 - `claims:fix-lines`: `node scripts/validate-commercial-claims.mjs --fix-lines`
 - `test:claims`: `node --test tests/validate-commercial-claims.node.mjs`
@@ -368,7 +372,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md` — Auditoria planejado × implementado — 20/11/2026 (535 linhas)
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (142 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (143 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (99 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (603 linhas)
@@ -392,7 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (554 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (562 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -444,10 +448,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (74), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/voz (1)
+- subpastas de docs/: docs/audits (74), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
 
 
 ## Últimos commits
+- 2026-12-15 `69a4df4` feat(z-270): tela "Me da uma ideia" ligada ponta a ponta (#683)
 - 2026-12-15 `8c81cdb` feat(z160): "combina com" mistura a curadoria por SKU no kit (#685)
 - 2026-12-15 `4a9f5ac` chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)
 - 2026-12-15 `8bd8912` feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)
@@ -462,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `e3a8bb8` feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)
 - 2026-12-14 `0c4bf53` feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)
 - 2026-12-14 `4aad5df` feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)
-- 2026-12-14 `ee15f44` feat: integra estudio de marca, revista e swipe (16 PRs da cadeia numa so branch) (#655)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
