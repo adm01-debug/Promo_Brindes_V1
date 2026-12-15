@@ -157,7 +157,7 @@ test('o perfil de pior caso só existe se diferenciar um bundle que a produção
   // aprovação de um bundle fora do orçamento.
   assertApproved(
     check({
-      files: { 'index-0a1b2c3d.js': compressible(1), ...Object.fromEntries(Array.from({ length: 8 }, (_, index) => [`lazy-${index}.js`, incompressible((limit('javascriptBrotliWorstCase') - 1) / 8)])) },
+      files: { 'index-0a1b2c3d.js': compressible(1), ...Object.fromEntries(Array.from({ length: 16 }, (_, index) => [`lazy-${index}.js`, incompressible((limit('javascriptBrotliWorstCase') - 1) / 16)])) },
       manifest: entryOnly('index-0a1b2c3d.js'),
       env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' },
     }),
