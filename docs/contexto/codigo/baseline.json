@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15ad96fcc68c2bf40cf5aa5345629966bc8611a9",
+  "commit": "8d3253f87eebf82441fdc9e755c4d946508094ef",
   "branch": "main",
-  "data_commit": "2026-12-15T14:21:40Z",
+  "data_commit": "2026-12-15T15:26:54Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8d3253f",
+    "data": "2026-12-15",
+    "assunto": "feat(z220): bloco \"quem atende você\" na página de contato (#688)"
+   },
    {
     "sha": "15ad96f",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "3773a76",
     "data": "2026-12-13",
     "assunto": "docs(ci): registra que a protecao da main esta com strict desligado (#612)"
-   },
-   {
-    "sha": "2acc5a1",
-    "data": "2026-12-13",
-    "assunto": "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)"
    }
   ],
-  "arquivos_mudados_7d": 603,
+  "arquivos_mudados_7d": 608,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 145
+    "mudancas": 146
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/components/feed",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 145
+    "mudancas": 146
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -275,7 +275,7 @@
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1560,
-  "arquivos_codigo": 826,
-  "linhas_codigo": 119635,
+  "arquivos_total": 1564,
+  "arquivos_codigo": 829,
+  "linhas_codigo": 119847,
   "rotas": 52,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 11,
-  "modulos": 19,
-  "componentes": 106,
+  "modulos": 20,
+  "componentes": 107,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 101,
   "cron_jobs": 0,
-  "testes": 473,
+  "testes": 474,
   "workflows": 22,
   "scripts": 54,
   "docs_md": 228
@@ -616,7 +616,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 766
+   "linhas": 776
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -899,16 +899,16 @@
    "linhas": 251
   },
   "src/components": {
-   "arquivos": 134,
-   "linhas": 13689
+   "arquivos": 135,
+   "linhas": 13737
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 248,
-   "linhas": 23931
+   "arquivos": 250,
+   "linhas": 24083
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -916,7 +916,7 @@
   },
   "src/pages": {
    "arquivos": 66,
-   "linhas": 12310
+   "linhas": 12312
   },
   "src/test": {
    "arquivos": 1,
@@ -1170,7 +1170,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 766
+   "linhas": 776
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",

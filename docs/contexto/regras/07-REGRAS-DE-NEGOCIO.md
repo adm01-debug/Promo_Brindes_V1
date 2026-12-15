@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15ad96fcc6` · branch `main` · 2026-12-15 14:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d3253f87e` · branch `main` · 2026-12-15 15:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1530,6 +1530,8 @@ _nenhum item encontrado_
 | `NOTICE_MIN_DURATION_MS` | `10_000` | `src/context/QuoteCartContext.tsx` |
 | `FEED_VIEW_ITEM_LIMIT` | `20` | `src/lib/analytics.ts` |
 | `FEED_VIEW_SESSION_RATE` | `0.2` | `src/lib/analytics.ts` |
+| `GOOGLE_RATING_MAX_AGE_DAYS` | `30` | `src/lib/atendimento.ts` |
+| `GOOGLE_RATING_MIN_COUNT` | `1` | `src/lib/atendimento.ts` |
 | `MAX_STORED_EDGE` | `512` | `src/lib/brandKit.ts` |
 | `LOGO_MAX_BYTES` | `2 * 1024 * 1024` | `src/lib/brandKit.ts` |
 | `MAX_SOURCE_EDGE` | `1200` | `src/lib/brandKit.ts` |
@@ -2055,7 +2057,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4765 testes em 457 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4770 testes em 458 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2319,6 +2321,7 @@ _nenhum item encontrado_
 | `src/components/magazine/MagazineItemTuning.test.tsx` | 5 | MagazineItemTuning · pede a troca de ordem com as setas · desabilita as setas nas bordas · alterna item oculto e nomeia o botao pelo estado … |
 | `src/context/BrandKitContext.test.tsx` | 5 | BrandKitProvider · sem conta usa o rascunho local e nao consulta a conta · com conta usa o primeiro kit quando ninguem escolheu · a marca escolhida vale para a proxima visita … |
 | `src/context/QuoteCartAddNotice.test.tsx` | 5 | confirmação de produto adicionado (N-031) · abre o painel no primeiro item sem aviso de rodapé · no segundo item não abre o painel e confirma no rodapé · fechar a confirmação limpa o aviso … |
+| `src/lib/atendimento.test.ts` | 5 | Z-220: quem atende você · sem autorização por escrito no content, não mostra nome nem foto · com nome, foto e autorização, devolve primeiro nome utilizável · nota do Google só aparece vinda do script semanal e com menos de 30 dias … |
 | `src/lib/blurhash.test.ts` | 5 | blurhash · decodifica um hash conhecido em RGBA opaco do tamanho pedido · recusa hash vazio, curto ou fora do alfabeto base83 · ida e volta preserva a cor média … |
 | `src/lib/campaignResult.test.ts` | 5 | resultado do quiz (Z-090) · percorre todas as combinacoes com nome aprovado, 3 mecanicas e 6 SKUs distintos dos curados · sem respostas entrega o resultado neutro com seis curados variados (C12) · o nome digitado vale sobre o sugerido e cabe em 40 caracteres sem URL (C04) … |
 | `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
@@ -2358,8 +2361,7 @@ _nenhum item encontrado_
 | `e2e/desktop-inalterado.spec.ts` | 4 | desktop inalterado (Z-078) · / continua sendo a home classica, sem feed · /catalogo mantem a grade com paginacao numerada · /produto/<slug> mantem a selecao com o botao de adicionar |
 | `e2e/feed-viewports.mobile.spec.ts` | 4 | feed na matriz de telas (Z-077) · feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte · a barra inferior do feed reserva a safe-area no motor Safari · a barra inferior cabe em 320px sem quebrar as acoes |
 | `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
-| `e2e/product-pack.spec.ts` | 4 | pack do produto baixa um PDF de uma página com o código e sem preço · pack sai com o aviso da foto quando a imagem não pode ser embutida · foto PNG do produto entra embutida no PDF · pack tambem sai da selecao, sem abrir a pagina do produto |
-| … +157 linhas — lista completa em `context.json` | | |
+| … +158 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2517,6 +2519,7 @@ _nenhum item encontrado_
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
 | Recarregar depois de arquivar/duplicar nao pode trocar a lista por "carregando". | `src/components/account/MyMagazines.tsx` |
 | (nãao apenas o rascunho deste navegador) e leva para a tela do estúdio. | `src/components/brand/BrandKitCard.tsx` |
+| autorização no `content`, mostra só o horário oficial e o prazo de resposta. | `src/components/contact/WhoAnswers.tsx` |
 | * Z-056/Q03: item automático de prazo — "para chegar até <data>, peça até | `src/components/feed/feedItems.ts` |
 | <data limite>". Só existe enquanto a próxima data comemorativa está a menos | `src/components/feed/feedItems.ts` |
 | * dia/mês da data-limite sugerida */ | `src/components/feed/feedItems.ts` |
@@ -2537,6 +2540,9 @@ _nenhum item encontrado_
 | Z-008: no máximo duas propriedades por evento — o plano de analytics cobra | `src/lib/analytics.ts` |
 | Faixa de tamanho, nunca o byte exato: o evento nao deve virar identificador | `src/lib/analytics.ts` |
 | ('a' \| 'b'), não dado do titular, e não pode ser descartado pelo filtro. | `src/lib/analytics.ts` |
+| somente com autorizacao por escrito (D12). Sem o arquivo, ou sem | `src/lib/atendimento.ts` |
+| - Horario e prazo vem de `shared/businessHours` e `commercialSla` (D12, D4). | `src/lib/atendimento.ts` |
+| * Prazo de primeira resposta (D4). */ | `src/lib/atendimento.ts` |
 | Cota estourada nao pode derrubar a tela: a pessoa segue sem o rascunho. | `src/lib/brandKit.ts` |
 | * Mesmo limite da tabela site_private.customer_brand_kits (Z-239/Z-243). */ | `src/lib/brandKits.ts` |
 | compensatória não deve esconder o erro original do upload. | `src/lib/briefingAssets.ts` |
@@ -2679,8 +2685,4 @@ _nenhum item encontrado_
 | Estas linhas espelham apenas o estado devolvido pela API; não | `src/pages/QuoteSentPage.tsx` |
 | * N-148: cada regra com o seu próprio recado, em vez de um erro só para tudo. */ | `src/pages/SetPasswordPage.tsx` |
 | * Força é só orientação local; a regra efetiva continua sendo a do provedor. */ | `src/pages/SetPasswordPage.tsx` |
-| lista não pode crescer em um lugar só. | `src/pages/SiteMapPage.tsx` |
-| * Z-093: o nome do link tem o mesmo limite do cartao social. */ | `src/pages/SwipePage.tsx` |
-| * O item já estava na seleção antes da carta: desfazer não pode apagar o anterior. */ | `src/pages/SwipePage.tsx` |
-| * A carta entra sem cor escolhida; a chave segue a regra do carrinho (`addProduct`). */ | `src/pages/SwipePage.tsx` |
-| … +3 linhas — lista completa em `context.json` | |
+| … +7 linhas — lista completa em `context.json` | |

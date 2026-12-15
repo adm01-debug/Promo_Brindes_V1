@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "15ad96fcc68c2bf40cf5aa5345629966bc8611a9",
+  "sha": "8d3253f87eebf82441fdc9e755c4d946508094ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 14:25 UTC",
-  "files_total": 1375,
-  "code_files": 990,
-  "code_lines": 148087,
+  "generated_at": "2026-12-15 15:29 UTC",
+  "files_total": 1379,
+  "code_files": 993,
+  "code_lines": 148299,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "05feadf7b53a7e79",
+ "facts_hash": "fbcbf5fa67add353",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 492,
-   ".tsx": 229,
+   ".ts": 494,
+   ".tsx": 230,
    ".sql": 162,
    ".mjs": 98,
    ".py": 8,
@@ -10859,7 +10859,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 38
    },
    {
     "path": "/datas-comemorativas",
@@ -11529,7 +11529,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 144,
+  "components_count": 145,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -12076,7 +12076,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 25968,
+   "lines": 25978,
    "tables": [
     "a",
     "contacts",
@@ -12455,8 +12455,8 @@
   },
   {
    "module": "src/components",
-   "files": 134,
-   "lines": 13689,
+   "files": 135,
+   "lines": 13737,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12654,12 +12654,13 @@
   },
   {
    "module": "src/lib",
-   "files": 248,
-   "lines": 23931,
+   "files": 250,
+   "lines": 24083,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
     "analyticsConsent.ts: navigationRefusesMeasurement, measurementRefused, setMeasurementRefused",
+    "atendimento.ts: GOOGLE_RATING_MAX_AGE_DAYS, GOOGLE_RATING_MIN_COUNT, WhoAnswersPerson, GoogleRating, firstName, whoAnswersPerson",
     "blurhash.ts: decodeBlurhash, encodeBlurhash",
     "brandKit.ts: LOGO_MAX_BYTES, LOGO_ACCEPTED_TYPES, BrandKitSwatch, BrandKitDraft, LogoRejection, logoRejectionMessage",
     "brandKits.ts: MAX_BRAND_KITS, BRAND_KIT_NAME_MAX, BrandKitColors, SavedBrandKit, colorsFromDraft, brandKitNameError",
@@ -12696,16 +12697,15 @@
     "dialogLayer.ts: DialogLayerOptions, useDialogLayer",
     "duel.ts: DuelCriterionId, DuelCriterion, DuelResult, DuelOptions, duelProducts",
     "experiments.ts: ExperimentCohort, experimentsEnabled, cohortFor, experimentCohort, experimentProperties",
-    "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff",
-    "feedClassic.ts: CLASSIC_PREFERENCE_DAYS, CLASSIC_PREFERENCE_MS, classicFromQuery, readClassicPreference, setClassicPreference, clearClassicPreference"
+    "featureFlags.ts: FeatureFlag, FEATURE_FLAG_VALUES, featureFlagEnabled, featureFlagsSnapshot, allFeatureFlagsOff"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
+    "atendimento.ts: Z-220: quem atende você. Fonte única do bloco de atendimento da pagina de contato. - `content/atendimento.json` traz a foto e o primeiro nome de quem atende, somente com autorizacao por escrito (D12). Sem o arquivo, ou sem autorizacao registrada, o bloco do nome nao aparece. - A nota do Google so en …",
     "blurhash.ts: Z-069 ? Blurhash sem dependência: decodifica no navegador e codifica no script de geração (scripts/generate-blurhashes.mjs). Porta do algoritmo de referência (base 83, componentes DC + AC em cosseno transformado).",
     "browserCompat.ts: Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit.",
     "clientObservability.ts: N-200: a recusa de medição (GPC/DNT/recusa do visitante) é aplicada dentro de trackFunnelEvent, por onde esta função passa — não há segundo caminho.",
-    "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …",
-    "contactChannels.ts: Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\"."
+    "commercialBackoffice.ts: Camada de dados do back-office comercial (F-03). Todas as chamadas passam por `runSiteRpc`, que já impõe deadline real (12 s) — o back-office não pode ficar com spinner pendurado se o PostgREST travar. Nada aqui decide autorização: quem é operador é decidido por `site_private.assert_site_operator()` …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -12717,6 +12717,7 @@
     "vitest"
    ],
    "imports_modules": [
+    "content",
     "docs",
     "shared",
     "src/App.tsx?raw",
@@ -12729,6 +12730,8 @@
     "src/lib/analytics.ts",
     "src/lib/analyticsConsent.test.ts",
     "src/lib/analyticsConsent.ts",
+    "src/lib/atendimento.test.ts",
+    "src/lib/atendimento.ts",
     "src/lib/blurhash.test.ts",
     "src/lib/blurhash.ts",
     "src/lib/brandKit.test.ts",
@@ -12802,15 +12805,13 @@
     "src/lib/duel.ts",
     "src/lib/experiments.test.ts",
     "src/lib/experiments.ts",
-    "src/lib/featureFlags.test.ts",
-    "src/lib/featureFlags.ts",
-    "src/lib/feedClassic.test.ts"
+    "src/lib/featureFlags.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 66,
-   "lines": 12310,
+   "lines": 12312,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16718,6 +16719,10 @@
     "text": "(nãao apenas o rascunho deste navegador) e leva para a tela do estúdio."
    },
    {
+    "file": "src/components/contact/WhoAnswers.tsx",
+    "text": "autorização no `content`, mostra só o horário oficial e o prazo de resposta."
+   },
+   {
     "file": "src/components/feed/feedItems.ts",
     "text": "* Z-056/Q03: item automático de prazo — \"para chegar até <data>, peça até"
    },
@@ -16796,6 +16801,18 @@
    {
     "file": "src/lib/analytics.ts",
     "text": "('a' | 'b'), não dado do titular, e não pode ser descartado pelo filtro."
+   },
+   {
+    "file": "src/lib/atendimento.ts",
+    "text": "somente com autorizacao por escrito (D12). Sem o arquivo, ou sem"
+   },
+   {
+    "file": "src/lib/atendimento.ts",
+    "text": "- Horario e prazo vem de `shared/businessHours` e `commercialSla` (D12, D4)."
+   },
+   {
+    "file": "src/lib/atendimento.ts",
+    "text": "* Prazo de primeira resposta (D4). */"
    },
    {
     "file": "src/lib/brandKit.ts",
@@ -19406,6 +19423,16 @@
     "file": "src/lib/analytics.ts",
     "name": "FEED_VIEW_SESSION_RATE",
     "value": "0.2"
+   },
+   {
+    "file": "src/lib/atendimento.ts",
+    "name": "GOOGLE_RATING_MAX_AGE_DAYS",
+    "value": "30"
+   },
+   {
+    "file": "src/lib/atendimento.ts",
+    "name": "GOOGLE_RATING_MIN_COUNT",
+    "value": "1"
    },
    {
     "file": "src/lib/brandKit.ts",
@@ -30418,6 +30445,26 @@
    {
     "file": "src/lib/analyticsConsent.test.ts",
     "name": "emite normalmente quando a medição não foi recusada"
+   },
+   {
+    "file": "src/lib/atendimento.test.ts",
+    "name": "Z-220: quem atende você"
+   },
+   {
+    "file": "src/lib/atendimento.test.ts",
+    "name": "sem autorização por escrito no content, não mostra nome nem foto"
+   },
+   {
+    "file": "src/lib/atendimento.test.ts",
+    "name": "com nome, foto e autorização, devolve primeiro nome utilizável"
+   },
+   {
+    "file": "src/lib/atendimento.test.ts",
+    "name": "nota do Google só aparece vinda do script semanal e com menos de 30 dias"
+   },
+   {
+    "file": "src/lib/atendimento.test.ts",
+    "name": "horário e prazo vêm das mesmas fontes do back-office"
    },
    {
     "file": "src/lib/blurhash.test.ts",
@@ -52179,7 +52226,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 766,
+   "lines": 776,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -59070,6 +59117,16 @@
     }
    ]
   },
+  "src/components/contact/WhoAnswers.tsx": {
+   "path": "src/components/contact/WhoAnswers.tsx",
+   "lines": 48,
+   "exports": [
+    "function WhoAnswers"
+   ],
+   "rule_comments": [
+    "autorização no `content`, mostra só o horário oficial e o prazo de resposta."
+   ]
+  },
   "src/components/feed/ClosingFeedItem.test.tsx": {
    "path": "src/components/feed/ClosingFeedItem.test.tsx",
    "lines": 73,
@@ -60678,6 +60735,49 @@
     "function setMeasurementRefused"
    ],
    "doc": "N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal)."
+  },
+  "src/lib/atendimento.test.ts": {
+   "path": "src/lib/atendimento.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "Z-220: quem atende você",
+    "sem autorização por escrito no content, não mostra nome nem foto",
+    "com nome, foto e autorização, devolve primeiro nome utilizável",
+    "nota do Google só aparece vinda do script semanal e com menos de 30 dias",
+    "horário e prazo vêm das mesmas fontes do back-office"
+   ]
+  },
+  "src/lib/atendimento.ts": {
+   "path": "src/lib/atendimento.ts",
+   "lines": 108,
+   "exports": [
+    "const GOOGLE_RATING_MAX_AGE_DAYS",
+    "const GOOGLE_RATING_MIN_COUNT",
+    "interface WhoAnswersPerson",
+    "interface GoogleRating",
+    "function firstName",
+    "function whoAnswersPerson",
+    "function googleRating",
+    "function businessHoursLabel",
+    "function firstReplyLabel"
+   ],
+   "params": [
+    {
+     "name": "GOOGLE_RATING_MAX_AGE_DAYS",
+     "value": "30"
+    },
+    {
+     "name": "GOOGLE_RATING_MIN_COUNT",
+     "value": "1"
+    }
+   ],
+   "rule_comments": [
+    "somente com autorizacao por escrito (D12). Sem o arquivo, ou sem",
+    "- Horario e prazo vem de `shared/businessHours` e `commercialSla` (D12, D4).",
+    "* Prazo de primeira resposta (D4). */"
+   ],
+   "doc": "Z-220: quem atende você. Fonte única do bloco de atendimento da pagina de contato. - `content/atendimento.json` traz a foto e o primeiro nome de quem atende, somente com autorizacao por escrito (D12). Sem o arquivo, ou sem autorizacao registrada, o bloco do nome nao aparece. - A nota do Google so en …"
   },
   "src/lib/blurhash.test.ts": {
    "path": "src/lib/blurhash.test.ts",
@@ -65967,7 +66067,7 @@
   },
   "src/pages/ContactPage.tsx": {
    "path": "src/pages/ContactPage.tsx",
-   "lines": 39,
+   "lines": 41,
    "exports": [
     "function ContactPage"
    ]
@@ -70572,10 +70672,27 @@
   }
  },
  "git": {
-  "sha": "15ad96fcc68c2bf40cf5aa5345629966bc8611a9",
+  "sha": "8d3253f87eebf82441fdc9e755c4d946508094ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8d3253f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z220): bloco \"quem atende você\" na página de contato (#688)",
+    "files": [
+     "content/atendimento.json",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/contact/WhoAnswers.tsx",
+     "src/lib/atendimento.test.ts",
+     "src/lib/atendimento.ts",
+     "src/pages/ContactPage.tsx",
+     "src/pages/contact.css"
+    ]
+   },
    {
     "sha": "15ad96f",
     "date": "2026-12-15",
@@ -71285,26 +71402,16 @@
      "src/styles.css",
      "src/types.ts"
     ]
-   },
-   {
-    "sha": "e2614d9",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)",
-    "files": [
-     "scripts/verify-vercel-artifact.mjs",
-     "tests/scripts/verify-vercel-artifact.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "scripts/check-performance-budget.mjs",
-    14
+    15
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -71312,7 +71419,7 @@
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    8
+    9
    ],
    [
     "src/components/QuoteDrawer.tsx",

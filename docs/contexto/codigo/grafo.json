@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 406,
- "arestas": 1169,
+ "nos": 408,
+ "arestas": 1174,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -220,13 +220,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 15,
+   "depende_de": 16,
    "importado_por": 2
   },
   {
    "modulo": "lib",
    "depende_de": 6,
-   "importado_por": 10
+   "importado_por": 11
   },
   {
    "modulo": "components",
@@ -291,6 +291,11 @@
   {
    "modulo": "components/swipe",
    "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/contact",
+   "depende_de": 1,
    "importado_por": 1
   },
   {

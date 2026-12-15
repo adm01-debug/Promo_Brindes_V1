@@ -504,6 +504,40 @@
    ]
   },
   {
+   "modulo": "components/contact",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 48,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "components/feed",
    "arquivos": 18,
    "testes": 11,
@@ -910,9 +944,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 130,
-   "testes": 111,
-   "linhas": 14583,
+   "arquivos": 131,
+   "testes": 112,
+   "linhas": 14691,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1079,6 +1113,7 @@
     "components",
     "components/account",
     "components/brand",
+    "components/contact",
     "components/feed",
     "components/magazine",
     "components/media",
@@ -1185,7 +1220,7 @@
    "modulo": "pages",
    "arquivos": 32,
    "testes": 34,
-   "linhas": 8506,
+   "linhas": 8508,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -1346,6 +1381,7 @@
     "components",
     "components/account",
     "components/brand",
+    "components/contact",
     "components/feed",
     "components/gesture",
     "components/ideas",

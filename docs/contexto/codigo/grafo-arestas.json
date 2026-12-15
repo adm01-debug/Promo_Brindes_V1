@@ -632,6 +632,9 @@
    "src/lib/brandKit.ts",
    "src/lib/image/palette.ts"
   ],
+  "src/components/contact/WhoAnswers.tsx": [
+   "src/lib/atendimento.ts"
+  ],
   "src/components/feed/FeedBar.tsx": [
    "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
@@ -848,6 +851,11 @@
   ],
   "src/lib/analyticsConsent.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/atendimento.ts": [
+   "content/atendimento.json",
+   "shared/businessHours.ts",
+   "src/lib/commercialSla.ts"
   ],
   "src/lib/brandKit.ts": [
    "src/lib/image/palette.ts",
@@ -1360,6 +1368,7 @@
    "src/components/ConversationForm.tsx",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
+   "src/components/contact/WhoAnswers.tsx",
    "src/lib/analytics.ts",
    "src/lib/contactChannels.ts",
    "src/lib/contactEmail.ts",
