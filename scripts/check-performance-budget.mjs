@@ -136,22 +136,26 @@ const BUDGET_LIMITS = {
   // JS 1414,1 / 412,7 e entrada 375,1 / 101,3. Folgas de ~1,9 KiB raw e ~1,7
   // KiB Brotli em cada perfil, o criterio das recalibracoes anteriores;
   // nenhuma rota passou do teto dela.
-  // Recalibrado em 17/12/2026 depois de as duas frentes entrarem na mesma
-  // arvore: a Z-219 (conversa no WhatsApp com o contexto da selecao) levou o
-  // montador do texto para src/lib/whatsappContact.ts e a cadeia Z-171..Z-176
-  // trouxe a caixa que abre no link (`kit/BoxOpening`) e o recado da tampa
-  // para a tela compartilhada e para o kit montado, todos na entrada. Build de
-  // producao medida nesta arvore: CSS 266,9 KiB raw / 47,6 Brotli, JS 1414,0 /
-  // 412,8 e entrada 374,0 / 101,1. Perfil de pior caso, o que a CI mede, na
-  // mesma arvore: JS 1426,4 / 416,1 e entrada 377,9 / 102,0. Tetos em
-  // 1417/1429 raw e 415/419 Brotli com ~2,6 a 3,0 KiB de folga em cada perfil,
-  // o mesmo criterio das recalibracoes anteriores.
-  cssRaw: 269,
-  cssBrotli: 49,
-  javascriptRaw: 1417,
-  javascriptRawWorstCase: 1429,
-  javascriptBrotli: 415,
-  javascriptBrotliWorstCase: 419,
+  // Recalibrado em 17/12/2026 de 1404/1416 e 411/415 para 1408/1420 e
+  // 412/416: a Z-219 (conversa no WhatsApp com o contexto da selecao) leva o
+  // montador do texto para src/lib/whatsappContact.ts, um modulo que a entrada
+  // ja carrega (Layout, contato e gaveta), e dois pontos de entrada: a gaveta
+  // de orcamento e o rodape do briefing. Producao desta branch medida aqui:
+  // CSS 264,9 raw / 47,3 Brotli, JS 1404,4 / 410,1 e entrada 373,5 / 101,1; a
+  // mesma arvore com as tres flags ligadas (perfil de pior caso, o que a CI
+  // mede) deu JS 1416,8 / 413,4 e entrada 377,3 / 101,9. Folgas entre ~3,2 e
+  // ~3,7 KiB raw em cada perfil, o mesmo criterio das recalibracoes anteriores.
+  // Recalibrado em 17/12/2026 de 265 para 267 KiB no CSS: a Z-219 e a Z-160
+  // ("combina com" no kit) somam, cada uma, um bloco proprio de folha. Medido
+  // nesta arvore com o build de producao: CSS 266,0 raw / 47,4 Brotli, sobre o
+  // teto de 265 herdado da Z-098. 267 mantem ~1,0 KiB de folga, o criterio das
+  // recalibracoes anteriores, e nao afrouxa nada alem do custo medido.
+  cssRaw: 267,
+  cssBrotli: 48,
+  javascriptRaw: 1408,
+  javascriptRawWorstCase: 1420,
+  javascriptBrotli: 412,
+  javascriptBrotliWorstCase: 416,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
