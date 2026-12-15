@@ -37,6 +37,10 @@ export interface SelectionWhatsAppContext {
   items: Array<{ name: string; quantity: number; sku?: string | null }>;
   /** Link da seleção, quando as referências couberem no link. */
   selectionUrl?: string | null;
+  /** Faixa de investimento já rotulada pelo formulário; nunca preço final. */
+  budget?: string | null;
+  /** Prazo de recebimento/evento já rotulado pelo formulário. */
+  deadline?: string | null;
   /** Chip opcional de amostra; o texto não promete gratuidade nem prazo. */
   sample?: boolean;
 }
@@ -58,6 +62,12 @@ export function buildSelectionWhatsAppMessage(context: SelectionWhatsAppContext)
 
   const briefing = (context.briefing ?? []).map((valor) => valor.trim()).filter(Boolean);
   if (briefing.length > 0) linhas.push(`Briefing: ${briefing.join(' · ')}`);
+
+  const verba = context.budget?.trim();
+  if (verba) linhas.push(`Verba: ${verba}`);
+
+  const prazo = context.deadline?.trim();
+  if (prazo) linhas.push(`Prazo: ${prazo}`);
 
   const itens = context.items.filter((item) => item.name.trim().length > 0);
   if (itens.length > 0) {
