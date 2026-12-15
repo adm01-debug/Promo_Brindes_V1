@@ -38,7 +38,13 @@ describe('token da campanha compartilhada (Z-093)', () => {
     const forged = `${forgedBody}.${signature}`;
     expect(await verifyCampaignToken(forged, { secret: SECRET })).toBeNull();
     expect(await verifyCampaignToken(token, { secret: 'outro-segredo' })).toBeNull();
-    expect(await verifyCampaignToken(`${body}.${signature?.slice(0, -1)}x`, { secret: SECRET })).toBeNull();
+    // Troca o PRIMEIRO caractere da assinatura: muda os bits altos do HMAC e a
+    // assinatura deixa de bater sempre. Trocar o ultimo nao serve: base64url de
+    // 32 bytes so usa 4 dos 6 bits do ultimo caractere, entao `...+x` pode
+    // devolver exatamente a mesma assinatura e o teste ficava flaky (~1 em 4
+    // execucoes, dependendo do segundo em que o token foi assinado).
+    const mutatedSignature = `${signature![0] === 'A' ? 'B' : 'A'}${signature!.slice(1)}`;
+    expect(await verifyCampaignToken(`${body}.${mutatedSignature}`, { secret: SECRET })).toBeNull();
     expect(await verifyCampaignToken('sem-assinatura', { secret: SECRET })).toBeNull();
     expect(await verifyCampaignToken('', { secret: SECRET })).toBeNull();
   });
