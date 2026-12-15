@@ -1316,13 +1316,14 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": false,

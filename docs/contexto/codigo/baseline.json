@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2e5b2a3ebf969e7e79ec1d05d4ff672977a68be",
+  "commit": "18f235c187cd3838a22742f8f080e5316b287f1b",
   "branch": "main",
-  "data_commit": "2026-12-15T19:02:07Z",
+  "data_commit": "2026-12-15T20:50:01Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "18f235c",
+    "data": "2026-12-15",
+    "assunto": "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)"
+   },
    {
     "sha": "c2e5b2a",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "ed997b6",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)"
-   },
-   {
-    "sha": "6bbde94",
-    "data": "2026-12-14",
-    "assunto": "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)"
    }
   ],
   "arquivos_mudados_7d": 616,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 149
+    "mudancas": 150
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 81
+    "mudancas": 85
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/styles.css",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 149
+    "mudancas": 150
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "src/styles.css",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -250,11 +250,11 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 23
+    "arquivo": "src/lib/analytics.ts",
+    "mudancas": 24
    },
    {
-    "arquivo": "src/lib/analytics.ts",
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 23
    },
    {
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1573,
   "arquivos_codigo": 836,
-  "linhas_codigo": 120347,
+  "linhas_codigo": 120381,
   "rotas": 52,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -900,7 +900,7 @@
   },
   "src/components": {
    "arquivos": 137,
-   "linhas": 13905
+   "linhas": 13930
   },
   "src/context": {
    "arquivos": 13,
@@ -908,7 +908,7 @@
   },
   "src/lib": {
    "arquivos": 254,
-   "linhas": 24377
+   "linhas": 24386
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -629,7 +629,7 @@
   {
    "arquivo": "src/components/feed/FeedShell.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 167,
    "testa": [
     "shared/catalogEditorial.ts",
     "src/components/feed/FeedShell.tsx",
@@ -675,14 +675,14 @@
   {
    "arquivo": "src/components/feed/useFeedSource.test.tsx",
    "tipo": "unit",
-   "linhas": 109,
+   "linhas": 130,
    "testa": [
     "src/components/feed/useFeedSource.ts",
     "src/lib/catalogRanking.ts",
     "src/lib/feedCurados.ts",
     "src/types.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/gesture/useSwipeCard.test.ts",
@@ -2023,11 +2023,11 @@
   {
    "arquivo": "src/lib/shareLanding.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 54,
    "testa": [
     "src/lib/shareLanding.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/lib/siteRpc.test.ts",

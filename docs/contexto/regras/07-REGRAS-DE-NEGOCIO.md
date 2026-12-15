@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2e5b2a3eb` · branch `main` · 2026-12-15 19:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18f235c187` · branch `main` · 2026-12-15 21:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -932,7 +932,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | FeedItemType | produto \| tendencia \| combinacao | `src/lib/analytics.ts` |
 | PositionBand | 1-5 \| 6-20 \| 21+ | `src/lib/analytics.ts` |
 | ExperienceOrigin | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto | `src/lib/analytics.ts` |
-| ShareLandingOrigin | feed \| quiz \| swipe \| revista \| aprovacao \| presente | `src/lib/analytics.ts` |
+| ShareLandingOrigin | feed \| quiz \| swipe \| revista \| aprovacao \| presente \| reels \| tiktok | `src/lib/analytics.ts` |
 | ExperienceSurface | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao | `src/lib/analytics.ts` |
 | ShareMode | native \| copy | `src/lib/analytics.ts` |
 | SwipeCardDirection | guardar \| descartar | `src/lib/analytics.ts` |
@@ -1170,7 +1170,7 @@ _nenhum item encontrado_
   ```
 - **offlineFeedItems()** — `src/components/feed/FeedShell.tsx`
   ```
-  const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;
+  const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend && featureFlagEnabled('trendsFeed')) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;
   ```
 - **FeedSkeleton()** — `src/components/feed/FeedShell.tsx`
   ```
@@ -2065,7 +2065,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4791 testes em 461 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4793 testes em 461 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2236,6 +2236,7 @@ _nenhum item encontrado_
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
 | `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
+| `src/components/feed/useFeedSource.test.tsx` | 8 | useFeedSource (Z-052/Z-058) · abre com a pergunta de campanha antes dos produtos · Z-066: produto curado abre o feed mesmo fora dos destaques · depois da resposta a pergunta some e o feed segue reordenado pelo ranking … |
 | `src/components/gesture/useSwipeCard.test.ts` | 8 | gesto da carta (Z-111) · direita salva, esquerda descarta e cima abre · soltar antes do limiar não decide nada · trava de eixo: abaixo de 10 px nada arrasta e o vertical para baixo não decide … |
 | `src/context/QuoteCartNotices.test.tsx` | 8 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · aviso da limpeza total (N-129) … |
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
@@ -2261,7 +2262,6 @@ _nenhum item encontrado_
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
 | `src/components/brand/BrandKitAccount.test.tsx` | 7 | BrandKitAccount · sem login convida a entrar e nao consulta a conta · lista vazia mostra o estado vazio e explica o limite da conta · so guarda depois do consentimento explicito … |
 | `src/components/feed/feedPreload.test.ts` | 7 | preloadFeedWindow (Z-070) · pede poster e video do item atual e do seguinte · nao passa de dois videos em memoria ao rolar 200 itens · mantem so a janela corrente, soltando o que ficou para tras … |
-| `src/components/feed/useFeedSource.test.tsx` | 7 | useFeedSource (Z-052/Z-058) · abre com a pergunta de campanha antes dos produtos · Z-066: produto curado abre o feed mesmo fora dos destaques · depois da resposta a pergunta some e o feed segue reordenado pelo ranking … |
 | `src/components/magazine/MagazineModelPreview.test.tsx` | 7 | MagazineModelPreview · mostra os quatro modelos com a folha real de cada um · escolhe o modelo ao clicar no cart\u00e3o · abre a revista pelo bot\u00e3o do rodap\u00e9 … |
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
 | `src/lib/catalogRanking.test.ts` | 7 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
@@ -2301,6 +2301,7 @@ _nenhum item encontrado_
 | `src/lib/magazineItemTuning.test.ts` | 6 | ordem da revista · reconcilia mantendo a ordem escolhida e pondo item novo no fim · descarta chave que saiu da selecao · move um item para cima e para baixo … |
 | `src/lib/productPackData.test.ts` | 6 | buildPackData · leva ficha, prazo, mínimo e contato e deixa o preço fora · sem prazo na view usa a frase de consulta, nunca um número inventado · produto de cor única sai com ela, e sem cor fica o aviso de definir com o time … |
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
+| `src/lib/shareLanding.test.ts` | 6 | shareLanding (Z-072) · le so as origens conhecidas · aceita as origens de video vertical · acrescenta a origem no link sem quebrar a query existente … |
 | `src/lib/swipeDeck.test.ts` | 6 | baralho do modo escolha (Z-112) · usa o resultado filtrado quando ele já passa do mínimo · completa com curados sem filtro, sem repetir carta, e avisa (D03) · respeita o teto do baralho … |
 | `src/lib/usageIndexSelection.test.ts` | 6 | resumo de uso da selecao (Z-122) · conta quantos vivem na rotina e quantos precisam de contexto · so fala de contexto quando nenhum item vive na rotina · singular e plural corretos quando todos vivem na rotina … |
 | `src/lib/useBackgroundInert.test.tsx` | 6 | fundo inerte enquanto há sobreposição (N-043) · marca cabeçalho, conteúdo e rodapé enquanto a camada está aberta · só libera o fundo quando a última camada fecha · libera o fundo ao desmontar com a camada aberta … |
@@ -2345,7 +2346,6 @@ _nenhum item encontrado_
 | `src/lib/personalDataReset.test.ts` | 5 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo · limpeza de dados pessoais esquece o som pedido (Z-071) … |
 | `src/lib/productContent.test.ts` | 5 | loadProductContent (Z-138) · retorna null quando o SKU nao tem arquivo de conteudo · retorna null quando o SKU esta vazio, sem consultar o mapa de modulos · importa o JSON do SKU aberto via import dinamico … |
 | `src/lib/productPack.test.ts` | 5 | buildPackPdf · gera um PDF de uma página com o nome, o código e os acentos no conteúdo · não carrega preço e nomeia o arquivo com slug e cor · nunca trava quando a foto falta ou o conteúdo é mínimo … |
-| `src/lib/shareLanding.test.ts` | 5 | shareLanding (Z-072) · le so as origens conhecidas · acrescenta a origem no link sem quebrar a query existente · conta a abertura uma unica vez por sessao … |
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
 | `src/lib/swipeStyle.test.ts` | 5 | estilo da campanha (Z-115) · nada salvo não recebe estilo (D01) · menos de três frentes fala de uso, não de estilo (D12) · fala da campanha e cita a evidência, nunca da pessoa … |

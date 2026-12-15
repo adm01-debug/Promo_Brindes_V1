@@ -3490,9 +3490,10 @@
     "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components",
+    "components/feed",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -5553,7 +5554,7 @@
     "withShareOrigin"
    ],
    "export_default": null,
-   "linhas": 37,
+   "linhas": 39,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

@@ -380,7 +380,7 @@
     "FeedShellProps"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 313,
    "dominio": "components/feed",
    "hooks_locais": [
     "useFeedPosition"

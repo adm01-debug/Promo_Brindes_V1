@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c2e5b2a3ebf969e7e79ec1d05d4ff672977a68be",
+  "sha": "18f235c187cd3838a22742f8f080e5316b287f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 19:40 UTC",
+  "generated_at": "2026-12-15 21:14 UTC",
   "files_total": 1388,
   "code_files": 1002,
-  "code_lines": 148913,
+  "code_lines": 148947,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "68296668e9904787",
+ "facts_hash": "24e53a014c6005aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10994,7 +10994,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "/ideia",
@@ -12526,7 +12526,7 @@
   {
    "module": "src/components",
    "files": 137,
-   "lines": 13905,
+   "lines": 13930,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12725,7 +12725,7 @@
   {
    "module": "src/lib",
    "files": 254,
-   "lines": 24377,
+   "lines": 24386,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -14606,7 +14606,7 @@
    {
     "file": "src/lib/analytics.ts",
     "name": "ShareLandingOrigin",
-    "values": "feed | quiz | swipe | revista | aprovacao | presente"
+    "values": "feed | quiz | swipe | revista | aprovacao | presente | reels | tiktok"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -21457,7 +21457,7 @@
     "file": "src/components/feed/FeedShell.tsx",
     "name": "offlineFeedItems",
     "params": "",
-    "body": "const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;"
+    "body": "const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend && featureFlagEnabled('trendsFeed')) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;"
    },
    {
     "file": "src/components/feed/FeedShell.tsx",
@@ -29881,6 +29881,10 @@
    },
    {
     "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "Z-292: sem VITE_TRENDS_FEED o feed nao tem item de tendencia"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
     "name": "produto sem imagem nao entra no feed"
    },
    {
@@ -33366,6 +33370,10 @@
    {
     "file": "src/lib/shareLanding.test.ts",
     "name": "le so as origens conhecidas"
+   },
+   {
+    "file": "src/lib/shareLanding.test.ts",
+    "name": "aceita as origens de video vertical"
    },
    {
     "file": "src/lib/shareLanding.test.ts",
@@ -59567,7 +59575,7 @@
   },
   "src/components/feed/FeedShell.test.tsx": {
    "path": "src/components/feed/FeedShell.test.tsx",
-   "lines": 165,
+   "lines": 167,
    "is_test": true,
    "rule_comments": [
     "A amostragem entra sempre e o limite de 20 itens fica fora do caminho."
@@ -59589,7 +59597,7 @@
   },
   "src/components/feed/FeedShell.tsx": {
    "path": "src/components/feed/FeedShell.tsx",
-   "lines": 312,
+   "lines": 313,
    "exports": [
     "interface FeedShellProps",
     "function FeedShell"
@@ -59598,7 +59606,7 @@
     {
      "name": "offlineFeedItems",
      "params": "",
-     "body": "const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;"
+     "body": "const items: FeedItem[] = []; const idea = ideaLandings[0]; if (idea) items.push(ideaFeedItem(idea, [])); const trend = catalogEditorialEntries['novas-tendencias']; if (trend && featureFlagEnabled('trendsFeed')) { items.push({ kind: 'tendencia', id: 'tendencia-offline', title: trend.title, summary: trend.description, href: '/catalogo?perfil=novos&origem=colecao', }); } return items;"
     },
     {
      "name": "FeedSkeleton",
@@ -59773,7 +59781,7 @@
   },
   "src/components/feed/useFeedSource.test.tsx": {
    "path": "src/components/feed/useFeedSource.test.tsx",
-   "lines": 109,
+   "lines": 130,
    "is_test": true,
    "tests": [
     "useFeedSource (Z-052/Z-058)",
@@ -59781,13 +59789,14 @@
     "Z-066: produto curado abre o feed mesmo fora dos destaques",
     "depois da resposta a pergunta some e o feed segue reordenado pelo ranking",
     "Z-283: cartao de tendencia ativo vira item do feed e leva a /tendencias",
+    "Z-292: sem VITE_TRENDS_FEED o feed nao tem item de tendencia",
     "produto sem imagem nao entra no feed",
     "Z-065: no fim do feed a selecao guardada vira saida para fechar"
    ]
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 161,
+   "lines": 162,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -60981,7 +60990,7 @@
     },
     {
      "name": "ShareLandingOrigin",
-     "values": "feed | quiz | swipe | revista | aprovacao | presente"
+     "values": "feed | quiz | swipe | revista | aprovacao | presente | reels | tiktok"
     },
     {
      "name": "ExperienceSurface",
@@ -65158,11 +65167,12 @@
   },
   "src/lib/shareLanding.test.ts": {
    "path": "src/lib/shareLanding.test.ts",
-   "lines": 47,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "shareLanding (Z-072)",
     "le so as origens conhecidas",
+    "aceita as origens de video vertical",
     "acrescenta a origem no link sem quebrar a query existente",
     "conta a abertura uma unica vez por sessao",
     "sem origem no link nao conta nada"
@@ -65170,7 +65180,7 @@
   },
   "src/lib/shareLanding.ts": {
    "path": "src/lib/shareLanding.ts",
-   "lines": 37,
+   "lines": 39,
    "exports": [
     "const SHARE_ORIGIN_PARAM",
     "function shareOriginFromSearch",
@@ -71113,10 +71123,27 @@
   }
  },
  "git": {
-  "sha": "c2e5b2a3ebf969e7e79ec1d05d4ff672977a68be",
+  "sha": "18f235c187cd3838a22742f8f080e5316b287f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "18f235c",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "playwright.config.ts",
+     "src/components/feed/FeedShell.test.tsx",
+     "src/components/feed/FeedShell.tsx",
+     "src/components/feed/useFeedSource.test.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/analytics.ts",
+     "src/lib/shareLanding.test.ts",
+     "src/lib/shareLanding.ts"
+    ]
+   },
    {
     "sha": "c2e5b2a",
     "date": "2026-12-15",
@@ -71800,28 +71827,6 @@
      "docs/plano-z/02-blocos-C-D.md",
      "e2e/desktop-inalterado.spec.ts"
     ]
-   },
-   {
-    "sha": "bee55c4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/02-blocos-C-D.md",
-     "e2e/feed-a11y.mobile.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/components/feed/feedItems.test.tsx",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/DeadlineFeedItem.tsx",
-     "src/components/feed/renderers/ProductFeedItem.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/feedDeadline.test.ts",
-     "src/lib/feedDeadline.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -71831,11 +71836,11 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    16
+    15
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    11
+    10
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -71843,10 +71848,6 @@
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
-    8
-   ],
-   [
-    "docs/plano-z/02-blocos-C-D.md",
     8
    ],
    [
@@ -71858,6 +71859,14 @@
     7
    ],
    [
+    "docs/plano-z/02-blocos-C-D.md",
+    7
+   ],
+   [
+    "src/lib/analytics.ts",
+    6
+   ],
+   [
     "src/components/account/MyMagazines.test.tsx",
     6
    ],
@@ -71866,23 +71875,19 @@
     6
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    5
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    5
-   ],
-   [
-    "src/lib/analytics.ts",
-    5
-   ],
-   [
     "src/components/magazine/MagazineSheet.tsx",
     5
    ],
    [
     "src/components/feed/useFeedSource.ts",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
     4
    ],
    [
@@ -71898,11 +71903,11 @@
     4
    ],
    [
-    "src/pages/ProductPage.tsx",
+    "src/components/feed/useFeedSource.test.tsx",
     3
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "src/pages/ProductPage.tsx",
     3
    ]
   ]

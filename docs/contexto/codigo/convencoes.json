@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)",
    "feat(z287): bloco \"chegou esta semana\" no feed (#690)",
    "feat(z245): \"ver com minha marca\" na página de produto (#689)",
    "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
-   "feat(z220): bloco \"quem atende você\" na página de contato (#688)",
-   "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)"
+   "feat(z220): bloco \"quem atende você\" na página de contato (#688)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -541,7 +541,7 @@
    "modulo": "components/feed",
    "arquivos": 19,
    "testes": 11,
-   "linhas": 1829,
+   "linhas": 1831,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -586,6 +586,7 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
@@ -962,7 +963,7 @@
    "modulo": "lib",
    "arquivos": 132,
    "testes": 113,
-   "linhas": 14776,
+   "linhas": 14778,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2e5b2a3eb` · branch `main` · 2026-12-15 19:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18f235c187` · branch `main` · 2026-12-15 21:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -83,7 +83,7 @@
 | `FeedItemType` (TS) | produto \| tendencia \| combinacao |  | `src/lib/analytics.ts` |
 | `PositionBand` (TS) | 1-5 \| 6-20 \| 21+ |  | `src/lib/analytics.ts` |
 | `ExperienceOrigin` (TS) | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto |  | `src/lib/analytics.ts` |
-| `ShareLandingOrigin` (TS) | feed \| quiz \| swipe \| revista \| aprovacao \| presente |  | `src/lib/analytics.ts` |
+| `ShareLandingOrigin` (TS) | feed \| quiz \| swipe \| revista \| aprovacao \| presente \| reels \| tiktok |  | `src/lib/analytics.ts` |
 | `ExperienceSurface` (TS) | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao |  | `src/lib/analytics.ts` |
 | `ShareMode` (TS) | native \| copy |  | `src/lib/analytics.ts` |
 | `SwipeCardDirection` (TS) | guardar \| descartar |  | `src/lib/analytics.ts` |
