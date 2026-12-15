@@ -8733,7 +8733,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "001dee4b1f1105b7",
+        "definition_sha": "03d6e6cde870993b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -10706,9 +10706,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.get_site_shared_selection",
@@ -15369,6 +15373,12 @@
         "statements": 6,
         "statements_sha": "0bd34fb955ff4b4f",
         "version": "20261214190000"
+      },
+      {
+        "name": "return_created_at_from_shared_selection",
+        "statements": 3,
+        "statements_sha": "353380c0963cf901",
+        "version": "20261216100000"
       },
       {
         "name": "list_my_magazines_last_open_at",

@@ -106,4 +106,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214161000 | [add_logo_consent_to_shared_selection](migrations/20261214161000_add_logo_consent_to_shared_selection.sql) | 20 |
 | 20261214183000 | [add_branding_to_shared_selection](migrations/20261214183000_add_branding_to_shared_selection.sql) | 6 |
 | 20261214190000 | [add_last_open_at_to_customer_magazines](migrations/20261214190000_add_last_open_at_to_customer_magazines.sql) | 6 |
+| 20261216100000 | [return_created_at_from_shared_selection](migrations/20261216100000_return_created_at_from_shared_selection.sql) | 3 |
 | 20261216130000 | [list_my_magazines_last_open_at](migrations/20261216130000_list_my_magazines_last_open_at.sql) | 4 |

@@ -9,6 +9,7 @@ begin
   select pg_catalog.jsonb_build_object(
       'items', selection.items,
       'expiresAt', selection.expires_at,
+      'createdAt', selection.created_at,
       'branding', selection.branding
     )
   into v_result from site_private.shared_selections selection
