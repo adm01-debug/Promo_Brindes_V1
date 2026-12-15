@@ -109,12 +109,15 @@ describe('SharedSelectionPage retorno pelo WhatsApp (Z-098)', () => {
   });
 
   it('mostra a capa assinada que veio junto do link', async () => {
-    const cover = btoa(JSON.stringify({ n: 'Boas-vindas 2026', r: ['Onboarding'], k: ['MO-42'], e: ['uso diário'], d: '2026-03-10', t: 1 }))
+    // Mesma codificação do servidor: UTF-8 + base64url (btoa cru corromperia acentos).
+    const cover = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({
+      n: 'Boas-vindas 2026', r: ['Onboarding'], k: ['MO-42'], e: ['uso diário'], d: '2026-03-10', t: 1,
+    }))))
       .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
     render(<MemoryRouter initialEntries={[`/selecao?s=${token}&c=${cover}.assinatura`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
     expect(await screen.findByText('Boas-vindas 2026')).toBeInTheDocument();
     expect(screen.getByText('Onboarding')).toBeInTheDocument();
     expect(screen.getByText(/10\/03\/2026/)).toBeInTheDocument();
-    expect(screen.getByText('uso diário')).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toHaveTextContent('MO-42: uso diário');
   });
 });
