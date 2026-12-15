@@ -173,7 +173,7 @@ describe('resposta do modelo sob ataque', () => {
     await handlerWith(askModel)(request(BODY), response);
 
     expect(result.statusCode).toBe(200);
-    const body = result.body as { caminhos: Array<Record<string, unknown>>; semTexto: boolean };
+    const body = result.body as { caminhos: Array<{ ideia: string; mecanica: string; skus: string[] }>; semTexto: boolean };
     expect(body.semTexto).toBe(true);
     expect(askModel).toHaveBeenCalledTimes(2);
     expect(body.caminhos).toHaveLength(3);
@@ -203,7 +203,7 @@ describe('resposta do modelo sob ataque', () => {
       caminhos: [path({ skus: ['can-met-001', 'CAN-MET-001', 'CAN-MET-002'] }), path(), path()],
     }))(request(BODY), response);
     const first = (result.body as { caminhos: Array<{ skus: string[] }> }).caminhos[0];
-    expect(first.skus).toEqual(['CAN-MET-001', 'CAN-MET-002']);
+    expect(first?.skus).toEqual(['CAN-MET-001', 'CAN-MET-002']);
   });
 });
 

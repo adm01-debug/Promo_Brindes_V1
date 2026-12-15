@@ -210,9 +210,11 @@ describe('POST /api/ideas', () => {
 
   it('resposta sem SKU válido cai para caminhos só com dados do código', async () => {
     const { result, response } = responseDouble();
-    const askModel = vi.fn(async () => ({
+    // Sem SKU do catálogo o código descarta a saída do modelo e monta o
+    // caminho só com dados do catálogo; o tipo aqui é o do transporte falso.
+    const askModel = (async () => ({
       caminhos: modelOutput(3).caminhos.map((path) => ({ ...path, skus: ['SKU-INVENTADO-999'] })),
-    }));
+    })) as unknown as IdeaDeps['askModel'];
     await handlerWith({ askModel })(request(BODY), response);
     expect(result.statusCode).toBe(200);
     const body = result.body as { caminhos: Array<{ skus: string[] }>; semTexto: boolean };

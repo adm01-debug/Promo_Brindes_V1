@@ -16,6 +16,10 @@ export interface IdeaRequest {
   origem: IdeaOrigin;
 }
 
+/**
+ * O caminho que a função devolve é o `IdeaPath` composto no servidor; a única
+ * diferença é que o SKU chega ao navegador com nome e link para a ficha.
+ */
 export interface IdeaPathSku {
   sku: string;
   nome: string;
@@ -26,10 +30,13 @@ export interface IdeaPath {
   nome: string;
   ideia: string;
   mecanica: string;
-  tecnica: { id: string; nome: string };
+  tecnica: { id: string; nome: string } | null;
+  skus: readonly string[];
+  /** Nome e link de cada SKU do caminho, na mesma ordem de `skus`. */
+  itens?: IdeaPathSku[];
   minimoUnidades: number | null;
-  prazoDiasUteis: number | null;
-  skus: IdeaPathSku[];
+  prazoDiasUteis: { minimo: number; maximo: number } | null;
+  reuniao: string;
   /** Z-269: o guard de persuasão reescreveu este caminho antes de responder. */
   ajustado?: boolean;
   /** Z-269: reprovado duas vezes — o caminho volta só com dado do código. */
@@ -40,7 +47,8 @@ export interface IdeaResponse {
   caminhos: IdeaPath[];
   faixas: { verba: string; quantidade: string };
   semTexto: boolean;
-  aviso: string;
+  /** Número de frases que o guard removeu; a tela só usa para o rodapé. */
+  descartado: number;
 }
 
 /**
@@ -54,6 +62,10 @@ export const IDEA_PRICE_NOTE = 'O valor do caminho escolhido é confirmado no at
 
 function isBand<T extends string>(list: readonly { value: T }[], value: unknown): value is T {
   return typeof value === 'string' && list.some((item) => item.value === value);
+}
+
+function isListItem<T extends string>(list: readonly T[], value: unknown): value is T {
+  return typeof value === 'string' && list.some((item) => item === value);
 }
 
 /**
@@ -75,7 +87,7 @@ export function parseIdeaResponse(value: unknown): IdeaResponse | null {
     caminhos,
     faixas: { verba: typeof faixas.verba === 'string' ? faixas.verba : '', quantidade: typeof faixas.quantidade === 'string' ? faixas.quantidade : '' },
     semTexto: body.semTexto === true,
-    aviso: typeof body.aviso === 'string' ? body.aviso : IDEA_PRICE_NOTE,
+    descartado: typeof body.descartado === 'number' && body.descartado > 0 ? body.descartado : 0,
   };
 }
 
@@ -88,6 +100,6 @@ export function ideaRequestError(input: Partial<IdeaRequest>): string | null {
   if (input.quantidade && !isBand(IDEA_QUANTITY_BANDS, input.quantidade)) return 'Escolha uma faixa de quantidade da lista.';
   if (input.publico && !isBand(IDEA_AUDIENCES, input.publico)) return 'Escolha para quem é a campanha da lista.';
   if (input.prazo && !isBand(IDEA_DEADLINE_BANDS, input.prazo)) return 'Escolha um prazo da lista.';
-  if (input.origem && !isBand(IDEA_ORIGINS, input.origem)) return 'Origem desconhecida para este pedido.';
+  if (input.origem && !isListItem(IDEA_ORIGINS, input.origem)) return 'Origem desconhecida para este pedido.';
   return null;
 }

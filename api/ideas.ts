@@ -36,13 +36,14 @@ import { techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.
 import { readKnowledgeIndex } from './_lib/knowledgeIndex.js';
 import { IDEAS_CLOSED_MESSAGE } from '../shared/ideaResult.js';
 
+/** Z-275: mesmo texto do teto diário que a tela mostra quando a função recusa. */
+export const IDEA_CLOSED_MESSAGE = IDEAS_CLOSED_MESSAGE;
+
 /** Z-267: 10 pedidos por visitante por dia. */
 export const IDEA_DAILY_LIMIT = 10;
 /** Z-275: teto diário global da função; acima do alerta o time é avisado. */
 export const IDEA_GLOBAL_DAILY_LIMIT = 200;
 export const IDEA_GLOBAL_ALERT_PERCENT = 80;
-
-export { IDEAS_CLOSED_MESSAGE as IDEA_CLOSED_MESSAGE };
 
 const values = <Value extends string>(bands: readonly { value: Value }[]) => bands.map((band) => band.value) as [Value, ...Value[]];
 
