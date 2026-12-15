@@ -2,10 +2,26 @@
   "id": "silk-screen",
   "tipo": "tecnica",
   "nome": "Serigrafia (silk)",
-  "resumo": "Camada de tinta aplicada por tela vazada; melhor custo em peça lisa e uniforme, com uma a três cores.",
-  "aplicacoes": ["Camiseta","Sacola","Caneta","Caderno"],
-  materiaisCompativeis: ["Algodao","Poliester","Papelao","Plastico"],
-  minimoUnidades: 50,
-  prazoDiasUteis: { minimo: 7, maximo: 12 ,}
-  "fonte": {"tipo":"conteudo","referencia":"Catalogo Promo - campo engraving_type = Silk"}
+  "resumo": "Tinta atravessa uma tela vazada; é o melhor custo em peça lisa e uniforme, com uma a três cores.",
+  "aplicacoes": [
+    "Camiseta",
+    "Sacola",
+    "Caneta",
+    "Caderno"
+  ],
+  "materiaisCompativeis": [
+    "Algodao",
+    "Poliester",
+    "Papelao",
+    "Plastico"
+  ],
+  "minimoUnidades": 50,
+  "prazoDiasUteis": {
+    "minimo": 7,
+    "maximo": 12
+  },
+  "fonte": {
+    "tipo": "conteudo",
+    "referencia": "Catalogo Promo - engraving_type Silk"
+  }
 }

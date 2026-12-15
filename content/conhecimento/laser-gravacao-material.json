@@ -2,10 +2,27 @@
   "id": "laser-gravacao-material",
   "tipo": "tecnica",
   "nome": "Gravação a laser",
-  "resumo": "Marca permanente e monocromática feita por luz sobre a superfície; combina com peças de uso diário.",
-  "aplicacoes": ["Caneca","Garrafa","Caneta","Chaveiro","Caderno"],
-  materiaisCompativeis: ["Metal","Vidro","Madeira","Couro"],
-  minimoUnidades: 25,
-  prazoDiasUteis: { minimo: 7, maximo: 12 ,}
-  "fonte": {"tipo":"conteudo","referencia":"Catalogo Promo - campo engraving_type = Laser"}
+  "resumo": "Marca permanente e monocromática feita por luz sobre a superfície; combina com peça de uso diário que ninguém quer riscar.",
+  "aplicacoes": [
+    "Caneca",
+    "Garrafa",
+    "Caneta",
+    "Chaveiro",
+    "Caderno"
+  ],
+  "materiaisCompativeis": [
+    "Metal",
+    "Vidro",
+    "Madeira",
+    "Couro"
+  ],
+  "minimoUnidades": 25,
+  "prazoDiasUteis": {
+    "minimo": 7,
+    "maximo": 12
+  },
+  "fonte": {
+    "tipo": "conteudo",
+    "referencia": "Catalogo Promo - engraving_type Laser"
+  }
 }

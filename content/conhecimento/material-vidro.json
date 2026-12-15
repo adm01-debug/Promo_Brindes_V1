@@ -2,10 +2,14 @@
   "id": "material-vidro",
   "tipo": "material",
   "nome": "Vidro",
-  "resumo": "Copo e garrafa de vidro: aceita laser e UV, mas exige embalagem individual para o transporte.",
-  "aplicacoes": ["Garrafa","Copo","Caneca"],
-  
-  
-  ,}
-  "fonte": {"tipo":"catalogo","referencia":"campo materials do catalogo - valor Vidro"}
+  "resumo": "Copo e garrafa de vidro aceitam laser e UV, mas exigem embalagem individual no transporte.",
+  "aplicacoes": [
+    "Garrafa",
+    "Copo",
+    "Caneca"
+  ],
+  "fonte": {
+    "tipo": "catalogo",
+    "referencia": "campo materials do catalogo"
+  }
 }

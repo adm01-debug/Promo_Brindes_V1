@@ -2,10 +2,27 @@
   "id": "uv-digital",
   "tipo": "tecnica",
   "nome": "Impressão UV digital",
-  "resumo": "Impressão colorida aplicada por jato de tinta e curada na hora; aceita foto e mais de uma cor.",
-  "aplicacoes": ["Caneca","Garrafa","Caixa","Chaveiro","Mochila"],
-  materiaisCompativeis: ["Plastico","Metal","Vidro","Papelao"],
-  minimoUnidades: 25,
-  prazoDiasUteis: { minimo: 5, maximo: 9 ,}
-  "fonte": {"tipo":"conteudo","referencia":"Catalogo Promo - campo engraving_type = UV"}
+  "resumo": "Impressão colorida curada na hora; aceita foto, degradê e mais de uma cor na mesma peça.",
+  "aplicacoes": [
+    "Caneca",
+    "Garrafa",
+    "Caixa",
+    "Chaveiro",
+    "Mochila"
+  ],
+  "materiaisCompativeis": [
+    "Plastico",
+    "Metal",
+    "Vidro",
+    "Papelao"
+  ],
+  "minimoUnidades": 25,
+  "prazoDiasUteis": {
+    "minimo": 5,
+    "maximo": 9
+  },
+  "fonte": {
+    "tipo": "conteudo",
+    "referencia": "Catalogo Promo - engraving_type UV"
+  }
 }
