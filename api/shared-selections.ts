@@ -1,5 +1,7 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { createSharedSelection, readSharedSelection, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
+import { encryptPresentPayload } from '../shared/presentToken.js';
+import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
@@ -77,6 +79,25 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       const revoked = await revokeSharedSelection(String(payload.token || ''), String(payload.managementToken || ''), { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
       // E-029: 404 com o mesmo envelope de erro dos demais endpoints (mantém `revoked` por compatibilidade).
       response.status(revoked ? 200 : 404).json(revoked ? { revoked } : { error: 'shared_selection_not_found', message: 'Este link já foi revogado ou expirou.', revoked });
+      return;
+    }
+    if (action === 'present') {
+      // Z-290: o QR do kit leva so o que a pagina do presente mostra, dentro de
+      // um envelope cifrado. Sem `PRESENT_TOKEN_SECRET` (32+ caracteres) o
+      // recurso fica desligado em vez de cair num segredo adivinhado.
+      const secret = presentTokenSecret();
+      if (!secret) {
+        throw new SiteDatabaseError('O QR do presente nao esta disponivel agora.', 'present_token_unavailable', 503);
+      }
+      const token = await encryptPresentPayload({
+        c: payload.campaign,
+        m: payload.message,
+        i: payload.items,
+      }, secret);
+      if (!token) {
+        throw new SiteDatabaseError('Confira o nome da campanha e as pecas do kit.', 'invalid_present_payload', 422);
+      }
+      response.status(201).json({ token, path: `/presente/${token}` });
       return;
     }
     throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 422);
