@@ -15,8 +15,8 @@ Origem: V4 `kit-builder/{KitIsometricPreview.tsx,VolumeIndicator.tsx,kitMockupDi
 
 ### Z-174 · Embalagem e mensagem no kit (CA067)
 Toca: `KitBuilderPage.tsx`, `kitBuilder.ts`, `quoteBriefing.ts` (kit com embalagem e múltiplos no briefing; contrato `preserve_kits_in_*` já guarda kit) · Depende: Z-172 · Gate: C
-- [ ] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
-- [ ] Campo "quero embalagem personalizada" vai no briefing como texto (F14)
+- [x] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
+- [x] Campo "quero embalagem personalizada" vai no briefing como texto (F14) — checkbox em `src/pages/KitBuilderPage.tsx:318-331` vira `kitCustomPackaging` no item e "embalagem personalizada a combinar" na descrição (`api/_lib/notificationProviders.ts:93`)
 
 ### Z-175 · Abertura da caixa (animação)
 Origem: `gsap` (já no projeto), mockup Z-040 · Toca: `src/components/kit/BoxOpening.tsx` · Depende: Z-173 · Gate: C, V
