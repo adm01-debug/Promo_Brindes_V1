@@ -247,7 +247,7 @@ async function signedSelectionLogoUrl(token: string, metadata: RequestMetadata):
 export async function readSharedSelection(token: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const config = getSiteDatabaseConfig();
-  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; branding?: unknown } | null>('get_site_shared_selection', {
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; createdAt?: string; branding?: unknown } | null>('get_site_shared_selection', {
     p_token: token,
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
@@ -261,10 +261,13 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
   }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
   const branding = normalizeSharedSelectionBranding(result.branding);
+  // Z-176b: o instantaneo tem data; quem abriu o link precisa saber de quando ele e.
+  const createdAt = typeof result.createdAt === 'string' && !Number.isNaN(Date.parse(result.createdAt)) ? result.createdAt : null;
   const logoUrl = hasSharedSelectionLogo(branding) ? await signedSelectionLogoUrl(token, metadata) : null;
   return {
     items,
     expiresAt: result.expiresAt,
+    ...(createdAt ? { createdAt } : {}),
     ...(branding ? { branding } : {}),
     ...(logoUrl ? { logoUrl } : {}),
   };

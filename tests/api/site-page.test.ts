@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
 import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
-import { campaignSocialImage, catalogSocialImages, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
+import { campaignSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
@@ -358,6 +358,38 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(magazine.result.body).toContain('Revista de brindes montada a partir de uma seleção compartilhada.');
   });
 
+  it('Z-176: o shell do link com kit anuncia a caixa e usa o card da caixa', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const token = Buffer.from(JSON.stringify({
+      v: 2,
+      i: [{ id: 'p1', q: 10, k: 'g1', kn: 'Boas-vindas', kq: 1, km: 'Bom trabalho!' }, { id: 'p2', q: 10, k: 'g1', kn: 'Boas-vindas', kq: 2 }],
+    }), 'utf-8').toString('base64url');
+
+    const kit = responseDouble();
+    await handler({ method: 'GET', query: { page: 'compartilhada', s: token } }, kit.response);
+    expect(kit.result.statusCode).toBe(200);
+    expect(kit.result.body).toContain('<title>Kit Boas-vindas — seleção compartilhada | Promo Brindes</title>');
+    expect(kit.result.body).toContain('Bom trabalho!');
+    expect(kit.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/kit-caixa.png"');
+    expect(kit.result.body).not.toContain('hero-gen-z-v2.webp');
+    // O link e pessoal: nem o shell nem o SPA liberam indexacao.
+    expect(kit.result.headers.get('X-Robots-Tag')).toContain('noindex');
+  });
+
+  it('Z-176: link de selecao sem kit mantem titulo e capa padrao', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const token = Buffer.from(JSON.stringify({ v: 2, i: [{ id: 'p1', q: 10 }] }), 'utf-8').toString('base64url');
+
+    const plain = responseDouble();
+    await handler({ method: 'GET', query: { page: 'compartilhada', s: token } }, plain.response);
+    expect(plain.result.statusCode).toBe(200);
+    expect(plain.result.body).toContain('<title>Seleção compartilhada | Promo Brindes</title>');
+    expect(plain.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/hero-gen-z-v2.webp"');
+    expect(plain.result.body).not.toContain('kit-caixa.png');
+  });
+
   it('mantém em public/ um card 1200x630 para cada card do mapa social', () => {
     expect(Object.keys(catalogSocialImages)).toHaveLength(10);
     expect(Object.keys(occasionPreviews)).toHaveLength(33);
@@ -368,6 +400,8 @@ describe('HTML inicial das páginas estáticas', () => {
       ['revista', magazineSocialImage] as const,
       // Z-092: a capa do resultado da campanha também é card social de verdade.
       ['campanha', campaignSocialImage] as const,
+      // Z-176: a caixa fechada do link com kit também é card social de verdade.
+      ['kit', kitBoxSocialImage] as const,
     ];
     for (const [id, path] of entries) {
       const bytes = readFileSync(join(process.cwd(), 'public', path));
