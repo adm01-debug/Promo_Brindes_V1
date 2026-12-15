@@ -1,0 +1,13 @@
+{
+  "id": "minimo-por-produto",
+  "tipo": "minimo",
+  "nome": "Mínimo por produto",
+  "resumo": "Cada produto tem quantidade mínima de personalização; abaixo dela o pedido não entra em produção.",
+  "aplicacoes": [
+    "Todos os produtos personalizáveis"
+  ],
+  "fonte": {
+    "tipo": "catalogo",
+    "referencia": "campo min_quantity do catalogo"
+  }
+}

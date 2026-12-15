@@ -61,6 +61,8 @@ const STATIC_PAGES = [
   { path: '/tendencias', changeFrequency: 'weekly', priority: '0.7' },
   { path: '/quiz', changeFrequency: 'monthly', priority: '0.7' },
   { path: '/escolher', changeFrequency: 'monthly', priority: '0.7' },
+  // Z-270: a tela "me da uma ideia" fica no mesmo nivel do quiz e do modo escolha.
+  { path: '/ideia', changeFrequency: 'monthly', priority: '0.7' },
   { path: '/sobre', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/contato', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/privacidade', changeFrequency: 'yearly', priority: '0.2' },
