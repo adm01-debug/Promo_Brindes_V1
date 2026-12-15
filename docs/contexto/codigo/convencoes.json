@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
    "feat(z220): bloco \"quem atende você\" na página de contato (#688)",
    "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)",
    "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)",
-   "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)",
-   "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)"
+   "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

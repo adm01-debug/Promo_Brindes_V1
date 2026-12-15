@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d3253f87eebf82441fdc9e755c4d946508094ef",
+  "commit": "2ec192e14f34db0f5ebcfbd92c34ac77d0fa019b",
   "branch": "main",
-  "data_commit": "2026-12-15T15:26:54Z",
+  "data_commit": "2026-12-15T16:38:27Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "2ec192e",
+    "data": "2026-12-15",
+    "assunto": "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)"
+   },
    {
     "sha": "8d3253f",
     "data": "2026-12-15",
@@ -126,22 +131,17 @@
     "sha": "546962a",
     "data": "2026-12-13",
     "assunto": "feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)"
-   },
-   {
-    "sha": "3773a76",
-    "data": "2026-12-13",
-    "assunto": "docs(ci): registra que a protecao da main esta com strict desligado (#612)"
    }
   ],
-  "arquivos_mudados_7d": 608,
+  "arquivos_mudados_7d": 609,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 146
+    "mudancas": 147
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 104
+    "mudancas": 106
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 146
+    "mudancas": 147
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -275,7 +275,7 @@
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1564,
+  "arquivos_total": 1566,
   "arquivos_codigo": 829,
-  "linhas_codigo": 119847,
+  "linhas_codigo": 119856,
   "rotas": 52,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
-  "migrations": 101,
+  "migrations": 103,
   "cron_jobs": 0,
   "testes": 474,
   "workflows": 22,
@@ -864,7 +864,7 @@
   },
   "shared/site-database.types.ts": {
    "arquivos": 1,
-   "linhas": 1965
+   "linhas": 1968
   },
   "shared/siteMap.ts": {
    "arquivos": 1,
@@ -900,7 +900,7 @@
   },
   "src/components": {
    "arquivos": 135,
-   "linhas": 13737
+   "linhas": 13740
   },
   "src/context": {
    "arquivos": 13,
@@ -908,7 +908,7 @@
   },
   "src/lib": {
    "arquivos": 250,
-   "linhas": 24083
+   "linhas": 24086
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1134,7 +1134,7 @@
   },
   {
    "arquivo": "shared/site-database.types.ts",
-   "linhas": 1965
+   "linhas": 1968
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

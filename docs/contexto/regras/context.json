@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8d3253f87eebf82441fdc9e755c4d946508094ef",
+  "sha": "2ec192e14f34db0f5ebcfbd92c34ac77d0fa019b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 15:29 UTC",
-  "files_total": 1379,
-  "code_files": 993,
-  "code_lines": 148299,
+  "generated_at": "2026-12-15 17:09 UTC",
+  "files_total": 1381,
+  "code_files": 995,
+  "code_lines": 148422,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "fbcbf5fa67add353",
+ "facts_hash": "984586447a378276",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "languages": {
    ".ts": 494,
    ".tsx": 230,
-   ".sql": 162,
+   ".sql": 164,
    ".mjs": 98,
    ".py": 8,
    ".js": 1
@@ -2492,6 +2492,13 @@
       "fk": "",
       "generated": "",
       "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
+     },
+     {
+      "name": "last_open_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
      }
     ],
     "constraints": [],
@@ -4790,10 +4797,10 @@
     "args": "p_token text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if length(coalesce(p_token, '')) not between 10 and 160 then raise exception using errcode = '22023', message = 'invalid_magazine_token'; end if; update site_private.customer_magazines set open_count = open_count + 1, updated_at = now() where selection_token = p_token and not archived; end;",
+    "body": "begin if length(coalesce(p_token, '')) not between 10 and 160 then raise exception using errcode = '22023', message = 'invalid_magazine_token'; end if; update site_private.customer_magazines set open_count = open_count + 1, last_open_at = now(), updated_at = now() where selection_token = p_token and not archived; end;",
     "raises": [
      "invalid_magazine_token"
     ],
@@ -4917,10 +4924,10 @@
     "args": "p_include_archived boolean default false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+    "src": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_user_id uuid := auth.uid(); begin perform site_private.current_titular_verified_email(); return coalesce(( select jsonb_agg( jsonb_build_object( 'id', revista.id, 'nome', revista.nome, 'modelo', revista.modelo, 'openCount', revista.open_count, 'itemCount', jsonb_array_length(revista.items_snapshot), 'hasLink', revista.selection_token is not null, 'linkToken', revista.selection_token, 'branding', revista.branding, 'archived', revista.archived, 'createdAt', revista.created_at, 'updatedAt', revista.updated_at ) order by revista.created_at desc, revista.id ) from site_private.customer_magazines revista where revista.owner_id = v_user_id and (p_include_archived or not revista.archived) …",
+    "body": "declare v_user_id uuid := auth.uid(); begin perform site_private.current_titular_verified_email(); return coalesce(( select jsonb_agg( jsonb_build_object( 'id', revista.id, 'nome', revista.nome, 'modelo', revista.modelo, 'openCount', revista.open_count, 'lastOpenAt', revista.last_open_at, 'itemCount', jsonb_array_length(revista.items_snapshot), 'hasLink', revista.selection_token is not null, 'linkToken', revista.selection_token, 'branding', revista.branding, 'archived', revista.archived, 'createdAt', revista.created_at, 'updatedAt', revista.updated_at ) order by revista.created_at desc, revista.id ) from site_private.customer_magazines revista where revista.owner_id = v_user_id and (p_includ …",
     "raises": [],
     "tables": [
      "site_private"
@@ -5561,7 +5568,9 @@
    "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
    "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
    "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
-   "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
+   "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
+   "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
+   "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -9214,6 +9223,38 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "service_role, site_api, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "list_my_magazines",
+    "objkind": "function",
+    "roles": "public, anon, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_my_magazines",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql"
    }
   ],
   "raises": [
@@ -9878,11 +9919,6 @@
     "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    },
    {
-    "function": "increment_magazine_open",
-    "msg": "invalid_magazine_token",
-    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
-   },
-   {
     "function": "erase_customer_data",
     "msg": "invalid_erasure_email",
     "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
@@ -9971,6 +10007,11 @@
     "function": "delete_my_magazine",
     "msg": "magazine_id_invalid",
     "src": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql"
+   },
+   {
+    "function": "increment_magazine_open",
+    "msg": "invalid_magazine_token",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
    }
   ],
   "seed": [],
@@ -10035,7 +10076,8 @@
    "table:site_private.customer_mockups": "Mockup \"ver com minha marca\" salvo. Limite 50/conta. ",
    "table:site_private.site_rate_limits": "Contadores de uso por chave e janela deslizante. ",
    "table:site_private.customer_moments": "Datas da empresa salvas pelo titular. Limite 50/conta. ",
-   "column:site_private.shared_selections.logo_consent_at": "Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido."
+   "column:site_private.shared_selections.logo_consent_at": "Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido.",
+   "column:site_private.customer_magazines.last_open_at": "Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu."
   },
   "types_file": "",
   "transitions": [
@@ -12252,7 +12294,7 @@
   {
    "module": "shared",
    "files": 30,
-   "lines": 3827,
+   "lines": 3830,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -12329,8 +12371,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 154,
-   "lines": 27675,
+   "files": 156,
+   "lines": 27789,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -12456,7 +12498,7 @@
   {
    "module": "src/components",
    "files": 135,
-   "lines": 13737,
+   "lines": 13740,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12655,7 +12697,7 @@
   {
    "module": "src/lib",
    "files": 250,
-   "lines": 24083,
+   "lines": 24086,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -23064,6 +23106,10 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    "name": "revista nunca aberta devolve lastOpenAt nulo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
     "name": "dono arquiva a propria revista"
    },
    {
@@ -23080,11 +23126,27 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    "name": "revista arquivada nao grava a data da abertura"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
     "name": "desarquivar devolve a revista para a lista"
    },
    {
     "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
     "name": "increment_magazine_open conta as aberturas do link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    "name": "increment_magazine_open grava a data da abertura mais recente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    "name": "data da abertura e posterior a criacao da revista"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    "name": "list_my_magazines expoe a data da ultima abertura"
    },
    {
     "file": "site-supabase/supabase/tests/database/account_magazines.test.sql",
@@ -43288,10 +43350,10 @@
     "args": "p_token text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if length(coalesce(p_token, '')) not between 10 and 160 then raise exception using errcode = '22023', message = 'invalid_magazine_token'; end if; update site_private.customer_magazines set open_count = open_count + 1, updated_at = now() where selection_token = p_token and not archived; end;",
+    "body": "begin if length(coalesce(p_token, '')) not between 10 and 160 then raise exception using errcode = '22023', message = 'invalid_magazine_token'; end if; update site_private.customer_magazines set open_count = open_count + 1, last_open_at = now(), updated_at = now() where selection_token = p_token and not archived; end;",
     "raises": [
      "invalid_magazine_token"
     ],
@@ -43415,10 +43477,10 @@
     "args": "p_include_archived boolean default false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+    "src": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_user_id uuid := auth.uid(); begin perform site_private.current_titular_verified_email(); return coalesce(( select jsonb_agg( jsonb_build_object( 'id', revista.id, 'nome', revista.nome, 'modelo', revista.modelo, 'openCount', revista.open_count, 'itemCount', jsonb_array_length(revista.items_snapshot), 'hasLink', revista.selection_token is not null, 'linkToken', revista.selection_token, 'branding', revista.branding, 'archived', revista.archived, 'createdAt', revista.created_at, 'updatedAt', revista.updated_at ) order by revista.created_at desc, revista.id ) from site_private.customer_magazines revista where revista.owner_id = v_user_id and (p_include_archived or not revista.archived) …",
+    "body": "declare v_user_id uuid := auth.uid(); begin perform site_private.current_titular_verified_email(); return coalesce(( select jsonb_agg( jsonb_build_object( 'id', revista.id, 'nome', revista.nome, 'modelo', revista.modelo, 'openCount', revista.open_count, 'lastOpenAt', revista.last_open_at, 'itemCount', jsonb_array_length(revista.items_snapshot), 'hasLink', revista.selection_token is not null, 'linkToken', revista.selection_token, 'branding', revista.branding, 'archived', revista.archived, 'createdAt', revista.created_at, 'updatedAt', revista.updated_at ) order by revista.created_at desc, revista.id ) from site_private.customer_magazines revista where revista.owner_id = v_user_id and (p_includ …",
     "raises": [],
     "tables": [
      "site_private"
@@ -44192,11 +44254,6 @@
     "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
    },
    {
-    "function": "increment_magazine_open",
-    "msg": "invalid_magazine_token",
-    "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
-   },
-   {
     "function": "erase_customer_data",
     "msg": "invalid_erasure_email",
     "src": "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql"
@@ -44285,6 +44342,11 @@
     "function": "delete_my_magazine",
     "msg": "magazine_id_invalid",
     "src": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql"
+   },
+   {
+    "function": "increment_magazine_open",
+    "msg": "invalid_magazine_token",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
    }
   ],
   "db_generated": [],
@@ -49057,6 +49119,38 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "service_role, site_api, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "list_my_magazines",
+    "objkind": "function",
+    "roles": "public, anon, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_my_magazines",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql"
    }
   ],
   "guards": [],
@@ -55063,7 +55157,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 1965,
+   "lines": 1968,
    "exports": [
     "type Json",
     "type Database",
@@ -55818,9 +55912,19 @@
    "lines": 42,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql": {
+   "path": "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
+   "lines": 44,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql": {
+   "path": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
+   "lines": 48,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_magazines.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_magazines.test.sql",
-   "lines": 181,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "list_my_magazines existe",
@@ -55848,12 +55952,17 @@
     "token de link fora do formato e recusado",
     "revista sem itens e recusada",
     "duas revistas ativas na conta",
+    "revista nunca aberta devolve lastOpenAt nulo",
     "dono arquiva a propria revista",
     "revista arquivada sai da lista ativa",
     "lista com arquivadas traz as duas",
     "abertura de revista arquivada nao e contada",
+    "revista arquivada nao grava a data da abertura",
     "desarquivar devolve a revista para a lista",
     "increment_magazine_open conta as aberturas do link",
+    "increment_magazine_open grava a data da abertura mais recente",
+    "data da abertura e posterior a criacao da revista",
+    "list_my_magazines expoe a data da ultima abertura",
     "copia recebe nome de copia",
     "copia leva o snapshot inteiro",
     "copia comeca em zero aberturas",
@@ -59003,7 +59112,7 @@
   },
   "src/components/account/MyMagazines.test.tsx": {
    "path": "src/components/account/MyMagazines.test.tsx",
-   "lines": 224,
+   "lines": 227,
    "is_test": true,
    "tests": [
     "MyMagazines",
@@ -63433,7 +63542,7 @@
   },
   "src/lib/magazines.ts": {
    "path": "src/lib/magazines.ts",
-   "lines": 190,
+   "lines": 193,
    "exports": [
     "const MAX_MAGAZINES",
     "const MAGAZINE_NAME_MAX",
@@ -70672,10 +70781,29 @@
   }
  },
  "git": {
-  "sha": "8d3253f87eebf82441fdc9e755c4d946508094ef",
+  "sha": "2ec192e14f34db0f5ebcfbd92c34ac77d0fa019b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2ec192e",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
+     "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
+     "site-supabase/supabase/tests/database/account_magazines.test.sql",
+     "src/components/account/MyMagazines.test.tsx",
+     "src/components/account/MyMagazines.tsx",
+     "src/lib/magazines.ts"
+    ]
+   },
    {
     "sha": "8d3253f",
     "date": "2026-12-15",
@@ -71344,64 +71472,6 @@
     "files": [
      "tests/site-origin-unico.node.mjs"
     ]
-   },
-   {
-    "sha": "238e260",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/audits/zero-perda/2026-12-14-reauditoria-descartados.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/06-lotes-e-anexos.md",
-     "e2e/feed-a11y.mobile.spec.ts",
-     "e2e/feed-shell.mobile.spec.ts",
-     "e2e/feed-to-briefing.mobile.spec.ts",
-     "e2e/feed-viewports.mobile.spec.ts",
-     "e2e/helpers/overflow.ts",
-     "e2e/viewports.spec.ts",
-     "e2e/web-vitals.spec.ts",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/components/MobileHomeGate.test.tsx",
-     "src/components/MobileHomeGate.tsx",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteReasonPicker.tsx",
-     "src/components/feed/FeedBar.test.tsx",
-     "src/components/feed/FeedBar.tsx",
-     "src/components/feed/FeedItemActions.test.tsx",
-     "src/components/feed/FeedItemActions.tsx",
-     "src/components/feed/FeedShell.test.tsx",
-     "src/components/feed/FeedShell.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/useFeedSource.ts",
-     "src/components/media/ShortVideo.test.tsx",
-     "src/components/media/ShortVideo.tsx",
-     "src/context/QuoteCartContext.tsx",
-     "src/context/quoteCart.ts",
-     "src/context/quoteCartReducer.ts",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/feedClassic.test.ts",
-     "src/lib/feedClassic.ts",
-     "src/lib/feedRanking.test.ts",
-     "src/lib/feedRanking.ts",
-     "src/lib/feedViews.test.ts",
-     "src/lib/feedViews.ts",
-     "src/lib/personalDataReset.test.ts",
-     "src/lib/personalDataReset.ts",
-     "src/lib/quoteItems.test.ts",
-     "src/lib/quoteItems.ts",
-     "src/lib/shareLanding.test.ts",
-     "src/lib/shareLanding.ts",
-     "src/lib/soundSession.ts",
-     "src/lib/storageKeys.ts",
-     "src/pages/QuotePage.tsx",
-     "src/styles.css",
-     "src/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -71411,30 +71481,38 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    15
+    14
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    13
+    12
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
     9
    ],
    [
-    "src/components/QuoteDrawer.tsx",
-    8
-   ],
-   [
     "docs/plano-z/02-blocos-C-D.md",
     8
    ],
    [
-    "src/styles.css",
+    "src/components/QuoteDrawer.tsx",
     7
    ],
    [
-    "src/lib/analytics.ts",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    6
+   ],
+   [
+    "src/components/account/MyMagazines.test.tsx",
+    6
+   ],
+   [
+    "src/components/account/MyMagazines.tsx",
+    6
+   ],
+   [
+    "src/styles.css",
     6
    ],
    [
@@ -71446,19 +71524,7 @@
     5
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    5
-   ],
-   [
-    "src/App.tsx",
-    5
-   ],
-   [
-    "src/components/account/MyMagazines.test.tsx",
-    5
-   ],
-   [
-    "src/components/account/MyMagazines.tsx",
+    "src/lib/analytics.ts",
     5
    ],
    [
@@ -71470,19 +71536,23 @@
     4
    ],
    [
+    "src/App.tsx",
+    4
+   ],
+   [
     "docs/plano-z/03-blocos-E-F.md",
     4
    ],
    [
-    "src/components/feed/useFeedSource.ts",
-    4
-   ],
-   [
-    "src/pages/QuizPage.tsx",
+    "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "shared/site-database.types.ts",
+    3
+   ],
+   [
+    "src/pages/QuizPage.tsx",
     3
    ]
   ]

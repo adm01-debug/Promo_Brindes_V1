@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d3253f87e` · branch `main` · 2026-12-15 15:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ec192e14f` · branch `main` · 2026-12-15 17:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -17,7 +17,7 @@
 | `site_private.customer_brand_kits` | Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta.  | 8 colunas | migration |
 | `site_private.customer_briefing_assets` | Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até existir análise estrutural/CDR isolada e antimalware. | 12 colunas | migration |
 | `site_private.customer_kits` | Kit de brindes montado pelo titular. Limite 20/conta.  | 10 colunas | migration |
-| `site_private.customer_magazines` | Revista digital gerada pelo titular. Limite 20/conta.  | 11 colunas | migration |
+| `site_private.customer_magazines` | Revista digital gerada pelo titular. Limite 20/conta.  | 12 colunas | migration |
 | `site_private.customer_mockups` | Mockup "ver com minha marca" salvo. Limite 50/conta.  | 7 colunas | migration |
 | `site_private.customer_moments` | Datas da empresa salvas pelo titular. Limite 50/conta.  | 8 colunas | migration |
 | `site_private.customer_occasion_favorites` | IDs de datas comemorativas escolhidas pelo titular. A lista editorial fica no frontend; a conta guarda somente o ID e o vínculo é apagado com auth.users. | 4 colunas | migration |

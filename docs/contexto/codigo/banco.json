@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 101,
+ "migrations": 103,
  "seeds": [],
  "avisos": [
   "5 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1418,6 +1418,13 @@
      "default": "'[]'",
      "ref": null
     },
+    "last_open_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "modelo": {
      "tipo": "text",
      "nn": true,
@@ -1485,6 +1492,7 @@
     "created_at": "string",
     "id": "string",
     "items_snapshot": "Json",
+    "last_open_at": "string | null",
     "modelo": "string",
     "nome": "string",
     "open_count": "number",

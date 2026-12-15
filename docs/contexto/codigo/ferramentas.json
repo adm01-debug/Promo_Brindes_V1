@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (724)",
    "Markdown (228)",
-   "SQL (162)",
+   "SQL (164)",
    "JavaScript (99)",
    "JSON (71)",
    "YAML (26)",
@@ -971,7 +971,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 603
+   "linhas": 604
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",

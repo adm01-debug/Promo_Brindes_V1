@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d3253f87e` · branch `main` · 2026-12-15 15:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ec192e14f` · branch `main` · 2026-12-15 17:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -749,7 +749,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_site_contact_request` | client_request_id_conflict | `site-supabase/supabase/migrations/20261209180000_add_privacy_notice_versions.sql` |
 | `check_site_rate_limit` | invalid_rate_limit_key | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `check_site_rate_limit` | invalid_rate_limit_params | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
-| `increment_magazine_open` | invalid_magazine_token | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `erase_customer_data` | invalid_erasure_email | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `save_my_brand_kit` | brand_kit_name_invalid | `site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql` |
 | `save_my_brand_kit` | brand_kit_colors_invalid | `site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql` |
@@ -768,6 +767,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `duplicate_my_magazine` | magazine_limit_reached | `site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql` |
 | `set_my_magazine_archived` | magazine_id_invalid | `site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql` |
 | `delete_my_magazine` | magazine_id_invalid | `site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql` |
+| `increment_magazine_open` | invalid_magazine_token | `site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2057,7 +2057,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4770 testes em 458 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4775 testes em 458 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2073,10 +2073,10 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 53 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
 | `site-supabase/supabase/tests/database/brand_studio.test.sql` | 52 | customer_brand_kits existe · customer_kits existe · customer_magazines existe · customer_mockups existe … |
 | `src/lib/analytics.test.ts` | 50 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
+| `site-supabase/supabase/tests/database/account_magazines.test.sql` | 49 | list_my_magazines existe · save_my_magazine existe · duplicate_my_magazine existe · set_my_magazine_archived existe … |
 | `site-supabase/supabase/tests/database/pii_read_audit.test.sql` | 48 | anon não lê a trilha de leitura de PII · authenticated não lê a trilha de leitura de PII · site_api não lê a trilha de leitura de PII (só grava via RPC) · service_role lê a trilha de leitura de PII … |
 | `site-supabase/supabase/tests/database/notification_outbox.test.sql` | 47 | fila possui agenda de nova tentativa · fila identifica a reivindicação ativa (R04) · novo orçamento alimenta a fila na mesma transação · anon não reivindica notificações … |
 | `tests/api/lead-requests.test.ts` | 45 | APIs de leads isoladas · registra contato normalizado pelo RPC server-side · aceita  · exige telefone quando o canal escolhido é WhatsApp (D6) … |
-| `site-supabase/supabase/tests/database/account_magazines.test.sql` | 44 | list_my_magazines existe · save_my_magazine existe · duplicate_my_magazine existe · set_my_magazine_archived existe … |
 | `site-supabase/supabase/tests/database/contact_backoffice.test.sql` | 43 | trilha comercial tem contact_request_id · contact_request_id é opcional · quote_request_id deixa de ser NOT NULL · contact_request_id referencia contact_requests … |
 | `site-supabase/supabase/tests/database/storage_authenticated_rls.test.sql` | 43 | bucket privado tem exatamente 3 policies próprias (leitura, upload, exclusão) · as 3 policies valem só para authenticated (nem anon, nem service_role) · RLS está habilitada em storage.objects · authenticated não tem BYPASSRLS — o papel testado aqui é o que roda em produção … |
 | `site-supabase/supabase/tests/database/customer_portal.test.sql` | 41 | orçamento possui titular autenticado opcional · perfil do cliente existe no schema privado · linha do tempo existe no schema privado · metadados de propostas existem no schema privado … |

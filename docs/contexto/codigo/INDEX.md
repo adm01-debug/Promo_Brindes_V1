@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d3253f87eebf82441fdc9e755c4d946508094ef` (2026-12-15T15:26:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2ec192e14f34db0f5ebcfbd92c34ac77d0fa019b` (2026-12-15T16:38:27Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (724), Markdown (228), SQL (162), JavaScript (99), JSON (71), YAML (26), CSS (22), Python (8)
+- linguagens: TypeScript (724), Markdown (228), SQL (164), JavaScript (99), JSON (71), YAML (26), CSS (22), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1564 |
+| arquivos_total | 1566 |
 | arquivos_codigo | 829 |
-| linhas_codigo | 119847 |
+| linhas_codigo | 119856 |
 | rotas | 52 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 20 |
 | edge_functions | 0 |
 | tabelas | 34 |
-| migrations | 101 |
+| migrations | 103 |
 | cron_jobs | 0 |
 | testes | 474 |
 | workflows | 22 |
@@ -197,7 +197,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (146)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (147)
 - scripts/check-performance-budget.mjs (54)
 - e2e/smoke.spec.ts (48)
 - src/styles.css (46)
@@ -375,7 +375,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (143 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (99 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
-- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (603 linhas)
+- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (604 linhas)
 - `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (348 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (85 linhas)
@@ -452,6 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `2ec192e` feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)
 - 2026-12-15 `8d3253f` feat(z220): bloco "quem atende você" na página de contato (#688)
 - 2026-12-15 `15ad96f` feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)
 - 2026-12-15 `69a4df4` feat(z-270): tela "Me da uma ideia" ligada ponta a ponta (#683)
@@ -466,7 +467,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `7171336` fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)
 - 2026-12-14 `c1635a2` feat(z-194): logo do link so com consentimento explicito do titular (#659)
 - 2026-12-14 `79d1ece` chore(deps): bump the actions-minor-and-patch group across 2 directories with 1 update (#629)
-- 2026-12-14 `e3a8bb8` feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

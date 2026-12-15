@@ -4291,7 +4291,7 @@
     "setMyMagazineArchived"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 193,
    "tabelas": [],
    "rpcs": [
     "delete_my_magazine",
