@@ -212,3 +212,24 @@ export async function analyzeLogo(
     drawable.release();
   }
 }
+
+/**
+ * Z-245: de onde o logo da marca sai para compor a previa. Sem conta, usa o
+ * rascunho local (data URL, nunca sai do aparelho). Com conta, assina o blob
+ * do titular pelo mesmo bucket privado dos anexos.
+ */
+export async function brandLogoSource(marca: { id: string | null; logoAssetId: string | null; logoDataUrl: string | null } | null | undefined): Promise<string | null> {
+  if (!marca) return null;
+  if (marca.logoDataUrl) return marca.logoDataUrl;
+  if (!marca.id || !marca.logoAssetId) return null;
+  const { BRIEFING_ASSET_BUCKET, listMyBriefingAssets } = await import('./briefingAssets');
+  const { siteSupabase } = await import('./siteSupabase');
+  const supabase = siteSupabase;
+  if (!supabase) return null;
+  const assets = await listMyBriefingAssets();
+  const asset = assets.find((item) => item.id === marca.logoAssetId);
+  if (!asset) return null;
+  const { data, error } = await supabase.storage.from(BRIEFING_ASSET_BUCKET).createSignedUrl(asset.path, 600);
+  if (error || !data?.signedUrl) return null;
+  return data.signedUrl;
+}
