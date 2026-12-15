@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, RotateCcw, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { publicPageMeta } from '../../shared/pageMeta';
@@ -19,6 +19,10 @@ import {
 import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/campaignResult';
 import { useCatalog } from '../lib/hooks';
 import { STORAGE_KEYS } from '../lib/storageKeys';
+import { previewItemsFromProducts } from '../lib/magazinePreview';
+import { readMagazineModel } from '../lib/magazineModelPreference';
+import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
+import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import './quiz.css';
 
 const ANSWERS_KEY = STORAGE_KEYS.quizAnswers.name;
@@ -93,6 +97,8 @@ export default function QuizPage() {
     const saved = readState();
     return !saved.done && (saved.step > 0 || Boolean(saved.deadline) || Boolean(saved.campaignName));
   });
+  const [openingMagazine, setOpeningMagazine] = useState(false);
+  const [magazineStatus, setMagazineStatus] = useState('');
   const step = STEPS[state.step] ?? STEPS[0]!;
   const result = useMemo(() => campaignResult(state.selection, state.campaignName), [state.selection, state.campaignName]);
   const products = useCatalog(
@@ -162,6 +168,32 @@ export default function QuizPage() {
     update({ ...EMPTY_STATE });
   }
 
+  // Z-195: o resultado do quiz também é uma seleção — a revista mostra os seis
+  // produtos sugeridos no modelo já escolhido, sem gravar nada na seleção de
+  // quem está olhando (mesmo link persistente do Compartilhar).
+  async function openMagazine() {
+    if (openingMagazine) return;
+    const suggested = products.data.products;
+    if (!suggested.length) {
+      setMagazineStatus('Sem produtos para montar a revista agora. Tente de novo em instantes.');
+      return;
+    }
+    if (suggested.length > MAX_SHARED_SELECTION_ITEMS) {
+      setMagazineStatus(`A revista aceita até ${MAX_SHARED_SELECTION_ITEMS} itens.`);
+      return;
+    }
+    try {
+      setOpeningMagazine(true);
+      setMagazineStatus('Preparando a revista.');
+      const persistent = await createPersistentSharedSelection(previewItemsFromProducts(suggested));
+      void navigate(`/revista/${persistent.token}?modelo=${encodeURIComponent(readMagazineModel())}`);
+    } catch {
+      setMagazineStatus('Não foi possível abrir a revista agora. Tente de novo.');
+    } finally {
+      setOpeningMagazine(false);
+    }
+  }
+
 
   if (state.done) {
     return (
@@ -210,9 +242,20 @@ export default function QuizPage() {
               Ver produtos para esta campanha <ArrowRight aria-hidden />
             </button>
             <Link className="quiz-actions__secondary" to="/montar-kit">Montar um kit</Link>
+            {persistentSharedSelectionsEnabled && products.data.products.length > 0 && (
+              <button
+                type="button"
+                className="quiz-actions__secondary"
+                onClick={() => void openMagazine()}
+                disabled={openingMagazine}
+              >
+                <BookOpen aria-hidden /> {openingMagazine ? 'Preparando a revista…' : 'Ver como revista'}
+              </button>
+            )}
             <button type="button" className="quiz-actions__link" onClick={reset}>
               <RotateCcw aria-hidden /> Refazer o quiz
             </button>
+            <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
           </div>
 
           <section className="quiz-products" aria-labelledby="quiz-products-title">

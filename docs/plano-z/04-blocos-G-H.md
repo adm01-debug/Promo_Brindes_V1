@@ -111,7 +111,7 @@ Toca: `src/components/magazine/LogoConsentField.tsx`, `src/lib/magazineLogo.ts`,
 
 ### Z-195 · Revista no feed e no fim do swipe/quiz
 Depende: Z-193, Z-116, Z-090 · Gate: C
-- [ ] "Ver como revista" em todo lugar que termina com seleção
+- [x] "Ver como revista" em todo lugar que termina com seleção (`src/lib/magazinePreview.ts`, `src/pages/QuizPage.tsx`, `src/pages/KitBuilderPage.tsx`)
 
 ### Z-196 · Eventos da revista
 Depende: Z-008 · Gate: C

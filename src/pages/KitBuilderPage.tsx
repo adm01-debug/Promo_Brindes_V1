@@ -1,4 +1,4 @@
-import { ArrowRight, Check, PackagePlus, Plus, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, PackagePlus, Plus, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -15,6 +15,9 @@ import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
 import { navLabelFor } from '../lib/navigation';
 import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
+import { readMagazineModel } from '../lib/magazineModelPreference';
+import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
+import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -80,6 +83,9 @@ export default function KitBuilderPage() {
   // por clique e o total da consulta diz se ainda há mais.
   const [resultadosVisiveis, setResultadosVisiveis] = useState(12);
   const [error, setError] = useState('');
+  // Z-195: a composição termina numa seleção, então também abre a revista.
+  const [openingMagazine, setOpeningMagazine] = useState(false);
+  const [magazineStatus, setMagazineStatus] = useState('');
   // N-155: remover um componente tem volta, como a seleção de produtos.
   const [removido, setRemovido] = useState<{ slotId: string; product: SelectedComponent['product']; unitsPerKit: number } | null>(null);
   const slotButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -175,6 +181,36 @@ export default function KitBuilderPage() {
     event.preventDefault();
     setQuery(searchInput.trim().slice(0, 80));
     setResultadosVisiveis(12);
+  }
+
+  // Z-195: a revista da composição usa o mesmo link persistente do Compartilhar,
+  // no modelo já escolhido na prévia, sem gravar nada na seleção de quem olha.
+  async function openCompositionMagazine() {
+    if (openingMagazine) return;
+    const items = buildKitQuoteItems({
+      id: randomUuid(),
+      name: kitName.trim() || 'Composição do kit',
+      quantity: kitQuantity,
+      components,
+    });
+    if (!items.length) {
+      setMagazineStatus('Confira a composição e a quantidade: a revista precisa do kit completo.');
+      return;
+    }
+    if (items.length > MAX_SHARED_SELECTION_ITEMS) {
+      setMagazineStatus(`A revista aceita até ${MAX_SHARED_SELECTION_ITEMS} itens.`);
+      return;
+    }
+    try {
+      setOpeningMagazine(true);
+      setMagazineStatus('Preparando a revista.');
+      const persistent = await createPersistentSharedSelection(items);
+      void navigate(`/revista/${persistent.token}?modelo=${encodeURIComponent(readMagazineModel())}`);
+    } catch {
+      setMagazineStatus('Não foi possível abrir a revista agora. Tente de novo.');
+    } finally {
+      setOpeningMagazine(false);
+    }
   }
 
   function addKitToBriefing() {
@@ -311,6 +347,12 @@ export default function KitBuilderPage() {
           )}
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}
           <button className="button button--green button--large" type="button" onClick={addKitToBriefing} disabled={!complete || kitQuantity < minimum}><ShoppingBag /> Levar para o briefing <ArrowRight /></button>
+          {persistentSharedSelectionsEnabled && components.length > 1 && (
+            <button className="button button--outline" type="button" onClick={() => void openCompositionMagazine()} disabled={openingMagazine || !complete || kitQuantity < minimum}>
+              <BookOpen size={16} aria-hidden="true" /> {openingMagazine ? 'Preparando a revista…' : 'Ver a composição como revista'}
+            </button>
+          )}
+          <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
         </aside>
       </div>
     </>
