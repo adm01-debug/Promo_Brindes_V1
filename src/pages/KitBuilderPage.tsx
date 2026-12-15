@@ -113,6 +113,8 @@ export default function KitBuilderPage() {
   // Z-172/Z-173: cabe ou nao cabe e afirmacao sobre o catalogo real, nao sobre
   // uma caixa inventada: usa as medidas de cada produto e diz quando falta.
   const box = kitBoxEstimate(components);
+  // Z-171: o modelo sugere CATEGORIA no espaco ativo, nunca um SKU.
+  const suggestedCategories = template.suggests?.[activeSlotId] ?? [];
 
   useEffect(() => {
     setKitQuantity((current) => Math.max(minimum, Math.min(maximum, Math.round(current) || minimum)));
@@ -284,7 +286,7 @@ export default function KitBuilderPage() {
               // Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode
               // parecer travada depois do clique (N-146).
               const destacada = item.id === template.id;
-              return <button key={item.id} type="button" className={destacada ? 'is-active' : ''} onClick={() => selectTemplate(item.id)} aria-pressed={destacada}><span>{item.slots.some((slot) => slot.optional) ? `${item.slots.filter((slot) => !slot.optional).length} a ${item.slots.length}` : item.slots.length} itens</span><strong>{item.name}</strong><small>{item.description}</small>{item.id === template.id && <Check aria-hidden="true" />}</button>;
+              return <button key={item.id} type="button" className={destacada ? 'is-active' : ''} onClick={() => selectTemplate(item.id)} aria-pressed={destacada}><span>{item.slots.some((slot) => slot.optional) ? `${item.slots.filter((slot) => !slot.optional).length} a ${item.slots.length}` : item.slots.length} itens</span><strong>{item.name}</strong><small>{item.description}</small>{item.occasion ? <em>{item.occasion}</em> : null}{item.id === template.id && <Check aria-hidden="true" />}</button>;
             })}
           </div>
           <div className="kit-builder__identity"><label>Nome da composição<input value={kitName} maxLength={100} onChange={(event) => { setKitName(event.target.value); setError(''); }} /></label><label>Quantidade de kits<input type="number" step="1" min={minimum} max={maximum} value={kitQuantityDraft ?? kitQuantity} onChange={(event) => setKitQuantityDraft(event.target.value.replace(/\D/g, ''))} onBlur={() => { if (kitQuantityDraft === null) return; setKitQuantity(Math.max(minimum, Math.min(maximum, Math.round(Number(kitQuantityDraft)) || minimum))); setKitQuantityDraft(null); }} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /></label></div>
@@ -305,6 +307,9 @@ export default function KitBuilderPage() {
 
         <section className="kit-builder__catalog" aria-labelledby="kit-catalog-title">
           <div className="section-heading"><span className="section-kicker">{filledSlots.length === template.slots.length ? <Check aria-hidden="true" size={13} /> : null} 02 · Produtos reais <small className="kit-step-state">{filledSlots.length} de {template.slots.length} espaços preenchidos</small></span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
+          {suggestedCategories.length > 0 && (
+            <p className="kit-builder__suggestion">Para este espaço, este modelo costuma pedir {suggestedCategories.join(', ')}. A busca mostra o catálogo inteiro — o espaço aceita qualquer referência.</p>
+          )}
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
           {catalog.error && <div className="kit-builder-state" role="alert">{catalog.error}</div>}

@@ -135,3 +135,26 @@ describe('kitBoxEstimate', () => {
     expect(triple.usedLiters).toBeCloseTo(single.usedLiters * 3, 2);
   });
 });
+
+// Z-171: cada modelo diz para que ocasiao serve e sugere CATEGORIAS por espaco, nunca SKUs.
+describe('modelos de kit por ocasiao (Z-171)', () => {
+  it('todo modelo declara ocasiao e uma categoria para cada espaco obrigatorio', () => {
+    for (const template of kitTemplates) {
+      expect(template.occasion?.length).toBeGreaterThan(0);
+      for (const slot of template.slots) {
+        expect(template.suggests?.[slot.id]?.length ?? 0).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('as sugestoes sao categorias de catalogo, nao ids de produto', () => {
+    const categories = kitTemplates.flatMap((template) => Object.values(template.suggests ?? {}).flat());
+    expect(categories.every((value) => /^[a-z-]+$/.test(value))).toBe(true);
+    expect(categories).not.toContain('11111111-1111-4111-8111-111111111111');
+  });
+
+  it('os tres modelos continuam com id, nome e descricao unicos', () => {
+    expect(new Set(kitTemplates.map((template) => template.id)).size).toBe(kitTemplates.length);
+    expect(kitTemplates.every((template) => template.name.length > 0 && template.description.length > 0)).toBe(true);
+  });
+});

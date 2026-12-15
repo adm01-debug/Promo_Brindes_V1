@@ -2,15 +2,45 @@ import type { CatalogProduct, QuoteItem } from '../types';
 import { MAX_QUOTE_ITEMS, normalizeQuoteItems } from './quoteItems';
 
 export interface KitSlotDefinition { id: string; label: string; optional?: boolean; }
-export interface KitTemplate { id: string; name: string; description: string; slots: KitSlotDefinition[]; }
+export interface KitTemplate {
+  id: string;
+  name: string;
+  description: string;
+  slots: KitSlotDefinition[];
+  /** Z-171: a ocasiao em que este modelo faz sentido, na linguagem de quem compra. */
+  occasion?: string;
+  /** Z-171: categorias do catalogo que costumam preencher cada espaco. Nunca SKUs. */
+  suggests?: Record<string, string[]>;
+}
 export interface KitComponent { slotId: string; slotLabel: string; product: CatalogProduct; unitsPerKit: number; }
 
 // Estruturas neutras de briefing: não recomendam SKU, preço, embalagem ou regra
 // comercial. A pessoa escolhe cada produto no catálogo público.
 export const kitTemplates: KitTemplate[] = [
-  { id: 'essencial', name: 'Dupla essencial', description: 'Dois componentes para uma composição direta.', slots: [{ id: 'principal', label: 'Item principal' }, { id: 'apoio', label: 'Item complementar' }] },
-  { id: 'experiencia', name: 'Trio de experiência', description: 'Três pontos de contato para ampliar a experiência.', slots: [{ id: 'principal', label: 'Item principal' }, { id: 'rotina', label: 'Item de rotina' }, { id: 'surpresa', label: 'Item surpresa' }] },
-  { id: 'completo', name: 'Composição flexível', description: 'Dois componentes essenciais e até dois extras opcionais.', slots: [{ id: 'principal', label: 'Item principal' }, { id: 'rotina', label: 'Item de rotina' }, { id: 'apoio', label: 'Item complementar', optional: true }, { id: 'surpresa', label: 'Item surpresa', optional: true }] },
+  {
+    id: 'essencial',
+    name: 'Dupla essencial',
+    description: 'Dois componentes para uma composição direta.',
+    occasion: 'Boas-vindas e home office',
+    slots: [{ id: 'principal', label: 'Item principal' }, { id: 'apoio', label: 'Item complementar' }],
+    suggests: { principal: ['canecas', 'garrafas'], apoio: ['cadernos', 'canetas'] },
+  },
+  {
+    id: 'experiencia',
+    name: 'Trio de experiência',
+    description: 'Três pontos de contato para ampliar a experiência.',
+    occasion: 'Onboarding, evento e comemoração',
+    slots: [{ id: 'principal', label: 'Item principal' }, { id: 'rotina', label: 'Item de rotina' }, { id: 'surpresa', label: 'Item surpresa' }],
+    suggests: { principal: ['mochilas', 'garrafas'], rotina: ['cadernos', 'canetas'], surpresa: ['doces', 'acessorios'] },
+  },
+  {
+    id: 'completo',
+    name: 'Composição flexível',
+    description: 'Dois componentes essenciais e até dois extras opcionais.',
+    occasion: 'Fim de ano, press kit e kit de cliente',
+    slots: [{ id: 'principal', label: 'Item principal' }, { id: 'rotina', label: 'Item de rotina' }, { id: 'apoio', label: 'Item complementar', optional: true }, { id: 'surpresa', label: 'Item surpresa', optional: true }],
+    suggests: { principal: ['mochilas', 'garrafas'], rotina: ['cadernos'], apoio: ['acessorios'], surpresa: ['doces', 'eletronicos'] },
+  },
 ];
 
 export function missingRequiredKitSlots(template: KitTemplate, components: KitComponent[]): KitSlotDefinition[] {
