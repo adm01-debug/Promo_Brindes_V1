@@ -2723,7 +2723,9 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-builder-hero p { max-width: 690px; margin: 0; color: #c8cbc7; font-size: 1rem; line-height: 1.7; }
 .kit-builder { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .72fr); gap: 56px; padding-block: 70px 150px; }
 .kit-builder__config { grid-column: 1; grid-row: 1; }
-.kit-builder__catalog { grid-column: 1 / -1; grid-row: 2; }
+/* O catalogo ocupa so a coluna do conteudo: o resumo sticky flutua sobre a coluna 2 e,
+   em tela larga, cobria os cards da grade de produtos e bloqueava o clique. */
+.kit-builder__catalog { grid-column: 1; grid-row: 2; }
 .kit-builder .section-heading { margin-bottom: 25px; }
 /* N-146: a troca de estrutura nomeia o que sai antes de descartar escolhas. */
 .kit-template-warning {
