@@ -1783,6 +1783,7 @@
    "redireciona": null,
    "hooks": [
     "useAllCategories",
+    "useBrandKit",
     "useCallback",
     "useCatalog",
     "useCategories",
@@ -1804,6 +1805,7 @@
    ],
    "hooks_locais": [
     "useAllCategories",
+    "useBrandKit",
     "useCatalog",
     "useCategories",
     "useDialogLayer",
@@ -1812,7 +1814,16 @@
     "useQuoteCart"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
@@ -1822,7 +1833,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 78
   },
   {
    "protegida": false,

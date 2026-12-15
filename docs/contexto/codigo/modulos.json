@@ -771,25 +771,38 @@
   },
   {
    "modulo": "components/product",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 3,
-   "linhas": 416,
+   "linhas": 517,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 5,
    "hooks_locais": [
+    "useBrandKit",
     "useDialogLayer"
    ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
     "VITE_PRODUCT_CATALOG_RESOURCE",
     "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SITE_SUPABASE_URL"
    ],
    "flags": [
@@ -809,7 +822,9 @@
    ],
    "depende_de_modulos": [
     "components",
-    "lib"
+    "context",
+    "lib",
+    "lib/mockup"
    ],
    "pacotes_externos": [
     "lucide-react",
@@ -932,6 +947,7 @@
     "components/account",
     "components/brand",
     "components/feed",
+    "components/product",
     "lib",
     "pages"
    ],
@@ -946,7 +962,7 @@
    "modulo": "lib",
    "arquivos": 131,
    "testes": 112,
-   "linhas": 14694,
+   "linhas": 14715,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1169,6 +1185,36 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/mockup",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 117,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/product"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/pg4",
    "arquivos": 3,
    "testes": 0,
@@ -1220,7 +1266,7 @@
    "modulo": "pages",
    "arquivos": 32,
    "testes": 34,
-   "linhas": 8508,
+   "linhas": 8515,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

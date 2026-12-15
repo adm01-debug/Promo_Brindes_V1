@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ec192e14f` · branch `main` · 2026-12-15 17:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `920c2d2dde` · branch `main` · 2026-12-15 17:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -153,6 +153,9 @@ _nenhum item encontrado_
 | status | valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `working` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx`<br>`compara:src/components/product/DownloadPackLink.tsx` |
 | status | valor `error` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/DownloadPackButton.tsx`<br>`compara:src/components/product/DownloadPackLink.tsx` |
+| status | valor `idle` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
+| status | valor `gerando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
+| status | valor `erro` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
 | status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
 | status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
 | status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |

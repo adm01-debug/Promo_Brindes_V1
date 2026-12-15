@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 204,
+ "total": 205,
  "por_camada": {
   "api": 61,
   "context": 4,
-  "lib": 136,
+  "lib": 137,
   "python": 3
  },
  "arquivos": [
@@ -2017,10 +2017,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components",
     "components/account",
+    "components/product",
     "context"
    ],
    "coberto_por_testes": 1,
@@ -2282,6 +2283,7 @@
     "LogoAnalysis",
     "LogoRejection",
     "analyzeLogo",
+    "brandLogoSource",
     "draftIsComplete",
     "hasSavedBrandKit",
     "logoRejection",
@@ -2290,7 +2292,7 @@
     "writeBrandKitDraft"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 236,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2299,9 +2301,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/brand",
+    "components/product",
     "context",
     "lib",
     "pages"
@@ -2381,7 +2384,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components",
     "lib",
@@ -4315,6 +4318,39 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/mockup/compose.ts",
+   "camada": "lib",
+   "exports": [
+    "BrandLogo",
+    "COMPOSE_MAX_SIDE",
+    "ComposeInput",
+    "LogoArea",
+    "PHOTO_FETCH_MAX_SIDE",
+    "composeMockup",
+    "composeUnavailable",
+    "downloadMockup",
+    "fitBitmap",
+    "logoRect",
+    "mockupFileName"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/navigation.ts",
    "camada": "lib",
    "exports": [
@@ -5617,7 +5653,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "context",
     "lib",

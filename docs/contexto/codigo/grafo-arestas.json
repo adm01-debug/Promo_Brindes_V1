@@ -788,6 +788,11 @@
    "src/lib/images.ts",
    "src/types.ts"
   ],
+  "src/components/product/SeeWithMyBrand.tsx": [
+   "src/context/brandKit.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/mockup/compose.ts"
+  ],
   "src/components/product/ShareProductSheet.tsx": [
    "src/components/OverlayCloseButton.tsx",
    "src/lib/analytics.ts",
@@ -858,9 +863,11 @@
    "src/lib/commercialSla.ts"
   ],
   "src/lib/brandKit.ts": [
+   "src/lib/briefingAssets.ts",
    "src/lib/image/palette.ts",
    "src/lib/image/whiteToAlpha.ts",
-   "src/lib/localStore.ts"
+   "src/lib/localStore.ts",
+   "src/lib/siteSupabase.ts"
   ],
   "src/lib/brandKits.ts": [
    "shared/site-database.types.ts",
@@ -1558,6 +1565,7 @@
    "src/components/media/ShortVideo.tsx",
    "src/components/product/DownloadPackButton.tsx",
    "src/components/product/PairsWith.tsx",
+   "src/components/product/SeeWithMyBrand.tsx",
    "src/components/product/ShareProductSheet.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",

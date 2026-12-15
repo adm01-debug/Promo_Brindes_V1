@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2ec192e14f34db0f5ebcfbd92c34ac77d0fa019b",
+  "sha": "920c2d2ddeaf674ce7ab9bc72e256139fdf234f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 17:09 UTC",
-  "files_total": 1381,
-  "code_files": 995,
-  "code_lines": 148422,
+  "generated_at": "2026-12-15 17:57 UTC",
+  "files_total": 1384,
+  "code_files": 998,
+  "code_lines": 148694,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "984586447a378276",
+ "facts_hash": "053d4ad833e688ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 494,
-   ".tsx": 230,
+   ".ts": 496,
+   ".tsx": 231,
    ".sql": 164,
    ".mjs": 98,
    ".py": 8,
@@ -10676,8 +10676,13 @@
     "component": "ProductPage.quantity.test",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 65
+    "rpc_transitive": [
+     "delete_my_brand_kit",
+     "list_my_brand_kits",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit"
+    ],
+    "deps_count": 73
    },
    {
     "path": "",
@@ -10685,8 +10690,13 @@
     "component": "ProductPage.vida.test",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 65
+    "rpc_transitive": [
+     "delete_my_brand_kit",
+     "list_my_brand_kits",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit"
+    ],
+    "deps_count": 73
    },
    {
     "path": "",
@@ -10694,8 +10704,13 @@
     "component": "ProductPage.video.test",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 65
+    "rpc_transitive": [
+     "delete_my_brand_kit",
+     "list_my_brand_kits",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit"
+    ],
+    "deps_count": 73
    },
    {
     "path": "",
@@ -11129,8 +11144,17 @@
     "component": "ProductPage",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 59
+    "rpc_transitive": [
+     "attach_my_briefing_assets_to_quote",
+     "create_my_briefing_asset",
+     "delete_my_brand_kit",
+     "delete_my_briefing_asset",
+     "list_my_brand_kits",
+     "list_my_briefing_assets",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit"
+    ],
+    "deps_count": 71
    },
    {
     "path": "/quiz",
@@ -11571,7 +11595,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 145,
+  "components_count": 146,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -12118,7 +12142,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 25978,
+   "lines": 25979,
    "tables": [
     "a",
     "contacts",
@@ -12497,8 +12521,8 @@
   },
   {
    "module": "src/components",
-   "files": 135,
-   "lines": 13740,
+   "files": 136,
+   "lines": 13841,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12696,8 +12720,8 @@
   },
   {
    "module": "src/lib",
-   "files": 250,
-   "lines": 24086,
+   "files": 252,
+   "lines": 24249,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12853,7 +12877,7 @@
   {
    "module": "src/pages",
    "files": 66,
-   "lines": 12312,
+   "lines": 12319,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16201,6 +16225,18 @@
     "msg": "Canvas 2D não disponível"
    },
    {
+    "file": "src/lib/mockup/compose.ts",
+    "msg": "Canvas indisponível neste navegador."
+   },
+   {
+    "file": "src/lib/mockup/compose.ts",
+    "msg": "Composição só no navegador."
+   },
+   {
+    "file": "src/lib/mockup/compose.ts",
+    "msg": "Foto do produto indisponível."
+   },
+   {
     "file": "src/pages/SwipePage.tsx",
     "msg": "campaign_token_${response.status}"
    },
@@ -17295,6 +17331,10 @@
    {
     "file": "src/lib/whatsappContact.ts",
     "text": "* Monta o texto da conversa apenas com o que a pessoa informou no site: nome da"
+   },
+   {
+    "file": "src/lib/mockup/compose.ts",
+    "text": "* Tamanho máximo do lado maior do resultado, em px. */"
    },
    {
     "file": "src/lib/pg4/magazine/types.ts",
@@ -20022,6 +20062,16 @@
     "value": "1500"
    },
    {
+    "file": "src/lib/mockup/compose.ts",
+    "name": "COMPOSE_MAX_SIDE",
+    "value": "1200"
+   },
+   {
+    "file": "src/lib/mockup/compose.ts",
+    "name": "PHOTO_FETCH_MAX_SIDE",
+    "value": "1200"
+   },
+   {
     "file": "src/lib/pg4/magazine/pagination.ts",
     "name": "MAX_ITEM_PAGES",
     "value": "52"
@@ -20410,6 +20460,24 @@
     "file": "src/components/product/DownloadPackLink.tsx",
     "field": "state",
     "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.tsx",
+    "field": "estado",
+    "value": "idle",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.tsx",
+    "field": "estado",
+    "value": "gerando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.tsx",
+    "field": "estado",
+    "value": "erro",
     "kind": "compara"
    },
    {
@@ -34025,6 +34093,26 @@
     "name": "threshold personalizado respeita o valor informado"
    },
    {
+    "file": "src/lib/mockup/compose.test.ts",
+    "name": "Z-244/Z-245: ver com minha marca"
+   },
+   {
+    "file": "src/lib/mockup/compose.test.ts",
+    "name": "produto sem area de logo nao oferece a previa"
+   },
+   {
+    "file": "src/lib/mockup/compose.test.ts",
+    "name": "superficie curva avisa que a previa e aproximada e nao compoe"
+   },
+   {
+    "file": "src/lib/mockup/compose.test.ts",
+    "name": "superficie plana e composta; area em percentual vira pixel"
+   },
+   {
+    "file": "src/lib/mockup/compose.test.ts",
+    "name": "resultado nunca passa de 1.200 px no lado maior e nome do arquivo nao sobrescreve"
+   },
+   {
     "file": "src/pages/AuthConfirmPage.test.tsx",
     "name": "confirmação de acesso do cliente"
    },
@@ -44946,6 +45034,17 @@
       "compara:src/components/product/DownloadPackLink.tsx"
      ]
     },
+    "estado": {
+     "idle": [
+      "compara:src/components/product/SeeWithMyBrand.tsx"
+     ],
+     "gerando": [
+      "compara:src/components/product/SeeWithMyBrand.tsx"
+     ],
+     "erro": [
+      "compara:src/components/product/SeeWithMyBrand.tsx"
+     ]
+    },
     "stage": {
      "briefing": [
       "compara:src/lib/progressTrail.ts"
@@ -49421,6 +49520,27 @@
    },
    {
     "kind": "status",
+    "msg": "valor `idle` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/product/SeeWithMyBrand.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `gerando` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/product/SeeWithMyBrand.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `erro` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/product/SeeWithMyBrand.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/MagazinePage.tsx",
@@ -52320,7 +52440,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 776,
+   "lines": 777,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -60066,6 +60186,30 @@
    ],
    "doc": "Z-160: \"combina com\" é curadoria manual por SKU (`content/produtos/<SKU>.json`). SKU que saiu do catálogo some sozinho — o bloco nunca mostra produto que não existe. Sobrando menos de dois, o bloco inteiro desaparece: kit de um item só não é kit, e a página não ganha uma seção vazia."
   },
+  "src/components/product/SeeWithMyBrand.tsx": {
+   "path": "src/components/product/SeeWithMyBrand.tsx",
+   "lines": 101,
+   "exports": [
+    "function SeeWithMyBrand"
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "idle",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "gerando",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "erro",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/product/ShareProductSheet.tsx": {
    "path": "src/components/product/ShareProductSheet.tsx",
    "lines": 253,
@@ -60930,7 +61074,7 @@
   },
   "src/lib/brandKit.ts": {
    "path": "src/lib/brandKit.ts",
-   "lines": 215,
+   "lines": 236,
    "exports": [
     "const LOGO_MAX_BYTES",
     "const LOGO_ACCEPTED_TYPES",
@@ -60944,7 +61088,8 @@
     "function hasSavedBrandKit",
     "function logoRejection",
     "interface LogoAnalysis",
-    "function analyzeLogo"
+    "function analyzeLogo",
+    "function brandLogoSource"
    ],
    "errors": [
     "Canvas 2D não disponível"
@@ -65810,6 +65955,54 @@
    ],
    "doc": "Z-241 · Fundo branco → transparente (plano-z bloco I) Remove pixels próximos ao branco de uma imagem, tornando-os transparentes. Roda inteiramente no navegador antes do upload. O limiar (threshold) é ajustável; padrão 245 cobre JPEGs com leve compressão."
   },
+  "src/lib/mockup/compose.test.ts": {
+   "path": "src/lib/mockup/compose.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "Z-244/Z-245: ver com minha marca",
+    "produto sem area de logo nao oferece a previa",
+    "superficie curva avisa que a previa e aproximada e nao compoe",
+    "superficie plana e composta; area em percentual vira pixel",
+    "resultado nunca passa de 1.200 px no lado maior e nome do arquivo nao sobrescreve"
+   ]
+  },
+  "src/lib/mockup/compose.ts": {
+   "path": "src/lib/mockup/compose.ts",
+   "lines": 117,
+   "exports": [
+    "interface LogoArea",
+    "type BrandLogo",
+    "interface ComposeInput",
+    "const COMPOSE_MAX_SIDE",
+    "const PHOTO_FETCH_MAX_SIDE",
+    "function composeUnavailable",
+    "function logoRect",
+    "function fitBitmap",
+    "function composeMockup",
+    "function mockupFileName",
+    "function downloadMockup"
+   ],
+   "errors": [
+    "Canvas indisponível neste navegador.",
+    "Composição só no navegador.",
+    "Foto do produto indisponível."
+   ],
+   "params": [
+    {
+     "name": "COMPOSE_MAX_SIDE",
+     "value": "1200"
+    },
+    {
+     "name": "PHOTO_FETCH_MAX_SIDE",
+     "value": "1200"
+    }
+   ],
+   "rule_comments": [
+    "* Tamanho máximo do lado maior do resultado, em px. */"
+   ],
+   "doc": "Z-244/Z-245: motor de composição \"ver com minha marca\", no navegador. A foto do produto é desenhada num canvas com o logo do cliente por cima, na área de gravação do produto (percentual da foto). Nada sai do aparelho. Foto de outro domínio exige CORS; quando o canvas fica \"tainted\" a geração falha d …"
+  },
   "src/lib/pg4/magazine/models.ts": {
    "path": "src/lib/pg4/magazine/models.ts",
    "lines": 53,
@@ -66823,7 +67016,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 330,
+   "lines": 337,
    "exports": [
     "function ProductPage"
    ],
@@ -70781,10 +70974,27 @@
   }
  },
  "git": {
-  "sha": "2ec192e14f34db0f5ebcfbd92c34ac77d0fa019b",
+  "sha": "920c2d2ddeaf674ce7ab9bc72e256139fdf234f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "920c2d2",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z245): \"ver com minha marca\" na página de produto (#689)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/product/SeeWithMyBrand.tsx",
+     "src/lib/brandKit.ts",
+     "src/lib/mockup/compose.test.ts",
+     "src/lib/mockup/compose.ts",
+     "src/pages/ProductPage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "2ec192e",
     "date": "2026-12-15",
@@ -71463,25 +71673,16 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "9633da8",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)",
-    "files": [
-     "tests/site-origin-unico.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    25
    ],
    [
     "scripts/check-performance-budget.mjs",
-    14
+    15
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -71496,12 +71697,16 @@
     8
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     7
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    6
+    "src/styles.css",
+    7
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    7
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -71509,10 +71714,6 @@
    ],
    [
     "src/components/account/MyMagazines.tsx",
-    6
-   ],
-   [
-    "src/styles.css",
     6
    ],
    [
@@ -71544,15 +71745,15 @@
     4
    ],
    [
+    "src/pages/ProductPage.tsx",
+    3
+   ],
+   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
     "shared/site-database.types.ts",
-    3
-   ],
-   [
-    "src/pages/QuizPage.tsx",
     3
    ]
   ]

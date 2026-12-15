@@ -6,7 +6,7 @@
    "src/pages (32)"
   ],
   "componentes": [
-   "src/components (71)",
+   "src/components (72)",
    "src/pages (32)",
    "src/context (3)"
   ],
@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (136)",
+   "src/lib (137)",
    "api/_lib (41)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (216)",
+   "co-localizado (*.test) (217)",
    "tests/ (155)",
    "e2e/ (41)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (107)"
+  ".tsx (108)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z245): \"ver com minha marca\" na página de produto (#689)",
    "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
    "feat(z220): bloco \"quem atende você\" na página de contato (#688)",
    "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)",
-   "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)",
-   "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)"
+   "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

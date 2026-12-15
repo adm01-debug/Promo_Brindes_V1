@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 107,
+ "total": 108,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -831,6 +831,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/product/SeeWithMyBrand.tsx",
+   "exports": [
+    "SeeWithMyBrand"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/product",
+   "hooks_locais": [
+    "useBrandKit"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/product/ShareProductSheet.tsx",
    "exports": [
     "ShareProductButton",
@@ -1483,7 +1499,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 330,
+   "linhas": 337,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

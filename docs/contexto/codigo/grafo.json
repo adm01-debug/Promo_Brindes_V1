@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 408,
- "arestas": 1174,
+ "nos": 410,
+ "arestas": 1180,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -109,6 +109,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/lib/brandKit.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/lib/customerAccount.ts",
    "importado_por": 12
   },
@@ -121,8 +125,8 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/brandKit.ts",
-   "importado_por": 11
+   "arquivo": "src/lib/siteSupabase.ts",
+   "importado_por": 12
   },
   {
    "arquivo": "src/lib/http.ts",
@@ -138,10 +142,6 @@
   },
   {
    "arquivo": "src/lib/search.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 11
   },
   {
@@ -234,19 +234,24 @@
    "importado_por": 3
   },
   {
+   "modulo": "context",
+   "depende_de": 1,
+   "importado_por": 7
+  },
+  {
    "modulo": "components/feed",
    "depende_de": 5,
    "importado_por": 2
   },
   {
-   "modulo": "context",
-   "depende_de": 1,
-   "importado_por": 6
-  },
-  {
    "modulo": "shared",
    "depende_de": 0,
    "importado_por": 7
+  },
+  {
+   "modulo": "components/product",
+   "depende_de": 4,
+   "importado_por": 2
   },
   {
    "modulo": "components/magazine",
@@ -272,11 +277,6 @@
    "modulo": "components/media",
    "depende_de": 1,
    "importado_por": 3
-  },
-  {
-   "modulo": "components/product",
-   "depende_de": 2,
-   "importado_por": 2
   },
   {
    "modulo": "lib/pg4",
@@ -314,9 +314,9 @@
    "importado_por": 2
   },
   {
-   "modulo": "test",
+   "modulo": "lib/mockup",
    "depende_de": 0,
-   "importado_por": 0
+   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ec192e14f` · branch `main` · 2026-12-15 17:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `920c2d2dde` · branch `main` · 2026-12-15 17:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -874,6 +874,9 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `state` | `limited` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `shared` | compara | `src/components/QuoteDrawer.tsx` |
 | `state` | `working` | compara | `src/components/product/DownloadPackButton.tsx`<br>`src/components/product/DownloadPackLink.tsx` |
+| `estado` | `erro` | compara | `src/components/product/SeeWithMyBrand.tsx` |
+| `estado` | `gerando` | compara | `src/components/product/SeeWithMyBrand.tsx` |
+| `estado` | `idle` | compara | `src/components/product/SeeWithMyBrand.tsx` |
 | `stage` | `briefing` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `kit` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `selecao` | compara | `src/lib/progressTrail.ts` |
@@ -1641,6 +1644,8 @@ _nenhum item encontrado_
 | `DEFAULT_WHATSAPP_NUMBER` | `'551146375517'` | `src/lib/whatsappContact.ts` |
 | `SELECTION_WHATSAPP_MAX_ITEMS` | `8` | `src/lib/whatsappContact.ts` |
 | `SELECTION_WHATSAPP_MAX_LENGTH` | `1500` | `src/lib/whatsappContact.ts` |
+| `COMPOSE_MAX_SIDE` | `1200` | `src/lib/mockup/compose.ts` |
+| `PHOTO_FETCH_MAX_SIDE` | `1200` | `src/lib/mockup/compose.ts` |
 | `MAX_ITEM_PAGES` | `52` | `src/lib/pg4/magazine/pagination.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
 | `PAGE_SIZE` | `25` | `src/pages/ContactBackofficePage.tsx` |
@@ -2047,7 +2052,7 @@ _nenhum item encontrado_
 | Este arquivo já faz parte de um briefing e não pode ser removido por aqui. | `src/lib/briefingAssets.ts` |
 | Não foi possível transferir o arquivo. Ele não foi anexado. | `src/lib/briefingAssets.ts` |
 | O arquivo não recebeu um identificador válido. | `src/lib/briefingAssets.ts` |
-| … +54 linhas — lista completa em `context.json` | |
+| … +57 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2057,7 +2062,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4775 testes em 458 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4780 testes em 459 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2340,6 +2345,7 @@ _nenhum item encontrado_
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
 | `src/lib/swipeStyle.test.ts` | 5 | estilo da campanha (Z-115) · nada salvo não recebe estilo (D01) · menos de três frentes fala de uso, não de estilo (D12) · fala da campanha e cita a evidência, nunca da pessoa … |
+| `src/lib/mockup/compose.test.ts` | 5 | Z-244/Z-245: ver com minha marca · produto sem area de logo nao oferece a previa · superficie curva avisa que a previa e aproximada e nao compoe · superficie plana e composta; area em percentual vira pixel … |
 | `src/pages/CommemorativeDatesPage.test.tsx` | 5 | favoritos de datas comemorativas por titular · promove favoritos anônimos depois do login sem perdê-los · não exibe cache da conta anterior se o carregamento da nova conta falhar · ignora rollback tardio de uma mutação da conta anterior … |
 | `src/pages/CustomerLoginPage.test.tsx` | 5 | login com motivo (N-012) · link vencido abre a recuperação de senha com a explicação do vencimento · sem motivo a tela abre no acesso por e-mail · redirects da Área do Cliente … |
 | `src/pages/CustomerQuotePage.adjustment.test.tsx` | 5 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) · E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco … |
@@ -2360,8 +2366,7 @@ _nenhum item encontrado_
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
 | `e2e/desktop-inalterado.spec.ts` | 4 | desktop inalterado (Z-078) · / continua sendo a home classica, sem feed · /catalogo mantem a grade com paginacao numerada · /produto/<slug> mantem a selecao com o botao de adicionar |
 | `e2e/feed-viewports.mobile.spec.ts` | 4 | feed na matriz de telas (Z-077) · feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte · a barra inferior do feed reserva a safe-area no motor Safari · a barra inferior cabe em 320px sem quebrar as acoes |
-| `e2e/performance-document.spec.ts` | 4 | home pré-carrega imagem principal e fontes dos títulos no próprio documento (E-111/E-112) · logotipo pede a versão de 400 px no cabeçalho, com as mesmas dimensões declaradas (E-123) · foto ampliada declara largura e altura sem mudar a caixa do diálogo (E-122) · listas longas decodificam imagens fora da thread principal (E-121) |
-| … +158 linhas — lista completa em `context.json` | | |
+| … +159 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2653,6 +2658,7 @@ _nenhum item encontrado_
 | * Prazo de recebimento/evento já rotulado pelo formulário. */ | `src/lib/whatsappContact.ts` |
 | * Chip opcional de amostra; o texto não promete gratuidade nem prazo. */ | `src/lib/whatsappContact.ts` |
 | * Monta o texto da conversa apenas com o que a pessoa informou no site: nome da | `src/lib/whatsappContact.ts` |
+| * Tamanho máximo do lado maior do resultado, em px. */ | `src/lib/mockup/compose.ts` |
 | * Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */ | `src/lib/pg4/magazine/types.ts` |
 | * Idade do pedido em horas úteis com o prazo de primeira resposta (Z-222). */ | `src/pages/BackofficePage.tsx` |
 | entrada passaria na RPC, senão o operador descobre o limite por um erro. | `src/pages/BackofficePage.tsx` |
@@ -2684,5 +2690,4 @@ _nenhum item encontrado_
 | CA 040: descartar o contexto nao pode depender de abrir o editor. */} | `src/pages/QuotePage.tsx` |
 | Estas linhas espelham apenas o estado devolvido pela API; não | `src/pages/QuoteSentPage.tsx` |
 | * N-148: cada regra com o seu próprio recado, em vez de um erro só para tudo. */ | `src/pages/SetPasswordPage.tsx` |
-| * Força é só orientação local; a regra efetiva continua sendo a do provedor. */ | `src/pages/SetPasswordPage.tsx` |
-| … +7 linhas — lista completa em `context.json` | |
+| … +8 linhas — lista completa em `context.json` | |

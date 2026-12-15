@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 474,
+ "total": 475,
  "por_tipo": {
   "contrato": 12,
   "e2e": 41,
   "pytest": 4,
-  "unit": 364
+  "unit": 365
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 216
+   "arquivos": 217
   },
   {
    "padrao": "tests/",
@@ -1713,6 +1713,15 @@
     "src/types.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/mockup/compose.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/lib/mockup/compose.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/overlayDismiss.test.ts",
@@ -4212,6 +4221,7 @@
   "src/lib/magazineModelPreference.ts": 1,
   "src/lib/magazinePreview.ts": 1,
   "src/lib/magazines.ts": 1,
+  "src/lib/mockup/compose.ts": 1,
   "src/lib/navigation.ts": 3,
   "src/lib/overlayDismiss.ts": 1,
   "src/lib/personalDataReset.ts": 3,

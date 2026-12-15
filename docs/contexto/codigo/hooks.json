@@ -86,10 +86,11 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/QuoteDrawer.tsx",
     "src/components/account/MyMagazines.tsx",
+    "src/components/product/SeeWithMyBrand.tsx",
     "src/context/BrandKitContext.tsx"
    ],
    "coberto_por_testes": 1
