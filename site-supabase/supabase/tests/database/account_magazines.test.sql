@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(47);
+select plan(49);
 
 -- As cinco RPCs e os dois validadores existem
 select has_function('public', 'list_my_magazines', array['boolean'], 'list_my_magazines existe');
@@ -95,6 +95,11 @@ select throws_ok(
   '22023', 'magazine_items_invalid', 'revista sem itens e recusada');
 
 select is(jsonb_array_length(public.list_my_magazines()), 2, 'duas revistas ativas na conta');
+select is((
+  select (revista ->> 'lastOpenAt')
+  from jsonb_array_elements(public.list_my_magazines()) as revista
+  where (revista ->> 'id')::uuid = (select (result ->> 'id')::uuid from revista_link)
+), null, 'revista nunca aberta devolve lastOpenAt nulo');
 
 -- Arquivar e reversivel e some da lista ativa
 select ok(public.set_my_magazine_archived((select (result ->> 'id')::uuid from revista_link), true) is true,
@@ -128,6 +133,11 @@ select ok((
   select last_open_at >= created_at from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
 ), 'data da abertura e posterior a criacao da revista');
+select ok((
+  select (revista ->> 'lastOpenAt') is not null
+  from jsonb_array_elements(public.list_my_magazines()) as revista
+  where (revista ->> 'id')::uuid = (select (result ->> 'id')::uuid from revista_link)
+), 'list_my_magazines expoe a data da ultima abertura');
 
 -- Duplicar copia snapshot e modelo, sem o link
 create temporary table copia_a as
