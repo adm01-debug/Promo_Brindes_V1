@@ -95,6 +95,7 @@ const revista: SavedMagazine = {
   nome: 'Campanha de fim de ano',
   modelo: 'editorial',
   openCount: 3,
+  lastOpenAt: '2026-12-15T12:00:00.000Z',
   itemCount: 2,
   hasLink: true,
   linkToken: '11111111-1111-4111-8111-111111111111',
@@ -140,6 +141,8 @@ describe('MyMagazines', () => {
     renderList();
     expect(await screen.findByText('Campanha de fim de ano')).toBeInTheDocument();
     expect(screen.getByText(/Editorial .* 3 abertura/i)).toBeInTheDocument();
+    // Z-249: a data da abertura mais recente separa uso real do link de updated_at.
+    expect(screen.getByText(/última abertura em/i)).toBeInTheDocument();
     expect(screen.getByText(/com link p.blico/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /copiar link/i })).toBeInTheDocument();
   });

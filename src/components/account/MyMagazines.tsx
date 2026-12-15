@@ -302,7 +302,7 @@ export function MyMagazines() {
             <li key={revista.id} className={revista.archived ? 'is-archived' : undefined}>
               <div className="my-magazines__info">
                 <strong>{revista.nome}</strong>
-                <span>{magazineModel(revista.modelo).label} · {dateLabel(revista.createdAt)} · {revista.itemCount} produto(s) · {revista.openCount} abertura(s)</span>
+                <span>{magazineModel(revista.modelo).label} · {dateLabel(revista.createdAt)} · {revista.itemCount} produto(s) · {revista.openCount} abertura(s){revista.lastOpenAt ? ` · última abertura em ${dateLabel(revista.lastOpenAt)}` : ''}</span>
                 {revista.hasLink ? <span className="my-magazines__link">Com link público</span> : <span className="my-magazines__link is-private">Só na conta</span>}
               </div>
               <div className="my-magazines__actions">
