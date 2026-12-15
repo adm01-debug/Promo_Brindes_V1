@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `060b459781b437a09009e53aca95c8b5317c9da4` (2026-12-15T03:50:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `230084c41910042504015ef84f3f8226e7d0bb8e` (2026-12-15T04:26:07Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -194,7 +194,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (137)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (138)
 - scripts/check-performance-budget.mjs (49)
 - e2e/smoke.spec.ts (48)
 - src/styles.css (43)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `230084c` chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)
 - 2026-12-15 `060b459` feat(z255): secao vazia de revistas sugere o proximo passo (#676)
 - 2026-12-15 `72064a7` test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)
 - 2026-12-15 `7171336` fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `ed997b6` docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)
 - 2026-12-14 `6bbde94` chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)
 - 2026-12-13 `7bd760f` docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)
-- 2026-12-13 `546962a` feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

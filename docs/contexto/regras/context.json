@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "060b459781b437a09009e53aca95c8b5317c9da4",
+  "sha": "230084c41910042504015ef84f3f8226e7d0bb8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 03:58 UTC",
+  "generated_at": "2026-12-15 05:39 UTC",
   "files_total": 1336,
   "code_files": 968,
   "code_lines": 144576,
@@ -69197,10 +69197,22 @@
   }
  },
  "git": {
-  "sha": "060b459781b437a09009e53aca95c8b5317c9da4",
+  "sha": "230084c41910042504015ef84f3f8226e7d0bb8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "230084c",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "docs/plano-z/03-blocos-E-F.md",
+     "docs/plano-z/04-blocos-G-H.md"
+    ]
+   },
    {
     "sha": "060b459",
     "date": "2026-12-15",
@@ -69915,26 +69927,6 @@
      "tests/check-performance-budget.node.mjs",
      "tests/ui/ancoras-de-rolagem.test.ts"
     ]
-   },
-   {
-    "sha": "62ad553",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: barra lateral do item, gestos e prévia no feed (Z-054) (#585)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/feed-shell.mobile.spec.ts",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/check-performance-budget.mjs",
-     "src/components/feed/FeedItemActions.test.tsx",
-     "src/components/feed/FeedItemActions.tsx",
-     "src/components/feed/FeedShell.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/useFeedPosition.ts",
-     "src/lib/feedItemShare.ts",
-     "tests/check-performance-budget.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -69944,23 +69936,27 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    18
+    17
    ],
    [
     "scripts/check-performance-budget.mjs",
-    13
+    12
    ],
    [
     "src/components/feed/useFeedSource.ts",
     8
    ],
    [
+    "docs/plano-z/02-blocos-C-D.md",
+    7
+   ],
+   [
     "src/components/QuoteDrawer.tsx",
     6
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
-    6
+    "docs/plano-z/04-blocos-G-H.md",
+    5
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -69995,15 +69991,7 @@
     5
    ],
    [
-    "src/components/feed/feed.css",
-    5
-   ],
-   [
     "docs/plano-z/05-blocos-I-J-K-L.md",
-    4
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
     4
    ],
    [
@@ -70011,12 +69999,16 @@
     4
    ],
    [
-    "tests/check-performance-budget.node.mjs",
+    "src/components/feed/feed.css",
     4
    ],
    [
-    "e2e/feed-shell.mobile.spec.ts",
-    4
+    "docs/plano-z/03-blocos-E-F.md",
+    3
+   ],
+   [
+    "src/lib/magazineFromSelection.ts",
+    3
    ]
   ]
  }
