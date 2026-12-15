@@ -10,6 +10,9 @@ interface NotificationItem {
   kitName?: string | null;
   kitQuantity?: number | null;
   unitsPerKit?: number | null;
+  kitBoxName?: string | null;
+  kitMessage?: string | null;
+  kitCustomPackaging?: boolean;
 }
 interface NotificationCampaign {
   moment?: 'onboarding' | 'evento' | 'relacionamento' | 'reconhecimento' | 'sazonal';
