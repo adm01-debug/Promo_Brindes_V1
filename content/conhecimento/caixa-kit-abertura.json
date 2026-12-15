@@ -1,0 +1,15 @@
+{
+  "id": "caixa-kit-abertura",
+  "tipo": "caixa",
+  "nome": "Caixa de kit com abertura planejada",
+  "resumo": "A caixa reúne mais de um item e abre em etapas, contando uma história na entrega.",
+  "aplicacoes": [
+    "Onboarding",
+    "Datas especiais",
+    "Reconhecimento"
+  ],
+  "fonte": {
+    "tipo": "conteudo",
+    "referencia": "Plano Z - mecanicas de experiencia de kit"
+  }
+}

@@ -33,6 +33,8 @@ export const navSections: NavSection[] = [
   { to: '/montar-kit', label: 'Montar kit', shortLabel: 'Kit', description: 'Combine itens em um kit com preço por volume.', inMenu: true, inFooter: true },
   // N-065: as landings de ideias existiam sem índice e só apareciam no rodapé.
   { to: '/ideias', label: 'Ideias', description: 'Curadorias por contexto de campanha para começar sem folha em branco.', inMenu: true, inFooter: true },
+  // Z-270: a tela pede conta nova de IA; fica no rodape ate a flag VITE_IDEAS_AI ligar.
+  { to: '/ideia', label: 'Me dá uma ideia', description: 'Descreva a campanha em uma frase e receba três caminhos prontos para a reunião.', inMenu: false, inFooter: true },
   { to: '/tendencias', label: 'Tendências', description: 'Cartões de tendência com fonte e prazo, para começar pelo momento da campanha.', inMenu: false, inFooter: true },
   // Z-111: o baralho fica no rodapé, como o quiz — é descoberta, não menu principal.
   { to: '/escolher', label: 'Modo escolha', description: 'Uma carta por vez: guarde, descarte ou abra a ficha e monte a seleção sem abrir dez abas.', inMenu: false, inFooter: true },
