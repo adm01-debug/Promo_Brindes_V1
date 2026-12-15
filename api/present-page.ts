@@ -1,7 +1,8 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './_lib/pageShell.js';
 import { configuredSiteOrigin, loadAppShell } from './_lib/publicProductPage.js';
-import { decryptPresentToken, presentTokenSecret, type PresentTokenPayload } from '../shared/presentToken.js';
+import { decryptPresentToken, type PresentTokenPayload } from '../shared/presentToken.js';
+import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { SITE_NAME } from '../shared/siteName.js';
 
 /**
@@ -22,6 +23,7 @@ interface PresentRequest extends ApiRequest {
 }
 
 interface PresentResponse extends ApiResponse {
+  status(code: number): PresentResponse;
   send(body: string): void;
 }
 
@@ -74,7 +76,7 @@ export default async function handler(request: PresentRequest, response: Present
     return;
   }
   const token = tokenOf(request);
-  const payload = token ? decryptPresentToken(token, { secret: presentTokenSecret() }) : null;
+  const payload = token ? await decryptPresentToken(token, { secret: presentTokenSecret() }) : null;
   if (queryText(request, 'format') === 'json') {
     // A pagina React le o mesmo envelope por aqui: a chave continua so no
     // servidor e o navegador recebe apenas o que a tela mostra.

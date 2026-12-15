@@ -1,6 +1,7 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { createSharedSelection, readSharedSelection, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
-import { encryptPresentPayload, presentTokenSecret } from '../shared/presentToken.js';
+import { encryptPresentPayload } from '../shared/presentToken.js';
+import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
@@ -88,7 +89,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       if (!secret) {
         throw new SiteDatabaseError('O QR do presente nao esta disponivel agora.', 'present_token_unavailable', 503);
       }
-      const token = encryptPresentPayload({
+      const token = await encryptPresentPayload({
         c: payload.campaign,
         m: payload.message,
         i: payload.items,

@@ -1,34 +1,38 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
-
 /**
  * Z-290: o QR do kit carrega a selecao do presente, nao o token da selecao de
  * quem comprou.
  *
  * O token da selecao (`shared_selections.token`) da acesso as referencias, ao
  * branding e ao logo de quem montou o kit. O recebedor da caixa so precisa do
- * nome da campanha, de uma frase e das pecas do kit, entao o QR leva um
- * envelope AES-256-GCM com exatamente esse conteudo: sem o segredo do servidor
+ * nome da campanha, de uma frase e das pecas, entao o QR leva um envelope
+ * AES-256-GCM com exatamente esse conteudo: sem o segredo do servidor
  * (`PRESENT_TOKEN_SECRET`) o envelope nao revela nada, e o que nao entrou nele
- * (motivos, verba, restante da selecao) nunca chega ao navegador. Se a chave
- * nao existir, o recurso fica desligado: sem fallback adivinhado, porque aqui
- * o envelope e cifrado e nao so assinado (Z17 da etapa).
+ * (motivos, verba, restante da selecao) nunca chega ao navegador.
+ *
+ * Aqui nao ha `node:crypto`: como em `campaignToken.ts`, a cifra usa Web Crypto
+ * porque `shared/` tambem e compilado para o navegador e a funcao de `api/`
+ * pode rodar em Edge. Se a chave nao existir, o recurso fica desligado: sem
+ * fallback adivinhado, porque o envelope e cifrado e nao so assinado (Z17).
  */
 
 const ENVELOPE_VERSION = 'v1';
 const IV_BYTES = 12;
-const TAG_BYTES = 16;
+const TAG_BITS = 128;
 const MAX_TOKEN_LENGTH = 2400;
+const KEY_LABEL = 'promo-present-v1:';
 
 export const PRESENT_TOKEN_MAX_NAME = 60;
 export const PRESENT_TOKEN_MAX_MESSAGE = 140;
 export const PRESENT_TOKEN_MAX_ITEMS = 12;
 /** O presente e uma lembranca de campanha: um ano cobre o ciclo do brinde. */
 export const PRESENT_TOKEN_TTL_SECONDS = 365 * 24 * 60 * 60;
+/** Segredo curto nao protege nada: abaixo disso o recurso continua desligado. */
+export const PRESENT_TOKEN_SECRET_MIN_LENGTH = 32;
 
 export interface PresentTokenItem {
   /** Nome publico do produto, como a pessoa ve na caixa. */
   n: string;
-  /** Caminho da imagem no proprio site (`/images/...`), nunca URL externa. */
+  /** Foto do catalogo: caminho do site ou host publico de imagens. */
   i?: string;
   /** Unidades por kit, quando a composicao define mais de uma. */
   q?: number;
@@ -45,23 +49,24 @@ export interface PresentTokenPayload {
   t: number;
 }
 
-export function presentTokenSecret(env: NodeJS.ProcessEnv = process.env): string | null {
-  const secret = env.PRESENT_TOKEN_SECRET?.trim();
-  return secret && secret.length >= 32 ? secret : null;
-}
+/** Host publico das fotos do catalogo; URL de fora do site nao entra. */
+const PRESENT_IMAGE_HOSTS = ['promo-brindes-images.adm01.workers.dev'];
 
-function keyOf(secret: string): Buffer {
-  return createHash('sha256').update(`promo-present-v1:${secret}`).digest();
+function subtle(): SubtleCrypto {
+  const webcrypto = (globalThis as unknown as { crypto?: Crypto }).crypto;
+  if (!webcrypto?.subtle) throw new Error('Web Crypto indisponivel neste runtime.');
+  return webcrypto.subtle;
 }
 
 function text(value: unknown, limit: number): string {
   if (typeof value !== 'string') return '';
-  return value.replace(/https?:\/\/\S+/gi, ' ').replace(/[\u200b\u200e\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, limit);
+  return value
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/[\u200b\u200e\u200f\u2060\ufeff]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, limit);
 }
-
-// Host p?blico das fotos do cat?logo. URL de fora do site s? entra nesta lista
-// fechada: o envelope ? montado no navegador, ent?o n?o basta confiar no cliente.
-const PRESENT_IMAGE_HOSTS = ['promo-brindes-images.adm01.workers.dev'];
 
 function safeImagePath(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
@@ -70,8 +75,9 @@ function safeImagePath(value: unknown): string | undefined {
   if (/^\/(?!\/)[\w\-./%]{1,180}$/.test(path) && !path.includes('..')) return path;
   try {
     const url = new URL(path);
-    const host = url.hostname.toLowerCase();
-    return url.protocol === 'https:' && PRESENT_IMAGE_HOSTS.includes(host) ? url.toString() : undefined;
+    return url.protocol === 'https:' && PRESENT_IMAGE_HOSTS.includes(url.hostname.toLowerCase())
+      ? url.toString()
+      : undefined;
   } catch {
     return undefined;
   }
@@ -110,28 +116,60 @@ export function sanitizePresentPayload(input: unknown): PresentTokenPayload | nu
   };
 }
 
-function base64UrlEncode(bytes: Buffer): string {
-  return bytes.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+/** Valida o segredo configurado: curto demais conta como ausente. */
+export function normalizePresentTokenSecret(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const secret = value.trim();
+  return secret.length >= PRESENT_TOKEN_SECRET_MIN_LENGTH ? secret : null;
 }
 
-function base64UrlDecode(value: string): Buffer | null {
+function base64UrlEncode(bytes: Uint8Array): string {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlDecode(value: string): Uint8Array | null {
   if (!/^[A-Za-z0-9_-]*$/.test(value)) return null;
-  return Buffer.from(value.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/');
+  try {
+    const binary = atob(padded + '='.repeat((4 - (padded.length % 4)) % 4));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
+/** Web Crypto exige ArrayBuffer puro; o TS 5.7 estreita `Uint8Array` de forma incompativel. */
+function bufferSource(bytes: Uint8Array): BufferSource {
+  return bytes as unknown as BufferSource;
 }
 
 /** AAD amarra o envelope a versao: envelope de outra versao nao abre. */
-function additionalData(): Buffer {
-  return Buffer.from(`promo-present:${ENVELOPE_VERSION}`, 'utf8');
+function additionalData(): Uint8Array {
+  return new TextEncoder().encode(`promo-present:${ENVELOPE_VERSION}`);
 }
 
-export function encryptPresentPayload(input: unknown, secret: string | null, now = Date.now()): string | null {
+/** Chave de 256 bits derivada do segredo do servidor (nunca o segredo cru). */
+async function keyOf(secret: string): Promise<CryptoKey> {
+  const digest = await subtle().digest('SHA-256', new TextEncoder().encode(`${KEY_LABEL}${secret}`));
+  return subtle().importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+
+export async function encryptPresentPayload(input: unknown, secret: string | null, now = Date.now()): Promise<string | null> {
+  if (!normalizePresentTokenSecret(secret)) return null;
   const payload = sanitizePresentPayload({ ...(input as Record<string, unknown> | null), t: Math.floor(now / 1000) });
-  if (!payload || !secret) return null;
-  const iv = randomBytes(IV_BYTES);
-  const cipher = createCipheriv('aes-256-gcm', keyOf(secret), iv);
-  cipher.setAAD(additionalData());
-  const sealed = Buffer.concat([cipher.update(JSON.stringify(payload), 'utf8'), cipher.final()]);
-  return `${ENVELOPE_VERSION}.${base64UrlEncode(iv)}.${base64UrlEncode(Buffer.concat([sealed, cipher.getAuthTag()]))}`;
+  if (!payload) return null;
+  const iv = new Uint8Array(IV_BYTES);
+  (globalThis as unknown as { crypto: Crypto }).crypto.getRandomValues(iv);
+  const sealed = await subtle().encrypt(
+    { name: 'AES-GCM', iv: bufferSource(iv), additionalData: bufferSource(additionalData()), tagLength: TAG_BITS },
+    await keyOf(secret as string),
+    new TextEncoder().encode(JSON.stringify(payload)),
+  );
+  return `${ENVELOPE_VERSION}.${base64UrlEncode(iv)}.${base64UrlEncode(new Uint8Array(sealed))}`;
 }
 
 export interface ReadPresentTokenOptions {
@@ -140,20 +178,25 @@ export interface ReadPresentTokenOptions {
   ttlSeconds?: number;
 }
 
-export function decryptPresentToken(token: string | null | undefined, options: ReadPresentTokenOptions): PresentTokenPayload | null {
+export async function decryptPresentToken(
+  token: string | null | undefined,
+  options: ReadPresentTokenOptions,
+): Promise<PresentTokenPayload | null> {
   const { secret, now = Date.now(), ttlSeconds = PRESENT_TOKEN_TTL_SECONDS } = options;
-  if (!token || !secret || token.length > MAX_TOKEN_LENGTH) return null;
+  const normalized = normalizePresentTokenSecret(secret);
+  if (!token || !normalized || token.length > MAX_TOKEN_LENGTH) return null;
   const parts = token.split('.');
   if (parts.length !== 3 || parts[0] !== ENVELOPE_VERSION) return null;
   const iv = base64UrlDecode(parts[1] ?? '');
   const sealed = base64UrlDecode(parts[2] ?? '');
-  if (!iv || iv.length !== IV_BYTES || !sealed || sealed.length <= TAG_BYTES) return null;
+  if (!iv || iv.length !== IV_BYTES || !sealed || sealed.length <= TAG_BITS / 8) return null;
   let plain: string;
   try {
-    const decipher = createDecipheriv('aes-256-gcm', keyOf(secret), iv);
-    decipher.setAAD(additionalData());
-    decipher.setAuthTag(sealed.subarray(sealed.length - TAG_BYTES));
-    plain = Buffer.concat([decipher.update(sealed.subarray(0, sealed.length - TAG_BYTES)), decipher.final()]).toString('utf8');
+    plain = new TextDecoder().decode(await subtle().decrypt(
+      { name: 'AES-GCM', iv: bufferSource(iv), additionalData: bufferSource(additionalData()), tagLength: TAG_BITS },
+      await keyOf(normalized),
+      bufferSource(sealed),
+    ));
   } catch {
     // Chave trocada ou token adulterado: os dois casos sao "link invalido".
     return null;
