@@ -91,29 +91,34 @@ describe('caixa e recado do kit no item do orçamento (Z-174)', () => {
   const kitItem: QuoteItem = {
     ...item,
     kitGroupId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', kitName: 'Kit boas-vindas',
-    kitQuantity: 10, unitsPerKit: 2,
+    kitQuantity: 10, unitsPerKit: 2, quantity: 20,
     kitBoxName: '  Caixa padrão  ', kitMessage: `  ${'m'.repeat(160)}  `, kitCustomPackaging: true,
+  };
+  const kitPartner: QuoteItem = {
+    ...kitItem, key: '22222222-2222-4222-8222-222222222222::sem-cor',
+    productId: '22222222-2222-4222-8222-222222222222', slug: 'parceiro', name: 'Parceiro',
+    sku: 'PAR-1', variantId: undefined, colorName: undefined, quantity: 10, unitsPerKit: 1,
   };
 
   it('normaliza o nome da caixa e corta o recado em 140 caracteres', () => {
-    expect(normalizeQuoteItems([kitItem])[0]).toMatchObject({
+    expect(normalizeQuoteItems([kitItem, kitPartner])[0]).toMatchObject({
       kitBoxName: 'Caixa padrão', kitMessage: 'm'.repeat(140), kitCustomPackaging: true,
     });
   });
 
   it('descarta recado em branco e embalagem que não é booleana verdadeira', () => {
-    const normalized = normalizeQuoteItems([{
-      ...kitItem, kitMessage: '   ', kitCustomPackaging: 'sim' as never,
-    }])[0];
+    const normalized = normalizeQuoteItems([
+      { ...kitItem, kitMessage: '   ', kitCustomPackaging: 'sim' as never }, kitPartner,
+    ])[0];
     expect(normalized).not.toHaveProperty('kitMessage');
     expect(normalized).not.toHaveProperty('kitCustomPackaging');
     expect(normalized.kitBoxName).toBe('Caixa padrão');
   });
 
-  it('não transmite caixa nem recado: o contrato enviado continua o mesmo', () => {
-    const transmitted = normalizeQuoteItemsForTransmission([kitItem]);
-    expect(transmitted[0]).not.toHaveProperty('kitBoxName');
-    expect(transmitted[0]).not.toHaveProperty('kitMessage');
-    expect(transmitted[0]).not.toHaveProperty('kitCustomPackaging');
+  it('leva caixa e recado adiante: são parte do pedido, não anotação local', () => {
+    const transmitted = normalizeQuoteItemsForTransmission([kitItem, kitPartner]);
+    expect(transmitted[0]).toMatchObject({
+      kitBoxName: 'Caixa padrão', kitMessage: 'm'.repeat(140), kitCustomPackaging: true,
+    });
   });
 });
