@@ -56,6 +56,7 @@ const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
 // Z-189: leitor público e versão de impressão da revista compartilhada.
 const MagazinePage = lazy(() => import('./pages/MagazinePage'));
+const PresentPage = lazy(() => import('./pages/PresentPage'));
 const MagazinePrintPage = lazy(() => import('./pages/MagazinePrintPage'));
 
 function ScrollManager() {
@@ -220,6 +221,8 @@ export default function App() {
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
                     <Route path="/revista/:token" element={<MagazinePage />} />
                     <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
+                    {/* Z-290: pagina do presente aberta pelo QR do kit. */}
+                    <Route path="/presente/:token" element={<PresentPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
                     {featureFlagEnabled("ideasAi") ? <Route path="/ideia" element={<IdeaAiPage />} /> : null}
