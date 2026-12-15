@@ -1,5 +1,6 @@
 import { Archive, BookOpen, Copy, ExternalLink, Link2, RotateCcw, Trash2 } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { useBrandKit } from '../../context/brandKit';
@@ -287,8 +288,12 @@ export function MyMagazines() {
         </div>
       ) : null}
 
+      {/* Z-255: seção vazia sugere o proximo passo com um link; sem tour. */}
       {!loading && user && magazines.length === 0 ? (
-        <p className="my-magazines__empty">{showArchived ? 'Nenhuma revista arquivada.' : 'Nenhuma revista ainda. Guarde a primeira acima.'}</p>
+        <div className="my-magazines__empty">
+          <p>{showArchived ? 'Nenhuma revista arquivada.' : 'Nenhuma revista ainda. Guarde a primeira acima.'}</p>
+          {showArchived ? null : <Link to="/catalogo">Explorar catálogo para salvar uma seleção</Link>}
+        </div>
       ) : null}
 
       {!loading && user && magazines.length > 0 ? (
