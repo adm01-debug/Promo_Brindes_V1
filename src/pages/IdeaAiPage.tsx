@@ -174,6 +174,22 @@ export default function IdeaAiPage() {
     window.open(buildDefaultWhatsAppHref(textoSelecionado()), '_blank', 'noopener,noreferrer');
   };
 
+  /** Z-271: leva so este caminho para o briefing (notas do rascunho + titulo da selecao). */
+  const levarUm = (index: number, path: IdeaPath) => {
+    setCombinados([index]);
+    const textoPath = ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado?.faixas.verba || faixas.verba, quantidade: resultado?.faixas.quantidade || faixas.quantidade });
+    try {
+      const draft = loadQuoteDraft();
+      const notas = draft.contact.notes.trim();
+      saveQuoteDraft({ ...draft, contact: { ...draft.contact, notes: (notas ? notas + '\n\n' + textoPath : textoPath).slice(0, 800) } });
+    } catch {
+      // Storage bloqueado nao pode travar o caminho para o briefing.
+    }
+    trackFunnelEvent('idea_to_briefing', { item_count: ideaItemCount(path, []) });
+    cart.setSelectionTitle(nomeDoCaminho(index, path));
+    cart.setDrawerOpen(true, 'button');
+  };
+
   const alternarCombinado = (index: number) => {
     setCombinados((current) => {
       if (current.includes(index)) return current.filter((item) => item !== index);
@@ -293,25 +309,7 @@ export default function IdeaAiPage() {
                     if (novo === null) return;
                     setNomes((current) => ({ ...current, [index]: novo.slice(0, 80) }));
                   }}
-                  onLevarParaBriefing={() => {
-                    setCombinados((current) => (current.includes(index) || current.length > 1 ? current : [index]));
-                    if (combinados.includes(index) || combinados.length > 1) {
-                      setTimeout(levarParaBriefing, 0);
-                      return;
-                    }
-                    // Escolhe só este caminho e segue direto para a seleção.
-                    const so = [index];
-                    setCombinados(so);
-                    const pathTexto = ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado.faixas.verba || faixas.verba, quantidade: resultado.faixas.quantidade || faixas.quantidade });
-                    try {
-                      const draft = loadQuoteDraft();
-                      const notas = draft.contact.notes.trim();
-                      saveQuoteDraft({ ...draft, contact: { ...draft.contact, notes: (notas ? `${notas}\n\n${pathTexto}` : pathTexto).slice(0, 800) } });
-                    } catch { /* storage bloqueado não trava o caminho */ }
-                    trackFunnelEvent('idea_to_briefing', { item_count: ideaItemCount(path, []) });
-                    cart.setSelectionTitle(nomeDoCaminho(index, path));
-                    cart.setDrawerOpen(true, 'button');
-                  }}
+                  onLevarParaBriefing={() => levarUm(index, path)}
                   onMandarParaAtendimento={() => {
                     trackFunnelEvent('idea_to_contact', { item_count: ideaItemCount(path, []) });
                     window.open(buildDefaultWhatsAppHref(ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado.faixas.verba || faixas.verba, quantidade: resultado.faixas.quantidade || faixas.quantidade })), '_blank', 'noopener,noreferrer');

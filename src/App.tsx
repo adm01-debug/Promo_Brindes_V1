@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { featureFlagEnabled } from './lib/featureFlags';
 import { RouteProgress } from './components/RouteProgress';
 import { RouteTransition } from './components/RouteTransition';
 import { RouteSkeleton } from './components/RouteSkeleton';
