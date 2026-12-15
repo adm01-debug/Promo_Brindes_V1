@@ -855,6 +855,22 @@
       ]
     },
     {
+      "id": "build-knowledge",
+      "kind": "legacy",
+      "files": [
+        "scripts/build-knowledge.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/build-knowledge.mjs",
+        "--check"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Constrói o índice de conhecimento consumido por api/_lib/knowledgeIndex.ts (build e content:check); roda no build do site, não em suíte própria."
+    },
+    {
       "id": "legacy-generate-blurhashes",
       "kind": "legacy",
       "files": [
