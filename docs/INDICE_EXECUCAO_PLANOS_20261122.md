@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 14:02 UTC · HEAD em `69a4df45` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 14:39 UTC · HEAD em `4f7ba6fe` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 126 | 174 |
-| **Total** | **690** | **516** | **174** |
+| Plano Z — `docs/plano-z/` | 300 | 127 | 173 |
+| **Total** | **690** | **517** | **173** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -532,6 +532,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-202` | Verificador cobre a revista | `tests/validate-commercial-claims.node.mjs:202`<br>`tests/validate-persuasion-limits.node.mjs:156` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10` |
 | `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `scripts/check-performance-budget.mjs:140`<br>`scripts/check-performance-budget.mjs:148`<br>`src/components/QuoteDrawer.test.tsx:146` |
+| `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `src/components/contact/WhoAnswers.tsx:5`<br>`src/lib/atendimento.test.ts:16`<br>`src/lib/atendimento.ts:2` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:521`<br>`scripts/check-performance-budget.mjs:525`<br>`scripts/check-performance-budget.mjs:706` |
 | `Z-226` | Lembrete por `.ics` e por WhatsApp | `src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:156`<br>`src/lib/commemorativeDates.test.ts:167` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:525`<br>`scripts/check-performance-budget.mjs:706` |
