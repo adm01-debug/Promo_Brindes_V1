@@ -151,7 +151,17 @@ test('o perfil de pior caso só existe se diferenciar um bundle que a produção
     check(scenario),
     new RegExp(`^JavaScript total \\(Brotli\\): ${kibPattern(size)} KiB excede o limite de ${limit('javascriptBrotli')} KiB\\.\\n$`),
   );
-  assertApproved(check({ ...scenario, env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' } }));
+  // Cada cenário tem seu próprio dist: os mesmos bytes de `size` reprovam em
+  // produção, mas o teto de pior caso fica abaixo deles quando a folga entre os
+  // dois tetos é menor que o `size` do meio — o cenário prova a diferença, não a
+  // aprovação de um bundle fora do orçamento.
+  assertApproved(
+    check({
+      files: { 'index-0a1b2c3d.js': compressible(1), ...Object.fromEntries(Array.from({ length: 8 }, (_, index) => [`lazy-${index}.js`, incompressible((limit('javascriptBrotliWorstCase') - 1) / 8)])) },
+      manifest: entryOnly('index-0a1b2c3d.js'),
+      env: { PERFORMANCE_BUDGET_PROFILE: 'worst-case' },
+    }),
+  );
 });
 
 test('cada tela nova tem teto proprio e reprova pelo nome da rota', () => {
