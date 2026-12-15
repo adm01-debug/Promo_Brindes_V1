@@ -75,9 +75,9 @@ export default function KitBuilderPage() {
   const [kitQuantity, setKitQuantity] = useState(restoredDraft?.kitQuantity ?? 100);
   // Z-174: caixa escolhida, recado de ate 140 caracteres e pedido de embalagem
   // personalizada. 'auto' = o time escolhe a menor caixa que serve.
-  const [kitBoxId, setKitBoxId] = useState('auto');
-  const [kitMessage, setKitMessage] = useState('');
-  const [kitCustomPackaging, setKitCustomPackaging] = useState(false);
+  const [kitBoxId, setKitBoxId] = useState(restoredDraft?.kitBoxId ?? 'auto');
+  const [kitMessage, setKitMessage] = useState(restoredDraft?.kitMessage ?? '');
+  const [kitCustomPackaging, setKitCustomPackaging] = useState(restoredDraft?.kitCustomPackaging ?? false);
   // N-160: o início da composição é anunciado uma vez por visita à tela.
   const compositionStartedRef = useRef(false);
   // E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.
@@ -103,10 +103,12 @@ export default function KitBuilderPage() {
   // os campos do produto e o que saiu de linha é descartado no carregamento.
   const [draftRestoredAt, setDraftRestoredAt] = useState(restoredDraft?.updatedAt);
   useEffect(() => {
-    const draft = kitDraftFromState({ templateId, activeSlotId, selected, kitName, kitQuantity });
+    const draft = kitDraftFromState({
+      templateId, activeSlotId, selected, kitName, kitQuantity, kitBoxId, kitMessage, kitCustomPackaging,
+    });
     // Apagar a composição também apaga o rascunho e o aviso de retomada.
     if (saveKitDraft(draft) && Object.keys(draft.selected).length === 0) setDraftRestoredAt(undefined);
-  }, [templateId, activeSlotId, selected, kitName, kitQuantity]);
+  }, [templateId, activeSlotId, selected, kitName, kitQuantity, kitBoxId, kitMessage, kitCustomPackaging]);
   const minimum = minimumKitQuantity(components);
   const maximum = components.reduce((value, component) => Math.min(value, Math.floor(999_999 / Math.max(1, component.unitsPerKit))), 999_999);
   const missingSlots = missingRequiredKitSlots(template, components);

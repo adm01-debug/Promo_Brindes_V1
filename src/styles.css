@@ -2736,7 +2736,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-template-grid button > span { font-size: 0.625rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .kit-template-grid button strong { font-size: 1.15rem; line-height: 1.05; }
 .kit-template-grid button small { color: inherit; font-size: .63rem; line-height: 1.45; opacity: .78; }
-.kit-template-grid button em { font-style: normal; font-size: .6rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.kit-template-grid button em { font-style: normal; font-size: .625rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
 .kit-builder__suggestion { margin: 0 0 12px; font-size: .82rem; line-height: 1.5; color: var(--ink); opacity: .8; }
 
 /* Z-174: caixa escolhida, recado de ate 140 caracteres e embalagem personalizada. */
