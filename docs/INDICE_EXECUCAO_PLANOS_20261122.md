@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 18:00 UTC · HEAD em `440400e6` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 20:07 UTC · HEAD em `c2e5b2a3` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 129 | 171 |
-| **Total** | **690** | **519** | **171** |
+| Plano Z — `docs/plano-z/` | 300 | 130 | 170 |
+| **Total** | **690** | **520** | **170** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -562,4 +562,5 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114` |
 | `Z-283` | Item tendência no feed e página `/tendencias` | `scripts/check-performance-budget.mjs:77`<br>`scripts/check-performance-budget.mjs:83`<br>`shared/pageMeta.ts:49` |
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:62`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
+| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `src/lib/shareLanding.test.ts:27`<br>`src/lib/shareLanding.ts:6` |
 | `Z-299` | Documentação para quem opera | `src/lib/usageIndex.ts:15` |
