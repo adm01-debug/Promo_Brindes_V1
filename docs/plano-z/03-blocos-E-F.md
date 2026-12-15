@@ -76,7 +76,8 @@ Origem: Experiência 8 reduzida · Toca: `src/components/product/UsageQuickCheck
 
 ### Z-126 · Dados próprios de uso (preparação)
 Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/schema/produto.schema.json` (`indiceDeUso.fonte: 'asi'|'propria'`) · Depende: Z-121 · Gate: C
-- [ ] Esquema pronto; nenhum dado próprio ainda
+- [x] Esquema pronto; nenhum dado próprio ainda
+- Evidência: `content/schema/produto.schema.json` (`indiceDeUso.fonte: ['asi','cliente','interno','propria']`).
 
 ### Z-127 · Duelo de brindes: lógica
 Origem: V4 `src/components/compare/{ComparisonHighlights.tsx,ComparisonScoreCard.tsx}` (critérios e destaques) portados para `src/lib/pg4/compare/` sem preço e sem fornecedor · Toca: `src/lib/duel.ts`, teste · Depende: Z-005, `catalogComparison.ts` · Gate: C
@@ -119,20 +120,23 @@ Depende: Z-134 · Gate: C
 
 ### Z-136 · Esquema final de `content/produtos/<SKU>.json`
 Toca: `content/schema/produto.schema.json`, `content/README.md` · Depende: Z-004 · Gate: C
-- [ ] Campos do anexo A com tipos, obrigatoriedade (nada obrigatório além de `sku`), `fontes[]` por afirmação numérica, `atualizadoEm`
-- [ ] Campo opcional `fimDeVida: { material, reciclavel: boolean, durabilidadeEsperada, fonte }`; `claims:check` proíbe "sustentável", "eco", "verde", "consciente" em qualquer texto de produto sem esse campo preenchido com fonte (G13)
+- [x] Campos do anexo A com tipos, obrigatoriedade (nada obrigatório além de `sku`), `fontes[]` por afirmação numérica, `atualizadoEm`
+- [x] Campo opcional `fimDeVida: { material, reciclavel: boolean, durabilidadeEsperada, fonte }`; `claims:check` proíbe "sustentável", "eco", "verde", "consciente" em qualquer texto de produto sem esse campo preenchido com fonte (G13)
+- Evidência: schema com `atualizadoEm`, `fimDeVida` e `fontes[]`; `claims:check` (`validate-commercial-claims.mjs`) recusa sustentabilidade sem `fimDeVida.fonte`.
 
 ### Z-137 · Verificador de conteúdo de produto
 Toca: `scripts/validate-product-content.mjs`, `tests/validate-product-content.node.mjs`, `package.json` (`content:check`, incluído em `npm run check`) · Depende: Z-136 · Gate: C
-- [ ] Valida esquema; textos passam pelas regras de `shared/persuasionLimits.ts` (o `persuasion:check` varre só `src/`) e pelo `claims:check`; mídia referenciada existe no proxy (HEAD)
-- [ ] SKU ausente em `v_site_products_public` (consulta somente leitura com a chave pública, cache de 1 h em CI) é **aviso**, nunca erro: o catálogo do Promo Gifts V4 está em ajuste e um SKU retirado não pode derrubar o deploy do site; em runtime a camada some sozinha (Z-141)
-- [ ] Mídia de conteúdo aceita só `mp4`, `jpg`, `webp`, `png`; `svg` e `gif` recusados com mensagem (T13)
-- [ ] `content/aliases.json` (SKU antigo → SKU novo): o validador aplica o alias antes de conferir a view e avisa para renomear o arquivo (V06)
-- [ ] Toda imagem no JSON leva `origem: "promo" | "cliente-autorizado"`; sem o campo, o validador recusa — nenhuma foto de banco de imagens entra no site (G10)
+- [x] Valida esquema; textos passam pelas regras de `shared/persuasionLimits.ts` (o `persuasion:check` varre só `src/`) e pelo `claims:check`; mídia referenciada existe no proxy (HEAD)
+- [x] SKU ausente em `v_site_products_public` (consulta somente leitura com a chave pública, cache de 1 h em CI) é **aviso**, nunca erro: o catálogo do Promo Gifts V4 está em ajuste e um SKU retirado não pode derrubar o deploy do site; em runtime a camada some sozinha (Z-141)
+- [x] Mídia de conteúdo aceita só `mp4`, `jpg`, `webp`, `png`; `svg` e `gif` recusados com mensagem (T13)
+- [x] `content/aliases.json` (SKU antigo → SKU novo): o validador aplica o alias antes de conferir a view e avisa para renomear o arquivo (V06)
+- [x] Toda imagem no JSON leva `origem: "promo" | "cliente-autorizado"`; sem o campo, o validador recusa — nenhuma foto de banco de imagens entra no site (G10)
+- Evidência: `scripts/validate-product-content.mjs` (`content:check` no `npm run check`): esquema, persuasão, claims, T13, G10 e `content/aliases.json`.
 
 ### Z-138 · Leitura da camada no cliente e no servidor
 Toca: `src/lib/productContent.ts`, `api/_lib/productContent.ts`, testes · Depende: Z-137 · Gate: C
-- [ ] Cliente importa só o JSON do SKU aberto (import dinâmico por rota); servidor lê o índice gerado (Z-139); ausência = `null`, nunca erro
+- [x] Cliente importa só o JSON do SKU aberto (import dinâmico por rota); servidor lê o índice gerado (Z-139); ausência = `null`, nunca erro
+- Evidência: `src/lib/productContent.ts` (`import.meta.glob` por SKU) e `api/_lib/productContent.ts` (índice de `stage-content.mjs`), ausência = `null`.
 
 ### Z-139 · Índice gerado no build
 Toca: `scripts/stage-content.mjs`, `scripts/stage-app-shell.mjs` (encadeado no `build`), `api/_lib/content.generated.json` (ignorado no Git, incluído em `vercel.json functions.includeFiles`) · Depende: Z-138 · Gate: C
