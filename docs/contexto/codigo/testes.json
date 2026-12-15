@@ -1292,11 +1292,11 @@
   {
    "arquivo": "src/lib/commemorativeDates.test.ts",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 230,
    "testa": [
     "src/lib/commemorativeDates.ts"
    ],
-   "casos": 21
+   "casos": 25
   },
   {
    "arquivo": "src/lib/commercialBackoffice.contacts.test.ts",

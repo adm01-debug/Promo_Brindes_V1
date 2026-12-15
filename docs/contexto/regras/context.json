@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "69a4df45133282e0bee0bed67e34fb2bebadbada",
+  "sha": "15ad96fcc68c2bf40cf5aa5345629966bc8611a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 12:50 UTC",
-  "files_total": 1374,
-  "code_files": 989,
-  "code_lines": 147892,
+  "generated_at": "2026-12-15 14:25 UTC",
+  "files_total": 1375,
+  "code_files": 990,
+  "code_lines": 148087,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4b67d91505dc6d81",
+ "facts_hash": "05feadf7b53a7e79",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 491,
+   ".ts": 492,
    ".tsx": 229,
    ".sql": 162,
    ".mjs": 98,
@@ -10357,7 +10357,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 34
+    "deps_count": 37
    },
    {
     "path": "",
@@ -10369,7 +10369,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 34
+    "deps_count": 37
    },
    {
     "path": "",
@@ -10381,7 +10381,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 34
+    "deps_count": 37
    },
    {
     "path": "",
@@ -10751,7 +10751,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 22
    },
    {
     "path": "*",
@@ -10871,7 +10871,7 @@
      "list_my_occasion_favorites",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 35
+    "deps_count": 39
    },
    {
     "path": "/definir-senha",
@@ -10937,7 +10937,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 71
+    "deps_count": 73
    },
    {
     "path": "/ideia",
@@ -11166,7 +11166,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 23
    }
   ],
   "edge_functions": [],
@@ -12654,8 +12654,8 @@
   },
   {
    "module": "src/lib",
-   "files": 247,
-   "lines": 23751,
+   "files": 248,
+   "lines": 23931,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12810,7 +12810,7 @@
   {
    "module": "src/pages",
    "files": 66,
-   "lines": 12295,
+   "lines": 12310,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -19473,6 +19473,11 @@
     "value": "86_400_000"
    },
    {
+    "file": "src/lib/commemorativeDates.ts",
+    "name": "WHATSAPP_REMINDER_MAX_DATES",
+    "value": "10"
+   },
+   {
     "file": "src/lib/commercialSla.ts",
     "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
     "value": "4"
@@ -19586,6 +19591,11 @@
     "file": "src/lib/http.ts",
     "name": "FIELD_RECUSADO_MESSAGE",
     "value": "'Confira os campos destacados e tente novamente.'"
+   },
+   {
+    "file": "src/lib/ics.ts",
+    "name": "SAO_PAULO_TIMEZONE",
+    "value": "'America/Sao_Paulo'"
    },
    {
     "file": "src/lib/images.ts",
@@ -31064,6 +31074,22 @@
    {
     "file": "src/lib/commemorativeDates.test.ts",
     "name": "CRIT-1-6: a antecedência é editorial e o lembrete de planejamento carrega a ressalva comercial"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "Z-226: o .ics declara VTIMEZONE de America/Sao_Paulo para Google Agenda e Outlook"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "Z-226: todas as datas salvas cabem em um unico .ics, com evento de gesto e de planejamento"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "Z-226: o lembrete no WhatsApp mostra pedir ate e gesto em, e abre wa.me para si mesmo"
+   },
+   {
+    "file": "src/lib/commemorativeDates.test.ts",
+    "name": "Z-226: acima do limite o lembrete resume em vez de virar parede no WhatsApp"
    },
    {
     "file": "src/lib/commemorativeDates.test.ts",
@@ -61418,9 +61444,10 @@
   },
   "src/lib/commemorativeDates.test.ts": {
    "path": "src/lib/commemorativeDates.test.ts",
-   "lines": 188,
+   "lines": 230,
    "is_test": true,
    "rule_comments": [
+    "Z-226: o VTIMEZONE tem um DTSTART proprio; o que nao pode existir e evento com hora.",
     "O texto nao pode quebrar o envelope do arquivo."
    ],
    "tests": [
@@ -61438,6 +61465,10 @@
     "E-190: o dia de referência da agenda vem de São Paulo, igual em qualquer fuso do dispositivo",
     "E-190: o ICS traz DTSTAMP em UTC e as propriedades obrigatórias do VEVENT",
     "CRIT-1-6: a antecedência é editorial e o lembrete de planejamento carrega a ressalva comercial",
+    "Z-226: o .ics declara VTIMEZONE de America/Sao_Paulo para Google Agenda e Outlook",
+    "Z-226: todas as datas salvas cabem em um unico .ics, com evento de gesto e de planejamento",
+    "Z-226: o lembrete no WhatsApp mostra pedir ate e gesto em, e abre wa.me para si mesmo",
+    "Z-226: acima do limite o lembrete resume em vez de virar parede no WhatsApp",
     "CRIT-1-6: planningStatus e planningDeadline distinguem data passada, janela vencida e janela aberta",
     "agendaYearWarning (Z-227/Q11)",
     "avisa em dezembro quando a agenda do ano seguinte não existe",
@@ -61448,7 +61479,7 @@
   },
   "src/lib/commemorativeDates.ts": {
    "path": "src/lib/commemorativeDates.ts",
-   "lines": 399,
+   "lines": 426,
    "exports": [
     "type OccasionAudience",
     "type OccasionKind",
@@ -61475,7 +61506,11 @@
     "function planningStatus",
     "function planningDeadline",
     "function planningDate",
-    "function occasionCalendarFile"
+    "function occasionCalendarFile",
+    "function savedOccasionsCalendarFile",
+    "const WHATSAPP_REMINDER_MAX_DATES",
+    "function whatsappReminderMessage",
+    "function whatsappReminderUrl"
    ],
    "errors": [
     "Agenda de datas comemorativas indisponível."
@@ -61498,6 +61533,10 @@
     {
      "name": "DAY_MS",
      "value": "86_400_000"
+    },
+    {
+     "name": "WHATSAPP_REMINDER_MAX_DATES",
+     "value": "10"
     }
    ],
    "status_values": [
@@ -62881,6 +62920,24 @@
      "body": "const isRelativeApiRoute = SITE_API_ROUTES.has(endpoint); if (isRelativeApiRoute) return endpoint; try { const url = new URL(endpoint); const currentOrigin = typeof window === 'undefined' ? '' : window.location.origin; if (url.protocol !== 'https:' || !url.hostname || url.origin !== currentOrigin || !SITE_API_ROUTES.has(url.pathname)) throw new Error(); return url.href; } catch { // E-185: configuração errada é indisponibilidade para o visitante; o detalhe // técnico fica só na causa, para diagn …"
     }
    ]
+  },
+  "src/lib/ics.ts": {
+   "path": "src/lib/ics.ts",
+   "lines": 111,
+   "exports": [
+    "const SAO_PAULO_TIMEZONE",
+    "interface IcsEvent",
+    "interface IcsCalendarOptions",
+    "function buildIcs",
+    "function icsFileName"
+   ],
+   "params": [
+    {
+     "name": "SAO_PAULO_TIMEZONE",
+     "value": "'America/Sao_Paulo'"
+    }
+   ],
+   "doc": "Z-226: gerador de .ics unico para agenda de datas comemorativas. RFC 5545: VTIMEZONE explicito de America/Sao_Paulo (sem horario de verao desde 2019), DTSTAMP em UTC e eventos de dia inteiro com DTEND exclusivo."
   },
   "src/lib/ideaCampaign.ts": {
    "path": "src/lib/ideaCampaign.ts",
@@ -65826,7 +65883,7 @@
   },
   "src/pages/CommemorativeDatesPage.tsx": {
    "path": "src/pages/CommemorativeDatesPage.tsx",
-   "lines": 360,
+   "lines": 375,
    "exports": [
     "function CommemorativeDatesPage"
    ],
@@ -70515,10 +70572,24 @@
   }
  },
  "git": {
-  "sha": "69a4df45133282e0bee0bed67e34fb2bebadbada",
+  "sha": "15ad96fcc68c2bf40cf5aa5345629966bc8611a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "15ad96f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/commemorativeDates.test.ts",
+     "src/lib/commemorativeDates.ts",
+     "src/lib/ics.ts",
+     "src/pages/CommemorativeDatesPage.tsx",
+     "src/pages/commemorative.css"
+    ]
+   },
    {
     "sha": "69a4df4",
     "date": "2026-12-15",
@@ -71224,22 +71295,12 @@
      "scripts/verify-vercel-artifact.mjs",
      "tests/scripts/verify-vercel-artifact.test.ts"
     ]
-   },
-   {
-    "sha": "5c214fe",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: home servida pela funcao nao repete o noscript do shell (#606)",
-    "files": [
-     "api/_lib/pageShell.ts",
-     "tests/fixtures/app-shell.html"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    22
+    23
    ],
    [
     "scripts/check-performance-budget.mjs",

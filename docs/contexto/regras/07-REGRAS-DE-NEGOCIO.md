@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69a4df4513` · branch `main` · 2026-12-15 12:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15ad96fcc6` · branch `main` · 2026-12-15 14:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1543,6 +1543,7 @@ _nenhum item encontrado_
 | `MAX_REASON_LENGTH` | `120` | `src/lib/clientObservability.ts` |
 | `AGENDA_CLOSING_WARNING_DAYS` | `60` | `src/lib/commemorativeDates.ts` |
 | `DAY_MS` | `86_400_000` | `src/lib/commemorativeDates.ts` |
+| `WHATSAPP_REMINDER_MAX_DATES` | `10` | `src/lib/commemorativeDates.ts` |
 | `FIRST_REPLY_SLA_BUSINESS_HOURS` | `4` | `src/lib/commercialSla.ts` |
 | `FIRST_REPLY_WARNING_BUSINESS_HOURS` | `3` | `src/lib/commercialSla.ts` |
 | `COMMERCIAL_PHONE_E164` | `'+551146375517'` | `src/lib/contactChannels.ts` |
@@ -1566,6 +1567,7 @@ _nenhum item encontrado_
 | `CATALOG_CACHE_LIMIT` | `30` | `src/lib/hooks.ts` |
 | `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
 | `FIELD_RECUSADO_MESSAGE` | `'Confira os campos destacados e tente novamente.'` | `src/lib/http.ts` |
+| `SAO_PAULO_TIMEZONE` | `'America/Sao_Paulo'` | `src/lib/ics.ts` |
 | `PRODUCT_PLACEHOLDER` | `'/images/product-placeholder.svg'` | `src/lib/images.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/kitDraft.ts` |
 | `TTL_MS` | `30 * 24 * 60 * 60 * 1000` | `src/lib/localStore.ts` |
@@ -2053,7 +2055,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4761 testes em 457 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4765 testes em 457 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2097,6 +2099,7 @@ _nenhum item encontrado_
 | `src/lib/useCatalogPageState.test.tsx` | 26 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
+| `src/lib/commemorativeDates.test.ts` | 24 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
 | `src/pages/KitBuilderPage.test.tsx` | 24 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
 | `tests/validate-commercial-claims.node.mjs` | 24 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
 | `tests/api/shared-selections.test.ts` | 24 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
@@ -2110,7 +2113,6 @@ _nenhum item encontrado_
 | `src/lib/http.test.ts` | 21 | transporte dos formulários · recusa endpoint malformado antes de chamar fetch · envia JSON com chave de idempotência apenas para a API do site · aceita rota server-side de mesma origem sem expor outro host … |
 | `site-supabase/supabase/tests/database/lead_preflight_rate_limit.test.sql` | 20 | preflight distribuído existe · anon não executa preflight · authenticated não executa preflight · service_role executa preflight … |
 | `site-supabase/supabase/tests/database/notification_queue_policy.test.sql` | 20 | política: 5 tentativas máximas · política: lote máximo de 25 · política: lease de 10 minutos · anon não lê a política … |
-| `src/lib/commemorativeDates.test.ts` | 20 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
 | `tests/supabase-db-query.node.mjs` | 20 | extrai de objeto { · extrai de array top-level sem wrapper (formato observado no CI) · ignora banner de conexão (texto solto) antes do JSON · ignora banner de conexão antes de um array top-level … |
 | `tests/validate-env-example.node.mjs` | 20 | extrai só nomes em maiúsculas de process.env · acusa variável lida por api/ e ausente do exemplo · variável citada apenas em comentário conta como documentada · prefixo igual não cobre nome mais longo … |
 | `tests/api/image-metadata.test.ts` | 20 | D11: remoção de metadados de imagem nos bytes · JPEG · tira GPS, autor e câmera e preserva a Orientation em um APP1 mínimo · segunda passada sobre o arquivo já limpo responde  … |

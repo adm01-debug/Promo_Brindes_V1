@@ -924,6 +924,8 @@
    "src/lib/analytics.ts"
   ],
   "src/lib/commemorativeDates.ts": [
+   "src/lib/handoffLink.ts",
+   "src/lib/ics.ts",
    "src/lib/quoteCalendar.ts",
    "src/lib/search.ts"
   ],

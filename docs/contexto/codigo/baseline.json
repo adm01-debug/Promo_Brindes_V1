@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "69a4df45133282e0bee0bed67e34fb2bebadbada",
+  "commit": "15ad96fcc68c2bf40cf5aa5345629966bc8611a9",
   "branch": "main",
-  "data_commit": "2026-12-15T12:50:15Z",
+  "data_commit": "2026-12-15T14:21:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "15ad96f",
+    "data": "2026-12-15",
+    "assunto": "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)"
+   },
    {
     "sha": "69a4df4",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "2acc5a1",
     "data": "2026-12-13",
     "assunto": "feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)"
-   },
-   {
-    "sha": "bee55c4",
-    "data": "2026-12-13",
-    "assunto": "feat(feed): prazo automático do feed e capa do produto sem código (Z-056/Z-057) (#622)"
    }
   ],
-  "arquivos_mudados_7d": 602,
+  "arquivos_mudados_7d": 603,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 144
+    "mudancas": 145
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 144
+    "mudancas": 145
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -278,15 +278,15 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 17
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1559,
-  "arquivos_codigo": 825,
-  "linhas_codigo": 119440,
+  "arquivos_total": 1560,
+  "arquivos_codigo": 826,
+  "linhas_codigo": 119635,
   "rotas": 52,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -907,8 +907,8 @@
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 247,
-   "linhas": 23751
+   "arquivos": 248,
+   "linhas": 23931
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -916,7 +916,7 @@
   },
   "src/pages": {
    "arquivos": 66,
-   "linhas": 12295
+   "linhas": 12310
   },
   "src/test": {
    "arquivos": 1,

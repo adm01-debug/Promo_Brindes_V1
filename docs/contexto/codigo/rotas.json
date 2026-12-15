@@ -1088,7 +1088,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -1322,7 +1322,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "protegida": false,
@@ -2058,7 +2058,7 @@
     "EXPERIMENTS_ENABLED"
    ],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 25
   }
  ],
  "rotas_http_backend": [

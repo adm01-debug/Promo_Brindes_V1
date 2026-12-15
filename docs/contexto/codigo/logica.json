@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 202,
+ "total": 203,
  "por_camada": {
   "api": 61,
   "context": 4,
-  "lib": 134,
+  "lib": 135,
   "python": 3
  },
  "arquivos": [
@@ -2811,6 +2811,7 @@
     "OccasionIdea",
     "OccasionKind",
     "OccasionRule",
+    "WHATSAPP_REMINDER_MAX_DATES",
     "commemorativeOccasions",
     "easterDate",
     "leadWeeksWindow",
@@ -2826,10 +2827,13 @@
     "prioritizeUpcomingOccasions",
     "resolveOccasionDate",
     "saoPauloToday",
-    "toDateKey"
+    "savedOccasionsCalendarFile",
+    "toDateKey",
+    "whatsappReminderMessage",
+    "whatsappReminderUrl"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 426,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3707,9 +3711,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -3781,6 +3786,33 @@
     "pages"
    ],
    "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ics.ts",
+   "camada": "lib",
+   "exports": [
+    "IcsCalendarOptions",
+    "IcsEvent",
+    "SAO_PAULO_TIMEZONE",
+    "buildIcs",
+    "icsFileName"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

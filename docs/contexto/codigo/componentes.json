@@ -1218,7 +1218,7 @@
     "CommemorativeDatesPage"
    ],
    "export_default": "CommemorativeDatesPage",
-   "linhas": 360,
+   "linhas": 375,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
