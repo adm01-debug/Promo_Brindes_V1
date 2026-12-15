@@ -68,6 +68,9 @@ const quoteItemSchema = z.looseObject({
   kitName: z.string().trim().min(1).max(100).optional(),
   kitQuantity: z.number().int().min(1).max(MAX.quantity).optional(),
   unitsPerKit: z.number().int().min(1).max(100).optional(),
+  kitBoxName: z.string().trim().min(1).max(60).optional(),
+  kitMessage: z.string().trim().min(1).max(140).optional(),
+  kitCustomPackaging: z.boolean().optional(),
 }).refine(
   (item) => item.quantity >= item.minQuantity,
   { path: ['quantity'], message: 'A quantidade está abaixo do mínimo.' },

@@ -8,6 +8,8 @@ export interface BoxOpeningProps {
   items: { name: string; quantity: number }[];
   /** Mensagem impressa dentro da tampa, quando o kit tem uma. */
   message?: string;
+  /** Z-181: `kit_open_box` com `pulou` quando a animacao nao roda. */
+  onOpen?: (pulou: 'sim' | 'nao') => void;
 }
 
 /**
@@ -17,13 +19,16 @@ export interface BoxOpeningProps {
  * aprimoramento: quem pediu movimento reduzido, quem esta em rede lenta ou
  * quem nao tem o chunk ve a caixa ja aberta, nao um vazio animado.
  */
-export default function BoxOpening({ kitName, items, message }: BoxOpeningProps) {
+export default function BoxOpening({ kitName, items, message, onOpen }: BoxOpeningProps) {
   const [opened, setOpened] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (opened) return;
-    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onOpen?.('sim');
+      return;
+    }
     let disposed = false;
     let kill = () => {};
     void import('gsap').then(({ gsap }) => {
@@ -36,11 +41,11 @@ export default function BoxOpening({ kitName, items, message }: BoxOpeningProps)
       kill = () => { timeline.kill(); if (rows.length) gsap.killTweensOf(rows); };
     }).catch(() => {});
     return () => { disposed = true; kill(); };
-  }, [opened]);
+  }, [opened, onOpen]);
 
   return (
     <div ref={rootRef} className={`box-opening${opened ? ' is-open' : ''}`}>
-      <button type="button" className="box-opening__box" onClick={() => setOpened(true)} aria-expanded={opened}>
+      <button type="button" className="box-opening__box" onClick={() => { setOpened(true); onOpen?.('nao'); }} aria-expanded={opened}>
         <PackageOpen aria-hidden="true" />
         <span className="box-opening__lid">{kitName}</span>
         <span className="box-opening__hint">{opened ? 'Caixa aberta' : 'Toque para abrir a caixa'}</span>

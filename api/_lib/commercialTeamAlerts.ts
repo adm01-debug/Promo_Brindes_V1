@@ -111,17 +111,22 @@ export function parseCommercialAlertJob(value: unknown): CommercialAlertJob | nu
     || !Number.isInteger(job.attempt) || Number(job.attempt) < 1 || Number(job.attempt) > 5) {
     return null;
   }
-  const items: Array<{ name: string; sku: string; quantity: number; colorName: string | null }> = [];
+  const items: Array<{
+    name: string; sku: string; quantity: number; colorName: string | null;
+    kitMessage?: string;
+  }> = [];
   if (Array.isArray(job.items)) {
     for (const rawItem of job.items.slice(0, 50)) {
       if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) return null;
       const item = rawItem as Record<string, unknown>;
       if (!Number.isInteger(item.quantity) || Number(item.quantity) < 1) return null;
+      const kitMessage = safeText(item.kitMessage, 140);
       items.push({
         name: safeText(item.name, 240),
         sku: safeText(item.sku, 120),
         quantity: Number(item.quantity),
         colorName: safeText(item.colorName, 120) || null,
+        ...(kitMessage ? { kitMessage } : {}),
       });
     }
   }
