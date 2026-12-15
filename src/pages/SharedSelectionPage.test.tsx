@@ -102,9 +102,9 @@ describe('SharedSelectionPage retorno pelo WhatsApp (Z-098)', () => {
     expect(await screen.findByText(/1 referência somada à sua seleção/)).toBeInTheDocument();
   });
 
-  it('carrinho vazio importa a seleção do link', async () => {
+  it('carrinho vazio não oferece juntar: só a importação do link', async () => {
     render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
-    expect(await screen.findByRole('button', { name: 'Importar para a minha seleção' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Duplicar e ajustar' })).toBeEnabled();
     expect(screen.queryByRole('button', { name: 'Juntar com a minha seleção' })).toBeNull();
   });
 
