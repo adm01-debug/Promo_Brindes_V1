@@ -89,7 +89,7 @@ test.describe('me dá uma ideia', () => {
     });
   });
 
-  test('quando o provedor esta ocupado a tela avisa e nao inventa caminho', async ({ page }, testInfo) => {
+  test('quando o provedor está ocupado a tela avisa e não inventa caminho', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.includes('mobile'), 'a tela foi desenhada para o celular primeiro');
 
     await page.route('**/api/ideas', (route) => json(route, { message: 'Muitos pedidos agora. Tente de novo em instantes.' }, 429));
