@@ -96,6 +96,9 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
     const kitQuantity = Number(raw.kitQuantity);
     const unitsPerKit = Number(raw.unitsPerKit);
     const motivo = normalizeQuoteReason(raw.motivo);
+    const kitBoxName = normalizePublicLabel(raw.kitBoxName, 60) || undefined;
+    const kitMessage = normalizePublicLabel(raw.kitMessage, 140) || undefined;
+    const kitCustomPackaging = raw.kitCustomPackaging === true;
     const hasValidKit = Boolean(
       kitGroupId && KIT_GROUP_PATTERN.test(kitGroupId) && kitName
       && Number.isInteger(kitQuantity) && kitQuantity >= 1 && kitQuantity <= MAX_QUANTITY
@@ -122,7 +125,12 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
       ...(raw.variantUnavailable && variantId ? { variantUnavailable: true } : {}),
       ...(raw.productUnavailable ? { productUnavailable: true } : {}),
       ...(decisionGroup === 'alternative' ? { decisionGroup } : {}),
-      ...(hasValidKit ? { kitGroupId, kitName, kitQuantity, unitsPerKit } : {}),
+      ...(hasValidKit ? {
+        kitGroupId, kitName, kitQuantity, unitsPerKit,
+        ...(kitBoxName ? { kitBoxName } : {}),
+        ...(kitMessage ? { kitMessage } : {}),
+        ...(kitCustomPackaging ? { kitCustomPackaging } : {}),
+      } : {}),
       ...(motivo ? { motivo } : {}),
     };
     const existing = normalized.get(key);
@@ -141,7 +149,8 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
     .map(([groupId]) => groupId));
   return items.map((item) => {
     if (!item.kitGroupId || !invalidGroups.has(item.kitGroupId)) return item;
-    const { kitGroupId: _group, kitName: _name, kitQuantity: _quantity, unitsPerKit: _units, ...standalone } = item;
+    const { kitGroupId: _group, kitName: _name, kitQuantity: _quantity, unitsPerKit: _units, kitBoxName: _box, 
+kitMessage: _message, kitCustomPackaging: _custom, ...standalone } = item;
     return standalone;
   });
 }

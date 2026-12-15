@@ -57,3 +57,30 @@ describe('rascunho da composição do kit (N-142)', () => {
     expect(loadKitDraft()).toBeNull();
   });
 });
+
+// Z-174: trocar de aba não pode apagar a caixa escolhida nem o recado digitado.
+describe('caixa, recado e embalagem no rascunho (Z-174)', () => {
+  it('volta com a caixa, o recado cortado em 140 e a embalagem marcada', () => {
+    saveKitDraft({
+      ...draftWithComponent(),
+      kitBoxId: 'padrao', kitMessage: `  ${'r'.repeat(160)}  `, kitCustomPackaging: true,
+    }, new Date('2026-12-01T10:00:00.000Z'));
+    const restored = loadKitDraft(Date.parse('2026-12-01T10:10:00.000Z'));
+    expect(restored).toMatchObject({
+      kitBoxId: 'padrao', kitMessage: 'r'.repeat(140), kitCustomPackaging: true,
+    });
+  });
+
+  it('caixa desconhecida cai em "deixar o time escolher"', () => {
+    saveKitDraft({ ...draftWithComponent(), kitBoxId: 'caixa-que-nao-existe' });
+    expect(loadKitDraft()?.kitBoxId).toBe('auto');
+  });
+
+  it('sem escolha, a caixa é automática e a embalagem desmarcada', () => {
+    saveKitDraft(draftWithComponent());
+    const restored = loadKitDraft();
+    expect(restored?.kitBoxId).toBe('auto');
+    expect(restored?.kitMessage).toBe('');
+    expect(restored?.kitCustomPackaging).toBe(false);
+  });
+});

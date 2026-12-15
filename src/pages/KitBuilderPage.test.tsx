@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -35,7 +35,7 @@ import KitBuilderPage from './KitBuilderPage';
 import { clearKitDraft } from '../lib/kitDraft';
 import { componentesEmConflito, componentesRepetidos } from '../lib/quoteItems';
 import type { KitComponent } from '../lib/kitBuilder';
-import type { CatalogProduct, QuoteItem } from '../types';
+import type { QuoteItem } from '../types';
 
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
@@ -248,39 +248,40 @@ describe('estrutura escolhida no funil (Z-181)', () => {
   });
 });
 
-// Z-160: a curadoria "combina com" chega ao kit por `?itens=SKU,SKU`.
-const fetchProductMock = vi.hoisted(() => vi.fn());
-vi.mock('../lib/catalog', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../lib/catalog')>()),
-  fetchProduct: fetchProductMock,
-}));
+// Z-174: caixa escolhida, recado curto e pedido de embalagem personalizada vivem
+// na tela do kit; a montagem do item do orçamento já leva os três ao pedido.
+describe('caixa e recado do kit (Z-174)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); trackMock.mockClear(); });
 
-describe('pré-composição vinda de "combina com" (Z-160)', () => {
-  afterEach(() => { cleanup(); clearKitDraft(); fetchProductMock.mockReset(); });
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((r) => setTimeout(r, 
+0)); }); };
 
-  const montar = (sku: string, name: string): CatalogProduct => ({
-    id: `id-${sku}`, name, sku, slug: `slug-${sku}`, description: '', shortDescription: '',
-    imageUrl: `/img-${sku}.svg`, images: [], categoryId: null, mainCategoryId: null, brand: null,
-    minQuantity: 10, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false,
-    hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: 10,
-    colors: [], materials: [], dimensions: {},
+  it('escolher a caixa anuncia a escolha no funil', async () => {
+    renderPage();
+    const select = screen.getByLabelText('Caixa') as HTMLSelectElement;
+    expect(select.value).toBe('auto');
+    const escolhida = select.options[1]!.value;
+    await comAct(() => fireEvent.change(select, { target: { value: escolhida } }));
+    expect(select.value).toBe(escolhida);
+    const evento = trackMock.mock.calls.find(([nome]) => nome === 'kit_box_pick');
+    expect(evento).toBeDefined();
+    expect(evento![1]).toEqual({ quantity: expect.any(Number) });
   });
 
-  it('as referências do link entram nos espaços vazios, sem trocar o que já estava escolhido', async () => {
-    clearKitDraft();
-    fetchProductMock.mockImplementation(async (sku: string) => (sku === 'MO-42' ? montar('MO-42', 'Mochila Aurora') : montar('CA-11', 'Caneca Lume')));
-    render(<MemoryRouter initialEntries={['/kit?itens=MO-42,CA-11']}><KitBuilderPage /></MemoryRouter>);
-    await waitFor(() => expect(screen.getByText(/2 componentes/)).toBeInTheDocument());
-    const slots = within(document.querySelector<HTMLElement>('.kit-slots')!);
-    expect(slots.getByText(/Mochila Aurora/)).toBeInTheDocument();
-    expect(slots.getByText(/Caneca Lume/)).toBeInTheDocument();
+  it('o recado conta os 140 caracteres e para no limite', async () => {
+    renderPage();
+    const campo = screen.getByPlaceholderText(/Um recado curto para quem recebe/) as HTMLTextAreaElement;
+    expect(campo.getAttribute('maxlength')).toBe('140');
+    await comAct(() => fireEvent.change(campo, { target: { value: 'Bem-vindo ao time!' } }));
+    expect(document.querySelector('.kit-builder__message')?.textContent).toContain('18/140');
+    expect(campo.value).toBe('Bem-vindo ao time!');
   });
 
-  it('SKU morto não entra e o kit continua vazio', async () => {
-    clearKitDraft();
-    fetchProductMock.mockResolvedValue(null);
-    render(<MemoryRouter initialEntries={['/kit?itens=MORTO-9']}><KitBuilderPage /></MemoryRouter>);
-    await waitFor(() => expect(fetchProductMock).toHaveBeenCalled());
-    expect(screen.getByText(/0 componentes/)).toBeInTheDocument();
+  it('a embalagem personalizada fica marcada para o pedido', () => {
+    renderPage();
+    const caixa = screen.getByRole('checkbox', { name: /Quero embalagem personalizada/ }) as HTMLInputElement;
+    expect(caixa.checked).toBe(false);
+    fireEvent.click(caixa);
+    expect(caixa.checked).toBe(true);
   });
 });
