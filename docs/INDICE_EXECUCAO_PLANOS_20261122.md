@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 01:42 UTC · HEAD em `78409b7f` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 02:05 UTC · HEAD em `f964d16d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -113,7 +113,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:115`<br>`src/lib/customerAccount.ts:136` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:266` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
-| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:291`<br>`src/lib/sharedSelection.ts:251` |
+| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:311`<br>`src/lib/sharedSelection.ts:257` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:411` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:424` |
@@ -518,7 +518,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:128`<br>`src/pages/KitBuilderPage.tsx:120` |
 | `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/contracts.ts:28`<br>`api/_lib/contracts.ts:387`<br>`api/_lib/notificationProviders.ts:73` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
-| `Z-176` | Link compartilhado do kit mostra a abertura | `src/lib/kitShare.test.ts:8`<br>`src/lib/kitShare.ts:7`<br>`src/pages/SharedSelectionPage.tsx:61` |
+| `Z-176` | Link compartilhado do kit mostra a abertura | `src/lib/kitShare.test.ts:8`<br>`src/lib/kitShare.ts:9`<br>`src/pages/SharedSelectionPage.tsx:61` |
 | `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:231`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/lib/analytics.test.ts:251` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
 | `Z-188` | Conversor seleção → revista | `scripts/check-performance-budget.mjs:44`<br>`src/lib/magazineFromSelection.test.ts:45`<br>`src/lib/magazineFromSelection.test.ts:80` |
