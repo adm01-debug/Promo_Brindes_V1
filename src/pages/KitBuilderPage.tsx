@@ -1,10 +1,11 @@
 import { ArrowRight, BookOpen, Check, PackagePlus, Plus, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent } from '../lib/analytics';
+import { fetchProduct } from '../lib/catalog';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
@@ -54,6 +55,39 @@ export default function KitBuilderPage() {
   // mesmo quando o React agrupa este clique com o anterior (destaque + produto no mesmo lote).
   const activeSlotIdRef = useRef(activeSlotId);
   activeSlotIdRef.current = activeSlotId;
+  // Z-160: "montar kit com esses" chega com `?itens=SKU,SKU`. Cada referência entra no
+  // primeiro espaço obrigatório ainda vazio; o que a pessoa já escolheu nunca é trocado.
+  const requestedItems = useMemo(
+    () => (searchParams.get('itens') || '').split(',').map((sku) => sku.trim()).filter(Boolean).slice(0, 8),
+    [searchParams],
+  );
+  const requestedItemsKey = requestedItems.join(',');
+  useEffect(() => {
+    const list = requestedItemsKey ? requestedItemsKey.split(',') : [];
+    const controller = new AbortController();
+    if (!list.length) return () => controller.abort();
+    void Promise.all(list.map((sku) => fetchProduct(sku, controller.signal).catch(() => null)))
+      .then((found) => {
+        if (controller.signal.aborted) return;
+        const products = found.filter((item): item is CatalogProduct => Boolean(item));
+        if (!products.length) return;
+        setKitState((current) => {
+          const structure = kitTemplates.find((item) => item.id === current.templateId) || kitTemplates[1]!;
+          const selected = { ...current.selected };
+          const used = new Set(Object.values(selected).map((item) => item.product.id));
+          const emptySlots = structure.slots.filter((slot) => !slot.optional && !selected[slot.id]);
+          for (const product of products) {
+            if (used.has(product.id)) continue;
+            const slot = emptySlots.shift();
+            if (!slot) break;
+            selected[slot.id] = { product, unitsPerKit: 1 };
+            used.add(product.id);
+          }
+          return { ...current, selected };
+        });
+      });
+    return () => controller.abort();
+  }, [requestedItemsKey]);
   const templateRefSlots = useRef(template.slots);
   templateRefSlots.current = template.slots;
   const patchKit = (patch: Partial<{ templateId: string; activeSlotId: string; selected: Record<string, SelectedComponent> }>) => {
