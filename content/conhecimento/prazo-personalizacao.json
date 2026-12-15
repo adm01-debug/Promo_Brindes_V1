@@ -1,0 +1,13 @@
+{
+  "id": "prazo-personalizacao",
+  "tipo": "prazo",
+  "nome": "Prazo de personalização",
+  "resumo": "A produção da peça personalizada soma dias ao estoque; arte aprovada cedo deixa folga no calendário.",
+  "aplicacoes": [
+    "Todos os produtos personalizáveis"
+  ],
+  "fonte": {
+    "tipo": "catalogo",
+    "referencia": "campo lead_time_days do catalogo"
+  }
+}

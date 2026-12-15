@@ -294,14 +294,14 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-267 | Função `api/ideas.ts` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-268 | Persona e prompt no guia de voz | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-269 | Verificadores sobre a saída da IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-270 | Tela "Me dá uma ideia" (`/ideia`) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-270 | Tela "Me dá uma ideia" (`/ideia`) | entregue | `src/pages/IdeaAiPage.tsx` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-271 | Ideia no briefing e no WhatsApp | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-272 | Entrada de voz (Web Speech API, sem serviço) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-273 | Ideia a partir do quiz e do swipe | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-274 | Eventos da IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-272 | Entrada de voz (Web Speech API, sem serviço) | entregue | `src/components/ideia/VoiceInput.tsx` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-273 | Ideia a partir do quiz e do swipe | entregue | `src/lib/ideaPathFromCampaign.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-274 | Eventos da IA | entregue | `src/lib/analytics.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-275 | Custo e teto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-276 | Qualidade: revisão semanal de 20 saídas | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-277 | e2e e testes adversários | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-277 | e2e e testes adversários | entregue | `e2e/ideas.mobile.spec.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-278 | Teste com os 5 analistas: ideia | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-279 | Ligar `VITE_IDEAS_AI` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-280 | IA v2: catálogo inteiro | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

@@ -1,0 +1,281 @@
+{
+  "geradoPor": "scripts/build-knowledge.mjs",
+  "fichas": [
+    {
+      "id": "bordado",
+      "tipo": "tecnica",
+      "nome": "Bordado",
+      "resumo": "Fio costurado sobre o tecido; dá relevo e resiste à lavagem frequente, ao contrário da impressão.",
+      "aplicacoes": [
+        "Camiseta",
+        "Moletom",
+        "Boné",
+        "Necessaire"
+      ],
+      "materiaisCompativeis": [
+        "Algodao",
+        "Poliester"
+      ],
+      "minimoUnidades": 25,
+      "prazoDiasUteis": {
+        "minimo": 8,
+        "maximo": 14
+      },
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Catalogo Promo - engraving_type Bordado"
+      }
+    },
+    {
+      "id": "caixa-individual",
+      "tipo": "caixa",
+      "nome": "Embalagem individual",
+      "resumo": "Cada peça vai na própria caixa: evita risco no transporte e permite entregar direto à pessoa.",
+      "aplicacoes": [
+        "Kits de boas-vindas",
+        "Eventos",
+        "Reconhecimento"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo has_commercial_packaging do catalogo"
+      }
+    },
+    {
+      "id": "caixa-kit-abertura",
+      "tipo": "caixa",
+      "nome": "Caixa de kit com abertura planejada",
+      "resumo": "A caixa reúne mais de um item e abre em etapas, contando uma história na entrega.",
+      "aplicacoes": [
+        "Onboarding",
+        "Datas especiais",
+        "Reconhecimento"
+      ],
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Plano Z - mecanicas de experiencia de kit"
+      }
+    },
+    {
+      "id": "hot-stamping",
+      "tipo": "tecnica",
+      "nome": "Hot stamping",
+      "resumo": "Folha metálica prensada a quente; dá acabamento dourado ou prateado em papel, papelão e couro sintético.",
+      "aplicacoes": [
+        "Caderno",
+        "Caixa",
+        "Agenda",
+        "Sacola"
+      ],
+      "materiaisCompativeis": [
+        "Papelao",
+        "Couro",
+        "Papel"
+      ],
+      "minimoUnidades": 50,
+      "prazoDiasUteis": {
+        "minimo": 7,
+        "maximo": 12
+      },
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Catalogo Promo - engraving_type Hot Stamping"
+      }
+    },
+    {
+      "id": "laser-gravacao-material",
+      "tipo": "tecnica",
+      "nome": "Gravação a laser",
+      "resumo": "Marca permanente e monocromática feita por luz sobre a superfície; combina com peça de uso diário que ninguém quer riscar.",
+      "aplicacoes": [
+        "Caneca",
+        "Garrafa",
+        "Caneta",
+        "Chaveiro",
+        "Caderno"
+      ],
+      "materiaisCompativeis": [
+        "Metal",
+        "Vidro",
+        "Madeira",
+        "Couro"
+      ],
+      "minimoUnidades": 25,
+      "prazoDiasUteis": {
+        "minimo": 7,
+        "maximo": 12
+      },
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Catalogo Promo - engraving_type Laser"
+      }
+    },
+    {
+      "id": "material-metal",
+      "tipo": "material",
+      "nome": "Metal",
+      "resumo": "Inox e alumínio mantêm a marca por mais tempo e pedem laser ou tampografia.",
+      "aplicacoes": [
+        "Garrafa",
+        "Caneca",
+        "Caneta",
+        "Chaveiro"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo materials do catalogo"
+      }
+    },
+    {
+      "id": "material-papelao",
+      "tipo": "material",
+      "nome": "Papelão",
+      "resumo": "Caixa e caderno aceitam serigrafia, UV e hot stamping; a cor da peça muda a leitura da marca.",
+      "aplicacoes": [
+        "Caixa",
+        "Caderno",
+        "Sacola"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo materials do catalogo"
+      }
+    },
+    {
+      "id": "material-tecido",
+      "tipo": "material",
+      "nome": "Têxtil",
+      "resumo": "Camiseta, moletom e boné pedem bordado ou serigrafia; gravação a laser não serve no tecido.",
+      "aplicacoes": [
+        "Camiseta",
+        "Moletom",
+        "Boné"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo materials do catalogo"
+      }
+    },
+    {
+      "id": "material-vidro",
+      "tipo": "material",
+      "nome": "Vidro",
+      "resumo": "Copo e garrafa de vidro aceitam laser e UV, mas exigem embalagem individual no transporte.",
+      "aplicacoes": [
+        "Garrafa",
+        "Copo",
+        "Caneca"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo materials do catalogo"
+      }
+    },
+    {
+      "id": "minimo-por-produto",
+      "tipo": "minimo",
+      "nome": "Mínimo por produto",
+      "resumo": "Cada produto tem quantidade mínima de personalização; abaixo dela o pedido não entra em produção.",
+      "aplicacoes": [
+        "Todos os produtos personalizáveis"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo min_quantity do catalogo"
+      }
+    },
+    {
+      "id": "pad-printing",
+      "tipo": "tecnica",
+      "nome": "Tampografia",
+      "resumo": "Tinta transferida por silicone; alcança peça curva e pequena, onde a serigrafia não chega.",
+      "aplicacoes": [
+        "Caneta",
+        "Chaveiro",
+        "Copo",
+        "Mousepad"
+      ],
+      "materiaisCompativeis": [
+        "Plastico",
+        "Metal"
+      ],
+      "minimoUnidades": 100,
+      "prazoDiasUteis": {
+        "minimo": 7,
+        "maximo": 10
+      },
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Catalogo Promo - engraving_type Pad Printing"
+      }
+    },
+    {
+      "id": "prazo-personalizacao",
+      "tipo": "prazo",
+      "nome": "Prazo de personalização",
+      "resumo": "A produção da peça personalizada soma dias ao estoque; arte aprovada cedo deixa folga no calendário.",
+      "aplicacoes": [
+        "Todos os produtos personalizáveis"
+      ],
+      "fonte": {
+        "tipo": "catalogo",
+        "referencia": "campo lead_time_days do catalogo"
+      }
+    },
+    {
+      "id": "silk-screen",
+      "tipo": "tecnica",
+      "nome": "Serigrafia (silk)",
+      "resumo": "Tinta atravessa uma tela vazada; é o melhor custo em peça lisa e uniforme, com uma a três cores.",
+      "aplicacoes": [
+        "Camiseta",
+        "Sacola",
+        "Caneta",
+        "Caderno"
+      ],
+      "materiaisCompativeis": [
+        "Algodao",
+        "Poliester",
+        "Papelao",
+        "Plastico"
+      ],
+      "minimoUnidades": 50,
+      "prazoDiasUteis": {
+        "minimo": 7,
+        "maximo": 12
+      },
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Catalogo Promo - engraving_type Silk"
+      }
+    },
+    {
+      "id": "uv-digital",
+      "tipo": "tecnica",
+      "nome": "Impressão UV digital",
+      "resumo": "Impressão colorida curada na hora; aceita foto, degradê e mais de uma cor na mesma peça.",
+      "aplicacoes": [
+        "Caneca",
+        "Garrafa",
+        "Caixa",
+        "Chaveiro",
+        "Mochila"
+      ],
+      "materiaisCompativeis": [
+        "Plastico",
+        "Metal",
+        "Vidro",
+        "Papelao"
+      ],
+      "minimoUnidades": 25,
+      "prazoDiasUteis": {
+        "minimo": 5,
+        "maximo": 9
+      },
+      "fonte": {
+        "tipo": "conteudo",
+        "referencia": "Catalogo Promo - engraving_type UV"
+      }
+    }
+  ]
+}
