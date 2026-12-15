@@ -27,7 +27,8 @@
     "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
     "api/campaign-token.ts": { "maxDuration": 10 },
-    "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" }
+    "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
+    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
   },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
@@ -50,6 +51,7 @@
     { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
     { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
+    { "source": "/ideia", "destination": "/api/site-page?page=ideia-ia" },
     { "source": "/sobre", "destination": "/api/site-page?page=sobre" },
     { "source": "/contato", "destination": "/api/site-page?page=contato" },
     { "source": "/privacidade", "destination": "/api/site-page?page=privacidade" },
