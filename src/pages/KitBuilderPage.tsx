@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { useQuoteCart } from '../context/quoteCart';
-import { trackFunnelEvent } from '../lib/analytics';
+import { positionBand, trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
@@ -141,6 +141,10 @@ export default function KitBuilderPage() {
   function applyPending(id: string) {
     const next = kitTemplates.find((item) => item.id === id);
     if (!next) { setPendingTemplateState(null); return; }
+    // Z-181: qual estrutura as pessoas escolhem, na ordem em que aparece na tela.
+    if (next.id !== templateRef.current) {
+      trackFunnelEvent('kit_template_pick', { posicao_faixa: positionBand(kitTemplates.findIndex((item) => item.id === next.id) + 1) });
+    }
     const espacosDaNova = next.slots.map((slot) => slot.id);
     updateSelected((current) => {
       const kept: Record<string, SelectedComponent> = {};
