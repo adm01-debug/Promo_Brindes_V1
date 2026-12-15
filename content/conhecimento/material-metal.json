@@ -1,0 +1,11 @@
+{
+  "id": "material-metal",
+  "tipo": "material",
+  "nome": "Metal",
+  "resumo": "Inox e alumínio: mantêm a marca por mais tempo e pedem laser ou tampografia.",
+  "aplicacoes": ["Garrafa","Caneca","Caneta","Chaveiro"],
+  
+  
+  ,}
+  "fonte": {"tipo":"catalogo","referencia":"campo materials do catalogo - valor Metal"}
+}

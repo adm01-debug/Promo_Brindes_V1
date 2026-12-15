@@ -1,0 +1,11 @@
+{
+  "id": "pad-printing",
+  "tipo": "tecnica",
+  "nome": "Tampografia",
+  "resumo": "Tinta transferida por silicone sobre peça curva ou pequena; comum em objeto de formato irregular.",
+  "aplicacoes": ["Caneta","Chaveiro","Copo","Mousepad"],
+  materiaisCompativeis: ["Plastico","Metal"],
+  minimoUnidades: 100,
+  prazoDiasUteis: { minimo: 7, maximo: 10 ,}
+  "fonte": {"tipo":"conteudo","referencia":"Catalogo Promo - campo engraving_type = Pad Printing"}
+}

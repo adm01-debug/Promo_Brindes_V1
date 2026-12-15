@@ -1,0 +1,11 @@
+{
+  "id": "prazo-personalizacao",
+  "tipo": "prazo",
+  "nome": "Prazo de personalização",
+  "resumo": "A produção da peça personalizada soma dias ao estoque; pedidos com arte aprovada antes do prazo correm menos risco de atraso.",
+  "aplicacoes": [],
+  
+  
+  ,}
+  "fonte": {"tipo":"catalogo","referencia":"campo lead_time_days do catalogo"}
+}

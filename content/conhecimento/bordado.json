@@ -1,0 +1,11 @@
+{
+  "id": "bordado",
+  "tipo": "tecnica",
+  "nome": "Bordado",
+  "resumo": "Fio costurado sobre o tecido; dá relevo e dura mais em peça de vestuário lavado com frequência.",
+  "aplicacoes": ["Camiseta","Moletom","Boné","Necessaire"],
+  materiaisCompativeis: ["Algodao","Poliester"],
+  minimoUnidades: 25,
+  prazoDiasUteis: { minimo: 8, maximo: 14 ,}
+  "fonte": {"tipo":"conteudo","referencia":"Catalogo Promo - campo engraving_type = Bordado"}
+}
