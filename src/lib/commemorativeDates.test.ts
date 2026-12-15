@@ -63,7 +63,9 @@ describe('commemorativeDates', () => {
     const ics = occasionCalendarFile(clientDay!, 'https://example.com/datas-comemorativas?data=dia-do-cliente');
     expect(ics).toContain('DTSTART;VALUE=DATE:20260915');
     expect(ics).toContain('DTEND;VALUE=DATE:20260916');
-    expect(ics).not.toContain('DTSTART:');
+    // Z-226: o VTIMEZONE traz DTSTART próprio; o que não pode existir \u00e9 evento com hora.
+    const evento = ics.slice(ics.indexOf('BEGIN:VEVENT'), ics.indexOf('END:VEVENT'));
+    expect(evento).not.toContain('DTSTART:');
   });
   it('nao desloca datas na virada de mes, de ano e em ano bissexto', () => {
     // 31 de dezembro + 1 dia tem de cair em 1 de janeiro do ano seguinte, sem
